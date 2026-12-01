@@ -34,8 +34,9 @@ const XMAS_SETTINGS = {
   videoTitle: "Christmas Jazz Around the World",
   videoFile: "",
   listen: [
-    { key: "spotify", label: "Spotify", url: "", cn: false },
-    { key: "apple", label: "Apple Music", url: "", cn: true },
+    // Search links for now; swap in the album's own links when DistroKid shows them.
+    { key: "spotify", label: "Spotify", url: "https://open.spotify.com/search/Jamie%27s%20Jazz%20Rooms", cn: false },
+    { key: "apple", label: "Apple Music", url: "https://music.apple.com/search?term=Jamie%27s%20Jazz%20Rooms", cn: true },
     { key: "youtube", label: "YouTube", url: "https://www.youtube.com/watch?v=zZaZsq8hqIM", cn: false },
     { key: "netease", label: "NetEase Music", url: "", cn: true },
     { key: "qq", label: "QQ Music", url: "", cn: true }
@@ -352,7 +353,9 @@ window.XMAS_SCENE_FOR = XMAS_SCENE;
   const list = $("#listen");
   S.listen.filter((l) => l.url && (!cn || l.cn)).forEach((l) => {
     const a = document.createElement("a");
-    a.href = l.url; a.target = "_blank"; a.rel = "noopener"; a.className = "chip"; a.textContent = l.label;
+    a.href = l.url; a.target = "_blank"; a.rel = "noopener"; a.className = "chip chip-" + l.key;
+    a.innerHTML = '<span class="dot" aria-hidden="true"></span>';
+    a.appendChild(document.createTextNode(l.label));
     a.addEventListener("click", () => track(l.key, true));
     list.appendChild(a);
   });
