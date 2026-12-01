@@ -97,6 +97,9 @@ html[lang^="zh"] .dear { font-size: 24px; } html[lang^="zh"] .msg { font-size: 1
 .listen { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .chip { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 14px; background: rgba(244,241,234,.1); border: 1px solid rgba(244,241,234,.2); color: var(--cream); text-decoration: none; font-size: 15px; font-weight: 500; }
 .chip:hover { background: rgba(244,241,234,.18); }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--amber); }
+.chip-spotify .dot { background: #1ED760; } .chip-apple .dot { background: #FA2D48; } .chip-youtube .dot { background: #FF3B30; }
+.chip-netease .dot { background: #E60026; } .chip-qq .dot { background: #31C27C; }
 .love { margin: 36px 0 0; font: 600 26px/1.2 var(--hand); color: var(--gold); }
 .share { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; background: none; color: rgba(244,241,234,.78); font: 15px var(--sans); cursor: pointer; }
 .share svg { width: 18px; height: 18px; }
