@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Christmas card from Kenny</title>
+<meta name="description" content="A little Christmas jazz, just for you.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1322">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jaemi.uk">
+<meta property="og:url" content="https://jaemi.uk/xmas/">
+<meta property="og:title" content="A Christmas card from Kenny">
+<meta property="og:description" content="A little Christmas jazz, just for you. Sound on.">
+<meta property="og:image" content="https://jaemi.uk/xmas/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/xmas/fonts/caveat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/xmas/xmas.css">
+<script id="card-data" type="application/json">{}</script>
+<script src="/xmas/xmas.js" defer></script>
+</head>
+<body>
+<div class="snowfall" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main class="wrap" id="xmas-card">
+  <button class="music" id="music" type="button" aria-pressed="false">
+    <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    <span id="music-label">Tap for music</span>
+    <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="playing-label">Jazz Christmas</span>
+  </button>
+
+  <figure class="scene" id="scene"></figure>
+  <p class="where"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="where-text">Jamcat in London</span></p>
+
+  <article class="note">
+    <p class="dear" id="dear">Dear friend,</p>
+    <p class="msg" id="msg">Wishing you a warm, slow Christmas
+and a year full of good music.</p>
+    <p class="sign" id="sign">Kenny</p>
+  </article>
+
+  <a class="btn" href="#gift">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+    <span id="gift-label">Your gift</span>
+  </a>
+
+  <section class="gift" id="gift" aria-labelledby="gift-title">
+    <h2 id="gift-title">A little gift</h2>
+    <p class="sub" id="gift-sub">Christmas music to keep</p>
+    <div class="tv" id="tv">
+      <button class="tv-play" id="tv-play" type="button" aria-label="Play the Christmas film">
+        <svg class="xscene-mini" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="180" fill="#0E1C30"/>
+          <path d="M0 180V96h30V70h26v40h20V58h30v52h18V84h26v96Z M170 180V90h24V62h28v34h22V76h30v104Z" fill="#0B1626"/>
+          <g fill="#FFD27A"><rect x="8" y="104" width="6" height="8"/><rect x="36" y="80" width="6" height="8"/><rect x="62" y="96" width="6" height="8"/><rect x="86" y="70" width="6" height="8"/><rect x="112" y="92" width="6" height="8"/><rect x="178" y="100" width="6" height="8"/><rect x="200" y="74" width="6" height="8"/><rect x="228" y="104" width="6" height="8"/><rect x="250" y="86" width="6" height="8"/><rect x="282" y="112" width="6" height="8"/></g>
+          <path d="M0 168Q80 158 160 166T320 164V180H0Z" fill="#EEF2FA"/>
+        </svg>
+        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="#1A1207"/></svg></span>
+        <span id="tv-title">Christmas Jazz Around the World</span>
+      </button>
+    </div>
+    <p class="label" id="listen-label">Listen anytime</p>
+    <div class="listen" id="listen"></div>
+    <p class="love" id="love">Merry Christmas, love Kenny</p>
+    <button class="share" id="share" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span id="share-label">Share this music</span>
+    </button>
+  </section>
+</main>
+<audio id="audio" preload="none" loop></audio>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>
