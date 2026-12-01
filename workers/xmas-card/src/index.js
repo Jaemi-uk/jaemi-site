@@ -22,6 +22,8 @@ const CITIES = ["london", "paris", "newyork", "vienna", "tokyo", "taipei"];
 const LANGS = ["en", "zh-Hant", "zh-Hans"];
 const SONGS = ["tree", "jazzy", "silent"];
 const ID_RE = /^[a-z0-9-]{3,48}$/;
+const MAX_FAILS = 10;      // wrong passwords from one device before a 15-minute lock-out
+const MAX_FAILS_ALL = 40;  // wrong passwords from anywhere before the studio shuts for an hour
 
 const TITLES = {
   "en": (n, f) => (n ? n + ", a" : "A") + " Christmas card from " + f,
@@ -29,10 +31,26 @@ const TITLES = {
   "zh-Hans": (n, f) => (n ? n + "，" : "") + f + " 给你的圣诞卡"
 };
 
+const SECURITY_HEADERS = {
+  "x-frame-options": "SAMEORIGIN",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "x-robots-tag": "noindex, nofollow"
+};
+
 export default {
   async fetch(request, env) {
+    const res = await route(request, env);
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
+    return out;
+  }
+};
+
+async function route(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
     try {
       if (path.startsWith("/xmas/api/")) return await api(request, env, url);
       if (path === "/studio" || path === "/studio/") return page("/xmas/studio/");
@@ -46,10 +64,9 @@ export default {
       return page("/xmas/");
     } catch (e) {
       if (path.startsWith("/xmas/api/")) return json({ error: "Something went wrong" }, 500);
-      return page("/xmas/");
+      try { return await page("/xmas/"); } catch (e2) { return new Response("Merry Christmas", { status: 503 }); }
     }
-  }
-};
+}
 
 /* the card pages and their files come from the main site */
 async function page(path) {
@@ -93,7 +110,18 @@ async function api(request, env, url) {
   if (path === "/xmas/api/event" && request.method === "POST") return event(request, env);
 
   if (path.startsWith("/xmas/api/studio/")) {
-    if (!(await authorised(request, env))) return json({ error: "Wrong password" }, 401);
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const lockKey = "lock:ip:" + ip;
+    const [fails, failsAll] = (await Promise.all([env.XMAS.get(lockKey), env.XMAS.get("lock:all")])).map((v) => Number(v || 0));
+    if (fails >= MAX_FAILS || failsAll >= MAX_FAILS_ALL) return json({ error: "Too many tries. Wait and try later." }, 429);
+    if (!(await authorised(request, env))) {
+      await Promise.all([
+        env.XMAS.put(lockKey, String(fails + 1), { expirationTtl: 900 }),
+        env.XMAS.put("lock:all", String(failsAll + 1), { expirationTtl: 3600 })
+      ]);
+      return json({ error: "Wrong password" }, 401);
+    }
+    if (fails) await env.XMAS.delete(lockKey);
     const action = path.slice("/xmas/api/studio/".length);
     if (action === "friends" && request.method === "GET") return json({ friends: await listFriends(env) });
     if (request.method !== "POST") return json({ error: "Use POST" }, 405);
@@ -145,8 +173,8 @@ async function saveFriend(env, b) {
   if (b.id && ID_RE.test(b.id)) existing = await env.XMAS.get("f:" + b.id, "json");
   let id = existing ? existing.id : "";
   if (!id) {
-    const base = slug(b.slug || b.name);
-    do { id = base + "-" + randomCode(); } while (await env.XMAS.get("f:" + id));
+    // Links never contain the friend's name, and are long enough not to be guessed.
+    do { id = "friend-" + randomCode(8); } while (await env.XMAS.get("f:" + id));
   }
   const f = Object.assign({}, existing || { createdAt: new Date().toISOString(), openCount: 0, events: {} }, {
     id,
@@ -191,15 +219,12 @@ async function readJson(request, max) {
   try { const v = JSON.parse(t); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
 }
 
-function slug(s) {
-  const out = String(s || "").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 20);
-  return out.length >= 2 ? out : "friend";
-}
-
-function randomCode() {
-  const a = new Uint8Array(4);
-  crypto.getRandomValues(a);
-  return Array.from(a, (x) => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join("");
+function randomCode(n) {
+  const alphabet = "abcdefghjkmnpqrstuvwxyz23456789"; // no look-alikes (0/o, 1/l/i)
+  const out = [];
+  const a = new Uint8Array(1);
+  while (out.length < n) { crypto.getRandomValues(a); if (a[0] < 248) out.push(alphabet[a[0] % 31]); } // no bias
+  return out.join("");
 }
 
 function safeJson(o) {

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Christmas card studio</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0A1322">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/xmas/xmas.css?v=4">
@@ -190,6 +191,7 @@ if (location.hostname === "jaemi.uk" || location.hostname === "www.jaemi.uk") lo
       body: body ? JSON.stringify(body) : undefined
     });
     if (res.status === 401) throw new Error("password");
+    if (res.status === 429) throw new Error("locked");
     if (!res.ok) throw new Error("offline");
     return res.json();
   }
@@ -207,6 +209,7 @@ if (location.hostname === "jaemi.uk" || location.hostname === "www.jaemi.uk") lo
       if (pw) {
         m.hidden = false;
         m.textContent = e.message === "password" ? "That password didn't work. Try again."
+          : e.message === "locked" ? "Too many wrong tries. Wait 15 minutes, then try again."
           : "The studio isn't switched on yet. Open it at card.jaemi.uk/studio/ (see workers/xmas-card/README.md).";
       }
     }
@@ -258,7 +261,7 @@ if (location.hostname === "jaemi.uk" || location.hostname === "www.jaemi.uk") lo
     $("#form-title").textContent = "Add a friend"; $("#save-btn").textContent = "Save card"; $("#cancel-btn").hidden = true;
   }
   function formData() {
-    return { id: $("#f-id").value || undefined, slug: "friend", name: $("#f-name").value.trim(), lang: lang(), city: city(), song: $("#f-song").value,
+    return { id: $("#f-id").value || undefined, name: $("#f-name").value.trim(), lang: lang(), city: city(), song: $("#f-song").value,
       msg: $("#f-msg").value.trim(), chat: $("#f-chat").value.trim(), cn: $("#f-cn").checked,
       phone: $("#f-phone").value.trim(), email: $("#f-email").value.trim() };
   }

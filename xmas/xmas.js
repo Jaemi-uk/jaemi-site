@@ -353,7 +353,7 @@ window.XMAS_SCENE_FOR = XMAS_SCENE;
   const list = $("#listen");
   S.listen.filter((l) => l.url && (!cn || l.cn)).forEach((l) => {
     const a = document.createElement("a");
-    a.href = l.url; a.target = "_blank"; a.rel = "noopener"; a.className = "chip chip-" + l.key;
+    a.href = l.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.className = "chip chip-" + l.key;
     a.innerHTML = '<span class="dot" aria-hidden="true"></span>';
     a.appendChild(document.createTextNode(l.label));
     a.addEventListener("click", () => track(l.key, true));
