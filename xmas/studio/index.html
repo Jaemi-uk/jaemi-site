@@ -258,7 +258,7 @@ if (location.hostname === "jaemi.uk" || location.hostname === "www.jaemi.uk") lo
     $("#form-title").textContent = "Add a friend"; $("#save-btn").textContent = "Save card"; $("#cancel-btn").hidden = true;
   }
   function formData() {
-    return { id: $("#f-id").value || undefined, name: $("#f-name").value.trim(), lang: lang(), city: city(), song: $("#f-song").value,
+    return { id: $("#f-id").value || undefined, slug: "friend", name: $("#f-name").value.trim(), lang: lang(), city: city(), song: $("#f-song").value,
       msg: $("#f-msg").value.trim(), chat: $("#f-chat").value.trim(), cn: $("#f-cn").checked,
       phone: $("#f-phone").value.trim(), email: $("#f-email").value.trim() };
   }
