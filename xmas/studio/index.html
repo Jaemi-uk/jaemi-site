@@ -193,7 +193,7 @@
       if (pw) {
         m.hidden = false;
         m.textContent = e.message === "password" ? "That password didn't work. Try again."
-          : "The studio isn't switched on yet. Finish the 10-minute setup in workers/xmas-card/README.md, then come back.";
+          : "The studio isn't switched on yet. Open it at card.jaemi.uk/studio/ (see workers/xmas-card/README.md).";
       }
     }
   }
@@ -276,7 +276,8 @@
   }
 
   /* ---- sending ---- */
-  function link(f) { return location.origin + "/xmas/?for=" + f.id; }
+  const CARD_HOME = "https://card.jaemi.uk/";
+  function link(f) { return CARD_HOME + f.id; }
   function text(f) { return (f.chat || CHAT[f.lang || "en"](f.name)) + "\n" + link(f); }
   async function sent(f, via) {
     try { const d = await api("sent", { id: f.id, via: via }); if (d.friend) Object.assign(f, d.friend); render(); } catch (e) {}
@@ -324,7 +325,7 @@
           <button class="b small wc" data-a="wechat">WeChat</button>
           <button class="b small" data-a="email">Email</button>
           <button class="b small" data-a="copy">Copy link</button>
-          <a class="b small" href="${esc(link(f))}&preview=1" target="_blank" rel="noopener">Preview</a>
+          <a class="b small" href="${esc(link(f))}?preview=1" target="_blank" rel="noopener">Preview</a>
           <button class="b small" data-a="edit">Edit</button>
           <button class="b small danger" data-a="delete">Delete</button>
         </div>`;

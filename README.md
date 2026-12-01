@@ -6,7 +6,7 @@ Static site for jaemi.uk (Jaemi Space), served by GitHub Pages behind Cloudflare
 - `/robots/` Mino robot buying guide
 - `/games/XmasTnC/` Christmas giveaway rules
 - `/xmas/` Jamcat's Christmas Jazz Card: one card page, personalised per friend (not linked, not indexed). Settings at the top of `xmas/xmas.js`
-- `/xmas/studio/` private control panel for the cards: add friends, send by WhatsApp, LINE, WeChat or email, see who opened them (password protected; switch on with `workers/xmas-card/README.md`)
+- `/xmas/studio/` private control panel for the cards, used at **card.jaemi.uk/studio/**: add friends, send by WhatsApp, LINE, WeChat or email, see who opened them (password protected; switch on with `workers/xmas-card/README.md`)
 - `/tylos-labour/` internal staff-hours tool (password protected, not linked); main address tylos-labour.jaemi.uk
 
 ## Home page files

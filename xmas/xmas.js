@@ -367,7 +367,7 @@ window.XMAS_SCENE_FOR = XMAS_SCENE;
   /* ---- share: sends the general card, never the friend's own message ---- */
   $("#share").addEventListener("click", async () => {
     track("share", true);
-    const url = location.origin + "/xmas/";
+    const url = "https://card.jaemi.uk/";
     try { if (navigator.share) { await navigator.share({ title: "A little Christmas jazz", url: url }); return; } } catch (e) { return; }
     try { await navigator.clipboard.writeText(url); } catch (e) { /* ignore */ }
     const t = $("#toast"); t.textContent = W.copied; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200);
