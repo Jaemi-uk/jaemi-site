@@ -310,6 +310,27 @@ if (location.hostname === "jaemi.uk" || location.hostname === "www.jaemi.uk") lo
     try { const d = await api("sent", { id: f.id, via: via }); if (d.friend) Object.assign(f, d.friend); render(); } catch (e) {}
   }
   async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
+  async function copyRich(html, plain) {
+    try {
+      if (!window.ClipboardItem || !navigator.clipboard.write) return false;
+      await navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([html], { type: "text/html" }),
+        "text/plain": new Blob([plain], { type: "text/plain" })
+      })]);
+      return true;
+    } catch (e) { return false; }
+  }
+  const OPEN = { "en": "Open your card", "zh-Hant": "打開你的聖誕卡", "zh-Hans": "打开你的圣诞卡" };
+  const SIGN = { "en": "Merry Christmas,", "zh-Hant": "聖誕快樂！", "zh-Hans": "圣诞快乐！" };
+  function emailHtml(f) {
+    const l = f.lang || "en", url = link(f);
+    const words = esc(f.chat || CHAT[l](f.name)).replace(/\n/g, "<br>");
+    return `<div style="background:#0A1322;padding:24px 14px;font-family:Arial,Helvetica,sans-serif"><div style="max-width:520px;margin:0 auto;background:#12223A;border-radius:18px;overflow:hidden">` +
+      `<div style="padding:24px 24px 6px;color:#F4F1EA;font-size:16px;line-height:1.55">${words}</div>` +
+      `<a href="${url}" style="display:block;padding:14px 16px 4px"><img src="https://jaemi.uk/xmas/og.jpg" alt="A snowy Christmas card from Kenny" width="488" style="display:block;width:100%;max-width:488px;height:auto;border:0;border-radius:14px"></a>` +
+      `<div style="padding:18px 24px 8px;text-align:center"><a href="${url}" style="display:inline-block;background:#FFC86B;color:#1A1207;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 30px;border-radius:999px">${OPEN[l]} &#127873;</a></div>` +
+      `<div style="padding:14px 24px 24px;color:#F4F1EA;font-size:16px;line-height:1.5">${SIGN[l]}<br><span style="color:#FFD27A;font-size:20px">Kenny</span></div></div></div>`;
+  }
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   function send(f, via) {
     const t = encodeURIComponent(text(f));
@@ -318,7 +339,14 @@ if (location.hostname === "jaemi.uk" || location.hostname === "www.jaemi.uk") lo
       if (mobile) location.href = "https://line.me/R/share?text=" + t;
       else copy(text(f)).then((ok) => toast(ok ? "Copied. Open LINE, choose your friend, paste (Cmd+V) and send." : "Couldn't copy. Try again."));
     }
-    if (via === "email") location.href = "mailto:" + encodeURIComponent(f.email || "") + "?subject=" + encodeURIComponent(SUBJECT[f.lang || "en"]) + "&body=" + t;
+    if (via === "email") {
+      // Copies a picture email; you paste it into the body of the email that opens.
+      copyRich(emailHtml(f), text(f)).then((ok) => {
+        toast(ok ? "Picture email copied. Click in the email body and paste (Cmd+V)." : "Couldn't copy the picture, so the plain message is in the email.");
+        const body = ok ? "" : "&body=" + t;
+        location.href = "mailto:" + encodeURIComponent(f.email || "") + "?subject=" + encodeURIComponent(SUBJECT[f.lang || "en"]) + body;
+      });
+    }
     if (via === "wechat") copy(text(f)).then((ok) => toast(ok ? "Copied. Open WeChat, choose your friend, paste and send." : "Couldn't copy. Try again."));
     if (via === "copy-msg") copy(text(f)).then((ok) => toast(ok ? "Message and link copied. Paste it anywhere." : "Couldn't copy. Try again."));
     sent(f, via === "copy-msg" ? "copy" : via);
@@ -356,7 +384,7 @@ if (location.hostname === "jaemi.uk" || location.hostname === "www.jaemi.uk") lo
           <h4>Send ${esc(f.name || "it")} the card</h4>
           <p>${mobile
             ? "Tap an app. It opens with your message and the card link ready. Choose your friend if asked, then press Send."
-            : "WhatsApp and Email open with the message ready: just press Send. For LINE and WeChat, the button copies the message: open the app, choose your friend, paste (Cmd+V) and send. Easiest of all: open this panel on your phone."}</p>
+            : "WhatsApp opens with the message ready: pick your friend and press Send. Email copies a picture email and opens your mail app: click in the body, paste (Cmd+V), send. For LINE and WeChat, the button copies the message: open the app, choose your friend, paste and send."}</p>
           <div class="actions">
             <button class="b small wa" data-a="whatsapp">WhatsApp</button>
             <button class="b small line" data-a="line">LINE</button>
