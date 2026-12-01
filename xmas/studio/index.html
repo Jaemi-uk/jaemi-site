@@ -61,6 +61,15 @@
   details summary { cursor: pointer; font-weight: 600; }
   details li { margin: 6px 0; }
   [hidden] { display: none !important; }
+  .overlay { position: fixed; inset: 0; z-index: 20; background: rgba(4,8,16,.92); display: flex; flex-direction: column; align-items: center; padding: 12px; }
+  .overlay .bar { width: 100%; max-width: 460px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .overlay iframe { width: 100%; max-width: 460px; flex: 1; border: 0; border-radius: 18px; background: #0A1322; }
+  .send { margin-top: 12px; padding: 14px; border-radius: 14px; background: rgba(255,200,107,.08); border: 1px solid rgba(255,200,107,.25); }
+  .send h4 { margin: 0 0 4px; font-size: 15px; color: var(--amber); }
+  .send p { margin: 0 0 10px; font-size: 13px; color: rgba(244,241,234,.75); line-height: 1.45; }
+  .send .actions { margin-top: 0; }
+  .friend.fresh { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(255,200,107,.25); }
+  .tools { margin-top: 10px; }
 </style>
 <script src="/xmas/xmas.js" defer></script>
 </head>
@@ -143,9 +152,14 @@
     </details>
   </div>
 </main>
+<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Card preview">
+  <div class="bar"><button class="b main" type="button" id="overlay-close">&larr; Back to panel</button><span class="meta" style="color:rgba(244,241,234,.7);font-size:13px">Preview: not counted as opened</span></div>
+  <iframe id="overlay-frame" title="Card preview"></iframe>
+</div>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
 <script>
+if (location.hostname === "jaemi.uk" || location.hostname === "www.jaemi.uk") location.replace("https://card.jaemi.uk/studio/");
 (function () {
   const SONG_NAMES = { tree: "O Christmas Tree", jazzy: "The Christmas Jazzy", silent: "Silent Night" };
   const CITY_NAMES = { london: "London", paris: "Paris", newyork: "New York", vienna: "Vienna", tokyo: "Tokyo", taipei: "Taipei 101" };
@@ -254,15 +268,25 @@
       const d = await api("save", formData());
       const i = friends.findIndex((f) => f.id === d.friend.id);
       if (i >= 0) friends[i] = d.friend; else friends.unshift(d.friend);
-      render(); resetForm(); toast("Saved. Now press a Send button below.");
+      freshId = d.friend.id;
+      render(); resetForm(); toast("Saved. Now send it below.");
+      const el = document.getElementById("f-" + d.friend.id); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (err) { toast(err.message === "password" ? "Please sign in again." : "Couldn't save. Check your connection."); }
   });
   $("#preview-btn").addEventListener("click", () => {
     const d = formData();
     const p = new URLSearchParams({ preview: "1", name: d.name, msg: d.msg, city: d.city, lang: d.lang, song: d.song, cn: d.cn ? "1" : "0" });
-    window.open("/xmas/?" + p.toString(), "_blank", "noopener");
+    openPreview("/xmas/?" + p.toString());
   });
   $("#cancel-btn").addEventListener("click", resetForm);
+  function openPreview(url) {
+    $("#overlay-frame").src = url; $("#overlay").hidden = false; document.body.style.overflow = "hidden";
+    $("#overlay-close").focus();
+  }
+  function closePreview() { $("#overlay").hidden = true; $("#overlay-frame").src = "about:blank"; document.body.style.overflow = ""; }
+  $("#overlay-close").addEventListener("click", closePreview);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#overlay").hidden) closePreview(); });
+  let freshId = "";
   $("#refresh").addEventListener("click", start);
 
   function edit(f) {
@@ -283,13 +307,18 @@
     try { const d = await api("sent", { id: f.id, via: via }); if (d.friend) Object.assign(f, d.friend); render(); } catch (e) {}
   }
   async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   function send(f, via) {
     const t = encodeURIComponent(text(f));
     if (via === "whatsapp") window.open("https://wa.me/" + (f.phone || "").replace(/\D/g, "") + "?text=" + t, "_blank", "noopener");
-    if (via === "line") window.open("https://line.me/R/share?text=" + t, "_blank", "noopener");
+    if (via === "line") {
+      if (mobile) location.href = "https://line.me/R/share?text=" + t;
+      else copy(text(f)).then((ok) => toast(ok ? "Copied. Open LINE, choose your friend, paste (Cmd+V) and send." : "Couldn't copy. Try again."));
+    }
     if (via === "email") location.href = "mailto:" + encodeURIComponent(f.email || "") + "?subject=" + encodeURIComponent(SUBJECT[f.lang || "en"]) + "&body=" + t;
-    if (via === "wechat") copy(text(f)).then((ok) => toast(ok ? "Copied. Open WeChat, paste and send." : "Couldn't copy. Use Copy link instead."));
-    sent(f, via);
+    if (via === "wechat") copy(text(f)).then((ok) => toast(ok ? "Copied. Open WeChat, choose your friend, paste and send." : "Couldn't copy. Try again."));
+    if (via === "copy-msg") copy(text(f)).then((ok) => toast(ok ? "Message and link copied. Paste it anywhere." : "Couldn't copy. Try again."));
+    sent(f, via === "copy-msg" ? "copy" : via);
   }
 
   /* ---- the list ---- */
@@ -305,7 +334,8 @@
     list.innerHTML = friends.length ? "" : '<p class="lead" style="margin-top:14px">No cards yet. Add your first friend above.</p>';
     friends.forEach((f) => {
       const el = document.createElement("article");
-      el.className = "friend";
+      el.className = "friend" + (f.id === freshId ? " fresh" : "");
+      el.id = "f-" + f.id;
       let status, cls;
       if (f.openCount) { status = "Opened " + when(f.lastOpen) + (f.openCount > 1 ? " · " + f.openCount + " times" : ""); cls = "open"; }
       else if (f.sentAt) { status = "Sent " + when(f.sentAt) + " by " + (f.sentVia || "you") + " · not opened yet"; cls = "wait"; }
@@ -319,19 +349,29 @@
       el.innerHTML = `<div class="top"><h3>${esc(f.name || "Friend")}</h3><span class="meta">${esc(CITY_NAMES[f.city] || "")} · ${esc(SONG_NAMES[f.song] || SONG_NAMES.tree)} · ${esc(LANG_NAMES[f.lang] || "")}${f.cn ? " · China" : ""}</span></div>
         <p class="status ${cls}">${esc(status)}</p>
         ${badges.length ? `<div class="badges">${badges.map((b) => `<span class="badge">${esc(b)}</span>`).join("")}</div>` : ""}
-        <div class="actions">
-          <button class="b small wa" data-a="whatsapp">WhatsApp</button>
-          <button class="b small line" data-a="line">LINE</button>
-          <button class="b small wc" data-a="wechat">WeChat</button>
-          <button class="b small" data-a="email">Email</button>
-          <button class="b small" data-a="copy">Copy link</button>
-          <a class="b small" href="${esc(link(f))}?preview=1" target="_blank" rel="noopener">Preview</a>
+        <div class="send">
+          <h4>Send ${esc(f.name || "it")} the card</h4>
+          <p>${mobile
+            ? "Tap an app. It opens with your message and the card link ready. Choose your friend if asked, then press Send."
+            : "WhatsApp and Email open with the message ready: just press Send. For LINE and WeChat, the button copies the message: open the app, choose your friend, paste (Cmd+V) and send. Easiest of all: open this panel on your phone."}</p>
+          <div class="actions">
+            <button class="b small wa" data-a="whatsapp">WhatsApp</button>
+            <button class="b small line" data-a="line">LINE</button>
+            <button class="b small wc" data-a="wechat">WeChat</button>
+            <button class="b small" data-a="email">Email</button>
+            <button class="b small" data-a="copy-msg">Copy message</button>
+          </div>
+        </div>
+        <div class="actions tools">
+          <button class="b small" data-a="preview">Preview</button>
           <button class="b small" data-a="edit">Edit</button>
+          <button class="b small" data-a="copy">Copy link only</button>
           <button class="b small danger" data-a="delete">Delete</button>
         </div>`;
       el.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", async () => {
         const a = b.dataset.a;
         if (a === "edit") return edit(f);
+        if (a === "preview") return openPreview(link(f) + "?preview=1");
         if (a === "copy") { const ok = await copy(link(f)); return toast(ok ? "Link copied" : "Couldn't copy"); }
         if (a === "delete") {
           if (!confirm("Delete the card for " + (f.name || "this friend") + "? The link will stop working.")) return;
