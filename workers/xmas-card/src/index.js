@@ -2,16 +2,21 @@
 // See README.md in this folder for the 10-minute setup.
 //
 // It does three jobs:
-// 1. When a friend opens jaemi.uk/xmas/?for=<their-code>, it fills the card
+// It runs at card.jaemi.uk (a Custom Domain on this Worker). The pages
+// themselves live on the main site under jaemi.uk/xmas/ and are fetched from
+// there, so the main website is never touched.
+//
+// 1. When a friend opens card.jaemi.uk/<their-code>, it fills the card
 //    with their name, message, city and language (kept in Cloudflare KV,
 //    never in the public GitHub repo).
 // 2. It quietly records when a card is opened, the music played, the gift
 //    seen, and which music button was tapped.
-// 3. It powers the private control panel at jaemi.uk/xmas/studio/
+// 3. It powers the private control panel at card.jaemi.uk/studio/
 //    (password protected with the STUDIO_PASSWORD secret).
 
 const FROM = "Kenny";
-const ALLOWED_ORIGINS = ["https://jaemi.uk", "https://www.jaemi.uk"];
+const SITE = "https://jaemi.uk"; // where the card pages live (GitHub Pages)
+const ALLOWED_ORIGINS = ["https://card.jaemi.uk", "https://jaemi.uk", "https://www.jaemi.uk"];
 const EVENTS = ["open", "music", "gift", "video", "share", "spotify", "apple", "youtube", "netease", "qq"];
 const CITIES = ["london", "paris", "newyork", "vienna", "tokyo", "taipei"];
 const LANGS = ["en", "zh-Hant", "zh-Hans"];
@@ -30,21 +35,38 @@ export default {
     const path = url.pathname;
     try {
       if (path.startsWith("/xmas/api/")) return await api(request, env, url);
-      if ((path === "/xmas/" || path === "/xmas/index.html") && url.searchParams.get("for")) return await personalise(request, env, url);
+      if (path === "/studio" || path === "/studio/") return page("/xmas/studio/");
+      if (path.startsWith("/xmas/") || path.startsWith("/assets/")) {
+        if ((path === "/xmas/" || path === "/xmas/index.html") && url.searchParams.get("for")) return await personalise(url.searchParams.get("for"), env);
+        return page(path);
+      }
+      const code = path.slice(1).replace(/\/$/, "");
+      if (code) return await personalise(code, env);
+      if (url.searchParams.get("for")) return await personalise(url.searchParams.get("for"), env);
+      return page("/xmas/");
     } catch (e) {
       if (path.startsWith("/xmas/api/")) return json({ error: "Something went wrong" }, 500);
+      return page("/xmas/");
     }
-    return fetch(request); // everything else: the normal site
   }
 };
 
+/* the card pages and their files come from the main site */
+async function page(path) {
+  const res = await fetch(SITE + path, { cf: { cacheTtl: 300 } });
+  const out = new Response(res.body, res);
+  out.headers.set("x-robots-tag", "noindex, nofollow");
+  return out;
+}
+
 /* ---------- 1. fill in the card ---------- */
-async function personalise(request, env, url) {
-  const page = await fetch(request);
-  const id = (url.searchParams.get("for") || "").toLowerCase();
-  if (!ID_RE.test(id) || !env.XMAS) return page;
+async function personalise(code, env) {
+  const general = () => page("/xmas/");
+  const id = String(code || "").toLowerCase();
+  if (!ID_RE.test(id) || !env.XMAS) return general();
   const f = await env.XMAS.get("f:" + id, "json");
-  if (!f) return page;
+  if (!f) return general();
+  const base = await fetch(SITE + "/xmas/");
 
   const from = f.from || FROM;
   const card = { id: f.id, name: f.name || "", msg: f.msg || "", city: f.city, lang: f.lang, song: f.song || "", cn: !!f.cn, from };
@@ -53,7 +75,8 @@ async function personalise(request, env, url) {
     .on("script#card-data", { element(e) { e.setInnerContent(safeJson(card), { html: true }); } })
     .on("title", { element(e) { e.setInnerContent(title); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", title); } })
-    .transform(page);
+    .on('meta[property="og:url"]', { element(e) { e.setAttribute("content", "https://card.jaemi.uk/" + f.id); } })
+    .transform(base);
   const res = new Response(out.body, out);
   res.headers.set("cache-control", "private, no-store");
   res.headers.set("x-robots-tag", "noindex, nofollow");

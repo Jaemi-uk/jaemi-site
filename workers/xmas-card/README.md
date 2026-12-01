@@ -1,11 +1,17 @@
 # Christmas card: switch on the private studio and open tracking
 
-The card page at **jaemi.uk/xmas/** works on its own as a general "Merry Christmas" card.
-This small Cloudflare Worker adds the private parts:
+The card pages live in this repo under `/xmas/`. jaemi.uk itself is served straight from
+GitHub Pages (not through Cloudflare's proxy), so the cards get their own address that
+does go through Cloudflare: **card.jaemi.uk**. This small Worker runs there and adds:
 
-- each friend's own card (name, message, city, language) at `jaemi.uk/xmas/?for=<code>`
+- each friend's own card (name, message, city, language, song) at `card.jaemi.uk/<code>`
 - quiet open tracking (opened, played music, saw the gift, tapped Spotify and so on)
-- the private control panel at **jaemi.uk/xmas/studio/**
+- the private control panel at **card.jaemi.uk/studio/**
+
+It fetches the pages from jaemi.uk/xmas/, so the main website is never changed.
+
+**Set up on 1 December 2026:** KV namespace `XMAS`, binding `XMAS`, secret `STUDIO_PASSWORD`,
+Custom Domain `card.jaemi.uk`.
 
 Friends' names and messages are kept in Cloudflare KV, never in this public GitHub repo.
 
@@ -18,9 +24,8 @@ Friends' names and messages are kept in Cloudflare KV, never in this public GitH
    Variable name `XMAS`, namespace `XMAS`. Save.
 4. **Studio password:** *Settings* > *Variables and Secrets* > **Add** > type *Secret*.
    Name `STUDIO_PASSWORD`, value = a password only you know. Save.
-5. **Put it on jaemi.uk:** *Settings* > *Domains & Routes* > **Add** > *Route*.
-   Route `jaemi.uk/xmas*`, zone `jaemi.uk`. Save.
-6. Open **jaemi.uk/xmas/studio/** and sign in with your password.
+5. **Give it its address:** the Worker > *Domains* > **Add Domain**. Type `card.jaemi.uk`. Save.
+6. Open **card.jaemi.uk/studio/** and sign in with your password.
 
 ## Or with the terminal
 
@@ -29,12 +34,12 @@ cd workers/xmas-card
 npx wrangler login
 npx wrangler kv namespace create XMAS      # paste the id it prints into wrangler.jsonc
 npx wrangler secret put STUDIO_PASSWORD     # type your password
-npx wrangler deploy                         # also adds the jaemi.uk/xmas* route
+npx wrangler deploy                         # also adds card.jaemi.uk
 ```
 
 ## Good to know
 
-- Only `jaemi.uk/xmas...` goes through this Worker. The rest of the site is untouched.
+- Only card.jaemi.uk goes through this Worker. The rest of the site is untouched.
 - The Cloudflare free plan is plenty: each opened card is one small write.
 - Open counts can take up to a minute to show in the studio (KV is fast to read, slower to sync).
 - If you ever change `src/index.js`, paste it into the Worker again and press Deploy.

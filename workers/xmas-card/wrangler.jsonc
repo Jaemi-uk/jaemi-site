@@ -2,9 +2,8 @@
   "name": "jaemi-xmas-card",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
-  // Runs only on jaemi.uk/xmas... ; the rest of the site is untouched.
-  "routes": [{ "pattern": "jaemi.uk/xmas*", "zone_name": "jaemi.uk" }],
-  // Where friends' cards and open-tracking are kept. Paste the id that
-  // "npx wrangler kv namespace create XMAS" prints (see README.md).
-  "kv_namespaces": [{ "binding": "XMAS", "id": "PASTE_KV_ID_HERE" }]
+  // Runs on its own address, card.jaemi.uk; the main site is untouched.
+  "routes": [{ "pattern": "card.jaemi.uk", "custom_domain": true }],
+  // Where friends' cards and open-tracking are kept (the XMAS namespace).
+  "kv_namespaces": [{ "binding": "XMAS", "id": "811e56ca62674b49a5d27e2acc5e8752" }]
 }
