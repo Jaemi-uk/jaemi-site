@@ -7,12 +7,12 @@
    SETTINGS: the only part you should need to change.
    -------------------------------------------------------------------------
    from          Your name at the bottom of every card.
-   audio         The Christmas song that plays when a friend taps "Tap for
-                 music". Put an MP3 in /xmas/music/ and write its address here,
-                 e.g. "/xmas/music/jazz-christmas.mp3". It is served from
-                 jaemi.uk itself, so it also plays in mainland China.
-                 While it is empty, the button plays the Christmas film below.
-   audioStart    Second of the song to start from (to open on the best part).
+   songs         The Christmas songs a card can play when a friend taps "Tap
+                 for music". You pick one per friend in the studio. Each is an
+                 MP3 in /xmas/music/, served from jaemi.uk itself, so it also
+                 plays in mainland China. start = second to begin from.
+                 To add a song: put the MP3 in /xmas/music/ and add a line.
+   song          The song a card plays if you didn't pick one.
    videoId       The YouTube film in the gift (the part after "watch?v=").
    videoFile     Optional MP4 of the film on jaemi.uk (e.g. "/xmas/music/film.mp4").
                  Friends marked "in mainland China" get this instead of YouTube,
@@ -24,8 +24,12 @@
    ========================================================================= */
 const XMAS_SETTINGS = {
   from: "Kenny",
-  audio: "",
-  audioStart: 0,
+  songs: {
+    tree:   { title: "O Christmas Tree", file: "/xmas/music/o-christmas-tree.mp3", start: 0 },
+    jazzy:  { title: "The Christmas Jazzy", file: "/xmas/music/christmas-jazzy.mp3", start: 0 },
+    silent: { title: "Silent Night", file: "/xmas/music/silent-night.mp3", start: 0 }
+  },
+  song: "tree",
   videoId: "zZaZsq8hqIM",
   videoTitle: "Christmas Jazz Around the World",
   videoFile: "",
@@ -221,7 +225,9 @@ const XMAS_SCENE = (function () {
     const k = "x" + (++n);
     const stars = [[24, 22], [70, 40], [160, 18], [214, 44], [250, 16], [340, 30], [196, 70], [40, 76]].map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="1.1" fill="#fff" opacity=".7"/>`).join("");
     const prints = [[18, 268], [34, 276], [52, 266], [68, 275], [86, 265], [102, 274], [120, 264], [136, 273], [154, 263], [170, 272], [188, 263], [204, 271]]
-      .map((p) => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="3.4" ry="2.4" fill="#BCC8DF" opacity=".8"/>`).join("");
+      .map((p, i) => `<ellipse class="xp" cx="${p[0]}" cy="${p[1]}" rx="3.4" ry="2.4" fill="#BCC8DF" style="animation-delay:${(0.15 + i * 0.2).toFixed(2)}s"/>`).join("");
+    const notes = [[250, 150, 0], [300, 136, 0.8], [276, 160, 1.6], [320, 158, 2.4]]
+      .map((p) => `<g class="xnote" style="animation-delay:${p[2]}s"><path d="M${p[0]} ${p[1]}v-14l9-2v13" fill="none" stroke="#FFD27A" stroke-width="2" stroke-linecap="round"/><circle cx="${p[0] - 3}" cy="${p[1]}" r="3.4" fill="#FFD27A"/><circle cx="${p[0] + 6}" cy="${p[1] - 3}" r="3.4" fill="#FFD27A"/></g>`).join("");
     const name = (XMAS_CITIES[city] || XMAS_CITIES.london).en;
     return `<svg class="xscene" viewBox="0 0 360 300" role="img" aria-label="Jamcat the robot cat waving in the snow in ${name}">
 <defs><linearGradient id="${k}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1530"/><stop offset=".62" stop-color="#1C2F57"/><stop offset="1" stop-color="#46507A"/></linearGradient>
@@ -234,7 +240,8 @@ ${LANDMARKS[city]()}
 <path d="M0 240Q50 226 110 236T230 232T360 236V300H0Z" fill="#EEF2FA"/>
 <path d="M0 262Q80 250 170 260T360 256V300H0Z" fill="#DCE4F3"/>
 ${prints}
-${jamcat()}
+<g class="xwalk"><g class="xbob">${jamcat()}</g></g>
+${notes}
 </svg>`;
   };
 })();
@@ -254,7 +261,7 @@ window.XMAS_SCENE_FOR = XMAS_SCENE;
   const q = new URLSearchParams(location.search);
   const preview = q.get("preview") === "1";
   if (preview) { // the studio previews cards that are not saved yet
-    ["name", "msg", "city", "lang"].forEach((f) => { if (q.get(f) !== null) data[f] = q.get(f); });
+    ["name", "msg", "city", "lang", "song"].forEach((f) => { if (q.get(f) !== null) data[f] = q.get(f); });
     if (q.get("cn") !== null) data.cn = q.get("cn") === "1";
   }
   const lang = XMAS_WORDS[data.lang] ? data.lang : "en";
@@ -264,6 +271,7 @@ window.XMAS_SCENE_FOR = XMAS_SCENE;
   const cn = !!data.cn;
   const ny = Date.now() >= Date.parse(S.newYearFrom);
   const id = /^[a-z0-9-]{3,48}$/.test(data.id || "") ? data.id : "";
+  const song = S.songs[data.song] || S.songs[S.song];
 
   document.documentElement.lang = lang === "en" ? "en-GB" : lang;
   document.documentElement.dataset.snow = S.snow;
@@ -274,10 +282,14 @@ window.XMAS_SCENE_FOR = XMAS_SCENE;
   $("#scene").innerHTML = XMAS_SCENE(city);
   set("#where-text", W.where(XMAS_CITIES[city][lang]));
   set("#dear", W.dear(data.name || ""));
-  set("#msg", data.msg || W.msg);
+  const msg = data.msg || W.msg;
+  set("#msg", msg);
+  const long = lang === "en" ? 260 : 110, longer = lang === "en" ? 560 : 240;
+  if (msg.length > long) $(".note").classList.add("long");
+  if (msg.length > longer) $(".note").classList.add("longer");
   set("#sign", from);
   set("#music-label", W.music);
-  set("#playing-label", W.playing);
+  set("#playing-label", song ? song.title : W.playing);
   set("#gift-label", W.gift);
   set("#gift-title", W.giftTitle);
   set("#gift-sub", W.giftSub);
@@ -321,17 +333,17 @@ window.XMAS_SCENE_FOR = XMAS_SCENE;
   /* ---- the music ---- */
   const audio = $("#audio");
   const btn = $("#music");
-  function showPlaying(on) { btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+  function showPlaying(on) { btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on ? "true" : "false"); $("#scene").classList.toggle("playing", on); }
   btn.addEventListener("click", () => {
     track("music", true);
-    if (!S.audio) { // no song file yet: play the film instead
+    if (!song) { // no song file: play the film instead
       $("#gift").scrollIntoView({ behavior: "smooth", block: "start" });
       if (!tv.classList.contains("on") && !tv.hidden) playFilm();
       showPlaying(true);
       return;
     }
     if (audio.paused) {
-      if (!audio.src) { audio.src = S.audio; audio.addEventListener("loadedmetadata", () => { if (S.audioStart) audio.currentTime = S.audioStart; }, { once: true }); }
+      if (!audio.src) { audio.src = song.file; audio.addEventListener("loadedmetadata", () => { if (song.start) audio.currentTime = song.start; }, { once: true }); }
       audio.volume = 0; audio.play().then(() => { showPlaying(true); let v = 0; const t = setInterval(() => { v = Math.min(1, v + 0.05); audio.volume = v; if (v >= 1) clearInterval(t); }, 120); }).catch(() => showPlaying(false));
     } else { audio.pause(); showPlaying(false); }
   });

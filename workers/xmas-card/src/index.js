@@ -15,6 +15,7 @@ const ALLOWED_ORIGINS = ["https://jaemi.uk", "https://www.jaemi.uk"];
 const EVENTS = ["open", "music", "gift", "video", "share", "spotify", "apple", "youtube", "netease", "qq"];
 const CITIES = ["london", "paris", "newyork", "vienna", "tokyo", "taipei"];
 const LANGS = ["en", "zh-Hant", "zh-Hans"];
+const SONGS = ["tree", "jazzy", "silent"];
 const ID_RE = /^[a-z0-9-]{3,48}$/;
 
 const TITLES = {
@@ -46,7 +47,7 @@ async function personalise(request, env, url) {
   if (!f) return page;
 
   const from = f.from || FROM;
-  const card = { id: f.id, name: f.name || "", msg: f.msg || "", city: f.city, lang: f.lang, cn: !!f.cn, from };
+  const card = { id: f.id, name: f.name || "", msg: f.msg || "", city: f.city, lang: f.lang, song: f.song || "", cn: !!f.cn, from };
   const title = (TITLES[f.lang] || TITLES.en)(f.name, from);
   const out = new HTMLRewriter()
     .on("script#card-data", { element(e) { e.setInnerContent(safeJson(card), { html: true }); } })
@@ -73,7 +74,7 @@ async function api(request, env, url) {
     const action = path.slice("/xmas/api/studio/".length);
     if (action === "friends" && request.method === "GET") return json({ friends: await listFriends(env) });
     if (request.method !== "POST") return json({ error: "Use POST" }, 405);
-    const body = await readJson(request, 8000);
+    const body = await readJson(request, 12000);
     if (action === "save") return json({ friend: await saveFriend(env, body) });
     if (action === "delete") { if (ID_RE.test(body.id || "")) await env.XMAS.delete("f:" + body.id); return json({ ok: true }); }
     if (action === "sent") return json({ friend: await markSent(env, body) });
@@ -127,10 +128,11 @@ async function saveFriend(env, b) {
   const f = Object.assign({}, existing || { createdAt: new Date().toISOString(), openCount: 0, events: {} }, {
     id,
     name: clip(b.name, 60),
-    msg: clip(b.msg, 600),
+    msg: clip(b.msg, 1200),
     chat: clip(b.chat, 400),
     city: CITIES.includes(b.city) ? b.city : "london",
     lang: LANGS.includes(b.lang) ? b.lang : "en",
+    song: SONGS.includes(b.song) ? b.song : "tree",
     cn: !!b.cn,
     phone: clip(b.phone, 24).replace(/[^\d+]/g, ""),
     email: clip(b.email, 120),

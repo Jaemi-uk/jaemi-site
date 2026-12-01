@@ -21,7 +21,7 @@ Static site for jaemi.uk (Jaemi Space), served by GitHub Pages behind Cloudflare
 ## Switching things on later
 
 - **HubSpot sign-up:** create the form in HubSpot, then paste its form ID into `JAEMI_SETTINGS.hubspot.formId` at the top of `assets/space.js`. Until then the sign-up stays marked "Not connected" and no HubSpot code loads. Add the HubSpot tracking code only together with a cookie-consent banner.
-- **Christmas card studio and open tracking:** follow `workers/xmas-card/README.md` (about 10 minutes in the Cloudflare dashboard). To add the song, put the MP3 in `xmas/music/` and write its address in `audio` at the top of `xmas/xmas.js`.
+- **Christmas card studio and open tracking:** follow `workers/xmas-card/README.md` (about 10 minutes in the Cloudflare dashboard). Songs live in `xmas/music/` (O Christmas Tree, The Christmas Jazzy, Silent Night, licensed from Envato for Jamie's Jazz Rooms); to add one, put the MP3 there and add a line to `songs` at the top of `xmas/xmas.js`.
 - **Robot chat AI:** deploy `workers/robot-chat`, then paste its address into `JAEMI_SETTINGS.chat.endpoint`. Until then the robot runs in basic mode on the visitor's device.
 - **Clocked Out Cat:** add the channel link to `JAEMI_SETTINGS.links.cat`, and swap the "Coming soon" pill on its card in `index.html` for Watch/Subscribe buttons.
 - **Shop and learning:** the rows marked "Coming soon" in Learn & Try and Discover & Shop are the public teasers; replace them when each part opens.

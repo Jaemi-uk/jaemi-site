@@ -99,8 +99,13 @@
         </div>
         <label>City where Jamcat says hello</label>
         <div class="cities" id="cities"></div>
-        <label for="f-msg">Your message on the card</label>
-        <textarea id="f-msg" maxlength="600"></textarea>
+        <div class="row">
+          <div><label for="f-song">Song</label>
+            <select id="f-song"><option value="tree">O Christmas Tree (warm, classic)</option><option value="jazzy">The Christmas Jazzy (happy, upbeat)</option><option value="silent">Silent Night (soft, cosy)</option></select></div>
+          <div><label>&nbsp;</label><button class="b" type="button" id="hear-btn" style="width:100%">Hear the song</button></div>
+        </div>
+        <label for="f-msg">Your message on the card <small id="msg-count">0 / 1200</small></label>
+        <textarea id="f-msg" maxlength="1200" style="min-height:120px"></textarea>
         <label for="f-chat">Your first line in the chat <small>(sent with the link, in your own words)</small></label>
         <textarea id="f-chat" maxlength="400"></textarea>
         <label class="check"><input type="checkbox" id="f-cn"> In mainland China <small>(no YouTube or Spotify; music from jaemi.uk only)</small></label>
@@ -142,6 +147,7 @@
 
 <script>
 (function () {
+  const SONG_NAMES = { tree: "O Christmas Tree", jazzy: "The Christmas Jazzy", silent: "Silent Night" };
   const CITY_NAMES = { london: "London", paris: "Paris", newyork: "New York", vienna: "Vienna", tokyo: "Tokyo", taipei: "Taipei 101" };
   const LANG_NAMES = { "en": "English", "zh-Hant": "繁體", "zh-Hans": "简体" };
   const CHAT = {
@@ -215,9 +221,18 @@
   function city() { const r = document.querySelector('input[name="city"]:checked'); return r ? r.value : "london"; }
   function fillDefaults() {
     if (!msgEdited) $("#f-msg").value = MSG[lang()];
+    count();
     if (!chatEdited) $("#f-chat").value = CHAT[lang()]($("#f-name").value.trim());
   }
-  $("#f-msg").addEventListener("input", () => { msgEdited = true; });
+  const SONG_FILES = { tree: "/xmas/music/o-christmas-tree.mp3", jazzy: "/xmas/music/christmas-jazzy.mp3", silent: "/xmas/music/silent-night.mp3" };
+  const hear = new Audio();
+  $("#hear-btn").addEventListener("click", () => {
+    if (!hear.paused) { hear.pause(); $("#hear-btn").textContent = "Hear the song"; return; }
+    hear.src = SONG_FILES[$("#f-song").value]; hear.play(); $("#hear-btn").textContent = "Stop";
+  });
+  $("#f-song").addEventListener("change", () => { hear.pause(); $("#hear-btn").textContent = "Hear the song"; });
+  function count() { $("#msg-count").textContent = $("#f-msg").value.length + " / 1200"; }
+  $("#f-msg").addEventListener("input", () => { msgEdited = true; count(); });
   $("#f-chat").addEventListener("input", () => { chatEdited = true; });
   $("#f-name").addEventListener("input", fillDefaults);
   $("#f-lang").addEventListener("change", fillDefaults);
@@ -229,7 +244,7 @@
     $("#form-title").textContent = "Add a friend"; $("#save-btn").textContent = "Save card"; $("#cancel-btn").hidden = true;
   }
   function formData() {
-    return { id: $("#f-id").value || undefined, name: $("#f-name").value.trim(), lang: lang(), city: city(),
+    return { id: $("#f-id").value || undefined, name: $("#f-name").value.trim(), lang: lang(), city: city(), song: $("#f-song").value,
       msg: $("#f-msg").value.trim(), chat: $("#f-chat").value.trim(), cn: $("#f-cn").checked,
       phone: $("#f-phone").value.trim(), email: $("#f-email").value.trim() };
   }
@@ -244,7 +259,7 @@
   });
   $("#preview-btn").addEventListener("click", () => {
     const d = formData();
-    const p = new URLSearchParams({ preview: "1", name: d.name, msg: d.msg, city: d.city, lang: d.lang, cn: d.cn ? "1" : "0" });
+    const p = new URLSearchParams({ preview: "1", name: d.name, msg: d.msg, city: d.city, lang: d.lang, song: d.song, cn: d.cn ? "1" : "0" });
     window.open("/xmas/?" + p.toString(), "_blank", "noopener");
   });
   $("#cancel-btn").addEventListener("click", resetForm);
@@ -253,7 +268,7 @@
   function edit(f) {
     $("#f-id").value = f.id; $("#f-name").value = f.name || ""; $("#f-lang").value = f.lang || "en";
     $("#f-msg").value = f.msg || ""; $("#f-chat").value = f.chat || ""; $("#f-cn").checked = !!f.cn;
-    $("#f-phone").value = f.phone || ""; $("#f-email").value = f.email || "";
+    $("#f-phone").value = f.phone || ""; $("#f-email").value = f.email || ""; $("#f-song").value = f.song || "tree"; count();
     const r = document.querySelector(`input[name="city"][value="${f.city}"]`); if (r) r.checked = true;
     msgEdited = chatEdited = true;
     $("#form-title").textContent = "Edit " + (f.name || "card"); $("#save-btn").textContent = "Save changes"; $("#cancel-btn").hidden = false;
@@ -300,7 +315,7 @@
       if (ev(f, "video")) badges.push("Watched the film");
       ["spotify", "apple", "youtube", "netease", "qq"].forEach((k) => { if (ev(f, k)) badges.push("Tapped " + { spotify: "Spotify", apple: "Apple Music", youtube: "YouTube", netease: "NetEase", qq: "QQ Music" }[k]); });
       if (ev(f, "share")) badges.push("Shared it");
-      el.innerHTML = `<div class="top"><h3>${esc(f.name || "Friend")}</h3><span class="meta">${esc(CITY_NAMES[f.city] || "")} · ${esc(LANG_NAMES[f.lang] || "")}${f.cn ? " · China" : ""}</span></div>
+      el.innerHTML = `<div class="top"><h3>${esc(f.name || "Friend")}</h3><span class="meta">${esc(CITY_NAMES[f.city] || "")} · ${esc(SONG_NAMES[f.song] || SONG_NAMES.tree)} · ${esc(LANG_NAMES[f.lang] || "")}${f.cn ? " · China" : ""}</span></div>
         <p class="status ${cls}">${esc(status)}</p>
         ${badges.length ? `<div class="badges">${badges.map((b) => `<span class="badge">${esc(b)}</span>`).join("")}</div>` : ""}
         <div class="actions">
