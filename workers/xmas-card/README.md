@@ -10,6 +10,17 @@ does go through Cloudflare: **card.jaemi.uk**. This small Worker runs there and 
 
 It fetches the pages from jaemi.uk/xmas/, so the main website is never changed.
 
+**jaemispace.com (from 4 December 2026).** The same Worker also shows the whole public
+website at **jaemispace.com**, so visitors never see ".uk":
+
+- every page is fetched live from jaemi.uk and "jaemi.uk" is swapped for "jaemispace.com"
+  (links, text, scripts), so there is still only one website to update
+- Tylos pages, `/workers/`, README and CNAME are blocked (404) on jaemispace.com
+- the giveaway rules at `/games/XmasTnC/` are shown word-for-word, unchanged, because they are legal terms
+- cards: **card.jaemispace.com/<code>**, studio: **card.jaemispace.com/studio/**
+  (the studio makes links for whichever address you open it on)
+- Custom Domains on the Worker: `jaemispace.com`, `www.jaemispace.com`, `card.jaemispace.com`
+
 **Set up on 1 December 2026:** KV namespace `XMAS`, binding `XMAS`, secret `STUDIO_PASSWORD`,
 Custom Domain `card.jaemi.uk`.
 

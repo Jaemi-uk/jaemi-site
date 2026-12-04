@@ -15,8 +15,16 @@
 //    (password protected with the STUDIO_PASSWORD secret).
 
 const FROM = "Kenny";
-const SITE = "https://jaemi.uk"; // where the card pages live (GitHub Pages)
-const ALLOWED_ORIGINS = ["https://card.jaemi.uk", "https://jaemi.uk", "https://www.jaemi.uk"];
+const SITE = "https://jaemi.uk"; // where all pages live (GitHub Pages)
+
+/* jaemispace.com: the same website as jaemi.uk, shown under the neutral .com name.
+   Nothing is copied: each page is fetched from jaemi.uk and "jaemi.uk" is swapped
+   for "jaemispace.com" on the way. Tylos and other private parts are never shown. */
+const SPACE = "jaemispace.com";
+const SPACE_HOSTS = ["jaemispace.com", "www.jaemispace.com"];
+const BLOCKED = [/^\/tylos/i, /tylos/i, /^\/workers(\/|$)/i, /^\/readme\.md$/i, /^\/cname$/i, /^\/\.git/i];
+const UNCHANGED = [/^\/games\/xmastnc/i]; // legal giveaway rules stay word-for-word
+const ALLOWED_ORIGINS = ["https://card.jaemi.uk", "https://jaemi.uk", "https://www.jaemi.uk", "https://card.jaemispace.com", "https://jaemispace.com", "https://www.jaemispace.com"];
 const EVENTS = ["open", "music", "gift", "video", "share", "spotify", "apple", "youtube", "netease", "qq"];
 const CITIES = ["london", "paris", "newyork", "vienna", "tokyo", "taipei"];
 const LANGS = ["en", "zh-Hant", "zh-Hans"];
@@ -42,7 +50,8 @@ export default {
   async fetch(request, env) {
     const res = await route(request, env);
     const out = new Response(res.body, res);
-    for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
+    const publicSite = SPACE_HOSTS.includes(new URL(request.url).hostname);
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!(publicSite && k === "x-robots-tag")) out.headers.set(k, v);
     return out;
   }
 };
@@ -50,40 +59,79 @@ export default {
 async function route(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (SPACE_HOSTS.includes(url.hostname)) return space(url);
+    const host = url.hostname;
     if (path === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
     try {
       if (path.startsWith("/xmas/api/")) return await api(request, env, url);
-      if (path === "/studio" || path === "/studio/") return page("/xmas/studio/");
+      if (path === "/studio" || path === "/studio/") return page("/xmas/studio/", host);
       if (path.startsWith("/xmas/") || path.startsWith("/assets/")) {
-        if ((path === "/xmas/" || path === "/xmas/index.html") && url.searchParams.get("for")) return await personalise(url.searchParams.get("for"), env);
-        return page(path);
+        if ((path === "/xmas/" || path === "/xmas/index.html") && url.searchParams.get("for")) return await personalise(url.searchParams.get("for"), env, host);
+        return page(path, host);
       }
       const code = path.slice(1).replace(/\/$/, "");
-      if (code) return await personalise(code, env);
-      if (url.searchParams.get("for")) return await personalise(url.searchParams.get("for"), env);
-      return page("/xmas/");
+      if (code) return await personalise(code, env, host);
+      if (url.searchParams.get("for")) return await personalise(url.searchParams.get("for"), env, host);
+      return page("/xmas/", host);
     } catch (e) {
       if (path.startsWith("/xmas/api/")) return json({ error: "Something went wrong" }, 500);
-      try { return await page("/xmas/"); } catch (e2) { return new Response("Merry Christmas", { status: 503 }); }
+      try { return await page("/xmas/", host); } catch (e2) { return new Response("Merry Christmas", { status: 503 }); }
     }
 }
 
 /* the card pages and their files come from the main site */
-async function page(path) {
+async function page(path, host) {
   const res = await fetch(SITE + path, { cf: { cacheTtl: 300 } });
-  const out = new Response(res.body, res);
-  out.headers.set("x-robots-tag", "noindex, nofollow");
+  return isSpace(host) ? swapName(res, path) : new Response(res.body, res);
+}
+
+function isSpace(host) { return String(host || "").endsWith(SPACE); }
+
+/* jaemispace.com: the website itself */
+async function space(url) {
+  if (url.hostname !== SPACE) return Response.redirect("https://" + SPACE + url.pathname + url.search, 301);
+  const path = url.pathname;
+  if (BLOCKED.some((r) => r.test(path))) return notFound(path);
+  if (/^\/xmas\/studio/i.test(path)) return Response.redirect("https://card." + SPACE + "/studio/", 302);
+  const res = await fetch(SITE + path + url.search, { redirect: "manual", cf: { cacheTtl: 300 } });
+  if (res.status >= 300 && res.status < 400) {
+    const loc = (res.headers.get("location") || "/").replace(/^https?:\/\/(www\.)?jaemi\.uk/i, "https://" + SPACE);
+    return Response.redirect(new URL(loc, "https://" + SPACE).toString(), res.status === 301 ? 301 : 302);
+  }
+  if (res.status === 404) return notFound(path);
+  const out = await swapName(res, path);
+  out.headers.delete("x-robots-tag"); // the public site may be found on Google
+  return out;
+}
+
+async function notFound(path) {
+  const res = await fetch(SITE + "/404.html", { cf: { cacheTtl: 300 } });
+  const out = await swapName(res, path);
+  return new Response(out.body, { status: 404, headers: out.headers });
+}
+
+/* swap "jaemi.uk" for "jaemispace.com" in pages, scripts and styles */
+async function swapName(res, path) {
+  const type = res.headers.get("content-type") || "";
+  if (!/text\/|javascript|json|xml|svg/.test(type) || UNCHANGED.some((r) => r.test(path || ""))) return new Response(res.body, res);
+  let t = await res.text();
+  t = t.replace(/https?:\/\/(www\.)?jaemi\.uk/gi, "https://" + SPACE)
+       .replace(/(?<![@\w.-])card\.jaemi\.uk/gi, "card." + SPACE)
+       .replace(/(?<![@\w.-])jaemi\.uk(?![\w-])/gi, SPACE);
+  const out = new Response(t, res);
+  out.headers.delete("content-length");
+  out.headers.delete("etag");
   return out;
 }
 
 /* ---------- 1. fill in the card ---------- */
-async function personalise(code, env) {
-  const general = () => page("/xmas/");
+async function personalise(code, env, host) {
+  const general = () => page("/xmas/", host);
   const id = String(code || "").toLowerCase();
   if (!ID_RE.test(id) || !env.XMAS) return general();
   const f = await env.XMAS.get("f:" + id, "json");
   if (!f) return general();
-  const base = await fetch(SITE + "/xmas/");
+  const base = await page("/xmas/", host);
 
   const from = f.from || FROM;
   const card = { id: f.id, name: f.name || "", msg: f.msg || "", city: f.city, lang: f.lang, song: f.song || "", cn: !!f.cn, from };
@@ -92,7 +140,7 @@ async function personalise(code, env) {
     .on("script#card-data", { element(e) { e.setInnerContent(safeJson(card), { html: true }); } })
     .on("title", { element(e) { e.setInnerContent(title); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", title); } })
-    .on('meta[property="og:url"]', { element(e) { e.setAttribute("content", "https://card.jaemi.uk/" + f.id); } })
+    .on('meta[property="og:url"]', { element(e) { e.setAttribute("content", "https://" + (isSpace(host) ? "card." + SPACE : "card.jaemi.uk") + "/" + f.id); } })
     .transform(base);
   const res = new Response(out.body, out);
   res.headers.set("cache-control", "private, no-store");
