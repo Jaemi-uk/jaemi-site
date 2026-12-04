@@ -3,7 +3,7 @@
 Static site for jaemi.uk (Jaemi Space), served by GitHub Pages behind Cloudflare. Every push to `main` goes live.
 
 - `/` home: Jaemi Space (three spaces: Watch & Enjoy, Learn & Try, Discover & Shop)
-- `/robots/` Mino robot buying guide
+- `/robots/` Jaemi Robot Guide (built from the master copy in ~/Downloads/Jaemi_Robot_Guide on Kenny's Mac; rebuild with tools/build_deploy.js, do not edit here)
 - `/games/XmasTnC/` Christmas giveaway rules
 - `/xmas/` Jamcat's Christmas Jazz Card: one card page, personalised per friend (not linked, not indexed). Settings at the top of `xmas/xmas.js`
 - `/xmas/studio/` private control panel for the cards, used at **card.jaemi.uk/studio/**: add friends, send by WhatsApp, LINE, WeChat or email, see who opened them (password protected; switch on with `workers/xmas-card/README.md`)
