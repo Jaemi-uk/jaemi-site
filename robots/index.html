@@ -7,6 +7,9 @@
 <link rel="canonical" href="https://jaemispace.com/robots/">
 <meta property="og:url" content="https://jaemispace.com/robots/">
 <meta property="og:image" content="https://jaemispace.com/robots/thumb.jpg">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var c=null;try{c=localStorage.getItem("jrg-consent")}catch(e){}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:c==="yes"?"granted":"denied"});})();dataLayer.push({page_type:"app"});</script>
+<script defer src="/robots/assets/jrg.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"85e5bc0621a04af09371f226acf74f04"}'></script>
 <meta name="description" content="The independent worldwide robot guide and aggregator: robots from makers around the world compared with prices from named sellers in the UK, Europe, North America and Asia, expert verdicts, technical specs, owner and upgrade guides, a robot finder and a landed-cost calculator.">
 <meta name="keywords" content="robot aggregator, buy a robot, robot price comparison, humanoid robot price, robot dog price, Unitree Go2 UK price, Unitree G1 price, Unitree R1, Unitree H2, Booster K1, Reachy Mini, Microduck, Petoi Nybble Q, robot cat, Hello Robot Stretch 3, LOVOT, Eilik, Boston Dynamics Spot, AgiBot X2, Pudu BellaBot, Ameca, NEURA 4NE1 Mini, Rainbow Robotics RB-Y1, Unitree A2, Japanese robots, Korean robots, British robots, German robots, Loona, EMO robot, Moflin, Sony aibo, 1X NEO, robot upgrade guide, robot firmware update, what is a robot">
 <meta name="author" content="Jaemi, worldwide robot specialist · Mino AI">
@@ -164,7 +167,10 @@ section.alt{background:var(--bg2);border-block:1px solid var(--line)}
 .stat span{color:var(--muted);font-size:.74rem;line-height:1.25;display:block;margin-top:2px}
 
 /* need tiles + picks */
-.needs{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.needs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.who button{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;cursor:pointer;color:var(--ink)}.who button:hover{border-color:var(--yellow)}.who b{display:block;font:700 1rem var(--disp)}.who span{color:var(--muted);font-size:.84rem}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.guides a{display:block;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}.guides a:hover{border-color:var(--cyan)}.guides .lvl{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}.guides b{display:block;font:700 1.02rem/1.3 var(--disp);margin:6px 0}.guides span{color:var(--muted);font-size:.86rem}
+@media (max-width:860px){.who,.guides{grid-template-columns:1fr 1fr}}@media (max-width:560px){.who,.guides{grid-template-columns:1fr}}
 .need{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px}
 .need:hover{border-color:var(--cyan)}
 .need svg{width:28px;height:28px;color:var(--cyan)}
@@ -501,7 +507,7 @@ footer a:hover{color:var(--cyan)}
 
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr;gap:22px}
-  .needs{grid-template-columns:repeat(3,1fr)}
+  .needs{grid-template-columns:repeat(2,1fr)}
   .why{grid-template-columns:1fr 1fr}
   section{padding-block:52px}
 }
@@ -593,6 +599,8 @@ form.enq details.more>*:not(summary){margin-top:10px}
     <symbol id="n-dog" viewBox="0 0 24 24"><path d="M5 10h11l3-3v5l-2 2v5M5 10v9M9 14v5M14 14v5M5 10l-2-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="n-humanoid" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8v6h-2v6h-4v-6H8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="n-home" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="2" fill="currentColor"/><path d="M12 7.5V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="n-clean" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 13h8M12 9.5v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="n-garden" viewBox="0 0 24 24"><path d="M4 20c2-5 4-5 4-11M10 20c1-4 2-6 2-12M16 20c0-4 1-7 4-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 20h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="n-research" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -606,6 +614,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
       <a href="#learn" data-nav="learn">Learn &amp; own</a>
       <a href="#buy" data-nav="buy">Where to buy</a>
       <a href="#business" data-nav="business">For business</a>
+      <a href="https://jaemispace.com/robots/guides/" data-guide="hub">Guides</a>
     </nav>
     <div class="tools">
       <button class="regbtn" id="regbtn" type="button" aria-haspopup="dialog"><svg width="16" height="16" aria-hidden="true"><use href="#i-globe"/></svg><span id="regname">Choose country</span></button>
@@ -652,6 +661,21 @@ form.enq details.more>*:not(summary){margin-top:10px}
     <div class="wrap">
       <div class="sec-head"><h2 id="needs-h">Shop by what you need</h2></div>
       <div class="needs" id="needs"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="who-h">Shop by who it's for</h2></div>
+      <div class="who" id="who"></div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="guides-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Buying guides</span><h2 id="guides-h">From your first robot to expert level</h2><p class="lead">Short, honest guides with real prices from named shops. Start where you are.</p></div>
+      <div class="guides" id="guidelist"></div>
+      <p style="margin-top:18px"><a class="btn btn-ghost" href="https://jaemispace.com/robots/guides/" data-guide="hub">All buying guides →</a></p>
     </div>
   </section>
 
@@ -739,6 +763,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
         <div class="frow"><span>Type</span><div class="scroll-x" id="f-cat"></div></div>
         <div class="frow"><span>Budget</span><div class="scroll-x" id="f-bud"></div></div>
         <div class="frow"><span>Stock</span><div class="scroll-x" id="f-stock"></div></div>
+        <div class="frow"><span>For</span><div class="scroll-x" id="f-who"></div></div>
         <div class="frow"><span>Made in</span><div class="scroll-x" id="f-org"></div></div>
         <div class="fsheet-head"><button class="btn btn-cyan" type="button" id="fapply" style="width:100%">Show robots</button></div>
       </div>
@@ -1217,12 +1242,12 @@ const RATES = {date:"2 Dec 2026", src:"European Central Bank", live:false,
 const CURS = {GBP:"British pound (£)",USD:"US dollar (US$)",EUR:"Euro (€)",HKD:"Hong Kong dollar (HK$)",CNY:"Chinese yuan (CN¥)",JPY:"Japanese yen (JP¥)",AUD:"Australian dollar (A$)",CAD:"Canadian dollar (C$)",SGD:"Singapore dollar (S$)",KRW:"Korean won (₩)"};
 const SYM = {USD:"US$",GBP:"£",EUR:"€",HKD:"HK$",CNY:"CN¥",JPY:"JP¥",AUD:"A$",CAD:"C$",SGD:"S$",KRW:"₩",NZD:"NZ$"};
 /* The maker's own price when it is NOT in US dollars: [amount, currency]. Every other robot uses its "usd" figure. */
-const BASE = {"noetix-bumi":[9998,"CNY"],"lovot":[599500,"JPY"],"4ne1-mini":[19999,"EUR"],"roborock-saros-10":[599.99,"GBP"],"roborock-saros-20-neo":[799,"GBP"],"ebo-max":[499.99,"GBP"],"loona-deskmate":[251,"GBP"],"mammotion-luba-3":[1999,"GBP"],"mammotion-luba-mini-2":[1249,"GBP"],"ameca":[100000,"USD"]};
+const BASE = {"dreame-x60-pro-ultra":[1299,"GBP"],"dreame-matrix10-ultra":[659,"GBP"],"roomba-max-705-combo":[999,"GBP"],"ecovacs-t90-pro-omni":[579,"GBP"],"navimow-i2-lidar":[1099,"GBP"],"lego-spike-prime":[429.99,"GBP"],"mbot2":[149.99,"USD"],"wonder-dash":[189.99,"USD"],"noetix-bumi":[9998,"CNY"],"lovot":[599500,"JPY"],"4ne1-mini":[19999,"EUR"],"roborock-saros-10":[599.99,"GBP"],"roborock-saros-20-neo":[799,"GBP"],"ebo-max":[499.99,"GBP"],"loona-deskmate":[251,"GBP"],"mammotion-luba-3":[1999,"GBP"],"mammotion-luba-mini-2":[1249,"GBP"],"ameca":[100000,"USD"]};
 /* Robots sold on quote only. Their price shows as "Quote" with the launch or reported price as a guide. */
 const QUOTE = new Set(["spot","ameca","rb-y1"]);
 /* FEATURED: the robots in the "Featured" row on the home page, in order.
    Put robots whose shops pay you commission first. They are labelled "Featured". */
-const FEATURED = ["roborock-saros-20","loona","loona-deskmate","eilik","ebo-air-2-plus","mammotion-luba-mini-2","moflin","roborock-saros-10","bittle-x","unitree-go2"];
+const FEATURED = ["roborock-saros-20","dreame-matrix10-ultra","ecovacs-t90-pro-omni","loona","eilik","ebo-air-2-plus","navimow-i2-lidar","mammotion-luba-mini-2","moflin","mbot2"];
 /* VERSIONS (child SKUs): each robot is the parent; these are the versions, sizes or colours you can buy.
    [version name, price as the seller writes it, short note] */
 const VARIANTS = {
@@ -1257,14 +1282,24 @@ const VARIANTS = {
 };
 const ST = {yes:"Available",dist:"Via distributor",pre:"Pre-order",soon:"Coming soon",check:"Not confirmed",no:"Not sold",end:"Ending",out:"Out of stock",low:"Last few",quote:"Enquiry only",imp:"Ships from abroad"};
 const STORD = ["yes","low","imp","dist","pre","soon","check","out","quote","end","no"];
-const CATS = {desk:"Desk & companion",pet:"Robot pets",learn:"Learning & arms",dog:"Robot dogs",humanoid:"Humanoids",home:"Home helpers",service:"Business & service"};
+const CATS = {clean:"Floor cleaning",garden:"Lawn & garden",pet:"Robot pets",desk:"Desk & companion",learn:"Education & coding",home:"Home cameras & helpers",dog:"Robot dogs",humanoid:"Humanoids",service:"Business & service"};
 const NEEDS = [
+  {k:"clean",icon:"n-clean",t:"Floor cleaning",d:"Robot vacuums and mops"},
   {k:"pet",icon:"n-companion",t:"Robot pets",d:"Company and fun"},
-  {k:"learn",icon:"n-learn",t:"Learn & build",d:"Coding and AI kits"},
+  {k:"learn",icon:"n-learn",t:"Education & coding",d:"STEM kits for every age"},
+  {k:"garden",icon:"n-garden",t:"Lawn & garden",d:"Wire-free robot mowers"},
+  {k:"desk",icon:"n-research",t:"Desk & AI",d:"Desktop AI robots"},
+  {k:"home",icon:"n-home",t:"Home cameras",d:"Robots that watch over home"},
   {k:"dog",icon:"n-dog",t:"Robot dogs",d:"Legged quadrupeds"},
-  {k:"humanoid",icon:"n-humanoid",t:"Humanoids",d:"Human-shaped robots"},
-  {k:"home",icon:"n-home",t:"Home helpers",d:"Cleaning and monitoring"},
-  {k:"desk",icon:"n-research",t:"Desk & AI",d:"Desktop AI robots"}
+  {k:"humanoid",icon:"n-humanoid",t:"Humanoids",d:"Human-shaped robots"}
+];
+const WHO = [
+  {k:"family",t:"Families & kids",d:"Safe, fun, easy to start"},
+  {k:"senior",t:"Older relatives",d:"Companionship and less housework"},
+  {k:"adult",t:"Gifts & tech fans",d:"Great to give or to own"},
+  {k:"dev",t:"Makers & developers",d:"Open, programmable, hackable"},
+  {k:"school",t:"Schools & teachers",d:"Curriculum-ready kits"},
+  {k:"business",t:"Business",d:"Reception, delivery, inspection"}
 ];
 const PICKS = [
   ["Best first AI robot","reachy-mini","Open-source, $399, and it runs real Hugging Face AI models."],
@@ -1571,7 +1606,7 @@ const R = [
  src:[["TechRadar, EBO X review","https://www.techradar.com/home/home-security/enabot-ebo-x-review"],["Robozaps, EBO X review","https://blog.robozaps.com/b/ebo-x-review"],["Digital Trends, EBO X review","https://digitaltrends.com/home/enabot-ebo-x-review"]],
  shop:{sku:"MRG-EBOX",status:"enquire",shopifyVariant:"",stripeLink:""}},
 
-{id:"roborock-saros-20",name:"Roborock Saros 20",maker:"Roborock",origin:"China",mono:"S20",hue:"#9AB8FF",cat:"home",usd:1000,
+{id:"roborock-saros-20",name:"Roborock Saros 20",maker:"Roborock",origin:"China",mono:"S20",hue:"#9AB8FF",cat:"clean",usd:1000,
  price:"$1,599.99 list · UK £749",pnote:"UK price checked 4 Dec 2026",
  summary:"Roborock's 2026 flagship robot vacuum and mop with 36,000 Pa suction and a chassis that lifts over thresholds.",
  best:"Anyone who wants clean floors with the least effort",use:["chores"],users:["family","adult","senior"],
@@ -1587,7 +1622,7 @@ const R = [
  src:[["9to5Google, Black Friday","https://9to5google.com/?p=736063"],["Roborock UK, deals","https://uk.roborock.com/pages/deals"],["hotukdeals, Amazon UK deal","https://www.hotukdeals.com/deals/roborock-saros-20-set-robot-vacuum-with-adaptilift-30-lidar-mop-36000-pa-suction-sold-by-roborock-official-uk-dispatches-from-5028359"]],
  shop:{sku:"MRG-SAROS20",status:"enquire",shopifyVariant:"",stripeLink:""}},
 
-{id:"roborock-saros-z70",name:"Roborock Saros Z70",maker:"Roborock",origin:"China",mono:"Z7",hue:"#9AB8FF",cat:"home",usd:1700,
+{id:"roborock-saros-z70",name:"Roborock Saros Z70",maker:"Roborock",origin:"China",mono:"Z7",hue:"#9AB8FF",cat:"clean",usd:1700,
  price:"US $1,699.99 (list $2,599.99)",pnote:"No longer listed on Roborock UK (checked 4 Dec 2026)",
  summary:"A flagship robot vacuum with a folding five-axis arm that picks up socks and small items before cleaning.",
  best:"Early adopters who want the arm",use:["chores"],users:["family","adult"],
@@ -1816,7 +1851,7 @@ const R = [
  video:{id:"LTYMWadOW7c",ch:"1X (official)"},official:"https://www.1x.tech/order",
  src:[["1X, order","https://www.1x.tech/order"],["GlobeNewswire, NEO factory","https://www.globenewswire.com/news-release/2026/04/30/3285118/0/en/1X-Opens-NEO-Factory.html"],["AI2Work, delivery status","https://ai2.work/blog/1x-neo-ships-into-homes-with-a-human-teleoperator-still-inside"]],
  shop:{sku:"",status:"none",shopifyVariant:"",stripeLink:""}},
-{id:"roborock-saros-10",name:"Roborock Saros 10",maker:"Roborock",origin:"China",mono:"S10",hue:"#9AB8FF",cat:"home",usd:800,
+{id:"roborock-saros-10",name:"Roborock Saros 10",maker:"Roborock",origin:"China",mono:"S10",hue:"#9AB8FF",cat:"clean",usd:800,
  price:"£599.99 (UK)",pnote:"Roborock UK store · checked 4 Dec 2026",
  summary:"A slim Roborock robot vacuum and mop, 7.98 cm tall with a LiDAR that retracts so it can clean under low sofas and beds.",
  best:"Homes with low furniture who want flagship cleaning for less",use:["chores"],users:["family","adult","senior"],
@@ -1832,7 +1867,7 @@ const R = [
  src:[["Roborock UK, Saros 10","https://uk.roborock.com/products/roborock-saros-10-robot-vacuum-with-dual-anti-tangle-system"]],
  shop:{sku:"MRG-SAROS10",status:"enquire",shopifyVariant:"",stripeLink:""}},
 
-{id:"roborock-saros-20-neo",name:"Roborock Saros 20 Neo",maker:"Roborock",origin:"China",mono:"S2N",hue:"#9AB8FF",cat:"home",usd:1065,
+{id:"roborock-saros-20-neo",name:"Roborock Saros 20 Neo",maker:"Roborock",origin:"China",mono:"S2N",hue:"#9AB8FF",cat:"clean",usd:1065,
  price:"£799 (UK)",pnote:"Roborock UK store · checked 4 Dec 2026",
  summary:"A Saros 20 version with hot-water mop washing and a dock that takes the mop pads off and puts them back by itself.",
  best:"Homes with lots of hard floors and rugs",use:["chores"],users:["family","adult","senior"],
@@ -1895,7 +1930,7 @@ const R = [
  src:[["Enabot UK store, EBO robots","https://uk.store.enabot.com/collections/ebo-robots"],["Best Buy, EBO Air 2 Plus","https://www.bestbuy.com/product/enabot-ebo-air-2-plus-familybot-with-3k-res-ai-assistant-2-way-video-smart-patrol-32-gb-sd-card-charging-dock-ac-adapter-nebula-purple/CZTPHVQKCG"]],
  shop:{sku:"MRG-EBOAIR2P",status:"enquire",shopifyVariant:"",stripeLink:""}},
 
-{id:"mammotion-luba-3",name:"Mammotion LUBA 3 AWD",maker:"Mammotion",origin:"China",mono:"L3",hue:"#7CFFB2",cat:"home",usd:2600,
+{id:"mammotion-luba-3",name:"Mammotion LUBA 3 AWD",maker:"Mammotion",origin:"China",mono:"L3",hue:"#7CFFB2",cat:"garden",usd:2600,
  price:"From £1,999 (UK)",pnote:"Mammotion UK store · checked 4 Dec 2026",
  summary:"A wire-free robot lawn mower that finds its way with 360° LiDAR, network RTK and two AI cameras, and climbs slopes up to 80% with all-wheel drive.",
  best:"Large or sloping gardens",use:["chores"],users:["family","adult","business"],
@@ -1911,7 +1946,7 @@ const R = [
  src:[["Mammotion UK, LUBA 3 AWD","https://uk.mammotion.com/products/luba-3-awd-robot-lawn-mower"]],
  shop:{sku:"MRG-LUBA3",status:"enquire",shopifyVariant:"",stripeLink:""}},
 
-{id:"mammotion-luba-mini-2",name:"Mammotion LUBA mini 2 AWD",maker:"Mammotion",origin:"China",mono:"Lm",hue:"#7CFFB2",cat:"home",usd:1630,
+{id:"mammotion-luba-mini-2",name:"Mammotion LUBA mini 2 AWD",maker:"Mammotion",origin:"China",mono:"Lm",hue:"#7CFFB2",cat:"garden",usd:1630,
  price:"From £1,249 (UK)",pnote:"Mammotion UK store · checked 4 Dec 2026",
  summary:"A compact all-wheel-drive robot mower that maps your lawn with three AI cameras and network RTK, with no boundary wire and no antenna to install.",
  best:"Small to medium gardens",use:["chores"],users:["family","adult"],
@@ -2005,7 +2040,135 @@ const R = [
  verdict:"A sturdy classroom rover that grows with students.",warn:"",
  video:null,official:"https://sphero.com/",
  src:[["Sphero, RVR+","https://sphero.com/products/rvr"]],
- shop:{sku:"MRG-RVR",status:"enquire",shopifyVariant:"",stripeLink:""}}
+ shop:{sku:"MRG-RVR",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"dreame-x60-pro-ultra",name:"Dreame X60 Pro Ultra Complete",maker:"Dreame",origin:"China",mono:"X60",hue:"#B9C6FF",cat:"clean",usd:1700,
+ price:"£1,299 (UK) · €1,499 (EU list)",pnote:"Dreame UK store · checked 6 Dec 2026",
+ summary:"Dreame's 2026 flagship robot vacuum and mop with a dual-jointed arm that reaches 18 cm into corners, 42,000 Pa suction and a dock that washes mops in hot water.",
+ best:"Big homes with mixed floors, pets and lots of corners",use:["chores"],users:["family","adult","senior"],
+ programmable:"No",sub:"No",size:"Robot vacuum + all-in-one dock",run:"Auto-docks and recharges",
+ specs:[["Suction","42,000 Pa Vormax"],["Reach","Dual-jointed arm, up to 18 cm reach"],["Obstacles","Climbs obstacles up to 10 cm"],["Mopping","Hot-water mopping; 100 °C mop self-cleaning"]],
+ tech:[["Navigation","AI OmniSight System 3.0 with light detection"],["Brush","HyperStream anti-tangle DuoBrush 2.0"],["Dock","Auto-empty, auto-refill, 100 °C mop wash"]],
+ up:["Replacement mop pads, brushes and dust bags (Dreame store)"],
+ offers:[["UK","£1,299","Dreame UK store","https://dreamestore.co.uk/products/dreame-x60-pro-ultra-complete","in stock · checked 6 Dec 2026"]],
+ reg:{UK:"yes",EU:"yes",NA:"check",AP:"check",JP:"check",AU:"check",CN:"check"},
+ pros:["Strongest suction Dreame has made","Arm reaches corners other robots miss","Hot-water mopping"],cons:["Expensive","Big dock needs floor space","Not sold in the US under this name (US gets the X60 Max Ultra)"],
+ verdict:"The robot vacuum to buy if you want the most hands-off cleaning money can buy in the UK today.",warn:"",
+ video:null,official:"https://dreamestore.co.uk/",
+ src:[["Dreame UK store, X60 Pro Ultra Complete","https://dreamestore.co.uk/products/dreame-x60-pro-ultra-complete"],["TechRadar, X60 Pro Ultra review","https://techradar.com/home/robot-vacuums/dreame-x60-pro-ultra-review"],["Notebookcheck, X60 Pro pricing","https://www.notebookcheck.net/Dreame-Cyber-X-price-revealed-Cost-of-stair-climbing-and-cleaning.1310037.0.html"]],
+ shop:{sku:"MRG-DREAME-X60",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"dreame-matrix10-ultra",name:"Dreame Matrix10 Ultra",maker:"Dreame",origin:"China",mono:"M10",hue:"#D8DCE6",cat:"clean",usd:1000,
+ price:"£659 (UK, was £999) · $1,799.99 (US)",pnote:"Dreame UK store · checked 6 Dec 2026",
+ summary:"A robot vacuum whose dock swaps between three mop types and three cleaning solutions by itself, so kitchens, wooden floors and bathrooms each get the right mop.",
+ best:"Homes with different floor types that need different mops",use:["chores"],users:["family","adult","senior"],
+ programmable:"No",sub:"No",size:"Robot vacuum + Multi-Mop dock",run:"Auto-docks and recharges",
+ specs:[["Mops","Multi-Mop interchangeable dock (3 mop types)"],["Solutions","Compartment for 3 cleaning solutions"],["Obstacles","ProLeap climbs up to 8 cm"],["Mop wash","100 °C ThermoHub self-cleaning"]],
+ tech:[["Suction","Up to 30,000 Pa"],["LiDAR","Retractable for low furniture"]],
+ up:["Mop pads, cleaning solutions (Dreame store)"],
+ offers:[["UK","£659 (was £999)","Dreame UK store","https://dreamestore.co.uk/products/matrix10-ultra","in stock · checked 6 Dec 2026"],["NA","$1,799.99","Dreame US store","https://www.dreametech.com/products/matrix10-ultra-robot-vacuum","checked 6 Dec 2026"],["EU","€749","Coolblue Netherlands","https://www.coolblue.nl/en/product/968773/dreame-matrix-10-ultra-white.html","checked 6 Dec 2026"]],
+ reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"yes",CN:"check"},
+ pros:["Unique automatic mop switching","Big UK discount right now","Very hands-off"],cons:["Large dock","US price far higher than UK"],
+ verdict:"At £659 it is the best-value premium robot vacuum in the UK while the discount lasts.",warn:"",
+ video:null,official:"https://dreamestore.co.uk/",
+ src:[["Dreame UK store, Matrix10 Ultra","https://dreamestore.co.uk/products/matrix10-ultra"],["Dreame US, Matrix10 Ultra","https://www.dreametech.com/products/matrix10-ultra-robot-vacuum"],["TechRadar, Matrix10 Ultra review","https://www.techradar.com/home/robot-vacuums/dreame-matrix10-ultra-review"]],
+ shop:{sku:"MRG-DREAME-M10",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"roomba-max-705-combo",name:"iRobot Roomba Max 705 Combo",maker:"iRobot",origin:"USA",mono:"R705",hue:"#4A4F5A",cat:"clean",usd:1300,
+ price:"£999 (UK) · $1,299.99 (US list)",pnote:"iRobot UK store · checked 6 Dec 2026",
+ summary:"iRobot's most advanced Roomba: LiDAR plus camera navigation, a self-washing roller mop that covers itself on carpet, and a dock that empties, washes and dries.",
+ best:"Busy homes with kids and pets who trust the Roomba brand",use:["chores"],users:["family","adult","senior"],
+ programmable:"No",sub:"No",size:"Robot vacuum + AutoWash dock",run:"Auto-docks and recharges",
+ specs:[["Navigation","LiDAR mapping + camera AI obstacle avoidance"],["Mop","PowerSpin roller mop, covered on carpets"],["Dock","AutoWash: empties, washes, heated drying, self-cleaning"]],
+ tech:[["Brushes","Dual rubber brushes"],["Filter","Sealed bag in dock"]],
+ up:["Roomba Max 705 Vac (no mop) costs less"],
+ offers:[["UK","£999","iRobot UK","https://www.irobot.co.uk/en_GB/roomba-max-705-robots.html","checked 6 Dec 2026"],["NA","$1,299.99 list","iRobot US","https://www.irobot.com/en_US/roomba-max-705-robots.html","frequent sales; check today's price"]],
+ reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"yes",AU:"yes",CN:"check"},
+ pros:["Excellent obstacle avoidance","Mop lifts away from carpet","Wide UK retail and service network"],cons:["Pricier than Chinese rivals with similar specs"],
+ verdict:"The Roomba to buy if you want a well-known brand with modern LiDAR navigation.",warn:"",
+ video:null,official:"https://www.irobot.co.uk/",
+ src:[["iRobot UK, Roomba Max 705","https://www.irobot.co.uk/en_GB/roomba-max-705-robots.html"],["iRobot US, Roomba Max 705","https://www.irobot.com/en_US/roomba-max-705-robots.html"],["Yorkshire Post, Max 705 Combo review","https://www.yorkshirepost.co.uk/recommended/irobot-roomba-lidar-combo-robot-vacuum-5509273"]],
+ shop:{sku:"MRG-ROOMBA-705",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"ecovacs-t90-pro-omni",name:"Ecovacs Deebot T90 Pro Omni",maker:"Ecovacs",origin:"China",mono:"T90",hue:"#3A3F48",cat:"clean",usd:700,
+ price:"£579 (UK) · $899.99 (US list)",pnote:"Ecovacs UK store · checked 6 Dec 2026",
+ summary:"A mid-price robot vacuum with flagship features: 30,000 Pa suction and a 27 cm roller mop that keeps washing itself as it cleans.",
+ best:"Best value roller-mop robot for most homes",use:["chores"],users:["family","adult","senior"],
+ programmable:"No",sub:"No",size:"Robot vacuum + Omni dock",run:"PowerBoost fast top-up charging",
+ specs:[["Suction","30,000 Pa"],["Mop","27 cm OZMO ROLLER, washes itself while cleaning"],["Dock","Hot-water wash and hot-air drying, auto-empty"]],
+ tech:[["Obstacles","AI obstacle avoidance with RGB camera"],["Smart home","Matter support"]],
+ up:["T90 Pro Omni package with spare parts (Ecovacs store)"],
+ offers:[["UK","£579","Ecovacs UK","https://www.ecovacs.com/uk/shop/deebot-robotic-vacuum-cleaner/deebot-t90-pro-omni","UK warehouse stock · checked 6 Dec 2026"],["NA","$899.99","Best Buy","https://www.bestbuy.com/product/ecovacs-robotics-deebot-t90-pro-omni-robot-vacuum-and-mop/J3R855QV7Z","often on sale at Amazon US"]],
+ reg:{UK:"yes",EU:"yes",NA:"yes",AP:"yes",JP:"check",AU:"yes",CN:"yes"},
+ pros:["Flagship cleaning for under £600","Roller mop cleans better than spinning pads","Fast top-up charging"],cons:["Not as slim as some rivals"],
+ verdict:"The best robot vacuum under £600 in the guide.",warn:"",
+ video:null,official:"https://www.ecovacs.com/uk/",
+ src:[["Ecovacs UK, T90 Pro Omni","https://www.ecovacs.com/uk/shop/deebot-robotic-vacuum-cleaner/deebot-t90-pro-omni"],["Notebookcheck, T90 Pro Omni review","https://www.notebookcheck.net/Mid-range-robot-vacuum-puts-flagships-to-shame-Ecovacs-Deebot-T90-Pro-Omni-review.1249595.0.html"],["Best Buy, T90 Pro Omni","https://www.bestbuy.com/product/ecovacs-robotics-deebot-t90-pro-omni-robot-vacuum-and-mop/J3R855QV7Z"]],
+ shop:{sku:"MRG-ECO-T90",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"navimow-i2-lidar",name:"Segway Navimow i2 LiDAR",maker:"Segway Navimow",origin:"China",mono:"i2",hue:"#E8562A",cat:"garden",usd:1400,
+ price:"From £1,099 (UK) · from €899 (EU)",pnote:"Navimow UK store · checked 6 Dec 2026",
+ summary:"A wire-free robot lawn mower that maps your garden instantly with LiDAR and cameras, with no boundary wire and no antenna, even under trees.",
+ best:"Gardens with trees, shade or awkward shapes",use:["chores"],users:["family","adult","senior"],
+ programmable:"No",sub:"No",size:"Robot lawn mower",run:"Returns to charge automatically",
+ specs:[["Navigation","LiDAR + vision, no wire, no antenna"],["Obstacles","Detects 200+ obstacle types"],["Slopes","Up to 45% (24°)"],["Sizes","i208 800 m² · i220 2,000 m²"]],
+ tech:[["Mapping","Full-colour map with zone editing"],["Wheels","Off-road wheels with stability control"]],
+ up:["Garage, blade sets (Navimow store)"],
+ offers:[["UK","£1,099 (i208, 800 m²)","Navimow UK","https://uk.navimow.com/products/navimow-i2-lidar-robot-lawn-mower","in stock · checked 6 Dec 2026"],["UK","£1,399 (i220, 2,000 m²)","Navimow UK","https://uk.navimow.com/products/navimow-i2-lidar-robot-lawn-mower","in stock · checked 6 Dec 2026"],["EU","€899 (i208, was €1,199)","Navimow Europe","https://navimow.segway.com/collections/all","checked 6 Dec 2026"]],
+ reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"yes",CN:"check"},
+ pros:["Truly wire-free setup in minutes","Works under trees where GPS mowers struggle","Big brand with UK support"],cons:["Lawns over 2,000 m² need the X series"],
+ verdict:"The easiest wire-free robot mower for a typical UK garden with trees.",warn:"Keep children and pets off the lawn while any robot mower is cutting.",
+ video:null,official:"https://uk.navimow.com/",
+ src:[["Navimow UK, i2 LiDAR","https://uk.navimow.com/products/navimow-i2-lidar-robot-lawn-mower"],["Navimow Europe","https://navimow.segway.com/collections/all"]],
+ shop:{sku:"MRG-NAVIMOW-I2",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"lego-spike-prime",name:"LEGO Education SPIKE Prime",maker:"LEGO Education",origin:"Denmark",mono:"SP",hue:"#FFCF00",cat:"learn",usd:400,
+ price:"£429.99 (UK) · $399.95 (US)",pnote:"LEGO.com · checked 6 Dec 2026",
+ summary:"The classroom robotics set used in thousands of schools: 528 LEGO pieces, motors, sensors and a programmable hub you code with Scratch or Python.",
+ best:"Children 10+, secondary schools, robotics clubs",use:["learn"],users:["family","school"],
+ programmable:"Yes, Scratch-style blocks and Python",sub:"No (free SPIKE app)",size:"528-piece set in storage box",run:"Rechargeable hub battery",
+ specs:[["Pieces","528 elements"],["Coding","Scratch-based blocks and Python in the free SPIKE app"],["Ages","10+, years 7–9 (Key Stage 3)"],["Classroom","One set for every two students"]],
+ tech:[["Hub","Programmable hub with motors and sensors"],["Expansion","SPIKE Prime Expansion Set adds competition parts"]],
+ up:["SPIKE Prime Expansion Set (45681)"],
+ offers:[["UK","£429.99","LEGO.com UK","https://www.lego.com/en-gb/product/lego-education-spike-prime-set-45678","available now · checked 6 Dec 2026"],["NA","$399.95","LEGO.com US","https://www.lego.com/en-us/product/spike-prime-set-45678","available now · checked 6 Dec 2026"],["EU","€484.95","LEGO.com Finland","https://www.lego.com/en-fi/product/lego-education-spike-prime-set-45678","checked 6 Dec 2026"]],
+ reg:{UK:"yes",EU:"yes",NA:"yes",AP:"yes",JP:"yes",AU:"yes",CN:"check"},
+ pros:["The standard for school robotics","Grows from blocks to Python","Huge free lesson library"],cons:["Expensive for a home gift","LEGO Education lists it as retiring, so stock may end"],
+ verdict:"The safest education robot to buy for a 10–14-year-old who loves LEGO.",warn:"LEGO Education's site marks SPIKE Prime as retiring; buy while stock lasts and check app support dates.",
+ video:null,official:"https://education.lego.com/",
+ src:[["LEGO.com UK, SPIKE Prime","https://lego.com/en-gb/product/lego-education-spike-prime-set-45678"],["LEGO Education US, SPIKE Prime","https://education.lego.com/en-us/products/lego-education-spike-prime-set/45678"]],
+ shop:{sku:"MRG-LEGO-SPIKE",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"mbot2",name:"Makeblock mBot2",maker:"Makeblock",origin:"China",mono:"mB2",hue:"#2FA6F2",cat:"learn",usd:150,
+ price:"$149.99 · UK about £169",pnote:"Makeblock store · checked 6 Dec 2026",
+ summary:"A best-selling coding robot car for ages 8+ that grows from drag-and-drop blocks to real Python, with Wi-Fi, sensors and a screen built in.",
+ best:"First coding robot for children 8–12 and classrooms",use:["learn"],users:["family","school"],
+ programmable:"Yes, mBlock (Scratch) and Python",sub:"No",size:"Small robot car kit",run:"Built-in rechargeable battery",
+ specs:[["Controller","CyberPi with screen, Wi-Fi and Bluetooth"],["Motors","Encoder motors for precise moves"],["Coding","mBlock (Scratch-based) and Python"],["Ages","8–16"]],
+ tech:[["Expansion","mBuild sensors and add-on packs"],["Classroom","6-robot educational kits"]],
+ up:["Smart World 3-in-1 add-on pack","AI Camera 2.0"],
+ offers:[["ALL","$149.99","Makeblock store","https://www.makeblock.com/products/buy-mbot2","ships worldwide · checked 6 Dec 2026"],["UK","£140.99 + VAT (£169.19)","Rapid Online","https://rapidonline.com/makeblock-education-p1010132-mbot2-75-0733","school supplier · checked 6 Dec 2026"]],
+ reg:{UK:"yes",EU:"yes",NA:"yes",AP:"yes",JP:"check",AU:"yes",CN:"yes"},
+ pros:["Cheapest serious coding robot","Real Python, not only blocks","Easy to expand"],cons:["Not built to survive drops from a table"],
+ verdict:"The best first coding robot under £200.",warn:"",
+ video:null,official:"https://www.makeblock.com/",
+ src:[["Makeblock store, mBot2","https://www.makeblock.com/products/buy-mbot2"],["Rapid Online, mBot2","https://rapidonline.com/makeblock-education-p1010132-mbot2-75-0733"]],
+ shop:{sku:"MRG-MBOT2",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"wonder-dash",name:"Wonder Workshop Dash",maker:"Wonder Workshop (MORAVIA Education)",origin:"USA",mono:"Da",hue:"#2CA7E0",cat:"learn",usd:190,
+ price:"$189.99 · UK from £203",pnote:"RobotShop UK · checked 6 Dec 2026",
+ summary:"A friendly ready-made coding robot for ages 5+ that arrives charged and assembled, then grows from picture coding to JavaScript.",
+ best:"Younger children aged 5–11 and primary schools",use:["learn","companion"],users:["family","school"],
+ programmable:"Yes, Blockly and Wonder apps; JavaScript later",sub:"Optional Make Wonder plan",size:"About 18 cm tall",run:"Up to 5 hours",
+ specs:[["Ages","5 to 14"],["Set-up","Arrives charged and assembled"],["Coding","Wonder (pictures), Blockly (blocks), Blockly Pro (text)"]],
+ tech:[["Senses","Responds to voice and sound, avoids obstacles"],["Accessories","Launcher, Sketch Kit, Gripper"]],
+ up:["Wonder Pack with three accessories"],
+ offers:[["UK","£203.06","RobotShop UK","https://uk.robotshop.com/products/wonder-workshop-dash-robot","restocking soon · checked 6 Dec 2026"],["UK","£175.96 + VAT","Rapid Online","https://rapidonline.com/70-1100","school supplier · checked 6 Dec 2026"],["NA","$189.99 MSRP","Wonder Workshop","https://www.makewonder.com/dash","checked 6 Dec 2026"]],
+ reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"yes",CN:"check"},
+ pros:["No assembly: ready in minutes","Loved in primary schools","Grows with the child"],cons:["Needs a tablet or phone","Needs about 2 × 2 m of floor"],
+ verdict:"The best first robot for a 5–8-year-old.",warn:"",
+ video:null,official:"https://www.makewonder.com/",
+ src:[["Wonder Workshop, Dash","https://www.makewonder.com/dash"],["RobotShop UK, Dash","https://uk.robotshop.com/products/wonder-workshop-dash-robot"],["Rapid Online, Dash","https://rapidonline.com/70-1100"]],
+ shop:{sku:"MRG-DASH",status:"enquire",shopifyVariant:"",stripeLink:""}}
 ];
 
 const WATCH = [
@@ -2071,6 +2234,43 @@ const SELLERS = [
    A robot with no photos shows its letters instead.
    ===================================================================== */
 const PHOTOS = {
+  "dreame-x60-pro-ultra":[
+    ["img/dreame-x60-pro-ultra-1.jpg", "White, with dock", "Dreame UK", "https://dreamestore.co.uk/"],
+    ["img/dreame-x60-pro-ultra-2.jpg", "Robot (white)", "Dreame UK", "https://dreamestore.co.uk/"],
+    ["img/dreame-x60-pro-ultra-3.jpg", "Black edition", "Dreame UK", "https://dreamestore.co.uk/"]
+  ],
+  "dreame-matrix10-ultra":[
+    ["img/dreame-matrix10-ultra-1.jpg", "Robot and Multi-Mop dock", "Dreame UK", "https://dreamestore.co.uk/"],
+    ["img/dreame-matrix10-ultra-2.jpg", "Dock", "Dreame UK", "https://dreamestore.co.uk/"],
+    ["img/dreame-matrix10-ultra-3.jpg", "Mop switching", "Dreame UK", "https://dreamestore.co.uk/"]
+  ],
+  "roomba-max-705-combo":[
+    ["img/roomba-max-705-combo-1.jpg", "Self-cleaning dock", "iRobot", "https://www.irobot.co.uk/"],
+    ["img/roomba-max-705-combo-2.jpg", "LiDAR navigation", "iRobot", "https://www.irobot.co.uk/"],
+    ["img/roomba-max-705-combo-3.jpg", "Extended mop pad", "iRobot", "https://www.irobot.co.uk/"]
+  ],
+  "ecovacs-t90-pro-omni":[
+    ["img/ecovacs-t90-pro-omni-1.jpg", "Robot and dock", "Ecovacs UK", "https://www.ecovacs.com/uk/"],
+    ["img/ecovacs-t90-pro-omni-2.jpg", "Roller mop", "Ecovacs UK", "https://www.ecovacs.com/uk/"],
+    ["img/ecovacs-t90-pro-omni-3.jpg", "Cleaning", "Ecovacs UK", "https://www.ecovacs.com/uk/"]
+  ],
+  "navimow-i2-lidar":[
+    ["img/navimow-i2-lidar-1.jpg", "i2 LiDAR mower", "Navimow UK", "https://uk.navimow.com/"],
+    ["img/navimow-i2-lidar-2.jpg", "Side view", "Navimow UK", "https://uk.navimow.com/"],
+    ["img/navimow-i2-lidar-3.jpg", "Detail", "Navimow UK", "https://uk.navimow.com/"]
+  ],
+  "lego-spike-prime":[
+    ["img/lego-spike-prime-1.jpg", "Set contents", "LEGO", "https://www.lego.com/"]
+  ],
+  "mbot2":[
+    ["img/mbot2-1.jpg", "mBot2 with app", "Makeblock", "https://www.makeblock.com/"],
+    ["img/mbot2-2.jpg", "mBot2", "Makeblock", "https://www.makeblock.com/"],
+    ["img/mbot2-3.jpg", "In use", "Makeblock", "https://www.makeblock.com/"]
+  ],
+  "wonder-dash":[
+    ["img/wonder-dash-1.jpg", "Dash", "RobotShop / Wonder Workshop", "https://www.makewonder.com/"],
+    ["img/wonder-dash-2.jpg", "Dash side view", "RobotShop / Wonder Workshop", "https://www.makewonder.com/"]
+  ],
   "sphero-rvr":[
     ["img/sphero-rvr-1.jpg", "RVR+", "Sphero", "https://sphero.com/"],
     ["img/sphero-rvr-2.jpg", "What's inside", "Sphero", "https://sphero.com/"]
@@ -2340,7 +2540,9 @@ function guessRegion(){try{const tz=Intl.DateTimeFormat().resolvedOptions().time
   if(/London|Belfast|Jersey|Guernsey|Isle_of_Man/.test(tz))return "UK";if(/^Europe\//.test(tz))return "EU";
   if(/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Detroit|Indiana|Kentucky|Boise|Regina|St_Johns|Montreal)|US\/|Canada\/|Pacific\/Honolulu)/.test(tz))return "NA";
   if(/Tokyo/.test(tz))return "JP";if(/^Australia\/|Auckland/.test(tz))return "AU";if(/Shanghai|Chongqing|Harbin|Urumqi/.test(tz))return "CN";if(/^Asia\//.test(tz))return "AP";}catch(e){}return null;}
-const S={region:load("mrg-region",null)||guessRegion(),cur:null,q:"",cat:"all",bud:"all",org:"all",stock:"all",mine:false,sort:"name",basket:load("mrg-basket",[]),short:new Set(),view:"home"};
+const S={region:load("mrg-region",null)||guessRegion(),cur:null,q:"",cat:"all",who:"all",bud:"all",org:"all",stock:"all",mine:false,sort:"name",basket:load("mrg-basket",[]),short:new Set(),view:"home"};
+/* ===== analytics: events go to the dataLayer; Google Tag Manager (on the live site) sends them to GA4 ===== */
+function track(ev,p={}){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev,region:S.region||"",display_currency:S.cur||""},p));}catch(e){}}
 S.cur=load("mrg-cur",null)||(S.region?REGCUR[S.region]:"USD");
 const conv=(a,from,to=S.cur)=>{const p=RATES.perEUR;return p[from]&&p[to]?a/p[from]*p[to]:a;};
 const nice=x=>x<100?Math.round(x):x<1000?Math.round(x/5)*5:Number(x.toPrecision(3));
@@ -2363,8 +2565,8 @@ const vatOf=o=>{const t=(o&&o[4]||"")+" "+(o&&o[1]||"");return /ex\.? ?VAT/i.tes
 
 /* ===== region ===== */
 function regLabel(){return (S.region?REGIONS[S.region].short:"Region")+" · "+S.cur;}
-function setCur(c){S.cur=c;save("mrg-cur",c);$("#regname").textContent=regLabel();renderAll();}
-function setRegion(k){S.region=k;save("mrg-region",k);if(!load("mrg-cur",null))S.cur=REGCUR[k];$("#regname").textContent=regLabel();$("#mine-l").textContent=k?`Sold in ${REGIONS[k].label}`:"Sold in my country";
+function setCur(c){S.cur=c;track("currency_change",{display_currency:c});save("mrg-cur",c);$("#regname").textContent=regLabel();renderAll();}
+function setRegion(k){S.region=k;track("select_region",{region:k||""});save("mrg-region",k);if(!load("mrg-cur",null))S.cur=REGCUR[k];$("#regname").textContent=regLabel();$("#mine-l").textContent=k?`Sold in ${REGIONS[k].label}`:"Sold in my country";
   const c=REGIONS[k];if(c){$("#c-home").value=S.cur;$("#c-tax").value=c.tax;$("#c-taxhint").textContent=c.taxHint;updFx();calc();}
   renderAll();}
 function openRegion(){ $("#cursel").innerHTML=Object.entries(CURS).map(([c,l])=>`<option value="${c}"${c===S.cur?" selected":""}>${esc(l)}</option>`).join("");
@@ -2409,12 +2611,18 @@ const NOWST=["yes","dist","low","imp"];
 /* Shop notes keep "checked <date>" for the daily check; the page does not show the date. */
 const noDate=t=>String(t).replace(/\s*·?\s*checked\s+\d{1,2}\s+\w+\s+\d{4}/gi,"").replace(/^\s*·\s*|\s*·\s*$/g,"").trim();
 
+/* Shop link details for click tracking (read by the live site's jrg.js). */
+window.JRG_OFFMAP={};R.forEach(r=>r.offers.forEach(o=>{if(/^https?:/.test(o[3])&&!window.JRG_OFFMAP[o[3]])window.JRG_OFFMAP[o[3]]={robot_id:r.id,robot_name:r.name,shop:o[2],shop_region:o[0],price:String(o[1]).slice(0,40)};}));
 /* ===== home ===== */
 $("#needs").innerHTML=NEEDS.map(n=>{const c=R.filter(r=>r.cat===n.k).length;return `<button type="button" class="need" data-cat="${n.k}">${ico(n.icon)}<b>${esc(n.t)}</b><span>${esc(n.d)}</span></button>`;}).join("");
+$("#who").innerHTML=WHO.map(w=>`<button type="button" data-who="${w.k}"><b>${esc(w.t)}</b><span>${esc(w.d)}</span></button>`).join("");
+$$("#who button").forEach(b=>b.addEventListener("click",()=>{S.who=b.dataset.who;S.cat="all";S.q="";$("#q").value="";track("filter_use",{filter_name:"who",filter_value:S.who});go("robots");renderFilters();renderGrid();}));
+const GUIDES=[["First robot","best-first-robot","Best robot for first-time buyers","What to buy first, at every budget, and what to avoid."],["First robot","best-robot-vacuum-uk","Best robot vacuum UK 2026","The robot vacuums worth buying now, from under £600 to flagship."],["First robot","robot-gifts-christmas","Robot gift guide for Christmas","Robot gifts by age and budget that arrive in time."],["Second robot","second-robot","Your second robot: what to buy next","Already own a robot vacuum? The best next step."],["Second robot","best-coding-robots-kids","Best coding robots for kids","By age: 5+, 8+, 10+ and teens."],["Expert","best-robots-for-developers","Best robots for makers and AI developers","Open-source, ROS and Python robots that you can program."]];
+$("#guidelist").innerHTML=GUIDES.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 $$("#needs .need").forEach(b=>b.addEventListener("click",()=>{S.cat=b.dataset.cat;S.q="";$("#q").value="";go("robots");renderFilters();renderGrid();}));
 function renderPicks(){$("#picks").innerHTML=PICKS.map(([l,id,why])=>{const r=byId(id);return `<article class="pickc"><span class="lbl">${esc(l)}</span><h3>${esc(r.name)}</h3><p>${esc(why)}</p><span class="pr">${esc(priceFor(r).main)}</span><button class="btn btn-ghost" type="button" data-open="${r.id}">View robot</button>${(()=>{const b=bestOffer(r);return b?`<a class="bp" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Buy at ${esc(b[2])} ↗</a>`:"";})()}</article>`;}).join("");bindOpen($("#picks"));}
 $("#watch").innerHTML=WATCH.map(w=>`<article><h3>${esc(w.n)}</h3><span class="when">${esc(w.w)}</span><p>${esc(w.d)}</p></article>`).join("");
-$("#homesearch").addEventListener("submit",e=>{e.preventDefault();S.q=$("#hq").value.trim();$("#q").value=S.q;S.cat="all";go("robots");renderFilters();renderGrid();});
+$("#homesearch").addEventListener("submit",e=>{e.preventDefault();S.q=$("#hq").value.trim();track("search",{search_term:S.q.slice(0,60),method:"home"});$("#q").value=S.q;S.cat="all";go("robots");renderFilters();renderGrid();});
 
 function renderFeat(){$("#feat").innerHTML=FEATURED.map(byId).filter(Boolean).map(r=>{const p=priceFor(r),st=avail(r,S.region),b=bestOffer(r),img=ph(r)[0];
   return `<article class="fc"><span class="ftag">Featured</span><button type="button" class="fimg" data-open="${r.id}" aria-label="View ${esc(r.name)}">${img?`<img src="${esc(img[0])}" alt="${esc(r.name)}" loading="lazy">`:""}</button><div class="fb"><h3>${esc(r.name)}</h3><div class="fp">${esc(p.main)}</div><small>${esc(p.sub)}</small><div>${st?tag(st):""}</div><div class="fa">${b?`<a class="btn btn-primary" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">See deal ↗</a>`:""}<button class="btn btn-ghost" type="button" data-open="${r.id}">Details</button></div></div></article>`;}).join("");bindOpen($("#feat"));}
@@ -2422,7 +2630,7 @@ const HERO=["unitree-g1","unitree-go2","loona","reachy-mini"];
 $("#heroshots").innerHTML=HERO.map(id=>{const r=byId(id),p=ph(r)[0];return r&&p?`<button type="button" data-open="${r.id}" aria-label="View ${esc(r.name)}"><img src="${esc(p[0])}" alt="${esc(r.name)}">${MODELS[r.id]?'<span class="b360">360°</span>':""}<span class="nm">${esc(r.name)}</span></button>`:"";}).join("");bindOpen($("#heroshots"));
 /* ===== filters + grid ===== */
 function chips(el,items,get,set){el.innerHTML=items.map(([v,l])=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${v===get()}">${esc(l)}</button>`).join("");
-  $$(".chip",el).forEach(b=>b.addEventListener("click",()=>{set(b.dataset.v);renderFilters();renderGrid();}));}
+  $$(".chip",el).forEach(b=>b.addEventListener("click",()=>{set(b.dataset.v);track("filter_use",{filter_name:el.id.replace("f-",""),filter_value:b.dataset.v});renderFilters();renderGrid();}));}
 function budLabel(t){const n=u=>{const x=conv(u,"USD");const v=x<1000?Math.round(x/10)*10:Number(x.toPrecision(2));return (SYM[S.cur]||"")+v.toLocaleString("en-GB");};
   return t===1?`Under ~${n(600)}`:t===2?`~${n(600)}–${n(3000)}`:t===3?`~${n(3000)}–${n(12000)}`:`${n(12000)}+`;}
 function setBudLabels(){$$("[data-bl]").forEach(b=>b.textContent=budLabel(+b.dataset.bl));$$("[data-curlabel]").forEach(e=>e.textContent=`(in ${S.cur}, before tax & shipping)`);
@@ -2432,12 +2640,13 @@ function renderFilters(){
   chips($("#f-cat"),[["all","All"],...Object.entries(CATS)],()=>S.cat,v=>S.cat=v);
   chips($("#f-bud"),[["all","Any"],["1",budLabel(1)],["2",budLabel(2)],["3",budLabel(3)],["4",budLabel(4)]],()=>S.bud,v=>S.bud=v);
   chips($("#f-stock"),[["all","Any"],["now","Available now"],["pre","Pre-order"],["quote","Enquiry only"]],()=>S.stock,v=>S.stock=v);
+  chips($("#f-who"),[["all","Anyone"],...WHO.map(w=>[w.k,w.t])],()=>S.who,v=>S.who=v);
   chips($("#f-org"),[["all","Anywhere"],...[...new Set(R.map(r=>r.origin.split(" /")[0]))].filter(o=>o!=="Open source").sort().map(o=>[o,o])],()=>S.org,v=>S.org=v);
 }
 const fp=$("#fpanel"),bd=$("#backdrop");
 function sheet(open){fp.classList.toggle("open",open);bd.classList.toggle("show",open);}
 $("#fbtn").addEventListener("click",()=>sheet(true));$("#fclose").addEventListener("click",()=>sheet(false));$("#fapply").addEventListener("click",()=>sheet(false));bd.addEventListener("click",()=>sheet(false));
-$("#q").addEventListener("input",e=>{S.q=e.target.value.trim();renderGrid();});
+$("#q").addEventListener("input",e=>{S.q=e.target.value.trim();renderGrid();clearTimeout(window.__qt);window.__qt=setTimeout(()=>{if(S.q.length>1)track("search",{search_term:S.q.slice(0,60),results:visible().length});},1200);});
 $("#sort").addEventListener("change",e=>{S.sort=e.target.value;renderGrid();});
 $("#mine").addEventListener("change",e=>{if(e.target.checked&&!S.region){e.target.checked=false;openRegion();return;}S.mine=e.target.checked;renderGrid();});
 
@@ -2453,7 +2662,7 @@ function suggest(q){let ch=false;const out=q.split(/\s+/).map(w=>{const lw=w.toL
   let best=null,bd=9;for(const v of vocab()){const d=lev(lw,v.toLowerCase());if(d<bd){bd=d;best=v;}}
   if(best&&bd<=(lw.length<=5?1:2)){ch=true;return best;}return w;}).join(" ");return ch?out:null;}
 function visible(q=S.q){
-  let l=R.filter(r=>(S.cat==="all"||r.cat===S.cat)&&(S.bud==="all"||tier(usdOf(r))===+S.bud)&&(S.org==="all"||r.origin.split(" /")[0]===S.org)&&(!S.mine||!S.region||["yes","dist","pre","low","imp"].includes(avail(r,S.region)))&&
+  let l=R.filter(r=>(S.cat==="all"||r.cat===S.cat)&&(S.who==="all"||r.users.includes(S.who))&&(S.bud==="all"||tier(usdOf(r))===+S.bud)&&(S.org==="all"||r.origin.split(" /")[0]===S.org)&&(!S.mine||!S.region||["yes","dist","pre","low","imp"].includes(avail(r,S.region)))&&
     (S.stock==="all"||!S.region||(S.stock==="now"?NOWST.includes(avail(r,S.region)):avail(r,S.region)===S.stock))&&matchQ(r,q));
   l.sort((a,b)=>S.sort==="name"?a.name.localeCompare(b.name):S.sort==="price-d"?usdOf(b)-usdOf(a):usdOf(a)-usdOf(b));
   return l;
@@ -2473,7 +2682,7 @@ function card(r){const p=priceFor(r),st=avail(r,S.region),n=nV(r);const inB=S.ba
 function renderGrid(){let l=visible(),dym="";
   if(!l.length&&S.q){const sg=suggest(S.q);if(sg){const l2=visible(sg);if(l2.length){l=l2;dym=`No exact match for “${esc(S.q)}”. Showing results for <button type="button" data-sg="${esc(sg)}">${esc(sg)}</button>.`;}}}
   $("#dym").innerHTML=dym;$$("[data-sg]",$("#dym")).forEach(b=>b.addEventListener("click",()=>{S.q=b.dataset.sg;$("#q").value=S.q;renderGrid();}));
-  $("#count").textContent=(S.cat!=="all"||S.q||S.bud!=="all"||S.org!=="all"||S.stock!=="all"||S.mine?`${l.length} match`:"")+(S.cat!=="all"?` · ${CATS[S.cat]}`:"")+(S.q&&!dym?` · "${S.q}"`:"");
+  $("#count").textContent=(S.cat!=="all"||S.who!=="all"||S.q||S.bud!=="all"||S.org!=="all"||S.stock!=="all"||S.mine?`${l.length} match`:"")+(S.cat!=="all"?` · ${CATS[S.cat]}`:"")+(S.q&&!dym?` · "${S.q}"`:"");
   $("#grid").innerHTML=l.length?l.map(card).join(""):'<div class="empty">No robot matches. Try fewer filters or another word, such as "robot dog" or "Unitree".</div>';
   bindOpen($("#grid"));
   $$("[data-bag]",$("#grid")).forEach(b=>b.addEventListener("click",()=>{addBag(b.dataset.bag);b.setAttribute("aria-pressed","true");}));
@@ -2551,7 +2760,7 @@ function tabPrices(r){const rows=offersFor(r).sort((a,b)=>(b[0]===S.region)-(a[0
 function tabUp(r){return `<div class="box"><h4>Upgrades, accessories and add-ons</h4><ul>${r.up.map(u=>`<li>${esc(u)}</li>`).join("")}</ul></div><div class="box"><h4>Owner guides</h4><p style="margin:0;color:var(--muted)">How to update firmware safely, care for batteries, secure your robot, add skills and resell. <a href="#owners">Open owner &amp; upgrade guides</a>.</p></div>`;}
 function tabSrc(r){return `<div class="box"><h4>Sources</h4><ol class="src">${r.src.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol></div>`;}
 function openProfile(id,push=true){
-  const r=byId(id);if(!r)return;
+  const r=byId(id);if(!r)return;track("view_robot",{robot_id:r.id,robot_name:r.name,robot_category:CATS[r.cat]});
   if(push&&!location.hash.startsWith("#robot-"))backHash=location.hash||"#"+S.view;
   const inB=S.basket.some(i=>i.id===r.id);
   const TABS=[["ov","Overview",tabOverview],...(MODELS[r.id]?[["v3","360° view",tab3d]]:[]),["tech","Technical",tabTech],["price","Prices & sellers",tabPrices],["up","Upgrades",tabUp]];
@@ -2575,7 +2784,7 @@ dlg.addEventListener("close",()=>{stop3d();if(location.hash.startsWith("#robot-"
 
 /* ===== basket (ready for e-commerce) ===== */
 function saveBag(){save("mrg-basket",S.basket);const n=S.basket.reduce((a,i)=>a+i.qty,0);$$("[data-badge]").forEach(b=>{b.textContent=n||"";b.dataset.n=n;});}
-function addBag(id){const it=S.basket.find(i=>i.id===id);it?it.qty++:S.basket.push({id,qty:1});saveBag();renderBag();toast(`${byId(id).name} saved to your shortlist`);}
+function addBag(id){track("add_to_shortlist",{robot_id:id,robot_name:(byId(id)||{}).name||id});const it=S.basket.find(i=>i.id===id);it?it.qty++:S.basket.push({id,qty:1});saveBag();renderBag();toast(`${byId(id).name} saved to your shortlist`);}
 function renderBag(){
   const body=$("#bag-body");const checkout=CONFIG.shop.mode==="checkout";
   $("#bag-mode").textContent=checkout?"Secure checkout":"Robots you are considering. Ask for prices and stock in one message. No payment taken.";
@@ -2612,7 +2821,7 @@ $("#bag-go").addEventListener("click",()=>{
 /* ===== finder ===== */
 const A={use:null,budget:null,user:null,region:null};
 $("#fq-region").innerHTML=Object.entries(REGIONS).map(([k,v])=>`<button type="button" class="chip" data-v="${k}">${esc(v.label)}</button>`).join("");
-$$("[data-q]").forEach(g=>$$(".chip",g).forEach(b=>{b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{$$(".chip",g).forEach(x=>x.setAttribute("aria-pressed",x===b));A[g.dataset.q]=b.dataset.v;if(g.dataset.q==="region"&&!S.region)setRegion(b.dataset.v);renderFinder();});}));
+$$("[data-q]").forEach(g=>$$(".chip",g).forEach(b=>{b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{$$(".chip",g).forEach(x=>x.setAttribute("aria-pressed",x===b));if(!Object.values(A).some(Boolean))track("finder_start",{answer:g.dataset.q+":"+b.dataset.v});A[g.dataset.q]=b.dataset.v;if(Object.values(A).every(Boolean)&&!renderFinder.done){renderFinder.done=1;track("finder_complete",{answer:Object.entries(A).map(x=>x.join(":")).join("|")});}if(g.dataset.q==="region"&&!S.region)setRegion(b.dataset.v);renderFinder();});}));
 function presetFinderRegion(){if(S.region&&!A.region){A.region=S.region;$$('[data-q="region"] .chip').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===S.region));}}
 function renderFinder(){
   const el=$("#fres");const done=Object.values(A).filter(Boolean).length;
@@ -2672,7 +2881,7 @@ $$(".hot").forEach(g=>{g.style.cursor="pointer";g.addEventListener("mouseenter",
 $("#enq").addEventListener("submit",e=>{e.preventDefault();const f=e.target,st=$("#fstatus");
   if(!/^\S+@\S+\.\S+$/.test(f.email.value)){st.style.color="var(--red)";st.textContent="Please add a valid email so I can reply.";return;}
   const body=`Sourcing shortlist request\nFor: ${f.use.value}\nBudget per robot: ${f.budget.value}\nQuantity: ${f.qty.value}\nEmail: ${f.email.value}\nName: ${f.name.value}\nOrganisation: ${f.org.value}\nType: ${f.type.value}\nCountry: ${f.country.value}\nRobots:\n${f.robots.value}\n\n${f.msg.value}`;
-  st.style.color="var(--green)";
+  st.style.color="var(--green)";track("enquiry_submit",{method:f.type.value||"",results:S.basket.length});
   if(CONFIG.enquiryEmail){location.href=`mailto:${CONFIG.enquiryEmail}?subject=${encodeURIComponent("Robot shortlist request: "+(f.org.value||f.use.value))}&body=${encodeURIComponent(body)}`;st.textContent=`Your email app should open. If not, email ${CONFIG.enquiryEmail}.`;}
   else{const done=()=>{st.innerHTML=`Your enquiry is copied. Paste it into a message to <a href="${CONFIG.enquiryFallbackUrl}" target="_blank" rel="noopener">Mino AI on Instagram ↗</a>.`;};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(body).then(done,done);else done();}});
