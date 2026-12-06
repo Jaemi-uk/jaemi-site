@@ -1251,7 +1251,7 @@ const RATES = {date:"2 Dec 2026", src:"European Central Bank", live:false,
 const CURS = {GBP:"British pound (£)",USD:"US dollar (US$)",EUR:"Euro (€)",HKD:"Hong Kong dollar (HK$)",CNY:"Chinese yuan (CN¥)",JPY:"Japanese yen (JP¥)",AUD:"Australian dollar (A$)",CAD:"Canadian dollar (C$)",SGD:"Singapore dollar (S$)",KRW:"Korean won (₩)"};
 const SYM = {USD:"US$",GBP:"£",EUR:"€",HKD:"HK$",CNY:"CN¥",JPY:"JP¥",AUD:"A$",CAD:"C$",SGD:"S$",KRW:"₩",NZD:"NZ$"};
 /* The maker's own price when it is NOT in US dollars: [amount, currency]. Every other robot uses its "usd" figure. */
-const BASE = {"dreame-x60-pro-ultra":[1299,"GBP"],"dreame-matrix10-ultra":[659,"GBP"],"roomba-max-705-combo":[999,"GBP"],"ecovacs-t90-pro-omni":[579,"GBP"],"navimow-i2-lidar":[1099,"GBP"],"lego-spike-prime":[429.99,"GBP"],"mbot2":[149.99,"USD"],"wonder-dash":[189.99,"USD"],"noetix-bumi":[9998,"CNY"],"lovot":[599500,"JPY"],"4ne1-mini":[19999,"EUR"],"roborock-saros-10":[599.99,"GBP"],"roborock-saros-20-neo":[799,"GBP"],"ebo-max":[499.99,"GBP"],"loona-deskmate":[251,"GBP"],"mammotion-luba-3":[1999,"GBP"],"mammotion-luba-mini-2":[1249,"GBP"],"ameca":[100000,"USD"]};
+const BASE = {"eufy-omni-e35":[749,"GBP"],"eufy-omni-c28":[529,"GBP"],"mova-v70-ultra-complete":[1219,"GBP"],"narwal-freo-20":[899.99,"USD"],"ozobot-evo":[175,"USD"],"dreame-x60-pro-ultra":[1299,"GBP"],"dreame-matrix10-ultra":[659,"GBP"],"roomba-max-705-combo":[999,"GBP"],"ecovacs-t90-pro-omni":[579,"GBP"],"navimow-i2-lidar":[1099,"GBP"],"lego-spike-prime":[429.99,"GBP"],"mbot2":[149.99,"USD"],"wonder-dash":[189.99,"USD"],"noetix-bumi":[9998,"CNY"],"lovot":[599500,"JPY"],"4ne1-mini":[19999,"EUR"],"roborock-saros-10":[599.99,"GBP"],"roborock-saros-20-neo":[799,"GBP"],"ebo-max":[499.99,"GBP"],"loona-deskmate":[251,"GBP"],"mammotion-luba-3":[1999,"GBP"],"mammotion-luba-mini-2":[1249,"GBP"],"ameca":[100000,"USD"]};
 /* Robots sold on quote only. Their price shows as "Quote" with the launch or reported price as a guide. */
 const QUOTE = new Set(["spot","ameca","rb-y1"]);
 /* FEATURED: the robots in the "Featured" row on the home page, in order.
@@ -2051,6 +2051,86 @@ const R = [
  src:[["Sphero, RVR+","https://sphero.com/products/rvr"]],
  shop:{sku:"MRG-RVR",status:"enquire",shopifyVariant:"",stripeLink:""}},
 
+{id:"eufy-omni-e35",name:"eufy Omni E35",maker:"eufy (Anker)",origin:"China",mono:"E35",hue:"#3A3F4A",cat:"clean",usd:1000,
+ price:"£749 (UK, was £999) · $1,299.99 (US list)",pnote:"Anker eufy UK store · checked 6 Dec 2026",
+ summary:"eufy's 2026 roller-mop flagship: 35,000 Pa suction, a self-cleaning HydroJet 2.0 roller mop, a CornerRover arm for corners and a dock that washes and dries the mop with hot water and air.",
+ best:"Homes with pets and hard floors that want a self-cleaning roller mop",use:["chores"],users:["family","adult","senior"],
+ programmable:"No",sub:"No",size:"Robot vacuum + all-in-one station",run:"Auto-docks and recharges",
+ specs:[["Suction","35,000 Pa peak"],["Mop","HydroJet 2.0 self-cleaning roller mop"],["Corners","CornerRover true corner coverage"],["Station","ThermoFresh hot wash-and-dry"]],
+ tech:[["Obstacles","AI See 3.0 obstacle avoidance (camera)"],["Brushes","DuoSpiral detangle brushes"],["Filtration","AeroTurbo 2.0 multi-cyclone"]],
+ up:["Replacement accessory kit, dust bags and floor cleaner (eufy store)"],
+ offers:[["UK","£749 (was £999, with eufy's current code)","Anker eufy UK store","https://www.anker.com/uk/products/t210mv11","in stock · checked 6 Dec 2026"]],
+ reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
+ pros:["Very strong suction for the price","Roller mop cleans itself as it works","Hot-water wash and hot-air dry"],cons:["UK deal depends on a time-limited code","Large station","Has a camera: review privacy settings"],
+ verdict:"At £749 this is one of the strongest roller-mop robots you can buy in the UK this month; at full price, compare it with the C28.",warn:"",
+ video:null,official:"https://www.anker.com/uk/",
+ src:[["Anker eufy UK, Omni E35","https://www.anker.com/uk/products/t210mv11"],["TechRadar, eufy Omni E35 review","https://www.techradar.com/home/robot-vacuums/eufy-omni-e35-review"]],
+ shop:{sku:"MRG-EUFY-E35",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"eufy-omni-c28",name:"eufy Omni C28",maker:"eufy (Anker)",origin:"China",mono:"C28",hue:"#2E3440",cat:"clean",usd:650,
+ price:"£529 (UK, was £649) · $799.99 (US list)",pnote:"Anker eufy UK store · checked 6 Dec 2026",
+ summary:"A mid-price robot vacuum with a self-cleaning roller mop, 15,000 Pa suction and a 5-in-1 station, navigating by LiDAR without an on-board camera.",
+ best:"Value buyers and privacy-minded homes that want a roller mop",use:["chores"],users:["family","adult","senior"],
+ programmable:"No",sub:"No",size:"Robot vacuum + 5-in-1 station",run:"Auto-docks and recharges",
+ specs:[["Suction","15,000 Pa"],["Mop","HydroJet self-cleaning roller mop"],["Station","5-in-1: empties, washes, dries, refills"],["Navigation","LiDAR, no on-board camera"]],
+ tech:[["Pets","Designed for pet hair"],["Colours","Black or white"]],
+ up:["Replacement kit, dust bags, floor cleaning solution (eufy store)"],
+ offers:[["UK","£529 (was £649)","Anker eufy UK store","https://www.anker.com/uk/products/t211a210","in stock · checked 6 Dec 2026"]],
+ reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
+ pros:["Roller mop at a mid-range price","No camera on the robot","Frequent discounts"],cons:["Less suction than flagships","Obstacle avoidance is more basic without a camera"],
+ verdict:"The best-value roller-mop robot vacuum in the UK, and a good pick if you would rather not have a camera roaming your home.",warn:"",
+ video:null,official:"https://www.anker.com/uk/",
+ src:[["Anker eufy UK, Omni C28","https://www.anker.com/uk/products/t211a210"],["T3, eufy Omni C28 review","https://www.t3.com/home-living/vacuum-cleaners/eufy-omni-c28-robot-vacuum-review-a-smart-buy-if-you-dont-need-flagship-features"],["Talk Android, C28 LiDAR and no cameras","https://www.talkandroid.com/532377-eufy-vacuum-uk-prime-day-deal/"]],
+ shop:{sku:"MRG-EUFY-C28",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"mova-v70-ultra-complete",name:"MOVA V70 Ultra Complete",maker:"MOVA (Dreame group)",origin:"China",mono:"V70",hue:"#E8E4DA",cat:"clean",usd:1300,
+ price:"£1,219 (UK) · $1,299 (US list) · €1,399 (EU list)",pnote:"Currys · checked 6 Dec 2026",
+ summary:"MOVA's flagship robot vacuum and mop, with a MaxiReachX mop and side brush that extend into corners, up to 42,000 Pa suction and a bagless EcoCyclone dock that washes and dries the mop.",
+ best:"Homes with lots of corners and edges, and owners who hate dust bags",use:["chores"],users:["family","adult"],
+ programmable:"No",sub:"No",size:"Robot vacuum + bagless all-in-one dock",run:"Auto-docks and recharges",
+ specs:[["Suction","Up to 42,000 Pa (MOVA); Currys lists 40,000 Pa"],["Reach","MaxiReachX: mop extends up to 16 cm, side brush up to 12 cm"],["Dock","EcoCyclone bagless dust collection"],["Mop care","Hot-water wash and hot-air dry"]],
+ tech:[["Pets","Pet care mode detects pets and pet waste (Currys)"],["Smart home","Google Home and Alexa"],["Guarantee","3 years (Currys)"]],
+ up:["Accessory kit: brushes, filters, mop pads, cleaning solution"],
+ offers:[["UK","£1,219","Currys","https://www.currys.co.uk/products/mova-v70-ultra-complete-robot-vacuum-cleaner-white-10310212.html","delivery 4-5 working days · checked 6 Dec 2026"],["EU","€1,399 (list)","MediaMarkt (BE)","https://www.mediamarkt.be/en/product/_mova-v70-ultra-complete-trans-mopping-robot-robot-vacuum-cleaner-black-2230668.html","list price"]],
+ reg:{UK:"yes",EU:"yes",NA:"check",AP:"check",JP:"check",AU:"yes",CN:"check"},
+ pros:["Excellent corner and edge reach","No dust bags to buy","3-year guarantee at Currys"],cons:["Expensive for a 'value' brand","Reviewers report uneven mopping results","US stock has been patchy"],
+ verdict:"Buy it for the corner reach and bagless dock; if mopping matters most, compare it with roller-mop rivals first.",warn:"",
+ video:null,official:"https://www.mova.tech/",
+ src:[["Currys, MOVA V70 Ultra Complete","https://www.currys.co.uk/products/mova-v70-ultra-complete-robot-vacuum-cleaner-white-10310212.html"],["MOVA, V70 Ultra Complete","https://www.mova.tech/products/mova-v70-ultra-complete-x-robot-vacuum-white"],["TechRadar, MOVA V70 review","https://www.techradar.com/home/robot-vacuums/mova-v70-ultra-complete-robot-vacuum-review"],["Notebookcheck, V70 reach and EU price","https://www.notebookcheck.net/New-robot-vacuum-targets-hard-to-reach-areas-launches-with-EUR319-in-savings.1297710.0.html"]],
+ shop:{sku:"MRG-MOVA-V70",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"narwal-freo-20",name:"Narwal Freo 20",maker:"Narwal",origin:"China",mono:"F20",hue:"#F2F2F0",cat:"clean",usd:900,
+ price:"$899.99 (US, was $1,099.99)",pnote:"Narwal US store · checked 6 Dec 2026",
+ summary:"Narwal's 2026 robot vacuum and mop with the FlowWash track mop that is cleaned continuously while it works, 31,000 Pa suction and tangle-free brushes for pet hair.",
+ best:"US homes with hard floors and pets that want the cleanest mopping",use:["chores"],users:["family","adult"],
+ programmable:"No",sub:"No",size:"Robot vacuum + self-cleaning dock",run:"Auto-docks and recharges",
+ specs:[["Suction","31,000 Pa"],["Mop","FlowWash track mop, cleaned in real time"],["Brushes","DualFlow tangle-free system"],["Edges","EdgeReach technology"]],
+ tech:[["Dock","Woven-texture design"],["Launch","US, August 2026"]],
+ up:["Advanced kit: brushes, filters and mop parts (Narwal store)"],
+ offers:[["NA","$899.99 (was $1,099.99)","Narwal US store","https://us.narwal.com/products/freo-20-robot-vacuum","in stock · checked 6 Dec 2026"]],
+ reg:{UK:"check",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
+ pros:["Mop is rinsed continuously, not just at the dock","Strong suction for the price","Good with long hair"],cons:["UK price not yet confirmed","Newer model with fewer long-term reviews"],
+ verdict:"One of the best mopping robots in the US at $899.99; UK buyers should wait for local pricing.",warn:"",
+ video:null,official:"https://us.narwal.com/",
+ src:[["Narwal US, Freo 20","https://us.narwal.com/products/freo-20-robot-vacuum"],["Narwal press release, Freo 20","https://us.narwal.com/blogs/press/new-freo-20-bringing-flagship-real-time-self-cleaning-mopping"],["The Ambient, Freo 20 UK pricing","https://www.the-ambient.com/news/narwals-new-robot-vacuum-could-change-how-you-clean-your-home/"]],
+ shop:{sku:"MRG-NARWAL-F20",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
+{id:"ozobot-evo",name:"Ozobot Evo",maker:"Ozobot",origin:"USA",mono:"Ozo",hue:"#5AC8FA",cat:"learn",usd:175,
+ price:"$175 (Entry Kit)",pnote:"Ozobot store · checked 6 Dec 2026",
+ summary:"A tiny coding robot that children program two ways: screen-free by drawing Color Code lines with markers, or on a screen with Ozobot Blockly and Python.",
+ best:"Children 5+ and primary classrooms starting with coding",use:["learn"],users:["family","school"],
+ programmable:"Yes, Color Codes, Ozobot Blockly, Python",sub:"No",size:"About 2.5 cm robot in a zip case",run:"USB-rechargeable battery",
+ specs:[["Ages","5+"],["Coding","Screen-free Color Codes, Ozobot Blockly (five levels), Python"],["Connectivity","Bluetooth LE"],["Sensors","Line and colour sensors, proximity sensors"]],
+ tech:[["Classroom","Kits of 6, 12 or 18 robots with charging tray"],["Lessons","Teacher guides and activities"]],
+ up:["Color Code markers and magnets","Classroom kits"],
+ offers:[["NA","$175","Ozobot store","https://ozobot.com/products/evo-entry-kit-1","in stock · checked 6 Dec 2026"]],
+ reg:{UK:"check",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
+ pros:["Starts without a screen","Grows from markers to Python","Very small and durable"],cons:["Small robot is easy to lose","UK availability through resellers varies"],
+ verdict:"The best first coding robot for young children, because they can start with pens and paper before screens.",warn:"Small parts: supervise young children.",
+ video:null,official:"https://ozobot.com/",
+ src:[["Ozobot, Evo Entry Kit","https://ozobot.com/products/evo-entry-kit-1"],["Ozobot, Evo classroom kits","https://ozobot.com/collections/evo-classroom-kits"]],
+ shop:{sku:"MRG-OZOBOT-EVO",status:"enquire",shopifyVariant:"",stripeLink:""}},
+
 {id:"dreame-x60-pro-ultra",name:"Dreame X60 Pro Ultra Complete",maker:"Dreame",origin:"China",mono:"X60",hue:"#B9C6FF",cat:"clean",usd:1700,
  price:"£1,299 (UK) · €1,499 (EU list)",pnote:"Dreame UK store · checked 6 Dec 2026",
  summary:"Dreame's 2026 flagship robot vacuum and mop with a dual-jointed arm that reaches 18 cm into corners, 42,000 Pa suction and a dock that washes mops in hot water.",
@@ -2243,6 +2323,28 @@ const SELLERS = [
    A robot with no photos shows its letters instead.
    ===================================================================== */
 const PHOTOS = {
+  "eufy-omni-e35":[
+    ["img/eufy-omni-e35-1.jpg", "Robot and station", "Anker eufy UK", "https://www.anker.com/uk/products/t210mv11"],
+    ["img/eufy-omni-e35-2.jpg", "Robot and station", "Anker eufy UK", "https://www.anker.com/uk/products/t210mv11"],
+    ["img/eufy-omni-e35-3.jpg", "With accessories", "Anker eufy UK", "https://www.anker.com/uk/products/t210mv11"]
+  ],
+  "eufy-omni-c28":[
+    ["img/eufy-omni-c28-2.jpg", "Robot, station and app", "Anker eufy UK", "https://www.anker.com/uk/products/t211a210"]
+  ],
+  "mova-v70-ultra-complete":[
+    ["img/mova-v70-ultra-complete-1.jpg", "Robot and dock, reach extended", "MOVA", "https://www.mova.tech/products/mova-v70-ultra-complete-x-robot-vacuum-white"],
+    ["img/mova-v70-ultra-complete-3.jpg", "Robot (top)", "MOVA", "https://www.mova.tech/products/mova-v70-ultra-complete-x-robot-vacuum-white"],
+    ["img/mova-v70-ultra-complete-2.jpg", "Bagless dock", "MOVA", "https://www.mova.tech/products/mova-v70-ultra-complete-x-robot-vacuum-white"]
+  ],
+  "narwal-freo-20":[
+    ["img/narwal-freo-20-1.jpg", "Robot, dock and app", "Narwal US", "https://us.narwal.com/products/freo-20-robot-vacuum"],
+    ["img/narwal-freo-20-3.jpg", "FlowWash mop and dock", "Narwal US", "https://us.narwal.com/products/freo-20-robot-vacuum"],
+    ["img/narwal-freo-20-2.jpg", "In the box", "Narwal US", "https://us.narwal.com/products/freo-20-robot-vacuum"]
+  ],
+  "ozobot-evo":[
+    ["img/ozobot-evo-1.jpg", "Evo Entry Kit", "Ozobot", "https://ozobot.com/products/evo-entry-kit-1"],
+    ["img/ozobot-evo-3.jpg", "Two ways to code", "Ozobot", "https://ozobot.com/products/evo-entry-kit-1"]
+  ],
   "dreame-x60-pro-ultra":[
     ["img/dreame-x60-pro-ultra-1.jpg", "White, with dock", "Dreame UK", "https://dreamestore.co.uk/"],
     ["img/dreame-x60-pro-ultra-2.jpg", "Robot (white)", "Dreame UK", "https://dreamestore.co.uk/"],
