@@ -611,11 +611,10 @@ form.enq details.more>*:not(summary){margin-top:10px}
     <nav class="nav" aria-label="Main">
       <a href="#home" data-nav="home">Home</a>
       <a href="#robots" data-nav="robots">Robots</a>
-      <a href="#learn" data-nav="learn">Learn &amp; own</a>
+      <a href="https://jaemispace.com/robots/guides/" data-guide="hub">Buying guides</a>
+      <a href="https://jaemispace.com/robots/academy/" data-guide="academy">Learn</a>
       <a href="#buy" data-nav="buy">Where to buy</a>
       <a href="#business" data-nav="business">For business</a>
-      <a href="https://jaemispace.com/robots/academy/" data-guide="academy">Academy</a>
-      <a href="https://jaemispace.com/robots/guides/" data-guide="hub">Guides</a>
     </nav>
     <div class="tools">
       <button class="regbtn" id="regbtn" type="button" aria-haspopup="dialog"><svg width="16" height="16" aria-hidden="true"><use href="#i-globe"/></svg><span id="regname">Choose country</span></button>
@@ -674,17 +673,17 @@ form.enq details.more>*:not(summary){margin-top:10px}
 
   <section class="alt" aria-labelledby="guides-h">
     <div class="wrap">
-      <div class="sec-head"><span class="kicker">Buying guides</span><h2 id="guides-h">From your first robot to expert level</h2><p class="lead">Short, honest guides with real prices from named shops. Start where you are.</p></div>
+      <div class="sec-head"><span class="kicker">Buying guides</span><h2 id="guides-h">Which robot should you buy?</h2><p class="lead">Short, honest guides with real prices from named shops. Start where you are.</p></div>
       <div class="guides" id="guidelist"></div>
-      <p style="margin-top:18px"><a class="btn btn-ghost" href="https://jaemispace.com/robots/guides/" data-guide="hub">All buying guides →</a></p>
+      <p style="margin-top:18px"><a class="btn btn-ghost" href="https://jaemispace.com/robots/guides/" data-guide="hub">All buying guides and comparisons →</a></p>
     </div>
   </section>
 
   <section aria-labelledby="acad-h">
     <div class="wrap">
-      <div class="sec-head"><span class="kicker">Robot Academy</span><h2 id="acad-h">How robots move, sense, think and learn</h2><p class="lead">From first principles to frontier research, with sources. Pick your level.</p></div>
+      <div class="sec-head"><span class="kicker">Learn</span><h2 id="acad-h">How robots work, at your level</h2><p class="lead">Level 1 Beginner, Level 2 Explorer, Level 3 Expert. Sourced explainers from first principles to frontier research.</p></div>
       <div class="guides" id="acadlist"></div>
-      <p style="margin-top:18px"><a class="btn btn-ghost" href="https://jaemispace.com/robots/academy/" data-guide="academy">Open the Robot Academy →</a></p>
+      <p style="margin-top:18px"><a class="btn btn-ghost" href="https://jaemispace.com/robots/academy/" data-guide="academy">All Learn guides →</a></p>
     </div>
   </section>
 
@@ -794,6 +793,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
 
 <!-- ===================== LEARN & OWN ===================== -->
 <div class="view" data-view="learn" id="learn" hidden>
+  <div class="wrap" style="padding-top:14px"><p class="lead" style="margin:0">Choosing and owning a robot. For how robots work at every level, open <a href="https://jaemispace.com/robots/academy/" data-guide="academy"><b>Learn: the Robot Academy →</b></a></p></div>
   <nav class="subnav" aria-label="Learn sections"><div class="wrap scroll-x">
     <a class="chip" href="#choose">How to choose</a><a class="chip" href="#what">What is a robot</a><a class="chip" href="#anatomy">How robots work</a><a class="chip" href="#history">History</a><a class="chip" href="#owners">Owner &amp; upgrade guides</a><a class="chip" href="#tech">Technical library</a><a class="chip" href="#faq">FAQ</a>
   </div></nav>
@@ -1162,7 +1162,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
   <a href="#home" data-nav="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a>
   <a href="#robots" data-nav="robots"><svg aria-hidden="true"><use href="#i-bot"/></svg>Robots</a>
   <a href="#buy" data-nav="buy"><svg aria-hidden="true"><use href="#i-globe"/></svg>Where to buy</a>
-  <a href="https://jaemispace.com/robots/academy/" data-guide="academy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Academy</a>
+  <a href="https://jaemispace.com/robots/academy/" data-guide="academy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Learn</a>
   <a href="#basket" id="tabbag"><svg aria-hidden="true"><use href="#i-star"/></svg>Shortlist<span class="badge" data-badge></span></a>
 </nav>
 
@@ -2728,8 +2728,8 @@ window.JRG_OFFMAP={};R.forEach(r=>r.offers.forEach(o=>{if(/^https?:/.test(o[3])&
 $("#needs").innerHTML=NEEDS.map(n=>{const c=R.filter(r=>r.cat===n.k).length;return `<button type="button" class="need" data-cat="${n.k}">${ico(n.icon)}<b>${esc(n.t)}</b><span>${esc(n.d)}</span></button>`;}).join("");
 $("#who").innerHTML=WHO.map(w=>`<button type="button" data-who="${w.k}"><b>${esc(w.t)}</b><span>${esc(w.d)}</span></button>`).join("");
 $$("#who button").forEach(b=>b.addEventListener("click",()=>{S.who=b.dataset.who;S.cat="all";S.q="";$("#q").value="";track("filter_use",{filter_name:"who",filter_value:S.who});go("robots");renderFilters();renderGrid();}));
-const GUIDES=[["First robot","best-first-robot","Best robot for first-time buyers","What to buy first, at every budget, and what to avoid."],["First robot","best-robot-vacuum-uk","Best robot vacuum UK 2026","The robot vacuums worth buying now, from under £600 to flagship."],["First robot","robot-gifts-christmas","Robot gift guide for Christmas","Robot gifts by age and budget that arrive in time."],["Second robot","second-robot","Your second robot: what to buy next","Already own a robot vacuum? The best next step."],["Second robot","best-coding-robots-kids","Best coding robots for kids","By age: 5+, 8+, 10+ and teens."],["Expert","best-robots-for-developers","Best robots for makers and AI developers","Open-source, ROS and Python robots that you can program."]];
-const ACADEMY=[["Elementary","how-do-robots-move","How do robots move?","Wheels, legs, arms and joints, explained simply."],["Elementary","how-do-robots-think","How do robots think?","Rules, maps, AI and language models in plain English."],["Intermediate","how-robots-work","How a robot really works","Sensors, the SoC-plus-MCU chip layout, SLAM and actuators."],["Intermediate","do-robots-spy-on-you","Will a robot spy on you?","Real hacking and data cases, UK law and a privacy checklist."],["Intermediate","ai-robot-toys-kids-safety","Will an AI robot say something bad to my child?","What testers found and how to set robots up safely."],["Senior","how-robots-think-and-learn","How robots think and learn","Simulation, reinforcement learning and VLA robot brains."],["Senior","robot-research-library","Robot research library","The landmark papers from ETH, Stanford, DeepMind and NVIDIA."],["Senior","state-of-robotics-2026","State of robotics 2026","5 million factory robots, the humanoid race, predictions to 2030."],["Senior","future-of-robots","What robots will do next","Carers, storytellers, printed houses, AI-designed cars."]];
+const GUIDES=[["First robot","best-first-robot","Best robot for first-time buyers","What to buy first, at every budget, and what to avoid."],["First robot","best-robot-vacuum-uk","Best robot vacuum UK 2026","The robot vacuums worth buying now, from under £600 to flagship."],["First robot","robot-gifts-christmas","Robot gift guide for Christmas","Robot gifts by age and budget that arrive in time."],["Second robot","second-robot","Your second robot: what to buy next","Already own a robot vacuum? The best next step."],["Second robot","best-coding-robots-kids","Best coding robots for kids","By age: 5+, 8+, 10+ and teens."],["Pros & developers","best-robots-for-developers","Best robots for makers and AI developers","Open-source, ROS and Python robots that you can program."]];
+const ACADEMY=[["Level 1 · Beginner","how-do-robots-move","How do robots move?","Wheels, legs, arms and joints, explained simply."],["Level 1 · Beginner","how-do-robots-think","How do robots think?","Rules, maps, AI and language models in plain English."],["Level 2 · Explorer","how-robots-work","How a robot really works","Sensors, the SoC-plus-MCU chip layout, SLAM and actuators."],["Level 2 · Explorer","do-robots-spy-on-you","Will a robot spy on you?","Real hacking and data cases, UK law and a privacy checklist."],["Level 2 · Explorer","ai-robot-toys-kids-safety","Will an AI robot say something bad to my child?","What testers found and how to set robots up safely."],["Level 3 · Expert","how-robots-think-and-learn","How robots think and learn","Simulation, reinforcement learning and VLA robot brains."],["Level 3 · Expert","robot-research-library","Robot research library","The landmark papers from ETH, Stanford, DeepMind and NVIDIA."],["Level 3 · Expert","state-of-robotics-2026","State of robotics 2026","5 million factory robots, the humanoid race, predictions to 2030."],["Level 3 · Expert","future-of-robots","What robots will do next","Carers, storytellers, printed houses, AI-designed cars."]];
 $("#acadlist").innerHTML=ACADEMY.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 $("#guidelist").innerHTML=GUIDES.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 $$("#needs .need").forEach(b=>b.addEventListener("click",()=>{S.cat=b.dataset.cat;S.q="";$("#q").value="";go("robots");renderFilters();renderGrid();}));
@@ -2882,7 +2882,7 @@ function openProfile(id,push=true){
    <div class="sh-body" id="tabbody"></div>
    <div class="sh-foot"><button class="btn btn-ghost" type="button" data-cmpp>${S.short.has(r.id)?"Comparing":"Compare"}</button><button class="btn btn-ghost" type="button" data-addp>${inB?"Saved ☆":CONFIG.shop.mode==="checkout"&&r.shop.status==="buy"?"Add to cart":"Save ☆"}</button>${(()=>{const b=bestOffer(r);return b?`<a class="btn btn-primary" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Buy now ↗</a>`:"";})()}</div>`;
   const setTab=k=>{stop3d();$$(".tabs button",dlg).forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k));const t=TABS.find(x=>x[0]===k);$("#tabbody").innerHTML=t[2](r);$("#tabbody").scrollTop=0;
-    const vb=$("#vid button");if(vb)vb.addEventListener("click",()=>{$("#vid").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${r.video.id}?autoplay=1&rel=0" title="${esc(r.name)} official video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;});
+    const vb=$("#vid button");if(vb)vb.addEventListener("click",()=>{$("#vid").innerHTML=`<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${r.video.id}?autoplay=1&rel=0" title="${esc(r.name)} official video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;});
     $$('#tabbody a[href^="#"]').forEach(a=>a.addEventListener("click",()=>dlg.close()));bindGallery(r);const g3=$("[data-go3d]",dlg);if(g3)g3.addEventListener("click",()=>setTab("v3"));if(k==="v3")start3d(r);};
   $$(".tabs button",dlg).forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.t)));
   setTab("ov");
