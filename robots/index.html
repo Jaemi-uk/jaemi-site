@@ -614,6 +614,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
       <a href="#learn" data-nav="learn">Learn &amp; own</a>
       <a href="#buy" data-nav="buy">Where to buy</a>
       <a href="#business" data-nav="business">For business</a>
+      <a href="https://jaemispace.com/robots/academy/" data-guide="academy">Academy</a>
       <a href="https://jaemispace.com/robots/guides/" data-guide="hub">Guides</a>
     </nav>
     <div class="tools">
@@ -676,6 +677,14 @@ form.enq details.more>*:not(summary){margin-top:10px}
       <div class="sec-head"><span class="kicker">Buying guides</span><h2 id="guides-h">From your first robot to expert level</h2><p class="lead">Short, honest guides with real prices from named shops. Start where you are.</p></div>
       <div class="guides" id="guidelist"></div>
       <p style="margin-top:18px"><a class="btn btn-ghost" href="https://jaemispace.com/robots/guides/" data-guide="hub">All buying guides →</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="acad-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Robot Academy</span><h2 id="acad-h">How robots move, sense, think and learn</h2><p class="lead">From first principles to frontier research, with sources. Pick your level.</p></div>
+      <div class="guides" id="acadlist"></div>
+      <p style="margin-top:18px"><a class="btn btn-ghost" href="https://jaemispace.com/robots/academy/" data-guide="academy">Open the Robot Academy →</a></p>
     </div>
   </section>
 
@@ -2618,6 +2627,8 @@ $("#needs").innerHTML=NEEDS.map(n=>{const c=R.filter(r=>r.cat===n.k).length;retu
 $("#who").innerHTML=WHO.map(w=>`<button type="button" data-who="${w.k}"><b>${esc(w.t)}</b><span>${esc(w.d)}</span></button>`).join("");
 $$("#who button").forEach(b=>b.addEventListener("click",()=>{S.who=b.dataset.who;S.cat="all";S.q="";$("#q").value="";track("filter_use",{filter_name:"who",filter_value:S.who});go("robots");renderFilters();renderGrid();}));
 const GUIDES=[["First robot","best-first-robot","Best robot for first-time buyers","What to buy first, at every budget, and what to avoid."],["First robot","best-robot-vacuum-uk","Best robot vacuum UK 2026","The robot vacuums worth buying now, from under £600 to flagship."],["First robot","robot-gifts-christmas","Robot gift guide for Christmas","Robot gifts by age and budget that arrive in time."],["Second robot","second-robot","Your second robot: what to buy next","Already own a robot vacuum? The best next step."],["Second robot","best-coding-robots-kids","Best coding robots for kids","By age: 5+, 8+, 10+ and teens."],["Expert","best-robots-for-developers","Best robots for makers and AI developers","Open-source, ROS and Python robots that you can program."]];
+const ACADEMY=[["Elementary","how-do-robots-move","How do robots move?","Wheels, legs, arms and joints, explained simply."],["Elementary","how-do-robots-think","How do robots think?","Rules, maps, AI and language models in plain English."],["Intermediate","how-robots-work","How a robot really works","Sensors, the SoC-plus-MCU chip layout, SLAM and actuators."],["Intermediate","do-robots-spy-on-you","Will a robot spy on you?","Real hacking and data cases, UK law and a privacy checklist."],["Intermediate","ai-robot-toys-kids-safety","Will an AI robot say something bad to my child?","What testers found and how to set robots up safely."],["Senior","how-robots-think-and-learn","How robots think and learn","Simulation, reinforcement learning and VLA robot brains."],["Senior","robot-research-library","Robot research library","The landmark papers from ETH, Stanford, DeepMind and NVIDIA."],["Senior","future-of-robots","What robots will do next","Carers, storytellers, printed houses, AI-designed cars."]];
+$("#acadlist").innerHTML=ACADEMY.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 $("#guidelist").innerHTML=GUIDES.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 $$("#needs .need").forEach(b=>b.addEventListener("click",()=>{S.cat=b.dataset.cat;S.q="";$("#q").value="";go("robots");renderFilters();renderGrid();}));
 function renderPicks(){$("#picks").innerHTML=PICKS.map(([l,id,why])=>{const r=byId(id);return `<article class="pickc"><span class="lbl">${esc(l)}</span><h3>${esc(r.name)}</h3><p>${esc(why)}</p><span class="pr">${esc(priceFor(r).main)}</span><button class="btn btn-ghost" type="button" data-open="${r.id}">View robot</button>${(()=>{const b=bestOffer(r);return b?`<a class="bp" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Buy at ${esc(b[2])} ↗</a>`:"";})()}</article>`;}).join("");bindOpen($("#picks"));}
