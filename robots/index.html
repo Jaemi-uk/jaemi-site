@@ -586,20 +586,18 @@ form.enq details.more>*:not(summary){margin-top:10px}
 @media(max-width:760px){.hero .host.giftwall{display:grid;padding:14px;gap:12px}.hero .heroshots{display:none}.gw button:nth-child(n+7){display:none}.giftwall .gw-head svg{width:36px;height:36px}}
 .rdeal{flex:none;background:var(--yellow);color:#1A1200!important;font-weight:800;font-size:.78rem;padding:6px 10px;border-radius:99px;text-decoration:none}.rdeal:hover{filter:brightness(1.08)}
 
-.spot{position:relative;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;display:grid;gap:12px}
-.spot-card{position:relative;border-radius:22px;padding:18px;background:linear-gradient(160deg,rgba(22,30,46,.92),rgba(11,15,23,.92));isolation:isolate}
-.spot-card:before{content:"";position:absolute;inset:-1px;border-radius:23px;padding:1px;background:conic-gradient(from var(--a,0deg),rgba(0,229,255,.0),rgba(0,229,255,.9),rgba(255,214,0,.8),rgba(0,229,255,.0) 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;z-index:-1}
-@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}@keyframes spin{to{--a:360deg}}
-.spot-img{position:relative;aspect-ratio:4/3;border-radius:16px;background:radial-gradient(circle at 50% 60%,#fff 0,#eef3f8 65%,#dfe7f0 100%);overflow:hidden;display:grid;place-items:center}
-.spot-img:after{content:"";position:absolute;left:15%;right:15%;bottom:8%;height:10%;border-radius:50%;background:rgba(0,0,0,.12);filter:blur(10px)}
-.spot-img img{position:relative;z-index:1;max-width:82%;max-height:86%;object-fit:contain;animation:spotin .5s ease both}
-@keyframes spotin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.spot-meta{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px}.spot-chip{font:700 .78rem var(--body);color:var(--yellow)}.spot-n{font:600 .75rem var(--mono,monospace);color:var(--muted)}
-.spot-card h3{font:800 1.35rem/1.2 var(--disp);margin:2px 0 4px;color:var(--ink)}.spot-why{color:var(--muted);font-size:.9rem;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.spot-buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spot-buy b{font:800 1.25rem var(--disp);color:#fff;margin-right:auto}.spot-buy .btn{padding:10px 16px}
-.spot-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.spot-thumbs button{aspect-ratio:1;border-radius:12px;background:#fff;border:2px solid transparent;padding:4px;cursor:pointer;opacity:.75;transition:.2s}.spot-thumbs button img{width:100%;height:100%;object-fit:contain}.spot-thumbs button:hover{opacity:.9}.spot-thumbs button.on{opacity:1;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,214,0,.2)}
-@media(prefers-reduced-motion:reduce){.spot-card:before,.spot-img img{animation:none}}
-@media(max-width:760px){.hero .host.spot{display:grid}.spot-card{padding:14px}.spot-card h3{font-size:1.15rem}}
+
+.tops-box{padding:20px!important;border-radius:22px!important;background:linear-gradient(165deg,rgba(24,33,51,.85),rgba(12,17,27,.9))!important;border:1px solid rgba(0,229,255,.18)!important;box-shadow:0 30px 80px -30px rgba(0,229,255,.25),inset 0 1px 0 rgba(255,255,255,.04)!important;backdrop-filter:blur(6px)}
+.tops-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}.tops-head b{font:800 1.05rem var(--disp);color:var(--ink);letter-spacing:-.01em}.tops-head a{color:var(--cyan);font-size:.85rem;font-weight:600;text-decoration:none}.tops-head a:hover{text-decoration:underline}
+.tops{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 8px 10px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);cursor:pointer;color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s;min-width:0}
+.tcard:hover,.tcard:focus-visible{transform:translateY(-3px);border-color:rgba(0,229,255,.55);box-shadow:0 12px 30px -12px rgba(0,229,255,.45)}
+.top-img{display:block;width:100%;aspect-ratio:1;border-radius:12px;background:radial-gradient(circle at 50% 55%,#fff 0,#f1f5f9 70%,#e3eaf2 100%);overflow:hidden;margin-bottom:8px}
+.top-img img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .3s}.tcard:hover .top-img img{transform:scale(1.05)}
+.top-cat{font:700 .62rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);padding:0 2px}
+.top-name{font:700 .86rem/1.25 var(--body);padding:0 2px;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.top-price{font:800 .9rem var(--disp);color:var(--yellow);padding:0 2px}
+@media(max-width:760px){.hero .host.tops-box{display:block}.tops{grid-template-columns:repeat(2,1fr);gap:10px}.tops-box{padding:14px!important}}
 </style>
 </head>
 <body>
@@ -672,9 +670,9 @@ form.enq details.more>*:not(summary){margin-top:10px}
         <div class="heroshots" id="heroshots" aria-label="Featured robots" style="display:none"></div>
         <div class="trust"><span>Prices from named sellers</span><span>Official photos &amp; 360° views</span><span>Shops in 7 regions</span></div>
       </div>
-      <aside class="host spot" aria-label="Robot gift spotlight" id="spotbox">
-        <div class="spot-card" id="spot"></div>
-        <div class="spot-thumbs" id="spotdots" role="tablist" aria-label="Choose a robot"></div>
+      <aside class="host tops-box" aria-label="Top robots right now">
+        <div class="tops-head"><b>Top robots right now</b><a href="#robots">See all robots →</a></div>
+        <div class="tops" id="tops"></div>
       </aside>
     </div>
   </section>
@@ -2355,7 +2353,7 @@ const R = [
  specs:[["Ages","5 to 14"],["Set-up","Arrives charged and assembled"],["Coding","Wonder (pictures), Blockly (blocks), Blockly Pro (text)"]],
  tech:[["Senses","Responds to voice and sound, avoids obstacles"],["Accessories","Launcher, Sketch Kit, Gripper"]],
  up:["Wonder Pack with three accessories"],
- offers:[["UK","£203.06","RobotShop UK","https://uk.robotshop.com/products/wonder-workshop-dash-robot","check stock on the shop page"],["UK","£175.96 + VAT","Rapid Online","https://rapidonline.com/70-1100","school supplier · checked 6 Dec 2026"],["NA","$189.99 MSRP","Wonder Workshop","https://www.makewonder.com/dash","checked 6 Dec 2026"]],
+ offers:[["UK","£203.06","RobotShop UK","https://uk.robotshop.com/products/wonder-workshop-dash-robot","check stock on the shop page"],["UK","£211.15 inc VAT (£175.96 + VAT)","Rapid Online","https://rapidonline.com/70-1100","school supplier · checked 6 Dec 2026"],["NA","$189.99 MSRP","Wonder Workshop","https://www.makewonder.com/dash","checked 6 Dec 2026"]],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"yes",CN:"check"},
  pros:["No assembly: ready in minutes","Loved in primary schools","Grows with the child"],cons:["Needs a tablet or phone","Needs about 2 × 2 m of floor"],
  verdict:"The best first robot for a 5–8-year-old.",warn:"",
@@ -2850,25 +2848,14 @@ const RANKS=[["Gifts for kids",["ozobot-evo","wonder-dash","mbot2"]],["Robot vac
 const VIDS=[["71_w-KbxrhA","A robot vacuum that climbs stairs: Roborock Saros Rover"],["HcffUEFwv1g","A robot dog that fetches popcorn"],["FTnh5sGBQjU","Eight Unitree robots dance from one sentence"],["d2bxgj2vArg","A robot that cleans your windows: Ecovacs Winbot"],["F4rxEp8C3yE","A robot tidies a whole flat on its own"],["qguxAC0qC8U","Robots doing taekwondo and K-pop"]];
 const thumb=id=>{const r=byId(id),p=r&&ph(r)[0];return p?`<img src="${esc(p[0])}" alt="${esc(r.name)}" loading="lazy">`:"";};
 const shortPrice=r=>{const m=String(priceFor(r).main||"");return m.split(/ · | \(/)[0];};
-let SPOT={i:0,list:[],t:null};
-function spotShow(n){const L=SPOT.list;if(!L.length)return;SPOT.i=(n+L.length)%L.length;const r=L[SPOT.i],p=ph(r)[0],b=bestOffer(r);
-  const d=Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5);
-  $("#spot").innerHTML=`<div class="spot-img"><img src="${esc(p[0])}" alt="${esc(r.name)}"></div>
-   <div class="spot-meta"><span class="spot-chip">${d>0&&d<=60?`🎄 ${d} days to Christmas`:"Top pick"}</span><span class="spot-n">${SPOT.i+1} / ${L.length}</span></div>
-   <h3>${esc(r.name)}</h3><p class="spot-why">${esc(r.best)}</p>
-   <div class="spot-buy"><b>${esc(shortPrice(r))}</b>${b?`<a class="btn btn-primary" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">See deal ↗</a>`:""}<button type="button" class="btn btn-ghost" data-open="${r.id}">Details</button></div>`;
-  bindOpen($("#spot"));$$("#spotdots button").forEach((x,k)=>{x.classList.toggle("on",k===SPOT.i);x.setAttribute("aria-selected",k===SPOT.i)});}
-function spotPlay(){clearInterval(SPOT.t);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;SPOT.t=setInterval(()=>spotShow(SPOT.i+1),5000);}
-function renderGiftWall(){const el=$("#spot");if(!el)return;let fl=FEATURED.map(byId).filter(r=>r&&ph(r)[0]);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}
-  SPOT.list=fl.slice(0,6);$("#spotdots").innerHTML=SPOT.list.map((r,k)=>`<button type="button" role="tab" aria-label="${esc(r.name)}"><img src="${esc(ph(r)[0][0])}" alt=""></button>`).join("");
-  $$("#spotdots button").forEach((x,k)=>x.addEventListener("click",()=>{spotShow(k);spotPlay();}));
-  const box=$("#spotbox");if(box&&!box.dataset.b){box.dataset.b=1;box.addEventListener("mouseenter",()=>clearInterval(SPOT.t));box.addEventListener("mouseleave",spotPlay);box.addEventListener("focusin",()=>clearInterval(SPOT.t));}
-  spotShow(Math.min(SPOT.i,SPOT.list.length-1));spotPlay();}
+const CATLBL={clean:"Robot vacuum",pet:"Robot pet",learn:"Coding robot",desk:"Desk robot",home:"Home robot",dog:"Robot dog",humanoid:"Humanoid",garden:"Lawn robot"};
+function renderGiftWall(){const el=$("#tops");if(!el)return;let fl=FEATURED.map(byId).filter(r=>r&&ph(r)[0]);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}
+  el.innerHTML=fl.slice(0,6).map(r=>`<button type="button" class="tcard" data-open="${r.id}"><span class="top-img"><img src="${esc(ph(r)[0][0])}" alt="${esc(r.name)}" loading="lazy"></span><span class="top-cat">${esc(CATLBL[r.cat]||"Robot")}</span><span class="top-name">${esc(r.name)}</span><span class="top-price">${esc(shortPrice(r))}</span></button>`).join("");bindOpen(el);}
 function renderRanks(){const el=$("#ranks");if(!el)return;el.innerHTML=popCard()+RANKS.map(([t,l])=>{const ids=Array.isArray(l)?l:(l[S.region==="NA"?"NA":"UK"]);return `<div class="rank"><h3>${esc(t)}</h3><ol>${ids.map((id,i)=>{const r=byId(id);if(!r)return "";const b=bestOffer(r);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}</small></span></button>${b?`<a class="rdeal" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Deal ↗</a>`:""}</li>`;}).join("")}</ol></div>`;}).join("");bindOpen(el);}
 let POP=null; /* visitors' favourites: internal only (Kenny, 7 Dec) */
 function popCard(){if(!POP)return "";const ids=POP.items.filter(x=>byId(x.id)).slice(0,5);return `<div class="rank pop"><h3>Visitors' favourites${POP.period?` <small>(${esc(POP.period)})</small>`:""}</h3><ol>${ids.map((x,i)=>{const r=byId(x.id);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(r.id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}${x.label?` · ${esc(x.label)}`:""}</small></span></button></li>`;}).join("")}</ol></div>`;}
 function renderVids(){const el=$("#vids");if(!el)return;el.innerHTML=VIDS.map(([id,t])=>`<button type="button" class="vid9" data-vid="${id}" aria-label="Play: ${esc(t)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"><i></i></span><span class="cap">${esc(t)}</span></button>`).join("");
-  $$(".vid9",el).forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.vid;b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(b.getAttribute("aria-label"))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;try{window.dataLayer&&dataLayer.push({event:"video_play",video_id:id});}catch(e){}},{once:true}));}
+  $$(".vid9",el).forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.vid;b.innerHTML=`<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(b.getAttribute("aria-label"))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;try{window.dataLayer&&dataLayer.push({event:"video_play",video_id:id});}catch(e){}},{once:true}));}
 (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$("#mic");if(!SR||!m)return;m.hidden=false;let rec=null;m.addEventListener("click",()=>{if(rec){rec.stop();return;}rec=new SR();rec.lang=S.region==="NA"?"en-US":"en-GB";rec.interimResults=false;rec.maxAlternatives=1;m.classList.add("on");
   rec.onresult=e=>{const t=e.results[0][0].transcript.replace(/[.?!]$/,"");$("#hq").value=t;const f=$("#homesearch");f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true}));try{window.dataLayer&&dataLayer.push({event:"voice_search",search_term:t});}catch(e){}};
   rec.onend=()=>{m.classList.remove("on");rec=null;};rec.onerror=()=>{m.classList.remove("on");rec=null;};rec.start();});})();
