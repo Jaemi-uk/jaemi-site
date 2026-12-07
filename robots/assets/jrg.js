@@ -113,5 +113,150 @@
     var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i; f.parentNode.insertBefore(j, f);
   })(window, document, "script", "dataLayer", GTM_ID);
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar); else bar();
+  /* ---------- deals sign-up and price alerts (HubSpot) ----------
+     Sends sign-ups straight to HubSpot (free plan). Nothing loads from HubSpot until someone signs up,
+     so pages stay fast and no HubSpot cookies are set.
+     Three places:
+       1) Robot pages: "Email me if the price drops" under "Where to buy".
+       2) Guides and the home page: "Robot deals before Christmas" box near the end.
+       3) Leaving without visiting a shop: one gentle reminder, at most once every 14 days.
+     Settings you can change:
+       EXIT_DAYS   days before the leaving reminder can show again after someone closes it
+       EXIT_DELAY  seconds on a page before the leaving reminder is allowed
+  */
+  var HS = { portal: "248125260", form: "81174137-15da-4a4e-abe8-87c35264d67d", sub: 4267655190 };
+  var EXIT_DAYS = 14, EXIT_DELAY = 12;
+  var BP = "/robots";
+  var LKEY = "jrg-lead";
+  function lead(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(LKEY) || "{}"); localStorage.setItem(LKEY, JSON.stringify(v)); } catch (e) { return {}; } }
+  function ptype() { var d = window.dataLayer || [], t = ""; for (var i = 0; i < d.length; i++) if (d[i] && d[i].page_type) t = d[i].page_type; return t; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function robot() {
+    var t = ptype();
+    if (t === "robot") {
+      var a = document.querySelector("a[data-robot-name]"), h = document.querySelector("h1");
+      return { id: (location.pathname.split("/")[2] || ""), name: a ? a.dataset.robotName : (h ? h.textContent.split(":")[0] : "") };
+    }
+    var m = /^#robot-([a-z0-9-]+)/.exec(location.hash);
+    var list = (typeof R !== "undefined" && R) || window.R;
+    if (m && list) { for (var i = 0; i < list.length; i++) if (list[i].id === m[1]) return { id: list[i].id, name: list[i].name }; }
+    return null;
+  }
+  var CSS = ".jl{background:#111827;border:1px solid #22304A;border-radius:16px;padding:18px;margin:26px 0;color:#EEF3FA;font:15px/1.5 Inter,system-ui,sans-serif}" +
+    ".jl h3{margin:0 0 4px;font-size:18px;color:#EEF3FA}.jl p{margin:0 0 12px;color:#9AA8BD}" +
+    ".jl form{display:flex;flex-wrap:wrap;gap:8px}.jl input[type=email],.jl input[type=text]{flex:1 1 180px;min-width:0;background:#0B0F17;color:#EEF3FA;border:1px solid #22304A;border-radius:999px;padding:11px 14px;font:inherit}" +
+    ".jl input:focus{outline:2px solid #00E5FF;outline-offset:1px}.jl button[type=submit]{background:#FFD400;color:#1A1200;border:0;border-radius:999px;padding:11px 18px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}" +
+    ".jl label.ok{flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#9AA8BD;cursor:pointer}.jl label.ok input{margin-top:3px;accent-color:#FFD400}" +
+    ".jl .sm{font-size:12px;color:#9AA8BD;margin:8px 0 0}.jl .sm a{color:#9AA8BD}.jl .msg{flex:1 1 100%;font-size:14px;margin:4px 0 0}.jl .msg.err{color:#FF8A8A}" +
+    ".jl-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-end;justify-content:center;padding:12px}" +
+    ".jl-bg .jl{max-width:520px;width:100%;margin:0 0 8px;position:relative;box-shadow:0 18px 50px rgba(0,0,0,.6)}" +
+    ".jl .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#9AA8BD;font-size:22px;cursor:pointer;line-height:1}" +
+    "@media(min-width:700px){.jl-bg{align-items:center}}";
+  function addCss() { if (document.getElementById("jl-css")) return; var s = document.createElement("style"); s.id = "jl-css"; s.textContent = CSS; document.head.appendChild(s); }
+
+  function box(kind, rb) {
+    var head, text, btn;
+    if (kind === "alert") { head = "Price alert: " + rb.name; text = "Not buying today? We will email you when " + rb.name + " drops in price, plus the week's best robot deals."; btn = "Alert me"; }
+    else if (kind === "exit" && rb) { head = "Not ready to buy " + rb.name + " yet?"; text = "Leave your email and we will tell you when the price drops. One short deals email a week at most."; btn = "Alert me"; }
+    else if (kind === "exit") { head = "Before you go: this week's best robot deals"; text = "Robot prices change daily. Get the best deals and price drops by email, at most once a week."; btn = "Send me deals"; }
+    else { head = "Robot deals before Christmas"; text = "Prices change daily. Get the week's best robot deals and price drops by email, at most once a week. Unsubscribe in one click."; btn = "Send me deals"; }
+    var d = document.createElement("section");
+    d.className = "jl"; d.setAttribute("aria-label", head);
+    d.innerHTML = (kind === "exit" ? '<button class="x" type="button" aria-label="Close">×</button>' : "") +
+      "<h3>" + esc(head) + "</h3><p>" + esc(text) + "</p>" +
+      '<form novalidate><input type="email" name="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required>' +
+      '<input type="text" name="firstname" autocomplete="given-name" placeholder="First name (optional)" aria-label="First name (optional)">' +
+      '<button type="submit">' + esc(btn) + "</button>" +
+      '<label class="ok"><input type="checkbox" name="ok"> <span>Yes, email me robot deals and price drops from Jaemi Robot Guide. I can unsubscribe at any time.</span></label>' +
+      '<div class="msg" role="status" aria-live="polite"></div></form>' +
+      '<p class="sm">We keep your email with HubSpot, our email provider, and never sell it. <a href="' + BP + '/privacy/">Privacy</a></p>';
+    var f = d.querySelector("form");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var em = f.email.value.trim(), msg = f.querySelector(".msg");
+      msg.className = "msg";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.className = "msg err"; msg.textContent = "Please check your email address."; f.email.focus(); return; }
+      if (!f.ok.checked) { msg.className = "msg err"; msg.textContent = "Please tick the box so we are allowed to email you."; return; }
+      var b = f.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Sending…";
+      var src = kind, page = location.href.split("#")[0] + (location.hash || "");
+      var body = { fields: [
+          { objectTypeId: "0-1", name: "email", value: em },
+          { objectTypeId: "0-1", name: "firstname", value: f.firstname.value.trim().slice(0, 60) },
+          { objectTypeId: "0-1", name: "robot_interest", value: rb ? rb.id : "" },
+          { objectTypeId: "0-1", name: "signup_source", value: src + " · " + (ptype() || "page") }
+        ],
+        context: { pageUri: page.slice(0, 500), pageName: document.title.slice(0, 200) },
+        legalConsentOptions: { consent: { consentToProcess: true, text: "I agree to Jaemi Space storing my details to send me these emails.",
+          communications: [{ value: true, subscriptionTypeId: HS.sub, text: "Yes, email me robot deals and price drops from Jaemi Robot Guide. I can unsubscribe at any time." }] } } };
+      fetch("https://api.hsforms.com/submissions/v3/integration/submit/" + HS.portal + "/" + HS.form, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { if (!r.ok) throw 0; return r; })
+        .then(function () {
+          var l = lead(); l.done = Date.now(); if (rb) { l.alerts = (l.alerts || []).concat(rb.id).slice(-20); } lead(l);
+          f.innerHTML = '<p class="msg" role="status">Thanks, you are on the list' + (rb ? " for " + esc(rb.name) + " price drops" : "") + '. Check your inbox for our next deals email.</p>';
+          dl({ event: "generate_lead", lead_type: kind, robot_id: rb ? rb.id : "" });
+          if (kind === "exit") setTimeout(closeExit, 2500);
+        })
+        .catch(function () { b.disabled = false; b.textContent = btn; msg.className = "msg err"; msg.textContent = "Sorry, that did not send. Please try again in a minute."; });
+    });
+    return d;
+  }
+
+  function inline() {
+    var t = ptype(), rb = robot(), l = lead(), at, kind = "deals";
+    if (t === "robot" && rb) {
+      if ((l.alerts || []).indexOf(rb.id) > -1) return;
+      kind = "alert";
+      var hs = document.querySelectorAll("main h2");
+      for (var i = 0; i < hs.length; i++) if (/^Where to buy/.test(hs[i].textContent)) { at = hs[i].nextElementSibling; break; }
+      if (at) { addCss(); var b = box(kind, rb); at.parentNode.insertBefore(b, at.nextSibling); dl({ event: "lead_box_view", lead_type: kind }); }
+      return;
+    }
+    if (l.done) return;
+    if (/^(guide|compare|hub|learn|academy)$/.test(t)) at = document.querySelector("main nav.pager") || document.querySelector("main h2:last-of-type");
+    else if (t === "app") at = document.querySelector("footer");
+    if (!at) return;
+    addCss(); var bx = box(kind, null);
+    if (t === "app") { var w = document.createElement("div"); w.className = "wrap"; w.appendChild(bx); bx = w; }
+    at.parentNode.insertBefore(bx, at);
+  }
+
+  /* leaving reminder */
+  var shopped = false, exitShown = false, t0 = Date.now(), exitEl = null;
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-shop],a[rel~=sponsored]"); if (a) shopped = true; }, true);
+  function exitOk() {
+    var l = lead();
+    if (exitShown || shopped || l.done) return false;
+    if (l.closed && Date.now() - l.closed < EXIT_DAYS * 864e5) return false;
+    if (Date.now() - t0 < EXIT_DELAY * 1000) return false;
+    if (!store()) return false;                          // cookie choice bar still showing
+    if (document.querySelector("dialog[open]")) return false;
+    return true;
+  }
+  function closeExit() { if (!exitEl) return; exitEl.remove(); exitEl = null; var l = lead(); if (!l.done) { l.closed = Date.now(); lead(l); } }
+  function showExit() {
+    if (!exitOk()) return;
+    exitShown = true; addCss();
+    var rb = robot(), bg = document.createElement("div"); bg.className = "jl-bg"; bg.setAttribute("role", "dialog"); bg.setAttribute("aria-modal", "true");
+    var b = box("exit", rb); bg.appendChild(b); document.body.appendChild(bg); exitEl = bg;
+    bg.addEventListener("click", function (e) { if (e.target === bg || (e.target.classList && e.target.classList.contains("x"))) closeExit(); });
+    document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { closeExit(); document.removeEventListener("keydown", k); } });
+    setTimeout(function () { var i = b.querySelector("input[type=email]"); if (i) i.focus({ preventScroll: true }); }, 50);
+    dl({ event: "lead_box_view", lead_type: "exit" });
+  }
+  // Computer: the mouse leaves the top of the window (heading for the tab bar or back button).
+  document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) showExit(); });
+  // Phone: after reading over half the page, a quick scroll back up (usually heading back).
+  (function () {
+    if (!("ontouchstart" in window)) return;
+    var maxY = 0, lastY = 0, lastT = 0;
+    addEventListener("scroll", function () {
+      var y = scrollY, h = document.documentElement.scrollHeight - innerHeight, now = Date.now();
+      if (y > maxY) maxY = y;
+      if (h > 600 && maxY > h * 0.5 && lastY - y > 250 && now - lastT < 400) showExit();
+      if (now - lastT > 400) { lastY = y; lastT = now; }
+    }, { passive: true });
+  })();
+
+  function start() { bar(); try { inline(); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
