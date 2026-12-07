@@ -618,6 +618,23 @@ form.enq details.more>*:not(summary){margin-top:10px}
 .need .need-go{margin-top:10px;align-self:flex-start;border:1.5px solid #0B0F17;border-radius:99px;padding:5px 12px;font:700 .78rem var(--body);color:#0B0F17}
 .need:hover .need-go{background:#0B0F17;color:#fff}
 @media(max-width:760px){.need{padding:14px!important}.need b{font-size:1rem!important}.need .need-go{display:none}}
+
+/* Hero slider: one big robot at a time, arrows, dots, auto-play (7 Dec) */
+.slider{position:relative;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.sl-stage{--tint:#EEF3F9;position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(165deg,#fff 0%,var(--tint) 100%);box-shadow:0 40px 90px -40px rgba(0,229,255,.45),0 0 0 1px rgba(255,255,255,.06)}
+.sl-stage[data-cat=clean]{--tint:#DDEEFF}.sl-stage[data-cat=pet]{--tint:#FFE7D9}.sl-stage[data-cat=learn]{--tint:#E3E0FF}.sl-stage[data-cat=garden]{--tint:#DFF3DA}.sl-stage[data-cat=desk]{--tint:#D9F6EA}.sl-stage[data-cat=home]{--tint:#EAE1FF}.sl-stage[data-cat=dog]{--tint:#E4E9F0}.sl-stage[data-cat=humanoid]{--tint:#E8E3F7}
+.sl-img{display:block;width:100%;aspect-ratio:1/1;border:0;padding:0;background:none;cursor:pointer}
+.sl-img img{width:100%;height:100%;object-fit:contain;padding:8% 10% 22%;mix-blend-mode:multiply;animation:slin .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes slin{from{opacity:0;transform:translateX(24px) scale(.98)}to{opacity:1;transform:none}}
+.sl-cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(11,15,23,.82);backdrop-filter:blur(8px);color:#fff}
+.sl-cap>div{min-width:0}.sl-cat{display:block;font:700 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.sl-cap b{display:block;font:800 1.05rem/1.2 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sl-price{font:800 .95rem var(--disp);color:var(--yellow)}
+.sl-deal{flex:none;background:var(--yellow);color:#1A1200!important;font:800 .85rem var(--body);padding:10px 14px;border-radius:99px;text-decoration:none}.sl-deal:hover{filter:brightness(1.08)}
+.sl-arrow{position:absolute;top:42%;transform:translateY(-50%);width:46px;height:46px;border-radius:99px;border:1px solid rgba(11,15,23,.12);background:rgba(255,255,255,.85);color:#0B0F17;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.35);transition:transform .2s,background .2s;z-index:2}
+.sl-arrow svg{width:22px;height:22px}.sl-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.08)}.sl-prev{left:12px}.sl-next{right:12px}
+.sl-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}.sl-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;transition:width .25s,background .25s}.sl-dots button.on{width:26px;background:var(--yellow)}
+@media(prefers-reduced-motion:reduce){.sl-img img{animation:none}}
+@media(max-width:760px){.hero .host.slider{display:block}.sl-arrow{width:40px;height:40px}.sl-cap{left:10px;right:10px;bottom:10px;padding:10px 12px}.sl-cap b{font-size:.95rem}}
 </style>
 </head>
 <body>
@@ -690,9 +707,11 @@ form.enq details.more>*:not(summary){margin-top:10px}
         <div class="heroshots" id="heroshots" aria-label="Featured robots" style="display:none"></div>
         <div class="trust"><span>Prices from named sellers</span><span>Official photos &amp; 360° views</span><span>Shops in 7 regions</span></div>
       </div>
-      <aside class="host tops-box" aria-label="Top robots right now">
-        <div class="tops-head"><b>Top robots right now</b><a href="#robots">See all robots →</a></div>
-        <div class="tops" id="tops"></div>
+      <aside class="host slider" aria-roledescription="carousel" aria-label="Top robots right now" id="slider">
+        <div class="sl-stage" id="slstage" aria-live="polite"></div>
+        <button type="button" class="sl-arrow sl-prev" id="slprev" aria-label="Previous robot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="sl-arrow sl-next" id="slnext" aria-label="Next robot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="sl-dots" id="sldots"></div>
       </aside>
     </div>
   </section>
@@ -2870,8 +2889,23 @@ const VIDS=[["71_w-KbxrhA","A robot vacuum that climbs stairs: Roborock Saros Ro
 const thumb=id=>{const r=byId(id),p=r&&ph(r)[0];return p?`<img src="${esc(p[0])}" alt="${esc(r.name)}" loading="lazy">`:"";};
 const shortPrice=r=>{const m=String(priceFor(r).main||"");return m.split(/ · | \(/)[0];};
 const CATLBL={clean:"Robot vacuum",pet:"Robot pet",learn:"Coding robot",desk:"Desk robot",home:"Home robot",dog:"Robot dog",humanoid:"Humanoid",garden:"Lawn robot"};
-function renderGiftWall(){const el=$("#tops");if(!el)return;let fl=FEATURED.map(byId).filter(r=>r&&ph(r)[0]);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}
-  const HP={"eufy-omni-e35":1};el.innerHTML=fl.slice(0,6).map(r=>`<button type="button" class="tcard" data-cat="${r.cat}" data-open="${r.id}"><span class="top-img"><img src="${esc((ph(r)[HP[r.id]||0]||ph(r)[0])[0])}" alt="${esc(r.name)}" loading="lazy"></span><span class="top-cat">${esc(CATLBL[r.cat]||"Robot")}</span><span class="top-name">${esc(r.name)}</span><span class="top-price">${esc(shortPrice(r))}</span></button>`).join("");bindOpen(el);}
+const SL={i:0,L:[],t:null};const HP={"roborock-saros-20":1};
+function slGo(n){const L=SL.L;if(!L.length)return;SL.i=(n+L.length)%L.length;const r=L[SL.i],ps=ph(r),p=ps[HP[r.id]||0]||ps[0],b=bestOffer(r);
+  const st=$("#slstage");st.dataset.cat=r.cat;
+  st.innerHTML=`<button type="button" class="sl-img" data-open="${r.id}" aria-label="${esc(r.name)}: details"><img src="${esc(p[0])}" alt="${esc(r.name)}"></button>
+  <div class="sl-cap"><div><span class="sl-cat">${esc(CATLBL[r.cat]||"Robot")}</span><b>${esc(r.name)}</b><span class="sl-price">${esc(shortPrice(r))}</span></div>${b?`<a class="sl-deal" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">See deal ↗</a>`:""}</div>`;
+  bindOpen(st);$$("#sldots button").forEach((d,k)=>{d.classList.toggle("on",k===SL.i);d.setAttribute("aria-current",k===SL.i?"true":"false")});}
+function slPlay(){clearInterval(SL.t);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;SL.t=setInterval(()=>slGo(SL.i+1),4500);}
+function renderGiftWall(){const st=$("#slstage");if(!st)return;let fl=FEATURED.map(byId).filter(r=>r&&ph(r)[0]);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}
+  SL.L=fl.slice(0,8);$("#sldots").innerHTML=SL.L.map((r,k)=>`<button type="button" aria-label="Show ${esc(r.name)}"></button>`).join("");
+  $$("#sldots button").forEach((d,k)=>d.addEventListener("click",()=>{slGo(k);slPlay();}));
+  const box=$("#slider");if(!box.dataset.b){box.dataset.b=1;
+    $("#slprev").addEventListener("click",()=>{slGo(SL.i-1);slPlay();});$("#slnext").addEventListener("click",()=>{slGo(SL.i+1);slPlay();});
+    box.addEventListener("mouseenter",()=>clearInterval(SL.t));box.addEventListener("mouseleave",slPlay);box.addEventListener("focusin",()=>clearInterval(SL.t));
+    box.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){slGo(SL.i-1);slPlay();}if(e.key==="ArrowRight"){slGo(SL.i+1);slPlay();}});
+    let x0=null;box.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;clearInterval(SL.t);},{passive:true});
+    box.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)slGo(SL.i+(dx<0?1:-1));x0=null;slPlay();},{passive:true});}
+  slGo(Math.min(SL.i,SL.L.length-1));slPlay();}
 function renderRanks(){const el=$("#ranks");if(!el)return;el.innerHTML=popCard()+RANKS.map(([t,l])=>{const ids=Array.isArray(l)?l:(l[S.region==="NA"?"NA":"UK"]);return `<div class="rank"><h3>${esc(t)}</h3><ol>${ids.map((id,i)=>{const r=byId(id);if(!r)return "";const b=bestOffer(r);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}</small></span></button>${b?`<a class="rdeal" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Deal ↗</a>`:""}</li>`;}).join("")}</ol></div>`;}).join("");bindOpen(el);}
 let POP=null; /* visitors' favourites: internal only (Kenny, 7 Dec) */
 function popCard(){if(!POP)return "";const ids=POP.items.filter(x=>byId(x.id)).slice(0,5);return `<div class="rank pop"><h3>Visitors' favourites${POP.period?` <small>(${esc(POP.period)})</small>`:""}</h3><ol>${ids.map((x,i)=>{const r=byId(x.id);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(r.id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}${x.label?` · ${esc(x.label)}`:""}</small></span></button></li>`;}).join("")}</ol></div>`;}
