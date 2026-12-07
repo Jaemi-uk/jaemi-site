@@ -598,6 +598,26 @@ form.enq details.more>*:not(summary){margin-top:10px}
 .top-name{font:700 .86rem/1.25 var(--body);padding:0 2px;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
 .top-price{font:800 .9rem var(--disp);color:var(--yellow);padding:0 2px}
 @media(max-width:760px){.hero .host.tops-box{display:block}.tops{grid-template-columns:repeat(2,1fr);gap:10px}.tops-box{padding:14px!important}}
+
+/* Light product tiles: white photo backgrounds blend into a soft tint, so robots look cut out (7 Dec) */
+.tcard,.need{--tint:#EEF3F9}
+[data-cat=clean]{--tint:#E6F3FF}[data-cat=pet]{--tint:#FFF0E6}[data-cat=learn]{--tint:#EDEBFF}[data-cat=garden]{--tint:#E9F7E6}[data-cat=desk]{--tint:#E6FAF3}[data-cat=home]{--tint:#F2ECFF}[data-cat=dog]{--tint:#EEF1F5}[data-cat=humanoid]{--tint:#F1EEFA}
+.tops-box .tcard{background:linear-gradient(170deg,#fff 0%,var(--tint) 100%);border:0;color:#0B0F17;padding:10px 10px 12px}
+.tops-box .tcard .top-img{background:transparent;border-radius:10px}
+.tops-box .tcard .top-img img{mix-blend-mode:multiply;padding:6px}
+.tops-box .tcard .top-cat{color:#0077A8}.tops-box .tcard .top-name{color:#0B0F17}.tops-box .tcard .top-price{color:#0B0F17}
+.tops-box .tcard:hover{box-shadow:0 14px 34px -14px rgba(0,229,255,.6);transform:translateY(-4px)}
+.needs{gap:16px}
+.need{position:relative;background:linear-gradient(170deg,#fff 0%,var(--tint) 100%)!important;border:0!important;border-radius:20px!important;padding:18px 18px 20px!important;color:#0B0F17!important;gap:4px!important;min-height:0!important;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.need:hover,.need:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(0,229,255,.55)}
+.need .need-img{display:block;width:100%;aspect-ratio:4/3;margin-bottom:10px}
+.need .need-img img{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;background:transparent!important;padding:0!important;margin:0!important;mix-blend-mode:multiply;transition:transform .35s}
+.need:hover .need-img img{transform:scale(1.06)}
+.need b{font:800 1.15rem/1.1 var(--disp)!important;text-transform:uppercase;letter-spacing:-.01em;color:#0B0F17}
+.need .need-d{color:#3B4656!important;font-size:.86rem!important}
+.need .need-go{margin-top:10px;align-self:flex-start;border:1.5px solid #0B0F17;border-radius:99px;padding:5px 12px;font:700 .78rem var(--body);color:#0B0F17}
+.need:hover .need-go{background:#0B0F17;color:#fff}
+@media(max-width:760px){.need{padding:14px!important}.need b{font-size:1rem!important}.need .need-go{display:none}}
 </style>
 </head>
 <body>
@@ -2842,7 +2862,8 @@ const noDate=t=>String(t).replace(/\s*·?\s*checked\s+\d{1,2}\s+\w+\s+\d{4}/gi,"
 window.JRG_OFFMAP={};R.forEach(r=>r.offers.forEach(o=>{if(/^https?:/.test(o[3])&&!window.JRG_OFFMAP[o[3]])window.JRG_OFFMAP[o[3]]={robot_id:r.id,robot_name:r.name,shop:o[2],shop_region:o[0],price:String(o[1]).slice(0,40)};}));
 /* ===== home ===== */
 const XTHUMB={"robot-gifts-christmas-us":["ozobot-evo","eilik","loona"],"robot-gifts-christmas":["ozobot-evo","eilik","loona"],"last-minute-robot-gifts":["dog-e","mbot2","moflin"],"robot-gifts-for-parents":["eufy-omni-c28","moflin","ebo-air-2-plus"],"best-robot-vacuum-us":["roborock-saros-20","narwal-freo-20","eufy-omni-c28"],"best-robot-vacuum-uk":["roborock-saros-20","eufy-omni-c28","ecovacs-t90-pro-omni"]};
-const NEEDIMG={clean:"eufy-omni-c28",pet:"loona",learn:"mbot2",garden:"mammotion-luba-mini-2",desk:"eilik",home:"ebo-air-2-plus",dog:"unitree-go2",humanoid:"unitree-g1"};
+const NEEDIMG={clean:["roborock-saros-20",1],pet:["loona",0],learn:["wonder-dash",0],garden:["mammotion-luba-mini-2",0],desk:["eilik",0],home:["ebo-air-2-plus",0],dog:["unitree-go2",0],humanoid:["unitree-g1",1]};
+const thumbAt=(id,i)=>{const r=byId(id),L=r?ph(r):[],p=L[i]||L[0];return p?`<img src="${esc(p[0])}" alt="${esc(r.name)}" loading="lazy">`:"";};
 const GIMG={"best-first-robot":"eilik","best-robot-vacuum-uk":"roborock-saros-20","robot-gifts-christmas-us":"ozobot-evo","robot-gifts-christmas":"loona","robot-gifts-for-parents":"moflin","best-robot-vacuum-us":"narwal-freo-20","second-robot":"ebo-air-2-plus","best-coding-robots-kids":"mbot2","best-robots-for-developers":"reachy-mini"};
 const RANKS=[["Gifts for kids",["ozobot-evo","wonder-dash","mbot2"]],["Robot vacuums",{UK:["roborock-saros-20","eufy-omni-c28","ecovacs-t90-pro-omni"],NA:["roborock-saros-20","narwal-freo-20","eufy-omni-c28"]}],["Robot pets and companions",["loona","moflin","eilik"]]];
 const VIDS=[["71_w-KbxrhA","A robot vacuum that climbs stairs: Roborock Saros Rover"],["HcffUEFwv1g","A robot dog that fetches popcorn"],["FTnh5sGBQjU","Eight Unitree robots dance from one sentence"],["d2bxgj2vArg","A robot that cleans your windows: Ecovacs Winbot"],["F4rxEp8C3yE","A robot tidies a whole flat on its own"],["qguxAC0qC8U","Robots doing taekwondo and K-pop"]];
@@ -2850,7 +2871,7 @@ const thumb=id=>{const r=byId(id),p=r&&ph(r)[0];return p?`<img src="${esc(p[0])}
 const shortPrice=r=>{const m=String(priceFor(r).main||"");return m.split(/ · | \(/)[0];};
 const CATLBL={clean:"Robot vacuum",pet:"Robot pet",learn:"Coding robot",desk:"Desk robot",home:"Home robot",dog:"Robot dog",humanoid:"Humanoid",garden:"Lawn robot"};
 function renderGiftWall(){const el=$("#tops");if(!el)return;let fl=FEATURED.map(byId).filter(r=>r&&ph(r)[0]);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}
-  el.innerHTML=fl.slice(0,6).map(r=>`<button type="button" class="tcard" data-open="${r.id}"><span class="top-img"><img src="${esc(ph(r)[0][0])}" alt="${esc(r.name)}" loading="lazy"></span><span class="top-cat">${esc(CATLBL[r.cat]||"Robot")}</span><span class="top-name">${esc(r.name)}</span><span class="top-price">${esc(shortPrice(r))}</span></button>`).join("");bindOpen(el);}
+  const HP={"eufy-omni-e35":1};el.innerHTML=fl.slice(0,6).map(r=>`<button type="button" class="tcard" data-cat="${r.cat}" data-open="${r.id}"><span class="top-img"><img src="${esc((ph(r)[HP[r.id]||0]||ph(r)[0])[0])}" alt="${esc(r.name)}" loading="lazy"></span><span class="top-cat">${esc(CATLBL[r.cat]||"Robot")}</span><span class="top-name">${esc(r.name)}</span><span class="top-price">${esc(shortPrice(r))}</span></button>`).join("");bindOpen(el);}
 function renderRanks(){const el=$("#ranks");if(!el)return;el.innerHTML=popCard()+RANKS.map(([t,l])=>{const ids=Array.isArray(l)?l:(l[S.region==="NA"?"NA":"UK"]);return `<div class="rank"><h3>${esc(t)}</h3><ol>${ids.map((id,i)=>{const r=byId(id);if(!r)return "";const b=bestOffer(r);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}</small></span></button>${b?`<a class="rdeal" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Deal ↗</a>`:""}</li>`;}).join("")}</ol></div>`;}).join("");bindOpen(el);}
 let POP=null; /* visitors' favourites: internal only (Kenny, 7 Dec) */
 function popCard(){if(!POP)return "";const ids=POP.items.filter(x=>byId(x.id)).slice(0,5);return `<div class="rank pop"><h3>Visitors' favourites${POP.period?` <small>(${esc(POP.period)})</small>`:""}</h3><ol>${ids.map((x,i)=>{const r=byId(x.id);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(r.id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}${x.label?` · ${esc(x.label)}`:""}</small></span></button></li>`;}).join("")}</ol></div>`;}
@@ -2859,7 +2880,7 @@ function renderVids(){const el=$("#vids");if(!el)return;el.innerHTML=VIDS.map(([
 (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$("#mic");if(!SR||!m)return;m.hidden=false;let rec=null;m.addEventListener("click",()=>{if(rec){rec.stop();return;}rec=new SR();rec.lang=S.region==="NA"?"en-US":"en-GB";rec.interimResults=false;rec.maxAlternatives=1;m.classList.add("on");
   rec.onresult=e=>{const t=e.results[0][0].transcript.replace(/[.?!]$/,"");$("#hq").value=t;const f=$("#homesearch");f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true}));try{window.dataLayer&&dataLayer.push({event:"voice_search",search_term:t});}catch(e){}};
   rec.onend=()=>{m.classList.remove("on");rec=null;};rec.onerror=()=>{m.classList.remove("on");rec=null;};rec.start();});})();
-$("#needs").innerHTML=NEEDS.map(n=>{const c=R.filter(r=>r.cat===n.k).length;return `<button type="button" class="need" data-cat="${n.k}">${NEEDIMG[n.k]?thumb(NEEDIMG[n.k]):ico(n.icon)}<b>${esc(n.t)}</b><span>${esc(n.d)}</span></button>`;}).join("");
+$("#needs").innerHTML=NEEDS.map(n=>{const c=R.filter(r=>r.cat===n.k).length;return `<button type="button" class="need" data-cat="${n.k}"><span class="need-img">${NEEDIMG[n.k]?thumbAt(...NEEDIMG[n.k]):ico(n.icon)}</span><b>${esc(n.t)}</b><span class="need-d">${esc(n.d)}</span><span class="need-go">Discover →</span></button>`;}).join("");
 $("#who").innerHTML=WHO.map(w=>`<button type="button" data-who="${w.k}"><b>${esc(w.t)}</b><span>${esc(w.d)}</span></button>`).join("");
 $$("#who button").forEach(b=>b.addEventListener("click",()=>{S.who=b.dataset.who;S.cat="all";S.q="";$("#q").value="";track("filter_use",{filter_name:"who",filter_value:S.who});go("robots");renderFilters();renderGrid();}));
 const GUIDES=[["First robot","best-first-robot","Best robot for first-time buyers","What to buy first, at every budget, and what to avoid."],["First robot","best-robot-vacuum-uk","Best robot vacuum UK 2026","The robot vacuums worth buying now, from under £600 to flagship."],["Christmas gifts","robot-gifts-christmas-us","Robot gifts for Christmas (US)","By age and budget, with US prices and last order dates."],["Christmas gifts","robot-gifts-christmas","Robot gifts for Christmas (UK)","By age and budget, with Royal Mail last posting dates."],["Christmas gifts","robot-gifts-for-parents","Robot gifts for parents and grandparents","Useful, simple and no subscription."],["First robot","best-robot-vacuum-us","Best robot vacuum (US) 2026","Self-cleaning roller mops from $799."],["Second robot","second-robot","Your second robot: what to buy next","Already own a robot vacuum? The best next step."],["Second robot","best-coding-robots-kids","Best coding robots for kids","By age: 5+, 8+, 10+ and teens."],["Pros & developers","best-robots-for-developers","Best robots for makers and AI developers","Open-source, ROS and Python robots that you can program."]];
