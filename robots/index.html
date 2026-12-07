@@ -585,6 +585,21 @@ form.enq details.more>*:not(summary){margin-top:10px}
 @media(prefers-reduced-motion:reduce){.hero:before,.gw button{animation:none}}
 @media(max-width:760px){.hero .host.giftwall{display:grid;padding:14px;gap:12px}.hero .heroshots{display:none}.gw button:nth-child(n+7){display:none}.giftwall .gw-head svg{width:36px;height:36px}}
 .rdeal{flex:none;background:var(--yellow);color:#1A1200!important;font-weight:800;font-size:.78rem;padding:6px 10px;border-radius:99px;text-decoration:none}.rdeal:hover{filter:brightness(1.08)}
+
+.spot{position:relative;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;display:grid;gap:12px}
+.spot-card{position:relative;border-radius:22px;padding:18px;background:linear-gradient(160deg,rgba(22,30,46,.92),rgba(11,15,23,.92));isolation:isolate}
+.spot-card:before{content:"";position:absolute;inset:-1px;border-radius:23px;padding:1px;background:conic-gradient(from var(--a,0deg),rgba(0,229,255,.0),rgba(0,229,255,.9),rgba(255,214,0,.8),rgba(0,229,255,.0) 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;z-index:-1}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}@keyframes spin{to{--a:360deg}}
+.spot-img{position:relative;aspect-ratio:4/3;border-radius:16px;background:radial-gradient(circle at 50% 60%,#fff 0,#eef3f8 65%,#dfe7f0 100%);overflow:hidden;display:grid;place-items:center}
+.spot-img:after{content:"";position:absolute;left:15%;right:15%;bottom:8%;height:10%;border-radius:50%;background:rgba(0,0,0,.12);filter:blur(10px)}
+.spot-img img{position:relative;z-index:1;max-width:82%;max-height:86%;object-fit:contain;animation:spotin .5s ease both}
+@keyframes spotin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.spot-meta{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px}.spot-chip{font:700 .78rem var(--body);color:var(--yellow)}.spot-n{font:600 .75rem var(--mono,monospace);color:var(--muted)}
+.spot-card h3{font:800 1.35rem/1.2 var(--disp);margin:2px 0 4px;color:var(--ink)}.spot-why{color:var(--muted);font-size:.9rem;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spot-buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spot-buy b{font:800 1.25rem var(--disp);color:#fff;margin-right:auto}.spot-buy .btn{padding:10px 16px}
+.spot-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.spot-thumbs button{aspect-ratio:1;border-radius:12px;background:#fff;border:2px solid transparent;padding:4px;cursor:pointer;opacity:.75;transition:.2s}.spot-thumbs button img{width:100%;height:100%;object-fit:contain}.spot-thumbs button:hover{opacity:.9}.spot-thumbs button.on{opacity:1;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,214,0,.2)}
+@media(prefers-reduced-motion:reduce){.spot-card:before,.spot-img img{animation:none}}
+@media(max-width:760px){.hero .host.spot{display:grid}.spot-card{padding:14px}.spot-card h3{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -657,10 +672,9 @@ form.enq details.more>*:not(summary){margin-top:10px}
         <div class="heroshots" id="heroshots" aria-label="Featured robots" style="display:none"></div>
         <div class="trust"><span>Prices from named sellers</span><span>Official photos &amp; 360° views</span><span>Shops in 7 regions</span></div>
       </div>
-      <aside class="host giftwall" aria-label="Most-wanted robot gifts">
-        <div class="gw-head"><svg aria-hidden="true"><use href="#jamcat"/></svg><div><b>This week's most-wanted gifts</b><span id="gw-k">Tap a robot for prices near you</span></div></div>
-        <div class="gw" id="giftwall"></div>
-        <a class="btn btn-primary" href="#finder">Find my robot in 60 seconds</a>
+      <aside class="host spot" aria-label="Robot gift spotlight" id="spotbox">
+        <div class="spot-card" id="spot"></div>
+        <div class="spot-thumbs" id="spotdots" role="tablist" aria-label="Choose a robot"></div>
       </aside>
     </div>
   </section>
@@ -1326,7 +1340,7 @@ const VARIANTS = {
   "metacat":[["metaCat","$159",""],["metaCat with costume set","$198",""]],
   "mycobot-280":[["myCobot 280 M5Stack","$649","10th anniversary edition"],["myCobot 280 Pi","$799","10th anniversary edition"],["myCobot 280 RDK X5","$830","10 TOPS AI board"],["myCobot 280 RDK X5 + AI vision kit","$1,329",""]],
   "sphero-rvr":[["Single robot","$339",""],["Class pack (12)","$4,068",""],["Class pack (18)","$6,102",""]],
-  "loona":[["Loona Premium","$499 · UK £417","With charging dock"]]
+  "loona":[["Loona Premium","$499 · UK £433","With charging dock"]]
 };
 const ST = {yes:"Available",dist:"Via distributor",pre:"Pre-order",soon:"Coming soon",check:"Not confirmed",no:"Not sold",end:"Ending",out:"Out of stock",low:"Last few",quote:"Enquiry only",imp:"Ships from abroad"};
 const STORD = ["yes","low","imp","dist","pre","soon","check","out","quote","end","no"];
@@ -1431,7 +1445,7 @@ const R = [
  specs:[["Type","Open-source quadruped kit (OpenCat)"],["Control","Voice, app, remote, code"],["Payload","About 1 lb (0.45 kg)"],["Assembly","40–90 minutes for the kit"]],
  tech:[["Controller","ESP32-based BiBoard"],["Voice","35+ built-in and 10 custom commands, processed locally with no network"],["Servos","Lite servos on base kits; alloy servos on Robotics kits"],["Coding","Block coding, Python, C++ and Arduino"]],
  up:["Upgrade to Bittle X+Arm later","Alloy servos for more strength","Sensor pack for IoT and AI projects"],
- offers:[["NA","From $299","Petoi store","https://petoi.com/store","official"],["UK","£257.54 kit","RobotShop UK","https://uk.robotshop.com/products/petoi-bittle-x-robot-dog-construction","restocking"],["EU","€328.90 assembled","RobotShop EU","https://eu.robotshop.com/products/bittle-x-open-source-voice-controlled-robot-dog-assembled",""]],
+ offers:[["NA","From $299","Petoi store","https://petoi.com/store","official"],["UK","£257.54 kit","RobotShop UK","https://uk.robotshop.com/products/petoi-bittle-x-robot-dog-construction","check stock on the shop page"],["EU","€328.90 assembled","RobotShop EU","https://eu.robotshop.com/products/bittle-x-open-source-voice-controlled-robot-dog-assembled",""]],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Real robotics at toy price","Three levels of coding","Voice works offline"],
  cons:["Small and fragile","Needs patience to assemble and calibrate"],
@@ -1459,14 +1473,14 @@ const R = [
  shop:{sku:"MRG-EMO-GH",status:"enquire",shopifyVariant:"",stripeLink:""}},
 
 {id:"loona",name:"Loona Petbot",maker:"KEYi Tech",origin:"China",mono:"LO",hue:"#FFB547",cat:"pet",usd:499,
- price:"$499 Premium",pnote:"KEYi store · UK £417 (checked 4 Dec 2026)",
+ price:"$499 Premium",pnote:"KEYi store · UK £433 (checked 7 Dec 2026)",
  summary:"A puppy-like robot on wheels that follows you, plays games, responds to voice and gestures, and patrols home through the app.",
  best:"Families with children",use:["companion"],users:["family","adult"],
  programmable:"Limited (block coding)",sub:"No",size:"210 × 172 × 172 mm",run:"Auto-docks at 20%",
  specs:[["Size","210 × 172 × 172 mm"],["Interaction","LLM voice chat, face and gesture recognition, games"],["Home use","Remote driving and monitoring via app"],["Premium kit","Includes charging dock"]],
  tech:[["Sensors","HD camera, 3D time-of-flight sensor"],["Charging","Returns to dock automatically at 20% battery"],["Cloud","Remote monitoring runs on AWS with encryption, per RobotShop listing"]],
  up:["Outfits and accessories from KEYi","Charging dock if you bought the standard kit"],
- offers:[["NA","$499","KEYi Tech store","https://keyirobot.com/",""],["UK","£417 (was £508)","KEYi UK store","https://keyirobot.com/en-gb/products/petbot","sale"],["UK","£487.38","RobotShop UK","https://uk.robotshop.com/products/keyi-tech-loona-smart-companion-robot","restocking"],["UK","£469","Selfridges (via PriceRunner)","https://www.pricerunner.com/pl/72-3541456897/Toys/PetBot-Premium-Interactive-Robot-Compare-Prices",""]],
+ offers:[["NA","$499","KEYi Tech store","https://keyirobot.com/",""],["UK","£433 (was £509)","KEYi UK store","https://keyirobot.com/en-gb/products/petbot","sale · checked 7 Dec 2026"],["UK","£487.38","RobotShop UK","https://uk.robotshop.com/products/keyi-tech-loona-smart-companion-robot","check stock on the shop page"],["UK","£469","Selfridges (via PriceRunner)","https://www.pricerunner.com/pl/72-3541456897/Toys/PetBot-Premium-Interactive-Robot-Compare-Prices",""]],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"yes",JP:"check",AU:"check",CN:"check"},
  pros:["Most pet-like behaviour in its price range","Kids love it","Camera on wheels for home checks"],
  cons:["Flat floors only","Chat depends on the cloud"],
@@ -1551,7 +1565,7 @@ const R = [
  specs:[["Type","Toy robot dog"],["Features","LED lights, 200+ sounds and reactions, app"],["Age","6+"]],
  tech:[["Power","Replaceable batteries"],["Uniqueness","'Minting' gives each dog its own profile and colours"]],
  up:["App tricks and messages"],
- offers:[["NA","$79.99 list","US retail (Best Buy, Macy's)","https://blog.robozaps.com/b/robot-dog-cost","list price"],["NA","Seen from $43.99","Target","https://www.target.com/p/-/A-87846364","sale price varies"],["UK","£39.99 (was £89.99)","Kerrison Toys","https://www.kerrisontoys.co.uk/dog-e-interactive-robot-dog-p-31177.html","last few · checked 4 Dec 2026"]],
+ offers:[["NA","$79.99 list","US retail (Best Buy, Macy's)","https://blog.robozaps.com/b/robot-dog-cost","list price"],["NA","Seen from $43.99","Target","https://www.target.com/p/-/A-87846364","sale price varies"],["UK","£39.99 (was £89.99)","Kerrison Toys","https://www.kerrisontoys.co.uk/dog-e-interactive-robot-dog-p-31177.html","sale"]],
  reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Cheapest robot pet from a real company","Kids love the surprise colours"],cons:["It is a toy: rolls and sits, no autonomy"],
  verdict:"The right first robot for a young child. Buy on discount.",warn:"",
@@ -1601,7 +1615,7 @@ const R = [
  specs:[["Size","610 × 370 × 406 mm standing (Basic)"],["Speed","Up to 2.5 m/s"],["Terrain","40° slopes, 15 cm steps (18 cm in AI Motion Mode)"],["Runtime","1.5–2 hours"]],
  tech:[["Joints","12 DoF"],["Compute","NVIDIA Jetson Xavier NX and depth camera on Pro"],["Perception (LiDAR tier)","Wide-angle camera, dual ultrasonic, depth camera, LiDAR"],["Interfaces","Ethernet, external 24/12/5 V power (Venture+); USB 3.0, HDMI (LiDAR)"],["Operating range","0–40 °C"],["Voice","English and Chinese commands"]],
  up:["Step up tiers: Basic → Venture → Pro → LiDAR","Replaceable batteries","Payloads on Venture's external power port"],
- offers:[["CN","$2,890 Basic","DEEP Robotics","https://deeprobotics.cn/en/index/lite3.html","contact before purchase; ships in ~30 days"],["UK","Venture £6,760 · Pro £7,800","Rapid Online","https://www.rapidonline.com/quadruped","ex VAT, back-order"],["NA","Basic C$7,714.29","RobotShop Canada","https://ca.robotshop.com/products/deep-robotics-lite3-basic-quadruped-robot","says authorised distributor"]],
+ offers:[["CN","$2,890 Basic","DEEP Robotics","https://deeprobotics.cn/en/index/lite3.html","contact before purchase; ships in ~30 days"],["UK","Venture £6,760 · Pro £7,800","Rapid Online","https://www.rapidonline.com/quadruped","ex VAT"],["NA","Basic C$7,714.29","RobotShop Canada","https://ca.robotshop.com/products/deep-robotics-lite3-basic-quadruped-robot","says authorised distributor"]],
  reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"yes"},
  pros:["Credible Go2 alternative","Development on mid tiers","Strong terrain ability"],cons:["Prices jump steeply by tier","Smaller community than Unitree"],
  verdict:"Worth a look for labs wanting a second supplier; for consumers Go2 is better value.",warn:"Repairs may mean shipping to DEEP Robotics at your cost; confirm local support.",
@@ -2142,30 +2156,30 @@ const R = [
  shop:{sku:"MRG-RVR",status:"enquire",shopifyVariant:"",stripeLink:""}},
 
 {id:"eufy-omni-e35",name:"eufy Omni E35",maker:"eufy (Anker)",origin:"China",mono:"E35",hue:"#3A3F4A",cat:"clean",usd:1000,
- price:"£749 (UK, was £999) · $1,299.99 (US list)",pnote:"Anker eufy UK store · checked 6 Dec 2026",
+ price:"£999 (UK) · $1,299.99 (US list)",pnote:"Anker eufy UK store · checked 7 Dec 2026",
  summary:"eufy's 2026 roller-mop flagship: 35,000 Pa suction, a self-cleaning HydroJet 2.0 roller mop, a CornerRover arm for corners and a dock that washes and dries the mop with hot water and air.",
  best:"Homes with pets and hard floors that want a self-cleaning roller mop",use:["chores"],users:["family","adult","senior"],
  programmable:"No",sub:"No",size:"Robot vacuum + all-in-one station",run:"Auto-docks and recharges",
  specs:[["Suction","35,000 Pa peak"],["Mop","HydroJet 2.0 self-cleaning roller mop"],["Corners","CornerRover true corner coverage"],["Station","ThermoFresh hot wash-and-dry"]],
  tech:[["Obstacles","AI See 3.0 obstacle avoidance (camera)"],["Brushes","DuoSpiral detangle brushes"],["Filtration","AeroTurbo 2.0 multi-cyclone"]],
  up:["Replacement accessory kit, dust bags and floor cleaner (eufy store)"],
- offers:[["NA","$1,299.99","Anker eufy US store","https://www.eufy.com/products/t210m111-eufy-robot-vacuum-omni-e35","list price · check the ship date · checked 7 Dec 2026"],["UK","£749 (was £999, with eufy's current code)","Anker eufy UK store","https://www.anker.com/uk/products/t210mv11","in stock · checked 6 Dec 2026"]],
+ offers:[["NA","$1,299.99","Anker eufy US store","https://www.eufy.com/products/t210m111-eufy-robot-vacuum-omni-e35","list price · check the ship date · checked 7 Dec 2026"],["UK","£999","Anker eufy UK store","https://www.anker.com/uk/products/t210mv11","in stock · checked 6 Dec 2026"]],
  reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Very strong suction for the price","Roller mop cleans itself as it works","Hot-water wash and hot-air dry"],cons:["UK deal depends on a time-limited code","Large station","Has a camera: review privacy settings"],
- verdict:"At £749 this is one of the strongest roller-mop robots you can buy in the UK this month; at full price, compare it with the C28.",warn:"",
+ verdict:"One of the strongest roller-mop robots you can buy; at £999 in the UK, compare it with the C28, which is far cheaper this month.",warn:"",
  video:null,official:"https://www.anker.com/uk/",
  src:[["Anker eufy UK, Omni E35","https://www.anker.com/uk/products/t210mv11"],["TechRadar, eufy Omni E35 review","https://www.techradar.com/home/robot-vacuums/eufy-omni-e35-review"]],
  shop:{sku:"MRG-EUFY-E35",status:"enquire",shopifyVariant:"",stripeLink:""}},
 
 {id:"eufy-omni-c28",name:"eufy Omni C28",maker:"eufy (Anker)",origin:"China",mono:"C28",hue:"#2E3440",cat:"clean",usd:650,
- price:"£529 (UK, was £649) · $799.99 (US list)",pnote:"Anker eufy UK store · checked 6 Dec 2026",
+ price:"£389 (UK, £260 off at checkout) · $799.99 (US list)",pnote:"Anker eufy UK store · checked 7 Dec 2026",
  summary:"A mid-price robot vacuum with a self-cleaning roller mop, 15,000 Pa suction and a 5-in-1 station, navigating by LiDAR without an on-board camera.",
  best:"Value buyers and privacy-minded homes that want a roller mop",use:["chores"],users:["family","adult","senior"],
  programmable:"No",sub:"No",size:"Robot vacuum + 5-in-1 station",run:"Auto-docks and recharges",
  specs:[["Suction","15,000 Pa"],["Mop","HydroJet self-cleaning roller mop"],["Station","5-in-1: empties, washes, dries, refills"],["Navigation","LiDAR, no on-board camera"]],
  tech:[["Pets","Designed for pet hair"],["Colours","Black or white"]],
  up:["Replacement kit, dust bags, floor cleaning solution (eufy store)"],
- offers:[["NA","$799.99","Best Buy US","https://www.bestbuy.com/product/eufy-robot-vacuum-omni-c28-black/JJ858RG85L","list price · often discounted · checked 7 Dec 2026"],["UK","£529 (was £649)","Anker eufy UK store","https://www.anker.com/uk/products/t211a210","in stock · checked 6 Dec 2026"]],
+ offers:[["NA","$799.99","Best Buy US","https://www.bestbuy.com/product/eufy-robot-vacuum-omni-c28-black/JJ858RG85L","list price · often discounted · checked 7 Dec 2026"],["UK","£389 (was £649, £260 off at checkout)","Anker eufy UK store","https://www.anker.com/uk/products/t211a210","in stock · checked 6 Dec 2026"]],
  reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Roller mop at a mid-range price","No camera on the robot","Frequent discounts"],cons:["Less suction than flagships","Obstacle avoidance is more basic without a camera"],
  verdict:"The best-value roller-mop robot vacuum in the UK, and a good pick if you would rather not have a camera roaming your home.",warn:"",
@@ -2341,7 +2355,7 @@ const R = [
  specs:[["Ages","5 to 14"],["Set-up","Arrives charged and assembled"],["Coding","Wonder (pictures), Blockly (blocks), Blockly Pro (text)"]],
  tech:[["Senses","Responds to voice and sound, avoids obstacles"],["Accessories","Launcher, Sketch Kit, Gripper"]],
  up:["Wonder Pack with three accessories"],
- offers:[["UK","£203.06","RobotShop UK","https://uk.robotshop.com/products/wonder-workshop-dash-robot","restocking soon · checked 6 Dec 2026"],["UK","£175.96 + VAT","Rapid Online","https://rapidonline.com/70-1100","school supplier · checked 6 Dec 2026"],["NA","$189.99 MSRP","Wonder Workshop","https://www.makewonder.com/dash","checked 6 Dec 2026"]],
+ offers:[["UK","£203.06","RobotShop UK","https://uk.robotshop.com/products/wonder-workshop-dash-robot","check stock on the shop page"],["UK","£175.96 + VAT","Rapid Online","https://rapidonline.com/70-1100","school supplier · checked 6 Dec 2026"],["NA","$189.99 MSRP","Wonder Workshop","https://www.makewonder.com/dash","checked 6 Dec 2026"]],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"yes",CN:"check"},
  pros:["No assembly: ready in minutes","Loved in primary schools","Grows with the child"],cons:["Needs a tablet or phone","Needs about 2 × 2 m of floor"],
  verdict:"The best first robot for a 5–8-year-old.",warn:"",
@@ -2818,7 +2832,8 @@ function priceFor(r,k=S.region,cur=S.cur){
 /* Stock / availability for a region, from the shop listing first, then the region status. */
 function avail(r,k){if(!k)return null;if(QUOTE.has(r.id))return "quote";
   const o=shopOffers(r,k)[0];const t=o?(o.o[1]+" "+(o.o[4]||"")).toLowerCase():"";
-  if(/out of stock|restock|back-order|backorder/.test(t))return "out";if(/last few|last items/.test(t))return "low";if(/pre-order/.test(t))return "pre";
+  /* Stock changes daily and we cannot check every shop every day, so no "out of stock" or "last few" badges: only pre-orders, which the maker states. */
+  if(/pre-order/.test(t))return "pre";
   if(o&&o.p.c!==REGCUR[k]&&/dap|ships to|import/.test(t))return "imp";
   return r.reg[k];}
 const NOWST=["yes","dist","low","imp"];
@@ -2835,9 +2850,20 @@ const RANKS=[["Gifts for kids",["ozobot-evo","wonder-dash","mbot2"]],["Robot vac
 const VIDS=[["71_w-KbxrhA","A robot vacuum that climbs stairs: Roborock Saros Rover"],["HcffUEFwv1g","A robot dog that fetches popcorn"],["FTnh5sGBQjU","Eight Unitree robots dance from one sentence"],["d2bxgj2vArg","A robot that cleans your windows: Ecovacs Winbot"],["F4rxEp8C3yE","A robot tidies a whole flat on its own"],["qguxAC0qC8U","Robots doing taekwondo and K-pop"]];
 const thumb=id=>{const r=byId(id),p=r&&ph(r)[0];return p?`<img src="${esc(p[0])}" alt="${esc(r.name)}" loading="lazy">`:"";};
 const shortPrice=r=>{const m=String(priceFor(r).main||"");return m.split(/ · | \(/)[0];};
-function renderGiftWall(){const el=$("#giftwall");if(!el)return;let fl=FEATURED.map(byId).filter(Boolean);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}
-  el.innerHTML=fl.slice(0,9).map(r=>{const p=ph(r)[0];return p?`<button type="button" data-open="${r.id}" aria-label="${esc(r.name)}"><img src="${esc(p[0])}" alt="${esc(r.name)}" loading="lazy"><span class="pz">${esc(shortPrice(r))}</span></button>`:"";}).join("");bindOpen(el);
-  const d=Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5);if(d>0&&d<=60)$("#gw-k").textContent=`${d} days to Christmas · tap for prices near you`;}
+let SPOT={i:0,list:[],t:null};
+function spotShow(n){const L=SPOT.list;if(!L.length)return;SPOT.i=(n+L.length)%L.length;const r=L[SPOT.i],p=ph(r)[0],b=bestOffer(r);
+  const d=Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5);
+  $("#spot").innerHTML=`<div class="spot-img"><img src="${esc(p[0])}" alt="${esc(r.name)}"></div>
+   <div class="spot-meta"><span class="spot-chip">${d>0&&d<=60?`🎄 ${d} days to Christmas`:"Top pick"}</span><span class="spot-n">${SPOT.i+1} / ${L.length}</span></div>
+   <h3>${esc(r.name)}</h3><p class="spot-why">${esc(r.best)}</p>
+   <div class="spot-buy"><b>${esc(shortPrice(r))}</b>${b?`<a class="btn btn-primary" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">See deal ↗</a>`:""}<button type="button" class="btn btn-ghost" data-open="${r.id}">Details</button></div>`;
+  bindOpen($("#spot"));$$("#spotdots button").forEach((x,k)=>{x.classList.toggle("on",k===SPOT.i);x.setAttribute("aria-selected",k===SPOT.i)});}
+function spotPlay(){clearInterval(SPOT.t);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;SPOT.t=setInterval(()=>spotShow(SPOT.i+1),5000);}
+function renderGiftWall(){const el=$("#spot");if(!el)return;let fl=FEATURED.map(byId).filter(r=>r&&ph(r)[0]);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}
+  SPOT.list=fl.slice(0,6);$("#spotdots").innerHTML=SPOT.list.map((r,k)=>`<button type="button" role="tab" aria-label="${esc(r.name)}"><img src="${esc(ph(r)[0][0])}" alt=""></button>`).join("");
+  $$("#spotdots button").forEach((x,k)=>x.addEventListener("click",()=>{spotShow(k);spotPlay();}));
+  const box=$("#spotbox");if(box&&!box.dataset.b){box.dataset.b=1;box.addEventListener("mouseenter",()=>clearInterval(SPOT.t));box.addEventListener("mouseleave",spotPlay);box.addEventListener("focusin",()=>clearInterval(SPOT.t));}
+  spotShow(Math.min(SPOT.i,SPOT.list.length-1));spotPlay();}
 function renderRanks(){const el=$("#ranks");if(!el)return;el.innerHTML=popCard()+RANKS.map(([t,l])=>{const ids=Array.isArray(l)?l:(l[S.region==="NA"?"NA":"UK"]);return `<div class="rank"><h3>${esc(t)}</h3><ol>${ids.map((id,i)=>{const r=byId(id);if(!r)return "";const b=bestOffer(r);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}</small></span></button>${b?`<a class="rdeal" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Deal ↗</a>`:""}</li>`;}).join("")}</ol></div>`;}).join("");bindOpen(el);}
 let POP=null; /* visitors' favourites: internal only (Kenny, 7 Dec) */
 function popCard(){if(!POP)return "";const ids=POP.items.filter(x=>byId(x.id)).slice(0,5);return `<div class="rank pop"><h3>Visitors' favourites${POP.period?` <small>(${esc(POP.period)})</small>`:""}</h3><ol>${ids.map((x,i)=>{const r=byId(x.id);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(r.id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}${x.label?` · ${esc(x.label)}`:""}</small></span></button></li>`;}).join("")}</ol></div>`;}
@@ -2932,7 +2958,7 @@ function renderCmp(){
   const COLS=[["name","Robot"],["cat","Type"],["maker","Maker price"],["usd","In US$"],...(showCur?[["local",`Your price (${S.cur})`]]:[]),["avail","Where sold"],["size","Size / weight"],["run","Runtime"],["programmable","Programmable"],["sub","Subscription"]];
   let l=S.short.size?R.filter(r=>S.short.has(r.id)):[...R];
   l.sort((a,b)=>{const k=cS.k;const v=r=>k==="avail"?STORD.indexOf(avail(r,rk)):["usd","maker","local"].includes(k)?usdOf(r):k==="cat"?CATS[r.cat]:r[k];const va=v(a),vb=v(b);return (typeof va==="number"?va-vb:String(va).localeCompare(String(vb)))*cS.d;});
-  $("#cmp-note").textContent=(S.short.size?`Showing your ${S.short.size} shortlisted robots.`:`Showing every robot.`)+` Where sold: every region, yours outlined. Blue = available, amber = pre-order or last few, red = out of stock, grey = not confirmed.`;
+  $("#cmp-note").textContent=(S.short.size?`Showing your ${S.short.size} shortlisted robots.`:`Showing every robot.`)+` Where sold: every region, yours outlined. Blue = available, amber = pre-order, grey = not confirmed. Check stock on the shop page before you buy.`;
   $("#cmp").innerHTML=`<thead><tr>${COLS.map(([k,t])=>`<th scope="col" data-k="${k}">${esc(t)}${cS.k===k?(cS.d>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${l.map(r=>{const p=priceFor(r,S.region);
     return `<tr><th scope="row"><button type="button" data-open="${r.id}">${esc(r.name)}</button></th><td>${esc(CATS[r.cat])}</td><td class="p">${esc(makerP(r))}</td><td class="p">${esc(usdP(r))}</td>${showCur?`<td class="p">${esc(p.main)}<small>${esc(p.sub)}</small></td>`:""}<td><span class="chips7">${Object.keys(REGIONS).map(k=>{const s=avail(r,k);return `<span class="tag st-${s}${k===rk?" me":""}" title="${esc(REGIONS[k].label)}: ${esc(ST[s])}">${REGIONS[k].short}</span>`;}).join("")}</span></td><td>${esc(r.size)}</td><td>${esc(r.run)}</td><td>${esc(r.programmable)}</td><td>${esc(r.sub)}</td></tr>`;}).join("")}</tbody>`;
   $$("#cmp thead th").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;cS=cS.k===k?{k,d:-cS.d}:{k,d:1};renderCmp();}));
