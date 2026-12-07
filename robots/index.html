@@ -3042,5 +3042,8 @@ updFx();renderFilters();renderAll();saveBag();calc();route();
     try{const j=await (await fetch(u)).json();if(j&&j.rates&&j.rates.USD&&j.rates.GBP){RATES.perEUR={...RATES.perEUR,...j.rates,EUR:1};RATES.date=new Date(j.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});RATES.live=true;updFx();calc();renderAll();return;}}catch(e){}}})();
 }
 </script>
+<a id="totop" href="#" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Top</a>
+<style>#totop{position:fixed;right:16px;bottom:84px;z-index:60;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:10px 14px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}#totop.on{opacity:1;pointer-events:auto}@media(min-width:861px){#totop{bottom:22px}}</style>
+<script>(function(){var t=document.getElementById("totop");function f(){t.classList.toggle("on",(document.documentElement.scrollTop||document.body.scrollTop)>250)}addEventListener("scroll",f,{passive:true});f()})();</script>
 </body>
 </html>
