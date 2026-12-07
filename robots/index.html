@@ -565,6 +565,25 @@ form.enq details.more>*:not(summary){margin-top:10px}
   .steps3{grid-template-columns:1fr}
 }
 @media (max-width:390px){.regbtn svg{display:none}.regbtn{padding-inline:10px!important;gap:0!important}.logo svg{width:32px;height:32px}.logo{gap:7px}.top .wrap{gap:8px}}
+
+.giftwall .gw-head{display:flex;gap:12px;align-items:center}.giftwall .gw-head svg{width:48px;height:48px;flex:none}.giftwall .gw-head b{display:block;font:700 1.05rem var(--disp);color:var(--ink)}.giftwall .gw-head span{color:var(--muted);font-size:.85rem}
+.gw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gw button{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;aspect-ratio:1;overflow:hidden;cursor:pointer}.gw button:hover{border-color:var(--yellow)}.gw img{width:100%;height:100%;object-fit:contain;padding:8px 8px 22px;transition:transform .3s}.gw button:hover img{transform:scale(1.06)}
+.gw .pz{position:absolute;left:6px;bottom:6px;background:rgba(11,15,23,.88);color:#fff;font:700 .7rem var(--mono,monospace);padding:2px 6px;border-radius:6px;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search{position:relative}.mic{flex:none;width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);color:var(--cyan);display:grid;place-items:center;cursor:pointer;margin-right:6px}.mic svg{width:20px;height:20px}.mic.on{background:#ff4d4d;color:#fff;border-color:#ff4d4d;animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,77,77,.2)}}
+.xt{display:flex;gap:6px;margin:0 0 12px}.xt img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.need img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-radius:10px;padding:8px;margin-bottom:4px}.need{min-height:0}
+#guidelist a .gimg{display:block;height:120px;margin:-18px -18px 14px;background:#fff;border-radius:14px 14px 0 0;overflow:hidden}#guidelist a .gimg img{width:100%;height:100%;object-fit:contain;padding:10px}
+.ranks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rank{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}.rank h3{font:700 1.05rem var(--disp);margin:0 0 12px}.rank ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rank li button{display:grid;grid-template-columns:28px 60px 1fr;gap:10px;align-items:center;width:100%;background:none;border:1px solid transparent;border-radius:12px;padding:6px;text-align:left;color:var(--ink);cursor:pointer}.rank li button:hover{border-color:var(--cyan)}.rank .n{font:800 1.3rem var(--disp);color:var(--yellow)}.rank img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}.rank b{display:block;font-size:.95rem}.rank small{color:var(--muted);font-size:.8rem}
+.vids{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.vid9{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);cursor:pointer;padding:0}.vid9 img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .3s}.vid9:hover img{transform:scale(1.04)}.vid9 .pl{position:absolute;inset:0;display:grid;place-items:center}.vid9 .pl i{width:54px;height:54px;border-radius:99px;background:rgba(255,214,0,.95);display:grid;place-items:center}.vid9 .pl i:after{content:"";border-left:16px solid #1A1200;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}.vid9 .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font:600 .8rem/1.3 var(--body);text-align:left}.vid9 iframe{width:100%;height:100%;border:0}
+@media(max-width:860px){.ranks{grid-template-columns:1fr}.vids{grid-template-columns:repeat(6,46%);overflow-x:auto;scroll-snap-type:x mandatory}.vid9{scroll-snap-align:start}.gw{grid-template-columns:repeat(3,1fr)}}
+
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 75% 35%,#000 15%,transparent 70%);mask-image:radial-gradient(ellipse at 75% 35%,#000 15%,transparent 70%);animation:gridmove 18s linear infinite;pointer-events:none}
+@keyframes gridmove{to{background-position:44px 44px}}
+.gw button{animation:rise .5s both}.gw button:nth-child(2){animation-delay:.05s}.gw button:nth-child(3){animation-delay:.1s}.gw button:nth-child(4){animation-delay:.15s}.gw button:nth-child(5){animation-delay:.2s}.gw button:nth-child(6){animation-delay:.25s}.gw button:nth-child(7){animation-delay:.3s}.gw button:nth-child(8){animation-delay:.35s}.gw button:nth-child(9){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.giftwall{box-shadow:0 0 0 1px rgba(255,214,0,.15),0 20px 60px -20px rgba(0,229,255,.25)}
+@media(prefers-reduced-motion:reduce){.hero:before,.gw button{animation:none}}
+@media(max-width:760px){.hero .host.giftwall{display:grid;padding:14px;gap:12px}.hero .heroshots{display:none}.gw button:nth-child(n+7){display:none}.giftwall .gw-head svg{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -633,18 +652,13 @@ form.enq details.more>*:not(summary){margin-top:10px}
         <h1 id="hero-h1">Robot gifts they'll never forget. <em>Best Christmas prices, compared.</em></h1>
         <p class="lead" id="hero-lead">Real prices from trusted shops near you, delivered in time for Christmas.</p>
         <div class="hero-cta"><a class="btn btn-primary" href="#xmas-h" id="hero-cta1">See Christmas gift picks</a><a class="btn btn-ghost" href="#finder">Help me choose</a></div>
-        <form class="search" id="homesearch" role="search"><svg aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="hq">Search robots</label><input id="hq" type="search" placeholder="Search: robot dog, Unitree, humanoid…" autocomplete="off"><button class="btn btn-cyan" type="submit">Search</button></form>
+        <form class="search" id="homesearch" role="search"><svg aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="hq">Search robots</label><input id="hq" type="search" placeholder="Search: robot dog, Unitree, humanoid…" autocomplete="off"><button class="mic" type="button" id="mic" aria-label="Search by voice" title="Search by voice" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z" fill="currentColor"/></svg></button><button class="btn btn-cyan" type="submit">Search</button></form>
         <div class="heroshots" id="heroshots" aria-label="Featured robots"></div>
         <div class="trust"><span>Prices from named sellers</span><span>Official photos &amp; 360° views</span><span>Shops in 7 regions</span></div>
       </div>
-      <aside class="host" aria-label="Your guide">
-        <div class="host-top"><svg aria-hidden="true"><use href="#jamcat"/></svg><p><b>Hi, I'm Jamcat.</b> I'm the robot cat who runs this guide. Tell me what you want a robot for and I'll shortlist the best three for you, with real prices where you live.</p></div>
-        <div class="stats">
-          <div class="stat"><b>£ $ €</b><span>prices in your currency</span></div>
-          <div class="stat"><b>Shops</b><span>named sellers near you</span></div>
-          <div class="stat"><b>360°</b><span>views and photos</span></div>
-          <div class="stat"><b>Expert</b><span>verdicts and guides</span></div>
-        </div>
+      <aside class="host giftwall" aria-label="Most-wanted robot gifts">
+        <div class="gw-head"><svg aria-hidden="true"><use href="#jamcat"/></svg><div><b>This week's most-wanted gifts</b><span id="gw-k">Tap a robot for prices near you</span></div></div>
+        <div class="gw" id="giftwall"></div>
         <a class="btn btn-primary" href="#finder">Find my robot in 60 seconds</a>
       </aside>
     </div>
@@ -662,6 +676,21 @@ form.enq details.more>*:not(summary){margin-top:10px}
     <div class="wrap">
       <div class="sec-head"><span class="kicker">Gift picks</span><h2 id="feat-h">Top robot gifts this Christmas</h2><p class="lead">Our most-wanted picks, with prices from sellers in your region. Swipe for more.</p></div>
       <div class="feat" id="feat"></div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="rank-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Editor's ranking</span><h2 id="rank-h">Christmas 2026 top three</h2><p class="lead">The robots we would buy first in each category, with prices from shops in your region.</p></div>
+      <div class="ranks" id="ranks"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="vid-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Watch</span><h2 id="vid-h">See robots in action</h2><p class="lead">Short clips from our channel, Mino AI. Tap to play.</p></div>
+      <div class="vids" id="vids"></div>
+      <p style="margin-top:16px"><a class="btn btn-ghost" href="https://www.youtube.com/@MinoAINews/shorts" target="_blank" rel="noopener">More robot videos on YouTube ↗</a></p>
     </div>
   </section>
 
@@ -2734,13 +2763,29 @@ const noDate=t=>String(t).replace(/\s*·?\s*checked\s+\d{1,2}\s+\w+\s+\d{4}/gi,"
 /* Shop link details for click tracking (read by the live site's jrg.js). */
 window.JRG_OFFMAP={};R.forEach(r=>r.offers.forEach(o=>{if(/^https?:/.test(o[3])&&!window.JRG_OFFMAP[o[3]])window.JRG_OFFMAP[o[3]]={robot_id:r.id,robot_name:r.name,shop:o[2],shop_region:o[0],price:String(o[1]).slice(0,40)};}));
 /* ===== home ===== */
-$("#needs").innerHTML=NEEDS.map(n=>{const c=R.filter(r=>r.cat===n.k).length;return `<button type="button" class="need" data-cat="${n.k}">${ico(n.icon)}<b>${esc(n.t)}</b><span>${esc(n.d)}</span></button>`;}).join("");
+const XTHUMB={"robot-gifts-christmas-us":["ozobot-evo","eilik","loona"],"robot-gifts-christmas":["ozobot-evo","eilik","loona"],"last-minute-robot-gifts":["dog-e","mbot2","moflin"],"robot-gifts-for-parents":["eufy-omni-c28","moflin","ebo-air-2-plus"],"best-robot-vacuum-us":["roborock-saros-20","narwal-freo-20","eufy-omni-c28"],"best-robot-vacuum-uk":["roborock-saros-20","eufy-omni-c28","ecovacs-t90-pro-omni"]};
+const NEEDIMG={clean:"eufy-omni-c28",pet:"loona",learn:"mbot2",garden:"mammotion-luba-mini-2",desk:"eilik",home:"ebo-air-2-plus",dog:"unitree-go2",humanoid:"unitree-g1"};
+const GIMG={"best-first-robot":"eilik","best-robot-vacuum-uk":"roborock-saros-20","robot-gifts-christmas-us":"ozobot-evo","robot-gifts-christmas":"loona","robot-gifts-for-parents":"moflin","best-robot-vacuum-us":"narwal-freo-20","second-robot":"ebo-air-2-plus","best-coding-robots-kids":"mbot2","best-robots-for-developers":"reachy-mini"};
+const RANKS=[["Gifts for kids",["ozobot-evo","wonder-dash","mbot2"]],["Robot vacuums",{UK:["roborock-saros-20","eufy-omni-c28","ecovacs-t90-pro-omni"],NA:["roborock-saros-20","narwal-freo-20","eufy-omni-c28"]}],["Robot pets and companions",["loona","moflin","eilik"]]];
+const VIDS=[["71_w-KbxrhA","A robot vacuum that climbs stairs: Roborock Saros Rover"],["HcffUEFwv1g","A robot dog that fetches popcorn"],["FTnh5sGBQjU","Eight Unitree robots dance from one sentence"],["d2bxgj2vArg","A robot that cleans your windows: Ecovacs Winbot"],["F4rxEp8C3yE","A robot tidies a whole flat on its own"],["qguxAC0qC8U","Robots doing taekwondo and K-pop"]];
+const thumb=id=>{const r=byId(id),p=r&&ph(r)[0];return p?`<img src="${esc(p[0])}" alt="${esc(r.name)}" loading="lazy">`:"";};
+const shortPrice=r=>{const m=String(priceFor(r).main||"");return m.split(/ · | \(/)[0];};
+function renderGiftWall(){const el=$("#giftwall");if(!el)return;let fl=FEATURED.map(byId).filter(Boolean);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}
+  el.innerHTML=fl.slice(0,9).map(r=>{const p=ph(r)[0];return p?`<button type="button" data-open="${r.id}" aria-label="${esc(r.name)}"><img src="${esc(p[0])}" alt="${esc(r.name)}" loading="lazy"><span class="pz">${esc(shortPrice(r))}</span></button>`:"";}).join("");bindOpen(el);
+  const d=Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5);if(d>0&&d<=60)$("#gw-k").textContent=`${d} days to Christmas · tap for prices near you`;}
+function renderRanks(){const el=$("#ranks");if(!el)return;el.innerHTML=RANKS.map(([t,l])=>{const ids=Array.isArray(l)?l:(l[S.region==="NA"?"NA":"UK"]);return `<div class="rank"><h3>${esc(t)}</h3><ol>${ids.map((id,i)=>{const r=byId(id);return r?`<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}</small></span></button></li>`:"";}).join("")}</ol></div>`;}).join("");bindOpen(el);}
+function renderVids(){const el=$("#vids");if(!el)return;el.innerHTML=VIDS.map(([id,t])=>`<button type="button" class="vid9" data-vid="${id}" aria-label="Play: ${esc(t)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"><i></i></span><span class="cap">${esc(t)}</span></button>`).join("");
+  $$(".vid9",el).forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.vid;b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(b.getAttribute("aria-label"))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;try{window.dataLayer&&dataLayer.push({event:"video_play",video_id:id});}catch(e){}},{once:true}));}
+(function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$("#mic");if(!SR||!m)return;m.hidden=false;let rec=null;m.addEventListener("click",()=>{if(rec){rec.stop();return;}rec=new SR();rec.lang=S.region==="NA"?"en-US":"en-GB";rec.interimResults=false;rec.maxAlternatives=1;m.classList.add("on");
+  rec.onresult=e=>{const t=e.results[0][0].transcript.replace(/[.?!]$/,"");$("#hq").value=t;const f=$("#homesearch");f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true}));try{window.dataLayer&&dataLayer.push({event:"voice_search",search_term:t});}catch(e){}};
+  rec.onend=()=>{m.classList.remove("on");rec=null;};rec.onerror=()=>{m.classList.remove("on");rec=null;};rec.start();});})();
+$("#needs").innerHTML=NEEDS.map(n=>{const c=R.filter(r=>r.cat===n.k).length;return `<button type="button" class="need" data-cat="${n.k}">${NEEDIMG[n.k]?thumb(NEEDIMG[n.k]):ico(n.icon)}<b>${esc(n.t)}</b><span>${esc(n.d)}</span></button>`;}).join("");
 $("#who").innerHTML=WHO.map(w=>`<button type="button" data-who="${w.k}"><b>${esc(w.t)}</b><span>${esc(w.d)}</span></button>`).join("");
 $$("#who button").forEach(b=>b.addEventListener("click",()=>{S.who=b.dataset.who;S.cat="all";S.q="";$("#q").value="";track("filter_use",{filter_name:"who",filter_value:S.who});go("robots");renderFilters();renderGrid();}));
 const GUIDES=[["First robot","best-first-robot","Best robot for first-time buyers","What to buy first, at every budget, and what to avoid."],["First robot","best-robot-vacuum-uk","Best robot vacuum UK 2026","The robot vacuums worth buying now, from under £600 to flagship."],["Christmas gifts","robot-gifts-christmas-us","Robot gifts for Christmas (US)","By age and budget, with US prices and last order dates."],["Christmas gifts","robot-gifts-christmas","Robot gifts for Christmas (UK)","By age and budget, with Royal Mail last posting dates."],["Christmas gifts","robot-gifts-for-parents","Robot gifts for parents and grandparents","Useful, simple and no subscription."],["First robot","best-robot-vacuum-us","Best robot vacuum (US) 2026","Self-cleaning roller mops from $799."],["Second robot","second-robot","Your second robot: what to buy next","Already own a robot vacuum? The best next step."],["Second robot","best-coding-robots-kids","Best coding robots for kids","By age: 5+, 8+, 10+ and teens."],["Pros & developers","best-robots-for-developers","Best robots for makers and AI developers","Open-source, ROS and Python robots that you can program."]];
 const ACADEMY=[["Level 1 · Beginner","how-do-robots-move","How do robots move?","Wheels, legs, arms and joints, explained simply."],["Level 1 · Beginner","how-do-robots-think","How do robots think?","Rules, maps, AI and language models in plain English."],["Level 2 · Explorer","how-robots-work","How a robot really works","Sensors, the SoC-plus-MCU chip layout, SLAM and actuators."],["Level 2 · Explorer","do-robots-spy-on-you","Will a robot spy on you?","Real hacking and data cases, UK law and a privacy checklist."],["Level 2 · Explorer","ai-robot-toys-kids-safety","Will an AI robot say something bad to my child?","What testers found and how to set robots up safely."],["Level 3 · Expert","how-robots-think-and-learn","How robots think and learn","Simulation, reinforcement learning and VLA robot brains."],["Level 3 · Expert","robot-research-library","Robot research library","The landmark papers from ETH, Stanford, DeepMind and NVIDIA."],["Level 3 · Expert","state-of-robotics-2026","State of robotics 2026","5 million factory robots, the humanoid race, predictions to 2030."],["Level 3 · Expert","future-of-robots","What robots will do next","Carers, storytellers, printed houses, AI-designed cars."]];
 $("#acadlist").innerHTML=ACADEMY.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
-$("#guidelist").innerHTML=GUIDES.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
+$("#guidelist").innerHTML=GUIDES.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}">${GIMG[s]?`<span class="gimg">${thumb(GIMG[s])}</span>`:""}<span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 $$("#needs .need").forEach(b=>b.addEventListener("click",()=>{S.cat=b.dataset.cat;S.q="";$("#q").value="";go("robots");renderFilters();renderGrid();}));
 function renderPicks(){$("#picks").innerHTML=PICKS.map(([l,id,why])=>{const r=byId(id);return `<article class="pickc"><span class="lbl">${esc(l)}</span><h3>${esc(r.name)}</h3><p>${esc(why)}</p><span class="pr">${esc(priceFor(r).main)}</span><button class="btn btn-ghost" type="button" data-open="${r.id}">View robot</button>${(()=>{const b=bestOffer(r);return b?`<a class="bp" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Buy at ${esc(b[2])} ↗</a>`:"";})()}</article>`;}).join("");bindOpen($("#picks"));}
 $("#watch").innerHTML=WATCH.map(w=>`<article><h3>${esc(w.n)}</h3><span class="when">${esc(w.w)}</span><p>${esc(w.d)}</p></article>`).join("");
@@ -3033,10 +3078,11 @@ function renderXmas(){const el=$("#xmaslist");if(!el)return;const G="https://jae
    ["Running late?","last-minute-robot-gifts","Last-minute robot gifts","Still arrive by 25 December, US and UK."],
    ["For parents","robot-gifts-for-parents","Gifts for parents and grandparents","Useful, simple and no subscription."],
    us?["Family gift","best-robot-vacuum-us","Best robot vacuums","Self-cleaning roller mops from $799."]:["Family gift","best-robot-vacuum-uk","Best robot vacuums","From under £600 to flagship."]];
-  el.innerHTML=c.map(([l,s,t,x])=>`<a href="${G}${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(x)}</span></a>`).join("");}
-function renderAll(){renderXmas();setBudLabels();renderFilters();renderFeat();renderPicks();renderGrid();renderCmp();presetFinderRegion();renderFinder();if(S.view==="buy")renderSide();}
+  el.innerHTML=c.map(([l,s,t,x])=>`<a href="${G}${s}/" data-guide="${s}"><span class="xt">${(XTHUMB[s]||[]).map(thumb).join("")}</span><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(x)}</span></a>`).join("");}
+
+function renderAll(){renderXmas();renderGiftWall();renderRanks();setBudLabels();renderFilters();renderFeat();renderPicks();renderGrid();renderCmp();presetFinderRegion();renderFinder();if(S.view==="buy")renderSide();}
 $("#regname").textContent=regLabel();$("#c-home").value=S.cur;if(S.region){$("#mine-l").textContent=`Sold in ${REGIONS[S.region].label}`;const c=REGIONS[S.region];$("#c-tax").value=c.tax;$("#c-taxhint").textContent=c.taxHint;}
-updFx();renderFilters();renderAll();saveBag();calc();route();
+updFx();renderFilters();renderAll();renderVids();saveBag();calc();route();
 /* Today's ECB rates on your own website (the Claude preview blocks outside requests, so it keeps the rates above). */
 (async()=>{if(!/^https?:$/.test(location.protocol)||/claude|anthropic/i.test(location.hostname))return;
   for(const u of ["https://api.frankfurter.dev/v1/latest?base=EUR","https://api.frankfurter.app/latest?from=EUR"]){
