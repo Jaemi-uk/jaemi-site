@@ -16,8 +16,10 @@
      - Leave value/wrap empty ("") until you are approved. Empty = normal shop link.
   */
   var AFFILIATES = {
-    "www.amazon.co.uk":   { param: "tag", value: "" },        // Amazon Associates UK: your tag, e.g. jaemi-21
-    "www.amazon.com":     { param: "tag", value: "" },        // Amazon Associates US: your tag, e.g. jaemi-20
+    "www.amazon.co.uk":   { param: "tag", value: "jaemirobot-21" },        // Amazon Associates UK: your tag, e.g. jaemi-21
+    "www.amazon.com":     { param: "tag", value: "jaemirobot-20" },
+    "amazon.co.uk":       { param: "tag", value: "jaemirobot-21" },
+    "amazon.com":         { param: "tag", value: "jaemirobot-20" },        // Amazon Associates US: your tag, e.g. jaemi-20
     "uk.roborock.com":    { wrap: "" },                        // Roborock (Webgains/Awin): tracking link with {url}
     "dreamestore.co.uk":  { wrap: "" },                        // Dreame UK
     "www.anker.com":      { wrap: "" },                        // eufy / Anker UK
