@@ -169,7 +169,7 @@ section.alt{background:var(--bg2);border-block:1px solid var(--line)}
 /* need tiles + picks */
 .needs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.who button{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;cursor:pointer;color:var(--ink)}.who button:hover{border-color:var(--yellow)}.who b{display:block;font:700 1rem var(--disp)}.who span{color:var(--muted);font-size:.84rem}
-.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.guides a{display:block;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}.guides a:hover{border-color:var(--cyan)}.guides .lvl{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}.guides b{display:block;font:700 1.02rem/1.3 var(--disp);margin:6px 0}.guides span{color:var(--muted);font-size:.86rem}
+.xmas .guides a{border-color:rgba(230,80,80,.45)}.xmas .guides a:hover{border-color:#ff6b6b}.xmas{padding-top:8px}.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.guides a{display:block;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}.guides a:hover{border-color:var(--cyan)}.guides .lvl{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}.guides b{display:block;font:700 1.02rem/1.3 var(--disp);margin:6px 0}.guides span{color:var(--muted);font-size:.86rem}
 @media (max-width:860px){.who,.guides{grid-template-columns:1fr 1fr}}@media (max-width:560px){.who,.guides{grid-template-columns:1fr}}
 .need{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px}
 .need:hover{border-color:var(--cyan)}
@@ -650,9 +650,16 @@ form.enq details.more>*:not(summary){margin-top:10px}
     </div>
   </section>
 
+  <section class="xmas" aria-labelledby="xmas-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker" id="xmas-k">Christmas 2026</span><h2 id="xmas-h">Robot gifts that still arrive for Christmas</h2><p class="lead" id="xmas-lead"></p></div>
+      <div class="guides" id="xmaslist"></div>
+    </div>
+  </section>
+
   <section class="feat-sec" aria-labelledby="feat-h">
     <div class="wrap">
-      <div class="sec-head"><span class="kicker">Featured</span><h2 id="feat-h">Featured robots this week</h2><p class="lead">Popular picks with live prices from sellers in your region. Swipe for more.</p></div>
+      <div class="sec-head"><span class="kicker">Gift picks</span><h2 id="feat-h">Top robot gifts this Christmas</h2><p class="lead">Our most-wanted picks, with prices from sellers in your region. Swipe for more.</p></div>
       <div class="feat" id="feat"></div>
     </div>
   </section>
@@ -1256,7 +1263,7 @@ const BASE = {"eufy-omni-e35":[749,"GBP"],"eufy-omni-c28":[529,"GBP"],"mova-v70-
 const QUOTE = new Set(["spot","ameca","rb-y1"]);
 /* FEATURED: the robots in the "Featured" row on the home page, in order.
    Put robots whose shops pay you commission first. They are labelled "Featured". */
-const FEATURED = ["roborock-saros-20","dreame-matrix10-ultra","ecovacs-t90-pro-omni","loona","eilik","ebo-air-2-plus","navimow-i2-lidar","mammotion-luba-mini-2","moflin","mbot2"];
+const FEATURED = ["ozobot-evo","eufy-omni-e35","loona","eilik","narwal-freo-20","wonder-dash","eufy-omni-c28","moflin","mova-v70-ultra-complete","mbot2","ecovacs-t90-pro-omni","roborock-saros-20","miko-3","dreame-matrix10-ultra"];
 /* VERSIONS (child SKUs): each robot is the parent; these are the versions, sizes or colours you can buy.
    [version name, price as the seller writes it, short note] */
 const VARIANTS = {
@@ -2059,7 +2066,7 @@ const R = [
  specs:[["Suction","35,000 Pa peak"],["Mop","HydroJet 2.0 self-cleaning roller mop"],["Corners","CornerRover true corner coverage"],["Station","ThermoFresh hot wash-and-dry"]],
  tech:[["Obstacles","AI See 3.0 obstacle avoidance (camera)"],["Brushes","DuoSpiral detangle brushes"],["Filtration","AeroTurbo 2.0 multi-cyclone"]],
  up:["Replacement accessory kit, dust bags and floor cleaner (eufy store)"],
- offers:[["UK","£749 (was £999, with eufy's current code)","Anker eufy UK store","https://www.anker.com/uk/products/t210mv11","in stock · checked 6 Dec 2026"]],
+ offers:[["NA","$1,299.99","Anker eufy US store","https://www.eufy.com/products/t210m111-eufy-robot-vacuum-omni-e35","list price · check the ship date · checked 7 Dec 2026"],["UK","£749 (was £999, with eufy's current code)","Anker eufy UK store","https://www.anker.com/uk/products/t210mv11","in stock · checked 6 Dec 2026"]],
  reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Very strong suction for the price","Roller mop cleans itself as it works","Hot-water wash and hot-air dry"],cons:["UK deal depends on a time-limited code","Large station","Has a camera: review privacy settings"],
  verdict:"At £749 this is one of the strongest roller-mop robots you can buy in the UK this month; at full price, compare it with the C28.",warn:"",
@@ -2075,7 +2082,7 @@ const R = [
  specs:[["Suction","15,000 Pa"],["Mop","HydroJet self-cleaning roller mop"],["Station","5-in-1: empties, washes, dries, refills"],["Navigation","LiDAR, no on-board camera"]],
  tech:[["Pets","Designed for pet hair"],["Colours","Black or white"]],
  up:["Replacement kit, dust bags, floor cleaning solution (eufy store)"],
- offers:[["UK","£529 (was £649)","Anker eufy UK store","https://www.anker.com/uk/products/t211a210","in stock · checked 6 Dec 2026"]],
+ offers:[["NA","$799.99","Best Buy US","https://www.bestbuy.com/product/eufy-robot-vacuum-omni-c28-black/JJ858RG85L","list price · often discounted · checked 7 Dec 2026"],["UK","£529 (was £649)","Anker eufy UK store","https://www.anker.com/uk/products/t211a210","in stock · checked 6 Dec 2026"]],
  reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Roller mop at a mid-range price","No camera on the robot","Frequent discounts"],cons:["Less suction than flagships","Obstacle avoidance is more basic without a camera"],
  verdict:"The best-value roller-mop robot vacuum in the UK, and a good pick if you would rather not have a camera roaming your home.",warn:"",
@@ -2728,7 +2735,7 @@ window.JRG_OFFMAP={};R.forEach(r=>r.offers.forEach(o=>{if(/^https?:/.test(o[3])&
 $("#needs").innerHTML=NEEDS.map(n=>{const c=R.filter(r=>r.cat===n.k).length;return `<button type="button" class="need" data-cat="${n.k}">${ico(n.icon)}<b>${esc(n.t)}</b><span>${esc(n.d)}</span></button>`;}).join("");
 $("#who").innerHTML=WHO.map(w=>`<button type="button" data-who="${w.k}"><b>${esc(w.t)}</b><span>${esc(w.d)}</span></button>`).join("");
 $$("#who button").forEach(b=>b.addEventListener("click",()=>{S.who=b.dataset.who;S.cat="all";S.q="";$("#q").value="";track("filter_use",{filter_name:"who",filter_value:S.who});go("robots");renderFilters();renderGrid();}));
-const GUIDES=[["First robot","best-first-robot","Best robot for first-time buyers","What to buy first, at every budget, and what to avoid."],["First robot","best-robot-vacuum-uk","Best robot vacuum UK 2026","The robot vacuums worth buying now, from under £600 to flagship."],["First robot","robot-gifts-christmas","Robot gift guide for Christmas","Robot gifts by age and budget that arrive in time."],["Second robot","second-robot","Your second robot: what to buy next","Already own a robot vacuum? The best next step."],["Second robot","best-coding-robots-kids","Best coding robots for kids","By age: 5+, 8+, 10+ and teens."],["Pros & developers","best-robots-for-developers","Best robots for makers and AI developers","Open-source, ROS and Python robots that you can program."]];
+const GUIDES=[["First robot","best-first-robot","Best robot for first-time buyers","What to buy first, at every budget, and what to avoid."],["First robot","best-robot-vacuum-uk","Best robot vacuum UK 2026","The robot vacuums worth buying now, from under £600 to flagship."],["Christmas gifts","robot-gifts-christmas-us","Robot gifts for Christmas (US)","By age and budget, with US prices and last order dates."],["Christmas gifts","robot-gifts-christmas","Robot gifts for Christmas (UK)","By age and budget, with Royal Mail last posting dates."],["Christmas gifts","robot-gifts-for-parents","Robot gifts for parents and grandparents","Useful, simple and no subscription."],["First robot","best-robot-vacuum-us","Best robot vacuum (US) 2026","Self-cleaning roller mops from $799."],["Second robot","second-robot","Your second robot: what to buy next","Already own a robot vacuum? The best next step."],["Second robot","best-coding-robots-kids","Best coding robots for kids","By age: 5+, 8+, 10+ and teens."],["Pros & developers","best-robots-for-developers","Best robots for makers and AI developers","Open-source, ROS and Python robots that you can program."]];
 const ACADEMY=[["Level 1 · Beginner","how-do-robots-move","How do robots move?","Wheels, legs, arms and joints, explained simply."],["Level 1 · Beginner","how-do-robots-think","How do robots think?","Rules, maps, AI and language models in plain English."],["Level 2 · Explorer","how-robots-work","How a robot really works","Sensors, the SoC-plus-MCU chip layout, SLAM and actuators."],["Level 2 · Explorer","do-robots-spy-on-you","Will a robot spy on you?","Real hacking and data cases, UK law and a privacy checklist."],["Level 2 · Explorer","ai-robot-toys-kids-safety","Will an AI robot say something bad to my child?","What testers found and how to set robots up safely."],["Level 3 · Expert","how-robots-think-and-learn","How robots think and learn","Simulation, reinforcement learning and VLA robot brains."],["Level 3 · Expert","robot-research-library","Robot research library","The landmark papers from ETH, Stanford, DeepMind and NVIDIA."],["Level 3 · Expert","state-of-robotics-2026","State of robotics 2026","5 million factory robots, the humanoid race, predictions to 2030."],["Level 3 · Expert","future-of-robots","What robots will do next","Carers, storytellers, printed houses, AI-designed cars."]];
 $("#acadlist").innerHTML=ACADEMY.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 $("#guidelist").innerHTML=GUIDES.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
@@ -2737,7 +2744,7 @@ function renderPicks(){$("#picks").innerHTML=PICKS.map(([l,id,why])=>{const r=by
 $("#watch").innerHTML=WATCH.map(w=>`<article><h3>${esc(w.n)}</h3><span class="when">${esc(w.w)}</span><p>${esc(w.d)}</p></article>`).join("");
 $("#homesearch").addEventListener("submit",e=>{e.preventDefault();S.q=$("#hq").value.trim();track("search",{search_term:S.q.slice(0,60),method:"home"});$("#q").value=S.q;S.cat="all";go("robots");renderFilters();renderGrid();});
 
-function renderFeat(){$("#feat").innerHTML=FEATURED.map(byId).filter(Boolean).map(r=>{const p=priceFor(r),st=avail(r,S.region),b=bestOffer(r),img=ph(r)[0];
+function renderFeat(){const fl=FEATURED.map(byId).filter(Boolean);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}$("#feat").innerHTML=fl.map(r=>{const p=priceFor(r),st=avail(r,S.region),b=bestOffer(r),img=ph(r)[0];
   return `<article class="fc"><span class="ftag">Featured</span><button type="button" class="fimg" data-open="${r.id}" aria-label="View ${esc(r.name)}">${img?`<img src="${esc(img[0])}" alt="${esc(r.name)}" loading="lazy">`:""}</button><div class="fb"><h3>${esc(r.name)}</h3><div class="fp">${esc(p.main)}</div><small>${esc(p.sub)}</small><div>${st?tag(st):""}</div><div class="fa">${b?`<a class="btn btn-primary" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">See deal ↗</a>`:""}<button class="btn btn-ghost" type="button" data-open="${r.id}">Details</button></div></div></article>`;}).join("");bindOpen($("#feat"));}
 const HERO=["unitree-g1","unitree-go2","loona","reachy-mini"];
 $("#heroshots").innerHTML=HERO.map(id=>{const r=byId(id),p=ph(r)[0];return r&&p?`<button type="button" data-open="${r.id}" aria-label="View ${esc(r.name)}"><img src="${esc(p[0])}" alt="${esc(r.name)}">${MODELS[r.id]?'<span class="b360">360°</span>':""}<span class="nm">${esc(r.name)}</span></button>`:"";}).join("");bindOpen($("#heroshots"));
@@ -3014,7 +3021,18 @@ function route(){
 window.addEventListener("hashchange",route);
 
 /* ===== init ===== */
-function renderAll(){setBudLabels();renderFilters();renderFeat();renderPicks();renderGrid();renderCmp();presetFinderRegion();renderFinder();if(S.view==="buy")renderSide();}
+function renderXmas(){const el=$("#xmaslist");if(!el)return;const G="https://jaemispace.com/robots/guides/";const d=Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5);const k=S.region;
+  if(d<0||d>60){el.closest("section").hidden=true;return;}
+  $("#xmas-k").textContent=d>0?`${d} days to Christmas`:"Christmas 2026";
+  const L={NA:"Last recommended US ship dates: USPS Ground Advantage 17 Dec, Priority Mail 18 Dec, UPS Next Day Air 23 Dec. Order from maker stores by 11 Dec.",UK:"Royal Mail last posting dates: 2nd Class 18 Dec, Tracked 48 19 Dec, Special Delivery 23 Dec. Order from UK shops by 15 Dec."};
+  $("#xmas-lead").textContent=L[k]||"Order this week: robots shipped across borders can take one to three weeks. Choose a seller in your own country.";
+  const us=k!=="UK";const c=[us?["US gift guide","robot-gifts-christmas-us","Best robot gifts for Christmas (US)","By age and budget, from $45, with last order dates."]:["UK gift guide","robot-gifts-christmas","Best robot gifts for Christmas (UK)","By age and budget, with Royal Mail last posting dates."],
+   ["For parents","robot-gifts-for-parents","Robot gifts for parents and grandparents","Useful, simple and no subscription."],
+   ["For kids","best-coding-robots-kids","Coding robots for kids","Ages 5+, 8+, 10+ and teens."],
+   us?["Family gift","best-robot-vacuum-us","Best robot vacuums (US)","Self-cleaning roller mops from $799."]:["Family gift","best-robot-vacuum-uk","Best robot vacuums (UK)","From under £600 to flagship."],
+   us?["Other region","robot-gifts-christmas","Shopping in the UK?","Our UK gift guide with UK shops."]:["Other region","robot-gifts-christmas-us","Shopping in the US?","Our US gift guide with US prices."]];
+  el.innerHTML=c.map(([l,s,t,x])=>`<a href="${G}${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(x)}</span></a>`).join("");}
+function renderAll(){renderXmas();setBudLabels();renderFilters();renderFeat();renderPicks();renderGrid();renderCmp();presetFinderRegion();renderFinder();if(S.view==="buy")renderSide();}
 $("#regname").textContent=regLabel();$("#c-home").value=S.cur;if(S.region){$("#mine-l").textContent=`Sold in ${REGIONS[S.region].label}`;const c=REGIONS[S.region];$("#c-tax").value=c.tax;$("#c-taxhint").textContent=c.taxHint;}
 updFx();renderFilters();renderAll();saveBag();calc();route();
 /* Today's ECB rates on your own website (the Claude preview blocks outside requests, so it keeps the rates above). */
