@@ -573,7 +573,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
 .xt{display:flex;gap:6px;margin:0 0 12px}.xt img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
 .need img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-radius:10px;padding:8px;margin-bottom:4px}.need{min-height:0}
 #guidelist a .gimg{display:block;height:120px;margin:-18px -18px 14px;background:#fff;border-radius:14px 14px 0 0;overflow:hidden}#guidelist a .gimg img{width:100%;height:100%;object-fit:contain;padding:10px}
-.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.rank.pop{border-color:rgba(255,214,0,.45)}.rank{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}.rank h3{font:700 1.05rem var(--disp);margin:0 0 12px}.rank ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rank li button{display:grid;grid-template-columns:28px 60px 1fr;gap:10px;align-items:center;width:100%;background:none;border:1px solid transparent;border-radius:12px;padding:6px;text-align:left;color:var(--ink);cursor:pointer}.rank li button:hover{border-color:var(--cyan)}.rank .n{font:800 1.3rem var(--disp);color:var(--yellow)}.rank img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}.rank b{display:block;font-size:.95rem}.rank small{color:var(--muted);font-size:.8rem}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.rank.pop{border-color:rgba(255,214,0,.45)}.rank{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}.rank h3{font:700 1.05rem var(--disp);margin:0 0 12px}.rank ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rank li{display:flex;align-items:center;gap:6px}.rank li button{flex:1;display:grid;grid-template-columns:28px 60px 1fr;gap:10px;align-items:center;width:100%;background:none;border:1px solid transparent;border-radius:12px;padding:6px;text-align:left;color:var(--ink);cursor:pointer}.rank li button:hover{border-color:var(--cyan)}.rank .n{font:800 1.3rem var(--disp);color:var(--yellow)}.rank img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}.rank b{display:block;font-size:.95rem}.rank small{color:var(--muted);font-size:.8rem}
 .vids{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.vid9{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);cursor:pointer;padding:0}.vid9 img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .3s}.vid9:hover img{transform:scale(1.04)}.vid9 .pl{position:absolute;inset:0;display:grid;place-items:center}.vid9 .pl i{width:54px;height:54px;border-radius:99px;background:rgba(255,214,0,.95);display:grid;place-items:center}.vid9 .pl i:after{content:"";border-left:16px solid #1A1200;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}.vid9 .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font:600 .8rem/1.3 var(--body);text-align:left}.vid9 iframe{width:100%;height:100%;border:0}
 @media(max-width:860px){.ranks{grid-template-columns:1fr}.vids{grid-template-columns:repeat(6,46%);overflow-x:auto;scroll-snap-type:x mandatory}.vid9{scroll-snap-align:start}.gw{grid-template-columns:repeat(3,1fr)}}
 
@@ -584,6 +584,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
 .giftwall{box-shadow:0 0 0 1px rgba(255,214,0,.15),0 20px 60px -20px rgba(0,229,255,.25)}
 @media(prefers-reduced-motion:reduce){.hero:before,.gw button{animation:none}}
 @media(max-width:760px){.hero .host.giftwall{display:grid;padding:14px;gap:12px}.hero .heroshots{display:none}.gw button:nth-child(n+7){display:none}.giftwall .gw-head svg{width:36px;height:36px}}
+.rdeal{flex:none;background:var(--yellow);color:#1A1200!important;font-weight:800;font-size:.78rem;padding:6px 10px;border-radius:99px;text-decoration:none}.rdeal:hover{filter:brightness(1.08)}
 </style>
 </head>
 <body>
@@ -653,7 +654,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
         <p class="lead" id="hero-lead">Real prices from trusted shops near you, delivered in time for Christmas.</p>
         <div class="hero-cta"><a class="btn btn-primary" href="#xmas-h" id="hero-cta1">See Christmas gift picks</a><a class="btn btn-ghost" href="#finder">Help me choose</a></div>
         <form class="search" id="homesearch" role="search"><svg aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="hq">Search robots</label><input id="hq" type="search" placeholder="Search: robot dog, Unitree, humanoid…" autocomplete="off"><button class="mic" type="button" id="mic" aria-label="Search by voice" title="Search by voice" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z" fill="currentColor"/></svg></button><button class="btn btn-cyan" type="submit">Search</button></form>
-        <div class="heroshots" id="heroshots" aria-label="Featured robots"></div>
+        <div class="heroshots" id="heroshots" aria-label="Featured robots" style="display:none"></div>
         <div class="trust"><span>Prices from named sellers</span><span>Official photos &amp; 360° views</span><span>Shops in 7 regions</span></div>
       </div>
       <aside class="host giftwall" aria-label="Most-wanted robot gifts">
@@ -672,7 +673,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
     </div>
   </section>
 
-  <section class="feat-sec" aria-labelledby="feat-h">
+  <section class="feat-sec" aria-labelledby="feat-h" style="display:none">
     <div class="wrap">
       <div class="sec-head"><span class="kicker">Gift picks</span><h2 id="feat-h">Top robot gifts this Christmas</h2><p class="lead">Our most-wanted picks, with prices from sellers in your region. Swipe for more.</p></div>
       <div class="feat" id="feat"></div>
@@ -701,7 +702,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
     </div>
   </section>
 
-  <section aria-labelledby="who-h">
+  <section aria-labelledby="who-h" style="display:none">
     <div class="wrap">
       <div class="sec-head"><h2 id="who-h">Shop by who it's for</h2></div>
       <div class="who" id="who"></div>
@@ -724,7 +725,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
     </div>
   </section>
 
-  <section aria-labelledby="picks-h">
+  <section aria-labelledby="picks-h" style="display:none">
     <div class="wrap">
       <div class="sec-head"><span class="kicker">Editor's picks</span><h2 id="picks-h">Jaemi's best robot for each job</h2><p class="lead">My pick in each category after comparing every robot in the guide. Swipe for more.</p></div>
       <div class="picks" id="picks"></div>
@@ -2773,8 +2774,8 @@ const shortPrice=r=>{const m=String(priceFor(r).main||"");return m.split(/ · | 
 function renderGiftWall(){const el=$("#giftwall");if(!el)return;let fl=FEATURED.map(byId).filter(Boolean);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}
   el.innerHTML=fl.slice(0,9).map(r=>{const p=ph(r)[0];return p?`<button type="button" data-open="${r.id}" aria-label="${esc(r.name)}"><img src="${esc(p[0])}" alt="${esc(r.name)}" loading="lazy"><span class="pz">${esc(shortPrice(r))}</span></button>`:"";}).join("");bindOpen(el);
   const d=Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5);if(d>0&&d<=60)$("#gw-k").textContent=`${d} days to Christmas · tap for prices near you`;}
-function renderRanks(){const el=$("#ranks");if(!el)return;el.innerHTML=popCard()+RANKS.map(([t,l])=>{const ids=Array.isArray(l)?l:(l[S.region==="NA"?"NA":"UK"]);return `<div class="rank"><h3>${esc(t)}</h3><ol>${ids.map((id,i)=>{const r=byId(id);return r?`<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}</small></span></button></li>`:"";}).join("")}</ol></div>`;}).join("");bindOpen(el);}
-let POP=null;fetch("assets/popular.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.items)&&j.items.length>=3){POP=j;renderRanks();}}).catch(()=>{});
+function renderRanks(){const el=$("#ranks");if(!el)return;el.innerHTML=popCard()+RANKS.map(([t,l])=>{const ids=Array.isArray(l)?l:(l[S.region==="NA"?"NA":"UK"]);return `<div class="rank"><h3>${esc(t)}</h3><ol>${ids.map((id,i)=>{const r=byId(id);if(!r)return "";const b=bestOffer(r);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}</small></span></button>${b?`<a class="rdeal" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Deal ↗</a>`:""}</li>`;}).join("")}</ol></div>`;}).join("");bindOpen(el);}
+let POP=null; /* visitors' favourites: internal only (Kenny, 7 Dec) */
 function popCard(){if(!POP)return "";const ids=POP.items.filter(x=>byId(x.id)).slice(0,5);return `<div class="rank pop"><h3>Visitors' favourites${POP.period?` <small>(${esc(POP.period)})</small>`:""}</h3><ol>${ids.map((x,i)=>{const r=byId(x.id);return `<li><button type="button" data-open="${r.id}"><span class="n">${i+1}</span>${thumb(r.id)}<span><b>${esc(r.name)}</b><small>${esc(shortPrice(r))}${x.label?` · ${esc(x.label)}`:""}</small></span></button></li>`;}).join("")}</ol></div>`;}
 function renderVids(){const el=$("#vids");if(!el)return;el.innerHTML=VIDS.map(([id,t])=>`<button type="button" class="vid9" data-vid="${id}" aria-label="Play: ${esc(t)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"><i></i></span><span class="cap">${esc(t)}</span></button>`).join("");
   $$(".vid9",el).forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.vid;b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(b.getAttribute("aria-label"))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;try{window.dataLayer&&dataLayer.push({event:"video_play",video_id:id});}catch(e){}},{once:true}));}
@@ -2787,7 +2788,7 @@ $$("#who button").forEach(b=>b.addEventListener("click",()=>{S.who=b.dataset.who
 const GUIDES=[["First robot","best-first-robot","Best robot for first-time buyers","What to buy first, at every budget, and what to avoid."],["First robot","best-robot-vacuum-uk","Best robot vacuum UK 2026","The robot vacuums worth buying now, from under £600 to flagship."],["Christmas gifts","robot-gifts-christmas-us","Robot gifts for Christmas (US)","By age and budget, with US prices and last order dates."],["Christmas gifts","robot-gifts-christmas","Robot gifts for Christmas (UK)","By age and budget, with Royal Mail last posting dates."],["Christmas gifts","robot-gifts-for-parents","Robot gifts for parents and grandparents","Useful, simple and no subscription."],["First robot","best-robot-vacuum-us","Best robot vacuum (US) 2026","Self-cleaning roller mops from $799."],["Second robot","second-robot","Your second robot: what to buy next","Already own a robot vacuum? The best next step."],["Second robot","best-coding-robots-kids","Best coding robots for kids","By age: 5+, 8+, 10+ and teens."],["Pros & developers","best-robots-for-developers","Best robots for makers and AI developers","Open-source, ROS and Python robots that you can program."]];
 const ACADEMY=[["Level 1 · Beginner","how-do-robots-move","How do robots move?","Wheels, legs, arms and joints, explained simply."],["Level 1 · Beginner","how-do-robots-think","How do robots think?","Rules, maps, AI and language models in plain English."],["Level 2 · Explorer","how-robots-work","How a robot really works","Sensors, the SoC-plus-MCU chip layout, SLAM and actuators."],["Level 2 · Explorer","do-robots-spy-on-you","Will a robot spy on you?","Real hacking and data cases, UK law and a privacy checklist."],["Level 2 · Explorer","ai-robot-toys-kids-safety","Will an AI robot say something bad to my child?","What testers found and how to set robots up safely."],["Level 3 · Expert","how-robots-think-and-learn","How robots think and learn","Simulation, reinforcement learning and VLA robot brains."],["Level 3 · Expert","robot-research-library","Robot research library","The landmark papers from ETH, Stanford, DeepMind and NVIDIA."],["Level 3 · Expert","state-of-robotics-2026","State of robotics 2026","5 million factory robots, the humanoid race, predictions to 2030."],["Level 3 · Expert","future-of-robots","What robots will do next","Carers, storytellers, printed houses, AI-designed cars."]];
 $("#acadlist").innerHTML=ACADEMY.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}"><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
-$("#guidelist").innerHTML=GUIDES.map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}">${GIMG[s]?`<span class="gimg">${thumb(GIMG[s])}</span>`:""}<span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
+$("#guidelist").innerHTML=GUIDES.filter(g=>{const d=Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5);return !(g[0]==="Christmas gifts"&&d>=0&&d<=60);}).map(([l,s,t,d])=>`<a href="https://jaemispace.com/robots/guides/${s}/" data-guide="${s}">${GIMG[s]?`<span class="gimg">${thumb(GIMG[s])}</span>`:""}<span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 $$("#needs .need").forEach(b=>b.addEventListener("click",()=>{S.cat=b.dataset.cat;S.q="";$("#q").value="";go("robots");renderFilters();renderGrid();}));
 function renderPicks(){$("#picks").innerHTML=PICKS.map(([l,id,why])=>{const r=byId(id);return `<article class="pickc"><span class="lbl">${esc(l)}</span><h3>${esc(r.name)}</h3><p>${esc(why)}</p><span class="pr">${esc(priceFor(r).main)}</span><button class="btn btn-ghost" type="button" data-open="${r.id}">View robot</button>${(()=>{const b=bestOffer(r);return b?`<a class="bp" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Buy at ${esc(b[2])} ↗</a>`:"";})()}</article>`;}).join("");bindOpen($("#picks"));}
 $("#watch").innerHTML=WATCH.map(w=>`<article><h3>${esc(w.n)}</h3><span class="when">${esc(w.w)}</span><p>${esc(w.d)}</p></article>`).join("");
