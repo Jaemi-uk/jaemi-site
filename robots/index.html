@@ -1218,9 +1218,10 @@ form.enq details.more>*:not(summary){margin-top:10px}
           <label>Robots you're interested in<textarea name="robots" rows="3" placeholder="Robots you save to your shortlist appear here"></textarea></label>
           <label>Anything else<textarea name="msg" placeholder="Timing, where it will be used, who will run it"></textarea></label>
         </details>
+        <label class="optin" style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:4px 0 10px"><input type="checkbox" name="optin" style="width:auto;margin-top:3px"> <span>Also email me robot deals and price drops (optional, unsubscribe any time)</span></label>
         <button class="btn btn-primary" type="submit">Request my shortlist</button>
         <p class="fstatus" id="fstatus" role="status"></p>
-        <p class="fnote">Your details are used only to reply to your request.</p>
+        <p class="fnote">We keep your request in our CRM (HubSpot) only to reply and follow up on it. <a href="https://jaemispace.com/robots/privacy/">Privacy</a></p>
       </form>
     </div>
   </section>
@@ -3185,9 +3186,19 @@ $("#enq").addEventListener("submit",e=>{e.preventDefault();const f=e.target,st=$
   if(!/^\S+@\S+\.\S+$/.test(f.email.value)){st.style.color="var(--red)";st.textContent="Please add a valid email so I can reply.";return;}
   const body=`Sourcing shortlist request\nFor: ${f.use.value}\nBudget per robot: ${f.budget.value}\nQuantity: ${f.qty.value}\nEmail: ${f.email.value}\nName: ${f.name.value}\nOrganisation: ${f.org.value}\nType: ${f.type.value}\nCountry: ${f.country.value}\nRobots:\n${f.robots.value}\n\n${f.msg.value}`;
   st.style.color="var(--green)";track("enquiry_submit",{method:f.type.value||"",results:S.basket.length});
+  const btn=f.querySelector("button[type=submit]"),nm=(f.name.value||"").trim().split(/\s+/),opt=f.optin&&f.optin.checked;
+  const msg=`For: ${f.use.value}\nBudget per robot: ${f.budget.value}\nQuantity: ${f.qty.value}\nI am a: ${f.type.value}\nRobots:\n${f.robots.value}\n\n${f.msg.value}`.slice(0,4000);
+  const hs={fields:[["email",f.email.value.trim()],["firstname",nm[0]||""],["lastname",nm.slice(1).join(" ")],["company",f.org.value],["country",f.country.value],["message",msg],["robot_interest",S.basket.map(i=>i.id).join(",").slice(0,250)],["signup_source","business enquiry"]].map(([name,value])=>({objectTypeId:"0-1",name,value})),
+    context:{pageUri:location.href.slice(0,500),pageName:"Business sourcing enquiry"},
+    legalConsentOptions:{consent:{consentToProcess:true,text:"I agree to Jaemi Space storing my details to reply to this request.",communications:[{value:!!opt,subscriptionTypeId:4267655190,text:"Also email me robot deals and price drops"}]}}};
+  btn.disabled=true;st.textContent="Sending…";
+  fetch("https://api.hsforms.com/submissions/v3/integration/submit/248125260/a4c49911-fccb-4d39-8be0-556641fd36f9",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(hs)})
+    .then(r=>{if(!r.ok)throw 0;btn.disabled=false;st.style.color="var(--green)";st.textContent="Thanks, your request is in. Jaemi will reply by email within two working days.";track("generate_lead",{lead_type:"business",results:S.basket.length});})
+    .catch(()=>{btn.disabled=false;sendMail();});
+  function sendMail(){
   if(CONFIG.enquiryEmail){location.href=`mailto:${CONFIG.enquiryEmail}?subject=${encodeURIComponent("Robot shortlist request: "+(f.org.value||f.use.value))}&body=${encodeURIComponent(body)}`;st.textContent=`Your email app should open. If not, email ${CONFIG.enquiryEmail}.`;}
   else{const done=()=>{st.innerHTML=`Your enquiry is copied. Paste it into a message to <a href="${CONFIG.enquiryFallbackUrl}" target="_blank" rel="noopener">Mino AI on Instagram ↗</a>.`;};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(body).then(done,done);else done();}});
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(body).then(done,done);else done();}}});
 
 /* ===== router ===== */
 const VIEWS=["home","robots","learn","buy","business"];
