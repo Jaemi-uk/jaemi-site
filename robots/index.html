@@ -636,6 +636,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
 @media(prefers-reduced-motion:reduce){.sl-img img{animation:none}}
 @media(max-width:760px){.hero .host.slider{display:block}.sl-arrow{width:40px;height:40px}.sl-cap{left:10px;right:10px;bottom:10px;padding:10px 12px}.sl-cap b{font-size:.95rem}}
 </style>
+<link rel="manifest" href="/robots/assets/manifest.webmanifest"><meta name="theme-color" content="#0B0F17"><link rel="apple-touch-icon" href="/robots/assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Robot Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 
@@ -3227,5 +3228,6 @@ updFx();renderFilters();renderAll();renderVids();saveBag();calc();route();
 <a id="totop" href="#" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Top</a>
 <style>#totop{position:fixed;right:16px;bottom:84px;z-index:60;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:10px 14px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}#totop.on{opacity:1;pointer-events:auto}@media(min-width:861px){#totop{bottom:22px}}</style>
 <script>(function(){var t=document.getElementById("totop");function f(){t.classList.toggle("on",(document.documentElement.scrollTop||document.body.scrollTop)>250)}addEventListener("scroll",f,{passive:true});f()})();</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/robots/sw.js",{scope:"/robots/"}).catch(()=>{}));}</script>
 </body>
 </html>
