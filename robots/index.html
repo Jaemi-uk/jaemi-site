@@ -1147,7 +1147,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
       <div class="sec-head"><h2 id="m-h">How this guide is researched</h2></div>
       <div class="method">
         <div class="box"><h4>Method</h4><p>Every price and availability claim comes from the maker's store or announcement, a named retailer or a named publication, with the date checked. Where a country could not be confirmed, the guide says "not confirmed". Videos are embedded only from the maker's own channel.</p></div>
-        <div class="box"><h4>How this guide makes money</h4><p>Some "Buy" links are affiliate links: if you buy, the seller pays us a small commission. You pay the same price. Verdicts are Jaemi's opinion, based on maker specifications and hands-on reviews.</p></div>
+        <div class="box"><h4>How this guide makes money</h4><p>Some "Buy" links are affiliate links: if you buy, the seller pays us a small commission. You pay the same price. As an Amazon Associate, Jaemi Robot Guide earns from qualifying purchases. Verdicts are Jaemi's opinion, based on maker specifications and hands-on reviews.</p></div>
       </div>
     </div>
   </section>
@@ -1222,8 +1222,9 @@ const AFFILIATE = {
   // 1) Amazon Associates. Your tracking ID, e.g. "jaemirobot-21" (UK) or "jaemirobot-20" (US).
   //    When filled, every consumer robot gets an "Amazon" price row and button.
   amazonUK: "",
-  amazonUS: "",
-  amazonTypes: ["desk","pet","learn","home"],   // which robot types get Amazon links
+  amazonUS: "jaemirobot-20",
+  amazonTypes: ["desk","pet","learn","home","clean"],   // which robot types get Amazon links
+  amazonSkip: ["reachy-mini","microduck","aibo","1x-neo","stretch-3","lovot"],   // robots not sold on Amazon
   // 2) Network deep links (Awin, Webgains, Impact...). One line per shop.
   //    Left: part of the shop's web address. Right: the deep-link template from the network,
   //    with {url} where the shop's page address goes. Every link to that shop is then tracked.
@@ -1233,7 +1234,7 @@ const AFFILIATE = {
   //    Example: "loona": { UK: "https://keyirobot.com/en-gb/products/petbot?ref=jaemi" }
   links: {},
   // The sentence shown next to buy buttons. Keep it: UK advertising rules require it.
-  disclosure: "Some links earn us a small commission at no extra cost to you."
+  disclosure: "Some links earn us a small commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases."
 };
 const REGIONS = {
   UK:{label:"United Kingdom",short:"UK",cur:"GBP",tax:20,taxHint:"UK import VAT is 20%",iso:["GBR"]},
@@ -2700,7 +2701,7 @@ $$("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d)d.close(
 /* ===== offers ===== */
 function localOffer(r){if(!S.region)return null;return r.offers.find(o=>o[0]===S.region)||null;}
 function track(u){if(!u)return u;for(const [k,t] of Object.entries(AFFILIATE.deeplinks||{})){if(k&&u.includes(k)&&t)return {u:t.replace("{url}",encodeURIComponent(u)),a:true};}return {u,a:false};}
-function amazonRow(r,reg){const tag=reg==="NA"?AFFILIATE.amazonUS:reg==="UK"?AFFILIATE.amazonUK:"";if(!tag||!(AFFILIATE.amazonTypes||[]).includes(r.cat))return null;
+function amazonRow(r,reg){const tag=reg==="NA"?AFFILIATE.amazonUS:reg==="UK"?AFFILIATE.amazonUK:"";if(!tag||!(AFFILIATE.amazonTypes||[]).includes(r.cat)||(AFFILIATE.amazonSkip||[]).includes(r.id))return null;
   const dom=reg==="NA"?"www.amazon.com":"www.amazon.co.uk";return [reg,"See today's price",reg==="NA"?"Amazon US":"Amazon UK",`https://${dom}/s?k=${encodeURIComponent(r.name)}&tag=${encodeURIComponent(tag)}`,"Fast delivery and easy returns",true];}
 function offersFor(r){const one=AFFILIATE.links[r.id]||{};
   const l=r.offers.map(o=>{if(one[o[0]])return [o[0],o[1],o[2],one[o[0]],o[4],true];const t=track(o[3]);return [o[0],o[1],o[2],t.u,o[4],t.a];});
