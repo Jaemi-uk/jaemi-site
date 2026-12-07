@@ -60,12 +60,19 @@
   }
 
   /* ---------- affiliate + UTM rewrite (at click time, so pages stay clean) ---------- */
-  function rewrite(href) {
+  /* Page + robot attribution passed to networks, so sales reports show which page and robot sold.
+     Awin: clickref (page) and clickref2 (robot). Other networks: {page} and {robot} placeholders in the wrap link. */
+  function pageRef() { return (location.pathname.replace(/^\/robots\/?/, "").replace(/\/$/, "").replace(/[^a-z0-9-]+/gi, "-") || "home").slice(0, 50) + (location.hash ? "-" + location.hash.replace(/[^a-z0-9-]+/gi, "").slice(0, 30) : ""); }
+  function rewrite(href, robot) {
     var u; try { u = new URL(href); } catch (e) { return href; }
     if (u.host === location.host || /jaemi(space)?\./.test(u.host)) return href;
     var a = AFFILIATES[u.host];
     if (a && a.value) { u.searchParams.set(a.param, a.value); return u.toString(); }
-    if (a && a.wrap) { return a.wrap.replace("{url}", encodeURIComponent(href)); }
+    if (a && a.wrap) {
+      var w = a.wrap.replace("{url}", encodeURIComponent(href)).replace("{page}", encodeURIComponent(pageRef())).replace("{robot}", encodeURIComponent(robot || ""));
+      if (/awin1\.com/.test(w) && !/clickref=/.test(w)) w += "&clickref=" + encodeURIComponent(pageRef()) + "&clickref2=" + encodeURIComponent(robot || "");
+      return w;
+    }
     if (/youtube\.com|youtu\.be|wikipedia\.org|huggingface\.co|github\.com/.test(u.host)) return href;
     UTM.split("&").forEach(function (kv) { var p = kv.split("="); if (!u.searchParams.has(p[0])) u.searchParams.set(p[0], p[1]); });
     return u.toString();
@@ -77,7 +84,7 @@
       robot_id: a.dataset.robot || "", robot_name: a.dataset.robotName || "", shop: a.dataset.shop, shop_region: a.dataset.region || "", price: a.dataset.price || "" } : null);
     if (info) dl(Object.assign({ event: "shop_click", link_url: href.slice(0, 200) }, info));
     if (a.dataset.guide) dl({ event: "guide_click", guide_id: a.dataset.guide });
-    var nu = rewrite(href);
+    var nu = rewrite(href, info && info.robot_id);
     if (nu !== href) { a.setAttribute("href", nu); setTimeout(function () { a.setAttribute("href", href); }, 1500); }
   }
   document.addEventListener("click", onClick, true);
@@ -86,6 +93,18 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-guide]"); if (a && !/^http/.test(a.getAttribute("href"))) dl({ event: "guide_click", guide_id: a.dataset.guide });
   }, true);
+
+  /* ---------- reading depth: where readers stop (25/50/75/100% of the page) ---------- */
+  (function () {
+    var sent = {}; var marks = [25, 50, 75, 100];
+    function chk() {
+      var h = document.documentElement, m = h.scrollHeight - h.clientHeight; if (m < 400) return;
+      var pct = Math.round((h.scrollTop || document.body.scrollTop) / m * 100);
+      marks.forEach(function (x) { if (pct >= x - 2 && !sent[x]) { sent[x] = 1; dl({ event: "read_depth", percent: x, page_path: location.pathname + location.hash }); } });
+    }
+    addEventListener("scroll", function () { clearTimeout(chk.t); chk.t = setTimeout(chk, 250); }, { passive: true });
+    addEventListener("hashchange", function () { sent = {}; });
+  })();
 
   /* ---------- load Google Tag Manager ---------- */
   (function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
