@@ -6,7 +6,7 @@ does go through Cloudflare: **card.jaemi.uk**. This small Worker runs there and 
 
 - each friend's own card (name, message, city, language, song) at `card.jaemi.uk/<code>`
 - quiet open tracking (opened, played music, saw the gift, tapped Spotify and so on)
-- the private control panel at **card.jaemi.uk/studio/**
+- the private control panels at **card.jaemispace.com/christmas/** and **/birthday/** (old /studio/ still works)
 
 It fetches the pages from jaemi.uk/xmas/, so the main website is never changed.
 
@@ -17,7 +17,7 @@ website at **jaemispace.com**, so visitors never see ".uk":
   (links, text, scripts), so there is still only one website to update
 - Tylos pages, `/workers/`, README and CNAME are blocked (404) on jaemispace.com
 - the giveaway rules at `/games/XmasTnC/` are shown word-for-word, unchanged, because they are legal terms
-- cards: **card.jaemispace.com/<code>**, studio: **card.jaemispace.com/studio/**
+- cards: **card.jaemispace.com/<code>**, studio: **card.jaemispace.com/christmas/**
   (the studio makes links for whichever address you open it on)
 - Custom Domains on the Worker: `jaemispace.com`, `www.jaemispace.com`, `card.jaemispace.com`
 
@@ -42,7 +42,7 @@ Friends' names and messages are kept in Cloudflare KV, never in this public GitH
 4. **Studio password:** *Settings* > *Variables and Secrets* > **Add** > type *Secret*.
    Name `STUDIO_PASSWORD`, value = a password only you know. Save.
 5. **Give it its address:** the Worker > *Domains* > **Add Domain**. Type `card.jaemi.uk`. Save.
-6. Open **card.jaemi.uk/studio/** and sign in with your password.
+6. Open **card.jaemispace.com/christmas/** and sign in with your password.
 
 ## Or with the terminal
 
