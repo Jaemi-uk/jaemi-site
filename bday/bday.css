@@ -11,7 +11,7 @@
   --sans: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --bg1: #1E1238; --bg2: #3A1E4E; --bg3: #5A2A55;
 }
-[data-sky="night"] { --bg1: #08101E; --bg2: #14203E; --bg3: #23305A; }
+[data-sky="night"] { --bg1: #0E0824; --bg2: #1E1444; --bg3: #3A2468; }
 * { box-sizing: border-box; }
 html { background: var(--bg1); }
 body {
@@ -32,9 +32,10 @@ body {
     radial-gradient(circle, rgba(108,245,214,.6) 1px, transparent 1.6px);
   background-size: 170px 170px, 110px 110px, 70px 70px;
   background-position: 0 0, 40px 60px, 20px 30px;
-  animation: twinkle 4s ease-in-out infinite;
+  animation: twinkle 4s ease-in-out infinite, drift 40s linear infinite;
 }
 .sparkle i:nth-child(2) { background-size: 230px 230px, 150px 150px, 96px 96px; animation-delay: 2s; }
+@keyframes drift { to { background-position: 0 -680px, 40px -380px, 20px -250px; } }
 @keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: .8; } }
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
 .confetti i { position: absolute; display: block; will-change: transform; }
