@@ -11,7 +11,8 @@
 //    never in the public GitHub repo).
 // 2. It quietly records when a card is opened, the music played, the gift
 //    seen, and which music button was tapped.
-// 3. It powers the private control panel at card.jaemi.uk/studio/
+// 3. It powers the private control panels: card.jaemispace.com/christmas/ and
+//    card.jaemispace.com/birthday/ (see STUDIOS below to add more kinds of card)
 //    (password protected with the STUDIO_PASSWORD secret).
 //
 // Birthday cards (from 8 December 2026) work the same way: pages under
@@ -72,6 +73,14 @@ export default {
   }
 };
 
+/* Each kind of card has its own private panel at card.jaemispace.com/<name>.
+   To launch a new kind later (e.g. New Year), add one line here. */
+const STUDIOS = {
+  christmas: "/xmas/studio/",
+  birthday: "/bday/studio/"
+};
+const STUDIO_ALIASES = { studio: "christmas" }; // the old address keeps working
+
 async function route(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
@@ -81,8 +90,10 @@ async function route(request, env) {
     try {
       if (path.startsWith("/xmas/api/")) return await api(request, env, url);
       if (path.startsWith("/bday/api/")) return await bdayApi(request, env, url);
-      if (path === "/studio" || path === "/studio/") return page("/xmas/studio/", host);
-      if (path === "/birthday" || path === "/birthday/") return page("/bday/studio/", host);
+      const name = path.replace(/^\/|\/$/g, "").toLowerCase();
+      if (STUDIOS[name]) return page(STUDIOS[name], host);
+      if (STUDIO_ALIASES[name]) return Response.redirect("https://" + host + "/" + STUDIO_ALIASES[name] + "/", 301);
+      if (/^\/xmas\/studio/i.test(path)) return Response.redirect("https://" + host + "/christmas/", 302);
       if (path.startsWith("/bday/")) {
         if (/^\/bday\/studio/.test(path)) return Response.redirect("https://" + host + "/birthday/", 302);
         if ((path === "/bday/" || path === "/bday/index.html") && url.searchParams.get("for")) return await personaliseBday(url.searchParams.get("for"), env, host);
@@ -116,7 +127,7 @@ async function space(url) {
   if (url.hostname !== SPACE) return Response.redirect("https://" + SPACE + url.pathname + url.search, 301);
   const path = url.pathname;
   if (BLOCKED.some((r) => r.test(path))) return notFound(path);
-  if (/^\/xmas\/studio/i.test(path)) return Response.redirect("https://card." + SPACE + "/studio/", 302);
+  if (/^\/xmas\/studio/i.test(path)) return Response.redirect("https://card." + SPACE + "/christmas/", 302);
   if (/^\/bday\/studio/i.test(path)) return Response.redirect("https://card." + SPACE + "/birthday/", 302);
   const res = await fetch(SITE + path + url.search, { redirect: "manual", cf: { cacheTtl: 300 } });
   if (res.status >= 300 && res.status < 400) {
