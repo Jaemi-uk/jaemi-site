@@ -21,6 +21,12 @@ website at **jaemispace.com**, so visitors never see ".uk":
   (the studio makes links for whichever address you open it on)
 - Custom Domains on the Worker: `jaemispace.com`, `www.jaemispace.com`, `card.jaemispace.com`
 
+**Birthday cards (from 8 December 2026).** The same Worker also runs the birthday cards:
+pages under jaemi.uk/bday/, each friend's card at **card.jaemispace.com/b-xxxxxxxx**, and the
+birthday panel at **card.jaemispace.com/birthday/** (same `STUDIO_PASSWORD`, same lock-outs).
+Friends are kept in the same `XMAS` KV under `b:` keys. Nothing new to set up: just paste the
+updated `src/index.js` into the Worker and press Deploy.
+
 **Set up on 1 December 2026:** KV namespace `XMAS`, binding `XMAS`, secret `STUDIO_PASSWORD`,
 Custom Domain `card.jaemi.uk`.
 

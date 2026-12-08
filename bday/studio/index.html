@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birthday card studio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1E1238">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/bday/bday.css?v=1">
+<style>
+  .studio { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { margin: 0; font: 500 28px/1.2 var(--serif); }
+  .lead { margin: 6px 0 0; color: rgba(247,241,234,.7); font-size: 15px; }
+  .panel { margin-top: 20px; padding: 18px; border-radius: 18px; background: rgba(247,241,234,.06); border: 1px solid rgba(247,241,234,.12); }
+  .panel h2 { margin: 0 0 12px; font-size: 17px; }
+  label { display: block; margin: 14px 0 6px; font-size: 14px; color: rgba(247,241,234,.88); }
+  label small, .hint { color: rgba(247,241,234,.55); font-weight: 400; font-size: 13px; }
+  .hint { margin: 6px 0 0; line-height: 1.45; }
+  input[type=text], input[type=password], input[type=email], input[type=tel], input[type=number], textarea, select {
+    width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(247,241,234,.22);
+    background: rgba(10,6,24,.55); color: var(--cream); font: 16px var(--sans);
+  }
+  select option { color: #111; }
+  textarea { min-height: 84px; resize: vertical; line-height: 1.45; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row, .row3 { grid-template-columns: 1fr; } }
+  .cities { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 640px) { .cities { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .city { position: relative; display: block; margin: 0; border-radius: 12px; overflow: hidden; cursor: pointer; border: 2px solid transparent; }
+  .city input { position: absolute; opacity: 0; }
+  .city .pic { display: block; aspect-ratio: 360 / 300; }
+  .city .pic svg { width: 100%; height: 100%; display: block; }
+  .city .pic .bwalk, .city .pic .bbob { animation: none; }
+  .city span.n { position: absolute; left: 5px; bottom: 5px; padding: 2px 7px; border-radius: 8px; background: rgba(10,6,24,.75); font-size: 12px; }
+  .city:has(input:checked) { border-color: var(--gold); }
+  .city:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .seg { display: inline-flex; padding: 4px; border-radius: 14px; background: rgba(10,6,24,.55); border: 1px solid rgba(247,241,234,.22); }
+  .seg label { margin: 0; padding: 9px 14px; border-radius: 10px; cursor: pointer; font-size: 14px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { background: var(--gold); color: #1A1207; font-weight: 600; }
+  .seg label:has(input:focus-visible) { outline: 3px solid var(--gold); }
+  .check { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: 14px; line-height: 1.4; }
+  .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--gold); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid rgba(247,241,234,.22); background: rgba(247,241,234,.08); color: var(--cream); font: 500 15px var(--sans); text-decoration: none; cursor: pointer; }
+  .b.main { background: var(--gold); color: #1A1207; border: 0; font-weight: 600; }
+  .b.small { min-height: 40px; padding: 0 12px; font-size: 14px; }
+  .b.wa { background: #1F7A4D; border-color: #1F7A4D; }
+  .b.line { background: #2D8F3E; border-color: #2D8F3E; }
+  .b.wc { background: #2E6B3A; border-color: #2E6B3A; }
+  .b.danger { color: #FFB4B4; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+  .stat { padding: 12px; border-radius: 14px; background: rgba(247,241,234,.06); text-align: center; }
+  .stat b { display: block; font-size: 24px; color: var(--gold); }
+  .stat span { font-size: 12px; color: rgba(247,241,234,.7); }
+  .soon { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(90deg, rgba(255,210,122,.14), rgba(255,111,145,.12)); border: 1px solid rgba(255,210,122,.3); }
+  .soon h2 { margin: 0 0 8px; font-size: 16px; color: var(--gold); }
+  .soon ul { margin: 0; padding: 0; list-style: none; }
+  .soon li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(247,241,234,.1); font-size: 15px; }
+  .soon li:first-child { border-top: 0; }
+  .soon .when { color: rgba(247,241,234,.7); font-size: 13px; }
+  .soon .today { color: var(--mint); font-weight: 600; }
+  .friend { margin-top: 12px; padding: 16px; border-radius: 16px; background: rgba(247,241,234,.06); border: 1px solid rgba(247,241,234,.1); }
+  .friend .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .friend h3 { margin: 0; font-size: 18px; }
+  .friend .meta { font-size: 13px; color: rgba(247,241,234,.6); }
+  .status { margin: 8px 0 0; font-size: 15px; }
+  .status.open { color: var(--mint); }
+  .status.wait { color: rgba(247,241,234,.75); }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .badge { padding: 4px 10px; border-radius: 999px; background: rgba(108,245,214,.12); color: var(--mint); font-size: 12px; }
+  .friend .actions { margin-top: 12px; gap: 8px; }
+  .msgbox { margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(255,200,107,.1); color: var(--cream); font-size: 14px; }
+  details { margin-top: 20px; font-size: 14px; color: rgba(247,241,234,.82); }
+  details summary { cursor: pointer; font-weight: 600; }
+  details li { margin: 7px 0; line-height: 1.45; }
+  .overlay { position: fixed; inset: 0; z-index: 40; background: rgba(6,4,14,.92); display: flex; flex-direction: column; align-items: center; padding: 12px; }
+  .overlay .bar { width: 100%; max-width: 460px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .overlay iframe { width: 100%; max-width: 460px; flex: 1; border: 0; border-radius: 18px; background: #1E1238; }
+  .send { margin-top: 12px; padding: 14px; border-radius: 14px; background: rgba(255,200,107,.08); border: 1px solid rgba(255,200,107,.25); }
+  .send h4 { margin: 0 0 4px; font-size: 15px; color: var(--gold); }
+  .send p { margin: 0 0 10px; font-size: 13px; color: rgba(247,241,234,.75); line-height: 1.45; }
+  .send .actions { margin-top: 0; }
+  .friend.fresh { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,210,122,.25); }
+  .tools { margin-top: 10px; }
+  .toast { position: fixed; left: 50%; bottom: 28px; z-index: 50; transform: translate(-50%, 20px); opacity: 0; padding: 12px 18px; border-radius: 12px; background: var(--cream); color: #1A1207; font-size: 14px; transition: .25s; pointer-events: none; max-width: 90vw; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<script src="/bday/bday.js?v=1" defer></script>
+</head>
+<body>
+<div class="sparkle" aria-hidden="true"><i></i></div>
+<main class="studio">
+  <h1>Birthday card studio</h1>
+  <p class="lead">Private. Add a friend and their birthday, pick their city, press Send. Then see who opened their card.</p>
+
+  <section class="panel" id="login">
+    <h2>Sign in</h2>
+    <form id="login-form">
+      <label for="pw">Password <small>(the same one as your Christmas card studio)</small></label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <div class="actions"><button class="b main" type="submit">Open the studio</button></div>
+    </form>
+    <p class="msgbox" id="login-msg" hidden></p>
+  </section>
+
+  <div id="app" hidden>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="s-all">0</b><span>Friends</span></div>
+      <div class="stat"><b id="s-sent">0</b><span>Sent</span></div>
+      <div class="stat"><b id="s-open">0</b><span>Opened</span></div>
+      <div class="stat"><b id="s-wish">0</b><span>Blew the candles</span></div>
+    </div>
+
+    <section class="soon" id="soon" hidden>
+      <h2>Coming up</h2>
+      <ul id="soon-list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2 id="form-title">Add a friend</h2>
+      <form id="friend-form">
+        <input type="hidden" id="f-id">
+        <div class="row">
+          <div><label for="f-name">Name on the card <small>(what you call them)</small></label><input id="f-name" type="text" maxlength="60" autocomplete="off" required></div>
+          <div><label for="f-lang">Language</label>
+            <select id="f-lang"><option value="en">English</option><option value="zh-Hant">繁體中文 (Hong Kong, Taiwan)</option><option value="zh-Hans">简体中文 (mainland China)</option></select></div>
+        </div>
+        <div class="row3">
+          <div><label for="f-month">Birthday</label>
+            <select id="f-month"><option value="">Month</option></select></div>
+          <div><label for="f-day">&nbsp;</label><select id="f-day"><option value="">Day</option></select></div>
+          <div><label for="f-age">Turning <small>(optional)</small></label><input id="f-age" type="number" min="1" max="120" inputmode="numeric" placeholder="Keep it secret"></div>
+        </div>
+        <p class="hint">The birthday puts them in "Coming up" and lets you add a reminder to your calendar. "Turning" puts the number on the candles and says "Happy 30th Birthday". Leave it empty and the cake gets five little candles.</p>
+
+        <label>Where they live <small>(Jamcat brings the cake there)</small></label>
+        <div class="cities" id="cities"></div>
+        <div class="row">
+          <div><label>Sky</label>
+            <div class="seg" role="radiogroup" aria-label="Sky">
+              <label><input type="radio" name="sky" value="sunset" checked> Sunset</label>
+              <label><input type="radio" name="sky" value="night"> Night with fireworks</label>
+            </div></div>
+          <div><label for="f-song">Song</label>
+            <div style="display:flex;gap:8px"><select id="f-song" style="flex:1"></select><button class="b" type="button" id="hear-btn">Hear</button></div></div>
+        </div>
+
+        <label for="f-msg">Your message on the card <small id="msg-count">0 / 1200</small></label>
+        <textarea id="f-msg" maxlength="1200" style="min-height:120px"></textarea>
+        <label for="f-chat">Your first line in the chat <small>(sent with the link, in your own words)</small></label>
+        <textarea id="f-chat" maxlength="400"></textarea>
+        <label class="check"><input type="checkbox" id="f-gift" checked> <span>Show my music gift <small>(your Japan travel jazz film plus Morning Bossa and Tokyo Jazz Bar, at the bottom of the card. Untick for people where it might feel like an advert)</small></span></label>
+        <label class="check"><input type="checkbox" id="f-cn"> <span>In mainland China <small>(no Spotify or YouTube; music plays from your own site)</small></span></label>
+        <div class="row">
+          <div><label for="f-email">Email <small>(optional)</small></label><input id="f-email" type="email" autocomplete="off"></div>
+        </div>
+        <div class="actions">
+          <button class="b main" type="submit" id="save-btn">Save card</button>
+          <button class="b" type="button" id="preview-btn">Preview</button>
+          <button class="b" type="button" id="cancel-btn" hidden>Cancel editing</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <div class="actions" style="justify-content: space-between; align-items: center; margin-top: 26px">
+        <h2 style="margin: 0; font-size: 20px">Your cards <small class="hint">(next birthday first)</small></h2>
+        <button class="b small" type="button" id="refresh">Refresh</button>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <details>
+      <summary>How it works (plain English)</summary>
+      <ul>
+        <li><b>Send buttons</b> open WhatsApp, LINE or your email with your first line and the link ready. You press Send yourself, so it comes from you, not from a robot.</li>
+        <li><b>WeChat</b> doesn't let websites fill in a message, so its button copies the message. Open WeChat, paste, send.</li>
+        <li><b>Opened</b> means your friend really looked at the card (chat link previews don't count). <b>Blew the candles</b> means they tapped "Make a wish". They are never told any of this is tracked.</li>
+        <li><b>Coming up</b> shows birthdays in the next 45 days. <b>Add to calendar</b> saves a yearly reminder on your phone, the day before at 9am.</li>
+        <li><b>Late?</b> If a friend opens the card 2 days or more after their birthday, it says "Happy belated birthday" by itself. (Change the 2 in <code>belatedDays</code> at the top of bday.js.)</li>
+        <li><b>Next year:</b> press <b>New year</b> on a card. It keeps the friend, clears last year's ticks, and you can change the age and message.</li>
+        <li><b>Your own music:</b> put an MP3 in <code>/bday/music/</code> and add a line to <code>songs</code> at the top of bday.js. It appears in the Song list here.</li>
+        <li>Changes you save update the card straight away, even after you sent the link. Numbers can take up to a minute to show; press Refresh.</li>
+      </ul>
+    </details>
+  </div>
+</main>
+<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Card preview">
+  <div class="bar"><button class="b main" type="button" id="overlay-close">&larr; Back to panel</button><span class="meta" style="color:rgba(247,241,234,.7);font-size:13px">Preview: not counted as opened</span></div>
+  <iframe id="overlay-frame" title="Card preview"></iframe>
+</div>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script>
+if (!/^card\./.test(location.hostname) && location.hostname !== "localhost") location.replace("https://card.jaemispace.com/birthday/");
+(function () {
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const LANG_NAMES = { "en": "English", "zh-Hant": "繁體", "zh-Hans": "简体" };
+  const CHAT = {
+    "en": (n) => `Happy birthday${n ? ", " + n : ""}! 🎂 I made you a little birthday card. Best with sound on ♪`,
+    "zh-Hant": (n) => `${n ? n + "，" : ""}生日快樂！🎂 做了一張小小的生日卡給你，記得開聲音 ♪`,
+    "zh-Hans": (n) => `${n ? n + "，" : ""}生日快乐！🎂 做了一张小小的生日卡给你，记得开声音 ♪`
+  };
+  const SUBJECT = { "en": "Happy birthday! A little card from Kenny", "zh-Hant": "生日快樂！Kenny 給你的小小生日卡", "zh-Hans": "生日快乐！Kenny 给你的小小生日卡" };
+  const OPEN = { "en": "Open your card", "zh-Hant": "打開你的生日卡", "zh-Hans": "打开你的生日卡" };
+  const SIGN = { "en": "Happy birthday,", "zh-Hant": "生日快樂！", "zh-Hans": "生日快乐！" };
+  const CARD_HOME = /^card\./.test(location.hostname) ? location.origin + "/" : "https://card.jaemispace.com/";
+  const $ = (s) => document.querySelector(s);
+  let pw = "";
+  try { pw = sessionStorage.getItem("xmas-pw") || ""; } catch (e) {}
+  let friends = [];
+  let msgEdited = false, chatEdited = false, freshId = "";
+
+  function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+  async function api(path, body) {
+    const res = await fetch("/bday/api/studio/" + path, {
+      method: body ? "POST" : "GET",
+      headers: Object.assign({ "Authorization": "Bearer " + pw }, body ? { "content-type": "application/json" } : {}),
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (res.status === 401) throw new Error("password");
+    if (res.status === 429) throw new Error("locked");
+    if (!res.ok) throw new Error("offline");
+    return res.json();
+  }
+
+  /* ---- sign in ---- */
+  async function start() {
+    try {
+      const d = await api("friends");
+      friends = d.friends || [];
+      $("#login").hidden = true; $("#app").hidden = false;
+      render();
+    } catch (e) {
+      $("#login").hidden = false; $("#app").hidden = true;
+      const m = $("#login-msg");
+      if (pw) {
+        m.hidden = false;
+        m.textContent = e.message === "password" ? "That password didn't work. Try again."
+          : e.message === "locked" ? "Too many wrong tries. Wait 15 minutes, then try again."
+          : "The birthday studio isn't switched on yet: the card Worker needs its update (see workers/xmas-card/README.md).";
+      }
+    }
+  }
+  $("#login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    pw = $("#pw").value;
+    try { sessionStorage.setItem("xmas-pw", pw); } catch (err) {}
+    start();
+  });
+
+  /* ---- birthday dates ---- */
+  function nextBirthday(f) {
+    const m = /^(\d{2})-(\d{2})$/.exec(f.bday || "");
+    if (!m) return null;
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    let d = new Date(now.getFullYear(), Number(m[1]) - 1, Number(m[2]));
+    if (d < now) d = new Date(now.getFullYear() + 1, Number(m[1]) - 1, Number(m[2]));
+    return { date: d, days: Math.round((d - now) / 864e5) };
+  }
+  function dayText(n) { return n === 0 ? "Today 🎂" : n === 1 ? "Tomorrow" : "in " + n + " days"; }
+  function dateText(f) { const m = /^(\d{2})-(\d{2})$/.exec(f.bday || ""); return m ? Number(m[2]) + " " + MONTHS[Number(m[1]) - 1].slice(0, 3) : ""; }
+
+  /* ---- the form ---- */
+  function fillSelects() {
+    MONTHS.forEach((m, i) => { const o = document.createElement("option"); o.value = String(i + 1); o.textContent = m; $("#f-month").appendChild(o); });
+    for (let d = 1; d <= 31; d++) { const o = document.createElement("option"); o.value = String(d); o.textContent = d; $("#f-day").appendChild(o); }
+    Object.entries(BDAY_SETTINGS.songs).forEach(([k, s]) => { const o = document.createElement("option"); o.value = k; o.textContent = s.title.replace("Happy Birthday · ", "") + (s.mood ? " (" + s.mood + ")" : ""); $("#f-song").appendChild(o); });
+    $("#f-song").value = BDAY_SETTINGS.song;
+  }
+  function drawCities() {
+    const box = $("#cities");
+    box.innerHTML = "";
+    Object.keys(BDAY_CITIES).forEach((c, i) => {
+      const l = document.createElement("label");
+      l.className = "city";
+      l.innerHTML = `<input type="radio" name="city" value="${c}" ${i === 0 ? "checked" : ""}><span class="pic">${BDAY_SCENE_FOR(c, { sky: sky() })}</span><span class="n">${BDAY_CITIES[c].en === "your town" ? "Anywhere" : BDAY_CITIES[c].en}</span>`;
+      box.appendChild(l);
+    });
+  }
+  function redrawCities() { const c = city(); drawCities(); const r = document.querySelector(`input[name="city"][value="${c}"]`); if (r) r.checked = true; }
+  function lang() { return $("#f-lang").value; }
+  function city() { const r = document.querySelector('input[name="city"]:checked'); return r ? r.value : "hongkong"; }
+  function sky() { const r = document.querySelector('input[name="sky"]:checked'); return r ? r.value : "sunset"; }
+  function fillDefaults() {
+    if (!msgEdited) $("#f-msg").value = BDAY_WORDS[lang()].msg;
+    count();
+    if (!chatEdited) $("#f-chat").value = CHAT[lang()]($("#f-name").value.trim());
+  }
+  function count() { $("#msg-count").textContent = $("#f-msg").value.length + " / 1200"; }
+  $("#f-msg").addEventListener("input", () => { msgEdited = true; count(); });
+  $("#f-chat").addEventListener("input", () => { chatEdited = true; });
+  $("#f-name").addEventListener("input", fillDefaults);
+  $("#f-lang").addEventListener("change", fillDefaults);
+  document.querySelectorAll('input[name="sky"]').forEach((r) => r.addEventListener("change", redrawCities));
+  const hear = new Audio();
+  $("#hear-btn").addEventListener("click", () => {
+    if (!hear.paused) { hear.pause(); $("#hear-btn").textContent = "Hear"; return; }
+    hear.src = BDAY_SETTINGS.songs[$("#f-song").value].file; hear.play(); $("#hear-btn").textContent = "Stop";
+  });
+  $("#f-song").addEventListener("change", () => { hear.pause(); $("#hear-btn").textContent = "Hear"; });
+
+  function resetForm() {
+    $("#friend-form").reset(); $("#f-id").value = "";
+    $("#f-song").value = BDAY_SETTINGS.song; $("#f-gift").checked = true;
+    msgEdited = chatEdited = false; fillDefaults();
+    redrawCities();
+    const first = document.querySelector('input[name="city"]'); if (first) first.checked = true;
+    $("#form-title").textContent = "Add a friend"; $("#save-btn").textContent = "Save card"; $("#cancel-btn").hidden = true;
+  }
+  function formData() {
+    const mo = $("#f-month").value, da = $("#f-day").value;
+    return { id: $("#f-id").value || undefined, name: $("#f-name").value.trim(), lang: lang(), city: city(), sky: sky(), song: $("#f-song").value,
+      bday: mo && da ? mo + "-" + da : "", age: $("#f-age").value ? Number($("#f-age").value) : 0,
+      msg: $("#f-msg").value.trim(), chat: $("#f-chat").value.trim(), cn: $("#f-cn").checked, gift: $("#f-gift").checked,
+      email: $("#f-email").value.trim() };
+  }
+  $("#friend-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const d = await api("save", formData());
+      const i = friends.findIndex((f) => f.id === d.friend.id);
+      if (i >= 0) friends[i] = d.friend; else friends.unshift(d.friend);
+      freshId = d.friend.id;
+      render(); resetForm(); toast("Saved. Now send it below.");
+      const el = document.getElementById("f-" + d.friend.id); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (err) { toast(err.message === "password" ? "Please sign in again." : "Couldn't save. Check your connection."); }
+  });
+  $("#preview-btn").addEventListener("click", () => {
+    const d = formData();
+    const p = new URLSearchParams({ preview: "1", name: d.name, msg: d.msg, city: d.city, sky: d.sky, lang: d.lang, song: d.song, age: d.age || "", bday: d.bday, cn: d.cn ? "1" : "0", gift: d.gift ? "1" : "0" });
+    openPreview("/bday/?" + p.toString());
+  });
+  $("#cancel-btn").addEventListener("click", resetForm);
+  function openPreview(url) {
+    $("#overlay-frame").src = url; $("#overlay").hidden = false; document.body.style.overflow = "hidden";
+    $("#overlay-close").focus();
+  }
+  function closePreview() { $("#overlay").hidden = true; $("#overlay-frame").src = "about:blank"; document.body.style.overflow = ""; }
+  $("#overlay-close").addEventListener("click", closePreview);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#overlay").hidden) closePreview(); });
+  $("#refresh").addEventListener("click", start);
+
+  function edit(f) {
+    $("#f-id").value = f.id; $("#f-name").value = f.name || ""; $("#f-lang").value = f.lang || "en";
+    $("#f-msg").value = f.msg || ""; $("#f-chat").value = f.chat || ""; $("#f-cn").checked = !!f.cn; $("#f-gift").checked = f.gift !== false;
+    $("#f-email").value = f.email || ""; $("#f-song").value = BDAY_SETTINGS.songs[f.song] ? f.song : BDAY_SETTINGS.song;
+    const m = /^(\d{2})-(\d{2})$/.exec(f.bday || "");
+    $("#f-month").value = m ? String(Number(m[1])) : ""; $("#f-day").value = m ? String(Number(m[2])) : "";
+    $("#f-age").value = f.age || "";
+    const s = document.querySelector(`input[name="sky"][value="${f.sky === "night" ? "night" : "sunset"}"]`); if (s) s.checked = true;
+    redrawCities();
+    const r = document.querySelector(`input[name="city"][value="${f.city}"]`); if (r) r.checked = true;
+    count(); msgEdited = chatEdited = true;
+    $("#form-title").textContent = "Edit " + (f.name || "card"); $("#save-btn").textContent = "Save changes"; $("#cancel-btn").hidden = false;
+    $("#friend-form").scrollIntoView({ behavior: "smooth" });
+  }
+
+  /* ---- sending ---- */
+  function link(f) { return CARD_HOME + f.id; }
+  function text(f) { return (f.chat || CHAT[f.lang || "en"](f.name)) + "\n" + link(f); }
+  async function sent(f, via) {
+    try { const d = await api("sent", { id: f.id, via: via }); if (d.friend) Object.assign(f, d.friend); render(); } catch (e) {}
+  }
+  async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
+  async function copyRich(html, plain) {
+    try {
+      if (!window.ClipboardItem || !navigator.clipboard.write) return false;
+      await navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([html], { type: "text/html" }),
+        "text/plain": new Blob([plain], { type: "text/plain" })
+      })]);
+      return true;
+    } catch (e) { return false; }
+  }
+  function emailHtml(f) {
+    const l = f.lang || "en", url = link(f);
+    const words = esc(f.chat || CHAT[l](f.name)).replace(/\n/g, "<br>");
+    return `<div style="background:#1E1238;padding:24px 14px;font-family:Arial,Helvetica,sans-serif"><div style="max-width:520px;margin:0 auto;background:#2E1A48;border-radius:18px;overflow:hidden">` +
+      `<div style="padding:24px 24px 6px;color:#F7F1EA;font-size:16px;line-height:1.55">${words}</div>` +
+      `<a href="${url}" style="display:block;padding:14px 16px 4px"><img src="https://jaemispace.com/bday/og.jpg" alt="Jamcat with a birthday cake" width="488" style="display:block;width:100%;max-width:488px;height:auto;border:0;border-radius:14px"></a>` +
+      `<div style="padding:18px 24px 8px;text-align:center"><a href="${url}" style="display:inline-block;background:#FFD27A;color:#1A1207;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 30px;border-radius:999px">${OPEN[l]} &#127874;</a></div>` +
+      `<div style="padding:14px 24px 24px;color:#F7F1EA;font-size:16px;line-height:1.5">${SIGN[l]}<br><span style="color:#FFD27A;font-size:20px">Kenny</span></div></div></div>`;
+  }
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  function send(f, via) {
+    const t = encodeURIComponent(text(f));
+    if (via === "whatsapp") window.open("https://wa.me/?text=" + t, "_blank", "noopener");
+    if (via === "line") {
+      if (mobile) location.href = "https://line.me/R/share?text=" + t;
+      else copy(text(f)).then((ok) => toast(ok ? "Copied. Open LINE, choose your friend, paste and send." : "Couldn't copy. Try again."));
+    }
+    if (via === "email") {
+      copyRich(emailHtml(f), text(f)).then((ok) => {
+        toast(ok ? "Picture email copied. Click in the email body and paste." : "Couldn't copy the picture, so the plain message is in the email.");
+        const body = ok ? "" : "&body=" + t;
+        location.href = "mailto:" + encodeURIComponent(f.email || "") + "?subject=" + encodeURIComponent(SUBJECT[f.lang || "en"]) + body;
+      });
+    }
+    if (via === "wechat") copy(text(f)).then((ok) => toast(ok ? "Copied. Open WeChat, choose your friend, paste and send." : "Couldn't copy. Try again."));
+    if (via === "copy-msg") copy(text(f)).then((ok) => toast(ok ? "Message and link copied. Paste it anywhere." : "Couldn't copy. Try again."));
+    sent(f, via === "copy-msg" ? "copy" : via);
+  }
+
+  /* ---- yearly reminder for the phone's calendar ---- */
+  function calendar(f) {
+    const nb = nextBirthday(f);
+    if (!nb) return toast("Add their birthday first (Edit).");
+    const d = nb.date, ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const next = new Date(d.getTime() + 864e5), ymd2 = next.getFullYear() + String(next.getMonth() + 1).padStart(2, "0") + String(next.getDate()).padStart(2, "0");
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const who = (f.name || "Friend").replace(/[,;\\\n]/g, " ");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Jaemi Space//Birthday cards//EN", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT", "UID:" + f.id + "@jaemispace.com", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd, "DTEND;VALUE=DATE:" + ymd2, "RRULE:FREQ=YEARLY",
+      "SUMMARY:🎂 " + who + "'s birthday", "DESCRIPTION:Send the birthday card: " + CARD_HOME + "birthday/",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + who + "'s birthday tomorrow", "TRIGGER:-PT15H", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = who.replace(/\s+/g, "-") + "-birthday.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Open the downloaded file to add the yearly reminder.");
+  }
+
+  /* ---- the list ---- */
+  const when = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  function render() {
+    const ev = (f, k) => (f.events && f.events[k]) || 0;
+    $("#s-all").textContent = friends.length;
+    $("#s-sent").textContent = friends.filter((f) => f.sentAt).length;
+    $("#s-open").textContent = friends.filter((f) => f.openCount).length;
+    $("#s-wish").textContent = friends.filter((f) => ev(f, "wish")).length;
+
+    const order = friends.slice().sort((a, b) => {
+      const x = nextBirthday(a), y = nextBirthday(b);
+      return (x ? x.days : 999) - (y ? y.days : 999);
+    });
+    const soon = order.filter((f) => { const nb = nextBirthday(f); return nb && nb.days <= 45; });
+    $("#soon").hidden = !soon.length;
+    $("#soon-list").innerHTML = soon.map((f) => {
+      const nb = nextBirthday(f);
+      return `<li><span>${esc(f.name || "Friend")} <span class="when">· ${esc(BDAY_CITIES[f.city] ? BDAY_CITIES[f.city].en : "")} · ${esc(dateText(f))}</span></span><a class="${nb.days === 0 ? "today" : "when"}" href="#f-${esc(f.id)}">${esc(dayText(nb.days))}${f.sentAt && new Date(f.sentAt) > new Date(nb.date - 30 * 864e5) ? " · sent ✓" : ""}</a></li>`;
+    }).join("");
+
+    const list = $("#list");
+    list.innerHTML = friends.length ? "" : '<p class="lead" style="margin-top:14px">No cards yet. Add your first friend above.</p>';
+    order.forEach((f) => {
+      const el = document.createElement("article");
+      el.className = "friend" + (f.id === freshId ? " fresh" : "");
+      el.id = "f-" + f.id;
+      let status, cls;
+      if (f.openCount) { status = "Opened " + when(f.lastOpen) + (f.openCount > 1 ? " · " + f.openCount + " times" : ""); cls = "open"; }
+      else if (f.sentAt) { status = "Sent " + when(f.sentAt) + " by " + (f.sentVia || "you") + " · not opened yet"; cls = "wait"; }
+      else { status = "Not sent yet"; cls = "wait"; }
+      const nb = nextBirthday(f);
+      const badges = [];
+      if (ev(f, "wish")) badges.push("Blew the candles");
+      if (ev(f, "music")) badges.push("Played music");
+      if (ev(f, "gift")) badges.push("Saw the gift");
+      if (ev(f, "video")) badges.push("Watched the Japan film");
+      if (ev(f, "album")) badges.push("Tapped a record");
+      if (ev(f, "youtube")) badges.push("Opened YouTube");
+      if (ev(f, "space")) badges.push("Visited Jaemi Space");
+      const song = BDAY_SETTINGS.songs[f.song] || BDAY_SETTINGS.songs[BDAY_SETTINGS.song];
+      const lastYear = f.sentAt && new Date(f.sentAt).getFullYear() < new Date().getFullYear();
+      el.innerHTML = `<div class="top"><h3>${esc(f.name || "Friend")}</h3><span class="meta">${f.bday ? "🎂 " + esc(dateText(f)) + (nb ? " (" + esc(dayText(nb.days)) + ")" : "") + " · " : ""}${esc(BDAY_CITIES[f.city] ? BDAY_CITIES[f.city].en : "")} · ${esc(song.title.replace("Happy Birthday · ", ""))} · ${esc(LANG_NAMES[f.lang] || "")}${f.age ? " · turning " + esc(f.age) : ""}${f.cn ? " · China" : ""}${f.gift === false ? " · no gift" : ""}</span></div>
+        <p class="status ${cls}">${esc(status)}</p>
+        ${badges.length ? `<div class="badges">${badges.map((b) => `<span class="badge">${esc(b)}</span>`).join("")}</div>` : ""}
+        <div class="send">
+          <h4>Send ${esc(f.name || "it")} the card</h4>
+          <p>${mobile
+            ? "Tap an app. It opens with your message and the card link ready. Choose your friend if asked, then press Send."
+            : "WhatsApp opens with the message ready: pick your friend and press Send. Email copies a picture email and opens your mail app: click in the body, paste, send. LINE and WeChat copy the message: open the app, choose your friend, paste, send."}</p>
+          <div class="actions">
+            <button class="b small wa" data-a="whatsapp">WhatsApp</button>
+            <button class="b small line" data-a="line">LINE</button>
+            <button class="b small wc" data-a="wechat">WeChat</button>
+            <button class="b small" data-a="email">Email</button>
+            <button class="b small" data-a="copy-msg">Copy message</button>
+          </div>
+        </div>
+        <div class="actions tools">
+          <button class="b small" data-a="preview">Preview</button>
+          <button class="b small" data-a="edit">Edit</button>
+          <button class="b small" data-a="cal">Add to calendar</button>
+          <button class="b small" data-a="copy">Copy link only</button>
+          ${lastYear ? '<button class="b small" data-a="reset">New year</button>' : ""}
+          <button class="b small danger" data-a="delete">Delete</button>
+        </div>`;
+      el.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", async () => {
+        const a = b.dataset.a;
+        if (a === "edit") return edit(f);
+        if (a === "preview") return openPreview(link(f) + "?preview=1");
+        if (a === "cal") return calendar(f);
+        if (a === "copy") { const ok = await copy(link(f)); return toast(ok ? "Link copied" : "Couldn't copy"); }
+        if (a === "reset") {
+          try { const d = await api("reset", { id: f.id }); if (d.friend) Object.assign(f, d.friend); render(); toast("Ready for this year. Edit the age or message if you like."); } catch (e) { toast("Couldn't reset"); }
+          return;
+        }
+        if (a === "delete") {
+          if (!confirm("Delete the card for " + (f.name || "this friend") + "? The link will stop working.")) return;
+          try { await api("delete", { id: f.id }); friends = friends.filter((x) => x.id !== f.id); render(); } catch (e) { toast("Couldn't delete"); }
+          return;
+        }
+        send(f, a);
+      }));
+      list.appendChild(el);
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => { fillSelects(); drawCities(); resetForm(); if (pw) start(); });
+})();
+</script>
+</body>
+</html>
