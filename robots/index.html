@@ -1307,7 +1307,7 @@ const AFFILIATE = {
   amazonUK: "jaemirobot-21",
   amazonUS: "jaemirobot-20",
   amazonTypes: ["desk","pet","learn","home","clean"],   // which robot types get Amazon links
-  amazonSkip: ["reachy-mini","microduck","aibo","1x-neo","stretch-3","lovot"],   // robots not sold on Amazon
+  amazonSkip: ["reachy-mini","microduck","aibo","1x-neo","stretch-3","stretch-4","lovot"],   // robots not sold on Amazon
   // 2) Network deep links (Awin, Webgains, Impact...). One line per shop.
   //    Left: part of the shop's web address. Right: the deep-link template from the network,
   //    with {url} where the shop's page address goes. Every link to that shop is then tracked.
@@ -1816,14 +1816,31 @@ const R = [
  specs:[["Weight","About 24.5 kg (54 lb)"],["Footprint","33 × 34 cm, fits tight home spaces"],["Arm","Vertical lift + telescoping arm + 3-DoF wrist"],["Gripper","Compliant gripper with a depth camera"]],
  tech:[["Manipulator DoF","7: 2 base, 1 lift, 1 telescoping arm, 3 wrist (yaw, pitch, roll)"],["Other DoF","1 gripper, 2 head"],["Cameras","Rotating 3D camera on the mast; Intel RealSense D405 in the gripper"],["Compute","Intel NUC 12"],["Software","Open source: ROS 2, Python, Stretch AI toolkit"],["Tools","DexWrist 3 with push-button quick-connect tools"]],
  up:["Swap tools on the quick-connect wrist","Open-source peripherals from the Stretch Tool Share","Stretch AI toolkit for new behaviours"],
- offers:[["NA","$24,950","Hello Robot","https://hello-robot.com/",""],["NA","Under $25,000","Robotics Center, San Francisco","https://roboticscenter.ai/store/product/hello-robot-stretch-3/","says authorised distributor"]],
+ offers:[["NA", "$24,950", "Hello Robot (Stretch 3 site)", "https://hello-stretch3.com/", "while supplies last"], ["NA", "Under $25,000", "Robotics Center, San Francisco", "https://roboticscenter.ai/store/product/hello-robot-stretch-3/", "says authorised distributor"]],
  reg:{UK:"check",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Light (24.5 kg) and narrow (33 × 34 cm) enough for real homes", "Fully open software: ROS 2, Python and the Stretch AI toolkit", "Telescoping arm, 3-axis wrist and a gripper camera for real reaching and grasping"],
- cons:["$24,950: a research price, not a consumer product", "One arm with a simple gripper", "Sold mainly to US researchers, so confirm support elsewhere"],
- verdict:"The best home-robot research platform you can buy. Labs and assistive-tech teams should start here; consumers should wait.",
+ cons:["Replaced by Stretch 4 in May 2026; sold while supplies last", "$24,950: a research price, not a consumer product", "One arm with a simple gripper"],
+ verdict:"Still a capable research platform at $24,950 while stocks last. New labs should look at Stretch 4 ($29,950), which adds an omnidirectional base and a 4–8 hour battery.",
  warn:"Hello Robot sells mainly to researchers; confirm shipping and support outside the US before ordering.",
  video:{id:"Rxru8t1x1hg",ch:"Hello Robot (official)"},official:"https://hello-robot.com/",
  src:[["Hello Robot, support and warranty","https://hello-robot.com/support/"],["svrobo.org, Stretch 3 launch","https://svrobo.org/?p=27333"],["The Robot Report, Stretch 3","https://www.therobotreport.com/stretch-3-mobile-manipulator-hello-robot-designed-open-source-development/"],["Robotics Center, Stretch 3","https://roboticscenter.ai/store/product/hello-robot-stretch-3/"]],
+ shop:{sku:"",status:"none",shopifyVariant:"",stripeLink:""}},
+{id:"stretch-4",name:"Hello Robot Stretch 4",maker:"Hello Robot",origin:"USA",mono:"S4",hue:"#5BE49B",cat:"home",usd:29950,
+ price:"$29,950",pnote:"Hello Robot list price · lab and research use",
+ summary:"Hello Robot's 2026 mobile manipulator: an omnidirectional wheeled base, a lifting mast and a telescoping arm, designed to work safely next to people at home and at work. Bought mainly by labs, developers and assistive-tech teams.",
+ best:"Research labs, assistive-tech and home-robot developers",use:["research","chores"],users:["dev","business","school"],
+ programmable:"Yes, open source (ROS 2, Python)",sub:"No",size:"Omnidirectional wheeled base",run:"4–8 h per 512 Wh battery",
+ specs:[["Base", "Omnidirectional: three 8-inch omni wheels"], ["Battery", "Swappable 512 Wh LiFePO4, 4–8 hours (more than double Stretch 3)"], ["Sensing", "Two hemispherical 3D lidars and global-shutter fisheye RGB cameras"], ["Charging", "Charges itself on the optional Docking Station"]],
+ tech:[["Compute", "NUC PC with 15th-gen Intel Core Ultra 5, 32 GB RAM, 1 TB SSD"], ["AI option", "NVIDIA Jetson Orin NX add-on ($2,995)"], ["In the box", "Compliant gripper, battery and ballast, wall power supply, Aruco tag kit, gamepad and pistol teleop controllers"], ["Warranty", "1 year with 30-day returns; 3-year extension $2,495"], ["Shipping", "Typically 2–4 weeks; ships to most countries not under ITAR or similar restrictions"], ["Use", "Certified only for laboratory and research use"], ["Launched", "12 May 2026"]],
+ up:["Docking Station for self-charging ($1,495)", "NVIDIA Jetson Orin NX for on-robot AI ($2,995)", "Parallel Gripper ($1,495) or a spare battery and ballast ($1,495)"],
+ offers:[["NA", "$29,950", "Hello Robot", "https://hello-robot.com/purchase/", "ships in 2–4 weeks · checked 8 Dec 2026"]],
+ reg:{UK:"check",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
+ pros:["Omnidirectional base and a lifting, telescoping arm, designed to work safely next to people", "4–8 hours per swappable 512 Wh battery, more than double Stretch 3, and it can charge itself on the dock", "Open source, with two 3D lidars and fisheye cameras that cut blind spots"],
+ cons:["$29,950, before extras such as the $1,495 dock", "Certified only for laboratory and research use", "Paid by cheque, wire or purchase order; Stretch 3 owners cannot upgrade"],
+ verdict:"The best home-robot research platform you can buy in 2026. Labs starting fresh should choose it over Stretch 3, and add the dock if it needs to charge itself.",
+ warn:"Hello Robot certifies Stretch 4 only for laboratory and research use and calls it a potentially dangerous robot in its terms of sale. Plan supervision and a safety review.",
+ official:"https://hello-robot.com/",
+ src:[["Hello Robot, buy Stretch 4","https://hello-robot.com/purchase/"],["Hello Robot, Stretch 4","https://hello-robot.com/stretch-4/"],["Hello Robot forum, Introducing Stretch 4","https://forum.hello-robot.com/t/introducing-stretch-4/1505"],["svrobo.org, Stretch 3 launch","https://svrobo.org/?p=27333"],["The Robot Report, Stretch 3","https://www.therobotreport.com/stretch-3-mobile-manipulator-hello-robot-designed-open-source-development/"],["Robotics Center, Stretch 3","https://roboticscenter.ai/store/product/hello-robot-stretch-3/"]],
  shop:{sku:"",status:"none",shopifyVariant:"",stripeLink:""}},
 
 {id:"lovot",name:"GROOVE X LOVOT 3.0",maker:"GROOVE X",origin:"Japan",mono:"LV",hue:"#FFC2A8",cat:"pet",usd:4000,
@@ -3333,6 +3350,10 @@ const PHOTOS = {
     ["img/bittle-x-3.jpg","Resting pose","Petoi","https://github.com/PetoiCamp/OpenCat-Quadruped-Robot"],
     ["img/bittle-x-4.jpg","Top view with the servo (joint) numbers used in code","Petoi","https://github.com/PetoiCamp/OpenCat-Quadruped-Robot"],
     ["img/bittle-x-5.jpg","Upgrade: Bittle X with the optional robotic arm","Petoi","https://github.com/PetoiCamp/OpenCat-Quadruped-Robot"]
+  ],
+  "stretch-4":[
+    ["img/stretch-4-1.jpg","Stretch 4 with its arm at four heights","Hello Robot","https://hello-robot.com/stretch-4/"],
+    ["img/stretch-4-2.jpg","Telescoping arm and compliant gripper","Hello Robot","https://hello-robot.com/stretch-4/"]
   ],
   "stretch-3":[
     ["img/stretch-3-1.jpg","Tidying a toy into a laundry basket on its own (Stretch AI demo)","Hello Robot","https://github.com/hello-robot/stretch_ai"],
