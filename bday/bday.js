@@ -39,11 +39,11 @@ const BDAY_SETTINGS = {
       spotify: "https://open.spotify.com/search/Morning%20Bossa%20Jamie%27s%20Jazz%20Rooms",
       apple: "https://music.apple.com/search?term=Morning%20Bossa%20Jamie%27s%20Jazz%20Rooms" },
     { key: "tokyo", title: "Tokyo Jazz Bar", colours: ["#B9A4FF", "#3A2A6A"],
-      spotify: "https://open.spotify.com/search/Tokyo%20Jazz%20Bar%20Jamie%27s%20Jazz%20Rooms",
+      spotify: "https://open.spotify.com/album/6dTZBHdUPofhLxE3CwWYR1",
       apple: "https://music.apple.com/search?term=Tokyo%20Jazz%20Bar%20Jamie%27s%20Jazz%20Rooms" }
   ],
-  film: { videoId: "", title: "Japan · travel jazz", file: "" },
-  channel: "https://www.youtube.com/results?search_query=Jamie%27s+Jazz+Rooms",
+  film: { videoId: "vuNu74EPEi0", title: "Come to Japan With Me · Mt. Fuji, cherry blossoms & café jazz", file: "" },
+  channel: "https://www.youtube.com/@JamiesJazzRooms",
   site: "https://jaemispace.com/?from=birthday-card",
   belatedDays: 2,
   eventUrl: "/bday/api/event"
@@ -553,6 +553,12 @@ window.BDAY_SCENE_FOR = BDAY_SCENE;
   const useFile = cn || !F.videoId;
   if (cn && !F.file) tv.hidden = true;
   set("#tv-title", F.title || "");
+  if (F.videoId && !cn) { // your real YouTube thumbnail over the drawn picture
+    const img = new Image();
+    img.alt = ""; img.className = "thumb"; img.referrerPolicy = "no-referrer";
+    img.onload = () => $("#tv-play").insertBefore(img, $("#tv-play .play"));
+    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(F.videoId) + "/hqdefault.jpg";
+  }
   $("#tv-play").setAttribute("aria-label", W.film);
   $("#tv-play").addEventListener("click", () => {
     track("video", true);
