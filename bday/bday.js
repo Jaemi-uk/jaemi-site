@@ -116,9 +116,9 @@ const BDAY_SCENE = (function () {
     sunset: { top: "#2A1A4E", mid: "#8C3B6E", low: "#F08A5D", horizon: "#FFC98F",
       b1: "#3A2450", b2: "#4A2F60", b3: "#56376A", mount: "#6A3A6E", win: "#FFD27A",
       water1: "#5A3168", water2: "#C26A72", ground: "#2B1D3E", edge: "#4B3360" },
-    night: { top: "#0A1530", mid: "#1C2F57", low: "#33407A", horizon: "#4A4E8A",
-      b1: "#14223F", b2: "#1A2A4A", b3: "#22345A", mount: "#16264A", win: "#FFD27A",
-      water1: "#13224A", water2: "#2A3C70", ground: "#141E38", edge: "#26355E" }
+    night: { top: "#140C30", mid: "#2A1A5C", low: "#4B2C7E", horizon: "#6A3A8A",
+      b1: "#1E1440", b2: "#281A52", b3: "#33225E", mount: "#24184C", win: "#FFD27A",
+      water1: "#1E1448", water2: "#4A3080", ground: "#1A1236", edge: "#33245C" }
   };
   let P = SKIES.sunset;
 
@@ -380,7 +380,11 @@ const BDAY_SCENE = (function () {
     const ground = WATER.includes(city)
       ? `<path d="M0 240H360V300H0Z" fill="${P.ground}"/><path d="M0 240H360" stroke="${P.edge}" stroke-width="3"/>`
       : `<path d="M0 238Q90 232 180 236T360 236V300H0Z" fill="${P.ground}"/><path d="M0 238Q90 232 180 236T360 236" fill="none" stroke="${P.edge}" stroke-width="3"/>`;
-    const lights = [20, 50, 80, 110, 230, 262, 296, 330].map((x, i) => `<circle class="bb" cx="${x}" cy="${272 + (i % 2) * 4}" r="2" fill="${["#FFD27A", "#FF8FB1", "#6CF5D6"][i % 3]}" style="animation-delay:${(i % 4) * .4}s"/>`).join("");
+    // party confetti scattered on the ground (not fairy lights)
+    const lights = [[18, 270, 20], [44, 282, -30], [70, 266, 50], [96, 286, 10], [206, 284, -40], [228, 268, 30], [262, 288, 70], [300, 274, -20], [330, 286, 40], [348, 268, -60]]
+      .map((p, i) => i % 3 === 2
+        ? `<path d="M${p[0] - 5} ${p[1]}q2.5-4 5 0t5 0" fill="none" stroke="${["#FF6F91", "#FFD27A", "#6CF5D6", "#B9A4FF"][i % 4]}" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>`
+        : `<rect x="${p[0] - 2.5}" y="${p[1] - 1.2}" width="5" height="2.4" rx=".6" fill="${["#FF6F91", "#FFD27A", "#6CF5D6", "#B9A4FF", "#7CC8FF"][i % 5]}" opacity=".9" transform="rotate(${p[2]} ${p[0]} ${p[1]})"/>`).join("");
     return `<svg class="bscene${opts.blown ? " blown" : ""}" viewBox="0 0 360 300" role="img" aria-label="Jamcat the robot cat with a birthday cake in ${name}">
 <defs><linearGradient id="${k}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.top}"/><stop offset=".45" stop-color="${P.mid}"/><stop offset=".78" stop-color="${P.low}"/><stop offset="1" stop-color="${P.horizon}"/></linearGradient></defs>
 <rect width="360" height="300" fill="url(#${k}s)"/>${stars}${sky}
