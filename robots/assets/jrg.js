@@ -253,6 +253,19 @@
     setTimeout(function () { var i = b.querySelector("input[type=email]"); if (i) i.focus({ preventScroll: true }); }, 50);
     dl({ event: "lead_box_view", lead_type: "exit" });
   }
+  /* Buy box: show the visitor's own region first (guessed from browser language and time zone) */
+  (function () {
+    var bb = document.querySelector("[data-buybox] ul"); if (!bb) return;
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var lang = (navigator.language || "").toLowerCase(), reg = "";
+    if (/^Europe\/London/.test(tz) || /-gb$/.test(lang)) reg = "UK";
+    else if (/^America\//.test(tz) || /-us$|-ca$/.test(lang)) reg = "NA";
+    else if (/^Europe\//.test(tz)) reg = "EU";
+    else if (/^Australia\//.test(tz)) reg = "AU";
+    else if (/^Asia\/Tokyo/.test(tz)) reg = "JP";
+    var li = reg && bb.querySelector('li[data-reg="' + reg + '"]'); if (li) bb.insertBefore(li, bb.firstChild);
+  })();
+
   /* Header "Deals" button (any element with data-deals): opens the deals sign-up on demand */
   var dealsEl = null;
   function closeDeals() { if (dealsEl) { dealsEl.remove(); dealsEl = null; } }
