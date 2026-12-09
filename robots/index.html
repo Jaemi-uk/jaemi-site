@@ -29,7 +29,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"#org","name":"Mino AI","url":"https://www.youtube.com/@MinoAINews","sameAs":["https://www.youtube.com/@MinoAINews","https://www.tiktok.com/@minoainews"]},
- {"@type":"Organization","@id":"https://jaemispace.com/#org","name":"Jaemi Space","alternateName":["JaemiSpace","jaemispace.com"],"url":"https://jaemispace.com/","email":"hello@jaemispace.com","founder":{"@type":"Person","name":"Jaemi N.","alternateName":"Jaemi"},"address":{"@type":"PostalAddress","addressLocality":"Milton Keynes","addressCountry":"GB"},"sameAs":["https://www.youtube.com/@MinoAINews","https://www.tiktok.com/@minoainews"]},
+ {"@type":"Organization","@id":"https://jaemispace.com/#org","name":"Jaemi Space","alternateName":["JaemiSpace","jaemispace.com"],"url":"https://jaemispace.com/","email":"hello@jaemispace.com","founder":{"@type":"Person","name":"Jaemi N.","alternateName":"Jaemi"},"address":{"@type":"PostalAddress","addressCountry":"GB"},"sameAs":["https://www.youtube.com/@MinoAINews","https://www.tiktok.com/@minoainews"]},
  {"@type":"WebSite","@id":"https://jaemispace.com/robots/#site","url":"https://jaemispace.com/robots/","name":"Jaemi Robot Guide","alternateName":["JaemiSpace Robot Guide","Jaemispace Robot Guide","Jaemi Space Robot Guide","Jaemi Robot Buying Guide","Jaemi Robots"],"description":"Jaemi Robot Guide (also called the JaemiSpace robot guide) is an independent robot buying guide at jaemispace.com/robots, the robot section of Jaemi Space (jaemispace.com), by Jaemi of Mino AI. It compares robots you can buy or pre-order, with prices from named sellers in the UK, Europe, North America and Asia, specs, verdicts and owner guides.","publisher":{"@id":"https://jaemispace.com/#org"},"inLanguage":"en-GB"},
  {"@type":"Article","headline":"Compare, choose and buy robots worldwide (2026)","author":{"@type":"Person","name":"Jaemi","jobTitle":"Worldwide robot specialist","worksFor":{"@id":"#org"}},"publisher":{"@id":"#org"},"dateModified":"2026-11-30","inLanguage":"en-GB"},
  {"@type":"ItemList","name":"Robots compared on Jaemi Robot Guide (November 2026)","itemListElement":[
@@ -522,8 +522,25 @@ footer a:hover{color:var(--cyan)}
   .why{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
   .loop{grid-template-columns:1fr}
-  .logo .wm{font-size:1.04rem}
+  .logo .wm{font-size:.98rem}
   .regbtn span.full{display:none}
+  .logo{gap:6px}.logo svg{width:30px;height:30px}
+  .tools{gap:5px;margin-left:6px}
+  .regbtn{min-height:36px;padding:5px 9px;font-size:.8rem}.regbtn svg{display:none}
+  .bagbtn{width:36px;height:36px}
+  .dealbtn{padding:6px 8px}
+}
+@media (max-width:380px){.logo .wm i{display:none}}
+html,body{overflow-x:clip}
+img,video,iframe{max-width:100%}
+@media (max-width:700px){input,select,textarea{font-size:16px!important}}
+/* Mobile: guide cards swipe sideways (one big card with the next one peeking) instead of a cramped 2x2 grid */
+@media (max-width:700px){
+  .xmas .guides,.guides{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding:2px 2px 10px;margin-right:-20px;padding-right:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .guides::-webkit-scrollbar{display:none}
+  .xmas .guides a,.guides a{flex:0 0 80%;scroll-snap-align:start;padding:16px!important}
+  .xmas .guides a>span:last-child{display:block!important}
+  .xmas .guides b{font-size:1.1rem!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -3562,7 +3579,7 @@ function parseP(s,reg){const m=String(s).match(/(US\$|AU\$|A\$|HK\$|NZ\$|CA\$|C\
 const baseOf=r=>BASE[r.id]||[r.usd,"USD"];
 const usdOf=r=>{const [a,c]=baseOf(r);return conv(a,c,"USD");};
 const ratesStale=()=>{const d=Date.parse(RATES.date);return !RATES.live&&d&&Date.now()-d>14*864e5;};
-const fxText=()=>`"≈" = converted at ${RATES.src} rates of ${RATES.date}${ratesStale()?" (may be out of date)":""}. Shops charge in their own currency; your card may add a small fee.`;
+const fxText=()=>`"≈" = converted at ${RATES.src} rates. Shops charge in their own currency; your card may add a small fee.`;
 const nV=r=>(VARIANTS[r.id]||[]).length;
 /* Show a bare "$" as "US$" (or "A$" in Australia) so every price says which dollar it is. */
 const dol=(s,reg)=>String(s).replace(/(^|[^A-Za-z$])\$(?=\d)/g,"$1"+(reg==="AU"?"A$":"US$"));
