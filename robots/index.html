@@ -118,6 +118,7 @@ section.alt{background:var(--bg2);border-block:1px solid var(--line)}
 .nav a[aria-current="page"]{color:var(--ink);background:var(--panel2)}
 .tools{display:flex;gap:8px;align-items:center}
 .nav+.tools{margin-left:8px}
+.dealbtn{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--ink);border:1px solid var(--yellow,#FFD400);border-radius:999px;padding:7px 13px;font:700 .88rem var(--body);cursor:pointer;white-space:nowrap}.dealbtn:hover{background:var(--yellow,#FFD400);color:#1A1200}@media(max-width:700px){.dealbtn .t{display:none}.dealbtn{padding:7px 9px}}
 .regbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font:600 .85rem var(--body);white-space:nowrap}
 .regbtn i{font-style:normal;color:var(--cyan);font-family:var(--mono);font-size:.78rem}
 .bagbtn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);cursor:pointer;display:grid;place-items:center}
@@ -690,6 +691,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
       <a href="#business" data-nav="business">For business</a>
     </nav>
     <div class="tools">
+      <button class="dealbtn" type="button" data-deals aria-haspopup="dialog" aria-label="Get robot deals by email"><span aria-hidden="true">🔔</span><span class="t">Deals</span></button>
       <button class="regbtn" id="regbtn" type="button" aria-haspopup="dialog"><svg width="16" height="16" aria-hidden="true"><use href="#i-globe"/></svg><span id="regname">Choose country</span></button>
       <button class="bagbtn" id="bagbtn" type="button" aria-label="Open shortlist"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="badge" data-badge></span></button>
     </div>
@@ -1117,7 +1119,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
   <section id="faq" aria-labelledby="faq-h">
     <div class="wrap acc">
       <div class="sec-head"><span class="kicker">FAQ</span><h2 id="faq-h">Robot questions, answered</h2></div>
-      <details open><summary>What is Jaemi Robot Guide (the JaemiSpace robot guide)?</summary><p>Jaemi Robot Guide, also called the JaemiSpace robot guide, is an independent robot buying guide at jaemispace.com/robots, the robot section of the Jaemi Space website (jaemispace.com), by Jaemi of Mino AI. <a href="https://jaemispace.com/robots/about/">About us</a>. It compares robots from makers around the world that you can buy, rent or pre-order in 2026, with prices from named sellers in the UK, Europe, North America and Asia, technical specs, verdicts and owner guides. Some links earn us a small commission at no extra cost to you.</p></details>
+      <details open><summary>What is Jaemi Robot Guide (the JaemiSpace robot guide)?</summary><p>Jaemi Robot Guide, also called the JaemiSpace robot guide, is an independent robot buying guide at jaemispace.com/robots, the robot section of the Jaemi Space website (jaemispace.com), by Jaemi of Mino AI. <a href="https://jaemispace.com/robots/about/">About us</a>. It compares robots from makers around the world that you can buy, rent or pre-order in 2026, with prices from named sellers in the UK, Europe, North America and Asia, technical specs, verdicts and owner guides.</p></details>
       <details><summary>What is the cheapest real robot you can buy?</summary><p>App-connected toy robots such as WowWee Dog-E cost about $80. Programmable robots start around $300: Petoi Bittle X from $299 and Reachy Mini Lite at $399. The SO-101 arm motor kit starts at $189 if you 3D-print the parts. Walking humanoids start at ¥9,998 (about $1,400) for Noetix Bumi in China and $4,900 for Unitree R1 Air.</p></details>
       <details><summary>Can I buy a humanoid robot to do housework?</summary><p>Not quite yet. R1, G1, H2 and K1 are for research, education and demonstrations. 1X NEO is the first humanoid sold for home chores, at $20,000 or $499 a month, US first. No customer delivery had been confirmed by late November 2026, so a new order is realistically a 2027 robot; other markets are planned from 2027.</p></details>
       <details><summary>How much does a robot dog cost?</summary><p>Toys about $80, kits about $300 (Bittle X), Unitree Go2 from $1,600 and DEEP Robotics Lite3 from $2,890, before tax and freight. Sony aibo is $2,899.99 in the US with a three-year cloud plan.</p></details>
@@ -1232,7 +1234,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
       <div class="sec-head"><h2 id="m-h">How this guide is researched</h2></div>
       <div class="method">
         <div class="box"><h4>Method</h4><p>Every price and availability claim comes from the maker's store or announcement, a named retailer or a named publication, with the date checked. Where a country could not be confirmed, the guide says "not confirmed". Videos are embedded only from the maker's own channel.</p></div>
-        <div class="box"><h4>How this guide makes money</h4><p>Some "Buy" links are affiliate links: if you buy, the seller pays us a small commission. You pay the same price. As an Amazon Associate, Jaemi Robot Guide earns from qualifying purchases. Verdicts are Jaemi's opinion, based on maker specifications and hands-on reviews.</p></div>
+        <div class="box"><h4>Our verdicts</h4><p>Verdicts are Jaemi's opinion, based on maker specifications and hands-on reviews.</p></div>
       </div>
     </div>
   </section>
@@ -1243,7 +1245,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
   <div class="wrap">
     <div>
       <a class="logo" href="#home"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm"><b>Jaemi</b> <i>Robot Guide</i></span></a>
-      <p style="margin-top:10px">Jaemi Robot Guide (the JaemiSpace robot guide) is the robot section of Jaemi Space (jaemispace.com), researched by Jaemi, worldwide robot specialist at Mino AI. Your host is Jamcat, Jaemi's robot cat. Robot videos and news are on the Mino AI channel. Some links earn us a small commission at no extra cost to you. All trademarks belong to their owners.</p>
+      <p style="margin-top:10px">Jaemi Robot Guide (the JaemiSpace robot guide) is the robot section of Jaemi Space (jaemispace.com), researched by Jaemi, worldwide robot specialist at Mino AI. Your host is Jamcat, Jaemi's robot cat. Robot videos and news are on the Mino AI channel. Some links earn us a small commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. All trademarks belong to their owners.</p>
       <a class="yt" href="https://www.youtube.com/@MinoAINews?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe to Mino AI</a>
     </div>
     <div><h4>Guide</h4><ul><li><a href="#robots">All robots</a></li><li><a href="#finder">Robot finder</a></li><li><a href="#compare">Compare</a></li><li><a href="#calc">Landed-cost calculator</a></li><li><a href="#sellers">Seller directory</a></li></ul></div>
