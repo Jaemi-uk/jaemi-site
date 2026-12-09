@@ -27,6 +27,7 @@
     "uk.navimow.com":     { wrap: "" },                        // Segway Navimow UK (Awin)
     "uk.enabot.com":      { wrap: "" },                        // Enabot UK (Awin)
     "www.irobot.co.uk":   { wrap: "" },                        // iRobot UK
+    "www.ecovacs.com/uk": { wrap: "https://www.awin1.com/cread.php?awinmid=30761&awinaffid=3179278&ued={url}" }, // Ecovacs UK (Awin, joined 9 Dec 2026); path-specific so other countries are untouched
     "eu.narwal.com":      { wrap: "https://www.awin1.com/cread.php?awinmid=131578&awinaffid=3179278&ued={url}" }, // Narwal EU (Awin, approved 9 Dec 2026)
     "uk.robotshop.com":   { wrap: "" },                        // RobotShop UK
     "www.robotshop.com":  { wrap: "" }                         // RobotShop US
@@ -76,7 +77,7 @@
   function rewrite(href, robot) {
     var u; try { u = new URL(href); } catch (e) { return href; }
     if (u.host === location.host || /jaemi(space)?\./.test(u.host)) return href;
-    var a = AFFILIATES[u.host];
+    var a = AFFILIATES[u.host + "/" + (u.pathname.split("/")[1] || "")] || AFFILIATES[u.host];
     if (a && a.value) { u.searchParams.set(a.param, a.value); return u.toString(); }
     if (a && a.wrap) {
       var w = a.wrap.replace("{url}", encodeURIComponent(href)).replace("{page}", encodeURIComponent(pageRef())).replace("{robot}", encodeURIComponent(robot || ""));
