@@ -24,7 +24,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300E5FF'/%3E%3Cstop offset='1' stop-color='%233D7BFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M11 24 13 4 27 15Z M53 24 51 4 37 15Z' fill='url(%23g)'/%3E%3Crect x='7' y='13' width='50' height='45' rx='17' fill='url(%23g)'/%3E%3Crect x='14' y='26' width='36' height='17' rx='8.5' fill='%230B0F17'/%3E%3Ccircle cx='24.5' cy='34.5' r='4.2' fill='%23FFD400'/%3E%3Ccircle cx='39.5' cy='34.5' r='4.2' fill='%23FFD400'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -1275,9 +1275,6 @@ form.enq details.more>*:not(summary){margin-top:10px}
   <div class="sh-body"><label class="curpick">Show prices in<select id="cursel"></select></label><p class="fnote" style="margin:4px 0 14px">Exact seller prices are shown when a shop in your region lists one. Other prices are converted and marked "≈".</p><div class="reglist" id="reglist"></div></div>
 </div></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js"></script>
 <script>
 {
 "use strict";
@@ -3520,7 +3517,9 @@ const PHOTOS = {
     ["img/ameca-1.jpg","Ameca's face and upper body","Willy Jackson, CC BY-SA 4.0, Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Ameca_Generation_1.jpg"]
   ]
 };
-const ph=r=>PHOTOS[r.id]||[];
+/* Shop CDN photos are requested at 800 px wide (not full size) so pages open fast on phones */
+const slim=u=>/cdn\.shopify\.com|\/cdn\/shop\//.test(u)&&!/[?&]width=/.test(u)?u+(u.includes("?")?"&":"?")+"width=800":u;
+const PH_CACHE={};const ph=r=>PH_CACHE[r.id]||(PH_CACHE[r.id]=(PHOTOS[r.id]||[]).map(x=>[slim(x[0]),...x.slice(1)]));
 /* 360° 3D VIEWS. Shapes from each maker's official open-source simulation model (colours simplified). */
 const MODELS = {
   "unitree-go2":["m3d/unitree-go2.gltf.json","Unitree's open-source MuJoCo model","https://github.com/unitreerobotics/unitree_mujoco"],
@@ -3636,7 +3635,7 @@ const CATLBL={clean:"Robot vacuum",pet:"Robot pet",learn:"Coding robot",desk:"De
 const SL={i:0,L:[],t:null};const HP={"roborock-saros-20":1};
 function slGo(n){const L=SL.L;if(!L.length)return;SL.i=(n+L.length)%L.length;const r=L[SL.i],ps=ph(r),p=ps[HP[r.id]||0]||ps[0],b=bestOffer(r);
   const st=$("#slstage");st.dataset.cat=r.cat;
-  st.innerHTML=`<button type="button" class="sl-img" data-open="${r.id}" aria-label="${esc(r.name)}: details"><img src="${esc(p[0])}" alt="${esc(r.name)}"></button>
+  st.innerHTML=`<button type="button" class="sl-img" data-open="${r.id}" aria-label="${esc(r.name)}: details"><img src="${esc(p[0])}" alt="${esc(r.name)}" decoding="async"></button>
   <div class="sl-cap"><div><span class="sl-cat">${esc(CATLBL[r.cat]||"Robot")}</span><b>${esc(r.name)}</b><span class="sl-price">${esc(shortPrice(r))}</span></div>${b?`<a class="sl-deal" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">See deal ↗</a>`:""}</div>`;
   bindOpen(st);$$("#sldots button").forEach((d,k)=>{d.classList.toggle("on",k===SL.i);d.setAttribute("aria-current",k===SL.i?"true":"false")});}
 function slPlay(){clearInterval(SL.t);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;SL.t=setInterval(()=>slGo(SL.i+1),4500);}
@@ -3894,9 +3893,14 @@ function renderSide(){
   else side.innerHTML=`<h3>Pick a region</h3><p style="color:var(--muted);font-size:.9rem">Robots you can buy now in each region.</p><ul>${Object.entries(REGIONS).map(([k,v])=>`<li><span>${esc(v.label)}</span><span class="tag st-yes">View</span></li>`).join("")}</ul>`;
   if(map){const d={};Object.entries(REGIONS).forEach(([k,v])=>{const n=R.filter(r=>["yes","dist"].includes(r.reg[k])).length;const key=selReg&&k!==selReg?"dim":n>=8?"hi":n>=4?"mid":"lo";v.iso.forEach(i=>d[i]={fillKey:key,region:k,n});});try{map.updateChoropleth(d,{reset:true});}catch(e){}}
 }
+/* Map libraries (about 700 KB) load only when someone opens "Where to buy", so other pages open fast */
+const MAPLIBS=["https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js","https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js","https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js"];
+function loadMapLibs(cb){if(window.Datamap)return cb();if(loadMapLibs.q){loadMapLibs.q.push(cb);return;}loadMapLibs.q=[cb];let i=0;
+  const end=ok=>{const q=loadMapLibs.q;loadMapLibs.q=null;loadMapLibs.failed=!ok;q.forEach(f=>f());};
+  const next=()=>{if(i>=MAPLIBS.length)return end(!!window.Datamap);const t=document.createElement("script");t.src=MAPLIBS[i++];t.onload=next;t.onerror=()=>end(false);document.head.appendChild(t);};next();}
 function buildMap(){if(map!==null)return;const el=$("#worldmap");
   const fail=()=>{el.innerHTML='<p style="padding:16px;color:var(--muted)">Map unavailable on this device; use the region buttons.</p>';el.style.aspectRatio="auto";map=false;};
-  if(!window.Datamap)return fail();
+  if(!window.Datamap){if(loadMapLibs.failed)return fail();return loadMapLibs(()=>{if(window.Datamap)buildMap();else fail();});}
   try{map=new Datamap({element:el,scope:"world",responsive:true,projection:"equirectangular",fills:{defaultFill:"#1B2436",hi:"#00E5FF",mid:"#3FB8E0",lo:"#2E7FA6",dim:"#22304A"},data:{},
     geographyConfig:{borderColor:"#0B0F17",borderWidth:.5,highlightFillColor:"#FFD400",highlightBorderColor:"#0B0F17",popupTemplate:(g,d)=>`<div class="hoverinfo">${esc(g.properties.name)}${d&&d.region?`: ${d.n} robots sold`:": not covered yet"}</div>`},
     done:dm=>{dm.svg.selectAll(".datamaps-subunit").on("click",g=>{const k=Object.keys(REGIONS).find(x=>REGIONS[x].iso.includes(g.id));if(k){selReg=k;renderSide();renderSellers();}});}});
