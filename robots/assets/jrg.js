@@ -27,6 +27,7 @@
     "uk.navimow.com":     { wrap: "" },                        // Segway Navimow UK (Awin)
     "uk.enabot.com":      { wrap: "" },                        // Enabot UK (Awin)
     "www.irobot.co.uk":   { wrap: "" },                        // iRobot UK
+    "eu.narwal.com":      { wrap: "https://www.awin1.com/cread.php?awinmid=131578&awinaffid=3179278&ued={url}" }, // Narwal EU (Awin, approved 9 Dec 2026)
     "uk.robotshop.com":   { wrap: "" },                        // RobotShop UK
     "www.robotshop.com":  { wrap: "" }                         // RobotShop US
   };
