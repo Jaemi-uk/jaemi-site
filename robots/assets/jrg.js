@@ -35,6 +35,12 @@
 
   var GTM_ID = "GTM-N6MBKRFN";
   var KEY = "jrg-consent";
+  var HUBSPOT_PORTAL = "248125260"; // HubSpot tracking: loads only after the visitor accepts analytics cookies
+  function hubspot() {
+    if (!HUBSPOT_PORTAL || document.getElementById("hs-script-loader")) return;
+    var j = document.createElement("script"); j.id = "hs-script-loader"; j.async = true; j.defer = true;
+    j.src = "https://js.hs-scripts.com/" + HUBSPOT_PORTAL + ".js"; document.head.appendChild(j);
+  }
 
   function store(v) { try { if (v === undefined) return localStorage.getItem(KEY); localStorage.setItem(KEY, v); } catch (e) { return null; } }
   function dl(o) { (window.dataLayer = window.dataLayer || []).push(o); }
@@ -54,6 +60,7 @@
       store(c);
       gtag("consent", "update", { analytics_storage: c === "yes" ? "granted" : "denied" });
       dl({ event: "consent_choice", answer: c });
+      if (c === "yes") hubspot();
       b.remove();
     });
     // Mobile apps' bottom tab bar: sit above it
@@ -108,14 +115,16 @@
     addEventListener("hashchange", function () { sent = {}; });
   })();
 
+  if (store() === "yes") hubspot();
+
   /* ---------- load Google Tag Manager ---------- */
   (function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
     var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i; f.parentNode.insertBefore(j, f);
   })(window, document, "script", "dataLayer", GTM_ID);
 
   /* ---------- deals sign-up and price alerts (HubSpot) ----------
-     Sends sign-ups straight to HubSpot (free plan). Nothing loads from HubSpot until someone signs up,
-     so pages stay fast and no HubSpot cookies are set.
+     Sends sign-ups straight to HubSpot (free plan). The form posts straight to HubSpot. The HubSpot tracking script loads only after the visitor
+     accepts analytics cookies (see hubspot() above).
      Three places:
        1) Robot pages: "Email me if the price drops" under "Where to buy".
        2) Guides and the home page: "Robot deals before Christmas" box near the end.
