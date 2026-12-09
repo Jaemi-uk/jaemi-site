@@ -1173,9 +1173,9 @@ form.enq details.more>*:not(summary){margin-top:10px}
             <label>Price <small>Robot price before tax</small><input id="c-price" type="number" inputmode="decimal" min="0" step="any" value="2800"></label>
             <label>Shipping <small>Courier or freight cost</small><input id="c-ship" type="number" inputmode="decimal" min="0" step="any" value="600"></label>
           </div>
-          <label>Price currency <small>The currency the seller charges in</small><select id="c-cur"><option>USD</option><option>EUR</option><option>GBP</option><option>CNY</option><option>HKD</option><option>JPY</option><option>AUD</option><option>CAD</option><option>SGD</option><option>KRW</option></select></label>
+          <label>Price currency <small>The currency the seller charges in</small><select id="c-cur"><option>USD</option><option>EUR</option><option>GBP</option><option>CNY</option><option>HKD</option><option>JPY</option><option>AUD</option><option>CAD</option><option>SGD</option><option>KRW</option><option>TWD</option></select></label>
           <div class="row2">
-            <label>Your currency <small>What you pay in</small><select id="c-home"><option>GBP</option><option>EUR</option><option>USD</option><option>HKD</option><option>JPY</option><option>AUD</option><option>CAD</option><option>CNY</option><option>SGD</option><option>KRW</option></select></label>
+            <label>Your currency <small>What you pay in</small><select id="c-home"><option>GBP</option><option>EUR</option><option>USD</option><option>HKD</option><option>JPY</option><option>AUD</option><option>CAD</option><option>CNY</option><option>SGD</option><option>KRW</option><option>TWD</option></select></label>
             <label>Exchange rate <small>1 unit of price currency = ? of yours. Check today's rate.</small><input id="c-fx" type="number" inputmode="decimal" min="0" step="any" value="0.75"></label>
           </div>
           <div class="row2">
@@ -1263,6 +1263,7 @@ form.enq details.more>*:not(summary){margin-top:10px}
     <div>
       <a class="logo" href="#home"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm"><b>Jaemi</b> <i>Robot Guide</i></span></a>
       <p style="margin-top:10px">Jaemi Robot Guide (the JaemiSpace robot guide) is the robot section of Jaemi Space (jaemispace.com), researched by Jaemi, worldwide robot specialist at Mino AI. Your host is Jamcat, Jaemi's robot cat. Robot videos and news are on the Mino AI channel. Some links earn us a small commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. All trademarks belong to their owners.</p>
+      <p style="margin-top:6px;font-size:12px;opacity:.75">Exchange rates: European Central Bank via Frankfurter; NT$ <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>.</p>
       <a class="yt" href="https://www.youtube.com/@MinoAINews?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe to Mino AI</a>
     </div>
     <div><h4>Guide</h4><ul><li><a href="#robots">All robots</a></li><li><a href="#finder">Robot finder</a></li><li><a href="#compare">Compare</a></li><li><a href="#calc">Landed-cost calculator</a></li><li><a href="#sellers">Seller directory</a></li></ul></div>
@@ -1357,9 +1358,9 @@ const REGIONS = {
      To update by hand: copy the numbers from ecb.europa.eu (units per 1 euro) and change the date.
    ===================================================================== */
 const RATES = {date:"2 Dec 2026", src:"European Central Bank", live:false,
-  perEUR:{EUR:1,USD:1.0856,GBP:0.83385,JPY:175.17,AUD:1.6386,CAD:1.5477,CNY:7.2306,HKD:8.5072,SGD:1.4055,KRW:1441.01,NZD:2.0022}};
-const CURS = {GBP:"British pound (£)",USD:"US dollar (US$)",EUR:"Euro (€)",HKD:"Hong Kong dollar (HK$)",CNY:"Chinese yuan (CN¥)",JPY:"Japanese yen (JP¥)",AUD:"Australian dollar (A$)",CAD:"Canadian dollar (C$)",SGD:"Singapore dollar (S$)",KRW:"Korean won (₩)"};
-const SYM = {USD:"US$",GBP:"£",EUR:"€",HKD:"HK$",CNY:"CN¥",JPY:"JP¥",AUD:"A$",CAD:"C$",SGD:"S$",KRW:"₩",NZD:"NZ$"};
+  perEUR:{EUR:1,USD:1.0856,GBP:0.83385,JPY:175.17,AUD:1.6386,CAD:1.5477,CNY:7.2306,HKD:8.5072,SGD:1.4055,KRW:1441.01,NZD:2.0022,TWD:35.7}};
+const CURS = {GBP:"British pound (£)",USD:"US dollar (US$)",EUR:"Euro (€)",HKD:"Hong Kong dollar (HK$)",CNY:"Chinese yuan (CN¥)",JPY:"Japanese yen (JP¥)",AUD:"Australian dollar (A$)",CAD:"Canadian dollar (C$)",SGD:"Singapore dollar (S$)",KRW:"Korean won (₩)",TWD:"New Taiwan dollar (NT$)"};
+const SYM = {USD:"US$",GBP:"£",EUR:"€",HKD:"HK$",CNY:"CN¥",JPY:"JP¥",AUD:"A$",CAD:"C$",SGD:"S$",KRW:"₩",NZD:"NZ$",TWD:"NT$"};
 /* The maker's own price when it is NOT in US dollars: [amount, currency]. Every other robot uses its "usd" figure. */
 const BASE = {"eufy-omni-e35":[749,"GBP"],"eufy-omni-c28":[529,"GBP"],"mova-v70-ultra-complete":[1219,"GBP"],"narwal-freo-20":[899.99,"USD"],"ozobot-evo":[175,"USD"],"dreame-x60-pro-ultra":[1299,"GBP"],"dreame-matrix10-ultra":[659,"GBP"],"roomba-max-705-combo":[999,"GBP"],"ecovacs-t90-pro-omni":[579,"GBP"],"navimow-i2-lidar":[1099,"GBP"],"lego-spike-prime":[429.99,"GBP"],"mbot2":[149.99,"USD"],"wonder-dash":[189.99,"USD"],"noetix-bumi":[9998,"CNY"],"lovot":[599500,"JPY"],"4ne1-mini":[19999,"EUR"],"roborock-saros-10":[599.99,"GBP"],"roborock-saros-20-neo":[799,"GBP"],"ebo-max":[499.99,"GBP"],"loona-deskmate":[251,"GBP"],"mammotion-luba-3":[1999,"GBP"],"mammotion-luba-mini-2":[1249,"GBP"],"ameca":[100000,"USD"]};
 /* Robots sold on quote only. Their price shows as "Quote" with the launch or reported price as a guide. */
@@ -3568,18 +3569,19 @@ function guessRegion(){try{const tz=Intl.DateTimeFormat().resolvedOptions().time
 const S={region:load("mrg-region",null)||guessRegion(),cur:null,q:"",cat:"all",who:"all",bud:"all",org:"all",stock:"all",mine:false,sort:"name",basket:load("mrg-basket",[]),short:new Set(),view:"home"};
 /* ===== analytics: events go to the dataLayer; Google Tag Manager (on the live site) sends them to GA4 ===== */
 function track(ev,p={}){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev,region:S.region||"",display_currency:S.cur||""},p));}catch(e){}}
-S.cur=load("mrg-cur",null)||(S.region?REGCUR[S.region]:"USD");
+const tzCur=()=>{try{return /Taipei/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||"")?"TWD":null;}catch(e){return null;}};
+S.cur=load("mrg-cur",null)||(S.region==="AP"&&tzCur())||(S.region?REGCUR[S.region]:"USD");
 const conv=(a,from,to=S.cur)=>{const p=RATES.perEUR;return p[from]&&p[to]?a/p[from]*p[to]:a;};
 const nice=x=>x<100?Math.round(x):x<1000?Math.round(x/5)*5:Number(x.toPrecision(3));
 function fmtA(a,c,exact){const s=SYM[c]||c+" ";const nd=["JPY","KRW"].includes(c)||Number.isInteger(a);
   return exact?s+a.toLocaleString("en-GB",{minimumFractionDigits:nd?0:2,maximumFractionDigits:nd?0:2}):"≈ "+s+nice(a).toLocaleString("en-GB");}
-const PSYM={"US$":"USD","AU$":"AUD","A$":"AUD","HK$":"HKD","NZ$":"NZD","CA$":"CAD","C$":"CAD","S$":"SGD","CN¥":"CNY","JP¥":"JPY","£":"GBP","€":"EUR"};
-function parseP(s,reg){const m=String(s).match(/(US\$|AU\$|A\$|HK\$|NZ\$|CA\$|C\$|S\$|CN¥|JP¥|£|€|¥|\$)\s?(\d[\d,]*(?:\.\d+)?)/);if(!m)return null;
+const PSYM={"NT$":"TWD","US$":"USD","AU$":"AUD","A$":"AUD","HK$":"HKD","NZ$":"NZD","CA$":"CAD","C$":"CAD","S$":"SGD","CN¥":"CNY","JP¥":"JPY","£":"GBP","€":"EUR"};
+function parseP(s,reg){const m=String(s).match(/(NT\$|US\$|AU\$|A\$|HK\$|NZ\$|CA\$|C\$|S\$|CN¥|JP¥|£|€|¥|\$)\s?(\d[\d,]*(?:\.\d+)?)/);if(!m)return null;
   const c=PSYM[m[1]]||(m[1]==="¥"?(reg==="JP"?"JPY":"CNY"):reg==="AU"?"AUD":"USD");return {a:parseFloat(m[2].replace(/,/g,"")),c};}
 const baseOf=r=>BASE[r.id]||[r.usd,"USD"];
 const usdOf=r=>{const [a,c]=baseOf(r);return conv(a,c,"USD");};
 const ratesStale=()=>{const d=Date.parse(RATES.date);return !RATES.live&&d&&Date.now()-d>14*864e5;};
-const fxText=()=>`"≈" = converted at ${RATES.src} rates. Shops charge in their own currency; your card may add a small fee.`;
+const fxText=()=>`"≈" = converted at ${RATES.src} rates${S.cur==="TWD"?" (NT$ rate: ExchangeRate-API)":""}. Shops charge in their own currency; your card may add a small fee.`;
 const nV=r=>(VARIANTS[r.id]||[]).length;
 /* Show a bare "$" as "US$" (or "A$" in Australia) so every price says which dollar it is. */
 const dol=(s,reg)=>String(s).replace(/(^|[^A-Za-z$])\$(?=\d)/g,"$1"+(reg==="AU"?"A$":"US$"));
@@ -3591,7 +3593,7 @@ const vatOf=o=>{const t=(o&&o[4]||"")+" "+(o&&o[1]||"");return /ex\.? ?VAT/i.tes
 /* ===== region ===== */
 function regLabel(){return (S.region?REGIONS[S.region].short:"Region")+" · "+S.cur;}
 function setCur(c){S.cur=c;track("currency_change",{display_currency:c});save("mrg-cur",c);$("#regname").textContent=regLabel();renderAll();}
-function setRegion(k){S.region=k;track("select_region",{region:k||""});save("mrg-region",k);if(!load("mrg-cur",null))S.cur=REGCUR[k];$("#regname").textContent=regLabel();$("#mine-l").textContent=k?`Sold in ${REGIONS[k].label}`:"Sold in my country";
+function setRegion(k){S.region=k;track("select_region",{region:k||""});save("mrg-region",k);if(!load("mrg-cur",null))S.cur=(k==="AP"&&tzCur())||REGCUR[k];$("#regname").textContent=regLabel();$("#mine-l").textContent=k?`Sold in ${REGIONS[k].label}`:"Sold in my country";
   const c=REGIONS[k];if(c){$("#c-home").value=S.cur;$("#c-tax").value=c.tax;$("#c-taxhint").textContent=c.taxHint;updFx();calc();}
   renderAll();}
 function openRegion(){ $("#cursel").innerHTML=Object.entries(CURS).map(([c,l])=>`<option value="${c}"${c===S.cur?" selected":""}>${esc(l)}</option>`).join("");
@@ -3993,10 +3995,13 @@ function renderXmas(){const el=$("#xmaslist");if(!el)return;const G="https://jae
 function renderAll(){renderXmas();renderGiftWall();renderRanks();setBudLabels();renderFilters();renderFeat();renderPicks();renderGrid();renderCmp();presetFinderRegion();renderFinder();if(S.view==="buy")renderSide();}
 $("#regname").textContent=regLabel();$("#c-home").value=S.cur;if(S.region){$("#mine-l").textContent=`Sold in ${REGIONS[S.region].label}`;const c=REGIONS[S.region];$("#c-tax").value=c.tax;$("#c-taxhint").textContent=c.taxHint;}
 updFx();renderFilters();renderAll();renderVids();saveBag();calc();route();
+/* NT$ is not in the ECB set, so it comes from ExchangeRate-API (free open endpoint, credited in the footer). */
+(async()=>{if(!/^https?:$/.test(location.protocol)||/claude|anthropic/i.test(location.hostname))return;
+  try{const j=await (await fetch("https://open.er-api.com/v6/latest/EUR")).json();if(j&&j.result==="success"&&j.rates&&j.rates.TWD>0){RATES.perEUR.TWD=j.rates.TWD;if(S.cur==="TWD"){updFx();calc();renderAll();}}}catch(e){}})();
 /* Today's ECB rates on your own website (the Claude preview blocks outside requests, so it keeps the rates above). */
 (async()=>{if(!/^https?:$/.test(location.protocol)||/claude|anthropic/i.test(location.hostname))return;
   for(const u of ["https://api.frankfurter.dev/v1/latest?base=EUR","https://api.frankfurter.app/latest?from=EUR"]){
-    try{const j=await (await fetch(u)).json();if(j&&j.rates&&j.rates.USD&&j.rates.GBP){RATES.perEUR={...RATES.perEUR,...j.rates,EUR:1};RATES.date=new Date(j.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});RATES.live=true;updFx();calc();renderAll();return;}}catch(e){}}})();
+    try{const j=await (await fetch(u)).json();if(j&&j.rates&&j.rates.USD&&j.rates.GBP){RATES.perEUR={...RATES.perEUR,...j.rates,EUR:1,TWD:RATES.perEUR.TWD};RATES.date=new Date(j.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});RATES.live=true;updFx();calc();renderAll();return;}}catch(e){}}})();
 }
 </script>
 <a id="totop" href="#" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Top</a>
