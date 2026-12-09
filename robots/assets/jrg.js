@@ -53,7 +53,7 @@
     var b = document.createElement("div");
     b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie choice");
     b.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:620px;margin:0 auto;background:#111827;color:#EEF3FA;border:1px solid #22304A;border-radius:14px;padding:14px 16px;font:14px/1.5 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;gap:12px;align-items:center;flex-wrap:wrap";
-    b.innerHTML = '<span style="flex:1 1 260px">We use analytics cookies to see which guides and robots help people most. No ads, no selling your data.</span>' +
+    b.innerHTML = '<span style="flex:1 1 260px">We use analytics cookies to see which guides and robots help people most. We never sell your data.</span>' +
       '<span style="display:flex;gap:8px"><button type="button" data-c="no" style="background:transparent;color:#EEF3FA;border:1px solid #22304A;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer">Decline</button>' +
       '<button type="button" data-c="yes" style="background:#FFD400;color:#1A1200;border:0;border-radius:999px;padding:8px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">Accept</button></span>';
     b.addEventListener("click", function (e) {
@@ -253,6 +253,25 @@
     setTimeout(function () { var i = b.querySelector("input[type=email]"); if (i) i.focus({ preventScroll: true }); }, 50);
     dl({ event: "lead_box_view", lead_type: "exit" });
   }
+  /* Header "Deals" button (any element with data-deals): opens the deals sign-up on demand */
+  var dealsEl = null;
+  function closeDeals() { if (dealsEl) { dealsEl.remove(); dealsEl = null; } }
+  function openDeals() {
+    if (dealsEl) return; addCss();
+    var bg = document.createElement("div"); bg.className = "jl-bg"; bg.setAttribute("role", "dialog"); bg.setAttribute("aria-modal", "true");
+    var b = box("deals", robot());
+    var x = document.createElement("button"); x.className = "x"; x.type = "button"; x.setAttribute("aria-label", "Close"); x.textContent = "×"; b.insertBefore(x, b.firstChild);
+    bg.appendChild(b); document.body.appendChild(bg); dealsEl = bg;
+    bg.addEventListener("click", function (e) { if (e.target === bg || e.target === x) closeDeals(); });
+    document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { closeDeals(); document.removeEventListener("keydown", k); } });
+    setTimeout(function () { var i = b.querySelector("input[type=email]"); if (i) i.focus({ preventScroll: true }); }, 50);
+    dl({ event: "lead_box_view", lead_type: "header" });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest && e.target.closest("[data-deals]"); if (!t) return;
+    e.preventDefault(); openDeals();
+  });
+
   // Computer: the mouse leaves the top of the window (heading for the tab bar or back button).
   document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) showExit(); });
   // Phone: after reading over half the page, a quick scroll back up (usually heading back).
