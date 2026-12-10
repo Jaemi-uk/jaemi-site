@@ -317,3 +317,49 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 }catch(e){}})();
+
+/* Owner feedback (added 10 Dec 2026): real owners tell other buyers how the robot works at home.
+   Answers go to HubSpot (same form as business enquiries, tagged "owner feedback"). We publish only
+   moderated summaries and never the email. Our policy is on /robots/how-we-research/#owner-feedback. */
+(function(){try{
+  var PORTAL="248125260",FORM="a4c49911-fccb-4d39-8be0-556641fd36f9";
+  function opt(a){return a.map(function(x){return '<option>'+x+'</option>';}).join('');}
+  function run(){
+    var boxes=document.querySelectorAll('[data-ownerform]');
+    for(var i=0;i<boxes.length;i++)build(boxes[i]);
+  }
+  function build(box){
+    var id=box.getAttribute('data-robot')||'',name=box.getAttribute('data-robot-name')||'this robot';
+    box.innerHTML='<details class="ofb-d"><summary><b>Own '+name.replace(/</g,'&lt;')+'? Tell other buyers in 1 minute</b></summary>'+
+    '<form class="ofb-f" novalidate>'+
+    '<label>How long have you had it?<select name="len">'+opt(['Less than 1 month','1 to 6 months','6 to 12 months','Over a year','I returned it'])+'</select></label>'+
+    '<label>Overall, out of 5<select name="stars"><option value="">Choose</option>'+opt(['5','4','3','2','1'])+'</select></label>'+
+    '<label>Your home<select name="home">'+opt(['Flat','House, one floor','House, several floors','Garden / outdoors','Office or classroom','Other'])+'</select></label>'+
+    '<label>Pets at home?<select name="pets">'+opt(['No','Cat','Dog','Cat and dog','Other pet'])+'</select></label>'+
+    '<label>Best thing about it<textarea name="good" rows="2" maxlength="600"></textarea></label>'+
+    '<label>Biggest problem or annoyance<textarea name="bad" rows="2" maxlength="600"></textarea></label>'+
+    '<label>Would you buy it again?<select name="again">'+opt(['Yes','Not sure','No'])+'</select></label>'+
+    '<label>Name to show (first name or initials, optional)<input name="nick" maxlength="40" autocomplete="given-name"></label>'+
+    '<label>Country<input name="country" maxlength="40" autocomplete="country-name"></label>'+
+    '<label>Email (never shown; we may check you own it)<input name="email" type="email" autocomplete="email" required></label>'+
+    '<label class="ofb-c"><input type="checkbox" name="ok" required> <span>I own or have used this robot and this is my honest experience. Jaemi Robot Guide may publish my answers (not my email) and shorten them.</span></label>'+
+    '<button type="submit" class="btn btn-primary">Send my feedback</button><p class="ofb-s" role="status"></p>'+
+    '<p class="muted">We publish good and bad feedback alike and never pay for reviews. <a href="/robots/how-we-research/#owner-feedback">Our feedback policy</a></p></form></details>';
+    var f=box.querySelector('form'),st=box.querySelector('.ofb-s');
+    f.addEventListener('submit',function(e){e.preventDefault();
+      if(!/^\S+@\S+\.\S+$/.test(f.email.value)){st.textContent='Please add a valid email.';return;}
+      if(!f.stars.value){st.textContent='Please choose a score out of 5.';return;}
+      if(!f.ok.checked){st.textContent='Please tick the box to confirm this is your own experience.';return;}
+      if(!f.good.value.trim()&&!f.bad.value.trim()){st.textContent='Please tell us the best thing or the biggest problem.';return;}
+      var msg=('OWNER FEEDBACK: '+name+' ('+id+')\nHad it: '+f.len.value+'\nOverall: '+f.stars.value+'/5\nHome: '+f.home.value+'\nPets: '+f.pets.value+'\nBest: '+f.good.value+'\nProblem: '+f.bad.value+'\nBuy again: '+f.again.value+'\nShow as: '+f.nick.value+'\nPage: '+location.pathname).slice(0,4000);
+      var hs={fields:[['email',f.email.value.trim()],['firstname',f.nick.value.trim()],['country',f.country.value],['message',msg],['robot_interest',id.slice(0,250)],['signup_source','owner feedback']].map(function(p){return {objectTypeId:'0-1',name:p[0],value:p[1]};}),
+        context:{pageUri:location.href.slice(0,500),pageName:'Owner feedback: '+name},
+        legalConsentOptions:{consent:{consentToProcess:true,text:'I agree to Jaemi Space storing my details to handle my feedback.'}}};
+      var b=f.querySelector('button');b.disabled=true;st.textContent='Sending…';
+      fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+PORTAL+'/'+FORM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(hs)})
+        .then(function(r){if(!r.ok)throw 0;f.innerHTML='<p><b>Thank you!</b> Your feedback helps other buyers. We read every answer and add a summary to this page.</p>';try{window.dataLayer&&dataLayer.push({event:'owner_feedback',robot:id});}catch(x){}})
+        .catch(function(){b.disabled=false;st.innerHTML='Sorry, that didn\'t send. Please email it to <a href="mailto:hello@jaemispace.com?subject='+encodeURIComponent('Owner feedback: '+name)+'">hello@jaemispace.com</a>.';});
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+}catch(e){}})();
