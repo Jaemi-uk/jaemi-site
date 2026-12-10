@@ -305,3 +305,15 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
   function start() { bar(); try { inline(); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* Christmas 2026 delivery note (shows until 25 Dec): some robots now arrive after Christmas, so buyers should check the date at checkout. */
+(function(){try{
+  if(Date.now()>=Date.UTC(2026,11,25))return;
+  var msg='🎄 <b>Buying for Christmas?</b> Delivery dates now vary by shop and item, and some robots arrive after 25 December. Check the delivery date at checkout before you pay. Need it in time? Look for next-day delivery or click &amp; collect near you.';
+  function note(){var d=document.createElement('p');d.className='xmasnote';d.setAttribute('role','note');d.innerHTML=msg;d.style.cssText='margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff7e6;border:1px solid #f3d08a;color:#5a4300;font-size:.92rem;line-height:1.45';return d;}
+  function run(){
+    var bb=document.querySelectorAll('[data-buybox]');for(var i=0;i<bb.length;i++)bb[i].parentNode.insertBefore(note(),bb[i]);
+    if(/\/guides\/[^\/]*(gift|christmas|stocking|present|last-minute)/i.test(location.pathname)){var h=document.querySelector('main h1, h1');var after=h&&h.nextElementSibling&&/disc/.test(h.nextElementSibling.className)?h.nextElementSibling:h;if(after)after.parentNode.insertBefore(note(),after.nextSibling);}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+}catch(e){}})();
