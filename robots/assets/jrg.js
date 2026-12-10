@@ -1,3 +1,5 @@
+/* Send anyone who arrives on plain http:// to the secure https:// address (Google indexes the https pages). */
+if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)){location.replace("https://jaemispace.com"+location.pathname+location.search+location.hash);}
 /* Jaemi Robot Guide: shared script for every page on the live site.
    1) Cookie choice bar (UK/EU rules): Google Analytics only stores cookies after "Accept".
    2) Shop-click tracking: every click to a shop is sent to Google Analytics as "shop_click".
