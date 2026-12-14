@@ -313,6 +313,7 @@ dialog::backdrop{background:rgba(3,6,12,.78);backdrop-filter:blur(3px)}
 .sh-body{overflow-y:auto;padding:18px 20px 24px;flex:1}
 .sh-foot{display:flex;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2)}
 .sh-foot .btn{flex:1}
+.sh-foot{flex-wrap:wrap}@media(max-width:640px){.sh-foot .amzf{flex:1 1 100%;order:5;min-height:40px}}
 @media (max-width:700px){
   .sheet,.sheet.mini{width:100vw;max-height:none;height:100dvh;border-radius:0;margin:0;border:0}
   .sh-head,.sh-body{padding-left:16px;padding-right:16px}
@@ -549,6 +550,20 @@ img,video,iframe{max-width:100%}
 /* ---- 4 Dec 2026: currency, featured, shortlist, business ---- */
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 .feat-sec{padding-top:8px}
+.spot-sec{padding-top:8px}
+.spot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(135deg,rgba(255,212,0,.07),rgba(61,123,255,.06))}
+.spot .simg{display:block;border:0;padding:0;background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+.spot .simg img{width:100%;height:100%;object-fit:contain;display:block}
+.spot .sbrand{display:inline-block;font:800 .78rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);margin-bottom:6px}
+.spot h3{font:800 clamp(1.4rem,3vw,2rem)/1.15 var(--disp);margin:0 0 8px}
+.spot .snote{color:var(--ink);margin:0 0 10px;font-size:1.02rem}
+.spot ul{margin:0 0 12px;padding-left:20px;color:var(--muted)}.spot li{margin:4px 0}
+.spot .sprice{font:800 1.35rem var(--disp)}.spot .sprice small{display:block;font:500 .85rem var(--body);color:var(--muted)}
+.spot .sbest{color:var(--muted);margin:6px 0 14px}
+.spot .sacts{display:flex;flex-wrap:wrap;gap:10px}
+.spot .sfoot{margin:14px 0 0;font-size:.85rem;color:var(--dim)}.spot .sfoot a{color:var(--muted)}
+.amzf{border-color:var(--yellow)!important}
+@media(max-width:760px){.spot{grid-template-columns:1fr;padding:16px;gap:16px}.spot .sacts .btn{flex:1 1 100%}}
 .feat{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .fc{flex:0 0 min(250px,74vw);scroll-snap-align:start;position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .fc .ftag{position:absolute;left:10px;top:10px;z-index:2;background:var(--yellow);color:#1A1200;font:700 .64rem var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px}
@@ -745,6 +760,13 @@ form.enq details.more>*:not(summary){margin-top:10px}
       <div class="sec-head"><span class="kicker" id="xmas-k">Christmas 2026</span><h2 id="xmas-h">Robot gifts that still arrive for Christmas</h2><p class="lead" id="xmas-lead"></p></div>
       <div class="guides" id="xmaslist"><a href="https://jaemispace.com/robots/guides/robot-gifts-christmas-us/" data-guide="robot-gifts-christmas-us"><span class="lvl">Gift guide</span><b>Best robot gifts for Christmas</b><span>By age and budget, from $45, with last order dates.</span></a><a href="https://jaemispace.com/robots/guides/last-minute-robot-gifts/" data-guide="last-minute-robot-gifts"><span class="lvl">Running late?</span><b>Last-minute robot gifts</b><span>Still arrive by 25 December, US and UK.</span></a><a href="https://jaemispace.com/robots/guides/robot-gifts-for-parents/" data-guide="robot-gifts-for-parents"><span class="lvl">For parents</span><b>Gifts for parents and grandparents</b><span>Useful, simple and no subscription.</span></a><a href="https://jaemispace.com/robots/guides/best-robot-vacuum-us/" data-guide="best-robot-vacuum-us"><span class="lvl">Family gift</span><b>Best robot vacuums</b><span>Self-cleaning roller mops from $799.</span></a></div>
       <p class="xreads"><b>Read before you buy:</b> <a href="https://jaemispace.com/robots/guides/ai-robot-toys-kids-safety/" data-guide="ai-robot-toys-kids-safety">Are AI robot toys safe for kids?</a> · <a href="https://jaemispace.com/robots/guides/do-robots-spy-on-you/" data-guide="do-robots-spy-on-you">Do robots spy on you? Cameras, mics and settings</a> · <a href="https://jaemispace.com/robots/guides/how-robots-work/" data-guide="how-robots-work">How robots work: sense, think, act</a></p>
+    </div>
+  </section>
+
+  <section class="spot-sec" id="spotlight" aria-labelledby="spot-h" style="display:none">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Featured robot</span><h2 id="spot-h">Featured robot</h2></div>
+      <article class="spot" id="spot"></article>
     </div>
   </section>
 
@@ -1327,8 +1349,10 @@ const AFFILIATE = {
   //    When filled, every consumer robot gets an "Amazon" price row and button.
   amazonUK: "jaemirobot-21",
   amazonUS: "jaemirobot-20",
-  amazonTypes: ["desk","pet","learn","home","clean"],   // which robot types get Amazon links
+  amazonTypes: ["desk","pet","learn","home","clean","garden"],   // which robot types get Amazon links (garden added 14 Dec 2026: Mammotion, Navimow and Dreame mowers sell on Amazon)
   amazonSkip: ["reachy-mini","microduck","aibo","1x-neo","stretch-3","stretch-4","lovot"],   // robots not sold on Amazon
+  amazonNoUK: ["so-101","mirumi","amagami-ham-ham","qoobo","nybble-q","loona-deskmate","mova-v70-ultra-complete","dreame-aqua10-ultra-track","dreame-matrix10-pro","winbot-mini-2","nekojita-fufu","moflin","roborock-saros-20-neo","dreame-l60-ultra"],   // not listed on Amazon UK (same list as the robot pages)
+  amazonNoUS: ["so-101","mirumi","amagami-ham-ham","qoobo","nybble-q","moflin","narwal-freo-20","nekojita-fufu","turtlebot3-burger","robotis-engineer-kit-1","robotis-omx-ai"],   // not listed on Amazon US
   // 2) Network deep links (Awin, Webgains, Impact...). One line per shop.
   //    Left: part of the shop's web address. Right: the deep-link template from the network,
   //    with {url} where the shop's page address goes. Every link to that shop is then tracked.
@@ -1369,6 +1393,10 @@ const BASE = {"eufy-omni-e35":[749,"GBP"],"eufy-omni-c28":[529,"GBP"],"mova-v70-
 const QUOTE = new Set(["spot","ameca","rb-y1"]);
 /* FEATURED: the robots in the "Featured" row on the home page, in order.
    Put robots whose shops pay you commission first. They are labelled "Featured". */
+/* ===== Featured robot (brand spotlight on the home page) =====
+   Change "id" to feature another robot. Text comes from the robot's own data (summary, pros, best for),
+   so it always matches its profile page. Optional "note" adds one line from us. */
+const SPOTLIGHT = {id:"roborock-saros-10", note:"Our value pick in the Saros range: flagship cleaning that still fits under low sofas and beds."};
 const FEATURED = ["ozobot-evo","eufy-omni-e35","loona","mirumi","eilik","narwal-freo-20","wonder-dash","eufy-omni-c28","moflin","mova-v70-ultra-complete","mbot2","ecovacs-t90-pro-omni","roborock-saros-20","miko-3","dreame-matrix10-ultra"];
 /* VERSIONS (child SKUs): each robot is the parent; these are the versions, sizes or colours you can buy.
    [version name, price as the seller writes it, short note] */
@@ -3610,11 +3638,14 @@ $$("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d)d.close(
 /* ===== offers ===== */
 function localOffer(r){if(!S.region)return null;return r.offers.find(o=>o[0]===S.region)||null;}
 function affTrack(u){if(!u)return u;for(const [k,t] of Object.entries(AFFILIATE.deeplinks||{})){if(k&&u.includes(k)&&t)return {u:t.replace("{url}",encodeURIComponent(u)),a:true};}return {u,a:false};}
-function amazonRow(r,reg){const tag=reg==="NA"?AFFILIATE.amazonUS:reg==="UK"?AFFILIATE.amazonUK:"";if(!tag||!(AFFILIATE.amazonTypes||[]).includes(r.cat)||(AFFILIATE.amazonSkip||[]).includes(r.id))return null;
+function amazonRow(r,reg){const tag=reg==="NA"?AFFILIATE.amazonUS:reg==="UK"?AFFILIATE.amazonUK:"";if(!tag||!(AFFILIATE.amazonTypes||[]).includes(r.cat)||(AFFILIATE.amazonSkip||[]).includes(r.id)||((reg==="NA"?AFFILIATE.amazonNoUS:AFFILIATE.amazonNoUK)||[]).includes(r.id)||(r.reg&&!["yes","dist"].includes(r.reg[reg])))return null;
   const dom=reg==="NA"?"www.amazon.com":"www.amazon.co.uk";return [reg,"See today's price",reg==="NA"?"Amazon US":"Amazon UK",`https://${dom}/s?k=${encodeURIComponent(r.name)}&tag=${encodeURIComponent(tag)}`,"Fast delivery and easy returns",true];}
+/* 14 Dec 2026: "Full details on Amazon" button. Prefers a real Amazon offer from the robot data, then the Amazon search link. */
+function amazonFor(r,reg){const o=r.offers.find(o=>o[0]===reg&&/amazon/i.test(o[2])&&/amazon\./.test(o[3]||""));if(o)return [reg,o[1],o[2],o[3],o[4],true];return amazonRow(r,reg);}
+function amazonBest(r){const me=S.region==="NA"?"NA":"UK";return amazonFor(r,me)||amazonFor(r,me==="NA"?"UK":"NA");}
 function offersFor(r){const one=AFFILIATE.links[r.id]||{};
   const l=r.offers.map(o=>{if(one[o[0]])return [o[0],o[1],o[2],one[o[0]],o[4],true];const t=affTrack(o[3]);return [o[0],o[1],o[2],t.u,o[4],t.a];});
-  for(const k of ["UK","NA"]){const a=amazonRow(r,k);if(a)l.push(a);}return l;}
+  for(const k of ["UK","NA"]){if(l.some(o=>o[0]===k&&/amazon/i.test(o[2])))continue;const a=amazonRow(r,k);if(a)l.push(a);}return l;}
 const NOTSHOP=/review|\bvia\b|\(|DIY|retail \(/i;
 const isShop=o=>o&&!NOTSHOP.test(o[2]);
 function bestOffer(r){const l=offersFor(r).filter(isShop),reg=S.region||"UK";const mine=l.filter(o=>o[0]===reg||o[0]==="ALL");const pool=mine.length?mine:l;return pool.find(o=>o[5])||pool[0]||null;}
@@ -3690,6 +3721,11 @@ function renderPicks(){$("#picks").innerHTML=PICKS.map(([l,id,why])=>{const r=by
 $("#watch").innerHTML=WATCH.map(w=>`<article><h3>${esc(w.n)}</h3><span class="when">${esc(w.w)}</span><p>${esc(w.d)}</p></article>`).join("");
 $("#homesearch").addEventListener("submit",e=>{e.preventDefault();S.q=$("#hq").value.trim();track("search",{search_term:S.q.slice(0,60),method:"home"});$("#q").value=S.q;S.cat="all";go("robots");renderFilters();renderGrid();});
 
+function renderSpot(){const r=byId(SPOTLIGHT.id),sec=document.getElementById("spotlight");if(!r||!sec)return;const p=priceFor(r),a=amazonBest(r),img=ph(r)[0];const nonA=offersFor(r).filter(o=>isShop(o)&&!/amazon/i.test(o[2])),reg=S.region||"UK";const b=nonA.find(o=>o[0]===reg)||nonA.find(o=>o[0]==="ALL")||nonA[0]||null;const brand=r.maker.split(" (")[0].split(" ×")[0];
+  $("#spot-h").textContent=r.name;
+  $("#spot").innerHTML=`<button type="button" class="simg" data-open="${r.id}" aria-label="View ${esc(r.name)}">${img?`<img src="${esc(img[0])}" alt="${esc(r.name)}" loading="lazy">`:""}</button><div><span class="sbrand">Brand spotlight · ${esc(brand)}</span>${SPOTLIGHT.note?`<p class="snote">${esc(SPOTLIGHT.note)}</p>`:`<p class="snote">${esc(r.summary)}</p>`}<ul>${(r.pros||[]).slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="sprice">${esc(p.main)}<small>${esc(p.sub)}</small></div><p class="sbest"><b>Best for:</b> ${esc(r.best)}</p><div class="sacts">${b?`<a class="btn btn-primary" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}" data-spot="deal">See the deal at ${esc(b[2])} ↗</a>`:""}${a?`<a class="btn btn-ghost amzf" href="${esc(a[3])}" target="_blank" rel="sponsored noopener" data-spot="amazon">Full details on ${esc(a[2])} ↗</a>`:""}<a class="btn btn-ghost" href="${BASEPATH()}/${r.id}/" data-spot="profile">Read the full profile</a></div><p class="sfoot">Featured robots are chosen by our team. Shop links may earn us a commission. <a href="${BASEPATH()}/partners/">Brands: how we feature robots</a></p></div>`;
+  sec.style.display="";bindOpen($("#spot"));$$("#spot [data-spot]").forEach(x=>x.addEventListener("click",()=>track("spotlight_click",{robot_id:r.id,link:x.dataset.spot})));}
+function BASEPATH(){return /jaemispace\.com$/.test(location.hostname)?"/robots":"https://jaemispace.com/robots";}
 function renderFeat(){const fl=FEATURED.map(byId).filter(Boolean);if(S.region){const loc=r=>localOffer(r)?0:["yes","dist"].includes(r.reg[S.region])?1:2;fl.sort((a,b)=>loc(a)-loc(b));}$("#feat").innerHTML=fl.map(r=>{const p=priceFor(r),st=avail(r,S.region),b=bestOffer(r),img=ph(r)[0];
   return `<article class="fc"><span class="ftag">Featured</span><button type="button" class="fimg" data-open="${r.id}" aria-label="View ${esc(r.name)}">${img?`<img src="${esc(img[0])}" alt="${esc(r.name)}" loading="lazy">`:""}</button><div class="fb"><h3>${esc(r.name)}</h3><div class="fp">${esc(p.main)}</div><small>${esc(p.sub)}</small><div>${st?tag(st):""}</div><div class="fa">${b?`<a class="btn btn-primary" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">See deal ↗</a>`:""}<button class="btn btn-ghost" type="button" data-open="${r.id}">Details</button></div></div></article>`;}).join("");bindOpen($("#feat"));}
 const HERO=["unitree-g1","unitree-go2","loona","reachy-mini"];
@@ -3833,7 +3869,7 @@ function openProfile(id,push=true){
   $("#dlg-in").innerHTML=`<div class="sh-head"><div><span class="kicker" style="margin:0">${esc(CATS[r.cat])}</span><h2 id="dlg-title">${esc(r.name)}</h2><div class="meta"><span>${esc(r.maker)} · ${esc(r.origin)}</span><span class="price" style="font-size:.95rem">${esc(priceFor(r).main)}</span><span>Maker: ${esc(dol(r.price))}</span></div></div><button class="x" type="button" aria-label="Close" data-x>✕</button></div>
    <div class="tabs" role="tablist">${TABS.map(([k,l],i)=>`<button role="tab" type="button" data-t="${k}" aria-selected="${i===0}">${l}</button>`).join("")}</div>
    <div class="sh-body" id="tabbody"></div>
-   <div class="sh-foot"><button class="btn btn-ghost" type="button" data-cmpp>${S.short.has(r.id)?"Comparing":"Compare"}</button><button class="btn btn-ghost" type="button" data-addp>${inB?"Saved ☆":CONFIG.shop.mode==="checkout"&&r.shop.status==="buy"?"Add to cart":"Save ☆"}</button>${(()=>{const b=bestOffer(r);return b?`<a class="btn btn-primary" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Buy now ↗</a>`:"";})()}</div>`;
+   <div class="sh-foot"><button class="btn btn-ghost" type="button" data-cmpp>${S.short.has(r.id)?"Comparing":"Compare"}</button><button class="btn btn-ghost" type="button" data-addp>${inB?"Saved ☆":CONFIG.shop.mode==="checkout"&&r.shop.status==="buy"?"Add to cart":"Save ☆"}</button>${(()=>{const a=amazonBest(r);return a?`<a class="btn btn-ghost amzf" href="${esc(a[3])}" target="_blank" rel="sponsored noopener">Full details on Amazon ↗</a>`:"";})()}${(()=>{const b=bestOffer(r);return b?`<a class="btn btn-primary" href="${esc(b[3])}" target="_blank" rel="${relOf(b)}">Buy now ↗</a>`:"";})()}</div>`;
   const setTab=k=>{stop3d();$$(".tabs button",dlg).forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k));const t=TABS.find(x=>x[0]===k);$("#tabbody").innerHTML=t[2](r);$("#tabbody").scrollTop=0;
     const vb=$("#vid button");if(vb)vb.addEventListener("click",()=>{$("#vid").innerHTML=`<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${r.video.id}?autoplay=1&rel=0" title="${esc(r.name)} official video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;});
     $$('#tabbody a[href^="#"]').forEach(a=>a.addEventListener("click",()=>dlg.close()));bindGallery(r);const g3=$("[data-go3d]",dlg);if(g3)g3.addEventListener("click",()=>setTab("v3"));if(k==="v3")start3d(r);};
@@ -3994,7 +4030,7 @@ function renderXmas(){const el=$("#xmaslist");if(!el)return;const G="https://jae
    us?["Family gift","best-robot-vacuum-us","Best robot vacuums","Self-cleaning roller mops from $799."]:["Family gift","best-robot-vacuum-uk","Best robot vacuums","From under £600 to flagship."]];
   el.innerHTML=c.map(([l,s,t,x])=>`<a href="${G}${s}/" data-guide="${s}"><span class="xt">${(XTHUMB[s]||[]).map(thumb).join("")}</span><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(x)}</span></a>`).join("");}
 
-function renderAll(){renderXmas();renderGiftWall();renderRanks();setBudLabels();renderFilters();renderFeat();renderPicks();renderGrid();renderCmp();presetFinderRegion();renderFinder();if(S.view==="buy")renderSide();}
+function renderAll(){renderXmas();renderSpot();renderGiftWall();renderRanks();setBudLabels();renderFilters();renderFeat();renderPicks();renderGrid();renderCmp();presetFinderRegion();renderFinder();if(S.view==="buy")renderSide();}
 $("#regname").textContent=regLabel();$("#c-home").value=S.cur;if(S.region){$("#mine-l").textContent=`Sold in ${REGIONS[S.region].label}`;const c=REGIONS[S.region];$("#c-tax").value=c.tax;$("#c-taxhint").textContent=c.taxHint;}
 updFx();renderFilters();renderAll();renderVids();saveBag();calc();route();
 /* NT$ is not in the ECB set, so it comes from ExchangeRate-API (free open endpoint, credited in the footer). */
