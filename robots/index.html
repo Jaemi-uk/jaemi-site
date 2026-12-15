@@ -1358,7 +1358,10 @@ const AFFILIATE = {
   //    Left: part of the shop's web address. Right: the deep-link template from the network,
   //    with {url} where the shop's page address goes. Every link to that shop is then tracked.
   //    Example: "roborock.com": "https://www.awin1.com/cread.php?awinmid=12345&awinaffid=67890&ued={url}"
-  deeplinks: {},
+  deeplinks: {
+    "ecovacs.com/uk": "https://www.awin1.com/cread.php?awinmid=30761&awinaffid=3179278&ued={url}",   // Ecovacs UK on Awin (joined)
+    "eu.narwal.com": "https://www.awin1.com/cread.php?awinmid=131578&awinaffid=3179278&ued={url}"     // Narwal EU on Awin (joined 7 Dec 2026)
+  },
   // 3) One-off links for a single robot and region, e.g. a creator link from a maker.
   //    Example: "loona": { UK: "https://keyirobot.com/en-gb/products/petbot?ref=jaemi" }
   links: {},
