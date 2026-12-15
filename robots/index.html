@@ -3641,6 +3641,8 @@ $$("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d)d.close(
 
 /* ===== offers ===== */
 function localOffer(r){if(!S.region)return null;return r.offers.find(o=>o[0]===S.region)||null;}
+/* 15 Dec 2026: any link to a shop we have joined (gallery captions, maker pages, guides) is tracked at click time */
+["click","auxclick"].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||/awin1\.com/.test(a.href))return;const t=affTrack(a.href);if(t.a)a.href=t.u;},true));
 function affTrack(u){if(!u)return u;for(const [k,t] of Object.entries(AFFILIATE.deeplinks||{})){if(k&&u.includes(k)&&t)return {u:t.replace("{url}",encodeURIComponent(u)),a:true};}return {u,a:false};}
 function amazonRow(r,reg){const tag=reg==="NA"?AFFILIATE.amazonUS:reg==="UK"?AFFILIATE.amazonUK:"";if(!tag||!(AFFILIATE.amazonTypes||[]).includes(r.cat)||(AFFILIATE.amazonSkip||[]).includes(r.id)||((reg==="NA"?AFFILIATE.amazonNoUS:AFFILIATE.amazonNoUK)||[]).includes(r.id)||(r.reg&&!["yes","dist"].includes(r.reg[reg])))return null;
   const dom=reg==="NA"?"www.amazon.com":"www.amazon.co.uk";return [reg,"See today's price",reg==="NA"?"Amazon US":"Amazon UK",`https://${dom}/s?k=${encodeURIComponent(r.name)}&tag=${encodeURIComponent(tag)}`,"Fast delivery and easy returns",true];}
