@@ -1354,6 +1354,9 @@ const AFFILIATE = {
   amazonSkip: ["reachy-mini","microduck","aibo","1x-neo","stretch-3","stretch-4","lovot"],   // robots not sold on Amazon
   amazonNoUK: ["so-101","mirumi","amagami-ham-ham","qoobo","nybble-q","loona-deskmate","mova-v70-ultra-complete","dreame-aqua10-ultra-track","dreame-matrix10-pro","winbot-mini-2","nekojita-fufu","moflin","roborock-saros-20-neo","dreame-l60-ultra"],   // not listed on Amazon UK (same list as the robot pages)
   amazonNoUS: ["so-101","mirumi","amagami-ham-ham","qoobo","nybble-q","moflin","narwal-freo-20","nekojita-fufu","turtlebot3-burger","robotis-engineer-kit-1","robotis-omx-ai"],   // not listed on Amazon US
+  // 15 Dec 2026: Amazon links are PRODUCT pages only (amazon.co.uk/dp/ASIN). Search links (/s?k=) showed Amazon's error page.
+  // A robot gets an Amazon button only when its ASIN is listed here. Add new ones as { UK:"B0...", NA:"B0..." }, then Kenny taps once to confirm.
+  amazonASIN: { "roborock-saros-10": { UK: "B0DNZG1FLR", NA: "B0DLH45139" } },
   // 2) Network deep links (Awin, Webgains, Impact...). One line per shop.
   //    Left: part of the shop's web address. Right: the deep-link template from the network,
   //    with {url} where the shop's page address goes. Every link to that shop is then tracked.
@@ -2113,7 +2116,7 @@ const R = [
  specs:[["Camera","4K, on a moving robot"],["AI","Face recognition and long-term memory of names and routines"],["Calls","Two-way video calls"],["Docking","Self-charging dock"]],
  tech:[["Released","April 2026"],["Style pack","Optional ears and covers from Enabot"]],
  up:["Style pack (Enabot store)"],
- offers:[["UK","£549.99","Amazon UK","https://www.amazon.co.uk/s?k=Enabot+EBO+Max&tag=jaemirobot-21","last seen July 2026"]],
+ offers:[["NA","$599.99","Enabot store","https://store.enabot.com/products/ebo-max-familybot","official store"],],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["4K camera on wheels for pet watching, patrols and video calls", "Learns family faces, names and routines", "Docks and charges itself"],cons:["Wheels only: one floor at a time", "Few UK stockists so far", "A moving camera needs careful privacy settings"],
  verdict:"The EBO to buy in 2026 if you want a roaming home camera with personality, at half the price of the EBO X.",warn:"A camera that moves around your home: check privacy settings.",
@@ -2432,7 +2435,7 @@ const R = [
  specs:[["Robot width","About 25 cm, fits under low furniture"],["Base","FusionBase empties both the robot and the stick vacuum"],["Dust bag","3 L, about 70 days between empties"],["Smart home","Matter, Alexa, Google Assistant, Siri Shortcuts"]],
  tech:[["Navigation","LiDAR mapping"],["Stick vacuum","TwinFlow cordless vacuum included"]],
  up:["Replacement bags, filters and brushes (SwitchBot store)"],
- offers:[["UK","£799.99","SwitchBot UK store","https://uk.switch-bot.com/products/switchbot-k10-pro-combo",""],["NA","$799.99","SwitchBot US store","https://us.switch-bot.com/products/switchbot-k10-pro-combo",""],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=SwitchBot+K10%2B+Pro+Combo&tag=jaemirobot-21","Amazon often runs a voucher on this model"],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=SwitchBot+K10%2B+Pro+Combo&tag=jaemirobot-20","Amazon often runs a voucher on this model"]],
+ offers:[["UK","£799.99","SwitchBot UK store","https://uk.switch-bot.com/products/switchbot-k10-pro-combo",""],["NA","$799.99","SwitchBot US store","https://us.switch-bot.com/products/switchbot-k10-pro-combo",""],],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"yes",AU:"check",CN:"check"},
  pros:["About 25 cm wide: one of the smallest LiDAR robot vacuums", "A cordless stick vacuum shares the same small dock", "Works with Matter, Alexa, Google and Siri Shortcuts"],
  cons:["Vacuum only: no mopping", "Small bin and battery suit flats more than large houses"],
@@ -2449,7 +2452,7 @@ const R = [
  specs:[["Cleaning","Vacuum with optional mop"],["Platform","Mobile Base and ClawLock mounts for SwitchBot add-ons"],["Navigation","LiDAR plus 3D obstacle detection"],["Voice","Alexa, Google Assistant, Siri Shortcuts"]],
  tech:[["Pet check","Watch pets live through the camera head in the app"],["Mobile Base","Docks to other SwitchBot devices to move them around"]],
  up:["Adjustable device stand, conversion bracket (SwitchBot store)"],
- offers:[["UK","£599.99","SwitchBot UK store","https://uk.switch-bot.com/products/switchbot-multitasking-household-robot-k20-pro",""],["NA","$699.99","SwitchBot US store","https://us.switch-bot.com/products/switchbot-multitasking-household-robot-k20-pro",""],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=SwitchBot+K20%2B+Pro&tag=jaemirobot-21",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=SwitchBot+K20%2B+Pro&tag=jaemirobot-20",""]],
+ offers:[["UK","£599.99","SwitchBot UK store","https://uk.switch-bot.com/products/switchbot-multitasking-household-robot-k20-pro",""],["NA","$699.99","SwitchBot US store","https://us.switch-bot.com/products/switchbot-multitasking-household-robot-k20-pro",""],],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"yes",AU:"check",CN:"check"},
  pros:["Cleans floors and carries SwitchBot add-ons from room to room", "Watch your pets live through the camera head in the app", "LiDAR plus 3D obstacle detection in a small body"],
  cons:["The add-ons cost extra and add up", "A dedicated vacuum cleans better for the same money"],
@@ -2466,7 +2469,7 @@ const R = [
  specs:[["Suction","Up to 12,000 Pa with automatic carpet boost"],["Mop","Clip-on mop pad for light dust on hard floors"],["Size","About 25 × 25 × 9 cm"],["Dock","Self-emptying"]],
  tech:[["Navigation","LiDAR mapping"]],
  up:["Bags, filters and mop pads (SwitchBot store)"],
- offers:[["UK","£399.99","SwitchBot UK store","https://uk.switch-bot.com/products/switchbot-robot-vacuum-k11-pro",""],["NA","$399.98","SwitchBot US store","https://us.switch-bot.com/products/switchbot-robot-vacuum-k11-pro",""],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=SwitchBot+K11%2B+Pro&tag=jaemirobot-21",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=SwitchBot+K11%2B+Pro&tag=jaemirobot-20",""]],
+ offers:[["UK","£399.99","SwitchBot UK store","https://uk.switch-bot.com/products/switchbot-robot-vacuum-k11-pro",""],["NA","$399.98","SwitchBot US store","https://us.switch-bot.com/products/switchbot-robot-vacuum-k11-pro",""],],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"yes",AU:"check",CN:"check"},
  pros:["Up to 12,000 Pa with automatic carpet boost", "Self-emptying for under £400", "About 25 × 25 × 9 cm, so it fits under low sofas and beds"],
  cons:["The mop pad only wipes; it does not scrub", "No mop washing in the dock"],
@@ -2483,7 +2486,7 @@ const R = [
  specs:[["Mop","RevoRoll roller mop that rinses as it cleans"],["Water","Auto-refill and drain station connects to household plumbing"],["Dust","Self-empties for up to 70 days"],["Drying","Hot-air mop drying"]],
  tech:[["Stations","Two separate stations: charging and water"],["Plumbing","Retrofit kit for kitchen or utility plumbing"]],
  up:["Plumbing kits, bags and mops (SwitchBot store)"],
- offers:[["UK","£1,099.99","SwitchBot UK store","https://uk.switch-bot.com/products/switchbot-floor-cleaning-robot-s10",""],["NA","$1,199.99","SwitchBot US store","https://us.switch-bot.com/products/switchbot-floor-cleaning-robot-s10","check the shop page · checked 8 Dec 2026"],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=SwitchBot+S10&tag=jaemirobot-21",""]],
+ offers:[["UK","£1,099.99","SwitchBot UK store","https://uk.switch-bot.com/products/switchbot-floor-cleaning-robot-s10",""],["NA","$1,199.99","SwitchBot US store","https://us.switch-bot.com/products/switchbot-floor-cleaning-robot-s10","check the shop page · checked 8 Dec 2026"],],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"yes",AU:"check",CN:"check"},
  pros:["Plugs into your sink plumbing: refills clean water and drains dirty water itself", "RevoRoll roller mop rinses as it cleans", "Self-empties for up to 70 days, with hot-air mop drying"],
  cons:["Needs plumbing access and a little DIY", "£1,099.99 at full price"],
@@ -2500,7 +2503,7 @@ const R = [
  specs:[["Suction","35,000 Pa"],["Mop wash","ThermoHub 100°C mop self-cleaning"],["Corners","Dual Flex Arm extends brush and mop"],["Thresholds","Climbs obstacles up to 4 cm"]],
  tech:[["Brush","HyperStream detangling DuoBrush for hair"],["Dock","Auto-empty, mop wash and dry"]],
  up:["Accessory kits and floor cleaner (Dreame store)"],
- offers:[["UK","£799","Dreame UK store","https://dreamestore.co.uk/products/l60-ultra-bk",""],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=Dreame+L60+Ultra&tag=jaemirobot-21",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Dreame+L60+Ultra&tag=jaemirobot-20",""],["UK", "£799", "Argos", "https://www.argos.co.uk/product/9839083", "price shown on Argos · checked 9 Dec 2026"],["UK", "See today's price", "Currys", "https://www.currys.co.uk/products/dreame-l60-ultra-robot-vacuum-cleaner-black-10306459.html", "Currys product page; price not confirmed, page did not load for our checker"]],
+ offers:[["UK","£799","Dreame UK store","https://dreamestore.co.uk/products/l60-ultra-bk",""],["UK", "£799", "Argos", "https://www.argos.co.uk/product/9839083", "price shown on Argos · checked 9 Dec 2026"],["UK", "See today's price", "Currys", "https://www.currys.co.uk/products/dreame-l60-ultra-robot-vacuum-cleaner-black-10306459.html", "Currys product page; price not confirmed, page did not load for our checker"]],
  reg:{UK:"yes",EU:"yes",NA:"check",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["35,000 Pa suction", "Washes mops at 100 °C to stop odours", "Arm extends the brush and mop into corners, and it climbs 4 cm thresholds"],
  cons:["Large station", "The Matrix10 Ultra is sometimes cheaper in sales"],
@@ -2551,7 +2554,7 @@ const R = [
  specs:[["Suction","25,000 Pa"],["Corners","Dual Flex Arm"],["Carpets","Mops lift 10.5 mm"],["Station","PowerDock: empty, wash and dry"]],
  tech:[["Drying","AceClean DryBoard for less residue"]],
  up:["Accessory set (Dreame store)"],
- offers:[["UK","£479","Dreame UK store","https://dreamestore.co.uk/products/l10s-ultra-gen-3-kit-uk",""],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=Dreame+L10s+Ultra+Gen+3&tag=jaemirobot-21",""],["UK", "£479", "Argos", "https://www.argos.co.uk/product/8747554", "price shown on Argos · checked 9 Dec 2026"],["UK", "See today's price", "Currys", "https://www.currys.co.uk/products/dreame-l10s-ultra-gen-3-rll53se-robot-vacuum-cleaner-white-10306967.html", "Currys product page; price not confirmed, page did not load for our checker"]],
+ offers:[["UK","£479","Dreame UK store","https://dreamestore.co.uk/products/l10s-ultra-gen-3-kit-uk",""],["UK", "£479", "Argos", "https://www.argos.co.uk/product/8747554", "price shown on Argos · checked 9 Dec 2026"],["UK", "See today's price", "Currys", "https://www.currys.co.uk/products/dreame-l10s-ultra-gen-3-rll53se-robot-vacuum-cleaner-white-10306967.html", "Currys product page; price not confirmed, page did not load for our checker"]],
  reg:{UK:"yes",EU:"yes",NA:"check",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Full self-emptying, mop-washing, mop-drying station for £479", "25,000 Pa suction and an arm that reaches into corners", "Mops lift 10.5 mm on carpet"],
  cons:["Less suction than this year's flagships", "No hot-water mop washing"],
@@ -2585,7 +2588,7 @@ const R = [
  specs:[["Carpets","CarpetFocus pressurised brush plate"],["Mops","Dual Reuleaux triangle mops, 12 N pressure"],["Hair","DualFlow tangle-free roller and reversing side brush"]],
  tech:[["Dock","Self-washing and self-emptying"]],
  up:["Advanced kit (Narwal store)"],
- offers:[["NA","$759.99 (was $899.99)","Narwal US store","https://us.narwal.com/products/freo-z10-turbo-robot-vacuum-and-mop","sale · checked 8 Dec 2026"],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Narwal+Freo+Z10+Turbo&tag=jaemirobot-20",""]],
+ offers:[["NA","$759.99 (was $899.99)","Narwal US store","https://us.narwal.com/products/freo-z10-turbo-robot-vacuum-and-mop","sale · checked 8 Dec 2026"],],
  reg:{UK:"check",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Pressurised brush plate for deep carpet cleaning", "Triangular mops press down with 12 N to lift dried stains", "Tangle-free roller copes with long hair"],
  cons:["Spinning mops reach corners less well than roller or track mops"],
@@ -2602,7 +2605,7 @@ const R = [
  specs:[["Station","Self-washing and self-emptying"],["Mops","Spinning mop pads"]],
  tech:[["Floor care","Uses Narwal floor-cleaning tablets"]],
  up:["Advanced kit, floor-cleaning tablets (Narwal store)"],
- offers:[["NA","$559.99 (was $699.99)","Narwal US store","https://us.narwal.com/products/freo-x10-pro-robot-vacuum-mop","sale · checked 8 Dec 2026"],["NA","$649.99 (was $879.98, with Advanced Kit)","Narwal US store","https://us.narwal.com/products/freo-x10-pro-robot-vacuum-mop","sale · checked 8 Dec 2026"],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Narwal+Freo+X10+Pro&tag=jaemirobot-20",""]],
+ offers:[["NA","$559.99 (was $699.99)","Narwal US store","https://us.narwal.com/products/freo-x10-pro-robot-vacuum-mop","sale · checked 8 Dec 2026"],["NA","$649.99 (was $879.98, with Advanced Kit)","Narwal US store","https://us.narwal.com/products/freo-x10-pro-robot-vacuum-mop","sale · checked 8 Dec 2026"],],
  reg:{UK:"check",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Self-washing, self-emptying station for $559.99 on sale", "Advanced Kit bundle with spares for $649.99"],
  cons:["Spinning mop pads, not a roller or track mop", "Fewer navigation extras than the Flow 2"],
@@ -2619,7 +2622,7 @@ const R = [
  specs:[["Type","Robot vacuum and mop"],["Kits","Mop pad and side brush kits sold separately"]],
  tech:[["Maker","Narwal, known for mop-washing stations"]],
  up:["Mop pad and side brush kits (Narwal store)"],
- offers:[["NA","$349.99","Narwal US store","https://us.narwal.com/products/freo-s-robot-vacuum-and-mop",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Narwal+Freo+S&tag=jaemirobot-20",""]],
+ offers:[["NA","$349.99","Narwal US store","https://us.narwal.com/products/freo-s-robot-vacuum-and-mop",""],],
  reg:{UK:"check",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["$349.99 from a mop specialist", "Small and simple for apartments"],
  cons:["No self-washing station at this price", "Narwal publishes little detail about it"],
@@ -2635,7 +2638,7 @@ const R = [
  specs:[["Suction","PowerDetect suction that adapts to floor type and mess"],["Dock","NeverTouch Pro base: up to 60 days of debris and up to 30 days of clean water"],["Navigation","360° LiDAR and 3D sensor mapping"],["Mopping","Base washes and dries the mop pad after every clean; mop lifts off carpets and rugs"]],
  tech:[["Obstacle avoidance","LiDAR and 3D sensor; NeverStuck technology lifts the robot over obstacles and thresholds"],["App","Shark app with scheduling; works with Amazon Alexa and Google Assistant"]],
  up:["Antimicrobial mopping pads","Robot side brushes","Multi-surface floor cleaner","Odour neutraliser cartridge"],
- offers:[["UK","£429.99 (was £830.00)","Argos","https://www.argos.co.uk/product/7739422","price shown at Argos"],["NA","$549.99 (was $999.99)","Shark US store","https://www.sharkninja.com/shark-powerdetect-2-in-1-robot-vacuum-and-mop-with-nevertouch-pro-base/RV2820ZE.html","price shown on the Shark US store"],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=Shark+PowerDetect+NeverTouch+Pro&tag=jaemirobot-21",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Shark+PowerDetect+NeverTouch+Pro&tag=jaemirobot-20",""]],
+ offers:[["UK","£429.99 (was £830.00)","Argos","https://www.argos.co.uk/product/7739422","price shown at Argos"],["NA","$549.99 (was $999.99)","Shark US store","https://www.sharkninja.com/shark-powerdetect-2-in-1-robot-vacuum-and-mop-with-nevertouch-pro-base/RV2820ZE.html","price shown on the Shark US store"],],
  reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Hands-off for weeks: the base holds up to 60 days of debris and refills water for up to 30 days","Washes and dries its own mop pad after every mopping session","NeverStuck technology lifts it over thresholds, and the mop lifts off rugs automatically"],
  cons:["Model numbers differ by region (RV2800ZEUK in the UK, RV2820ZE in the US), so match the code when buying parts","Mopping works best with Shark's multi-surface cleaner and pads, which are ongoing consumables"],
@@ -2651,7 +2654,7 @@ const R = [
  specs:[["Suction","Strong suction for carpets and hard floors"],["Dock","Bagless self-empty base: up to 60 days of debris (UK model; US XL base up to 45 days)"],["Navigation","Matrix Clean precision grid with 360° LiDAR home mapping"],["Mopping","Sonic mopping that scrubs hard floors 100 times per minute"]],
  tech:[["Obstacle avoidance","Detects and avoids objects in its path, day or night"],["App","SharkClean app, including Matrix Mop mode"]],
  up:["Washable mopping pads","Side brushes","Replacement filter"],
- offers:[["UK","£299.99 (was £519.99)","Shark UK store","https://www.sharkninja.co.uk/shark-matrix-plus-2-in-1-self-empty-robot-vacuum-mop/AV2620WAUKWH.html","price shown on the Shark UK store"],["NA","$699.99","Shark US store","https://www.sharkninja.com/shark-matrix-plus-2-in-1-robot-self-empty-xl/AV2620WA.html","price shown on the Shark US store"],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=Shark+Matrix+Plus+2-in-1+robot+vacuum&tag=jaemirobot-21",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Shark+Matrix+Plus+2-in-1+robot+vacuum&tag=jaemirobot-20",""]],
+ offers:[["UK","£299.99 (was £519.99)","Shark UK store","https://www.sharkninja.co.uk/shark-matrix-plus-2-in-1-self-empty-robot-vacuum-mop/AV2620WAUKWH.html","price shown on the Shark UK store"],["NA","$699.99","Shark US store","https://www.sharkninja.com/shark-matrix-plus-2-in-1-robot-self-empty-xl/AV2620WA.html","price shown on the Shark US store"],],
  reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Matrix Clean grid pattern goes over spots more than once for a deeper clean","Sonic mopping scrubs hard floors 100 times a minute","Bagless self-empty base means weeks between emptying"],
  cons:["The base self-empties but does not wash the mop; the pads are washable by hand","Base capacity and price differ between the UK model and the US XL version"],
@@ -2667,7 +2670,7 @@ const R = [
  specs:[["Suction","PowerDetect suction, 650 W"],["Dock","Heated NeverTouch Pro base, up to 60 days of debris; washes the mop with 85°C water and dries it with 80°C air"],["Navigation","NeuroNav AI using RGB sensors, lasers and an UltraRange Camera"],["Mopping","Sanitising mop wash and dry; UV Stain Detect targets sticky spots and pet accidents"]],
  tech:[["Obstacle avoidance","360° LiDAR and 3D sensors, and lifts over obstacles"],["App","SharkClean app; works with Amazon Alexa and Google Assistant"]],
  up:["Antimicrobial mopping pads","Robot side brushes","Multi-surface floor cleaner","Anti-odour cartridge"],
- offers:[["UK","£594.99 (was £1,144.99)","Shark UK store","https://www.sharkninja.co.uk/shark-powerdetect-uv-reveal-2-in-1-vac-mop-robot-vacuum-white/AV3010XEUKWH.html","price shown on the Shark UK store"],["NA","$749.99 (was $1,299.99)","Shark US store","https://www.sharkninja.com/shark-powerdetect-uv-reveal-2-in-1-vacuum-and-mop-in-black/RV3020XE.html","price shown on the Shark US store"],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=Shark+PowerDetect+UV+Reveal&tag=jaemirobot-21",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Shark+PowerDetect+UV+Reveal&tag=jaemirobot-20",""]],
+ offers:[["UK","£594.99 (was £1,144.99)","Shark UK store","https://www.sharkninja.co.uk/shark-powerdetect-uv-reveal-2-in-1-vac-mop-robot-vacuum-white/AV3010XEUKWH.html","price shown on the Shark UK store"],["NA","$749.99 (was $1,299.99)","Shark US store","https://www.sharkninja.com/shark-powerdetect-uv-reveal-2-in-1-vacuum-and-mop-in-black/RV3020XE.html","price shown on the Shark US store"],],
  reg:{UK:"yes",EU:"check",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["UV light reveals stains that are hard to see, such as pet accidents and sticky spots","Heated base washes the mop with 85°C water and dries it with 80°C air","Long battery life and a base that holds up to 60 days of debris"],
  cons:["It sits at the premium end of Shark's range, even on sale","Colours and model codes differ by region (white AV3010XEUKWH in the UK, black RV3020XE in the US)"],
@@ -2683,7 +2686,7 @@ const R = [
  specs:[["Controller","Arduino-based (UNO R3)"],["Camera","ESP32 camera module"],["Modules","24 kinds of module parts, incl. obstacle avoidance, line tracking and IR remote"],["Age","12+ (ELEGOO listing)"]],
  tech:[["Control","Infrared remote, plus iOS and Android phone or tablet control"],["Code","All programs and code included; instructions on CD and as a download"]],
  up:["Extra Arduino sensor modules","ELEGOO UNO R3 starter kit"],
- offers:[["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=ELEGOO+Smart+Robot+Car+Kit+V4.0&tag=jaemirobot-21",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=ELEGOO+Smart+Robot+Car+Kit+V4.0&tag=jaemirobot-20",""]],
+ offers:[["NA","$75.99","ELEGOO US store","https://us.elegoo.com/products/elegoo-smart-robot-car-kit-v-4-0","official store"],],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Covers a lot in one box: camera, obstacle avoidance, line tracking and remote control","Plug-in XH2.54 connectors make wiring simpler for beginners","Ready-made code and detailed assembly instructions, so it works first time and can then be modified"],
  cons:["ELEGOO aims it at ages 12+ and notes basic electronics knowledge helps, so younger builders will want an adult nearby","ELEGOO's UK page points to Amazon rather than selling direct"],
@@ -2700,7 +2703,7 @@ const R = [
  specs:[["Battery","Up to 110 minutes cordless"],["Planning","WIN-SLAM 4.0 path planning"],["Spray","Triple wide-angle spray"],["Safety","12-stage protection with safety rope"]],
  tech:[["Edges","TruEdge edge cleaning"],["Surfaces","Framed and frameless glass"]],
  up:["Cleaning solution and wiping pads (Ecovacs store)"],
- offers:[["UK","£529","Ecovacs UK store","https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2s-omni","checked 8 Dec 2026"],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=Ecovacs+Winbot+W2S+Omni&tag=jaemirobot-21",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Ecovacs+Winbot+W2S+Omni&tag=jaemirobot-20",""],["UK", "£529", "Argos", "https://www.argos.co.uk/product/9714438", "price shown on Argos listing page · checked 9 Dec 2026"]],
+ offers:[["UK","£529","Ecovacs UK store","https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2s-omni","checked 8 Dec 2026"],["UK", "£529", "Argos", "https://www.argos.co.uk/product/9714438", "price shown on Argos listing page · checked 9 Dec 2026"]],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Cordless for up to 110 minutes from a portable station", "Cleans right to the edge of framed and frameless glass", "Safety rope and 12-stage fall protection"],
  cons:["Slower than a person with a squeegee", "You still move it from window to window", "£529, twice the price of the WINBOT mini 2"],
@@ -2734,7 +2737,7 @@ const R = [
  specs:[["Navigation","360° LiDAR, 60 m range, no RTK antenna"],["Lawn size","Up to 1,000 m²"],["Slopes","Up to 45% (24°)"],["Paths","Fits through 55 cm gaps"]],
  tech:[["Maps","Saves up to 10 lawn maps"],["DropMow","One-off quick mows without mapping"]],
  up:["Garage, blades (Mammotion store)"],
- offers:[["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Mammotion+YUKA+mini+2+1000H&tag=jaemirobot-20",""]],
+ offers:[["NA","$1,399","Mammotion US store","https://us.mammotion.com/products/yuka-mini-2-1000h-robot-lawn-mower","official store"],],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"yes",CN:"check"},
  pros:["No wire and no antenna: 360° LiDAR with a 60 m range", "Works under trees and in poor GPS areas", "Climbs 45% slopes and fits through 55 cm gaps"],
  cons:["Rear-wheel drive: the LUBA mini 2 AWD climbs steeper slopes", "About 250 m² per charge, so big lawns take several trips", "Hard to find in winter, so order early for spring"],
@@ -2768,7 +2771,7 @@ const R = [
  specs:[["Positioning","EFLS 2.0 RTK, centimetre accuracy"],["Obstacles","VisionFence camera avoidance"],["Slopes","Up to 30% (17°)"],["Cut height","20–60 mm, set by hand"]],
  tech:[["Noise","58 dB(A)"],["App","Multi-zone schedules"]],
  up:["Garage, blades (Navimow store)"],
- offers:[["UK","£699","Navimow UK","https://uk.navimow.com/products/navimow-i1-robot-lawn-mower",""],["UK","See today's price","Amazon UK","https://www.amazon.co.uk/s?k=Navimow+i105E&tag=jaemirobot-21",""],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Navimow+i105&tag=jaemirobot-20",""]],
+ offers:[["UK","£699","Navimow UK","https://uk.navimow.com/products/navimow-i1-robot-lawn-mower",""],],
  reg:{UK:"yes",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"yes",CN:"check"},
  pros:["£699: the cheapest wire-free Navimow", "Quiet at 58 dB(A)", "Camera avoids obstacles; the app handles zones and schedules"],
  cons:["Needs an RTK antenna with a clear view of the sky", "Cutting height (20–60 mm) is set by hand", "Slopes up to 30% only"],
@@ -2802,7 +2805,7 @@ const R = [
  specs:[["Cleans","Floor, walls, waterline and surface (5-in-1)"],["Mapping","HybridSense with AI camera"],["Debris","AI Cruise debris detection"],["Retrieval","One-click parking at the surface"]],
  tech:[["Water","ClearWater natural clarifier cartridge"],["Platforms","Adapts paths to steps and shelves"]],
  up:["iSkim surface skimmer bundle (Beatbot store)"],
- offers:[["NA","$1,999 (was $3,150)","Beatbot US store","https://beatbot.com/products/aquasense-2-ultra","sale · checked 8 Dec 2026"],["NA","$2,299 (with iSkim, was $3,649)","Beatbot US store","https://beatbot.com/products/aquasense-2-ultra","sale · checked 8 Dec 2026"],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Beatbot+AquaSense+2+Ultra&tag=jaemirobot-20",""]],
+ offers:[["NA","$1,999 (was $3,150)","Beatbot US store","https://beatbot.com/products/aquasense-2-ultra","sale · checked 8 Dec 2026"],["NA","$2,299 (with iSkim, was $3,649)","Beatbot US store","https://beatbot.com/products/aquasense-2-ultra","sale · checked 8 Dec 2026"],],
  reg:{UK:"check",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Cleans the floor, walls, waterline and the water surface", "AI camera spots debris and maps steps and shelves", "Parks at the surface when it is done, so you do not fish it out"],
  cons:["Heavy to lift", "Overkill for a small, plain pool", "Still $1,999 after the discount"],
@@ -2836,7 +2839,7 @@ const R = [
  specs:[["Cleans","Floor, walls, waterline, shallow ledges"],["Suction","6,800 GPH"],["Battery","Up to 5 hours"],["Parking","Floats to the surface automatically"]],
  tech:[["Shallow water","Works in water as shallow as 20 cm"]],
  up:["iSkim surface skimmer bundle (Beatbot store)"],
- offers:[["NA","$664 (was $999)","Beatbot US store","https://beatbot.com/products/sora-30","sale · checked 10 Dec 2026"],["NA","See today's price","Amazon US","https://www.amazon.com/s?k=Beatbot+Sora+30&tag=jaemirobot-20",""]],
+ offers:[["NA","$664 (was $999)","Beatbot US store","https://beatbot.com/products/sora-30","sale · checked 10 Dec 2026"],],
  reg:{UK:"check",EU:"yes",NA:"yes",AP:"check",JP:"check",AU:"check",CN:"check"},
  pros:["Up to 5 hours per charge", "Cleans floor, walls, waterline and shallow ledges", "$664 on sale, down from $999"],
  cons:["No surface skimming (that needs a separate iSkim)", "No AI camera"],
@@ -3046,6 +3049,7 @@ const R = [
  src:[["Wonder Workshop, Dash","https://www.makewonder.com/dash"],["RobotShop UK, Dash","https://uk.robotshop.com/products/wonder-workshop-dash-robot"],["Rapid Online, Dash","https://rapidonline.com/70-1100"]],
  shop:{sku:"MRG-DASH",status:"enquire",shopifyVariant:"",stripeLink:""}}
 ];
+R.forEach(r=>{r.offers=(r.offers||[]).filter(o=>!/amazon\.(co\.uk|com)\/s\?/.test(o[3]||""));}); /* 15 Dec 2026: no Amazon search links anywhere */
 
 const WATCH = [
   {n:"Tesla Optimus",w:"Aim: end of 2027",d:"No price, pre-orders or delivery date. Musk says public sales by end-2027 if reliable and safe."},
@@ -3645,7 +3649,8 @@ function localOffer(r){if(!S.region)return null;return r.offers.find(o=>o[0]===S
 ["click","auxclick"].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||/awin1\.com/.test(a.href))return;const t=affTrack(a.href);if(t.a)a.href=t.u;},true));
 function affTrack(u){if(!u)return u;for(const [k,t] of Object.entries(AFFILIATE.deeplinks||{})){if(k&&u.includes(k)&&t)return {u:t.replace("{url}",encodeURIComponent(u)),a:true};}return {u,a:false};}
 function amazonRow(r,reg){const tag=reg==="NA"?AFFILIATE.amazonUS:reg==="UK"?AFFILIATE.amazonUK:"";if(!tag||!(AFFILIATE.amazonTypes||[]).includes(r.cat)||(AFFILIATE.amazonSkip||[]).includes(r.id)||((reg==="NA"?AFFILIATE.amazonNoUS:AFFILIATE.amazonNoUK)||[]).includes(r.id)||(r.reg&&!["yes","dist"].includes(r.reg[reg])))return null;
-  const dom=reg==="NA"?"www.amazon.com":"www.amazon.co.uk";return [reg,"See today's price",reg==="NA"?"Amazon US":"Amazon UK",`https://${dom}/s?k=${encodeURIComponent(r.name)}&tag=${encodeURIComponent(tag)}`,"Fast delivery and easy returns",true];}
+  const asin=((AFFILIATE.amazonASIN||{})[r.id]||{})[reg];if(!asin)return null;
+  const dom=reg==="NA"?"www.amazon.com":"www.amazon.co.uk";return [reg,"See today's price",reg==="NA"?"Amazon US":"Amazon UK",`https://${dom}/dp/${asin}?tag=${encodeURIComponent(tag)}`,"Fast delivery and easy returns",true];}
 /* 14 Dec 2026: "Full details on Amazon" button. Prefers a real Amazon offer from the robot data, then the Amazon search link. */
 function amazonFor(r,reg){const o=r.offers.find(o=>o[0]===reg&&/amazon/i.test(o[2])&&/amazon\./.test(o[3]||""));if(o)return [reg,o[1],o[2],o[3],o[4],true];return amazonRow(r,reg);}
 function amazonBest(r){const me=S.region==="NA"?"NA":"UK";return amazonFor(r,me)||amazonFor(r,me==="NA"?"UK":"NA");}
