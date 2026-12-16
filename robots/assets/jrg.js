@@ -363,3 +363,24 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 }catch(e){}})();
+
+/* 16 Dec 2026: sticky "best price" bar on robot pages. It appears once the "Best prices right now" box has scrolled out of view,
+   and reuses that box's first shop link (same URL, same tracking attributes), so it never shows a link that the box doesn't. */
+(function(){try{
+  function run(){
+    var first=document.querySelector('a.bbb[data-shop][data-price]');if(!first||document.getElementById('jdeal'))return;
+    var box=first.closest('section,div')||first;while(box.parentElement&&!/Best prices right now/.test(box.textContent||''))box=box.parentElement;
+    var dp=first.getAttribute('data-price')||'';var price=dp.split(' (')[0].trim();var name=first.getAttribute('data-robot-name')||'';var pm2=/^(.*?)\s*((?:US\$|AU\$|A\$|HK\$|C\$|\u00a3|\u20ac|\u00a5|\$)\s?[\d,.]+)/.exec(price);if(pm2&&pm2[1]){name+=' '+pm2[1];price=pm2[2];}var vm=/\(([^)]*)\)/.exec(dp);if(vm){var v=vm[1].split(/,\s|;|\u00b7/).map(function(x){return x.trim();}).filter(function(x){return x&&!/\b(was|sale|deal|off|coupon|code|checkout|voucher|save|vat|tax|festive|christmas)\b/i.test(x)&&!/^(UK|US|EU)$/i.test(x);});if(v.length){var w=name.split(' '),k=0;for(var n=1;n<w.length;n++){var suf=w.slice(n).join(' ');if(v[0].toLowerCase().indexOf(suf.toLowerCase())===0&&suf.length>k)k=suf.length;}if(k){name+=v[0].slice(k);v.shift();}if(v.length)name+=' ('+v.join(', ')+')';}}
+    if(!price||!/\d/.test(price))return;
+    var bar=document.createElement('div');bar.id='jdeal';bar.setAttribute('role','region');bar.setAttribute('aria-label','Best price');
+    var a=first.cloneNode(false);a.className='jdeal-go';a.textContent='View deal \u2192';a.setAttribute('data-pos','sticky');
+    var t=document.createElement('span');t.className='jdeal-t';t.innerHTML='<span><b></b><i></i></span><small></small>';t.firstChild.firstChild.textContent=price;t.firstChild.lastChild.textContent=' at '+first.getAttribute('data-shop');t.lastChild.textContent=name;
+    bar.appendChild(t);bar.appendChild(a);document.body.appendChild(bar);
+    var st=document.createElement('style');st.textContent='#jdeal{position:fixed;left:0;right:0;bottom:0;z-index:59;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--panel,#111827);border-top:1px solid var(--line,#334155);box-shadow:0 -6px 18px rgba(0,0,0,.35);transform:translateY(110%);transition:transform .25s}#jdeal.on{transform:none}#jdeal .jdeal-t{display:flex;flex-direction:column;line-height:1.2;min-width:0}#jdeal .jdeal-t b{font-size:1.1rem}#jdeal .jdeal-t i{font-style:normal;opacity:.85;font-size:.9rem}#jdeal .jdeal-t small{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jdeal .jdeal-go{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:99px;background:var(--yellow,#FFD23F);color:#111;font-weight:800;text-decoration:none}body.jdeal-pad #totop{bottom:86px}body.jdeal-pad{padding-bottom:72px}@media(min-width:900px){#jdeal{left:auto;right:16px;bottom:16px;border:1px solid var(--line,#334155);border-radius:16px;max-width:460px}body.jdeal-pad{padding-bottom:0}}';document.head.appendChild(st);
+    document.body.classList.add('jdeal-pad');
+    var where=document.getElementById('where');
+    function upd(){var r=box.getBoundingClientRect();var w=where?where.getBoundingClientRect():null;var inWhere=w&&w.top<innerHeight&&w.bottom>0;bar.classList.toggle('on',r.bottom<0&&!inWhere);}
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+}catch(e){}})();
