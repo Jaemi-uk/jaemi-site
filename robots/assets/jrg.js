@@ -174,7 +174,7 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     else if (kind === "exit") { head = "Before you go: this week's best robot deals"; text = "Robot prices change daily. Get the best deals and price drops by email, at most once a week."; btn = "Send me deals"; }
     else { head = "Robot deals before Christmas"; text = "Prices change daily. Get the week's best robot deals and price drops by email, at most once a week. Unsubscribe in one click."; btn = "Send me deals"; }
     var d = document.createElement("section");
-    d.className = "jl"; d.setAttribute("aria-label", head);
+    d.className = "jl"; d.setAttribute("aria-label", head); if (kind === "alert") d.id = "price-alert";
     d.innerHTML = (kind === "exit" ? '<button class="x" type="button" aria-label="Close">×</button>' : "") +
       "<h3>" + esc(head) + "</h3><p>" + esc(text) + "</p>" +
       '<form novalidate><input type="email" name="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required>' +
