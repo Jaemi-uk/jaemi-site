@@ -256,17 +256,73 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     setTimeout(function () { var i = b.querySelector("input[type=email]"); if (i) i.focus({ preventScroll: true }); }, 50);
     dl({ event: "lead_box_view", lead_type: "exit" });
   }
-  /* Buy box: show the visitor's own region first (guessed from browser language and time zone) */
+  /* Markets: each reader sees only their own market (UK, US or EU) so prices, shops and currencies never mix.
+     Guessed from time zone and browser language; the reader can switch in the header. Crawlers see everything. */
   (function () {
-    var bb = document.querySelector("[data-buybox] ul"); if (!bb) return;
-    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-    var lang = (navigator.language || "").toLowerCase(), reg = "";
-    if (/^Europe\/London/.test(tz) || /-gb$/.test(lang)) reg = "UK";
-    else if (/^America\//.test(tz) || /-us$|-ca$/.test(lang)) reg = "NA";
-    else if (/^Europe\//.test(tz)) reg = "EU";
-    else if (/^Australia\//.test(tz)) reg = "AU";
-    else if (/^Asia\/Tokyo/.test(tz)) reg = "JP";
-    var li = reg && bb.querySelector('li[data-reg="' + reg + '"]'); if (li) bb.insertBefore(li, bb.firstChild);
+    var MK_KEY = "jrg-market", NAMES = { UK: "🇬🇧 UK · £", NA: "🇺🇸 US · $", EU: "🇪🇺 EU · €" };
+    var LONG = { UK: "the UK", NA: "the US", EU: "Europe" };
+    function guess() {
+      var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var lang = (navigator.language || "").toLowerCase();
+      if (/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)/.test(tz) || /-gb$/.test(lang)) return "UK";
+      if (/^America\//.test(tz) || /-us$|-ca$/.test(lang)) return "NA";
+      if (/^Europe\//.test(tz)) return "EU";
+      return "";
+    }
+    var saved = ""; try { saved = localStorage.getItem(MK_KEY) || ""; } catch (e) {}
+    var bot = /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent || "");
+    var mk = NAMES[saved] ? saved : guess();
+    var css = document.createElement("style");
+    css.textContent = ".mk-off{display:none!important}.mk-note{font-size:.85rem;background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:.5rem .7rem;margin:.4rem 0}" +
+      ".mk-pick{font:inherit;font-size:.8rem;border:1px solid #ccd;border-radius:6px;padding:.15rem .3rem;background:#fff;margin-right:.4rem;max-width:7.5rem}" +
+      ".mk-guide{background:#eef4ff;border:1px solid #b9cdf5;border-radius:10px;padding:.6rem .8rem;margin:.6rem 0;font-size:.95rem}";
+    document.head.appendChild(css);
+    function apply() {
+      document.documentElement.setAttribute("data-market", mk || "all");
+      var groups = new Set();
+      document.querySelectorAll("[data-mk],[data-reg]").forEach(function (el) { if (el.parentElement) groups.add(el.parentElement); });
+      document.querySelectorAll(".mk-note").forEach(function (n) { n.remove(); });
+      groups.forEach(function (g) {
+        var items = Array.prototype.filter.call(g.children, function (c) { return c.hasAttribute("data-mk") || c.hasAttribute("data-reg"); });
+        var has = mk && !bot && items.some(function (c) { return (c.getAttribute("data-mk") || c.getAttribute("data-reg")) === mk; });
+        items.forEach(function (c) { var m = c.getAttribute("data-mk") || c.getAttribute("data-reg"); c.classList.toggle("mk-off", !!has && m !== mk); });
+        /* separators: show only between visible segments */
+        var seps = g.querySelectorAll(":scope > .mksep"), prevVisible = false;
+        Array.prototype.forEach.call(g.childNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.classList.contains("mksep")) { n.classList.toggle("mk-off", !prevVisible || !!has); return; }
+          if (n.classList.contains("mks")) prevVisible = !n.classList.contains("mk-off");
+        });
+        /* no offer in the reader's market: say so plainly above the shop list, never pass another market's price off as theirs */
+        if (mk && !bot && !has && items.length && (g.matches("[data-buybox] ul") || g.tagName === "TBODY" || g.tagName === "TABLE")) {
+          var note = document.createElement("p"); note.className = "mk-note";
+          note.textContent = "We have not found a shop selling this robot in " + LONG[mk] + " yet. The prices below are for other countries.";
+          var host = g.tagName === "TBODY" ? g.parentElement : g;
+          if (host.parentNode) host.parentNode.insertBefore(note, host);
+        }
+      });
+      /* a guide written for one market, read from another */
+      var gm = document.querySelector("[data-guide-market]");
+      var old = document.querySelector(".mk-guide"); if (old) old.remove();
+      if (gm && mk && !bot && gm.getAttribute("data-guide-market") !== mk) {
+        var alt = gm.getAttribute("data-alt-" + mk.toLowerCase());
+        var box = document.createElement("p"); box.className = "mk-guide";
+        box.innerHTML = "This guide is for shoppers in " + LONG[gm.getAttribute("data-guide-market")] + ", with local prices and shops. " +
+          (alt ? '<a href="' + alt + '">See the version for ' + LONG[mk] + " →</a>" : "Prices for " + LONG[mk] + " are on each robot's page.");
+        var h1 = document.querySelector("main h1"); if (h1) h1.parentNode.insertBefore(box, h1.nextSibling);
+      }
+    }
+    /* header switch */
+    var nav = document.querySelector("header nav.top");
+    if (nav) {
+      var sel = document.createElement("select"); sel.className = "mk-pick"; sel.setAttribute("aria-label", "Your country for prices and shops");
+      [["", "🌍 All"], ["UK", NAMES.UK], ["NA", NAMES.NA], ["EU", NAMES.EU]].forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
+      sel.value = mk; sel.addEventListener("change", function () { mk = sel.value; try { localStorage.setItem(MK_KEY, mk || "all"); } catch (e) {} apply(); dl({ event: "market_switch", market: mk || "all" }); });
+      nav.insertBefore(sel, nav.querySelector(".dl") || nav.firstChild);
+    }
+    if (saved === "all") mk = "";
+    if (sel) sel.value = mk;
+    apply();
   })();
 
   /* Header "Deals" button (any element with data-deals): opens the deals sign-up on demand */
