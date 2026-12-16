@@ -273,9 +273,9 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     var bot = /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent || "");
     var mk = NAMES[saved] ? saved : guess();
     var css = document.createElement("style");
-    css.textContent = ".mk-off{display:none!important}.mk-note{font-size:.85rem;background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:.5rem .7rem;margin:.4rem 0}" +
+    css.textContent = ".mk-off{display:none!important}.mk-note{font-size:.88rem;color:inherit;background:rgba(255,200,60,.12);border:1px solid rgba(255,200,60,.55);border-radius:8px;padding:.5rem .7rem;margin:.4rem 0}" +
       ".mk-pick{font:inherit;font-size:.8rem;border:1px solid #ccd;border-radius:6px;padding:.15rem .3rem;background:#fff;margin-right:.4rem;max-width:7.5rem}" +
-      ".mk-guide{background:#eef4ff;border:1px solid #b9cdf5;border-radius:10px;padding:.6rem .8rem;margin:.6rem 0;font-size:.95rem}";
+      ".mk-guide{color:inherit;background:rgba(57,208,255,.12);border:1px solid rgba(57,208,255,.6);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0;font-size:.95rem}.mk-guide a{color:#39d0ff;font-weight:600}";
     document.head.appendChild(css);
     function apply() {
       document.documentElement.setAttribute("data-market", mk || "all");
@@ -294,7 +294,8 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
           if (n.classList.contains("mks")) prevVisible = !n.classList.contains("mk-off");
         });
         /* no offer in the reader's market: say so plainly above the shop list, never pass another market's price off as theirs */
-        if (mk && !bot && !has && items.length && (g.matches("[data-buybox] ul") || g.tagName === "TBODY" || g.tagName === "TABLE")) {
+        var hasBox = !!document.querySelector("[data-buybox] ul [data-reg]");
+        if (mk && !bot && !has && items.length && (g.matches("[data-buybox] ul") || (!hasBox && (g.tagName === "TBODY" || g.tagName === "TABLE")))) {
           var note = document.createElement("p"); note.className = "mk-note";
           note.textContent = "We have not found a shop selling this robot in " + LONG[mk] + " yet. The prices below are for other countries.";
           var host = g.tagName === "TBODY" ? g.parentElement : g;
