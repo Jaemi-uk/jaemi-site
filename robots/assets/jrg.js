@@ -119,12 +119,19 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     addEventListener("hashchange", function () { sent = {}; });
   })();
 
-  if (store() === "yes") hubspot();
+  /* 17 Dec 2026 (speed): tracking scripts wait until the page has finished loading (or the reader first taps or scrolls),
+     so they never slow down what the reader sees. Forms post straight to HubSpot, so leads are not affected. */
+  function later(fn) {
+    var done = false; function go() { if (done) return; done = true; fn(); }
+    function arm() { setTimeout(go, 2500); ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (e) { addEventListener(e, go, { once: true, passive: true }); }); }
+    if (document.readyState === "complete") arm(); else addEventListener("load", arm, { once: true });
+  }
+  if (store() === "yes") later(hubspot);
 
   /* ---------- load Google Tag Manager ---------- */
-  (function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+  later(function () { (function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
     var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i; f.parentNode.insertBefore(j, f);
-  })(window, document, "script", "dataLayer", GTM_ID);
+  })(window, document, "script", "dataLayer", GTM_ID); });
 
   /* ---------- deals sign-up and price alerts (HubSpot) ----------
      Sends sign-ups straight to HubSpot (free plan). The form posts straight to HubSpot. The HubSpot tracking script loads only after the visitor
