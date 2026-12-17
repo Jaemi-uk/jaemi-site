@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://jaemispace.com/robots/">
 <meta property="og:image" content="https://jaemispace.com/robots/thumb.jpg">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var c=null;try{c=localStorage.getItem("jrg-consent")}catch(e){}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:c==="yes"?"granted":"denied"});})();dataLayer.push({page_type:"app"});</script>
-<script defer src="/robots/assets/jrg.js?v=a4ea8365"></script>
+<script defer src="/robots/assets/jrg.js?v=5114fc56"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"85e5bc0621a04af09371f226acf74f04"}'></script>
 <meta name="description" content="Which robot should you buy? Robot dogs, humanoids, robot vacuums and gift robots compared, with today's prices from named UK, US and EU shops. Independent.">
 <meta name="keywords" content="robot aggregator, buy a robot, robot price comparison, humanoid robot price, robot dog price, Unitree Go2 UK price, Unitree G1 price, Unitree R1, Unitree H2, Booster K1, Reachy Mini, Microduck, Petoi Nybble Q, robot cat, Hello Robot Stretch 3, LOVOT, Eilik, Boston Dynamics Spot, AgiBot X2, Pudu BellaBot, Ameca, NEURA 4NE1 Mini, Rainbow Robotics RB-Y1, Unitree A2, Japanese robots, Korean robots, British robots, German robots, Loona, EMO robot, Moflin, Sony aibo, 1X NEO, robot upgrade guide, robot firmware update, what is a robot">
@@ -33,7 +33,7 @@
  {"@type":"Organization","@id":"#org","name":"Mino AI","url":"https://www.youtube.com/@MinoAINews","sameAs":["https://www.youtube.com/@MinoAINews","https://www.tiktok.com/@minoainews","https://www.pinterest.com/jaemirobotguide/"]},
  {"@type":"Organization","@id":"https://jaemispace.com/#org","name":"Jaemi Space","alternateName":["JaemiSpace","jaemispace.com"],"url":"https://jaemispace.com/","email":"hello@jaemispace.com","founder":{"@type":"Person","name":"Jaemi N.","alternateName":"Jaemi"},"address":{"@type":"PostalAddress","addressCountry":"GB"},"sameAs":["https://www.youtube.com/@MinoAINews","https://www.tiktok.com/@minoainews","https://www.pinterest.com/jaemirobotguide/"]},
  {"@type":"WebSite","@id":"https://jaemispace.com/robots/#site","url":"https://jaemispace.com/robots/","name":"Jaemi Robot Guide","alternateName":["JaemiSpace Robot Guide","Jaemispace Robot Guide","Jaemi Space Robot Guide","Jaemi Robot Buying Guide","Jaemi Robots"],"description":"Jaemi Robot Guide (also called the JaemiSpace robot guide) is an independent robot buying guide at jaemispace.com/robots, the robot section of Jaemi Space (jaemispace.com), by Jaemi of Mino AI. It compares robots you can buy or pre-order, with prices from named sellers in the UK, Europe, North America and Asia, specs, verdicts and owner guides.","publisher":{"@id":"https://jaemispace.com/#org"},"inLanguage":"en-GB"},
- {"@type":"Article","headline":"Compare, choose and buy robots worldwide (2026)","author":{"@type":"Person","name":"Jaemi","jobTitle":"Worldwide robot specialist","worksFor":{"@id":"#org"}},"publisher":{"@id":"#org"},"dateModified":"2026-12-17T20:26:00Z","inLanguage":"en-GB"},
+ {"@type":"Article","headline":"Compare, choose and buy robots worldwide (2026)","author":{"@type":"Person","name":"Jaemi","jobTitle":"Worldwide robot specialist","worksFor":{"@id":"#org"}},"publisher":{"@id":"#org"},"dateModified":"2026-12-17T20:47:32Z","inLanguage":"en-GB"},
  {"@type":"ItemList","name":"Robots compared on Jaemi Robot Guide (November 2026)","itemListElement":[
   {"@type":"ListItem","position":1,"name":"Reachy Mini"},{"@type":"ListItem","position":2,"name":"Microduck"},{"@type":"ListItem","position":3,"name":"SO-101 robot arm"},{"@type":"ListItem","position":4,"name":"Petoi Bittle X"},
   {"@type":"ListItem","position":5,"name":"Living.AI EMO"},{"@type":"ListItem","position":6,"name":"KEYi Loona"},{"@type":"ListItem","position":7,"name":"Casio Moflin"},{"@type":"ListItem","position":8,"name":"WowWee Dog-E"},
@@ -4112,17 +4112,39 @@ function route(){
 window.addEventListener("hashchange",route);
 
 /* ===== init ===== */
-(function(){var n=new Date();if(n.getMonth()===11&&n.getDate()>26||n.getMonth()<10){var k=document.getElementById("hero-kicker"),h=document.getElementById("hero-h1"),l=document.getElementById("hero-lead"),c=document.getElementById("hero-cta1");if(k)k.textContent="The worldwide robot guide";if(h)h.innerHTML="Find the right robot. <em>Compare prices and support where you live.</em>";if(l)l.textContent="Robots from makers around the world, with prices from real sellers in your region, shown in your currency. Expert verdicts, technical specs and owner guides for each one.";if(c){c.textContent="Help me choose";c.setAttribute("href","#finder");}}})();
+/* 17 Dec 2026 (Kenny): one SEASON table decides the home page wording by date, so nothing goes stale on its own.
+   christmas: until 24 Dec · boxing: 25–31 Dec · january: 1–31 Jan · otherwise the all-year version. Edit only this table. */
+const SEASONS=[
+ {id:"christmas",from:[11,1],to:[11,24],kicker:"🎄 Christmas 2026 · Gift-ready robots",h1:"Robot gifts they'll never forget. <em>Best Christmas prices, compared.</em>",lead:"Real prices from trusted shops near you. Check the delivery date at checkout before you pay.",cta:["See Christmas gift picks","#xmas-h"],rank:"Christmas 2026 top three"},
+ {id:"boxing",from:[11,25],to:[11,31],kicker:"🛍️ Boxing Day robot deals",h1:"Boxing Day robot deals. <em>Real prices, compared.</em>",lead:"The best post-Christmas prices on robot vacuums, mowers and more, from official brand stores and trusted shops near you.",cta:["See this week's deals","#xmas-h"],rank:"Our top three this Boxing Day"},
+ {id:"january",from:[0,1],to:[0,31],kicker:"✨ New year, less housework",h1:"New year, cleaner home. <em>January robot deals, compared.</em>",lead:"Start the year with a robot that does the chores: January sale prices from official brand stores and trusted shops near you.",cta:["See January deals","#xmas-h"],rank:"Our top three for 2027"}];
+function season(d){d=d||new Date();const m=d.getMonth(),dd=d.getDate();return SEASONS.find(x=>{const a=x.from[0]*100+x.from[1],b=x.to[0]*100+x.to[1],v=m*100+dd;return v>=a&&v<=b;})||null;}
+(function(){const se=season(),k=document.getElementById("hero-kicker"),h=document.getElementById("hero-h1"),l=document.getElementById("hero-lead"),c=document.getElementById("hero-cta1"),r=document.getElementById("rank-h");
+ if(se){if(k)k.textContent=se.kicker;if(h)h.innerHTML=se.h1;if(l)l.textContent=se.lead;if(c){c.textContent=se.cta[0];c.setAttribute("href",se.cta[1]);}if(r)r.textContent=se.rank;return;}
+ if(k)k.textContent="The worldwide robot guide";if(h)h.innerHTML="Find the right robot. <em>Compare prices and support where you live.</em>";if(l)l.textContent="Robots from makers around the world, with prices from real sellers in your region, shown in your currency. Expert verdicts, technical specs and owner guides for each one.";if(c){c.textContent="Help me choose";c.setAttribute("href","#finder");}if(r)r.textContent="Our top three right now";})();
 function guideHref(slug){return ["","robots","guides",slug,""].join("/");}
-function renderXmas(){const el=$("#xmaslist");if(!el)return;const d=Math.ceil((new Date(new Date().getFullYear(),11,25)-new Date())/864e5);const k=S.region;
-  if(d<0||d>60){el.closest("section").hidden=true;return;}
-  $("#xmas-k").textContent=d>0?`${d} days to Christmas`:"Christmas 2026";
-  const L={NA:"Last recommended US ship dates: USPS Ground Advantage 17 Dec, Priority Mail 18 Dec, UPS Next Day Air 23 Dec. Order from maker stores by 11 Dec.",UK:"Royal Mail last posting dates: 2nd Class 18 Dec, Tracked 48 19 Dec, Special Delivery 23 Dec. Order from UK shops by 15 Dec."};
-  $("#xmas-lead").textContent=L[k]||"Order this week: robots shipped across borders can take one to three weeks. Choose a seller in your own country.";
-  const us=k!=="UK";const c=[us?["Gift guide","robot-gifts-christmas-us","Best robot gifts for Christmas","By age and budget, from $45, with last order dates."]:["Gift guide","robot-gifts-christmas","Best robot gifts for Christmas","By age and budget, with Royal Mail posting dates."],
-   ["Running late?","last-minute-robot-gifts","Last-minute robot gifts","Still arrive by 25 December, US and UK."],
-   ["For parents","robot-gifts-for-parents","Gifts for parents and grandparents","Useful, simple and no subscription."],
-   us?["Family gift","best-robot-vacuum-us","Best robot vacuums","Self-cleaning roller mops from $799."]:["Family gift","best-robot-vacuum-uk","Best robot vacuums","From under £600 to flagship."]];
+function renderXmas(){const el=$("#xmaslist");if(!el)return;const se=season(),k=S.region,us=k==="NA",eu=k&&k!=="UK"&&!us,sec=el.closest("section");
+  if(!se){sec.hidden=true;return;}sec.hidden=false;
+  const now=new Date(),d=Math.ceil((new Date(now.getFullYear(),11,25)-now)/864e5);
+  if(se.id==="christmas"){
+   $("#xmas-k").textContent=d>0?`${d} days to Christmas`:"Christmas 2026";$("#xmas-h").textContent="Robot gifts for Christmas";
+   /* posting dates: only dates still ahead are shown, so the text never tells a reader to order by a day that has passed */
+   const PD={NA:[["USPS Ground Advantage",[11,17]],["USPS Priority Mail",[11,18]],["UPS Next Day Air",[11,23]]],UK:[["Royal Mail 2nd Class",[11,18]],["Royal Mail Tracked 48",[11,19]],["Royal Mail Special Delivery",[11,23]]]};
+   const left=(PD[us?"NA":k]||[]).filter(([,md])=>new Date(now.getFullYear(),md[0],md[1],23,59)>=now).map(([n,md])=>`${n} ${md[1]} Dec`);
+   $("#xmas-lead").textContent=left.length?`Last recommended posting dates still ahead: ${left.join(", ")}. Always check the delivery date at checkout.`:"Delivery dates now vary by shop. Check the date at checkout, or choose click & collect or a gift you can give on the day.";
+   const c=[us?["Gift guide","robot-gifts-christmas-us","Best robot gifts for Christmas","By age and budget, with prices from US shops."]:eu?["Gift guide","robot-gifts-for-adults","Robot gifts for adults","Clever gifts with prices from shops in Europe."]:["Gift guide","robot-gifts-christmas","Best robot gifts for Christmas","By age and budget, with prices from UK shops."],
+    ["Running late?","last-minute-robot-gifts","Last-minute robot gifts","Ideas that can still arrive in time, or be given on the day."],
+    ["For parents","robot-gifts-for-parents","Gifts for parents and grandparents","Useful, simple and no subscription."],
+    us?["Family gift","best-robot-vacuum-us","Best robot vacuums","The robot that gives the whole family time back."]:eu?["Family gift","best-robot-vacuum-pet-hair-eu","Best robot vacuums for pet hair","Euro prices from official stores and shops in Europe."]:["Family gift","best-robot-vacuum-uk","Best robot vacuums","The robot that gives the whole family time back."]];
+   el.innerHTML=c.map(([l,s,t,x])=>`<a href="${guideHref(s)}" data-guide="${s}"><span class="xt">${(XTHUMB[s]||[]).map(thumb).join("")}</span><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(x)}</span></a>`).join("");return;}
+  /* Boxing Day and January: the same section becomes "deals this week" (chore robots first, partner brands' official stores) */
+  $("#xmas-k").textContent=se.id==="boxing"?"Boxing Day week":"January sales";
+  $("#xmas-h").textContent=se.id==="boxing"?"This week's best robot deals":"January robot deals";
+  $("#xmas-lead").textContent="Prices from official brand stores and trusted shops in your country, checked every day.";
+  const c=[["Deals","robot-deals","Every robot deal in your country","Today's lower prices from official stores and trusted shops."],
+   k==="UK"&&se.id==="boxing"?["Boxing Day","boxing-day-robot-vacuum-deals","Boxing Day robot vacuum deals","The robot vacuums worth buying in the sales."]:["Price index","robot-price-index-2026","Robot price index","Where robot prices are lowest, by country."],
+   us?["Robot vacuums","best-robot-vacuum-us","Best robot vacuums","Our picks with prices from US shops."]:eu?["Robot vacuums","best-robot-vacuum-pet-hair-eu","Best robot vacuums for pet hair","Our picks with euro prices from shops in Europe."]:["Robot vacuums","best-robot-vacuum-uk","Best robot vacuums","Our picks for a cleaner home this year."],
+   ["Gifts all year","robot-gifts-for-adults","Robot gifts for adults","Birthdays, thank-yous and treats for yourself."]];
   el.innerHTML=c.map(([l,s,t,x])=>`<a href="${guideHref(s)}" data-guide="${s}"><span class="xt">${(XTHUMB[s]||[]).map(thumb).join("")}</span><span class="lvl">${esc(l)}</span><b>${esc(t)}</b><span>${esc(x)}</span></a>`).join("");}
 
 function renderAll(){renderXmas();renderSpot();renderGiftWall();renderRanks();setBudLabels();renderFilters();renderFeat();renderPicks();renderGrid();renderCmp();presetFinderRegion();renderFinder();if(S.view==="buy")renderSide();}
