@@ -548,3 +548,10 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     var f=document.querySelector('.brand')||document.body;try{f.focus({preventScroll:true});}catch(x){}
   });
 }catch(e){}})();
+
+/* 17 Dec 2026: promo codes and sale notes disappear the moment they end (UK time), even before the next daily rebuild. */
+(function(){try{
+  function run(){var t=new Date(),uk=new Date(t.toLocaleString('en-US',{timeZone:'Europe/London'})),d=uk.getFullYear()+'-'+String(uk.getMonth()+1).padStart(2,'0')+'-'+String(uk.getDate()).padStart(2,'0');
+    var e=document.querySelectorAll('[data-until]');for(var i=0;i<e.length;i++){if(d>e[i].getAttribute('data-until'))e[i].remove();}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+}catch(e){}})();
