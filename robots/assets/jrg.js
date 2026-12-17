@@ -456,3 +456,65 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 }catch(e){}})();
+
+/* 17 Dec 2026: "Report an error" / "Wrong price? Tell us" open a small form on the page and send the report straight to HubSpot
+   (signup_source "error report"), instead of a mailto: link, which does nothing on phones or PCs with no mail app set up.
+   If sending fails, the reader gets the email address to copy. */
+(function(){try{
+  var PORTAL="248125260",FORM="a4c49911-fccb-4d39-8be0-556641fd36f9",box=null;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function open(about){
+    if(box)box.remove();
+    box=document.createElement('div');box.className='rep-m';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Report an error');
+    box.innerHTML='<form class="rep-f" novalidate><button type="button" class="rep-x" aria-label="Close">×</button>'+
+      '<b class="rep-h">Report an error</b><p class="rep-a">'+esc(about)+'</p>'+
+      '<label>What is wrong?<select name="kind"><option>Price</option><option>Broken or wrong link</option><option>Spec or fact</option><option>Photo</option><option>Other</option></select></label>'+
+      '<label>Tell us what you saw and what it should be<textarea name="what" rows="4" maxlength="2000" required></textarea></label>'+
+      '<label>Your email (optional, only if you would like a reply)<input name="email" type="email" autocomplete="email"></label>'+
+      '<button type="submit" class="btn btn-primary">Send report</button><p class="rep-s" role="status"></p></form>';
+    document.body.appendChild(box);
+    var f=box.querySelector('form'),st=box.querySelector('.rep-s');
+    function close(){if(box){box.remove();box=null;}}
+    box.querySelector('.rep-x').onclick=close;
+    box.addEventListener('click',function(e){if(e.target===box)close();});
+    document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});
+    f.what.focus();
+    f.addEventListener('submit',function(e){e.preventDefault();
+      var what=f.what.value.trim(),em=f.email.value.trim();
+      if(what.length<3){st.textContent='Please tell us what is wrong.';return;}
+      if(em&&!/^\S+@\S+\.\S+$/.test(em)){st.textContent='Please check your email, or leave it empty.';return;}
+      var msg=('ERROR REPORT ('+f.kind.value+')\nPage: '+location.href.split('#')[0]+'\nAbout: '+about+'\n\n'+what).slice(0,4000);
+      var fields=[['message',msg],['signup_source','error report']];if(em)fields.unshift(['email',em]);
+      var hs={fields:fields.map(function(p){return{objectTypeId:'0-1',name:p[0],value:p[1]};}),context:{pageUri:location.href.slice(0,500),pageName:('Error report: '+about).slice(0,200)}};
+      if(em)hs.legalConsentOptions={consent:{consentToProcess:true,text:'I agree to Jaemi Space storing my details to reply to my report.'}};
+      var b=f.querySelector('[type=submit]');b.disabled=true;st.textContent='Sending…';
+      fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+PORTAL+'/'+FORM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(hs)})
+        .then(function(r){if(!r.ok)throw 0;f.innerHTML='<button type="button" class="rep-x" aria-label="Close">×</button><p><b>Thank you!</b> We check every report and correct the page as soon as we can.</p>';f.querySelector('.rep-x').onclick=close;try{window.dataLayer&&dataLayer.push({event:'error_report',kind:'site'});}catch(x){}})
+        .catch(function(){b.disabled=false;st.innerHTML='Sorry, that didn\'t send. Please email it to <b>hello@jaemispace.com</b>.';});
+    });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="mailto:hello@jaemispace.com?subject=Error"]');if(!a)return;
+    e.preventDefault();
+    var m=/subject=([^&]*)/.exec(a.getAttribute('href'));var about='';try{about=decodeURIComponent(m[1]).replace(/^Error report:\s*/,'');}catch(x){}
+    open(about||document.title);
+  });
+  var css=document.createElement('style');css.textContent='.rep-m{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}.rep-f{position:relative;background:#fff;color:#111;border-radius:14px;padding:18px 18px 14px;max-width:440px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:.95rem;line-height:1.45}.rep-f label{display:block;margin:10px 0 0;font-weight:600}.rep-f select,.rep-f textarea,.rep-f input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid #bbb;border-radius:8px;font:inherit;color:#111;background:#fff}.rep-f [type=submit]{margin-top:14px;width:100%;padding:11px;border:0;border-radius:10px;background:#ffd23f;color:#111;font:700 1rem Inter,system-ui,sans-serif;cursor:pointer}.rep-f [type=submit]:disabled{opacity:.6}.rep-h{font-size:1.1rem}.rep-a{margin:4px 0 0;color:#555;font-size:.85rem}.rep-x{position:absolute;top:6px;right:10px;border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:#333}.rep-s{min-height:1em;margin:8px 0 0;color:#a00}';document.head.appendChild(css);
+}catch(e){}})();
+
+/* 17 Dec 2026: if a photo can't load (shop image moved, slow network), the reader never sees a broken-image icon:
+   the photo is swapped for a tidy grey card with the robot's name (from the image's alt text), same size. */
+(function(){try{
+  function swap(img){
+    if(img.dataset.fb)return;img.dataset.fb='1';
+    var r=img.getBoundingClientRect(),d=document.createElement('span');
+    d.className='img-fb';d.setAttribute('role','img');d.setAttribute('aria-label',img.alt||'Robot photo');
+    d.textContent=img.alt||'Photo coming soon';
+    var w=img.getAttribute('width'),h=img.getAttribute('height');
+    d.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:12px;background:#eef1f5;color:#445;border-radius:10px;font:600 .9rem/1.3 Inter,system-ui,sans-serif;width:'+(r.width?r.width+'px':(w?w+'px':'100%'))+';min-height:'+(r.height>40?r.height+'px':(h?h+'px':'140px'))+';aspect-ratio:'+(r.height>40?'auto':'4/3');
+    img.replaceWith(d);
+  }
+  document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&!/cloudflareinsights|hs-|googletag/.test(t.src))swap(t);},true);
+  function sweep(){var im=document.images;for(var i=0;i<im.length;i++){if(im[i].complete&&im[i].naturalWidth===0&&im[i].getAttribute('src'))swap(im[i]);}}
+  if(document.readyState==='complete')sweep();else addEventListener('load',sweep);
+}catch(e){}})();
