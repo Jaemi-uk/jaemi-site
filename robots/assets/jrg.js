@@ -270,6 +270,8 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
       return "";
     }
     var saved = ""; try { saved = localStorage.getItem(MK_KEY) || ""; } catch (e) {}
+    /* the home page's own region picker (mrg-region) and this switch stay in step */
+    if (!saved) { try { var hr = JSON.parse(localStorage.getItem("mrg-region") || "null"); if (NAMES[hr]) saved = hr; } catch (e) {} }
     var bot = /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent || "");
     var mk = NAMES[saved] ? saved : guess();
     var css = document.createElement("style");
@@ -285,7 +287,7 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
       groups.forEach(function (g) {
         var items = Array.prototype.filter.call(g.children, function (c) { return c.hasAttribute("data-mk") || c.hasAttribute("data-reg"); });
         var has = mk && !bot && items.some(function (c) { return (c.getAttribute("data-mk") || c.getAttribute("data-reg")) === mk; });
-        items.forEach(function (c) { var m = c.getAttribute("data-mk") || c.getAttribute("data-reg"); c.classList.toggle("mk-off", !!has && m !== mk); });
+        items.forEach(function (c) { var m = c.getAttribute("data-mk") || c.getAttribute("data-reg"); c.classList.toggle("mk-off", !!has && m !== mk && m !== "ALL"); });
         /* separators: show only between visible segments */
         var seps = g.querySelectorAll(":scope > .mksep"), prevVisible = false;
         Array.prototype.forEach.call(g.childNodes, function (n) {
@@ -301,6 +303,12 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
           var host = g.tagName === "TBODY" ? g.parentElement : g;
           if (host.parentNode) host.parentNode.insertBefore(note, host);
         }
+      });
+      /* a maker's list price in another market's currency: hidden when the reader has local shops on this page */
+      document.querySelectorAll("[data-mkonly]").forEach(function (el) {
+        var only = (el.getAttribute("data-mkonly") || "").split(" ");
+        var local = mk && document.querySelector('[data-reg="' + mk + '"],[data-mk="' + mk + '"]');
+        el.classList.toggle("mk-off", !!(mk && !bot && only.indexOf(mk) < 0 && local));
       });
       /* a guide written for one market, read from another */
       var gm = document.querySelector("[data-guide-market]");
@@ -318,7 +326,7 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     if (nav) {
       var sel = document.createElement("select"); sel.className = "mk-pick"; sel.setAttribute("aria-label", "Your country for prices and shops");
       [["", "🌍 All"], ["UK", NAMES.UK], ["NA", NAMES.NA], ["EU", NAMES.EU]].forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
-      sel.value = mk; sel.addEventListener("change", function () { mk = sel.value; try { localStorage.setItem(MK_KEY, mk || "all"); } catch (e) {} apply(); dl({ event: "market_switch", market: mk || "all" }); });
+      sel.value = mk; sel.addEventListener("change", function () { mk = sel.value; try { localStorage.setItem(MK_KEY, mk || "all"); if (mk) localStorage.setItem("mrg-region", JSON.stringify(mk)); } catch (e) {} apply(); dl({ event: "market_switch", market: mk || "all" }); });
       nav.insertBefore(sel, nav.querySelector(".dl") || nav.firstChild);
     }
     if (saved === "all") mk = "";
