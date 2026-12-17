@@ -484,7 +484,8 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
       if(what.length<3){st.textContent='Please tell us what is wrong.';return;}
       if(em&&!/^\S+@\S+\.\S+$/.test(em)){st.textContent='Please check your email, or leave it empty.';return;}
       var msg=('ERROR REPORT ('+f.kind.value+')\nPage: '+location.href.split('#')[0]+'\nAbout: '+about+'\n\n'+what).slice(0,4000);
-      var fields=[['message',msg],['signup_source','error report']];if(em)fields.unshift(['email',em]);
+      /* HubSpot requires an email: anonymous reports are filed under our own address error-reports@jaemispace.com (tested 17 Dec 2026, HTTP 200) */
+      var fields=[['email',em||'error-reports@jaemispace.com'],['message',msg+(em?'':'\n\n(Reader left no email)')],['signup_source','error report']];
       var hs={fields:fields.map(function(p){return{objectTypeId:'0-1',name:p[0],value:p[1]};}),context:{pageUri:location.href.slice(0,500),pageName:('Error report: '+about).slice(0,200)}};
       if(em)hs.legalConsentOptions={consent:{consentToProcess:true,text:'I agree to Jaemi Space storing my details to reply to my report.'}};
       var b=f.querySelector('[type=submit]');b.disabled=true;st.textContent='Sending…';
