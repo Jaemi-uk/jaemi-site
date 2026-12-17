@@ -378,6 +378,21 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 
+/* 17 Dec 2026 (Kenny): after Christmas, gift and Christmas guides keep their address but show a friendly note pointing to the current
+   deals (Boxing Day week 25–31 Dec, January sales in January, an all-year note after that), so no page looks out of date. */
+(function(){try{
+  var now=new Date(),m=now.getMonth(),d=now.getDate();
+  if(m===11&&d<25)return;
+  if(!/\/guides\/[^\/]*(gift|christmas|stocking|present|last-minute)/i.test(location.pathname))return;
+  var t=m===11?'🛍️ <b>Christmas is done, the deals are on.</b> These robots make great gifts all year round, for birthdays, thank-yous or a treat for yourself. <a href="/robots/guides/robot-deals/">See this week\'s robot deals</a>.'
+    :m===0?'✨ <b>January sales are on.</b> These robots make great gifts all year round, for birthdays, thank-yous or a treat for yourself. <a href="/robots/guides/robot-deals/">See this month\'s robot deals</a>.'
+    :'🎁 <b>Great gifts all year round.</b> These robots suit birthdays, thank-yous or a treat for yourself. <a href="/robots/guides/robot-deals/">See today\'s robot deals</a>.';
+  function run(){var h=document.querySelector('main h1, h1');if(!h)return;var after=h.nextElementSibling&&/disc/.test(h.nextElementSibling.className)?h.nextElementSibling:h;
+    var p=document.createElement('p');p.className='seasonnote';p.setAttribute('role','note');p.innerHTML=t;p.style.cssText='margin:10px 0;padding:10px 12px;border-radius:10px;background:#eef6ff;border:1px solid #9cc3ef;color:#123a63;font-size:.92rem;line-height:1.45';
+    after.parentNode.insertBefore(p,after.nextSibling);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+}catch(e){}})();
+
 /* Christmas 2026 delivery note (shows until 25 Dec): some robots now arrive after Christmas, so buyers should check the date at checkout. */
 (function(){try{
   if(Date.now()>=Date.UTC(2026,11,25))return;
