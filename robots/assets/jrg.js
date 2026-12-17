@@ -534,3 +534,17 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
   function sweep(){var im=document.images;for(var i=0;i<im.length;i++){if(im[i].complete&&im[i].naturalWidth===0&&im[i].getAttribute('src'))swap(im[i]);}}
   if(document.readyState==='complete')sweep();else addEventListener('load',sweep);
 }catch(e){}})();
+
+/* 17 Dec 2026: "↑ Top" fix. The #top anchor sits on the sticky header, and a browser cannot scroll to a sticky element's
+   original place, so the link only jumped part of the way (or did nothing when #top was already in the address).
+   Every link to #top now scrolls smoothly to the very top and moves keyboard focus to the page start. */
+(function(){try{
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#top"],#totop');if(!a)return;
+    e.preventDefault();
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    if(location.hash==='#top')history.replaceState(null,'',location.pathname+location.search);
+    var f=document.querySelector('.brand')||document.body;try{f.focus({preventScroll:true});}catch(x){}
+  });
+}catch(e){}})();
