@@ -81,7 +81,7 @@ document.addEventListener("click", (e) => {
 function fb(mailto) {
   const d = document.createElement("div");
   d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "fb-h");
-  d.style.cssText = "position:fixed;inset:0;z-index:70;background:rgba(5,9,25,.6);display:grid;place-items:center;padding:16px";
+  d.style.cssText = "position:fixed;inset:0;z-index:90;background:rgba(5,9,25,.6);display:grid;place-items:center;padding:16px";
   d.innerHTML = `<form style="background:#fff;color:#0B1A4A;border-radius:20px;padding:22px;width:min(440px,100%);box-sizing:border-box;font:16px Inter,system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.3)">
    <h2 id="fb-h" style="margin:0 0 6px;font:800 22px Poppins,Inter,sans-serif">${T("見到錯？話我哋知", "Spotted a mistake? Tell us")}</h2>
    <p style="margin:0 0 12px;color:#44517A;font-size:15px">${T("我哋會連埋呢一頁嘅地址一齊收到。", "We'll get the address of this page with your message.")}</p>
@@ -119,16 +119,18 @@ if (box && !document.getElementById("totop")) {
   box.parentNode.insertBefore(tb, box);
   const upd = () => tb.classList.toggle("on", scrollY > 300); addEventListener("scroll", upd, { passive: true }); upd();
 }
-const GA = C.ga || "", CK = "jm_consent";
+const GA = C.ga || "", CK = "jrg-consent"; // same key as Robot Guide: one choice covers all of jaemispace.com
 const gaLoad = () => {
   if (!GA || window.__ga) return; window.__ga = 1;
   window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments) };
   gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+  dataLayer.push({ page_type: "education" });
+  if (GA.indexOf("GTM-") === 0) { dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" }); const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + GA; document.head.appendChild(s); return }
   gtag("js", new Date()); gtag("config", GA, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
   const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA; document.head.appendChild(s);
 };
-const ckGet = () => { try { return localStorage.getItem(CK) } catch (e) { return null } };
-const ckSet = (v) => { try { localStorage.setItem(CK, v) } catch (e) {} };
+const ckGet = () => { try { const v = localStorage.getItem(CK) || { y: "yes", n: "no" }[localStorage.getItem("jm_consent")] || null; return v === "yes" ? "y" : v === "no" ? "n" : null } catch (e) { return null } };
+const ckSet = (v) => { try { localStorage.setItem(CK, v === "y" ? "yes" : "no") } catch (e) {} };
 const ckBar = () => {
   if (!GA || document.querySelector(".ck-bar")) return;
   const st = document.createElement("style");
