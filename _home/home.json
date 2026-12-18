@@ -1,0 +1,925 @@
+{
+ "_read_me": "Jaemi Space home (jaemispace.com) - the ONLY place to change homepage words, links and dates. Run: python3 _home/build_home.py && python3 _home/qa_home.py. Never edit the built HTML. Never write the old .uk address here: jaemispace.com is the only address we promote. Seasons switch by date on their own (UK time); add the next season two weeks ahead.",
+ "site": {
+  "name": "Jaemi Space",
+  "origin": "https://jaemispace.com",
+  "email": "hello@jaemispace.com",
+  "author": "Jaemi N.",
+  "author_url": "/robots/author/jaemi-n/",
+  "country": "UK",
+  "meaning": "Jaemi (재미) means fun in Korean.",
+  "og_image": "/assets/og-home.jpg",
+  "og_image_alt": "Jaemi Space: making the future fun, with Jamcat the robot cat",
+  "same_as": [
+   "https://www.youtube.com/@MinoAINews",
+   "https://www.youtube.com/@JamiesJazzRooms",
+   "https://www.tiktok.com/@minoainews",
+   "https://www.pinterest.com/jaemirobotguide/"
+  ],
+  "hubspot": {
+   "portal": "248125260",
+   "form": "a4c49911-fccb-4d39-8be0-556641fd36f9"
+  },
+  "member": {
+   "label": "Jaemi Member",
+   "href": "",
+   "title": "Jaemi Member is coming",
+   "text": "One free account for every Jaemi site: Education, the Robot Guide and the Shop. It opens first with the Jaemi Education beta."
+  }
+ },
+ "nav": [
+  {
+   "label": "Robot Guide",
+   "href": "/robots/"
+  },
+  {
+   "label": "Education",
+   "href": "/education/"
+  },
+  {
+   "label": "Shop",
+   "href": "/#card-shop"
+  },
+  {
+   "label": "Jaemi TV",
+   "href": "/#tv"
+  },
+  {
+   "label": "About",
+   "href": "/about/"
+  }
+ ],
+ "home": {
+  "title": "Jaemi Space | AI, robots and learning, made simple",
+  "description": "Jaemi Space brings AI and new technology closer to everyone: robot buying guides with real shop prices, online courses, Jaemi TV and more, founded by Jaemi N. in the UK.",
+  "kicker": "재미 (jaemi) means fun",
+  "h1_brand": "Jaemi Space",
+  "h1_rest": "Making the future fun.",
+  "lead": "Jaemi Space brings AI and the newest technology closer to everyone. All you need is curiosity: we make the complex simple, and help you find the best way in.",
+  "cta_primary": {
+   "label": "Explore the universe",
+   "href": "/#spaces"
+  },
+  "cta_secondary": {
+   "label": "Watch Jaemi TV",
+   "href": "/#tv"
+  },
+  "ticker": [
+   "Robots",
+   "AI",
+   "Learning",
+   "Shopping",
+   "Jazz",
+   "Curiosity",
+   "The future",
+   "Fun"
+  ]
+ },
+ "seasons": [
+  {
+   "id": "christmas",
+   "from": "2026-11-15T00:00:00Z",
+   "until": "2026-12-25T00:00:00Z",
+   "kicker": "🎄 Christmas 2026",
+   "title": "Robot gifts by age and budget",
+   "text": "From a pocket-money robot dog to a robot vacuum, with prices from named shops in your country.",
+   "links": [
+    {
+     "label": "Christmas robot gifts (UK)",
+     "href": "/robots/guides/robot-gifts-christmas/"
+    },
+    {
+     "label": "Christmas robot gifts (US)",
+     "href": "/robots/guides/robot-gifts-christmas-us/"
+    },
+    {
+     "label": "Christmas robot deals",
+     "href": "/robots/guides/robot-deals/"
+    }
+   ]
+  },
+  {
+   "id": "boxing-day",
+   "from": "2026-12-25T00:00:00Z",
+   "until": "2027-01-01T00:00:00Z",
+   "kicker": "🛍️ Boxing Day week",
+   "title": "Robot deals after Christmas",
+   "text": "The biggest robot discounts right now, with the sale price, the old price and the shop.",
+   "links": [
+    {
+     "label": "Boxing Day robot deals",
+     "href": "/robots/guides/robot-deals/"
+    },
+    {
+     "label": "Boxing Day robot vacuum deals (UK)",
+     "href": "/robots/guides/boxing-day-robot-vacuum-deals/"
+    }
+   ]
+  },
+  {
+   "id": "january",
+   "from": "2027-01-01T00:00:00Z",
+   "until": "2027-02-01T00:00:00Z",
+   "kicker": "🏷️ January sales",
+   "title": "This week's biggest robot discounts",
+   "text": "Sale prices from named shops, plus an honest answer on whether a robot vacuum is worth it.",
+   "links": [
+    {
+     "label": "January robot deals",
+     "href": "/robots/guides/robot-deals/"
+    },
+    {
+     "label": "Is a robot vacuum worth it?",
+     "href": "/robots/guides/is-a-robot-vacuum-worth-it/"
+    }
+   ]
+  },
+  {
+   "id": "all-year",
+   "from": "2027-02-01T00:00:00Z",
+   "until": "2099-01-01T00:00:00Z",
+   "kicker": "👋 New to robots?",
+   "title": "Not sure which robot to buy?",
+   "text": "Start with your budget and your home. We show what each robot suits and where it costs least today.",
+   "links": [
+    {
+     "label": "Best first robot at every budget",
+     "href": "/robots/guides/best-first-robot/"
+    },
+    {
+     "label": "Is a robot vacuum worth it?",
+     "href": "/robots/guides/is-a-robot-vacuum-worth-it/"
+    },
+    {
+     "label": "Today's robot deals",
+     "href": "/robots/guides/robot-deals/"
+    }
+   ]
+  }
+ ],
+ "guides_title": "Popular in the Robot Guide",
+ "guides": [
+  {
+   "label": "Best robot vacuum",
+   "market": "UK",
+   "href": "/robots/guides/best-robot-vacuum-uk/",
+   "topic": "Robot vacuums"
+  },
+  {
+   "label": "Best robot vacuum",
+   "market": "US",
+   "href": "/robots/guides/best-robot-vacuum-us/",
+   "topic": "Robot vacuums"
+  },
+  {
+   "label": "Best robot vacuum for pet hair",
+   "market": "EU",
+   "href": "/robots/guides/best-robot-vacuum-pet-hair-eu/",
+   "topic": "Robot vacuums"
+  },
+  {
+   "label": "Best robot lawn mower",
+   "market": "UK",
+   "href": "/robots/guides/best-robot-lawn-mower-uk/",
+   "topic": "Lawn robots"
+  },
+  {
+   "label": "Best first robot at every budget",
+   "market": "",
+   "href": "/robots/guides/best-first-robot/",
+   "topic": "Getting started"
+  },
+  {
+   "label": "Best robot dog",
+   "market": "",
+   "href": "/robots/guides/best-robot-dog/",
+   "topic": "Robot pets"
+  },
+  {
+   "label": "Humanoid robots you can buy",
+   "market": "",
+   "href": "/robots/guides/humanoid-robots-you-can-buy/",
+   "topic": "Humanoids"
+  },
+  {
+   "label": "Robot Price Index 2026: UK vs US",
+   "market": "",
+   "href": "/robots/guides/robot-price-index-2026/",
+   "topic": "Our research"
+  }
+ ],
+ "guides_all": {
+  "label": "See every buying guide",
+  "href": "/robots/guides/"
+ },
+ "watch_title": "Jaemi TV",
+ "watch_lead": "Pick a channel. Films play right here.",
+ "channels": [
+  {
+   "name": "Mino AI News",
+   "text": "AI and robot news, explained simply.",
+   "href": "https://www.youtube.com/@MinoAINews",
+   "sub": "https://www.youtube.com/@MinoAINews?sub_confirmation=1",
+   "accent": "cyan",
+   "videos": [
+    {
+     "id": "9hRxNoUcgJ8",
+     "title": "Lidl £64.99 robot vacuum vs Roborock Qrevo Edge 3 Pro"
+    },
+    {
+     "id": "JY92LB1qKY8",
+     "title": "Nobody's touching the mouse: ChatGPT is using this Mac"
+    },
+    {
+     "id": "TbK-zULNW6s",
+     "title": "This £369 AI pet has feelings? Casio Moflin vs Eilik vs Loona"
+    },
+    {
+     "id": "R8payXcG9co",
+     "title": "AI note taker: Nothing Ear (note) vs PLAUD"
+    },
+    {
+     "id": "27kdfzGgNt8",
+     "title": "Humanoid robots 2026: meet Sprout"
+    },
+    {
+     "id": "aDicFlIoc1g",
+     "title": "This robot dog plays ball and docks itself: Loona",
+     "thumb": "/assets/home-img/tv-mino-loona.webp"
+    },
+    {
+     "id": "7ObGtFv1IQY",
+     "title": "Eilik desk robot: a gift robot"
+    },
+    {
+     "id": "XeEK0uCnGOA",
+     "title": "The robot that teaches kids to code: Ozobot Evo"
+    },
+    {
+     "id": "_BSAYm_4FtY",
+     "title": "XPENG IRON walked out alone",
+     "thumb": "/assets/home-img/tv-mino-xpeng.webp"
+    },
+    {
+     "id": "71_w-KbxrhA",
+     "title": "A robot vacuum that climbs your stairs: Roborock Saros Rover"
+    }
+   ],
+   "short": "AI news",
+   "channel_id": "UCajbDh4ipG2RmixHU0iyGDA",
+   "cover": "/assets/home-img/tv-mino-cover.webp"
+  },
+  {
+   "name": "Jamie's Jazz Rooms",
+   "text": "Jazz, bossa nova and café ambience.",
+   "href": "https://www.youtube.com/@JamiesJazzRooms",
+   "sub": "https://www.youtube.com/@JamiesJazzRooms?sub_confirmation=1",
+   "accent": "amber",
+   "videos": [
+    {
+     "id": "zZaZsq8hqIM",
+     "title": "Christmas Jazz: 21 cities",
+     "from": "2026-11-15T00:00:00Z",
+     "until": "2026-12-27T00:00:00Z",
+     "thumb": "/assets/home-img/tv-xmas-jazz.webp"
+    },
+    {
+     "id": "e974s29byS8",
+     "title": "4K Fireplace Jazz: Midnight Whisky by the Fire",
+     "thumb": "/assets/home-img/tv-fireplace-jazz.webp"
+    },
+    {
+     "id": "SwMKCMTsS0c",
+     "title": "Winter Jazz by the Fire"
+    },
+    {
+     "id": "vuNu74EPEi0",
+     "title": "Come to Japan With Me: Mt. Fuji, cherry blossoms and café jazz",
+     "thumb": "/assets/home-img/tv-japan-jazz.webp"
+    },
+    {
+     "id": "ufYYh3WS-kg",
+     "title": "Christmas Jazz Around the World",
+     "from": "2026-11-15T00:00:00Z",
+     "until": "2026-12-27T00:00:00Z"
+    },
+    {
+     "id": "X-If0X2lHSQ",
+     "title": "Autumn Jazz: Tokyo jazz bar"
+    },
+    {
+     "id": "pAV_xVjtiqU",
+     "title": "Morning Coffee Jazz: bossa nova"
+    },
+    {
+     "id": "zLx29ig7UiQ",
+     "title": "Late Night Jazz: Manhattan sax"
+    },
+    {
+     "id": "whsgHJdEXAw",
+     "title": "Rainy Day Jazz: cosy London jazz"
+    }
+   ],
+   "short": "Jazz",
+   "channel_id": "UCLVrNY6hcyhk12RdCiyIOCw",
+   "cover": "/assets/home-img/tv-fireplace-jazz.webp"
+  }
+ ],
+ "faq_title": "Questions about Jaemi Space",
+ "faq": [
+  {
+   "q": "What is Jaemi Space?",
+   "a": "Jaemi Space (jaemispace.com) brings AI and new technology closer to everyone. It was founded by Jaemi N. in the UK and brings together the Jaemi Robot Guide, which compares robots with real prices from named shops; Jaemi Education, online courses live now in beta; Jaemi Shop, coming soon; and Jaemi TV, with Mino AI News and Jamie's Jazz Rooms."
+  },
+  {
+   "q": "Who runs Jaemi Space?",
+   "a": "Jaemi Space was founded by Jaemi N. in the UK: an AI and technology enthusiast with an e-commerce background, who also presents Mino AI News on YouTube and TikTok.",
+   "link": {
+    "label": "Meet Jaemi N.",
+    "href": "/robots/author/jaemi-n/"
+   }
+  },
+  {
+   "q": "How does Jaemi Space make money?",
+   "a": "Through affiliate links. When you buy from a shop after clicking one of our links, the shop may pay us a small commission at no extra cost to you. We work through Amazon Associates, Awin and Impact, and every page discloses it."
+  },
+  {
+   "q": "What is Jaemi TV?",
+   "a": "Jaemi TV is where our YouTube channels meet: Mino AI News for AI and robot news, and Jamie's Jazz Rooms for jazz and café ambience. Films play right on the page."
+  },
+  {
+   "q": "What is Jaemi Education?",
+   "a": "Jaemi Education is our online learning space, live now in beta. Its first course prepares you for the Life in the UK test with story lessons and practice questions, in English and Chinese. More courses are on the way.",
+   "link": {
+    "label": "Visit Jaemi Education",
+    "href": "/education/"
+   }
+  },
+  {
+   "q": "Does the Robot Guide work where I live?",
+   "a": "The Robot Guide lists shops in many countries, and each visitor sees the prices and shops for their own market. You can switch market at the top of the guide."
+  },
+  {
+   "q": "How are robot prices checked?",
+   "a": "Every day, from each shop's own product page, in that shop's own currency. We compare the same model and version, and we start with the brand's official store.",
+   "link": {
+    "label": "How we research",
+    "href": "/robots/how-we-research/"
+   }
+  },
+  {
+   "q": "How can a brand or shop work with Jaemi Space?",
+   "a": "Email hello@jaemispace.com about new products, launch dates, review samples, reader deals or affiliate terms. We link to official stores and authorised retailers only.",
+   "link": {
+    "label": "For brands and shops",
+    "href": "/robots/partners/"
+   }
+  },
+  {
+   "q": "What does Jaemi mean?",
+   "a": "Jaemi (재미) means fun in Korean. The site's host is Jamcat, an original robot cat character."
+  }
+ ],
+ "about": {
+  "title": "About Jaemi Space: who we are and how we work",
+  "description": "Jaemi Space brings AI and new technology closer to everyone: the Jaemi Robot Guide, Jaemi Education, Jaemi Shop and Jaemi TV. Founded by Jaemi N. in the UK.",
+  "h1": "About Jaemi Space",
+  "lead": "Jaemi Space brings AI and the newest technology closer to everyone. All you need is curiosity.",
+  "sections": [
+   {
+    "h": "What we do",
+    "p": [
+     "The Jaemi Robot Guide compares robots you can buy, from robot vacuums and lawn mowers to robot pets, coding robots and humanoids, with the maker's specs and real prices from named shops.",
+     "Jaemi Education offers online courses, live now in beta, starting with a Life in the UK test course. Jaemi Shop is coming soon. Jaemi TV brings together Mino AI News and Jamie's Jazz Rooms."
+    ]
+   },
+   {
+    "h": "Our mission",
+    "p": [
+     "Bring the future closer to everyone. AI and new technology are changing everyday life, and we make them simple, open and easy to reach, with clear guides, friendly lessons and better ways to buy. All you need is curiosity."
+    ]
+   },
+   {
+    "h": "Who runs it",
+    "p": [
+     "Jaemi Space was founded by Jaemi N. in the UK. Jaemi is hooked on AI and new technology, uses AI tools every day, has a background in e-commerce and loves all kinds of content, from tech news to jazz."
+    ],
+    "link": {
+     "label": "Meet Jaemi N.",
+     "href": "/robots/author/jaemi-n/"
+    }
+   },
+   {
+    "h": "Who it is for",
+    "p": [
+     "Anyone curious about AI and new technology: families choosing a first robot or a gift, homeowners comparing robot vacuums, lawn and pool robots, learners taking an online course, and schools, makers and labs."
+    ]
+   },
+   {
+    "h": "How we research",
+    "p": [
+     "We use the maker's own specifications, current prices from named shops, owner feedback and expert reviews, and we say where each fact came from. We don't run a test lab, so we never claim lab results."
+    ],
+    "link": {
+     "label": "Read how we research",
+     "href": "/robots/how-we-research/"
+    }
+   },
+   {
+    "h": "How we make money",
+    "p": [
+     "Some shop links are affiliate links. If you buy after clicking one, the shop may pay us a small commission. Your price stays the same. We work through Amazon Associates, Awin and Impact, and directly with brands. As an Amazon Associate we earn from qualifying purchases.",
+     "We link to official brand stores and authorised retailers only. Affiliate links are disclosed on every page."
+    ]
+   },
+   {
+    "h": "Corrections",
+    "p": [
+     "If a price, spec or link is wrong, we fix it at the source so it can't come back, and note significant corrections on the page."
+    ],
+    "link": {
+     "label": "Report an error",
+     "href": "/contact/#message"
+    }
+   },
+   {
+    "h": "Why the name",
+    "p": [
+     "Jaemi (재미) means fun in Korean. Our host is Jamcat, an original robot cat. All other trademarks belong to their owners."
+    ]
+   },
+   {
+    "h": "Company information",
+    "p": [
+     "Jaemi Space is based in the United Kingdom. Email: hello@jaemispace.com."
+    ]
+   }
+  ]
+ },
+ "contact": {
+  "title": "Contact Jaemi Space: questions, partnerships and press",
+  "description": "Contact Jaemi Space by email at hello@jaemispace.com or with the form: questions about a robot, corrections, brand partnerships and press enquiries.",
+  "h1": "Contact Jaemi Space",
+  "lead": "Email hello@jaemispace.com or use the form below. A real person reads every message.",
+  "topics": [
+   {
+    "value": "Reader question",
+    "label": "A question about a robot"
+   },
+   {
+    "value": "Correction",
+    "label": "A wrong price, spec or broken link"
+   },
+   {
+    "value": "Brand or shop",
+    "label": "Brand, shop or affiliate partnership"
+   },
+   {
+    "value": "Press",
+    "label": "Press or media"
+   },
+   {
+    "value": "Other",
+    "label": "Something else"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Questions",
+    "p": "Not sure which robot suits your home? Tell us your budget, your home and your country.",
+    "link": {
+     "label": "Buying guides",
+     "href": "/robots/guides/"
+    }
+   },
+   {
+    "h": "Brands and shops",
+    "p": "New products, launch dates, review samples, reader deals or affiliate terms.",
+    "link": {
+     "label": "For brands and shops",
+     "href": "/robots/partners/"
+    }
+   },
+   {
+    "h": "Press",
+    "p": "Our Robot Price Index compares UK and US prices for the same robot versions.",
+    "link": {
+     "label": "Robot Price Index 2026",
+     "href": "/robots/guides/robot-price-index-2026/"
+    }
+   }
+  ]
+ },
+ "privacy": {
+  "title": "Privacy at Jaemi Space: what we collect and why",
+  "description": "What Jaemi Space collects, why, and your rights: contact messages, deals emails, analytics with your consent, YouTube videos and affiliate shop links.",
+  "h1": "Privacy",
+  "updated": "17 December 2026",
+  "sections": [
+   {
+    "h": "Who we are",
+    "p": [
+     "Jaemi Space (jaemispace.com) is run by Jaemi N. in the United Kingdom. Contact: hello@jaemispace.com."
+    ]
+   },
+   {
+    "h": "Messages you send us",
+    "p": [
+     "If you use our contact form or email us, we keep your email address, your name if you give it and your message, so we can reply. We store form messages with HubSpot, our customer-relationship service. HubSpot may store data in the United States under UK and EU data-transfer safeguards."
+    ]
+   },
+   {
+    "h": "Deals emails and price alerts",
+    "p": [
+     "These are run by the Jaemi Robot Guide. Its privacy page explains exactly what is kept and how to unsubscribe."
+    ],
+    "link": {
+     "label": "Robot Guide privacy",
+     "href": "/robots/privacy/"
+    }
+   },
+   {
+    "h": "Videos",
+    "p": [
+     "Videos on this page load from YouTube only when you press play, using YouTube's privacy-enhanced mode. Once a video plays, YouTube may set its own cookies."
+    ]
+   },
+   {
+    "h": "Analytics",
+    "p": [
+     "Cloudflare counts visits without cookies. In the Robot Guide, Google Analytics and HubSpot load only if you accept them in the cookie choice bar."
+    ]
+   },
+   {
+    "h": "Shop links",
+    "p": [
+     "Some shop links are affiliate links. When you click one, the shop or affiliate network, such as Amazon or Awin, may set its own cookies to credit us with a sale. This does not change your price."
+    ]
+   },
+   {
+    "h": "Your rights",
+    "p": [
+     "You can ask for a copy of your details, ask us to correct or delete them, or withdraw consent at any time by emailing hello@jaemispace.com. You can also complain to the UK Information Commissioner's Office at ico.org.uk."
+    ]
+   },
+   {
+    "h": "We never sell your details",
+    "p": [
+     "We never sell or share your details with shops or makers."
+    ]
+   }
+  ]
+ },
+ "terms": {
+  "title": "Terms of use for Jaemi Space",
+  "description": "The terms for using jaemispace.com: information only, prices that can change, affiliate links, links to other sites, our content and the law that applies.",
+  "h1": "Terms of use",
+  "updated": "17 December 2026",
+  "sections": [
+   {
+    "h": "Using this website",
+    "p": [
+     "By using jaemispace.com you agree to these terms. If you don't agree, please don't use the site."
+    ]
+   },
+   {
+    "h": "Information, not advice",
+    "p": [
+     "Our guides help you compare products. They are general information, not professional advice. Check the details with the shop or maker before you buy, especially safety, size and compatibility."
+    ]
+   },
+   {
+    "h": "Prices and availability",
+    "p": [
+     "We check prices daily from each shop's own page, but shops can change prices and stock at any time. The price and terms shown by the shop when you buy are the ones that apply."
+    ]
+   },
+   {
+    "h": "Affiliate links",
+    "p": [
+     "Some links are affiliate links. If you buy after clicking one, we may earn a commission at no extra cost to you. We don't sell products ourselves: your purchase is with the shop."
+    ]
+   },
+   {
+    "h": "Links to other websites",
+    "p": [
+     "We link to shops, makers and sources we think are useful. We aren't responsible for their content, products or privacy practices."
+    ]
+   },
+   {
+    "h": "Our content",
+    "p": [
+     "The words, data, design and the Jamcat character on this site belong to Jaemi Space unless stated otherwise. You may quote short parts with a link to the page. Brand names and product photos belong to their owners."
+    ]
+   },
+   {
+    "h": "Errors",
+    "p": [
+     "We work hard to be accurate. If you find an error, please tell us at hello@jaemispace.com and we will correct it."
+    ]
+   },
+   {
+    "h": "Law",
+    "p": [
+     "These terms are governed by the law of England and Wales. Nothing in them affects your statutory rights as a consumer."
+    ]
+   }
+  ]
+ },
+ "spaces_title": "What we do",
+ "spaces": [
+  {
+   "id": "robots",
+   "name": "Jaemi Robot Guide",
+   "status": "Live",
+   "tone": "live",
+   "text": "Compare robots, with real prices from named shops where you live.",
+   "href": "/robots/",
+   "cta": "Compare robots",
+   "accent": "cyan",
+   "icon": "robot",
+   "more": "Robot vacuums, lawn and pool robots, robot pets, coding robots and humanoids, each with the maker's specs and prices from named shops.",
+   "photo": {
+    "src": "/assets/home-img/vac-narwal.webp",
+    "w": 600,
+    "h": 600,
+    "alt": "Robot vacuum and mop with its base station"
+   },
+   "popular": [
+    {
+     "label": "Best robot vacuum",
+     "market": "UK",
+     "href": "/robots/guides/best-robot-vacuum-uk/"
+    },
+    {
+     "label": "Best robot vacuum",
+     "market": "US",
+     "href": "/robots/guides/best-robot-vacuum-us/"
+    },
+    {
+     "label": "Best first robot",
+     "market": "",
+     "href": "/robots/guides/best-first-robot/"
+    },
+    {
+     "label": "Robot deals this week",
+     "market": "",
+     "href": "/robots/guides/robot-deals/"
+    }
+   ]
+  },
+  {
+   "id": "education",
+   "name": "Jaemi Education",
+   "status": "Live · Beta",
+   "tone": "live",
+   "text": "Online courses for curious minds. Our first course prepares you for the Life in the UK test.",
+   "href": "/education/",
+   "cta": "Explore courses",
+   "accent": "green",
+   "icon": "cap",
+   "more": "Story-style lessons with practice questions, in English and Chinese. More courses are on the way.",
+   "photo": {
+    "src": "/assets/home-img/learn-mbot2.webp",
+    "w": 600,
+    "h": 600,
+    "alt": "mBot2 coding robot, a favourite for learning to code"
+   }
+  },
+  {
+   "id": "shop",
+   "name": "Jaemi Shop",
+   "status": "Coming soon",
+   "tone": "soon",
+   "text": "Robots and gadgets we love, in one place.",
+   "href": "",
+   "cta": "Coming soon",
+   "accent": "amber",
+   "icon": "bag",
+   "more": "A hand-picked shop for robots and gadgets we love, built on what people ask us about most.",
+   "photo": {
+    "src": "/assets/home-img/shop-loona-deskmate.webp",
+    "w": 600,
+    "h": 600,
+    "alt": "Loona DeskMate robot companion"
+   }
+  },
+  {
+   "id": "tv",
+   "name": "Jaemi TV",
+   "status": "Live",
+   "tone": "live",
+   "text": "AI news and jazz on our own channels.",
+   "href": "/#tv",
+   "cta": "Watch now",
+   "accent": "violet",
+   "icon": "play",
+   "more": "Two channels in one place: Mino AI News and Jamie's Jazz Rooms. Films play right here on the page.",
+   "photo": {
+    "src": "/assets/home-img/tv-crossover.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "Jaemi TV: Christmas jazz and Mino AI News Shorts"
+   }
+  }
+ ],
+ "trust_line": [
+  {
+   "label": "About us",
+   "href": "/about/"
+  },
+  {
+   "label": "How we research",
+   "href": "/robots/how-we-research/"
+  },
+  {
+   "label": "For brands and shops",
+   "href": "/robots/partners/"
+  },
+  {
+   "label": "Contact",
+   "href": "/contact/"
+  }
+ ],
+ "trust_text": "Jaemi Space is independent. Some shop links are affiliate links: if you buy, we may earn a small commission at no extra cost to you.",
+ "featured": [
+  {
+   "type": "season",
+   "art": "gift",
+   "accent": "yellow",
+   "photos": [
+    {
+     "src": "/assets/home-img/gift-loona.webp",
+     "w": 600,
+     "h": 600,
+     "alt": "Loona robot pet"
+    },
+    {
+     "src": "/assets/home-img/gift-eilik.webp",
+     "w": 600,
+     "h": 600,
+     "alt": "Eilik desk robot"
+    },
+    {
+     "src": "/assets/home-img/gift-bittle.webp",
+     "w": 333,
+     "h": 260,
+     "alt": "Bittle X robot dog kit"
+    }
+   ]
+  },
+  {
+   "type": "custom",
+   "from": "2026-12-01T00:00:00Z",
+   "until": "2027-03-01T00:00:00Z",
+   "kicker": "Featured robot",
+   "title": "Narwal Freo 20",
+   "text": "A robot vacuum and mop whose FlowWash mop is rinsed continuously while it cleans, with tangle-free brushes for pet hair.",
+   "link": {
+    "label": "See prices and specs",
+    "href": "/robots/narwal-freo-20/"
+   },
+   "accent": "cyan",
+   "photos": [
+    {
+     "src": "/assets/home-img/vac-narwal.webp",
+     "w": 600,
+     "h": 600,
+     "alt": "Narwal Freo 20 robot vacuum and mop with its base station"
+    }
+   ]
+  },
+  {
+   "type": "custom",
+   "from": "2026-11-15T00:00:00Z",
+   "until": "2026-12-27T00:00:00Z",
+   "kicker": "New on Jaemi TV",
+   "title": "Christmas Jazz Around the World",
+   "text": "A cosy Christmas jazz film from Jamie's Jazz Rooms. Press play right here on the page.",
+   "video": "zZaZsq8hqIM",
+   "link": {
+    "label": "Watch now",
+    "href": "https://www.youtube.com/watch?v=zZaZsq8hqIM"
+   },
+   "accent": "violet",
+   "thumb": "/assets/home-img/tv-xmas-jazz.webp"
+  },
+  {
+   "type": "custom",
+   "from": "2026-12-27T00:00:00Z",
+   "until": "2099-01-01T00:00:00Z",
+   "kicker": "On Jaemi TV",
+   "title": "Come to Japan With Me",
+   "text": "Mt. Fuji, cherry blossoms and café jazz from Jamie's Jazz Rooms.",
+   "video": "vuNu74EPEi0",
+   "link": {
+    "label": "Watch now",
+    "href": "https://www.youtube.com/watch?v=vuNu74EPEi0"
+   },
+   "accent": "violet",
+   "thumb": "/assets/home-img/tv-japan-jazz.webp"
+  },
+  {
+   "type": "custom",
+   "from": "2026-12-01T00:00:00Z",
+   "until": "2099-01-01T00:00:00Z",
+   "kicker": "Jaemi Education · Live in beta",
+   "title": "Learn something new",
+   "text": "Online courses for curious minds. Start with our Life in the UK test course: story lessons with practice questions, in English and Chinese.",
+   "art": "cap",
+   "link": {
+    "label": "Explore courses",
+    "href": "/education/"
+   },
+   "accent": "green",
+   "photos": [
+    {
+     "src": "/assets/home-img/learn-mbot2.webp",
+     "w": 600,
+     "h": 600,
+     "alt": "mBot2 coding robot with its app"
+    },
+    {
+     "src": "/assets/home-img/learn-spike.webp",
+     "w": 600,
+     "h": 421,
+     "alt": "LEGO Education SPIKE Prime set"
+    }
+   ]
+  }
+ ],
+ "mission": {
+  "kicker": "Our mission",
+  "statement": "Bring the future closer to everyone.",
+  "text": "AI and new technology are changing everyday life. We make them simple, open and easy to reach, with clear guides, friendly lessons and better ways to buy. All you need is curiosity.",
+  "values": [
+   {
+    "icon": "spark",
+    "title": "Curiosity first",
+    "text": "재미 means fun. Learning about the future should feel like play, not homework."
+   },
+   {
+    "icon": "cap",
+    "title": "Complex made simple",
+    "text": "We turn jargon into plain words, short lessons and videos anyone can follow."
+   },
+   {
+    "icon": "shield",
+    "title": "Honest and independent",
+    "text": "Real prices from named shops, sources you can check, affiliate links always disclosed."
+   },
+   {
+    "icon": "globe",
+    "title": "Open to everyone",
+    "text": "Wherever you live, you see the shops and prices that work where you are."
+   }
+  ]
+ },
+ "founder": {
+  "kicker": "Who's behind it",
+  "title": "Hi, I'm Jaemi",
+  "text": "I'm hooked on AI and new technology, and I use AI tools every day. My background is e-commerce, and I love all kinds of content, from tech news to jazz. I started Jaemi Space to bring the latest technology closer to everyone: if you're curious, you're in. I make the complex simple, and help you reach it the easy way, with clear guides, friendly lessons and better deals.",
+  "link": {
+   "label": "Meet Jaemi N.",
+   "href": "/robots/author/jaemi-n/"
+  }
+ },
+ "cta": {
+  "title": "Let's build a fun future together",
+  "text": "Questions, partnerships or press: we'd love to hear from you.",
+  "primary": {
+   "label": "Contact us",
+   "href": "/contact/"
+  },
+  "secondary": {
+   "label": "Partner with us",
+   "href": "/contact/?topic=Brand%20or%20shop#message"
+  }
+ },
+ "spaces_lead": "Four worlds, one universe. Point at or tap a planet to explore.",
+ "tv_default": 1,
+ "footer_copy": "All rights reserved.",
+ "jamcat": {
+  "hello": "Hi, I'm Jamcat! Ask me anything.",
+  "intro": "Hi, I'm Jamcat, the robot cat who looks after Jaemi Space. I can help you find a robot, start a course, watch Jaemi TV or reach our team. What are you curious about?",
+  "chips": [
+   "Which robot should I buy?",
+   "Life in the UK lessons",
+   "What is Jaemi TV?",
+   "How do I contact you?"
+  ]
+ },
+ "company": {
+  "brand": "Jaemi Space",
+  "country": "United Kingdom",
+  "legal_name": "",
+  "number": "",
+  "office": "",
+  "status_text": ""
+ },
+ "header_cta": {
+  "label": "Contact us",
+  "href": "/contact/"
+ },
+ "tv_note": "Two channels, newest films first. Press play: they run right here."
+}
