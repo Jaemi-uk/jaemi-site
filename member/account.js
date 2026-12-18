@@ -1,0 +1,129 @@
+const V = "10.12.2", G = "https://www.gstatic.com/firebasejs/" + V + "/";
+const C = window.JACCT || {}, ZH = C.lang === "zh", T = (z, e) => (ZH ? z : e);
+const root = document.documentElement;
+const box = document.getElementById("acct");
+const css = `
+#acct{position:relative;display:inline-flex;align-items:center}
+.ac-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border-radius:999px;border:2px solid #5BE49B;background:#12261F;color:#EAFBF2;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;max-width:220px}
+.ac-btn:focus-visible{outline:3px solid #3D7BFF;outline-offset:2px}
+.ac-av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#5BE49B;color:#0B0F17;font:800 15px Poppins,Inter,sans-serif;overflow:hidden}
+.ac-av img{width:100%;height:100%;object-fit:cover}
+.ac-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-dot{width:10px;height:10px;border-radius:50%;background:#FFB020;flex:none}
+.ac-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:250px;background:#fff;color:#0B1A4A;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.28);padding:8px;font:15px Inter,system-ui,sans-serif}
+.ac-menu[hidden]{display:none}
+.ac-hd{padding:10px 12px 12px;border-bottom:1px solid #E3E8F4;margin-bottom:6px}
+.ac-hd b{display:block;font-size:16px}.ac-hd small{color:#5E6A8C;word-break:break-all}
+.ac-ok{display:inline-block;margin-top:6px;background:#E8F8F4;color:#0B6E5D;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.ac-warn{display:inline-block;margin-top:6px;background:#FFF3D6;color:#7A5200;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.ac-it{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:10px 12px;border:0;border-radius:10px;background:none;color:inherit;font:600 15px Inter,system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.ac-it:hover,.ac-it:focus-visible{background:#F1F5FD;outline:none}
+.ac-out{color:#B3261E}
+.ac-in{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #25324A;background:#121A28;color:#EEF3FA;font:600 14px Inter,system-ui,sans-serif;text-decoration:none}
+.ac-top{width:44px;height:44px;border-radius:999px;border:1px solid #25324A;background:#121A28;color:#EEF3FA;font:700 18px Inter,system-ui,sans-serif;cursor:pointer;visibility:hidden;flex:none}.ac-top.on{visibility:visible}
+@media(max-width:430px){header .wm{display:none!important}header .tb,header .btn{padding-left:9px!important;padding-right:9px!important}.ac-top{width:40px;height:40px}.ac-nm{max-width:60px}}
+html[data-auth=in] [data-acct=guest]{display:none!important}
+html:not([data-auth=in]) [data-acct=member]{display:none!important}
+@media(max-width:560px){.ac-nm{max-width:64px;font-size:13px}.ac-btn{padding:3px 8px 3px 3px;gap:6px}.ac-av{width:28px;height:28px;font-size:13px}.ac-in{padding:8px 10px;font-size:13px}}
+`;
+const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+const here = () => location.href.split("#")[0] + location.hash;
+const memberURL = (hash) => (C.member || "/member/") + "?next=" + encodeURIComponent(here()) + (hash || "");
+const esc = (s) => String(s || "").replace(new RegExp("[&<>\"]", "g"), (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function flag(on) { try { if (on) { localStorage.setItem("jaemi_member", "1"); localStorage.setItem("lituk10_member", "1") } else { localStorage.removeItem("jaemi_member"); localStorage.removeItem("lituk10_member") } } catch (e) {} }
+const verified = (u) => u && (u.emailVerified || (u.providerData || []).some((p) => p.providerId === "google.com"));
+
+function guest() {
+  root.dataset.auth = "out";
+  if (!box || box.dataset.noGuest === "1") { if (box) box.innerHTML = ""; return; }
+  box.innerHTML = `<a class="ac-in" href="${esc(memberURL("#login"))}">${T("登入", "Log in")}</a>`;
+}
+function member(u, A, Au) {
+  const ok = verified(u);
+  root.dataset.auth = ok ? "in" : "pending";
+  if (!box) return;
+  const name = u.displayName || (u.email || "").split("@")[0];
+  const ini = (name || "?").trim().charAt(0).toUpperCase();
+  const av = u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : esc(ini);
+  box.innerHTML = `<button class="ac-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${esc(T("你嘅帳戶：", "Your account: ") + name)}">
+   <span class="ac-av" aria-hidden="true">${av}</span><span class="ac-nm">${esc(name)}</span>${ok ? "" : '<span class="ac-dot" aria-hidden="true"></span>'}</button>
+   <div class="ac-menu" role="menu" hidden>
+    <div class="ac-hd"><b>${esc(name)}</b><small>${esc(u.email || "")}</small><br>${ok ? `<span class="ac-ok">✓ ${T("已登入 Jaemi 會員", "Signed in to Jaemi")}</span>` : `<span class="ac-warn">${T("未開通：請撳 email 入面條連結", "Not activated: click the link in your email")}</span>`}</div>
+    ${ok ? "" : `<a class="ac-it" role="menuitem" href="${esc(memberURL(""))}">📬 ${T("開通帳戶", "Activate my account")}</a>`}
+    <a class="ac-it" role="menuitem" href="${esc(C.courses || "/education/")}">📚 ${T("我嘅課程", "My courses")}</a>
+    <button class="ac-it ac-out" role="menuitem" type="button">↩ ${T("登出", "Log out")}</button>
+   </div>`;
+  const b = box.querySelector(".ac-btn"), m = box.querySelector(".ac-menu");
+  const close = () => { m.hidden = true; b.setAttribute("aria-expanded", "false") };
+  b.onclick = (e) => { e.stopPropagation(); const o = m.hidden; m.hidden = !o; b.setAttribute("aria-expanded", String(o)); if (o) m.querySelector(".ac-it").focus() };
+  document.addEventListener("click", (e) => { if (!box.contains(e.target)) close() });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !m.hidden) { close(); b.focus() } });
+  box.querySelector(".ac-out").onclick = async () => {
+    close(); flag(false);
+    try { await Au.signOut(A) } catch (e) {}
+    try { sessionStorage.setItem("jaemi_toast", T("你已經登出。", "You're logged out.")) } catch (e) {}
+    location.reload();
+  };
+}
+function toast() {
+  let m = null; try { m = sessionStorage.getItem("jaemi_toast"); sessionStorage.removeItem("jaemi_toast") } catch (e) {}
+  if (!m) return;
+  const d = document.createElement("div"); d.setAttribute("role", "status");
+  d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:60;background:#0B0F17;color:#fff;border:2px solid #5BE49B;border-radius:999px;padding:10px 18px;font:700 15px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)";
+  d.textContent = "✓ " + m; document.body.appendChild(d); setTimeout(() => d.remove(), 3500);
+}
+toast();
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+  if (!a || !/Error%20report|Error report/i.test(a.getAttribute("href") || "")) return;
+  e.preventDefault(); fb(a.getAttribute("href"));
+});
+function fb(mailto) {
+  const d = document.createElement("div");
+  d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "fb-h");
+  d.style.cssText = "position:fixed;inset:0;z-index:70;background:rgba(5,9,25,.6);display:grid;place-items:center;padding:16px";
+  d.innerHTML = `<form style="background:#fff;color:#0B1A4A;border-radius:20px;padding:22px;width:min(440px,100%);box-sizing:border-box;font:16px Inter,system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.3)">
+   <h2 id="fb-h" style="margin:0 0 6px;font:800 22px Poppins,Inter,sans-serif">${T("見到錯？話我哋知", "Spotted a mistake? Tell us")}</h2>
+   <p style="margin:0 0 12px;color:#44517A;font-size:15px">${T("我哋會連埋呢一頁嘅地址一齊收到。", "We'll get the address of this page with your message.")}</p>
+   <label style="display:block;font-weight:700;margin-bottom:6px" for="fb-t">${T("邊度有問題？", "What's wrong?")}</label>
+   <textarea id="fb-t" required maxlength="1500" rows="4" style="width:100%;box-sizing:border-box;font:inherit;border:2px solid #D3DBF0;border-radius:12px;padding:10px"></textarea>
+   <label style="display:block;font-weight:700;margin:10px 0 6px" for="fb-e">${T("你嘅 email（想我哋回覆先填）", "Your email (only if you'd like a reply)")}</label>
+   <input id="fb-e" type="email" autocomplete="email" style="width:100%;box-sizing:border-box;font:inherit;border:2px solid #D3DBF0;border-radius:12px;padding:10px;min-height:48px">
+   <p id="fb-s" role="status" style="min-height:1.4em;margin:10px 0 0;font-weight:700"></p>
+   <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><button type="submit" style="flex:1;min-height:50px;border:0;border-radius:14px;background:#5BE49B;color:#0B0F17;font:800 16px Inter,sans-serif;cursor:pointer">${T("送出", "Send")}</button>
+   <button type="button" id="fb-x" style="min-height:50px;padding:0 18px;border:2px solid #D3DBF0;border-radius:14px;background:#fff;font:700 15px Inter,sans-serif;cursor:pointer">${T("取消", "Cancel")}</button></div>
+   <p style="margin:12px 0 0;font-size:13px;color:#5E6A8C">${T("或者直接 email：", "Or email us: ")}<a class="fb-mail" href="${esc(mailto)}" style="color:#0B8F79">hello@jaemispace.com</a></p></form>`;
+  document.body.appendChild(d);
+  d.querySelector(".fb-mail").addEventListener("click", (e) => { e.stopPropagation(); location.href = mailto; e.preventDefault() });
+  const back = document.activeElement, f = d.querySelector("form");
+  const x = () => { d.parentNode && d.parentNode.removeChild(d); if (back && back.focus) back.focus() };
+  d.querySelector("#fb-x").onclick = x; d.onclick = (e) => { if (e.target === d) x() };
+  d.addEventListener("keydown", (e) => { if (e.key === "Escape") x() });
+  d.querySelector("#fb-t").focus();
+  f.onsubmit = async (e) => {
+    e.preventDefault(); const t = d.querySelector("#fb-t").value.trim(), em = d.querySelector("#fb-e").value.trim(), s = d.querySelector("#fb-s");
+    if (!t) { s.style.color = "#C8324A"; s.textContent = T("請寫低邊度有問題。", "Please tell us what's wrong."); return }
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { s.style.color = "#C8324A"; s.textContent = T("email 格式唔啱。", "That email doesn't look right."); return }
+    s.style.color = "#0B8F79"; s.textContent = T("送緊…", "Sending…");
+    try {
+      const r = await fetch("https://api.hsforms.com/submissions/v3/integration/submit/248125260/bd9aabce-4e47-49e4-b1fb-5f827e81288e", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: [{ objectTypeId: "0-1", name: "message", value: ("[Feedback] " + location.href + "\n" + t + (em ? "\nReply to: " + em : "")).slice(0, 1900) }], context: { pageUri: location.href.slice(0, 500), pageName: "Feedback" } }) });
+      if (!r.ok) throw 0;
+      s.textContent = "✓ " + T("收到，多謝你！", "Thank you, we've got it!"); setTimeout(x, 1600);
+    } catch (err) { s.style.color = "#C8324A"; s.textContent = T("送唔到，請用下面嘅 email。", "Couldn't send. Please use the email link below.") }
+  };
+}
+if (box && !document.getElementById("totop")) {
+  const tb = document.createElement("button"); tb.type = "button"; tb.className = "ac-top"; tb.textContent = "↑";
+  tb.setAttribute("aria-label", T("返回頂部", "Back to top")); tb.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+  box.parentNode.insertBefore(tb, box);
+  const upd = () => tb.classList.toggle("on", scrollY > 300); addEventListener("scroll", upd, { passive: true }); upd();
+}
+if (window.JFB) {
+  try {
+    const appM = await import(G + "firebase-app.js"), Au = await import(G + "firebase-auth.js");
+    const app = appM.getApps().length ? appM.getApp() : appM.initializeApp(window.JFB);
+    const A = Au.getAuth(app);
+    Au.onAuthStateChanged(A, (u) => { if (u) { flag(verified(u)); member(u, A, Au) } else { flag(false); guest() } });
+  } catch (e) { guest() }
+} else guest();
