@@ -81,7 +81,8 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="jc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#3D7BFF"/></linearGradient></defs><symbol id="jamcat" viewBox="0 0 64 64"><path d="M11 24 13 4 27 15Z" fill="url(#jc-g)"/><path d="M53 24 51 4 37 15Z" fill="url(#jc-g)"/><path d="M15.5 17 16.5 9 22.5 14Z" fill="#0B0F17" opacity=".35"/><path d="M48.5 17 47.5 9 41.5 14Z" fill="#0B0F17" opacity=".35"/><rect x="7" y="13" width="50" height="45" rx="17" fill="url(#jc-g)"/><rect x="14" y="26" width="36" height="17" rx="8.5" fill="#0B0F17"/><circle cx="24.5" cy="34.5" r="4.2" fill="#FFD400"/><circle cx="39.5" cy="34.5" r="4.2" fill="#FFD400"/><circle cx="25.8" cy="33.2" r="1.3" fill="#fff"/><circle cx="40.8" cy="33.2" r="1.3" fill="#fff"/><path d="M28.5 48.5q3.5 2.6 7 0" stroke="#0B0F17" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 45h7M8 50h6M56 45h-7M56 50h-6" stroke="#0B0F17" stroke-width="2" stroke-linecap="round" opacity=".55"/></symbol></svg>
 <header class="top"><div class="wrap">
  <a class="logo" href="/education/zh/" aria-label="Jaemi Education"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm">Jaemi <i>Education</i></span></a><span class="beta">BETA</span>
- <a class="tb" id="lg" href="https://jaemispace.com/member/zh/" hreflang="zh-Hant"><span data-l="en">中文</span><span data-l="zh">English</span></a>
+ <span id="acct" data-no-guest="1" style="margin-left:auto"></span>
+ <a class="tb" style="margin-left:0" id="lg" href="https://jaemispace.com/member/zh/" hreflang="zh-Hant"><span data-l="en">中文</span><span data-l="zh">English</span></a>
 </div></header>
 <main><div class="wrap grid">
  <div class="pitch">
@@ -251,7 +252,7 @@ const em=e=>{const m=ERR[e&&e.code];return m?T(m[0],m[1]):T("出咗少少問題�
 function hub(email,first,opt){if(!FORM_ID)return;fetch("https://api.hsforms.com/submissions/v3/integration/submit/"+PORTAL+"/"+FORM_ID,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
  fields:[{objectTypeId:"0-1",name:"email",value:email},{objectTypeId:"0-1",name:"firstname",value:first}],context:{pageUri:location.href.slice(0,500),pageName:"Jaemi Member sign-up"},
  legalConsentOptions:{consent:{consentToProcess:true,text:"I agree to Jaemi Space storing my details to run my Jaemi account. I confirm I am 18 or over, or a parent or guardian signing up for my child.",communications:[{value:!!opt,subscriptionTypeId:SUB_ID,text:"Email me new courses and news from Jaemi"}]}}})}).catch(()=>{})}
-if(FB&&LIVE){try{F=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");const app=(await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js")).initializeApp(FB);A=F.getAuth(app);A.languageCode=T("zh-TW","en");
+if(FB&&LIVE){try{F=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");const AM=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),app=AM.getApps().length?AM.getApp():AM.initializeApp(FB);A=F.getAuth(app);A.languageCode=T("zh-TW","en");
  F.onAuthStateChanged(A,u=>{if(!u){flag(false);return}if(u.emailVerified)ok(u);else ver(u)})}catch(e){A=null}}
 function need(){if(!LIVE){say(T("呢個係預覽版：請去 jaemispace.com 登記或者登入。","This is a preview: please sign up or log in on jaemispace.com."));return false}if(A)return true;say(T("登入系統暫時連唔到，請稍後再試。","Sign-in isn't available right now. Please try again shortly."));return false}
 $("p-up").onsubmit=async e=>{e.preventDefault();const f=e.target,n=f.firstname.value.trim(),m=f.email.value.trim(),p=f.password.value;
@@ -276,5 +277,6 @@ $("vre").onclick=async()=>{if(!A||!A.currentUser)return;try{await F.sendEmailVer
 $("vout").onclick=async()=>{if(A)await F.signOut(A);location.reload()};
 $("out").onclick=async()=>{if(A)await F.signOut(A);flag(false);location.reload()};
 </script>
+<script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "zh", "member": "/member/zh/", "courses": "/education/zh/"};</script><script type="module" src="/member/account.js"></script>
 </body>
 </html>
