@@ -287,5 +287,5 @@ function route(){const m=location.hash.match(RegExp("^#lesson-(\\d+)$"));const k
 addEventListener("popstate",()=>{stopA();route()});
 setEN(EN);route();
 try{const ps=JSON.parse(sessionStorage.getItem("lituk_pos")||"null");sessionStorage.removeItem("lituk_pos");if(ps&&ps.h===location.hash)setTimeout(()=>scrollTo(0,ps.f*(document.body.scrollHeight-innerHeight)),60)}catch(e){}
-</script><script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "zh", "member": "/member/zh/", "courses": "/education/zh/"};</script><script type="module" src="/member/account.js"></script>
+</script><script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "zh", "member": "/member/zh/", "courses": "/education/zh/", "privacy": "/member/zh/privacy/", "ga": ""};</script><script type="module" src="/member/account.js"></script>
 </body></html>
