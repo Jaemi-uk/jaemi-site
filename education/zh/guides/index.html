@@ -37,7 +37,7 @@ a{color:inherit}
 .wm{display:flex;align-items:baseline;line-height:1;white-space:nowrap;font:800 1.12rem var(--disp);letter-spacing:-.02em}
 .wm b{font:inherit;color:var(--tink)}.wm i{font:inherit;font-style:normal;color:var(--edu);margin-left:.3em}
 .beta{font:800 10px var(--body);letter-spacing:.08em;color:#0B0F17;background:var(--edu);border-radius:6px;padding:2px 6px;flex:none;align-self:center}
-.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}.gnav{margin-left:18px}.gnav a{color:var(--tink);text-decoration:none;font:600 14px var(--body);padding:10px 12px;border-radius:999px;display:inline-block}.gnav a:hover{background:var(--panel)}@media(max-width:760px){.gnav{display:none}}.gsec{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 6px}.gsec a{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-decoration:none;background:#fff}.gsec a:hover{border-color:#5BE49B}.gsec .e{font-size:26px;line-height:1}.gsec b{display:block;color:var(--navy);line-height:1.3}.gsec small{display:block;color:var(--muted);margin-top:4px;font-size:14px}.gall{display:inline-block;font-weight:700;color:#0B8F79;margin:4px 0 0}
 .tb{font:600 14px var(--body);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap;border:1px solid var(--tline);background:var(--panel);color:var(--tink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .tb.p{background:var(--edu);border-color:var(--edu);color:#0B0F17;font-weight:800}
 .betabar{background:#EAFBF1;color:#145C3A;font-size:14px;border-bottom:1px solid #C7EED8}
@@ -238,6 +238,7 @@ html:not([data-auth=in]) [data-acct=member]{display:none!important}html[data-aut
 .gc i{display:block;font-style:normal;font-weight:700;color:#0B8F79;margin-top:10px;font-size:14px}
 .clus{display:flex;gap:14px;align-items:center;margin:40px 0 0}.clus .ico{font-size:28px}
 .clus h2{margin:0}
+.gt{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0}.gt th,.gt td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}.gt tr:last-child th,.gt tr:last-child td{border-bottom:0}.gt th{font-weight:600;color:var(--muted);width:60%;background:#F7F9FD}.gt td{font-weight:800;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -245,6 +246,7 @@ html:not([data-auth=in]) [data-acct=member]{display:none!important}html[data-aut
 <header class="top" id="top"><div class="wrap">
 <a class="logo" href="/education/zh/" aria-label="Jaemi Education"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm"><b>Jaemi</b><i>Education</i></span></a>
 <span class="beta" title="Beta">BETA</span>
+<nav class="gnav" aria-label="Main"><a href="/education/zh/guides/">🧭 免費指南</a></nav>
 <div class="tools">
 <a class="tb lg" id="lg" href="/education/guides/" hreflang="en" lang="en-GB">English</a>
 <a data-acct="guest" class="tb si" href="/member/zh/?next=https%3A%2F%2Fjaemispace.com%2Feducation%2Fzh%2Flife-in-the-uk%2F#login">登入</a>
@@ -279,6 +281,6 @@ html:not([data-auth=in]) [data-acct=member]{display:none!important}html[data-aut
 </div>
 <div class="wrap fend">© 2026 Jaemi Space. All rights reserved. Jamcat 係原創角色。</div>
 </footer>
-<script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "zh", "member": "/member/zh/", "courses": "/education/zh/", "privacy": "/member/zh/privacy/", "ga": ""};</script><script type="module" src="/member/account.js"></script>
+<script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "zh", "member": "/member/zh/", "courses": "/education/zh/", "privacy": "/member/zh/privacy/", "ga": "GTM-N6MBKRFN"};</script><script type="module" src="/member/account.js"></script>
 </body>
 </html>
