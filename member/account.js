@@ -20,8 +20,8 @@ const css = `
 .ac-it:hover,.ac-it:focus-visible{background:#F1F5FD;outline:none}
 .ac-out{color:#B3261E}
 .ac-in{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #25324A;background:#121A28;color:#EEF3FA;font:600 14px Inter,system-ui,sans-serif;text-decoration:none}
-.ac-top{width:44px;height:44px;border-radius:999px;border:1px solid #25324A;background:#121A28;color:#EEF3FA;font:700 18px Inter,system-ui,sans-serif;cursor:pointer;flex:none}
-@media(max-width:430px){header .wm{display:none!important}header .tb,header .btn{padding-left:9px!important;padding-right:9px!important}.ac-top{width:40px;height:40px}.ac-nm{max-width:60px}}
+.ac-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:85;width:48px;height:48px;border-radius:999px;border:2px solid #5BE49B;background:#0B0F17;color:#5BE49B;font:800 22px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}.ac-top.on{opacity:1;visibility:visible;transform:none}.ac-top:hover{background:#5BE49B;color:#0B0F17}
+@media(max-width:430px){header .wm{display:none!important}header .tb,header .btn{padding-left:9px!important;padding-right:9px!important}.ac-top{width:46px;height:46px;right:12px}.ac-nm{max-width:60px}}
 html[data-auth=in] [data-acct=guest]{display:none!important}
 html:not([data-auth=in]) [data-acct=member]{display:none!important}
 @media(max-width:560px){.ac-nm{max-width:64px;font-size:13px}.ac-btn{padding:3px 8px 3px 3px;gap:6px}.ac-av{width:28px;height:28px;font-size:13px}.ac-in{padding:8px 10px;font-size:13px}}
@@ -116,8 +116,9 @@ function fb(mailto) {
 if (box && !document.getElementById("totop")) {
   const tb = document.createElement("button"); tb.type = "button"; tb.className = "ac-top"; tb.textContent = "↑";
   tb.setAttribute("aria-label", T("返回頂部", "Back to top")); tb.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
-  box.parentNode.insertBefore(tb, box);
-  const upd = () => tb.classList.toggle("on", scrollY > 300); addEventListener("scroll", upd, { passive: true }); upd();
+  document.body.appendChild(tb);
+  const upd = () => { tb.classList.toggle("on", scrollY > 300); const ck = document.querySelector(".ck-bar"); tb.style.bottom = ck ? (innerHeight - ck.getBoundingClientRect().top + 12) + "px" : "" };
+  addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); addEventListener("click", () => setTimeout(upd, 50)); setTimeout(upd, 800); upd();
 }
 const GA = C.ga || "", CK = "jrg-consent"; // same key as Robot Guide: one choice covers all of jaemispace.com
 const gaLoad = () => {

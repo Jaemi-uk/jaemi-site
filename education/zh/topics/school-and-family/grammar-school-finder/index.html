@@ -597,6 +597,6 @@ $('print').addEventListener('click',()=>window.print());
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tr(questions));$('copy-status').textContent=ln?'已複製。':'Copied.';}catch(_){const range=document.createRange();range.selectNodeContents($('template'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$('copy-status').textContent=ln?'查詢文字已選取，可以手動複製。':'Text selected. Use your browser’s Copy command.';}});
 initialise();
 </script>
-<script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "zh", "member": "/member/zh/", "courses": "/education/zh/", "privacy": "/member/zh/privacy/", "ga": "GTM-N6MBKRFN"};</script><script type="module" src="/member/account.js"></script>
+<script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "zh", "member": "/member/zh/", "courses": "/education/zh/", "privacy": "/member/zh/privacy/", "ga": "GTM-N6MBKRFN"};</script><script type="module" src="/member/account.js?v=0875f912"></script>
 </body>
 </html>
