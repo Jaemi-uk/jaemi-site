@@ -221,7 +221,7 @@ const lg=$("lg"),st=$("st"),T=(a,b)=>zh?a:b;
 function L(){document.body.classList.toggle("en",!zh);document.documentElement.lang=zh?"zh-Hant-HK":"en-GB";
  document.querySelectorAll("[data-sh-en]").forEach(b=>b.setAttribute("aria-label",zh?b.dataset.shZh:b.dataset.shEn));
  $("tabs").setAttribute("aria-label",T("登記或者登入","Sign up or log in"));
- if(LIVE){if(zh){lg.href="https://jaemispace.com/member/";lg.hreflang="en-GB"}}
+ if(LIVE){lg.href=(zh?"https://jaemispace.com/member/":"https://jaemispace.com/member/zh/")+location.search+location.hash;lg.hreflang=zh?"en-GB":"zh-Hant"}
  if(A)A.languageCode=T("zh-TW","en")}
 if(!LIVE){$("prev").hidden=false;lg.removeAttribute("href");lg.setAttribute("role","button");lg.tabIndex=0;
  const sw=()=>{zh=!zh;L();st.textContent="";const u=new URL(location.href);u.searchParams.set("lang",zh?"zh":"en");try{history.replaceState(null,"",u)}catch(e){}};
@@ -240,7 +240,7 @@ let BUSY=false;
 function ok(u){const k="jm_hub_"+u.uid;try{if(!localStorage.getItem(k)){hub(u.email,u.displayName||"",localStorage.getItem("jm_opt_"+u.uid)==="1");localStorage.setItem(k,"1")}}catch(e){}$("p-ver").hidden=true;flag(true);shown(u.displayName||"");if(next&&/^https:\/\/jaemispace\.com\//.test(next)){$("dmsg").textContent=T("解鎖咗！而家帶你去上堂…","Unlocked! Taking you to your lesson…");setTimeout(()=>location.href=next,1200)}}
 function shown(name){$("p-up").hidden=$("p-in").hidden=true;document.querySelector(".tabs").hidden=true;st.textContent="";$("done").classList.add("show");if(name)$("dh").textContent=T("歡迎，"+name+"！","Welcome, "+name+"!");$("done").focus()}
 const ERR={"auth/email-already-in-use":["呢個 email 已經登記咗，請登入。","This email already has an account. Please log in."],"auth/invalid-email":["email 格式唔啱。","That email doesn't look right."],
-"auth/weak-password":["密碼太短，最少 6 個字。","Password too short: at least 6 characters."],"auth/invalid-credential":["email 或者密碼唔啱。","Wrong email or password."],"auth/wrong-password":["email 或者密碼唔啱。","Wrong email or password."],
+"auth/weak-password":["密碼太短，最少要 6 個字元。","Password too short: at least 6 characters."],"auth/invalid-credential":["email 或者密碼唔啱。","Wrong email or password."],"auth/wrong-password":["email 或者密碼唔啱。","Wrong email or password."],
 "auth/user-not-found":["email 或者密碼唔啱。","Wrong email or password."],"auth/too-many-requests":["試得太多次，請等一陣再試。","Too many tries. Please wait a moment."],"auth/network-request-failed":["網絡有問題，請再試。","Network problem. Please try again."],
 "auth/unauthorized-domain":["呢個預覽頁唔可以登入，請去 jaemispace.com 再試。","Log-in doesn't work on this preview page. Please use jaemispace.com."],
 "auth/account-exists-with-different-credential":["呢個 email 之前用密碼登記咗，請用 email 同密碼登入。","This email already signed up with a password. Please log in with your email and password."],
@@ -255,9 +255,9 @@ if(FB&&LIVE){try{F=await import("https://www.gstatic.com/firebasejs/10.12.2/fire
  F.onAuthStateChanged(A,u=>{if(!u){flag(false);return}if(u.emailVerified)ok(u);else ver(u)})}catch(e){A=null}}
 function need(){if(!LIVE){say(T("呢個係預覽版：請去 jaemispace.com 登記或者登入。","This is a preview: please sign up or log in on jaemispace.com."));return false}if(A)return true;say(T("登入系統暫時連唔到，請稍後再試。","Sign-in isn't available right now. Please try again shortly."));return false}
 $("p-up").onsubmit=async e=>{e.preventDefault();const f=e.target,n=f.firstname.value.trim(),m=f.email.value.trim(),p=f.password.value;
- if(!n){say(T("請寫你個名。","Please enter your first name."));f.firstname.focus();return}
+ if(!n){say(T("請寫你嘅名字。","Please enter your first name."));f.firstname.focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){say(T("請寫一個正確嘅 email。","Please enter a valid email."));f.email.focus();return}
- if(p.length<6){say(T("密碼最少 6 個字。","Password needs at least 6 characters."));f.password.focus();return}
+ if(p.length<6){say(T("密碼最少要 6 個字元。","Password needs at least 6 characters."));f.password.focus();return}
  if(!$("age").checked){say(T("請剔低 18 歲或者家長嗰格。","Please tick the 18+ or parent box."));$("age").focus();return}
  if(!need())return;const b=f.querySelector(".go");b.disabled=true;say(T("建立緊戶口…","Creating your account…"),true);
  try{const c=await F.createUserWithEmailAndPassword(A,m,p);await F.updateProfile(c.user,{displayName:n});try{localStorage.setItem("jm_opt_"+c.user.uid,$("opt").checked?"1":"0")}catch(x){}await F.sendEmailVerification(c.user,{url:location.href});ver(c.user);say("")}
