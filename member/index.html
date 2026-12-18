@@ -152,7 +152,7 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
   <p><span data-l="zh">一個 Jaemi 帳戶，通用所有 Jaemi Space 網站。用名、email 同密碼登記，一次搞掂。</span><span data-l="en">One Jaemi account for every Jaemi Space site. Sign up once with your name, email and a password.</span></p>
   <ul class="perks">
    <li><span class="ic" aria-hidden="true">🔓</span><span><span data-l="zh">解鎖課程</span><span data-l="en">Unlock courses</span></span></li>
-   <li><span class="ic" aria-hidden="true">🐱</span><span><span data-l="zh">Jamcat 記住你讀到邊</span><span data-l="en">Jamcat remembers where you got to</span></span></li>
+   <li><span class="ic" aria-hidden="true">🐱</span><span><span data-l="zh">換機都記得你讀到邊</span><span data-l="en">Pick up where you left off, on any device</span></span></li>
    <li><span class="ic" aria-hidden="true">🚀</span><span><span data-l="zh">新課程推出，第一個知</span><span data-l="en">Be first to hear about new courses</span></span></li>
   </ul>
  </div>
@@ -214,7 +214,7 @@ const FB={apiKey:"AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ",authDomain:"jaemi-mem
 const PORTAL="248125260",FORM_ID="a2d0239f-b6a8-4849-92c3-ec955369e215",SUB_ID=4267655190;
 const $=i=>document.getElementById(i);
 let A=null,F=null;
-const LIVE=/(^|\.)jaemispace\.com$/.test(location.hostname);
+const HN=location.hostname,LIVE=HN==="jaemispace.com"||HN.endsWith(".jaemispace.com");
 const QL=(new URLSearchParams(location.search)).get("lang");
 let zh=(/\/zh\//.test(location.pathname)||document.documentElement.lang.startsWith("zh"))||(!LIVE&&(QL?QL==="zh":(navigator.language||"").toLowerCase().startsWith("zh")));
 const lg=$("lg"),st=$("st"),T=(a,b)=>zh?a:b;
