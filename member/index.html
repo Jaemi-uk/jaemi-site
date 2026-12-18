@@ -7,7 +7,7 @@
 <meta name="description" content="Join Jaemi free with just your email. One Jaemi account for every Jaemi Space site: unlock courses and keep your progress.">
 <link rel="canonical" href="https://jaemispace.com/member/">
 <link rel="alternate" hreflang="en" href="https://jaemispace.com/member/">
-<link rel="alternate" hreflang="zh-Hant" href="https://jaemispace.com/member/zh/">
+<link rel="alternate" hreflang="zh-HK" href="https://jaemispace.com/member/zh/">
 <link rel="alternate" hreflang="x-default" href="https://jaemispace.com/member/">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="Join Jaemi free">
@@ -83,7 +83,7 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
 <header class="top"><div class="wrap">
  <a class="logo" href="/education/" aria-label="Jaemi Education"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm">Jaemi <i>Education</i></span></a><span class="beta">BETA</span>
  <span id="acct" data-no-guest="1" style="margin-left:auto"></span>
- <a class="tb" style="margin-left:0" id="lg" href="https://jaemispace.com/member/zh/" hreflang="zh-Hant"><span data-l="en">中文</span><span data-l="zh">English</span></a>
+ <a class="tb" style="margin-left:0" id="lg" href="https://jaemispace.com/member/zh/" hreflang="zh-HK"><span data-l="en">繁體·香港</span><span data-l="zh">English</span></a>
 </div></header>
 <main><div class="wrap grid">
  <div class="pitch">
@@ -223,7 +223,7 @@ const lg=$("lg"),st=$("st"),T=(a,b)=>zh?a:b;
 function L(){document.body.classList.toggle("en",!zh);document.documentElement.lang=zh?"zh-Hant-HK":"en-GB";
  document.querySelectorAll("[data-sh-en]").forEach(b=>b.setAttribute("aria-label",zh?b.dataset.shZh:b.dataset.shEn));
  $("tabs").setAttribute("aria-label",T("登記或者登入","Sign up or log in"));
- if(LIVE){lg.href=(zh?"https://jaemispace.com/member/":"https://jaemispace.com/member/zh/")+location.search+location.hash;lg.hreflang=zh?"en-GB":"zh-Hant"}
+ if(LIVE){lg.href=(zh?"https://jaemispace.com/member/":"https://jaemispace.com/member/zh/")+location.search+location.hash;lg.hreflang=zh?"en-GB":"zh-HK"}
  if(A)A.languageCode=T("zh-TW","en")}
 if(!LIVE){$("prev").hidden=false;lg.removeAttribute("href");lg.setAttribute("role","button");lg.tabIndex=0;
  const sw=()=>{zh=!zh;L();st.textContent="";const u=new URL(location.href);u.searchParams.set("lang",zh?"zh":"en");try{history.replaceState(null,"",u)}catch(e){}};

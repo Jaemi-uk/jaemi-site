@@ -20,7 +20,7 @@ const css = `
 .ac-it:hover,.ac-it:focus-visible{background:#F1F5FD;outline:none}
 .ac-out{color:#B3261E}
 .ac-in{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #25324A;background:#121A28;color:#EEF3FA;font:600 14px Inter,system-ui,sans-serif;text-decoration:none}
-.ac-top{width:44px;height:44px;border-radius:999px;border:1px solid #25324A;background:#121A28;color:#EEF3FA;font:700 18px Inter,system-ui,sans-serif;cursor:pointer;visibility:hidden;flex:none}.ac-top.on{visibility:visible}
+.ac-top{width:44px;height:44px;border-radius:999px;border:1px solid #25324A;background:#121A28;color:#EEF3FA;font:700 18px Inter,system-ui,sans-serif;cursor:pointer;flex:none}
 @media(max-width:430px){header .wm{display:none!important}header .tb,header .btn{padding-left:9px!important;padding-right:9px!important}.ac-top{width:40px;height:40px}.ac-nm{max-width:60px}}
 html[data-auth=in] [data-acct=guest]{display:none!important}
 html:not([data-auth=in]) [data-acct=member]{display:none!important}
