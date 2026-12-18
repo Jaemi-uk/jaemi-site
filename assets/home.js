@@ -164,7 +164,8 @@
         if (failed || nowVid !== v) { if (nowVid === v) plainEmbed(v); return; }
         screen.innerHTML = '<div id="tv-player"></div>';
         var vars = { autoplay: 1, playsinline: 1, rel: 0, controls: 0, modestbranding: 1, iv_load_policy: 3 };
-        if (v.rest && v.rest.length) vars.playlist = v.rest.join(",");
+        // the YouTube player starts from the first entry of "playlist", so the chosen film goes first
+        vars.playlist = [v.id].concat(v.rest || []).join(",");
         var opts = { host: "https://www.youtube-nocookie.com", playerVars: vars, events: {
           onReady: function (e) { ready = true; enable(true); tb("play").disabled = false; var f = screen.querySelector("iframe"); if (f) { f.title = "Jaemi TV: " + v.title; } e.target.playVideo(); },
           onStateChange: function (e) {
