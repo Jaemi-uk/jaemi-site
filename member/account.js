@@ -119,6 +119,36 @@ if (box && !document.getElementById("totop")) {
   box.parentNode.insertBefore(tb, box);
   const upd = () => tb.classList.toggle("on", scrollY > 300); addEventListener("scroll", upd, { passive: true }); upd();
 }
+const GA = C.ga || "", CK = "jm_consent";
+const gaLoad = () => {
+  if (!GA || window.__ga) return; window.__ga = 1;
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments) };
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+  gtag("js", new Date()); gtag("config", GA, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+  const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA; document.head.appendChild(s);
+};
+const ckGet = () => { try { return localStorage.getItem(CK) } catch (e) { return null } };
+const ckSet = (v) => { try { localStorage.setItem(CK, v) } catch (e) {} };
+const ckBar = () => {
+  if (!GA || document.querySelector(".ck-bar")) return;
+  const st = document.createElement("style");
+  st.textContent = ".ck-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;max-width:560px;margin:0 auto;background:#0B0F17;color:#EEF3FA;border:2px solid #5BE49B;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);font:15px/1.5 Inter,system-ui,sans-serif}.ck-bar p{margin:0 0 10px}.ck-bar a{color:#5BE49B}.ck-row{display:flex;gap:10px;flex-wrap:wrap}.ck-row button{flex:1 1 140px;min-height:44px;border-radius:999px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;border:2px solid #5BE49B}.ck-y{background:#5BE49B;color:#0B0F17}.ck-n{background:transparent;color:#EEF3FA}";
+  document.head.appendChild(st);
+  const b = document.createElement("div"); b.className = "ck-bar"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", T("Cookie 設定", "Cookie settings"));
+  b.innerHTML = "<p>" + T("我哋想用 Google Analytics 匿名統計，睇下邊啲內容最有用。你揀「唔同意」都一樣可以用晒網站。", "We'd like to use Google Analytics to count visits anonymously and see which pages help most. Everything works the same if you say no.") + " <a href=\"" + (C.privacy || "/member/privacy/") + "\">" + T("私隱政策", "Privacy policy") + "</a></p><div class=\"ck-row\"><button type=\"button\" class=\"ck-y\">" + T("同意", "Accept") + "</button><button type=\"button\" class=\"ck-n\">" + T("唔同意", "No thanks") + "</button></div>";
+  document.body.appendChild(b);
+  b.querySelector(".ck-y").onclick = () => { ckSet("y"); b.remove(); gaLoad() };
+  b.querySelector(".ck-n").onclick = () => { const was = ckGet() === "y"; ckSet("n"); b.remove(); if (was) location.reload() };
+};
+if (GA) {
+  if (ckGet() === "y") gaLoad(); else if (ckGet() !== "n") ckBar();
+  const ft = document.querySelector("footer") || document.body;
+  if (!document.querySelector(".ck-link")) {
+    const l = document.createElement("button"); l.type = "button"; l.className = "ck-link"; l.textContent = T("Cookie 設定", "Cookie settings");
+    l.style.cssText = "background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:8px 0;min-height:44px";
+    l.onclick = ckBar; const w = document.createElement("div"); w.style.cssText = "text-align:center;opacity:.85"; w.appendChild(l); ft.appendChild(w);
+  }
+}
 if (window.JFB) {
   try {
     const appM = await import(G + "firebase-app.js"), Au = await import(G + "firebase-auth.js");
