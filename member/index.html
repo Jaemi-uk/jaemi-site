@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Join Jaemi free · one account for every Jaemi site</title>
-<meta name="description" content="Join Jaemi free with just your email. One Jaemi account for every Jaemi Space site: unlock every lesson in every course and keep your progress.">
+<meta name="description" content="Join Jaemi free with just your email. One Jaemi account for every Jaemi Space site: unlock courses and keep your progress.">
 <link rel="canonical" href="https://jaemispace.com/member/">
 <link rel="alternate" hreflang="en-GB" href="https://jaemispace.com/member/">
 <link rel="alternate" hreflang="zh-Hant" href="https://jaemispace.com/member/zh/">
@@ -72,6 +72,8 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
 @media(prefers-reduced-motion:reduce){.bigcat *{animation:none!important}}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.cat{width:180px}}
 @media(max-width:420px){.wm{font-size:.9rem}.logo svg{width:26px;height:26px}.tb{padding:7px 10px;font-size:13px}}
+.prev{background:#FFF6D6;border:1px solid #F1D98A;color:#5A4500;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.ctx{background:#E8F8F4;border:1px solid #BDEBDD;color:#0B5E50;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700;margin:0 0 12px}
 .gwrap{margin-bottom:14px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:8px;border:2px solid #D7DEEA;border-radius:12px;background:#fff;color:#1F1F1F;font:600 16px var(--body,Inter,sans-serif);cursor:pointer}.gbtn:hover{border-color:#9AA8C2}.gbtn:focus-visible{outline:3px solid #5BE49B;outline-offset:2px}.or{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:#6B7690;font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:#D7DEEA}
 </style>
 </head>
@@ -149,28 +151,30 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
   <h1><span data-l="zh">免費加入 Jaemi</span><span data-l="en">Join Jaemi free</span></h1>
   <p><span data-l="zh">一個 Jaemi 帳戶，通用所有 Jaemi Space 網站。用名、email 同密碼登記，一次搞掂。</span><span data-l="en">One Jaemi account for every Jaemi Space site. Sign up once with your name, email and a password.</span></p>
   <ul class="perks">
-   <li><span class="ic" aria-hidden="true">🔓</span><span><span data-l="zh">解鎖所有課程嘅全部課堂</span><span data-l="en">Unlock every lesson in every course</span></span></li>
+   <li><span class="ic" aria-hidden="true">🔓</span><span><span data-l="zh">解鎖課程</span><span data-l="en">Unlock courses</span></span></li>
    <li><span class="ic" aria-hidden="true">🐱</span><span><span data-l="zh">Jamcat 記住你讀到邊</span><span data-l="en">Jamcat remembers where you got to</span></span></li>
    <li><span class="ic" aria-hidden="true">🚀</span><span><span data-l="zh">新課程推出，第一個知</span><span data-l="en">Be first to hear about new courses</span></span></li>
   </ul>
  </div>
  <div class="card">
+  <p class="prev" id="prev" hidden><span data-l="zh">呢個係預覽版：真正登記同登入（包括 Google）要喺 jaemispace.com 先用到。</span><span data-l="en">This is a preview. Real sign-up and log-in (Google too) only work on jaemispace.com.</span></p>
+  <p class="ctx" id="ctx" hidden></p>
   <div class="gwrap">
    <label class="ck"><input type="checkbox" id="gage"><span><span data-l="zh">我已滿 18 歲，或者我係家長／監護人</span><span data-l="en">I'm 18 or over, or a parent or guardian</span></span></label>
    <button type="button" class="gbtn" id="gbtn"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span data-l="zh">用 Google 繼續</span><span data-l="en">Continue with Google</span></button>
    <div class="or"><span data-l="zh">或者用 email</span><span data-l="en">or use email</span></div>
   </div>
-  <div class="tabs" role="tablist">
+  <div class="tabs" role="tablist" id="tabs">
    <button type="button" role="tab" id="t-up" aria-selected="true" aria-controls="p-up"><span data-l="zh">免費登記</span><span data-l="en">Sign up free</span></button>
    <button type="button" role="tab" id="t-in" aria-selected="false" aria-controls="p-in"><span data-l="zh">登入</span><span data-l="en">Log in</span></button>
   </div>
   <form id="p-up" class="pane" role="tabpanel" aria-labelledby="t-up" novalidate>
-   <label class="f" for="fn"><span data-l="zh">名</span><span data-l="en">First name</span></label>
+   <label class="f" for="fn"><span data-l="zh">你嘅名字</span><span data-l="en">First name</span></label>
    <input id="fn" name="firstname" type="text" autocomplete="given-name" maxlength="60" required>
    <label class="f" for="em">Email</label>
    <input id="em" name="email" type="email" autocomplete="email" inputmode="email" required>
-   <label class="f" for="pw"><span data-l="zh">密碼（最少 6 個字）</span><span data-l="en">Password (6+ characters)</span></label>
-   <div class="pwr"><input id="pw" name="password" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" data-eye="pw" aria-label="Show password">👁</button></div>
+   <label class="f" for="pw"><span data-l="zh">密碼（最少 6 個字元）</span><span data-l="en">Password (6+ characters)</span></label>
+   <div class="pwr"><input id="pw" name="password" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" data-eye="pw" data-sh-zh="顯示密碼" data-sh-en="Show password" aria-label="Show password">👁</button></div>
    <label class="ck"><input type="checkbox" id="age" required><span><span data-l="zh">我已滿 18 歲，或者我係家長／監護人，幫小朋友登記</span><span data-l="en">I'm 18 or over, or I'm a parent or guardian signing up for my child</span></span></label>
    <label class="ck"><input type="checkbox" id="opt"><span><span data-l="zh">我想收 Jaemi 新課程同消息（可以隨時取消）</span><span data-l="en">Email me new courses and news from Jaemi (unsubscribe any time)</span></span></label>
    <button class="go" type="submit"><span data-l="zh">免費登記</span><span data-l="en">Create my free account</span></button>
@@ -179,45 +183,56 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
    <label class="f" for="em2">Email</label>
    <input id="em2" name="email" type="email" autocomplete="email" inputmode="email" required>
    <label class="f" for="pw2"><span data-l="zh">密碼</span><span data-l="en">Password</span></label>
-   <div class="pwr"><input id="pw2" name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="pw2" aria-label="Show password">👁</button></div>
+   <div class="pwr"><input id="pw2" name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="pw2" data-sh-zh="顯示密碼" data-sh-en="Show password" aria-label="Show password">👁</button></div>
    <button class="go" type="submit"><span data-l="zh">登入</span><span data-l="en">Log in</span></button>
    <button class="lnk" type="button" id="forgot"><span data-l="zh">唔記得密碼？</span><span data-l="en">Forgot your password?</span></button>
   </form>
   <div id="p-ver" class="pane ver" hidden>
    <div class="big" aria-hidden="true">📬</div>
    <h2><span data-l="zh">去你個郵箱確認</span><span data-l="en">Check your inbox</span></h2>
-   <p class="sub"><span data-l="zh">我哋寄咗一封確認 email 去 </span><span data-l="en">We sent a confirmation email to </span><b id="vem"></b><span data-l="zh">。撳入面條連結，戶口就會開通，然後返嚟呢度撳「我確認咗」。</span><span data-l="en">. Click the link inside to activate your account, then come back and tap "I've confirmed".</span></p>
+   <p class="sub"><span data-l="zh">我哋寄咗一封確認 email 去 </span><span data-l="en">We sent a confirmation email to </span><b id="vem"></b><span data-l="zh">。撳入面條連結開通戶口，呢頁會自動帶你繼續；如果冇反應，撳「我確認咗」。</span><span data-l="en">. Click the link inside to activate your account. This page then carries on by itself; if it doesn't, tap "I've confirmed".</span></p>
    <p class="sub" style="font-size:14px"><span data-l="zh">搵唔到？睇下垃圾郵件。email 寫錯咗？登出再用啱嘅 email 登記過。</span><span data-l="en">Can't find it? Check spam. Wrong email? Log out and sign up again with the right one.</span></p>
    <button class="go" type="button" id="vchk"><span data-l="zh">我確認咗</span><span data-l="en">I've confirmed</span></button>
    <button class="lnk" type="button" id="vre"><span data-l="zh">再寄一次</span><span data-l="en">Send it again</span></button>
    <button class="lnk" type="button" id="vout" style="margin-left:14px"><span data-l="zh">登出</span><span data-l="en">Log out</span></button>
   </div>
   <p class="st" id="st" role="status" aria-live="polite"></p>
-  <p class="fine"><span data-l="zh">密碼由 Google Firebase 加密保管，我哋睇唔到。只會用你嘅 email 管理 Jaemi 帳戶；你剔咗先會收推廣。</span><span data-l="en">Your password is kept encrypted by Google Firebase; we never see it. We use your email only to run your Jaemi account; news only if you tick the box.</span> <a href="/member/privacy/"><span data-l="zh">私隱</span><span data-l="en">Privacy</span></a></p>
+  <p class="fine"><span data-l="zh">密碼由 Google Firebase 加密保管，我哋睇唔到。我哋只會用你嘅名字同 email 管理你嘅 Jaemi 帳戶；用 Google 登入，我哋只會收到你嘅名字同 email。你自己剔咗先會收消息 email。</span><span data-l="en">Your password is kept encrypted by Google Firebase; we never see it. We use your name and email only to run your Jaemi account. With Google, we only receive your name and email. We send news only if you tick the box.</span> <a href="/member/privacy/"><span data-l="zh">私隱</span><span data-l="en">Privacy</span></a></p>
   <div class="done" id="done" tabindex="-1">
    <div class="big" aria-hidden="true">🎉</div>
    <h2 id="dh"><span data-l="zh">歡迎！</span><span data-l="en">Welcome!</span></h2>
-   <p class="sub" id="dmsg"><span data-l="zh">你已經登入，所有課堂已經解鎖。</span><span data-l="en">You're logged in and every lesson is unlocked.</span></p>
+   <p class="sub" id="dmsg"><span data-l="zh">你已經登入，課程已經解鎖。</span><span data-l="en">You're logged in and your courses are unlocked.</span></p>
    <a id="back" href="/education/life-in-the-uk/"><span data-l="zh">返去上堂 →</span><span data-l="en">Go to your lessons →</span></a>
    <p><button class="lnk" type="button" id="out"><span data-l="zh">登出</span><span data-l="en">Log out</span></button></p>
   </div>
  </div>
 </div></main>
-<footer class="ft"><div class="wrap">© 2026 Jaemi Space. <span data-l="zh">Beta 試用版。</span><span data-l="en">Beta version.</span> <a href="mailto:hello@jaemispace.com?subject=Jaemi%20Member" rel="nofollow">hello@jaemispace.com</a></div></footer>
+<footer class="ft"><div class="wrap">© 2026 Jaemi Space. <span data-l="zh">Beta 試用版。</span><span data-l="en">Beta version.</span> <a href="/member/privacy/"><span data-l="zh">私隱政策</span><span data-l="en">Privacy</span></a> · <a href="mailto:hello@jaemispace.com?subject=Jaemi%20Member" rel="nofollow">hello@jaemispace.com</a></div></footer>
 <script type="module">
 
 const FB={apiKey:"AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ",authDomain:"jaemi-member.firebaseapp.com",projectId:"jaemi-member",storageBucket:"jaemi-member.firebasestorage.app",messagingSenderId:"159629659551",appId:"1:159629659551:web:37e4a38a59b7e61cfb41aa"};
 const PORTAL="248125260",FORM_ID="a2d0239f-b6a8-4849-92c3-ec955369e215",SUB_ID=4267655190;
 const $=i=>document.getElementById(i);
-const zh=/\/zh\//.test(location.pathname)||document.documentElement.lang.startsWith("zh");
-document.body.classList.toggle("en",!zh);
-const lg=$("lg");if(zh){lg.href="https://jaemispace.com/member/";lg.hreflang="en-GB"}
-const T=(a,b)=>zh?a:b,st=$("st");
+let A=null,F=null;
+const LIVE=/(^|\.)jaemispace\.com$/.test(location.hostname);
+const QL=(new URLSearchParams(location.search)).get("lang");
+let zh=(/\/zh\//.test(location.pathname)||document.documentElement.lang.startsWith("zh"))||(!LIVE&&(QL?QL==="zh":(navigator.language||"").toLowerCase().startsWith("zh")));
+const lg=$("lg"),st=$("st"),T=(a,b)=>zh?a:b;
+function L(){document.body.classList.toggle("en",!zh);document.documentElement.lang=zh?"zh-Hant-HK":"en-GB";
+ document.querySelectorAll("[data-sh-en]").forEach(b=>b.setAttribute("aria-label",zh?b.dataset.shZh:b.dataset.shEn));
+ $("tabs").setAttribute("aria-label",T("登記或者登入","Sign up or log in"));
+ if(LIVE){if(zh){lg.href="https://jaemispace.com/member/";lg.hreflang="en-GB"}}
+ if(A)A.languageCode=T("zh-TW","en")}
+if(!LIVE){$("prev").hidden=false;lg.removeAttribute("href");lg.setAttribute("role","button");lg.tabIndex=0;
+ const sw=()=>{zh=!zh;L();st.textContent="";const u=new URL(location.href);u.searchParams.set("lang",zh?"zh":"en");try{history.replaceState(null,"",u)}catch(e){}};
+ lg.onclick=e=>{e.preventDefault();sw()};lg.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sw()}}}
+L();
 const next=(new URLSearchParams(location.search)).get("next");if(next&&/^https:\/\/jaemispace\.com\//.test(next))$("back").href=next;
+{const mm=next&&/^https:\/\/jaemispace\.com\//.test(next)&&next.match(/#lesson-(\d+)$/);if(mm){const c=$("ctx");c.hidden=false;c.innerHTML='<span data-l="zh">登記或者登入完，會自動帶你返去第 '+mm[1]+' 堂。</span><span data-l="en">Once you\'re in, we\'ll take you straight back to lesson '+mm[1]+'.</span>';$("back").innerHTML='<span data-l="zh">繼續第 '+mm[1]+' 堂 →</span><span data-l="en">Continue lesson '+mm[1]+' →</span>'}}
 function say(m,g){st.className="st "+(g?"ok":"err");st.textContent=m}
 function tab(w){const up=w==="up";$("t-up").setAttribute("aria-selected",up);$("t-in").setAttribute("aria-selected",!up);$("p-up").hidden=!up;$("p-in").hidden=up;st.textContent=""}
 $("t-up").onclick=()=>tab("up");$("t-in").onclick=()=>tab("in");if(location.hash==="#login")tab("in");
-document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye);i.type=i.type==="password"?"text":"password"});
+document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye),sh=i.type==="password";i.type=sh?"text":"password";b.dataset.shZh=sh?"隱藏密碼":"顯示密碼";b.dataset.shEn=sh?"Hide password":"Show password";b.textContent=sh?"🙈":"👁";L()});
 function flag(on){try{if(on){localStorage.setItem("jaemi_member","1");localStorage.setItem("lituk10_member","1")}else{localStorage.removeItem("jaemi_member");localStorage.removeItem("lituk10_member")}}catch(e){}}
 let POLL=null;
 function ver(u){clearInterval(POLL);POLL=setInterval(async()=>{try{await u.reload();if(A.currentUser&&A.currentUser.emailVerified){clearInterval(POLL);ok(A.currentUser)}}catch(e){}},4000);$("p-up").hidden=$("p-in").hidden=true;document.querySelector(".tabs").hidden=true;$("vem").textContent=u.email;$("p-ver").hidden=false;flag(false)}
@@ -226,15 +241,19 @@ function ok(u){const k="jm_hub_"+u.uid;try{if(!localStorage.getItem(k)){hub(u.em
 function shown(name){$("p-up").hidden=$("p-in").hidden=true;document.querySelector(".tabs").hidden=true;st.textContent="";$("done").classList.add("show");if(name)$("dh").textContent=T("歡迎，"+name+"！","Welcome, "+name+"!");$("done").focus()}
 const ERR={"auth/email-already-in-use":["呢個 email 已經登記咗，請登入。","This email already has an account. Please log in."],"auth/invalid-email":["email 格式唔啱。","That email doesn't look right."],
 "auth/weak-password":["密碼太短，最少 6 個字。","Password too short: at least 6 characters."],"auth/invalid-credential":["email 或者密碼唔啱。","Wrong email or password."],"auth/wrong-password":["email 或者密碼唔啱。","Wrong email or password."],
-"auth/user-not-found":["email 或者密碼唔啱。","Wrong email or password."],"auth/too-many-requests":["試得太多次，請等一陣再試。","Too many tries. Please wait a moment."],"auth/network-request-failed":["網絡有問題，請再試。","Network problem. Please try again."]};
+"auth/user-not-found":["email 或者密碼唔啱。","Wrong email or password."],"auth/too-many-requests":["試得太多次，請等一陣再試。","Too many tries. Please wait a moment."],"auth/network-request-failed":["網絡有問題，請再試。","Network problem. Please try again."],
+"auth/unauthorized-domain":["呢個預覽頁唔可以登入，請去 jaemispace.com 再試。","Log-in doesn't work on this preview page. Please use jaemispace.com."],
+"auth/account-exists-with-different-credential":["呢個 email 之前用密碼登記咗，請用 email 同密碼登入。","This email already signed up with a password. Please log in with your email and password."],
+"auth/user-disabled":["呢個帳戶已經停用。有問題請 email hello@jaemispace.com。","This account has been switched off. Email hello@jaemispace.com for help."],
+"auth/missing-password":["請寫密碼。","Please enter your password."],
+"auth/popup-blocked":["瀏覽器擋咗登入視窗，請容許彈出視窗再試。","Your browser blocked the sign-in window. Allow pop-ups and try again."]};
 const em=e=>{const m=ERR[e&&e.code];return m?T(m[0],m[1]):T("出咗少少問題，請再試。","Something went wrong. Please try again.")};
 function hub(email,first,opt){if(!FORM_ID)return;fetch("https://api.hsforms.com/submissions/v3/integration/submit/"+PORTAL+"/"+FORM_ID,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
  fields:[{objectTypeId:"0-1",name:"email",value:email},{objectTypeId:"0-1",name:"firstname",value:first}],context:{pageUri:location.href.slice(0,500),pageName:"Jaemi Member sign-up"},
  legalConsentOptions:{consent:{consentToProcess:true,text:"I agree to Jaemi Space storing my details to run my Jaemi account. I confirm I am 18 or over, or a parent or guardian signing up for my child.",communications:[{value:!!opt,subscriptionTypeId:SUB_ID,text:"Email me new courses and news from Jaemi"}]}}})}).catch(()=>{})}
-let A=null,F=null;
-if(FB){F=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");const app=(await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js")).initializeApp(FB);A=F.getAuth(app);
- F.onAuthStateChanged(A,u=>{if(!u){flag(false);return}if(u.emailVerified)ok(u);else ver(u)})}
-function need(){if(A)return true;say(T("草稿：登入系統未接駁（等 Firebase 設定）。","Draft: sign-in isn't connected yet (waiting for Firebase setup)."));return false}
+if(FB&&LIVE){try{F=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");const app=(await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js")).initializeApp(FB);A=F.getAuth(app);A.languageCode=T("zh-TW","en");
+ F.onAuthStateChanged(A,u=>{if(!u){flag(false);return}if(u.emailVerified)ok(u);else ver(u)})}catch(e){A=null}}
+function need(){if(!LIVE){say(T("呢個係預覽版：請去 jaemispace.com 登記或者登入。","This is a preview: please sign up or log in on jaemispace.com."));return false}if(A)return true;say(T("登入系統暫時連唔到，請稍後再試。","Sign-in isn't available right now. Please try again shortly."));return false}
 $("p-up").onsubmit=async e=>{e.preventDefault();const f=e.target,n=f.firstname.value.trim(),m=f.email.value.trim(),p=f.password.value;
  if(!n){say(T("請寫你個名。","Please enter your first name."));f.firstname.focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){say(T("請寫一個正確嘅 email。","Please enter a valid email."));f.email.focus();return}
