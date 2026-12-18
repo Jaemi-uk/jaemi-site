@@ -192,7 +192,7 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
    <div class="big" aria-hidden="true">📬</div>
    <h2><span data-l="zh">去你個郵箱確認</span><span data-l="en">Check your inbox</span></h2>
    <p class="sub"><span data-l="zh">我哋寄咗一封確認 email 去 </span><span data-l="en">We sent a confirmation email to </span><b id="vem"></b><span data-l="zh">。撳入面條連結開通戶口，呢頁會自動帶你繼續；如果冇反應，撳「我確認咗」。</span><span data-l="en">. Click the link inside to activate your account. This page then carries on by itself; if it doesn't, tap "I've confirmed".</span></p>
-   <p class="sub" style="font-size:14px"><span data-l="zh">搵唔到？睇下垃圾郵件。email 寫錯咗？登出再用啱嘅 email 登記過。</span><span data-l="en">Can't find it? Check spam. Wrong email? Log out and sign up again with the right one.</span></p>
+   <div class="spamtip" style="background:#FFF6D6;border:2px solid #F2C94C;border-radius:12px;padding:12px 14px;margin:14px 0;text-align:left;font-size:15px;line-height:1.55;color:#3A2E00"><b><span data-l="zh">⚠️ 幾分鐘都未收到？</span><span data-l="en">⚠️ Nothing after a few minutes?</span></b><br><span data-l="zh">請睇下「垃圾郵件」（Spam）同 Gmail 嘅「推廣」分頁。寄件人係 <b>Jaemi</b>。搵到之後撳「唔係垃圾郵件」，以後就唔會再跌落去。</span><span data-l="en">Check your Spam folder and the Gmail "Promotions" tab. The sender is <b>Jaemi</b>. If you find it there, mark it "Not spam" so future emails reach your inbox.</span><br><span data-l="zh">email 寫錯咗？登出再用啱嘅 email 登記過。</span><span data-l="en">Wrong email? Log out and sign up again with the right one.</span></div>
    <button class="go" type="button" id="vchk"><span data-l="zh">我確認咗</span><span data-l="en">I've confirmed</span></button>
    <button class="lnk" type="button" id="vre"><span data-l="zh">再寄一次</span><span data-l="en">Send it again</span></button>
    <button class="lnk" type="button" id="vout" style="margin-left:14px"><span data-l="zh">登出</span><span data-l="en">Log out</span></button>
@@ -271,7 +271,7 @@ $("p-in").onsubmit=async e=>{e.preventDefault();const f=e.target,m=f.email.value
  if(!need())return;const b=f.querySelector(".go");b.disabled=true;say(T("登入緊…","Logging in…"),true);
  try{const c=await F.signInWithEmailAndPassword(A,m,p);if(c.user.emailVerified)ok(c.user);else ver(c.user)}catch(x){say(em(x))}finally{b.disabled=false}};
 $("forgot").onclick=async()=>{const m=$("em2").value.trim();if(!m){say(T("請先寫你嘅 email。","Enter your email first."));$("em2").focus();return}
- if(!need())return;try{await F.sendPasswordResetEmail(A,m);say(T("如果呢個 email 有登記，你會收到重設密碼 email。","If this email has an account, a reset link is on its way."),true)}catch(x){say(em(x))}};
+ if(!need())return;try{await F.sendPasswordResetEmail(A,m);say(T("如果呢個 email 有登記，你會收到重設密碼 email（寄件人：Jaemi）。收唔到請睇下垃圾郵件。","If this email has an account, a reset link is on its way (from Jaemi). Not there? Check your Spam folder."),true)}catch(x){say(em(x))}};
 $("vchk").onclick=async()=>{if(!A||!A.currentUser)return;await A.currentUser.reload();const u=A.currentUser;if(u.emailVerified)ok(u);else say(T("仲未確認到，請撳 email 入面條連結先。","Not confirmed yet. Please click the link in the email first."))};
 $("vre").onclick=async()=>{if(!A||!A.currentUser)return;try{await F.sendEmailVerification(A.currentUser,{url:location.href});say(T("已經再寄咗一次。","Sent again."),true)}catch(x){say(em(x))}};
 $("vout").onclick=async()=>{if(A)await F.signOut(A);location.reload()};
