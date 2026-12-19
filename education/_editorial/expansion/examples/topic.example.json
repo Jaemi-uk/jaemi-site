@@ -1,0 +1,110 @@
+{
+  "id": "schema-example-do-not-publish",
+  "category": "driving",
+  "slug": "schema-example-do-not-publish",
+  "intent": "Schema example; not a publication draft",
+  "jurisdiction": [
+    "Great Britain"
+  ],
+  "goal": "Choose the correct official service",
+  "modified": "2026-12-19",
+  "sources": [
+    {
+      "id": "official",
+      "title": "Book your driving test",
+      "url": "https://www.gov.uk/driving-test/book",
+      "authority": "GOV.UK / DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Booking page; opened solely to illustrate a primary-source record"
+    }
+  ],
+  "claims": {},
+  "locales": {
+    "en": {
+      "title": "Schema illustration: choose the right official route",
+      "description": "An example of the bilingual source format: numbered actions, branches, fictional examples, source records, related teaching links and FAQs.",
+      "h1": "Schema example only",
+      "lead": "This is a non-publishing schema example.",
+      "body_html": "<h2>Prepare</h2><p>Choose jurisdiction and task.</p><h2>Act</h2><ol><li>Read the official route.</li><li>Follow current instructions.</li></ol><h2>Branches and recovery</h2><p>Return to guidance if the route differs.</p><h2>Fictional example and completion</h2><p class=\"fictional-example\">A fictional learner records questions without submitting anything.</p>",
+      "faqs": [
+        {
+          "q": "Question 1?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        },
+        {
+          "q": "Question 2?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        },
+        {
+          "q": "Question 3?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        },
+        {
+          "q": "Question 4?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        },
+        {
+          "q": "Question 5?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/theory-test/",
+          "label": "Theory test"
+        },
+        {
+          "path": "topics/driving/hazard-perception/",
+          "label": "Hazard perception"
+        },
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "Foreign licence route"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Schema illustration: choose the right official route",
+      "description": "An example of the bilingual source format: numbered actions, branches, fictional examples, source records, related teaching links and FAQs.",
+      "h1": "Schema example only",
+      "lead": "This is a non-publishing schema example.",
+      "body_html": "<h2>Prepare</h2><p>Choose jurisdiction and task.</p><h2>Act</h2><ol><li>Read the official route.</li><li>Follow current instructions.</li></ol><h2>Branches and recovery</h2><p>Return to guidance if the route differs.</p><h2>Fictional example and completion</h2><p class=\"fictional-example\">A fictional learner records questions without submitting anything.</p>",
+      "faqs": [
+        {
+          "q": "Question 1?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        },
+        {
+          "q": "Question 2?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        },
+        {
+          "q": "Question 3?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        },
+        {
+          "q": "Question 4?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        },
+        {
+          "q": "Question 5?",
+          "a": "Schema illustration only; replace with an original sourced answer."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/theory-test/",
+          "label": "Theory test"
+        },
+        {
+          "path": "topics/driving/hazard-perception/",
+          "label": "Hazard perception"
+        },
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "Foreign licence route"
+        }
+      ]
+    }
+  }
+}
