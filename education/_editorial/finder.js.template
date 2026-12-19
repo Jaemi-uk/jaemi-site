@@ -1,0 +1,166 @@
+
+'use strict';
+const data=__FINDER_RECORDS__;
+const dual=(en,zh)=>[en,zh];
+const ui={
+timelineJump:dual("Build a timeline ↓","整個入學時間表 ↓"),timelineTitle:dual("Work backwards from your target school","由目標學校倒推入學時間表"),timelineHelp:dual("Choose a school and intake. Dates are from official sources; suggested preparation dates are not deadlines.","揀學校同入學年份。限期來自官方；建議準備日期唔係校方限期。"),milestoneLabel:dual("School and intake","學校同入學年份"),moveLabel:dual("Optional planned move date","預計搬入日期（可留空）"),
+
+plannerTitle:dual("Plan as a family: Year 5 to offer day","全家一齊準備：Year 5 到派位日"),prepTitle:dual("Three templates to copy","三個即用範本"),prepFoot:dual("The weekly routine is a practice suggestion, not a school requirement. Start with the official sample. Missed a deadline? Ask about late testing and late applications separately.","練習安排只係建議，唔係校方要求。先睇官方樣題。過咗限期？分開問遲考同逾期申請。"),
+
+skipLink:dual("Skip to the finder","跳到搜尋器"),backSchool:dual("← School & family","← 升學同家庭"),crumbHub:dual("Knowledge hub","知識庫"),crumbSchool:dual("School and family","升學同家庭"),crumbCurrent:dual("Grammar School Finder","文法學校搜尋器"),
+findCta:dual("Search verified examples ↓","搜尋已核對例子 ↓"),nextTitle:dual("Continue in Jaemi Education","返回 Jaemi Education 繼續睇"),read11:dual("Read the 11+ guide","睇 11+ 家長指南"),footerSchool:dual("Back to School and family","返回升學同家庭"),
+
+overline:dual("Free parent tool · Beta","免費家長工具 · Beta"),title:dual("Grammar School Finder","文法學校搜尋器"),
+intro:dual("Find the school or admission area first. Then check test registration, your address, and the separate application for a place.","先搵學校同地區，再逐項核對報考、住址嗰一輪會唔會計，同埋正式學位申請。"),
+jump:dual("Go to the parent checklist ↓","跳到家長準備清單 ↓"),searchLabel:dual("School, region or postcode area","學校、地區或郵區"),zoneLabel:dual("Region / nation","地區／英國構成國"),yearLabel:dual("Intake year","入學年份"),routeLabel:dual("Entry route","入學途徑"),
+explain:dual("A postcode query finds examples that mention that area. It does not check your address or show an offer probability. Use the linked school or council tool for that.","郵區只會搵到有提及嗰個地區嘅例子，唔係查你個地址入唔入校網，亦唔會估取錄機會。查地址請用學校或議會官方工具。"),
+reset:dual("Reset filters","清除搜尋"),checkTitle:dual("Parent checklist: Year 5 through offer day","家長清單：由 Year 5 準備到派位"),
+checkNote:dual("Your ticks stay in this browser only. No personal details are requested. These are planning stages, not universal deadlines.","剔選只留喺呢個瀏覽器，唔會收集個人資料。下面係規劃步驟，唔係全國統一限期。"),
+copy:dual("Copy admissions enquiry","抄用招生查詢"),print:dual("Print or save PDF","列印或儲存 PDF"),
+footerText:dual("Beta. Not a complete directory, postcode map, vacancy feed or offer predictor. Sources checked 18 December 2026. Read the determined admissions policy and official local route before signing a lease or applying.","Beta 版，唔係全英國完整名冊、郵編地圖、實時空缺或取錄預測；資料於 2026 年 12 月 18 日核對。簽租約或申請前，查返適用年份嘅正式收生政策。")
+};
+const questions=dual(
+"Hello, we are considering [school] for entry to [year group] in [intake year]. We currently live in [area] and expect to move on [date]. Which admissions or oversubscription rule would apply? Please confirm the latest eligible residence date, any continuous-residence requirement, what evidence you need for the new and previous address, the evidence deadline and which allocation round would use it. Could you also confirm the test registration and separate application routes? Thank you.",
+"你好，我哋想申請［學校］［年份］入［級別］，而家住［地區］，預計［日期］搬。可以書面確認用邊條收生／超額申請規則、最遲實住日、有冇持續居住要求、新舊地址要交咩證明、證明限期同邊輪派位會計嗎？另請確認報考同正式申請途徑。唔該。");
+const steps=[
+dual("Year 5: shortlist 2–4 schools and at least one workable non-selective option. Read each school’s determined policy for the intended intake; check any age, sex or other eligibility rules.","Year 5：先揀 2–4 間，同至少一間實際讀得到嘅非選拔後備。逐間睇啱年份嘅正式政策，核對年齡、性別或其他適用條件。"),
+dual("Before committing to a move: use the school’s official map, and get written confirmation of address cut-off, continuous residence, evidence for old and new homes, and allocation round. Don’t assume a signed lease is enough.","簽租約前：用官方校網圖，向招生處書面對實住截數日、持續居住要求、新舊地址證明，同邊輪派位會計。唔好當簽名就等於實住。"),
+dual("Register for the entrance assessment in the right area. Set separate reminders for the test and access arrangements. Get registration confirmation and keep the reference.","喺相應地區報考。分開記低報考日、考試日同特別安排限期，收到確認就存好編號。"),
+dual("Prepare with official familiarisation materials for that intake. Start with one timed sample and an error log; practise the weak skill before taking another mock. Check adjustments with the provider if needed.","用該屆官方樣題溫習。先做一份計時樣題，記低錯邊類，再針對嗰項練。需要考試調整就向主辦方核對。"),
+dual("Submit the school-place preferences through the official application system, separately from test registration. Complete the school’s own supplementary form if required, and save written confirmation.","另經官方學位申請系統提交志願，唔好當報咗考試就交咗志願。學校要補充表就另交，留低回條。"),
+dual("Keep qualifying, priority and offers separate. Retain a viable backup until an offer is confirmed. If unsuccessful, check waiting-list and appeal rules for the named school and year.","分清考試達標、派位優先同正式取錄。未有正式 offer 先保留可行後備；冇位就查該校同該屆嘅候補及上訴程序。"),
+dual("If already in secondary school: check the target year group’s in-year or late-transfer route and ask about testing and availability before planning a move.","已經喺中學讀緊：另查目標級別嘅插班或 late transfer 程序，問清楚測試同有冇空缺先諗搬屋。")];
+const $=id=>document.getElementById(id);
+let ln=/^zh/i.test(document.documentElement.lang)?1:0;const tr=(v)=>Array.isArray(v)?v[ln]:v;const loc=(key)=>tr(ui[key]);
+function esc(s){return String(s??'').replace(new RegExp('[&<>"\x27]','g'),c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const zoneLabels={"bucks": ["Buckinghamshire", "Buckinghamshire 白金漢郡"], "kent": ["Kent", "Kent 肯特郡"], "bham": ["Birmingham & West Midlands", "Birmingham／西密德蘭"], "gloucs": ["Gloucestershire", "Gloucestershire 格洛斯特郡"], "london": ["Greater London", "大倫敦"], "essex": ["Essex & Southend", "Essex／Southend"], "trafford": ["Trafford / Greater Manchester", "Trafford／大曼徹斯特"], "ni": ["Northern Ireland", "北愛爾蘭"], "scot": ["Scotland", "蘇格蘭"], "wales": ["Wales", "威爾斯"]};
+const routes={y7:dual("Year 7 (England)","Year 7（英格蘭）"),inyear:dual("Late transfer / in-year","插班／Late transfer"),ni:dual("Year 8 (Northern Ireland)","Year 8（北愛）"),guide:dual("Local route / guidance","地方申請指引")};
+const opts=(obj,label)=>'<option value="">'+esc(tr(label))+'</option>'+Object.entries(obj).map(([k,v])=>'<option value="'+k+'">'+esc(tr(v))+'</option>').join('');
+const plan=[
+ [dual("Year 5 · shortlist and try","Year 5｜揀校同試做"),dual("Parent: list 2–3 selective schools plus a realistic non-selective backup. Try the school run at drop-off time. Child: try a short official sample, untimed first.","家長：揀 2–3 間文法學校，再揀一間可行嘅非選拔後備；返學時段實地試行。小朋友：試做一小段官方樣題，第一輪唔使計時。")],
+ [dual("Before registration · verify and book","報考前｜核對同登記"),dual("Parent: note the test deadline, any separate application or access arrangements, the address rule and the evidence required. Child: pick one skill to practise this week.","家長：記低報考限期、額外表格或考試支援、住址規則同證明文件。小朋友：今個星期揀一樣技能專心練。")],
+ [dual("Year 6 · results and preferences","Year 6｜成績同填志願"),dual("Keep test eligibility separate from allocation. Submit the council application separately and keep the confirmation. List schools in genuine order of preference.","考試合格唔等於有位。分開交地方政府嘅學位申請，留底確認，按真正想讀嘅次序填志願。")],
+ [dual("Offer day · keep options open","派位日｜留住後備"),dual("Check the response deadline, transport and your child’s views. Only then decide whether to pursue the waiting list, review or appeal for another school.","先查回覆限期、交通同小朋友意見，再決定要唔要跟進另一間嘅候補、覆核或上訴。")]
+];
+const templates=[
+ dual("School shortlist: School | intake year | test deadline | council application deadline | address date and evidence | first round or later | door-to-door journey | backup.","選校表：學校｜入學年份｜報考限期｜政府申請限期｜住址日期及證明｜首輪定後續｜門到門交通｜後備。"),
+ dual("Child’s weekly practice: two short sessions and one review. Record one thing I can do, one mistake I can explain, and one thing to try next. Shorten or skip if tired.","小朋友每週練習：兩節短練習加一次回顧。記低一樣我識做、一個我解釋到嘅錯誤、同下次想試一樣嘢。攰就縮短或者休息。"),
+ dual("Before signing a lease: ask the admissions team in writing which address, date and evidence apply, whether your planned move counts for the first round, and what changes if you move later. Use the copyable enquiry above.","簽租約前：用上面嘅查詢範本，書面問招生組計邊個地址、日期及證明，計唔計首輪，如果遲啲先搬又有咩分別。")
+];
+const flows={
+ 'ni27':{name:dual('Northern Ireland · Year 8 Sep 2027 (EA)','北愛爾蘭｜2027年9月 Year 8（EA）'),events:[
+ ['2026-12-09',dual('EA school admissions criteria published','EA 學校收生條件發布'),0,5],
+ ['2027-01-27',dual('EA Connect place applications open at noon','EA Connect 中午開放學位申請'),7,5],
+ ['2027-03-03',dual('EA Connect applications and supporting documents close at noon','EA Connect 中午截止申請及證明文件'),14,5],
+ ['2027-05-08',dual('Application outcome by email or letter','電郵或信件發出申請結果'),0,5]
+ ],late:dual('This is Northern Ireland Year 8, not England Year 7. Check each school’s published criteria. A SEAG score or test registration is not an application for a place.','呢個係北愛 Year 8，唔係英格蘭 Year 7。另查每間學校正式條件；SEAG 成績或報考唔等於學位申請。')},
+ 'unsupported':{name:dual('Choose a worked timeline (not every result is covered)','選擇示範時間表（唔涵蓋每個結果）'),events:[],late:dual('No matching verified timeline is selected. The results above and this worked-example selector are separate. Use the named school/intake policy and the national routes below. Do not apply another school’s dates.','未選擇相符嘅已核實時間表。上面結果同示範時間表分開；請查目標學校／年份政策同下方地區官方途徑，唔好套用另一間學校嘅日期。')},
+ 'pates28':{name:dual('Pate’s · Sep 2028','Pate’s｜2028年9月'),events:[
+ ['2027-02-08',dual('Test registration opens at noon','中午開放報考'),7,1],
+ ['2027-03-19',dual('Test registration closes at noon','中午截止報考'),14,1],
+ ['2027-07-03',dual('Gloucestershire entrance test','Gloucestershire 入學試'),28,1],
+ ['',dual('Check your home council’s separate application deadline for this intake','查住址議會呢一屆嘅獨立學位申請限期'),0,3]
+ ]},
+ 'pates27':{name:dual('Pate’s · Sep 2027','Pate’s｜2027年9月'),events:[
+ ['2026-06-26',dual('Main test registration closes','主要報考截止'),14,2],
+ ['2026-09-12',dual('Main entrance test','主要入學試'),28,2],
+ ['2026-10-31',dual('Home-council application deadline','住址議會學位申請截止'),14,4],
+ ['2027-03-01',dual('National Offer Day','正式派位日'),7,4]
+ ],late:dual('Missed the main test? See the school’s published late-test instructions for waiting-list consideration. A late test and a late school application are separate.','錯過主要報考？睇校方遲考同候補指引；遲考同逾期申請係兩件事。')},
+ 'challoners27':{name:dual('Dr Challoner’s Grammar · Sep 2027','Dr Challoner’s Grammar｜2027年9月'),cut:'2026-04-01',events:[
+ ['2026-04-01',dual('Continuous residence must start by this date for the catchment criterion','校網優先類別須由呢日開始持續居住'),0,0],
+ ['2026-10-31',dual('Normal home-council application deadline','正常住址議會學位申請截止'),14,3],
+ ['2026-11-30',dual('First-round catchment supplementary form due at 16:00','首輪校網補充表下午4時截止'),14,0],
+ ['2027-03-01',dual('National Offer Day','正式派位日'),7,3]
+ ],late:dual('If the first-round date has passed, ask which admission category and later round, if any, can consider your case before signing a lease.','首輪日期過咗就先問校方，你適用邊個類別、有冇後續輪次，再決定簽唔簽租約。')}
+};
+const timelineSources=[
+ 'https://www.challoners.com/docs/Key_Information/Admissions/Admissions_Policy_2027.pdf',
+ 'https://www.patesgs.org/Admissions/Year-7-September-2028-Entry-30042026151914/',
+ 'https://www.patesgs.org/Admissions/Year-7-September-2027-Entry/',
+ 'https://www.gov.uk/schools-admissions/how-to-apply',
+ 'https://www.patesgs.org/wp-content/uploads/2026/02/PGS-Admissions-Policy-2027-Entry-1.pdf',
+ 'https://www.eani.org.uk/publication/key-dates-applying-for-a-post-primary-year-8-place-for-september-2027/key-dates'
+];
+function isoMinus(s,n){const t=new Date(s+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-n);return t.toISOString().slice(0,10);}
+function fmtDate(d){return new Intl.DateTimeFormat(ln?'zh-HK':'en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(new Date(d+'T12:00:00Z'));}
+function drawTimeline(){
+ const f=flows[$('milestoneChoice').value]||flows.unsupported;
+ const dt=$('moveDate').value;
+ const now=new Date();
+ const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ const msg=(dt&&f.cut)?(dt>f.cut?dual('Your move date is after the published start of continuous residence for this catchment criterion. Ask which later round or other category, if any, applies.','你嘅搬入日期遲過呢個校網類別要求嘅持續居住起始日。問清楚有冇其他類別或者後續輪次可用。'):dual('Your date is on or before the published cut-off. This does not confirm address eligibility: verify the area, actual continuous residence and evidence in writing.','你嘅日期喺限期當日或之前，但唔代表地址合資格。請書面核實區域、實際持續居住同證明。')):(dt?dual('No verified single move-date rule is applied by this tool for this school and intake. Check the policy for your category.','呢間學校同呢一屆，本工具冇套用單一已核實嘅搬屋日期。請查適用類別嘅正式政策。'):f.late||dual('Do not use a previous intake’s address or allocation rules for this one.','唔好將上一屆嘅校網同派位規則搬過嚟用。'));
+ $('moveCheck').textContent=tr(msg);
+ $('milestones').innerHTML=f.events.map(([date,label,lead,ref])=>'<li><strong>'+esc(tr(label))+'</strong>'+
+ (date?esc(fmtDate(date))+'<span class="stage">'+esc(tr(date<today?dual('Passed','已過'):date===today?dual('Today','今日'):dual('Upcoming','未到')) )+'</span>':'<span>'+esc(tr(dual('Verify with council','向地方政府核對')))+'</span>')+
+ ' <span class="src">'+link(dual('Official source','官方來源'),timelineSources[ref])+'</span>'+
+ (date&&lead&&isoMinus(date,lead)>=today?'<div class="sub">'+esc(tr(dual('Suggested prep by: ','建議準備日期：')))+esc(fmtDate(isoMinus(date,lead)))+'</div>':'')+'</li>').join('');
+}
+$('milestoneChoice').addEventListener('change',drawTimeline);
+$('moveDate').addEventListener('change',drawTimeline);
+function initialise(){
+const values=[$('zone').value,$('year').value,$('route').value];
+const flow=$('milestoneChoice').value||'unsupported';
+for(const k in ui)$(k).textContent=loc(k);
+$('zone').innerHTML=opts(zoneLabels,dual("All areas","所有地區"));
+$('year').innerHTML='<option value="">'+tr(dual("All verified years","所有已核對年份"))+'</option><option>2027</option><option>2028</option>';
+$('route').innerHTML=opts(routes,dual("All routes","所有途徑"));
+[$('zone').value,$('year').value,$('route').value]=values.map(x=>x||'');
+const home='/education/'+(ln?'zh/':'');
+$('eduHome').href=home;
+$('crumbHub').href=home+'topics/';
+for (const id of ['backSchool','crumbSchool','footerSchool']) $(id).href=home+'topics/school-and-family/';
+$('read11').href=home+'topics/school-and-family/11-plus-explained/';
+document.documentElement.lang=ln?'zh-Hant-HK':'en-GB';
+
+$('lang').setAttribute('aria-label',ln?'Switch to English':'Switch to Traditional Chinese');
+$('q').placeholder=tr(dual("e.g. Kent, Tiffin, SS","例如 Kent、Tiffin、SS"));
+$('template').textContent=tr(questions);
+$('checklist').innerHTML=steps.map((x,i)=>'<label class="check"><input type="checkbox" data-step="'+i+'" '+(getTick(i)?'checked':'')+'><span><strong>'+(i+1)+'.</strong> '+esc(tr(x))+'</span></label>').join('');
+$('milestoneChoice').innerHTML=Object.entries(flows).map(([id,x])=>'<option value="'+id+'">'+esc(tr(x.name))+'</option>').join('');
+$('milestoneChoice').value=flow;drawTimeline();
+$('prepGrid').innerHTML=plan.map(([h,b])=>'<p><b>'+esc(tr(h))+'</b>'+esc(tr(b))+'</p>').join('');
+$('prepTemplates').innerHTML=templates.map(t=>'<li>'+esc(tr(t))+'</li>').join('');
+$('copy-status').textContent='';render();
+}
+function getTick(i){try{return localStorage.getItem('jaemi-grammar-parent-step-'+i)==='1';}catch(_){return false;}}
+$('checklist').addEventListener('change',e=>{if(e.target.matches('[data-step]'))try{localStorage.setItem('jaemi-grammar-parent-step-'+e.target.dataset.step,e.target.checked?'1':'0');}catch(_){}});
+function matches(r,q){if(!q)return true;const terms=q.toLowerCase().trim().split(new RegExp('\\s+'));const text=[...r.name,...zoneLabels[r.zone],...r.keys].join(' ').toLowerCase();const post=q.trim().toUpperCase().match(new RegExp('^([A-Z]{1,2})\\d[A-Z\\d]?(?:\\s*\\d[A-Z]{2})?$'));return post?r.keys.includes(post[1]):terms.every(t=>text.includes(t));}
+const nf=new Intl.NumberFormat('en-GB');
+function link(label,url){return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(tr(label))+esc(tr(dual(' (opens a new tab)','（另開分頁）')))+'</a>';}
+function profile(r){
+  const x=r.school;if(!x)return '';
+  return '<div class="profile"><div class="facts">'+
+  [[dual('Year 7 entry','Year 7 收生'),tr(x.year7)],[dual('Year 7 places, Sep 2027','2027年9月 Year 7 學額'),nf.format(x.pan)],[dual('On roll, all years','全校在讀學生'),nf.format(x.roll)]].map(([l,v])=>'<div><strong>'+esc(v)+'</strong><span>'+esc(tr(l))+'</span></div>').join('')+
+  '</div><p class="data-note">'+esc(x.address)+'</p><div class="inspection">'+esc(tr(dual('Ofsted record: ','Ofsted 視學紀錄：')))+esc(tr(x.inspection))+'</div>'+
+  (x.history?'<p class="history">'+esc(tr(x.history.text))+' '+link(dual('Council allocation table','地方政府派位表'),x.history.url)+'</p>':'')+
+  '<div class="sources">'+link(dual('School website','學校官網'),x.home)+link(dual('Ofsted history / pupil count','Ofsted 歷史／全校人數'),x.ofsted)+link(dual('School route on Google Maps','Google Maps 查返學路線'),x.map)+'</div><p class="data-note">'+esc(tr(dual('Counts checked 18 Dec 2026. Places are the published intake, not vacancies.','人數於 2026年12月18日核對。學額係公布收生名額，唔代表尚有空位。')))+'</p></div>';
+}
+function syncTimeline(selected){
+ let key='unsupported';
+ if(selected.length===1){const r=selected[0];const name=r.name[0];if(r.zone==='ni'&&r.y===2027)key='ni27';else if(/Pate/.test(name))key=r.y===2028?'pates28':r.y===2027?'pates27':'unsupported';else if(/Challoner/.test(name)&&r.y===2027)key='challoners27';}
+ if(!flows[key])key='unsupported';$('milestoneChoice').value=key;drawTimeline();
+}
+function recoveryLinks(){return [
+ [dual('England: official schools directory','英格蘭：官方學校名冊'),'https://get-information-schools.service.gov.uk/'],
+ [dual('England: apply through the correct authority','英格蘭：查正確申請機構'),'https://www.gov.uk/schools-admissions/how-to-apply'],
+ [dual('Northern Ireland: EA admissions','北愛爾蘭：EA 收生'),'https://www.eani.org.uk/parents/pupil-applications-and-grants/admissions'],
+ [dual('Scotland: choose a school','蘇格蘭：揀學校'),'https://www.mygov.scot/choose-school-for-child'],
+ [dual('Wales: admissions and appeals','威爾斯：收生同上訴'),'https://www.gov.wales/school-admissions-and-appeals-frequently-asked-questions-html']
+ ].map(([label,url])=>link(label,url)).join(' ');}
+function render(){
+const q=$('q').value.trim(),zone=$('zone').value,year=$('year').value,route=$('route').value;
+if(q.length>120||/[\x00-\x1F]/.test(q)){$('resultTitle').textContent=tr(dual('Check the search text','請檢查搜尋文字'));$('results').innerHTML='<div class="panel empty">'+esc(tr(dual('Use a school, area or postcode with at most 120 characters. Clear or reset the search to see the checked sample.','請輸入最多 120 字嘅學校、地區或郵編；清除或者重設就睇到已核對樣本。')))+recoveryLinks()+'</div>';syncTimeline([]);return;}
+if(!Array.isArray(data)||!data.length){$('resultTitle').textContent=tr(dual('Example data unavailable','例子資料暫時未能載入'));$('results').innerHTML='<div class="panel empty">'+esc(tr(dual('This is a data-loading problem, not zero schools or places. Use an official route below.','呢個係資料載入問題，唔代表冇學校或冇位。請用下方官方途徑。')))+recoveryLinks()+'</div>';syncTimeline([]);return;}
+const selected=data.filter(r=>(!zone||r.zone===zone)&&(!year||String(r.y)===year||r.y===0)&&(!route||route===r.r)&&matches(r,q));
+$('resultTitle').textContent=ln?selected.length+' 個已核對例子':selected.length+' checked '+(selected.length===1?'example':'examples');
+const labels=[dual('Address','地址／校網'),dual('Assessment','考試／評估'),dual('Application','學位申請'),dual('Next step','下一步')];
+syncTimeline(selected);
+$('results').innerHTML=selected.length?selected.map(r=>'<article class="card"><span class="tag">'+esc(tr(zoneLabels[r.zone]))+'</span> <span class="tag '+(r.flag?'alert':'')+'">'+esc(r.y?String(r.y):tr(dual('Local guidance','地方指引')))+'</span><span class="tag">'+esc(tr(routes[r.r]))+'</span><h3>'+esc(tr(r.name))+'</h3>'+profile(r)+'<dl>'+r.lines.map((line,i)=>'<dt>'+esc(tr(labels[i]))+'</dt><dd>'+esc(tr(line))+'</dd>').join('')+'</dl><div class="sources">'+r.links.map(a=>'<a href="'+esc(a[1])+'" target="_blank" rel="noopener noreferrer">'+esc(tr(a[0]))+esc(tr(dual(' (opens a new tab)','（另開分頁）')))+'</a>').join('')+'</div></article>').join(''):'<div class="panel empty">'+esc(tr(dual('No checked example matches. Widen the filters, or check your home council and the named school. A missing result does not mean there is no school or no place.','暫時冇已核對例子符合。請放寬篩選，或直接查住址所屬地方政府同學校。冇結果唔代表冇學校或冇位。')))+' '+recoveryLinks()+'</div>';
+}
+for(const e of ['q','zone','year','route'])$(e).addEventListener(e==='q'?'input':'change',render);
+$('lang').addEventListener('click',()=>{ln=1-ln;initialise();});
+$('reset').addEventListener('click',()=>{for(const e of ['q','zone','year','route'])$(e).value='';render();$('q').focus();});
+$('print').addEventListener('click',()=>window.print());
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tr(questions));$('copy-status').textContent=ln?'已複製。':'Copied.';}catch(_){const range=document.createRange();range.selectNodeContents($('template'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$('copy-status').textContent=ln?'查詢文字已選取，可以手動複製。':'Text selected. Use your browser’s Copy command.';}});
+initialise();

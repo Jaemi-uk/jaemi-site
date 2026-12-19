@@ -28,7 +28,21 @@ html:not([data-auth=in]) [data-acct=member]{display:none!important}
 `;
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 const here = () => location.href.split("#")[0] + location.hash;
-const memberURL = (hash) => (C.member || "/member/") + "?next=" + encodeURIComponent(here()) + (hash || "");
+const memberURL = (hash) => (C.member || "/member/") + "?next=" + encodeURIComponent(here()) + "&return=" + encodeURIComponent(here()) + (hash || "");
+// Preserve the source page separately from the successful-login destination.
+function rememberMemberOrigin(a) {
+  if (!a || !a.href) return;
+  try {
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || !/^\/member(?:\/zh)?\/?$/.test(u.pathname)) return;
+    if (!u.searchParams.has("return")) u.searchParams.set("return", here());
+    a.href = u.href;
+  } catch (_) {}
+}
+document.querySelectorAll("a[href]").forEach(rememberMemberOrigin);
+["click", "contextmenu"].forEach(name => document.addEventListener(name, e => {
+  rememberMemberOrigin(e.target.closest && e.target.closest("a[href]"));
+}, true));
 const esc = (s) => String(s || "").replace(new RegExp("[&<>\"]", "g"), (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function flag(on) { try { if (on) { localStorage.setItem("jaemi_member", "1"); localStorage.setItem("lituk10_member", "1") } else { localStorage.removeItem("jaemi_member"); localStorage.removeItem("lituk10_member") } } catch (e) {} }
 const verified = (u) => u && (u.emailVerified || (u.providerData || []).some((p) => p.providerId === "google.com"));

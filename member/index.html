@@ -75,6 +75,9 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
 .prev{background:#FFF6D6;border:1px solid #F1D98A;color:#5A4500;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}
 .ctx{background:#E8F8F4;border:1px solid #BDEBDD;color:#0B5E50;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700;margin:0 0 12px}
 .gwrap{margin-bottom:14px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:8px;border:2px solid #D7DEEA;border-radius:12px;background:#fff;color:#1F1F1F;font:600 16px var(--body,Inter,sans-serif);cursor:pointer}.gbtn:hover{border-color:#9AA8C2}.gbtn:focus-visible{outline:3px solid #5BE49B;outline-offset:2px}.or{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:#6B7690;font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:#D7DEEA}
+
+/* Cancellation remains visible outside all sign-up/login/verification forms. */
+.auth-cancel-row{margin:0 0 18px}.auth-cancel-row a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:2px solid #667493;border-radius:12px;color:inherit;text-decoration:none;font-weight:700;overflow-wrap:anywhere}.auth-cancel-row a:focus-visible,.auth-cancel-top:focus-visible{outline:3px solid #FFD400;outline-offset:3px}.auth-cancel-top{margin-left:8px;white-space:nowrap}@media(max-width:430px){.auth-cancel-top{padding:8px!important;font-size:13px}.auth-cancel-row a{text-align:center}}
 </style>
 <script>window.jtrack=function(e,p){try{if(localStorage.getItem("jrg-consent")==="yes"){(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}}catch(x){}};</script>
 </head>
@@ -83,6 +86,7 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
 <header class="top"><div class="wrap">
  <a class="logo" href="/education/" aria-label="Jaemi Education"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm">Jaemi <i>Education</i></span></a><span class="beta">BETA</span>
  <span id="acct" data-no-guest="1" style="margin-left:auto"></span>
+ <a class="auth-cancel-top tb" data-member-cancel href="/education/"><span data-l="zh">← 取消</span><span data-l="en">← Cancel</span></a>
  <a class="tb" style="margin-left:0" id="lg" href="https://jaemispace.com/member/zh/" hreflang="zh-HK"><span data-l="en">繁體·香港</span><span data-l="zh">English</span></a>
 </div></header>
 <main><div class="wrap grid">
@@ -159,6 +163,7 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
   </ul>
  </div>
  <div class="card">
+  <p class="auth-cancel-row"><a data-member-cancel id="cancel" href="/education/"><span data-l="zh">取消，返回之前頁面</span><span data-l="en">Cancel and return to the previous page</span></a></p>
   <p class="prev" id="prev" hidden><span data-l="zh">呢個係預覽版：真正登記同登入（包括 Google）要喺 jaemispace.com 先用到。</span><span data-l="en">This is a preview. Real sign-up and log-in (Google too) only work on jaemispace.com.</span></p>
   <p class="ctx" id="ctx" hidden></p>
   <div class="gwrap">
@@ -209,7 +214,8 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
   </div>
  </div>
 </div></main>
-<footer class="ft"><div class="wrap">© 2026 Jaemi Space. <span data-l="zh">Beta 試用版。</span><span data-l="en">Beta version.</span> <a href="/member/privacy/"><span data-l="zh">私隱政策</span><span data-l="en">Privacy</span></a> · <a href="mailto:hello@jaemispace.com?subject=Jaemi%20Member" rel="nofollow">hello@jaemispace.com</a></div></footer>
+<footer class="ft"><div class="wrap">© 2026 Jaemi Space. <span data-l="zh">Beta 試用版。</span><span data-l="en">Beta version.</span> <a href="/member/privacy/"><span data-l="zh">私隱政策</span><span data-l="en">Privacy</span></a> · <a href="mailto:hello@jaemispace.com?subject=Jaemi%20Member" rel="nofollow">hello@jaemispace.com</a></div> · <a href="https://jaemispace.com/" target="_blank" rel="noopener noreferrer"><span data-l="zh">Jaemi Space 主頁（另開分頁）</span><span data-l="en">Jaemi Space home (opens a new tab)</span></a></footer>
+<script src="/member/return.js?v=20261219-cancel"></script>
 <script type="module">
 
 const FB={apiKey:"AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ",authDomain:"jaemi-member.firebaseapp.com",projectId:"jaemi-member",storageBucket:"jaemi-member.firebasestorage.app",messagingSenderId:"159629659551",appId:"1:159629659551:web:37e4a38a59b7e61cfb41aa"};
@@ -229,7 +235,7 @@ if(!LIVE){$("prev").hidden=false;lg.removeAttribute("href");lg.setAttribute("rol
  const sw=()=>{zh=!zh;L();st.textContent="";const u=new URL(location.href);u.searchParams.set("lang",zh?"zh":"en");try{history.replaceState(null,"",u)}catch(e){}};
  lg.onclick=e=>{e.preventDefault();sw()};lg.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sw()}}}
 L();
-const next=(new URLSearchParams(location.search)).get("next");if(next&&/^https:\/\/jaemispace\.com\//.test(next))$("back").href=next;
+const next=window.JaemiMemberNavigation?window.JaemiMemberNavigation.safeTarget((new URLSearchParams(location.search)).get("next"),location.href,false):null;if(next&&/^https:\/\/jaemispace\.com\//.test(next))$("back").href=next;
 {const mm=next&&/^https:\/\/jaemispace\.com\//.test(next)&&next.match(/#lesson-(\d+)$/);if(mm){const c=$("ctx");c.hidden=false;c.innerHTML='<span data-l="zh">登記或者登入完，會自動帶你返去第 '+mm[1]+' 堂。</span><span data-l="en">Once you\'re in, we\'ll take you straight back to lesson '+mm[1]+'.</span>';$("back").innerHTML='<span data-l="zh">繼續第 '+mm[1]+' 堂 →</span><span data-l="en">Continue lesson '+mm[1]+' →</span>'}}
 function say(m,g){st.className="st "+(g?"ok":"err");st.textContent=m}
 function tab(w){const up=w==="up";$("t-up").setAttribute("aria-selected",up);$("t-in").setAttribute("aria-selected",!up);$("p-up").hidden=!up;$("p-in").hidden=up;st.textContent=""}

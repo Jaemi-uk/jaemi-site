@@ -1,0 +1,28 @@
+name: Education primary-source watch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: education-source-watch
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare primary guidance with approved baseline
+        run: python3 education/_editorial/watch_sources.py --output education-source-watch-report.json
+      - name: Preserve review report even when attention is needed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: education-source-watch-report
+          path: education-source-watch-report.json
+          retention-days: 14

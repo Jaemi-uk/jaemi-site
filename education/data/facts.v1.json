@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0",
+  "revision": "9cdf04f49bf385f3",
+  "editorialReviewDate": "2026-12-19",
+  "description": "Read-only editorial fact snapshot. Not a real-time government API or an individual eligibility decision. Review the source and applicability before acting.",
+  "claims": [
+    {
+      "id": "wait",
+      "value": "24",
+      "source": "https://www.gov.uk/evisa/set-up-ukvi-account",
+      "label": "Time for an eVisa to appear after account setup/linking",
+      "jurisdiction": "United Kingdom",
+      "applicability": "Newly linked eVisa; account creation alone is not proof that linking is complete. This is not a visa-decision deadline.",
+      "unit": "hours; up to",
+      "source_id": "ukvi-setup",
+      "source_quote": "You should be able to access your eVisa straight away if it has been linked to your UKVI account, but it can take up to 24 hours.",
+      "verified_on": "2026-12-19",
+      "status": "editorially-verified",
+      "review_after_days": 30,
+      "usedBy": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/evisa/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/evisa/"
+      ]
+    },
+    {
+      "id": "gpdays",
+      "value": "5",
+      "source": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/",
+      "label": "Usual GP registration response time",
+      "jurisdiction": "England",
+      "applicability": "Usual response time, sometimes longer; a form receipt is not confirmation of registration.",
+      "unit": "days; usually",
+      "source_id": "nhs-registration",
+      "source_quote": "It will usually be within 5 days of the surgery getting your details, but it may take longer.",
+      "verified_on": "2026-12-19",
+      "status": "editorially-verified",
+      "review_after_days": 30,
+      "usedBy": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/register-with-a-gp-in-england/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/register-with-a-gp-in-england/"
+      ]
+    },
+    {
+      "id": "refusal",
+      "value": "14",
+      "source": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/",
+      "label": "Written explanation after GP registration refusal",
+      "jurisdiction": "England",
+      "applicability": "Written reasons for a registration refusal; do not treat as a guaranteed acceptance or clinical appointment.",
+      "unit": "days",
+      "source_id": "nhs-registration",
+      "source_quote": "If a GP surgery refuses to register you, they must write to you within 14 days to explain why.",
+      "verified_on": "2026-12-19",
+      "status": "editorially-verified",
+      "review_after_days": 30,
+      "usedBy": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/register-with-a-gp-in-england/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/register-with-a-gp-in-england/"
+      ]
+    }
+  ],
+  "watchedPolicies": [
+    {
+      "id": "bno-rules",
+      "source": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-hong-kong-british-national-overseas",
+      "jurisdiction": "United Kingdom",
+      "scope": "Operative BN(O) Immigration Rules. A change requires human interpretation, bilingual correction and live verification.",
+      "affected_pages": [
+        "education/topics/settling-in-the-uk/bno-settlement/index.html",
+        "education/zh/topics/settling-in-the-uk/bno-settlement/index.html",
+        "education/topics/english-tests/english-for-settlement/index.html",
+        "education/zh/topics/english-tests/english-for-settlement/index.html"
+      ],
+      "verified_on": "2026-12-19"
+    },
+    {
+      "id": "euss-conversion",
+      "source": "https://www.gov.uk/settled-status-eu-citizens-families/switch-from-presettled-status-to-settled-status",
+      "jurisdiction": "United Kingdom",
+      "scope": "Conversion eligibility/public action guidance; not an individual status decision.",
+      "affected_pages": [
+        "education/topics/settling-in-the-uk/eu-settlement-scheme/index.html",
+        "education/zh/topics/settling-in-the-uk/eu-settlement-scheme/index.html"
+      ],
+      "verified_on": "2026-12-19"
+    },
+    {
+      "id": "england-school-code",
+      "source": "https://www.gov.uk/government/publications/school-admissions-code--2",
+      "jurisdiction": "England",
+      "scope": "Publication landing-page changes, including revised code links. This does not compare binary PDF contents if a publisher silently replaces an attachment.",
+      "affected_pages": [
+        "education/topics/school-and-family/apply-for-school-place-mid-year/index.html",
+        "education/zh/topics/school-and-family/apply-for-school-place-mid-year/index.html",
+        "education/topics/school-and-family/grammar-school-finder/index.html",
+        "education/zh/topics/school-and-family/grammar-school-finder/index.html"
+      ],
+      "verified_on": "2026-12-19"
+    }
+  ]
+}
