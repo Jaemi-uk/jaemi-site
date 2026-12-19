@@ -20,7 +20,7 @@ function fixture(locale='en',dir=directory,options={}){
  nodes.set('finderHelper',new E('finderHelper'));
  const context=vm.createContext({document:{documentElement:{lang:locale==='zh'?'zh-HK':'en-GB'},getElementById:id=>nodes.get(id),createElement:()=>new E('anonymous'),querySelector:()=>({getBoundingClientRect:()=>({height:options.headerHeight||61})})},location:{origin:'https://jaemispace.com'},URL,console,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},matchMedia:()=>({matches:true}),window:{print(){}},dual:(a,b)=>[a,b],data:records});
  vm.runInContext(original.slice(original.indexOf('const flows='),original.indexOf('function drawTimeline'))+'\nthis.flows=flows;this.timelineSources=timelineSources;',context);
- vm.runInContext(helper.replace('__DIRECTORY_JSON__',JSON.stringify(dir)).replace('__AREA_JSON__',JSON.stringify(areas)),context);
+ vm.runInContext(helper.replace('__DIRECTORY_JSON__',JSON.stringify(dir)).replace('__AREA_JSON__',JSON.stringify(options.areaData||areas)),context);
  const get=id=>nodes.get(id);
  const search=(q)=>{get('fh-query').value=q;get('fh-search').emit('submit')};
  const panel=(school,p)=>{get('finderHelper').emit('click',{target:{closest:()=>({dataset:{school:school.id,panel:p},hasAttribute:k=>false})}})};
@@ -35,8 +35,8 @@ for(const locale of ['en','zh']){
  get('fh-by-area').emit('click');f.search('MK8');assert.match(get('fh-results').innerHTML,/Royal Latin School/);assert.ok(get('fh-results').innerHTML.indexOf('Royal Latin School')<get('fh-results').innerHTML.indexOf('Aylesbury Grammar School'));assert.match(get('fh-results').innerHTML,/13\.0 km/);assert.match(get('fh-result-title').textContent,/66/);
  get('fh-nation').value='northern_ireland';get('fh-nation').emit('change');f.search('MK8');assert.match(get('fh-result-title').textContent,locale==='en'?/unavailable/:/未有距離/);assert.match(get('fh-results').innerHTML,/66/);
  get('fh-nation').value='';f.search('BT1');assert.match(get('fh-result-title').textContent,locale==='en'?/not enabled/:/未開放/);
- f.search('ZZ9');assert.match(get('fh-result-title').textContent,locale==='en'?/not available/:/未有資料/);
- f.search('MK8 1AL');assert.match(get('fh-result-title').textContent,locale==='en'?/district only/:/只填郵區/);
+ f.search('AA1');assert.match(get('fh-result-title').textContent,locale==='en'?/not available/:/未有資料/);
+ f.search('MK8 1AL');assert.match(get('fh-result-title').textContent,/163/);assert.equal(get('fh-query').value,'MK8');assert.match(get('fh-location-notice').textContent,locale==='en'?/not your home/:/唔係你屋企/);
  get('fh-reset').emit('click');assert.equal(f.focus(),'fh-query');assert.equal(get('fh-nation').value,'');assert.equal(get('fh-intake').value,'2027');
  get('fh-nation').value='wales';f.search('');assert.match(get('fh-result-title').textContent,locale==='en'?/nation/:/當地/);
  get('fh-reset').emit('click');f.search('xxxxxxxxnoexistingname');assert.match(get('fh-result-title').textContent,locale==='en'?/No directory match/:/冇名冊結果/);
@@ -52,4 +52,24 @@ for(const locale of ['en','zh']){
 const empty=fixture('en',{coverage:{},schools:[]});assert.match(empty.get('fh-result-title').textContent,/Directory data unavailable/);report.push({fixture:'source unavailable',status:'passed'});
 const injected=fixture('en',{coverage:{},schools:[{id:'fixture',national_id:'fixture',name:'<img src=x onerror=alert(1)>',nation:'England'}]});assert.doesNotMatch(injected.get('fh-results').innerHTML,/<img src=x/);assert.match(injected.get('fh-results').innerHTML,/&lt;img/);report.push({fixture:'unsafe record text escaped',status:'passed'});
 const tallHeader=fixture('en',directory,{headerHeight:105});tallHeader.panel(directory.schools[0],'details');assert.equal(tallHeader.get('fh-school-title').attrs.style,'scroll-margin-top:125px');assert.equal(tallHeader.scrolls.at(-1).id,'fh-school-title');report.push({fixture:'heading target and dynamic sticky-header inset',status:'passed'});
+
+for(const locale of ['en','zh']){
+ const f=fixture(locale),get=f.get;get('fh-by-area').emit('click');
+ f.search('MK8');const districtResults=get('fh-results').innerHTML;
+ for(const full of ['mk81aa',' MK8  1AA ','m k 8 1 a a']){
+  f.search(full);assert.equal(get('fh-query').value,'MK8');assert.equal(get('fh-results').innerHTML,districtResults);assert.match(get('fh-location-notice').textContent,/MK8/);assert.equal(get('fh-location-notice').hidden,false);assert.equal(f.storage.size,0);
+ }
+ for(const [full,district]of [['SW1A1AA','SW1A'],['W1A 1HQ','W1A'],['M1 1AA','M1'],['M60 1NW','M60'],['CR2 6XH','CR2'],['DN55 1PT','DN55'],['EC1A 1BB','EC1A']]){
+  f.search(full);assert.equal(get('fh-query').value,district);if(district==='DN55')assert.match(get('fh-result-title').textContent,locale==='en'?/not available/:/未有資料/);else assert.match(get('fh-location-notice').textContent,new RegExp(district));
+ }
+ for(const partial of ['MK8 1','MK8 1A','MK81A','SW']){f.search(partial);assert.match(get('fh-result-title').textContent,locale==='en'?/Finish/:/填完整/);}
+ for(const invalid of ['MK8 1AA junk','MK8 1AA!','Q1 1AA','EC1D 1BB','MK8 1CC','12345','GIR1AA']){f.search(invalid);assert.match(get('fh-result-title').textContent,locale==='en'?/format/:/格式/);assert.equal(get('fh-location-notice').hidden,true);}
+ f.search('GIR0AA');assert.equal(get('fh-query').value,'GIR');assert.match(get('fh-result-title').textContent,locale==='en'?/not available/:/未有資料/);
+ f.search('BT1 1AA');assert.equal(get('fh-query').value,'BT1');assert.match(get('fh-result-title').textContent,locale==='en'?/not enabled/:/未開放/);
+ f.search('BT1 1AA junk');assert.match(get('fh-result-title').textContent,locale==='en'?/format/:/格式/);
+ f.search('AA1 1AA');assert.equal(get('fh-query').value,'AA1');assert.match(get('fh-result-title').textContent,locale==='en'?/not available/:/未有資料/);
+ get('fh-nation').value='scotland';f.search('SW1A 1AA');assert.equal(get('fh-query').value,'SW1A');assert.match(get('fh-result-title').textContent,locale==='en'?/nation/:/當地/);get('fh-nation').value='';
+ const unavailable=fixture(locale,directory,{areaData:{districts:[]}});unavailable.get('fh-by-area').emit('click');unavailable.search('MK8 1AA');assert.match(unavailable.get('fh-result-title').textContent,locale==='en'?/data unavailable/:/資料暫時未能載入/);assert.equal(unavailable.get('fh-query').value,'MK8');
+ report.push({locale,fixture:'full postcode to district approximation, syntax, privacy and failure-state cases',cases:27,status:'passed'});
+}
 console.log(JSON.stringify({testKind:'NodeVM event/render fixtures; not browser or layout certification',results:report},null,2));
