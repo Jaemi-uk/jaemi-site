@@ -1,0 +1,292 @@
+"""Explicit 32-topic/64-page expansion, sourced facts and discoverability. No live operations."""
+from pathlib import Path
+from html.parser import HTMLParser
+import re,json,html,hashlib,datetime
+from urllib.parse import urlencode,urlsplit
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];DATA=HERE/'expansion'
+BASELINE_SHA='c4b956e29c1c2dfee7c59f9e68da1d466ed38213b3233ce1e4e97cd7dc7086ec'
+PLAN_SHA='b60a235cea0bed719c9119c67b1f73876d8fd75b04f97984cde26844b21b296f'
+ORIGIN='https://jaemispace.com/'
+def read(p):return json.loads(p.read_text())
+def sha(b):return hashlib.sha256(b).hexdigest()
+def plain(s):return html.unescape(re.sub('<[^>]*>','',s)).strip()
+def frozen_registry():
+ for name,expected in [('baseline.json',BASELINE_SHA),('plan.json',PLAN_SHA)]:
+  if sha((DATA/name).read_bytes())!=expected:raise ValueError('Explicit expansion coverage registry changed: '+name)
+ return read(DATA/'baseline.json'),read(DATA/'plan.json')
+def topic_path(a,lang):return 'education/'+('zh/'if lang=='zh'else'')+'topics/'+a['category']+'/'+a['slug']+'/index.html'
+def url_for(path):return ORIGIN+path.removesuffix('index.html')
+def locale_link(path,lang):
+ assert path.startswith('topics/')and path.endswith('/')and'..'not in path
+ return '/education/'+('zh/'if lang=='zh'else'')+path
+TOKEN=re.compile(r'\{\{claim:([a-zA-Z0-9_.-]+)\}\}')
+def render(s,lang,claims,escape_values=False):
+ def value(m):
+  if m[1]not in claims:raise ValueError('Unknown mutable fact: '+m[1])
+  v=claims[m[1]]['value'][lang];return html.escape(v)if escape_values else v
+ s=TOKEN.sub(value,s)
+ if '{{'in s:raise ValueError('Unresolved token')
+ return s
+class SafeContent(HTMLParser):
+ def __init__(self):super().__init__();self.errors=[];self.h2=0;self.ol=0
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if tag not in {'p','a','ul','ol','li','strong','b','em','i','code','pre','section','div','span','h2','h3','table','thead','tbody','tr','th','td','caption','blockquote','dl','dt','dd','br','details','summary'}:self.errors.append('Content tag not permitted: '+tag)
+  if any(k.lower().startswith('on')for k in a):self.errors.append('Content event handler')
+  if tag=='a'and not(a.get('href','').startswith(('https://','/education/','#'))):self.errors.append('Unsafe content link')
+  if tag=='h2':self.h2+=1
+  if tag=='ol':self.ol+=1
+ def check(self,s):
+  self.feed(s)
+  if self.h2<4 or not self.ol:self.errors.append('Need prerequisites/actions/branches/example-recovery structure with >=4 H2s and numbered steps')
+  if self.errors:raise ValueError('; '.join(self.errors))
+def validate_topic(a,plan,claims):
+ required=['id','category','slug','intent','jurisdiction','goal','modified','sources','locales']
+ assert all(k in a for k in required),'Missing topic fields'
+ assert re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',a['slug']),'Unsafe slug'
+ assert (a['category'],a['slug'])in{(p['category'],p['slug'])for p in plan['articles']},'Topic outside explicit plan'
+ datetime.date.fromisoformat(a['modified']);assert a['jurisdiction']and isinstance(a['jurisdiction'],list)
+ assert a['sources'],'No sources'
+ for s in a['sources']:
+  assert all(s.get(k)for k in ['id','title','url','authority','checked_on','locator']),'Incomplete source record'
+  assert s['url'].startswith('https://');datetime.date.fromisoformat(s['checked_on'])
+ usage=set(TOKEN.findall(json.dumps(a['locales'],ensure_ascii=False)))
+ assert set(a.get('claim_ids',[]))==usage,'Claim usage registry mismatch'
+ for key in usage:
+  c=claims[key];assert c.get('jurisdiction')and c.get('applicability')and c.get('verified_on')and c.get('source',{}).get('url','').startswith('https://'),'Incomplete scoped claim '+key
+  assert all(isinstance(c['value'][l],str)and not re.search(r'<[a-zA-Z][^>]*>',html.unescape(c['value'][l]))for l in ['en','zh']),'Claim values must be plain text: '+key
+ for lang in ['en','zh']:
+  v=a['locales'][lang]
+  for field in ['title','description','h1','lead']:
+   assert not re.search(r'<[a-zA-Z][^>]*>',html.unescape(v[field])),'Plaintext field contains HTML: '+a['slug']+' '+lang+' '+field
+  for q in v['faqs']:
+   assert not re.search(r'<[a-zA-Z][^>]*>',html.unescape(q.get('q','')+q.get('a',''))),'FAQ must be plaintext; action links belong in body: '+a['slug']+' '+lang
+  assert all(v.get(k)for k in ['title','description','h1','lead','body_html','faqs','related']),a['slug']+' '+lang
+  title=render(v['title'],lang,claims);title=title if 'Jaemi'in title else title+' | Jaemi Education'
+  assert 15<=len(title)<=70,'Full SEO title must be15–70 including brand: '+a['slug']+' '+lang
+  assert 50<=len(render(v['description'],lang,claims))<=170,'Description length: '+a['slug']+' '+lang
+  SafeContent().check(v['body_html']);assert len(v['faqs'])>=5
+  internal={u.split('#')[0]for u in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"]+)"',v['body_html'])if'/topics/'in u and not u.endswith('/topics/')}
+  assert len(internal)>=3,'Need3distinct contextual internal body teaching links: '+a['slug']+' '+lang
+  expected_prefix='/education/zh/'if lang=='zh'else'/education/'
+  assert all((u.removeprefix('https://jaemispace.com').startswith(expected_prefix)and('/zh/'in u if lang=='zh'else'/zh/'not in u))for u in internal),'Body teaching link has wrong locale'
+  assert len({r['path']for r in v['related']})>=3,'Need3distinct related teaching pages'
+  for r in v['related']:locale_link(r['path'],lang)
+  for q in v['faqs']:assert q.get('q')and q.get('a');render(q['q'],lang,claims);render(q['a'],lang,claims)
+  for field in ['h1','lead','body_html']:render(v[field],lang,claims)
+def load_topics():
+ result=[]
+ for p in sorted((DATA/'articles').glob('*.json')):
+  x=read(p);result.extend(x if isinstance(x,list)else x.get('articles',[x]))
+ return result
+
+def import_packets(paths):
+ """Move contributed values into the ONE canonical registry, leaving tokens in topic files."""
+ _,plan=frozen_registry();registry=read(DATA/'claims.json');claims=registry['claims'];topics=[]
+ for p in paths:
+  x=read(Path(p));topics.extend(x if isinstance(x,list)else x.get('articles',[x]))
+ for a in topics:
+  src={s['id']:s for s in a['sources']}
+  contributed=a.pop('claims',{})
+  for key,c in contributed.items():
+   assert isinstance(c['value'],dict)and all(isinstance(c['value'][l],str)for l in ['en','zh'])
+   assert c.get('jurisdiction')and c.get('applicability')and c.get('verified_on');datetime.date.fromisoformat(c['verified_on'])
+   assert c['source_id']in src,'Missing claim source: '+key
+   entry={k:v for k,v in c.items()if k!='source_id'};entry['source']=src[c['source_id']]
+   if key in claims and claims[key]!=entry:raise ValueError('Conflicting canonical claim '+key)
+   claims[key]=entry
+  a['claim_ids']=sorted(set(TOKEN.findall(json.dumps(a['locales'],ensure_ascii=False))))
+  validate_topic(a,plan,claims)
+ # Preflight all before writes. Existing source edits require an explicit author replacement, not generated HTML edits.
+ for a in topics:(DATA/'articles'/ (a['category']+'--'+a['slug']+'.json')).write_text(json.dumps(a,ensure_ascii=False,indent=2)+'\n')
+ (DATA/'claims.json').write_text(json.dumps(registry,ensure_ascii=False,indent=2)+'\n')
+ return len(topics)
+
+def normalize_links(s):
+ def fix(m):
+  attrs=m[1];href=re.search(r'href="([^"]+)"',attrs)
+  if not href:return m[0]
+  if href[1].startswith('#'):return m[0]
+  attrs=re.sub(r'\s(?:target|rel)="[^"]*"','',attrs)
+  return '<a'+attrs+' target="_blank" rel="noopener noreferrer">'
+ return re.sub(r'<a(\s[^>]*?)>',fix,s)
+def headings(s):
+ out=[];used=set()
+ def replace(m):
+  attrs,title=m[1],m[2];id_=re.search(r'\bid="([^"]+)"',attrs);key=id_[1]if id_ else'section-'+str(len(out)+1)
+  if key in used or key in {'faq','sources','related','guide-title'}:raise ValueError('Conflicting article section ID: '+key)
+  used.add(key);out.append((key,plain(title)));attrs=re.sub(r'\sid="[^"]*"','',attrs)
+  return '<h2 id="'+html.escape(key,quote=True)+'"'+attrs+'>'+title+'</h2>'
+ return re.sub(r'<h2([^>]*)>(.*?)</h2>',replace,s,flags=re.S),out
+
+def article_html(a,lang,claims,shell):
+ zh=lang=='zh';v=a['locales'][lang];path=topic_path(a,lang);url=url_for(path);base='/education/'+('zh/'if zh else'');esc=html.escape
+ values={k:render(v[k],lang,claims)for k in ['title','description','h1','lead']};title=values['title']if'Jaemi'in values['title']else values['title']+' | Jaemi Education'
+ body,sections=headings(normalize_links(render(v['body_html'],lang,claims,True)))
+ related='<h2 id="related">'+('繼續學落去'if zh else'Related next steps')+'</h2><ul>'+''.join('<li><a href="'+locale_link(r['path'],lang)+'" target="_blank" rel="noopener noreferrer">'+esc(render(r['label'],lang,claims))+'</a></li>'for r in v['related'])+'</ul>'
+ faq=[(render(q['q'],lang,claims),render(q['a'],lang,claims))for q in v['faqs']]
+ faqhtml='<h2 id="faq">'+('常見問題'if zh else'Common questions')+'</h2><div class="faq">'+''.join('<details><summary>'+esc(q)+'</summary><p>'+esc(ans)+'</p></details>'for q,ans in faq)+'</div>'
+ sources=list(a['sources']);source_urls={s['url']for s in sources}
+ for k in a.get('claim_ids',[]):
+  if claims[k]['source']['url']not in source_urls:sources.append(claims[k]['source']);source_urls.add(claims[k]['source']['url'])
+ sourcehtml='<h2 id="sources">'+('我哋點核對同官方來源'if zh else'How we research and official sources')+'</h2><p>'+('我哋按地區同用途核對官方指引，將正式要求、建議同未確認事項分開。操作前再對一次官方頁面；有更正資料可以聯絡hello@jaemispace.com，附上文章網址同來源。'if zh else'We check official instructions for the stated jurisdiction and purpose, separating requirements, suggestions and unknowns. Check the live official service before acting. For corrections, contact hello@jaemispace.com with this page and its source.')+'</p><ul>'+''.join('<li><a href="'+esc(s['url'],quote=True)+'" target="_blank" rel="noopener noreferrer">'+esc(s['authority']+': '+s['title'])+'</a></li>'for s in sources)+'</ul>'
+ modified=max([a['modified']]+[claims[k]['verified_on']for k in a.get('claim_ids',[])])
+ date=datetime.date.fromisoformat(modified);label=('更新日期：'+str(date.year)+'年'+str(date.month)+'月'+str(date.day)+'日')if zh else('Updated '+str(date.day)+' '+date.strftime('%B %Y'))
+ catname=read(DATA/'plan.json')['categories'][a['category']][1 if zh else 0]
+ scope_labels=read(DATA/'jurisdiction-labels.json');assert all(k in scope_labels for k in a['jurisdiction']),'Missing localized jurisdiction label'
+ scope_text=' / '.join(scope_labels[k][lang]for k in a['jurisdiction'])
+ og_url=ORIGIN+'education/og/knowledge-guides-'+lang+'.png';og_alt=('Jaemi Education實用指南：知識、技能同你嘅下一步'if zh else'Jaemi Education practical guides: knowledge, skills and your next step')
+ toc='<ol>'+''.join('<li><a href="#'+key+'">'+esc(text)+'</a></li>'for key,text in sections+[('related','繼續學落去'if zh else'Related next steps'),('faq','常見問題'if zh else'Common questions'),('sources','官方來源'if zh else'Official sources')])+'</ol>'
+ revision=sha(json.dumps(claims,ensure_ascii=False,sort_keys=True).encode())[:16]
+ main='<main class="wrap kh" data-expansion-topic="'+esc(a['id'],quote=True)+'" data-expansion-claims-revision="'+revision+'"><nav class="crumb" aria-label="Breadcrumb"><a href="'+base+'">Jaemi Education</a> › <a href="'+base+'topics/">'+('知識庫'if zh else'Knowledge hub')+'</a> › <a href="'+base+'topics/'+a['category']+'/">'+esc(catname)+'</a></nav><header class="uh"><div class="ut"><h1 id="guide-title">'+esc(values['h1'])+'</h1><p class="ul">'+esc(values['lead'])+'</p><div class="um"><span>'+('作者：'if zh else'By ')+'Jaemi N.</span><span class="ok" data-last-updated="'+modified+'">'+label+'</span></div><p class="scope">'+('適用範圍：'if zh else'Jurisdiction: ')+esc(scope_text)+'</p></div></header><details class="tocm"><summary>'+('本篇內容'if zh else'In this guide')+'</summary>'+toc+'</details><div class="alay"><div class="toc"><nav aria-label="'+('本篇內容'if zh else'In this guide')+'">'+toc+'</nav></div><div class="abody">'+body+related+faqhtml+sourcehtml+'</div></div><p class="kk">'+('返知識庫繼續睇'if zh else'Continue in the knowledge hub')+'</p><p><a href="'+base+'topics/'+a['category']+'/" target="_blank" rel="noopener noreferrer">'+esc(catname)+'</a> · <a href="'+base+'topics/" target="_blank" rel="noopener noreferrer">'+('全部主題'if zh else'All topics')+'</a></p></main>'
+ shell=shell.replace('topics/driving/theory-test/','topics/'+a['category']+'/'+a['slug']+'/')
+ page=re.sub(r'<main\b.*?</main>',lambda m:main,shell,count=1,flags=re.S)
+ def membership_header(m):
+  def link(n):
+   attrs=n[1]
+   label=plain(n[2]).strip().casefold()
+   generic={'sign in','join free','免費加入','登入','免費註冊','加入免費會員'}
+   if 'data-acct="guest"'not in attrs and label not in generic:return n[0]
+   if 'life in the uk'in label or'英國生活試'in label:return n[0]
+   match=re.search(r'href="([^"]+)"',attrs)
+   if not match:return n[0]
+   old=urlsplit(html.unescape(match[1]))
+   if old.path not in {'/member/','/member/zh/'}:return n[0]
+   member='/member/'+('zh/'if zh else'')+'?'+urlencode({'next':url,'return':url})+('#login'if old.fragment=='login'else'')
+   return '<a'+attrs[:match.start(1)]+html.escape(member,quote=True)+attrs[match.end(1):]+'>'+n[2]+'</a>'
+  return re.sub(r'<a(\s[^>]*?)>(.*?)</a>',link,m[0],flags=re.S)
+ page=re.sub(r'<header\b[^>]*class="top".*?</header>|<footer\b.*?</footer>',membership_header,page,flags=re.S)
+
+ page=re.sub(r'<title>.*?</title>','<title>'+esc(title)+'</title>',page,count=1,flags=re.S)
+ for pattern,value in [(r'(<meta name="description" content=")[^"]*(")',values['description']),(r'(<meta property="og:title" content=")[^"]*(")',title),(r'(<meta property="og:description" content=")[^"]*(")',values['description']),(r'(<meta property="og:image:alt" content=")[^"]*(")',values['h1'])]:page=re.sub(pattern,lambda m:m[1]+esc(value,quote=True)+m[2],page,count=1)
+ page=re.sub(r'(<link rel="canonical" href=")[^"]*(")',lambda m:m[1]+url+m[2],page,count=1)
+ page=re.sub(r'(<meta property="og:url" content=")[^"]*(")',lambda m:m[1]+url+m[2],page,count=1)
+ for language,target in [('en',url_for(topic_path(a,'en'))),('zh-HK',url_for(topic_path(a,'zh'))),('x-default',url_for(topic_path(a,'en')))]:page=re.sub(r'(<link rel="alternate" hreflang="'+language+r'" href=")[^"]*(")',lambda m:m[1]+target+m[2],page,count=1)
+ graph={'@context':'https://schema.org','@graph':[{'@type':'Article','headline':values['h1'],'description':values['description'],'url':url,'mainEntityOfPage':url,'inLanguage':'zh-HK'if zh else'en-GB','datePublished':a.get('published',a['modified']),'dateModified':modified,'author':{'@type':'Person','name':'Jaemi N.','location':{'@type':'Place','name':'UK'}},'publisher':{'@type':'Organization','@id':'https://jaemispace.com/education/#org','name':'Jaemi Education','url':'https://jaemispace.com/education/'},'image':og_url,'spatialCoverage':a['jurisdiction'],'isAccessibleForFree':True,'articleSection':catname,'citation':[s['url']for s in sources]},{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':ans}}for q,ans in faq]},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':name,'item':u}for i,(name,u)in enumerate([('Jaemi Education',ORIGIN+base.lstrip('/')),('知識庫'if zh else'Knowledge hub',ORIGIN+base.lstrip('/')+'topics/'),(catname,ORIGIN+base.lstrip('/')+'topics/'+a['category']+'/'),(values['h1'],url)])]}]}
+ page=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace('</','<\\/')+'</script>',page,count=1,flags=re.S)
+ social={'og:image':og_url,'og:image:alt':og_alt,'article:published_time':a.get('published',a['modified']),'article:modified_time':modified,'article:section':catname,'twitter:image':og_url,'twitter:image:alt':og_alt,'twitter:title':title,'twitter:description':values['description']}
+ for key,value in social.items():
+  pattern=r'(<meta (?:property|name)="'+re.escape(key)+r'" content=")[^"]*(")'
+  if re.search(pattern,page):page=re.sub(pattern,lambda m:m[1]+esc(value,quote=True)+m[2],page)
+  elif key in {'twitter:image','twitter:image:alt'}:page=page.replace('</head>','<meta name="'+key+'" content="'+esc(value,quote=True)+'">\n</head>',1)
+ page=re.sub(r'(<meta name="author" content=")[^"]*(")',lambda m:m[1]+'Jaemi N.'+m[2],page)
+
+ page=re.sub(r'<a href="mailto:[^"]+"[^>]*>.*?</a>','<span>hello@jaemispace.com</span>',page,flags=re.S)
+ def root_return(m):
+  attrs=re.sub(r'\s(?:target|rel)="[^"]*"','',m[1]);return '<a'+attrs+' target="_blank" rel="noopener noreferrer">'
+ page=re.sub(r'<a(\s[^>]*href="https://jaemispace.com/"[^>]*)>',root_return,page)
+ page=page.replace('</style>','\n.abody a{overflow-wrap:anywhere}.abody{min-width:0}.abody code{overflow-wrap:anywhere}.abody pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:14px;background:#f4f7ff;border-radius:12px}.abody table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.abody th,.abody td{padding:10px;border:1px solid #d3dbf0}.scope{font-size:14px;overflow-wrap:anywhere}.uh .scope{color:#DCE6F3;opacity:1;max-width:72ch;overflow-wrap:anywhere}\n</style>',1)
+ return page.rstrip('\n')+'\n',modified
+
+class DivBounds(HTMLParser):
+ def __init__(self,page,needle):
+  super().__init__();self.page=page;self.needle=needle;self.offsets=[0]+[m.end()for m in re.finditer('\n',page)];self.start=None;self.inner=None;self.end=None;self.depth=0
+ def at(self):line,col=self.getpos();return self.offsets[line-1]+col
+ def handle_starttag(self,t,attrs):
+  if t!='div':return
+  if self.start is None and self.needle(dict(attrs)):
+   self.start=self.at();self.inner=self.start+len(self.get_starttag_text());self.depth=1
+  elif self.start is not None and self.end is None:self.depth+=1
+ def handle_endtag(self,t):
+  if t=='div'and self.start is not None and self.end is None:
+   self.depth-=1
+   if not self.depth:self.end=self.at()
+def append_div(page,needle,content):
+ d=DivBounds(page,needle);d.feed(page);assert d.end is not None,'Expected hub container missing'
+ return page[:d.end]+content+page[d.end:]
+def card(a,lang,claims):
+ v=a['locales'][lang];base='/education/'+('zh/'if lang=='zh'else'')
+ return '<a class="ac expansion-card" href="'+base+'topics/'+a['category']+'/'+a['slug']+'/" target="_blank" rel="noopener noreferrer"><div class="ab"><em>'+html.escape(read(DATA/'plan.json')['categories'][a['category']][1 if lang=='zh'else 0])+'</em><b>'+html.escape(render(v['h1'],lang,claims))+'</b><span>'+html.escape(render(v['lead'],lang,claims))+'</span><i>'+('逐步睇 →'if lang=='zh'else'Read the walkthrough →')+'</i></div></a>'
+def update_hub(page,path,topics,claims,baseline,plan):
+ zh='/zh/'in path;lang='zh'if zh else'en';m=re.match(r'education/(?:zh/)?topics/([^/]+)/index.html$',path);cat=m[1]if m else None
+ additions=[a for a in topics if cat is None or a['category']==cat];counts={c:baseline['category_counts'][c]+sum(a['category']==c for a in topics)for c in plan['categories']}
+ newcards=''.join(card(a,lang,claims)for a in additions)
+ if cat is None:
+  page=append_div(page,lambda a:a.get('id')=='sra',newcards)
+  page=append_div(page,lambda a:a.get('id')=='main','<section data-expansion-list="true"><h2>'+('更多實用指南'if zh else'More practical walkthroughs')+'</h2><div class="grid3">'+newcards+'</div></section>')
+  match=re.search(r'\bI=(\[.*?\])(?=,cs=)',page,re.S);assert match,'Expected global search index missing'
+  index=json.loads(match[1]);index +=[{'t':render(a['locales'][lang]['h1'],lang,claims),'q':plain(render(' '.join([a['locales'][lang]['h1'],a['locales'][lang]['lead'],a['category'].replace('-',' '),a['slug'].replace('-',' '),a['goal']]),lang,claims)).lower()}for a in additions]
+  page=page[:match.start(1)]+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+page[match.end(1):]
+ else:
+  if newcards:page=append_div(page,lambda a:a.get('class')=='grid3',newcards)
+  old=baseline['category_counts'][cat];new=counts[cat]
+  # Only explicit guide-count wording; never blanket numeric substitutions.
+  for oldtext,newtext in [(f'{old} free guides',f'{new} free guides'),(f'{old} guides',f'{new} guides'),(f'{old}篇',f'{new}篇'),(f'{old} 篇',f'{new} 篇')]:page=page.replace(oldtext,newtext)
+ from expansion_counts import update_counts
+ page=update_counts(page,path)
+ items=[{'@type':'ListItem','position':i+1,'url':a['url'],'name':a['title']}for i,a in enumerate([b for b in baseline['articles']if b['lang']==lang and(cat is None or b['category']==cat)])]
+ for a in additions:items.append({'@type':'ListItem','position':len(items)+1,'url':url_for(topic_path(a,lang)),'name':render(a['locales'][lang]['h1'],lang,claims)})
+ def schema(m):
+  obj=json.loads(m[1])
+  for item in obj.get('@graph',[obj]):
+   if item.get('@type')=='CollectionPage':
+    item['mainEntity']={'@type':'ItemList','numberOfItems':len(items),'itemListElement':items};item['dateModified']=max([a['modified']for a in topics]+[claims[k]['verified_on']for a in topics for k in a.get('claim_ids',[])])
+  return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False).replace('</','<\\/')+'</script>'
+ page=re.sub(r'<script type="application/ld\+json">(.*?)</script>',schema,page,flags=re.S)
+ # Mirror descriptions after targeted count updates.
+ desc=re.search(r'<meta name="description" content="([^"]+)"',page)
+ if desc:page=re.sub(r'(<meta property="og:description" content=")[^"]*(")',lambda m:m[1]+desc[1]+m[2],page)
+ return page.rstrip('\n')+'\n'
+
+def validate_corpus(topics,plan,claims):
+ expected={(a['category'],a['slug'])for a in plan['articles']};actual={(a['category'],a['slug'])for a in topics}
+ assert len(topics)==32 and actual==expected,'Expansion requires exactly the32planned original topics; no placeholders'
+ assert len({a['id']for a in topics})==32,'Duplicate article ID'
+ assert len({a['intent'].strip().casefold()for a in topics})==32,'Duplicate intent label (human semantic review is separate)'
+ for lang in ['en','zh']:
+  assert len({plain(a['locales'][lang]['body_html']).strip()for a in topics})==32,'Duplicated article body'
+ for a in topics:validate_topic(a,plan,claims)
+
+def build_expansion():
+ baseline,plan=frozen_registry();topics=load_topics();claims=read(DATA/'claims.json')['claims'];previous=read(DATA/'build-manifest.json')if(DATA/'build-manifest.json').exists()else{'pages':[]};prior={p['path']:p['sha256']for p in previous['pages']}
+ validate_corpus(topics,plan,claims)
+ staged={};metadata={};modified=max([a['modified']for a in topics]+[claims[k]['verified_on']for a in topics for k in a.get('claim_ids',[])])
+ for lang in ['en','zh']:
+  shell=(ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/driving/theory-test/index.html')).read_text()
+  for a in topics:
+   path=topic_path(a,lang);p=ROOT/path
+   if p.exists()and sha(p.read_bytes())!=prior.get(path):raise ValueError('Upstream changed: '+path)
+   page,date=article_html(a,lang,claims,shell);staged[path]=page;metadata[path]={'dateModified':date,'kind':'article','topic_id':a['id']}
+ for lang in ['en','zh']:
+  prefix='education/'+('zh/'if lang=='zh'else'')+'topics/'
+  for tail in ['']+[c+'/'for c in plan['categories']]:
+   path=prefix+tail+'index.html';page=update_hub((ROOT/path).read_text(),path,topics,claims,baseline,plan);staged[path]=page;metadata[path]={'dateModified':modified,'kind':'hub'}
+ # Exact baseline set plus explicit new URL set. No deleting or recertifying old108.
+ sm=ROOT/'education/sitemap.xml';current=sm.read_text();entries=re.findall(r'<url>(.*?)</url>',current,re.S);old={re.search('<loc>(.*?)</loc>',e)[1]:e for e in entries};assert set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])<=set(old),'Existing sitemap URL removed'
+ new_urls={u for p in plan['articles']for u in p['urls']};assert len(new_urls)==64 and not new_urls&set(baseline['indexable_urls'])
+ for path,info in metadata.items():
+  u=url_for(path)
+  if info['kind']=='article':
+   topic=next(a for a in topics if a['id']==info['topic_id'])
+   alternates=''.join('<xhtml:link rel="alternate" hreflang="'+language+'" href="'+url_for(topic_path(topic,locale))+'" />'for language,locale in [('en','en'),('zh-HK','zh'),('x-default','en')])
+   old[u]='<loc>'+u+'</loc><lastmod>'+info['dateModified']+'</lastmod>'+alternates
+  elif u in old:old[u]=re.sub(r'<lastmod>.*?</lastmod>','<lastmod>'+modified+'</lastmod>',old[u])
+ assert set(old)==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|new_urls,'Unexpected sitemap additions'
+ staged['education/sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join('<url>'+old[u]+'</url>\n'for u in sorted(old))+'</urlset>\n';metadata['education/sitemap.xml']={'kind':'sitemap'}
+ for lang in ['en','zh']:
+  docs=['# Jaemi Education','',('Practical learning, work and education guides for readers worldwide. Language, country and learning goal are separate; each guide states its jurisdiction. Many current procedure guides cover the UK; global methods and regional branches remain explicitly scoped. Written by Jaemi N.; official guidance supports procedural claims.'if lang=='en'else'畀想學新技能、搵下一步嘅讀者。語言、國家／地區同學習目標分開；每篇會講適用範圍。現時好多程序專頁以英國為主，通用方法同其他地區分支會清楚標示。作者Jaemi N.，程序資料以官方指引為來源。'),'']
+  for category in plan['categories']:
+   docs+=['## '+plan['categories'][category][1 if lang=='zh'else 0]]
+   for a in baseline['articles']:
+    if a['lang']==lang and a['category']==category:docs.append('- ['+a['title']+']('+a['url']+')')
+   for a in topics:
+    if a['category']==category:docs.append('- ['+render(a['locales'][lang]['h1'],lang,claims)+']('+url_for(topic_path(a,lang))+'): '+render(a['locales'][lang]['lead'],lang,claims))
+   docs.append('')
+  path='education/'+('zh/'if lang=='zh'else'')+'llms.txt';staged[path]='\n'.join(docs).rstrip()+'\n';metadata[path]={'kind':'llms'}
+ # Validate all internal target paths before a single article/hub write.
+ for path,page in staged.items():
+  if not path.endswith('.html'):continue
+  for href in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"#?]*)',page):
+   rel=href.removeprefix('https://jaemispace.com').lstrip('/');target=rel+'index.html'if rel.endswith('/')else rel
+   assert target in staged or(ROOT/target).exists(),'Missing internal target '+href+' in '+path
+ for path,page in staged.items():p=ROOT/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(page)
+ rows=[{'path':p,'sha256':sha(text.encode()),**metadata[p]}for p,text in sorted(staged.items())]
+ (DATA/'build-manifest.json').write_text(json.dumps({'base_commit':baseline['base_commit'],'status':'local generated output; no deployment/indexing proof','pages':rows},indent=2)+'\n')
+ indexing=DATA/'INDEXING-REQUESTS.json'
+ if not indexing.exists():indexing.write_text(json.dumps({'status':'pending; no Search Console, Bing or IndexNow action performed by builder','urls':[{'url':u,'google':'pending','bing':'pending','indexnow':'pending'}for u in sorted(new_urls)]},indent=2)+'\n')
+ return rows
+
+if __name__=='__main__':
+ import sys
+ if len(sys.argv)>1 and sys.argv[1]=='import':print('IMPORTED',import_packets(sys.argv[2:]),'topic sources')
+ else:raise SystemExit('Run the existing full pipeline; build_remaining invokes this module last.')

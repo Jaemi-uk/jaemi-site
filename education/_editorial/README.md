@@ -77,3 +77,20 @@ Keep links opening a new tab where requested, with noopener/noreferrer, but do n
 ## Homepage flow correction —19December2026
 
 Keep the first banner about the learning platform, with direct courses/knowledge-hub entries. Do not regenerate the removed task-chooser/question block or standalone10/35/316course-facts banner. Main order is courses, knowledge hub, mission, named Life in the UK learning method, future-course vote, membership and FAQ. Course length/pacing belongs to its named course only. Platform copy must support global learning; actual country/route coverage stays explicit. OG/share descriptions match the platform description. Preserve natural Cantonese and English, and the requested new-tab root-home link. These source rules supersede the earlier task-chooser proposal; full detail remains in the private handoff.
+
+
+## Explicit 32-topic expansion
+
+Read `EXPANSION-SCHEMA.md`. The 32 accepted source topics are in `expansion/articles/`; real changing facts live once in `expansion/claims.json`, with scope, primary source and verification date. Body/lead/FAQ tokens use `{{claim:semantic.key}}`; FAQ schema renders from those same answers. Only the new 64 article pages use this registry. The existing facts.v1.json still has three claims; the existing daily watcher still covers its original five sources. No real-time government feed is claimed.
+
+Edit both language values and actual evidence/date in the central registry, or edit the relevant original walkthrough source. Re-run the existing four builders in order; `build_remaining.py` invokes the expansion last and preserves the existing publisher hash guards. Never fix only generated HTML or bypass an Upstream changed stop. A new token must be listed in the topic's claim_ids. Importing an author packet with `python3 education/_editorial/expansion.py import packet.json` extracts its contributed facts to the canonical registry; conflicting definitions fail rather than overwrite.
+
+Coverage is intentionally exact: the immutable 108 original Education URLs plus an explicit 64-new-URL plan produce 172 Education indexables /150 article pages /75 original intents. Four pre-existing member/privacy sitemap URLs also remain, so the XML contains176url rows. Finder is not an article intent. Category counts are10/10/10/10/15/10/10, derived from this registry. Count-only navigation corrections pass through original guarded builders without recertifying policy dates.
+
+Run all existing node suites and Python unittest discovery, then `check_release.py` (which includes `check_expansion.py`). The latter checks real XML namespaces/alternate pairs, body wording/href identity, FAQ/claim/schema parity, member navigation retention, exact source scope, author/byline, localized jurisdictions, metadata, images, search and discoverability. Mutation tests intentionally corrupt temporary fixtures; they do not edit the candidate. Whole four-builder repeated output must remain byte-identical.
+
+The neutral OG PNGs are committed static inputs. `expansion/create_og_assets.swift` is their original editable Mac-only generator; Linux CI does not invoke AppKit or need fonts. Do not reuse the legacy course-only og.png or theory illustration for unrelated guides.
+
+The new 64 ordinary header/footer member links return to the current canonical article. Explicit named-course destinations stay with their course. Existing member/auth files, old article content, home and Finder logic are not rewritten. No forms or real submissions were introduced. The legacy author/feedback/claim-registry gaps are not represented as solved by this expansion.
+
+`expansion/INDEXING-REQUESTS.json` begins pending and is not proof of any submission. Search Console, Bing and IndexNow actions require actual owner access and response evidence; the builder performs none and creates no new key. Record real receipts separately after the new URLs are live.

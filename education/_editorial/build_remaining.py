@@ -14,3 +14,13 @@ for a in out:
  if not a['dateModified']:continue
  u='https://jaemispace.com/'+a['path'].removesuffix('index.html');s,n=re.subn(r'(<url>\s*<loc>'+re.escape(u)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',lambda m:m.group(1)+a['dateModified']+m.group(2),s);assert n==1
 sm.write_text(s);(HERE/'remaining-build-manifest.json').write_text(json.dumps({'pages':out},indent=2)+'\n');print('BUILT',len(out),'remaining pages; navigation and contextual links, no blanket policy recertification')
+
+# Explicit expansion runs last in the existing four-builder pipeline.
+from expansion import build_expansion
+expanded=build_expansion()
+expanded_hashes={row['path']:row['sha256']for row in expanded}
+# Keep the existing publisher guard accepting its own last final hub output.
+for row in out:
+ if row['path']in expanded_hashes:row['sha256']=expanded_hashes[row['path']]
+(HERE/'remaining-build-manifest.json').write_text(json.dumps({'pages':out},indent=2)+'\n')
+print('EXPANSION BUILT:32new topics,64localeURLs; explicit172indexables/150articles')
