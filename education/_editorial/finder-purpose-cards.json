@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "checked_on": "2026-12-19",
+  "purpose": "Short per-school facts for nearest-three cards; no personal catchment/eligibility verdict",
+  "cards": [
+    {
+      "catchment_verdict": "unknown_not_checked",
+      "personal_eligibility_verdict": null,
+      "checked_on": "2026-12-19",
+      "official_checker": "https://schools.buckinghamshire.gov.uk/school-admissions/nearest",
+      "official_checker_intake": 2027,
+      "unknown_intakes_default": "No final criteria or personal verdict carried forward from a neighbouring intake",
+      "separate_application_tasks": [
+        "Test registration",
+        "Home council school-place application",
+        "School-specific evidence if required"
+      ],
+      "mk_home_application": "https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/school-admissions/starting-secondaryupper-school-september-2027",
+      "test_registration_recovery": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/register-for-the-secondary-transfer-test/",
+      "school_id": "eng-137344",
+      "urn": 137344,
+      "name": "Royal Latin School",
+      "gender": "Mixed",
+      "nation": "England",
+      "year_group": "Year 7",
+      "intake": 2027,
+      "official_school_map": "https://schools.buckinghamshire.gov.uk/school-admissions/schools/137344",
+      "policy_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "out_of_catchment_application": "permitted_subject_to_qualification_and_admissions_process",
+      "route_review_status": "Policy core independently reviewed in prior tranche; new purpose card pending independent review",
+      "why": {
+        "en": "You can apply from outside catchment if the academic route and application requirements are met. Catchment is a priority category, not an absolute bar: section 6(h) allows remaining places by distance after earlier rules. A postcode search does not decide your priority or offer.",
+        "zh-HK": "符合學術資格同申請程序，可以由校網外申請。校網係優先類別，唔係絕對門檻：政策6(h)喺前面規則後按距離分配餘下學額。郵編搜尋唔會判定你嘅優先次序或offer。"
+      },
+      "priority": {
+        "en": "The ordinary route is STTS 121 or qualification by Selection Review. Outside catchment, other specific categories may still apply. The up-to-12 route at 115–120 is only for children not already deemed qualified: looked-after/previously looked-after children anywhere, or eligible continuously resident catchment Pupil Premium children. The school’s definition includes Service Premium. It is not a lower pass mark for every out-of-catchment family. Relevant 2027 catchment-priority residence is from 1 September 2026 under sections 13.1/13.2; section 6(e) has different offer-year wording, so ask the school before relying on a move.",
+        "zh-HK": "一般途徑係STTS標準化成績121，或者通過Selection Review資格覆核。校網外仍可能符合其他特定類別。最多12個115–120分途徑只畀未被評定達標嘅兒童：住任何地方嘅受照顧／曾受照顧兒童，或者符合資格、持續住校網內嘅Pupil Premium兒童；校方定義包括Service Premium。唔係所有校網外家庭都可以用較低分數。2027相關校網優先按13.1／13.2由2026年9月1日起持續實住；6(e)另有派位年寫法，靠搬屋取得優先之前要向校方對清。"
+      },
+      "next_step": {
+        "en": "Check your exact address using the Council’s 2027 checker, then read the school’s 2027 policy. MK residents use Milton Keynes for the school-place application; test registration is separate. The ordinary 2027 test, CAF and 31 October 2026 entitlement-evidence deadlines have passed. Use the official late/recovery routes and ask about late evidence; no retained priority or place is guaranteed.",
+        "zh-HK": "用議會2027工具核對確實住址，再睇校方2027政策。住MK經Milton Keynes申請學位，報考另外處理。2027正常報考、CAF學位申請同2026年10月31日資格證明限期已過；要用正式逾期／補救途徑，遲交證明要問清，唔保證保留優先或有位。"
+      },
+      "source_locators": [
+        {
+          "url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+          "locator": "PDF pp3–5: sections5–6(b),(c),(h); footnote2"
+        },
+        {
+          "url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+          "locator": "PDF pp8–9: sections13.1–13.3 residence/SIF; compare section6(e) wording on PDFp4"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1NV1uARg2QXTZnjuBFwFbN491Xr8PxK5i/view?usp=sharing",
+          "locator": "PDF pp3–5: sections5–6(b),(c),(h), footnote2; confirms broad out-of-catchment route also present for2028, but current2027checker is not2028verification"
+        }
+      ],
+      "2028": {
+        "policy_status": "adopted cover16November2026; full PDF read",
+        "policy_url": "https://drive.google.com/file/d/1NV1uARg2QXTZnjuBFwFbN491Xr8PxK5i/view?usp=sharing",
+        "broad_out_of_catchment_route": "same remaining-distance route explicitly present section6(h); qualification/application conditions remain",
+        "catchment_lookup": "Current official checker says2027, so2028personal catchment/priority remains unverified",
+        "SIF": "2028allcatchment/verification requirement must not inherit2027request-only copy"
+      },
+      "residence_warning": "Royal address section6(e) versus13.1/13.2 wording conflict retained; get school clarification before relying on a move."
+    },
+    {
+      "catchment_verdict": "unknown_not_checked",
+      "personal_eligibility_verdict": null,
+      "checked_on": "2026-12-19",
+      "official_checker": "https://schools.buckinghamshire.gov.uk/school-admissions/nearest",
+      "official_checker_intake": 2027,
+      "unknown_intakes_default": "No final criteria or personal verdict carried forward from a neighbouring intake",
+      "separate_application_tasks": [
+        "Test registration",
+        "Home council school-place application",
+        "School-specific evidence if required"
+      ],
+      "mk_home_application": "https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/school-admissions/starting-secondaryupper-school-september-2027",
+      "test_registration_recovery": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/register-for-the-secondary-transfer-test/",
+      "school_id": "eng-136884",
+      "urn": 136884,
+      "name": "Aylesbury Grammar School",
+      "gender": "Boys",
+      "nation": "England",
+      "year_group": "Year 7",
+      "intake": 2027,
+      "official_school_map": "https://schools.buckinghamshire.gov.uk/school-admissions/schools/136884",
+      "policy_url": "https://www.ags.bucks.sch.uk/wp-content/uploads/2026/06/Admissions-Policy-2027-Determined-on-5-December-2025.pdf",
+      "out_of_catchment_application": "permitted_for_qualifying_boys_subject_to_admissions_process",
+      "route_review_status": "Independent primary review supports broad out-of-catchment application; latest purpose card wording pending review",
+      "why": {
+        "en": "Qualifying boys can apply from outside catchment: the 2027 policy’s final category is “all other boys”. Catchment and eligible sibling/staff/other categories affect priority. Being nearby or outside Bucks does not decide an offer.",
+        "zh-HK": "達標男生可以由校網外申請：2027政策最後一個類別係其他所有男生。校網、合資格兄弟姊妹／教職員子女等類別會影響優先次序；近學校或住Bucks以外都唔會直接判定offer。"
+      },
+      "priority": {
+        "en": "Ordinary qualification is STTS 121 or Selection Review. The six limited 115–120 places have specific looked-after or catchment Pupil Premium conditions; a general out-of-catchment applicant cannot assume that exception. Relevant 2027 home/catchment-distance priority uses 1 September 2026 residence and previous-home access conditions. Read the exact home-address and evidence rules.",
+        "zh-HK": "一般要求STTS121或者Selection Review。最多六個115–120分學額有指定受照顧或校網Pupil Premium條件；一般校網外申請人唔可以假設適用。2027相關住址／校網距離優先用2026年9月1日居住及舊居使用權條件；要查完整住址同證明規則。"
+      },
+      "next_step": {
+        "en": "Use the 2027 official address checker and AGS policy. Keep test registration separate from the home-council school application. Normal 2027 deadlines are past; MK residents use MK’s applicable late route and Bucks’ test-recovery advice.",
+        "zh-HK": "用2027官方住址工具同AGS政策。報考同住址議會學位申請分開；2027正常限期已過，MK居民查MK適用逾期申請同Bucks報考補救。"
+      },
+      "source_locators": [
+        {
+          "url": "https://www.ags.bucks.sch.uk/wp-content/uploads/2026/06/Admissions-Policy-2027-Determined-on-5-December-2025.pdf",
+          "locator": "PDF pp2–5: sections3–7; especially5.1.10 allotherboys; pp6–8latertransferseparate"
+        }
+      ],
+      "2028": {
+        "policy_status": "explicit draft on current primary index/PDF, not final",
+        "policy_url": "https://www.ags.bucks.sch.uk/admissions/policy/",
+        "no_final_criteria_inference": true
+      }
+    },
+    {
+      "catchment_verdict": "unknown_not_checked",
+      "personal_eligibility_verdict": null,
+      "checked_on": "2026-12-19",
+      "official_checker": "https://schools.buckinghamshire.gov.uk/school-admissions/nearest",
+      "official_checker_intake": 2027,
+      "unknown_intakes_default": "No final criteria or personal verdict carried forward from a neighbouring intake",
+      "separate_application_tasks": [
+        "Test registration",
+        "Home council school-place application",
+        "School-specific evidence if required"
+      ],
+      "mk_home_application": "https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/school-admissions/starting-secondaryupper-school-september-2027",
+      "test_registration_recovery": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/register-for-the-secondary-transfer-test/",
+      "school_id": "eng-136845",
+      "urn": 136845,
+      "name": "Sir Henry Floyd Grammar School",
+      "gender": "Mixed",
+      "nation": "England",
+      "year_group": "Year 7",
+      "intake": 2027,
+      "official_school_map": "https://schools.buckinghamshire.gov.uk/school-admissions/schools/136845",
+      "policy_url": "https://www.sirhenryfloyd.co.uk/docs/Policies/Admissions_and_Accessibility/Approved_2027_Admissions_policy_/SHFGS_Admissions-Policy-September-2027.pdf",
+      "out_of_catchment_application": "permitted_subject_to_qualification_and_admissions_process",
+      "route_review_status": "Independent primary review supports broad out-of-catchment application; distance-definition conflict now explicit",
+      "why": {
+        "en": "Qualified children can apply from outside catchment. The 2027 policy allocates remaining places by distance after earlier priority rules and explicitly discusses out-of-county FSM/PP applicants. This is not a promise of a place or an immediate-transfer fast route.",
+        "zh-HK": "達標兒童可以由校網外申請。2027政策喺前面優先規則後按距離派餘下學額，亦明確講到外郡FSM／PP申請人。呢個唔係有位承諾，亦唔等於符合即時插班快路。"
+      },
+      "priority": {
+        "en": "Ordinary qualification is STTS 121 or Selection Review. Up to six EXTRA places use 110–120 for eligible Free School Meals/Pupil Premium at the Year 6 autumn SCHOOL census, with specific evidence/application rules. Do not substitute another school’s 115–120 rule. Relevant 2027 catchment/address priority uses 1 September 2026 genuine residence and requested continuity evidence.",
+        "zh-HK": "一般要求STTS121或者Selection Review。最多六個額外學額用110–120分，按Year6秋季學校普查時嘅Free School Meals／Pupil Premium資格，同指定證明／申請規則。唔好套用其他學校115–120規則。2027相關校網／住址優先用2026年9月1日起真實居住，並可要求持續居住證明。"
+      },
+      "next_step": {
+        "en": "Check the official 2027 address result and policy; use the home council for the school-place application and separate test route. Normal 2027 deadlines, including 31 October 2026 FSM/PP evidence, are past. Ask the school/Council about your applicable late route and measurement: section 3 and section 10.10 describe the distance start/end points differently.",
+        "zh-HK": "查官方2027住址結果同政策；學位經住址議會，報考另做。2027正常限期，包括2026年10月31日FSM／PP證明，都已過。要向校方／議會問適用逾期途徑同距離量法：政策3同10.10對起點／校門寫法有差異。"
+      },
+      "source_locators": [
+        {
+          "url": "https://www.sirhenryfloyd.co.uk/docs/Policies/Admissions_and_Accessibility/Approved_2027_Admissions_policy_/SHFGS_Admissions-Policy-September-2027.pdf",
+          "locator": "PDF pp3–6: sections2–3, remainingdistance and outofcountyFSM/PP; section10.10 distance definition; section6.3 immediate transfer is different branch"
+        }
+      ],
+      "distance_definition_conflict": {
+        "section3": "Home front door to nearest of three main entrances",
+        "section10_10": "OS ADDRESS-POINT to nearest open gate",
+        "public_display": "Official measurement needs clarification; do not present one exact formula as settled"
+      },
+      "immediate_transfer_limit": "Section6.3 movers INTOCATCHMENT since annual round and underPAN timing/assessment conditions; not the broad Year7 out-of-catchment application route",
+      "2028": {
+        "policy_status": "not located on reviewed linked school Policies/Admissions pages; not a universal nonexistence claim",
+        "policy_url": "https://www.sirhenryfloyd.co.uk/Policies/",
+        "no_final_criteria_inference": true
+      }
+    },
+    {
+      "catchment_verdict": "unknown_not_checked",
+      "personal_eligibility_verdict": null,
+      "checked_on": "2026-12-19",
+      "official_checker": "https://schools.buckinghamshire.gov.uk/school-admissions/nearest",
+      "official_checker_intake": 2027,
+      "unknown_intakes_default": "No final criteria or personal verdict carried forward from a neighbouring intake",
+      "separate_application_tasks": [
+        "Test registration",
+        "Home council school-place application",
+        "School-specific evidence if required"
+      ],
+      "mk_home_application": "https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/school-admissions/starting-secondaryupper-school-september-2027",
+      "test_registration_recovery": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/register-for-the-secondary-transfer-test/",
+      "school_id": "eng-136846",
+      "urn": 136846,
+      "name": "Aylesbury High School",
+      "gender": "Girls",
+      "nation": "England",
+      "year_group": "Year 7",
+      "intake": 2027,
+      "official_school_map": "https://schools.buckinghamshire.gov.uk/school-admissions/schools/136846",
+      "policy_url": "https://www.ahs.bucks.sch.uk/attachments/download.asp?file=138&type=pdf",
+      "out_of_catchment_application": "unknown_school_specific_policy_not_fully_verified",
+      "route_review_status": "PARTIAL only; school policy/page source-access503gap remains",
+      "why": {
+        "en": "We have not completed this school’s full current policy check. Its Council record identifies girls’ admission, but postcode or distance cannot decide whether an individual child can apply or which priority applies. Do not read an unknown result as “cannot apply”.",
+        "zh-HK": "呢間學校完整現行政策未完成核對。議會資料列明收女生，但郵編或距離唔會判定個別兒童可唔可以申請或屬邊個優先類別。未知唔等於唔可以申請。"
+      },
+      "priority": {
+        "en": "Use the official Council map/address checker and school policy for the chosen intake. Detailed qualification exceptions, address rules and priority remain unverified in this packet because the school policy/late-entry pages did not load in source checks.",
+        "zh-HK": "按入學年份用官方議會地圖／住址工具同校方政策。今次校方政策／遲入學頁未能讀取，詳細學術例外、住址同優先規則仍未核實。"
+      },
+      "next_step": {
+        "en": "Open the official Council school record and linked school policy. Confirm the applicable intake and actual application route with the school/Council before relying on a deadline.",
+        "zh-HK": "開官方議會學校資料同校方政策連結；靠限期行動之前，向校方／議會對清入學年份同真正申請途徑。"
+      },
+      "source_locators": [
+        {
+          "url": "https://schools.buckinghamshire.gov.uk/school-admissions/schools/136846",
+          "locator": "Accessible school metadata; girls and2027PAN189. Does not substitute for complete policy."
+        }
+      ],
+      "2028": {
+        "policy_status": "primary search index labels draft; full primary page/PDF inaccessible",
+        "no_final_criteria_inference": true
+      }
+    }
+  ],
+  "integration_rules": [
+    "Nearest three within selected radius1/2/3/5/10/20miles, stableID tie ordering; separate true no nearby matches from source unavailable.",
+    "Distance is proximity only and its origin precision must be explicit.",
+    "Do not show2027facts as final2028rules.",
+    "Outside catchment must not map to cannot apply. Unknown must not map to eligible/ineligible.",
+    "Child qualification, actual residence/evidence and cohort are unknown unless appropriately verified; no real child data collected here.",
+    "No geometry redistribution/API production dependency is authorised by this research.",
+    "All card copy pending final purpose integration review; Royal accepted v1 profile bytes untouched."
+  ]
+}
