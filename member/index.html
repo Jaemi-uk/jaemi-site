@@ -77,7 +77,7 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
 .gwrap{margin-bottom:14px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:8px;border:2px solid #D7DEEA;border-radius:12px;background:#fff;color:#1F1F1F;font:600 16px var(--body,Inter,sans-serif);cursor:pointer}.gbtn:hover{border-color:#9AA8C2}.gbtn:focus-visible{outline:3px solid #5BE49B;outline-offset:2px}.or{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:#6B7690;font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:#D7DEEA}
 
 /* Cancellation remains visible outside all sign-up/login/verification forms. */
-.auth-cancel-row{margin:0 0 18px}.auth-cancel-row a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:2px solid #667493;border-radius:12px;color:inherit;text-decoration:none;font-weight:700;overflow-wrap:anywhere}.auth-cancel-row a:focus-visible,.auth-cancel-top:focus-visible{outline:3px solid #FFD400;outline-offset:3px}.auth-cancel-top{margin-left:8px;white-space:nowrap}@media(max-width:430px){.auth-cancel-top{padding:8px!important;font-size:13px}.auth-cancel-row a{text-align:center}}
+.auth-cancel-row{margin:18px 0 0;text-align:center}.auth-cancel-row a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:8px 4px;color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.auth-cancel-row a:focus-visible{outline:3px solid #3D7BFF;outline-offset:3px;border-radius:4px}
 </style>
 <script>window.jtrack=function(e,p){try{if(localStorage.getItem("jrg-consent")==="yes"){(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}}catch(x){}};</script>
 </head>
@@ -86,7 +86,6 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
 <header class="top"><div class="wrap">
  <a class="logo" href="/education/" aria-label="Jaemi Education"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm">Jaemi <i>Education</i></span></a><span class="beta">BETA</span>
  <span id="acct" data-no-guest="1" style="margin-left:auto"></span>
- <a class="auth-cancel-top tb" data-member-cancel href="/education/"><span data-l="zh">← 取消</span><span data-l="en">← Cancel</span></a>
  <a class="tb" style="margin-left:0" id="lg" href="https://jaemispace.com/member/zh/" hreflang="zh-HK"><span data-l="en">繁體·香港</span><span data-l="zh">English</span></a>
 </div></header>
 <main><div class="wrap grid">
@@ -163,7 +162,6 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
   </ul>
  </div>
  <div class="card">
-  <p class="auth-cancel-row"><a data-member-cancel id="cancel" href="/education/"><span data-l="zh">取消，返回之前頁面</span><span data-l="en">Cancel and return to the previous page</span></a></p>
   <p class="prev" id="prev" hidden><span data-l="zh">呢個係預覽版：真正登記同登入（包括 Google）要喺 jaemispace.com 先用到。</span><span data-l="en">This is a preview. Real sign-up and log-in (Google too) only work on jaemispace.com.</span></p>
   <p class="ctx" id="ctx" hidden></p>
   <div class="gwrap">
@@ -212,6 +210,7 @@ input[type=password]:focus{border-color:var(--mint);outline:none;box-shadow:0 0 
    <a id="back" href="/education/life-in-the-uk/"><span data-l="zh">返去上堂 →</span><span data-l="en">Go to your lessons →</span></a>
    <p><button class="lnk" type="button" id="out"><span data-l="zh">登出</span><span data-l="en">Log out</span></button></p>
   </div>
+  <p class="auth-cancel-row"><a data-member-cancel id="cancel" href="/education/"><span data-l="zh">取消，返上一頁</span><span data-l="en">Cancel and go back</span></a></p>
  </div>
 </div></main>
 <footer class="ft"><div class="wrap">© 2026 Jaemi Space. <span data-l="zh">Beta 試用版。</span><span data-l="en">Beta version.</span> <a href="/member/privacy/"><span data-l="zh">私隱政策</span><span data-l="en">Privacy</span></a> · <a href="mailto:hello@jaemispace.com?subject=Jaemi%20Member" rel="nofollow">hello@jaemispace.com</a></div> · <a href="https://jaemispace.com/" target="_blank" rel="noopener noreferrer"><span data-l="zh">Jaemi Space 主頁</span><span data-l="en">Jaemi Space home</span></a></footer>

@@ -38,7 +38,9 @@ assert articles==86
 for f in ['member/account.js','member/return.js']:
  r=subprocess.run(['node','--input-type=module','--check'],input=(ROOT/f).read_text(),capture_output=True,text=True);assert r.returncode==0,r.stderr
 for lang in ['','zh/']:
- page=(ROOT/('member/'+lang+'index.html')).read_text();assert page.count('data-member-cancel')==2
+ page=(ROOT/('member/'+lang+'index.html')).read_text();assert page.count('data-member-cancel')==1
+ assert 'auth-cancel-top'not in page,'Cancel must not appear in the page header'
+ assert page.index('id="cancel"')>max(page.rindex('</form>'),page.index('id="done"')),'Cancel belongs below the authentication content'
  for attributes,code in re.findall(r'<script([^>]*)>(.*?)</script>',page,re.S):
   if code.strip()and'application/ld+json'not in attributes:
    r=subprocess.run(['node','--input-type=module','--check'],input=code,capture_output=True,text=True);assert r.returncode==0,r.stderr
