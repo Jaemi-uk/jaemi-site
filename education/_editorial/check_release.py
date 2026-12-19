@@ -35,6 +35,20 @@ for url in urls:
   assert internal,'No contextual internal teaching link '+path
   assert any('/zh/'in u for u in internal)if'/zh/'in path else any('/zh/'not in u for u in internal),'No same-language teaching link '+path
 assert articles==86
+for path in ['education/index.html','education/zh/index.html']:
+ page=(ROOT/path).read_text()
+ assert 'practicalTasks'not in page and 'task-chooser'not in page,'Removed question block must not return'
+ assert 'aria-label="Course facts"'not in page,'Course facts must not be a platform-wide banner'
+ assert page.index('id="course"')<page.index('id="guides"')<page.index('<section class="mission"'),'Show courses and knowledge before mission'
+ assert '一世記得'not in page and 'Needed for settlement and citizenship.'not in page,'Avoid unsupported universal claims'
+ desc=re.search(r'<meta name="description" content="([^"]+)"',page).group(1)
+ og=re.search(r'<meta property="og:description" content="([^"]+)"',page).group(1)
+ assert desc==og,'Homepage and share-preview descriptions disagree'
+ assert 'id="next-course"'in page,'Course vote needs its own direct target'
+ for href,label in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',page,re.S):
+  if 'Vote for the next course'in label or '下一個課程投票'in label or '投票揀下一個課程'in label:assert href=='#next-course','Course vote link lands at wrong section'
+ assert 'come up again and again'not in page and '考試成日問'not in page,'Unsupported question-frequency claim'
+
 for f in ['member/account.js','member/return.js']:
  r=subprocess.run(['node','--input-type=module','--check'],input=(ROOT/f).read_text(),capture_output=True,text=True);assert r.returncode==0,r.stderr
 for lang in ['','zh/']:
