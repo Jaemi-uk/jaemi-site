@@ -73,6 +73,21 @@ for a in topics:
   assert len(hubs)==2 and len({str(h)for h in hubs})==2
   assert url in(ROOT/('education/'+('zh/'if lang=='zh'else'')+'llms.txt')).read_text()
   for source in a['sources']:assert html.escape(source['url'],quote=True)in s
+# Practical content must precede promotion/disclaimers in every locale/category hub.
+for lang in ['en','zh']:
+ prefix='education/'+('zh/'if lang=='zh'else'')+'topics/'
+ for tail in ['']+[c+'/'for c in plan['categories']]:
+  path=prefix+tail+'index.html';s=(ROOT/path).read_text();main=re.search(r'<main\b.*?</main>',s,re.S)[0]
+  assert main.count('data-expansion-list="true"')==1,'Expected one content-first hub marker: '+path
+  start=main.index('data-expansion-list="true"');cta=main.index('<div class="cta">');disclaimer=main.index('<p class="note">')
+  assert start<cta<disclaimer,'Hub content must precede course CTA and disclaimer: '+path
+  cards=list(re.finditer(r'<a\b[^>]*class="[^"]*\bac\b[^>]*>',main))
+  assert cards and all(m.start()<cta for m in cards),'Guide cards appear after promotion: '+path
+  if not tail:
+   editorial='<p class="kk">'+('我哋點樣寫指南'if lang=='zh'else'How we write our guides')+'</p>'
+   more='<p class="kk">'+('更多指南'if lang=='zh'else'More guides')+'</p>'
+   assert main.index(more)<start<main.index(editorial)<cta,'Global content must precede editorial explanation and course CTA'
+
 # Global search result cards and its literal data index must remain aligned and complete.
 for lang in ['en','zh']:
  p=ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/index.html');s=p.read_text();m=re.search(r'\bI=(\[.*?\])(?=,cs=)',s,re.S);assert m;records=json.loads(m[1]);assert len(records)==75,'Search index must contain all75articleintents'

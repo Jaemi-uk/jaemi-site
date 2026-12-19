@@ -203,12 +203,17 @@ def update_hub(page,path,topics,claims,baseline,plan):
  newcards=''.join(card(a,lang,claims)for a in additions)
  if cat is None:
   page=append_div(page,lambda a:a.get('id')=='sra',newcards)
-  page=append_div(page,lambda a:a.get('id')=='main','<section data-expansion-list="true"><h2>'+('更多實用指南'if zh else'More practical walkthroughs')+'</h2><div class="grid3">'+newcards+'</div></section>')
+  marker='<p class="kk">'+('我哋點樣寫指南'if zh else'How we write our guides')+'</p>'
+  assert page.count(marker)==1,'Expected hub editorial marker missing'
+  content='<section data-expansion-list="true"><h2>'+('更多實用指南'if zh else'More practical walkthroughs')+'</h2><div class="grid3">'+newcards+'</div></section>'
+  page=page.replace(marker,content+marker,1)
   match=re.search(r'\bI=(\[.*?\])(?=,cs=)',page,re.S);assert match,'Expected global search index missing'
   index=json.loads(match[1]);index +=[{'t':render(a['locales'][lang]['h1'],lang,claims),'q':plain(render(' '.join([a['locales'][lang]['h1'],a['locales'][lang]['lead'],a['category'].replace('-',' '),a['slug'].replace('-',' '),a['goal']]),lang,claims)).lower()}for a in additions]
   page=page[:match.start(1)]+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+page[match.end(1):]
  else:
   if newcards:page=append_div(page,lambda a:a.get('class')=='grid3',newcards)
+  assert '<div class="grid3">'in page,'Expected category guide grid missing'
+  page=page.replace('<div class="grid3">','<div class="grid3" data-expansion-list="true">',1)
   old=baseline['category_counts'][cat];new=counts[cat]
   # Only explicit guide-count wording; never blanket numeric substitutions.
   for oldtext,newtext in [(f'{old} free guides',f'{new} free guides'),(f'{old} guides',f'{new} guides'),(f'{old}篇',f'{new}篇'),(f'{old} 篇',f'{new} 篇')]:page=page.replace(oldtext,newtext)

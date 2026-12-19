@@ -43,6 +43,13 @@ class ExpansionTests(unittest.TestCase):
    def drop_schema(s):
     m=re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S);obj=json.loads(m[1]);coll=next(x for x in obj['@graph']if x['@type']=='CollectionPage');coll['mainEntity']['itemListElement']=[x for x in coll['mainEntity']['itemListElement']if x['url']!=url];return s[:m.start(1)]+json.dumps(obj,ensure_ascii=False)+s[m.end(1):]
    changes=[('stale_visible_hub_count',hub,lambda s:s.replace('75 guides · 7 topics · free to read','43 guides · 7 topics · free to read')),('wrong_membership_return',article,lambda s:s.replace('return='+quote(url,safe=''),'return='+quote('https://jaemispace.com/education/life-in-the-uk/',safe=''),1)),('unbound_XML_namespace',sitemap,lambda s:s.replace(' xmlns:xhtml="http://www.w3.org/1999/xhtml"','')),('missing_baseline_url',sitemap,lambda s:re.sub(r'<url>\s*<loc>'+re.escape(baseurl)+r'</loc>.*?</url>','',s,flags=re.S)),('unexpected_url',sitemap,lambda s:s.replace('</urlset>','<url><loc>https://jaemispace.com/education/topics/unplanned/</loc></url></urlset>')),('orphan',hub,lambda s:re.sub(r'<a\b[^>]*href="'+re.escape(rel)+r'"[^>]*>.*?</a>','',s,flags=re.S)),('collection_schema_mismatch',hub,drop_schema),('rewritten_teaching_href',article,lambda s:re.sub(r'(<div class="abody">)(.*?)(<h2 id="related">)',lambda m:m[1]+re.sub(r'href="/education/([^"]+)"','href="'+rel+'"',m[2],count=1)+m[3],s,flags=re.S)),('rendered_body_missing_links',article,lambda s:re.sub(r'(<div class="abody">)(.*?)(<h2 id="related">)',lambda m:m[1]+re.sub(r'<a\b[^>]*>(.*?)</a>',r'\1',m[2],flags=re.S)+m[3],s,flags=re.S))]
+   # Both locales and both global/category routes must reject content-after-CTA.
+   def move_marker_after_cta(s):
+    s=s.replace(' data-expansion-list="true"','',1)
+    return s.replace('<p class="note">','<span data-expansion-list="true"></span><p class="note">',1)
+   for locale in ['', 'zh/']:
+    for tail in ['', 'driving/']:
+     changes.append(('late_content_'+locale+tail,Path('education/'+locale+'topics/'+tail+'index.html'),move_marker_after_cta))
    for name,path,change in changes:
     with self.subTest(name=name):
      p=root/path;original=p.read_text();p.write_text(change(original));m=json.loads(original_manifest)
