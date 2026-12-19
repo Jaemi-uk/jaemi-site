@@ -1,0 +1,113 @@
+{
+  "verified_on": "2026-12-19",
+  "claims": {
+    "trinity_b1_fee": {
+      "value": "160",
+      "unit": "GBP",
+      "source": "https://seltsupport.trinitycollege.com/support/solutions/articles/202000088051-how-much-does-a-b1-exam-cost-",
+      "applicability": "Trinity GESEGrade5 UKSELT, base exam fee, optional products excluded",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "trinity_b2_fee": {
+      "value": "170",
+      "unit": "GBP",
+      "source": "https://www.trinitycollege.com/qualifications/selt",
+      "applicability": "Trinity GESEGrade7 UKSELT base fee; confirm checkout",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "b1_minutes": {
+      "value": "10",
+      "unit": "minutes",
+      "source": "https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5",
+      "applicability": "Trinity GESEGrade5 format only",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "b2_minutes": {
+      "value": "15",
+      "unit": "minutes",
+      "source": "https://www.trinitycollege.com/qualifications/SELT/B2-GESE-grade-7",
+      "applicability": "Trinity GESEGrade7 format only",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "nmc_evaluation_fee": {
+      "value": "167",
+      "unit": "GBP",
+      "source": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/how-to-guide/check-ready/costs/",
+      "applicability": "Internationalinitialqualificationevaluation; non-refundable; increased1Oct2026",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "nmc_cbt_fee": {
+      "value": "83",
+      "unit": "GBP",
+      "source": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/how-to-guide/check-ready/costs/",
+      "applicability": "Both CBTparts firstsitting; not all partialresits",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "nmc_osce_fee": {
+      "value": "794",
+      "unit": "GBP",
+      "source": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/how-to-guide/check-ready/costs/",
+      "applicability": "FullfirstOSCE; training/travel/visa excluded",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "nmc_registration_fee": {
+      "value": "182",
+      "unit": "GBP",
+      "source": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/how-to-guide/check-ready/costs/",
+      "applicability": "Initialinternationalregistrationapplication fee; notannualregistration",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "nmc_total": {
+      "value": "1,226",
+      "unit": "GBP",
+      "source": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/how-to-guide/check-ready/costs/",
+      "applicability": "Evaluation+firstCBT+firstOSCE+initialregistration only; noextras/resits",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "cbt_a_resit": {
+      "value": "50",
+      "unit": "GBP",
+      "source": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/how-to-guide/check-ready/costs/",
+      "applicability": "NumeracyPartAonlyresit",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "cbt_b_resit": {
+      "value": "70",
+      "unit": "GBP",
+      "source": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/how-to-guide/check-ready/costs/",
+      "applicability": "ClinicalPartBonlyresit",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    },
+    "osce_partial_resit": {
+      "value": "397",
+      "unit": "GBP",
+      "source": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/how-to-guide/check-ready/costs/",
+      "applicability": "Resit7orfewerfailedOSCEstations",
+      "verified_on": "2026-12-19",
+      "jurisdiction": "United Kingdom",
+      "review_interval_days": 30
+    }
+  }
+}

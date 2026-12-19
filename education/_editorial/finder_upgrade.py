@@ -47,7 +47,8 @@ def upgrade(page,zh):
  keys=['id','national_id','name','nation','authority','official_url','official_record_url','status','classification','latitude','longitude','source_date','postcode','address','town','entry_route_note']
  embedded_directory={'coverage':directory['coverage'],'schools':[{k:v for k,v in x.items()if k in keys}for x in directory['schools']]}
  embedded_areas={k:v for k,v in areas.items()if k!='districts'};embedded_areas['districts']=[{k:v for k,v in x.items()if k in ['district','latitude','longitude','included_centroids']}for x in areas['districts']]
- js=(HERE/'finder-helper.js.template').read_text().replace('__DIRECTORY_JSON__',json.dumps(embedded_directory,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__AREA_JSON__',json.dumps(embedded_areas,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+ profiles=[json.loads(f.read_text())for f in sorted((HERE/'school-profiles').glob('*.json'))]
+ js=(HERE/'finder-helper.js.template').read_text().replace('__SCHOOL_PROFILES_JSON__',json.dumps(profiles,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__PROFILE_HELPER__',(HERE/'finder-royal-latin.js.template').read_text()).replace('__DIRECTORY_JSON__',json.dumps(embedded_directory,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__AREA_JSON__',json.dumps(embedded_areas,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
  page=page.replace('</body>','<script>\n'+js+'\n</script>\n</body>')
  nav='<nav class="gjump" aria-label="'+('本頁內容'if zh else'On this page')+'"><a href="#finderHelper">'+('搵學校'if zh else'Find schools')+'</a><a href="#checkedExamples">'+('已核對收生例子'if zh else'Checked admissions examples')+'</a><a href="#planningSheets">'+('準備工作紙'if zh else'Planning worksheets')+'</a></nav>'
  page,n=re.subn(r'<nav class="gjump".*?</nav>',nav,page,count=1,flags=re.S);assert n==1
