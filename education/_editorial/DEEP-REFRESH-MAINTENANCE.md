@@ -1,0 +1,16 @@
+# Practical English-test and NMC guide sources
+
+Four existing URLs are refreshed through `build_corrections.py`, using the same unknown-upstream-output guard and publisher base templates already in `corrections.json`. Do not publish generated HTML alone: install the complete source patch, new helper, content, value registry, tests and updated manifest together.
+
+- `deep-refreshes.json`: original English/Hong Kong Cantonese explanations, sections, FAQ, titles, descriptions and actual modified dates. Literal action links belong at the relevant step. B1/B2 fork must remain before the B1-only booking example.
+- `deep-refresh-facts.json`: date/source/applicability for12 numerical values. Rendered body, fact boxes, at-a-glance table, examples and FAQ/schema use these tokens. NMCcomponent/total arithmetic is checked before rendering. Updating a fee requires actual primary-source review, including whether the price is a base fee, combined product, optional item, initial registration or annual retention fee.
+- `deep_refresh.py`: renders inside the current guide template, preserves all existing body anchor IDs and replaces both TOCs. It does not submit any user data, call a government API at runtime or modify member/account code.
+- `test_deep_refresh.py`: a mocked fee reaches body/facts/table/FAQ/schema in both languages; a source date reaches Article metadata and compact public update badge; unrelated publisher content is unchanged. Fixture values stay in memory and are never published.
+
+Run the existing complete source build and gate sequence in README. Also inspect all four rendered guides at actual narrow/mobile/tablet/desktop widths and follow public action links. A local source pass is not proof of correct production caches or a successful booking.
+
+Known integration limit: the public `facts.v1.json` API currently covers the earlier3UKVI/GPclaims. The12values here are a new local source registry for the four refreshed guides, not an announced expansion of that API. Migrate explicitly if desired: combine registries and usedBymaps, update contract/tests and watch coverage before claiming these values are in the public API. The existing5source daily watch does not yet monitor NMC or Trinity. Recommended extra watches are current NMCcosts, NMCOSCEprovider list and TrinitySELTfees; changed text needs editorial interpretation, never an automatic fee/rule rewrite.
+
+Source cautions on19December2026: the detailed NMCcosts page gives£1226 and notes1October2026increase, while an international overview still has a stale£1170summary. Current nursing OSCEproviders are3, after Northumbria and Oxford Brookes closures in2026. Use the detailed current route source, not a convenient older overview. Ulster’s booking page has inconsistent cancellation wording; a reader should confirm the applicable current terms before payment. NMCCBTID rules and immigrationSELTID rules are separate.
+
+Publishing claims remain scoped: route assessment first, no individual eligibility decision, no promise of employment/visa/test pass, no universalB1orB2level and no blanket two-year expiry. Every external/action link opens a new tab as requested, without visible new-tab announcements. One compact public update date, no public edit-history list. Full evidence/change/retest log stays in the private handoff and Git.
