@@ -144,7 +144,7 @@ function syncTimeline(selected){
 function recoveryLinks(){return [
  [dual('England: official schools directory','英格蘭：官方學校名冊'),'https://get-information-schools.service.gov.uk/'],
  [dual('England: apply through the correct authority','英格蘭：查正確申請機構'),'https://www.gov.uk/schools-admissions/how-to-apply'],
- [dual('Northern Ireland: EA admissions','北愛爾蘭：EA 收生'),'https://www.eani.org.uk/parents/pupil-applications-and-grants/admissions'],
+ [dual('Northern Ireland: EA admissions','北愛爾蘭：EA 收生'),'https://www.eani.org.uk/parents/admissions/post-primary-admissions-guide'],
  [dual('Scotland: choose a school','蘇格蘭：揀學校'),'https://www.mygov.scot/choose-school-for-child'],
  [dual('Wales: admissions and appeals','威爾斯：收生同上訴'),'https://www.gov.wales/school-admissions-and-appeals-frequently-asked-questions-html']
  ].map(([label,url])=>link(label,url)).join(' ');}
@@ -156,7 +156,7 @@ const selected=data.filter(r=>(!zone||r.zone===zone)&&(!year||String(r.y)===year
 $('resultTitle').textContent=ln?selected.length+' 個已核對例子':selected.length+' checked '+(selected.length===1?'example':'examples');
 const labels=[dual('Address','地址／校網'),dual('Assessment','考試／評估'),dual('Application','學位申請'),dual('Next step','下一步')];
 syncTimeline(selected);
-$('results').innerHTML=selected.length?selected.map(r=>'<article class="card"><span class="tag">'+esc(tr(zoneLabels[r.zone]))+'</span> <span class="tag '+(r.flag?'alert':'')+'">'+esc(r.y?String(r.y):tr(dual('Local guidance','地方指引')))+'</span><span class="tag">'+esc(tr(routes[r.r]))+'</span><h3>'+esc(tr(r.name))+'</h3>'+profile(r)+'<dl>'+r.lines.map((line,i)=>'<dt>'+esc(tr(labels[i]))+'</dt><dd>'+esc(tr(line))+'</dd>').join('')+'</dl><div class="sources">'+r.links.map(a=>'<a href="'+esc(a[1])+'" target="_blank" rel="noopener noreferrer">'+esc(tr(a[0]))+esc(tr(dual(' (opens a new tab)','（另開分頁）')))+'</a>').join('')+'</div></article>').join(''):'<div class="panel empty">'+esc(tr(dual('No checked example matches. Widen the filters, or check your home council and the named school. A missing result does not mean there is no school or no place.','暫時冇已核對例子符合。請放寬篩選，或直接查住址所屬地方政府同學校。冇結果唔代表冇學校或冇位。')))+' '+recoveryLinks()+'</div>';
+$('results').innerHTML=selected.length?selected.map(r=>'<details class="card"><summary><span class="tag">'+esc(tr(zoneLabels[r.zone]))+'</span> <span class="tag '+(r.flag?'alert':'')+'">'+esc(r.y?String(r.y):tr(dual('Local guidance','地方指引')))+'</span><span class="tag">'+esc(tr(routes[r.r]))+'</span><h3>'+esc(tr(r.name))+'</h3></summary>'+profile(r)+'<dl>'+r.lines.map((line,i)=>'<dt>'+esc(tr(labels[i]))+'</dt><dd>'+esc(tr(line))+'</dd>').join('')+'</dl><div class="sources">'+r.links.map(a=>'<a href="'+esc(a[1])+'" target="_blank" rel="noopener noreferrer">'+esc(tr(a[0]))+esc(tr(dual(' (opens a new tab)','（另開分頁）')))+'</a>').join('')+'</div></details>').join(''):'<div class="panel empty">'+esc(tr(dual('No checked example matches. Widen the filters, or check your home council and the named school. A missing result does not mean there is no school or no place.','暫時冇已核對例子符合。請放寬篩選，或直接查住址所屬地方政府同學校。冇結果唔代表冇學校或冇位。')))+' '+recoveryLinks()+'</div>';
 }
 for(const e of ['q','zone','year','route'])$(e).addEventListener(e==='q'?'input':'change',render);
 $('lang').addEventListener('click',()=>{ln=1-ln;initialise();});
