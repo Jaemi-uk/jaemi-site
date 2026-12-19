@@ -1,6 +1,6 @@
 # Grammar School Finder & Helper source
 
-This upgrade adds a directory discovery layer to the existing bilingual Finder, retaining14checked route examples and six school-specific2027profiles separately. It does not turn229directory records into229verified admission policies.
+This upgrade adds a directory discovery layer to the bilingual Finder. There are 14 retained route examples and seven school-specific 2027 profiles. The Royal Latin profile is stored separately from the 14 legacy routes. Directory listing does not mean all 229 admissions policies have been checked.
 
 ## Directory and location scope
 
@@ -23,7 +23,7 @@ Run `python3 education/_editorial/build_finder.py`, then the existing release ch
 
 The checked route examples are collapsed by default. A selected directory school opens its own Details/Admissions/Timetable/Checklist panel. The helper uses school-ID plus intake for checked policy matches; it does not copy a neighbouring school's dates. NIGrammar classification alone does not prove Year8/SEAGentry; later-entry colleges must not receive a generic Year8timetable. The separate legacy NI2027EAframework example remains available and clearly scoped.
 
-Registry-reported HTTPschool URLs remain unchanged in the data snapshot. The public UI does not invent HTTPSreplacements: known six checked HTTPSschool links are reused; otherwise the official registry record is the explicit recovery route. Most NIofficial school URLs have been separately reconciled in the directory source, with any unresolved URL left null. A null or blocked destination is not inferred to be a closed school.
+Registry-reported HTTPschool URLs remain unchanged in the data snapshot. The public UI does not invent HTTPSreplacements: known checked HTTPS school links are reused; otherwise the official registry record is the explicit recovery route. Most NIofficial school URLs have been separately reconciled in the directory source, with any unresolved URL left null. A null or blocked destination is not inferred to be a closed school.
 
 ## Worksheets
 
@@ -48,3 +48,14 @@ Readers can enter a UK-format full postcode or an outward postcode district, in 
 Format acceptance does not establish that an individual postcode is allocated or corresponds to a reader’s home. Distance remains from the approximate district reference. A visible EN/ZH notice states “Using the MK8 district reference, not your home” (with the chosen district). Syntax-invalid input, incomplete full input, accepted-format unknown district, unavailable district data and BT licensing-unavailable remain distinct. GIR 0AA is recognised as exceptional syntax and falls back as an unavailable GIR reference because this snapshot contains no GIR district point. BT full postcodes are reduced to BT district and retain the unavailable/licensing branch.
 
 Primary format references: GOV.UK Design System address guidance accepts case/spacing variations (https://design-system.service.gov.uk/patterns/addresses/); government CJS Data Standards Catalogue v6, postcode section, documents the six outward/inward shapes, letter constraints and GIR exception (https://assets.publishing.service.gov.uk/media/5e3853baed915d095784f4e4/cjs-data-standards-catalogue-6.pdf). This is format checking, not a Royal Mail address validation service.
+
+
+## Royal Latin: seventh checked 2027 profile
+
+The accepted source is `school-profiles/royal-latin-profile.v1.json` (SHA-256 `51eb614e6ee77a17f1d2965c3f886638770a75b39357fbbebf9515d624c0e60c`). `finder_upgrade.py` embeds it separately; `finder-royal-latin.js.template` renders its scoped actions. `finder-records.json` stays at 14 legacy routes. Checked-profile matching is by school ID and 2027 intake, not a generic Buckinghamshire route. No directory/API values or revision change.
+
+Royal Latin has a year-group selector in each helper panel. Year 7 shows the limited 12-place 115–120 route with its categories, source/date conflicts, request-only 2027 SIF, correct home-authority/MK recovery, official practice/access links, fee uncertainty and next checkpoints. Year 8 uses Council late transfer and the post-qualification Induction Form returned directly to school before Council decision; Years 9–11 use the school-linked assessment, with 15 school days described only as notification of the test date. Joining before September 2027 requires the policy actually covering that date. Checklist ticks are isolated by school, intake and Royal Latin year-group route.
+
+The 2028 Year 7 panel is policy/planning only, does not earn a checked-intake badge, and explains all-catchment/additional-verification SIF requirements. It retains the Council May–June window and holds the school PDF’s exact registration day and inconsistent sixth-form date. Other 2028 year groups stay unsupported. There is no fabricated SIF/evidence deadline, catchment verdict, late-test entitlement, vacancy or offer guarantee.
+
+Run the existing helper suite and full release gates after regeneration. Parent browser checks must cover EN/HK school selection, year-group/intake switches, date/conflict readability, official-link destinations, keyboard/mobile flow and print layout. No applicant form or real child data is needed.
