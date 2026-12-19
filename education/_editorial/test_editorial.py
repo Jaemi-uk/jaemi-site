@@ -29,7 +29,7 @@ class EditorialTests(unittest.TestCase):
    (h/'facts.json').write_text(json.dumps(registry))
    subprocess.run(['python3',str(h/'build_articles.py')],check=True,capture_output=True)
    for a in data['articles']:
-    page=(root/a['path']).read_text();self.assertIn('Substantive update: 2026-12-20'if a['lang']=='en'else'最後實質更新：2026-12-20',page);facts=re.search(r'<div class="facts">.*?(?=<h2 id="who")',page,re.S).group();table=re.search(r'<h2 id="glance">.*?</table>',page,re.S).group();body=re.search(r'<h2 id="who">.*?(?=<h2 id="example")',page,re.S).group();faq=re.search(r'<h2 id="faq">.*?(?=<div class="src")',page,re.S).group()
+    page=(root/a['path']).read_text();self.assertIn('data-last-updated="2026-12-20"',page);facts=re.search(r'<div class="facts">.*?(?=<h2 id="who")',page,re.S).group();table=re.search(r'<h2 id="glance">.*?</table>',page,re.S).group();body=re.search(r'<h2 id="who">.*?(?=<h2 id="example")',page,re.S).group();faq=re.search(r'<h2 id="faq">.*?(?=<div class="src")',page,re.S).group()
     schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',page,re.S).group(1));faq_schema=next(x for x in schema['@graph']if x['@type']=='FAQPage');self.assertEqual(next(x for x in schema['@graph']if x['@type']=='Article')['dateModified'],'2026-12-20')
     for k in a['claim_ids']:
      value=registry['claims'][k]['value']
@@ -50,7 +50,7 @@ class EditorialTests(unittest.TestCase):
    page=root/a['path'];page.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/a['path'],page)
    shutil.copy2(ROOT/'education/sitemap.xml',root/'education/sitemap.xml')
    subprocess.run(['python3',str(h/'build_corrections.py')],check=True,capture_output=True)
-   output=page.read_text();self.assertIn('Substantive update: 2026-12-20',output)
+   output=page.read_text();self.assertIn('data-last-updated="2026-12-20"',output)
    schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',output,re.S).group(1))
    self.assertEqual(next(x for x in schema['@graph']if x['@type']=='Article')['dateModified'],'2026-12-20')
 

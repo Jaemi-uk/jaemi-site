@@ -1,8 +1,29 @@
 """Shared presentation/content additions applied by every source builder."""
 from pathlib import Path
 import html,json,re
+from datetime import date
 HERE=Path(__file__).resolve().parent;LINKS=json.loads((HERE/'common-links.json').read_text())
 PAY={'cscs-card-hse-test','nmc-test-overseas-nurses','cloud-ai-certificates','choose-the-right-english-test','english-for-settlement','check-if-a-job-requires-a-licence','forklift-certificate-new-employer'}
+def clean_public_presentation(page,modified_date,zh,show_date=False):
+ # Kenny: links keep new-tab behaviour without visible announcements.
+ for phrase in (' (opens a new tab)',' (opens in a new tab)','(opens a new tab)','(opens in a new tab)','（另開分頁）','(另開分頁)','另開分頁'):
+  page=page.replace(phrase,'')
+ page=re.sub(r'<span class="new">\s*</span>','',page)
+ # Keep detailed change logs in private handoffs, never in the reader's article.
+ page=re.sub(r'<section\b[^>]*class="editorial-history"[^>]*>.*?</section>','',page,flags=re.S)
+ page=re.sub(r'<section class="panel"><h2>(?:Update history|更新紀錄)</h2>.*?</section>','',page,flags=re.S)
+ page=re.sub(r'<li><a href="#updates">.*?</a></li>','',page,flags=re.S)
+ if show_date:
+  def badge(m):
+   attrs=re.sub(r'\sdata-last-updated="[^"]*"','',m.group(1))
+   d=date.fromisoformat(modified_date)
+   label=('更新日期：'+str(d.year)+'年'+str(d.month)+'月'+str(d.day)+'日')if zh else('Updated '+str(d.day)+' '+d.strftime('%B %Y'))
+   return '<span'+attrs+' data-last-updated="'+modified_date+'">'+label+'</span>'
+  page=re.sub(r'<span([^>]*class="ok"[^>]*)>.*?</span>',badge,page,count=1,flags=re.S)
+ page=re.sub(r'(Updated: [0-9-]+) · Added practical task choices\.',r'\1',page)
+ page=re.sub(r'(更新：[0-9-]+) · 新增按實際任務揀指南。',r'\1',page)
+ return page
+
 def enrich(page,path,summary=None,modified_date='2026-12-19'):
  zh='/zh/'in path;guide=path in LINKS;modified=False
  page=re.sub(r'/member/account\.js\?v=[a-zA-Z0-9_-]+','/member/account.js?v=20261219-return',page)
@@ -49,11 +70,6 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
   if path.split('/')[-2]in PAY:
    s='<section class="payment-card"><h2>'+('付款前先記錄證據'if zh else'Record the evidence before paying')+'</h2><p>'+('用 '+ '<a href="/education/downloads/before-you-pay-card.csv" target="_blank" rel="noopener noreferrer">付款前工作卡（另開分頁）</a>'+'，喺自己裝置記低用途、決定機構、準確資格／版本、地區、日期、必需定優先、豁免、認可中心、ID、全部費用同退款。未確認就寫「未準備好付款」，問返該機構；唔好填身份文件或者真實個人資料。'if zh else'Use the <a href="/education/downloads/before-you-pay-card.csv" target="_blank" rel="noopener noreferrer">before-you-pay worksheet (opens a new tab)</a> on your own device. Record the purpose, decision-maker, exact credential/version, nation, date, required versus preferred status, exemptions, centre, ID, all-in cost and refund rules. Mark unknowns “not ready to pay” and ask the responsible organisation. Do not enter identity documents or real personal data.')+'</p></section>'
    page=page.replace('<h2 id="checklist">',s+'<h2 id="checklist">',1);modified=True
-  if 'class="editorial-history"'not in page:
-   pub=re.search(r'"datePublished":\s*"([^"]+)"',page);pub=pub.group(1)if pub else'2026-12-18'
-   change=summary or('新增同語言實際下一步連結，保留原有官方來源核對日期。'if zh else'Added a same-language practical next step; original source-check dates remain visible.')
-   history='<section class="editorial-history"><h2>'+('更新紀錄'if zh else'Update history')+'</h2><p>'+('首次發布：'if zh else'Published: ')+pub+' · '+('最後實質更新：'if zh else'Substantive update: ')+modified_date+'</p><p>'+html.escape(change)+'</p></section>'
-   marker='</div></div><p class="kk">';assert marker in page,path;page=page.replace(marker,history+marker,1);modified=True
   page=page.replace('Real-life example','Worked example').replace('真實例子','示範例子')
   def schema(m):
    o=json.loads(m.group(1))
@@ -65,4 +81,5 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
   link='<p class="reader-return"><a href="https://jaemispace.com/">'+('Jaemi Space 主頁'if zh else'Jaemi Space home')+'</a></p>'
   page=page.replace('</footer>',link+'</footer>',1)if'</footer>'in page else page.replace('</body>',link+'</body>',1)
  page=page.replace('</style>','\n/* Shared editorial navigation and task references. */\n.reader-return{text-align:center;padding:12px}.reader-return a{display:inline-flex;align-items:center;min-height:44px;color:inherit}.related-step,.payment-card,.editorial-history{margin:24px 0;padding:18px;border:1px solid #cbd8df;border-radius:14px}.related-step a,.payment-card a{overflow-wrap:anywhere}.editorial-history p{font-size:14px}\n</style>',1)
+ page=clean_public_presentation(page,modified_date,zh,show_date=guide)
  return page,modified

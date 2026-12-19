@@ -51,17 +51,15 @@ for a in DATA['articles']:
  for u in re.findall(r'href="(https://[^"]+)"',body):
   if not u.startswith('https://jaemispace.com/')and u not in urls:urls.append(u)
  source='<div class="src" id="sources"><b>'+('官方資料同操作入口'if zh else'Official guidance and action services')+'</b><ul>'+''.join('<li><a href="'+html.escape(u,quote=True)+'" target="_blank" rel="noopener noreferrer">'+html.escape(u.replace('https://',''))+('（另開分頁）'if zh else' (opens a new tab)')+'</a></li>'for u in urls)+'</ul></div>'
- pub=re.search(r'"datePublished":\s*"([^"]+)"',base).group(1)
- update='<section class="editorial-history" id="updates" data-editorial-refresh="20261219-v2"><h2>'+('更新紀錄'if zh else'Update history')+'</h2><p>'+('首次發布：'if zh else'Published: ')+pub+' · '+('最後實質更新：'if zh else'Substantive update: ')+TODAY+' · '+('官方資料核對：'if zh else'Official guidance checked: ')+a['source_checked']+'</p><p>'+html.escape(a['update_zh'if zh else'update_en'])+'</p></section>'
- inner=render(facts(base))+body+h('<p>'+example+'</p>','example','示範例子'if zh else'Worked example')+h('<ul class="mis">'+''.join('<li><span>'+html.escape(x)+'</span></li>'for x in mistakes)+'</ul>','mistakes','常見錯誤'if zh else'Common mistakes')+h(checklist,'checklist','完成檢查清單'if zh else'Completion checklist')+cta+glance+h(questionhtml,'faq','常見問題'if zh else'Common questions')+source+update
+ inner=render(facts(base))+body+h('<p>'+example+'</p>','example','示範例子'if zh else'Worked example')+h('<ul class="mis">'+''.join('<li><span>'+html.escape(x)+'</span></li>'for x in mistakes)+'</ul>','mistakes','常見錯誤'if zh else'Common mistakes')+h(checklist,'checklist','完成檢查清單'if zh else'Completion checklist')+cta+glance+h(questionhtml,'faq','常見問題'if zh else'Common questions')+source
  start=base.index('<div class="abody">')+len('<div class="abody">');end=base.index('</div></div><p class="kk">',start)
  page=base[:start]+inner+base[end:]
- labels=[('facts','重點數字'if zh else'Key facts'),('who','由呢度開始'if zh else'Start here'),('steps','準備同操作'if zh else'Prepare and act'),('example','示範例子'if zh else'Worked example'),('mistakes','常見錯誤'if zh else'Common mistakes'),('checklist','完成檢查'if zh else'Completion check'),('glance','一覽表'if zh else'At a glance'),('faq','常見問題'if zh else'Common questions'),('sources','官方來源'if zh else'Official sources'),('updates','更新紀錄'if zh else'Update history')]
+ labels=[('facts','重點數字'if zh else'Key facts'),('who','由呢度開始'if zh else'Start here'),('steps','準備同操作'if zh else'Prepare and act'),('example','示範例子'if zh else'Worked example'),('mistakes','常見錯誤'if zh else'Common mistakes'),('checklist','完成檢查'if zh else'Completion check'),('glance','一覽表'if zh else'At a glance'),('faq','常見問題'if zh else'Common questions'),('sources','官方來源'if zh else'Official sources')]
  toc='<ol>'+''.join('<li><a href="#'+i+'">'+l+'</a></li>'for i,l in labels)+'</ol>'
  page=re.sub(r'(<details class="tocm"><summary>.*?</summary>)<ol>.*?</ol>',lambda m:m.group(1)+toc,page,count=1,flags=re.S)
  page=re.sub(r'(<nav aria-label="(?:In this guide|本篇內容)"><b>.*?</b>)<ol>.*?</ol>',lambda m:m.group(1)+toc,page,count=1,flags=re.S)
  authority='NHS'if topic=='gp'else'GOV.UK'
- page=re.sub(r'<span class="ok">.*?</span>','<span class="ok">✓ '+('官方資料已核對：'if zh else'Guidance checked: ')+authority+' · '+a['source_checked']+'</span>',page,count=1,flags=re.S)
+ page=re.sub(r'<span class="ok">.*?</span>','<span class="ok" data-editorial-refresh="20261219-v2">'+('更新：'if zh else'Updated: ')+TODAY+'</span>',page,count=1,flags=re.S)
  minutes=max(4,math.ceil((len(text(inner))/400 if zh else len(text(inner).split())/200)))
  page=re.sub(r'<span>⏱.*?</span>','<span>⏱ '+str(minutes)+(' 分鐘讀完'if zh else' min read')+'</span>',page,count=1)
  def schema(m):
