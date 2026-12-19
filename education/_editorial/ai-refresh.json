@@ -1,0 +1,277 @@
+{
+  "schema_version": "draft-content-1",
+  "status": "editorial draft; not published; needs parent template integration and independent QA",
+  "articles": [
+    {
+      "id": "chatgpt-search-verify-live-information",
+      "locale": "en",
+      "target_path": "education/topics/ai-and-tech/chatgpt-search-verify-live-information/index.html",
+      "action": "replace article body and corresponding title/description/TOC/key-facts/FAQ/schema; preserve template navigation, account widget and reader-return",
+      "title": "Check an AI answer before you use it",
+      "description": "A practical source-checking walkthrough: split claims, open the official page, record evidence and separate confirmed facts from unknowns.",
+      "applicability": "Global checking/comparison skill; provider web/computer instructions are explicitly scoped; local legal/admissions/tax issues require their own source.",
+      "modified": "2026-12-19",
+      "source_checked": "2026-12-19",
+      "body_markdown": "A confident answer and a list of links can still be wrong. In this guide, you will check two ordinary software claims, keep a small evidence table, and finish with an answer you can explain yourself. The same habit helps with courses, product information and workplace questions in any country. The rules for an actual school, visa or professional registration still need their own local official source.\n\n**You will finish with:** a table that separates what is supported, what is contradicted and what is still unknown. You do not need a paid AI plan. If web search is unavailable, use the source-first route below.\n\n## 1. Get ready\n\nHave a browser, somewhere to type notes and one specific question. A paper notebook is fine. Use the fictional practice claims below; do not upload someone’s documents or sign into their account. For work information, check your organisation’s rules and approved tools first. Removing a name does not automatically make confidential information safe to share. <a href=\"https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance\" target=\"_blank\" rel=\"noopener noreferrer\">Read the product’s current data guidance.</a>\n\nCopy this blank row into your notes:\n\n| Exact claim | Product/device/place/date | Official page | Supporting sentence or section | Decision | What remains unknown |\n|---|---|---|---|---|---|\n| Write one claim only | Be specific | Paste the real URL | Record a short note | Supported / contradicted / unknown | Next check |\n\nA source is the organisation responsible for the service or rule. For Google Docs instructions, begin with Google’s help pages. For an admissions deadline, begin with the named school or authority for that intake. A blog summarising another page can help you understand it, but it is not the final evidence for the rule.\n\n## 2. Split the question into checkable claims\n\nHere are two deliberately incorrect **practice claims**, not instructions to follow:\n\n- **A:** “On a computer, Google Docs only saves after you press a Save button.”\n- **B:** “Hiding a Google Sheets tab makes its contents private from everyone you share the spreadsheet with.”\n\nDo not ask the AI to check an entire paragraph at once. Give each statement its own row. If an answer also says a service is free, available on an iPhone or valid in a particular country, those are separate claims.\n\n## 3. Choose your route\n\n**With ChatGPT web search:** open <a href=\"https://chatgpt.com/\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT</a>. On the web, open a chat, select **+ → Web search**, enter the prompt below and send it. The current <a href=\"https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT search instructions</a> explain the available controls and limits. If your interface differs, use that help page; do not assume typing “search” proves that a search happened. A new chat is not a guaranteed reset of memory or workspace context; see <a href=\"https://help.openai.com/en/articles/8590148-memory-in-chatgpt\" target=\"_blank\" rel=\"noopener noreferrer\">the current memory guidance</a>.\n\n**Without web search, or without an AI account:** open the two official pages in step 4 yourself. Copy only the relevant public paragraph into your notes, then compare it with the claim. An AI tool can help explain that supplied text, but must not pretend it checked the live web. This route completes the same task.\n\n> Check these two practice claims about Google Docs/Sheets on a computer: [paste A and B]. Use Google’s official help pages. For each claim, give the exact URL, the relevant section and whether it is supported, contradicted or still unknown. Keep computer and phone instructions separate. If you cannot access a page or search, say so. Do not invent a quotation, URL or result. Do not sign in, change sharing or submit anything.\n\nThe prompt is a request, not a guarantee. You still perform the checks below.\n\n## 4. Open the actual pages and check their scope\n\nOpen <a href=\"https://support.google.com/docs/answer/49114?hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">Google’s create, save and download guide</a>. Find **Save a file**. It explains that changes are saved automatically while online; offline access has separate setup. Your row A should therefore say **contradicted for the stated online computer case**, with offline behaviour left as a separate condition. Do not generalise this to every app called a document editor.\n\nNext open <a href=\"https://support.google.com/docs/answer/1218656?hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">Google’s protected and hidden sheets guide</a>. Find the warnings about security and hidden sheets. Hiding is not an access-control method; someone with the shared file may still access hidden content. Row B is **contradicted**. Do not test this with a real sensitive workbook. The safe next step for confidential material is to review the actual sharing permissions and your organisation’s policy, not to hide more tabs.\n\nCheck the page title, product, device tab and applicability. If you are using Android or iPhone/iPad, follow the device-specific help link on the page rather than guessing that the computer menu exists on your phone. A page’s update date alone does not prove that every claim in an AI answer is current.\n\n## 5. Compare the AI answer with your evidence table\n\n| Claim | Result from the official guidance | What you may conclude |\n|---|---|---|\n| A: a Save button is required | Google Docs explains online automatic saving | This claim is wrong for the online computer case |\n| B: hidden tab means private | Google Sheets explains hiding/protection limitations | Hiding is not sufficient to protect confidential content |\n\nIf the AI agrees but gives the wrong section, fix the evidence row. If it gives a quotation you cannot find, mark that quotation **unverified**. If a source cannot be opened, keep the result **unknown** and try the provider’s own help navigation. A failed page fetch is not proof that the claim is false.\n\nA useful follow-up is: “Your claim says X, but this official section says Y. Revise only that claim, preserve the conditions and list what is still unknown.” Asking “Are you sure?” is much less specific.\n\n## 6. Finish and reuse it\n\nYou are done when you can point to the exact official section for each conclusion, explain its limits and identify any remaining question. Keep the URL and date in your private notes. You have not completed a legal application, changed a sharing permission or certified the whole product by finishing this exercise.\n\nFor your next task, use <a href=\"/education/topics/ai-and-tech/compare-quotes-with-chatgpt/\" target=\"_blank\" rel=\"noopener noreferrer\">the quote-comparison walkthrough</a> to check AI arithmetic as well as its wording. For the school-admissions example behind the older version of this lab, continue to <a href=\"/education/topics/school-and-family/apply-for-school-place-mid-year/\" target=\"_blank\" rel=\"noopener noreferrer\">the mid-year school-place guide</a>; its England-specific rules remain separate from this global checking skill.\n\n## If you get stuck\n\n- **The page is missing or asks you to sign in:** start at the provider’s official help site and search the page title. Do not enter credentials into an unfamiliar copy of the site.\n- **Two official pages disagree:** compare product version, device, country and dates. Keep both URLs and ask the responsible organisation which applies before acting.\n- **The question affects health, immigration, money or a child’s placement:** use the responsible professional or authority for the decision. An AI summary or completed evidence table is not their approval.\n- **The AI cannot read your link:** give it a short relevant public excerpt, identify its source and ask about only that excerpt. Do not call this a live-source check.\n\n## Completion check\n\n- [ ] One claim per row, with the applicable product/device/place/date.\n- [ ] I opened the primary page and found the relevant section myself.\n- [ ] Supported, contradicted and unknown are kept separate.\n- [ ] I did not share real sensitive documents or treat an AI answer as approval.\n",
+      "source_ids": [
+        "google-docs",
+        "google-sheets",
+        "chatgpt-search",
+        "data-controls",
+        "memory"
+      ],
+      "migration_notes": "Remove obsolete school-only main example on verification page; keep internal link to school guide. Retain UK fictional quote arithmetic but explicitly bound tax/currency; remove unverified historic live-model execution claim. Update visibleFAQ/schema/key facts/related cards together. No date-history section or visible new-tab announcement.",
+      "key_facts": [
+        {
+          "value": "3",
+          "label": "possible claim-check results"
+        },
+        {
+          "value": "1",
+          "label": "claim per evidence row"
+        },
+        {
+          "value": "2",
+          "label": "fictional practice claims"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Do several citations prove an answer?",
+          "answer": "No. Open each source that matters and check the exact claim and conditions."
+        },
+        {
+          "question": "Must I use ChatGPT?",
+          "answer": "No. The source-first method works in a browser and notebook. Other AI products have their own controls and limits."
+        },
+        {
+          "question": "What if the answer is partly right?",
+          "answer": "Split it. A true general statement can still be wrong for your device, country, application route or date."
+        },
+        {
+          "question": "Is this a test of a live AI response?",
+          "answer": "No. The claims and expected reasoning are an editorial practice exercise checked against the linked provider guidance. No claim is made that every model or account returned the same answer."
+        }
+      ],
+      "reading_time_note": "Recalculate header reading-time estimate after template integration; retire the existing5-minute task-completion framing. No fixed completion guarantee.",
+      "expected_original_h1": "Use ChatGPT search, then check the source yourself",
+      "lang": "en",
+      "keywords": "AI fact checking, official sources, Google Docs, Google Sheets, web search",
+      "expected_upstream_body_sha256": "eb1043dd71e3a5b25539cc82a21ce1a07d175607d8cd8b35e2a6574a87d041b5",
+      "related_title_aliases": [
+        "Use ChatGPT search, then check the source yourself",
+        "Check an AI answer before you use it"
+      ]
+    },
+    {
+      "id": "chatgpt-search-verify-live-information",
+      "locale": "zh-HK",
+      "target_path": "education/zh/topics/ai-and-tech/chatgpt-search-verify-live-information/index.html",
+      "action": "replace article body and corresponding title/description/TOC/key-facts/FAQ/schema; preserve template navigation, account widget and reader-return",
+      "title": "AI 答得好肯定？用之前，自己核對一次",
+      "description": "由拆開 AI 嘅說法到開官方來源，逐步記低證據，分清楚支持、相反同未確認。附電腦版例子、冇搜尋功能時嘅做法，同完成檢查。",
+      "applicability": "Global checking/comparison skill; provider web/computer instructions are explicitly scoped; local legal/admissions/tax issues require their own source.",
+      "modified": "2026-12-19",
+      "source_checked": "2026-12-19",
+      "body_markdown": "AI 答得流暢，仲附幾條 link，唔代表內容一定啱。呢篇用兩個日常軟件例子，同你由頭做一次：拆開要查嘅說法、開官方資料、記低證據，最後分清楚邊啲已確認、邊啲仍然未知。呢個方法喺邊個國家都用得；真係查升學、簽證或者專業註冊，就要另外揀返當地負責機構嘅資料。\n\n**做完會有乜？** 一張你自己睇得明、解釋得返嘅核對表。唔使買付費 AI 計劃；冇網頁搜尋功能，一樣可以跟下面嘅「自己開來源」路線做。\n\n## 1. 先準備好\n\n你要有瀏覽器、可以記筆記嘅地方，同一個講得清楚嘅問題。用紙筆都得。今次只用下面嘅練習說法，唔好上載其他人嘅文件或者登入佢哋嘅戶口。公司資料要先睇公司規則同獲准用嘅工具；剷咗個名，唔等於份資料就唔再保密。<a href=\"https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance\" target=\"_blank\" rel=\"noopener noreferrer\">先睇產品而家點處理你提供嘅資料。</a>\n\n先喺筆記抄低呢幾欄：\n\n| 要核對嘅一句說話 | 產品／裝置／地區／日期 | 官方網址 | 支持說法嘅段落 | 結論 | 仲有乜未知 |\n|---|---|---|---|---|---|\n| 每行只寫一項 | 寫清楚範圍 | 貼真實網址 | 記低重點 | 支持／相反／未確認 | 下一步查乜 |\n\n「來源」係負責嗰個服務或者規則嘅機構。例如查 Google Docs 點操作，就由 Google 說明開始；查入學限期，就搵該校、該屆嘅正式政策。其他文章可以幫你理解，但最後要對返負責機構嘅原文。\n\n## 2. 將問題拆細\n\n下面係兩句**刻意寫錯嘅練習說法**，唔係叫你照做：\n\n- **A：**「喺電腦用 Google Docs，撳咗儲存掣先會儲存。」\n- **B：**「將 Google Sheets 一個分頁隱藏，所有獲分享試算表嘅人就睇唔到入面資料。」\n\n唔好成段交畀 AI，叫佢一口氣話啱唔啱。每句各開一行。如果答案仲講咗免費、iPhone 用到、某個國家適用，呢幾項都要分開核對。\n\n## 3. 揀一條做法\n\n**用 ChatGPT 網頁搜尋：** 開 <a href=\"https://chatgpt.com/\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT</a>。網頁版開對話後，喺輸入框揀 **+ → Web search**，貼下面段提示再送出。功能位置同限制可睇 <a href=\"https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT 官方搜尋說明</a>。你個畫面唔同就跟官方說明搵；淨係打咗「幫我搜尋」，唔等於佢真係查過。開新對話亦唔等於一定清晒記憶或者工作區設定，詳情睇 <a href=\"https://help.openai.com/en/articles/8590148-memory-in-chatgpt\" target=\"_blank\" rel=\"noopener noreferrer\">而家嘅記憶功能說明</a>。\n\n**冇搜尋功能，或者唔想開 AI 戶口：** 直接開第 4 步兩個官方頁面，將相關公開段落記落筆記，自己對返每句說法。你可以叫 AI 幫手解釋嗰段文字，但唔好當佢已經查咗最新網頁。呢條路線一樣做到今次練習。\n\n> 幫我核對以下兩句關於電腦版 Google Docs／Sheets 嘅練習說法：[貼 A 同 B]。只用 Google 官方說明。逐項列出準確網址、相關章節，同支持／相反／未確認嘅結論。電腦同手機操作分開。你開唔到網頁或者冇搜尋功能就講明，唔好作引文、網址或結果。唔好登入、改分享權限或者提交任何資料。\n\n呢段提示只係要求，唔係保證。下面幾步仍然要你親手做。\n\n## 4. 真係開條 link，睇啱唔啱用\n\n開 <a href=\"https://support.google.com/docs/answer/49114?hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">Google 建立、儲存同下載檔案說明</a>，搵 **Save a file**。官方說明講到連線時會自動儲存；離線使用另有設定。所以 A 行應該寫：**以連線嘅電腦版情況計，說法相反**。離線情況另外記，唔好推論所有文書軟件都一樣。\n\n再開 <a href=\"https://support.google.com/docs/answer/1218656?hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">Google 保護同隱藏工作表說明</a>，搵保安同隱藏分頁嘅提示。隱藏唔係限制存取權限嘅方法；獲分享份檔案嘅人仍然可能攞到隱藏內容。所以 B 行都係**相反**。唔好攞真實保密工作表試。涉及機密，下一步係核對實際分享權限同公司規則，唔係再隱藏多幾個分頁。\n\n留意頁面標題、產品、裝置選項同適用情況。如果你用 Android、iPhone 或 iPad，就揀頁面提供嘅相應操作說明，唔好估電腦嘅選單一定喺手機出現。見到更新日期，亦唔代表 AI 整段答案都已經核實。\n\n## 5. 對返 AI 答案，唔好淨係對答案有冇一樣\n\n| 練習說法 | 官方資料講乜 | 可以落嘅結論 |\n|---|---|---|\n| A：要撳儲存掣 | Google Docs 說明連線時自動儲存 | 呢個連線電腦版例子，A 錯 |\n| B：隱藏就等於保密 | Google Sheets 說明隱藏／保護嘅限制 | 唔可以靠隱藏保護機密資料 |\n\nAI 結論一樣，但指錯段落？你都要改返證據。佢話原文有一句，你搵唔到？嗰句引文就標做**未核實**。網頁開唔到，先留作**未知**，再由官方網站內部搵說明；開唔到唔代表個說法一定錯。\n\n可以咁追問：「你話 X，但官方呢段講 Y。只修正呢一項，保留適用條件，再列仲有乜未知。」呢個問法比「你肯定？」具體得多。\n\n## 6. 點先算做完？\n\n每個結論，你都指得返邊個官方章節支持、講得出限制，同知道仲有乜未查，就完成今次練習。網址同核對日留喺自己筆記。呢張表唔等於你已經完成任何申請、改好權限，或者核實咗成個產品。\n\n下一步可以試 <a href=\"/education/zh/topics/ai-and-tech/compare-quotes-with-chatgpt/\" target=\"_blank\" rel=\"noopener noreferrer\">比較報價練習</a>，連 AI 計數都自己驗一次。想睇返舊練習入面嘅英格蘭插班例子，就去 <a href=\"/education/zh/topics/school-and-family/apply-for-school-place-mid-year/\" target=\"_blank\" rel=\"noopener noreferrer\">學年中途申請學位指南</a>；嗰篇嘅地區規則，同今次全球通用嘅查證技巧要分清楚。\n\n## 卡住咗可以點？\n\n- **網頁唔見咗，或者要求登入：** 由官方說明首頁搜尋個頁面名。唔好喺唔熟悉嘅仿冒網站填密碼。\n- **兩個官方頁面講法唔同：** 對產品版本、裝置、地區同日期。存低兩條網址，做決定前向負責機構問清楚邊個適用。\n- **關乎健康、移民、金錢或者小朋友學位：** 決定要交返相關專業人士或負責機構。AI 摘要同核對表都唔係佢哋嘅批准。\n- **AI 讀唔到條 link：** 只提供一小段相關公開文字，寫清楚出處，再問嗰段講乜。唔好叫呢個做最新網頁核對。\n\n## 完成前剔一次\n\n- [ ] 每行只查一項，適用產品／裝置／地區／日期寫清楚。\n- [ ] 我自己開咗官方來源，搵到相關段落。\n- [ ] 支持、相反、未知冇混埋一齊。\n- [ ] 我冇分享真實敏感文件，亦冇當 AI 答案係正式批准。\n",
+      "source_ids": [
+        "google-docs",
+        "google-sheets",
+        "chatgpt-search",
+        "data-controls",
+        "memory"
+      ],
+      "migration_notes": "Remove obsolete school-only main example on verification page; keep internal link to school guide. Retain UK fictional quote arithmetic but explicitly bound tax/currency; remove unverified historic live-model execution claim. Update visibleFAQ/schema/key facts/related cards together. No date-history section or visible new-tab announcement.",
+      "key_facts": [
+        {
+          "value": "3",
+          "label": "個核對結果：支持、相反、未知"
+        },
+        {
+          "value": "1",
+          "label": "行只查一項說法"
+        },
+        {
+          "value": "2",
+          "label": "句刻意寫錯嘅練習說法"
+        }
+      ],
+      "faq": [
+        {
+          "question": "附咗幾條來源，仲使唔使自己睇？",
+          "answer": "要。重要嘅結論，逐條開返來源，對實際說法同條件。"
+        },
+        {
+          "question": "一定要用 ChatGPT？",
+          "answer": "唔使。瀏覽器加筆記已經做到；其他 AI 產品有自己嘅功能同限制。"
+        },
+        {
+          "question": "半啱半錯點算？",
+          "answer": "拆開。大方向啱，唔代表你嘅裝置、地區、申請類別或者日期都啱用。"
+        },
+        {
+          "question": "今次係咪測過所有 AI 都會咁答？",
+          "answer": "唔係。呢個係按官方資料設計嘅編輯練習，唔代表每個模型、戶口或版本都答過同一個結果。"
+        }
+      ],
+      "reading_time_note": "Recalculate header reading-time estimate after template integration; retire the existing5-minute task-completion framing. No fixed completion guarantee.",
+      "expected_original_h1": "用 ChatGPT 搜尋，再自己對來源",
+      "lang": "zh",
+      "keywords": "AI 查證, 官方來源, Google Docs, Google Sheets, 網頁搜尋",
+      "expected_upstream_body_sha256": "783473075c4ab519a6793a2d71139f6564c027fe6674292794bb5cbe221a9cdd",
+      "related_title_aliases": [
+        "用 ChatGPT 搜尋，再自己對來源",
+        "AI 答得好肯定？用之前，自己核對一次"
+      ]
+    },
+    {
+      "id": "compare-quotes-with-chatgpt",
+      "locale": "en",
+      "target_path": "education/topics/ai-and-tech/compare-quotes-with-chatgpt/index.html",
+      "action": "replace article body and corresponding title/description/TOC/key-facts/FAQ/schema; preserve template navigation, account widget and reader-return",
+      "title": "Compare quotes with AI and check the result",
+      "description": "Build and verify a quote comparison: same specification, full cost, delivery evidence, unknowns, ties and a no-eligible-offer outcome.",
+      "applicability": "Global checking/comparison skill; provider web/computer instructions are explicitly scoped; local legal/admissions/tax issues require their own source.",
+      "modified": "2026-12-19",
+      "source_checked": "2026-12-19",
+      "body_markdown": "Three prices are not necessarily three comparable offers. You need the same item or service, the right currency, the full cost and the date you actually need it. Here you will turn three fictional desk quotes into a decision table, check every sum and write the missing question before you buy. The method works in any country; the practice tax rate is invented for this exercise, not a tax rule for your location.\n\n**You will finish with:** one checked table and either a confirmed option or a clear “not ready to choose”. No purchase, supplier message or paid AI feature is required for the exercise.\n\n## 1. Prepare the decision before opening AI\n\nUse a browser, a calculator and notes. Start with the fictional quotes below. If you later use work documents, use an approved tool and get permission; prices, contract terms and business details can remain confidential after names are removed. Do not paste identity documents, payment details, children’s information or a supplier’s private correspondence into an unapproved tool. <a href=\"https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance\" target=\"_blank\" rel=\"noopener noreferrer\">Read the product’s current data guidance.</a>\n\nWrite three things at the top of your notes:\n\n1. **The same requirement:** one desk, same required size/specification and quantity. In this practice, assume all three desks meet that specification. In a real comparison, verify model, condition and included work first.\n2. **The hard limits:** delivered by Thursday; maximum **£625**, including the practice tax and delivery. No order or contact without your own later decision.\n3. **The missing facts:** write “unknown”, never zero, included or guaranteed merely because a quote is silent.\n\nFor a service, substitute a clear scope, hours, deliverables and exclusions. Do not compare a two-hour visit with a full installation as though they are the same job.\n\n## 2. Use these fictional practice quotes\n\nAll figures use GBP. **Assume a fictional 20% tax applies to both the desk and delivery in this exercise only.** Real rates, exemptions, invoice rules and delivery tax treatment must come from the actual quote and relevant tax authority; do not infer them from these numbers.\n\n| Quote | Desk before tax | Delivery before tax | Arrival | Returns |\n|---|---:|---:|---|---|\n| A | £480 | £40 | Tuesday | 30 days |\n| B | £510 | Included | Friday | 14 days |\n| C | £475 | Included | Not stated | Not stated |\n\n“Included” is stated for B and C. A blank delivery field in your own quote is different. The returns entries are fictional contract terms, not a summary of consumer law or a promise of a refund.\n\n## 3. Ask AI for a table, not a purchase\n\nOpen <a href=\"https://chatgpt.com/\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT</a> if you choose ChatGPT, or an AI tool you are allowed to use. Ordinary text chat is enough for this exercise; no search or file upload is needed. If you cannot access a tool, fill the same table yourself and continue. AI features, access and limits can vary, so do not buy a plan solely to complete this exercise.\n\nOn a computer, select and copy the prompt and table below (Ctrl+C on Windows or Command+C on Mac). Click the chat message box, paste (Ctrl+V or Command+V), then use the send control. If the service asks you to sign in, use your own account only; you can instead complete the exercise with the calculator and notes. Wait for the answer before sending a correction.\n\nPaste this prompt with the practice table:\n\n> I need one desk delivered by Thursday for no more than £625, including the practice tax and delivery. Do not buy, book, contact suppliers or fill forms. Use only the supplied fictional quotes. For this exercise only, apply 20% tax to the desk and delivery. All desks meet the required specification. Make a table showing desk, delivery, pre-tax subtotal, tax, total, arrival, returns, hard-limit status and missing information. Show the sums. Treat missing information as unknown. Separate confirmed eligible offers from conditional possibilities. Give one question that could change the decision.\n\nA new conversation does not guarantee that saved memory or workspace context is absent; see <a href=\"https://help.openai.com/en/articles/8590148-memory-in-chatgpt\" target=\"_blank\" rel=\"noopener noreferrer\">the current memory guidance</a>. Check what the answer actually used; if it introduces a fourth quote, discount, tax rule or delivery promise, remove that assumption.\n\n## 4. Check the answer with your own calculator\n\n| Quote | Subtotal | Practice tax | Total | Deadline/budget result |\n|---|---:|---:|---:|---|\n| A |480+40=520|520×0.20=104|£624|Confirmed within £625; Tuesday meets Thursday deadline|\n| B |510+0=510|510×0.20=102|£612|Confirmed too late: Friday|\n| C |475+0=475|475×0.20=95|£570|Delivery by Thursday not confirmed|\n\n**Practice conclusion:** A is the only confirmed eligible offer on the supplied facts. C might become the cheaper eligible offer if Thursday delivery is confirmed at the same total. The difference would be **£54**, not a guaranteed saving today.\n\nAsk C: “Can you confirm delivery by Thursday, the complete total including delivery and applicable tax, and the returns terms for this exact desk?” In the exercise you only draft this question. In real life, check the supplier and correct contact channel before sending it.\n\nDo not let a lower number override a hard requirement. “Not confirmed” does not mean the supplier cannot deliver; it means you do not yet have the evidence to rely on that date.\n\n## 5. Change one condition and check again\n\nNow lower the budget to **£620**, keeping Thursday unchanged. Ask the tool to update only the affected eligibility decisions.\n\n- A still costs £624, so it is £4 over the new limit.\n- B remains too late.\n- C remains unconfirmed.\n\nThe correct result is **no confirmed eligible offer**. It is useful to find this early. Do not force AI to pick something just because you asked for a winner. If two offers genuinely tie, show the tie and compare your stated secondary criteria. Do not invent a difference.\n\n## 6. Use it with a real task\n\nBefore putting actual figures into the table, check:\n\n- Same product/model or service scope, quantity, condition and region.\n- Same currency. If currencies differ, keep them separate until you have a dated exchange-rate basis and known conversion/payment fees.\n- Whether each price includes tax, delivery, compulsory extras, subscriptions and any conditions on a discount.\n- Written delivery evidence for your required date and actual destination. A generic “in stock” label is not confirmation for your order.\n- Returns/cancellation terms, quote validity and supplier identity. Separate ordinary cost from a charge that applies only if you cancel or change the order.\n\nIf a total cannot be established, record the known subtotal and the missing item. Avoid calling the quote cheapest overall. If you need current stock or a live price, AI’s recollection is not evidence; open the actual seller/service page and verify the exact variant and destination.\n\nFor help checking those links and claims, use <a href=\"/education/topics/ai-and-tech/chatgpt-search-verify-live-information/\" target=\"_blank\" rel=\"noopener noreferrer\">the AI source-checking walkthrough</a>. If your spreadsheet total disagrees, use <a href=\"/education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\" target=\"_blank\" rel=\"noopener noreferrer\">the spreadsheet-total lab</a> before copying the figures back into this decision.\n\n## If you get stuck\n\n**The AI calculated the wrong total:** point to the exact row, ask for the subtotal/tax/sum separately, and repeat it yourself. Do not pay from an AI total alone.\n\n**A supplier will not confirm a missing term:** keep it unknown and decide whether another confirmed offer meets your needs. The tool cannot settle the uncertainty for them.\n\n**The quote is an image:** use a tool only if image reading is actually available and permitted. Compare every extracted amount, decimal, date and currency with the original. Otherwise type a small approved and appropriately redacted extract yourself.\n\n**You need a legal, tax or eligibility decision:** use the responsible authority or qualified adviser for that issue. This exercise compares supplied facts; it does not determine your legal rights or tax liability.\n\n## Completion check\n\n- [ ] The offers cover the same requirement and currency basis.\n- [ ] I independently checked the arithmetic and hard limits.\n- [ ] Unknown cost/date/terms remain unknown.\n- [ ] Conditional savings, ties and no-match outcomes are labelled clearly.\n- [ ] I have written the next question; no order or message was sent by this exercise.\n",
+      "source_ids": [
+        "data-controls",
+        "memory"
+      ],
+      "migration_notes": "Remove obsolete school-only main example on verification page; keep internal link to school guide. Retain UK fictional quote arithmetic but explicitly bound tax/currency; remove unverified historic live-model execution claim. Update visibleFAQ/schema/key facts/related cards together. No date-history section or visible new-tab announcement.",
+      "key_facts": [
+        {
+          "value": "3",
+          "label": "fictional quotes compared"
+        },
+        {
+          "value": "£624",
+          "label": "A: total under the stated practice assumptions"
+        },
+        {
+          "value": "0",
+          "label": "confirmed eligible quotes when the budget is £620"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Can I just choose the lowest number?",
+          "answer": "First verify the same specification, full cost, currency, delivery and hard requirements. An unknown cost is not zero, and an unconfirmed date is not a promise."
+        },
+        {
+          "question": "Can I use my real quotation?",
+          "answer": "Only use public or properly authorised material in a tool you are allowed to use. Removing names does not automatically make commercial terms or correspondence safe to share."
+        },
+        {
+          "question": "What happens if no offer meets my requirements?",
+          "answer": "Show no confirmed eligible offer and list the missing confirmation or requirement that must change. Do not force an AI winner."
+        },
+        {
+          "question": "Is the 20% tax rate a rule for my location?",
+          "answer": "No. It is a fictional assumption for this exercise. Check the actual quote and relevant tax authority for your case."
+        }
+      ],
+      "reading_time_note": "Recalculate header reading-time estimate after template integration; retire the existing5-minute task-completion framing. No fixed completion guarantee.",
+      "expected_original_h1": "Compare three quotes with ChatGPT and pick the right one",
+      "lang": "en",
+      "keywords": "AI quote comparison, total cost, missing information, delivery deadline, fictional exercise",
+      "expected_upstream_body_sha256": "34d24193df57851cdd1358edeffb25a170c22f2b99addaf9bcae210331b5a9ba",
+      "related_title_aliases": [
+        "Compare three quotes with ChatGPT and pick the right one"
+      ]
+    },
+    {
+      "id": "compare-quotes-with-chatgpt",
+      "locale": "zh-HK",
+      "target_path": "education/zh/topics/ai-and-tech/compare-quotes-with-chatgpt/index.html",
+      "action": "replace article body and corresponding title/description/TOC/key-facts/FAQ/schema; preserve template navigation, account widget and reader-return",
+      "title": "用 AI 比較報價：計清楚，仲要知有乜未問",
+      "description": "由同一款貨、全部費用到送貨證據，逐步比較報價。附虛構例子、自己驗數同付款前要問嘅問題；未知唔亂估，冇合適選擇都講清楚。",
+      "applicability": "Global checking/comparison skill; provider web/computer instructions are explicitly scoped; local legal/admissions/tax issues require their own source.",
+      "modified": "2026-12-19",
+      "source_checked": "2026-12-19",
+      "body_markdown": "三個價錢，未必係三份可以直接比嘅報價。你要先對清楚同一件貨或同一項服務、貨幣、全部費用，同實際要用嘅日期。今次用三份虛構書枱報價，帶你整比較表、自己驗數，再寫低付款前欠邊句確認。方法喺唔同地方都用得；練習嘅稅率係假設，唔係你所在地嘅稅務規則。\n\n**做完會有乜？** 一張驗過嘅表，同一個有根據嘅選擇，或者清楚知道「而家未揀得」。今次唔使付款、聯絡商戶，亦唔使買付費 AI 功能。\n\n## 1. 未開 AI，先寫清楚你要乜\n\n準備瀏覽器、計數機同筆記。先用下面虛構資料練。如果之後處理公司報價，要用獲准工具同先攞許可；剷咗人名，價錢、合約條款同公司資料仍可能係機密。唔好將身份文件、付款資料、小朋友資料，或者供應商私人通訊貼去未獲准嘅工具。<a href=\"https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance\" target=\"_blank\" rel=\"noopener noreferrer\">先睇產品而家點處理你提供嘅資料。</a>\n\n喺筆記頂寫低三樣：\n\n1. **同一個要求：** 一張書枱，尺寸／規格同數量符合需要。練習假設三張都符合；真實比較就要先對型號、新舊狀態同包乜。\n2. **唔可以改嘅條件：** 星期四或之前送到；連練習用稅項同運費，最多 **£625**。冇你之後自己決定，唔可以落單或聯絡人。\n3. **未知就寫未知：** 報價冇寫，唔好自己當零蚊、包咗，或者已經保證。\n\n比較服務就改成清楚嘅工作範圍、時數、交付內容同唔包嘅項目。兩小時上門，同全套安裝，唔可以當同一份工咁比。\n\n## 2. 先用呢三份虛構報價\n\n全部用英鎊。**只限今次練習：假設書枱同運費都收 20% 稅。** 真實稅率、豁免、發票同運費點計稅，要睇實際報價同相關稅務機構，唔好照抄呢個數。\n\n| 報價 | 書枱未計稅 | 運費未計稅 | 送到日 | 退貨 |\n|---|---:|---:|---|---|\n| A | £480 | £40 | 星期二 | 30 日 |\n| B | £510 | 已包 | 星期五 | 14 日 |\n| C | £475 | 已包 | 冇寫 | 冇寫 |\n\nB、C 係有寫「已包運費」，同你真實報價入面運費欄留白唔同。退貨日數都係虛構合約條款，唔係消費者法例摘要，亦唔係保證有退款。\n\n## 3. 叫 AI 整表，唔係叫佢幫你買\n\n想用 ChatGPT 可以開 <a href=\"https://chatgpt.com/\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT</a>，或者用你獲准使用嘅 AI 工具。今次只要貼文字，唔需要網頁搜尋或上載文件。入唔到工具，就自己整同一張表繼續做。功能、可用地區同用量可能有分別，唔需要為咗呢個練習特登買計劃。\n\n喺電腦揀好下面段提示同表格，再複製（Windows 用 Ctrl+C，Mac 用 Command+C）。撳入對話輸入框，貼上（Ctrl+V 或 Command+V），再撳傳送。網站要求登入，就只用自己戶口；你亦可以直接用計數機同筆記完成。等佢答完，先發下一個修正。\n\n將下面段提示，連埋練習報價一齊貼：\n\n> 我要一張星期四或之前送到嘅書枱，連今次練習稅項同運費最多 £625。唔好付款、預訂、聯絡供應商或者填表。只用我提供嘅虛構報價。今次練習假設書枱同運費都加20%稅，三張書枱都符合規格。整表列出貨價、運費、未計稅小計、稅、總額、送到日、退貨、是否符合硬性要求，同欠乜資料。寫出計法。冇寫就當未知。已確認合適，同要再確認先可能合適，分開列。最後寫一句可能改變決定嘅問題。\n\n開新對話唔等於一定冇記憶或者工作區內容，詳情睇 <a href=\"https://help.openai.com/en/articles/8590148-memory-in-chatgpt\" target=\"_blank\" rel=\"noopener noreferrer\">而家嘅記憶功能說明</a>。要睇佢實際用咗乜；答案無端端多咗第四份報價、折扣、稅務規則或者送貨承諾，就刪走嗰個假設。\n\n## 4. 攞自己個計數機，逐項驗\n\n| 報價 | 小計 | 練習稅項 | 總額 | 時間／預算結果 |\n|---|---:|---:|---:|---|\n| A |480+40=520|520×0.20=104|£624|已確認：星期二到，冇超過£625|\n| B |510+0=510|510×0.20=102|£612|已確認太遲：星期五到|\n| C |475+0=475|475×0.20=95|£570|未確認星期四或之前到唔到|\n\n**練習結論：** 按手上資料，A 係唯一已確認符合條件嘅選擇。如果 C 確認同一總價可以星期四或之前到，先可能變成更平嘅合適選擇，差額係 **£54**；而家未可以當已經慳到。\n\n可以問 C：「可唔可以確認呢個準確型號星期四或之前送到，連運費同適用稅項嘅全部總額，同退貨條款？」今次只係寫低問法。真係要寄出，就先核實商戶同正確聯絡渠道。\n\n唔好見到平就忽略硬性要求。「未確認」唔係話商戶一定送唔到，係你未有足夠證據靠嗰個日期作決定。\n\n## 5. 只改一個條件，再驗一次\n\n而家將預算減到 **£620**，星期四限期不變。叫 AI 只更新受影響嘅資格判斷。\n\n- A 仍然£624，超出新上限£4。\n- B 仍然太遲。\n- C 仍然未確認。\n\n正確答案係：**暫時冇一份已確認符合要求**。早啲知道先有用，唔好因為叫佢揀贏家，就逼 AI 一定揀一份。如果兩份真係同價又符合要求，就列明同分，再按你講過嘅次要條件比較，唔好作個分別出嚟。\n\n## 6. 換成自己個真實問題\n\n輸入真實數字之前，逐項對：\n\n- 同一款產品／型號或服務範圍、數量、新舊狀態同地區。\n- 貨幣一樣。貨幣唔同就先分開；要有註明日期嘅匯率基準，同已知兌換／付款費，先好換算。\n- 每份係咪包稅、運費、必需附加費、訂閱，同折扣附帶乜條件。\n- 有冇書面確認你要求嘅送到日同實際目的地。「有現貨」唔等於你張單一定嗰日到。\n- 退貨／取消條款、報價有效期同商戶身份。正常付款，同只喺取消或改單先收嘅費用，分開計。\n\n總額未計得清，就列已知小計同欠嗰項，唔好叫佢「全包最平」。要查現貨或者即時價，就自己開真正商戶／服務頁，對準型號同目的地；AI 記得嘅數字唔係證據。\n\n想學點核對條 link 同說法，去 <a href=\"/education/zh/topics/ai-and-tech/chatgpt-search-verify-live-information/\" target=\"_blank\" rel=\"noopener noreferrer\">AI 查證練習</a>。試算表個總額對唔上，就先用 <a href=\"/education/zh/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\" target=\"_blank\" rel=\"noopener noreferrer\">試算表總額核對練習</a> 搵出原因，再拎返啲數去做比較。\n\n## 卡住咗可以點？\n\n**AI 計錯總額：** 指明邊一行，叫佢將小計、稅同加總分開寫，你自己再驗。唔好只靠 AI 個數付款。\n\n**商戶唔確認欠嘅條款：** 繼續寫未知，再睇其他已確認報價啱唔啱用。工具代替唔到商戶確認。\n\n**報價係張相：** 要先確認工具真係支援、而且你獲准提供圖片。抽出嚟嘅金額、小數點、日期同貨幣，逐項對原圖。唔用讀圖功能，就自己打少量獲准提供、而且已適當遮去資料嘅內容。\n\n**問題涉及法律、稅務或資格決定：** 嗰部分要查負責機構或合資格專業人士。呢個練習只比較提供嘅資料，唔判斷你嘅法律權利或稅務責任。\n\n## 完成前剔一次\n\n- [ ] 報價係同一個要求，同一個貨幣基準。\n- [ ] 我自己驗過數，同核對硬性要求。\n- [ ] 未知費用、日期或條款仍然寫未知。\n- [ ] 有條件先慳到、同分、冇合適選擇，都講清楚。\n- [ ] 我寫低咗下一句要問乜；今次練習冇落單或寄訊息。\n",
+      "source_ids": [
+        "data-controls",
+        "memory"
+      ],
+      "migration_notes": "Remove obsolete school-only main example on verification page; keep internal link to school guide. Retain UK fictional quote arithmetic but explicitly bound tax/currency; remove unverified historic live-model execution claim. Update visibleFAQ/schema/key facts/related cards together. No date-history section or visible new-tab announcement.",
+      "key_facts": [
+        {
+          "value": "3",
+          "label": "份虛構報價"
+        },
+        {
+          "value": "£624",
+          "label": "A：按練習假設計嘅總額"
+        },
+        {
+          "value": "0",
+          "label": "份已確認符合£620預算同限期嘅報價"
+        }
+      ],
+      "faq": [
+        {
+          "question": "淨係揀個數最細嗰份得唔得？",
+          "answer": "要先對同一規格、全部費用、貨幣、送貨同硬性要求。未知費用唔係零，未確認日期唔係承諾。"
+        },
+        {
+          "question": "可唔可以用真實報價？",
+          "answer": "只用公開或者適當獲准提供嘅資料，同獲准工具。剷咗名，唔代表商業條款或者私人通訊就一定可以分享。"
+        },
+        {
+          "question": "冇一份啱用，點算？",
+          "answer": "寫清楚暫時冇已確認合適報價，同欠邊個確認或邊項要求要改。唔好逼 AI 一定揀個贏家。"
+        },
+        {
+          "question": "20%稅係咪我嗰度嘅規則？",
+          "answer": "唔係。只係今次練習嘅虛構假設。真實情況要睇實際報價同相關稅務機構。"
+        }
+      ],
+      "reading_time_note": "Recalculate header reading-time estimate after template integration; retire the existing5-minute task-completion framing. No fixed completion guarantee.",
+      "expected_original_h1": "用 ChatGPT 格三個報價，揀啱嗰個",
+      "lang": "zh",
+      "keywords": "AI 比較報價, 全部費用, 未知資料, 送貨限期, 虛構練習",
+      "expected_upstream_body_sha256": "b5465ebf6bba1b2b86350be3b7bcba8bb52c3cccdbf40fac3524ead62be5d750",
+      "related_title_aliases": [
+        "用 ChatGPT 格三個報價，揀啱嗰個"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "memory",
+      "url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+      "checked": "2026-12-19",
+      "scope": "Memory can use existing context; controls vary by plan, region and workspace. No new-chat reset guarantee."
+    },
+    {
+      "id": "google-docs",
+      "url": "https://support.google.com/docs/answer/49114?hl=en",
+      "checked": "2026-12-19",
+      "scope": "Computer help: create, auto-save, rename, make copy, download and print PDF. Phone/tablet instructions linked separately."
+    },
+    {
+      "id": "google-sheets",
+      "url": "https://support.google.com/docs/answer/1218656?hl=en",
+      "checked": "2026-12-19",
+      "scope": "Protected ranges are not a security measure; hidden sheets can remain accessible. Permissions/format caveats explicit."
+    },
+    {
+      "id": "chatgpt-search",
+      "url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+      "checked": "2026-12-19",
+      "scope": "Web: + then Web search; availability/use limits; no search fallback. Opened redirect from older ChatGPT-search URL to canonical."
+    },
+    {
+      "id": "data-controls",
+      "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+      "checked": "2026-12-19",
+      "scope": "Read current product/workspace data terms before using confidential material. No blanket privacy or memory-reset guarantee."
+    }
+  ],
+  "integration_base": "809db0f40f397b09b2f7e0fc43b90528756bc623",
+  "date_policy": "Use modified_date passed by owning corrections.json entry; source_checked remains actual verification date.",
+  "source_field_policy": "title/description/key_facts/faq/source_ids are the sole rendering inputs for their surfaces; body_markdown omits duplicate H1/FAQ/source-footer/date copies. Owning corrections.json modified_date supplies visible/schema/sitemap release dates."
+}

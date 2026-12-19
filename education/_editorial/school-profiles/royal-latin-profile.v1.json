@@ -1,0 +1,502 @@
+{
+  "schema_version": "1.0",
+  "school_id": "eng-137344",
+  "urn": 137344,
+  "name": "Royal Latin School",
+  "nation": "England",
+  "authority": "Royal Latin School admission authority; Buckinghamshire Council administers coordinated testing/admissions",
+  "checked_on": "2026-12-19",
+  "status": "source-reviewed profile with explicitly unresolved policy wording/date conflicts; ready for independent acceptance, not a blanket guarantee",
+  "scope": {
+    "primary": "September2027Year7",
+    "additional_branches": [
+      "September2027Year8",
+      "September2027Years9–11",
+      "2028Year7policystatus/planningonly"
+    ],
+    "excluded": [
+      "Immediateentrybefore1Sep2027needsapplicable2026policy",
+      "2028SixthFormdeadlineunresolved",
+      "livevacancies",
+      "addressoradmissioneligibilitydetermination"
+    ]
+  },
+  "sources": {
+    "royal27": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+    "royal28": "https://drive.google.com/file/d/1NV1uARg2QXTZnjuBFwFbN491Xr8PxK5i/view?usp=sharing",
+    "royal": "https://www.royallatin.org/admissions/",
+    "royalPolicies": "https://www.royallatin.org/policies/",
+    "royalCatchment": "https://drive.google.com/file/d/1LrwpOwlJX7PNOAdNE6uv8nFqope_TVWA/view?usp=sharing",
+    "royalLateForm": "https://docs.google.com/forms/d/e/1FAIpQLScle6P9xuK5h-SULoEBNkZhzMbuPzd3HFLFMaGw5GppEY85tw/viewform",
+    "test": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/",
+    "register": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/register-for-the-secondary-transfer-test/",
+    "test28": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/timeline-for-following-year/",
+    "timeline27": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/guides-and-policies/guide-to-moving-up-to-secondary-school/",
+    "moving": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/guides-and-policies/guide-to-moving-up-to-secondary-school/moving-home/",
+    "lateCAF": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/guides-and-policies/guide-to-moving-up-to-secondary-school/what-if-i-miss-the-applications-deadline/",
+    "lateTest": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/apply-for-a-late-transfer-grammar-school-test/",
+    "inyear": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/change-schools-in-year/",
+    "catchment": "https://schools.buckinghamshire.gov.uk/school-admissions/nearest",
+    "mk": "https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/school-admissions/starting-secondaryupper-school-september-2027",
+    "homeCouncil": "https://www.gov.uk/schools-admissions/how-to-apply",
+    "schoolTypes": "https://www.gov.uk/types-of-school",
+    "contactBucks": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/contact-school-admissions/",
+    "testPreparation": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/guides-and-policies/guide-to-grammar-schools-and-the-secondary-school-transfer-test-11-plus/secondary-transfer-testing-process/",
+    "familiarisationBooklet": "https://media.buckinghamshire.gov.uk/documents/Secondary_Transfer_Test_-_Familiarisation_Booklet_RiwS4qP.pdf",
+    "testAccess": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/guides-and-policies/guide-to-grammar-schools-and-the-secondary-school-transfer-test-11-plus/adjustments-to-the-testing/"
+  },
+  "evidence": [
+    {
+      "id": "RLS27-status",
+      "source_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "locator": "PDFpage1 cover; PDFpage2 introductoryparagraph",
+      "claim_paraphrase": "2027policy reviewed17Nov2025, adoption2Feb2026, amendmentapprovedFullGoverningBody22June2026; covers1Sep2027–31Aug2028.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "RLS27-pan-qualification",
+      "source_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "locator": "PDFpage2 sections1–2",
+      "claim_paraphrase": "Year7–11planned180; ordinaryYear7qualificationSTTS121orSelectionReview; later-rankingconditionsandlimited115–120routeapply.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "RLS27-ranking",
+      "source_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "locator": "PDFpages3–5 sections5–7",
+      "claim_paraphrase": "QualifyingEHCPnaming schooladmittedbeforeoversubscription. OrderedYear7rules:lookedafter/previouslylookedafter;catchmentPupilPremium;upto12specified115–120places;qualifyingstaffchildren;catchment;currentsiblings;exceptionalmedical/socialneeds;distance. Within-rulepressureusesnextcriteria. Equaldistanceindependentlyverifiedrandomallocation.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "RLS27-address",
+      "source_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "locator": "PDFpages8–9 sections13.1(a),13.2",
+      "claim_paraphrase": "Catchment-relatedrules requirepermanentcontinuoushomeaddressfrom1Sep2026; over50%Sun–Thutermnights. Genuinehomeevidence may berequired; owningpreviouspropertynotautomaticrejection. ChangesnotifiedtoCouncilandschool.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "RLS27-address-ambiguous",
+      "source_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "locator": "PDFpage4 section6(e), comparedwithPDFpages8–9 sections13.1(a),13.2",
+      "claim_paraphrase": "Section6(e)usesoffer-yearwordingwherehome-definitionsectionsgiveyearprecedingentryandexplicit1Sep2026. Obtainwrittenclarificationbeforemakinghousingdecision.",
+      "checked_on": "2026-12-19",
+      "short_exact_quote": "since 1st September in the offer year"
+    },
+    {
+      "id": "RLS27-SIF",
+      "source_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "locator": "PDFpage9 section13.3; PDFpages10–12 AppendixA",
+      "claim_paraphrase": "SIFnotrequiredfromeveryone;schoolmayrequestittoverifyresidency,withsupportingdocumentsanddeadlineinitscorrespondence. DonotlabelSIFuniversallymandatoryorallSIFsduetheCAFdate.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "RLS27-test-date-conflict",
+      "source_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "locator": "PDFpage2 section2, comparedwithCouncilregisterpage",
+      "claim_paraphrase": "SchoolPDFstates12June2026;Counciltestadministratorstates2June2026at15:00. Historicaldeadlinealreadyelapsed;useCouncilcurrentinstructionsandrecordconflictforreview.",
+      "checked_on": "2026-12-19",
+      "short_exact_quote": "12th June 2026"
+    },
+    {
+      "id": "RLS27-late",
+      "source_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "locator": "PDFpage3 sections3–4",
+      "claim_paraphrase": "Year8throughCouncil;Years9–11schooldirect,testsEnglish/Maths/Science/modernforeignlanguagewithminimumineach.15schooldaysisnotificationoftestdate,notcompletedtest/offer. Qualificationandcapacityseparate.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "RLS27-waiting",
+      "source_url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing",
+      "locator": "PDFpage5 section8",
+      "claim_paraphrase": "Councilwaitinglisttill31DecemberthenJan–Auginyearlist;rankbyschoolrules,notjoiningtime. Qualificationexpiryasdescribedmustbecheckedforlatetransfercase.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "RLS28-status",
+      "source_url": "https://drive.google.com/file/d/1NV1uARg2QXTZnjuBFwFbN491Xr8PxK5i/view?usp=sharing",
+      "locator": "PDFpage1 cover,PDFpage2 introduction",
+      "claim_paraphrase": "School-linked2028documentcoverrecordsagreement/adoption16Nov2026andcovers1Sep2028–31Aug2029. Itisnotlabelleddraft. SeparatefromAGS/AHS2028draftstatus.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "RLS28-SIF",
+      "source_url": "https://drive.google.com/file/d/1NV1uARg2QXTZnjuBFwFbN491Xr8PxK5i/view?usp=sharing",
+      "locator": "PDFpage9 section13.3 and AppendixA",
+      "claim_paraphrase": "For2028Year7 aSIF is required for all applicants within catchment, or where school requires additional residency verification. Deadline in accompanying correspondence. Do not apply2027request-only rule to2028.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "RLS28-hold",
+      "source_url": "https://drive.google.com/file/d/1NV1uARg2QXTZnjuBFwFbN491Xr8PxK5i/view?usp=sharing",
+      "locator": "PDFpage2 section2;PDFpage5 section9.1",
+      "claim_paraphrase": "PDFgives11June2027testregistrationbutCouncilonlypublishesMay–Junewindow;donotpromoteschooldateasconfirmedCouncilportaldeadline. ItsYear12sectionretains23March2027 despite2028cover;do notreusefor2028SixthForm.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "Council27",
+      "source_url": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/",
+      "locator": "Introduction/keydatestable",
+      "claim_paraphrase": "2027registration1May–2June2026at15:00;MKprimaryfamiliesmustregister;test10Sep2026,results9Oct2026,homeCouncilCAF31Oct2026. Out-of-countytestsessionvariesbyinvitation.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "Council28",
+      "source_url": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/timeline-for-following-year/",
+      "locator": "Timelinefor2028entrytable",
+      "claim_paraphrase": "2028cohortDOB1Sep2016–31Aug2017;registrationMay–June2027(exactdatesnotprovided);practice/testearlySep;resultsmidOct;homeCouncilCAF31Oct2027.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "MK27-home-route",
+      "source_url": "https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/school-admissions/starting-secondaryupper-school-september-2027",
+      "locator": "ApplyingforaschooloutsideMiltonKeynes;Howtoapply;Lateapplications",
+      "claim_paraphrase": "MKresidentsapplythroughMKforBucksschools. NormalCAF31Oct2026midnightpassed;currentlateapplicationsformdistinctfromCitizenPortal;round2applyby7Mar2027,outcome30Apr2027. Thesearehome-authorityrules,notBucksresidentlateCAF31Decprocess.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "Councilmove",
+      "source_url": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/guides-and-policies/guide-to-moving-up-to-secondary-school/moving-home/",
+      "locator": "Thedeadlinetomove;Whenprovidingevidence;RoyalLatinparagraph",
+      "claim_paraphrase": "Most2027Bucksgrammarresidencycutoff1Sep2026;fullmoveevidence21Nov2026forfirst/reallocationrounds;lateacceptedchangesearliestsecondallocationround. RoyalLatinoptionalSIFmayberequested. School-specificpolicyandexceptionsapply.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "Council-test-preparation",
+      "source_url": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/guides-and-policies/guide-to-grammar-schools-and-the-secondary-school-transfer-test-11-plus/secondary-transfer-testing-process/",
+      "locator": "Familiarisation booklet / The Secondary Transfer Test sections, lines52–56 and86–92 in primary web read19Dec2026",
+      "claim_paraphrase": "Two multiple-choice papers, about60minutes each including introduction/examples; official booklet linked by Council. Access-arrangements guidance separately linked. Public CLI403forprocesspage but primary web tool retrieved full live page and official booklet.",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "Cost",
+      "source_url": "https://www.gov.uk/types-of-school",
+      "locator": "Overview",
+      "claim_paraphrase": "Children5–16areentitledtofreestateschoolplaceinEngland. Thisdoesnotprovetheamountofanytestadministrationcharge. Reviewedregistrationpagesdidnotstateafee;feevaluemustremainunverifiedratherthaninvented.",
+      "checked_on": "2026-12-19"
+    }
+  ],
+  "facts": {
+    "year7_pan": 180,
+    "gender": "Mixed",
+    "ordinary_qualification": {
+      "STTS_minimum": 121,
+      "alternative": "SelectionRevieworapplicableappeal",
+      "does_not_guarantee_place": true
+    },
+    "limited_lower_score_route": {
+      "max_places": 12,
+      "STTS_min": 115,
+      "STTS_max": 120,
+      "applies_to": "School-definedlookedafter/previouslylookedaftercategorylivinganywhere,orcatchmentPupilPremiumcategorywithrequiredresidency/evidence;notallapplicants"
+    },
+    "test_format": {
+      "papers": 2,
+      "approximate_minutes_each_including_instruction": 60,
+      "duration_is_approximate": true,
+      "skills": [
+        "verbal",
+        "non-verbal",
+        "mathematical"
+      ],
+      "source": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing"
+    },
+    "catchment_cutoff_2027": {
+      "date": "2026-09-01",
+      "scope": "Policy13.1/13.2catchmentrelatedpriority;6(e)wordingconflictretained",
+      "do_not_use_as_personal_eligibility_verdict": true
+    },
+    "SIF": {
+      "cohort": 2027,
+      "required_from_all": false,
+      "school_may_request": true,
+      "deadline": "As in school individual request",
+      "evidence": "2027 policy13.3/AppendixA"
+    },
+    "SIF_2028": {
+      "cohort": 2028,
+      "required_for_all_catchment_applicants": true,
+      "also_required_where_school_needs_residency_verification": true,
+      "deadline": "As specified in accompanying school correspondence",
+      "evidence": "2028 policy PDF page9 section13.3 and AppendixA"
+    },
+    "cost": {
+      "school_tuition": "State-fundededucation,schoolTypesprimarysource",
+      "test_fee_amount": null,
+      "test_fee_status": "No explicitcharge locatedin reviewedprimaryregistrationpages;donotinventpriceorfee-freeclaim",
+      "Jaemi_payment_required": false
+    }
+  },
+  "source_conflicts": [
+    {
+      "id": "RLS-test-deadline",
+      "severity": "blockunqualifieddeadlinecopy",
+      "school_value": "12June2026",
+      "administrator_value": "2June2026at15:00",
+      "action": "ShowhistoricalCouncildeadlinewithsource;lateapplicantsuseofficialrecovery,notexpiredregistrationbutton."
+    },
+    {
+      "id": "RLS-address-wording",
+      "severity": "warnbeforehousingdecision",
+      "school_sections": [
+        "6(e)",
+        "13.1(a)",
+        "13.2"
+      ],
+      "action": "Presentexplicit13.2datewithwarning;askschoolexactcategory/round/addressinwriting;neverclaimMK8radiusestablishescatchment."
+    },
+    {
+      "id": "RLS-2028-exact-registration",
+      "severity": "holdexactday",
+      "school_value": "11June2027",
+      "administrator_value": "May–June2027only",
+      "action": "UseCouncilwindowuntilactualportaldayconfirmed."
+    },
+    {
+      "id": "RLS-2028-sixth-form",
+      "severity": "blockdatecarryover",
+      "school_value": "Year12application23March2027inside2028policy",
+      "action": "Donotpublishas2028deadline;needsindependentschoolconfirmation."
+    }
+  ],
+  "copy": {
+    "intro": {
+      "en": "Start by choosing the year and year group. This page is mainly for Year 7 in September 2027. If you need a place before September 2027, use the school’s policy for the year you would actually join. A nearby school is not automatically your catchment school, and passing the test is not an offer.",
+      "zh-HK": "先揀入學年份同年級。呢份主要講2027年9月入Year 7。如果你想喺2027年9月之前入學，要用實際入學嗰個學年嘅校方政策。學校近唔等於入校網，考試達標亦唔等於有學位。"
+    },
+    "current_2027_action": {
+      "en": "The normal test-registration and school-application deadlines have passed. Already applied? Keep the actual confirmation and check the home council’s offer instructions. Missed a step? Use the recovery route below; do not pay a tutor or submit an unrelated form believing it registers your child.",
+      "zh-HK": "正常報考同學位申請限期已過。如果已交申請，保存真正收件確認，跟住址議會指引等派位。漏咗步驟就用下面嘅補救途徑，唔好以為畀錢補習或者填另一張表就等於報咗考試。"
+    },
+    "qualification": {
+      "en": "The ordinary route needs a Secondary Transfer Test Score (STTS) of 121 or a successful Selection Review. The policy also has up to 12 places for scores 115–120: looked-after or previously looked-after children living anywhere, or eligible catchment Pupil Premium children with continuous residence from 1 September 2026 and the required evidence. This is not a lower pass mark for everyone; read the exact category definitions in the linked 2027 policy. A qualifying child still needs the separate school-place application and is ranked under this school’s rules if demand exceeds places.",
+      "zh-HK": "一般途徑要求Secondary Transfer Test Score（STTS，即標準化入學試成績）達121，或者成功通過Selection Review（成績資格覆核）。政策另有最多12個115–120分特定學額：適用於住任何地方嘅受照顧／曾受照顧兒童，或者符合資格、由2026年9月1日起持續居住校網內並有指定證明嘅Pupil Premium兒童。唔係人人都可以用嘅較低合格線；完整類別定義要睇連結嘅2027政策。達標之後仍要另外申請學位，超額申請就按呢間學校嘅規則排序。"
+    },
+    "address": {
+      "en": "For catchment-related priority, sections 13.1 and 13.2 require genuine continuous residence from 1 September 2026 for 2027 entry. Section 6(e) uses different offer-year wording, so get the school’s written explanation for your exact category before relying on a move. Use the official catchment map/checker, not Jaemi’s approximate district distance. A tenancy alone does not prove residence; owning another property is not automatically disqualifying under this policy.",
+      "zh-HK": "就校網相關優先類別，政策13.1同13.2要求2027入學申請人由2026年9月1日起真實持續居住。不過6(e)用咗另一個「派位年」寫法；如果你打算靠搬屋取得優先，要先向校方書面對清自己嘅類別。查官方校網圖／工具，唔好用Jaemi大約郵區距離當校網。單靠租約唔等於實住；按呢份政策，擁有另一物業亦唔係自動失去資格。"
+    },
+    "SIF": {
+      "en": "A Supplementary Information Form (SIF) is an extra school form, not the council school application. For 2027 entry, Royal Latin does not require it from every family. If the school asks for it to verify residence, use the form and evidence it requests and meet the deadline in that request. Keep proof of submission privately.",
+      "zh-HK": "Supplementary Information Form（SIF，校方補充資料表）係額外校表，唔係議會學位申請。就2027入學，Royal Latin唔係要求每個家庭都交；如果校方為核實住址而叫你交，就用佢指定嘅表同證明，依照嗰封要求入面嘅限期處理。提交證明自己保存。"
+    },
+    "2028": {
+      "en": "Planning for 2028? The school publishes a 2028 policy whose cover records adoption on 16 November 2026. The council currently gives a May–June 2027 registration window, early September testing and a 31 October 2027 home-council application deadline. The school PDF gives 11 June 2027 for test registration; confirm the actual council portal deadline before relying on that day. For 2028 Year 7, section 13.3 and Appendix A require a SIF from all catchment applicants, and wherever the school needs extra residence verification. Return it with requested documents by the deadline in the school’s accompanying correspondence. This differs from 2027’s request-only wording. Do not reuse 2027 dates or the 2028 PDF’s inconsistent sixth-form date.",
+      "zh-HK": "準備2028入學？校方已刊登封面註明2026年11月16日採納嘅2028政策。議會現時列出2027年5至6月報考、9月初測試，10月31日前向住址議會申請學位。校方PDF寫報考截至2027年6月11日，但要等議會正式報考系統確認先好依賴呢個日子；2028Year 7政策13.3同附錄A要求所有校網內申請人，以及校方需要額外核實住址嘅申請人交SIF；所需證明同限期按校方附信。呢點同2027只在要求時提交嘅寫法唔同。唔好照抄2027日期，亦唔好用2028PDF入面有疑問嘅Sixth Form日期。"
+    },
+    "test_preparation": {
+      "en": "The Year 7 test has two multiple-choice papers, each about 60 minutes including instructions and examples. The Council’s familiarisation booklet shows question styles and how to mark the separate answer sheet. Start with the test-process page and its official booklet; do not mistake practice materials for registration. If your child needs access arrangements, read the separate Council guidance and ask the current school early.",
+      "zh-HK": "Year 7測試有兩份選擇題，每份連指示同例題大約60分鐘。議會熟習手冊示範題型同獨立答題紙填法。先睇下面考試流程頁同官方手冊；做練習唔等於已報考。需要考試調整安排，就睇議會專頁，及早問現時學校。"
+    },
+    "cost": {
+      "en": "Royal Latin is state-funded; this is not a fee-paying independent-school application. Jaemi does not collect an application payment. We did not locate an explicit test fee in the primary registration pages reviewed, so we are not inventing a fee or payment link. Optional commercial tuition is separate from official registration.",
+      "zh-HK": "Royal Latin係公帑資助學校，唔係收學費嘅私校申請；Jaemi亦唔收報名款項。今次核對嘅官方報考頁冇列明測試費，所以唔會亂寫收費或者付款網址。自選商業補習同正式報考係兩回事。"
+    }
+  },
+  "journeys": [
+    {
+      "id": "2027-Year7-MK-resident",
+      "title": {
+        "en": "Live in Milton Keynes and want September 2027 Year 7",
+        "zh-HK": "住Milton Keynes，想2027年9月入Year 7"
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Check whether you already have BOTH a Bucks test confirmation/result and a school-place application confirmation. They are different tasks.",
+            "zh-HK": "先睇自己係咪同時有Bucks報考／成績記錄，同學位申請收件確認；兩樣係分開嘅。"
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Bucks test registration and missed-deadline advice",
+                "zh-HK": "Bucks報考同錯過限期指引"
+              },
+              "url": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/grammar-schools-and-transfer-testing-11/register-for-the-secondary-transfer-test/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "For the school-place application, an MK resident applies through Milton Keynes even for a Buckinghamshire grammar school. The normal 31 October 2026 deadline has passed. The current MK late route has a 7 March 2027 cutoff for its second round, with 30 April 2027 outcome; it is not the normal Citizen Portal application. Read the conditions on MK’s page before using its linked form.",
+            "zh-HK": "申請學位方面，住MK就算揀Bucks文法學校，仍要經Milton Keynes。正常2026年10月31日限期已過。MK現時逾期申請第二輪截至2027年3月7日，4月30日有結果；唔係用正常Citizen Portal途徑。先讀MK頁面列明嘅適用情況，再用佢連結嘅表。"
+          },
+          "links": [
+            {
+              "label": {
+                "en": "MK September 2027 application and late form",
+                "zh-HK": "MK2027入學申請同逾期表"
+              },
+              "url": "https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/school-admissions/starting-secondaryupper-school-september-2027"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "If the test was never registered or taken, ask Bucks whether an exceptional late-testing route applies. The published newly-moved-family route concerns moving into Buckinghamshire by 18 June 2027 and being able to provide evidence of the move. That is a move-by date, not a published evidence-submission deadline; confirm the evidence procedure with Bucks. Simply living in MK does not satisfy that condition. No late test or place is guaranteed.",
+            "zh-HK": "如果根本冇報考或應考，要問Bucks有冇適用嘅特別遲考途徑。公布嘅新搬入家庭安排係講於2027年6月18日前搬入Buckinghamshire，並能提供搬屋證明。呢個係搬入日期，唔係已公布嘅交證明限期；交證明程序要向Bucks確認。單純住MK唔代表符合。唔保證會安排遲考或者有位。"
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Contact Bucks admissions",
+                "zh-HK": "聯絡Bucks招生組"
+              },
+              "url": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/contact-school-admissions/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Read the school’s priority/evidence rules, provide any requested documents only to the verified official recipient, keep the actual receipt, and retain a workable alternative school. A submitted form or qualifying result is not an offer.",
+            "zh-HK": "查校方優先次序同證明規則，只向核實咗嘅官方收件方提供所需文件，保存真正收件記錄，同時保留可行後備學校。交咗表或者考試達標都唔等於正式offer。"
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Royal Latin 2027 policy",
+                "zh-HK": "Royal Latin2027政策"
+              },
+              "url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing"
+            }
+          ]
+        }
+      ],
+      "success_checkpoint": {
+        "en": "You can identify the correct test route, home-council application, recorded receipt and unresolved school-specific evidence questions. Completion of these tasks still does not guarantee a place.",
+        "zh-HK": "你分得清正式報考途徑、住址議會申請、收件證明同仍待校方確認嘅事項；做到呢啲仍唔保證有位。"
+      }
+    },
+    {
+      "id": "2027-late-transfer",
+      "title": {
+        "en": "Year 8 versus Years 9–11: choose a different door",
+        "zh-HK": "Year 8同Years 9–11：用唔同申請途徑"
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "For Year 8, start with Bucks’ late-transfer/in-year guidance. Its 2027 annual registration 5–23 October 2026 has passed; a family that has moved into Bucks from elsewhere is directed to an in-year application. Royal Latin is listed for Year 8 only in the council annual round.",
+            "zh-HK": "Year 8先睇Bucks late-transfer／插班指引。2027年度報考期2026年10月5至23日已過；由外地搬入Bucks家庭要查插班申請。議會年度輪次列Royal Latin只接受Year 8。"
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Bucks late-transfer routes",
+                "zh-HK": "Bucks late-transfer途徑"
+              },
+              "url": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/apply-for-a-late-transfer-grammar-school-test/"
+            },
+            {
+              "label": {
+                "en": "Bucks in-year application guidance",
+                "zh-HK": "Bucks插班申請指引"
+              },
+              "url": "https://www.buckinghamshire.gov.uk/schools-libraries-parks/school-admissions/change-schools-in-year/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "After Year 8 qualification, Buckinghamshire Council provides an Induction Form. Complete it and return it directly to Royal Latin. The school then assesses whether it can offer a place, and the Council informs you of the decision. A qualifying test result alone does not complete this process.",
+            "zh-HK": "Year 8達標後，Buckinghamshire Council會提供Induction Form（入學資料表）。填好後直接交Royal Latin；校方再決定可唔可以提供學位，由議會通知結果。淨係考試達標未完成成個程序。"
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Royal Latin 2027 policy, Year 8 section",
+                "zh-HK": "Royal Latin2027政策Year 8章節"
+              },
+              "url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "For Years 9, 10 or 11, the school organises its own assessment. Use the late-entry form linked from its official admissions page; the policy describes English, Mathematics, Science and a Modern Foreign Language with a minimum standard in each. Do not register for another school’s test.",
+            "zh-HK": "Years 9、10或11由校方安排自己嘅評估，用佢官方招生頁連結嘅遲入學表。政策列出英文、數學、科學同一門現代外語，每份都要達到要求；唔好報咗另一間學校嘅試。"
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Royal Latin late-entry instructions",
+                "zh-HK": "Royal Latin遲入學指引"
+              },
+              "url": "https://www.royallatin.org/admissions/"
+            },
+            {
+              "label": {
+                "en": "School-linked late-entry testing form",
+                "zh-HK": "校方連結嘅遲入學報考表"
+              },
+              "url": "https://docs.google.com/forms/d/e/1FAIpQLScle6P9xuK5h-SULoEBNkZhzMbuPzd3HFLFMaGw5GppEY85tw/viewform",
+              "verification": "Link observed on officialschoolpage; formnotopened/fill/submitted."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "For an in-year application, 15 school days in this policy is the period for notifying the test date, not a promise to finish the test or offer a place. Follow up with your actual reference if no response; ask about availability and the applicable policy year.",
+            "zh-HK": "就插班申請，政策入面嘅15個上課日係通知測試日期嘅時限，唔係承諾15日內考完或者派位。冇回覆就用真正參考編號跟進，並問清有冇空缺同用邊個學年政策。"
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Read the governing policy",
+                "zh-HK": "睇適用校方政策"
+              },
+              "url": "https://drive.google.com/file/d/10Fpj7YRFrYm3XExNTHxrlWXktvsQI8jw/view?usp=sharing"
+            }
+          ]
+        }
+      ],
+      "success_checkpoint": {
+        "en": "The correct authority has acknowledged the correct year-group application and supplied the next actual assessment step. Qualification, waiting-list inclusion and an offer are separate states.",
+        "zh-HK": "正確招生機構已確認收到正確年級申請，並提供下一個實際評估步驟；達標、入候補名單同正式offer要分開睇。"
+      }
+    }
+  ],
+  "preparation_checklist": [
+    {
+      "en": "Choose intake and year group; use the policy covering the actual joining date.",
+      "zh-HK": "揀清入學年同年級，用涵蓋真正入學日期嘅政策。"
+    },
+    {
+      "en": "Record test and school-place applications separately, with real acknowledgments.",
+      "zh-HK": "報考同學位申請分開記錄，保存真正確認。"
+    },
+    {
+      "en": "Read the exact priority category; verify catchment using official tools and obtain written clarification of ambiguous residency wording.",
+      "zh-HK": "查自己確實優先類別，用官方工具核對校網；住址字眼有疑問先攞書面解釋。"
+    },
+    {
+      "en": "For 2027 entry, check whether the school has requested a SIF, the evidence and that request’s deadline. For 2028 Year 7, all catchment applicants and additional verification cases need the SIF; follow the school’s accompanying deadline.",
+      "zh-HK": "2027入學查校方有冇要求SIF、要咩證明同附信限期。2028Year 7所有校網內申請人及額外核實住址個案都要交SIF，按校方附信限期。"
+    },
+    {
+      "en": "Use official familiarisation materials and ask the current school about normal access arrangements early.",
+      "zh-HK": "用官方熟習題；需要考試調整就及早問現時學校。"
+    },
+    {
+      "en": "Try a realistic school-run journey yourself and retain an achievable alternative.",
+      "zh-HK": "自己試返學時段路程，保留實際讀得到嘅後備。"
+    },
+    {
+      "en": "Keep child identifiers and documents out of Jaemi worksheets; send only through verified official channels.",
+      "zh-HK": "唔好將小朋友識別資料或文件放入Jaemi工作紙；只經核實官方途徑提交。"
+    }
+  ],
+  "acceptance_checks": [
+    "Year7/Year8/Year9–11switchchangesactionauthorityanddatecoverage.",
+    "MKresidentCAFlinkisMK,notgenericBucksschoolapplication.",
+    "Expired2027registrationneverpresentedasopen.",
+    "RoyalLatinlower-scorelimit12notcopiedas6;conditionsretained.",
+    "2027SIFrequest-only;2028SIFrequiredforALLcatchmentapplicantsorwhereverificationrequired;neverreuseonecohortbranchforother.",
+    "18June2027move-bydateNOTanassertedevidence-submissiondeadline.",
+    "Addressconflictvisiblebeforehousingdecision.",
+    "Year8qualificationcontinuesCouncilInductionFormthenreturnsdirectschoolthenCouncildecision;notcompletedattestresult.",
+    "Twoapproximately60minutepapersincludinginstructions,neverexact60guarantee.",
+    "2028exacttestdayandsixthformdateholdenforced.",
+    "EN/ZHstepsandfactvaluesagree;alllinksordinarytexttarget_blankrelnoopenernoreferrerwhenintegrated.",
+    "Noform/account/childdatasubmissions;sourcecheckeddate19Dec2026retained;unknownsnotfilled."
+  ]
+}

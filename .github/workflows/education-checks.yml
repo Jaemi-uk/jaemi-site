@@ -31,6 +31,7 @@ jobs:
         run: |
           node education/_editorial/test_member_return.cjs
           node education/_editorial/test_finder_helper.cjs
+          node education/_editorial/test_prompt_copy.cjs
           python3 -m unittest discover -s education/_editorial -p 'test_*.py'
       - name: Ensure generated content matches the source
         run: |
