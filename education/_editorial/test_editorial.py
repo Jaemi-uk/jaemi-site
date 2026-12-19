@@ -37,8 +37,11 @@ class EditorialTests(unittest.TestCase):
    public=json.loads((root/'education/data/facts.v1.json').read_text());self.assertEqual({c['value']for c in public['claims']},{'97','98','99'})
    self.assertTrue(all(('data-facts-revision="'+public['revision']+'"')in(root/a['path']).read_text()for a in data['articles']))
    before={a['path']:(root/a['path']).read_bytes()for a in data['articles']}
+   manifest_before=(h/'build-manifest.json').read_bytes()
+   self.assertNotEqual(json.loads(manifest_before)['built_utc'],json.loads((HERE/'build-manifest.json').read_text())['built_utc'],'Changed content must refresh build metadata')
    subprocess.run(['python3',str(h/'build_articles.py')],check=True,capture_output=True)
    self.assertTrue(all((root/p).read_bytes()==b for p,b in before.items()),'No-op rebuild changed article or dates')
+   self.assertEqual((h/'build-manifest.json').read_bytes(),manifest_before,'No-op rebuild changed manifest metadata')
    first=root/data['articles'][0]['path'];first.write_text(first.read_text().replace('</h1>',' publisher edit</h1>',1))
    blocked=subprocess.run(['python3',str(h/'build_articles.py')],capture_output=True,text=True)
    self.assertNotEqual(blocked.returncode,0);self.assertIn('Upstream changed',blocked.stderr+blocked.stdout)
