@@ -10,6 +10,7 @@ plain=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',s))).strip();
 for url in urls:
  path=url.replace('https://jaemispace.com/','')+'index.html';p=ROOT/path;page=p.read_text()
  assert re.search(r'<a[^>]+href="https://jaemispace.com/"',page),'Missing main-site return '+path
+ assert not any(x in page for x in ['另開分頁','opens a new tab','opens in a new tab','Update history','更新紀錄']),'Unwanted public presentation text '+path
  assert '{{'not in page,'Unresolved content token '+path
  for source in re.findall(r'<script([^>]*)>(.*?)</script>',page,re.S):
   attributes,code=source
@@ -27,7 +28,8 @@ for url in urls:
   structured=[(plain(x['name']),plain(x['acceptedAnswer']['text']))for x in faq['mainEntity']]
   assert visible==structured,'Visible/schema FAQ mismatch '+path;faq_count+=len(visible)
  if '/topics/'in path and '<div class="abody">'in page:
-  articles+=1;assert 'class="editorial-history"'in page,'No article update history '+path
+  articles+=1;assert page.count('data-last-updated=')==1,'Expected one compact update date '+path
+  assert 'class="editorial-history"'not in page,'Public change history is not allowed '+path
   body=page.split('<div class="abody">',1)[1].split('</div></div><p class="kk">',1)[0]
   internal=re.findall(r'<a[^>]+href="((?:https://jaemispace.com)?/education/[^"]+)"[^>]+target="_blank"',body)
   assert internal,'No contextual internal teaching link '+path
@@ -45,4 +47,4 @@ assert len(snapshot['watchedPolicies'])==3
 for a in json.loads((HERE/'articles.json').read_text())['articles']:
  assert ('data-facts-revision="'+snapshot['revision']+'"')in(ROOT/a['path']).read_text(),'API/article revision mismatch'
 assert all(c['source'].startswith('https://')and c['verified_on']and c['jurisdiction']and c['applicability']for c in snapshot['claims'])
-print(f'RELEASE GATES OK: {len(urls)} indexable URLs, {articles} guide update histories, {faq_count} visible/schema FAQ answers, {script_count} inline scripts, 3 API claims and member navigation syntax')
+print(f'RELEASE GATES OK: {len(urls)} indexable URLs, {articles} compact guide update dates, {faq_count} visible/schema FAQ answers, {script_count} inline scripts, 3 API claims and member navigation syntax')

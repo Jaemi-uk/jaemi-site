@@ -69,3 +69,7 @@ An editor can refresh `source-baselines.json` only after reading and accepting t
 `/member/return.js` provides two accessible cancel links on both login locales. `return` is the page the reader came from; `next` is the desired post-login destination. They are deliberately separate. Only same-site HTTPS targets (or the same local preview origin) are allowed. Auth-page loops and external targets fall back safely. A cancelled protected lesson returns to the public course plan rather than immediately prompting login again. Normal browser Back preserves the previous page when available; it does not promise universal quiz-state restoration after reload/locale changes. Static fallback links still work if JavaScript is unavailable.
 
 Existing account creation, consent, Firebase and form submission flows were not end-to-end tested or submitted in this editorial task. The local preview expressly disables real sign-in.
+
+## Public presentation — Kenny's correction, 19 December 2026
+
+Keep links opening a new tab where requested, with noopener/noreferrer, but do not append English or Chinese new-tab announcements to visible link text. Articles show one compact Updated date, not a public change-history section or a list of edits. Full change details remain in private QA and Clara handoffs. The generated-page gate rejects the removed labels/history, and date propagation remains tested against source metadata. This overrides earlier presentation advice in the handoff.
