@@ -1,0 +1,157 @@
+{
+  "id": "buy-first-car-tax-insurance-v5c",
+  "category": "driving",
+  "slug": "buy-first-car-tax-insurance-v5c",
+  "intent": "Complete the practical handover for a first domestic used car, not only inspect its MOT",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland"
+  ],
+  "goal": "Leave with keeper-transfer evidence, correct tax/insurance and a document follow-up plan",
+  "modified": "2026-12-19",
+  "sources": [
+    {
+      "id": "driving.buy",
+      "title": "Buy a vehicle step by step",
+      "url": "https://www.gov.uk/buy-a-vehicle",
+      "authority": "DVLA",
+      "checked_on": "2026-12-19",
+      "locator": "Checks, registration, insurance and tax"
+    },
+    {
+      "id": "driving.register",
+      "title": "Register a new or used vehicle",
+      "url": "https://www.gov.uk/vehicle-registration/new-and-used-vehicles",
+      "authority": "DVLA",
+      "checked_on": "2026-12-19",
+      "locator": "Seller/new keeper; no V5C; missing document recovery"
+    },
+    {
+      "id": "driving.transfer",
+      "title": "Tell DVLA about buying or selling",
+      "url": "https://www.gov.uk/sold-bought-vehicle",
+      "authority": "DVLA",
+      "checked_on": "2026-12-19",
+      "locator": "Keeper change; seller tax cancelled"
+    },
+    {
+      "id": "driving.tax",
+      "title": "Tax your vehicle",
+      "url": "https://www.gov.uk/vehicle-tax",
+      "authority": "DVLA",
+      "checked_on": "2026-12-19",
+      "locator": "New keeper slip; exempt vehicles; NI Post Office branch"
+    },
+    {
+      "id": "driving.insurance",
+      "title": "Vehicle insurance",
+      "url": "https://www.gov.uk/vehicle-insurance",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-19",
+      "locator": "Legal minimum and insurance before road use"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Buying a first car: tax, insurance and the V5C",
+      "description": "Plan a used-car handover: check the records, register the keeper, arrange insurance and tax, and follow up a missing V5C without guessing.",
+      "h1": "Buying a first car: tax, insurance and the V5C",
+      "lead": "Before driving a used car away, complete the checks, keeper transfer, insurance and vehicle tax. The seller’s assurance that “it is already taxed” is not your own completed handover.",
+      "body_html": "<h2>Before paying a deposit</h2><p>This walkthrough covers an ordinary domestic used-car purchase with GB driving/MOT context, not an import, company fleet or adapted-vehicle tax application. Start with <a href=\"https://www.gov.uk/buy-a-vehicle\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK’s buy-a-vehicle steps</a>. Ask to see the actual V5C log book and check the registration, vehicle details and seller’s explanation together. Use our <a href=\"/education/topics/driving/read-a-used-car-mot-history/\" target=\"_blank\" rel=\"noopener noreferrer\">MOT-history walkthrough</a> to read the record, not just the latest pass.</p><p>Put insurance and running costs into your budget before committing to the car. An MOT pass and a keeper record are not a complete inspection of the car’s mechanical condition or every issue about finance, theft or ownership. Resolve concerns with appropriate evidence before paying. If you need a vehicle inspection, arrange it independently of the seller’s promise.</p><h2>Prepare a handover note</h2><p>Keep the registration, agreed price, sale date, seller and buyer details, receipt, keeper-transfer confirmation and document follow-up privately. Do not upload a V5C or its reference to a public group. Confirm who will drive away and when cover needs to start.</p><h2>Complete the handover in order</h2><ol><li><strong>Check the vehicle and paperwork together.</strong> Compare the car you are collecting with the records and agreement. Ask about any mismatch before the money changes hands.</li><li><strong>Complete the keeper transfer.</strong> Read <a href=\"https://www.gov.uk/vehicle-registration/new-and-used-vehicles\" target=\"_blank\" rel=\"noopener noreferrer\">DVLA’s new/used registration instructions</a>. With a V5C, the seller normally notifies DVLA online or by post and gives you the completed green new-keeper slip. Keep your own receipt and the confirmation available.</li><li><strong>Arrange the right insurance.</strong> {{claim:vehicle.insurance_minimum}} Check the actual driver, licence, use, start time and vehicle on the cover. Payment for a quote is not a reason to ignore a wrong registration.</li><li><strong>Tax the car for your use.</strong> {{claim:vehicle.tax_transfer}} Use <a href=\"https://www.gov.uk/vehicle-tax\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK vehicle tax</a> and the appropriate document reference, such as the new-keeper slip. Follow its branch if documents are missing or the tax class is changing.</li><li><strong>Review before driving.</strong> Check insurance start time, tax completion and legal condition together. If one remains unresolved, arrange a lawful alternative to driving away; do not assume a short journey is exempt.</li><li><strong>Follow up the V5C.</strong> Record the actual registration date and use the <a href=\"https://www.gov.uk/vehicle-registration/new-and-used-vehicles\" target=\"_blank\" rel=\"noopener noreferrer\">DVLA delivery and missing-document guidance</a>. {{claim:vehicle.v5c.delivery}} Check the name, address and vehicle details when it arrives.</li></ol><h2>Example: “taxed until summer” does not finish the sale</h2><p><strong>Fictional example.</strong> Jo buys a used car. The seller says there is tax left and offers the keys immediately. Jo checks the keeper-transfer process, receives the green slip, arranges suitable insurance and completes the new tax step before driving. Jo saves the receipt and a note to check the new V5C. The seller’s remaining tax was never treated as Jo’s own road-use confirmation.</p><h2>Branches that need extra care</h2><p><strong>No V5C:</strong> DVLA advises against buying a vehicle without it. Do not treat “it is in the post” as proof that the ordinary transfer route will work. The official registration page explains the V62 route if you have already bought without a log book; check the documents, charge and tax arrangements there.</p><p><strong>Northern Ireland:</strong> the vehicle-tax page has additional Post Office evidence instructions for NI. Use those instructions and NI’s MOT context; do not reuse a GB age-based MOT assumption.</p><p><strong>Off-road storage:</strong> read the off-road/SORN branch on the tax page. Keeping a car off the road and driving it home are different plans; make the storage and transport arrangements before choosing that branch.</p><h2>If the V5C does not arrive</h2><p>{{claim:vehicle.v5c.chase}} For a used vehicle registered by post, follow the separate V62 instructions and include the correct green slip from the most recent V5C; the official page explains how to check its issue date. Do not simply pay for a replacement without checking that branch. Save the actual registration or posting date and the date you contacted DVLA.</p><h2>What to keep at the end</h2><p>You should have a sale receipt, transfer evidence or a clear pending issue, the appropriate keeper slip, insurance confirmation, a completed tax action and a V5C follow-up reminder. For cover questions use <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\" target=\"_blank\" rel=\"noopener noreferrer\">the insurance comparison checklist</a>. If moving soon, use <a href=\"/education/topics/settling-in-the-uk/uk-address-change-checklist/\" target=\"_blank\" rel=\"noopener noreferrer\">the address-change checklist</a> so the new documents do not go to an old address.</p>",
+      "faqs": [
+        {
+          "q": "Does the seller’s tax transfer to me?",
+          "a": "{{claim:vehicle.tax_transfer}}"
+        },
+        {
+          "q": "Can I drive it home before arranging insurance?",
+          "a": "No. {{claim:vehicle.insurance_minimum}} Check cover for the actual driver and start time before using the road."
+        },
+        {
+          "q": "What do I get from the seller when the keeper is changed?",
+          "a": "Follow the current V5C registration route: the seller gives the completed green new-keeper slip. Keep the sale receipt and transfer confirmation too."
+        },
+        {
+          "q": "What if there is no V5C?",
+          "a": "DVLA advises against buying without it. If already bought, use its official V62/registration recovery guidance instead of assuming the standard online transfer can proceed."
+        },
+        {
+          "q": "Is a recent MOT pass a complete buying check?",
+          "a": "No. Read the history, inspect condition and resolve other ownership or finance concerns separately; one pass is not a full vehicle assessment."
+        },
+        {
+          "q": "When do I chase a missing V5C?",
+          "a": "{{claim:vehicle.v5c.chase}} Use the correct online/postal branch and keep the actual registration date."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/read-a-used-car-mot-history/",
+          "label": "Check the MOT history"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Compare the right insurance"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Keep addresses up to date"
+        }
+      ]
+    },
+    "zh": {
+      "title": "第一次買二手車：過戶、車稅、保險點做",
+      "description": "由睇車記錄到交車：逐步對V5C、登記人轉換、自己嘅車稅同保險，文件未到亦知道去邊度跟進。亦教你保存交接同跟進記錄。",
+      "h1": "第一次買二手車：過戶、車稅、保險點做",
+      "lead": "揸二手車走之前，要對好車輛檢查、登記人轉換、保險同車稅。賣家話「仲有車稅」，唔等於你作為新買家已經辦好上路安排。",
+      "body_html": "<h2>畀訂金之前先查</h2><p>呢篇講一般本地二手車交易，駕駛同MOT部分以大不列顛為背景，唔係入口車、公司車隊或者改裝車稅務申請指南。由<a href=\"https://www.gov.uk/buy-a-vehicle\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK買車步驟</a>開始，要求睇真正V5C車輛登記證，一齊對車牌、車輛資料同賣家解釋。用<a href=\"/education/zh/topics/driving/read-a-used-car-mot-history/\" target=\"_blank\" rel=\"noopener noreferrer\">MOT紀錄指南</a>睇成份記錄，唔好只睇最近一次合格。</p><p>決定買之前，將保險同日常養車費計入預算。MOT合格同登記人記錄，唔係對車況、未清貸款、失車或者擁有權嘅完整調查。有疑問就先攞適當證據，唔好畀咗錢先算。需要驗車，就獨立安排，唔好只靠賣家話冇問題。</p><h2>準備一份私人交車記錄</h2><p>私人記低車牌、成交價、交易日期、買賣雙方資料、收據、轉換登記人確認，同文件跟進安排。V5C同參考號碼唔好擺公開群組，亦先定好邊個揸走、保險要幾時生效。</p><h2>跟次序完成交車</h2><ol><li><strong>車同文件一齊對。</strong> 交到手嗰架車，要同記錄及協議一致。有唔同，付款之前問清楚。</li><li><strong>完成登記人轉換。</strong> 睇<a href=\"https://www.gov.uk/vehicle-registration/new-and-used-vehicles\" target=\"_blank\" rel=\"noopener noreferrer\">DVLA新車／二手車登記指引</a>。有V5C時，通常由賣家網上或郵寄通知DVLA，再將填好嘅綠色new keeper slip交畀你。自己嘅買賣收據同確認都要保存。</li><li><strong>辦合適保險。</strong> {{claim:vehicle.insurance_minimum}} 對真正司機、車牌資格、用車用途、生效時間同車輛。已付款都唔代表可以唔理保單車牌填錯。</li><li><strong>為自己用車辦車稅。</strong> {{claim:vehicle.tax_transfer}} 用<a href=\"https://www.gov.uk/vehicle-tax\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK車稅服務</a>，按情況輸入例如新登記人綠色紙嘅文件參考號碼。缺文件或者要轉稅務類別，就跟官方分支做。</li><li><strong>揸走之前再對。</strong> 保險開始時間、車稅完成同車輛合法狀態一齊確認。任何一樣未解決，就安排合法替代運送，唔好以為路程短就唔使理。</li><li><strong>跟進新V5C。</strong> 記低真正登記日期，再用<a href=\"https://www.gov.uk/vehicle-registration/new-and-used-vehicles\" target=\"_blank\" rel=\"noopener noreferrer\">DVLA文件寄送及遺失指引</a>設私人提醒。{{claim:vehicle.v5c.delivery}} 收到就對姓名、地址同車輛資料。</li></ol><h2>例子：「車稅交到夏天」唔代表你已經做完</h2><p><strong>虛構例子。</strong> 阿祖買二手車，賣家話仲有車稅，想即刻交鎖匙。阿祖先完成登記人通知、攞綠色紙，辦好合適保險，再為自己辦車稅，先揸走。佢存好收據，亦記低幾時要追新V5C，唔會將賣家剩餘車稅當成自己上路嘅確認。</p><h2>呢幾種情況要另外處理</h2><p><strong>冇V5C：</strong>DVLA建議唔好買冇呢份文件嘅車。「文件寄緊」唔係普通過戶一定辦到嘅證明。如果已經買咗，正式登記頁有V62途徑，要對文件、收費同車稅安排。</p><p><strong>北愛爾蘭：</strong>車稅頁面有北愛郵局額外證明要求，要用當地指引同MOT背景，唔好套用大不列顛車齡假設。</p><p><strong>唔上路存放：</strong>睇車稅頁嘅off-road／SORN分支。放喺私人地方同自己揸返屋企係兩個計劃，揀呢條路之前先安排好存放同運送。</p><h2>新V5C一直未到</h2><p>{{claim:vehicle.v5c.chase}} 郵寄登記嘅二手車，要跟獨立V62指示，附上最新V5C對應嘅正確綠色紙；官方頁面有教點對發出日期。唔好未查呢個分支就隨便再畀錢補領。保存真正登記或寄出日，同你聯絡DVLA嘅日期。</p><h2>最後應該留低乜？</h2><p>你應有買賣收據、轉換登記人證據或者清楚列明未解決事項、適用綠色紙、保險確認、已辦車稅記錄，同新V5C提醒。保險問題可以用<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\" target=\"_blank\" rel=\"noopener noreferrer\">汽車保險比較清單</a>。快搬屋就再睇<a href=\"/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/\" target=\"_blank\" rel=\"noopener noreferrer\">搬屋改地址清單</a>，避免新文件寄錯地方。</p>",
+      "faqs": [
+        {
+          "q": "賣家嘅車稅會唔會過畀我？",
+          "a": "{{claim:vehicle.tax_transfer}}"
+        },
+        {
+          "q": "未買保險可唔可以先揸返屋企？",
+          "a": "唔可以。{{claim:vehicle.insurance_minimum}} 上路前要對真正司機同生效時間。"
+        },
+        {
+          "q": "轉登記人時，我應該收到乜？",
+          "a": "按現行V5C程序，賣家要畀填好嘅綠色new keeper slip；買賣收據同轉換確認亦要保存。"
+        },
+        {
+          "q": "冇V5C點算？",
+          "a": "DVLA建議唔好買冇V5C嘅車。如果已買，就跟官方V62／登記補救指引，唔好假設普通網上過戶照樣做到。"
+        },
+        {
+          "q": "最近MOT合格，係咪就查齊？",
+          "a": "唔係。仲要睇完整紀錄、車況，另外處理擁有權或者貸款疑問；一次合格唔係完整驗車。"
+        },
+        {
+          "q": "新V5C未到，幾時追？",
+          "a": "{{claim:vehicle.v5c.chase}} 用啱網上或郵寄分支，並保存真正登記日期。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/read-a-used-car-mot-history/",
+          "label": "睇清楚MOT紀錄"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "比較合適保險"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "搬屋記得改地址"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "vehicle.insurance_minimum",
+    "vehicle.tax_transfer",
+    "vehicle.v5c.chase",
+    "vehicle.v5c.delivery"
+  ]
+}

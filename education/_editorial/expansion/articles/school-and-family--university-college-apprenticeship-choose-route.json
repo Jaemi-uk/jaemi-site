@@ -1,0 +1,253 @@
+{
+  "id": "university_college_apprenticeship_choose_route",
+  "category": "school-and-family",
+  "slug": "university-college-apprenticeship-choose-route",
+  "intent": "A learner or family needs to compare academic and practical routes across UK, US and Taiwan before choosing the correct official application system.",
+  "jurisdiction": [
+    "United Kingdom",
+    "United States",
+    "Taiwan"
+  ],
+  "goal": "Create a country-specific shortlist with confirmed award, entry route, costs/funding status and next application action, without assuming visa or qualification equivalence.",
+  "sources": [
+    {
+      "id": "ucas",
+      "title": "Fill in a UCAS undergraduate application",
+      "url": "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
+      "authority": "UCAS",
+      "checked_on": "2026-12-19",
+      "locator": "Actual UK undergraduate application fields/process and submission"
+    },
+    {
+      "id": "hub",
+      "title": "UCAS Hub",
+      "url": "https://www.ucas.com/discover/create-your-ucas-hub-today",
+      "authority": "UCAS",
+      "checked_on": "2026-12-19",
+      "locator": "Explore courses; create account; complete application"
+    },
+    {
+      "id": "college",
+      "title": "Higher education at a UK college",
+      "url": "https://www.ucas.com/applying/you-apply/what-and-where-study/study-options/studying-higher-education-college",
+      "authority": "UCAS",
+      "checked_on": "2026-12-19",
+      "locator": "College higher-education/vocational awards; actual qualification and progression conditions"
+    },
+    {
+      "id": "discover",
+      "title": "How to apply",
+      "url": "https://discoveruni.gov.uk/how-apply/",
+      "authority": "Discover Uni / UK higher education bodies",
+      "checked_on": "2026-12-19",
+      "locator": "UK undergraduate UCAS route; independent applicant/reference branch"
+    },
+    {
+      "id": "england",
+      "title": "Find an apprenticeship in England",
+      "url": "https://www.gov.uk/apply-apprenticeship",
+      "authority": "DfE",
+      "checked_on": "2026-12-19",
+      "locator": "England search/application gateway; other nations linked"
+    },
+    {
+      "id": "scotland",
+      "title": "Scottish apprenticeships",
+      "url": "https://www.apprenticeships.scot/",
+      "authority": "Skills Development Scotland",
+      "checked_on": "2026-12-19",
+      "locator": "Foundation/Modern/Graduate pathways and vacancy finder"
+    },
+    {
+      "id": "wales",
+      "title": "How to get an apprenticeship",
+      "url": "https://careerswales.gov.wales/apprenticeships/how-to-get-an-apprenticeship",
+      "authority": "Careers Wales",
+      "checked_on": "2026-12-19",
+      "locator": "Vacancies, CV/application, employer process"
+    },
+    {
+      "id": "ni",
+      "title": "Northern Ireland apprenticeships",
+      "url": "https://www.nidirect.gov.uk/campaigns/apprenticeships",
+      "authority": "nidirect",
+      "checked_on": "2026-12-19",
+      "locator": "NI training/employer pathway"
+    },
+    {
+      "id": "apprenticefaq",
+      "title": "Apprenticeship applications FAQ",
+      "url": "https://www.ucas.com/apprenticeships/apprenticeship-faqs",
+      "authority": "UCAS",
+      "checked_on": "2026-12-19",
+      "locator": "Employer applications; degree apprenticeships not submitted via UCAS undergraduate form; work/residency criteria"
+    },
+    {
+      "id": "uscollege",
+      "title": "College Scorecard",
+      "url": "https://collegescorecard.ed.gov/",
+      "authority": "US Department of Education",
+      "checked_on": "2026-12-19",
+      "locator": "Official institution search and programme/cost comparison"
+    },
+    {
+      "id": "uscommunity",
+      "title": "US community colleges",
+      "url": "https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/research-your-options/community-college.html",
+      "authority": "US Department of State EducationUSA",
+      "checked_on": "2026-12-19",
+      "locator": "Associate and technical/vocational routes; transfer needs specific institutional agreement"
+    },
+    {
+      "id": "uswork",
+      "title": "Apprenticeship Job Finder",
+      "url": "https://www.apprenticeship.gov/apprenticeship-job-finder",
+      "authority": "US Department of Labor",
+      "checked_on": "2026-12-19",
+      "locator": "Find openings and apply with actual programme/employer"
+    },
+    {
+      "id": "taiwan",
+      "title": "Five-step Taiwan study guide",
+      "url": "https://www.studyintaiwan.org/how-to-apply/five-step",
+      "authority": "FICHET / Study in Taiwan",
+      "checked_on": "2026-12-19",
+      "locator": "Choose programme; institution-specific requirements; direct university application; separate immigration task"
+    },
+    {
+      "id": "twschool",
+      "title": "Taiwan university and programme finder",
+      "url": "https://www.studyintaiwan.org/how-to-apply/school",
+      "authority": "FICHET / Study in Taiwan",
+      "checked_on": "2026-12-19",
+      "locator": "University/technical institution filters and direct institution information"
+    },
+    {
+      "id": "twtechnical",
+      "title": "Technical and vocational admissions portals",
+      "url": "https://www.jctv.ntut.edu.tw/",
+      "authority": "JCTV admissions federation",
+      "checked_on": "2026-12-19",
+      "locator": "Distinct four-year/two-year/junior-college entry routes"
+    },
+    {
+      "id": "twgeneral",
+      "title": "University admissions committee federation",
+      "url": "https://www.jbcrc.edu.tw/",
+      "authority": "JBCRC",
+      "checked_on": "2026-12-19",
+      "locator": "Separate domestic university admission channels"
+    },
+    {
+      "id": "twstatus",
+      "title": "Overseas Chinese/HK/Macao admission routes",
+      "url": "https://cmn-hant.overseas.ncnu.edu.tw/important-announcement/1311/",
+      "authority": "University Entrance Committee for Overseas Chinese Students",
+      "checked_on": "2026-12-19",
+      "locator": "Intake/status-specific route; do not treat all applicants as international students"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "University, college or apprenticeship?",
+      "description": "Compare study and paid-training routes in the UK, US and Taiwan, then find the correct official application, qualifications and practical next step.",
+      "h1": "University, college or apprenticeship? Choose a route",
+      "lead": "Choose the outcome and country first, then compare the actual qualification and application route. University, college and apprenticeship labels do not transfer unchanged across borders.",
+      "body_html": "<h2 id=\"goal\">Start with the outcome, not the institution’s name</h2><p>Write one sentence: “I want to qualify for [occupation], deepen [subject], or build [specific skill] in [country].” Then compare an academic course, a technical/vocational course and a paid training opportunity where available. Practical learning is not a second-class option; an academic degree is not automatically the right route for every job.</p><p>Prepare your existing qualifications and transcripts, intended start, study language, weekly availability and private budget. Note whether you are applying locally or from abroad. Do not convert grades yourself or assume a qualification, funding rule or visa permission transfers between countries. For regulated work, check the destination regulator’s approved programme requirements before choosing any provider.</p>\n<h2 id=\"words\">The same word can describe different things</h2><table><thead><tr><th>Place</th><th>What to check</th></tr></thead><tbody><tr><td>UK</td><td>A college can offer further education, vocational courses or higher education. Check the actual qualification, level and awarding body; the word college does not identify one award.</td></tr><tr><td>US</td><td>College commonly refers to postsecondary study. Community colleges offer associate and technical/vocational routes; some credits may transfer only under specific receiving-institution rules.</td></tr><tr><td>Taiwan</td><td>Universities, technical universities and junior colleges have different programmes and entry channels. Match the award and applicant category, not an English translation of the institution’s name.</td></tr></tbody></table><p>Compare <a href=\"https://www.ucas.com/applying/you-apply/what-and-where-study/study-options/studying-higher-education-college\" target=\"_blank\" rel=\"noopener noreferrer\">UCAS’s UK higher-education college guide</a> with <a href=\"https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/research-your-options/community-college.html\" target=\"_blank\" rel=\"noopener noreferrer\">EducationUSA’s community-college explanation</a> and the actual programme descriptions. A course title alone cannot establish professional recognition or guaranteed credit transfer.</p>\n<h2 id=\"uk\">UK branch: pick study or an employer vacancy</h2><ol><li>For undergraduate higher education, read <a href=\"https://discoveruni.gov.uk/how-apply/\" target=\"_blank\" rel=\"noopener noreferrer\">Discover Uni’s application overview</a>, then <a href=\"https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application\" target=\"_blank\" rel=\"noopener noreferrer\">UCAS’s actual application walkthrough</a>. Find the course’s entry requirements, start year and application channel on the institution’s own site. Further-education or some other courses may use direct college applications instead.</li><li>If UCAS is the applicable route, use <a href=\"https://www.ucas.com/discover/create-your-ucas-hub-today\" target=\"_blank\" rel=\"noopener noreferrer\">the UCAS Hub guide</a> to create your own account and select the correct entry year. Prepare education details, the current personal-statement task, a suitable reference and any course-specific evidence. Check both the institution’s requirements and the live cycle deadline; different courses and application types do not share one universal date.</li><li>For paid training, {{claim:route.england_only}} Start with <a href=\"https://www.gov.uk/apply-apprenticeship\" target=\"_blank\" rel=\"noopener noreferrer\">England’s apprenticeship gateway</a>, <a href=\"https://www.apprenticeships.scot/\" target=\"_blank\" rel=\"noopener noreferrer\">Apprenticeships.scot</a>, <a href=\"https://careerswales.gov.wales/apprenticeships/how-to-get-an-apprenticeship\" target=\"_blank\" rel=\"noopener noreferrer\">Careers Wales</a> or <a href=\"https://www.nidirect.gov.uk/campaigns/apprenticeships\" target=\"_blank\" rel=\"noopener noreferrer\">nidirect apprenticeships</a>. Read an actual vacancy and the linked employer’s instructions.</li><li>{{claim:route.degree_apprentice}} Record the training provider, qualification, working hours, study arrangements, location and application evidence. “I have a student visa” is not an eligibility decision for a paid apprenticeship.</li></ol><p>For a deeper England work-and-study decision, use <a href=\"/education/topics/career-change/adult-apprenticeship-decision/\">our adult apprenticeship guide</a> rather than treating this country comparison as an application approval.</p>\n<h2 id=\"us\">US branch: find the institution, then its own entry route</h2><ol><li>Use <a href=\"https://collegescorecard.ed.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">the US Department of Education College Scorecard</a> to shortlist institutions and compare programmes. A search result is not an offer or accreditation decision about every course.</li><li>Open the institution’s official admissions page. Choose the correct first-year, transfer, adult or international branch. Confirm the actual application portal, transcript/evaluation requirements, language evidence, recommendations and any programme selection task before creating accounts.</li><li>If planning a community-college transfer, ask the intended receiving university which specific programme/credits it accepts, what grades and conditions apply, and what remains to complete. Do not assume “two plus two” guarantees admission or that all credits count.</li><li>For an apprenticeship, use <a href=\"https://www.apprenticeship.gov/apprenticeship-job-finder\" target=\"_blank\" rel=\"noopener noreferrer\">the Department of Labor Apprenticeship Job Finder</a>, then read the actual employer/programme application. Check qualification, age where relevant, work authorisation, location and selection conditions. Training-search access does not create permission to work.</li></ol><p>Ask the institution’s finance office about your own fee category and aid eligibility. An advertised price or another student’s aid award is not your confirmed net cost.</p>\n<h2 id=\"taiwan\">Taiwan branch: confirm applicant status first</h2><ol><li>Use <a href=\"https://www.studyintaiwan.org/how-to-apply/school\" target=\"_blank\" rel=\"noopener noreferrer\">Study in Taiwan’s institution finder</a> and <a href=\"https://www.studyintaiwan.org/how-to-apply/five-step\" target=\"_blank\" rel=\"noopener noreferrer\">current five-step guide</a> to research programmes, teaching language and direct institutional contacts.</li><li>Ask admissions which applicant category applies to your nationality, residence and education history. Hong Kong/Macao, overseas Chinese, international and domestic categories must not be guessed from language or passport colour.</li><li>{{claim:route.taiwan_direct}} For other routes, consult the <a href=\"https://www.jbcrc.edu.tw/\" target=\"_blank\" rel=\"noopener noreferrer\">university admissions federation</a>, <a href=\"https://www.jctv.ntut.edu.tw/\" target=\"_blank\" rel=\"noopener noreferrer\">technical/vocational admissions federation</a> or <a href=\"https://cmn-hant.overseas.ncnu.edu.tw/important-announcement/1311/\" target=\"_blank\" rel=\"noopener noreferrer\">overseas Chinese/HK/Macao intake guidance</a> as appropriate. Select the actual academic year and applicant branch; an old circular is not a live deadline.</li><li>Obtain the programme’s checklist for transcripts, recognised credentials, language evidence and any verification. Confirm tuition, funding and required deposits with the institution. An admission letter and immigration permission are separate tasks; follow the official study guide’s relevant immigration link if needed.</li></ol>\n<h2 id=\"example\">Fictional comparison and a reusable question</h2><p>Jordan wants to learn computing while keeping family responsibilities. Jordan compares a local college course, an academic degree and a genuine employer training vacancy. The course looks flexible, but its progression promise is vague; Jordan asks the intended university to confirm accepted credits. The vacancy requires conditions Jordan has not yet verified, so it stays “eligibility pending”, not “available to me”. No salary, fee or admission result is invented here.</p><blockquote>“For [programme/vacancy] and [intake], which applicant category and application portal should I use? Please confirm accepted qualifications, language/selection requirements, award and progression conditions, full costs and funding status. Which official checklist and deadline govern my case?”</blockquote>\n<h2 id=\"finish\">Finish with evidence and a next action</h2><p>Keep one row per option: country, exact award, provider/employer, official application, evidence gap, full budget and next step. Mark each application draft, submitted, conditional, accepted or declined using the real correspondence. Save the actual receipt; a shortlist or portal account is not an application.</p><p>If grades or language evidence are unclear, ask admissions before paying for translations or tests. Use <a href=\"/education/topics/english-tests/choose-the-right-english-test/\">our English-test choice guide</a> for the acceptance question, and <a href=\"/education/topics/career-change/test-career-change-six-job-adverts/\">test a career idea against real job requirements</a> before committing to a long course. Review study, work, immigration and funding permissions separately for the chosen country.</p>",
+      "faqs": [
+        {
+          "q": "Does college mean the same qualification in the UK, US and Taiwan?",
+          "a": "No. Check the award, level, awarding institution and progression rules. Institution names and translated labels do not establish qualification equivalence."
+        },
+        {
+          "q": "Can I apply for a degree apprenticeship through the ordinary UCAS degree form?",
+          "a": "{{claim:route.degree_apprentice}}"
+        },
+        {
+          "q": "Does England’s apprenticeship search cover every UK nation?",
+          "a": "{{claim:route.england_only}}"
+        },
+        {
+          "q": "Is community college a guaranteed transfer into a US university?",
+          "a": "No. Confirm the specific receiving institution’s agreement, accepted credits, grades and programme conditions. A general transfer possibility is not your admission offer."
+        },
+        {
+          "q": "Should every Hong Kong applicant choose Taiwan’s foreign-student route?",
+          "a": "No. Ask the institution which applicant status applies. {{claim:route.taiwan_direct}}"
+        },
+        {
+          "q": "Does being offered a course guarantee a visa, funding or work rights?",
+          "a": "No. Admission, immigration permission, financial aid and employment eligibility are separate decisions. Verify each with the relevant institution, employer and official authority for the destination."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/adult-apprenticeship-decision/",
+          "label": "Explore adult apprenticeships"
+        },
+        {
+          "path": "topics/english-tests/choose-the-right-english-test/",
+          "label": "Choose accepted English evidence"
+        },
+        {
+          "path": "topics/career-change/test-career-change-six-job-adverts/",
+          "label": "Test a career idea against real jobs"
+        }
+      ]
+    },
+    "zh": {
+      "title": "大學、College定學徒？按國家揀升學路線",
+      "description": "先定學習或工作目標，再比較英國、美國同台灣嘅大學、技職同受薪培訓，搵正確官方申請入口，逐項核實資歷、身份、預算同下一步。",
+      "h1": "大學、College定學徒？按國家揀升學路線",
+      "lead": "先揀目標同國家，再睇真正資歷同申請途徑。大學、college同學徒呢幾個名稱，跨國唔可以直接當一樣。",
+      "body_html": "<h2 id=\"goal\">先講想做到咩，唔係先追學校名</h2><p>先寫一句：「我想喺［國家］取得［職業］資格、深入［學科］，或者學識［技能］。」再比較學術課程、技術／職業課程，同當地有冇真正受薪培訓空缺。實作唔係次等選擇，學位亦唔一定係每份工最適合途徑。</p><p>準備現有學歷成績單、想幾時開始、授課語言、每週可用時間同私人預算；記低係本地申請定跨境。唔好自己換算成績，亦唔好假設資格、資助或簽證規則跨國通用。受規管職業要先查目的地監管機構認可課程，再揀學校。</p>\n<h2 id=\"words\">同一個college字，可以講緊唔同嘢</h2><table><thead><tr><th>地方</th><th>要查嘅重點</th></tr></thead><tbody><tr><td>英國</td><td>College可以有延續教育、職業課程或高等教育；要查真正資歷、級別同頒授機構，唔係見college就知學位。</td></tr><tr><td>美國</td><td>College一般講中學後教育；community college有副學士及技術／職業途徑，學分轉去另一大學要跟接收院校條件。</td></tr><tr><td>台灣</td><td>一般大學、科技大學同專科有唔同課程同招生渠道；要對資歷同申請身份，唔好只睇英文校名翻譯。</td></tr></tbody></table><p>可以比較<a href=\"https://www.ucas.com/applying/you-apply/what-and-where-study/study-options/studying-higher-education-college\" target=\"_blank\" rel=\"noopener noreferrer\">UCAS英國College高等教育指南</a>同<a href=\"https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/research-your-options/community-college.html\" target=\"_blank\" rel=\"noopener noreferrer\">EducationUSA社區學院解釋</a>，再對真正課程內容。單靠名稱唔會證明專業認可或保證轉學分。</p>\n<h2 id=\"uk\">英國：讀課程，定申請僱主空缺？</h2><ol><li>想讀本科高等教育，先睇<a href=\"https://discoveruni.gov.uk/how-apply/\" target=\"_blank\" rel=\"noopener noreferrer\">Discover Uni申請概覽</a>同<a href=\"https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application\" target=\"_blank\" rel=\"noopener noreferrer\">UCAS實際填表教學</a>；再去院校官網查收生要求、入學年同申請渠道。延續教育或其他課程可能直接向college申請。</li><li>確認用UCAS，就經<a href=\"https://www.ucas.com/discover/create-your-ucas-hub-today\" target=\"_blank\" rel=\"noopener noreferrer\">UCAS Hub教學</a>自己開帳戶，揀正確入學年。準備學歷、當屆個人陳述任務、合適推薦人同課程所需證明。要查院校要求同現行年度限期，唔同課程／申請類型唔係一個通用日期。</li><li>想受薪學習，{{claim:route.england_only}} 分別由<a href=\"https://www.gov.uk/apply-apprenticeship\" target=\"_blank\" rel=\"noopener noreferrer\">英格蘭學徒入口</a>、<a href=\"https://www.apprenticeships.scot/\" target=\"_blank\" rel=\"noopener noreferrer\">Apprenticeships.scot</a>、<a href=\"https://careerswales.gov.wales/apprenticeships/how-to-get-an-apprenticeship\" target=\"_blank\" rel=\"noopener noreferrer\">Careers Wales</a>或<a href=\"https://www.nidirect.gov.uk/campaigns/apprenticeships\" target=\"_blank\" rel=\"noopener noreferrer\">nidirect學徒指引</a>開始，查真正空缺同僱主指示。</li><li>{{claim:route.degree_apprentice}} 記低培訓機構、資歷、工作時數、上課安排、地點同申請材料；有學生簽證唔等於已判定可以做受薪學徒。</li></ol><p>想深入英格蘭邊做邊學嘅決定，可以讀<a href=\"/education/zh/topics/career-change/adult-apprenticeship-decision/\">成人學徒選擇指南</a>，唔好將呢篇跨國比較當成獲批資格。</p>\n<h2 id=\"us\">美國：先搵院校，再跟佢真正入學途徑</h2><ol><li>用<a href=\"https://collegescorecard.ed.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">美國教育部College Scorecard</a>列名單同比較課程。搜到唔等於有offer，亦唔等於每個課程都已判定認可。</li><li>開院校官方admissions頁，按情況揀first-year、transfer、adult或international。開帳戶前確認真正申請平台、成績／學歷評估、語言、推薦同甄選任務。</li><li>諗社區學院之後轉大學，就向接收大學問清邊個課程／學分可接受、成績條件同仲欠幾多。唔好以為「兩年加兩年」保證入學或全部學分計得。</li><li>學徒用<a href=\"https://www.apprenticeship.gov/apprenticeship-job-finder\" target=\"_blank\" rel=\"noopener noreferrer\">勞工部Apprenticeship Job Finder</a>，再睇真僱主／項目申請。查學歷、適用年齡、工作許可、地點同甄選；用到搜尋器唔會批工作權。</li></ol><p>向院校財務部問自己學費類別同助學資格。廣告價或另一個學生嘅資助唔係你已確認實付成本。</p>\n<h2 id=\"taiwan\">台灣：先核對招生身份</h2><ol><li>用<a href=\"https://www.studyintaiwan.org/how-to-apply/school\" target=\"_blank\" rel=\"noopener noreferrer\">Study in Taiwan院校搜尋</a>同<a href=\"https://www.studyintaiwan.org/how-to-apply/five-step\" target=\"_blank\" rel=\"noopener noreferrer\">現行五步指南</a>查課程、授課語言同院校正式聯絡。</li><li>向招生處按國籍、居住同學歷背景確認身份。港澳、僑生、外國學生同本地生唔可以靠講咩話或護照顏色亂估。</li><li>{{claim:route.taiwan_direct}} 其他途徑按情況查<a href=\"https://www.jbcrc.edu.tw/\" target=\"_blank\" rel=\"noopener noreferrer\">大學招生委員會聯合會</a>、<a href=\"https://www.jctv.ntut.edu.tw/\" target=\"_blank\" rel=\"noopener noreferrer\">技專校院招生委員會聯合會</a>或<a href=\"https://cmn-hant.overseas.ncnu.edu.tw/important-announcement/1311/\" target=\"_blank\" rel=\"noopener noreferrer\">僑生／港澳當屆招生資訊</a>；揀真正學年度同身份分支，舊通告唔係現時限期。</li><li>攞課程正式清單，核對成績單、學歷採認、語言同所需驗證。學費、資助同訂金向院校確認。取錄信同入境／居留許可是兩件事；需要時跟官方升學指南相關移民連結。</li></ol>\n<h2 id=\"example\">虛構比較，同一句可以改用嘅問題</h2><p>Jordan想學電腦，但要兼顧家庭。佢比較本地college、學術學位同一個真僱主培訓空缺。College時間靈活，但升學承諾含糊，Jordan向接收大學查學分；職位要求仲未確認，就寫「資格待核實」，唔寫「我一定報得」。例子冇亂作人工、學費或取錄結果。</p><blockquote>「就［課程／空缺］同［入學年］，我應用邊個身份同申請平台？請確認接受學歷、語言／甄選、頒授資歷同升學條件、全部成本及資助身份，並提供適用官方清單同限期。」</blockquote>\n<h2 id=\"finish\">以證據同下一步收尾</h2><p>每個選項一行：國家、確實資歷、院校／僱主、正式申請、欠咩證明、完整預算同下一步。按真實通訊分草稿、已交、有條件、已接納或拒絕，保存真正收件確認。列名單或開平台帳戶唔等於已申請。</p><p>成績或語言接受條件唔清楚，先問招生處，唔好急住付款翻譯或考試。用<a href=\"/education/zh/topics/english-tests/choose-the-right-english-test/\">英語考試選擇指南</a>查接受問題；投入長課程前，可用<a href=\"/education/zh/topics/career-change/test-career-change-six-job-adverts/\">真招聘要求測試轉行想法</a>。所選國家嘅升學、工作、移民同資助許可分開核實。</p>",
+      "faqs": [
+        {
+          "q": "英、美、台college係咪同一種資歷？",
+          "a": "唔係。要查資歷、級別、頒授院校同升學規則；校名同翻譯唔會證明學歷等同。"
+        },
+        {
+          "q": "Degree apprenticeship用普通UCAS本科表報？",
+          "a": "{{claim:route.degree_apprentice}}"
+        },
+        {
+          "q": "英格蘭學徒搜尋包晒全英國？",
+          "a": "{{claim:route.england_only}}"
+        },
+        {
+          "q": "美國community college保證轉入大學？",
+          "a": "唔係。要接收院校確認特定協議、學分、成績同課程條件；一般可轉學唔等於你有offer。"
+        },
+        {
+          "q": "香港人去台灣一律用外國學生途徑？",
+          "a": "唔係，要向院校核對自己適用身份。{{claim:route.taiwan_direct}}"
+        },
+        {
+          "q": "有課程offer就包簽證、資助同工作權？",
+          "a": "唔包。取錄、移民許可、助學同就業資格係分開決定，要同目的地院校、僱主及官方機構逐項確認。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/adult-apprenticeship-decision/",
+          "label": "成人學徒途徑"
+        },
+        {
+          "path": "topics/english-tests/choose-the-right-english-test/",
+          "label": "揀被接受嘅英語證明"
+        },
+        {
+          "path": "topics/career-change/test-career-change-six-job-adverts/",
+          "label": "用真招聘測試轉行"
+        }
+      ]
+    }
+  },
+  "author": "Jaemi N.",
+  "modified": "2026-12-19",
+  "claim_ids": [
+    "route.degree_apprentice",
+    "route.england_only",
+    "route.taiwan_direct"
+  ]
+}

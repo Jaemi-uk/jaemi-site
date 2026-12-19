@@ -1,0 +1,1684 @@
+{
+  "claims": {
+    "uk.workhub.cv.account_scope": {
+      "value": {
+        "en": "Work Hub says you can create and download a CV without an account; uploading, saving or continuing editing requires sign-in.",
+        "zh": "Work Hub 說明指，可以唔登入而建立同下載 CV；想上載、保存或者繼續編輯，就要登入。"
+      },
+      "jurisdiction": [
+        "UK government Work Hub tool; provider account rules"
+      ],
+      "applicability": "Public CV builder, not Jaemi account or all global CV services",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "workhub-cv",
+        "title": "Build a CV",
+        "url": "https://www.jobs.service.gov.uk/cv",
+        "authority": "Department for Work and Pensions, UK Work Hub",
+        "locator": "Before you start: work/qualification history; public create/download versus sign-in to save/upload/edit; official NCS link opened",
+        "checked_on": "2026-12-19"
+      }
+    },
+    "ni.work_before_number": {
+      "value": {
+        "en": "You can start work before receiving a National Insurance number if you can prove your right to work in the UK.",
+        "zh": "如果能夠證明有英國工作權，可以喺收到National Insurance number之前開始工作。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "A number application does not create right to work or waive an employer check.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "eligibility",
+        "title": "Who can apply for a National Insurance number",
+        "url": "https://www.gov.uk/apply-national-insurance-number",
+        "authority": "DWP",
+        "checked_on": "2026-12-19",
+        "locator": "Eligibility; existing number/eVisa; work before receipt; applications after moving"
+      }
+    },
+    "ni.lifetime": {
+      "value": {
+        "en": "Your National Insurance number stays the same for life. If you already have one, do not apply for another after changing name, address or job.",
+        "zh": "National Insurance number終身不變；改名、搬屋或轉工都唔應該重新申請另一個。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Existing NI number holders.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "eligibility",
+        "title": "Who can apply for a National Insurance number",
+        "url": "https://www.gov.uk/apply-national-insurance-number",
+        "authority": "DWP",
+        "checked_on": "2026-12-19",
+        "locator": "Eligibility; existing number/eVisa; work before receipt; applications after moving"
+      }
+    },
+    "ni.eligibility": {
+      "value": {
+        "en": "The ordinary application route is for someone living in the UK, entitled to work, and working, looking for work or holding an offer. Apply only after you are in the UK.",
+        "zh": "一般申請途徑畀住喺英國、有工作權，並已工作、搵緊工或有聘書嘅人；要到咗英國先申請。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Republic-of-Ireland-resident cross-border workers have the separate NI advice branch.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "eligibility",
+        "title": "Who can apply for a National Insurance number",
+        "url": "https://www.gov.uk/apply-national-insurance-number",
+        "authority": "DWP",
+        "checked_on": "2026-12-19",
+        "locator": "Eligibility; existing number/eVisa; work before receipt; applications after moving"
+      }
+    },
+    "ni.cross_border": {
+      "value": {
+        "en": "If you live in the Republic of Ireland and work in Northern Ireland, you cannot use the ordinary online application. Contact the Northern Ireland application helpline through nidirect’s guidance.",
+        "zh": "住愛爾蘭共和國、喺北愛爾蘭工作，就唔可以用一般網上申請；要經nidirect指引聯絡北愛申請支援。"
+      },
+      "jurisdiction": [
+        "Northern Ireland"
+      ],
+      "applicability": "Republic-of-Ireland-resident cross-border workers.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "ni",
+        "title": "Northern Ireland NI-number guidance",
+        "url": "https://www.nidirect.gov.uk/articles/national-insurance-numbers",
+        "authority": "nidirect / Department for Communities",
+        "checked_on": "2026-12-19",
+        "locator": "Republic of Ireland cross-border exception; shared online service; NI recovery"
+      }
+    },
+    "ni.shared_portal": {
+      "value": {
+        "en": "Current GOV.UK and nidirect guidance link to the same official online application service. Their regional help routes differ.",
+        "zh": "現時GOV.UK同nidirect指引連去同一個官方網上申請服務，但地區支援途徑唔同。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Verified current guidance; do not invent a separate NI application site.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "ni",
+        "title": "Northern Ireland NI-number guidance",
+        "url": "https://www.nidirect.gov.uk/articles/national-insurance-numbers",
+        "authority": "nidirect / Department for Communities",
+        "checked_on": "2026-12-19",
+        "locator": "Republic of Ireland cross-border exception; shared online service; NI recovery"
+      }
+    },
+    "rent.scope": {
+      "value": {
+        "en": "The immigration right-to-rent scheme described here applies in England. It does not apply in Wales, Scotland or Northern Ireland.",
+        "zh": "呢度講嘅移民right-to-rent查核適用英格蘭，唔適用威爾斯、蘇格蘭或北愛爾蘭。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "Geographic scope of this immigration check; other tenancy/identity checks remain separate.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "overview",
+        "title": "Prove your right to rent in England",
+        "url": "https://www.gov.uk/prove-right-to-rent",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "Overview; British/Irish and other-nationality branches"
+      }
+    },
+    "rent.citizens": {
+      "value": {
+        "en": "British or Irish citizens can use a current or expired British passport, Irish passport or Irish passport card, or a certificate of registration or naturalisation as a British citizen. Check the official alternative-document route if none is available.",
+        "zh": "英國或愛爾蘭公民可用有效或過期英國護照、愛爾蘭護照或護照卡，或者英國公民登記／入籍證書。冇呢啲文件就查官方替代文件途徑。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "British/Irish citizenship proof branch; BN(O) nationality alone is different.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "overview",
+        "title": "Prove your right to rent in England",
+        "url": "https://www.gov.uk/prove-right-to-rent",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "Overview; British/Irish and other-nationality branches"
+      }
+    },
+    "rent.expired_brp": {
+      "value": {
+        "en": "A physical BRP or BRC cannot be used for a manual right-to-rent check. Use the applicable online check instead.",
+        "zh": "實體BRP或BRC唔可以用作人工租住權查核；要用適用嘅網上查核。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "BRP/BRC holders proving current immigration permission.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "guide",
+        "title": "Landlord guidance current published edition",
+        "url": "https://www.gov.uk/government/publications/landlords-guide-to-right-to-rent-checks/landlords-guide-to-right-to-rent-checks-1-october-2026-accessible",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "BRP section; online proof; adult main-home occupants"
+      }
+    },
+    "rent.adult_scope": {
+      "value": {
+        "en": "For an ordinary private tenancy used as an only or main home, the check covers occupants aged 18 or over, including those not named on the tenancy agreement.",
+        "zh": "一般私人租約作唯一或主要居所，查核涵蓋年滿18歲嘅住戶，包括冇寫喺租約上嘅人。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "Ordinary residential main-home tenancy; exempt accommodation needs the official scheme guidance.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "guide",
+        "title": "Landlord guidance current published edition",
+        "url": "https://www.gov.uk/government/publications/landlords-guide-to-right-to-rent-checks/landlords-guide-to-right-to-rent-checks-1-october-2026-accessible",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "BRP section; online proof; adult main-home occupants"
+      }
+    },
+    "rent.bno": {
+      "value": {
+        "en": "Holding a BN(O) passport does not itself give an automatic right to live in the UK. Use the evidence of your actual immigration permission.",
+        "zh": "持有BN(O)護照本身唔會自動取得英國居留權；要用你真正移民許可嘅證明。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "BN(O) nationality distinguished from British citizenship and BN(O) visa permission.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "bno",
+        "title": "British national overseas rights",
+        "url": "https://www.gov.uk/types-of-british-nationality/british-national-overseas",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "BN(O) does not automatically grant right to live/work/study"
+      }
+    },
+    "move.hmrc_after_move": {
+      "value": {
+        "en": "Wait until you have moved before telling HMRC your new address through its personal address-change service.",
+        "zh": "要等真正搬咗，先用HMRC個人改地址服務通知新址。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Personal HMRC address changes; business-tax updates use a different route.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "hmrc",
+        "title": "Tell HMRC address change",
+        "url": "https://www.gov.uk/tell-hmrc-change-address",
+        "authority": "HMRC",
+        "checked_on": "2026-12-19",
+        "locator": "Wait until moved; personal tax account; business-tax separate"
+      }
+    },
+    "move.separate_dvla": {
+      "value": {
+        "en": "Changing your driving-licence address does not update your V5C vehicle log book. The registered keeper must handle that record separately, and vehicle-tax Direct Debit or registration documents may need separate action.",
+        "zh": "改駕照地址唔會更新V5C車輛登記冊；登記保管人要另外處理，車稅Direct Debit或相關車牌文件亦可能要另改。"
+      },
+      "jurisdiction": [
+        "Great Britain",
+        "Northern Ireland vehicle registration"
+      ],
+      "applicability": "NI driving licences use DVA, not the GB DVLA licence service.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "dvla",
+        "title": "DVLA address changes step by step",
+        "url": "https://www.gov.uk/tell-dvla-changed-address",
+        "authority": "DVLA",
+        "checked_on": "2026-12-19",
+        "locator": "Separate licence, V5C, tax Direct Debit and relevant registration documents; temporary-address exception"
+      }
+    },
+    "move.ukvi_fields": {
+      "value": {
+        "en": "If you have a UKVI account, keep both home and postal address details current, together with changed contact details. Use the route appropriate to your account and application situation.",
+        "zh": "有UKVI帳戶，就要更新居住同郵寄地址，以及已改嘅聯絡資料；按自己帳戶同申請情況用適用途徑。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Account holders; a move does not grant or extend immigration permission.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "ukvi",
+        "title": "Update UKVI account details",
+        "url": "https://www.gov.uk/evisa/update-ukvi-account",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "Home/postal address and contact; account access/alternative help"
+      }
+    },
+    "move.passport": {
+      "value": {
+        "en": "You do not need a replacement British passport simply because your address or contact details changed. A pending application or a passport from another country needs its own issuing authority’s instructions.",
+        "zh": "單純改住址或聯絡資料，唔需要換領英國護照；未完成申請或其他國家護照，要跟各自簽發機構指示。"
+      },
+      "jurisdiction": [
+        "United Kingdom British passport holders"
+      ],
+      "applicability": "Issued British passport, address/contact-only change; other changes separate.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "passport",
+        "title": "Passport personal-detail changes",
+        "url": "https://www.gov.uk/changing-passport-information",
+        "authority": "HM Passport Office",
+        "checked_on": "2026-12-19",
+        "locator": "No replacement British passport required just for address/contact change"
+      }
+    },
+    "uk.hmrc.estimator.scope": {
+      "value": {
+        "en": "HMRC describes this service for employees paying tax and National Insurance monthly through their employer; its guidance explains what the estimate includes and its exclusions.",
+        "zh": "HMRC 呢個服務針對每月經僱主繳稅同 National Insurance 嘅僱員，指引有講估算包括同排除啲乜。"
+      },
+      "jurisdiction": [
+        "UnitedKingdom"
+      ],
+      "applicability": "HMRC current-year employee estimator; not universal final tax bill",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "uk-tax",
+        "title": "Estimate your Income Tax for the current year",
+        "url": "https://www.gov.uk/estimate-income-tax",
+        "authority": "HM Revenue and Customs, UK",
+        "locator": "MonthlyemployeeIncomeTax/NIestimate, pensions/studentloans, SelfAssessmentseparate, tax-yearlimitations; public guidance opened",
+        "checked_on": "2026-12-19"
+      }
+    },
+    "us.irs.withholding.scope": {
+      "value": {
+        "en": "The IRS tool estimates federal income-tax withholding for eligible employee or pension situations; it is not a complete state/local-tax or take-home-pay calculator. The current tool cannot be used by people with nonresident status for US tax purposes.",
+        "zh": "IRS 工具估算適用僱員或者退休收入情況嘅聯邦所得稅預扣，唔係包晒州／地方稅或者所有實收扣款。 按目前官方說明，美國稅務身份屬非居民嘅人唔可以用呢個工具。"
+      },
+      "jurisdiction": [
+        "UnitedStates: federal"
+      ],
+      "applicability": "Eligibility and taxyear must be checked; nonresidenttaxstatus excluded by current guidance",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "us-tax",
+        "title": "Tax Withholding Estimator",
+        "url": "https://www.irs.gov/individuals/tax-withholding-estimator",
+        "authority": "US Internal Revenue Service",
+        "locator": "Federalwithholding forW2/pension, nonresidenttaxstatus exclusion, paystubs/priorreturn; notfullnetpaycalculator; public page opened",
+        "checked_on": "2026-12-19"
+      }
+    },
+    "uk.find_job.nation_scope": {
+      "value": {
+        "en": "GOV.UK directs England, Scotland and Wales searches to Work Hub, and gives a separate Northern Ireland route.",
+        "zh": "GOV.UK 將英格蘭、蘇格蘭同威爾斯搜尋帶去 Work Hub，北愛爾蘭另有入口。"
+      },
+      "jurisdiction": [
+        "UK: England,Scotland,Wales,NorthernIreland distinguished"
+      ],
+      "applicability": "Government job-search service coverage, not eligibility for any vacancy",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "gov-jobs",
+        "title": "Find a job",
+        "url": "https://www.gov.uk/find-a-job",
+        "authority": "UK Government",
+        "locator": "England, Scotland and Wales coverage; separate NorthernIreland service; Startnow destination opened",
+        "checked_on": "2026-12-19"
+      }
+    },
+    "us.usajobs.federal_scope": {
+      "value": {
+        "en": "USAJOBS is the federal-government job service, not a directory of every US vacancy.",
+        "zh": "USAJOBS 係聯邦政府招聘服務，唔係美國所有職缺名冊。"
+      },
+      "jurisdiction": [
+        "UnitedStates"
+      ],
+      "applicability": "Federal versus general/state job-search routes",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "usa-job-help",
+        "title": "How to find a job",
+        "url": "https://www.usa.gov/job-help",
+        "authority": "US General Services Administration, USAGov",
+        "locator": "General/private/state job resources and separately federal USAJOBS; canonical click fromUSA.govjob-search opened",
+        "checked_on": "2026-12-19"
+      }
+    },
+    "uk.fraud.reporting.scotland_branch": {
+      "value": {
+        "en": "The government guide gives a separate Police Scotland route for fraud in Scotland; do not assume the same online reporting path applies everywhere in the UK.",
+        "zh": "政府指引將蘇格蘭詐騙舉報分開交由 Police Scotland 處理，唔好當英國各地都用同一條網上路徑。"
+      },
+      "jurisdiction": [
+        "UnitedKingdom: Scotland distinct"
+      ],
+      "applicability": "Fraud reporting route, not emergency or individual recovery guarantee",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "uk-fraud",
+        "title": "Reporting fraud",
+        "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
+        "authority": "UK Government Stop!ThinkFraud",
+        "locator": "Bank first; ReportFraud; Scotlandseparatepolice; public guidance opened; no report submitted",
+        "checked_on": "2026-12-19"
+      }
+    },
+    "work.cscs.blue-test-years": {
+      "value": {
+        "en": "two",
+        "zh": "兩"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Blue Skilled Worker renewal appropriate CITB test/accepted alternative recency; not all card types",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "cscs-renew",
+        "title": "Renew or replace a CSCS card",
+        "url": "https://www.cscs.uk.com/applying-for-cards/renew-or-replace-a-cscs-card/",
+        "authority": "Construction Skills Certification Scheme",
+        "checked_on": "2026-12-19",
+        "locator": "Current renewal window; card-specific requirements and non-renewable cards"
+      }
+    },
+    "work.cscs.expired-new-years": {
+      "value": {
+        "en": "one",
+        "zh": "一"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "More than this many years expired requires new application; no site-access grace period",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "cscs-renew",
+        "title": "Renew or replace a CSCS card",
+        "url": "https://www.cscs.uk.com/applying-for-cards/renew-or-replace-a-cscs-card/",
+        "authority": "Construction Skills Certification Scheme",
+        "checked_on": "2026-12-19",
+        "locator": "Current renewal window; card-specific requirements and non-renewable cards"
+      }
+    },
+    "work.cscs.renew-before-months": {
+      "value": {
+        "en": "six",
+        "zh": "六"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Current CSCS renewal application opening; card-specific renewability still controls",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "cscs-renew",
+        "title": "Renew or replace a CSCS card",
+        "url": "https://www.cscs.uk.com/applying-for-cards/renew-or-replace-a-cscs-card/",
+        "authority": "Construction Skills Certification Scheme",
+        "checked_on": "2026-12-19",
+        "locator": "Current renewal window; card-specific requirements and non-renewable cards"
+      }
+    },
+    "work.enic.maximum-qualifications": {
+      "value": {
+        "en": "4",
+        "zh": "4"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Maximum completed qualifications in standard document upload guidance; ask service about a different case",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "enic-docs",
+        "title": "Documents for a Statement of Comparability",
+        "url": "https://www.enic.org.uk/individuals/statement-of-comparability/documents-you-need",
+        "authority": "UK ENIC",
+        "checked_on": "2026-12-19",
+        "locator": "Qualification/transcript/identity/name-change/translation requirements"
+      }
+    },
+    "work.enic.standard-cost": {
+      "value": {
+        "en": "£69.60",
+        "zh": "£69.60"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Standard Statement of Comparability including e-Statement; extras separate; recheck at payment",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "enic-cost",
+        "title": "Statement of Comparability costs",
+        "url": "https://www.enic.org.uk/individuals/statement-of-comparability/cost",
+        "authority": "UK ENIC",
+        "checked_on": "2026-12-19",
+        "locator": "Evaluation fee, e-Statement, timing starts after documents and payment; refund boundary"
+      }
+    },
+    "work.enic.standard-working-days": {
+      "value": {
+        "en": "15",
+        "zh": "15"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Can take this many working days once all necessary documents and full payment received; not guaranteed deadline",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "enic-cost",
+        "title": "Statement of Comparability costs",
+        "url": "https://www.enic.org.uk/individuals/statement-of-comparability/cost",
+        "authority": "UK ENIC",
+        "checked_on": "2026-12-19",
+        "locator": "Evaluation fee, e-Statement, timing starts after documents and payment; refund boundary"
+      }
+    },
+    "work.enic.upload-megabytes": {
+      "value": {
+        "en": "5",
+        "zh": "5"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Maximum photograph file size in current document guidance; current upload screen controls permitted formats and size",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "enic-docs",
+        "title": "Documents for a Statement of Comparability",
+        "url": "https://www.enic.org.uk/individuals/statement-of-comparability/documents-you-need",
+        "authority": "UK ENIC",
+        "checked_on": "2026-12-19",
+        "locator": "Qualification/transcript/identity/name-change/translation requirements"
+      }
+    },
+    "work.sia.application-fee": {
+      "value": {
+        "en": "£204",
+        "zh": "£204"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Single ordinary licence application; training separate; current service controls any discount or exceptions",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-apply",
+        "title": "Apply for an SIA licence",
+        "url": "https://www.gov.uk/guidance/apply-for-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Application checks, identity documents, next steps, decision"
+      }
+    },
+    "work.sia.biiab-award-cutoff": {
+      "value": {
+        "en": "11 August 2026",
+        "zh": "2026年8月11日"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "SIA does not accept door-supervision/security-guard/CCTV qualifications granted by BIIAB on or after this date; earlier awards subject to other current rules",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-training",
+        "title": "Check what training you need to get an SIA licence",
+        "url": "https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Current qualifications; first-time/previous licence branches; first aid; BIIAB awards"
+      }
+    },
+    "work.sia.firstaid-remaining-months": {
+      "value": {
+        "en": "12",
+        "zh": "12"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "First-aid validity remaining before full/refresher training; exact licence-sector requirements apply",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-training",
+        "title": "Check what training you need to get an SIA licence",
+        "url": "https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Current qualifications; first-time/previous licence branches; first aid; BIIAB awards"
+      }
+    },
+    "work.sia.inactive-years": {
+      "value": {
+        "en": "3",
+        "zh": "3"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Current qualification rules differ if previous licence inactive longer than this; exact boundary check with SIA",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-training",
+        "title": "Check what training you need to get an SIA licence",
+        "url": "https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Current qualifications; first-time/previous licence branches; first aid; BIIAB awards"
+      }
+    },
+    "work.sia.refresher-close-since": {
+      "value": {
+        "en": "1 April 2026",
+        "zh": "2026年4月1日"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Close-protection renewal refresher requirement already operative",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-changes",
+        "title": "Changes to the training you need for an SIA licence",
+        "url": "https://www.gov.uk/government/news/changes-to-the-training-you-need-for-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Current refresher implementation; historical top-up context; compare current training guidance"
+      }
+    },
+    "work.sia.refresher-door-guard-since": {
+      "value": {
+        "en": "1 April 2025",
+        "zh": "2025年4月1日"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Door supervisor/security guard renewal refresher requirement already operative",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-changes",
+        "title": "Changes to the training you need for an SIA licence",
+        "url": "https://www.gov.uk/government/news/changes-to-the-training-you-need-for-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Current refresher implementation; historical top-up context; compare current training guidance"
+      }
+    },
+    "work.sia.renew-window-months": {
+      "value": {
+        "en": "4",
+        "zh": "4"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Earliest renewal application before current licence expiry",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-renew",
+        "title": "Renew your SIA licence",
+        "url": "https://www.gov.uk/guidance/renew-your-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Renewal window, expired licence, refresher and first-aid requirements, switching"
+      }
+    },
+    "work.sia.bank-statement-months": {
+      "value": {
+        "en": "3",
+        "zh": "3"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Accepted bank/building-society statement document age; original-document exclusions still apply",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-apply",
+        "title": "Apply for an SIA licence",
+        "url": "https://www.gov.uk/guidance/apply-for-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Application checks, identity documents, next steps, decision"
+      }
+    },
+    "work.sia.council-tax-months": {
+      "value": {
+        "en": "12",
+        "zh": "12"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Accepted council-tax statement document age; original-document rules still apply",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-apply",
+        "title": "Apply for an SIA licence",
+        "url": "https://www.gov.uk/guidance/apply-for-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Application checks, identity documents, next steps, decision"
+      }
+    },
+    "work.sia.first-qualification-years": {
+      "value": {
+        "en": "3",
+        "zh": "3"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "First application qualification recency; prior-active-licence branches differ",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-training",
+        "title": "Check what training you need to get an SIA licence",
+        "url": "https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Current qualifications; first-time/previous licence branches; first aid; BIIAB awards"
+      }
+    },
+    "work.sia.identity-combination": {
+      "value": {
+        "en": "one Group A document and two Group B documents, with one Group B document showing your current address",
+        "zh": "一份Group A同兩份Group B文件，其中一份Group B要顯示現住址"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Usual document combination; accepted types/age/originals and individual requests still control",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-apply",
+        "title": "Apply for an SIA licence",
+        "url": "https://www.gov.uk/guidance/apply-for-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Application checks, identity documents, next steps, decision"
+      }
+    },
+    "work.sia.minimum-age": {
+      "value": {
+        "en": "18",
+        "zh": "18"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Minimum age to hold an SIA licence; not a promise that other checks pass",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sia-apply",
+        "title": "Apply for an SIA licence",
+        "url": "https://www.gov.uk/guidance/apply-for-an-sia-licence",
+        "authority": "Security Industry Authority",
+        "checked_on": "2026-12-19",
+        "locator": "Application checks, identity documents, next steps, decision"
+      }
+    },
+    "ni.young_branch": {
+      "value": {
+        "en": "If you are 16 to 19 and your parent or guardian claimed Child Benefit for you, check or recover an existing number before applying. If they did not claim, use the official first-application route when otherwise eligible.",
+        "zh": "如果16至19歲，而家長／監護人曾為你申領Child Benefit，先查或搵返已有號碼；如果冇申領，就喺符合其他條件時用官方首次申請途徑。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Young resident branch; use regional guidance/help where number expected but not received.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "eligibility",
+        "title": "Who can apply for a National Insurance number",
+        "url": "https://www.gov.uk/apply-national-insurance-number",
+        "authority": "DWP",
+        "checked_on": "2026-12-19",
+        "locator": "Eligibility; existing number/eVisa; work before receipt; applications after moving"
+      }
+    },
+    "route.england_only": {
+      "value": {
+        "en": "The GOV.UK Find an apprenticeship service is for England; Scotland, Wales and Northern Ireland have different official starting points.",
+        "zh": "GOV.UK Find an apprenticeship搜尋服務係英格蘭用；蘇格蘭、威爾斯同北愛有各自官方起點。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Apprenticeship applications, not general UK university applications.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "england",
+        "title": "Find an apprenticeship in England",
+        "url": "https://www.gov.uk/apply-apprenticeship",
+        "authority": "DfE",
+        "checked_on": "2026-12-19",
+        "locator": "England search/application gateway; other nations linked"
+      }
+    },
+    "route.degree_apprentice": {
+      "value": {
+        "en": "A degree apprenticeship is an employer/provider application, not an ordinary UCAS undergraduate-form submission. Check the actual vacancy’s work, residence, funding and entry conditions.",
+        "zh": "Degree apprenticeship經僱主／培訓機構申請，唔係普通UCAS本科表格；要查真正空缺嘅工作權、居住、資助同入職條件。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Specific employer vacancy and relevant UK nation; not every overseas applicant is eligible.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "apprenticefaq",
+        "title": "Apprenticeship applications FAQ",
+        "url": "https://www.ucas.com/apprenticeships/apprenticeship-faqs",
+        "authority": "UCAS",
+        "checked_on": "2026-12-19",
+        "locator": "Employer applications; degree apprenticeships not submitted via UCAS undergraduate form; work/residency criteria"
+      }
+    },
+    "route.taiwan_direct": {
+      "value": {
+        "en": "For the international-student route described by Study in Taiwan, follow the chosen university’s own application instructions and deadlines. Other applicant statuses can use different admission channels.",
+        "zh": "Study in Taiwan講嘅外國學生途徑，要按所選大學自己嘅申請指引同限期；其他申請身份可能用唔同招生渠道。"
+      },
+      "jurisdiction": [
+        "Taiwan"
+      ],
+      "applicability": "Applicant classification must be confirmed; not a universal foreign-student label for Hong Kong/Macao/overseas Chinese applicants.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "taiwan",
+        "title": "Five-step Taiwan study guide",
+        "url": "https://www.studyintaiwan.org/how-to-apply/five-step",
+        "authority": "FICHET / Study in Taiwan",
+        "checked_on": "2026-12-19",
+        "locator": "Choose programme; institution-specific requirements; direct university application; separate immigration task"
+      }
+    },
+    "driving.gb.release": {
+      "value": {
+        "en": "New appointments are released at 6am on Mondays, up to 24 weeks ahead. Earlier appointments can reappear whenever another learner changes or cancels; there is no cancellation waiting list.",
+        "zh": "新考期會喺星期一朝早6點放出，最遠去到24星期後；其他考生改期或取消時，較早考期亦可能隨時出現。官方冇取消考期候補名單。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.book",
+        "title": "Book your driving test",
+        "url": "https://www.gov.uk/book-driving-test",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Who can book; Before you start"
+      }
+    },
+    "driving.gb.residence": {
+      "value": {
+        "en": "Before the test day, you must have lived in England, Wales or Scotland for at least 185 days in the preceding 12 months.",
+        "zh": "到考試當日之前，你必須喺過去12個月內，喺英格蘭、威爾斯或者蘇格蘭居住至少185日。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.book",
+        "title": "Book your driving test",
+        "url": "https://www.gov.uk/book-driving-test",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Who can book; Before you start"
+      }
+    },
+    "driving.gb.self_booking": {
+      "value": {
+        "en": "You must book, change or cancel your own car test. Your instructor cannot do it for you.",
+        "zh": "私家車路試要由你自己報名、改期或者取消；教車師傅唔可以代你做。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.book",
+        "title": "Book your driving test",
+        "url": "https://www.gov.uk/book-driving-test",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Who can book; Before you start"
+      }
+    },
+    "vehicle.insurance_minimum": {
+      "value": {
+        "en": "Motor insurance is required for driving on UK roads. Third-party cover is the legal minimum; it does not pay for damage to your own car.",
+        "zh": "喺英國道路駕駛要有汽車保險；法定最低係第三者保險，但唔會賠你自己架車嘅損毀。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "United Kingdom: motor insurance",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.insurance",
+        "title": "Vehicle insurance",
+        "url": "https://www.gov.uk/vehicle-insurance",
+        "authority": "GOV.UK",
+        "checked_on": "2026-12-19",
+        "locator": "Legal minimum and insurance before road use"
+      }
+    },
+    "vehicle.tax_transfer": {
+      "value": {
+        "en": "Vehicle tax does not carry over to the buyer: the seller’s tax is cancelled after the keeper-change notification. Tax the vehicle for your own use before driving it on the road.",
+        "zh": "車稅唔會跟住架車過畀買家；通知轉換登記人後，賣家嘅車稅會取消。你要為自己用車辦好車稅，先好揸上路。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "United Kingdom: domestic used-vehicle keeper transfer",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.transfer",
+        "title": "Tell DVLA about buying or selling",
+        "url": "https://www.gov.uk/sold-bought-vehicle",
+        "authority": "DVLA",
+        "checked_on": "2026-12-19",
+        "locator": "Keeper change; seller tax cancelled"
+      }
+    },
+    "vehicle.v5c.chase": {
+      "value": {
+        "en": "If a new V5C has not arrived after 4 weeks, contact DVLA before 6 weeks have passed. If it is still missing after 6 weeks and you have not told DVLA, its guidance says a replacement costs £25. A used vehicle registered by post has a separate V62/latest-new-keeper-slip recovery branch.",
+        "zh": "新V5C過咗4星期未到，要喺6星期之前聯絡DVLA；如果6星期後仍未收到，而你冇通知DVLA，官方指引列明補領要£25。郵寄登記嘅二手車另有V62加最新new keeper slip嘅補救分支。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "United Kingdom: missing new DVLA V5C; postal-used branch distinct",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.register",
+        "title": "Register a new or used vehicle",
+        "url": "https://www.gov.uk/vehicle-registration/new-and-used-vehicles",
+        "authority": "DVLA",
+        "checked_on": "2026-12-19",
+        "locator": "Seller/new keeper; no V5C; missing document recovery"
+      }
+    },
+    "vehicle.v5c.delivery": {
+      "value": {
+        "en": "DVLA says a new V5C usually arrives within 4 weeks of registration; for a used vehicle registered online, the usual time is 5–7 working days. These are usual delivery times, not guarantees.",
+        "zh": "DVLA表示，新V5C通常喺登記後4星期內寄到；二手車網上登記通常係5至7個工作日。呢啲係一般時間，唔係保證。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "United Kingdom: DVLA vehicle registration",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.register",
+        "title": "Register a new or used vehicle",
+        "url": "https://www.gov.uk/vehicle-registration/new-and-used-vehicles",
+        "authority": "DVLA",
+        "checked_on": "2026-12-19",
+        "locator": "Seller/new keeper; no V5C; missing document recovery"
+      }
+    },
+    "vehicle.named_ncd": {
+      "value": {
+        "en": "A named driver who is not the policyholder will usually not earn their own no-claims bonus. Ask the insurer about its exact rules.",
+        "zh": "如果你只係附加司機而唔係保單持有人，通常唔會累積自己嘅無索償折扣；要向保險公司查清楚個別規則。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "United Kingdom: insurer-specific motor policies",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.money",
+        "title": "Car insurance: what you need to know",
+        "url": "https://www.moneyhelper.org.uk/en/everyday-money/insurance/car-insurance-what-you-need-to-know",
+        "authority": "Money and Pensions Service / MoneyHelper",
+        "checked_on": "2026-12-19",
+        "locator": "Named driver; excess; accurate disclosure; policy comparison"
+      }
+    },
+    "driving.gb.change_limit": {
+      "value": {
+        "en": "A car test appointment can be changed twice. After that, a further change requires cancellation and a new booking.",
+        "zh": "私家車路試考期可以改兩次；之後再想改，就要取消再重新報名。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.change",
+        "title": "Change your driving test",
+        "url": "https://www.gov.uk/change-driving-test",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Change limits; notice; documents"
+      }
+    },
+    "driving.gb.notice": {
+      "value": {
+        "en": "For a free change or an automatic cancellation refund on a car test, give at least 10 full working days’ notice. Monday to Saturday count; Sundays and public holidays do not.",
+        "zh": "私家車路試要免費改期，或者取消後自動退款，要預留至少10個完整工作日；星期一至六計算在內，星期日同公眾假期唔計。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.change",
+        "title": "Change your driving test",
+        "url": "https://www.gov.uk/change-driving-test",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Change limits; notice; documents"
+      }
+    },
+    "driving.gb.docs": {
+      "value": {
+        "en": "Bring your UK driving licence and a car meeting the test rules. A Northern Ireland theory-test certificate is required if you took the theory test there.",
+        "zh": "要帶英國車牌，同一架符合路試規則嘅車；如果理論試喺北愛爾蘭考，就要帶嗰張理論試證書。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.bring",
+        "title": "What to take to your driving test",
+        "url": "https://www.gov.uk/driving-test/what-to-take",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Documents; paper/NI licence; changed name"
+      }
+    },
+    "driving.gb.paper_ni": {
+      "value": {
+        "en": "Without a photocard licence, bring your valid passport and paper licence. With a Northern Ireland licence, bring both the photocard and paper counterpart.",
+        "zh": "如果用紙本車牌而冇相片卡，要帶有效護照同紙本車牌；北愛爾蘭車牌就要同時帶相片卡同紙本副本。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.bring",
+        "title": "What to take to your driving test",
+        "url": "https://www.gov.uk/driving-test/what-to-take",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Documents; paper/NI licence; changed name"
+      }
+    },
+    "driving.gb.fault_types": {
+      "value": {
+        "en": "A dangerous fault involves actual danger. A serious fault is potentially dangerous. A driving fault is not potentially dangerous in itself, but repetition can make it serious.",
+        "zh": "dangerous fault涉及實際危險；serious fault涉及潛在危險；driving fault本身唔涉及潛在危險，但重複出現可以變成serious。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.result",
+        "title": "Driving test faults and your result",
+        "url": "https://www.gov.uk/driving-test/driving-test-faults-result",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Pass standard; retest; complaint versus result"
+      }
+    },
+    "driving.gb.pass": {
+      "value": {
+        "en": "The car-test pass standard is no more than 15 driving faults, with no serious or dangerous faults. Repeating a driving fault can become serious.",
+        "zh": "私家車路試合格要求係最多15個driving faults，並且冇serious或者dangerous fault；同一問題重複出現，有可能升級成serious fault。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.result",
+        "title": "Driving test faults and your result",
+        "url": "https://www.gov.uk/driving-test/driving-test-faults-result",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Pass standard; retest; complaint versus result"
+      }
+    },
+    "driving.gb.result_appeal": {
+      "value": {
+        "en": "A successful complaint or appeal cannot turn a failed result into a pass; a refund or free retest may be possible instead.",
+        "zh": "就算投訴或者上訴成功，都唔會將不合格改成合格；可能得到嘅補救係退款或者免費重考。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.result",
+        "title": "Driving test faults and your result",
+        "url": "https://www.gov.uk/driving-test/driving-test-faults-result",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Pass standard; retest; complaint versus result"
+      }
+    },
+    "driving.gb.retest_wait": {
+      "value": {
+        "en": "After an unsuccessful test, the new test date must be at least 10 working days away.",
+        "zh": "路試未合格後，新考試日期必須相隔至少10個工作日。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales",
+        "Scotland"
+      ],
+      "applicability": "Great Britain: car practical driving tests",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "driving.result",
+        "title": "Driving test faults and your result",
+        "url": "https://www.gov.uk/driving-test/driving-test-faults-result",
+        "authority": "DVSA",
+        "checked_on": "2026-12-19",
+        "locator": "Pass standard; retest; complaint versus result"
+      }
+    },
+    "travel.basic_distance": {
+      "value": {
+        "en": "For children of compulsory school age attending their nearest suitable school, England’s standard distance grounds are more than 2 miles if under 8, or more than 3 miles if aged 8 or over. Other eligibility grounds can apply.",
+        "zh": "英格蘭適齡義務教育兒童就讀最近合適學校，一般距離條件係未滿8歲超過2英里，或者8歲或以上超過3英里；亦有其他資格理由。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "Not a straight-line Finder threshold or automatic entitlement to any preferred grammar school.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "transport",
+        "title": "Free school transport",
+        "url": "https://www.gov.uk/free-school-transport",
+        "authority": "Department for Education",
+        "checked_on": "2026-12-19",
+        "locator": "Nearest suitable school; distance, walking safety, SEND/mobility; low-income branch"
+      }
+    },
+    "travel.low_income": {
+      "value": {
+        "en": "For the 2026–27 academic-year low-income extended-rights branch, a child aged 11–16 may qualify when the school is 2–6 miles away and among the three nearest suitable schools, subject to the current income/benefit and other official conditions. This is not a blanket award for every free-school-meal recipient.",
+        "zh": "就2026–27學年低收入extended rights分支，11至16歲兒童就讀2至6英里內、三間最近合適學校之一，可能符合，但仍要滿足當時收入／福利同其他官方條件；唔係所有免費校餐學生一律獲批。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "Scoped illustration of valuable extended-rights option; current income/benefit conditions must be checked, not inferred from universal meal provision.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "transport",
+        "title": "Free school transport",
+        "url": "https://www.gov.uk/free-school-transport",
+        "authority": "Department for Education",
+        "checked_on": "2026-12-19",
+        "locator": "Nearest suitable school; distance, walking safety, SEND/mobility; low-income branch"
+      }
+    },
+    "travel.other_grounds": {
+      "value": {
+        "en": "Eligibility can also arise because there is no safe walking route, or the child cannot walk because of special educational needs, disability or a mobility problem. The council must assess the applicable circumstances.",
+        "zh": "冇安全步行路線，或因特殊教育需要、殘疾或活動能力問題而不能步行，亦可能符合；要由議會按適用情況評估。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "Compulsory-school-age travel support, not a promise of a specific vehicle or route.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "transport",
+        "title": "Free school transport",
+        "url": "https://www.gov.uk/free-school-transport",
+        "authority": "Department for Education",
+        "checked_on": "2026-12-19",
+        "locator": "Nearest suitable school; distance, walking safety, SEND/mobility; low-income branch"
+      }
+    },
+    "travel.post16": {
+      "value": {
+        "en": "For education after compulsory school age, such as sixth form or college, check the separate local post-16 transport policy, concessions and support. Do not assume an award carries forward automatically.",
+        "zh": "義務教育年齡之後，例如Sixth Form或college，要另查地區post-16交通政策、優惠同支援。亦唔好假設資助會自動延續。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "Post-16 route differs from compulsory-school-age eligibility.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "post16",
+        "title": "Transport help for16–19education",
+        "url": "https://www.gov.uk/subsidised-college-transport-16-19",
+        "authority": "GOV.UK",
+        "checked_on": "2026-12-19",
+        "locator": "Separate local support/concession enquiry, not compulsory-age guarantee"
+      }
+    },
+    "travel.birthday_guard": {
+      "value": {
+        "en": "Turning 16 during Year 11 does not by itself end the compulsory-school-age branch; check the England school-leaving rule.",
+        "zh": "Year 11讀緊時滿16歲，唔等於義務教育年齡分支即刻完結；要查英格蘭離校年齡規則。"
+      },
+      "jurisdiction": [
+        "England"
+      ],
+      "applicability": "Birthday is not the same as end of compulsory school age.",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "leaving",
+        "title": "School leaving age",
+        "url": "https://www.gov.uk/know-when-you-can-leave-school",
+        "authority": "DfE",
+        "checked_on": "2026-12-19",
+        "locator": "England school-leaving rule distinguishes birthday from end of compulsory-school-age education"
+      }
+    },
+    "english.ielts.writing.task1.minimum": {
+      "value": {
+        "en": "at least 150 words",
+        "zh": "最少 150 個英文單字（words）"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "IELTS Academic and General Training Writing Task 1; not speaking or other exams",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "academic-writing",
+        "title": "IELTS Academic Writing tasks",
+        "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.ielts.writing.task2.minimum": {
+      "value": {
+        "en": "at least 250 words",
+        "zh": "最少 250 個英文單字（words）"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "IELTS Academic and General Training Writing Task 2",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "academic-writing",
+        "title": "IELTS Academic Writing tasks",
+        "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.ielts.writing.task2.weight": {
+      "value": {
+        "en": "twice as much as Task 1",
+        "zh": "係 Task 1 嘅兩倍"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "Writing score contribution for IELTS Academic and General Training",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "academic-writing",
+        "title": "IELTS Academic Writing tasks",
+        "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.ielts.osr.window": {
+      "value": {
+        "en": "60 days",
+        "zh": "60 日"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "Original full IELTS on computer at participating centre; OSR must be booked and sat within this original-test window",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "osr",
+        "title": "IELTS One Skill Retake eligibility",
+        "url": "https://ielts.org/take-a-test/booking-your-test/one-skill-retake",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.ielts.osr.count": {
+      "value": {
+        "en": "once",
+        "zh": "一次"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "One Skill Retake attempts per original full test",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "osr",
+        "title": "IELTS One Skill Retake eligibility",
+        "url": "https://ielts.org/take-a-test/booking-your-test/one-skill-retake",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.ielts.osr.results": {
+      "value": {
+        "en": "3–5 days",
+        "zh": "3 至 5 日"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "Published OSR result timing; not guaranteed applicant/recipient processing time",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "osr",
+        "title": "IELTS One Skill Retake eligibility",
+        "url": "https://ielts.org/take-a-test/booking-your-test/one-skill-retake",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.selt.providers.uk": {
+      "value": {
+        "en": "IELTS SELT Consortium, LANGUAGECERT, Pearson and Trinity College London",
+        "zh": "IELTS SELT Consortium、LANGUAGECERT、Pearson 同 Trinity College London"
+      },
+      "jurisdiction": [
+        "UK"
+      ],
+      "applicability": "Approved provider list for tests physically taken in the UK; individual product/location must also be approved",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "gov-selt",
+        "title": "GOV.UK approved SELT products, providers, centres and ID",
+        "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.selt.providers.overseas": {
+      "value": {
+        "en": "IELTS SELT Consortium, LANGUAGECERT, Pearson and PSI Services (UK) Ltd",
+        "zh": "IELTS SELT Consortium、LANGUAGECERT、Pearson 同 PSI Services (UK) Ltd"
+      },
+      "jurisdiction": [
+        "Outside UK"
+      ],
+      "applicability": "Approved provider list for tests physically taken outside UK; not recipient destination or nationality",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "gov-selt",
+        "title": "GOV.UK approved SELT products, providers, centres and ID",
+        "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.selt.id.evisa": {
+      "value": {
+        "en": "An eVisa can be used for a test in the UK; get a share code by selecting “to prove your immigration status for anything else”.",
+        "zh": "喺英國考試可以用 eVisa；產生 share code 時，揀「to prove your immigration status for anything else」。"
+      },
+      "jurisdiction": [
+        "UK"
+      ],
+      "applicability": "SELT identification in UK only; not eVisa account sign-in document rules or overseas SELT ID",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "gov-selt",
+        "title": "GOV.UK approved SELT products, providers, centres and ID",
+        "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.selt.id.expiredbrp": {
+      "value": {
+        "en": "Expired BRPs and BRCs are not listed as accepted SELT test-day identification in the current guidance.",
+        "zh": "現行指引唔再列過期 BRP 或 BRC 卡作 SELT 考試日認可身份證明。"
+      },
+      "jurisdiction": [
+        "UK",
+        "Outside UK"
+      ],
+      "applicability": "Current SELT test-day ID; expired card number may still sign into eVisa account, separate function",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "gov-selt",
+        "title": "GOV.UK approved SELT products, providers, centres and ID",
+        "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.ielts.access.contact.notice": {
+      "value": {
+        "en": "at least six weeks before your test",
+        "zh": "最少考試前六星期"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "IELTS general advice for contacting test centre about access arrangements; exact request/evidence deadline depends on arrangement and provider",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "access",
+        "title": "IELTS access arrangements and modified samples",
+        "url": "https://ielts.org/take-a-test/booking-your-test/access-arrangements",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.bc.access.medical.report.age": {
+      "value": {
+        "en": "no more than two years before the test",
+        "zh": "考試前兩年內"
+      },
+      "jurisdiction": [
+        "British Council IELTS; confirm selected country/centre"
+      ],
+      "applicability": "British Council global booking FAQ for medical report supporting modified test; not universal rule for every provider or specific-learning-difficulty report",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "bc-book",
+        "title": "British Council booking guide",
+        "url": "https://takeielts.britishcouncil.org/book-ielts-test/how-to-book",
+        "authority": "British Council",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.bc.uk.eor.request.window": {
+      "value": {
+        "en": "within six weeks of the test date on your Test Report Form",
+        "zh": "由成績單所示考試日期起計六星期內"
+      },
+      "jurisdiction": [
+        "British Council UK IELTS"
+      ],
+      "applicability": "Enquiry on Results request submission; not a new test booking deadline or assumed recipient deadline",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "remark",
+        "title": "British Council UK Enquiry on Results",
+        "url": "https://takeielts.britishcouncil.org/en-gb/results/request-remark",
+        "authority": "British Council UK",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.bc.uk.eor.refund": {
+      "value": {
+        "en": "refunded if a score improves in any section",
+        "zh": "如果任何一科分數提高，會退回覆核費"
+      },
+      "jurisdiction": [
+        "British Council UK IELTS"
+      ],
+      "applicability": "EOR fee refund under published BC UK policy; local fee amount varies by test centre",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "remark",
+        "title": "British Council UK Enquiry on Results",
+        "url": "https://takeielts.britishcouncil.org/en-gb/results/request-remark",
+        "authority": "British Council UK",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "work.rtw.biometric-cards-not-manual-proof": {
+      "value": {
+        "en": "Physical Biometric Residence Permits (BRPs) and Biometric Residence Cards (BRCs) are not acceptable evidence for a manual right-to-work check. Use the applicable Home Office online check, or the appropriate Employer Checking Service route where needed.",
+        "zh": "實體Biometric Residence Permit（BRP）同Biometric Residence Card（BRC）唔可以用作人工工作權查核證明；要用適用Home Office網上查核，或有需要時嘅合適Employer Checking Service途徑。"
+      },
+      "jurisdiction": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "applicability": "Right-to-work proof only; not a rule about every other identity or licensing purpose",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "rtw-full-guide",
+        "title": "Right to work checks: employer’s guide",
+        "url": "https://www.gov.uk/government/publications/right-to-work-checks-employers-guide",
+        "authority": "Home Office",
+        "checked_on": "2026-12-19",
+        "locator": "Current linked October2026PDF: p37 BRP, AnnexA pp65–67 accepted manual documents; online-check section"
+      }
+    },
+    "english.ielts.online.acceptance": {
+      "value": {
+        "en": "IELTS Online is Academic only. It is not accepted for immigration or professional registration; ask the receiving university whether it accepts this delivery mode.",
+        "zh": "IELTS Online 只有 Academic，唔適用於移民或專業註冊；大學亦要先確認接受呢種形式。"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "IELTS Online remote delivery; not at-centre IELTS on computer",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "online",
+        "title": "IELTS Online conditions and acceptance",
+        "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-online",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.nmc.ielts.osr.acceptance": {
+      "value": {
+        "en": "The NMC does not accept IELTS One Skill Retake for its IELTS evidence.",
+        "zh": "NMC 嘅 IELTS 英文證明唔接受 One Skill Retake。"
+      },
+      "jurisdiction": [
+        "United Kingdom NMC registration"
+      ],
+      "applicability": "NMC English-language test evidence; do not generalise to other regulators or university admission",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "nmc-ielts",
+        "title": "NMC accepted IELTS Academic evidence",
+        "url": "https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/ielts-academic/",
+        "authority": "Nursing and Midwifery Council",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.ielts.osr.ukvi.selected": {
+      "value": {
+        "en": "IELTS says UKVI accepts One Skill Retake for Academic and General Training computer tests in selected locations.",
+        "zh": "IELTS 指 UKVI 喺指定地點接受 Academic 同 General Training 電腦試嘅 One Skill Retake。"
+      },
+      "jurisdiction": [
+        "United Kingdom immigration; selected test locations"
+      ],
+      "applicability": "Check exact approved route, product and location; not blanket OSR or Life Skills acceptance",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "osr",
+        "title": "IELTS One Skill Retake eligibility",
+        "url": "https://ielts.org/take-a-test/booking-your-test/one-skill-retake",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.ielts.osr.report.original_date": {
+      "value": {
+        "en": "The OSR report retains the original full-test date.",
+        "zh": "OSR 成績單保留原本全科試日期。"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "Original-test date on OSR report; not date on new retake event/reference",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "osr-org",
+        "title": "IELTS One Skill Retake report guidance for organisations",
+        "url": "https://ielts.org/organisations/ielts-for-organisations/verifying-ielts-results/one-skill-retake",
+        "authority": "IELTS",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    },
+    "english.bc.access.medical.notice": {
+      "value": {
+        "en": "six weeks before the test",
+        "zh": "考試前六星期"
+      },
+      "jurisdiction": [
+        "British Council IELTS; confirm selected country/centre"
+      ],
+      "applicability": "BC global booking FAQ submission timing for medical evidence supporting modified test; not universal other-provider deadline",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "bc-book",
+        "title": "British Council booking guide",
+        "url": "https://takeielts.britishcouncil.org/book-ielts-test/how-to-book",
+        "authority": "British Council",
+        "checked_on": "2026-12-19",
+        "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+      }
+    }
+  }
+}

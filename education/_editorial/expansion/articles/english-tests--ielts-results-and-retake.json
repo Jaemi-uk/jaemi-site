@@ -1,0 +1,163 @@
+{
+  "id": "english-ielts-results-and-retake",
+  "category": "english-tests",
+  "slug": "ielts-results-and-retake",
+  "intent": "Retrieve and deliver official IELTS reports, distinguish technical missing-result recovery, EOR original-mark review, accepted OSR and full retake.",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Send a verified accepted report or choose a documented recovery route without confusing its clock with recipient deadlines.",
+  "modified": "2026-12-19",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "results",
+      "title": "IELTS getting and sharing results",
+      "url": "https://ielts.org/take-a-test/your-results/getting-and-sharing-your-results",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "bc-portal",
+      "title": "British Council IELTS registration",
+      "url": "https://ieltsregistration.britishcouncil.org/",
+      "authority": "British Council",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "remark",
+      "title": "British Council UK Enquiry on Results",
+      "url": "https://takeielts.britishcouncil.org/en-gb/results/request-remark",
+      "authority": "British Council UK",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "osr-org",
+      "title": "IELTS One Skill Retake report guidance for organisations",
+      "url": "https://ielts.org/organisations/ielts-for-organisations/verifying-ielts-results/one-skill-retake",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "gov-reuse",
+      "title": "GOV.UK approved English qualifications and reuse",
+      "url": "https://www.gov.uk/english-language/approved-english-language-qualifications",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "osr",
+      "title": "IELTS One Skill Retake eligibility",
+      "url": "https://ielts.org/take-a-test/booking-your-test/one-skill-retake",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "IELTS results, review and retake: what next?",
+      "description": "Find your IELTS result and official report, send scores correctly, and compare Enquiry on Results, One Skill Retake and a full retake.",
+      "h1": "Your IELTS result is out: get the report and choose the next step",
+      "lead": "A score notification is only the beginning. Check the official report, send it in the way your recipient requires, and choose a review or retake only when it solves the actual problem.",
+      "body_html": "<h2>Prepare your booking details and recipient requirements</h2>\n<p>This guide is for adult IELTS test takers worldwide. Keep your original test date, exact product, provider, country/centre, candidate or booking reference and account access to hand. Also keep the recipient’s official requirements: overall and individual-skill scores, accepted product/delivery, result-age rule and deadline. Do not compare only your overall band if the course requires individual minima.</p>\n<p>A Test Report Form, or TRF, is the official IELTS result record. An electronic Test Report Form is an eTRF. A screenshot, practice-test score or message from a tutor is not a substitute for the official report and delivery method. Never buy a claimed “replacement certificate” or higher score from an unofficial contact.</p>\n<h2>1. Find and check the official result</h2>\n<ol><li>Open <a href=\"https://ielts.org/take-a-test/your-results/getting-and-sharing-your-results\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS’s getting-and-sharing-results guide</a> and follow the branch for the provider or country where you took the test. British Council sends a result-viewing email; IDP and US testing have their own account instructions.</li><li>Use the original official booking account or the result link supplied by that provider. For British Council, the <a href=\"https://ieltsregistration.britishcouncil.org/\" target=\"_blank\" rel=\"noopener noreferrer\">official Test Taker Portal</a> is the starting point. Keep passwords, codes, ID and candidate numbers private.</li><li>Check the exact test type, name, test date, all skill scores, overall score and report reference. Ask official support about an error; do not edit the PDF yourself.</li><li>Download the eTRF if available, or follow your centre’s paper-report instructions. Availability and timing depend on the test and country. Use the provider’s current result timeframe instead of assuming every IELTS product has the same release day.</li></ol>\n<p>If the account is inaccessible, use its official recovery/support route. If a result is missing after the provider’s stated timeframe, contact the original centre/provider with the reference. For a closed centre, the official IELTS guide links a separate additional-report process; do not use a broker to retrieve results.</p>\n<h2>2. Send the result the way the recipient can verify</h2>\n<ol><li>Ask the recipient for the exact organisation/account name for electronic delivery or the correct postal destination. A department may use a different name from the institution’s public homepage.</li><li>Use the booking portal or centre’s official score-sending process as instructed. The <a href=\"https://ielts.org/take-a-test/your-results/getting-and-sharing-your-results\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS guide explains paper delivery and IELTS Results Service e-delivery</a>. IELTS Online reports are officially shared through e-delivery.</li><li>Save the delivery request or confirmation privately. Follow the recipient’s instructions to check receipt; a download on your own phone does not prove the organisation has received it.</li><li>For UK immigration SELT evidence, follow the application instructions for the unique SELT reference. Do not assume ordinary university report delivery or a screenshot supplies the right immigration reference.</li></ol>\n<h2>3. Decide which problem you are trying to solve</h2>\n<table><thead><tr><th scope=\"col\">Problem</th><th scope=\"col\">Action to investigate</th><th scope=\"col\">Check first</th></tr></thead><tbody><tr><td>You believe the original result was marked incorrectly.</td><td>Enquiry on Results (EOR), a review of the original test.</td><td>Provider request deadline, process, fee and effect on your submission timetable.</td></tr><tr><td>One skill missed the target and you want another attempt.</td><td>One Skill Retake (OSR), a new test of one skill: <a href=\"/education/topics/english-tests/ielts-one-skill-retake/\" target=\"_blank\" rel=\"noopener noreferrer\">check its separate eligibility and acceptance guide</a>.</td><td>Original-test eligibility, allowed sitting window and recipient acceptance.</td></tr><tr><td>Several skills need work, or OSR is not eligible/accepted.</td><td>Preparation followed by a full retake or another explicitly accepted test. <a href=\"/education/topics/english-tests/book-ielts-test/\" target=\"_blank\" rel=\"noopener noreferrer\">Recheck the booking product and ID before paying</a>.</td><td>Correct product, practical dates, total cost and recipient deadline.</td></tr><tr><td>The result is satisfactory but has not arrived.</td><td>Account/report/delivery support.</td><td>Whether the issue is publication, downloading or recipient delivery.</td></tr></tbody></table>\n<p>Do not pay for another exam when the actual issue is a failed result-delivery request. Conversely, a re-mark is not a new opportunity to demonstrate improved English. If you need extra time to obtain evidence, ask the recipient about its actual deadline policy rather than assuming a pending request protects your application.</p>\n<h2>4. A concrete EOR example: British Council UK</h2>\n<p>The following steps are scoped to the <a href=\"https://takeielts.britishcouncil.org/en-gb/results/request-remark\" target=\"_blank\" rel=\"noopener noreferrer\">British Council UK Enquiry on Results page</a>. Other locations/providers must confirm their own current process. Submit {{claim:english.bc.uk.eor.request.window}}; the request clock starts from the test date on the report, not when you eventually opened the email.</p>\n<ol><li>Log in to the official Test Taker Portal.</li><li>Complete the EOR request for the original test and include the report information requested.</li><li>Select the section or sections for review, check the current fee and pay through the official service.</li><li>Keep the submitted-request confirmation. Check the published processing guidance and contact support if necessary; an improved score is not guaranteed.</li></ol>\n<p>The British Council UK page says the fee is {{claim:english.bc.uk.eor.refund}}. It does not state one worldwide fee. Ask how any review status affects report use and plan with your recipient’s deadline in mind. A pending EOR is not an admission decision.</p>\n<h2>A fictional result record and next step</h2>\n<p>Ari’s hypothetical course accepts the booked IELTS version, but Ari has missed its stated Writing requirement. Ari first checks the report against the actual course requirements and confirms the official submission deadline. Ari records: “Original test: [report date/product]; recipient: [course/intake]; missing requirement: [Writing]; possible review: [provider deadline and fee]; possible new attempt: [eligibility and acceptance checked]; decision: [chosen route]; official confirmation: [saved].”</p>\n<p>If Ari believes the original marking does not reflect the performance, Ari investigates EOR. If Ari wants a new attempt, Ari checks OSR eligibility and recipient acceptance separately. If neither solves the problem, Ari plans a full retake with focused writing feedback. The example promises no score increase or extension.</p>\n<h2>Finish with a usable report or a clear recovery plan</h2>\n<p>For an OSR report, do not assume the retake starts a fresh validity period: <a href=\"https://ielts.org/organisations/ielts-for-organisations/verifying-ielts-results/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS explains the report date</a>. {{claim:english.ielts.osr.report.original_date}} For UK settlement/citizenship, <a href=\"https://www.gov.uk/english-language/approved-english-language-qualifications\" target=\"_blank\" rel=\"noopener noreferrer\">official expired-qualification reuse branches</a> also mean a blanket “old results never count” rule is wrong. Always check the exact recipient and route.</p>\n<p><strong>Finished?</strong> Either the recipient has the accepted official report through its required channel, or you have a confirmed, affordable recovery plan with the relevant dates checked. Keep original and revised official reports, references and delivery confirmations securely. Your next preparation task should address the identified weakness, not merely repeat an unrelated practice test. If Speaking is the identified weakness, <a href=\"/education/topics/english-tests/practise-ielts-speaking-part-two/\" target=\"_blank\" rel=\"noopener noreferrer\">our Part 2 lesson gives a specific practice task</a>.</p>",
+      "faqs": [
+        {
+          "q": "Is a screenshot enough to submit my result?",
+          "a": "Follow the recipient’s instructions. It may require official electronic delivery, a report or a SELT reference; a screenshot alone may not satisfy it."
+        },
+        {
+          "q": "Why do result-release times differ?",
+          "a": "IELTS products and delivery modes have different published processes. Check your provider and product; publication and recipient verification are also different steps."
+        },
+        {
+          "q": "When can I request British Council UK EOR?",
+          "a": "The published request rule is {{claim:english.bc.uk.eor.request.window}}. Check the official process promptly, not after waiting for a recipient decision."
+        },
+        {
+          "q": "Does EOR guarantee a better score or fee refund?",
+          "a": "No score increase is guaranteed. British Council UK says the fee is {{claim:english.bc.uk.eor.refund}}; check the applicable local terms."
+        },
+        {
+          "q": "Does One Skill Retake reset all result dates?",
+          "a": "Do not assume that. {{claim:english.ielts.osr.report.original_date}} Check the recipient’s result-age and acceptance rules."
+        },
+        {
+          "q": "Should I book a full retake immediately?",
+          "a": "First identify whether the issue is delivery, original marking or performance. Then choose an eligible, accepted option that fits the recipient deadline and your preparation needs."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/english-tests/ielts-one-skill-retake/",
+          "label": "Check whether One Skill Retake works for you"
+        },
+        {
+          "path": "topics/english-tests/book-ielts-test/",
+          "label": "Book IELTS step by step"
+        },
+        {
+          "path": "topics/english-tests/practise-ielts-speaking-part-two/",
+          "label": "Practise IELTS Speaking Part 2"
+        }
+      ]
+    },
+    "zh": {
+      "title": "IELTS 出分之後：攞成績單、交分、覆核定重考？",
+      "description": "由官方帳戶搵 IELTS 成績，核對正式成績單同交分方法，再分清成績覆核、單科重考同全科重考，唔好搞錯限期同用途。",
+      "h1": "IELTS 出咗分：點攞成績、交畀對方，同決定下一步？",
+      "lead": "收到分數通知，仲未等於已經交到成績。先核對正式報告同對方指定方法，再睇係要查派送、覆核，定重新應考。",
+      "body_html": "<h2>準備報名資料，同對方實際要求</h2>\n<p>呢篇畀世界各地考 IELTS 嘅成年讀者。拎返原試日期、完整產品、供應商、國家／考場、考生或報名編號，同帳戶登入方法。收成績機構嗰邊就記低總分、各科要求、接受版本／形式、成績年期同限期。課程有各科最低分，就唔可以只睇總分。</p>\n<p>Test Report Form（TRF）係 IELTS 正式成績單，電子版叫 eTRF。截圖、模擬試分數或者老師訊息，唔可以代替官方報告同指定交分方法。有人話可以賣「補領證書」或者幫你改高分，唔好用呢啲非官方途徑。</p>\n<h2>1. 喺官方搵返成績，再核對</h2>\n<ol><li>開 <a href=\"https://ielts.org/take-a-test/your-results/getting-and-sharing-your-results\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS 攞成績同交分指南</a>，跟你實際應考供應商／國家嘅分支。British Council 會發查看成績電郵；IDP 同美國測試有自己帳戶指示。</li><li>用原本官方報名帳戶，或者供應商發出嘅成績連結。British Council 可由 <a href=\"https://ieltsregistration.britishcouncil.org/\" target=\"_blank\" rel=\"noopener noreferrer\">官方考生平台</a>開始。密碼、驗證碼、證件同考生編號自己保管。</li><li>對產品、姓名、考試日、各科、總分同成績單編號。有錯就搵官方支援，唔好自己改 PDF。</li><li>有 eTRF 就按指示下載；紙本就跟考場安排。提供形式同出分時間按產品同地區變，唔好當所有 IELTS 都同一日出。</li></ol>\n<p>入唔到帳戶，用官方復原／支援方法。過咗供應商公布時間仍然冇成績，私下用編號搵原考場／供應商。考場關咗，官方 IELTS 指南有另外申請成績單嘅程序，唔好靠中介「幫你撈返張成績」。</p>\n<h2>2. 按對方可以核實嘅方法交分</h2>\n<ol><li>問清楚電子接收嘅實際機構／帳戶名，或者郵寄地址。有啲部門用嘅接收名，同機構首頁個名唔一樣。</li><li>按指示用報名帳戶或者考場官方送分程序。<a href=\"https://ielts.org/take-a-test/your-results/getting-and-sharing-your-results\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS 指南講清楚紙本同 IELTS Results Service 電子派送</a>；IELTS Online 正式送分係電子派送。</li><li>私下保存送分申請／確認，再按對方方法查收。自己手機下載到，唔代表對方已收到。</li><li>如果係英國移民 SELT，跟申請指示處理獨有編號。普通大學交分方法或者截圖，唔等於已交啱移民所需編號。</li></ol>\n<h2>3. 先分清楚你想解決咩問題</h2>\n<table><thead><tr><th scope=\"col\">問題</th><th scope=\"col\">可以查嘅方法</th><th scope=\"col\">先核對</th></tr></thead><tbody><tr><td>懷疑原試評分有問題。</td><td>Enquiry on Results（EOR，成績覆核），重看原試。</td><td>供應商申請限期、程序、費用，同交成績時間表。</td></tr><tr><td>一科未達標，想重新考。</td><td>One Skill Retake（OSR），重新考一科：先睇<a href=\"/education/zh/topics/english-tests/ielts-one-skill-retake/\" target=\"_blank\" rel=\"noopener noreferrer\">獨立資格同接受指南</a>。</td><td>原試資格、可應考時段同對方接受程度。</td></tr><tr><td>多科要改善，或唔符合／唔接受 OSR。</td><td>準備後全科重考，或者另一款對方明確接受嘅試。付款前<a href=\"/education/zh/topics/english-tests/book-ielts-test/\" target=\"_blank\" rel=\"noopener noreferrer\">重新核對報名產品同證件</a>。</td><td>版本、日子、總成本同對方限期。</td></tr><tr><td>分數達標，但對方未收到。</td><td>帳戶、成績單或送分支援。</td><td>係未公布、下載唔到，定派送未完成。</td></tr></tbody></table>\n<p>真正問題係送分失敗，就唔需要即刻買另一個試；相反，覆核亦唔係畀你重新表現進步咗嘅英文。如果要多啲時間交證明，問對方實際限期政策，唔好當「已申請覆核」就自動保住個申請。</p>\n<h2>4. 具體例子：British Council 英國 EOR</h2>\n<p>以下只按 <a href=\"https://takeielts.britishcouncil.org/en-gb/results/request-remark\" target=\"_blank\" rel=\"noopener noreferrer\">British Council 英國成績覆核頁</a>。其他地點或供應商，要核對佢哋當前程序。申請須 {{claim:english.bc.uk.eor.request.window}} 提交；唔係由你終於開到封電郵嗰日先計。</p>\n<ol><li>登入官方考生平台。</li><li>為原本考試填 EOR，提供要求嘅成績資料。</li><li>揀要覆核嘅科目，核對當時費用，再經官方平台付款。</li><li>保存已提交確認，睇公布處理指示，有需要就搵官方支援。唔保證一定加分。</li></ol>\n<p>British Council 英國頁寫，{{claim:english.bc.uk.eor.refund}}。佢冇提供一個全球劃一價。問清楚覆核期間點用成績，並按收成績機構限期安排；等緊覆核唔等於收生已批。</p>\n<h2>虛構例子：Ari 點記錄同決定</h2>\n<p>Ari 所報嘅虛構課程接受呢款 IELTS，但寫作未達要求。Ari 先將正式成績同課程要求逐項對，再確認交分限期，記低：「原試：[成績單日期／產品]；收成績：[課程／入學批次]；未達項目：[Writing]；覆核選項：[供應商限期同費用]；重考選項：[已查資格同接受]；決定：[所選方法]；官方確認：[已保存]。」</p>\n<p>如果 Ari 懷疑原評分唔反映當日表現，就查 EOR；想重新考就另外核對 OSR 資格同對方接受。如果兩條路都唔適用，就先攞針對寫作嘅回饋，再計劃全科重考。呢個例子唔承諾加分或者延期。</p>\n<h2>最後要有可交嘅成績，或者清楚補救計劃</h2>\n<p>OSR 唔代表所有有效日期重新開始：<a href=\"https://ielts.org/organisations/ielts-for-organisations/verifying-ielts-results/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS 有成績單日期說明</a>。{{claim:english.ielts.osr.report.original_date}}英國永居／入籍亦有 <a href=\"https://www.gov.uk/english-language/approved-english-language-qualifications\" target=\"_blank\" rel=\"noopener noreferrer\">官方舊資格重用分支</a>，唔可以一句「舊成績一定唔算」講晒。要核對實際對方同申請路線。</p>\n<p><strong>完成檢查：</strong>對方已經按指定方法收到認可正式成績；或者你已有確認、負擔到、亦核對過限期嘅補救計劃。原張同更新正式成績、編號、交分確認都安全保存。之後練習要針對已知弱項，唔好只係再做一份無關模擬試。如果已知弱項係口試，可以用<a href=\"/education/zh/topics/english-tests/practise-ielts-speaking-part-two/\" target=\"_blank\" rel=\"noopener noreferrer\">Part 2 課嘅具體任務</a>練習。</p>",
+      "faqs": [
+        {
+          "q": "截圖係咪已經交得成績？",
+          "a": "跟對方要求。佢可能要官方電子送分、正式報告或者 SELT 編號，單靠截圖未必符合。"
+        },
+        {
+          "q": "點解唔同 IELTS 出分時間唔同？",
+          "a": "產品同形式有唔同公開流程，要睇你嗰個供應商同產品。公布成績同對方核實亦係兩個步驟。"
+        },
+        {
+          "q": "British Council 英國幾時前要申請覆核？",
+          "a": "已公布要求係 {{claim:english.bc.uk.eor.request.window}}。要及早查，唔好等對方決定之後先睇。"
+        },
+        {
+          "q": "覆核一定加分或退錢？",
+          "a": "唔保證加分。British Council 英國寫，{{claim:english.bc.uk.eor.refund}}；要睇適用當地條款。"
+        },
+        {
+          "q": "單科重考會重新計所有成績日期？",
+          "a": "唔好當係。{{claim:english.ielts.osr.report.original_date}} 要核對對方成績年期同接受規則。"
+        },
+        {
+          "q": "應唔應該即刻報全科重考？",
+          "a": "先分清係送分、原評分定實力問題，再揀一個合資格、對方接受，亦趕得切限期嘅方案。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/english-tests/ielts-one-skill-retake/",
+          "label": "單科重考啱唔啱你用"
+        },
+        {
+          "path": "topics/english-tests/book-ielts-test/",
+          "label": "IELTS 由報名到確認逐步做"
+        },
+        {
+          "path": "topics/english-tests/practise-ielts-speaking-part-two/",
+          "label": "練習 IELTS Speaking Part 2"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "english.bc.uk.eor.refund",
+    "english.bc.uk.eor.request.window",
+    "english.ielts.osr.report.original_date"
+  ]
+}

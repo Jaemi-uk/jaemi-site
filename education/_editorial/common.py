@@ -4,6 +4,7 @@ import html,json,re
 from datetime import date
 from ai_refresh import refresh_ai,related_labels
 from education_navigation import education_navigation
+from expansion_counts import update_counts
 HERE=Path(__file__).resolve().parent;LINKS=json.loads((HERE/'common-links.json').read_text())
 PAY={'cscs-card-hse-test','nmc-test-overseas-nurses','cloud-ai-certificates','choose-the-right-english-test','english-for-settlement','check-if-a-job-requires-a-licence','forklift-certificate-new-employer'}
 def clean_public_presentation(page,modified_date,zh,show_date=False):
@@ -128,4 +129,6 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
   page=page.replace('<a href="https://jaemispace.com/">','<a href="https://jaemispace.com/" target="_blank" rel="noopener noreferrer">')
  page=clean_public_presentation(page,modified_date,zh,show_date=guide)
  page=related_labels(page)
+ # Count-only navigation facts do not recertify policy dates.
+ page=update_counts(page,path)
  return page,modified

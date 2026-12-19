@@ -1,0 +1,129 @@
+{
+  "id": "car-insurance-named-driver-no-claims",
+  "category": "driving",
+  "slug": "car-insurance-named-driver-no-claims",
+  "intent": "Understand main/named drivers, no-claims evidence and excess before accepting UK motor insurance",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Compare like-for-like cover and obtain answers to unclear policy terms",
+  "modified": "2026-12-19",
+  "sources": [
+    {
+      "id": "driving.insurance",
+      "title": "Vehicle insurance",
+      "url": "https://www.gov.uk/vehicle-insurance",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-19",
+      "locator": "Legal minimum and insurance before road use"
+    },
+    {
+      "id": "driving.money",
+      "title": "Car insurance: what you need to know",
+      "url": "https://www.moneyhelper.org.uk/en/everyday-money/insurance/car-insurance-what-you-need-to-know",
+      "authority": "Money and Pensions Service / MoneyHelper",
+      "checked_on": "2026-12-19",
+      "locator": "Named driver; excess; accurate disclosure; policy comparison"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Car insurance: named drivers, no-claims and excess",
+      "description": "Check the real main driver, named-driver cover, no-claims evidence and total excess, with a fictional quote example and questions for insurers.",
+      "h1": "Car insurance: named drivers, no-claims and excess",
+      "lead": "Choose cover for who really uses the car and how it is used. A low monthly figure is not enough: compare the annual cost, cover, excess and policy conditions before paying.",
+      "body_html": "<h2>Start with the real driver and use</h2><p>{{claim:vehicle.insurance_minimum}} Make a private list of the people who will actually drive, licence types, realistic annual mileage, where the car is kept and whether it is used for commuting or business. Give accurate answers to the insurer’s questions; do not change the story to obtain a lower quote.</p><p>The main driver is the person who mainly uses the car, not automatically the parent, owner or most experienced driver. A named driver is an additional person accepted under the policy. Do not name someone else as the main user when they are not. If the insurer’s form does not fit your actual situation, ask before buying.</p><h2>Gather the evidence before comparing</h2><p>Have the registration and car details, actual licence information, claims/conviction information requested by the insurer and any no-claims evidence. Do not guess an old date or discount history. If you have overseas no-claims evidence, ask whether the chosen insurer accepts it, in what format and for which policy; do not assume every company treats it alike.</p><p>{{claim:vehicle.named_ncd}} A protected discount and a fixed future premium are also different things. Read the insurer’s own protection terms instead of assuming a claim cannot increase next year’s price.</p><h2>Compare the same things each time</h2><ol><li><strong>Enter the same truthful facts.</strong> Compare the same drivers, car, start date, use and mileage. Otherwise you are pricing different risks.</li><li><strong>Compare cover.</strong> Check the cover level, approved uses, territorial limits and the specific people permitted to drive. Do not assume comprehensive insurance includes driving every other car.</li><li><strong>Add the excess.</strong> Record compulsory and voluntary excess together and check whether extra excess applies to a driver or claim type. Consider whether you could actually pay it.</li><li><strong>Compare the whole payment.</strong> Write the annual total beside any instalment total, deposit and interest information. Do not compare one monthly instalment with another policy’s annual price.</li><li><strong>Check extras and recovery.</strong> Read cancellation/administration terms, breakdown, courtesy-car and repairer conditions that matter to you. An add-on’s name does not explain every limit.</li><li><strong>Resolve unknowns before payment.</strong> Use the insurer or regulated broker’s own contact route and keep written answers. After buying, check the certificate, schedule, statement of facts, vehicle and start time match what you intended.</li></ol><h2>Worked comparison: all amounts are fictional</h2><table><thead><tr><th>Item</th><th>Example A</th><th>Example B</th></tr></thead><tbody><tr><td>Annual premium</td><td>£720</td><td>£780</td></tr><tr><td>Compulsory excess</td><td>£150</td><td>£150</td></tr><tr><td>Voluntary excess</td><td>£350</td><td>£100</td></tr><tr><td>Total stated excess</td><td>£500</td><td>£250</td></tr></tbody></table><p>B costs £60 more for the year and has £250 less stated excess. That arithmetic does not make B automatically better: the covered uses, drivers and other conditions still need to match. These are teaching figures, not available quotes or a savings promise.</p><h2>A question list you can copy</h2><p>“Please confirm who is recorded as the main driver, which additional drivers are covered, the permitted commuting/business use, and the combined excess for each driver. Will you accept my existing no-claims evidence? What proof is needed? If my licence or learner status changes, what must I do before driving? Please show the relevant policy wording.”</p><p>Use placeholders privately for your own situation. Never paste licence numbers, identity documents or a full policy into a public AI chat to compare quotes. <a href=\"https://www.moneyhelper.org.uk/en/everyday-money/insurance/car-insurance-what-you-need-to-know\" target=\"_blank\" rel=\"noopener noreferrer\">MoneyHelper’s insurance guide</a> explains the comparison terms and links to broker support if standard quote forms are unsuitable.</p><h2>If the paperwork is wrong or the quote is rejected</h2><p>Contact the insurer to correct the actual error before driving; do not assume a payment receipt overrides exclusions. If overseas history, a licence type or your work use is unclear, seek a properly explained alternative rather than inventing a different occupation or driver. Keep a record of the question and answer.</p><p>For a purchase handover, use <a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\" target=\"_blank\" rel=\"noopener noreferrer\">tax, insurance and V5C steps</a>. With an overseas licence, first check <a href=\"/education/topics/driving/exchange-foreign-driving-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">the licence route</a>. You can use <a href=\"/education/topics/ai-and-tech/compare-quotes-with-chatgpt/\" target=\"_blank\" rel=\"noopener noreferrer\">our quote-comparison method</a> with redacted information, while checking every conclusion against the actual policy.</p>",
+      "faqs": [
+        {
+          "q": "Can I put a parent as main driver to get a cheaper price?",
+          "a": "Only if that accurately describes who mainly uses the car. Do not misstate the actual main user; ask the insurer if the setup is unclear."
+        },
+        {
+          "q": "Does being a named driver build my own no-claims bonus?",
+          "a": "{{claim:vehicle.named_ncd}}"
+        },
+        {
+          "q": "Will an insurer accept overseas no-claims history?",
+          "a": "Ask the particular insurer about your evidence and policy before buying. Do not assume acceptance or a universal conversion rate."
+        },
+        {
+          "q": "Does comprehensive cover let me drive any other car?",
+          "a": "Do not assume that. Check whether the actual policy has driving-other-cars cover, who qualifies and what level and uses it covers."
+        },
+        {
+          "q": "What excess should I compare?",
+          "a": "Record compulsory and voluntary excess together, plus any driver- or claim-specific extra excess. Compare what would apply to your actual claim."
+        },
+        {
+          "q": "Does no-claims protection stop premiums rising?",
+          "a": "No. Protection is subject to its policy terms and does not guarantee that a future premium stays the same."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Complete a used-car handover"
+        },
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "Check your licence route"
+        },
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "Compare quotes carefully"
+        }
+      ]
+    },
+    "zh": {
+      "title": "汽車保險：主駕駛、附加司機同無索償點分",
+      "description": "買車保前，對真正主駕駛、附加司機、海外無索償證明同總墊底費；有虛構報價例子同可以照問嘅問題。比較同一保障，唔單睇月供。",
+      "h1": "汽車保險：主駕駛、附加司機同無索償點分",
+      "lead": "份保險要對應真正揸車嘅人同用途。每月睇落平唔夠，付款前要比較全年總額、保障、墊底費，同實際保單條件。",
+      "body_html": "<h2>先由真正司機同用途開始</h2><p>{{claim:vehicle.insurance_minimum}} 私人列低真係會揸車嘅人、車牌類別、合理全年里數、泊車地方，同有冇返工通勤或業務用途。按保險公司問題如實答，唔好為咗平啲改個故事。</p><p>主駕駛係主要使用架車嘅人，唔自動等於家長、車主或者最有經驗嗰位；named driver係保單另外接受嘅附加司機。唔好明明唔係主要使用者，都填佢做主駕駛。表格唔啱你實際情況，就買之前先問。</p><h2>比較之前攞齊資料</h2><p>準備車牌及車輛資料、真正駕駛資格、保險公司要求嘅索償／定罪資料，同現有無索償證明。唔記得嘅舊日期或者折扣年資，唔好自己估。如果有海外證明，要問所選公司收唔收、要咩格式、適用邊份保單，唔好假設間間一樣。</p><p>{{claim:vehicle.named_ncd}} 保住無索償折扣，同保證將來保費唔加，亦係兩件事；要讀本身保單嘅保護條件。</p><h2>每次都比較同一套嘢</h2><ol><li><strong>如實填同一組資料。</strong> 司機、車、開始日、用途同里數一致，先唔會變成比較唔同風險。</li><li><strong>對保障。</strong> 睇保障類別、准許用途、地區，同真正獲准駕駛嘅人。綜合保險唔代表你可以隨便揸所有其他車。</li><li><strong>加埋墊底費。</strong> compulsory同voluntary excess一齊記，仲要查某司機或索償類別有冇額外墊底費，諗下自己實際畀唔畀得起。</li><li><strong>計完整付款。</strong> 全年總額，同分期總額、首期及利息資料並排寫；唔好將一個月供同另一份全年價比較。</li><li><strong>查附加同補救。</strong> 睇取消／行政條款、拖車、代用車同維修商限制，揀真正關你事嘅位。附加保障個名唔會講晒所有限制。</li><li><strong>未知就問，之後先畀錢。</strong> 用保險公司或者受規管經紀本身嘅聯絡途徑，保留書面答覆。買完對保險證明、schedule、statement of facts、車牌同生效時間係咪一致。</li></ol><h2>比較例子：以下全部係虛構金額</h2><table><thead><tr><th>項目</th><th>例子A</th><th>例子B</th></tr></thead><tbody><tr><td>全年保費</td><td>£720</td><td>£780</td></tr><tr><td>強制墊底費</td><td>£150</td><td>£150</td></tr><tr><td>自願墊底費</td><td>£350</td><td>£100</td></tr><tr><td>列明總墊底費</td><td>£500</td><td>£250</td></tr></tbody></table><p>B全年多£60，列明墊底費就少£250。但呢條數唔代表B一定好啲，仲要對用途、司機同其他保障。呢啲只係教學數字，唔係真實報價或者慳錢承諾。</p><h2>可以照住問嘅問題</h2><p>「請確認保單列邊位做主駕駛、邊啲附加司機受保、通勤同業務用途包到邊，同每位司機合計墊底費。收唔收我現有無索償證明？要交乜證據？車牌或者學牌資格變咗，上路之前我要做乜？請指出對應保單條文。」</p><p>私人按自己情況填，唔好將車牌號碼、身份文件或者完整保單放公開AI聊天度比較。<a href=\"https://www.moneyhelper.org.uk/en/everyday-money/insurance/car-insurance-what-you-need-to-know\" target=\"_blank\" rel=\"noopener noreferrer\">MoneyHelper汽車保險指南</a>有解釋比較用語；普通報價表唔適合你，亦有經紀支援連結。</p><h2>文件填錯，或者報價唔接受你點算？</h2><p>揸之前先向公司改正真正錯誤，唔好以為收據可以蓋過不保事項。海外紀錄、車牌類別或者工作用途唔清楚，就尋求解釋清楚嘅選擇，唔好作另一個職業或者司機。自己留低問答記錄。</p><p>買車交車時，可以跟<a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\" target=\"_blank\" rel=\"noopener noreferrer\">車稅、保險同V5C步驟</a>。外地牌先對<a href=\"/education/zh/topics/driving/exchange-foreign-driving-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">駕駛及換牌途徑</a>。用<a href=\"/education/zh/topics/ai-and-tech/compare-quotes-with-chatgpt/\" target=\"_blank\" rel=\"noopener noreferrer\">AI報價比較方法</a>時記得遮走私人資料，所有結論都要同真正保單核對。</p>",
+      "faqs": [
+        {
+          "q": "可唔可以填家長做主駕駛平啲？",
+          "a": "只有真係符合主要用車情況先咁填，唔好講錯真正主要使用者；安排有疑問就問保險公司。"
+        },
+        {
+          "q": "做附加司機會唔會有自己無索償年資？",
+          "a": "{{claim:vehicle.named_ncd}}"
+        },
+        {
+          "q": "海外無索償證明收唔收？",
+          "a": "買之前問個別公司對你份證明同保單嘅要求，唔好假設一定收，亦冇一個人人適用嘅換算。"
+        },
+        {
+          "q": "綜合保險係咪代表可以揸任何其他車？",
+          "a": "唔好假設。要查份保單有冇driving-other-cars保障、邊個合資格、包咩級別同用途。"
+        },
+        {
+          "q": "墊底費應該點比較？",
+          "a": "記埋強制加自願墊底費，再查個別司機或索償有冇額外金額，用真實會適用嘅條件比較。"
+        },
+        {
+          "q": "無索償保護係咪包保費唔加？",
+          "a": "唔係。要按保單條款，而保護折扣唔等於保證將來保費一樣。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "完成二手車交車"
+        },
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "查清楚車牌途徑"
+        },
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "小心比較報價"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "vehicle.insurance_minimum",
+    "vehicle.named_ncd"
+  ]
+}

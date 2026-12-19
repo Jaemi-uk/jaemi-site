@@ -1,0 +1,157 @@
+{
+  "id": "grammar_school_commute_transport_check",
+  "category": "school-and-family",
+  "slug": "grammar-school-commute-transport-check",
+  "intent": "A family comparing grammar schools needs to test a real school-day commute and separately establish England transport support.",
+  "jurisdiction": [
+    "England"
+  ],
+  "goal": "Produce a realistic two-way school-day plan, itemised fictional-style budget and official transport-eligibility next step before choosing a school.",
+  "sources": [
+    {
+      "id": "transport",
+      "title": "Free school transport",
+      "url": "https://www.gov.uk/free-school-transport",
+      "authority": "Department for Education",
+      "checked_on": "2026-12-19",
+      "locator": "Nearest suitable school; distance, walking safety, SEND/mobility; low-income branch"
+    },
+    {
+      "id": "guidance",
+      "title": "Home-to-school travel statutory guidance",
+      "url": "https://www.gov.uk/government/publications/home-to-school-travel",
+      "authority": "Department for Education",
+      "checked_on": "2026-12-19",
+      "locator": "England scope; updated26May2026; suitability, distance assessment and review/appeal framework"
+    },
+    {
+      "id": "council",
+      "title": "Find your local council",
+      "url": "https://www.gov.uk/find-local-council",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-19",
+      "locator": "Locate home authority before requesting school travel policy/application"
+    },
+    {
+      "id": "post16",
+      "title": "Transport help for16–19education",
+      "url": "https://www.gov.uk/subsidised-college-transport-16-19",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-19",
+      "locator": "Separate local support/concession enquiry, not compulsory-age guarantee"
+    },
+    {
+      "id": "leaving",
+      "title": "School leaving age",
+      "url": "https://www.gov.uk/know-when-you-can-leave-school",
+      "authority": "DfE",
+      "checked_on": "2026-12-19",
+      "locator": "England school-leaving rule distinguishes birthday from end of compulsory-school-age education"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Grammar-school commute and transport",
+      "description": "Test school-day journeys, budget real travel and check England transport support separately from grammar-school catchment, proximity and an admission offer.",
+      "h1": "Grammar-school commute and transport: check the whole day",
+      "lead": "Check both the actual school run and the separate transport-support rules. A nearby grammar school is useful only if your family can manage the full day.",
+      "body_html": "<h2 id=\"start\">Ask two separate questions</h2><p>“Can my child reach this school reliably?” and “Will the council provide travel support?” are different questions. A grammar-school offer, catchment address or short straight-line distance answers neither. This guide covers England; use the relevant national and local guidance for a school elsewhere.</p><p>Use <a href=\"/education/topics/school-and-family/grammar-school-finder/\">the Grammar Helper</a> to make a shortlist, then do this check before relying on it. Its proximity results are not driving times, a bus timetable, a safe walking assessment or a transport award.</p>\n<h2 id=\"prepare\">Prepare a private journey sheet</h2><p>Write the actual school site, gate and required arrival time, ordinary finish time and one realistic after-school finish. Ask the school for its official travel information, club collection rules and contact for missed transport. Keep the home address and any child health details private. The sheet only needs blank labels such as “home” and “school A” when shared for advice.</p><p>Have access to the actual operator’s timetable and fare conditions, a calendar for term days and a backup adult’s availability. If a school runs a private coach, ask whether it is available to your address/year group, how to reserve it, and whether a place is guaranteed before paying. A school list is not a transport booking.</p>\n<h2 id=\"support\">1. Check the official England support route</h2><ol><li>Open <a href=\"https://www.gov.uk/free-school-transport\" target=\"_blank\" rel=\"noopener noreferrer\">the government school-transport overview</a>. {{claim:travel.basic_distance}} A preferred grammar school is not automatically the nearest suitable school for travel purposes. Ask the council how it assesses suitability and available nearer schools.</li><li>Find your home authority with <a href=\"https://www.gov.uk/find-local-council\" target=\"_blank\" rel=\"noopener noreferrer\">the official council finder</a>. On its site, find home-to-school travel, the current policy, application form and review/appeal instructions. If the school is across a council boundary, start with your home authority and ask which body handles the case.</li><li>Check all relevant grounds, not distance alone. {{claim:travel.other_grounds}} {{claim:travel.low_income}} For example, ask the council to assess this branch if a qualifying low-income family’s preferred school is among those nearest suitable options; do not assume the ordinary nearest-school rule is the only possibility.</li><li>Ask which home-to-school measurement the authority uses, which entrance/route applies and what evidence it needs. A phone map’s straight line is not the statutory walking-route assessment. Refer to <a href=\"https://www.gov.uk/government/publications/home-to-school-travel\" target=\"_blank\" rel=\"noopener noreferrer\">the England statutory travel guidance</a> if the reason or policy is unclear.</li><li>Apply through the real council route, keep the reference and wait for a written decision. Ask about review/appeal if refused, using the decision’s actual deadline. Do not treat a submitted form as an approved bus place.</li></ol><p>{{claim:travel.post16}} {{claim:travel.birthday_guard}} The <a href=\"https://www.gov.uk/subsidised-college-transport-16-19\" target=\"_blank\" rel=\"noopener noreferrer\">post-16 local support finder</a> is a separate starting point.</p>\n<h2 id=\"test\">2. Test the complete day, both ways</h2><ol><li>Check a term-time weekday timetable. Identify the actual stop, walk to it, transfer and walk from the final stop to the correct school gate. Check whether the service operates on school days only.</li><li>Time a realistic rehearsal where practical and safe. Record door departure, waiting, each vehicle, gate arrival and a margin before registration. If driving, include school-run traffic, legal drop-off arrangements and the adult’s return trip; do not rely on a quiet-weekend estimate.</li><li>Repeat for the normal return and one club/late finish. A morning school coach may have no later return. Check what happens if a connection is missed, the child becomes unwell or the collecting adult is delayed.</li><li>Agree a safe backup with the school and responsible adult. Consider the child’s actual independence and accessibility needs, lighting, crossings, weather and phone/contact arrangements. Do not require a child to test an unsafe route alone.</li></ol>\n<h2 id=\"example\">Fictional worked day: figures to replace</h2><p><strong>All times and prices below are invented teaching figures, not a real school or operator quote.</strong> Tia leaves at 07:20, walks 10 minutes, waits 5, rides 35 and walks 10 to the gate: arrival 08:20. Registration 08:35 leaves 15 minutes margin. The outward journey is 60 minutes.</p><p>School ends 15:30, but the next usable bus leaves 16:10. After 35 minutes riding and 10 walking, Tia reaches home 16:55: an 85-minute return. The daily total is 145 minutes, before homework or clubs. The long wait is the issue to resolve, even though the morning looks workable.</p><p>Assume a fictional weekly ticket costs £30 for five school days:£6 per day. One assumed £12 backup collection makes that week £42. Ask the actual operator about pass restrictions, refunds, replacement tickets, holidays and late services. For driving, include fuel, parking and realistic adult time; do not compare a full bus fare with fuel alone.</p>\n<h2 id=\"recover\">3. Resolve weak points before deciding</h2><p>If the return journey fails, ask the school/operator about a genuine alternative, arrange a verified pickup or compare another school. Do not invent a shorter drive or assume a future service will start. If support is refused, obtain the reason and applicable review route while planning a workable interim journey.</p><blockquote>“For [school/site] and [entry year], which home-to-school policy applies? Please confirm the nearest-suitable-school assessment, measurement method, relevant eligibility branch and application/review route. Separately, what is the actual service and collection plan for an after-school finish?”</blockquote><p>Use <a href=\"/education/topics/school-and-family/compare-schools-visit-scorecard/\">the school visit scorecard</a> to compare these answers. If moving is part of the plan, <a href=\"/education/topics/school-and-family/grammar-school-catchment-moving-checklist/\">check residence and catchment rules</a> separately; a transport decision does not establish admission priority.</p>\n<h2 id=\"finish\">Completion checkpoint</h2><p>You have an outward, return and late-day plan, actual operator information, an itemised budget and a named backup. You also know whether support is approved, refused, pending or not applied for, with the real reference. If either journey or support remains unresolved, mark it unresolved rather than calling the school choice fully practical.</p>",
+      "faqs": [
+        {
+          "q": "Does the nearest grammar-school result guarantee free transport?",
+          "a": "No. The council separately assesses the nearest suitable school and the applicable eligibility grounds. Finder proximity is not a travel award."
+        },
+        {
+          "q": "What are England’s ordinary distance thresholds?",
+          "a": "{{claim:travel.basic_distance}}"
+        },
+        {
+          "q": "Can a child qualify even when the distance is shorter?",
+          "a": "{{claim:travel.other_grounds}} Ask separately about the current low-income or extended-rights rules."
+        },
+        {
+          "q": "Can I use the Finder’s straight line as the council’s walking distance?",
+          "a": "No. Ask the council for its official measurement and safe-route assessment. The school’s admission-distance definition may also differ."
+        },
+        {
+          "q": "Will support automatically continue into sixth form?",
+          "a": "{{claim:travel.post16}}"
+        },
+        {
+          "q": "Are the worked times and fares real Milton Keynes quotes?",
+          "a": "No. They are explicitly fictional teaching figures, not claims about Milton Keynes, a school or an operator. Replace them with actual term-time journeys and current quoted fare conditions."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/grammar-school-finder/",
+          "label": "Use the Grammar Helper"
+        },
+        {
+          "path": "topics/school-and-family/compare-schools-visit-scorecard/",
+          "label": "Compare school visits"
+        },
+        {
+          "path": "topics/school-and-family/grammar-school-catchment-moving-checklist/",
+          "label": "Check catchment before moving"
+        }
+      ]
+    },
+    "zh": {
+      "title": "文法學校交通核對：來回路程、預算同資助",
+      "description": "揀文法學校唔只睇地圖有幾近。逐步測試上學、放學同活動後路程，列預算，再分開查英格蘭交通支援，避免將校網或offer當校車保證。",
+      "h1": "文法學校交通核對：來回路程、預算同資助",
+      "lead": "文法學校近唔近，同你一家實際返唔返到係兩回事。呢篇幫你核對成日來回，再分開查交通支援。",
+      "body_html": "<h2 id=\"start\">兩條問題分開問</h2><p>「小朋友實際可唔可以穩定返到學？」同「議會會唔會提供交通支援？」係兩件事。文法學校offer、校網地址或短直線距離，都答唔到。呢篇講英格蘭；其他地方要用當地國家同地區指引。</p><p>先用<a href=\"/education/zh/topics/school-and-family/grammar-school-finder/\">Grammar Helper</a>列短名單，再做呢份核對。附近搜尋唔係車程、巴士時間表、安全步行評估或交通資助批核。</p>\n<h2 id=\"prepare\">準備一張私人路程表</h2><p>記低真正校址、校門、最遲到校時間、普通放學時間，同一個實際課外活動放學時間。向學校攞官方交通資料、活動接送規則同錯過校車聯絡方法。屋企地址同小朋友醫療資料自己保管；畀人提供意見嘅表用「屋企」「學校A」就夠。</p><p>準備實際營辦商時間表同票價條件、上課日曆，以及後備成人時間。如學校有私人校車，要問清你住址／年級可唔可以用、點預留，付款前係咪真有位。學校列咗路線唔等於已訂到車。</p>\n<h2 id=\"support\">1. 查英格蘭正式支援途徑</h2><ol><li>開<a href=\"https://www.gov.uk/free-school-transport\" target=\"_blank\" rel=\"noopener noreferrer\">政府上學交通概覽</a>。{{claim:travel.basic_distance}} 你最想讀嘅文法學校唔一定係交通定義下最近合適學校，要問議會點判定合適同附近可用學校。</li><li>用<a href=\"https://www.gov.uk/find-local-council\" target=\"_blank\" rel=\"noopener noreferrer\">官方議會搜尋</a>搵住址議會，再搵home-to-school travel、現行政策、申請表同覆核／上訴指引。跨議會返學先問住址議會邊個處理。</li><li>唔好只查距離。{{claim:travel.other_grounds}} {{claim:travel.low_income}} 例如合資格低收入家庭揀嗰間係最近合適選項之一，就問議會評估呢個分支，唔好以為淨係得一般最近一間學校規則。</li><li>問清量度起終點、路線同所需證明。電話地圖直線唔係法定步行路線評估。理由或政策唔清楚，可以對照<a href=\"https://www.gov.uk/government/publications/home-to-school-travel\" target=\"_blank\" rel=\"noopener noreferrer\">英格蘭法定交通指引</a>。</li><li>經真正議會途徑申請，保存編號，等書面決定。被拒就按決定書真正限期問覆核／上訴；交表唔等於批咗校車位。</li></ol><p>{{claim:travel.post16}} {{claim:travel.birthday_guard}} <a href=\"https://www.gov.uk/subsidised-college-transport-16-19\" target=\"_blank\" rel=\"noopener noreferrer\">Post-16地區支援搜尋</a>係另一個起點。</p>\n<h2 id=\"test\">2. 成日來回都試清楚</h2><ol><li>查學期平日時間表，認清實際車站、去車站步程、轉車，同最後一站到正確校門；查清係咪只限上課日行駛。</li><li>可行而安全就做真實演習，記低出門、候車、每段車、到校門同早到緩衝。揸車要計返學塞車、合法落客位同成人返程，唔好用清靜週末車程。</li><li>普通放學同活動後都查一次。朝早有校車唔代表夜啲有返程。錯過轉車、小朋友唔舒服或成人遲到，實際點做？</li><li>同學校及負責成人定安全後備。按小朋友真實獨立能力、無障礙需要、照明、過路、天氣同聯絡安排判斷，唔好叫佢單獨試危險路線。</li></ol>\n<h2 id=\"example\">虛構一日：要換成自己真資料</h2><p><strong>下面時間同價錢全部係教學假設，唔係任何學校或營辦商報價。</strong>Tia07:20出門，行10分鐘、等5分鐘、坐35分鐘、再行10分鐘，08:20到校。08:35點名，留15分鐘緩衝，去程共60分鐘。</p><p>15:30放學，但下一班可用車16:10先開。坐35分鐘再行10分鐘，16:55到屋企，返程85分鐘；一日共145分鐘，未計功課同活動。朝早睇落得，放學長候車先係要解決嘅問題。</p><p>假設五個上課日週票£30，即每日£6；再假設一次後備接送£12，嗰星期就£42。實際要問營辦商票種限制、退款、補票、假期同夜班服務。揸車亦計燃油、泊車同成人真時間，唔好淨用油錢比較全額巴士票。</p>\n<h2 id=\"recover\">3. 決定前處理做唔到嘅位</h2><p>返程唔得，就向學校／營辦商問真正其他路線、安排已核實接送，或者比較另一間學校。唔好亂估更短車程或假設將來有新服務。資助被拒，要攞理由同適用覆核途徑，同時安排實際過渡交通。</p><blockquote>「就［學校／校址］同［入學年］，請問適用邊份上學交通政策？請確認最近合適學校判定、量距方法、資格分支同申請／覆核途徑。另外，活動後實際有咩班次同接送安排？」</blockquote><p>用<a href=\"/education/zh/topics/school-and-family/compare-schools-visit-scorecard/\">到校參觀評分表</a>比較答案。如果諗住搬屋，另查<a href=\"/education/zh/topics/school-and-family/grammar-school-catchment-moving-checklist/\">居住同校網規則</a>；交通決定唔會證明收生優先。</p>\n<h2 id=\"finish\">點先算核對完？</h2><p>你有去程、返程同活動後計劃，有真營辦商資料、逐項預算同明確後備。同時知資助係已批、被拒、待處理定未申請，保存真正編號。路程或支援未解決就寫未解決，唔好當選校已完全可行。</p>",
+      "faqs": [
+        {
+          "q": "最近文法學校結果係咪包免費交通？",
+          "a": "唔係。議會另判最近合適學校同資格理由；附近搜尋唔係交通批核。"
+        },
+        {
+          "q": "英格蘭一般距離門檻係咩？",
+          "a": "{{claim:travel.basic_distance}}"
+        },
+        {
+          "q": "近啲都可能有支援？",
+          "a": "{{claim:travel.other_grounds}} 現行低收入／extended rights規則亦要另外問。"
+        },
+        {
+          "q": "可否用Finder直線當議會步行距離？",
+          "a": "唔可以。向議會查正式量距同安全路線評估；校方收生距離定義亦可能唔同。"
+        },
+        {
+          "q": "資助會自動去到Sixth Form？",
+          "a": "{{claim:travel.post16}}"
+        },
+        {
+          "q": "例子係真Milton Keynes價錢同車程？",
+          "a": "唔係。全部明確係虛構教學數字，唔係MK、學校或營辦商資料。要換成真學期路程同當時票價條件。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/grammar-school-finder/",
+          "label": "Grammar Helper附近搜尋"
+        },
+        {
+          "path": "topics/school-and-family/compare-schools-visit-scorecard/",
+          "label": "到校參觀比較"
+        },
+        {
+          "path": "topics/school-and-family/grammar-school-catchment-moving-checklist/",
+          "label": "搬屋前核對校網"
+        }
+      ]
+    }
+  },
+  "author": "Jaemi N.",
+  "modified": "2026-12-19",
+  "claim_ids": [
+    "travel.basic_distance",
+    "travel.birthday_guard",
+    "travel.low_income",
+    "travel.other_grounds",
+    "travel.post16"
+  ]
+}
