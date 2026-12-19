@@ -73,3 +73,7 @@ Existing account creation, consent, Firebase and form submission flows were not 
 ## Public presentation — Kenny's correction, 19 December 2026
 
 Keep links opening a new tab where requested, with noopener/noreferrer, but do not append English or Chinese new-tab announcements to visible link text. Articles show one compact Updated date, not a public change-history section or a list of edits. Full change details remain in private QA and Clara handoffs. The generated-page gate rejects the removed labels/history, and date propagation remains tested against source metadata. This overrides earlier presentation advice in the handoff.
+
+## Homepage flow correction —19December2026
+
+Keep the first banner about the learning platform, with direct courses/knowledge-hub entries. Do not regenerate the removed task-chooser/question block or standalone10/35/316course-facts banner. Main order is courses, knowledge hub, mission, named Life in the UK learning method, future-course vote, membership and FAQ. Course length/pacing belongs to its named course only. Platform copy must support global learning; actual country/route coverage stays explicit. OG/share descriptions match the platform description. Preserve natural Cantonese and English, and the requested new-tab root-home link. These source rules supersede the earlier task-chooser proposal; full detail remains in the private handoff.
