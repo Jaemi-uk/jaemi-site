@@ -1,0 +1,295 @@
+{
+  "categories": {
+    "settling-in-the-uk": [
+      "Settling in the UK",
+      "英國生活同身份"
+    ],
+    "driving": [
+      "Driving",
+      "駕駛"
+    ],
+    "work-cards": [
+      "Work cards and licences",
+      "工作資格同牌照"
+    ],
+    "english-tests": [
+      "English tests",
+      "英文考試"
+    ],
+    "ai-and-tech": [
+      "AI and digital skills",
+      "AI同數碼技能"
+    ],
+    "school-and-family": [
+      "School and family",
+      "升學同家庭"
+    ],
+    "career-change": [
+      "Career change",
+      "轉行同職涯"
+    ]
+  },
+  "expected_topics": 32,
+  "expected_new_urls": 64,
+  "expected_total_urls": 172,
+  "expected_article_pages": 150,
+  "minimum_unique_intents_per_category": 10,
+  "articles": [
+    {
+      "category": "driving",
+      "slug": "book-practical-driving-test-gb",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/book-practical-driving-test-gb/",
+        "https://jaemispace.com/education/zh/topics/driving/book-practical-driving-test-gb/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "change-driving-test-booking",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/change-driving-test-booking/",
+        "https://jaemispace.com/education/zh/topics/driving/change-driving-test-booking/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "driving-test-day-checklist",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/driving-test-day-checklist/",
+        "https://jaemispace.com/education/zh/topics/driving/driving-test-day-checklist/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "failed-driving-test-next-steps",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/failed-driving-test-next-steps/",
+        "https://jaemispace.com/education/zh/topics/driving/failed-driving-test-next-steps/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "buy-first-car-tax-insurance-v5c",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/buy-first-car-tax-insurance-v5c/",
+        "https://jaemispace.com/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "car-insurance-named-driver-no-claims",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/car-insurance-named-driver-no-claims/",
+        "https://jaemispace.com/education/zh/topics/driving/car-insurance-named-driver-no-claims/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "book-ielts-test",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/book-ielts-test/",
+        "https://jaemispace.com/education/zh/topics/english-tests/book-ielts-test/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-academic-vs-general-training",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-academic-vs-general-training/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-academic-vs-general-training/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-one-skill-retake",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-one-skill-retake/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-one-skill-retake/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "book-approved-selt-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/book-approved-selt-uk/",
+        "https://jaemispace.com/education/zh/topics/english-tests/book-approved-selt-uk/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "english-test-access-arrangements",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/english-test-access-arrangements/",
+        "https://jaemispace.com/education/zh/topics/english-tests/english-test-access-arrangements/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-results-and-retake",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-results-and-retake/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-results-and-retake/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "free-english-learning-plan",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/free-english-learning-plan/",
+        "https://jaemispace.com/education/zh/topics/english-tests/free-english-learning-plan/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "write-a-cv-for-a-new-career",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/write-a-cv-for-a-new-career/",
+        "https://jaemispace.com/education/zh/topics/career-change/write-a-cv-for-a-new-career/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "tailor-cv-to-job-description",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/tailor-cv-to-job-description/",
+        "https://jaemispace.com/education/zh/topics/career-change/tailor-cv-to-job-description/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "write-cover-letter-with-example",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/write-cover-letter-with-example/",
+        "https://jaemispace.com/education/zh/topics/career-change/write-cover-letter-with-example/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "find-jobs-official-portals",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/find-jobs-official-portals/",
+        "https://jaemispace.com/education/zh/topics/career-change/find-jobs-official-portals/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "prepare-interview-star-examples",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/prepare-interview-star-examples/",
+        "https://jaemispace.com/education/zh/topics/career-change/prepare-interview-star-examples/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "recognise-job-offer-scams",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/recognise-job-offer-scams/",
+        "https://jaemispace.com/education/zh/topics/career-change/recognise-job-offer-scams/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "compare-job-offers-pay-hours",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/compare-job-offers-pay-hours/",
+        "https://jaemispace.com/education/zh/topics/career-change/compare-job-offers-pay-hours/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "sia-security-licence-apply",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/sia-security-licence-apply/",
+        "https://jaemispace.com/education/zh/topics/work-cards/sia-security-licence-apply/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "sia-renewal-top-up-training",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/sia-renewal-top-up-training/",
+        "https://jaemispace.com/education/zh/topics/work-cards/sia-renewal-top-up-training/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "first-aid-at-work-training",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/first-aid-at-work-training/",
+        "https://jaemispace.com/education/zh/topics/work-cards/first-aid-at-work-training/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "food-hygiene-training-certificate",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/food-hygiene-training-certificate/",
+        "https://jaemispace.com/education/zh/topics/work-cards/food-hygiene-training-certificate/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "cscs-card-renew-replace",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/cscs-card-renew-replace/",
+        "https://jaemispace.com/education/zh/topics/work-cards/cscs-card-renew-replace/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "prove-right-to-work-share-code",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/prove-right-to-work-share-code/",
+        "https://jaemispace.com/education/zh/topics/work-cards/prove-right-to-work-share-code/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "overseas-qualification-comparison-uk-enic",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/overseas-qualification-comparison-uk-enic/",
+        "https://jaemispace.com/education/zh/topics/work-cards/overseas-qualification-comparison-uk-enic/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "grammar-school-commute-transport-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/grammar-school-commute-transport-check/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/grammar-school-commute-transport-check/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "university-college-apprenticeship-choose-route",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/university-college-apprenticeship-choose-route/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/university-college-apprenticeship-choose-route/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "prove-right-to-rent-england",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/prove-right-to-rent-england/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/prove-right-to-rent-england/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "apply-national-insurance-number",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/apply-national-insurance-number/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/apply-national-insurance-number/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "uk-address-change-checklist",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/uk-address-change-checklist/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/"
+      ]
+    }
+  ]
+}
