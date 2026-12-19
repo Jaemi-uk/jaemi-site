@@ -29,30 +29,67 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
  page=re.sub(r'/member/account\.js\?v=[a-zA-Z0-9_-]+','/member/account.js?v=20261219-return',page)
  for correction in json.loads((HERE/'content-overrides.json').read_text()):page=page.replace(correction['old'],correction['new'])
  if path in ('education/index.html','education/zh/index.html'):
-  page=page.replace('免費加入 Jaemi，<br>解鎖課程','英國生活實際指南，<br>一步一步學識做。').replace('Join Jaemi free.<br>Unlock courses.','Practical UK help.<br>Learn one step at a time.')
-  page=page.replace('一個免費帳戶就可以解鎖課程，仲會記住你嘅進度。只要名字、email 同密碼。','知識庫指南唔使登入就睇得。先按你要做嘅事揀指南；想上故事課程，再免費加入 Jaemi，解鎖其餘課堂同保存進度。').replace('One free account unlocks courses and remembers your progress. Just a name, email and password.','Read the practical guides without signing in. Choose the task you need below; a free Jaemi account unlocks the remaining story lessons and saves course progress.')
-  tasks=[('Access your eVisa','開通同查看 eVisa','settling-in-the-uk/evisa'),('Check school admissions by nation and intake','按地區同入學年查收生途徑','school-and-family/grammar-school-finder'),('Register with a GP in England','喺英格蘭登記 GP','settling-in-the-uk/register-with-a-gp-in-england'),('Check a work credential before paying','付款前核對工作資格','work-cards/check-if-a-job-requires-a-licence'),('Choose the right English test','按用途揀啱英文試','english-tests/choose-the-right-english-test')]
-  chooser='<section class="task-chooser" id="practicalTasks">'
-  for language in ('en','zh'):
-   chooser+='<div data-l="'+language+'"><h2>'+('你而家想做邊件事？'if language=='zh'else'What do you need to do today?')+'</h2><p>'+('先揀適用嘅地區同路線。指南有官方操作入口、準備資料同完成檢查；唔需要先登記。'if language=='zh'else'Choose the right nation and route first. Guides link to official actions and explain preparation and completion checks; no membership is needed to read them.')+'</p><ul>'
-   for en,tc,target in tasks:chooser+='<li><a href="/education/'+('zh/'if language=='zh'else'')+'topics/'+target+'/" target="_blank" rel="noopener noreferrer">'+(tc+'（另開分頁）'if language=='zh'else en+' (opens a new tab)')+'</a></li>'
-   chooser+='</ul><p>'+('更新：'+modified_date+' · 新增按實際任務揀指南。'if language=='zh'else'Updated: '+modified_date+' · Added practical task choices.')+'</p></div>'
-  chooser+='</section>'
-  start=page.index('<main>');end=page.index('</section>',start)+len('</section>');page=page[:end]+chooser+page[end:]
-  page=page.replace('<a class="ghost" href="#course">','<a class="ghost" href="#practicalTasks"><span data-l="zh">搵實用指南</span><span data-l="en">Find practical guides</span></a><a class="ghost" href="#course">',1)
-  title='Jaemi Education｜英國生活實用指南與免費故事課程'if zh else'Practical UK guides and free story courses | Jaemi Education'
+  # Platform first; course-specific facts stay with their named course.
+  page=re.sub(r'<h1>.*?</h1>','<h1><span data-l="zh">學識新技能，<br>搵到你嘅下一步。</span><span data-l="en">Learn new skills.<br>Find your next step.</span></h1>',page,count=1,flags=re.S)
+  page=page.replace('<span class="kick"><span data-l="zh">免費 Jaemi 會員</span><span data-l="en">Free Jaemi membership</span></span>','<span class="kick"><span data-l="zh">知識 · 技能 · 新方向</span><span data-l="en">Knowledge · Skills · Your next step</span></span>',1)
+  page=page.replace('一個免費帳戶就可以解鎖課程，仲會記住你嘅進度。只要名字、email 同密碼。','由 AI、工作技能到升學同生活指南，幫你將學到嘅嘢用得出。先睇知識庫，或者揀一個免費課程開始。').replace('One free account unlocks courses and remembers your progress. Just a name, email and password.','Practical guides and free courses for learning new skills, exploring education and handling everyday tasks. Browse the knowledge hub or start a course.')
+  start=page.index('<div class="slide on"');end=page.index('<div class="slide"',start)
+  first=page[start:end]
+  first,n=re.subn(r'<a data-acct="guest" class="cta".*?(?=\n </div><div class="art">)','<a class="cta" href="#course"><span data-l="zh">睇有咩課程</span><span data-l="en">Explore courses</span><span aria-hidden="true">→</span></a><a class="ghost" href="#guides"><span data-l="zh">睇知識庫</span><span data-l="en">Browse the knowledge hub</span></a>',first,count=1,flags=re.S);assert n==1
+  first=first.replace('Jaemi Member','Jaemi Education').replace('🔓 Courses unlocked','<span data-l="zh">知識庫 · 免費課程</span><span data-l="en">Guides · Free courses</span>')
+  page=page[:start]+first+page[end:]
+  page,n=re.subn(r'<section class="strip" aria-label="Course facts">.*?</section>','',page,count=1,flags=re.S);assert n==1
+  mission=re.search(r'<section class="mission".*?</section>',page,re.S).group(0);page=page.replace(mission,'',1)
+  next_start=page.index('<div class="next">');next_end=page.index('<h2 id="guides">',next_start);vote=page[next_start:next_end].replace('<div class="next">','<div class="next" id="next-course">',1);page=page[:next_start]+page[next_end:]
+  marker='<h2><span data-l="zh">點樣學</span><span data-l="en">How it works</span></h2>'
+  assert marker in page;page=page.replace(marker,mission+'\n\n'+marker,1)
+  page=page.replace('<section class="member"',vote+'<section class="member"',1)
+  page=page.replace('href="#course"><span data-l="zh">下一個課程投票</span>','href="#next-course"><span data-l="zh">下一個課程投票</span>')
+  page=page.replace('href="#course"><span data-l="en">Vote for the next course</span>','href="#next-course"><span data-l="en">Vote for the next course</span>')
+  course_vote='<a class="gall" href="#next-course"><span data-l="zh">投票揀下一個課程 →</span><span data-l="en">Vote for the next course →</span></a>\n\n'
+  page=page.replace('<h2 id="guides">',course_vote+'<h2 id="guides">',1)
+  page=page.replace('Henry the Eighth 嘅六個老婆，考試成日問。記住一句口訣就得。','用 Henry the Eighth 嘅六個老婆做例子，試下點樣用口訣幫手溫習。')
+  page=page.replace('Henry VIII’s six wives come up again and again. One rhyme is all you need.','Try a memory hook with the example of Henry VIII’s six wives.')
+
+  page=page.replace("Henry VIII's six wives come up again and again. One rhyme covers them all.","Try a memory hook with the example of Henry VIII’s six wives.")
+  copies={
+   '由最多人要考嘅試開始，做到最好先做下一個。':'揀一個啱你目標嘅課程，按自己節奏開始。每個課程會列明內容、堂數同適用對象。',
+   'We start with the test most people need and make it the best it can be.':'Choose a course for your goal and learn at your own pace. Each course lists its content, length and who it is for.',
+   '英國永居同入籍要考。10 堂故事課跟足官方手冊，每堂有小測同溫習。':'準備 Life in the UK 考試用嘅 10 堂故事課，每堂有小測同溫習。先試頭兩堂，免費登記後可以上埋其餘課堂。',
+   'Needed for settlement and citizenship. Ten story lessons that follow the official handbook, each with a quiz and review.':'Ten story lessons to help you prepare for the Life in the UK test, with quizzes and review. Try the first two lessons, then register free for the rest.',
+   '每日約 35 分鐘':'建議每日約 35 分鐘','About 35 min a day':'Suggested pace: about 35 min a day',
+   '知識庫：考試、牌照同生活':'知識庫','Knowledge hub: tests, licences and life':'Knowledge hub',
+   '英國考試、牌照、工作、科技同生活，用簡單清楚嘅指南講晒。全部免費，唔使登記。':'AI、工作技能、升學同生活，逐步講解。涉及收生、考試或資格要求嘅指南，請按適用地區同路線閱讀。全部免費，唔使登記。',
+   'Short, clear guides to UK tests, licences, work, tech and everyday life. Free for everyone, no sign-up.':'Step-by-step guides to AI, work skills, education and everyday tasks. Check the stated country and route for admissions, tests and qualifications. Free to read, no sign-up.',
+   '將複雜嘅嘢，<br>變得好玩、好易記':'將複雜嘅嘢，<br>講得清楚，用得着。','Make hard things<br>fun and easy to remember':'Make knowledge clear<br>and useful.',
+   '考試唔應該靠死背。Jamcat 將一大本手冊講成一個個故仔，配上口訣，你記住故仔，答案自然跟住嚟。':'將資料拆成清楚步驟，配埋例子、工具同可信來源，幫你由睇得明去到做得到。學習可以為升學、工作，亦可以純粹想識多啲。',
+   "Exams shouldn't be about cramming. Jamcat turns a thick handbook into short stories with memory hooks. Remember the story and the answers follow.":'We turn information into clear steps, examples and useful tools, backed by reliable sources. Learn for education, work or the pleasure of understanding more.',
+   '好複雜':'搵資料','Complicated':'Find information','一大本手冊':'先查可信來源','A thick handbook':'Check reliable sources','講成故仔':'逐步學','Told as a story':'Learn step by step','好玩、有畫面':'例子、工具、練習','Fun and vivid':'Examples, tools and practice','一世記得':'用得出','Remembered':'Put it into practice','考試識答':'知道下一步點行','Ready for the test':'Know your next step',
+   '每個課程都係一連串短嘅故事課：聽故事、記口訣、做小測，再喺第 1、3、7 日溫習。手機、平板、電腦都用得。':'各課程安排會喺課程頁列明。現有 Life in the UK 課程用故事、口訣、小測同分日溫習，手機、平板同電腦都用得。',
+   'Each course is a set of short story lessons: listen to the story, learn the memory hooks, take a quiz, then review on day 1, 3 and 7. Works on phone, tablet and computer.':'Each course explains its format on its own page. The current Life in the UK course uses stories, memory hooks, quizzes and spaced review, on phone, tablet or computer.'}
+  for old,new in copies.items():page=page.replace(old,new)
+  page=page.replace(marker,'<h2><span data-l="zh">Life in the UK 課程點樣學</span><span data-l="en">How the Life in the UK course works</span></h2>',1)
+  title='Jaemi Education｜實用知識、升學指南與免費課程'if zh else'Practical guides and free courses | Jaemi Education'
+  description='Jaemi Education 實用知識庫與免費課程：學 AI、提升工作技能、了解升學同生活資訊。指南註明適用地區，現有 Life in the UK 課程可免費開始。'if zh else'Practical guides and free courses for AI, work skills, education and everyday life. Check each guide’s country and route, or start the free Life in the UK course.'
   page=re.sub(r'<title>.*?</title>','<title>'+title+'</title>',page,count=1,flags=re.S)
-  old=re.search(r'<meta name="description" content="(.*?)"',page).group(1)
-  description='Jaemi Education 免費英國生活知識庫：逐步處理 eVisa、分地區入學、英格蘭 GP、工作資格同英文試，附官方操作入口，另有 Life in the UK 故事課程。'if zh else'Free practical UK guides for eVisas, school admissions, GP registration, work credentials and English tests, plus Life in the UK story courses.'
-  page=page.replace(old,description)
-  page=re.sub(r'(<meta property="og:title" content=")[^"]*(")',lambda m:m.group(1)+html.escape(title,quote=True)+m.group(2),page,count=1)
+  for key in ['description','og:title','og:description','twitter:title','twitter:description']:
+   kind='name'if key=='description'or key.startswith('twitter:')else'property';value=title if key.endswith('title')else description
+   page=re.sub(r'(<meta '+kind+'="'+re.escape(key)+'" content=")[^"]*(")',lambda m:m.group(1)+html.escape(value,quote=True)+m.group(2),page)
   def home_schema(m):
    obj=json.loads(m.group(1));graph=obj.get('@graph',[])
+   for item in graph:
+    if item.get('@type')=='FAQPage':
+     for q in item['mainEntity']:
+      text=q['acceptedAnswer']['text']
+      for old,new in copies.items():text=text.replace(old,new)
+      q['acceptedAnswer']['text']=text
+    if item.get('@type')=='Course':
+     item['description']='Life in the UK 考試故事課程，配有小測同溫習；可免費開始，登記後免費解鎖其餘課堂。'if zh else'A story-based Life in the UK test course with quizzes and review. Start free, then register free to unlock the remaining lessons.'
+     item.get('hasCourseInstance',{}).pop('courseWorkload',None)
    url='https://jaemispace.com/education/'+('zh/'if zh else'')
    graph.append({'@type':'WebPage','@id':url+'#webpage','url':url,'name':title,'description':description,'inLanguage':'zh-HK'if zh else'en-GB','dateModified':modified_date})
    return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False)+'</script>'
   page=re.sub(r'<script type="application/ld\+json">(.*?)</script>',home_schema,page,count=1,flags=re.S)
-  page=page.replace('</style>','\n.task-chooser{max-width:1040px;margin:28px auto;padding:24px 20px;border:1px solid #cbd8df;border-radius:18px}.task-chooser ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;list-style:none}.task-chooser li a{display:flex;align-items:center;min-height:60px;padding:14px;border:1px solid #cbd8df;border-radius:12px;overflow-wrap:anywhere}.task-chooser a:focus-visible{outline:3px solid #058547;outline-offset:3px}\n</style>',1)
   modified=True
  if path.endswith('life-in-the-uk/index.html'):
   old='$("#lang").onclick=()=>{stopA();'
@@ -81,5 +118,7 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
   link='<p class="reader-return"><a href="https://jaemispace.com/">'+('Jaemi Space 主頁'if zh else'Jaemi Space home')+'</a></p>'
   page=page.replace('</footer>',link+'</footer>',1)if'</footer>'in page else page.replace('</body>',link+'</body>',1)
  page=page.replace('</style>','\n/* Shared editorial navigation and task references. */\n.reader-return{text-align:center;padding:12px}.reader-return a{display:inline-flex;align-items:center;min-height:44px;color:inherit}.related-step,.payment-card,.editorial-history{margin:24px 0;padding:18px;border:1px solid #cbd8df;border-radius:14px}.related-step a,.payment-card a{overflow-wrap:anywhere}.editorial-history p{font-size:14px}\n</style>',1)
+ if path in ('education/index.html','education/zh/index.html'):
+  page=page.replace('<a href="https://jaemispace.com/">','<a href="https://jaemispace.com/" target="_blank" rel="noopener noreferrer">')
  page=clean_public_presentation(page,modified_date,zh,show_date=guide)
  return page,modified
