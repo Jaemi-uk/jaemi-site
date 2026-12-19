@@ -95,6 +95,9 @@ h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}h2 small{flex-b
 .top .btn.s{min-height:36px}
 .xtra{background:#FFF7E8;border:1px solid #F1D49A;border-radius:14px;padding:12px 14px;margin:14px 0}.xtra ul{margin:6px 0 0;padding-left:20px}.xtra li{margin:6px 0;line-height:1.55}
 #totop{width:48px;height:48px;border-radius:999px;font-size:22px;font-weight:800;border:2px solid var(--mint,#5BE49B);z-index:85;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+
+/* Shared editorial navigation and task references. */
+.reader-return{text-align:center;padding:12px}.reader-return a{display:inline-flex;align-items:center;min-height:44px;color:inherit}.related-step,.payment-card,.editorial-history{margin:24px 0;padding:18px;border:1px solid #cbd8df;border-radius:14px}.related-step a,.payment-card a{overflow-wrap:anywhere}.editorial-history p{font-size:14px}
 </style><style>
 .top{background:#0B0F17!important;border-bottom:1px solid #25324A!important}
 .top .wrap{gap:10px}
@@ -148,7 +151,7 @@ const t=(z,e)=>EN?e:z+" · "+e,H=(z,e)=>EN?e:`${z}<small>${e}</small>`,P2=(z,e)=
 const save=()=>{localStorage.setItem("lituk10",JSON.stringify(P));if(window.SYNC)SYNC()};
 const esc=s=>String(s).replace(RegExp("[&<>]","g"),c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function setEN(v){EN=v;localStorage.setItem("lituk10_en",v?"1":"0");document.body.classList.toggle("en",v);document.documentElement.lang=v?"en-GB":"zh-HK";$("#lang").textContent=v?"繁體·香港":"English";$("#lang").setAttribute("aria-label",v?"Switch to Chinese":"Switch to English only");$("#mbtn")&&$("#mbtn").setAttribute("aria-label",v?"Menu":"選單 Menu");$("#totop").setAttribute("aria-label",v?"Back to top":"返回頂部");$("#mbtn .mt").textContent=v?" Menu":" 選單";if(typeof rmenu==="function")rmenu()}
-$("#lang").onclick=()=>{stopA();if(SITE){try{sessionStorage.setItem("lituk_pos",JSON.stringify({h:location.hash,f:scrollY/Math.max(1,document.body.scrollHeight-innerHeight)}))}catch(e){}location.href=(EN?SITE.zh:SITE.en)+location.hash;return}const f=(scrollY)/(Math.max(1,document.body.scrollHeight-innerHeight));setEN(!EN);VIEW();requestAnimationFrame(()=>scrollTo(0,f*(document.body.scrollHeight-innerHeight)))};
+$("#lang").onclick=()=>{const answered=document.querySelector("#sc2");const count=answered&&answered.textContent.match(/\d+/);if(count&&Number(count[0])>0&&!confirm(EN?"Switching language will reset your current quiz answers. Continue?":"轉語言會重設今次未完成小測嘅答案，繼續嗎？"))return;stopA();if(SITE){try{sessionStorage.setItem("lituk_pos",JSON.stringify({h:location.hash,f:scrollY/Math.max(1,document.body.scrollHeight-innerHeight)}))}catch(e){}location.href=(EN?SITE.zh:SITE.en)+location.hash;return}const f=(scrollY)/(Math.max(1,document.body.scrollHeight-innerHeight));setEN(!EN);VIEW();requestAnimationFrame(()=>scrollTo(0,f*(document.body.scrollHeight-innerHeight)))};
 const AUD=[1,2,3,4,5,6,7,8,9,10];let CUR=null;const hasA=id=>AUD.includes(id);
 const af=(id,seg,lg)=>`${SITE?SITE.en+"audio/":"audio/"}L${String(id).padStart(2,"0")}-${seg}-${lg}.mp3`;
 const PL=new Audio();PL.preload="auto";let QL=[],QI=0,QB=null;
@@ -289,5 +292,5 @@ function route(){const m=location.hash.match(RegExp("^#lesson-(\\d+)$"));const k
 addEventListener("popstate",()=>{stopA();route()});
 setEN(EN);route();
 try{const ps=JSON.parse(sessionStorage.getItem("lituk_pos")||"null");sessionStorage.removeItem("lituk_pos");if(ps&&ps.h===location.hash)setTimeout(()=>scrollTo(0,ps.f*(document.body.scrollHeight-innerHeight)),60)}catch(e){}
-</script><script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "zh", "member": "/member/zh/", "courses": "/education/zh/", "privacy": "/member/zh/privacy/", "ga": "GTM-N6MBKRFN"};</script><script type="module" src="/member/account.js?v=0875f912"></script>
-</body></html>
+</script><script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "zh", "member": "/member/zh/", "courses": "/education/zh/", "privacy": "/member/zh/privacy/", "ga": "GTM-N6MBKRFN"};</script><script type="module" src="/member/account.js?v=20261219-return"></script>
+<p class="reader-return"><a href="https://jaemispace.com/">Jaemi Space 主頁</a></p></body></html>

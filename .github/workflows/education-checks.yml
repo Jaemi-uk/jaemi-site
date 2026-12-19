@@ -1,0 +1,40 @@
+name: Education release gates
+on:
+  push:
+    paths:
+      - 'education/**'
+      - 'member/**'
+      - '.github/workflows/education-*.yml'
+  pull_request:
+    paths:
+      - 'education/**'
+      - 'member/**'
+      - '.github/workflows/education-*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check return navigation and editorial propagation
+        run: |
+          node education/_editorial/test_member_return.cjs
+          python3 -m unittest discover -s education/_editorial -p 'test_*.py'
+      - name: Ensure generated content matches the source
+        run: |
+          python3 education/_editorial/build_articles.py
+          python3 education/_editorial/build_finder.py
+          python3 education/_editorial/build_corrections.py
+          python3 education/_editorial/build_remaining.py
+          git diff --exit-code -- education/index.html "education/**/index.html" education/sitemap.xml education/data/facts.v1.json
+      - name: Check public fundamentals, FAQ parity and syntax
+        run: python3 education/_editorial/check_release.py
