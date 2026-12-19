@@ -2,6 +2,8 @@
 from pathlib import Path
 import html,json,re
 from datetime import date
+from ai_refresh import refresh_ai,related_labels
+from education_navigation import education_navigation
 HERE=Path(__file__).resolve().parent;LINKS=json.loads((HERE/'common-links.json').read_text())
 PAY={'cscs-card-hse-test','nmc-test-overseas-nurses','cloud-ai-certificates','choose-the-right-english-test','english-for-settlement','check-if-a-job-requires-a-licence','forklift-certificate-new-employer'}
 def clean_public_presentation(page,modified_date,zh,show_date=False):
@@ -26,6 +28,10 @@ def clean_public_presentation(page,modified_date,zh,show_date=False):
 
 def enrich(page,path,summary=None,modified_date='2026-12-19'):
  zh='/zh/'in path;guide=path in LINKS;modified=False
+ page=refresh_ai(page,path,modified_date)
+ if 'data-ai-refresh='in page:modified=True
+ page=education_navigation(page,path,modified_date)
+ if path in {'education/topics/index.html','education/zh/topics/index.html'}:modified=True
  page=re.sub(r'/member/account\.js\?v=[a-zA-Z0-9_-]+','/member/account.js?v=20261219-return',page)
  for correction in json.loads((HERE/'content-overrides.json').read_text()):page=page.replace(correction['old'],correction['new'])
  if path in ('education/index.html','education/zh/index.html'):
@@ -104,7 +110,7 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
    if not zh:section=section.replace('</a>。','</a>.')
    marker='<h2 id="checklist">';assert marker in page,path
    page=page.replace(marker,section+marker,1);modified=True
-  if path.split('/')[-2]in PAY:
+  if path.split('/')[-2]in PAY and 'data-deep-refresh='not in page:
    s='<section class="payment-card"><h2>'+('付款前先記錄證據'if zh else'Record the evidence before paying')+'</h2><p>'+('用 '+ '<a href="/education/downloads/before-you-pay-card.csv" target="_blank" rel="noopener noreferrer">付款前工作卡（另開分頁）</a>'+'，喺自己裝置記低用途、決定機構、準確資格／版本、地區、日期、必需定優先、豁免、認可中心、ID、全部費用同退款。未確認就寫「未準備好付款」，問返該機構；唔好填身份文件或者真實個人資料。'if zh else'Use the <a href="/education/downloads/before-you-pay-card.csv" target="_blank" rel="noopener noreferrer">before-you-pay worksheet (opens a new tab)</a> on your own device. Record the purpose, decision-maker, exact credential/version, nation, date, required versus preferred status, exemptions, centre, ID, all-in cost and refund rules. Mark unknowns “not ready to pay” and ask the responsible organisation. Do not enter identity documents or real personal data.')+'</p></section>'
    page=page.replace('<h2 id="checklist">',s+'<h2 id="checklist">',1);modified=True
   page=page.replace('Real-life example','Worked example').replace('真實例子','示範例子')
@@ -121,4 +127,5 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
  if path in ('education/index.html','education/zh/index.html'):
   page=page.replace('<a href="https://jaemispace.com/">','<a href="https://jaemispace.com/" target="_blank" rel="noopener noreferrer">')
  page=clean_public_presentation(page,modified_date,zh,show_date=guide)
+ page=related_labels(page)
  return page,modified
