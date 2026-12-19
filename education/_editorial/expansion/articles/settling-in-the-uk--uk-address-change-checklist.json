@@ -1,0 +1,223 @@
+{
+  "id": "uk_address_change_checklist",
+  "category": "settling-in-the-uk",
+  "slug": "uk-address-change-checklist",
+  "intent": "A mover needs to prioritise separate official address changes without assuming one update propagates everywhere.",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Build a private applicability list, update each real service through its own route and track actual confirmations.",
+  "sources": [
+    {
+      "id": "dvla",
+      "title": "DVLA address changes step by step",
+      "url": "https://www.gov.uk/tell-dvla-changed-address",
+      "authority": "DVLA",
+      "checked_on": "2026-12-19",
+      "locator": "Separate licence, V5C, tax Direct Debit and relevant registration documents; temporary-address exception"
+    },
+    {
+      "id": "licence",
+      "title": "Driving licence address",
+      "url": "https://www.gov.uk/change-address-driving-licence",
+      "authority": "DVLA",
+      "checked_on": "2026-12-19",
+      "locator": "GB licence address online/post branches"
+    },
+    {
+      "id": "v5c",
+      "title": "Vehicle log book address",
+      "url": "https://www.gov.uk/change-address-v5c",
+      "authority": "DVLA",
+      "checked_on": "2026-12-19",
+      "locator": "Registered-keeper update; service exclusions"
+    },
+    {
+      "id": "dva",
+      "title": "Northern Ireland licence details",
+      "url": "https://www.nidirect.gov.uk/articles/keeping-your-driving-licence-date",
+      "authority": "DVA / nidirect",
+      "checked_on": "2026-12-19",
+      "locator": "NI licence address-change route"
+    },
+    {
+      "id": "ukvi",
+      "title": "Update UKVI account details",
+      "url": "https://www.gov.uk/evisa/update-ukvi-account",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Home/postal address and contact; account access/alternative help"
+    },
+    {
+      "id": "gp",
+      "title": "GP registration and address changes in England",
+      "url": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/",
+      "authority": "NHS England",
+      "checked_on": "2026-12-19",
+      "locator": "Tell current surgery directly; change surgery separately"
+    },
+    {
+      "id": "hmrc",
+      "title": "Tell HMRC address change",
+      "url": "https://www.gov.uk/tell-hmrc-change-address",
+      "authority": "HMRC",
+      "checked_on": "2026-12-19",
+      "locator": "Wait until moved; personal tax account; business-tax separate"
+    },
+    {
+      "id": "council",
+      "title": "Find your local council",
+      "url": "https://www.gov.uk/find-local-council",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-19",
+      "locator": "Postcode council finder"
+    },
+    {
+      "id": "rates",
+      "title": "Occupying and leaving a property",
+      "url": "https://www.nidirect.gov.uk/articles/occupying-and-leaving-property",
+      "authority": "LPS / nidirect",
+      "checked_on": "2026-12-19",
+      "locator": "Tell LPS about ownership/occupancy changes in Northern Ireland"
+    },
+    {
+      "id": "vote",
+      "title": "Register to vote",
+      "url": "https://www.gov.uk/register-to-vote",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-19",
+      "locator": "Address change requires registering again if eligible; nation-specific eligibility"
+    },
+    {
+      "id": "passport",
+      "title": "Passport personal-detail changes",
+      "url": "https://www.gov.uk/changing-passport-information",
+      "authority": "HM Passport Office",
+      "checked_on": "2026-12-19",
+      "locator": "No replacement British passport required just for address/contact change"
+    },
+    {
+      "id": "scotgp",
+      "title": "Using NHS Scotland and contact details",
+      "url": "https://www.nhsinform.scot/care-support-and-rights/health-rights/access/accessing-and-using-the-nhs-in-scotland/",
+      "authority": "NHS inform",
+      "checked_on": "2026-12-19",
+      "locator": "Tell GP/dental/clinical providers contact-detail changes"
+    },
+    {
+      "id": "walesgp",
+      "title": "GP registration FAQs Wales",
+      "url": "https://111.wales.nhs.uk/localservices/gpfaq",
+      "authority": "NHS111 Wales",
+      "checked_on": "2026-12-19",
+      "locator": "Contact practice; registration and alternative practice assistance"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Moving home: your UK address-change checklist",
+      "description": "Prioritise real address changes for UKVI, driving and vehicle records, tax, GP and household accounts, with UK nation branches and a confirmation tracker.",
+      "h1": "Moving home: your UK address-change checklist",
+      "lead": "Update each relevant record separately after moving. This checklist helps you prioritise urgent correspondence, use the correct regional services and distinguish submitted from confirmed.",
+      "body_html": "<h2 id=\"plan\">Make one private tracker before changing anything</h2><p>This checklist is for a move within the UK. Moving abroad needs the relevant organisation’s leaving-the-UK route. There is no single UK address-change button. Your bank, GP, council and immigration record are separate systems. Use this as a suggested order, not an invented legal deadline for every organisation. If a letter, appointment or application is already pending, prioritise the organisation sending it.</p><p>Prepare the old and new addresses, the genuine move date, account references and access to your sign-in methods. Keep identity documents beside you, not in a shared moving spreadsheet. A useful tracker has five columns: service, applies to me, official route, submitted, confirmed. Use <strong>not applicable</strong> rather than ticking a task you do not need.</p>\n<h2 id=\"urgent\">1. Protect current contact and urgent correspondence</h2><ol><li>List anything already in progress: visa or passport applications, first NI-number applications, hospital letters, school admission or legal correspondence. Tell the responsible service using the contact route in the actual application, with your real reference.</li><li>Keep access to the old email/phone until account changes are confirmed. If someone else must not learn your new address, ask each organisation about a safe correspondence method before creating shared forwarding or notification arrangements.</li><li>Tell your employer/payroll, banks and insurers using their own verified app, website or existing contact. A general message to an estate agent will not update those accounts.</li></ol>\n<h2 id=\"immigration\">2. Update immigration contact details where applicable</h2><p>{{claim:move.ukvi_fields}} Open <a href=\"https://www.gov.uk/evisa/update-ukvi-account\" target=\"_blank\" rel=\"noopener noreferrer\">the official UKVI account-update guidance</a>, sign in through its update link and choose the relevant address/contact change. Review the saved result or actual confirmation. If you cannot sign in, use the help offered there and <a href=\"/education/topics/settling-in-the-uk/evisa/\">our eVisa account-access guide</a> rather than creating a duplicate account.</p><p>If you have an ongoing application or no usable UKVI account, read the guidance for that situation; do not assume that editing one profile changes every pending case. Keep the reference and acknowledgment. Moving home is not a new visa application or an extension of permission.</p>\n<h2 id=\"vehicle\">3. Keep driving and vehicle records separate</h2><p>Use <a href=\"https://www.gov.uk/tell-dvla-changed-address\" target=\"_blank\" rel=\"noopener noreferrer\">DVLA’s moving-address checklist</a> to see which records apply. {{claim:move.separate_dvla}}</p><ul><li><strong>GB driving licence:</strong> use <a href=\"https://www.gov.uk/change-address-driving-licence\" target=\"_blank\" rel=\"noopener noreferrer\">the licence address-change service</a>. Follow its online or postal branch; changing your name as well can require a different process.</li><li><strong>Northern Ireland driving licence:</strong> use <a href=\"https://www.nidirect.gov.uk/articles/keeping-your-driving-licence-date\" target=\"_blank\" rel=\"noopener noreferrer\">DVA’s NI licence-update instructions</a>. Do not assume the GB licence form handles an NI licence. If moving between GB and NI, check which transfer/exchange route applies before using an address-only service.</li><li><strong>Registered keeper:</strong> use <a href=\"https://www.gov.uk/change-address-v5c\" target=\"_blank\" rel=\"noopener noreferrer\">the separate V5C address-change guidance</a>. If a leasing company is the keeper, ask it for its process; do not change someone else’s record. Check the service’s exclusions if your log book is missing or already with DVLA.</li><li><strong>Vehicle tax/other documents:</strong> follow the relevant links in the DVLA checklist, including Direct Debit if used. Save a distinct confirmation for each task.</li></ul><p>This article is about moving records, not buying a vehicle. For a different task, use <a href=\"/education/topics/driving/exchange-foreign-driving-licence/\">the foreign-licence exchange guide</a>.</p>\n<h2 id=\"home\">4. Deal with the old and new household accounts</h2><p>In England, Scotland or Wales, find the relevant authority through <a href=\"https://www.gov.uk/find-local-council\" target=\"_blank\" rel=\"noopener noreferrer\">the official local-council finder</a>. Report the move to the old and new Council Tax teams as applicable; ask for the final old account and the new account rather than assuming a direct debit transfers. Use <a href=\"/education/topics/settling-in-the-uk/council-tax-when-you-move/\">our Council Tax walkthrough</a> for that separate process.</p><p><strong>Northern Ireland uses domestic rates:</strong> follow <a href=\"https://www.nidirect.gov.uk/articles/occupying-and-leaving-property\" target=\"_blank\" rel=\"noopener noreferrer\">Land & Property Services occupancy-change instructions</a>, rather than copying the Council Tax route. For utilities, take genuine closing/opening meter readings where relevant and keep the providers’ account confirmations. Arrange broadband and other subscriptions with their own providers.</p>\n<h2 id=\"health\">5. Keep healthcare contactable</h2><p>In England, <a href=\"https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/\" target=\"_blank\" rel=\"noopener noreferrer\">NHS GP guidance</a> says to tell your existing surgery directly if keeping it. If changing surgery, use the registration route and wait for actual acceptance. Read <a href=\"/education/topics/settling-in-the-uk/register-with-a-gp-in-england/\">our England GP guide</a> for the full registration task.</p><p>For Scotland use <a href=\"https://www.nhsinform.scot/care-support-and-rights/health-rights/access/accessing-and-using-the-nhs-in-scotland/\" target=\"_blank\" rel=\"noopener noreferrer\">NHS inform’s contact-details guidance</a>; in Wales use <a href=\"https://111.wales.nhs.uk/localservices/gpfaq\" target=\"_blank\" rel=\"noopener noreferrer\">NHS111 Wales GP advice</a>; in Northern Ireland contact your current practice through its verified route. Ask the practice whether a move requires a new registration. Check separate hospital, dental, optical or prescription-service correspondence where applicable; do not assume a GP edit redirects every letter.</p>\n<h2 id=\"tax\">6. Finish tax, electoral and school records</h2><p>{{claim:move.hmrc_after_move}} Use <a href=\"https://www.gov.uk/tell-hmrc-change-address\" target=\"_blank\" rel=\"noopener noreferrer\">HMRC’s personal address-change service</a> for the records it lists; business-tax records have their own branch. If eligible to register, <a href=\"https://www.gov.uk/register-to-vote\" target=\"_blank\" rel=\"noopener noreferrer\">register to vote again with the new address</a>; eligibility and election rules differ between UK nations. Paying Council Tax does not itself register you to vote.</p><p>Tell the school or admissions authority handling your actual case. A changed address is not proof of catchment priority; use <a href=\"/education/topics/school-and-family/grammar-school-catchment-moving-checklist/\">the school catchment moving checklist</a> before relying on a move. {{claim:move.passport}}</p>\n<h2 id=\"example\">Fictional example: Sam’s unfinished move</h2><p>Sam has moved within England, drives a car and has an eVisa. Sam changes the licence address and marks only that row confirmed. The V5C row remains open. A GP address message is sent, but no confirmation arrives; it stays “submitted”. Sam checks a pending application separately and updates HMRC after moving. No real address or account number is needed in this example.</p><blockquote>“I moved on [genuine date]. Please confirm the correct way to update [record] under reference [private reference], whether this affects any pending correspondence, and how I will know the change has been accepted.”</blockquote>\n<h2 id=\"finish\">Completion and recovery</h2><p>Finish when each applicable row has an actual confirmation, verified saved record or clear next action. If a service fails, keep its real error/reference and return through the official help link; do not repeatedly submit guesses. Keep a separate pending list and check the first statement or letter arriving at the new address. Mail forwarding is useful administration, but it does not replace notifying the record owner.</p>",
+      "faqs": [
+        {
+          "q": "Is there one service that updates every organisation?",
+          "a": "No. Track each account separately and retain its actual confirmation; a change at one agency does not prove that another record changed."
+        },
+        {
+          "q": "Does changing my licence update my vehicle log book?",
+          "a": "{{claim:move.separate_dvla}}"
+        },
+        {
+          "q": "When should I notify HMRC?",
+          "a": "{{claim:move.hmrc_after_move}}"
+        },
+        {
+          "q": "Must I buy a new British passport after moving?",
+          "a": "{{claim:move.passport}}"
+        },
+        {
+          "q": "Do Northern Ireland residents use the Council Tax route?",
+          "a": "No. Follow Land & Property Services domestic-rates occupancy guidance in Northern Ireland. The Council Tax branch here covers England, Scotland and Wales."
+        },
+        {
+          "q": "Does an updated home address establish school catchment priority?",
+          "a": "No. Schools can have intake-specific residence dates, continuity and evidence rules. Update the actual admissions case and check the applicable school policy separately."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "Access your eVisa"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax when moving"
+        },
+        {
+          "path": "topics/settling-in-the-uk/register-with-a-gp-in-england/",
+          "label": "Register with a GP in England"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國搬屋改地址清單：先後次序同完成確認",
+      "description": "搬屋唔係改一個帳戶就做完。逐步分清UKVI、駕照車簿、稅務、GP同住戶帳戶，列出英國各地分支，再用確認表跟進未完成事項。",
+      "h1": "英國搬屋改地址清單：先後次序同完成確認",
+      "lead": "搬屋要逐個記錄處理。呢份清單幫你先保住重要通訊，再揀正確地區服務，分清已提交同已確認。",
+      "body_html": "<h2 id=\"plan\">先整一張私人跟進表</h2><p>呢份清單講英國境內搬屋；搬去海外要查各機構離英分支。英國冇一個「一次過改晒地址」掣。銀行、GP、議會同移民記錄係唔同系統。下面係建議先後次序，唔係亂作每個機構共同法定限期；本身有信、預約或申請等緊，就先處理負責寄件嗰個機構。</p><p>準備舊址、新址、真正搬屋日、帳戶編號同登入方法。身份文件放自己手邊，唔放共享搬屋試算表。跟進表用五欄：機構、適用與否、官方途徑、已提交、已確認。唔適用就寫清楚，唔好亂剔完成。</p>\n<h2 id=\"urgent\">1. 先保住聯絡，同處理等緊嘅信</h2><ol><li>列出進行中事項：簽證／護照、首次NI號碼、醫院信、學位或法律文件。用真正申請提供嘅聯絡途徑，同真實參考編號通知負責機構。</li><li>帳戶更新確認前，保留舊電郵／電話登入權。如有安全原因唔可以畀某人知新址，先逐個機構問安全通訊方法，再決定轉寄或共享通知。</li><li>僱主薪酬部、銀行同保險公司用各自已核實App、網站或原有聯絡方法處理。通知地產代理唔會幫你改晒以上帳戶。</li></ol>\n<h2 id=\"immigration\">2. 有需要就改移民聯絡資料</h2><p>{{claim:move.ukvi_fields}} 開<a href=\"https://www.gov.uk/evisa/update-ukvi-account\" target=\"_blank\" rel=\"noopener noreferrer\">官方UKVI更新指引</a>，經佢嘅更新連結登入，揀相應住址／聯絡變更，再查儲存結果或真正確認。入唔到就用該頁支援同<a href=\"/education/zh/topics/settling-in-the-uk/evisa/\">eVisa帳戶登入教學</a>，唔好另開重複帳戶。</p><p>有進行中申請或用唔到UKVI帳戶，就睇返該情況指引；唔好以為改一個個人頁就自動改晒所有未決個案。保存參考編號同確認。搬屋唔係申請新簽證，亦唔會延長許可。</p>\n<h2 id=\"vehicle\">3. 駕照同車輛記錄逐樣改</h2><p>用<a href=\"https://www.gov.uk/tell-dvla-changed-address\" target=\"_blank\" rel=\"noopener noreferrer\">DVLA搬屋清單</a>分清自己要做邊項。{{claim:move.separate_dvla}}</p><ul><li><strong>GB駕照：</strong>用<a href=\"https://www.gov.uk/change-address-driving-licence\" target=\"_blank\" rel=\"noopener noreferrer\">駕照改地址服務</a>，按情況用網上或郵寄；同時改名可能要另一程序。</li><li><strong>北愛駕照：</strong>用<a href=\"https://www.nidirect.gov.uk/articles/keeping-your-driving-licence-date\" target=\"_blank\" rel=\"noopener noreferrer\">DVA北愛駕照更新指引</a>，唔好假設GB表格處理到北愛駕照。如喺GB同北愛之間搬遷，先問清轉移／換領途徑，再決定可唔可以用純改地址服務。</li><li><strong>車輛登記保管人：</strong>另用<a href=\"https://www.gov.uk/change-address-v5c\" target=\"_blank\" rel=\"noopener noreferrer\">V5C改地址指引</a>。租賃公司先係保管人，就問佢程序，唔好改人哋記錄。登記冊唔見咗或已寄DVLA，要查服務例外。</li><li><strong>車稅／其他文件：</strong>跟DVLA清單相關連結，包括有用嘅Direct Debit；每項分開保存確認。</li></ul><p>呢篇係搬屋改記錄，唔係買車。另一任務可睇<a href=\"/education/zh/topics/driving/exchange-foreign-driving-licence/\">外國駕照換領教學</a>。</p>\n<h2 id=\"home\">4. 分開結清舊屋同開新屋帳戶</h2><p>英格蘭、蘇格蘭或威爾斯用<a href=\"https://www.gov.uk/find-local-council\" target=\"_blank\" rel=\"noopener noreferrer\">官方議會搜尋</a>搵負責機構；按情況通知舊同新Council Tax部門，要舊帳結算同新帳戶，唔好假設自動轉Direct Debit。詳細程序睇<a href=\"/education/zh/topics/settling-in-the-uk/council-tax-when-you-move/\">Council Tax搬屋教學</a>。</p><p><strong>北愛用domestic rates：</strong>跟<a href=\"https://www.nidirect.gov.uk/articles/occupying-and-leaving-property\" target=\"_blank\" rel=\"noopener noreferrer\">Land & Property Services住戶變更指引</a>，唔好照搬Council Tax。水電煤按需要記低真實搬出／搬入讀數，保存供應商確認；寬頻同訂閱亦由各自公司處理。</p>\n<h2 id=\"health\">5. 確保醫療機構搵到你</h2><p>英格蘭<a href=\"https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/\" target=\"_blank\" rel=\"noopener noreferrer\">NHS GP指引</a>要求保留原診所嘅人直接通知診所；要轉GP就另做登記，等真正接納。完整程序睇<a href=\"/education/zh/topics/settling-in-the-uk/register-with-a-gp-in-england/\">英格蘭GP登記教學</a>。</p><p>蘇格蘭用<a href=\"https://www.nhsinform.scot/care-support-and-rights/health-rights/access/accessing-and-using-the-nhs-in-scotland/\" target=\"_blank\" rel=\"noopener noreferrer\">NHS inform聯絡資料指引</a>，威爾斯用<a href=\"https://111.wales.nhs.uk/localservices/gpfaq\" target=\"_blank\" rel=\"noopener noreferrer\">NHS111 Wales GP指引</a>；北愛用原診所已核實聯絡途徑。問清搬屋需唔需要重新登記。有醫院、牙科、眼科或配藥通訊就另查，唔好以為GP改址會轉寄晒所有信。</p>\n<h2 id=\"tax\">6. 稅務、選民同學校記錄</h2><p>{{claim:move.hmrc_after_move}} 用<a href=\"https://www.gov.uk/tell-hmrc-change-address\" target=\"_blank\" rel=\"noopener noreferrer\">HMRC個人改址服務</a>處理該頁列明記錄；商業稅務有另一分支。如符合登記資格，用<a href=\"https://www.gov.uk/register-to-vote\" target=\"_blank\" rel=\"noopener noreferrer\">新地址重新登記選民</a>；各地資格同選舉規則有分別。交Council Tax唔等於已登記選民。</p><p>學校或招生機構要按你真正個案通知。改咗地址唔等於取得校網優先；靠搬屋之前睇<a href=\"/education/zh/topics/school-and-family/grammar-school-catchment-moving-checklist/\">校網搬屋核對清單</a>。{{claim:move.passport}}</p>\n<h2 id=\"example\">虛構例子：Sam未做完嘅搬屋</h2><p>Sam喺英格蘭搬屋，有車同eVisa。改完駕照，只剔駕照嗰行；V5C仲未完。向GP發咗改址訊息但未收到確認，就留「已提交」。未決申請另查，HMRC等真正搬咗先改。例子唔需要任何真實地址或帳戶號碼。</p><blockquote>「本人喺［真實日期］搬屋。請確認參考編號［私人編號］嘅［記錄］應點改址，會否影響待寄通訊，以及點知道已正式接納。」</blockquote>\n<h2 id=\"finish\">完成同補救</h2><p>每個適用項目有真正確認、核實已儲存記錄或清楚下一步，先算交代到。服務失敗就保留錯誤／參考編號，經官方支援跟進，唔好不停估住再交。未完成另列一張表，之後對清第一封新址收到嘅帳單或信。郵件轉寄有用，但唔會代替通知真正記錄機構。</p>",
+      "faqs": [
+        {
+          "q": "有冇一個服務改晒所有機構？",
+          "a": "冇。逐個帳戶追蹤同保存真確認；一個機構改咗唔代表另一記錄都改。"
+        },
+        {
+          "q": "改駕照會自動改車簿？",
+          "a": "{{claim:move.separate_dvla}}"
+        },
+        {
+          "q": "幾時通知HMRC？",
+          "a": "{{claim:move.hmrc_after_move}}"
+        },
+        {
+          "q": "搬屋要換英國護照？",
+          "a": "{{claim:move.passport}}"
+        },
+        {
+          "q": "北愛居民都用Council Tax？",
+          "a": "唔係。北愛跟Land & Property Services domestic rates住戶指引；呢度Council Tax分支係英格蘭、蘇格蘭同威爾斯。"
+        },
+        {
+          "q": "更新住址就有學校校網優先？",
+          "a": "唔係。學校可以有當屆居住日期、持續居住同證明要求；要另外更新真正招生個案，查適用校方政策。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "登入eVisa"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "搬屋Council Tax"
+        },
+        {
+          "path": "topics/settling-in-the-uk/register-with-a-gp-in-england/",
+          "label": "英格蘭GP登記"
+        }
+      ]
+    }
+  },
+  "author": "Jaemi N.",
+  "modified": "2026-12-19",
+  "claim_ids": [
+    "move.hmrc_after_move",
+    "move.passport",
+    "move.separate_dvla",
+    "move.ukvi_fields"
+  ]
+}

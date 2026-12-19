@@ -1,0 +1,179 @@
+{
+  "id": "career.find-jobs-official-portals",
+  "category": "career-change",
+  "slug": "find-jobs-official-portals",
+  "intent": "Find an official regional job-search route and create a verified shortlist, not an application",
+  "jurisdiction": [
+    "UnitedKingdom: GreatBritain andNorthernIreland separate",
+    "UnitedStates: general/state andfederal separate",
+    "Taiwan: officialemploymentportal"
+  ],
+  "goal": "Save a source-linked shortlist with eligibility unknowns and next actions",
+  "modified": "2026-12-19",
+  "sources": [
+    {
+      "id": "gov-jobs",
+      "title": "Find a job",
+      "url": "https://www.gov.uk/find-a-job",
+      "authority": "UK Government",
+      "locator": "England, Scotland and Wales coverage; separate NorthernIreland service; Startnow destination opened",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "workhub-jobs",
+      "title": "Find a job",
+      "url": "https://www.jobs.service.gov.uk/jobs",
+      "authority": "Department for Work and Pensions, UK Work Hub",
+      "locator": "What job are you looking for? City or postcode; Search; public first screen opened, no search/account/submission",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "ni-jobs",
+      "title": "JobApplyNI",
+      "url": "https://www.jobapplyni.com/",
+      "authority": "NorthernIreland Department for Communities",
+      "locator": "Keyword, AreaLocation, Sector, AdvancedSearch, public jobseeker route; opened through GOV.UK/nidirect evidence",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "nidirect-jobs",
+      "title": "Finding a job",
+      "url": "https://www.nidirect.gov.uk/articles/finding-job",
+      "authority": "NorthernIreland Executive, nidirect",
+      "locator": "Public careers route and JobApplyNI; public page opened",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "usa-job-help",
+      "title": "How to find a job",
+      "url": "https://www.usa.gov/job-help",
+      "authority": "US General Services Administration, USAGov",
+      "locator": "General/private/state job resources and separately federal USAJOBS; canonical click fromUSA.govjob-search opened",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "usajobs",
+      "title": "USAJOBS",
+      "url": "https://www.usajobs.gov/",
+      "authority": "US Office of Personnel Management",
+      "locator": "Federal job Keyword and Location search; public Help link and account prompts; no search/profile/application submitted",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "usajobs-help",
+      "title": "USAJOBS Help Center",
+      "url": "https://usajobshelp.opm.gov/hc/en-us",
+      "authority": "US Office of Personnel Management",
+      "locator": "Canonical Help Center opened via redirected oldhelp path; no specific hiring-path page assumedcurrent",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "taiwan-jobs",
+      "title": "台灣就業通",
+      "url": "https://www.taiwanjobs.gov.tw/Internet/Index/index.aspx",
+      "authority": "Taiwan Ministry of Labor, Workforce Development Agency",
+      "locator": "Canonical redirected homepage opened: keyword fields and 找工作 link; downstream official jobpage opened once byclick but repeatfetchunavailable; use stableentry",
+      "checked_on": "2026-12-19"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Find jobs through official portals",
+      "description": "Start a job search through official UK, US and Taiwan routes. Choose the right service, record a shortlist and verify the employer before applying.",
+      "h1": "Find jobs through official portals",
+      "lead": "Choose the country where you want to work before choosing a portal. An official job board helps you find a listing; it does not prove that you qualify or that an offer is genuine.",
+      "body_html": "<h2>Prepare a search you can actually use</h2>\n<p>This guide is for local citizens, long-term residents, returners and people considering a move. Your reading language does not choose your employment country. Start with one country, one job family and a realistic location or travel area. “Remote” does not automatically mean you can work from any country.</p>\n<p>Have a private note ready with these columns: role, employer, official listing URL, location, pay basis, required experience, eligibility, closing information and next action. Keep identity numbers and documents out of the note. You can browse and build a shortlist before deciding whether an application account is needed.</p>\n<h2>Pick the correct regional branch</h2>\n<table><thead><tr><th>Where you want to work</th><th>Official entry</th><th>What to check first</th></tr></thead><tbody>\n<tr><td>England, Scotland or Wales</td><td><a href=\"https://www.gov.uk/find-a-job\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK Find a job</a> → <a href=\"https://www.jobs.service.gov.uk/jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Work Hub job search</a></td><td>{{claim:uk.find_job.nation_scope}}</td></tr>\n<tr><td>Northern Ireland</td><td><a href=\"https://www.jobapplyni.com/\" target=\"_blank\" rel=\"noopener noreferrer\">JobApplyNI</a> and <a href=\"https://www.nidirect.gov.uk/articles/finding-job\" target=\"_blank\" rel=\"noopener noreferrer\">nidirect job-search guidance</a></td><td>Use the NI service, with its own search and application instructions.</td></tr>\n<tr><td>United States: general and state routes</td><td><a href=\"https://www.usa.gov/job-help\" target=\"_blank\" rel=\"noopener noreferrer\">USAGov job-search directory</a></td><td>Choose general job resources or your state government's careers route.</td></tr>\n<tr><td>United States: federal employment</td><td><a href=\"https://www.usajobs.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">USAJOBS</a> and <a href=\"https://usajobshelp.opm.gov/hc/en-us\" target=\"_blank\" rel=\"noopener noreferrer\">official help</a></td><td>{{claim:us.usajobs.federal_scope}}</td></tr>\n<tr><td>Taiwan</td><td><a href=\"https://www.taiwanjobs.gov.tw/Internet/Index/index.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">TaiwanJobs 台灣就業通</a></td><td>Use 找工作; distinguish vacancy search from 找課程 training search.</td></tr>\n</tbody></table>\n<p>These are selected official starting routes, not an exhaustive worldwide directory. If your country is not listed, use its responsible public employment service. Do not borrow another country's eligibility assumptions.</p>\n<h2>Search, inspect and record in six steps</h2>\n<ol>\n<li><strong>Open the official entry above.</strong> Check the domain before entering details. Do not start from a sponsored message offering to create a job account for a fee.</li>\n<li><strong>Enter one ordinary job term and one location.</strong> Work Hub shows “What job are you looking for?” and “City or postcode”. JobApplyNI offers Keyword and Area Location. USAJOBS has job/keyword and location fields. On TaiwanJobs, use the job-search keyword and work-location controls under 找工作. Labels may change; use the official help if the screen differs.</li>\n<li><strong>Start broad, then refine.</strong> Try a nearby title if your first term gives nothing. Review actual hours, location and pay period rather than relying on a search-result headline. If the interface offers filters, change one at a time so you know what removed results.</li>\n<li><strong>Open a whole listing.</strong> Read duties, mandatory qualifications, working arrangements, who can apply and submission instructions. Federal US posts can have hiring-path and document requirements; do not use a general CV template to override the announcement.</li>\n<li><strong>Verify the employer and application destination.</strong> Follow the official listing route, then independently find the employer's own careers page when possible. A copied logo or convincing recruiter email is not proof. Read <a href=\"/education/topics/career-change/recognise-job-offer-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">the job-offer scam checks</a> before sharing documents.</li>\n<li><strong>Save a next action.</strong> Record “eligible to investigate”, “clarify requirement”, or “not suitable”, with a reason. Search results and a saved listing are not an application. If you later apply, keep the exact submitted version and genuine acknowledgement.</li>\n</ol>\n<h2>Worked example: build a shortlist, not a wish list</h2>\n<p>Fictional example: Rowan wants administrative support work within a manageable journey. Rowan searches an official local portal for “office assistant”, then tries “administration assistant”. No claim is made that these vacancies currently exist.</p>\n<table><thead><tr><th>Fictional listing</th><th>Evidence recorded</th><th>Next action</th></tr></thead><tbody>\n<tr><td>Office support A</td><td>Location and hours fit; spreadsheet experience preferred</td><td>Check the employer and tailor the CV</td></tr>\n<tr><td>Office support B</td><td>Mandatory qualification unclear</td><td>Ask the verified recruitment contact before applying</td></tr>\n<tr><td>“Remote admin” message</td><td>No official listing; requests a training deposit</td><td>Pause; verify independently, do not pay</td></tr>\n</tbody></table>\n<p>The useful result is a reasoned shortlist, not the largest number of saved adverts. To compare the actual work before retraining, use <a href=\"/education/topics/career-change/test-career-change-six-job-adverts/\" target=\"_blank\" rel=\"noopener noreferrer\">our job-advert comparison method</a>. For a suitable vacancy, <a href=\"/education/topics/career-change/tailor-cv-to-job-description/\" target=\"_blank\" rel=\"noopener noreferrer\">map its requirements to your evidence</a>.</p>\n<h2>If the search or service does not work</h2>\n<p>No results can mean a narrow term, a location restriction or a temporary service problem. It does not prove there are no jobs. Remove one filter, try a related title and revisit the official directory. A site may need JavaScript or offer public employment-office help; use its own help route rather than an unofficial mirror requesting identity documents.</p>\n<p>If account creation appears, first check whether it is needed to apply or only to save searches. Use the provider's genuine registration route and retain your own copy. We have not created an account or tested an application for you. If a posting is closed, find a current listing rather than editing an old deadline in your note.</p>\n<p>Before an international move, check work permission, professional registration, tax and where the work must physically be done through the relevant official routes. A portal listing does not offer visa sponsorship unless the employer actually says so. Ask about an unclear requirement; do not assume a local citizen or a newcomer has the same eligibility for every post.</p>\n<h2>Your completion point</h2>\n<p>You can reopen the genuine listings, explain why each is suitable or uncertain, and name the exact next action. The private shortlist has a source URL and checked requirements. No payment, identity upload or application is needed to complete this learning task.</p>",
+      "faqs": [
+        {
+          "q": "Is GOV.UK Find a job the same service for all UK nations?",
+          "a": "No. {{claim:uk.find_job.nation_scope}} Use the separate JobApplyNI route for Northern Ireland."
+        },
+        {
+          "q": "Does USAJOBS list all American jobs?",
+          "a": "No. {{claim:us.usajobs.federal_scope}} Use USAGov’s general and state-job routes for a wider search."
+        },
+        {
+          "q": "Does an official portal prove the employer is safe?",
+          "a": "No. Verify the actual organisation, contact and application destination. Scammers can copy genuine listings and branding."
+        },
+        {
+          "q": "Does remote mean I can work anywhere?",
+          "a": "No. Check permitted work location, employment eligibility, time zone and the employer’s terms before assuming cross-border work is allowed."
+        },
+        {
+          "q": "What if no results appear?",
+          "a": "Broaden one term or filter, check the correct regional service and use official help. No match is not proof that no jobs exist."
+        },
+        {
+          "q": "Have I applied when I save a job?",
+          "a": "No. A saved listing or account is separate from an application. Follow the official submission route and retain the genuine acknowledgement if you later apply."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/recognise-job-offer-scams/",
+          "label": "Check an unfamiliar job offer"
+        },
+        {
+          "path": "topics/career-change/tailor-cv-to-job-description/",
+          "label": "Tailor your CV to the shortlist"
+        },
+        {
+          "path": "topics/career-change/test-career-change-six-job-adverts/",
+          "label": "Compare actual job requirements"
+        }
+      ]
+    },
+    "zh": {
+      "title": "官方求職網站點用：英國、美國同台灣分開揀",
+      "description": "先揀工作地區，再用官方入口搵職位。教你分清英國四地、美國一般同聯邦職位、台灣就業通，記低合適清單，再核實僱主同申請途徑。",
+      "h1": "官方求職網站點用：英國、美國同台灣分開揀",
+      "lead": "先諗想喺邊度工作，再揀求職網站。官方入口幫你搵廣告，唔代表你一定符合資格，亦唔等於每封工作邀請都可信。",
+      "body_html": "<h2>先準備一個真係用得到嘅搜尋</h2>\n<p>無論土生土長、住咗好多年、重返職場，定考慮搬去另一個地方，都可以用。睇廣東話唔代表只搵英國工，睇英文亦唔代表只搵美國。先定一個工作國家、一類職位，同接受到嘅地點或者路程。「遙距」唔自動等於全世界都做得。</p>\n<p>開一張私人筆記，欄位係：職位、僱主、官方廣告網址、工作地點、薪酬單位、必需經驗、資格限制、截止資料、下一步。唔好放身份編號同證件。可以先睇廣告、做清單，未需要即刻開申請戶口。</p>\n<h2>跟工作地區，揀啱入口</h2>\n<table><thead><tr><th>想喺邊度做</th><th>官方入口</th><th>先留意乜</th></tr></thead><tbody>\n<tr><td>英格蘭、蘇格蘭、威爾斯</td><td><a href=\"https://www.gov.uk/find-a-job\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK Find a job</a> → <a href=\"https://www.jobs.service.gov.uk/jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Work Hub 搜尋</a></td><td>{{claim:uk.find_job.nation_scope}}</td></tr>\n<tr><td>北愛爾蘭</td><td><a href=\"https://www.jobapplyni.com/\" target=\"_blank\" rel=\"noopener noreferrer\">JobApplyNI</a> 同 <a href=\"https://www.nidirect.gov.uk/articles/finding-job\" target=\"_blank\" rel=\"noopener noreferrer\">nidirect 指南</a></td><td>用北愛自己嘅搜尋同申請指示。</td></tr>\n<tr><td>美國一般或者州政府工作</td><td><a href=\"https://www.usa.gov/job-help\" target=\"_blank\" rel=\"noopener noreferrer\">USAGov 官方求職指引</a></td><td>由一般求職資源，或者州政府招聘途徑開始。</td></tr>\n<tr><td>美國聯邦政府工作</td><td><a href=\"https://www.usajobs.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">USAJOBS</a> 同 <a href=\"https://usajobshelp.opm.gov/hc/en-us\" target=\"_blank\" rel=\"noopener noreferrer\">官方說明</a></td><td>{{claim:us.usajobs.federal_scope}}</td></tr>\n<tr><td>台灣</td><td><a href=\"https://www.taiwanjobs.gov.tw/Internet/Index/index.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">台灣就業通</a></td><td>入「找工作」，唔好同「找課程」撈亂。</td></tr>\n</tbody></table>\n<p>呢度係揀咗幾個官方起點，唔係全球所有職缺名冊。想去其他國家，就用當地負責嘅公共就業服務，唔好借用另一個地方嘅資格規則。</p>\n<h2>由搜尋到記低下一步：六步做</h2>\n<ol>\n<li><strong>先開上面官方入口。</strong>輸入資料前睇網址。唔好由一封廣告訊息開始，俾錢人哋幫你開「保證有工」戶口。</li>\n<li><strong>用一個普通職位名，加一個地點。</strong>Work Hub 有「What job are you looking for?」同「City or postcode」；JobApplyNI 有 Keyword 同 Area Location；USAJOBS 有職位／關鍵字同地點；台灣就業通就喺「找工作」用職稱同工作地區。畫面改咗，用返官方說明。</li>\n<li><strong>先闊，後收窄。</strong>冇結果可以試近似職稱。對實際工時、工作地點同薪酬單位，唔好只睇結果標題。有篩選就一次改一項，先知係邊個條件篩走晒。</li>\n<li><strong>打開完整職缺。</strong>睇職責、必需資格、工作安排、邊啲人申請得，同提交方法。美國聯邦職位可能有指定 hiring path 同文件，唔好用一般 CV 模板蓋過正式公告。</li>\n<li><strong>核實僱主同申請去邊。</strong>跟官方廣告路徑，再盡量另外搵僱主本身招聘頁核對。Logo 同招聘人員電郵唔係證明，交文件前先 <a href=\"/education/zh/topics/career-change/recognise-job-offer-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">對工作邀請詐騙檢查</a>。</li>\n<li><strong>每份寫一個下一步。</strong>例如「適合再查」、「要問資格」、「唔適合」，加原因。搜尋到或者儲存咗唔等於申請咗；真正交時，自己留版本同收件確認。</li>\n</ol>\n<h2>虛構示範：清單要有理由，唔係越多越好</h2>\n<p>Rowan 想搵行政支援，路程要接受到。佢喺官方網站先試 office assistant，再試 administration assistant。以下全係虛構練習，唔係話而家真係有呢幾份工。</p>\n<table><thead><tr><th>虛構職缺</th><th>記低嘅資料</th><th>下一步</th></tr></thead><tbody>\n<tr><td>辦公室支援 A</td><td>地點、工時啱；試算表經驗只係加分</td><td>核實僱主，再按要求改 CV</td></tr>\n<tr><td>辦公室支援 B</td><td>必需資格未寫清</td><td>用正式招聘聯絡方式問清楚</td></tr>\n<tr><td>「遙距行政」私訊</td><td>冇正式職缺，要求先俾培訓按金</td><td>停低，另外核實，唔付款</td></tr>\n</tbody></table>\n<p>有用嘅成果係知道每份點解啱、仲欠乜，唔係收藏最多。未買培訓前，可以 <a href=\"/education/zh/topics/career-change/test-career-change-six-job-adverts/\" target=\"_blank\" rel=\"noopener noreferrer\">比較真實招聘要求</a>；揀啱一份，再 <a href=\"/education/zh/topics/career-change/tailor-cv-to-job-description/\" target=\"_blank\" rel=\"noopener noreferrer\">將要求逐項配自己證據</a>。</p>\n<h2>搵唔到，或者網站用唔到，點算？</h2>\n<p>零結果可能係字眼太窄、地點限制，或者服務暫時有問題，唔代表冇工。減一個篩選、換近似職稱，再返官方指引查。網站可能需要 JavaScript，或者有就業服務中心協助；用佢自己嘅支援，唔好去陌生鏡像網站交證件。</p>\n<p>見到開戶提示，先睇係申請必需，定只用嚟存搜尋。用服務本身真實註冊途徑，自己留底。呢篇冇代你開戶或者測試申請。如果廣告已截止，就搵目前開放嘅職缺，唔好自己將舊限期改新。</p>\n<p>跨國搵工要另外查工作權利、專業註冊、稅務，同人實際要喺邊度做。廣告冇講贊助簽證，就唔好當一定有。土生土長同新到埗，都唔代表對每份工資格完全一樣，唔清楚就問正式機構。</p>\n<h2>完成檢查</h2>\n<p>你可以開返真正廣告，講出每份啱唔啱、邊點未確認，同知道下一步。私人清單有來源網址同已對過嘅要求，就做到今次目標。唔需要付款、上載身份資料或者提交申請先算學識。</p>",
+      "faqs": [
+        {
+          "q": "GOV.UK Find a job 係咪四個英國地區都用同一個？",
+          "a": "唔係。{{claim:uk.find_job.nation_scope}} 北愛爾蘭用分開嘅 JobApplyNI 途徑。"
+        },
+        {
+          "q": "USAJOBS 係咪美國所有工都有？",
+          "a": "唔係。{{claim:us.usajobs.federal_scope}} 一般同州政府工作可以由 USAGov 其他官方途徑開始。"
+        },
+        {
+          "q": "喺官方網站見到就一定安全？",
+          "a": "唔一定。要核實真正機構、聯絡人同提交網址，騙徒可以抄真廣告同 Logo。"
+        },
+        {
+          "q": "遙距係咪住邊都做得？",
+          "a": "唔係。先對准許工作地點、資格、時區同僱主條件，唔好自動當跨國都可以。"
+        },
+        {
+          "q": "零結果點算？",
+          "a": "一次放闊一個字眼或者篩選，確認地區入口啱，同用官方支援。冇配對唔代表冇職缺。"
+        },
+        {
+          "q": "儲存咗份工就等於申請咗？",
+          "a": "唔等於。收藏、開戶同申請係分開步驟。之後跟正式提交途徑，同保存真實收件確認。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/recognise-job-offer-scams/",
+          "label": "核實陌生工作邀請"
+        },
+        {
+          "path": "topics/career-change/tailor-cv-to-job-description/",
+          "label": "按清單職位改 CV"
+        },
+        {
+          "path": "topics/career-change/test-career-change-six-job-adverts/",
+          "label": "比較真正招聘要求"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "uk.find_job.nation_scope",
+    "us.usajobs.federal_scope"
+  ]
+}

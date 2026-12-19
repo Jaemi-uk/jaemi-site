@@ -1,0 +1,179 @@
+{
+  "id": "career.recognise-job-offer-scams",
+  "category": "career-change",
+  "slug": "recognise-job-offer-scams",
+  "intent": "Verify unfamiliar recruiters, fake job fees and cheque/equipment schemes with recovery branches",
+  "jurisdiction": [
+    "Global: recruitment-fraud verification method",
+    "UnitedStates reporting",
+    "UnitedKingdom: Scotland distinct",
+    "Taiwan reporting"
+  ],
+  "goal": "Record independent employer verification or unresolved risk and the correct protective action",
+  "modified": "2026-12-19",
+  "sources": [
+    {
+      "id": "ftc-jobs",
+      "title": "Job Scams",
+      "url": "https://consumer.ftc.gov/articles/job-scams",
+      "authority": "US Federal Trade Commission",
+      "locator": "Fakechecks, paymentforjobpromise, recruiterverification, bankcontact and reporting; public article opened",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "ftc-report",
+      "title": "ReportFraud.ftc.gov",
+      "url": "https://reportfraud.ftc.gov/",
+      "authority": "US Federal Trade Commission",
+      "locator": "Reporting destination linked by openedFTCjob-scamsarticle; direct public page status recorded separately",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "uk-fraud",
+      "title": "Reporting fraud",
+      "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
+      "authority": "UK Government Stop!ThinkFraud",
+      "locator": "Bank first; ReportFraud; Scotlandseparatepolice; public guidance opened; no report submitted",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "tw-fraud",
+      "title": "165 全民防騙網",
+      "url": "https://165.npa.gov.tw/",
+      "authority": "Taiwan National Police Agency",
+      "locator": "Officialpublicentryopened; JavaScript-onlycontent shell. No claimofformflowtested",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "tw-police",
+      "title": "內政部警政署",
+      "url": "https://www.npa.gov.tw/ch/index",
+      "authority": "Taiwan National Police Agency",
+      "locator": "Canonicalpublichomeopened; policeagencyaddress/phone directory andofficialfraudlinks; no report submitted",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "ftc-recovery",
+      "title": "What To Do if You Were Scammed",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "authority": "US Federal Trade Commission",
+      "checked_on": "2026-12-19",
+      "locator": "Opened viaFTCjobscams officiallink; money, personalinfo, passwords, reporting; SocialSecurityusedversusunknownbranches."
+    },
+    {
+      "id": "ftc-identity",
+      "title": "IdentityTheft.gov",
+      "url": "https://www.identitytheft.gov/",
+      "authority": "US Federal Trade Commission",
+      "checked_on": "2026-12-19",
+      "locator": "Opened directly andviaFTCofficiallink; JavaScriptentry,no readablelines,no reportsubmitted."
+    },
+    {
+      "id": "ftc-exposed",
+      "title": "IdentityTheft.gov exposed-information guidance",
+      "url": "https://www.identitytheft.gov/databreach",
+      "authority": "US Federal Trade Commission",
+      "checked_on": "2026-12-19",
+      "locator": "OpenedviaFTCofficiallink17; JavaScriptentry,no readablelines,no formtested."
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Recognise job-offer scams before you pay",
+      "description": "Check an unfamiliar recruiter or job offer before sending money or documents. Use a fictional case, a verification checklist and regional reporting routes.",
+      "h1": "Recognise job-offer scams before you pay",
+      "lead": "Pause when a job offer asks for money, bank transfers or sensitive documents before you can verify the employer. A professional logo, interview or official-looking contract is not proof.",
+      "body_html": "<h2>Start with a pause, not a reply</h2>\n<p>This guide concerns fake recruitment, equipment-payment schemes and identity harvesting. It applies whether you are a local graduate, an experienced worker or applying internationally. A warning sign is a reason to investigate; it is not permission to publicly accuse a person without evidence.</p>\n<p>Do not pay a “job reservation”, deposit a cheque and forward money, buy gift cards for a recruiter or install remote-access software on request. Do not send passport scans, bank details or verification codes to an unverified contact. Read <a href=\"https://consumer.ftc.gov/articles/job-scams\" target=\"_blank\" rel=\"noopener noreferrer\">the US Federal Trade Commission job-scam guidance</a> for common recruitment patterns.</p>\n<p>Keep a private copy of the advert, sender address, claimed employer, job reference, messages and payment instructions. Avoid opening attachments to collect evidence. Save what is already visible and do not publish personal details in a public discussion.</p>\n<h2>Verify the offer in six steps</h2>\n<ol>\n<li><strong>Separate the contact from the employer.</strong> Write down who sent the message and which organisation they claim to represent. An agency may be genuine while this sender is impersonating it.</li>\n<li><strong>Find the organisation independently.</strong> Type its known official address or start from a trusted public directory. Do not use only the link or phone number in the suspicious message. A real-looking website or registration record alone does not establish that this vacancy exists.</li>\n<li><strong>Locate the vacancy.</strong> Compare the job title, reference, location and application route with the employer's own careers page or official portal. If it is not public, ask the genuine recruitment team whether the role and sender are authorised.</li>\n<li><strong>Examine the request.</strong> Pressure to pay, move money or provide account access is different from normal interview scheduling. A promised job in exchange for payment deserves a stop. Separate genuine professional or government fees from a recruiter's promise; independently verify any legitimate requirement with the responsible organisation.</li>\n<li><strong>Use a safe question.</strong> Through the independently found contact route, ask whether the vacancy, recruiter and requested action are genuine. Do not send sensitive documents just to prove that you are the person enquiring.</li>\n<li><strong>Record a decision.</strong> Mark verified through the organisation, unresolved, or suspected fraud. “No search complaints” is not a safety certificate. If unresolved, do not pay or share documents while trying to clarify.</li>\n</ol>\n<h2>A fictional equipment-payment offer</h2>\n<p>A fictional message says: “You have been selected for remote admin work. Deposit our cheque, buy a laptop from our supplier and send the balance today.” It includes a copied company logo and an offer document. No real company is named here.</p>\n<table><thead><tr><th>What you see</th><th>Safe response</th></tr></thead><tbody>\n<tr><td>A cheque and a request to send money elsewhere</td><td>Do not deposit or forward money; if already deposited, contact your bank through a known route immediately.</td></tr>\n<tr><td>A supplier link supplied by the recruiter</td><td>Do not buy through it while verifying. Find the real employer independently.</td></tr>\n<tr><td>“Today only” pressure</td><td>Pause. A deadline does not make the payment safe.</td></tr>\n</tbody></table>\n<p>The FTC warns that money appearing available from a cheque does not prove the cheque is genuine. Do not spend it or return part of it on the sender's instructions. A bank may later discover the cheque is false.</p>\n<p>A message for the genuine recruitment team could be: “I received an offer for [role/reference] from [sender]. Before providing documents or taking any payment action, please confirm whether you authorised this contact and request. I found your contact details independently.” Send it only through the verified route, not by replying to the suspected impersonator.</p>\n<h2>If you already paid or shared information</h2>\n<p>Contact your bank or payment provider immediately using a known number or its official app. Explain what happened and ask what protective or reversal steps are available. Recovery is not guaranteed. Do not pay a second company promising to recover the money.</p>\n<p>If you shared a password, change it through the genuine service and review account access. If you supplied identity documents, use the relevant official identity-theft or document-issuer guidance in your country. Do not upload more documents to someone who contacts you claiming to fix the problem.</p>\n<p><strong>Identity information already shared:</strong> in the US, open <a href=\"https://consumer.ftc.gov/articles/what-do-if-you-were-scammed\" target=\"_blank\" rel=\"noopener noreferrer\">FTC recovery guidance</a> and its personal-information section. For a Social Security number already misused, it directs readers to <a href=\"https://www.identitytheft.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">IdentityTheft.gov</a> for reporting and a recovery plan; if misuse is unknown, use its <a href=\"https://www.identitytheft.gov/databreach\" target=\"_blank\" rel=\"noopener noreferrer\">exposed-information guidance</a>. For a passport or other document, contact the issuing authority through its independently found government site. Explain whether a copy was exposed or the physical document was lost; do not falsely report a document lost. Follow that issuer's instructions and retain the case reference privately.</p><p>Preserve the existing evidence, tell the platform where the advert appeared and choose the appropriate reporting route below. If there is an immediate threat to safety, use local emergency services rather than waiting for an online fraud form.</p>\n<h2>Use the correct reporting branch</h2>\n<ul>\n<li><strong>United States:</strong> use <a href=\"https://consumer.ftc.gov/articles/job-scams\" target=\"_blank\" rel=\"noopener noreferrer\">FTC job-scam guidance</a> and its official <a href=\"https://reportfraud.ftc.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">ReportFraud entry</a>. An online report does not guarantee individual recovery.</li>\n<li><strong>United Kingdom:</strong> use <a href=\"https://stopthinkfraud.campaign.gov.uk/reporting-fraud/\" target=\"_blank\" rel=\"noopener noreferrer\">the government reporting-fraud guide</a>. {{claim:uk.fraud.reporting.scotland_branch}}</li>\n<li><strong>Taiwan:</strong> use <a href=\"https://165.npa.gov.tw/\" target=\"_blank\" rel=\"noopener noreferrer\">the National Police Agency 165 fraud site</a>. If its JavaScript service does not load, return to <a href=\"https://www.npa.gov.tw/ch/index\" target=\"_blank\" rel=\"noopener noreferrer\">the official National Police Agency website</a> and its police contact directory. Do not use a copied “support” number from the suspicious message.</li>\n<li><strong>Other countries:</strong> use the responsible local police or consumer-protection authority. US and UK online routes are not universal substitutes.</li>\n</ul>\n<h2>Completion check and safer next search</h2>\n<p>The task is complete when you have paused risky actions, verified the employer through an independent route or clearly marked the offer unresolved, and recorded the correct recovery/reporting step if needed. A checklist does not certify that an offer is safe.</p>\n<p>Return to <a href=\"/education/topics/career-change/find-jobs-official-portals/\" target=\"_blank\" rel=\"noopener noreferrer\">official job-search entry points</a> for a genuine listing. For broader suspicious texts, voices and AI fakes, see <a href=\"/education/topics/ai-and-tech/spot-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">the general scam-message guide</a>. Once the offer is verified, <a href=\"/education/topics/career-change/compare-job-offers-pay-hours/\" target=\"_blank\" rel=\"noopener noreferrer\">compare its written pay, hours and conditions</a> before deciding.</p>",
+      "faqs": [
+        {
+          "q": "Does a company logo or video interview prove the offer is real?",
+          "a": "No. Verify the vacancy, sender and requested action through independently found official employer contact details."
+        },
+        {
+          "q": "Is every employment-related fee a scam?",
+          "a": "No universal rule covers every licence or government process. Do not pay for a promise of a job; independently verify a real requirement with the responsible authority."
+        },
+        {
+          "q": "What if a cheque appears cleared?",
+          "a": "Do not treat available funds as proof that the cheque is genuine. Contact your bank through a known route and do not forward the money on the sender’s instructions."
+        },
+        {
+          "q": "Should I reply to test the recruiter?",
+          "a": "Use an independently verified employer contact instead. Do not send documents or money as a test."
+        },
+        {
+          "q": "Which UK reporting route should I use?",
+          "a": "Follow the current government reporting guide. {{claim:uk.fraud.reporting.scotland_branch}}"
+        },
+        {
+          "q": "Will reporting get my money back?",
+          "a": "Not necessarily. Contact the bank or payment provider promptly and follow official advice; avoid anyone demanding another payment to recover it."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/find-jobs-official-portals/",
+          "label": "Return to official job-search routes"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Check broader scam messages"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "Compare a verified offer"
+        }
+      ]
+    },
+    "zh": {
+      "title": "工作邀請似詐騙？付款交證件前先核實",
+      "description": "陌生招聘人員叫你俾錢、過數或者交證件，先停一停。跟虛構個案同核實清單，另外搵真僱主，再按所在地揀補救同舉報途徑。",
+      "h1": "工作邀請似詐騙？付款交證件前先核實",
+      "lead": "有 Logo、有面試、有份似模似樣嘅合約，都唔代表真。工作邀請一開口要錢、要你轉帳或者交敏感文件，先停低核實。",
+      "body_html": "<h2>先停低，唔好急住覆</h2>\n<p>呢篇針對假招聘、買器材過數局同偷身份資料，唔係只講一般垃圾訊息。無論本地畢業、做咗好多年，定跨國搵工，都可能遇到。見到警號係要查，唔係未有證據就公開指控某個人。</p>\n<p>唔好俾「留位費」、存支票再幫人過數、買禮品卡，或者照要求裝遙控軟件。未核實聯絡人，唔好交護照掃描、銀行資料或者驗證碼。<a href=\"https://consumer.ftc.gov/articles/job-scams\" target=\"_blank\" rel=\"noopener noreferrer\">美國 FTC 官方招聘詐騙指引</a> 有列常見手法。</p>\n<p>私人保存現成睇到嘅廣告、寄件地址、聲稱僱主、職位編號、訊息同付款指示。唔好為收集證據而打開陌生附件，亦唔好將個人資料公開貼上討論區。</p>\n<h2>六步核實工作邀請</h2>\n<ol>\n<li><strong>將聯絡人同公司分開。</strong>寫低邊個發訊息，佢話代表邊間。公司可能真，但呢個人係冒認。</li>\n<li><strong>另外搵機構。</strong>用自己知道嘅官方網址或者可靠公共名錄，唔好只用可疑訊息附嘅連結同電話。有網站或者公司註冊紀錄，都唔足以證明呢份工存在。</li>\n<li><strong>對返實際職缺。</strong>職位名、編號、地點同申請方法，同僱主官方招聘頁或者正式平台對一次。冇公開廣告，就問真正招聘團隊，有冇呢個職位同有冇授權呢個人。</li>\n<li><strong>睇清楚佢要你做乜。</strong>催你付款、幫人轉錢或者俾帳戶權限，唔係普通約面試。用錢換「保證有工」要停。真實專業牌照或者政府費用，要另外向負責機構核實，唔好同招聘人員承諾撈亂。</li>\n<li><strong>用安全問題核對。</strong>經自己另外搵到嘅官方聯絡方式問，職缺、聯絡人同要求係咪真。唔需要為證明你係查詢者而先交證件。</li>\n<li><strong>記低決定。</strong>分「已向機構核實」、「未確認」、「懷疑詐騙」。網上冇投訴唔等於安全；未確認，就唔付款、唔交文件住。</li>\n</ol>\n<h2>虛構個案：叫你用支票買器材</h2>\n<p>假設訊息話：「你獲選做遙距行政。先存我哋支票，再去指定供應商買電腦，今日將餘額轉返畀我哋。」入面有抄來嘅 Logo 同聘書，呢度唔涉及任何真實公司。</p>\n<table><thead><tr><th>見到嘅要求</th><th>安全下一步</th></tr></thead><tbody>\n<tr><td>存支票，再將錢轉去別處</td><td>唔好存或者過數；已存就即刻用已知正式途徑聯絡銀行。</td></tr>\n<tr><td>招聘人員指定供應商連結</td><td>核實前唔好買，另外搵真正僱主。</td></tr>\n<tr><td>只限今日，唔做就取消</td><td>停低；催得急唔會令付款變安全。</td></tr>\n</tbody></table>\n<p>FTC 提醒，支票金額睇落用得，唔代表支票真。銀行之後可能發現係假；唔好照寄件人指示使咗佢或者轉返部分款項。</p>\n<p>你可以咁問真正招聘團隊：「我收到 [寄件人] 發出嘅 [職位／編號] 邀請。提供文件或者作任何付款前，想確認貴機構有冇授權呢個聯絡同要求。你哋嘅聯絡資料係我另外核實搵到。」只經正式途徑發，唔係覆返懷疑冒認嗰個。</p>\n<h2>已經俾咗錢，或者交咗資料，點算？</h2>\n<p>即刻用已知電話或者官方 App 聯絡銀行／付款服務，講清楚發生咩，問有咩保護或者嘗試撤回方法，唔保證一定追得返。唔好再俾另一間話「保證追回」嘅公司錢。</p>\n<p>交咗密碼，就由真實服務更改同檢查登入權限。交咗身份文件，就用所在地正式身份盜用或者發證機構指引。唔好有人話幫你補救，你又再上載多一批證件。</p>\n<p><strong>身份資料已經交咗：</strong>美國可以開 <a href=\"https://consumer.ftc.gov/articles/what-do-if-you-were-scammed\" target=\"_blank\" rel=\"noopener noreferrer\">FTC 補救指引</a> 嘅個人資料部分。Social Security number 已被冒用，指引帶你去 <a href=\"https://www.identitytheft.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">IdentityTheft.gov</a> 舉報同做補救計劃；未知道有冇冒用，就睇 <a href=\"https://www.identitytheft.gov/databreach\" target=\"_blank\" rel=\"noopener noreferrer\">資料外洩保護步驟</a>。護照或者其他證件，就由你另外搵到嘅發證機構官方網站聯絡，講清楚係副本洩露定實體遺失，唔好將冇唔見嘅證件誤報失。跟發證機構指示做，案件編號私人留底。</p><p>保存已有證據，通知刊登廣告嘅平台，再按下面地區舉報。有人身即時危險就用當地緊急服務，唔好等網上詐騙表格。</p>\n<h2>按所在地，揀正式舉報途徑</h2>\n<ul>\n<li><strong>美國：</strong>由 <a href=\"https://consumer.ftc.gov/articles/job-scams\" target=\"_blank\" rel=\"noopener noreferrer\">FTC 求職詐騙指引</a> 去官方 <a href=\"https://reportfraud.ftc.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">ReportFraud 入口</a>。交咗報告唔等於個別案件一定追回款項。</li>\n<li><strong>英國：</strong>睇 <a href=\"https://stopthinkfraud.campaign.gov.uk/reporting-fraud/\" target=\"_blank\" rel=\"noopener noreferrer\">政府 Reporting fraud 指引</a>。{{claim:uk.fraud.reporting.scotland_branch}}</li>\n<li><strong>台灣：</strong>由 <a href=\"https://165.npa.gov.tw/\" target=\"_blank\" rel=\"noopener noreferrer\">警政署 165 防騙網站</a> 開始。JavaScript 畫面載入唔到，就返 <a href=\"https://www.npa.gov.tw/ch/index\" target=\"_blank\" rel=\"noopener noreferrer\">警政署官方網站</a> 揾警察機關聯絡名錄，唔好用可疑訊息提供嘅「客服」號碼。</li>\n<li><strong>其他地方：</strong>搵當地正式警察或者消費者保障機構，唔好當美國同英國入口全球通用。</li>\n</ul>\n<h2>完成檢查，同下一步點搵返真工</h2>\n<p>你已停低風險動作，另外核實僱主或者清楚標記未確認，需要補救時知道應該搵邊個，就做到今次任務。清單唔係一張「安全認證」。</p>\n<p>想返去搵真實職缺，用 <a href=\"/education/zh/topics/career-change/find-jobs-official-portals/\" target=\"_blank\" rel=\"noopener noreferrer\">官方求職入口</a>。其他可疑短訊、聲音或者 AI 假冒，可以睇 <a href=\"/education/zh/topics/ai-and-tech/spot-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">一般詐騙訊息指南</a>。工作邀請核實後，再 <a href=\"/education/zh/topics/career-change/compare-job-offers-pay-hours/\" target=\"_blank\" rel=\"noopener noreferrer\">對清楚書面薪酬、工時同條款</a> 先決定。</p>",
+      "faqs": [
+        {
+          "q": "有公司 Logo 或視像面試就一定真？",
+          "a": "唔一定。用自己另外搵到嘅官方僱主聯絡資料，核對職缺、聯絡人同要求。"
+        },
+        {
+          "q": "任何同搵工有關嘅費用都係騙局？",
+          "a": "唔可以用一條規則包晒所有牌照同政府程序。但唔好俾錢換保證有工，真實要求要向負責機構獨立核實。"
+        },
+        {
+          "q": "支票顯示過咗數又點？",
+          "a": "可用餘額唔證明支票真。用已知途徑搵銀行，唔好照寄件人要求將錢轉走。"
+        },
+        {
+          "q": "可唔可以覆佢試吓真假？",
+          "a": "改用另外核實過嘅僱主聯絡方式，唔好為測試而交文件或者錢。"
+        },
+        {
+          "q": "英國應該報邊度？",
+          "a": "跟目前政府 Reporting fraud 指引。{{claim:uk.fraud.reporting.scotland_branch}}"
+        },
+        {
+          "q": "舉報咗一定追得返錢？",
+          "a": "唔一定。盡快搵銀行或者付款服務，跟正式建議；要你再俾錢先追回嘅人要小心。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/find-jobs-official-portals/",
+          "label": "返官方途徑搵工"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "檢查其他詐騙訊息"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "比較已核實嘅 offer"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "uk.fraud.reporting.scotland_branch"
+  ]
+}

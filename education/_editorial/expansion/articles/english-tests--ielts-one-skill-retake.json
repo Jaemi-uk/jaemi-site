@@ -1,0 +1,182 @@
+{
+  "id": "english-ielts-one-skill-retake",
+  "category": "english-tests",
+  "slug": "ielts-one-skill-retake",
+  "intent": "Assess OSR eligibility, original-test clock, local availability and actual recipient acceptance before making a single-skill booking.",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Choose an accepted recovery option and retain the correct original/new report without assuming the retake renews validity.",
+  "modified": "2026-12-19",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "osr",
+      "title": "IELTS One Skill Retake eligibility",
+      "url": "https://ielts.org/take-a-test/booking-your-test/one-skill-retake",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "osr-org",
+      "title": "IELTS One Skill Retake report guidance for organisations",
+      "url": "https://ielts.org/organisations/ielts-for-organisations/verifying-ielts-results/one-skill-retake",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "centres",
+      "title": "IELTS official test-centre finder",
+      "url": "https://ielts.org/test-centres",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "sample-a",
+      "title": "IELTS Academic official sample questions",
+      "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "sample-g",
+      "title": "IELTS General Training official sample questions",
+      "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/general-training-test",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "nmc-ielts",
+      "title": "NMC accepted IELTS Academic evidence",
+      "url": "https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/ielts-academic/",
+      "authority": "Nursing and Midwifery Council",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "gov-selt",
+      "title": "GOV.UK approved SELT products, providers, centres and ID",
+      "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "online",
+      "title": "IELTS Online conditions and acceptance",
+      "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-online",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "IELTS One Skill Retake: can you use it?",
+      "description": "Check IELTS One Skill Retake eligibility, the original-test deadline, recipient acceptance, booking, new report and alternatives before paying.",
+      "h1": "IELTS One Skill Retake: check eligibility and acceptance first",
+      "lead": "One disappointing skill score does not automatically mean you must repeat the full test. A single-skill retake may help, but only if your original test qualifies and your recipient accepts the new report.",
+      "body_html": "<h2>What One Skill Retake does</h2>\n<p>IELTS One Skill Retake, often shortened to OSR, lets an eligible test taker repeat one of Listening, Reading, Writing or Speaking. It is a new test of that skill, not a re-mark of your old answers. It does not turn Academic into General Training, waive a recipient’s score requirement or guarantee an improved score.</p>\n<p>This guide is for adults worldwide. Access depends on the original test, participating centres and the organisation using the result. Keep the original Test Report Form, your test date, booking account, accepted ID, recipient requirements and application deadline to hand. A Test Report Form, or TRF, is the official record of your IELTS result.</p>\n<h2>1. Complete all three checks before booking</h2>\n<ol><li><strong>Test eligibility:</strong> the <a href=\"https://ielts.org/take-a-test/booking-your-test/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">official OSR conditions</a> require a completed full IELTS on computer test at a centre offering OSR. You must book and sit the retake within {{claim:english.ielts.osr.window}} of the original full test. You can use OSR {{claim:english.ielts.osr.count}} per original full test.</li><li><strong>Recipient acceptance:</strong> ask the exact course, professional regulator or immigration route whether it accepts this OSR result for your application. “We accept IELTS” does not answer that question.</li><li><strong>Local availability:</strong> find a centre offering the relevant retake through the <a href=\"https://ielts.org/test-centres\" target=\"_blank\" rel=\"noopener noreferrer\">official centre finder</a> or your original provider’s booking account. A seat must fall within the allowed window, not merely be booked before it ends.</li></ol>\n<p>IELTS Online, the remotely taken Academic test, is not the same as at-centre IELTS on computer. Do not assume an Online result qualifies. If an access need makes computer testing unsuitable, <a href=\"/education/topics/english-tests/english-test-access-arrangements/\" target=\"_blank\" rel=\"noopener noreferrer\">use our access-request guide</a> to ask the official centre what current supported route is available instead of self-declaring an exception.</p>\n<h2>2. Get a precise acceptance answer</h2>\n<p>As an important counterexample, the UK <a href=\"https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/ielts-academic/\" target=\"_blank\" rel=\"noopener noreferrer\">Nursing and Midwifery Council’s IELTS policy</a> has a specific limit. {{claim:english.nmc.ielts.osr.acceptance}} Do not pay for OSR to satisfy NMC registration. Other recipients may have different rules; one organisation’s acceptance never proves another’s.</p>\n<p>For UK immigration, <a href=\"https://ielts.org/take-a-test/booking-your-test/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS’s current guidance</a> sets a specific limit. UKVI means UK Visas and Immigration. {{claim:english.ielts.osr.ukvi.selected}} That is not universal acceptance of every OSR location or product. Check the precise approved route, product and location against <a href=\"https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK SELT guidance</a> and the official provider before paying. IELTS Life Skills is not covered by an assumption about Academic or General Training.</p>\n<p>Useful question: “I took [exact product] on [original date] at [centre]. Will you accept an IELTS One Skill Retake report for [application/course and deadline]? Are there delivery, location or combined-score restrictions?” Send this only through the recipient’s official channel. Keep the reply and its date.</p>\n<h2>3. Book, prepare and keep the evidence</h2>\n<ol><li>Check your original report and account; ask the provider to confirm the eligible final sitting date and available slots. Do not calculate from results-release day.</li><li>Select the one skill you need. Check the fee, currency, cancellation terms, ID requirements, date, local time and location in the official booking; <a href=\"/education/topics/english-tests/book-ielts-test/\" target=\"_blank\" rel=\"noopener noreferrer\">our booking checklist helps you check confirmation and ID</a>. OSR has no universal worldwide price.</li><li>Follow that provider’s payment instructions. Save the confirmed booking and receipt. A payment attempt without a confirmed appointment needs checking before another attempt.</li><li>Practise that skill using the matching <a href=\"https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test\" target=\"_blank\" rel=\"noopener noreferrer\">Academic</a> or <a href=\"https://ielts.org/take-a-test/preparation-resources/sample-test-questions/general-training-test\" target=\"_blank\" rel=\"noopener noreferrer\">General Training</a> official samples. Review why you missed your target; repeating the same approach without feedback may repeat the problem.</li><li>After the retake, check the new report, not just a score notification. Confirm the recipient’s official delivery method and submit the accepted report through it.</li></ol>\n<h2>A fictional end-to-end decision</h2>\n<p>Sam’s hypothetical university requires a Writing score Sam has not reached, while the other skills meet that course’s stated requirements. Sam confirms the original full test was an eligible centre-based computer test, obtains written OSR acceptance for that exact course and intake, and asks the provider to confirm a slot within the original-test window.</p>\n<p>Sam records “Original full test date: [date on report]; latest eligible retake date: [provider-confirmed date]; retake: Writing; recipient acceptance: [saved reply]; official appointment and total: [checked]; report delivery: [recipient account name].” These are placeholders, not evidence of a real booking. If the university rejects OSR, Sam stops and compares a full retake with other evidence the university actually accepts.</p>\n<h2>4. Understand the new report</h2>\n<p>The new TRF combines the retaken skill score with the other original skill scores. IELTS says you can choose the original or new report. Follow the recipient’s rules about which accepted report to send; do not create your own mixture of scores in a document. <a href=\"https://ielts.org/organisations/ielts-for-organisations/verifying-ielts-results/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS’s report guidance</a> also matters for dates: {{claim:english.ielts.osr.report.original_date}} Do not assume a completely new validity period.</p>\n<p>IELTS currently publishes {{claim:english.ielts.osr.results}} for OSR results. Leave room for the recipient to receive and verify the report; result publication is not an admission or visa decision. If results or booking access are missing, contact the official provider with the reference privately.</p>\n<h2>When OSR is not the right route</h2>\n<p>If the original test is ineligible, the sitting window has passed, no suitable slot exists or the recipient does not accept OSR, consider a full retake or another explicitly accepted test. If you believe the original marking is wrong, investigate <a href=\"/education/topics/english-tests/ielts-results-and-retake/\" target=\"_blank\" rel=\"noopener noreferrer\">Enquiry on Results and official report delivery</a> separately; its request clock is different. Ask about deadline flexibility before buying an option that cannot be used.</p>\n<p><strong>Finished?</strong> You have confirmed eligibility, acceptance, a usable appointment and the official report-delivery method. Otherwise your next task is getting the missing answer, not paying for a speculative retake.</p>",
+      "faqs": [
+        {
+          "q": "Does booking within the window let me sit later?",
+          "a": "No. The official rule requires both booking and sitting within {{claim:english.ielts.osr.window}} of the original full test."
+        },
+        {
+          "q": "How often can I use OSR?",
+          "a": "The published limit is {{claim:english.ielts.osr.count}} per original full test. It is not an unlimited series of single-skill attempts."
+        },
+        {
+          "q": "Does every organisation that accepts IELTS accept OSR?",
+          "a": "No. Ask the exact recipient before paying. {{claim:english.nmc.ielts.osr.acceptance}}"
+        },
+        {
+          "q": "Can I use OSR after IELTS Online?",
+          "a": "Do not confuse remote IELTS Online with IELTS on computer at a participating centre. The published OSR eligibility requires the eligible full centre-based computer test."
+        },
+        {
+          "q": "Does the new report replace my original score completely?",
+          "a": "IELTS issues a new report with the retaken skill and original other skills, and says you can choose original or new. Use the report accepted by your recipient."
+        },
+        {
+          "q": "Is OSR the same as an Enquiry on Results?",
+          "a": "No. OSR is a new sitting of one skill. Enquiry on Results reviews the original test. They have different purposes and deadlines."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/english-tests/ielts-results-and-retake/",
+          "label": "Get, share and review IELTS results"
+        },
+        {
+          "path": "topics/english-tests/book-ielts-test/",
+          "label": "Book IELTS step by step"
+        },
+        {
+          "path": "topics/english-tests/english-test-access-arrangements/",
+          "label": "Request exam access arrangements"
+        }
+      ]
+    },
+    "zh": {
+      "title": "IELTS 單科重考：資格、限期、報名同接受範圍",
+      "description": "唔好見到可以單科重考就即刻付款。先核對原試資格、限期、考場供應同收成績機構是否接受，再處理新成績單同替代方案。",
+      "h1": "IELTS 單科重考：先確認你用唔用得，再報名",
+      "lead": "只係一科未達標，未必一定要重考四科。但單科重考要原試合資格，亦要收成績嗰邊肯接受，先幫到你。",
+      "body_html": "<h2>單科重考實際做啲乜？</h2>\n<p>IELTS One Skill Retake，簡稱 OSR，就係合資格考生重新考聆聽、閱讀、寫作或者口試其中一科。佢係重新應考，唔係重批你上次份答案。佢唔會幫你將 Academic 變 General Training，唔會免除對方要求，亦唔保證分數一定提高。</p>\n<p>呢篇適用於世界各地成年讀者，但可唔可以用，視乎原試、參與考場同收成績機構。先準備原本嘅 Test Report Form（TRF，正式成績單）、原試日期、報名帳戶、認可證件、對方要求同申請限期。</p>\n<h2>1. 報名前，三項都要核對</h2>\n<ol><li><strong>考試資格：</strong>按 <a href=\"https://ielts.org/take-a-test/booking-your-test/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">官方 OSR 條件</a>，原本要係喺提供 OSR 嘅考場完成整個 IELTS 電腦試。由原本全科試起計 {{claim:english.ielts.osr.window}} 內，必須報名兼完成重考。每次原本全科試只可以用 OSR {{claim:english.ielts.osr.count}}。</li><li><strong>對方接受：</strong>問返實際課程、專業註冊機構或者移民路線，佢接唔接受你呢張 OSR 成績。「接受 IELTS」唔等於已答咗呢條問題。</li><li><strong>當地有位：</strong>經 <a href=\"https://ielts.org/test-centres\" target=\"_blank\" rel=\"noopener noreferrer\">官方考場搜尋</a>或者原供應商帳戶，搵提供相應重考嘅考場。考試日要喺限期內，唔係限期前付款就可以考到之後。</li></ol>\n<p>遙距嘅 IELTS Online 唔等於去考場用電腦考。唔好當 Online 成績自動符合 OSR。如果因為調適需要唔適合用電腦，跟<a href=\"/education/zh/topics/english-tests/english-test-access-arrangements/\" target=\"_blank\" rel=\"noopener noreferrer\">考試調適申請指南</a>向官方考場問清楚目前可提供嘅支援路線，唔好自行當有例外。</p>\n<h2>2. 問到一個明確嘅接受答案</h2>\n<p>一個好重要嘅反例：英國 <a href=\"https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/ielts-academic/\" target=\"_blank\" rel=\"noopener noreferrer\">Nursing and Midwifery Council（NMC，護士及助產士管理局）嘅 IELTS 規定</a>有一個重要限制。{{claim:english.nmc.ielts.osr.acceptance}}唔好為咗滿足 NMC 註冊要求就畀錢考 OSR。其他機構可以有唔同政策，甲接受唔等於乙接受。</p>\n<p>英國移民方面，<a href=\"https://ielts.org/take-a-test/booking-your-test/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS 現行指引</a>講清楚特定範圍。UKVI 即 UK Visas and Immigration，英國簽證及移民部門。{{claim:english.ielts.osr.ukvi.selected}} 呢個唔係所有地點、產品都通用。付款前核對實際路線、產品、地點、<a href=\"https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK SELT 指引</a>同官方供應商。唔可以將 Academic／General Training 嘅說明套落 IELTS Life Skills。</p>\n<p>可以咁問：「我喺 [原試日期]、[考場] 考咗 [完整產品名]。你哋接受 IELTS One Skill Retake 成績用於 [課程／申請同限期] 嗎？考試形式、地點或合併分數有冇限制？」只經對方官方查詢方法發出，保存回覆同日期。</p>\n<h2>3. 報名、準備，同保存證明</h2>\n<ol><li>對返原成績單同帳戶，請供應商確認最後合資格應考日同可選時段。唔好由出分嗰日開始計。</li><li>揀需要重考嗰一科。喺官方報名頁核對總額、幣種、退改條款、證件、日期、當地時間同地點；<a href=\"/education/zh/topics/english-tests/book-ielts-test/\" target=\"_blank\" rel=\"noopener noreferrer\">報名清單會教你再對確認同證件</a>。OSR 冇全球劃一價。</li><li>按供應商官方指示付款，保存已確認嘅考試同收據。有扣款嘗試但冇確認，先查清楚，唔好即刻再付款。</li><li>用相應 <a href=\"https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test\" target=\"_blank\" rel=\"noopener noreferrer\">Academic</a> 或 <a href=\"https://ielts.org/take-a-test/preparation-resources/sample-test-questions/general-training-test\" target=\"_blank\" rel=\"noopener noreferrer\">General Training</a> 官方樣題練嗰科。先睇自己上次差喺邊，唔好冇回饋就原樣再做一次。</li><li>重考後核對新成績單，唔係淨係睇通知上個分數。再按收成績機構要求，用正式方法送出佢接受嘅嗰張成績單。</li></ol>\n<h2>虛構例子：Sam 點樣決定</h2>\n<p>Sam 想報一間虛構大學，寫作未到該課程要求，其他科已達標。Sam 先確認原試係合資格考場電腦試，再攞到該課程、該入學批次書面接受 OSR 嘅答覆，並請供應商確認原試限期內仲有位。</p>\n<p>Sam 記低：「原全科試日期：[成績單日期]；最遲合資格應考日：[供應商確認]；重考科目：Writing；接受證明：[已保存回覆]；官方考試同總額：[已核對]；交成績：[對方接收帳戶名]。」括號係待填資料，唔係真報名證明。如果大學唔接受 OSR，Sam 就停低，比較全科重考，或者大學實際接受嘅其他證明。</p>\n<h2>4. 睇明新成績單</h2>\n<p>新 TRF 會放重考科目嘅分數，同原本其他科成績。IELTS 指你可以揀用原張或者新張；但要按對方要求交佢接受嘅正式報告，唔好自己剪貼幾張分數拼成一份。<a href=\"https://ielts.org/organisations/ielts-for-organisations/verifying-ielts-results/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS 畀機構嘅成績單指引</a>亦涉及日期：{{claim:english.ielts.osr.report.original_date}} 唔好當重考一定幫你重新開始一段完整有效期。</p>\n<p>IELTS 目前公布 OSR 出分時間為 {{claim:english.ielts.osr.results}}。仲要預留對方收取同核實成績嘅時間；出分唔等於入學或者簽證已批。報名或成績唔見咗，就私下用編號搵官方供應商處理。</p>\n<h2>唔適合 OSR，就換條可用嘅路</h2>\n<p>原試唔合資格、過咗可應考限期、冇合適位，或者對方唔接受，就考慮全科重考或另一款對方明確接受嘅試。如果你懷疑係評分問題，另外跟<a href=\"/education/zh/topics/english-tests/ielts-results-and-retake/\" target=\"_blank\" rel=\"noopener noreferrer\">成績同覆核指南</a>了解 Enquiry on Results（成績覆核）；佢同重考唔同，申請時鐘亦唔同。先問可唔可以延後交成績，唔好買一個根本交唔到嘅選項。</p>\n<p><strong>完成檢查：</strong>原試資格、收成績機構接受、合適考試約同正式交分方法，四樣都確認好。未齊就先補返嗰個答案，唔係先付咗款再搏。</p>",
+      "faqs": [
+        {
+          "q": "限期內報名，可唔可以之後先考？",
+          "a": "唔可以。官方要求由原全科試起計 {{claim:english.ielts.osr.window}} 內報名兼完成重考。"
+        },
+        {
+          "q": "可以重考幾多次？",
+          "a": "每次原本全科試只可以用 OSR {{claim:english.ielts.osr.count}}，唔係無限次逐科再考。"
+        },
+        {
+          "q": "接受 IELTS 嘅機構都接受 OSR？",
+          "a": "唔係。付款前向實際收成績機構確認。{{claim:english.nmc.ielts.osr.acceptance}}"
+        },
+        {
+          "q": "IELTS Online 考完可以用 OSR？",
+          "a": "唔好混淆遙距 Online 同參與考場電腦試。已公布 OSR 資格要求合資格全科考場電腦試。"
+        },
+        {
+          "q": "新成績會完全取代原本張成績？",
+          "a": "IELTS 會出新張成績單，放重考嗰科同原本其他科，並指你可以選原張或新張。交畀對方時，要用佢接受嘅正式報告。"
+        },
+        {
+          "q": "OSR 同成績覆核係咪一樣？",
+          "a": "唔係。OSR 係重新考一科；Enquiry on Results 係覆核原試。用途同限期唔同。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/english-tests/ielts-results-and-retake/",
+          "label": "IELTS 出分、交成績同覆核"
+        },
+        {
+          "path": "topics/english-tests/book-ielts-test/",
+          "label": "IELTS 由報名到確認逐步做"
+        },
+        {
+          "path": "topics/english-tests/english-test-access-arrangements/",
+          "label": "點申請考試調適安排"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "english.ielts.osr.count",
+    "english.ielts.osr.report.original_date",
+    "english.ielts.osr.results",
+    "english.ielts.osr.ukvi.selected",
+    "english.ielts.osr.window",
+    "english.nmc.ielts.osr.acceptance"
+  ]
+}

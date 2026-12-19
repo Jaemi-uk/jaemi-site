@@ -1,0 +1,170 @@
+{
+  "id": "sia-renewal-top-up-training",
+  "category": "work-cards",
+  "slug": "sia-renewal-top-up-training",
+  "intent": "Existing SIA holder: renewal, expired licence, refresher versus historical top-up and sector switching",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Choose the correct current training/application branch and prevent an unlicensed gap",
+  "modified": "2026-12-19",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "sia-account",
+      "title": "SIA personal online account",
+      "url": "https://services.sia.homeoffice.gov.uk/login/",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Public login, Register for a Personal Account, password recovery"
+    },
+    {
+      "id": "sia-apply",
+      "title": "Apply for an SIA licence",
+      "url": "https://www.gov.uk/guidance/apply-for-an-sia-licence",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Application checks, identity documents, next steps, decision"
+    },
+    {
+      "id": "sia-changes",
+      "title": "Changes to the training you need for an SIA licence",
+      "url": "https://www.gov.uk/government/news/changes-to-the-training-you-need-for-an-sia-licence",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Current refresher implementation; historical top-up context; compare current training guidance"
+    },
+    {
+      "id": "sia-renew",
+      "title": "Renew your SIA licence",
+      "url": "https://www.gov.uk/guidance/renew-your-sia-licence",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Renewal window, expired licence, refresher and first-aid requirements, switching"
+    },
+    {
+      "id": "sia-search",
+      "title": "Search for a Training Provider",
+      "url": "https://www.services.sia.homeoffice.gov.uk/Pages/training-ApprovedTrainingProviders.aspx",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Awarding-organisation approval, activity/region search, refresher contacts"
+    },
+    {
+      "id": "sia-training",
+      "title": "Check what training you need to get an SIA licence",
+      "url": "https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Current qualifications; first-time/previous licence branches; first aid; BIIAB awards"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "SIA renewal and refresher training | Jaemi Education",
+      "description": "Renew a UK SIA licence using the current refresher rules. Check expiry, first aid, older qualifications, employer payment and the granted-licence checkpoint.",
+      "h1": "Renew your SIA licence: refresher, top-up or a new application?",
+      "lead": "SIA licences do not renew automatically. “Top-up” appears in older adverts, but current renewal instructions require the appropriate refresher qualification for door supervisors, security guards and close-protection operatives.",
+      "body_html": "<h2>Your route, in order</h2><ol><li>Read the current sector and actual expiry on your licence.</li><li>Separate current renewal from an expired-licence new application.</li><li>Match the sector-specific training and first-aid evidence.</li><li>Agree employer linking/payment or apply yourself.</li><li>Answer SIA’s requests and track the decision.</li><li>Confirm the active replacement licence and deal with any gap.</li></ol><h2>Start with the licence you actually hold</h2>\n<p>Gather the licence sector, expiry date, account access, original qualification and first-aid certificate. Decide whether you will continue the same duties. A security-guard licence does not cover all door-supervision work. Read <a href=\"https://www.gov.uk/guidance/renew-your-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">SIA’s current renewal instructions</a> before paying for a course labelled “renewal”.</p>\n<p>If your licence is current, the application window opens {{claim:work.sia.renew-window-months}} months before expiry. If it has already expired, SIA says to apply for a new licence; the training route still depends on when the old licence was active. Booking training or submitting an application does not extend permission to work. Speak to your employer about a possible gap rather than assuming pending means licensed.</p>\n<h2>1. Choose the right training branch</h2>\n<p>Use <a href=\"https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">the current sector-by-sector qualification rules</a>, not an old news article alone. Door-supervisor and security-guard renewal refresher rules have applied since {{claim:work.sia.refresher-door-guard-since}}; close protection since {{claim:work.sia.refresher-close-since}}. These are operative requirements, not future announcements.</p>\n<p>The current list distinguishes a first application, a recently active previous licence, and a longer lapse. For front-line sectors requiring a licence-linked qualification, a previous licence inactive for longer than {{claim:work.sia.inactive-years}} years follows the full current qualification route. Near the boundary, check your actual dates with SIA or the awarding organisation. Do not calculate from the date you last worked if that differs from licence activity.</p>\n<p>For door supervision, security guarding and close protection, the recently active previous-holder branch needs the full licence-linked qualification plus the specified refresher. For door supervision this is the named Door Supervisors refresher; security guarding uses the Security Officers refresher. Close protection has its own named refresher. Older top-up alone is not the current qualification combination. Match the exact award, awarding organisation and sector to the current list.</p><p>Other sectors, including CCTV and cash-in-transit, have their own current requirements. Non-front-line and key-holding licences do not require a licence-linked qualification. Do not buy a refresher simply because you held some type of SIA licence.</p>\n<h2>2. Check first aid before booking</h2>\n<p>Door-supervisor/security-guard refresher training needs Emergency First Aid at Work (EFAW), or an accepted equivalent. Close protection needs the specified level of First Aid at Work (FAW) or equivalent. The certificate must have at least {{claim:work.sia.firstaid-remaining-months}} months remaining when you take the training. Ask the provider to check your actual certificate before taking payment.</p>\n<p>Use <a href=\"/education/topics/work-cards/first-aid-at-work-training/\" target=\"_blank\" rel=\"noopener noreferrer\">our first-aid training walkthrough</a> if you need to replace an expired certificate. A short awareness video is not automatically the accepted practical qualification. Course and licence application fees are separate, so ask what a quoted bundle includes.</p>\n<h2>3. Confirm the training provider and outcome</h2>\n<p>The <a href=\"https://www.services.sia.homeoffice.gov.uk/Pages/training-ApprovedTrainingProviders.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">official provider page</a> explains how to find full courses and gives awarding-organisation contacts for refresher training. Confirm the centre is approved by the awarding organisation for the exact award. Ask about assessment, required preparation, accessibility, certificate issue and when the awarding organisation will notify SIA.</p>\n<p>Current SIA guidance does not accept relevant BIIAB awards granted on or after {{claim:work.sia.biiab-award-cutoff}}. A provider advertising an old award title or “top-up accepted forever” needs checking before you buy. Keep the actual result/certificate; attendance or a booking confirmation is not a passed qualification.</p>\n<h2>4. Agree the application and payment route</h2>\n<p>Ask your employer whether it will pay or submit the renewal. If yes, use the official link request between its business account and your personal account. Read the permission; keep your own login. If applying yourself, open <a href=\"https://services.sia.homeoffice.gov.uk/login/\" target=\"_blank\" rel=\"noopener noreferrer\">the SIA personal account service</a>, check contact details and choose the correct renewal or new-application task.</p>\n<p>The ordinary application fee is {{claim:work.sia.application-fee}}. Use the current checkout for your case; additional-licence discounts have specific conditions. Do not treat a course payment as the licence fee. Complete the declarations and keep the real application reference, receipt and next-steps message privately.</p>\n<h2>5. Finish checks and confirm the grant</h2>\n<p>SIA carries out suitability and identity checks again. Follow any document/photo or further-information request, including a Post Office visit if directed. Renewing early does not lose the remaining time under the current renewal policy, but it does not guarantee approval or a decision before expiry.</p>\n<p>Read the actual decision and confirm the sector, active status, expiry and conditions. If the licence expires while you wait, do not assume the receipt permits licensable work. Agree the work arrangement with the employer and follow SIA’s instructions. The <a href=\"/education/topics/work-cards/sia-security-licence-apply/\" target=\"_blank\" rel=\"noopener noreferrer\">first-application walkthrough</a> explains the account’s next-steps stage if you need a new application.</p>\n<h2>Worked example and a message you can adapt</h2>\n<p>Fictional Lee holds a current door-supervisor licence and wants the same duties. Lee checks the expiry, asks the provider to verify first aid, completes the correct refresher and waits for the award notification. Only then does Lee submit within the renewal window. Lee’s tracker has separate boxes for course passed, application submitted and licence granted.</p>\n<blockquote>“I hold a door-supervisor licence and intend to keep the same duties. Please confirm the exact refresher award, accepted first-aid evidence, total costs and SIA notification process before I book.”</blockquote>\n<h2>If the route does not fit</h2>\n<p>Switching from door supervision to security guarding is a specific SIA option with the security-guard refresher; it changes what duties your licence covers. Close-protection holders have different switching choices. Use the current renewal page rather than assuming a cheaper course keeps every activity.</p>\n<p>Cannot sign in? Use recovery in the existing account. Qualification missing? Ask the awarding organisation to check notification and identity matching. Refused or asked for more evidence? Use the instructions in your SIA notice. Before changing careers, <a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">check the next job’s actual licence requirement</a>.</p>\n<p><strong>Finished means:</strong> the correct replacement licence is actually granted and active, with its duties and conditions understood. A training certificate, receipt or pending application leaves that final step unfinished.</p>",
+      "faqs": [
+        {
+          "q": "Is old top-up training enough for renewal?",
+          "a": "Do not assume so. Use the current sector list: it requires the appropriate refresher alongside a full licence-linked qualification for the relevant previous-holder branch."
+        },
+        {
+          "q": "Can I renew after my licence expires?",
+          "a": "The SIA renewal page directs an expired holder to a new application. Current training depends separately on the previous licence and the lapse, so do not buy a first-time course blindly."
+        },
+        {
+          "q": "When can I start renewal?",
+          "a": "The current renewal window opens {{claim:work.sia.renew-window-months}} months before expiry. That is an application window, not a guaranteed processing time."
+        },
+        {
+          "q": "Will a pending renewal let me keep working after expiry?",
+          "a": "Do not assume it will. Submission does not extend the licence. Check the actual active status and agree any gap with your employer."
+        },
+        {
+          "q": "Can I change from door supervision to security guarding?",
+          "a": "SIA provides a specific switching route using security-guard refresher training. Check the duties you will lose or retain before choosing it."
+        },
+        {
+          "q": "Does first aid need to remain valid after the course starts?",
+          "a": "The required first-aid qualification must have at least {{claim:work.sia.firstaid-remaining-months}} months remaining for the training. The provider should verify your exact certificate and sector requirement."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/first-aid-at-work-training/",
+          "label": "Choose suitable workplace first-aid training"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Check whether the job really needs a licence"
+        },
+        {
+          "path": "topics/work-cards/prove-right-to-work-share-code/",
+          "label": "Prove your right to work to an employer"
+        }
+      ]
+    },
+    "zh": {
+      "title": "SIA續牌與refresher訓練：舊top-up夠唔夠？ | Jaemi Education",
+      "description": "核對英國SIA續牌、已過期同轉牌途徑，分清現行refresher與舊top-up，附急救要求、實際例子、卡關同完成檢查。",
+      "h1": "SIA續牌：讀refresher、top-up，定重新申請？",
+      "lead": "SIA牌唔會自動續。舊廣告仍可能寫top-up，但現行門口保安、護衛同貼身保護續牌，要求相應嘅refresher資格。",
+      "body_html": "<h2>依次做：每一步都有完成結果</h2><ol><li>查自己牌照類別同真正到期日。</li><li>分開仍有效續牌同過期新申請。</li><li>對啱類別訓練同急救證明。</li><li>講清僱主連結／代付，或自己申請。</li><li>回應SIA要求，跟進真正決定。</li><li>核實新牌有效，並安排可能斷牌期間。</li></ol><h2>先攞返自己嗰個牌</h2>\n<p>準備牌照類別、到期日、帳戶登入、原有保安資格同急救證書，再諗清楚係咪繼續同一種職責。Security guard牌唔代表做得晒門口保安工作。買任何叫「續牌課程」嘅產品之前，先讀<a href=\"https://www.gov.uk/guidance/renew-your-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">SIA現行續牌指引</a>。</p>\n<p>牌仍有效，最早到期前{{claim:work.sia.renew-window-months}}個月可以申請續。已過期，SIA要求用新牌申請；但讀邊種課程，仍要睇以前個牌幾時有效。報咗課程或交咗申請，唔等於延長開工許可。如果可能中間斷牌，要同僱主講清，唔好當「等緊」就可以照做。</p>\n<h2>1. 揀啱現行訓練分支</h2>\n<p>開<a href=\"https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">按牌照類別列出嘅最新資格要求</a>，唔好淨係睇舊新聞。門口保安／護衛refresher要求由{{claim:work.sia.refresher-door-guard-since}}實施；貼身保護由{{claim:work.sia.refresher-close-since}}實施，已經生效，唔係未來安排。</p>\n<p>現行清單分首次申請、最近仍持有效牌，同停牌較耐嘅情況。對需要牌照連結資格嘅前線類別，如果舊牌失效超過{{claim:work.sia.inactive-years}}年，要用完整現行資格途徑。接近界線就用真實日期向SIA或頒證機構核實；唔好用最後返工日代替牌照有效紀錄。</p>\n<p>門口保安、護衛同貼身保護嘅最近持牌人分支，要有完整牌照資格，加指定refresher。Door supervision用Door Supervisors refresher；security guarding用Security Officers refresher；close protection亦有自己嘅名稱。淨係舊top-up唔等於現行要求。要對完整資格名、頒證機構同類別。</p><p>CCTV同押運等其他類別有自己現行要求；non-front-line同key-holding牌唔需要牌照連結資格。唔好只因為持過任何SIA牌就買refresher。</p>\n<h2>2. 報refresher前先查急救</h2>\n<p>門口保安／護衛要有Emergency First Aid at Work（EFAW，工作場所緊急急救）或認可同等資格；貼身保護要指定級別First Aid at Work（FAW）或同等資格。上課時急救證書要至少仲有效{{claim:work.sia.firstaid-remaining-months}}個月。畀錢之前請中心核實你張真正證書。</p>\n<p>要補急救資格就睇<a href=\"/education/zh/topics/work-cards/first-aid-at-work-training/\" target=\"_blank\" rel=\"noopener noreferrer\">工作急救訓練教學</a>。短短條認知影片唔一定係接受嘅實際評核資格。課程費同申請牌照費分開，套餐包乜要問清楚。</p>\n<h2>3. 查中心同真正完成結果</h2>\n<p><a href=\"https://www.services.sia.homeoffice.gov.uk/Pages/training-ApprovedTrainingProviders.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">官方培訓頁</a>有完整課程搜尋，亦列refresher頒證機構聯絡途徑。確認中心獲頒證機構認可頒發你要嘅資格，再問評核、預習、學習支援、出證書，同幾時通知SIA。</p>\n<p>SIA現行指引唔接受BIIAB喺{{claim:work.sia.biiab-award-cutoff}}或之後頒發嘅相關資格。廣告仍用舊名，或者聲稱「top-up永遠接受」，要先對清。保存真正合格結果／證書；上過堂或有預約唔等於考到資格。</p>\n<h2>4. 決定邊個交申請、邊個畀錢</h2>\n<p>先問僱主會唔會代付或代交。如果會，用公司帳戶向你個人帳戶發正式連結要求；讀清權限，保留自己登入。如果自己申請，就開<a href=\"https://services.sia.homeoffice.gov.uk/login/\" target=\"_blank\" rel=\"noopener noreferrer\">SIA個人帳戶</a>，核對聯絡資料，再揀適用續牌或新牌任務。</p>\n<p>一般申請費係{{claim:work.sia.application-fee}}，實際情況以付款畫面為準，額外牌照折扣另有條件。交課程費唔等於交牌照費。完成聲明，私人保存真正編號、收據同下一步訊息。</p>\n<h2>5. 再做審查，核對真正批牌</h2>\n<p>續牌都會再查身份同適合持牌條件。收到文件／照片或補資料要求就照辦；有指示先去郵局。按現行政策提早續唔會損失原牌剩餘時間，但唔保證批核或一定趕得切到期前完成。</p>\n<p>收到真正決定後，查類別、有效狀態、到期日同條件。等緊期間過期，唔好當收據可以准你照做需要牌照嘅工作。先同僱主安排，再跟SIA指示。要用新牌申請，可以睇<a href=\"/education/zh/topics/work-cards/sia-security-licence-apply/\" target=\"_blank\" rel=\"noopener noreferrer\">首次申請教學</a>了解next-steps階段。</p>\n<h2>虛構例子同可改寫問題</h2>\n<p>Lee個牌仍有效，想繼續做門口保安。Lee先核對到期日，再請中心核實急救，完成正確refresher，等頒證通知後喺續牌窗口交申請。清單分開「課程合格」、「申請已交」同「牌照已批」，唔會一格當三樣完成。</p>\n<blockquote>「我持有door-supervisor牌，打算繼續同一種職責。報名前請確認完整refresher資格名稱、接受嘅急救證明、所有費用，同通知SIA程序。」</blockquote>\n<h2>情況唔同點做？</h2>\n<p>由door supervision轉security guarding係SIA指定選項，要讀security-guard refresher，工作權限亦會改。貼身保護持牌人有另一組轉牌選擇；唔好當平啲課程仍保留晒原有職責。</p>\n<p>登入唔到用舊帳戶復原。資格未顯示就請頒證機構查通知同身份配對。拒批或要求補資料就跟SIA通知。轉行之前先<a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">核對下一份工真係要咩牌</a>。</p>\n<p><strong>點先完成？</strong>正確新牌已批同有效，你亦明白工作範圍同條件。課程證書、收據或「申請處理中」，都未完成最後一步。</p>",
+      "faqs": [
+        {
+          "q": "有舊top-up就夠續牌？",
+          "a": "唔好咁假設。按現行牌照類別清單，相關舊持牌人要有完整牌照資格，再加指定refresher。"
+        },
+        {
+          "q": "過期先續得唔得？",
+          "a": "SIA續牌頁指示已過期者用新牌申請；課程要求另外按舊牌同失效時間判斷，唔好盲目買首次課程。"
+        },
+        {
+          "q": "最早幾時續？",
+          "a": "現行窗口係到期前{{claim:work.sia.renew-window-months}}個月。呢個係申請窗口，唔係保證批核需時。"
+        },
+        {
+          "q": "續牌處理中，過期可唔可以照開工？",
+          "a": "唔好咁理解。交表唔會延長牌照；查真正有效狀態，並同僱主安排斷牌期間工作。"
+        },
+        {
+          "q": "門口保安可以轉護衛牌？",
+          "a": "有SIA指定轉牌途徑，要用security-guard refresher；揀之前查清會失去或保留邊啲職責。"
+        },
+        {
+          "q": "急救仲有少少有效期就得？",
+          "a": "上課時要至少仲有效{{claim:work.sia.firstaid-remaining-months}}個月；請中心核實你張證書同類別要求。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/first-aid-at-work-training/",
+          "label": "揀適合工作場所嘅急救訓練"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "先查份工係咪真係要牌"
+        },
+        {
+          "path": "topics/work-cards/prove-right-to-work-share-code/",
+          "label": "向僱主證明工作權"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "work.sia.application-fee",
+    "work.sia.biiab-award-cutoff",
+    "work.sia.firstaid-remaining-months",
+    "work.sia.inactive-years",
+    "work.sia.refresher-close-since",
+    "work.sia.refresher-door-guard-since",
+    "work.sia.renew-window-months"
+  ]
+}

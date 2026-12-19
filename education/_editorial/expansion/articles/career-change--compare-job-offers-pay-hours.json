@@ -1,0 +1,148 @@
+{
+  "id": "career.compare-job-offers-pay-hours",
+  "category": "career-change",
+  "slug": "compare-job-offers-pay-hours",
+  "intent": "Compare written employment offers on guaranteed gross pay, hours and conditions without guessed net pay",
+  "jurisdiction": [
+    "Global: same-currency employment-offer method",
+    "UnitedKingdom payroll estimator",
+    "UnitedStates federalwithholding",
+    "Taiwan income-tax andinsurance tools"
+  ],
+  "goal": "Complete a same-currency comparison with verified terms, correct local tax-tool scope and unresolved items",
+  "modified": "2026-12-19",
+  "sources": [
+    {
+      "id": "uk-tax",
+      "title": "Estimate your Income Tax for the current year",
+      "url": "https://www.gov.uk/estimate-income-tax",
+      "authority": "HM Revenue and Customs, UK",
+      "locator": "MonthlyemployeeIncomeTax/NIestimate, pensions/studentloans, SelfAssessmentseparate, tax-yearlimitations; public guidance opened",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "us-tax",
+      "title": "Tax Withholding Estimator",
+      "url": "https://www.irs.gov/individuals/tax-withholding-estimator",
+      "authority": "US Internal Revenue Service",
+      "locator": "Federalwithholding forW2/pension, nonresidenttaxstatus exclusion, paystubs/priorreturn; notfullnetpaycalculator; public page opened",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "tw-tax",
+      "title": "簡易估算國稅稅額",
+      "url": "https://www.etax.nat.gov.tw/etwmain/online-service/tax-pre-calculation/national-tax-simple-estimation",
+      "authority": "Taiwan Ministry of Finance",
+      "locator": "Officialindexlistsresident/alienincome-taxcalculators. Downstreamresidentpathredirectedmaintenance andalienpathshowederror; do notclaimusabletakehomeestimate",
+      "checked_on": "2026-12-19"
+    },
+    {
+      "id": "tw-insurance",
+      "title": "勞保、就保、災保保險費試算",
+      "url": "https://www.bli.gov.tw/0014162.htm",
+      "authority": "Taiwan Bureau of Labor Insurance",
+      "locator": "Officialpremiumcalculator candidate; mustopenbeforepublicationuse; no rates copied",
+      "checked_on": "2026-12-19"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Compare job offers: pay, hours and conditions",
+      "description": "Compare written job offers on the same pay period, hours and currency. Work through a fictional example and use the correct official tax tools for your region.",
+      "h1": "Compare job offers: pay, hours and conditions",
+      "lead": "The higher annual salary is not automatically the better offer. Put guaranteed pay, paid hours and important conditions side by side, then resolve unknowns before accepting or resigning.",
+      "body_html": "<h2>Gather written terms before doing arithmetic</h2>\n<p>This method suits local workers and international applicants. Compare offers for the same employment country and currency first. If they cross borders, tax residence, work permission, exchange-rate risk and social protection need a separate assessment; converting a salary does not make two jobs equivalent.</p>\n<p>Have the written offer, contract information, role description and your own non-negotiables ready. Record gross pay before deductions, pay frequency, contractual hours, breaks, overtime, guaranteed versus discretionary pay, work location, travel, leave, probation, notice and any conditions still to be met. Do not assume an agency or contractor offer has the same rights and deductions as an employee role.</p>\n<p>Check that the employer and offer are genuine using <a href=\"/education/topics/career-change/recognise-job-offer-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">the job-offer verification steps</a>. This guide produces a decision worksheet. It does not accept an offer, calculate your final tax bill or advise you to resign.</p>\n<h2>Compare in six steps</h2>\n<ol>\n<li><strong>Choose one comparison period.</strong> Keep annual with annual or monthly with monthly. Convert using the written pay schedule, not an assumption that every job has twelve guaranteed salary payments. Keep currency labels visible.</li>\n<li><strong>Separate guaranteed money.</strong> Put basic salary and guaranteed allowances in one column. Put discretionary bonuses, uncertain commission and “up to” figures elsewhere. Ask whether a quoted salary is full-time equivalent or the actual amount for your hours.</li>\n<li><strong>Confirm the hours.</strong> Ask about paid hours, unpaid breaks, shift patterns, overtime and on-call expectations. A nominal salary-per-hour calculation is not automatically the legal minimum-wage calculation.</li>\n<li><strong>List costs and conditions separately.</strong> Travel, childcare you choose to include, equipment and benefit contributions affect your circumstances. Record unknowns instead of guessing. A valuable benefit is not cash you can automatically spend.</li>\n<li><strong>Use the right local deduction route.</strong> Choose the regional branch below and the correct tax year and circumstances. Gross salary, withholding and final take-home pay are different quantities.</li>\n<li><strong>Ask before deciding.</strong> Send a concise question list to the verified employer. Keep written answers, then compare the offers against your own priorities. If an essential condition is unresolved, mark the decision pending.</li>\n</ol>\n<h2>Fictional example: the larger salary loses on nominal hourly pay</h2>\n<p>These are invented UK-pound employee offers for teaching arithmetic only, not current wage benchmarks. Both figures are assumed to be guaranteed annual salaries across a nominal 52-week year. The calculation includes that assumption; it is not a count of weeks actually worked or a statutory pay test.</p>\n<table class=\"fictional-example\"><thead><tr><th>Comparison item</th><th>Offer A</th><th>Offer B</th></tr></thead><tbody>\n<tr><td>Guaranteed annual gross salary</td><td>£31,200</td><td>£30,000</td></tr>\n<tr><td>Contractual paid hours per week</td><td>40</td><td>35</td></tr>\n<tr><td>Nominal gross salary per contracted hour</td><td>31,200 ÷52 ÷40 = £15.00</td><td>30,000 ÷52 ÷35 ≈ £16.48</td></tr>\n<tr><td>Discretionary bonus</td><td>Unconfirmed; excluded</td><td>Unconfirmed; excluded</td></tr>\n<tr><td>Expected weekly travel cost</td><td>Fictional £30</td><td>Fictional £15</td></tr>\n<tr><td>Overtime and unpaid-break terms</td><td>Need written clarification</td><td>Need written clarification</td></tr>\n</tbody></table>\n<p>A has £1,200 more annual gross salary. B has the higher nominal gross figure per contracted hour and fewer contracted hours. Neither is a proven winner until the missing terms and your priorities are considered. Do not subtract weekly travel costs from annual gross salary. Do not call gross salary minus travel “take-home pay”.</p>\n<p>For a different country, copy the method into a separate same-currency worksheet. Do not reuse the pound figures as local salary advice. If one offer is hourly or varies by shift, calculate only the guaranteed part using the confirmed schedule and show the assumptions.</p>\n<h2>Regional deduction checks: use the right tool for the question</h2>\n<ul>\n<li><strong>UK:</strong> open <a href=\"https://www.gov.uk/estimate-income-tax\" target=\"_blank\" rel=\"noopener noreferrer\">HMRC’s current-year employment pay estimator</a>. {{claim:uk.hmrc.estimator.scope}} Read its exclusions, choose Start now on that official page, check the displayed tax year and enter the applicable circumstances and compare with payroll clarification. Do not carry a current-year result into a later start year without rechecking.</li>\n<li><strong>United States:</strong> open <a href=\"https://www.irs.gov/individuals/tax-withholding-estimator\" target=\"_blank\" rel=\"noopener noreferrer\">the IRS Tax Withholding Estimator</a>. {{claim:us.irs.withholding.scope}} State/local taxes, benefits and other payroll items need their own checks. Read the tool's eligibility and nonresident guidance, then choose Start your estimate. Gather the paystubs and other records it requests; do not guess missing figures.</li>\n<li><strong>Taiwan:</strong> the <a href=\"https://www.etax.nat.gov.tw/etwmain/online-service/tax-pre-calculation/national-tax-simple-estimation\" target=\"_blank\" rel=\"noopener noreferrer\">Ministry of Finance tax-calculation directory</a> distinguishes income-tax routes. Use the appropriate resident or foreign-taxpayer route and tax year; if its downstream tool shows maintenance or an error, leave tax as unconfirmed and ask the responsible tax office. The <a href=\"https://www.bli.gov.tw/0014162.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Bureau of Labor Insurance premium calculator</a> addresses specified insurance contributions, not all take-home deductions. Ask payroll about health insurance and other applicable items separately.</li>\n</ul>\n<p>No one calculator above provides a universal worldwide net salary. Use your real financial information only in the genuine official tool, privately. Jaemi does not need your payslips, identity numbers or household details for this exercise.</p>\n<h2>A short question template and recovery path</h2>\n<blockquote><p>Before I decide on [role/reference], please confirm the actual guaranteed gross pay for my hours, paid weekly hours and breaks, overtime/on-call expectations, bonus conditions, work location and any outstanding checks. Please also confirm the response deadline and where these terms appear in the written offer.</p></blockquote>\n<p>If a recruiter gives only verbal assurances, record the point as unconfirmed and request the written term. If an offer changes, update the worksheet and compare again. Do not silently substitute a full-time-equivalent figure for actual part-time pay.</p>\n<p>If neither offer meets a non-negotiable requirement, “neither yet” is a valid result. Look for another verified vacancy rather than forcing a winner. Use <a href=\"/education/topics/career-change/find-jobs-official-portals/\" target=\"_blank\" rel=\"noopener noreferrer\">official job-search routes</a> or <a href=\"/education/topics/career-change/test-career-change-six-job-adverts/\" target=\"_blank\" rel=\"noopener noreferrer\">compare the underlying roles</a> before retraining. An apprenticeship needs its own training/pay feasibility check in <a href=\"/education/topics/career-change/adult-apprenticeship-decision/\" target=\"_blank\" rel=\"noopener noreferrer\">our apprenticeship decision guide</a>.</p>\n<h2>Completion check</h2>\n<p>Your worksheet has the same currency and comparison period, guaranteed pay separated from uncertain extras, correct hours and visible assumptions. Unknown terms remain marked, and any deduction estimate has its jurisdiction, year and scope recorded. You can explain a preference—or why no decision is ready—without inventing net pay or treating an offer as unconditional.</p>",
+      "faqs": [
+        {
+          "q": "Is the higher annual salary always better?",
+          "a": "No. Compare actual guaranteed pay, hours, conditions and your priorities. A higher annual amount can have a lower nominal hourly comparison."
+        },
+        {
+          "q": "Can I compare gross pay with take-home pay?",
+          "a": "Not directly. Put both offers on the same basis and use the appropriate local deduction tools and confirmed circumstances."
+        },
+        {
+          "q": "Can I count a discretionary bonus as salary?",
+          "a": "Keep it separate from guaranteed pay. Ask for the written conditions instead of assuming it will be paid."
+        },
+        {
+          "q": "Is salary divided by hours a minimum-wage test?",
+          "a": "Not necessarily. The example is a nominal comparison with explicit assumptions, not a legal compliance calculation."
+        },
+        {
+          "q": "Does the IRS estimator give full net pay?",
+          "a": "No. {{claim:us.irs.withholding.scope}} Other taxes and payroll deductions need separate checks."
+        },
+        {
+          "q": "What if tax tools or important terms are unavailable?",
+          "a": "Mark the item unconfirmed, use official support or payroll clarification and keep the decision pending if it affects a non-negotiable requirement."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/recognise-job-offer-scams/",
+          "label": "Verify the offer first"
+        },
+        {
+          "path": "topics/career-change/find-jobs-official-portals/",
+          "label": "Find alternative official listings"
+        },
+        {
+          "path": "topics/career-change/adult-apprenticeship-decision/",
+          "label": "Check an apprenticeship’s feasibility"
+        }
+      ]
+    },
+    "zh": {
+      "title": "兩份 offer 點揀：對清薪酬、工時同條款",
+      "description": "年薪高唔一定最啱你。將兩份書面聘用條件用同一貨幣、薪酬期間同工時比較，跟虛構例子核數，再分清英國、美國同台灣扣款工具做到乜。",
+      "h1": "兩份 offer 點揀：對清薪酬、工時同條款",
+      "lead": "唔好只睇年薪邊份高。先將保證收入、受薪工時同重要條款排埋一齊，未清楚嘅問返僱主，先決定接唔接或者辭唔辭職。",
+      "body_html": "<h2>先攞書面條款，後撳計數機</h2>\n<p>無論本地做開，定跨國申請，都用得呢個方法。先比較同一工作國家、同一貨幣。跨境工作仲涉及稅務居民、工作權利、匯率同社會保障，換算咗薪金唔代表兩份工已經等同。</p>\n<p>準備聘書、合約資料、職責，同自己一定要符合嘅條件。記低稅前薪酬、出糧頻率、合約工時、休息、加班、保證同酌情收入、地點、交通、假期、試用、通知期，同未完成嘅條件。僱員、agency 或承包人安排，唔好當扣款同權利一樣。</p>\n<p>先 <a href=\"/education/zh/topics/career-change/recognise-job-offer-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">核實僱主同 offer</a>。今次成果係一張決定表，唔係代你接受工作、計最終稅單，亦唔係叫你即刻辭職。</p>\n<h2>六步將兩份條件放埋比較</h2>\n<ol>\n<li><strong>用同一個薪酬期間。</strong>年對年，月對月。按書面出糧安排換算，唔好假設每份都保證一年十二期。貨幣標記保留。</li>\n<li><strong>保證收入分開。</strong>底薪同保證津貼一欄，酌情花紅、未確定佣金同「最高可達」另一欄。問清楚係 full-time equivalent 全職等值，定你實際工時真正收到嘅金額。</li>\n<li><strong>對清工時。</strong>受薪時間、無薪休息、輪更、加班同候命都要問。用年薪除工時計出嘅比較數，唔自動等於法律上最低工資計法。</li>\n<li><strong>成本同條件另外記。</strong>交通、你想計入嘅照顧安排、器材同福利供款，都影響你。未知就寫未知，福利有價值都唔等於隨時有現金使。</li>\n<li><strong>按所在地查扣款。</strong>下面分地區揀工具，再對稅年同自己情況。稅前、預扣稅、最後實收係唔同概念。</li>\n<li><strong>問清楚先決定。</strong>用已核實僱主聯絡方式列幾條問題，保留書面答覆，再對自己優先條件。重要條件未確認，就標記未準備好決定。</li>\n</ol>\n<h2>虛構例子：年薪高，但每合約工時比較較低</h2>\n<p>以下全係虛構英鎊僱員 offer，只教計數，唔係而家市價。假設年薪保證按名義52周計；唔係實際返工周數，亦唔係法定薪酬測試。</p>\n<table class=\"fictional-example\"><thead><tr><th>比較項目</th><th>Offer A</th><th>Offer B</th></tr></thead><tbody>\n<tr><td>保證年薪，稅前</td><td>£31,200</td><td>£30,000</td></tr>\n<tr><td>每周合約受薪工時</td><td>40</td><td>35</td></tr>\n<tr><td>每合約工時名義稅前比較</td><td>31,200 ÷52 ÷40 = £15.00</td><td>30,000 ÷52 ÷35 ≈ £16.48</td></tr>\n<tr><td>酌情花紅</td><td>未確認，唔計入</td><td>未確認，唔計入</td></tr>\n<tr><td>預期每周交通費</td><td>虛構 £30</td><td>虛構 £15</td></tr>\n<tr><td>加班同無薪休息</td><td>要書面問清</td><td>要書面問清</td></tr>\n</tbody></table>\n<p>A 年薪稅前多 £1,200；B 每合約工時名義比較較高，合約工時亦較少。未對其他條件同自己需要，唔可以話一定邊份贏。唔好將每周交通費直接減年薪，更唔好將「稅前年薪減交通」當成實收。</p>\n<p>其他國家就另開同一貨幣嘅表，唔好將英鎊數字當當地薪酬建議。時薪或者輪更浮動，就用已確認安排只計保證部分，假設寫清楚。</p>\n<h2>分地區睇扣款工具：佢究竟計啲乜？</h2>\n<ul>\n<li><strong>英國：</strong>開 <a href=\"https://www.gov.uk/estimate-income-tax\" target=\"_blank\" rel=\"noopener noreferrer\">HMRC 目前稅年僱員收入估算指引</a>。{{claim:uk.hmrc.estimator.scope}} 先睇排除情況，喺官方頁按 Start now，對清楚顯示稅年，再按自己適用情況輸入，再問 payroll 核對。開始工作係另一稅年，就唔好搬舊結果過去。</li>\n<li><strong>美國：</strong>開 <a href=\"https://www.irs.gov/individuals/tax-withholding-estimator\" target=\"_blank\" rel=\"noopener noreferrer\">IRS Tax Withholding Estimator</a>。{{claim:us.irs.withholding.scope}} 州／地方稅、福利同其他糧單項目要另查。先睇資格同非稅務居民指引，再按 Start your estimate；準備工具要求嘅糧單同其他紀錄，唔好估未知金額。</li>\n<li><strong>台灣：</strong><a href=\"https://www.etax.nat.gov.tw/etwmain/online-service/tax-pre-calculation/national-tax-simple-estimation\" target=\"_blank\" rel=\"noopener noreferrer\">財政部稅額試算目錄</a> 分唔同所得稅途徑，要按居民／外僑適用情況同稅年揀。入面工具如果維護或者出錯，就保留「稅額未確認」，問負責稅務機關。<a href=\"https://www.bli.gov.tw/0014162.htm\" target=\"_blank\" rel=\"noopener noreferrer\">勞保局保險費試算</a> 係指定保險供款，唔係全部實收扣款；健保同其他適用項目另外問 payroll。</li>\n</ul>\n<p>上面冇一個係全球通用實收薪金工具。真實財務資料只喺正式官方服務私人使用；Jaemi 唔需要你嘅糧單、身份編號或者家庭資料先做到今次練習。</p>\n<h2>可以直接改嘅問題模板，同卡住時點做</h2>\n<blockquote><p>決定 [職位／編號] 前，想請確認按我工時實際保證稅前薪酬、每周受薪時間同休息、加班／候命、花紅條件、工作地點，同仲有咩審查未完成。亦請確認回覆限期，同以上條款寫喺聘書邊部分。</p></blockquote>\n<p>只口頭講，就記「未確認」，請對方書面交代。條件改咗就更新張表再比，唔好靜靜地用全職等值頂替實際兼職收入。</p>\n<p>兩份都唔符合底線，「暫時兩份都唔揀」都係合理結果，唔需要夾硬搵贏家。可以返 <a href=\"/education/zh/topics/career-change/find-jobs-official-portals/\" target=\"_blank\" rel=\"noopener noreferrer\">官方入口搵其他職缺</a>，或者先 <a href=\"/education/zh/topics/career-change/test-career-change-six-job-adverts/\" target=\"_blank\" rel=\"noopener noreferrer\">比較背後實際職責</a>。學徒工作有培訓同薪酬安排，要另用 <a href=\"/education/zh/topics/career-change/adult-apprenticeship-decision/\" target=\"_blank\" rel=\"noopener noreferrer\">學徒轉行負擔評估</a> 核對。</p>\n<h2>完成檢查</h2>\n<p>同一貨幣、同一期間，保證收入同未確定額外收入分開，工時同假設都清楚。未知條件保留，任何扣款估算記低地區、年份同範圍。你可以解釋點解偏向一份，或者點解未決定得，唔使作實收金額，亦冇將有條件 offer 當無條件。</p>",
+      "faqs": [
+        {
+          "q": "年薪高係咪一定好啲？",
+          "a": "唔一定。要對實際保證收入、工時、條件同自己需要；年薪較高，每工時名義比較反而可以較低。"
+        },
+        {
+          "q": "可唔可以稅前對實收？",
+          "a": "唔好直接比。先放返同一基礎，再用當地適用扣款工具同已確認情況。"
+        },
+        {
+          "q": "酌情花紅可以當底薪？",
+          "a": "分開保證收入，先問書面條件，唔好假設一定會派。"
+        },
+        {
+          "q": "年薪除工時係最低工資測試？",
+          "a": "唔一定。本文只係有清楚假設嘅名義比較，唔係法律合規計算。"
+        },
+        {
+          "q": "IRS 工具會唔會計晒實收？",
+          "a": "唔會。{{claim:us.irs.withholding.scope}} 其他稅同糧單扣款要另查。"
+        },
+        {
+          "q": "工具用唔到，或者條件未講清點算？",
+          "a": "標記未確認，用官方支援或者問 payroll。如果影響自己底線，就保留決定，唔好靠估。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/recognise-job-offer-scams/",
+          "label": "先核實工作邀請"
+        },
+        {
+          "path": "topics/career-change/find-jobs-official-portals/",
+          "label": "搵其他官方職缺"
+        },
+        {
+          "path": "topics/career-change/adult-apprenticeship-decision/",
+          "label": "評估學徒轉行負擔"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "uk.hmrc.estimator.scope",
+    "us.irs.withholding.scope"
+  ]
+}

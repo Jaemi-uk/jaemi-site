@@ -1,0 +1,140 @@
+{
+  "id": "book-practical-driving-test-gb",
+  "category": "driving",
+  "slug": "book-practical-driving-test-gb",
+  "intent": "Book a first GB car practical test through the official service",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland"
+  ],
+  "goal": "Choose the correct service and leave with a checked booking confirmation",
+  "modified": "2026-12-19",
+  "sources": [
+    {
+      "id": "driving.book",
+      "title": "Book your driving test",
+      "url": "https://www.gov.uk/book-driving-test",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Who can book; Before you start"
+    },
+    {
+      "id": "driving.ni",
+      "title": "Northern Ireland practical test booking",
+      "url": "https://www.nidirect.gov.uk/services/book-your-practical-driving-test-online",
+      "authority": "nidirect / DVA",
+      "checked_on": "2026-12-19",
+      "locator": "Distinct Northern Ireland service"
+    },
+    {
+      "id": "driving.adjust",
+      "title": "Test adjustments for disability or health",
+      "url": "https://www.gov.uk/driving-test/disability-health-condition-or-learning-difficulty",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Tell DVSA when booking; same driving standard"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Book a practical driving test in Great Britain",
+      "description": "Book a car driving test through DVSA: what to prepare, how to choose a centre, check payment and recover a missing confirmation.",
+      "h1": "Book a practical driving test in Great Britain",
+      "lead": "Book through DVSA after checking your licence, theory pass and readiness. This walkthrough is for ordinary car tests in England, Wales and Scotland; Northern Ireland has its own service.",
+      "body_html": "<h2>Before you open the booking service</h2><p>Put your driving licence, payment card and diary beside you. If you want the service to check your instructor’s availability, ask for their personal reference number. Confirm the instructor’s car and lesson arrangements separately: a test appointment does not reserve the car.</p><p>{{claim:driving.gb.residence}} If you hold an overseas licence, first use our <a href=\"/education/topics/driving/exchange-foreign-driving-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">foreign-licence guide</a> to work out the right route. An ordinary learner test and an upgrade test are different tasks.</p><p>{{claim:driving.gb.self_booking}} Do not give a booking agent your licence details or card to take over this process.</p><h2>Book in this order</h2><ol><li><strong>Open the correct route.</strong> Use <a href=\"https://www.gov.uk/book-driving-test\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK: book your driving test</a> and its Start now button, which leads to its booking service. In Northern Ireland use <a href=\"https://www.nidirect.gov.uk/services/book-your-practical-driving-test-online\" target=\"_blank\" rel=\"noopener noreferrer\">DVA practical-test booking</a> instead. Do not apply the GB timing rules to it.</li><li><strong>Check the test type.</strong> This guide covers the ordinary car test. Read the upgrade section on GOV.UK if you are changing an existing entitlement, such as automatic to manual; do not pick a learner route simply because it is online.</li><li><strong>Enter your own details.</strong> Copy the licence number carefully and follow the current prompts. An ordinary car booking normally needs a theory pass. If yours is not ready, use the <a href=\"/education/topics/driving/theory-test/\" target=\"_blank\" rel=\"noopener noreferrer\">theory-test guide</a> first.</li><li><strong>Choose a workable appointment.</strong> Check the centre address, date and time against the instructor, available car and your other commitments. A far-away centre is not useful if you cannot practise there or get the car to it.</li><li><strong>Review the charge before paying.</strong> The official page links to current fees. Compare the amount and test type with that page. Do not treat a search advert’s booking charge as the DVSA fee.</li><li><strong>Check the confirmation.</strong> Save the email, test reference, centre, date, time and final free-change deadline privately. Check those details against the booking-service record. Add the appointment and preparation session to your diary.</li></ol><h2>Example: a booking you can actually use</h2><p><strong>Fictional example.</strong> Mei finds an earlier appointment at another centre. Before paying, she checks that her instructor can provide the car and that she can reach the centre for a practice drive. The instructor cannot attend, so she chooses a different slot herself. She saves the confirmation and sends only the appointment information needed to arrange the lesson; she does not share card details.</p><h2>If there is no appointment or the website stops</h2><p>{{claim:driving.gb.release}} An appointment appearing on screen is not a confirmed booking. If the site reports a queue, search limit or access error, use the help links on the official booking page; do not keep paying different services to solve the same problem.</p><p>If payment looks uncertain, check your email, the official record and card activity before trying again. A bank authorisation by itself does not prove a test is booked. Ask DVSA through the contact route on GOV.UK if the records disagree.</p><p>Need disability, health or learning adjustments? Read <a href=\"https://www.gov.uk/driving-test/disability-health-condition-or-learning-difficulty\" target=\"_blank\" rel=\"noopener noreferrer\">DVSA test-adjustment guidance</a> and tell DVSA when booking. Use the official private channel for evidence; do not post medical documents in a public comment.</p><h2>Know when this task is finished</h2><p>You have a matching confirmation and official booking record, a usable car arrangement, a diary entry and the change deadline. Next, use the <a href=\"/education/topics/driving/driving-test-day-checklist/\" target=\"_blank\" rel=\"noopener noreferrer\">test-day checklist</a>. If plans change, follow <a href=\"/education/topics/driving/change-driving-test-booking/\" target=\"_blank\" rel=\"noopener noreferrer\">the change and cancellation guide</a> rather than starting a second unrelated booking.</p>",
+      "faqs": [
+        {
+          "q": "Can my instructor book the car test for me?",
+          "a": "{{claim:driving.gb.self_booking}}"
+        },
+        {
+          "q": "Is this the same service in Northern Ireland?",
+          "a": "No. Use the linked nidirect/DVA service and its own rules; this walkthrough covers Great Britain."
+        },
+        {
+          "q": "Do I pay my instructor through DVSA?",
+          "a": "No. Arrange use of the instructor’s car and lesson charges separately; confirm them before choosing an appointment."
+        },
+        {
+          "q": "What if the card was charged but no email arrived?",
+          "a": "Check the official booking record and spam folder before paying again. Use the DVSA help route if the booking and payment records do not agree."
+        },
+        {
+          "q": "Can I book before passing theory?",
+          "a": "For an ordinary car learner test, you normally need a theory pass first. The official page lists exceptions for other kinds of tests."
+        },
+        {
+          "q": "Where do I get an earlier appointment?",
+          "a": "{{claim:driving.gb.release}} Use the official service and check you can actually attend."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/theory-test/",
+          "label": "Prepare for the theory test"
+        },
+        {
+          "path": "topics/driving/driving-test-day-checklist/",
+          "label": "Pack for test day"
+        },
+        {
+          "path": "topics/driving/change-driving-test-booking/",
+          "label": "Change a booking safely"
+        }
+      ]
+    },
+    "zh": {
+      "title": "喺英格蘭、威爾斯或蘇格蘭點樣報路試",
+      "description": "由DVSA官方入口報私家車路試：準備車牌、揀考場考期、付款後核對確認，冇位或者網站出錯亦有下一步。附報考成功核對清單。",
+      "h1": "喺英格蘭、威爾斯或蘇格蘭點樣報路試",
+      "lead": "先對清楚車牌、理論試同學車進度，再經DVSA自己報名。呢篇講英格蘭、威爾斯同蘇格蘭嘅一般私家車路試；北愛爾蘭要用另一個服務。",
+      "body_html": "<h2>開網站之前，先準備呢幾樣</h2><p>攞定車牌、付款卡同日程表。如果想系統幫你對教車師傅有冇時間，就先向師傅攞個人參考號碼。考試用車同上堂安排要另外傾好：報到考期，唔等於已經租到師傅架車。</p><p>{{claim:driving.gb.residence}} 如果你用外地車牌，先睇<a href=\"/education/zh/topics/driving/exchange-foreign-driving-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">外地牌駕駛同換牌指南</a>，分清楚自己要考邊種試。初學者路試同已有車牌嘅升級試唔係同一回事。</p><p>{{claim:driving.gb.self_booking}} 唔好將車牌同付款卡資料交畀代辦，叫佢接管你個報名。</p><h2>跟住呢個次序報</h2><ol><li><strong>用啱入口。</strong> 開<a href=\"https://www.gov.uk/book-driving-test\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK路試報名頁</a>，由Start now去DVSA報名服務。北愛考生就用<a href=\"https://www.nidirect.gov.uk/services/book-your-practical-driving-test-online\" target=\"_blank\" rel=\"noopener noreferrer\">DVA路試報名</a>，唔好套用呢篇嘅大不列顛時間規則。</li><li><strong>對清楚考試類別。</strong> 呢篇係一般私家車路試。已有車牌、例如想由自動波升手波，就先睇官方upgrade一節，唔好見到網上有位就揀咗初學者途徑。</li><li><strong>填自己嘅資料。</strong> 小心抄車牌號碼，跟住當時畫面指示做。一般私家車報考通常要先過理論試；未考好，就由<a href=\"/education/zh/topics/driving/theory-test/\" target=\"_blank\" rel=\"noopener noreferrer\">理論試指南</a>開始。</li><li><strong>揀一個真係去到嘅考期。</strong> 將考場地址、日期同時間，同師傅、考試用車及自己行程對一次。遠啲有位，唔代表你安排到車，或者有機會先熟習嗰個地區。</li><li><strong>付款前對金額。</strong> 官方報名頁有最新收費連結，對埋考試類別。搜尋廣告收嘅「報名費」，唔一定就係DVSA考試費。</li><li><strong>收好確認。</strong> 私人保存確認電郵、考試參考號碼、考場、日期、時間同最後免費改期日，再同官方服務入面嘅記錄核對。將考試同準備課寫入日程表。</li></ol><h2>例子：報到之餘，仲要真係用得到</h2><p><strong>虛構例子。</strong> 阿美見另一個考場有早啲嘅位。付款前，佢先問師傅可唔可以提供考試用車，同埋自己可唔可以去嗰區練一次。師傅嗰日唔得，佢就自己揀另一個時段。收到確認後，只將安排上堂需要嘅日期地點交畀師傅，唔會分享付款卡資料。</p><h2>冇位，或者網站卡住點算？</h2><p>{{claim:driving.gb.release}} 畫面見到一個位，唔等於已經報名成功。排隊、搜尋次數限制或者存取錯誤，先用官方報名頁嘅支援連結，唔好為同一個問題向幾間代辦重複畀錢。</p><p>如果唔肯定付款有冇完成，先查電郵、官方報名記錄同銀行交易，再決定下一步。銀行顯示預留咗款項，唔等於一定有考期。兩邊記錄唔一致，就由GOV.UK上嘅正式聯絡途徑向DVSA查詢。</p><p>有殘疾、健康或者學習需要？報名時按<a href=\"https://www.gov.uk/driving-test/disability-health-condition-or-learning-difficulty\" target=\"_blank\" rel=\"noopener noreferrer\">DVSA考試調適指引</a>講清楚，用官方私人渠道交資料，唔好將醫療文件放公開留言。</p><h2>做到邊度先叫完成？</h2><p>確認電郵同官方記錄一致，考試用車安排好，日程表有記錄，改期限期亦已抄低，就完成報考。下一步睇<a href=\"/education/zh/topics/driving/driving-test-day-checklist/\" target=\"_blank\" rel=\"noopener noreferrer\">路試當日清單</a>。行程變咗，就用<a href=\"/education/zh/topics/driving/change-driving-test-booking/\" target=\"_blank\" rel=\"noopener noreferrer\">改期同取消指南</a>，唔好隨便再開一個報名。</p>",
+      "faqs": [
+        {
+          "q": "教車師傅可唔可以幫我報路試？",
+          "a": "{{claim:driving.gb.self_booking}}"
+        },
+        {
+          "q": "北愛爾蘭都用呢個服務？",
+          "a": "唔係，要用文中nidirect／DVA入口同當地規則；呢篇適用於大不列顛。"
+        },
+        {
+          "q": "DVSA付款包唔包師傅架車？",
+          "a": "唔包。考試用車同上堂收費要另外同師傅確認，最好揀考期之前就問清楚。"
+        },
+        {
+          "q": "銀行扣咗錢，但冇確認電郵點算？",
+          "a": "先查官方報名記錄同垃圾郵件，唔好即刻再付款。記錄同付款對唔上，就用DVSA正式支援途徑。"
+        },
+        {
+          "q": "未過理論試可唔可以報？",
+          "a": "一般私家車初學者路試通常要先過理論試；其他考試嘅例外要睇官方頁面。"
+        },
+        {
+          "q": "想搵早啲嘅位，去邊度？",
+          "a": "{{claim:driving.gb.release}} 用官方服務，亦要確認自己真係安排到出席。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/theory-test/",
+          "label": "先準備理論試"
+        },
+        {
+          "path": "topics/driving/driving-test-day-checklist/",
+          "label": "路試當日要帶乜"
+        },
+        {
+          "path": "topics/driving/change-driving-test-booking/",
+          "label": "安全咁改期"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "driving.gb.release",
+    "driving.gb.residence",
+    "driving.gb.self_booking"
+  ]
+}
