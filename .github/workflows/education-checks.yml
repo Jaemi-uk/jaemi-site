@@ -1,6 +1,8 @@
 name: Education release gates
 on:
   push:
+    # Incomplete upload branches are staging; validate complete PRs and every main push.
+    branches: [main]
     paths:
       - 'education/**'
       - 'member/**'
@@ -28,6 +30,7 @@ jobs:
       - name: Check return navigation and editorial propagation
         run: |
           node education/_editorial/test_member_return.cjs
+          node education/_editorial/test_finder_helper.cjs
           python3 -m unittest discover -s education/_editorial -p 'test_*.py'
       - name: Ensure generated content matches the source
         run: |
@@ -35,6 +38,7 @@ jobs:
           python3 education/_editorial/build_finder.py
           python3 education/_editorial/build_corrections.py
           python3 education/_editorial/build_remaining.py
-          git diff --exit-code -- education/index.html "education/**/index.html" education/sitemap.xml education/data/facts.v1.json
+          git diff --exit-code -- education/
+          test -z "$(git ls-files --others --exclude-standard -- education/)"
       - name: Check public fundamentals, FAQ parity and syntax
         run: python3 education/_editorial/check_release.py
