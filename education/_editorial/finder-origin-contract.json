@@ -1,0 +1,15 @@
+{
+  "source_item": "bc14339a136b40c99684a9f9e19c019c",
+  "source_url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/ONS_Postcode_Directory_(November_2026)_for_the_United_Kingdom_(Hosted_Table)/FeatureServer",
+  "query_url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/ONS_Postcode_Directory_(November_2026)_for_the_United_Kingdom_(Hosted_Table)/FeatureServer/0/query",
+  "source_month": "2026-11",
+  "max_page": 1000,
+  "fields": "pcds,lat,long,gridind,ctry26cd,doterm",
+  "gb_where_without_district": "doterm IS NULL AND ctry26cd IN ('E92000001','W92000004','S92000003') AND lat > 49 AND lat < 61 AND long > -9 AND long < 3 AND gridind >= 1 AND gridind <= 6",
+  "privacy": "Only outward district is queried remotely; full postcode matched client-side; credentials omitted and no referrer. No BT data.",
+  "attribution": [
+    "Source: Office for National Statistics licensed under the Open Government Licence v.3.0",
+    "Contains OS data \u00a9 Crown copyright and database right 2026",
+    "Contains Royal Mail data \u00a9 Royal Mail copyright and database right 2026"
+  ]
+}

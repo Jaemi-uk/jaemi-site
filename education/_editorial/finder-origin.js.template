@@ -1,0 +1,61 @@
+// Official ONS public district rows only. The entered full postcode never enters a request.
+const originConfig=__ORIGIN_CONTRACT_JSON__;
+const ORIGIN_LOOKUP_TIMEOUT_MS=30000;
+const districtRowCache=new Map();
+const compactPostcode=value=>String(value).toUpperCase().replace(/\s+/g,'');
+function originFailure(kind){const e=new Error(kind);e.kind=kind;return e;}
+async function districtPostcodeRows(district,expected,signal,fetcher=fetch){
+ if(signal?.aborted)throw originFailure('aborted');
+ if(/^BT/.test(district))throw originFailure('licence_unavailable');
+ if(!/^(?:[A-Z]{1,2}[0-9][A-Z0-9]?|GIR)$/.test(district)||!Number.isInteger(expected)||expected<1||expected>3000)throw originFailure('source_unavailable');
+ if(districtRowCache.has(district)){const cached=districtRowCache.get(district);if(cached.length===expected)return cached;districtRowCache.delete(district);}
+ const where=originConfig.gb_where_without_district+" AND pcds LIKE '"+district+" %'";
+ async function query(parameters){
+  if(signal?.aborted)throw originFailure('aborted');
+  const u=new URL(originConfig.query_url);for(const[k,v]of Object.entries({f:'json',where,...parameters}))u.searchParams.set(k,String(v));
+  const response=await fetcher(u.href,{credentials:'omit',referrerPolicy:'no-referrer',signal,headers:{Accept:'application/json'}});
+  if(!response.ok)throw originFailure('source_unavailable');
+  const result=await response.json();if(result.error)throw originFailure('source_unavailable');return result;
+ }
+ const maxPages=Math.ceil(expected/1000);
+ const[count,...pages]=await Promise.all([query({returnCountOnly:true}),...Array.from({length:maxPages},(_,page)=>query({outFields:originConfig.fields,returnGeometry:false,orderByFields:'pcds ASC',resultOffset:page*1000,resultRecordCount:1000}))]);
+ if(count.count!==expected)throw originFailure('count_mismatch');
+ const rows=[],seen=new Set();let previousRaw=null;
+ for(let page=0;page<maxPages;page++){
+  const result=pages[page];
+  if(!Array.isArray(result.features)||result.features.length!==Math.min(1000,expected-page*1000))throw originFailure('partial');
+  for(const feature of result.features){
+   const x=feature.attributes||{},code=compactPostcode(x.pcds||''),lat=x.lat,lon=x.long,grid=x.gridind;
+   if(typeof x.pcds!=='string'||(previousRaw!==null&&x.pcds<=previousRaw)||typeof lat!=='number'||typeof lon!=='number'||typeof grid!=='number'||!fullPostcodePattern.test(code)||x.doterm!==null||!code||code.slice(0,-3)!==district||seen.has(code)||!['E92000001','W92000004','S92000003'].includes(x.ctry26cd)||!Number.isInteger(grid)||grid<1||grid>6||!Number.isFinite(lat)||lat<=49||lat>=61||!Number.isFinite(lon)||lon<=-9||lon>=3)throw originFailure('invalid_source_rows');
+   previousRaw=x.pcds;seen.add(code);rows.push({code,latitude:lat,longitude:lon,gridind:grid});
+  }
+  if(rows.length>expected)throw originFailure('count_mismatch');
+  if(rows.length===expected){if(result.exceededTransferLimit===true)throw originFailure('partial');break;}
+ }
+ if(rows.length!==expected||signal?.aborted)throw originFailure('partial');
+ districtRowCache.set(district,rows);return rows;
+}
+async function postcodeUnitReference(full,district,expected,signal,fetcher=fetch){
+ const rows=await districtPostcodeRows(district,expected,signal,fetcher);
+ const found=rows.find(x=>x.code===compactPostcode(full));if(!found)throw originFailure('postcode_not_in_snapshot');if(signal?.aborted)throw originFailure('aborted');
+ // Keep only a reference and outward district in active state; never retain the entered full code.
+ return{latitude:found.latitude,longitude:found.longitude,code:district,precision_kind:found.gridind>=5?'lower_precision_postcode_reference':'postcode_unit_reference',gridind:found.gridind,source_url:originConfig.source_url,source_date:originConfig.source_month,not_home:true};
+}
+let originEpoch=0,originController=null,originStatus='idle',activeReference=null,originError=null,originQueryIdentity=null,queryDirty=false;
+function resetOrigin(){originEpoch++;if(originController)originController.abort();originController=null;originStatus='idle';activeReference=null;originError=null;originQueryIdentity=null;}
+function performSearch(){
+ resetOrigin();queryDirty=false;visibleCount=3;showOutside=false;page=0;selected=null;el('fh-detail').hidden=true;
+ const raw=el('fh-query').value.trim(),parsed=parsePostcodeQuery(raw);
+ if(mode!=='area'||parsed.kind!=='full'){render();return;}
+ originQueryIdentity=compactPostcode(raw);
+ const nation=el('fh-nation').value;
+ if(!schools.length||/^BT/.test(parsed.district)||nation==='scotland'||nation==='wales'){render();return;}
+ const area=areaRows.find(x=>x.code.toUpperCase()===parsed.district);
+ if(!area){render();return;}
+ const expected=Number(area.included_centroids);
+ originStatus='loading';const epoch=originEpoch,controller=new AbortController();originController=controller;render();
+ const timer=setTimeout(()=>controller.abort(),ORIGIN_LOOKUP_TIMEOUT_MS);
+ return postcodeUnitReference(raw,parsed.district,expected,controller.signal).then(reference=>{
+  if(epoch!==originEpoch)return;activeReference=reference;originStatus='ready';originError=null;render();
+ }).catch(error=>{if(epoch!==originEpoch)return;const timedOut=controller.signal.aborted;controller.abort();originStatus='error';originError=timedOut?'timeout':error.kind||'source_unavailable';render();}).finally(()=>{clearTimeout(timer);if(epoch===originEpoch)originController=null;});
+}
