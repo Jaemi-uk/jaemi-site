@@ -87,5 +87,10 @@ public={'schemaVersion':'1.0','revision':REVISION,'editorialReviewDate':REGISTRY
 for key,c in CLAIMS.items():
  public['claims'].append(dict(id=key,**c,usedBy=['https://jaemispace.com/'+a['path'].removesuffix('index.html') for a in DATA['articles'] if key in a['claim_ids']]))
 (ROOT/'education/data/facts.v1.json').write_text(json.dumps(public,ensure_ascii=False,indent=2)+'\n')
-(HERE/'build-manifest.json').write_text(json.dumps({'built_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'local build; not proof of deployment','pages':outputs},indent=2))
+manifest={'status':'local build; not proof of deployment','pages':outputs}
+# A no-op build is not a fresh editorial review. Preserve byte-identical metadata.
+same_manifest={k:v for k,v in PREVIOUS.items() if k!='built_utc'}==manifest
+previous_time=PREVIOUS.get('built_utc')
+built_time=previous_time if same_manifest and isinstance(previous_time,str) and previous_time.strip() else datetime.datetime.now(datetime.timezone.utc).isoformat()
+(HERE/'build-manifest.json').write_text(json.dumps(dict(built_utc=built_time,**manifest),indent=2))
 print('BUILT FOUR GUIDES: existing styles, permanent URLs/anchors, current FAQs/schema, honest dates, source links')
