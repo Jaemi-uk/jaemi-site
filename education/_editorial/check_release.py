@@ -5,7 +5,9 @@ from html.parser import HTMLParser
 import html,json,re,subprocess,sys,urllib.parse
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];EDU=ROOT/'education'
 subprocess.run([sys.executable,str(HERE/'qa_fundamentals.py'),str(EDU)],check=True)
-urls=re.findall(r'<loc>(.*?)</loc>',(EDU/'sitemap.xml').read_text());urls=[u for u in urls if u.startswith('https://jaemispace.com/education/')];assert len(urls)==108 and len(set(urls))==108
+urls=re.findall(r'<loc>(.*?)</loc>',(EDU/'sitemap.xml').read_text());urls=[u for u in urls if u.startswith('https://jaemispace.com/education/')];from expansion import frozen_registry
+baseline,plan=frozen_registry();expected_urls=set(baseline['indexable_urls'])|{u for a in plan['articles']for u in a['urls']}
+assert len(expected_urls)==172 and len(urls)==172 and len(set(urls))==172 and set(urls)==expected_urls,'Exact baseline108 plus explicit64 coverage required'
 plain=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',s))).strip();articles=0;faq_count=0;script_count=0
 for url in urls:
  path=url.replace('https://jaemispace.com/','')+'index.html';p=ROOT/path;page=p.read_text()
@@ -24,7 +26,10 @@ for url in urls:
  if faq:
   other='en'if'/zh/'in path else'zh'
   localised=re.sub(r'<span data-l="'+other+r'">.*?</span>','',page,flags=re.S)
-  visible=[(plain(q),plain(a))for q,a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',localised,re.S)]
+  faq_region=localised
+  if 'data-expansion-topic='in page:
+   faq_match=re.search(r'<div class="faq">(.*?)</div>',localised,re.S);assert faq_match,'Missing generated FAQ region';faq_region=faq_match[1]
+  visible=[(plain(q),plain(a))for q,a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',faq_region,re.S)]
   structured=[(plain(x['name']),plain(x['acceptedAnswer']['text']))for x in faq['mainEntity']]
   assert visible==structured,'Visible/schema FAQ mismatch '+path;faq_count+=len(visible)
  if '/topics/'in path and '<div class="abody">'in page:
@@ -34,7 +39,8 @@ for url in urls:
   internal=re.findall(r'<a[^>]+href="((?:https://jaemispace.com)?/education/[^"]+)"[^>]+target="_blank"',body)
   assert internal,'No contextual internal teaching link '+path
   assert any('/zh/'in u for u in internal)if'/zh/'in path else any('/zh/'not in u for u in internal),'No same-language teaching link '+path
-assert articles==86
+assert articles==150,'86originalarticlepages+64newlocalearticlepages mustremain'
+subprocess.run([sys.executable,str(HERE/'check_expansion.py')],check=True)
 for path in ['education/index.html','education/zh/index.html']:
  page=(ROOT/path).read_text()
  assert 'practicalTasks'not in page and 'task-chooser'not in page,'Removed question block must not return'

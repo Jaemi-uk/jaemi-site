@@ -1,0 +1,163 @@
+{
+  "id": "sia-security-licence-apply",
+  "category": "work-cards",
+  "slug": "sia-security-licence-apply",
+  "intent": "First SIA licence application: choose activity, prepare evidence and complete the official application",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Reach the correct SIA application, fulfil its next steps and distinguish submission from a granted licence",
+  "modified": "2026-12-19",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "sia-account",
+      "title": "SIA personal online account",
+      "url": "https://services.sia.homeoffice.gov.uk/login/",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Public login, Register for a Personal Account, password recovery"
+    },
+    {
+      "id": "sia-apply",
+      "title": "Apply for an SIA licence",
+      "url": "https://www.gov.uk/guidance/apply-for-an-sia-licence",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Application checks, identity documents, next steps, decision"
+    },
+    {
+      "id": "sia-need",
+      "title": "Find out if you need an SIA licence",
+      "url": "https://www.gov.uk/guidance/find-out-if-you-need-an-sia-licence",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Contract-for-services, in-house exceptions and licence activities"
+    },
+    {
+      "id": "sia-search",
+      "title": "Search for a Training Provider",
+      "url": "https://www.services.sia.homeoffice.gov.uk/Pages/training-ApprovedTrainingProviders.aspx",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Awarding-organisation approval, activity/region search, refresher contacts"
+    },
+    {
+      "id": "sia-training",
+      "title": "Check what training you need to get an SIA licence",
+      "url": "https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence",
+      "authority": "Security Industry Authority",
+      "checked_on": "2026-12-19",
+      "locator": "Current qualifications; first-time/previous licence branches; first aid; BIIAB awards"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Apply for an SIA security licence | Jaemi Education",
+      "description": "Choose the right UK security licence, prepare training and identity evidence, apply through SIA and check what counts as a completed application.",
+      "h1": "Apply for your first SIA security licence",
+      "lead": "For UK private-security work, choose the licence for the actual duties before buying training. Passing a course is not a licence; you must complete the Security Industry Authority (SIA) application and receive its decision.",
+      "body_html": "<h2>Your route, in order</h2><ol><li>Confirm the actual duties and licence sector.</li><li>Check whether that sector needs a qualification, then verify training and first aid.</li><li>Prepare acceptable identity originals and true address history.</li><li>Use the personal SIA account and submit reviewed answers.</li><li>Complete the actual next-steps message, not just the payment.</li><li>Check the granted licence, sector and conditions before licensable work.</li></ol><h2>Before you book anything</h2>\n<p>Ask the recruiting employer for the duties, location and exact licence sector in writing. A shop guard, nightclub door supervisor and public-space CCTV operator can need different permissions. Use <a href=\"https://www.gov.uk/guidance/find-out-if-you-need-an-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">SIA’s licence checker guidance</a>; do not choose from the job title alone. In-house work has exceptions, especially door supervision at licensed premises. Vehicle immobilisation licensing is a Northern Ireland branch, not permission to clamp vehicles across the UK.</p>\n<p>You must be at least {{claim:work.sia.minimum-age}}. Prepare your qualification details, genuine address history, usable personal email and the identity evidence SIA accepts. Read <a href=\"https://www.gov.uk/guidance/apply-for-an-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">the official application checks</a> before paying. Criminal-record, overseas-residence, right-to-work and other suitability checks can affect the outcome. A training provider cannot promise approval. Read <a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">our job-licence guide</a> if you are still choosing a role.</p>\n<h2>1. Match the qualification to the licence</h2>\n<p>Open <a href=\"https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">the current qualification list</a> and find your sector, then the first-time-applicant branch. A first application normally needs the qualification gained within the last {{claim:work.sia.first-qualification-years}} years. Do not assume an old certificate, an overseas security course or a different sector is interchangeable.</p><p><strong>Not a front-line operative?</strong> Non-front-line and key-holding licences do not require a licence-linked qualification. First confirm that this licence actually covers your duties; do not buy a front-line course by default. Personally performing licensable front-line work needs the appropriate front-line licence.</p>\n<p>For door supervision or security guarding, complete Emergency First Aid at Work (EFAW), or an accepted equivalent, before the licence-linked course. It must have at least {{claim:work.sia.firstaid-remaining-months}} months’ validity remaining. Close protection needs the specified higher first-aid qualification; CCTV has a different training route. Use <a href=\"/education/topics/work-cards/first-aid-at-work-training/\" target=\"_blank\" rel=\"noopener noreferrer\">the first-aid course guide</a> to ask the right questions.</p>\n<h2>2. Check the provider before buying a course</h2>\n<p>Use <a href=\"https://www.services.sia.homeoffice.gov.uk/Pages/training-ApprovedTrainingProviders.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">the official training-provider search</a>, select the activity and region, and compare providers. Ask for the exact qualification, awarding organisation, assessment arrangements, first-aid prerequisite, total charge and resit/refund terms. Training centres are approved by awarding organisations; SIA does not itself run, approve or vet their courses. A logo saying “SIA approved” is not enough.</p>\n<p>The current list does not accept relevant BIIAB awards granted on or after {{claim:work.sia.biiab-award-cutoff}}. An earlier award still has to meet the other rules. Check the awarding organisation and award date, not just a course advert. After passing, wait for the awarding organisation to notify SIA; a provider receipt alone does not unlock the application.</p>\n<h2>3. Prepare acceptable identity documents</h2>\n<p>SIA normally asks for {{claim:work.sia.identity-combination}}. The official list controls acceptable types, document age and original-document rules. Read it before ordering replacements or attending a Post Office: SIA rejects home-printed online statements, bank statements printed in a branch even if stamped, and downloaded internet documents. This differs from uploading a scan/photo of an acceptable physical original when SIA asks. Different names require a genuine explanation and the requested evidence. Use SIA’s approved translation requirements where documents are not in English.</p>\n<p>Keep your originals available. Also gather your true address history and any overseas criminal-record evidence the guidance requires. Do not send a right-to-work share code to SIA unless it asks. The separate <a href=\"/education/topics/work-cards/prove-right-to-work-share-code/\" target=\"_blank\" rel=\"noopener noreferrer\">employer right-to-work check</a> does not replace SIA’s checks.</p>\n<h2>4. Use your personal SIA account</h2>\n<p>Open <a href=\"https://services.sia.homeoffice.gov.uk/login/\" target=\"_blank\" rel=\"noopener noreferrer\">SIA’s official account service</a>. Choose “Register for a Personal Account” if you do not have one; existing users sign in or use password recovery. A business account is not the applicant’s personal account. Keep your own email and control of your password.</p>\n<p>Choose “start a new application”, enter the actual sector and complete the sections. Review names, addresses, qualification and declarations before submitting: the guidance says submitted answers cannot simply be edited afterwards. If your employer is paying or applying for you, ask it to send the official account-link request and read the permission before agreeing. Never give a recruiter your password.</p>\n<h2>5. Complete the next steps, then check the decision</h2>\n<p>Submission produces a next-steps message and reference. Follow its identity, photo, payment and further-information instructions. Visit a Post Office only if directed, with the required originals and a branch that handles SIA applications. The ordinary single-licence application fee is {{claim:work.sia.application-fee}}; training is separate. Recheck the official payment screen, especially for additional licences. The application fee is not a payment for guaranteed approval.</p>\n<p>Keep the reference and payment receipt privately. Read messages in the account until the actual decision arrives. An application acknowledgement, qualification certificate or paid fee does not authorise licensable work. Check the granted sector, status and any conditions before agreeing a start date.</p>\n<h2>Worked example: Jo’s first door-supervisor application</h2>\n<p>Jo is fictional. A venue confirms that the proposed paid duties require door supervision. Jo records: “sector confirmed; first aid checked; current full qualification achieved; awarding organisation notification confirmed; acceptable identity originals ready.” For identity, Jo checks a signed valid passport, an original bank-issued paper statement from the last {{claim:work.sia.bank-statement-months}} months and a council-tax statement from the last {{claim:work.sia.council-tax-months}} months, with the required current address. Jo does not reuse one document in both groups or substitute an e-statement printout. Jo applies through a personal account and records the reference. The next checklist item stays “awaiting SIA decision”, not “licensed”. No real identity document belongs in a shared checklist.</p>\n<h2>If something stops you</h2>\n<p>Qualification missing in the application? Ask the awarding organisation/provider to check notification and matching identity details. Wrong submitted information, missing identity evidence or an unexpected request? Use the account’s official help/message route with your reference; do not pay for a duplicate application as a repair. A refusal needs the reasons and response instructions in SIA’s notice, not a broker’s promise.</p>\n<p><strong>Finished means:</strong> SIA has granted the right licence and you understand its status and conditions. If you already held a licence, use <a href=\"/education/topics/work-cards/sia-renewal-top-up-training/\" target=\"_blank\" rel=\"noopener noreferrer\">the renewal and refresher guide</a> instead of assuming this first-application route fits.</p>",
+      "faqs": [
+        {
+          "q": "Does passing the course let me start security work?",
+          "a": "No. A qualification and a submitted application are not a granted SIA licence. Check the actual licence sector and status before undertaking licensable work."
+        },
+        {
+          "q": "Does every security job need the same licence?",
+          "a": "No. Actual duties and the employment arrangement matter. Read the official activity rules, including the in-house exceptions, before choosing training."
+        },
+        {
+          "q": "Can I use any first-aid certificate?",
+          "a": "No. Door supervision/security guarding and close protection have different prerequisites. The licence-linked provider must check the accepted qualification and remaining validity."
+        },
+        {
+          "q": "Can my employer pay for the application?",
+          "a": "Yes, if it agrees and uses the official account-link process. Keep your own personal account; an employer payment is not an approval decision."
+        },
+        {
+          "q": "What if I have an older BIIAB certificate?",
+          "a": "Check the award date and current sector list. Relevant BIIAB awards on or after {{claim:work.sia.biiab-award-cutoff}} are not accepted; earlier awards still face the other qualification rules."
+        },
+        {
+          "q": "How long will SIA take?",
+          "a": "There is no guaranteed decision time for your case. Use the application guidance and account messages; a missing document or unresolved check can delay a decision."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Check whether the job really needs a licence"
+        },
+        {
+          "path": "topics/work-cards/first-aid-at-work-training/",
+          "label": "Choose suitable workplace first-aid training"
+        },
+        {
+          "path": "topics/work-cards/prove-right-to-work-share-code/",
+          "label": "Prove your right to work to an employer"
+        }
+      ]
+    },
+    "zh": {
+      "title": "申請SIA保安牌：揀啱牌、準備文件同完成申請 | Jaemi Education",
+      "description": "由工作職責揀啱英國SIA牌，核對課程、急救同身份文件，再跟官方帳戶申請。附虛構例子、卡關處理，同真正完成檢查。",
+      "h1": "第一次申請SIA保安牌：由揀啱途徑開始",
+      "lead": "想做英國私人保安工作，先按真正職責揀啱牌，之後先報課程。考完課程唔等於有牌；仲要完成Security Industry Authority（SIA，保安業管理局）申請，等正式決定。",
+      "body_html": "<h2>依次做：每一步都有完成結果</h2><ol><li>問清真正職責同牌照類別。</li><li>查該類別要唔要資格，再核實課程同急救。</li><li>準備合資格身份正本同真實住址紀錄。</li><li>用SIA個人帳戶，對清答案先提交。</li><li>跟真正next-steps做，唔只係付款。</li><li>核實已批牌照、類別同條件先做需牌工作。</li></ol><h2>報課程之前，先問清份工</h2>\n<p>請招聘僱主寫清職責、工作地點，同要求邊一類牌。商店保安、夜場門口保安同公共地方CCTV監控，唔一定用同一個牌。先睇<a href=\"https://www.gov.uk/guidance/find-out-if-you-need-an-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">SIA工作活動規則</a>，唔好淨係睇職位名。公司直接聘用嘅in-house保安有例外，持牌場所門口保安亦有特別規則。鎖車牌只屬北愛爾蘭分支，唔係全英鎖車許可。</p>\n<p>持牌年齡至少要{{claim:work.sia.minimum-age}}歲。準備課程資格、真實住址紀錄、自己用到嘅電郵，同官方接受嘅身份文件。畀錢之前讀<a href=\"https://www.gov.uk/guidance/apply-for-an-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">正式申請審查要求</a>；犯罪紀錄、海外居住、工作權同其他適合持牌條件都可能影響結果。課程公司唔可以保證批牌。未決定做邊種工，就先睇<a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">工作係咪需要牌照</a>。</p>\n<h2>1. 對清牌照同課程資格</h2>\n<p>開<a href=\"https://www.gov.uk/guidance/check-what-training-you-need-to-get-an-sia-licence\" target=\"_blank\" rel=\"noopener noreferrer\">現行認可資格清單</a>，搵返你要嘅保安類別，再睇首次申請分支。首次申請通常要求喺過去{{claim:work.sia.first-qualification-years}}年內取得資格。舊證書、海外保安課程或另一類保安資格，唔可以自行當相同。</p><p><strong>唔係親身做前線保安？</strong>Non-front-line同key-holding牌唔需要牌照連結課程資格。先確認牌照真係涵蓋職責，唔好一律買前線課程；親自做需牌照嘅前線工作，仍要適當前線牌。</p>\n<p>Door supervision（門口保安）同security guarding（保安護衛），要先完成Emergency First Aid at Work（EFAW，工作場所緊急急救）或認可同等資格，先讀牌照課程；急救資格仲要至少有效{{claim:work.sia.firstaid-remaining-months}}個月。Close protection（貼身保護）要求較高嘅指定急救資格；CCTV又係另一條路。可以先用<a href=\"/education/zh/topics/work-cards/first-aid-at-work-training/\" target=\"_blank\" rel=\"noopener noreferrer\">工作急救訓練教學</a>準備問題。</p>\n<h2>2. 畀錢之前核實培訓中心</h2>\n<p>用<a href=\"https://www.services.sia.homeoffice.gov.uk/Pages/training-ApprovedTrainingProviders.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">官方培訓中心搜尋</a>揀工作活動同地區，再比較課程。問清完整資格名稱、頒證機構、評核方法、急救要求、總費用，同補考／退款條款。培訓中心由頒證機構審批，唔係SIA自己營辦或逐間核准；見到「SIA approved」標誌唔代表已核實。</p>\n<p>現行清單唔接受BIIAB喺{{claim:work.sia.biiab-award-cutoff}}或之後頒發嘅相關資格；之前頒發亦要符合其他規則。要查頒證機構同頒發日，唔只係睇廣告。考完之後，頒證機構要通知SIA；淨係有課程收據唔代表已經可以交申請。</p>\n<h2>3. 預備接受嘅身份文件</h2>\n<p>SIA一般要求{{claim:work.sia.identity-combination}}。文件種類、新舊期限同正本要求，以官方清單為準。未睇清之前唔好補領錯文件或直接去郵局；SIA唔接受自己打印網上月結單、銀行分行打印嘅月結單（即使蓋印），同網上下載文件。呢個同SIA要求你上載合資格實體正本嘅掃描／照片，係兩件事。姓名唔同就準備真實解釋同指定證明；非英文文件按SIA要求安排認可翻譯。</p>\n<p>保留正本，整理真實住址紀錄，同按指引需要嘅海外犯罪紀錄證明。SIA未要求就唔好主動交工作權share code。<a href=\"/education/zh/topics/work-cards/prove-right-to-work-share-code/\" target=\"_blank\" rel=\"noopener noreferrer\">僱主工作權查核</a>係另一件事，唔會代替SIA審查。</p>\n<h2>4. 用自己嘅SIA個人帳戶</h2>\n<p>開<a href=\"https://services.sia.homeoffice.gov.uk/login/\" target=\"_blank\" rel=\"noopener noreferrer\">SIA官方帳戶入口</a>。未有帳戶就揀「Register for a Personal Account」；有帳戶就登入，忘記密碼用復原功能。Business account係公司用，唔係申請人個人帳戶。電郵同密碼由自己掌握。</p>\n<p>揀「start a new application」，填真正牌照類別，再完成各部分。提交前逐項對姓名、住址、資格同聲明；官方指引講明，交咗之後唔可以直接修改答案。如果僱主代付或代辦，叫佢發正式帳戶連結要求，讀清授權先同意，唔好交密碼畀招聘人。</p>\n<h2>5. 做完下一步，再查真正決定</h2>\n<p>交表後會有next-steps訊息同申請編號。照指示處理身份、照片、付款同補資料。只有叫你去郵局先去，帶指定正本，並查該分行有做SIA服務。一般單一牌照申請費係{{claim:work.sia.application-fee}}，課程另計；額外牌照或其他情況睇正式付款畫面。畀申請費唔等於保證批牌。</p>\n<p>收據同編號自己保存，繼續查帳戶訊息直到正式決定。收件確認、課程證書同付款成功，都唔係開工許可。答應開工日期之前，要睇批咗邊類牌、牌照狀態同附帶條件。</p>\n<h2>虛構例子：Jo第一次報門口保安</h2>\n<p>場地先確認Jo嘅有薪工作需要door supervision。Jo記低：「類別確認；急救資格核實；完整課程合格；頒證機構已通知SIA；身份正本備妥。」身份文件方面，Jo核對有效並已簽署護照、過去{{claim:work.sia.bank-statement-months}}個月銀行發出嘅紙本月結單正本，同過去{{claim:work.sia.council-tax-months}}個月council-tax statement，其中包含所需現住址。唔會將同一份文件兩組重用，亦唔用網上月結單打印本代替。之後用個人帳戶交申請，私人保存編號；清單下一格仍然係「等SIA決定」，唔係「已有牌」。唔好將真正身份文件放入共用清單。</p>\n<h2>卡住點處理？</h2>\n<p>系統搵唔到課程資格，就請培訓中心／頒證機構核實通知同姓名資料。交錯答案、文件唔齊或收到額外要求，就用官方帳戶支援途徑，提供自己申請編號跟進；唔好靠再畀錢開重複申請修補。被拒就讀SIA通知內嘅原因同回應方法，唔好信中介包批。</p>\n<p><strong>點先算完成？</strong>SIA已批出正確類別牌照，而你清楚狀態同條件。如果以前持過牌，先睇<a href=\"/education/zh/topics/work-cards/sia-renewal-top-up-training/\" target=\"_blank\" rel=\"noopener noreferrer\">續牌同refresher訓練</a>，唔好當首次申請分支一定適合。</p>",
+      "faqs": [
+        {
+          "q": "考完課程可以即刻開工？",
+          "a": "唔可以咁理解。課程資格同交咗申請，都唔係已批SIA牌。做需要牌照嘅職責前，要核實正確牌照類別同狀態。"
+        },
+        {
+          "q": "所有保安工都用同一個牌？",
+          "a": "唔係。真正職責同聘用安排會影響要求，in-house亦有例外；先查官方活動規則再報課程。"
+        },
+        {
+          "q": "隨便一張急救證書都收？",
+          "a": "唔係。門口保安／護衛同貼身保護要求唔同；要由牌照課程中心核實資格同剩餘有效期。"
+        },
+        {
+          "q": "僱主可唔可以代付？",
+          "a": "可以，但要佢同意，並經正式帳戶連結程序。保留自己個人帳戶；代付唔等於批牌。"
+        },
+        {
+          "q": "舊BIIAB證書仲用唔用得？",
+          "a": "先查頒發日同現行類別清單。{{claim:work.sia.biiab-award-cutoff}}或之後頒發嘅相關資格唔接受；之前亦要符合其他規則。"
+        },
+        {
+          "q": "幾耐先批？",
+          "a": "冇保證每個個案幾耐。跟官方指引同帳戶訊息；文件缺漏或審查未完成都可能拖長時間。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "先查份工係咪真係要牌"
+        },
+        {
+          "path": "topics/work-cards/first-aid-at-work-training/",
+          "label": "揀適合工作場所嘅急救訓練"
+        },
+        {
+          "path": "topics/work-cards/prove-right-to-work-share-code/",
+          "label": "向僱主證明工作權"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "work.sia.application-fee",
+    "work.sia.bank-statement-months",
+    "work.sia.biiab-award-cutoff",
+    "work.sia.council-tax-months",
+    "work.sia.first-qualification-years",
+    "work.sia.firstaid-remaining-months",
+    "work.sia.identity-combination",
+    "work.sia.minimum-age"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "apply_national_insurance_number",
+  "category": "settling-in-the-uk",
+  "slug": "apply-national-insurance-number",
+  "intent": "An eligible adult needs their first NI number or the correct recovery route, with regional and cross-border differences.",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Check whether a number already exists, use the official application and identity route, and give the correct number to payroll securely.",
+  "sources": [
+    {
+      "id": "eligibility",
+      "title": "Who can apply for a National Insurance number",
+      "url": "https://www.gov.uk/apply-national-insurance-number",
+      "authority": "DWP",
+      "checked_on": "2026-12-19",
+      "locator": "Eligibility; existing number/eVisa; work before receipt; applications after moving"
+    },
+    {
+      "id": "apply",
+      "title": "Apply and prove identity",
+      "url": "https://www.gov.uk/apply-national-insurance-number/how-to-apply",
+      "authority": "DWP",
+      "checked_on": "2026-12-19",
+      "locator": "Required documents; upload alternative; Apply button; separate GB/NI helplines"
+    },
+    {
+      "id": "ni",
+      "title": "Northern Ireland NI-number guidance",
+      "url": "https://www.nidirect.gov.uk/articles/national-insurance-numbers",
+      "authority": "nidirect / Department for Communities",
+      "checked_on": "2026-12-19",
+      "locator": "Republic of Ireland cross-border exception; shared online service; NI recovery"
+    },
+    {
+      "id": "find",
+      "title": "Find an existing National Insurance number",
+      "url": "https://www.gov.uk/lost-national-insurance-number",
+      "authority": "HMRC",
+      "checked_on": "2026-12-19",
+      "locator": "Payslip/P60/personal tax account; recover rather than reapply"
+    },
+    {
+      "id": "work",
+      "title": "Prove right to work",
+      "url": "https://www.gov.uk/prove-right-to-work",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Right-to-work evidence is separate from NI-number application"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Apply for your first National Insurance number",
+      "description": "Check for an existing NI number, choose the GB or Northern Ireland help route, prove identity and recover a delayed application without duplicating it.",
+      "h1": "Apply for your first National Insurance number",
+      "lead": "Check whether you already have a number before applying. This walkthrough separates the official application, identity checks and your employer’s right-to-work task.",
+      "body_html": "<h2 id=\"start\">First decide: find a number or apply for one?</h2><p>A National Insurance number, often shortened to NI number or NINO, identifies your tax and contribution record. It is not an NHS number, a visa or proof of a job offer. {{claim:ni.lifetime}}</p><ol><li>Look at an old payslip, P60 or the number displayed in your personal tax account. Use <a href=\"https://www.gov.uk/lost-national-insurance-number\" target=\"_blank\" rel=\"noopener noreferrer\">HMRC’s find-your-number route</a> if you cannot locate it. Do not post the number into a search engine or public forum.</li><li>If you have an eVisa, check whether a number is already shown there. Our <a href=\"/education/topics/settling-in-the-uk/evisa/\">eVisa access guide</a> helps you reach your own record. An old BRP may also show a previously allocated number; that does not make the expired card current immigration proof.</li><li>{{claim:ni.young_branch}} Only start a first-number application after checking that you do not already have one. A lost letter is a recovery task, not a reason to create a duplicate record.</li></ol>\n<h2 id=\"eligible\">Choose the country and work branch</h2><p>{{claim:ni.eligibility}} Read <a href=\"https://www.gov.uk/apply-national-insurance-number\" target=\"_blank\" rel=\"noopener noreferrer\">DWP’s eligibility guidance</a> before starting. If your reason is a benefits or student-loan application, follow that organisation’s instructions; the NI-number guide explains when you do not need a number to begin those applications.</p><p>{{claim:ni.work_before_number}} Your employer must still complete the appropriate <a href=\"https://www.gov.uk/prove-right-to-work\" target=\"_blank\" rel=\"noopener noreferrer\">right-to-work check</a>. An application reference is not a substitute for permission to work. Do not invent a temporary NI number or borrow someone else’s number.</p><p><strong>England, Scotland or Wales:</strong> start from <a href=\"https://www.gov.uk/apply-national-insurance-number/how-to-apply\" target=\"_blank\" rel=\"noopener noreferrer\">the GOV.UK application instructions</a>, using the Great Britain help branch if you need assistance. <strong>Northern Ireland:</strong> start from <a href=\"https://www.nidirect.gov.uk/articles/national-insurance-numbers\" target=\"_blank\" rel=\"noopener noreferrer\">nidirect’s NI-number guidance</a> and use its Northern Ireland help branch. {{claim:ni.shared_portal}} {{claim:ni.cross_border}}</p>\n<h2 id=\"prepare\">What to have beside you</h2><p>Prepare an email address you can access, your current UK address for correspondence, and the identity documents you actually hold. The official application instructions list a passport and qualifying national identity cards. If you do not have a listed document, read the alternative identity route rather than selecting a document you do not own.</p><p>If using the digital identity route, choose a private place, a device that can take clear photographs and a way to follow the upload instructions. The service may request your photograph with a document and additional document photographs. These belong in the official application, never in a Jaemi worksheet, CV or ordinary recruitment chat.</p>\n<h2 id=\"apply\">Apply, in order</h2><ol><li>Open the appropriate regional guidance above. Read the eligibility and identity sections, then follow its official <strong>Apply</strong> link. Check that you reached the government service, rather than an advertisement charging to forward a form.</li><li>Enter your genuine details exactly as requested. Distinguish your current address from previous addresses. If a name on an identity document differs, use the offered explanation/support route; do not silently change the document details.</li><li>Complete the identity task the service offers. If you cannot upload photographs, the guidance allows the online application to continue, but you may be asked to attend an appointment or post photocopies. Follow the specific instructions sent to you; do not send an original passport to an address guessed from a forum.</li><li>Review and submit once. Save the actual confirmation email and application reference privately. Note whether identity verification is complete or whether another action is still required. Reaching the last screen is not proof that the email arrived or that identity checks finished.</li><li>Read later official messages carefully. If asked for more evidence or an appointment, complete that step through the verified channel. Avoid a second application just because the first letter has not arrived.</li></ol>\n<h2 id=\"example\">Fictional first-job example</h2><p>Alex lives in Wales, has permission to work and has accepted a job. Alex checks the eVisa and old records, finds no existing NI number, then uses GOV.UK to apply. Identity photographs are unclear, so the application instructions require a further step. Alex keeps the reference and tells payroll the number is pending; the employer completes the separate right-to-work check.</p><blockquote>“I have applied for my first National Insurance number and am completing the identity process. Please use your normal payroll procedure while it is pending. I can provide my right-to-work evidence through your verified HR channel and will provide the NI number when issued.”</blockquote><p>This is a communication example, not authority for any employer to skip checks. For someone living in the Republic of Ireland and working in NI, the cross-border helpline branch above replaces Alex’s ordinary online route.</p>\n<h2 id=\"recovery\">If something goes wrong</h2><ul><li><strong>No confirmation:</strong> check the email address used and spam folder. Return to the official regional guidance for help; do not assume a saved draft was submitted.</li><li><strong>Still waiting:</strong> read the processing period and contact conditions currently published for your branch. GOV.UK and nidirect describe their own stages differently, so do not treat an estimate as a guaranteed arrival date.</li><li><strong>Moved after applying:</strong> contact the application help route using your real reference. Updating HMRC alone may not redirect a pending first-number application.</li><li><strong>Already have a number:</strong> stop the new-number route and use HMRC recovery. If a letter’s details are wrong, use official help rather than altering it.</li></ul>\n<h2 id=\"finish\">When this task is complete</h2><p>You have received the actual number, checked the personal details and supplied it securely to the employer who needs it. Keep the reference and correspondence privately. Use <a href=\"/education/topics/settling-in-the-uk/uk-address-change-checklist/\">our address-change checklist</a> if you move, and <a href=\"/education/topics/settling-in-the-uk/council-tax-when-you-move/\">the separate Council Tax guide</a> for your household account. NI registration does not automatically update those records.</p>",
+      "faqs": [
+        {
+          "q": "Can I start my job while waiting?",
+          "a": "{{claim:ni.work_before_number}} Your employer must still complete the right-to-work check."
+        },
+        {
+          "q": "Do I need a new number after moving or changing my name?",
+          "a": "{{claim:ni.lifetime}}"
+        },
+        {
+          "q": "Does Northern Ireland have a completely different online application?",
+          "a": "{{claim:ni.shared_portal}} Use nidirect for the NI-specific help and cross-border branch."
+        },
+        {
+          "q": "I live in the Republic of Ireland and work in Northern Ireland. Can I apply online?",
+          "a": "{{claim:ni.cross_border}}"
+        },
+        {
+          "q": "What if I cannot upload an identity photograph?",
+          "a": "You can continue the official online route, but may need an appointment or to post photocopies. Follow the application’s actual instructions; completion may take longer."
+        },
+        {
+          "q": "Is an NI application reference proof that I can work?",
+          "a": "No. An NI number or application reference does not grant immigration permission. Prove the right to work separately and give payroll the issued number when available."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "Access your eVisa"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Address-change checklist"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax when moving"
+        }
+      ]
+    },
+    "zh": {
+      "title": "第一次申請National Insurance number：由查舊號碼到收信",
+      "description": "先查自己係咪已有NI號碼，再分清英國本島、北愛及跨境支援，逐步做身份核實、保存確認同跟進未收到嘅申請，避免重複。",
+      "h1": "第一次申請National Insurance number：由查舊號碼到收信",
+      "lead": "先確認有冇舊號碼，再按住址同工作情況揀正式途徑。NI申請、身份核實同僱主工作權查核係三件分開嘅事。",
+      "body_html": "<h2 id=\"start\">先分清：搵返舊號碼，定第一次申請？</h2><p>National Insurance number，簡稱NI number或NINO，係稅務同供款記錄識別號碼，唔係NHS號碼、簽證或聘書。{{claim:ni.lifetime}}</p><ol><li>先睇舊糧單、P60或個人稅務帳戶。搵唔到就用<a href=\"https://www.gov.uk/lost-national-insurance-number\" target=\"_blank\" rel=\"noopener noreferrer\">HMRC搵返號碼途徑</a>，唔好將號碼放入搜尋器或公開討論區。</li><li>有eVisa就睇下有冇已顯示號碼；<a href=\"/education/zh/topics/settling-in-the-uk/evisa/\">eVisa登入教學</a>會帶你返自己記錄。舊BRP亦可能印咗以前編配嘅號碼，但唔代表過期卡仲係現行移民證明。</li><li>{{claim:ni.young_branch}} 確認未有號碼先開首次申請。唔見信係搵返記錄，唔係再開另一個號碼。</li></ol>\n<h2 id=\"eligible\">揀地區，同睇工作情況</h2><p>{{claim:ni.eligibility}} 開始前讀<a href=\"https://www.gov.uk/apply-national-insurance-number\" target=\"_blank\" rel=\"noopener noreferrer\">DWP資格指引</a>。如果為申請福利或學生貸款，就跟負責機構指示；官方NI指引有解釋邊啲申請唔需要一開始已有號碼。</p><p>{{claim:ni.work_before_number}} 僱主仍然要做正確<a href=\"https://www.gov.uk/prove-right-to-work\" target=\"_blank\" rel=\"noopener noreferrer\">工作權查核</a>。申請參考編號唔可以代替工作許可，亦唔好亂作「臨時NI號碼」或者借人哋號碼用。</p><p><strong>英格蘭、蘇格蘭或威爾斯：</strong>由<a href=\"https://www.gov.uk/apply-national-insurance-number/how-to-apply\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK申請指引</a>開始，需要幫手就用Great Britain分支。<strong>北愛爾蘭：</strong>先讀<a href=\"https://www.nidirect.gov.uk/articles/national-insurance-numbers\" target=\"_blank\" rel=\"noopener noreferrer\">nidirect北愛NI指引</a>，支援用北愛分支。{{claim:ni.shared_portal}} {{claim:ni.cross_border}}</p>\n<h2 id=\"prepare\">開始前擺喺手邊</h2><p>準備收到信嘅電郵、現時英國通訊地址，同真正持有嘅身份文件。官方申請指引列出護照同符合條件嘅國民身份證。如果冇所列文件，睇替代身份核實途徑，唔好揀自己根本冇嘅文件。</p><p>用數碼核實就揀私隱地方、影相清楚嘅裝置，同可跟住做上載嘅方法。系統可能要求你手持文件嘅相同其他文件相；呢啲只交官方申請系統，唔放入Jaemi工作紙、CV或普通招聘聊天。</p>\n<h2 id=\"apply\">按次序申請</h2><ol><li>開自己地區官方頁，先讀資格同身份核實，再用<strong>Apply</strong>連結。確認去咗政府服務，唔係收費代轉表格嘅廣告。</li><li>照要求填真實資料，分清現址同舊址。姓名同身份文件唔一致，就用系統提供嘅解釋／支援途徑，唔好自己改文件內容。</li><li>做系統提供嘅身份核實。如果上載唔到相，指引容許繼續網上申請，但之後可能要預約面見或郵寄影印本。只跟寄畀你嘅正式指示，唔好按討論區估一個地址寄護照正本。</li><li>覆核後交一次，私下保存真正確認電郵同參考編號。記低身份核實係已完成，定仍欠下一步。到最後一頁唔等於收到確認電郵或核實已完。</li><li>之後官方要求補文件或面見，就經核實途徑完成；唔好只因未收到信就再交另一份申請。</li></ol>\n<h2 id=\"example\">虛構第一份工例子</h2><p>Alex住威爾斯，有工作權同聘書。先查eVisa同舊文件，確認冇號碼，再經GOV.UK申請。但照片唔清，要按指示補做身份核實。Alex保存參考編號，同薪酬部講號碼待發；僱主另外完成工作權查核。</p><blockquote>「我已首次申請National Insurance number，正完成身份核實。號碼待發期間，請按貴公司正常薪酬程序處理。我可以經已核實HR渠道提供工作權證明，收到NI號碼後會再提供。」</blockquote><p>呢個只係溝通例子，唔係叫僱主跳過查核。住愛爾蘭共和國、喺北愛工作嘅人，要用上面跨境支援分支，唔好照搬Alex網上途徑。</p>\n<h2 id=\"recovery\">卡住點處理？</h2><ul><li><strong>冇確認：</strong>查填咗嘅電郵同垃圾郵件，返自己地區官方頁搵支援；存咗草稿唔等於已交。</li><li><strong>等得耐：</strong>睇該分支當時公布嘅處理時間同聯絡條件。GOV.UK同nidirect描述階段唔完全一樣，估計時間唔係保證到達日。</li><li><strong>交咗之後搬屋：</strong>用真實參考編號聯絡申請支援；淨係改HMRC地址未必會轉寄待發首次申請信。</li><li><strong>原來有號碼：</strong>停新申請，用HMRC搵返記錄。有錯就問官方，唔好改張信。</li></ul>\n<h2 id=\"finish\">點先算完成？</h2><p>收到真正號碼、對清個人資料，再安全交畀需要嘅僱主。信同參考編號自己保存。搬屋用<a href=\"/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/\">改地址清單</a>；住戶稅務另睇<a href=\"/education/zh/topics/settling-in-the-uk/council-tax-when-you-move/\">Council Tax教學</a>。申請NI唔會自動更新以上記錄。</p>",
+      "faqs": [
+        {
+          "q": "未收到號碼可唔可以開工？",
+          "a": "{{claim:ni.work_before_number}} 僱主仍要做工作權查核。"
+        },
+        {
+          "q": "搬屋或改名要新號碼？",
+          "a": "{{claim:ni.lifetime}}"
+        },
+        {
+          "q": "北愛係咪有完全唔同網上申請？",
+          "a": "{{claim:ni.shared_portal}} 北愛支援同跨境分支由nidirect開始。"
+        },
+        {
+          "q": "住愛爾蘭共和國、喺北愛工作，可否網上申請？",
+          "a": "{{claim:ni.cross_border}}"
+        },
+        {
+          "q": "上載唔到身份相點算？",
+          "a": "仍可繼續官方網上途徑，但可能要面見或郵寄影印本；按真正申請指示做，完成可能需更長時間。"
+        },
+        {
+          "q": "NI申請參考編號係咪工作權證明？",
+          "a": "唔係。NI號碼或申請編號唔會批出移民許可；工作權另外證明，收到號碼再畀薪酬部。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "登入eVisa"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "搬屋改地址清單"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax搬屋安排"
+        }
+      ]
+    }
+  },
+  "author": "Jaemi N.",
+  "modified": "2026-12-19",
+  "claim_ids": [
+    "ni.cross_border",
+    "ni.eligibility",
+    "ni.lifetime",
+    "ni.shared_portal",
+    "ni.work_before_number",
+    "ni.young_branch"
+  ]
+}
