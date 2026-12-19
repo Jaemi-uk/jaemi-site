@@ -1,0 +1,164 @@
+{
+  "id": "prove-right-to-work-share-code",
+  "category": "work-cards",
+  "slug": "prove-right-to-work-share-code",
+  "intent": "Worker gives employer the correct proof of UK work permission and completes the employer-check handoff",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Select documents or online proof, generate the work-purpose code where available and confirm the employer checks the actual permitted work",
+  "modified": "2026-12-19",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "rtw-code",
+      "title": "Get a share code online",
+      "url": "https://www.gov.uk/prove-right-to-work/get-a-share-code-online",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "UKVI account; right-to-work purpose; digital certificate of entitlement branch"
+    },
+    {
+      "id": "rtw-docs",
+      "title": "Using immigration documents",
+      "url": "https://www.gov.uk/prove-right-to-work/using-immigration-documents",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Eligible originals; eVisa/BRP limitations"
+    },
+    {
+      "id": "rtw-ecs",
+      "title": "Employer Checking Service",
+      "url": "https://www.gov.uk/employee-immigration-employment-status",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Employer-led check where online/documents cannot demonstrate status; consent"
+    },
+    {
+      "id": "rtw-employer",
+      "title": "Check a job applicant’s right to work",
+      "url": "https://www.gov.uk/view-right-to-work",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Employer service requires share code and date of birth; separate from worker service"
+    },
+    {
+      "id": "rtw-full-guide",
+      "title": "Right to work checks: employer’s guide",
+      "url": "https://www.gov.uk/government/publications/right-to-work-checks-employers-guide",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Current linked October2026PDF: p37 BRP, AnnexA pp65–67 accepted manual documents; online-check section"
+    },
+    {
+      "id": "rtw-overview",
+      "title": "Prove your right to work: overview",
+      "url": "https://www.gov.uk/prove-right-to-work",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "British/Irish documents; eligible immigration documents; digital entitlement branch"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Prove your UK right to work | Jaemi Education",
+      "description": "Give an employer the right UK work proof: British/Irish documents, an eligible share code or another official route, with a fictional handoff example.",
+      "h1": "Prove your right to work: give the employer the right evidence",
+      "lead": "An employer needs evidence of your permission to do the UK job before you start. A UKVI account, National Insurance number or screenshot alone does not establish that permission: use the correct document or official online-check route.",
+      "body_html": "<h2>Your route, in order</h2><ol><li>Choose the citizen-document, online or eligible-document branch.</li><li>Check permission and conditions for the actual job.</li><li>Generate the work-purpose code where your route allows it.</li><li>Give the employer the correct private proof and information.</li><li>Resolve code, document or account problems through the official branch.</li><li>Ask the employer to confirm its actual check and next step.</li></ol><h2>Choose your branch before signing in</h2>\n<p>This guide is for proving existing permission to an employer across the UK. It does not apply for a visa, remove work restrictions or guarantee a job. Keep the employer’s verified contact, your current identity details and the proposed job duties ready. Use <a href=\"https://www.gov.uk/prove-right-to-work\" target=\"_blank\" rel=\"noopener noreferrer\">the official worker overview</a> to choose your branch.</p>\n<p><strong>British or Irish citizen:</strong> the usual proof route is a British passport, Irish passport or Irish passport card; the overview accepts a current or expired document. Without one, the specified birth/adoption or British registration/naturalisation certificate needs an official document from a government agency or previous employer showing your name and permanent National Insurance number. For example, an eligible UK birth certificate plus an HMRC letter with that name and number is a concrete combination; a self-written letter is not. A National Insurance number on its own is not enough. Ask whether the employer offers an eligible identity-provider route if you want that option.</p>\n<p><strong>Not British or Irish:</strong> use the applicable online share-code or eligible-original-document route. An ordinary passport without the required endorsement does not prove immigration permission. The current worker guidance also has a specific digital certificate-of-entitlement branch for right of abode; follow that branch if it is your evidence rather than applying a blanket “citizens never use codes” rule.</p>\n<h2>1. Check what your actual permission allows</h2>\n<p>If you have an eVisa, sign in and check the identity, status, work conditions and any relevant end date. Creating a UKVI account does not grant new rights. If access is the problem, use <a href=\"/education/topics/settling-in-the-uk/evisa/\" target=\"_blank\" rel=\"noopener noreferrer\">our eVisa access walkthrough</a>; this article starts with the separate proof-to-employer task.</p>\n<p>Read any limits against the actual job, such as restricted work types or student conditions. If the record is wrong or unclear, use the official correction/help route before treating it as permission. A recruiter’s assurance, a previous job or a pending application is not a substitute for checking your present conditions.</p>\n<h2>2. Generate a right-to-work code, where available</h2>\n<p>Open <a href=\"https://www.gov.uk/prove-right-to-work/get-a-share-code-online\" target=\"_blank\" rel=\"noopener noreferrer\">Get a share code to prove your right to work</a> and choose its “Start now” service. Sign in using the details linked to your own UKVI account and follow the offered identity/security steps. Use your own account; a job agency should not need your password or one-time sign-in code.</p>\n<p>Select the work-proof purpose if the service asks. A code for rent or another purpose is not interchangeable. Review the information shown, generate the code and note its displayed expiry. Do not guess the expiry from an old article. An expired code can require a new code; that does not itself mean your immigration permission expired.</p>\n<h2>3. Give the employer the minimum correct handoff</h2>\n<p>Send the right-to-work share code and your date of birth through the employer’s verified private recruitment channel. The employer uses <a href=\"https://www.gov.uk/view-right-to-work\" target=\"_blank\" rel=\"noopener noreferrer\">its separate official checking service</a>, not your personal login. It needs to view the actual result, check it relates to you and check the work and any conditions. An eVisa screenshot, code screenshot or email saying “I am allowed” does not perform that online check.</p>\n<p>Ask the employer to confirm receipt and whether anything else is needed to finish its check. Keep that confirmation privately. Do not publish the code, date of birth or identity scans in a CV, social post or Jaemi worksheet. If asked to send everything to an unfamiliar address, verify the recipient through the employer’s known channel first.</p>\n<h2>4. If you use documents instead</h2>\n<p>Read <a href=\"https://www.gov.uk/prove-right-to-work/using-immigration-documents\" target=\"_blank\" rel=\"noopener noreferrer\">the exact eligible immigration-document branches</a>. A current endorsed passport, specified immigration-status document or application registration card has its own conditions; some require an additional Home Office check. Do not assume every old card or visa sticker works. {{claim:work.rtw.biometric-cards-not-manual-proof}} Read <a href=\"https://www.gov.uk/government/publications/right-to-work-checks-employers-guide\" target=\"_blank\" rel=\"noopener noreferrer\">the current employer guidance and accepted-document lists</a>; do not confuse those cards with an eligible Application Registration Card, which has its own Home Office verification conditions.</p>\n<p>Arrange the employer’s proper document check and provide the required originals or approved route. The worker overview says an eligible document route must not be rejected just because it is not a share code. That does not mean any document you choose is eligible. For British/Irish proof, follow the separate overview combination rather than borrowing the non-citizen rules.</p>\n<h2>5. If online proof is unavailable</h2>\n<p>Check for a wrong-purpose or expired code, mismatched date of birth and account access problems. Generate a fresh work-purpose code where appropriate; use UKVI account recovery or error guidance if the underlying record/access is wrong. Repeatedly creating accounts does not repair an immigration record.</p>\n<p>Where you cannot demonstrate status through the available documents or online service, tell the employer about <a href=\"https://www.gov.uk/employee-immigration-employment-status\" target=\"_blank\" rel=\"noopener noreferrer\">the Employer Checking Service</a>. It is the employer’s route, with your agreement and required case details, for appropriate situations such as an outstanding application or technical proof problem. Its existence is not proof that every pending case can work. The employer must use the actual Home Office outcome and applicable rules.</p>\n<h2>Fictional example: a complete handoff</h2>\n<p>Mei is fictional and can view an eVisa allowing the proposed job. Mei creates the work-purpose code, then sends this training example through the verified employer channel:</p>\n<blockquote>“Please complete my right-to-work check through GOV.UK’s employer service. Share code: SAMPLE-NOT-VALID. Date of birth: 10 February 1990 (fictional training data). Please confirm whether your check is complete or you need anything further.”</blockquote>\n<p>The sample code cannot be used. In real life, send your own generated code and actual date of birth privately. Mei’s tracker stays “employer check pending” until the employer completes it; generating a code is only the worker’s part.</p>\n<p><strong>Finished means:</strong> the employer has checked the correct evidence and any conditions for the actual job, and confirmed the next recruitment/start step. A professional licence or <a href=\"/education/topics/work-cards/cscs-card-hse-test/\" target=\"_blank\" rel=\"noopener noreferrer\">construction card</a> is separate. Read <a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">the job-licence check</a> for those requirements; <a href=\"/education/topics/work-cards/overseas-qualification-comparison-uk-enic/\" target=\"_blank\" rel=\"noopener noreferrer\">qualification comparison</a> also does not create work permission.</p>",
+      "faqs": [
+        {
+          "q": "Does my National Insurance number prove work permission?",
+          "a": "Not by itself. Use the applicable official document combination or online proof route; the employer must check permission for the actual work."
+        },
+        {
+          "q": "Do British and Irish citizens normally need a share code?",
+          "a": "They normally use the specified passport or other document route. The worker guidance has a separate digital certificate-of-entitlement branch, so follow your actual evidence rather than a blanket rule."
+        },
+        {
+          "q": "Can I send the code without my date of birth?",
+          "a": "The employer online service needs both the right-to-work code and date of birth. Send them privately through a verified employer channel."
+        },
+        {
+          "q": "Can I use a right-to-rent code?",
+          "a": "No. Generate proof for the work purpose; codes for other purposes are not interchangeable."
+        },
+        {
+          "q": "Does an expired share code mean my visa expired?",
+          "a": "No. A code expiry and permission expiry are different. Generate a current work-purpose code if available and check the actual status and conditions."
+        },
+        {
+          "q": "Can the employer check while my application is pending?",
+          "a": "Appropriate cases can use the Employer Checking Service. A pending application alone does not establish permission; the actual case and Home Office check outcome matter."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Check whether the job really needs a licence"
+        },
+        {
+          "path": "topics/work-cards/cscs-card-hse-test/",
+          "label": "Separate the CSCS card from the CITB test"
+        },
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "Access your eVisa before generating proof"
+        }
+      ]
+    },
+    "zh": {
+      "title": "向僱主證明英國工作權：share code同文件分流 | Jaemi Education",
+      "description": "分清英籍／愛爾蘭文件、UKVI share code同其他正式證明，教你交啱資料畀僱主查核，附虛構範本、卡關同完成檢查。",
+      "h1": "證明英國工作權：share code點交、僱主點查？",
+      "lead": "開工之前，僱主要核實你可唔可以做呢份英國工作。有UKVI帳戶、National Insurance號碼或一張截圖，本身唔會證明已獲工作許可；要用適用正式文件或網上查核途徑。",
+      "body_html": "<h2>依次做：每一步都有完成結果</h2><ol><li>揀公民文件、網上或合資格文件分支。</li><li>核對真正份工嘅許可同限制。</li><li>途徑適用就產生工作用途code。</li><li>私人交僱主正確證明同資料。</li><li>Code、文件或帳戶問題用正式分支處理。</li><li>請僱主確認真正查核同下一步。</li></ol><h2>登入之前先揀分支</h2>\n<p>呢篇教你向全英僱主證明已有嘅工作許可，唔係申請簽證、取消限制或保證有工。準備僱主已核實聯絡、自己最新身份資料，同真正工作職責，再開<a href=\"https://www.gov.uk/prove-right-to-work\" target=\"_blank\" rel=\"noopener noreferrer\">官方員工總覽</a>揀分支。</p>\n<p><strong>英國或愛爾蘭公民：</strong>一般用英國護照、愛爾蘭護照／護照卡；總覽接受有效或已過期版本。冇就按指定出生／領養或英國登記／入籍證書，加政府部門或前僱主發出、載有姓名同永久National Insurance號碼嘅正式文件。例如合資格英國出生證書加HMRC信，信上有該姓名同號碼；自己寫封信唔算。淨係一個NI號碼唔夠。有護照想用僱主提供嘅合資格身份認證服務，可以問佢有冇。</p>\n<p><strong>唔係英國／愛爾蘭公民：</strong>按情況用網上share code或合資格正本文書；普通護照冇指定簽註唔會證明移民許可。現行員工指引另有digital certificate of entitlement（數碼居英權證明）分支；如果你用呢種證明就跟嗰條路，唔好一律話所有公民都唔可以攞code。</p>\n<h2>1. 睇真正許可准做乜</h2>\n<p>有eVisa就登入，核對身份、狀態、工作條件同適用到期日。開UKVI帳戶唔會批新權利；問題係登入，就先用<a href=\"/education/zh/topics/settling-in-the-uk/evisa/\" target=\"_blank\" rel=\"noopener noreferrer\">eVisa存取教學</a>。呢篇由另一個任務——向僱主證明——開始。</p>\n<p>將限制對返真正份工，例如工作種類或學生條件。紀錄錯或唔清楚，先用正式改錯／支援途徑。招聘方話得、以前做過工，或申請處理中，都唔會代替核對現時條件。</p>\n<h2>2. 適用就產生工作用途code</h2>\n<p>開<a href=\"https://www.gov.uk/prove-right-to-work/get-a-share-code-online\" target=\"_blank\" rel=\"noopener noreferrer\">Get a share code工作權服務</a>，再撳「Start now」。用自己UKVI帳戶連結資料登入，跟身份同安全核對。唔好借人帳戶，亦唔需要將密碼或一次性登入碼畀職業介紹所。</p>\n<p>服務問用途就揀工作權證明；租樓或其他用途code唔可以互換。核對畫面資料，再產生code，記低顯示到期日，唔好用舊文章估。Code過期可能要再開一個，唔代表移民許可本身已到期。</p>\n<h2>3. 交啱資料，交畀啱人</h2>\n<p>用僱主已核實嘅私人招聘渠道交工作權code同出生日期。僱主要用<a href=\"https://www.gov.uk/view-right-to-work\" target=\"_blank\" rel=\"noopener noreferrer\">自己嗰個正式查核入口</a>，唔係登入你帳戶；要睇真正結果、核對係你，同查工作範圍及條件。eVisa或code截圖、甚至一句「我做得工」，都唔等於完成網上查核。</p>\n<p>請僱主確認收到，同仲欠乜先完成，私人保存回覆。Code、出生日期同證件掃描唔好擺CV、社交網或Jaemi工作紙。有人叫你發去陌生地址，就用僱主已知渠道核實先。</p>\n<h2>4. 用文件嘅人點做？</h2>\n<p>讀<a href=\"https://www.gov.uk/prove-right-to-work/using-immigration-documents\" target=\"_blank\" rel=\"noopener noreferrer\">合資格移民文件分支</a>。有效護照嘅指定簽註、immigration-status document或application registration card各有條件，有啲仲要Home Office查核。唔好當任何舊卡或簽證貼紙都得；{{claim:work.rtw.biometric-cards-not-manual-proof}}讀<a href=\"https://www.gov.uk/government/publications/right-to-work-checks-employers-guide\" target=\"_blank\" rel=\"noopener noreferrer\">現行僱主指引同接受文件清單</a>；唔好同有自己Home Office核實條件嘅合資格Application Registration Card混淆。</p>\n<p>按僱主正式文件核對安排，提供所需正本或合資格途徑。員工總覽講明，唔可以因為你用合資格文件而唔係code，就拒絕申請；但唔代表你隨便揀份文件都合資格。英籍／愛爾蘭公民用自己總覽組合，唔好借用非公民規則。</p>\n<h2>5. 網上證明用唔到</h2>\n<p>先查係咪用途錯、code過期、出生日期唔對，定帳戶登入問題。適用就再產生工作用途code；紀錄／存取錯就用UKVI復原或錯誤指引。重複開帳戶唔會修好身份紀錄。</p>\n<p>文件同網上途徑都未能證明，可以同僱主講<a href=\"https://www.gov.uk/employee-immigration-employment-status\" target=\"_blank\" rel=\"noopener noreferrer\">Employer Checking Service</a>。呢個係僱主喺你同意並提供所需個案資料後用嘅途徑，處理適當未決申請或技術問題；唔代表所有等緊申請嘅人都可以返工。僱主要按真正Home Office結果同適用規則判斷。</p>\n<h2>虛構例子：完整交接係點？</h2>\n<p>Mei係虛構人物，睇到自己eVisa准做擬聘工作。佢產生工作用途code，再經核實招聘渠道交以下訓練範本：</p>\n<blockquote>「請用GOV.UK僱主入口完成工作權查核。Share code：SAMPLE-NOT-VALID。出生日期：1990年2月10日（純虛構訓練資料）。完成後請確認，或話我知仲欠乜。」</blockquote>\n<p>示範code用唔到。真正做就私人交自己產生嘅code同真實出生日期。僱主未查完，Mei清單仍寫「等僱主查核」；產生code只係員工部分。</p>\n<p><strong>完成檢查：</strong>僱主已核對正確證明同呢份工嘅條件，並確認下一個招聘／開工步驟。專業牌照或<a href=\"/education/zh/topics/work-cards/cscs-card-hse-test/\" target=\"_blank\" rel=\"noopener noreferrer\">建造卡</a>係另一件事，要再<a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">查職責牌照要求</a>；<a href=\"/education/zh/topics/work-cards/overseas-qualification-comparison-uk-enic/\" target=\"_blank\" rel=\"noopener noreferrer\">學歷比較</a>亦唔會批工作權。</p>",
+      "faqs": [
+        {
+          "q": "NI號碼就證明做得工？",
+          "a": "唔係單靠號碼。要用適用正式文件組合或網上證明，由僱主核對真正職責許可。"
+        },
+        {
+          "q": "英籍／愛爾蘭公民通常要share code？",
+          "a": "通常用指定護照或其他文件；但員工指引另有數碼居英權證明分支，所以按真正證明處理，唔好一律講死。"
+        },
+        {
+          "q": "只交code唔交出生日期得唔得？",
+          "a": "僱主網上服務要工作權code加出生日期，請經核實私人渠道交。"
+        },
+        {
+          "q": "租樓code可以用嚟搵工？",
+          "a": "唔可以互換，要產生工作用途證明。"
+        },
+        {
+          "q": "Code過期即係簽證過期？",
+          "a": "唔係，兩個期限唔同。適用就產生新工作code，再核對真正狀態同限制。"
+        },
+        {
+          "q": "申請等批，僱主可唔可以查？",
+          "a": "適當個案可用Employer Checking Service，但未決申請本身唔證明做得工，要睇實際個案同Home Office結果。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "先查份工係咪真係要牌"
+        },
+        {
+          "path": "topics/work-cards/cscs-card-hse-test/",
+          "label": "分清CSCS卡同CITB考試"
+        },
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "先登入睇eVisa"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "work.rtw.biometric-cards-not-manual-proof"
+  ]
+}

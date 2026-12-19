@@ -1,0 +1,166 @@
+{
+  "id": "cscs-card-renew-replace",
+  "category": "work-cards",
+  "slug": "cscs-card-renew-replace",
+  "intent": "Existing construction card: distinguish replacement, renewal and a new role/card application",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Recover or renew the correct CSCS-issued card through official routes without confusing a CITB test with a card",
+  "modified": "2026-12-19",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "citb-book",
+      "title": "Booking your HS&E test",
+      "url": "https://www.citb.co.uk/courses-tests/health-safety-and-environment-hse-test/booking-your-hse-test",
+      "authority": "Construction Industry Training Board",
+      "checked_on": "2026-12-19",
+      "locator": "Test types, official booking, support, identity, score report"
+    },
+    {
+      "id": "cscs-check",
+      "title": "Check a card with CSCS Smart Check",
+      "url": "https://www.cscs.uk.com/checkcards/",
+      "authority": "Construction Skills Certification Scheme",
+      "checked_on": "2026-12-19",
+      "locator": "Official verification links; visual inspection alone insufficient"
+    },
+    {
+      "id": "cscs-finder",
+      "title": "CSCS Card Finder",
+      "url": "https://www.cscsonline.uk.com/card-finder",
+      "authority": "Construction Skills Certification Scheme",
+      "checked_on": "2026-12-19",
+      "locator": "Public client-rendered Card Finder; correct role/card/test route"
+    },
+    {
+      "id": "cscs-my",
+      "title": "My CSCS: official app and support",
+      "url": "https://www.cscs.uk.com/about/my-cscs-virtual-cards-digital-skills-passport-construction/",
+      "authority": "Construction Skills Certification Scheme",
+      "checked_on": "2026-12-19",
+      "locator": "Official app-store links and individual application/renewal access"
+    },
+    {
+      "id": "cscs-renew",
+      "title": "Renew or replace a CSCS card",
+      "url": "https://www.cscs.uk.com/applying-for-cards/renew-or-replace-a-cscs-card/",
+      "authority": "Construction Skills Certification Scheme",
+      "checked_on": "2026-12-19",
+      "locator": "Current renewal window; card-specific requirements and non-renewable cards"
+    },
+    {
+      "id": "cscs-replace",
+      "title": "Replacing a CSCS card",
+      "url": "https://www.cscs.uk.com/applying-for-cards/renew-or-replace-a-cscs-card/lost-or-stolen-cards/",
+      "authority": "Construction Skills Certification Scheme",
+      "checked_on": "2026-12-19",
+      "locator": "My Cards / Replace Card; replacement retains original expiry"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Renew or replace a CSCS card | Jaemi Education",
+      "description": "Lost card, expiry or a new construction role? Choose the correct CSCS renewal or replacement route, check the CITB test and verify the resulting card.",
+      "h1": "Renew or replace your CSCS card",
+      "lead": "Replace a lost or damaged card if you need the same card with the same expiry. Renewal is a different task: check the current card type, occupation, qualification and test requirements before paying.",
+      "body_html": "<h2>Your route, in order</h2><ol><li>Check the actual issuer, card type, occupation and expiry.</li><li>Choose replacement, renewal or new-card application.</li><li>Verify the card-specific qualification and test requirements.</li><li>Book the right CITB test only if required.</li><li>Submit the correct official card task and keep the reference.</li><li>Check the issued card digitally and complete site requirements.</li></ol><h2>Prepare your card details first</h2>\n<p>Find the issuing scheme, card type, registration number, expiry, qualification evidence and previous CITB test details. A CSCS logo can appear on cards issued by another scheme. Use the actual issuer’s rules; this guide describes CSCS-issued cards, not every construction certification or machine-operator scheme.</p>\n<p>Decide which problem you have: missing/damaged physical card; approaching expiry; already expired; or a changed occupation/qualification. These lead to different actions. Read <a href=\"https://www.cscs.uk.com/applying-for-cards/renew-or-replace-a-cscs-card/\" target=\"_blank\" rel=\"noopener noreferrer\">the official renewal and replacement guide</a>. For the first-card process, use <a href=\"/education/topics/work-cards/cscs-card-hse-test/\" target=\"_blank\" rel=\"noopener noreferrer\">our CSCS card and CITB test guide</a> instead.</p>\n<h2>1. Replacement: keep the original expiry</h2>\n<p>For an eligible lost, stolen or damaged CSCS card, use <a href=\"https://www.cscs.uk.com/about/my-cscs-virtual-cards-digital-skills-passport-construction/\" target=\"_blank\" rel=\"noopener noreferrer\">My CSCS through the official download links</a>. Sign in to the account holding the card; use recovery if necessary. The <a href=\"https://www.cscs.uk.com/applying-for-cards/renew-or-replace-a-cscs-card/lost-or-stolen-cards/\" target=\"_blank\" rel=\"noopener noreferrer\">replacement instructions</a> say to select the card in “My Cards” and choose “Replace Card”. Check the delivery details and the fee shown before confirming.</p>\n<p>A replacement retains the original expiry. Paying for replacement does not renew a nearly expired card or add a new occupation. If the card is missing from your account, contact CSCS through its official support rather than buying another registration. Keep the order reference; a receipt is not the replacement card.</p>\n<h2>2. Renewal: confirm the card is renewable</h2>\n<p>The current renewal window opens {{claim:work.cscs.renew-before-months}} months before expiry. The current page says a card expired for more than {{claim:work.cscs.expired-new-years}} year needs a new application because renewal is no longer available. This is a service route, not permission to enter a site with an expired card.</p>\n<p>Some temporary cards cannot be renewed. Other cards need evidence of progression, current occupation or professional membership. A Labourer card is not a workaround for a skilled occupation. If your role or qualification changed, use <a href=\"https://www.cscsonline.uk.com/card-finder\" target=\"_blank\" rel=\"noopener noreferrer\">the official Card Finder</a> and the specific card page rather than automatically renewing the old colour.</p>\n<h2>3. Check the exact test and qualification</h2>\n<p>The CITB Health, Safety and Environment (HS&amp;E) test is separate from the CSCS card application. The correct test level and accepted alternatives depend on the card. For example, the current Blue Skilled Worker renewal rule needs the appropriate test or accepted alternative within the last {{claim:work.cscs.blue-test-years}} years. Do not apply that timing to every Labourer, temporary or professional card.</p>\n<p>Check whether your qualification evidence needs uploading again, and match your name across the card, qualification and test record. Save the Card Finder result or relevant card-page information privately. An exam pass by itself does not establish that the occupational qualification meets the card rule.</p>\n<h2>4. Book only the test you need</h2>\n<p>When another test is required, open <a href=\"https://www.citb.co.uk/courses-tests/health-safety-and-environment-hse-test/booking-your-hse-test\" target=\"_blank\" rel=\"noopener noreferrer\">CITB’s current official booking page</a>. It links the Operatives, Specialist and Managers and Professionals (MAP) options. Prepare your personal email, postal address, existing CITB registration number if you have one, correct test type, chosen centre and payment method. Ask for language or other permitted support before booking.</p>\n<p>Read the current identity policy and booking terms before choosing a date. Take the required identity evidence and booking confirmation, and keep the genuine score report afterwards. Use the official support if results do not match your account. Do not pay a reseller because a search result calls the exam a “CSCS test”. Passing this test still leaves the card application unfinished.</p>\n<h2>5. Submit the correct card task</h2>\n<p>Return through the <a href=\"https://www.cscs.uk.com/about/my-cscs-virtual-cards-digital-skills-passport-construction/\" target=\"_blank\" rel=\"noopener noreferrer\">official My CSCS service</a> and use the available renewal or new-card task that fits your card. Follow the evidence requests and review the occupation, identity and address before payment. The official current page controls card and replacement fees; do not rely on an old screenshot or assume the test fee includes the card.</p>\n<p>Keep the submitted application/reference and watch for further evidence requests. If the app does not offer renewal, check the card-specific rules before restarting. An account error, a non-renewable card and an expired-window case are different problems. Report the actual error to official support without sharing account credentials with a broker.</p>\n<h2>6. Verify the result before relying on it</h2>\n<p>Check the actual issued digital/physical card: correct name, occupation, type and expiry. Use <a href=\"https://www.cscs.uk.com/checkcards/\" target=\"_blank\" rel=\"noopener noreferrer\">CSCS Smart Check through the official verification page</a> to check its status. CSCS explains that visual inspection alone cannot reveal every revoked or fraudulent card. An employer still controls site induction, task competence and authorisation.</p>\n<h2>Worked example: Sam has two different problems</h2>\n<p>Fictional Sam loses an in-date Blue Skilled Worker card while still doing the same occupation. Replacement restores that card’s evidence, not its lifespan. Later, as expiry approaches, Sam checks the current renewal rule, qualification and correct HS&amp;E test, then submits a separate renewal. Sam records “test passed”, “card application submitted” and “new card verified” as separate checkpoints.</p>\n<blockquote>“My issuer is [scheme], card is [type], occupation is [role] and the problem is [lost / expiry / role change]. Please confirm the correct task and evidence before I pay.”</blockquote>\n<p>For workplace-specific authorisation, compare <a href=\"/education/topics/work-cards/forklift-certificate-new-employer/\" target=\"_blank\" rel=\"noopener noreferrer\">using forklift qualifications with a new employer</a>. For a new post, <a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">confirm the actual job requirement</a> and complete the separate <a href=\"/education/topics/work-cards/prove-right-to-work-share-code/\" target=\"_blank\" rel=\"noopener noreferrer\">right-to-work check</a>.</p>\n<p><strong>Finished means:</strong> the right card is genuinely issued and verifiable, with the correct occupation and expiry; the employer has separately confirmed any site/task requirements.</p>",
+      "faqs": [
+        {
+          "q": "Does a replacement extend the card?",
+          "a": "No. Replacement carries the original expiry. Renewal or a new application is separate."
+        },
+        {
+          "q": "Can every CSCS card be renewed?",
+          "a": "No. Several temporary cards are not renewable; some other types need progression or current-role evidence. Read the current specific card rules."
+        },
+        {
+          "q": "Can I use the expired card during the renewal window?",
+          "a": "The renewal window is not a site-access grace period. Check the actual valid card and the employer’s site requirements."
+        },
+        {
+          "q": "Do all cards need the same CITB test?",
+          "a": "No. Card type determines the test level, recency and any accepted alternative. Use Card Finder before booking."
+        },
+        {
+          "q": "Is the CITB test payment also the card payment?",
+          "a": "No. The test and card are separate services. Check each official checkout and keep each genuine confirmation."
+        },
+        {
+          "q": "What if another scheme issued my CSCS-logo card?",
+          "a": "Use that issuing scheme’s renewal/replacement rules. The logo does not make every card a CSCS-issued card."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/cscs-card-hse-test/",
+          "label": "Separate the CSCS card from the CITB test"
+        },
+        {
+          "path": "topics/work-cards/forklift-certificate-new-employer/",
+          "label": "Using forklift training with a new employer"
+        },
+        {
+          "path": "topics/work-cards/prove-right-to-work-share-code/",
+          "label": "Prove your right to work to an employer"
+        }
+      ]
+    },
+    "zh": {
+      "title": "CSCS卡續期或補領：分清程序先付款 | Jaemi Education",
+      "description": "遺失、損壞、到期或轉工種點處理CSCS卡？分清補領同續期，查啱CITB考試及資格，再用官方渠道申請同核實。",
+      "h1": "CSCS卡到期、遺失或轉工種：點續期同補領？",
+      "lead": "補領係攞返同一張卡嘅證明，唔會改原有到期日。續期係另一個程序，要先核對現行卡類、工種、資格同考試要求，先至付款。",
+      "body_html": "<h2>依次做：每一步都有完成結果</h2><ol><li>查真正發卡機構、卡類、工種同到期日。</li><li>揀補領、續期或新卡申請。</li><li>核對該卡資格同考試要求。</li><li>有需要先報正確CITB試。</li><li>交正確官方卡任務，保存編號。</li><li>數碼核實已發卡，再完成現場要求。</li></ol><h2>先搵返卡嘅資料</h2>\n<p>記低發卡機構、卡類、登記編號、到期日、資格證明同舊CITB考試紀錄。有CSCS標誌唔代表一定由CSCS發卡；其他行業機構亦會用。呢篇講CSCS自己發嘅卡，唔係所有建造或機械操作證書。</p>\n<p>先揀真正問題：實體卡唔見／壞咗、將到期、已過期，定工種／資格改咗。對應動作唔同，先讀<a href=\"https://www.cscs.uk.com/applying-for-cards/renew-or-replace-a-cscs-card/\" target=\"_blank\" rel=\"noopener noreferrer\">官方續期同補領指引</a>；第一次申請就用<a href=\"/education/zh/topics/work-cards/cscs-card-hse-test/\" target=\"_blank\" rel=\"noopener noreferrer\">CSCS卡同CITB考試教學</a>。</p>\n<h2>1. 補領：原有到期日不變</h2>\n<p>符合遺失、被盜或損壞情況，就由<a href=\"https://www.cscs.uk.com/about/my-cscs-virtual-cards-digital-skills-passport-construction/\" target=\"_blank\" rel=\"noopener noreferrer\">My CSCS官方下載連結</a>開始。登入原本持卡帳戶，需要就復原；<a href=\"https://www.cscs.uk.com/applying-for-cards/renew-or-replace-a-cscs-card/lost-or-stolen-cards/\" target=\"_blank\" rel=\"noopener noreferrer\">補領指引</a>講明喺「My Cards」揀張卡，再撳「Replace Card」。核對寄送資料同畫面費用先確認。</p>\n<p>補領保留舊到期日，唔會幫快到期嘅卡續期，亦唔會新增工種。帳戶見唔到卡就搵CSCS正式支援，唔好開多個登記去買另一張。私人保存訂單編號；收據唔係新卡。</p>\n<h2>2. 續期：先查張卡可唔可以續</h2>\n<p>現行續期窗口由到期前{{claim:work.cscs.renew-before-months}}個月開始；官方頁話過期超過{{claim:work.cscs.expired-new-years}}年，要用新申請，因為唔再提供續期。呢個係服務分流，唔係准你拎過期卡入地盤。</p>\n<p>有啲臨時卡唔可以續，其他可能要證明進修、現職或專業會員身份。Labourer卡唔係熟練工種嘅捷徑。工種或資格改咗，就用<a href=\"https://www.cscsonline.uk.com/card-finder\" target=\"_blank\" rel=\"noopener noreferrer\">官方Card Finder</a>同該卡專頁，唔好一律續舊顏色。</p>\n<h2>3. 對清真正考試同資格</h2>\n<p>CITB Health, Safety and Environment（HS&amp;E，健康安全與環境）考試，同CSCS卡申請分開。考邊個程度、接受乜替代、紀錄要幾新，都按卡類。例如現行Blue Skilled Worker續期，適用考試或認可替代要喺過去{{claim:work.cscs.blue-test-years}}年內；唔好將呢個時間套晒所有Labourer、臨時或專業卡。</p>\n<p>查要唔要再上載工種資格，同核對卡、證書、考試姓名相符。私人保存Card Finder結果或專頁要求。考試合格唔代表工種資格已符合卡規則。</p>\n<h2>4. 需要先報啱考試</h2>\n<p>要重考就開<a href=\"https://www.citb.co.uk/courses-tests/health-safety-and-environment-hse-test/booking-your-hse-test\" target=\"_blank\" rel=\"noopener noreferrer\">CITB現行官方報考頁</a>，入面有Operatives、Specialist同Managers and Professionals（MAP）分支。準備自己電郵、郵寄地址、有就用原CITB編號、正確考試種類、試場同付款方法。語言或其他支援喺預約前問。</p>\n<p>揀日期前睇身份文件政策同預約條款，考試帶所需證件同確認，考後保存真正成績報告。結果對唔到帳戶就用正式支援。唔好因為搜尋廣告叫「CSCS test」就畀中介錢；考完仲未完成卡申請。</p>\n<h2>5. 交正確卡申請</h2>\n<p>返<a href=\"https://www.cscs.uk.com/about/my-cscs-virtual-cards-digital-skills-passport-construction/\" target=\"_blank\" rel=\"noopener noreferrer\">官方My CSCS服務</a>，按情況用續期或新卡任務。跟文件要求，付款前對工種、身份同地址。卡同補領費用以當時官方頁／付款畫面為準，唔好靠舊截圖，亦唔好當考試費包埋張卡。</p>\n<p>保存真正申請編號，留意補資料。App冇續期選項就先查該卡規則，唔好即刻重做；帳戶錯誤、不可續卡同過窗口係三件事。向官方講清真正錯誤，唔好交密碼畀中介。</p>\n<h2>6. 核實真正結果</h2>\n<p>卡真正發出後，對姓名、工種、類別同到期日，再經<a href=\"https://www.cscs.uk.com/checkcards/\" target=\"_blank\" rel=\"noopener noreferrer\">官方CSCS Smart Check核實頁</a>查狀態。CSCS指出淨係肉眼睇唔能夠發現所有被撤銷或假卡。僱主仍要另外處理現場介紹、工作能力同授權。</p>\n<h2>虛構例子：Sam有兩個唔同問題</h2>\n<p>Sam嘅有效Blue Skilled Worker卡唔見咗，仍做同一工種。補領只係補返證明，唔會延長有效期。之後近到期，先查現行續卡規則、資格同正確HS&amp;E，再另外續。Sam清單分開「考試合格」、「卡申請已交」同「新卡核實」。</p>\n<blockquote>「發卡機構係[機構]，卡類[類別]，工種[工作]，問題係[遺失／到期／轉工種]；付款前請確認正確程序同證明。」</blockquote>\n<p>現場授權可以比較<a href=\"/education/zh/topics/work-cards/forklift-certificate-new-employer/\" target=\"_blank\" rel=\"noopener noreferrer\">轉僱主用叉車資格</a>。新工先<a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">查真正資格要求</a>，再另外做<a href=\"/education/zh/topics/work-cards/prove-right-to-work-share-code/\" target=\"_blank\" rel=\"noopener noreferrer\">工作權查核</a>。</p>\n<p><strong>完成檢查：</strong>正確卡真正發出而且核實到，工種同到期日正確；僱主亦另外確認現場／職責要求。</p>",
+      "faqs": [
+        {
+          "q": "補領會延長到期日？",
+          "a": "唔會，沿用原到期日。續期或新申請係另一件事。"
+        },
+        {
+          "q": "所有CSCS卡都續得？",
+          "a": "唔係。有啲臨時卡唔可以續，其他要進修或現職證明，要讀該卡現行規則。"
+        },
+        {
+          "q": "續期窗口內可以用過期卡入場？",
+          "a": "續期窗口唔係入場寬限。要核實真正有效卡，同僱主現場要求。"
+        },
+        {
+          "q": "所有卡都考同一個CITB試？",
+          "a": "唔係。卡類決定程度、紀錄期限同認可替代，先用Card Finder再報考。"
+        },
+        {
+          "q": "考試費包埋張卡？",
+          "a": "唔包，考試同卡係分開服務，要對兩邊官方付款同確認。"
+        },
+        {
+          "q": "我張卡由另一機構發但有CSCS標誌？",
+          "a": "跟真正發卡機構續期／補領規則；標誌唔代表所有卡都由CSCS發。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/cscs-card-hse-test/",
+          "label": "分清CSCS卡同CITB考試"
+        },
+        {
+          "path": "topics/work-cards/forklift-certificate-new-employer/",
+          "label": "轉僱主後點用叉車訓練證明"
+        },
+        {
+          "path": "topics/work-cards/prove-right-to-work-share-code/",
+          "label": "向僱主證明工作權"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "work.cscs.blue-test-years",
+    "work.cscs.expired-new-years",
+    "work.cscs.renew-before-months"
+  ]
+}

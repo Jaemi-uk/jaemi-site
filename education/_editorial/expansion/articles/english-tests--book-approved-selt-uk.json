@@ -1,0 +1,196 @@
+{
+  "id": "english-book-approved-selt-uk",
+  "category": "english-tests",
+  "slug": "book-approved-selt-uk",
+  "intent": "Transactional SELT booking with approved product/level/skills/location/ID and result-reference checks after route assessment; includes UK/overseas branch.",
+  "jurisdiction": [
+    "United Kingdom immigration and nationality applications; test locations in UK or approved overseas centres"
+  ],
+  "goal": "Match a confirmed approved test appointment and acceptable ID to the exact UK application; retrieve the SELT reference after success.",
+  "modified": "2026-12-19",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "gov-selt",
+      "title": "GOV.UK approved SELT products, providers, centres and ID",
+      "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "gov-reuse",
+      "title": "GOV.UK approved English qualifications and reuse",
+      "url": "https://www.gov.uk/english-language/approved-english-language-qualifications",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "evisa",
+      "title": "GOV.UK view eVisa and get a share code",
+      "url": "https://www.gov.uk/evisa/view-evisa-get-share-code-prove-immigration-status",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "gov-help",
+      "title": "GOV.UK contact UKVI",
+      "url": "https://www.gov.uk/contact-ukvi-inside-outside-uk",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "ielts-ukvi",
+      "title": "IELTS approved UKVI products",
+      "url": "https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration",
+      "authority": "IELTS",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "pearson-selt",
+      "title": "Pearson official SELT products and booking",
+      "url": "https://www.pearsonpte.com/selt-tests/",
+      "authority": "Pearson",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "trinity",
+      "title": "Trinity official SELT products and booking",
+      "url": "https://www.trinitycollege.com/qualifications/SELT",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "trinity-b1",
+      "title": "Trinity GESE Grade 5 B1 SELT",
+      "url": "https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "trinity-book",
+      "title": "Trinity Grade 5 official booking",
+      "url": "https://seltbooking.trinitycollege.co.uk/OEWeb/loadExamDtl.do?examIdNumber=5",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    },
+    {
+      "id": "trinity-prep",
+      "title": "Trinity Grade 5 preparation",
+      "url": "https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-19",
+      "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Book a UK SELT: provider, centre and ID",
+      "description": "Book a UK immigration English test through official providers. Check the right skills, level, UK or overseas centre, ID, payment and SELT reference.",
+      "h1": "Book an approved UK immigration English test, step by step",
+      "lead": "This is the booking guide once you have checked that your UK application needs a Secure English Language Test. Match the exact product, level, skills and approved location before paying.",
+      "body_html": "<h2>First, write a booking brief</h2>\n<p>A Secure English Language Test, or SELT, is an approved test used for specified UK immigration or nationality purposes. UK Visas and Immigration is shortened to UKVI. This page is for adult applicants worldwide; the approval rules depend on the UK application and where you physically take the test, not the language of this article.</p>\n<p>Before choosing a provider, record your exact application route, when you plan to apply, required Common European Framework of Reference for Languages level (CEFR), assessed skills, and whether a test is actually needed. B1 and B2 are levels, not complete product names. Do not select one because a friend used it. If considering settlement or citizenship, first check exemptions, accepted alternative evidence and previous-result reuse in <a href=\"/education/topics/english-tests/english-for-settlement/\" target=\"_blank\" rel=\"noopener noreferrer\">our settlement evidence guide</a>. The <a href=\"https://www.gov.uk/english-language/approved-english-language-qualifications\" target=\"_blank\" rel=\"noopener noreferrer\">official reuse conditions</a> mean an older result is not automatically unusable in every settlement/citizenship case.</p>\n<h2>1. Use the correct approval list</h2>\n<ol><li>Open <a href=\"https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK’s SELT guidance</a> and your particular route guidance. Confirm whether the required assessment covers speaking/listening or all four skills. A speaking/listening product cannot replace a required reading/writing assessment.</li><li>Choose the list for the country where you will sit the test. Current providers for a test in the UK are {{claim:english.selt.providers.uk}}. Outside the UK they are {{claim:english.selt.providers.overseas}}.</li><li>On that GOV.UK page, open the corresponding approved-test and approved-centre lists. Check the full product name, required level/grades and exact centre. An approved provider’s ordinary English exam is not automatically its approved SELT.</li><li>Follow the official provider link in the booking section. Use its website for availability and support. Do not ask an unlisted local venue or unofficial booking agent to establish approval.</li></ol>\n<p>If there is no suitable approved centre in your country, ask the provider about an approved alternative location and check the practical travel requirements before buying. Do not replace an approved centre test with an unapproved home test to save a journey.</p>\n<h2>2. Choose a product that matches every line of your brief</h2>\n<p>For example, <a href=\"https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS’s UKVI product page</a> distinguishes IELTS for UKVI from IELTS Life Skills. <a href=\"https://www.pearsonpte.com/selt-tests/\" target=\"_blank\" rel=\"noopener noreferrer\">Pearson’s SELT page</a> distinguishes its four-skills and speaking/listening products. <a href=\"https://www.trinitycollege.com/qualifications/SELT\" target=\"_blank\" rel=\"noopener noreferrer\">Trinity’s SELT page</a> separates Graded Examinations in Spoken English (GESE) from Integrated Skills in English (ISE). These are official starting points, not a recommendation that every product suits every route.</p>\n<p>Check the provider’s exact product description, format, official preparation and result process. If you require four skills at a given level, do not book a same-level two-skill exam. If IELTS is your chosen four-skills product, <a href=\"/education/topics/english-tests/ielts-academic-vs-general-training/\" target=\"_blank\" rel=\"noopener noreferrer\">check its Academic/General Training distinction</a> as well. Compare total price, currency, practical travel and any optional items only after all required conditions match.</p>\n<h2>3. Resolve identification before checkout</h2>\n<p>GOV.UK requires the booking details to match the accepted identification. Physical documents must be current, original and satisfy the stated photo/details requirements. Passport and certain travel-document routes apply across locations; national-ID acceptance has country-specific limits. Read the actual list rather than assuming any photo card works.</p>\n<p>{{claim:english.selt.id.evisa}} Use <a href=\"https://www.gov.uk/evisa/view-evisa-get-share-code-prove-immigration-status\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK’s eVisa/share-code service guide</a> to sign in, check your details and follow its service link. You need the account’s sign-in details and access to the linked phone or email. A right-to-work or right-to-rent code is not the requested purpose for this test-day branch. Keep the code and date of birth for the authorised provider’s process, not public comments or Jaemi.</p>\n<p>{{claim:english.selt.id.expiredbrp}} A card number used to sign into an eVisa account is a separate issue from showing that card as test-day ID. If you cannot access the eVisa, the details are wrong or you lack accepted ID, use the official help paths on the <a href=\"https://www.gov.uk/evisa/view-evisa-get-share-code-prove-immigration-status\" target=\"_blank\" rel=\"noopener noreferrer\">eVisa guide</a> or <a href=\"https://www.gov.uk/contact-ukvi-inside-outside-uk\" target=\"_blank\" rel=\"noopener noreferrer\">contact UKVI</a> before paying. Do not improvise an identity substitution.</p>\n<h2>4. A conditional UK booking example</h2>\n<p>This example applies only after you have independently established a B1 speaking/listening SELT requirement and chosen an approved UK location. It is not the correct product for every application. Open <a href=\"https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5\" target=\"_blank\" rel=\"noopener noreferrer\">Trinity GESE Grade 5 B1</a>, check its current description, then use its <a href=\"https://seltbooking.trinitycollege.co.uk/OEWeb/loadExamDtl.do?examIdNumber=5\" target=\"_blank\" rel=\"noopener noreferrer\">official Grade 5 booking service</a>. For another level or four-skills requirement, return to the provider’s product selection instead of following this Grade 5 link.</p>\n<ol><li>Choose an available approved location, date and time. Check the exact product remains correct on the summary.</li><li>Enter the candidate name and identity details as required by the accepted ID route. Check your own accessible email carefully.</li><li>Review total price, currency, optional extras and cancellation/change terms. Follow the official payment instructions; do not pay Jaemi or a contact found in an unsolicited message.</li><li>Save the receipt and confirmed appointment. Verify venue, reporting instructions, local time and any agreed access arrangements. <a href=\"/education/topics/english-tests/english-test-access-arrangements/\" target=\"_blank\" rel=\"noopener noreferrer\">Our support-request guide helps you confirm those arrangements</a> before attending.</li><li>Use <a href=\"https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1\" target=\"_blank\" rel=\"noopener noreferrer\">the official Grade 5 preparation materials</a> for this specific product. Use the matching provider materials if you booked something else.</li></ol>\n<h2>Fictional record: booking through to application evidence</h2>\n<p>Jo has already checked that the relevant application needs B1 speaking/listening evidence and that no applicable exemption or accepted existing evidence solves it. Jo records “Route/application date: [checked]; skills/level: [checked]; approved product/centre: [checked against current list]; ID method: [confirmed]; appointment/payment: [saved]; official preparation: [opened].” No placeholder here proves that Jo or you qualify for a visa.</p>\n<p>After a successful test, Jo checks the final result and the unique SELT reference shown by that provider, and follows the application’s evidence instructions. GOV.UK names the reference differently by provider: for example Trinity uses UER and IELTS uses UKVI number. A booking reference or provisional result is not automatically that final SELT reference.</p>\n<h2>If the process stops</h2>\n<p>No confirmation after payment: check the provider account and ask official support before paying twice. Incorrect ID or product: seek correction under the real terms before attending. No final result/reference: ask the provider, do not invent one. A result alone does not guarantee immigration approval.</p>\n<p><strong>Finished?</strong> Your route brief, approved product/centre, accepted ID, confirmed booking and preparation all agree. After passing, your next task is recording the correct final SELT reference and completing the application’s other requirements.</p>",
+      "faqs": [
+        {
+          "q": "Is every English test from an approved provider a SELT?",
+          "a": "No. The exact approved product, level and test location must match the official lists and your route requirements."
+        },
+        {
+          "q": "Is B1 or B2 a booking product?",
+          "a": "No. They are CEFR levels. You still need the correct test product, skills and approved centre for your application."
+        },
+        {
+          "q": "Which provider list do I use when I am abroad?",
+          "a": "Use the list for where you physically sit the test. The UK and overseas approved-provider lists differ."
+        },
+        {
+          "q": "Can I use an expired BRP as the physical test-day ID?",
+          "a": "{{claim:english.selt.id.expiredbrp}} Check the current accepted-ID rules. An expired card number used for eVisa sign-in serves a different function."
+        },
+        {
+          "q": "What if I already passed a test for an earlier application?",
+          "a": "Check the specific official reuse conditions before buying a new test. Settlement and citizenship have different expired-result branches; do not apply a blanket expiry rule."
+        },
+        {
+          "q": "Where do I find the number for my immigration application?",
+          "a": "Use the unique SELT reference on the final result, with the provider’s stated label. It is not necessarily the booking or payment reference."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/english-tests/english-for-settlement/",
+          "label": "English evidence for UK settlement"
+        },
+        {
+          "path": "topics/english-tests/choose-the-right-english-test/",
+          "label": "Choose a test for your goal"
+        },
+        {
+          "path": "topics/english-tests/english-test-access-arrangements/",
+          "label": "Request exam access arrangements"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國 SELT 點報名？認可考試、考場、證件同付款",
+      "description": "已確認要考英國移民英文試？逐步核對技能、程度、英國或海外認可考場、證件、付款同最後 SELT 編號，唔好只按 B1 或 B2 名稱報名。",
+      "h1": "英國認可移民英文試 SELT：由核對到報名逐步做",
+      "lead": "呢篇係畀已確認自己申請需要 SELT 嘅人用。付款前，產品、程度、考幾科同認可地點要全部對得上，唔好淨係見到 B1 或 B2 就報。",
+      "body_html": "<h2>先寫低一張「報名要求」</h2>\n<p>Secure English Language Test，簡稱 SELT，係指定英國移民或國籍申請接受嘅安全英文測試。UKVI 即 UK Visas and Immigration，英國簽證及移民部門。呢篇畀世界各地成年申請人用；規則跟英國申請路線同實際考試地點，唔係跟文章語言。</p>\n<p>先記低實際路線、打算申請日期、要求嘅 Common European Framework of Reference for Languages（CEFR，歐洲共同語言參考標準）程度、考邊幾項技能，以及係咪真係需要考試。B1、B2 係程度，唔係完整產品名。唔好因為朋友用過就跟住報。如果係永居或入籍，先喺<a href=\"/education/zh/topics/english-tests/english-for-settlement/\" target=\"_blank\" rel=\"noopener noreferrer\">永居英文指南</a>核對豁免、其他認可證明同舊成績。<a href=\"https://www.gov.uk/english-language/approved-english-language-qualifications\" target=\"_blank\" rel=\"noopener noreferrer\">官方重用舊成績條件</a>唔係一句「過期全部唔用得」就講得晒。</p>\n<h2>1. 揀啱認可名單</h2>\n<ol><li>開 <a href=\"https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK SELT 指引</a>同你實際路線嘅指引，確認係要聽講，定聽講讀寫四項。只考聽講嘅產品，唔可以代替要求閱讀寫作嘅測試。</li><li>跟實際應考地方揀名單。目前喺英國考嘅供應商係 {{claim:english.selt.providers.uk}}；喺英國以外考嘅係 {{claim:english.selt.providers.overseas}}。</li><li>喺同一 GOV.UK 頁開相應認可考試同考場名單，逐項核對完整產品名、程度／最低成績同確實考場。供應商獲認可，唔等於佢每一款英文試都係 SELT。</li><li>用該頁報名部分嘅官方供應商連結查時間同求助。唔好靠一個未列入名單嘅場地或者非官方代辦，替你確認認可資格。</li></ol>\n<p>所在國家冇合適認可考場，就先向供應商問其他認可地點，再核對旅行實際安排，先決定報唔報。唔好為咗慳交通，改考唔認可嘅在家測試。</p>\n<h2>2. 產品要同要求逐項吻合</h2>\n<p>例如 <a href=\"https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS UKVI 產品頁</a>分開 IELTS for UKVI 同 IELTS Life Skills；<a href=\"https://www.pearsonpte.com/selt-tests/\" target=\"_blank\" rel=\"noopener noreferrer\">Pearson SELT 頁</a>分開四項技能同聽講產品；<a href=\"https://www.trinitycollege.com/qualifications/SELT\" target=\"_blank\" rel=\"noopener noreferrer\">Trinity SELT 頁</a>分開 Graded Examinations in Spoken English（GESE，英語口語分級考試）同 Integrated Skills in English（ISE，綜合英語技能考試）。呢啲係官方起點，唔係話每款都啱你。</p>\n<p>睇確實產品介紹、形式、官方準備材料同出分流程。如果要求某程度四項技能，唔好報一個同程度但只考兩項嘅試。如果所選四科產品係 IELTS，亦要<a href=\"/education/zh/topics/english-tests/ielts-academic-vs-general-training/\" target=\"_blank\" rel=\"noopener noreferrer\">分清 Academic 同 General Training</a>。全部符合之後，先比較總價、幣種、交通同額外選項。</p>\n<h2>3. 付款前，先搞清楚身份證明</h2>\n<p>GOV.UK 要求報名資料同認可證件一致。實體證件要有效、正本，並符合相片等要求。護照同部分旅行證件有跨地點適用規則，身份證就有發證地點等限制。要睇實際清單，唔好當任何有相嘅卡都得。</p>\n<p>{{claim:english.selt.id.evisa}} 開 <a href=\"https://www.gov.uk/evisa/view-evisa-get-share-code-prove-immigration-status\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK eVisa／share code 指南</a>，跟服務連結登入，核對資料。準備帳戶登入資料，同收得到登入訊息嘅電話或電郵。呢個考試身份核對分支，唔係叫你產生工作或租屋用途嘅 code。按認可供應商程序提供 code 同出生日期，唔好貼喺公開留言，亦唔使交畀 Jaemi。</p>\n<p>{{claim:english.selt.id.expiredbrp}} 用卡號登入 eVisa 帳戶，同拎張卡當考試日身份證明係兩件事。入唔到 eVisa、資料錯或者冇認可證件，就先跟 <a href=\"https://www.gov.uk/evisa/view-evisa-get-share-code-prove-immigration-status\" target=\"_blank\" rel=\"noopener noreferrer\">eVisa 指南</a>求助，或者 <a href=\"https://www.gov.uk/contact-ukvi-inside-outside-uk\" target=\"_blank\" rel=\"noopener noreferrer\">聯絡 UKVI</a>，唔好付款後先自行換張證件搏入場。</p>\n<h2>4. 一個有前提嘅英國報名例子</h2>\n<p>只喺你已自行確認需要 B1 聽講 SELT、並揀咗英國認可地點，先用呢個例子。佢唔適用於所有申請。開 <a href=\"https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5\" target=\"_blank\" rel=\"noopener noreferrer\">Trinity GESE Grade 5 B1</a>核對現行介紹，再用 <a href=\"https://seltbooking.trinitycollege.co.uk/OEWeb/loadExamDtl.do?examIdNumber=5\" target=\"_blank\" rel=\"noopener noreferrer\">Grade 5 官方報名平台</a>。如果你要其他程度或四項技能，返供應商揀產品，唔好照撳 Grade 5。</p>\n<ol><li>揀可用嘅認可地點、日期同時間，再睇摘要有冇揀錯產品。</li><li>按認可證件路線輸入姓名同身份資料，仔細核對自己收得到信嘅電郵。</li><li>睇總額、幣種、額外選項同退改條款，再按官方指示付款。唔好付款畀 Jaemi，亦唔好跟突然收到嘅訊息轉帳。</li><li>保存收據同已確認考試約，再對地點、報到指示、當地時間同已同意嘅調適安排。<a href=\"/education/zh/topics/english-tests/english-test-access-arrangements/\" target=\"_blank\" rel=\"noopener noreferrer\">支援申請指南教你點確認安排</a>，唔使到場先發現未搞好。</li><li>如果報 Grade 5，就用 <a href=\"https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1\" target=\"_blank\" rel=\"noopener noreferrer\">Grade 5 官方準備材料</a>；報另一款就用相應產品材料。</li></ol>\n<h2>虛構例子：由報名到用成績</h2>\n<p>Jo 已經核對相關申請需要 B1 聽講證明，亦冇適用豁免或可用現有證明。Jo 記低：「路線／申請日：[已核對]；技能／程度：[已核對]；產品／考場：[已對現行名單]；身份方法：[已確認]；考試約／付款：[已保存]；官方準備：[已開]。」括號唔係真資格證明，更唔代表 Jo 或你一定獲批。</p>\n<p>考試合格後，Jo 睇最終成績同供應商嘅 SELT 獨有編號，再按申請指示提交。GOV.UK 列明唔同供應商叫法唔同，例如 Trinity 叫 UER，IELTS 叫 UKVI number。報名編號或者暫定成績，唔可以直接當成最終 SELT 編號。</p>\n<h2>卡住咗，點處理？</h2>\n<p>付款後冇確認，先睇帳戶同搵官方支援，唔好重複付款。證件或產品錯，按真實條款先更正再去考。冇最終成績／編號，就問供應商，唔好自己填個估出嚟嘅。合格成績亦唔等於移民申請一定批。</p>\n<p><strong>完成檢查：</strong>路線要求、認可產品／考場、身份證明、確認報名同準備材料全部一致。合格之後，下一步係記低正確最終 SELT 編號，同完成申請其他要求。</p>",
+      "faqs": [
+        {
+          "q": "認可供應商出嘅英文試都係 SELT？",
+          "a": "唔係。完整產品、程度同地點都要喺相應官方名單，並符合你路線要求。"
+        },
+        {
+          "q": "B1、B2 係咪可以直接報嘅產品？",
+          "a": "唔係，佢哋係 CEFR 程度。仲要揀實際產品、考幾項技能同認可考場。"
+        },
+        {
+          "q": "我喺海外，應該用邊張名單？",
+          "a": "跟實際應考地方揀。英國同海外嘅認可供應商名單唔同。"
+        },
+        {
+          "q": "可唔可以拎過期 BRP 卡去考？",
+          "a": "{{claim:english.selt.id.expiredbrp}} 要按現行認可身份規則。用過期卡號登入 eVisa 帳戶，係另一個用途。"
+        },
+        {
+          "q": "以前申請考過，係咪一定要再考？",
+          "a": "先核對官方重用條件。永居同入籍對舊成績嘅分支唔同，唔好一概當過期就全部無效。"
+        },
+        {
+          "q": "移民申請要填嗰個編號喺邊？",
+          "a": "用最終成績上嘅 SELT 獨有編號，按該供應商標示搵。佢未必係報名或付款編號。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/english-tests/english-for-settlement/",
+          "label": "英國永居英文證明點準備"
+        },
+        {
+          "path": "topics/english-tests/choose-the-right-english-test/",
+          "label": "按目標揀啱英文試"
+        },
+        {
+          "path": "topics/english-tests/english-test-access-arrangements/",
+          "label": "點申請考試調適安排"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "english.selt.id.evisa",
+    "english.selt.id.expiredbrp",
+    "english.selt.providers.overseas",
+    "english.selt.providers.uk"
+  ]
+}

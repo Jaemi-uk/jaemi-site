@@ -1,0 +1,163 @@
+{
+  "id": "driving-test-day-checklist",
+  "category": "driving",
+  "slug": "driving-test-day-checklist",
+  "intent": "Pack the right documents and compliant car for an ordinary GB practical test",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland"
+  ],
+  "goal": "Arrive with the right documents, vehicle and practical arrangements",
+  "modified": "2026-12-19",
+  "sources": [
+    {
+      "id": "driving.bring",
+      "title": "What to take to your driving test",
+      "url": "https://www.gov.uk/driving-test/what-to-take",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Documents; paper/NI licence; changed name"
+    },
+    {
+      "id": "driving.owncar",
+      "title": "Using your own car for your test",
+      "url": "https://www.gov.uk/driving-test/using-your-own-car",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Car rules; insurance; hire cars; excluded cars"
+    },
+    {
+      "id": "driving.test",
+      "title": "What happens during the car test",
+      "url": "https://www.gov.uk/driving-test/what-happens-during-test",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Test parts and eyesight"
+    },
+    {
+      "id": "driving.adjust",
+      "title": "Test adjustments for disability or health",
+      "url": "https://www.gov.uk/driving-test/disability-health-condition-or-learning-difficulty",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Tell DVSA when booking; same driving standard"
+    },
+    {
+      "id": "driving.change",
+      "title": "Change your driving test",
+      "url": "https://www.gov.uk/change-driving-test",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Change limits; notice; documents"
+    },
+    {
+      "id": "driving.ni",
+      "title": "Northern Ireland practical test booking",
+      "url": "https://www.nidirect.gov.uk/services/book-your-practical-driving-test-online",
+      "authority": "nidirect / DVA",
+      "checked_on": "2026-12-19",
+      "locator": "Distinct Northern Ireland service"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Driving test day: documents, car and final checks",
+      "description": "A practical GB car-test checklist covering licences, Northern Ireland documents, your own car, name changes and what to do if something is missing.",
+      "h1": "Driving test day: documents, car and final checks",
+      "lead": "Prepare the documents and car before the test morning. A confirmed appointment does not mean an unsuitable car or missing licence will be accepted. This checklist is for an ordinary GB car test.",
+      "body_html": "<h2>Make a private test-day pack</h2><p>{{claim:driving.gb.docs}} Keep the booking confirmation available so you can check the centre and time. Check your name against the licence now, rather than discovering a difference outside the test centre.</p><p>{{claim:driving.gb.paper_ni}} If your name changed after booking, read the proof-of-name-change section on <a href=\"https://www.gov.uk/driving-test/what-to-take\" target=\"_blank\" rel=\"noopener noreferrer\">DVSA’s document checklist</a>. A photo of a missing licence is not the replacement document described by DVSA. Use its replacement and rearrangement links if the original is lost.</p><h2>Confirm the car, not just the lesson</h2><p>Ask the instructor: “Is your car reserved for my test at this centre and time, and what arrangements cover the journey and lesson?” Write down the answer. A normal lesson booking may not include all of that.</p><p>If using your own car, open <a href=\"https://www.gov.uk/driving-test/using-your-own-car\" target=\"_blank\" rel=\"noopener noreferrer\">the full current DVSA vehicle rules</a> with the person responsible for it. Check test insurance with the insurer, roadworthiness, tax, MOT where required, examiner’s mirror, head restraint and learner plates. Check the model and any safety recall or proof requirement against the current page. Do not use a short checklist as a replacement for that changing list. Hire cars have an additional dual-control requirement.</p><h2>Work backwards from the appointment</h2><ol><li><strong>Verify the active booking.</strong> Compare your latest confirmation and official record. Use the appointment you actually hold, not an old email from before a change.</li><li><strong>Pack the actual documents.</strong> Apply the photocard, paper-licence or Northern Ireland branch above. Keep any required name-change evidence with them.</li><li><strong>Check the vehicle.</strong> Resolve warning lights, tyre or visibility concerns before the day. Confirm the required test cover rather than assuming a learner policy includes every use.</li><li><strong>Plan arrival.</strong> Use the confirmed centre’s address and instructions. Allow your own travel buffer, arrange a pickup if needed and keep a contact route available. A practice journey helps you find the entrance; it is not a promise of a particular test route.</li><li><strong>Prepare for the actual tasks.</strong> Read <a href=\"https://www.gov.uk/driving-test/what-happens-during-test\" target=\"_blank\" rel=\"noopener noreferrer\">what happens in the test</a>. Rehearse the vehicle controls and safety questions with your instructor. Do not spend the last evening trying to memorise a supposed guaranteed route.</li><li><strong>Check support arrangements.</strong> If you have already requested adjustments, confirm the agreed arrangements. If you have not, use <a href=\"https://www.gov.uk/driving-test/disability-health-condition-or-learning-difficulty\" target=\"_blank\" rel=\"noopener noreferrer\">the official adjustment guidance</a> and contact DVSA rather than assuming the examiner can provide any requested change immediately.</li></ol><h2>Example: the day-before check prevents a wasted journey</h2><p><strong>Fictional example.</strong> Lee plans to use a family car. The owner has checked road insurance but has not asked about driving-test use. Lee also finds the examiner’s extra mirror is missing. He works through the official vehicle page and insurer confirmation before deciding the car is ready. “My family drives it every day” would not answer either question.</p><h2>If something essential is missing</h2><p>Use the exact branch in DVSA’s document or vehicle guidance. A test can be cancelled without refund when the required things are not provided. Do not travel hoping the examiner will waive them. If a replacement document will not arrive, use <a href=\"/education/topics/driving/change-driving-test-booking/\" target=\"_blank\" rel=\"noopener noreferrer\">the change/cancellation guide</a> and check the actual notice deadline.</p><p>If illness or an unavoidable emergency is the problem, use the official short-notice process, with the required evidence privately. If DVSA cancels the test, follow the cancellation or bad-weather guidance linked from the main test guide; it is a different situation from choosing to cancel yourself.</p><h2>Your last check</h2><p>Say out loud: “I have the right licence and required supporting documents, the active appointment, a compliant insured car and an arrival plan.” Leave unknowns as unresolved rather than ticking everything. After the test, check insurance for your actual learner or passed status before driving. For further preparation see <a href=\"/education/topics/driving/hazard-perception/\" target=\"_blank\" rel=\"noopener noreferrer\">hazard awareness</a>, <a href=\"/education/topics/driving/book-practical-driving-test-gb/\" target=\"_blank\" rel=\"noopener noreferrer\">the booking walkthrough</a> and <a href=\"/education/topics/driving/failed-driving-test-next-steps/\" target=\"_blank\" rel=\"noopener noreferrer\">understanding the result</a>.</p>",
+      "faqs": [
+        {
+          "q": "Must I bring a GB theory-pass paper?",
+          "a": "DVSA’s checklist requires the theory certificate if the theory test was taken in Northern Ireland. Read the current document branch for your circumstances; do not confuse a missing GB paper with a missing driving licence."
+        },
+        {
+          "q": "What if I only have a paper driving licence?",
+          "a": "{{claim:driving.gb.paper_ni}}"
+        },
+        {
+          "q": "Can I use a family car?",
+          "a": "Only if it meets the full current DVSA vehicle rules, including test insurance and required equipment. Check the model and any safety-recall condition on the official page."
+        },
+        {
+          "q": "Can a hire car be used?",
+          "a": "DVSA requires a hire car to have dual controls and meet its other vehicle rules. Check the hire agreement and test use before paying."
+        },
+        {
+          "q": "Will an old-name booking be accepted?",
+          "a": "DVSA has a name-change evidence branch. Read it and resolve the documents before test day; do not assume the examiner can waive the requirement."
+        },
+        {
+          "q": "Does passing mean my learner insurance still covers the drive home?",
+          "a": "Do not assume that. Confirm cover for your new status with the insurer before driving; ask your instructor about the return journey."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/book-practical-driving-test-gb/",
+          "label": "Check your booking"
+        },
+        {
+          "path": "topics/driving/change-driving-test-booking/",
+          "label": "Deal with missing essentials"
+        },
+        {
+          "path": "topics/driving/failed-driving-test-next-steps/",
+          "label": "Understand your result"
+        }
+      ]
+    },
+    "zh": {
+      "title": "路試當日清單：車牌、文件同考試用車",
+      "description": "逐樣準備大不列顛私家車路試：相片或紙本車牌、北愛文件、自備車、改名證明，同缺咗嘢點處理。附前一日檢查同返程安排提醒。",
+      "h1": "路試當日清單：車牌、文件同考試用車",
+      "lead": "唔好等考試朝早先搵車牌。報名成功唔等於唔合規格嘅車、缺失嘅文件都會獲接受；呢張清單幫你預先對好一般大不列顛私家車路試安排。",
+      "body_html": "<h2>先執好私人考試文件包</h2><p>{{claim:driving.gb.docs}} 確認電郵亦要搵得到，方便對考場同時間。依家就對清楚報名姓名同車牌，唔好到考場門口先發現唔同。</p><p>{{claim:driving.gb.paper_ni}} 報名之後改過名，要睇<a href=\"https://www.gov.uk/driving-test/what-to-take\" target=\"_blank\" rel=\"noopener noreferrer\">DVSA文件清單</a>嘅改名證明一節。車牌相片唔係官方要求嘅替代文件；正本唔見咗，就按指引申請補領，同時睇要唔要改期。</p><h2>確認係考試用車，唔係淨係約咗上堂</h2><p>同師傅講清楚：「我呢個考場同時間，係咪已留咗車？來回同試前一堂點安排？」記低答覆。普通一堂車，未必已經包括呢幾樣。</p><p>自備車就同負責架車嘅人，一齊開<a href=\"https://www.gov.uk/driving-test/using-your-own-car\" target=\"_blank\" rel=\"noopener noreferrer\">DVSA完整現行車輛規則</a>。向保險公司確認路試用途，對好車輛安全、車稅、適用MOT、考官用倒後鏡、頭枕同學牌。型號、召回或者安全證明要求，要睇當時個清單，唔好只靠簡短懶人包。租車另有雙控制系統要求。</p><h2>由考試時間倒數準備</h2><ol><li><strong>核對有效考期。</strong> 最新確認同官方記錄要一致；唔好改完期仲睇住舊電郵。</li><li><strong>攞齊正確文件。</strong> 按相片卡、紙本或者北愛車牌分支準備，需要改名證明就一齊放好。</li><li><strong>對架車。</strong> 警告燈、輪胎或者視野問題，提早處理。直接確認考試用途有冇保，唔好以為所有學車保險都包。</li><li><strong>計劃點到考場。</strong> 用確認上嘅地址同指示，自己預交通緩衝、需要就安排接送，保留聯絡方法。試行一次係幫你搵入口，唔係保證考試會行同一路線。</li><li><strong>練真正會用到嘅嘢。</strong> 睇<a href=\"https://www.gov.uk/driving-test/what-happens-during-test\" target=\"_blank\" rel=\"noopener noreferrer\">路試內容</a>，同師傅熟習車輛控制同安全問題，唔好最後一晚先背所謂「包中路線」。</li><li><strong>核對支援。</strong> 已申請考試調適，就確認安排；未申請就跟<a href=\"https://www.gov.uk/driving-test/disability-health-condition-or-learning-difficulty\" target=\"_blank\" rel=\"noopener noreferrer\">正式調適指引</a>向DVSA查詢，唔好假設當日任何要求都即刻做得到。</li></ol><h2>例子：前一日對一次，就可以少走冤枉路</h2><p><strong>虛構例子。</strong> 阿利打算用屋企架車。車主只查咗普通道路保險，未問路試用途，考官用嘅額外倒後鏡亦未有。阿利逐項睇官方車輛頁，再向保險公司確認，先決定架車準備好未。「我哋日日都揸佢」唔會解答到呢兩個問題。</p><h2>缺咗重要嘢點算？</h2><p>按DVSA文件或者車輛頁面嘅相應分支做。帶唔齊要求嘅嘢，考試可以被取消而冇退款；唔好抱住去到考官會通融嘅心態。如果補領文件趕唔切，就用<a href=\"/education/zh/topics/driving/change-driving-test-booking/\" target=\"_blank\" rel=\"noopener noreferrer\">改期及取消指南</a>，核對自己真正嘅通知限期。</p><p>如果係病咗或者無法避免嘅緊急事，用官方短期通知程序，證明文件私人交。如果係DVSA取消考試，就由路試指南入面嘅取消／惡劣天氣指引處理，同自己取消係唔同情況。</p><h2>最後自己講一次</h2><p>「我有正確車牌同所需文件、有效考期、合規格而已確認受保嘅車，同到場安排。」未知就保留未完成，唔好為咗剔齊張表扮做咗。考完試準備揸車前，要對返自己係學牌定已合格嘅受保狀態。繼續準備可以睇<a href=\"/education/zh/topics/driving/hazard-perception/\" target=\"_blank\" rel=\"noopener noreferrer\">危險感知</a>、<a href=\"/education/zh/topics/driving/book-practical-driving-test-gb/\" target=\"_blank\" rel=\"noopener noreferrer\">報名步驟</a>同<a href=\"/education/zh/topics/driving/failed-driving-test-next-steps/\" target=\"_blank\" rel=\"noopener noreferrer\">點睇考試結果</a>。</p>",
+      "faqs": [
+        {
+          "q": "一定要帶大不列顛理論試紙本證書？",
+          "a": "DVSA清單要求喺北愛考理論試嘅人帶證書。按自己情況睇現行文件分支，唔好將冇咗GB理論試紙同冇咗車牌混為一談。"
+        },
+        {
+          "q": "如果我係紙本車牌？",
+          "a": "{{claim:driving.gb.paper_ni}}"
+        },
+        {
+          "q": "可唔可以用屋企架車？",
+          "a": "可以考慮，但要符合完整現行DVSA車輛規則，包括路試保險同設備；型號及安全召回要求要逐項核對。"
+        },
+        {
+          "q": "租車可唔可以考？",
+          "a": "DVSA要求租車有雙控制系統，亦要符合其他車輛規則。付款前先對租約同考試用途。"
+        },
+        {
+          "q": "報名係舊名會唔會有問題？",
+          "a": "官方有改名證明分支，要喺考試前對好文件，唔好假設考官可以豁免。"
+        },
+        {
+          "q": "考合格後，學車保險仲包唔包揸返屋企？",
+          "a": "唔好假設一定包。改咗駕駛資格後，揸之前先向保險公司確認；亦可預先同師傅傾返程安排。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/book-practical-driving-test-gb/",
+          "label": "核對報名安排"
+        },
+        {
+          "path": "topics/driving/change-driving-test-booking/",
+          "label": "重要文件未齊點處理"
+        },
+        {
+          "path": "topics/driving/failed-driving-test-next-steps/",
+          "label": "睇明考試結果"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "driving.gb.docs",
+    "driving.gb.paper_ni"
+  ]
+}

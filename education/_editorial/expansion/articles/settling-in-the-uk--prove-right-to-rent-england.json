@@ -1,0 +1,173 @@
+{
+  "id": "prove_right_to_rent_england",
+  "category": "settling-in-the-uk",
+  "slug": "prove-right-to-rent-england",
+  "intent": "A prospective tenant needs to choose and complete the correct England immigration right-to-rent evidence route.",
+  "jurisdiction": [
+    "England"
+  ],
+  "goal": "Choose the correct citizenship/status branch, provide the right evidence privately, and know what completion or a checking-service recovery looks like.",
+  "sources": [
+    {
+      "id": "overview",
+      "title": "Prove your right to rent in England",
+      "url": "https://www.gov.uk/prove-right-to-rent",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Overview; British/Irish and other-nationality branches"
+    },
+    {
+      "id": "code",
+      "title": "Get a right-to-rent share code",
+      "url": "https://www.gov.uk/prove-right-to-rent/get-a-share-code-online",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Who can get a share code; UKVI sign-in; observed Start now target right-to-rent.service.gov.uk/rtr-prove"
+    },
+    {
+      "id": "docs",
+      "title": "Using immigration documents",
+      "url": "https://www.gov.uk/prove-right-to-rent/using-immigration-documents",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Accepted endorsement/document conditions"
+    },
+    {
+      "id": "other",
+      "title": "Using other documents",
+      "url": "https://www.gov.uk/prove-right-to-rent/using-other-documents",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "Two-document route; document-specific format/recency conditions"
+    },
+    {
+      "id": "landlord",
+      "title": "Landlord checks and recovery",
+      "url": "https://www.gov.uk/check-tenant-right-to-rent-documents/how-to-check",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "No valid documents/code; Landlord Checking Service; Home Office reference"
+    },
+    {
+      "id": "guide",
+      "title": "Landlord guidance current published edition",
+      "url": "https://www.gov.uk/government/publications/landlords-guide-to-right-to-rent-checks/landlords-guide-to-right-to-rent-checks-1-october-2026-accessible",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "BRP section; online proof; adult main-home occupants"
+    },
+    {
+      "id": "bno",
+      "title": "British national overseas rights",
+      "url": "https://www.gov.uk/types-of-british-nationality/british-national-overseas",
+      "authority": "Home Office",
+      "checked_on": "2026-12-19",
+      "locator": "BN(O) does not automatically grant right to live/work/study"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Prove your right to rent in England",
+      "description": "Choose the correct England rent check: British or Irish evidence, UKVI share codes, accepted documents and recovery when a code is unavailable.",
+      "h1": "Prove your right to rent in England",
+      "lead": "Prove your right to rent by choosing the evidence route that matches your citizenship and immigration status. This guide covers England only, with share-code, document and recovery branches.",
+      "body_html": "<h2 id=\"scope\">First check which task you are doing</h2><p>{{claim:rent.scope}} {{claim:rent.adult_scope}} A right-to-rent check is separate from an affordability assessment, a deposit, a reference or a credit check. Passing one does not guarantee a tenancy. Read <a href=\"https://www.gov.uk/prove-right-to-rent\" target=\"_blank\" rel=\"noopener noreferrer\">the Home Office tenant guide</a> before sending anything.</p>\n<h2 id=\"prepare\">Prepare privately</h2><p>Have your nationality/status evidence, access to your UKVI sign-in email or phone where relevant, and the landlord or agent’s verified contact. UKVI means UK Visas and Immigration. Make a note of who needs checking, the proposed tenancy start and which route each adult will use. Do not upload passports, dates of birth or share codes to a Jaemi worksheet.</p><p>If you cannot access the online status that should already exist, use <a href=\"/education/topics/settling-in-the-uk/evisa/\">our eVisa account-access walkthrough</a> first. Opening a new account does not create immigration permission.</p>\n<h2 id=\"choose\">1. Choose the correct evidence branch</h2><ul><li><strong>British or Irish citizen:</strong> {{claim:rent.citizens}} Ask the agent whether they offer an approved digital identity check or an original-document appointment. Do not assume that an ordinary photo of any ID is enough.</li><li><strong>Online immigration status:</strong> use <a href=\"https://www.gov.uk/prove-right-to-rent/get-a-share-code-online\" target=\"_blank\" rel=\"noopener noreferrer\">Get a right-to-rent share code</a>. The current guidance also includes certain digital certificate-of-entitlement holders. Do not assume that every British national needs a code, or that a BN(O) passport is a British-citizen passport. {{claim:rent.bno}}</li><li><strong>No usable online route:</strong> read <a href=\"https://www.gov.uk/prove-right-to-rent/using-immigration-documents\" target=\"_blank\" rel=\"noopener noreferrer\">the accepted original immigration-document conditions</a>. A BRP is a biometric residence permit; a BRC is a biometric residence card. The endorsement and its validity matter; a passport with no relevant evidence is not automatically sufficient. {{claim:rent.expired_brp}}</li></ul>\n<h2 id=\"code\">2. Complete the share-code route</h2><ol><li>Open the official share-code guidance above and choose <strong>Start now</strong>. Sign in using the identity document linked to your UKVI account and the verification method offered. Use the rent service, not an employer right-to-work code.</li><li>Check the displayed identity and immigration information. If it is wrong or missing, stop and use the official account/error help linked from our eVisa guide; do not invent an expiry date.</li><li>Generate the code for renting. Record the expiry shown by the service privately. Share the code and the required date of birth only with the verified landlord or agent, using their agreed secure channel.</li><li>Ask them to complete the landlord’s official online check. A screenshot of your own eVisa is not a substitute for their check. If the code expires before it is used, generate a fresh rent code through the same service.</li></ol>\n<h2 id=\"documents\">3. Complete a document route</h2><p>If using citizenship evidence, arrange the original-document or offered approved digital check. Without the standard citizenship documents, open <a href=\"https://www.gov.uk/prove-right-to-rent/using-other-documents\" target=\"_blank\" rel=\"noopener noreferrer\">the two-document alternative list</a>. Choose an accepted combination and read the conditions for each item: letters can have recency and content requirements. Do not assume a driving licence alone is enough. For example, a British citizen without a passport could check the listed combination of a current UK driving licence and a full UK birth certificate, subject to the official document conditions. That is a two-document route, not a claim that any birth certificate alone proves citizenship.</p><p>For immigration documents, compare your actual endorsement with the official list before the appointment. Tell the agent if the Home Office holds an original. Never alter a document, fabricate a reference, or send it to an unverified address simply because a listing looks urgent.</p>\n<h2 id=\"recovery\">4. If you cannot produce a valid code or documents</h2><p>Ask the landlord to read <a href=\"https://www.gov.uk/check-tenant-right-to-rent-documents/how-to-check\" target=\"_blank\" rel=\"noopener noreferrer\">the Home Office checking-service instructions</a>. This may be the relevant recovery when the Home Office holds documents, an application or appeal is outstanding, or the Home Office has granted permission to rent. The landlord needs the relevant Home Office reference and must obtain the actual result. A pending case is not something Jaemi can convert into an approval.</p><p>Do not assume the absence of a code means you have no lawful route. Equally, an application receipt alone is not a completed landlord check. Ask which official check they will use and what remains outstanding.</p>\n<h2 id=\"example\">Fictional example and message you can adapt</h2><p>Mei has an eVisa and is renting a flat in England. Her agent asks for a work code. She returns to the rent service, generates the correct purpose code and gives it privately with her date of birth. She keeps the confirmation that the agent completed the check, without posting any code online.</p><blockquote>“Please confirm the evidence route you need for this England tenancy. I can provide [rent share code / accepted original documents]. Which secure channel should I use, and will you confirm when the official check is complete? If a code is unavailable, please check whether the Landlord Checking Service applies.”</blockquote><p>Use only your genuine branch. For someone moving next, <a href=\"/education/topics/settling-in-the-uk/uk-address-change-checklist/\">the address-change checklist</a> keeps official records separate. Read <a href=\"/education/topics/settling-in-the-uk/council-tax-when-you-move/\">Council Tax when moving</a> for the separate household account.</p>\n<h2 id=\"finish\">Your completion checkpoint</h2><p>You know the applicable England route; the landlord has used the correct official check; and you know whether any follow-up is required. Keep your own tenancy and check correspondence securely. A generated code, a deposit payment or a sent document is not, by itself, confirmation that the landlord completed the check.</p>",
+      "faqs": [
+        {
+          "q": "Does this apply across the UK?",
+          "a": "{{claim:rent.scope}}"
+        },
+        {
+          "q": "Can I use my expired BRP as the evidence?",
+          "a": "{{claim:rent.expired_brp}}"
+        },
+        {
+          "q": "Is a BN(O) passport automatically British-citizen proof?",
+          "a": "No. {{claim:rent.bno}}"
+        },
+        {
+          "q": "Must every British or Irish citizen get a share code?",
+          "a": "No. Use the citizenship-document branch or an applicable approved digital route. The current share-code guidance separately includes certain digital certificate-of-entitlement holders."
+        },
+        {
+          "q": "What if my immigration application is still pending?",
+          "a": "Ask the landlord whether the Home Office Landlord Checking Service applies, using your genuine reference. A pending application is not itself a completed check or a guaranteed approval."
+        },
+        {
+          "q": "Can I reuse a right-to-work code for the tenancy?",
+          "a": "Use the rent-purpose service and code. The landlord must complete the appropriate rent check; do not substitute an employer check or an eVisa screenshot."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "Access your eVisa"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Update your address after moving"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax when you move"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英格蘭租樓：一步步證明租住權",
+      "description": "先分清英國／愛爾蘭公民、UKVI share code同文件正本途徑，再教你點交證明、攞唔到code點補救，同點先算完成租住權查核。",
+      "h1": "英格蘭租樓：一步步證明租住權",
+      "lead": "喺英格蘭租樓，先按國籍同移民身份揀正確證明。呢篇逐步講share code、文件同補救途徑，唔會將英格蘭規則套落全英國。",
+      "body_html": "<h2 id=\"scope\">先分清你而家做緊邊件事</h2><p>{{claim:rent.scope}} {{claim:rent.adult_scope}} 呢個係移民身份租住權查核，同負擔能力、按金、推薦信或信用查核分開；過咗一關唔代表一定租到。交資料之前，先讀<a href=\"https://www.gov.uk/prove-right-to-rent\" target=\"_blank\" rel=\"noopener noreferrer\">Home Office租客指引</a>。</p>\n<h2 id=\"prepare\">開始前，自己準備好</h2><p>準備國籍／移民身份證明、需要時用到嘅UKVI登入電郵或電話，同已核實嘅業主／代理聯絡方法。UKVI即UK Visas and Immigration，英國簽證及移民部門。自己記低邊位成人要查、預計起租日，同各人用邊條途徑。唔好將護照、出生日期或share code放上Jaemi工作紙。</p><p>如果本來應該有網上身份但入唔到，先跟<a href=\"/education/zh/topics/settling-in-the-uk/evisa/\">eVisa帳戶登入教學</a>。開新帳戶唔等於取得新移民許可。</p>\n<h2 id=\"choose\">1. 揀返自己真正適用嘅證明</h2><ul><li><strong>英國或愛爾蘭公民：</strong>{{claim:rent.citizens}} 問代理有冇認可數碼身份查核，定係要約見正本；唔好以為任何身份證影張相就得。</li><li><strong>網上移民身份：</strong>用<a href=\"https://www.gov.uk/prove-right-to-rent/get-a-share-code-online\" target=\"_blank\" rel=\"noopener noreferrer\">取得租住權share code指引</a>。現行指引亦包括部分持數碼居英權證明者；唔好假設所有英籍人士都要code，亦唔好將BN(O)護照當成英國公民護照。{{claim:rent.bno}}</li><li><strong>用唔到網上途徑：</strong>查<a href=\"https://www.gov.uk/prove-right-to-rent/using-immigration-documents\" target=\"_blank\" rel=\"noopener noreferrer\">可接受移民文件正本條件</a>。BRP即biometric residence permit（生物辨識居留許可），BRC即biometric residence card（生物辨識居留卡）。文件上嘅移民批註同有效性先係重點，淨係一本護照未必足夠。{{claim:rent.expired_brp}}</li></ul>\n<h2 id=\"code\">2. 如果你用share code</h2><ol><li>開上面官方租住權頁，揀<strong>Start now</strong>。用UKVI帳戶連結嘅身份文件同系統提供嘅驗證方法登入。要用租住用途，唔係僱主查工作權嗰個code。</li><li>對清畫面上姓名同移民資料。有錯或睇唔到，就用eVisa教學連結嘅官方帳戶／錯誤支援；唔好自己估到期日。</li><li>產生租住用途code，自己記低系統顯示嘅到期日。只經雙方確認嘅安全方法，向真正業主／代理交code同所需出生日期。</li><li>請對方做業主端正式網上查核。你自己eVisa截圖唔能夠代替對方查核。未用已到期，就返同一租住服務產生新code。</li></ol>\n<h2 id=\"documents\">3. 如果你用文件</h2><p>用公民證明就約好查正本或代理提供嘅認可數碼查核。冇標準公民文件，開<a href=\"https://www.gov.uk/prove-right-to-rent/using-other-documents\" target=\"_blank\" rel=\"noopener noreferrer\">兩份替代文件清單</a>，揀可接受組合，逐份讀內容同日期條件；例如信件可能有近期要求。唔好以為一張駕照就足夠。例如一位冇護照嘅英國公民，可以查清單上有效英國駕照加完整英國出生證明呢個組合，逐份核對官方條件。呢個係兩份文件途徑，唔係話任何出生證明單獨都能證明公民身份。</p><p>用移民文件就先對照官方清單同真正批註。正本喺Home Office手上，要同代理講。唔好改文件、亂作參考編號，亦唔好因為租盤催你就寄去未核實地址。</p>\n<h2 id=\"recovery\">4. 有身份，但攞唔到有效code或文件？</h2><p>請業主睇<a href=\"https://www.gov.uk/check-tenant-right-to-rent-documents/how-to-check\" target=\"_blank\" rel=\"noopener noreferrer\">Home Office業主查核服務指引</a>。例如Home Office保管文件、有未決申請／上訴，或者已獲permission to rent，可能要用呢條補救途徑。業主要有相關Home Office參考編號，並取得真正查核結果；Jaemi唔可以將未決個案當成已批。</p><p>冇code唔等於一定冇合法途徑；反過來，一張申請收件信亦唔等於業主已查核完成。要問清對方用邊項官方查核、仲欠邊一步。</p>\n<h2 id=\"example\">虛構例子，同一句可以改用嘅訊息</h2><p>Mei有eVisa，準備喺英格蘭租樓。代理叫佢畀工作code；佢返租住服務產生正確用途code，私下提供出生日期，保存代理已完成查核嘅確認，唔會公開任何code。</p><blockquote>「請確認呢個英格蘭租約需要邊種證明。我可以提供［租住share code／認可文件正本］。請問用邊個安全方法提交？完成官方查核後可否確認？如果攞唔到code，請查Landlord Checking Service係咪適用。」</blockquote><p>只揀自己真實分支。搬屋之後用<a href=\"/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/\">改地址清單</a>逐個官方記錄處理；<a href=\"/education/zh/topics/settling-in-the-uk/council-tax-when-you-move/\">搬屋Council Tax教學</a>另講住戶稅務帳戶。</p>\n<h2 id=\"finish\">點先算做完？</h2><p>你清楚適用英格蘭途徑，業主已用正確官方方法查核，你亦知道有冇後續要求。租約同查核通訊自己安全保存。產生咗code、畀咗按金或寄咗文件，都唔等於業主已完成查核。</p>",
+      "faqs": [
+        {
+          "q": "全英國租樓都要做？",
+          "a": "{{claim:rent.scope}}"
+        },
+        {
+          "q": "可唔可以用過期BRP證明？",
+          "a": "{{claim:rent.expired_brp}}"
+        },
+        {
+          "q": "BN(O)護照係咪自動等於英國公民證明？",
+          "a": "唔係。{{claim:rent.bno}}"
+        },
+        {
+          "q": "每位英國或愛爾蘭公民都要攞share code？",
+          "a": "唔係。可以用公民文件途徑，或適用嘅認可數碼查核；現行share-code指引另包括部分持數碼居英權證明者。"
+        },
+        {
+          "q": "移民申請未有結果點算？",
+          "a": "請業主按真實參考編號查Landlord Checking Service係咪適用。未決申請本身唔等於已查核或保證獲批。"
+        },
+        {
+          "q": "租樓可唔可以用工作權code？",
+          "a": "要用租住用途服務同code。業主須做正確租住權查核，唔好用僱主查核或eVisa截圖代替。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "登入同使用eVisa"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "搬屋改地址清單"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "搬屋Council Tax"
+        }
+      ]
+    }
+  },
+  "author": "Jaemi N.",
+  "modified": "2026-12-19",
+  "claim_ids": [
+    "rent.adult_scope",
+    "rent.bno",
+    "rent.citizens",
+    "rent.expired_brp",
+    "rent.scope"
+  ]
+}

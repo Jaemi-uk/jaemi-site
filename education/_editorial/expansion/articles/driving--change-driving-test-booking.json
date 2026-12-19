@@ -1,0 +1,149 @@
+{
+  "id": "change-driving-test-booking",
+  "category": "driving",
+  "slug": "change-driving-test-booking",
+  "intent": "Change or cancel an existing GB car test without confusing fees, limits and earlier slots",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland"
+  ],
+  "goal": "Make an informed change and verify the replacement booking",
+  "modified": "2026-12-19",
+  "sources": [
+    {
+      "id": "driving.change",
+      "title": "Change your driving test",
+      "url": "https://www.gov.uk/change-driving-test",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Change limits; notice; documents"
+    },
+    {
+      "id": "driving.cancel",
+      "title": "Cancel your driving test",
+      "url": "https://www.gov.uk/cancel-driving-test",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Refund notice and unavoidable short-notice cases"
+    },
+    {
+      "id": "driving.book",
+      "title": "Book your driving test",
+      "url": "https://www.gov.uk/book-driving-test",
+      "authority": "DVSA",
+      "checked_on": "2026-12-19",
+      "locator": "Who can book; Before you start"
+    },
+    {
+      "id": "driving.ni",
+      "title": "Northern Ireland practical test booking",
+      "url": "https://www.nidirect.gov.uk/services/book-your-practical-driving-test-online",
+      "authority": "nidirect / DVA",
+      "checked_on": "2026-12-19",
+      "locator": "Distinct Northern Ireland service"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Change or cancel a GB driving test booking",
+      "description": "Find an earlier car test, understand change limits and refund notice, and check the new confirmation before abandoning your old plan.",
+      "h1": "Change or cancel a driving test booking in Great Britain",
+      "lead": "Use the official DVSA management service for a booking you already hold. An earlier slot, a free change and a refund are separate questions; check all three before confirming.",
+      "body_html": "<h2>Start with the booking you already have</h2><p>Find your confirmation email, licence number and test reference or theory-pass number. Copy the current centre, date, time and last free-change date into a private note. Do not post the reference in a cancellation group. This guide is for GB car tests; <a href=\"https://www.nidirect.gov.uk/services/book-your-practical-driving-test-online\" target=\"_blank\" rel=\"noopener noreferrer\">Northern Ireland DVA guidance</a> is separate.</p><p>{{claim:driving.gb.self_booking}} {{claim:driving.gb.change_limit}}</p><h2>Decide which task you mean</h2><table><thead><tr><th>Your situation</th><th>Official action</th><th>Check before confirming</th></tr></thead><tbody><tr><td>You can attend, but want a different slot</td><td>Change the existing booking</td><td>Remaining changes, car availability and cost difference</td></tr><tr><td>You no longer need the test</td><td>Cancel it</td><td>Your confirmation’s refund deadline</td></tr><tr><td>Illness or another unavoidable event prevents attendance</td><td>Follow short-notice refund guidance</td><td>Official evidence requirements; eligibility is not automatic</td></tr></tbody></table><h2>Make the change step by step</h2><ol><li>Read <a href=\"https://www.gov.uk/change-driving-test\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK change guidance</a>, then use its Start now sign-in button. For a cancellation, start from <a href=\"https://www.gov.uk/cancel-driving-test\" target=\"_blank\" rel=\"noopener noreferrer\">the cancellation guidance</a> so you see the relevant refund branch.</li><li>Check the booking shown is yours and note the current details. If it cannot be found, stop and check the numbers before attempting another booking.</li><li>Check the current change allowance and free-change deadline. {{claim:driving.gb.notice}} Use the actual last date in your confirmation or signed-in record, not a casual count of calendar days.</li><li>Search for a usable replacement. Check your instructor, vehicle, travel and work or childcare arrangements before confirming. A displayed appointment may disappear before completion.</li><li>Review any extra payment or refund shown for the new slot. A different appointment price and a late-change charge are not the same thing.</li><li>Finish the change, save the new confirmation and check the official record again. Update your diary and car arrangement. Do not keep preparing for the old date.</li></ol><h2>Example: earlier is not always better</h2><p><strong>Fictional example.</strong> Arun has a confirmed appointment and sees an earlier one. His private note shows one change already used. He checks the official deadline and his instructor’s availability before deciding whether the second change is worth using. He does not cancel the existing booking just to see what else is available. After a successful change, he saves the new reference information and replaces the old diary entry.</p><h2>No appointment, website error or unavoidable emergency</h2><p>{{claim:driving.gb.release}} There is no promised slot at a particular centre. Do not share sign-in details with people offering a guaranteed cancellation.</p><p>If you cannot find a replacement, decide whether keeping the existing appointment remains workable. If you need to cancel for a refund, use the official cancellation route before its deadline. Do not assume searching automatically preserves a refund right.</p><p>If illness, injury, bereavement, an overlapping school or college exam, or a stolen licence caused a short-notice problem, read the exact evidence and contact instructions on the official page. Keep evidence private. A request is not the same as an approved refund.</p><h2>Final check before you close the page</h2><p>You should know whether the action changed or cancelled the booking, what happened to the payment and which appointment is now active. If the email and official record disagree, use DVSA support on the guidance page. For a fresh booking use <a href=\"/education/topics/driving/book-practical-driving-test-gb/\" target=\"_blank\" rel=\"noopener noreferrer\">our booking walkthrough</a>; for an upcoming appointment use <a href=\"/education/topics/driving/driving-test-day-checklist/\" target=\"_blank\" rel=\"noopener noreferrer\">the test-day checklist</a>. If you are rebooking after a fail, check <a href=\"/education/topics/driving/failed-driving-test-next-steps/\" target=\"_blank\" rel=\"noopener noreferrer\">the separate retest rules</a>.</p>",
+      "faqs": [
+        {
+          "q": "How often can I change a car test?",
+          "a": "{{claim:driving.gb.change_limit}}"
+        },
+        {
+          "q": "Does a weekend count towards the free-change notice?",
+          "a": "{{claim:driving.gb.notice}} Use the deadline shown in your own confirmation."
+        },
+        {
+          "q": "Is there a DVSA cancellation waiting list?",
+          "a": "No. Earlier slots can appear when someone changes or cancels; you must check availability through the official service."
+        },
+        {
+          "q": "Should I cancel my old booking before searching?",
+          "a": "Do not cancel simply to browse. Use the change route for a booking you want to move; cancellation may leave you without any appointment."
+        },
+        {
+          "q": "Will illness always get me a refund?",
+          "a": "No. Follow the official short-notice criteria, evidence and contact process; approval depends on the case."
+        },
+        {
+          "q": "What proves the change worked?",
+          "a": "The official record and new confirmation show the same replacement appointment, and you have updated the diary and vehicle arrangement."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/book-practical-driving-test-gb/",
+          "label": "Book your own test"
+        },
+        {
+          "path": "topics/driving/driving-test-day-checklist/",
+          "label": "Prepare for the appointment"
+        },
+        {
+          "path": "topics/driving/failed-driving-test-next-steps/",
+          "label": "Understand retesting"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國路試點樣改期、搵早期或者取消",
+      "description": "分清楚路試改期次數、免費改期通知期同取消退款；逐步用DVSA正式服務，完成後核對新考期。包括搵早期、冇位同緊急退款分支。",
+      "h1": "英國路試點樣改期、搵早期或者取消",
+      "lead": "已經有DVSA考期，就由管理現有報名開始。早啲有位、可唔可以免費改，同埋取消有冇退款，係三條唔同問題，要確認之前逐樣對。",
+      "body_html": "<h2>先搵返你而家個報名</h2><p>攞返確認電郵、車牌號碼，同考試參考號碼或者理論試合格號碼。私人抄低現有考場、日期、時間同最後免費改期日，唔好將參考號碼擺上取消考期群組。呢篇係大不列顛私家車路試；北愛要用<a href=\"https://www.nidirect.gov.uk/services/book-your-practical-driving-test-online\" target=\"_blank\" rel=\"noopener noreferrer\">DVA本身嘅指引</a>。</p><p>{{claim:driving.gb.self_booking}} {{claim:driving.gb.change_limit}}</p><h2>你其實想做邊一樣？</h2><table><thead><tr><th>情況</th><th>正式操作</th><th>確認前要對</th></tr></thead><tbody><tr><td>仍然想考，只係想另一個時段</td><td>更改現有報名</td><td>仲有幾多次、架車得唔得、價錢差額</td></tr><tr><td>唔再需要呢個試</td><td>取消</td><td>自己確認電郵寫嘅退款限期</td></tr><tr><td>病咗或者有無法避免嘅事，去唔到</td><td>按短期通知退款指引申請</td><td>官方證明要求，唔係提出就一定批</td></tr></tbody></table><h2>逐步改期</h2><ol><li>先讀<a href=\"https://www.gov.uk/change-driving-test\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK改期指引</a>，再由Start now入DVSA登入服務。想取消就由<a href=\"https://www.gov.uk/cancel-driving-test\" target=\"_blank\" rel=\"noopener noreferrer\">取消指引</a>開始，睇啱退款分支。</li><li>確認畫面係自己個報名，抄低原有資料。搵唔到就停低對號碼，唔好即刻另外報一個。</li><li>查餘下可改次數同免費改期限期。{{claim:driving.gb.notice}} 要用確認電郵或者登入記錄寫嘅最後日期，唔好隨手用日曆日數。</li><li>搵一個真係用到嘅新時段。確認之前對好師傅、車、交通、返工或者湊小朋友安排。畫面見到嘅位，完成前仍可能冇咗。</li><li>睇清楚新考期顯示嘅補款或退款。考期本身價錢唔同，同太遲改期要再畀錢，唔係同一回事。</li><li>完成後保存新確認，再查官方記錄。更新日程表同用車安排，唔好仲跟住舊日期準備。</li></ol><h2>例子：早啲唔一定適合啲</h2><p><strong>虛構例子。</strong> 阿朗已有確認考期，又見到一個早啲嘅位。佢私人筆記寫住自己已改過一次，所以先對官方限期同師傅時間，再決定值唔值得用埋第二次。佢唔會為咗睇有咩位，先取消咗原本個報名。成功改好後，就保存新確認，換走日程表舊記錄。</p><h2>冇位、網站錯誤，或者突然去唔到</h2><p>{{claim:driving.gb.release}} 冇人可以保證某個考場一定有位；唔好將登入資料交畀聲稱包搵到取消位嘅人。</p><p>搵唔到另一個時段，就先決定舊考期仲用唔用得。如果確實要取消退款，記得喺官方限期前做，唔好以為一路搜尋就會幫你保留退款權利。</p><p>如果係疾病、受傷、喪親、學校或學院考試撞期，或者車牌被偷，去官方短期通知一節睇證明同聯絡指示。文件私人交，提出要求唔等於已批退款。</p><h2>關網站前，最後對一次</h2><p>你應該知道自己係改期定取消咗、款項點處理、依家邊個考期有效。新電郵同官方記錄唔一致，就用指引入面嘅DVSA支援。重新報名可以睇<a href=\"/education/zh/topics/driving/book-practical-driving-test-gb/\" target=\"_blank\" rel=\"noopener noreferrer\">自己報路試步驟</a>；考試快到就用<a href=\"/education/zh/topics/driving/driving-test-day-checklist/\" target=\"_blank\" rel=\"noopener noreferrer\">當日清單</a>。未合格後重考，要另外查<a href=\"/education/zh/topics/driving/failed-driving-test-next-steps/\" target=\"_blank\" rel=\"noopener noreferrer\">重考規則</a>。</p>",
+      "faqs": [
+        {
+          "q": "私家車路試可以改幾多次？",
+          "a": "{{claim:driving.gb.change_limit}}"
+        },
+        {
+          "q": "星期六日計唔計免費改期通知期？",
+          "a": "{{claim:driving.gb.notice}} 最後以自己確認電郵嘅日期核對。"
+        },
+        {
+          "q": "DVSA有冇取消位候補名單？",
+          "a": "冇。其他人改期或者取消時可能放返早啲嘅位，要用官方服務查。"
+        },
+        {
+          "q": "係咪要先取消舊考期，先睇到其他位？",
+          "a": "唔好純粹為咗睇位就取消。有報名想搬去另一日，用改期途徑；取消咗可能變成完全冇考期。"
+        },
+        {
+          "q": "病咗一定有退款？",
+          "a": "唔一定，要跟官方短期通知條件、證明同聯絡程序，由個別情況決定。"
+        },
+        {
+          "q": "點知真係改成功？",
+          "a": "官方記錄同新確認顯示同一個新考期，你亦已經更新日程表同考試用車安排。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/book-practical-driving-test-gb/",
+          "label": "自己報路試"
+        },
+        {
+          "path": "topics/driving/driving-test-day-checklist/",
+          "label": "準備考試當日"
+        },
+        {
+          "path": "topics/driving/failed-driving-test-next-steps/",
+          "label": "了解重考規則"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "driving.gb.change_limit",
+    "driving.gb.notice",
+    "driving.gb.release",
+    "driving.gb.self_booking"
+  ]
+}
