@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];EDU=ROOT/'education'
 subprocess.run([sys.executable,str(HERE/'qa_fundamentals.py'),str(EDU)],check=True)
 urls=re.findall(r'<loc>(.*?)</loc>',(EDU/'sitemap.xml').read_text());urls=[u for u in urls if u.startswith('https://jaemispace.com/education/')];from expansion import frozen_registry
 baseline,plan=frozen_registry();expected_urls=set(baseline['indexable_urls'])|{u for a in plan['articles']for u in a['urls']}
-assert len(expected_urls)==172 and len(urls)==172 and len(set(urls))==172 and set(urls)==expected_urls,'Exact baseline108 plus explicit64 coverage required'
+assert len(expected_urls)==186 and len(urls)==186 and len(set(urls))==186 and set(urls)==expected_urls,'Exact baseline108 plus explicit78 coverage required'
 plain=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',s))).strip();articles=0;faq_count=0;script_count=0
 for url in urls:
  path=url.replace('https://jaemispace.com/','')+'index.html';p=ROOT/path;page=p.read_text()
@@ -39,8 +39,9 @@ for url in urls:
   internal=re.findall(r'<a[^>]+href="((?:https://jaemispace.com)?/education/[^"]+)"[^>]+target="_blank"',body)
   assert internal,'No contextual internal teaching link '+path
   assert any('/zh/'in u for u in internal)if'/zh/'in path else any('/zh/'not in u for u in internal),'No same-language teaching link '+path
-assert articles==150,'86originalarticlepages+64newlocalearticlepages mustremain'
+assert articles==164,'86originalarticlepages+78newlocalearticlepages mustremain'
 subprocess.run([sys.executable,str(HERE/'check_expansion.py')],check=True)
+subprocess.run([sys.executable,str(HERE/'check_article_identity.py')],check=True)
 for path in ['education/index.html','education/zh/index.html']:
  page=(ROOT/path).read_text()
  assert 'practicalTasks'not in page and 'task-chooser'not in page,'Removed question block must not return'

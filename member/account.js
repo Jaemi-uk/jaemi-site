@@ -35,7 +35,10 @@ function rememberMemberOrigin(a) {
   try {
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin || !/^\/member(?:\/zh)?\/?$/.test(u.pathname)) return;
-    if (!u.searchParams.has("return")) u.searchParams.set("return", here());
+    if (a.hasAttribute("data-member-current")) {
+      u.searchParams.set("next", here());
+      u.searchParams.set("return", here());
+    } else if (!u.searchParams.has("return")) u.searchParams.set("return", here());
     a.href = u.href;
   } catch (_) {}
 }

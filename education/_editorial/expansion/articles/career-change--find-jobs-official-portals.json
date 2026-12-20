@@ -2,14 +2,14 @@
   "id": "career.find-jobs-official-portals",
   "category": "career-change",
   "slug": "find-jobs-official-portals",
-  "intent": "Find an official regional job-search route and create a verified shortlist, not an application",
+  "intent": "Choose two suitable UK/US job-search routes, reproduce a filtered query, verify recruiter and complete or accurately record the correct application branch",
   "jurisdiction": [
     "UnitedKingdom: GreatBritain andNorthernIreland separate",
     "UnitedStates: general/state andfederal separate",
     "Taiwan: officialemploymentportal"
   ],
-  "goal": "Save a source-linked shortlist with eligibility unknowns and next actions",
-  "modified": "2026-12-19",
+  "goal": "Reader can select two channels, save an exact query, recognise suspicious offers and distinguish bookmarks/drafts/external handoffs from confirmed submissions; practice may remain fictional and private",
+  "modified": "2026-12-20",
   "sources": [
     {
       "id": "gov-jobs",
@@ -74,105 +74,422 @@
       "authority": "Taiwan Ministry of Labor, Workforce Development Agency",
       "locator": "Canonical redirected homepage opened: keyword fields and 找工作 link; downstream official jobpage opened once byclick but repeatfetchunavailable; use stableentry",
       "checked_on": "2026-12-19"
+    },
+    {
+      "id": "indeed-tools",
+      "title": "Indeed job-seeker tools FAQ",
+      "url": "https://www.indeed.com/workers/cs",
+      "authority": "Indeed",
+      "checked_on": "2026-12-20",
+      "locator": "Basic search/account/apply free; feature eligibility; visibility; limited application tracking"
+    },
+    {
+      "id": "indeed-filters",
+      "title": "Improving your job searches",
+      "url": "https://www.indeed.com/help/job-seekers/articles/204488950-improving-your-job-searches-tips-and-help?co=GB&hl=en",
+      "authority": "Indeed",
+      "checked_on": "2026-12-20",
+      "locator": "Keywords/postcode; Pay, Work setting, Work area, Job type, Education level, Date posted; vary by search/location"
+    },
+    {
+      "id": "reed-search",
+      "title": "Searching help",
+      "url": "https://www.reed.co.uk/help/searching",
+      "authority": "Reed.co.uk",
+      "checked_on": "2026-12-20",
+      "locator": "What/Where, keyword operators, local signed-out saving, alerts; older Shortlist wording differs from current Saved jobs"
+    },
+    {
+      "id": "reed-current",
+      "title": "Current public search",
+      "url": "https://www.reed.co.uk/",
+      "authority": "Reed.co.uk",
+      "checked_on": "2026-12-20",
+      "locator": "What, Where, Distance, Search jobs, Saved jobs; paid courses separate"
+    },
+    {
+      "id": "reed-results",
+      "title": "Current public results",
+      "url": "https://www.reed.co.uk/jobs",
+      "authority": "Reed.co.uk",
+      "checked_on": "2026-12-20",
+      "locator": "Salary range and Job type controls; actual listings not reused as examples"
+    },
+    {
+      "id": "reed-apply",
+      "title": "Applying for jobs help",
+      "url": "https://www.reed.co.uk/help/applying",
+      "authority": "Reed.co.uk",
+      "checked_on": "2026-12-20",
+      "locator": "Apply now, View this CV, Change CV; replaced default CV; confirmation and external redirect; Jobs applied for"
+    },
+    {
+      "id": "reed-profile",
+      "title": "Profile help",
+      "url": "https://www.reed.co.uk/help/profile",
+      "authority": "Reed.co.uk",
+      "checked_on": "2026-12-20",
+      "locator": "Profile/CV recruiter access; contact preferences; account deactivation"
+    },
+    {
+      "id": "total-help",
+      "title": "Help and support",
+      "url": "https://www.totaljobs.com/about/help-and-support/",
+      "authority": "Totaljobs",
+      "checked_on": "2026-12-20",
+      "locator": "Job advertising site not consultancy; My applications, My job alerts, Profile visibility, Not searchable; one-click CV consent"
+    },
+    {
+      "id": "total-terms",
+      "title": "Jobseeker terms",
+      "url": "https://www.totaljobs.com/about/terms-and-conditions/",
+      "authority": "Totaljobs / Stepstone Group UK",
+      "checked_on": "2026-12-20",
+      "locator": "Some services without registration; account features; no accuracy/eligibility guarantee; one third-party application flow without registration"
+    },
+    {
+      "id": "linkedin-search",
+      "title": "Search for jobs on LinkedIn",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a511260",
+      "authority": "LinkedIn",
+      "checked_on": "2026-12-20",
+      "locator": "Jobs, Search bar, Save; Easy Apply vs external Apply; alerts"
+    },
+    {
+      "id": "linkedin-filters",
+      "title": "Filter and sort job search results",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a507441/filter-and-sort-job-search-results",
+      "authority": "LinkedIn",
+      "checked_on": "2026-12-20",
+      "locator": "Location, Date posted, Company, Experience level, Employment type; personalisation"
+    },
+    {
+      "id": "linkedin-premium",
+      "title": "Premium Career subscription",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a7474394",
+      "authority": "LinkedIn",
+      "checked_on": "2026-12-20",
+      "locator": "Optional subscription, additional filters; trial eligibility and automatic paid conversion"
+    },
+    {
+      "id": "prospects-jobs",
+      "title": "Graduate job listings",
+      "url": "https://www.prospects.ac.uk/browse-graduate-jobs/all-sectors/all-locations",
+      "authority": "Prospects / Jisc",
+      "checked_on": "2026-12-20",
+      "locator": "Graduate scheme/job/work experience/apprenticeship categories; advanced graduate search link; vacancies vary"
+    },
+    {
+      "id": "prospects-advice",
+      "title": "How to find a job",
+      "url": "https://www.prospects.ac.uk/careers-advice/getting-a-job/how-to-find-a-job/",
+      "authority": "Prospects / Jisc",
+      "checked_on": "2026-12-20",
+      "locator": "Industry/job type/location/salary filters; multiple search routes"
+    },
+    {
+      "id": "caterer-account",
+      "title": "Help and support",
+      "url": "https://www.caterer.com/about/help-and-support",
+      "authority": "Caterer",
+      "checked_on": "2026-12-20",
+      "locator": "Public help and support page verified in root Chrome; exact registration/application screen not certified"
+    },
+    {
+      "id": "caterer-home",
+      "title": "Hospitality job search",
+      "url": "https://www.caterer.com/",
+      "authority": "Caterer",
+      "checked_on": "2026-12-20",
+      "locator": "Hospitality route; fine filters/free-service promises withheld"
+    },
+    {
+      "id": "sains-jobs",
+      "title": "Search jobs",
+      "url": "https://www.sainsburys.jobs/jobs/",
+      "authority": "Sainsbury’s",
+      "checked_on": "2026-12-20",
+      "locator": "Location, Professional Area, Keywords/Search Jobs, Search; Full time, Part time, Fixed-term"
+    },
+    {
+      "id": "sains-help",
+      "title": "Application help",
+      "url": "https://www.sainsburys.jobs/",
+      "authority": "Sainsbury’s",
+      "checked_on": "2026-12-20",
+      "locator": "Enter application help from employer entry; external ATS must be linked by employer, not judged by same-domain rule"
+    },
+    {
+      "id": "jobs-fe",
+      "title": "Further education Jobs by Email guide",
+      "url": "https://career-advice.jobs.ac.uk/help/how-to-set-up-jobs-by-email-for-roles-in-further-education/",
+      "authority": "jobs.ac.uk / University of Warwick",
+      "checked_on": "2026-12-20",
+      "locator": "FE jobs at jobs.ac.uk; Jobs by Email account; root search/help retrieval failed"
+    },
+    {
+      "id": "jobs-search",
+      "title": "Jobseeker help",
+      "url": "https://www.jobs.ac.uk/help/jobseeker",
+      "authority": "jobs.ac.uk",
+      "checked_on": "2026-12-20",
+      "locator": "Academic/research/professional-services job route; do not certify exact filters"
+    },
+    {
+      "id": "hays-help",
+      "title": "Customer services and jobseeker FAQs",
+      "url": "https://www.hays.co.uk/faqs/customer-services",
+      "authority": "Hays UK",
+      "checked_on": "2026-12-20",
+      "locator": "Search/refine profession/location; account alerts/saved jobs; consultant route; FAQ has legacy browser/file-limit text excluded"
+    },
+    {
+      "id": "hays-scam",
+      "title": "Recruitment scam alert",
+      "url": "https://www.haysplc.com/site-services/scam-alert",
+      "authority": "Hays plc",
+      "checked_on": "2026-12-20",
+      "locator": "Never asks candidates to pay to secure job; no training/equipment/placement payment request"
+    },
+    {
+      "id": "handshake-account",
+      "title": "Creating an account and logging in",
+      "url": "https://support.joinhandshake.com/hc/en-us/articles/33030361149463-Creating-an-Account-and-Logging-In-to-Handshake",
+      "authority": "Handshake",
+      "checked_on": "2026-12-20",
+      "locator": "School credentials/approval; Continue without a school; restricted school features; email/phone verification"
+    },
+    {
+      "id": "handshake-search",
+      "title": "Searching for jobs and internships",
+      "url": "https://support.joinhandshake.com/hc/en-us/articles/218693408-Searching-for-Jobs-and-Internships",
+      "authority": "Handshake",
+      "checked_on": "2026-12-20",
+      "locator": "Jobs, Location/radius, Full-time job, Internship, Part-time, All Filters; school-dependent access"
+    },
+    {
+      "id": "snag-faq",
+      "title": "Job seeker FAQ",
+      "url": "https://www.snagajob.com/faq",
+      "authority": "Snagajob",
+      "checked_on": "2026-12-20",
+      "locator": "Profile/email; Apply Now, Submit Application; external employer completion; My Applications recovery"
+    },
+    {
+      "id": "snag-filters",
+      "title": "Search filters",
+      "url": "https://www.snagajob.com/blog/post/find-perfect-job-with-snagajobs-new-search-filters",
+      "authority": "Snagajob",
+      "checked_on": "2026-12-20",
+      "locator": "Keyword/ZIP, Schedule, Experience required, Distance, Pay range; verified employer pay vs estimate labels"
+    },
+    {
+      "id": "snag-home",
+      "title": "Hourly job search",
+      "url": "https://www.snagajob.com/",
+      "authority": "Snagajob",
+      "checked_on": "2026-12-20",
+      "locator": "Free profile advertised; no universal paid-extra claim"
+    },
+    {
+      "id": "culinary-faq",
+      "title": "Frequently asked questions",
+      "url": "https://culinaryagents.com/resources/faq",
+      "authority": "Culinary Agents",
+      "checked_on": "2026-12-20",
+      "locator": "Personal profile free; indexed Apply Now/Submit Application; full body and interaction not verified"
+    },
+    {
+      "id": "culinary-search",
+      "title": "Hospitality search",
+      "url": "https://culinaryagents.com/search/jobs",
+      "authority": "Culinary Agents",
+      "checked_on": "2026-12-20",
+      "locator": "Distance, Compensation, Job Type, Schedule, category; do not certify exact screen"
+    },
+    {
+      "id": "dice-home",
+      "title": "Tech job search",
+      "url": "https://www.dice.com/",
+      "authority": "Dice",
+      "checked_on": "2026-12-20",
+      "locator": "Tech-specific roles; Create your free profile; no current fine filter or application screen certified"
+    },
+    {
+      "id": "walmart-hiring",
+      "title": "Hiring process",
+      "url": "https://careers.walmart.com/us/en/home/resources/hiring-process",
+      "authority": "Walmart",
+      "checked_on": "2026-12-20",
+      "locator": "Job history required; CV not universally required; hourly saved drafts branch; required assessments plus completion screen; role-dependent sponsorship"
+    },
+    {
+      "id": "robert-jobs",
+      "title": "Find jobs",
+      "url": "https://www.roberthalf.com/us/en/find-jobs",
+      "authority": "Robert Half US",
+      "checked_on": "2026-12-20",
+      "locator": "Free jobseeker search/apply/upload/recruiter; contract/contract-to-hire/fulltime; conditional client interest; no response guarantee"
+    },
+    {
+      "id": "glass-apply",
+      "title": "How to apply to jobs on Glassdoor",
+      "url": "https://help.glassdoor.com/GD_RedirectPage?startURL=%2Farticle%2FHow-to-apply-to-jobs-on-Glassdoor%2Fen_US%2FFind_a_Job",
+      "authority": "Glassdoor",
+      "checked_on": "2026-12-20",
+      "locator": "Browse jobs, Easy Apply requires connected Indeed/Glassdoor; Apply on employer site"
+    },
+    {
+      "id": "glass-access",
+      "title": "Indeed and Glassdoor for job seekers",
+      "url": "https://www.indeed.com/career-advice/finding-a-job/glassdoor-and-indeed-for-job-seekers",
+      "authority": "Indeed (affiliated platform)",
+      "checked_on": "2026-12-20",
+      "locator": "Employer research; some content contribution-gated; shared profile; do not invent reviews or promise anonymity"
+    },
+    {
+      "id": "zip-home",
+      "title": "Job-seeker entry",
+      "url": "https://www.ziprecruiter.com/",
+      "authority": "ZipRecruiter",
+      "checked_on": "2026-12-20",
+      "locator": "Create Free Account; Continue with Email; job alerts agreement; Search Jobs; employer Post a Job separate; homepage is not search form"
+    },
+    {
+      "id": "zip-terms",
+      "title": "Global terms: job-seeker services",
+      "url": "https://www.ziprecruiter.com/terms?layout=left",
+      "authority": "ZipRecruiter",
+      "checked_on": "2026-12-20",
+      "locator": "Search/applications/alerts availability; profile sharing/privacy; no exact filter/Quick Apply label claimed"
+    },
+    {
+      "id": "ftc-scams",
+      "title": "Job scams",
+      "url": "https://consumer.ftc.gov/articles/job-scams",
+      "authority": "US Federal Trade Commission",
+      "checked_on": "2026-12-20",
+      "locator": "Pay-for-job/fake cheque/reshipping; independently verify; payment recovery; ReportFraud; advice published March2023, retrieved now"
+    },
+    {
+      "id": "reed-register-gateway",
+      "title": "Reed public Register CV gateway",
+      "url": "https://www.reed.co.uk/account/SignIn?reg=true",
+      "authority": "Reed.co.uk",
+      "checked_on": "2026-12-20",
+      "locator": "Current official homepage Register CV link resolves to this URL. Destination body unavailable to public web reader; account fields/access not tested."
     }
   ],
   "locales": {
     "en": {
-      "title": "Find jobs through official portals",
-      "description": "Start a job search through official UK, US and Taiwan routes. Choose the right service, record a shortlist and verify the employer before applying.",
-      "h1": "Find jobs through official portals",
-      "lead": "Choose the country where you want to work before choosing a portal. An official job board helps you find a listing; it does not prove that you qualify or that an offer is genuine.",
-      "body_html": "<h2>Prepare a search you can actually use</h2>\n<p>This guide is for local citizens, long-term residents, returners and people considering a move. Your reading language does not choose your employment country. Start with one country, one job family and a realistic location or travel area. “Remote” does not automatically mean you can work from any country.</p>\n<p>Have a private note ready with these columns: role, employer, official listing URL, location, pay basis, required experience, eligibility, closing information and next action. Keep identity numbers and documents out of the note. You can browse and build a shortlist before deciding whether an application account is needed.</p>\n<h2>Pick the correct regional branch</h2>\n<table><thead><tr><th>Where you want to work</th><th>Official entry</th><th>What to check first</th></tr></thead><tbody>\n<tr><td>England, Scotland or Wales</td><td><a href=\"https://www.gov.uk/find-a-job\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK Find a job</a> → <a href=\"https://www.jobs.service.gov.uk/jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Work Hub job search</a></td><td>{{claim:uk.find_job.nation_scope}}</td></tr>\n<tr><td>Northern Ireland</td><td><a href=\"https://www.jobapplyni.com/\" target=\"_blank\" rel=\"noopener noreferrer\">JobApplyNI</a> and <a href=\"https://www.nidirect.gov.uk/articles/finding-job\" target=\"_blank\" rel=\"noopener noreferrer\">nidirect job-search guidance</a></td><td>Use the NI service, with its own search and application instructions.</td></tr>\n<tr><td>United States: general and state routes</td><td><a href=\"https://www.usa.gov/job-help\" target=\"_blank\" rel=\"noopener noreferrer\">USAGov job-search directory</a></td><td>Choose general job resources or your state government's careers route.</td></tr>\n<tr><td>United States: federal employment</td><td><a href=\"https://www.usajobs.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">USAJOBS</a> and <a href=\"https://usajobshelp.opm.gov/hc/en-us\" target=\"_blank\" rel=\"noopener noreferrer\">official help</a></td><td>{{claim:us.usajobs.federal_scope}}</td></tr>\n<tr><td>Taiwan</td><td><a href=\"https://www.taiwanjobs.gov.tw/Internet/Index/index.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">TaiwanJobs 台灣就業通</a></td><td>Use 找工作; distinguish vacancy search from 找課程 training search.</td></tr>\n</tbody></table>\n<p>These are selected official starting routes, not an exhaustive worldwide directory. If your country is not listed, use its responsible public employment service. Do not borrow another country's eligibility assumptions.</p>\n<h2>Search, inspect and record in six steps</h2>\n<ol>\n<li><strong>Open the official entry above.</strong> Check the domain before entering details. Do not start from a sponsored message offering to create a job account for a fee.</li>\n<li><strong>Enter one ordinary job term and one location.</strong> Work Hub shows “What job are you looking for?” and “City or postcode”. JobApplyNI offers Keyword and Area Location. USAJOBS has job/keyword and location fields. On TaiwanJobs, use the job-search keyword and work-location controls under 找工作. Labels may change; use the official help if the screen differs.</li>\n<li><strong>Start broad, then refine.</strong> Try a nearby title if your first term gives nothing. Review actual hours, location and pay period rather than relying on a search-result headline. If the interface offers filters, change one at a time so you know what removed results.</li>\n<li><strong>Open a whole listing.</strong> Read duties, mandatory qualifications, working arrangements, who can apply and submission instructions. Federal US posts can have hiring-path and document requirements; do not use a general CV template to override the announcement.</li>\n<li><strong>Verify the employer and application destination.</strong> Follow the official listing route, then independently find the employer's own careers page when possible. A copied logo or convincing recruiter email is not proof. Read <a href=\"/education/topics/career-change/recognise-job-offer-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">the job-offer scam checks</a> before sharing documents.</li>\n<li><strong>Save a next action.</strong> Record “eligible to investigate”, “clarify requirement”, or “not suitable”, with a reason. Search results and a saved listing are not an application. If you later apply, keep the exact submitted version and genuine acknowledgement.</li>\n</ol>\n<h2>Worked example: build a shortlist, not a wish list</h2>\n<p>Fictional example: Rowan wants administrative support work within a manageable journey. Rowan searches an official local portal for “office assistant”, then tries “administration assistant”. No claim is made that these vacancies currently exist.</p>\n<table><thead><tr><th>Fictional listing</th><th>Evidence recorded</th><th>Next action</th></tr></thead><tbody>\n<tr><td>Office support A</td><td>Location and hours fit; spreadsheet experience preferred</td><td>Check the employer and tailor the CV</td></tr>\n<tr><td>Office support B</td><td>Mandatory qualification unclear</td><td>Ask the verified recruitment contact before applying</td></tr>\n<tr><td>“Remote admin” message</td><td>No official listing; requests a training deposit</td><td>Pause; verify independently, do not pay</td></tr>\n</tbody></table>\n<p>The useful result is a reasoned shortlist, not the largest number of saved adverts. To compare the actual work before retraining, use <a href=\"/education/topics/career-change/test-career-change-six-job-adverts/\" target=\"_blank\" rel=\"noopener noreferrer\">our job-advert comparison method</a>. For a suitable vacancy, <a href=\"/education/topics/career-change/tailor-cv-to-job-description/\" target=\"_blank\" rel=\"noopener noreferrer\">map its requirements to your evidence</a>.</p>\n<h2>If the search or service does not work</h2>\n<p>No results can mean a narrow term, a location restriction or a temporary service problem. It does not prove there are no jobs. Remove one filter, try a related title and revisit the official directory. A site may need JavaScript or offer public employment-office help; use its own help route rather than an unofficial mirror requesting identity documents.</p>\n<p>If account creation appears, first check whether it is needed to apply or only to save searches. Use the provider's genuine registration route and retain your own copy. We have not created an account or tested an application for you. If a posting is closed, find a current listing rather than editing an old deadline in your note.</p>\n<p>Before an international move, check work permission, professional registration, tax and where the work must physically be done through the relevant official routes. A portal listing does not offer visa sponsorship unless the employer actually says so. Ask about an unclear requirement; do not assume a local citizen or a newcomer has the same eligibility for every post.</p>\n<h2>Your completion point</h2>\n<p>You can reopen the genuine listings, explain why each is suitable or uncertain, and name the exact next action. The private shortlist has a source URL and checked requirements. No payment, identity upload or application is needed to complete this learning task.</p>",
+      "title": "Where to find jobs: UK and US",
+      "description": "Choose useful job boards, specialist sites, employers and recruiters. Follow UK and US search examples, spot scams and finish the right application route.",
+      "h1": "Where to find jobs in the UK and US",
+      "lead": "Choose two routes that suit your work, save a repeatable search, verify the employer and check what counts as a completed application.",
+      "body_html": "<h2>Choose two routes that fit your search</h2>\n<p>Looking for work in the UK or US? Start with one broad job board and one route that fits your work: a specialist site, a direct employer or a recruiter. This guide is for local citizens, established residents, career changers and people considering a move. Choose the work country separately from your reading language. These are useful starting choices, not a ranking or a promise that any site has a suitable vacancy today.</p>\n<p>Before searching, write down your target role, acceptable travel area, available hours and non-negotiable requirements. Have an email address you can access, an honest CV or résumé, and your work-history dates ready before applying. A phone can start the search; choose a device on which you can inspect documents comfortably. You do not need to upload a passport, bank details or an identity number to practise searching.</p>\n<p>A <strong>job board</strong> advertises vacancies from other organisations. A <strong>recruitment agency</strong> can represent employers and discuss a match with you. A <strong>direct-employer page</strong> is the employer’s own recruitment entry. A website being the platform’s official site does not turn its advertisements into government-approved jobs.</p>\n<h2>UK: choose by the kind of work</h2>\n<div class=\"job-platform-grid\" data-job-platform-region=\"uk\"><section class=\"job-platform\"><h3><a href=\"https://uk.indeed.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed</a></h3><p><b>Best for: </b>General vacancies</p><p><b>How to use and check: </b>Search a title or skill and postcode. Refine by Job type, Pay, Work setting or Date posted when offered. {{claim:jobs.indeed.basic_free}} <a href=\"https://www.indeed.com/help/job-seekers/articles/204488950-improving-your-job-searches-tips-and-help?co=GB&amp;hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed search and filter help</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.reed.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Reed</a></h3><p><b>Best for: </b>General board, direct employers and agencies</p><p><b>How to use and check: </b>Use What, Where and Distance. Read who is advertising. Check the chosen CV before applying; buying a course is a separate decision. <a href=\"https://www.reed.co.uk/help/applying\" target=\"_blank\" rel=\"noopener noreferrer\">Reed application and CV help</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.totaljobs.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Totaljobs</a></h3><p><b>Best for: </b>Another general board</p><p><b>How to use and check: </b>Useful alongside a specialist or direct-employer route. Account tools include My job alerts and My applications. Check Profile visibility before uploading a CV. This is a job-advertising site, not a personal recruitment consultancy. <a href=\"https://www.totaljobs.com/about/help-and-support/\" target=\"_blank\" rel=\"noopener noreferrer\">Totaljobs account and application help</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.linkedin.com/jobs/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn Jobs</a></h3><p><b>Best for: </b>Professional roles and networking</p><p><b>How to use and check: </b>Try Location, Company, Experience level and Employment type. Easy Apply stays on LinkedIn; Apply sends you elsewhere. {{claim:jobs.linkedin.premium_optional}} <a href=\"https://www.linkedin.com/help/linkedin/answer/a511260\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn job-search and application help</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.prospects.ac.uk/browse-graduate-jobs/all-sectors/all-locations\" target=\"_blank\" rel=\"noopener noreferrer\">Prospects</a></h3><p><b>Best for: </b>Graduate schemes, entry routes and work experience</p><p><b>How to use and check: </b>Choose the opportunity type and open its full requirements. Check graduation/cohort rules, location, pay and any programme costs. A graduate label does not make everyone eligible. <a href=\"https://www.prospects.ac.uk/browse-graduate-jobs/all-sectors/all-locations\" target=\"_blank\" rel=\"noopener noreferrer\">Prospects graduate opportunities</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.caterer.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Caterer</a></h3><p><b>Best for: </b>Hospitality, hotel and catering jobs</p><p><b>How to use and check: </b>Try the role and destination, then read shifts, employer and application instructions. Use its own account help if prompted to register; do not assume one hotel group account covers every advertiser. <a href=\"https://www.caterer.com/about/help-and-support\" target=\"_blank\" rel=\"noopener noreferrer\">Caterer help and support</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.sainsburys.jobs/jobs/\" target=\"_blank\" rel=\"noopener noreferrer\">Sainsbury’s careers</a></h3><p><b>Best for: </b>Direct retail and other employer vacancies</p><p><b>How to use and check: </b>Use Location, Professional Area and Keywords; Full time, Part time and Fixed-term are shown. Open the exact store or team role. Continue only through an application destination linked by this employer site. <a href=\"https://www.sainsburys.jobs/jobs/\" target=\"_blank\" rel=\"noopener noreferrer\">Sainsbury’s job-search controls</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.jobs.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">jobs.ac.uk</a></h3><p><b>Best for: </b>Academic, research, university support and further education</p><p><b>How to use and check: </b>Check the actual role: a university administrator is different from a research fellowship. Use the employer’s qualification requirements, not an assumption that every vacancy needs a doctorate. Jobs by Email has an account route. <a href=\"https://career-advice.jobs.ac.uk/help/how-to-set-up-jobs-by-email-for-roles-in-further-education/\" target=\"_blank\" rel=\"noopener noreferrer\">jobs.ac.uk education job-alert guide</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.hays.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Hays</a></h3><p><b>Best for: </b>Recruitment consultant route</p><p><b>How to use and check: </b>Search by role, profession and location, or contact an office through its official locator. Tell the consultant your requirements and ask who would employ and pay you. Hays says it never asks candidates to pay to secure a job. <a href=\"https://www.haysplc.com/site-services/scam-alert\" target=\"_blank\" rel=\"noopener noreferrer\">Hays recruitment scam guidance</a></p></section></div>\n<p>For local retail work, pairing Indeed or Reed with Sainsbury’s direct careers page is more focused than opening every professional network. For a graduate role, try Prospects alongside the actual employer’s early-careers page. For a researcher or university administrator, add jobs.ac.uk. Do not assume an agency advert and a direct advert are different jobs: compare employer, location and reference before applying twice.</p>\n<h2>US: choose by the kind of work</h2>\n<div class=\"job-platform-grid\" data-job-platform-region=\"us\"><section class=\"job-platform\"><h3><a href=\"https://www.indeed.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed</a></h3><p><b>Best for: </b>General vacancies</p><p><b>How to use and check: </b>Start with a role and city, state or ZIP. Check location, hours and the pay period. Use the same basic-cost limits stated above; the exact tools and filters can vary. <a href=\"https://www.indeed.com/workers/cs\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed job-seeker tools and costs</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.linkedin.com/jobs/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn Jobs</a></h3><p><b>Best for: </b>Professional roles and contacts</p><p><b>How to use and check: </b>Set the US location explicitly. Check Company, Experience level and Employment type. The Easy Apply/external Apply split and optional Premium limits above still matter. <a href=\"https://www.linkedin.com/help/linkedin/answer/a511260\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn job-search and application help</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.ziprecruiter.com/\" target=\"_blank\" rel=\"noopener noreferrer\">ZipRecruiter</a></h3><p><b>Best for: </b>General vacancies and job alerts</p><p><b>How to use and check: </b>Enter through Search Jobs if the home page first shows Create an account. {{claim:jobs.zip.account_free}} Read alert and profile-sharing choices; an invitation or match is not an offer. <a href=\"https://www.ziprecruiter.com/\" target=\"_blank\" rel=\"noopener noreferrer\">ZipRecruiter job-seeker entry</a></p></section><section class=\"job-platform\"><h3><a href=\"https://app.joinhandshake.com/access\" target=\"_blank\" rel=\"noopener noreferrer\">Handshake</a></h3><p><b>Best for: </b>Students, graduates and early-career routes</p><p><b>How to use and check: </b>Jobs includes Internship, Part-time and Full-time job options. A school-linked account can have school-specific access; Continue without a school has limits. Verification and, for school links, approval may be needed. <a href=\"https://support.joinhandshake.com/hc/en-us/articles/33030361149463-Creating-an-Account-and-Logging-In-to-Handshake\" target=\"_blank\" rel=\"noopener noreferrer\">Handshake account and school-access help</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.snagajob.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob</a></h3><p><b>Best for: </b>Hourly, retail and local service jobs</p><p><b>How to use and check: </b>Search keyword and ZIP; refine Schedule, Experience required, Distance and Pay range. Applying uses a profile and may finish on the employer’s site. Read whether pay is employer-provided or an estimate. <a href=\"https://www.snagajob.com/blog/post/find-perfect-job-with-snagajobs-new-search-filters\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob search-filter guide</a></p></section><section class=\"job-platform\"><h3><a href=\"https://culinaryagents.com/search/jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Culinary Agents</a></h3><p><b>Best for: </b>Hospitality and restaurant careers</p><p><b>How to use and check: </b>A specialist alternative for restaurant and hospitality work. Inspect the actual role, pay basis, shifts and employer. Its official FAQ describes personal profiles; use its current instructions before uploading or applying. <a href=\"https://culinaryagents.com/resources/faq\" target=\"_blank\" rel=\"noopener noreferrer\">Culinary Agents account and application FAQ</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.dice.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Dice</a></h3><p><b>Best for: </b>Technology roles</p><p><b>How to use and check: </b>Try a specific skill and role, then check location, contract status and employer or staffing agency. {{claim:jobs.dice.profile_free}} A tech listing does not establish sponsorship or permission to work remotely from abroad. <a href=\"https://www.dice.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Dice technology-job and profile entry</a></p></section><section class=\"job-platform\"><h3><a href=\"https://careers.walmart.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Walmart careers</a></h3><p><b>Best for: </b>Direct retail, logistics and other employer roles</p><p><b>How to use and check: </b>Choose the store, team and location. Have work-history details ready; a résumé is not required for every application. Where assessments are required, the completion screen follows the application and required assessments. <a href=\"https://careers.walmart.com/us/en/home/resources/hiring-process\" target=\"_blank\" rel=\"noopener noreferrer\">Walmart application and assessment help</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.roberthalf.com/us/en/find-jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Robert Half</a></h3><p><b>Best for: </b>Recruiter: office, finance, technology and other specialisms</p><p><b>How to use and check: </b>Compare contract, contract-to-hire and full-time roles. {{claim:jobs.roberthalf.candidate_free}} A recruiter may contact you when a client is interested; registration does not guarantee placement or a personal update. <a href=\"https://www.roberthalf.com/us/en/find-jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Robert Half job-seeker service FAQ</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.glassdoor.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Glassdoor</a></h3><p><b>Best for: </b>Employer research alongside a vacancy search</p><p><b>How to use and check: </b>Useful for employee perspectives and pay comparisons. Some content is contribution-gated: never invent a review to unlock it. Official application help describes Easy Apply with connected Indeed/Glassdoor accounts, or Apply on employer site. Reviews and estimates are questions to investigate, not verified employment terms. <a href=\"https://www.indeed.com/career-advice/finding-a-job/glassdoor-and-indeed-for-job-seekers\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed and Glassdoor account-access guide</a></p></section></div>\n<p>For hourly retail, try Snagajob plus a direct employer. For technology, pair Dice or LinkedIn with the employer’s careers site. For early-career roles, check Handshake access and the employer’s own programme conditions. Glassdoor adds employer research; it does not replace the application destination or independently verify a recruiter.</p>\n<h2>Ask a recruiter a useful first question</h2>\n<p>You can start with: “I’m looking for [role] around [area], available [hours]. Before you send my CV to a client, please confirm the job reference, employment arrangement, work location, pay basis and who would employ and pay me. Please check with me before submitting me for a role I have already applied to.” Keep a record of which agency represents you for which vacancy. You can decline an unsuitable submission without paying for a promised placement.</p>\n<h2>Worked UK search: Rowan wants part-time administration work</h2>\n<p><strong>Fictional example:</strong> Rowan is considering administration work around Bristol, can travel within a manageable local area and needs part-time hours. Rowan chooses Reed for discovery and a relevant employer’s own careers page for the second check.</p>\n<table><caption>Invented advert and applicant details for this example</caption><tbody><tr><th>Employer, role and reference</th><td>Practice Office A; Administration Assistant; PRACTICE-UK-01</td></tr><tr><th>Hours and pay basis</th><td>20 paid hours: Monday–Friday, 09:00–13:00; hourly pay, not an annual salary</td></tr><tr><th>Must-have</th><td>Available for those weekday hours and able to update a simple spreadsheet</td></tr><tr><th>Rowan’s evidence</th><td>Available on those mornings; has maintained a volunteer-group rota in a spreadsheet</td></tr><tr><th>Still unknown</th><td>Whether the interview is online or in person</td></tr><tr><th>Decision</th><td>CONTINUE to verify the advertiser and prepare an application: the stated hours and skill fit. Ask about interview arrangements if invited. This fit check does not decide hiring or work permission.</td></tr><tr><th>Advert URL</th><td>No live advert: this invented example has no vacancy URL.</td></tr></tbody></table>\n<ol>\n<li><strong>Run a search you can repeat.</strong> Open <a href=\"https://www.reed.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Reed</a>. In <strong>What</strong>, enter <code>administration assistant</code>; in <strong>Where</strong>, enter <code>Bristol</code>. Check <strong>Distance</strong>; Rowan leaves it unchanged in this example, then selects <strong>Search jobs</strong>. In your own search, narrow the offered radius if needed and record that choice. On results, use the part-time option under <strong>Job type</strong> if available.</li>\n<li><strong>Do not turn an empty result into “no jobs”.</strong> Try <code>office assistant</code>, remove one restriction, or widen the area only if the journey remains workable. Check the full advert’s hours, workplace and pay basis; an annual full-time-equivalent salary may not be the amount paid for part-time hours.</li>\n<li><strong>Verify one potentially suitable role.</strong> Record the employer or agency, job reference and advert URL. Find the organisation’s own site independently and compare the role or verify the recruitment contact. A genuine application system may use a different domain; reach it through the verified employer site. If it cannot be verified, leave the application pending.</li>\n<li><strong>Open the genuine account route when you are ready.</strong> Use <a href=\"https://www.reed.co.uk/account/SignIn?reg=true\" target=\"_blank\" rel=\"noopener noreferrer\">Reed Register CV</a>; you can also open <a href=\"https://www.reed.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Reed’s homepage</a> and select <strong>Register CV</strong>. Follow the provider’s current account prompts with an email you can access. If an email/access check or the entry page fails, stop and use <a href=\"https://www.reed.co.uk/help\" target=\"_blank\" rel=\"noopener noreferrer\">Reed help</a>; keep the advert link so you can return. After signing in, reopen the saved advert. Registering is not applying.</li>\n<li><strong>Prepare a relevant application.</strong> Use <a href=\"/education/topics/career-change/tailor-cv-to-job-description/\" target=\"_blank\" rel=\"noopener noreferrer\">our CV-to-requirement method</a>. A truthful example might be “Maintained appointment records and resolved scheduling clashes”; do not invent office experience. Read required file formats and answer eligibility questions accurately. Only register through the chosen provider’s real entry and review CV visibility.</li>\n<li><strong>Check the destination and the file.</strong> Reed’s help describes <strong>Apply now</strong>, <strong>View this CV</strong> and <strong>Change CV</strong>. Check the exact file. A changed CV replaces the account’s current version for future applications. A Reed submission has its own confirmation; a redirect needs completion on the recruiter’s site. Saving a job is neither branch’s final submission.</li>\n<li><strong>Keep an honest status.</strong> Save the sent version and genuine acknowledgement privately. If uncertain, check email/spam and <strong>Jobs applied for</strong>, or the destination’s own status. Do not mark “submitted” merely because you clicked through.</li>\n</ol>\n<p><strong>Filled decision record:</strong> <code>Reed | administration assistant | Bristol | Distance: unchanged | Job type: part-time | salary filter: none | PRACTICE-UK-01 | weekday mornings and spreadsheet evidence: match | interview format: unknown | CONTINUE TO VERIFY/PREPARE | NOT SUBMITTED</code>. For this example Rowan leaves Distance unchanged, then checks the actual journey separately. In a real search, add the genuine advert URL and hourly amount before comparing pay; the teaching example has no live URL. After an actual submission, record only the genuine destination and acknowledgement.</p>\n<h2>Worked US search: Jordan wants a local hourly retail job</h2>\n<p><strong>Fictional example:</strong> Jordan is looking around Chicago ZIP <code>60607</code>, wants part-time retail work and can explain customer-service experience. Jordan chooses Snagajob and Walmart’s direct careers site as two routes.</p>\n<table><caption>Invented advert and applicant details for this example</caption><tbody><tr><th>Employer, role and reference</th><td>Practice Store B; Cashier; PRACTICE-US-01</td></tr><tr><th>Hours and pay basis</th><td>16 paid hours: Friday 17:00–21:00, Saturday and Sunday 10:00–16:00; hourly pay</td></tr><tr><th>Must-have</th><td>Available until 16:00 on both weekend days</td></tr><tr><th>Jordan’s evidence</th><td>Customer-service experience; available Friday evening, but only until 14:00 on Saturday and Sunday</td></tr><tr><th>Still unknown</th><td>Whether the employer advertises a separate earlier-finish shift</td></tr><tr><th>Decision</th><td>HOLD: the mandatory weekend hours do not fit. Do not apply on an assumption that the employer will change them. Check a separately confirmed suitable shift or keep searching.</td></tr><tr><th>Advert URL</th><td>No live advert: this invented example has no vacancy URL.</td></tr></tbody></table>\n<ol>\n<li><strong>Search and filter.</strong> Open <a href=\"https://www.snagajob.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob</a> and try <code>cashier</code> with ZIP <code>60607</code>. Open the filter icon and inspect <strong>Schedule</strong>, <strong>Experience required</strong>, <strong>Distance</strong> and <strong>Pay range</strong>. Choose only the options that fit, and write down the exact selection. Check whether pay says employer-provided or an estimate. “Fast response” is not an interview guarantee.</li>\n<li><strong>Check the second route.</strong> Open <a href=\"https://careers.walmart.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Walmart careers</a> independently, find the relevant location and inspect its actual role requirements. Compare shift availability, duties, employment arrangement and required assessments. Do not submit twice to what appears to be the same vacancy without checking the reference.</li>\n<li><strong>For a suitable vacancy, prepare your profile.</strong> Jordan holds this example because of the hours. Once a different vacancy fits, use <a href=\"https://www.snagajob.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob’s profile entry</a> and choose <strong>Create profile</strong>. <a href=\"https://www.snagajob.com/faq\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob profile help</a> also offers the profile entry. Follow the current account prompts, with email access, work history and availability ready. If you cannot complete an email/access check, stop, retain the advert link and use the FAQ/help route. After signing in, return to the chosen advert. Jordan’s evidence note is “Answered customer questions and kept transaction records”; adapt it only to experience you can substantiate. Review profile visibility and every prefilled answer before sending.</li>\n<li><strong>When the role fits and you choose to apply, finish the right branch.</strong> Snagajob’s FAQ describes <strong>Apply Now</strong>, additional questions and <strong>Submit Application</strong>. If redirected, finish the employer’s application. For a broken handoff, return to <strong>My Applications</strong> and use the job link to resume. For Walmart roles requiring assessments, completion means the application plus those required assessments and its completion screen.</li>\n<li><strong>Record proof, then plan the follow-up.</strong> Keep the real confirmation, role reference, submitted version and next action. If the advert gives a contact or response timetable, follow it; use an independently verified employer channel for questions. Do not resend repeatedly or assume silence means either acceptance or rejection.</li>\n</ol>\n<p><strong>Filled decision record:</strong> <code>Snagajob | cashier | 60607 | Schedule: part-time | Experience required: no filter | Distance: no filter | Pay range: no filter | PRACTICE-US-01 | required weekend finish 16:00; available until 14:00 | HOLD — hours mismatch | NOT SUBMITTED</code>. The unknown is whether a separate earlier-finish shift exists; it is not permission to ignore the stated hours. For an actual suitable vacancy, record its real URL and pay amount, then change the status only as you complete each real step.</p>\n<h2>Before you pay, share documents or trust an offer</h2>\n<p><a href=\"https://consumer.ftc.gov/articles/job-scams\" target=\"_blank\" rel=\"noopener noreferrer\">FTC job-scam guidance</a> warns about paying for a promised job, fake cheques and reshipping schemes. Stop if someone sends a cheque and tells you to buy equipment or return money. Independently find the employer’s real site and recruitment contact; a familiar logo, job-board match or lack of complaints is not proof.</p>\n<p>Do not send identity or financial documents through an unsolicited chat. A legitimate later hiring check can need sensitive details: verify the organisation, purpose and secure destination first. A genuinely optional paid career tool is a separate purchase, not proof that paying secures a role. If money was lost, contact the payment provider promptly and use <a href=\"https://reportfraud.ftc.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">ReportFraud.ftc.gov</a> for a US report. Follow the relevant local reporting route outside the US. Use <a href=\"/education/topics/career-change/recognise-job-offer-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">our detailed job-offer checks</a> before proceeding with an unfamiliar contact.</p>\n<h2>Government services are additional routes</h2>\n<p>For England, Scotland and Wales, <a href=\"https://www.gov.uk/find-a-job\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK Find a job</a> links to <a href=\"https://www.jobs.service.gov.uk/jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Work Hub</a>. Northern Ireland has <a href=\"https://www.jobapplyni.com/\" target=\"_blank\" rel=\"noopener noreferrer\">JobApplyNI</a>. {{claim:uk.find_job.nation_scope}} In the US, <a href=\"https://www.usa.gov/job-help\" target=\"_blank\" rel=\"noopener noreferrer\">USAGov job help</a> provides public resources; <a href=\"https://www.usajobs.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">USAJOBS</a> is specifically federal employment. {{claim:us.usajobs.federal_scope}} These complement commercial boards and employers; they are not the whole market.</p>\n<p>For Taiwan, <a href=\"https://www.taiwanjobs.gov.tw/Internet/Index/index.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">TaiwanJobs 台灣就業通</a> remains an official starting point. This UK/US comparison is not a complete Taiwan platform guide. Reading English or Cantonese does not choose your work country. “Remote” does not establish permission to work from another country, and a sponsorship filter does not grant a visa.</p>\n<h2>Your completion check</h2>\n<p>You can name two routes and why you chose them, repeat your recorded search, explain one vacancy’s mandatory requirements, identify the actual application destination and distinguish <em>saved</em>, <em>draft</em>, <em>external handoff pending</em> and <em>submitted with confirmation</em>. For a genuine offer, <a href=\"/education/topics/career-change/compare-job-offers-pay-hours/\" target=\"_blank\" rel=\"noopener noreferrer\">compare pay, hours and contract terms</a>; for the next stage, <a href=\"/education/topics/career-change/prepare-interview-star-examples/\" target=\"_blank\" rel=\"noopener noreferrer\">prepare interview examples</a>.</p>",
       "faqs": [
         {
-          "q": "Is GOV.UK Find a job the same service for all UK nations?",
-          "a": "No. {{claim:uk.find_job.nation_scope}} Use the separate JobApplyNI route for Northern Ireland."
+          "q": "Which two sites should I start with?",
+          "a": "Choose one general board and one route that fits the work: for example Reed plus a direct employer in the UK, or Snagajob plus a direct retailer in the US. These are examples, not rankings or availability guarantees."
         },
         {
-          "q": "Does USAJOBS list all American jobs?",
-          "a": "No. {{claim:us.usajobs.federal_scope}} Use USAGov’s general and state-job routes for a wider search."
+          "q": "Do I need a paid account to get a job?",
+          "a": "Do not pay for a promised job. Basic costs and account features depend on the provider; the platform notes above distinguish verified free services from optional paid extras. LinkedIn Premium is optional, and a trial may convert to a paid plan. Read the actual terms before choosing it."
         },
         {
-          "q": "Does an official portal prove the employer is safe?",
-          "a": "No. Verify the actual organisation, contact and application destination. Scammers can copy genuine listings and branding."
+          "q": "Is a platform invitation or sponsorship filter a job or visa offer?",
+          "a": "No. A match, invitation or search filter is not an offer or permission to work. Check the actual employer’s requirements and the relevant immigration route separately."
         },
         {
-          "q": "Does remote mean I can work anywhere?",
-          "a": "No. Check permitted work location, employment eligibility, time zone and the employer’s terms before assuming cross-border work is allowed."
+          "q": "Have I applied when I save a vacancy or click Apply?",
+          "a": "Not necessarily. A saved vacancy is a bookmark; an external handoff still needs the destination’s application. Keep the final acknowledgement and check any required assessments or additional steps."
         },
         {
-          "q": "What if no results appear?",
-          "a": "Broaden one term or filter, check the correct regional service and use official help. No match is not proof that no jobs exist."
+          "q": "What if the search gives no suitable results?",
+          "a": "Change one keyword, location or filter at a time. Check a relevant specialist or direct employer next. An empty screen can also be a service problem; it does not prove that there are no jobs."
         },
         {
-          "q": "Have I applied when I save a job?",
-          "a": "No. A saved listing or account is separate from an application. Follow the official submission route and retain the genuine acknowledgement if you later apply."
+          "q": "Can I trust a salary estimate or employee review?",
+          "a": "Use it as a question to investigate, not as the contract. Check the advertiser’s actual pay basis, hours, employment status and offer. Never invent a review to unlock platform content."
         }
       ],
       "related": [
         {
-          "path": "topics/career-change/recognise-job-offer-scams/",
-          "label": "Check an unfamiliar job offer"
-        },
-        {
           "path": "topics/career-change/tailor-cv-to-job-description/",
-          "label": "Tailor your CV to the shortlist"
+          "label": "Tailor your CV to a vacancy"
         },
         {
-          "path": "topics/career-change/test-career-change-six-job-adverts/",
-          "label": "Compare actual job requirements"
+          "path": "topics/career-change/recognise-job-offer-scams/",
+          "label": "Check an unfamiliar recruiter"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "Compare pay, hours and terms"
+        },
+        {
+          "path": "topics/career-change/prepare-interview-star-examples/",
+          "label": "Prepare interview examples"
         }
       ]
     },
     "zh": {
-      "title": "官方求職網站點用：英國、美國同台灣分開揀",
-      "description": "先揀工作地區，再用官方入口搵職位。教你分清英國四地、美國一般同聯邦職位、台灣就業通，記低合適清單，再核實僱主同申請途徑。",
-      "h1": "官方求職網站點用：英國、美國同台灣分開揀",
-      "lead": "先諗想喺邊度工作，再揀求職網站。官方入口幫你搵廣告，唔代表你一定符合資格，亦唔等於每封工作邀請都可信。",
-      "body_html": "<h2>先準備一個真係用得到嘅搜尋</h2>\n<p>無論土生土長、住咗好多年、重返職場，定考慮搬去另一個地方，都可以用。睇廣東話唔代表只搵英國工，睇英文亦唔代表只搵美國。先定一個工作國家、一類職位，同接受到嘅地點或者路程。「遙距」唔自動等於全世界都做得。</p>\n<p>開一張私人筆記，欄位係：職位、僱主、官方廣告網址、工作地點、薪酬單位、必需經驗、資格限制、截止資料、下一步。唔好放身份編號同證件。可以先睇廣告、做清單，未需要即刻開申請戶口。</p>\n<h2>跟工作地區，揀啱入口</h2>\n<table><thead><tr><th>想喺邊度做</th><th>官方入口</th><th>先留意乜</th></tr></thead><tbody>\n<tr><td>英格蘭、蘇格蘭、威爾斯</td><td><a href=\"https://www.gov.uk/find-a-job\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK Find a job</a> → <a href=\"https://www.jobs.service.gov.uk/jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Work Hub 搜尋</a></td><td>{{claim:uk.find_job.nation_scope}}</td></tr>\n<tr><td>北愛爾蘭</td><td><a href=\"https://www.jobapplyni.com/\" target=\"_blank\" rel=\"noopener noreferrer\">JobApplyNI</a> 同 <a href=\"https://www.nidirect.gov.uk/articles/finding-job\" target=\"_blank\" rel=\"noopener noreferrer\">nidirect 指南</a></td><td>用北愛自己嘅搜尋同申請指示。</td></tr>\n<tr><td>美國一般或者州政府工作</td><td><a href=\"https://www.usa.gov/job-help\" target=\"_blank\" rel=\"noopener noreferrer\">USAGov 官方求職指引</a></td><td>由一般求職資源，或者州政府招聘途徑開始。</td></tr>\n<tr><td>美國聯邦政府工作</td><td><a href=\"https://www.usajobs.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">USAJOBS</a> 同 <a href=\"https://usajobshelp.opm.gov/hc/en-us\" target=\"_blank\" rel=\"noopener noreferrer\">官方說明</a></td><td>{{claim:us.usajobs.federal_scope}}</td></tr>\n<tr><td>台灣</td><td><a href=\"https://www.taiwanjobs.gov.tw/Internet/Index/index.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">台灣就業通</a></td><td>入「找工作」，唔好同「找課程」撈亂。</td></tr>\n</tbody></table>\n<p>呢度係揀咗幾個官方起點，唔係全球所有職缺名冊。想去其他國家，就用當地負責嘅公共就業服務，唔好借用另一個地方嘅資格規則。</p>\n<h2>由搜尋到記低下一步：六步做</h2>\n<ol>\n<li><strong>先開上面官方入口。</strong>輸入資料前睇網址。唔好由一封廣告訊息開始，俾錢人哋幫你開「保證有工」戶口。</li>\n<li><strong>用一個普通職位名，加一個地點。</strong>Work Hub 有「What job are you looking for?」同「City or postcode」；JobApplyNI 有 Keyword 同 Area Location；USAJOBS 有職位／關鍵字同地點；台灣就業通就喺「找工作」用職稱同工作地區。畫面改咗，用返官方說明。</li>\n<li><strong>先闊，後收窄。</strong>冇結果可以試近似職稱。對實際工時、工作地點同薪酬單位，唔好只睇結果標題。有篩選就一次改一項，先知係邊個條件篩走晒。</li>\n<li><strong>打開完整職缺。</strong>睇職責、必需資格、工作安排、邊啲人申請得，同提交方法。美國聯邦職位可能有指定 hiring path 同文件，唔好用一般 CV 模板蓋過正式公告。</li>\n<li><strong>核實僱主同申請去邊。</strong>跟官方廣告路徑，再盡量另外搵僱主本身招聘頁核對。Logo 同招聘人員電郵唔係證明，交文件前先 <a href=\"/education/zh/topics/career-change/recognise-job-offer-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">對工作邀請詐騙檢查</a>。</li>\n<li><strong>每份寫一個下一步。</strong>例如「適合再查」、「要問資格」、「唔適合」，加原因。搜尋到或者儲存咗唔等於申請咗；真正交時，自己留版本同收件確認。</li>\n</ol>\n<h2>虛構示範：清單要有理由，唔係越多越好</h2>\n<p>Rowan 想搵行政支援，路程要接受到。佢喺官方網站先試 office assistant，再試 administration assistant。以下全係虛構練習，唔係話而家真係有呢幾份工。</p>\n<table><thead><tr><th>虛構職缺</th><th>記低嘅資料</th><th>下一步</th></tr></thead><tbody>\n<tr><td>辦公室支援 A</td><td>地點、工時啱；試算表經驗只係加分</td><td>核實僱主，再按要求改 CV</td></tr>\n<tr><td>辦公室支援 B</td><td>必需資格未寫清</td><td>用正式招聘聯絡方式問清楚</td></tr>\n<tr><td>「遙距行政」私訊</td><td>冇正式職缺，要求先俾培訓按金</td><td>停低，另外核實，唔付款</td></tr>\n</tbody></table>\n<p>有用嘅成果係知道每份點解啱、仲欠乜，唔係收藏最多。未買培訓前，可以 <a href=\"/education/zh/topics/career-change/test-career-change-six-job-adverts/\" target=\"_blank\" rel=\"noopener noreferrer\">比較真實招聘要求</a>；揀啱一份，再 <a href=\"/education/zh/topics/career-change/tailor-cv-to-job-description/\" target=\"_blank\" rel=\"noopener noreferrer\">將要求逐項配自己證據</a>。</p>\n<h2>搵唔到，或者網站用唔到，點算？</h2>\n<p>零結果可能係字眼太窄、地點限制，或者服務暫時有問題，唔代表冇工。減一個篩選、換近似職稱，再返官方指引查。網站可能需要 JavaScript，或者有就業服務中心協助；用佢自己嘅支援，唔好去陌生鏡像網站交證件。</p>\n<p>見到開戶提示，先睇係申請必需，定只用嚟存搜尋。用服務本身真實註冊途徑，自己留底。呢篇冇代你開戶或者測試申請。如果廣告已截止，就搵目前開放嘅職缺，唔好自己將舊限期改新。</p>\n<p>跨國搵工要另外查工作權利、專業註冊、稅務，同人實際要喺邊度做。廣告冇講贊助簽證，就唔好當一定有。土生土長同新到埗，都唔代表對每份工資格完全一樣，唔清楚就問正式機構。</p>\n<h2>完成檢查</h2>\n<p>你可以開返真正廣告，講出每份啱唔啱、邊點未確認，同知道下一步。私人清單有來源網址同已對過嘅要求，就做到今次目標。唔需要付款、上載身份資料或者提交申請先算學識。</p>",
+      "title": "英美搵工點開始：招聘網、直聘同中介點揀",
+      "description": "一般招聘網、畢業生、時薪、餐飲、科技、僱主直聘同招聘顧問點揀？跟英美虛構實例篩選、核實招聘方，分清收藏、草稿同真正交妥申請。",
+      "h1": "英國、美國搵工：揀啱網站，跟住做得到",
+      "lead": "先揀兩條啱你嘅路，記低搜尋，核實僱主，再睇清點先算真正交妥申請。",
+      "body_html": "<h2>先揀兩條啱你嘅路</h2>\n<p>想喺英國或者美國搵工？先揀一個一般招聘網，再配一個啱你工作類型嘅渠道：行業專網、僱主直聘，或者招聘顧問。無論土生土長、住咗好多年、想轉行，定考慮搬去另一個地方，都用得。工作國家同閱讀語言分開揀。下面係實用起點，唔係排名，亦唔代表今日一定有啱你嘅職缺。</p>\n<p>開始前，記低想做嘅職位、接受到嘅路程、返工時間，同一定要符合嘅條件。準備一個自己收得到信嘅電郵、真實 CV／résumé（履歷），同工作經歷日期。電話可以開始搵；要對文件時，揀自己睇得清楚嘅裝置。練習搜尋唔使上載護照、銀行資料或者身份編號。</p>\n<p><strong>招聘網</strong>刊登其他機構嘅職缺；<strong>招聘中介／顧問</strong>可能代表僱主，同你傾合唔合適；<strong>僱主直聘</strong>就係由公司自己嘅招聘入口開始。平台本身嘅正式網站，唔等於入面每份廣告都由政府認證。</p>\n<h2>英國：按想做嘅工作揀渠道</h2>\n<div class=\"job-platform-grid\" data-job-platform-region=\"uk\"><section class=\"job-platform\"><h3><a href=\"https://uk.indeed.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed</a></h3><p><b>啱咩情況：</b>一般職缺</p><p><b>點用同要對乜：</b>輸入職稱或者技能，加郵區；再按畫面提供嘅 Job type、Pay、Work setting 或 Date posted 篩選。{{claim:jobs.indeed.basic_free}} <a href=\"https://www.indeed.com/help/job-seekers/articles/204488950-improving-your-job-searches-tips-and-help?co=GB&amp;hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed 搜尋同篩選說明</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.reed.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Reed</a></h3><p><b>啱咩情況：</b>一般招聘網，直聘同中介都有</p><p><b>點用同要對乜：</b>由 What、Where、Distance 開始，先睇清係邊間公司刊登。申請前對清楚揀咗邊份 CV；買課程係另一回事。 <a href=\"https://www.reed.co.uk/help/applying\" target=\"_blank\" rel=\"noopener noreferrer\">Reed 申請同 CV 說明</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.totaljobs.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Totaljobs</a></h3><p><b>啱咩情況：</b>另一個一般招聘網</p><p><b>點用同要對乜：</b>可以配行業專網或者僱主直聘一齊用。戶口有 My job alerts 同 My applications；上載 CV 前睇 Profile visibility。佢係招聘廣告平台，唔係幫你一對一配對嘅顧問。 <a href=\"https://www.totaljobs.com/about/help-and-support/\" target=\"_blank\" rel=\"noopener noreferrer\">Totaljobs 戶口同申請說明</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.linkedin.com/jobs/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn Jobs</a></h3><p><b>啱咩情況：</b>專業職位同職場人脈</p><p><b>點用同要對乜：</b>可以用 Location、Company、Experience level 同 Employment type。Easy Apply 喺 LinkedIn 交；Apply 就去另一個網站。{{claim:jobs.linkedin.premium_optional}} <a href=\"https://www.linkedin.com/help/linkedin/answer/a511260\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn 搵工同申請說明</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.prospects.ac.uk/browse-graduate-jobs/all-sectors/all-locations\" target=\"_blank\" rel=\"noopener noreferrer\">Prospects</a></h3><p><b>啱咩情況：</b>畢業生計劃、入行途徑同工作體驗</p><p><b>點用同要對乜：</b>先分機會種類，再開完整要求；對畢業年份／招聘批次要求、地點、薪酬，同計劃有冇費用。「畢業生」個名唔代表人人都申請得。 <a href=\"https://www.prospects.ac.uk/browse-graduate-jobs/all-sectors/all-locations\" target=\"_blank\" rel=\"noopener noreferrer\">Prospects 畢業生機會分類</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.caterer.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Caterer</a></h3><p><b>啱咩情況：</b>餐飲、酒店同到會工作</p><p><b>點用同要對乜：</b>用職位加想返工嘅地方搵，再睇更份、僱主同申請指示。要開戶就用佢自己嘅說明，唔好當一個酒店集團戶口可以申請所有廣告。 <a href=\"https://www.caterer.com/about/help-and-support\" target=\"_blank\" rel=\"noopener noreferrer\">Caterer 幫助同支援</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.sainsburys.jobs/jobs/\" target=\"_blank\" rel=\"noopener noreferrer\">Sainsbury’s careers</a></h3><p><b>啱咩情況：</b>僱主直聘：零售同其他部門</p><p><b>點用同要對乜：</b>用 Location、Professional Area 同 Keywords；畫面有 Full time、Part time 同 Fixed-term。開返指定分店／團隊職位，再由僱主網站連去正式申請系統。 <a href=\"https://www.sainsburys.jobs/jobs/\" target=\"_blank\" rel=\"noopener noreferrer\">Sainsbury’s 職位搜尋選項</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.jobs.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">jobs.ac.uk</a></h3><p><b>啱咩情況：</b>學術、研究、大學支援同延續教育</p><p><b>點用同要對乜：</b>睇實際職責：大學行政同研究職位唔係同一回事。跟僱主寫嘅資格，唔好當所有職位都要博士。Jobs by Email 有戶口途徑。 <a href=\"https://career-advice.jobs.ac.uk/help/how-to-set-up-jobs-by-email-for-roles-in-further-education/\" target=\"_blank\" rel=\"noopener noreferrer\">jobs.ac.uk 教育職位通知指南</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.hays.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Hays</a></h3><p><b>啱咩情況：</b>招聘顧問途徑</p><p><b>點用同要對乜：</b>按職位、專業同地區搵，或者由正式 office locator 搵顧問。講清你嘅要求，問邊間公司同你簽約同出糧。Hays 列明唔會叫求職者付款去取得工作機會。 <a href=\"https://www.haysplc.com/site-services/scam-alert\" target=\"_blank\" rel=\"noopener noreferrer\">Hays 招聘詐騙指引</a></p></section></div>\n<p>想做本地零售，可以 Indeed 或者 Reed 配 Sainsbury’s 直聘，會比開晒所有專業人脈網站集中。畢業生可以 Prospects 配僱主自己嘅 early careers 頁；研究或者大學行政就加 jobs.ac.uk。中介廣告同僱主廣告可能係同一份工，交兩次之前先對僱主、地點同職位編號。</p>\n<h2>美國：按想做嘅工作揀渠道</h2>\n<div class=\"job-platform-grid\" data-job-platform-region=\"us\"><section class=\"job-platform\"><h3><a href=\"https://www.indeed.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed</a></h3><p><b>啱咩情況：</b>一般職缺</p><p><b>點用同要對乜：</b>職稱加城市、州或者 ZIP 開始；對地點、工時同薪酬單位。基本收費安排見上面 Indeed 說明，實際工具同篩選可以因地區而異。 <a href=\"https://www.indeed.com/workers/cs\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed 求職工具同收費說明</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.linkedin.com/jobs/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn Jobs</a></h3><p><b>啱咩情況：</b>專業職位同人脈</p><p><b>點用同要對乜：</b>工作地點明確揀美國，再對 Company、Experience level 同 Employment type。上面講嘅 Easy Apply／外站 Apply 同可選 Premium 分別一樣要留意。 <a href=\"https://www.linkedin.com/help/linkedin/answer/a511260\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn 搵工同申請說明</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.ziprecruiter.com/\" target=\"_blank\" rel=\"noopener noreferrer\">ZipRecruiter</a></h3><p><b>啱咩情況：</b>一般職缺同招聘通知</p><p><b>點用同要對乜：</b>首頁如果先出 Create an account，可以由 Search Jobs 去搵。{{claim:jobs.zip.account_free}} 睇清招聘通知同個人檔案分享選項；邀請申請或者配對唔係聘書。 <a href=\"https://www.ziprecruiter.com/\" target=\"_blank\" rel=\"noopener noreferrer\">ZipRecruiter 求職者入口</a></p></section><section class=\"job-platform\"><h3><a href=\"https://app.joinhandshake.com/access\" target=\"_blank\" rel=\"noopener noreferrer\">Handshake</a></h3><p><b>啱咩情況：</b>學生、畢業生同初期職涯</p><p><b>點用同要對乜：</b>Jobs 有 Internship、Part-time 同 Full-time job。學校連結戶口可能有校內專用資源；Continue without a school 有限制。要驗證資料，學校連結亦可能要等批准。 <a href=\"https://support.joinhandshake.com/hc/en-us/articles/33030361149463-Creating-an-Account-and-Logging-In-to-Handshake\" target=\"_blank\" rel=\"noopener noreferrer\">Handshake 戶口同學校權限說明</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.snagajob.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob</a></h3><p><b>啱咩情況：</b>時薪、零售同本地服務工作</p><p><b>點用同要對乜：</b>用字眼加 ZIP 搵，再對 Schedule、Experience required、Distance 同 Pay range。申請要用個人檔案，亦可能要去僱主網站完成；睇清人工係僱主提供定估算。 <a href=\"https://www.snagajob.com/blog/post/find-perfect-job-with-snagajobs-new-search-filters\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob 搜尋篩選指南</a></p></section><section class=\"job-platform\"><h3><a href=\"https://culinaryagents.com/search/jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Culinary Agents</a></h3><p><b>啱咩情況：</b>餐飲同酒店職涯</p><p><b>點用同要對乜：</b>想搵餐廳同酒店相關工作，可以多一個專門渠道。對實際職責、薪酬單位、更份同僱主；個人檔案同上載／申請做法，跟返佢目前嘅正式說明。 <a href=\"https://culinaryagents.com/resources/faq\" target=\"_blank\" rel=\"noopener noreferrer\">Culinary Agents 戶口同申請常見問題</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.dice.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Dice</a></h3><p><b>啱咩情況：</b>科技職位</p><p><b>點用同要對乜：</b>用實際技能同職稱去搵，再對地點、合約形式，同係僱主定人力中介。{{claim:jobs.dice.profile_free}} 有科技職缺唔代表有簽證贊助，或者可以喺外國遙距做。 <a href=\"https://www.dice.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Dice 科技職位同個人檔案入口</a></p></section><section class=\"job-platform\"><h3><a href=\"https://careers.walmart.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Walmart careers</a></h3><p><b>啱咩情況：</b>僱主直聘：零售、物流同其他部門</p><p><b>點用同要對乜：</b>揀分店、團隊同地點，準備工作經歷資料；唔係每份申請都一定要履歷。有必做評估嘅職位，要完成申請連評估，先有完成畫面。 <a href=\"https://careers.walmart.com/us/en/home/resources/hiring-process\" target=\"_blank\" rel=\"noopener noreferrer\">Walmart 申請同評估說明</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.roberthalf.com/us/en/find-jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Robert Half</a></h3><p><b>啱咩情況：</b>招聘顧問：辦公室、財務、科技等</p><p><b>點用同要對乜：</b>分清 contract、contract-to-hire 同 full-time。{{claim:jobs.roberthalf.candidate_free}} 客戶有興趣先可能有顧問聯絡；登記唔保證安排到工作，亦唔保證逐個通知。 <a href=\"https://www.roberthalf.com/us/en/find-jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Robert Half 求職服務常見問題</a></p></section><section class=\"job-platform\"><h3><a href=\"https://www.glassdoor.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Glassdoor</a></h3><p><b>啱咩情況：</b>配合搵工嘅僱主資料研究</p><p><b>點用同要對乜：</b>可以睇員工觀點同比較薪酬。部分內容要先提供自己經驗，唔好作假評價去解鎖。正式申請說明分 Easy Apply（要連結 Indeed／Glassdoor 戶口）同 Apply on employer site。評價同估算係要再查嘅線索，唔係已確認合約條款。 <a href=\"https://www.indeed.com/career-advice/finding-a-job/glassdoor-and-indeed-for-job-seekers\" target=\"_blank\" rel=\"noopener noreferrer\">Indeed 同 Glassdoor 戶口權限指南</a></p></section></div>\n<p>時薪零售可以 Snagajob 配僱主直聘；科技職位可以 Dice 或者 LinkedIn 配公司招聘頁。初入職場就查 Handshake 你用得到邊啲資源，同僱主計劃本身嘅資格。Glassdoor 可以幫你研究僱主，但唔代替正式申請系統，亦唔代表個招聘人員已經核實。</p>\n<h2>第一次同招聘顧問傾，可以點問？</h2>\n<p>可以咁講：「我想喺［地區］搵［職位］，可以返［時間］。幫我交 CV 去客戶前，可唔可以先確認職位編號、僱用形式、地點、薪酬單位，同邊間公司同我簽約同出糧？如果似係我申請過嘅職缺，請先同我對清楚。」自己記低邊間中介代表你申請邊份工。唔啱嘅職位可以唔交，唔使俾錢買「保證安排」。</p>\n<h2>英國實例：Rowan 想搵兼職行政</h2>\n<p><strong>虛構例子：</strong>Rowan 想喺 Bristol 附近做行政，路程要接受到，亦需要兼職。佢揀 Reed 搵廣告，再去相關僱主自己網站核對。</p>\n<table><caption>呢個例子嘅職缺同申請人資料全部虛構</caption><tbody><tr><th>僱主、職位同編號</th><td>Practice Office A；Administration Assistant；PRACTICE-UK-01</td></tr><tr><th>工時同薪酬單位</th><td>20個有薪小時：星期一至五09:00–13:00；按小時計糧，唔係全年薪金</td></tr><tr><th>必需條件</th><td>上述平日早上返到工，並識更新簡單試算表</td></tr><tr><th>Rowan有咩證據</th><td>呢幾個早上都返到；曾經用試算表整理義工小組更表</td></tr><tr><th>仲未知乜</th><td>面試係網上定親身</td></tr><tr><th>決定</th><td>繼續核實刊登者同準備申請：所列工時同技能都配合。獲邀時問清面試安排；呢個配對判斷唔代表獲聘或已有工作許可。</td></tr><tr><th>廣告網址</th><td>冇真實廣告；呢個虛構例子冇職缺網址。</td></tr></tbody></table>\n<ol>\n<li><strong>做一個下次重做得到嘅搜尋。</strong>開 <a href=\"https://www.reed.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Reed</a>，<strong>What</strong> 輸入 <code>administration assistant</code>，<strong>Where</strong> 輸入 <code>Bristol</code>。對一對 <strong>Distance</strong>；Rowan 呢次冇改，再撳 <strong>Search jobs</strong>。你自己搵時可以按需要收窄畫面提供嘅距離，並記低選擇；結果頁如果 <strong>Job type</strong> 有 part-time，就按需要揀。</li>\n<li><strong>零結果，唔等於冇工。</strong>試 <code>office assistant</code>，減一項限制；如果真係接受到先放闊地區。開完整廣告對實際工時、地點同薪酬單位。寫全年全職等值人工，未必係兼職實際收到嘅數。</li>\n<li><strong>先核實一份可能啱嘅職缺。</strong>記低僱主／中介、職位編號同廣告網址。自己另外搵公司正式網站，對職缺或者核實招聘聯絡人。真正申請系統可以用另一個網域，重點係由已核實嘅僱主網站連過去。未確認就記「待核實」，唔急住交。</li>\n<li><strong>準備申請時，先用正式開戶入口。</strong>去 <a href=\"https://www.reed.co.uk/account/SignIn?reg=true\" target=\"_blank\" rel=\"noopener noreferrer\">Reed Register CV</a>，或者開 <a href=\"https://www.reed.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Reed 主頁</a>揀 <strong>Register CV</strong>。跟平台當前開戶提示，用自己收得到信嘅電郵。如果電郵／登入驗證或者入口出問題，先停，去 <a href=\"https://www.reed.co.uk/help\" target=\"_blank\" rel=\"noopener noreferrer\">Reed 支援</a>查；留低廣告連結方便返去。登入之後開返已儲存職缺；開咗戶口唔等於申請咗。</li>\n<li><strong>準備啱嗰份工嘅資料。</strong>跟 <a href=\"/education/zh/topics/career-change/tailor-cv-to-job-description/\" target=\"_blank\" rel=\"noopener noreferrer\">CV 逐項配招聘要求嘅方法</a>。例如真係做過先寫「維持預約紀錄，處理時間衝突」，唔好作辦公室經驗。對檔案格式同資格問題，如實填。只經服務本身正式入口開戶，並睇 CV 公開設定。</li>\n<li><strong>對清去邊度交、交邊份檔案。</strong>Reed 說明有 <strong>Apply now</strong>、<strong>View this CV</strong> 同 <strong>Change CV</strong>。睇清版本；換 CV 會換埋戶口之後申請用嘅目前版本。站內提交有自己確認；跳去招聘方網站就要喺嗰度完成。收藏唔等於完成任何一種申請。</li>\n<li><strong>狀態照實寫。</strong>自己留低已交版本同真正收件確認。唔肯定就查電郵／垃圾郵件、<strong>Jobs applied for</strong>，或者最終申請系統狀態。淨係撳咗過去唔好寫「已提交」。</li>\n</ol>\n<p><strong>填好嘅判斷紀錄：</strong><code>Reed | administration assistant | Bristol | Distance：冇改 | Job type：part-time | 薪金篩選：冇加 | PRACTICE-UK-01 | 平日早上同試算表證據：配合 | 面試形式：未知 | 繼續核實／準備 | 未提交</code>。呢個例子冇改 Distance，之後再對實際路程。真搵工時，要補返真正廣告網址同時薪金額先比較人工；教學例子冇真網址。真正交妥之後，只記真實提交系統同收件證明。</p>\n<h2>美國實例：Jordan 想搵附近時薪零售</h2>\n<p><strong>虛構例子：</strong>Jordan 想喺 Chicago 嘅 <code>60607</code> 郵區附近搵兼職零售，亦有真實顧客服務經驗可以講。佢揀 Snagajob 同 Walmart 正式招聘頁。</p>\n<table><caption>呢個例子嘅職缺同申請人資料全部虛構</caption><tbody><tr><th>僱主、職位同編號</th><td>Practice Store B；Cashier；PRACTICE-US-01</td></tr><tr><th>工時同薪酬單位</th><td>16個有薪小時：星期五17:00–21:00，星期六、日10:00–16:00；按小時計糧</td></tr><tr><th>必需條件</th><td>兩日週末都可以做到16:00</td></tr><tr><th>Jordan有咩證據</th><td>有顧客服務經驗；星期五晚返到，但星期六、日只可以做到14:00</td></tr><tr><th>仲未知乜</th><td>僱主有冇另外刊登可以早啲收工嘅更份</td></tr><tr><th>決定</th><td>先停：必需嘅週末工時唔配合。唔好假設僱主一定肯改；要另外確認有合適更份，或者繼續搵其他職缺。</td></tr><tr><th>廣告網址</th><td>冇真實廣告；呢個虛構例子冇職缺網址。</td></tr></tbody></table>\n<ol>\n<li><strong>先搵，再篩選。</strong>開 <a href=\"https://www.snagajob.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob</a>，試 <code>cashier</code> 加 ZIP <code>60607</code>。開篩選圖示，睇 <strong>Schedule</strong>、<strong>Experience required</strong>、<strong>Distance</strong> 同 <strong>Pay range</strong>；只揀真係啱嘅選項，並記低。睇人工係僱主提供定估算；Fast response 唔係保證有面試。</li>\n<li><strong>第二條路自己另外開。</strong>去 <a href=\"https://careers.walmart.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Walmart careers</a> 搵相關地區，對指定職位條件、更份、職責、僱用形式同必做評估。似同一份職缺，就先對編號，唔好唔知情交兩次。</li>\n<li><strong>揀到合適職缺，先準備個人檔案。</strong>Jordan 因為工時唔啱，暫停呢一份。之後揀到合適職缺，可以去 <a href=\"https://www.snagajob.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob 個人檔案入口</a>揀 <strong>Create profile</strong>；<a href=\"https://www.snagajob.com/faq\" target=\"_blank\" rel=\"noopener noreferrer\">Snagajob 個人檔案說明</a>亦提供開個人檔案入口。跟當前開戶提示，準備收得到信嘅電郵、工作經歷同可返時間。電郵／登入驗證過唔到就先停，留低職缺連結，同用 FAQ／支援途徑；登入後再開返揀中嘅廣告。Jordan 嘅證據筆記係「解答顧客問題，整理交易紀錄」；用自己做過嘅事去改，唔好照抄未做過嘅經驗。交之前睇公開設定，逐項對自動填入資料。</li>\n<li><strong>職缺配合，亦決定申請時，跟啱提交路徑。</strong>Snagajob FAQ 講 <strong>Apply Now</strong>、答額外問題，再 <strong>Submit Application</strong>。如果去咗僱主網站，仲要喺嗰度完成。跳轉有問題，可以返 <strong>My Applications</strong> 開返職位連結繼續。Walmart 有必做評估嘅職位，就申請連指定評估做完，先對完成畫面。</li>\n<li><strong>留證明，再決定點跟進。</strong>私人保存真正收件確認、職位編號、已交版本同下一步。廣告有聯絡方法或者回覆安排，就跟返；有問題用自己核實過嘅僱主渠道問。唔好不停重交，冇消息亦唔等於請咗或者已拒絕。</li>\n</ol>\n<p><strong>填好嘅判斷紀錄：</strong><code>Snagajob | cashier | 60607 | Schedule：part-time | Experience required：冇加篩選 | Distance：冇加篩選 | Pay range：冇加篩選 | PRACTICE-US-01 | 週末必需做到16:00；自己只做到14:00 | 先停——工時唔配合 | 未提交</code>。未知嘅係有冇另一份可以早收工嘅更，唔係可以當原本工時唔存在。真係揀到合適職缺，再記真正網址同薪金金額，並按實際完成步驟改狀態。</p>\n<h2>付款、交證件、信聘書之前，先停一停</h2>\n<p><a href=\"https://consumer.ftc.gov/articles/job-scams\" target=\"_blank\" rel=\"noopener noreferrer\">美國 FTC 求職詐騙指引</a> 提醒小心「俾錢保證有工」、假支票同代收再寄貨。對方寄支票叫你買設備或者退錢，先停。自己另外搵公司真正網站同招聘聯絡方式；熟悉 Logo、招聘網配對，或者搜唔到投訴，都唔係安全證明。</p>\n<p>唔好經陌生私訊交身份或者財務文件。真正招聘後段可能要查敏感資料，但先確認機構、用途同安全提交位置。自願購買嘅求職工具係另一項消費，唔代表俾錢就有工。已經損失金錢就盡快聯絡付款服務商；美國可以去 <a href=\"https://reportfraud.ftc.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">ReportFraud.ftc.gov</a> 舉報，其他地區用當地途徑。遇到陌生招聘人員，先跟 <a href=\"/education/zh/topics/career-change/recognise-job-offer-scams/\" target=\"_blank\" rel=\"noopener noreferrer\">工作邀請核實清單</a> 對一次。</p>\n<h2>政府服務，保留做補充渠道</h2>\n<p>英格蘭、蘇格蘭同威爾斯可以由 <a href=\"https://www.gov.uk/find-a-job\" target=\"_blank\" rel=\"noopener noreferrer\">GOV.UK Find a job</a> 去 <a href=\"https://www.jobs.service.gov.uk/jobs\" target=\"_blank\" rel=\"noopener noreferrer\">Work Hub</a>；北愛爾蘭有 <a href=\"https://www.jobapplyni.com/\" target=\"_blank\" rel=\"noopener noreferrer\">JobApplyNI</a>。{{claim:uk.find_job.nation_scope}} 美國 <a href=\"https://www.usa.gov/job-help\" target=\"_blank\" rel=\"noopener noreferrer\">USAGov job help</a> 有公共資源，<a href=\"https://www.usajobs.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">USAJOBS</a> 就係聯邦政府職位。{{claim:us.usajobs.federal_scope}} 呢啲可以配合商業招聘網同僱主直聘，唔係整個求職市場。</p>\n<p>台灣仍然可以由 <a href=\"https://www.taiwanjobs.gov.tw/Internet/Index/index.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">台灣就業通</a> 開始；呢篇英美比較唔當係完整台灣平台指南。睇英文或者廣東話唔會幫你揀咗工作國家。「遙距」唔代表可以喺另一個國家合法做；有贊助篩選亦唔代表已經有簽證。</p>\n<h2>點先算今次真係學識？</h2>\n<p>你揀到兩條路，講得出點解啱；跟紀錄重做搜尋；講到一份職缺嘅必需條件；知道真正去邊度交；分得清「已收藏」、「草稿」、「外站未完成」同「已提交、有確認」。有真正 offer，可以再 <a href=\"/education/zh/topics/career-change/compare-job-offers-pay-hours/\" target=\"_blank\" rel=\"noopener noreferrer\">對人工、工時同合約條款</a>；去到下一步就 <a href=\"/education/zh/topics/career-change/prepare-interview-star-examples/\" target=\"_blank\" rel=\"noopener noreferrer\">準備面試實例</a>。</p>",
       "faqs": [
         {
-          "q": "GOV.UK Find a job 係咪四個英國地區都用同一個？",
-          "a": "唔係。{{claim:uk.find_job.nation_scope}} 北愛爾蘭用分開嘅 JobApplyNI 途徑。"
+          "q": "應該先用邊兩個網站？",
+          "a": "揀一個一般招聘網，再配一個啱工作類型嘅渠道。例如英國可以 Reed 配僱主直聘，美國可以 Snagajob 配零售僱主。係示範，唔係排名，亦唔保證有啱你嘅職缺。"
         },
         {
-          "q": "USAJOBS 係咪美國所有工都有？",
-          "a": "唔係。{{claim:us.usajobs.federal_scope}} 一般同州政府工作可以由 USAGov 其他官方途徑開始。"
+          "q": "係咪要俾錢開戶先搵到工？",
+          "a": "唔好俾錢買「保證有工」。各平台基本服務同戶口功能唔同，上面分清已核實免費項目同自願收費附加服務。LinkedIn Premium 係可選，試用可以轉成收費；揀之前睇清實際條款。"
         },
         {
-          "q": "喺官方網站見到就一定安全？",
-          "a": "唔一定。要核實真正機構、聯絡人同提交網址，騙徒可以抄真廣告同 Logo。"
+          "q": "收到配對邀請，或者揀到贊助篩選，就等於有工同有簽證？",
+          "a": "唔係。配對、邀請同篩選唔係聘書，亦唔係工作許可。對實際僱主要求，再另外查相關移民途徑。"
         },
         {
-          "q": "遙距係咪住邊都做得？",
-          "a": "唔係。先對准許工作地點、資格、時區同僱主條件，唔好自動當跨國都可以。"
+          "q": "收藏咗，或者撳過 Apply，就申請咗？",
+          "a": "未必。收藏只係書籤；去咗外站仲要完成嗰邊申請。留最後收件確認，亦對清必做評估同其他步驟。"
         },
         {
-          "q": "零結果點算？",
-          "a": "一次放闊一個字眼或者篩選，確認地區入口啱，同用官方支援。冇配對唔代表冇職缺。"
+          "q": "完全搵唔到合適結果點算？",
+          "a": "一次換一個字眼、地點或者篩選，再試合適嘅行業專網或者僱主直聘。空白畫面亦可能係服務問題，唔代表冇工。"
         },
         {
-          "q": "儲存咗份工就等於申請咗？",
-          "a": "唔等於。收藏、開戶同申請係分開步驟。之後跟正式提交途徑，同保存真實收件確認。"
+          "q": "薪酬估算同員工評價信唔信得？",
+          "a": "當係要再查嘅問題，唔係合約。對廣告實際薪酬單位、工時、僱用身份同聘書；唔好作假評價去解鎖資料。"
         }
       ],
       "related": [
         {
-          "path": "topics/career-change/recognise-job-offer-scams/",
-          "label": "核實陌生工作邀請"
-        },
-        {
           "path": "topics/career-change/tailor-cv-to-job-description/",
-          "label": "按清單職位改 CV"
+          "label": "按職缺要求改 CV"
         },
         {
-          "path": "topics/career-change/test-career-change-six-job-adverts/",
-          "label": "比較真正招聘要求"
+          "path": "topics/career-change/recognise-job-offer-scams/",
+          "label": "核實陌生招聘人員"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "比較人工、工時同條款"
+        },
+        {
+          "path": "topics/career-change/prepare-interview-star-examples/",
+          "label": "準備面試實例"
         }
       ]
     }
   },
   "claim_ids": [
+    "jobs.dice.profile_free",
+    "jobs.indeed.basic_free",
+    "jobs.linkedin.premium_optional",
+    "jobs.roberthalf.candidate_free",
+    "jobs.zip.account_free",
     "uk.find_job.nation_scope",
     "us.usajobs.federal_scope"
   ]

@@ -1,5 +1,15 @@
 # Education editorial source and read-only API
 
+## Current 20 December candidate
+
+The exact current registry contains 186 Education indexable URLs, 164 Article pages and 82 article intents. It preserves the immutable original 108-URL baseline and the original 32-topic expansion, then appends seven named topics. The full sitemap has 190 rows, including four existing member/privacy URLs. Confirm these numbers with the final release gates before publishing. Local generation is not publication, indexing or browser acceptance.
+
+The four guarded builders own the source/output changes. Current integration includes the reviewed AI, English/driving, school/settling and career/work-card source updates, seven new bilingual topics, scoped forklift summaries, the tested Caterer public help target, and semantic phone-readable job-platform cards. `hub_ux.py` updates 16 hub membership routes, career navigation labels and category source-date wording; `article_identity.py` handles 164 article identities and routes. The 656 article links plus 64 hub links are marked `data-member-current`. Their static fallback uses that page's canonical URL. On load, click and context menu, `member/account.js` updates both `next` and `return` to the current same-origin URL, including its query and latest fragment. Explicit named-course CTAs retain their own destinations. This does not promise account submission or restoration of every quiz state.
+
+Run `test_member_origin.cjs` for the actual pre-auth current-URL helper, `test_generated_member_return.cjs` for all 720 generated generic links and the real safe-target helper, and the complete checks below. Private intake, source/body parity, KEEP-wording/date proof, no-op results and upload manifests live under `integration/`; do not upload that evidence directory. The public facts API still contains exactly three claims, and its watcher still reads five sources. The separate expansion claim registry does not turn either into a whole-site or real-time government feed.
+
+## Earlier 19 December baseline release
+
 This source preserves all 108 public Education URLs, builds two fully refreshed practical guides in both languages, applies exact corrections to 52 guide URLs and common navigation/contextual links to the rest. These are targeted corrections and additions, not a claim that every article is now a complete beginner tutorial. It does not yet manage every Education claim. The value registry has three verified claims covering four article URLs. Three additional policy-watch records identify affected BN(O), EUSS and England admissions pages; these watches request human review and do not render a new rule automatically. Do not describe it as a whole-site or government real-time API.
 
 ## Clara: ordinary update
@@ -79,7 +89,7 @@ Keep links opening a new tab where requested, with noopener/noreferrer, but do n
 Keep the first banner about the learning platform, with direct courses/knowledge-hub entries. Do not regenerate the removed task-chooser/question block or standalone10/35/316course-facts banner. Main order is courses, knowledge hub, mission, named Life in the UK learning method, future-course vote, membership and FAQ. Course length/pacing belongs to its named course only. Platform copy must support global learning; actual country/route coverage stays explicit. OG/share descriptions match the platform description. Preserve natural Cantonese and English, and the requested new-tab root-home link. These source rules supersede the earlier task-chooser proposal; full detail remains in the private handoff.
 
 
-## Explicit 32-topic expansion
+## Prior 19 December snapshot: explicit 32-topic expansion
 
 Read `EXPANSION-SCHEMA.md`. The 32 accepted source topics are in `expansion/articles/`; real changing facts live once in `expansion/claims.json`, with scope, primary source and verification date. Body/lead/FAQ tokens use `{{claim:semantic.key}}`; FAQ schema renders from those same answers. Only the new 64 article pages use this registry. The existing facts.v1.json still has three claims; the existing daily watcher still covers its original five sources. No real-time government feed is claimed.
 
@@ -94,3 +104,11 @@ The neutral OG PNGs are committed static inputs. `expansion/create_og_assets.swi
 The new 64 ordinary header/footer member links return to the current canonical article. Explicit named-course destinations stay with their course. Existing member/auth files, old article content, home and Finder logic are not rewritten. No forms or real submissions were introduced. The legacy author/feedback/claim-registry gaps are not represented as solved by this expansion.
 
 `expansion/INDEXING-REQUESTS.json` begins pending and is not proof of any submission. Search Console, Bing and IndexNow actions require actual owner access and response evidence; the builder performs none and creates no new key. Record real receipts separately after the new URLs are live.
+
+### 20 December content/flow migration
+
+The exact expansion registry now appends seven routes to the unchanged original 32-topic plan: B1/B2 English, warehouse entry, marketing entry, salary/city budgets, overseas doctor, England/Wales solicitor and overseas accountant. Expected coverage is186 Education indexableURLs,190 total sitemap rows,164 Article pages/82 intents. Category counts, both hubs/search/schema/llms and footer navigation regenerate from the explicit registry. Career cards retain all 16 guides in source-owned application, industry-route and pay groups; visible order matches CollectionPage ItemList positions.
+
+Shared article_identity.py adds Jaemi N. Person author/visible byline and current-article generic membership returns to legacy Articles without changing policy dates. New Articles and the 16 hubs use the same return standard. The generated marker and member/account.js preserve the reader's current fragment and query at activation while named-course links remain separate. prompt_copy.py installs the shared success/failure handler in every actual prompt widget; test_prompt_copy.cjs runs both the isolated template checks and actual generated AI scripts, so a successful template alone cannot hide stale lab handlers. test_member_return.cjs exercises all 656 article and 64 hub ordinary links with the real safe-target helper. No clipboard, account or application submission occurs in these tests.
+
+Source/content fixes and targeted publication dates are separate from official claim verification. Use modified_by_locale for locale-only wording changes, retaining a genuine unchanged partner date. Canonical expansion claims render these 39 topics/FAQ/schema from one registry; the existing public facts API still has 3 claims and the existing watcher still has 5 sources. This release creates no government live-feed API and submits no indexing request. Private integration receipts distinguish body changes from identity/navigation/count-only changes and protect the31 KEEP intents' wording/dates. Owner-held Clara handoff/indexing remain separate from building the site.

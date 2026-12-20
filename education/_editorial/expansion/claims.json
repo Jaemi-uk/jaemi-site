@@ -1679,6 +1679,1397 @@
         "checked_on": "2026-12-19",
         "locator": "See private PRIMARY-READ-RECEIPT.json; relevant task/conditions section"
       }
+    },
+    "employment.minimum_wage_21_2026": {
+      "value": {
+        "en": "From 1 April 2026, the statutory minimum wage for workers aged 21 or over is £12.71 an hour.",
+        "zh": "由2026年4月1日起，21歲或以上合資格工作人士嘅法定最低工資係每小時£12.71。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Workers entitled to the statutory minimum wage, aged 21 or over; current 2026/27 rate, not an advertised warehouse salary or take-home pay.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "govuk-minimum-wage-rates",
+        "title": "GOV.UK: National Minimum Wage and National Living Wage rates",
+        "url": "https://www.gov.uk/national-minimum-wage-rates",
+        "authority": "Department for Business and Trade",
+        "checked_on": "2026-12-20",
+        "locator": "Current April2026 and announced April2027 statutory rate tables; apprentice eligibility branch"
+      }
+    },
+    "income.ashe2026.e12000007.workplace.weekly": {
+      "value": {
+        "en": "£1,038.10",
+        "zh": "£1,038.10"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; E12000007; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D207; CV 0.7%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e06000042.workplace.weekly": {
+      "value": {
+        "en": "£883.10",
+        "zh": "£883.10"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; E06000042; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D249; CV 3.3%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e08000025.workplace.weekly": {
+      "value": {
+        "en": "£800.50",
+        "zh": "£800.50"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; E08000025; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D142; CV 2.0%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e08000003.workplace.weekly": {
+      "value": {
+        "en": "£833.70",
+        "zh": "£833.70"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; E08000003; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D36; CV 2.1%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.w06000015.workplace.weekly": {
+      "value": {
+        "en": "£782.30",
+        "zh": "£782.30"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; W06000015; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D359; CV 2.6%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.s12000036.workplace.weekly": {
+      "value": {
+        "en": "£871.50",
+        "zh": "£871.50"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; S12000036; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D379; CV 1.8%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e12000007.workplace.annual": {
+      "value": {
+        "en": "£53,132.20",
+        "zh": "£53,132.20"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; E12000007; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D207; CV 0.8%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e06000042.workplace.annual": {
+      "value": {
+        "en": "£46,016.60",
+        "zh": "£46,016.60"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; E06000042; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D249; CV 4.2%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e08000025.workplace.annual": {
+      "value": {
+        "en": "£40,446.50",
+        "zh": "£40,446.50"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; E08000025; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D142; CV 3.4%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e08000003.workplace.annual": {
+      "value": {
+        "en": "£42,553.10",
+        "zh": "£42,553.10"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; E08000003; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D36; CV 2.8%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.w06000015.workplace.annual": {
+      "value": {
+        "en": "£39,806.40",
+        "zh": "£39,806.40"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; W06000015; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D359; CV 3.4%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.s12000036.workplace.annual": {
+      "value": {
+        "en": "£44,573.90",
+        "zh": "£44,573.90"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; S12000036; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D379; CV 3.6%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofworkbylocalauthorityashetable7/2026provisional/ashetable72026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e12000007.residence.weekly": {
+      "value": {
+        "en": "£967.30",
+        "zh": "£967.30"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; E12000007; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D207; CV 0.6%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e06000042.residence.weekly": {
+      "value": {
+        "en": "£891.20",
+        "zh": "£891.20"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; E06000042; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D249; CV 3.6%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e08000025.residence.weekly": {
+      "value": {
+        "en": "£741.10",
+        "zh": "£741.10"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; E08000025; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D142; CV 1.9%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e08000003.residence.weekly": {
+      "value": {
+        "en": "£735.00",
+        "zh": "£735.00"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; E08000003; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D36; CV 2.5%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.w06000015.residence.weekly": {
+      "value": {
+        "en": "£780.30",
+        "zh": "£780.30"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; W06000015; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D359; CV 3.0%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.s12000036.residence.weekly": {
+      "value": {
+        "en": "£851.00",
+        "zh": "£851.00"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; S12000036; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D379; CV 2.5%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e12000007.residence.annual": {
+      "value": {
+        "en": "£49,788.50",
+        "zh": "£49,788.50"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; E12000007; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D207; CV 0.9%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e06000042.residence.annual": {
+      "value": {
+        "en": "£44,409.00",
+        "zh": "£44,409.00"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; E06000042; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D249; CV 5.4%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e08000025.residence.annual": {
+      "value": {
+        "en": "£37,483.80",
+        "zh": "£37,483.80"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; E08000025; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D142; CV 3.5%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.e08000003.residence.annual": {
+      "value": {
+        "en": "£36,860.20",
+        "zh": "£36,860.20"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; E08000003; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D36; CV 3.2%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.w06000015.residence.annual": {
+      "value": {
+        "en": "£39,566.10",
+        "zh": "£39,566.10"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; W06000015; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D359; CV 3.6%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.s12000036.residence.annual": {
+      "value": {
+        "en": "£43,271.90",
+        "zh": "£43,271.90"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; S12000036; gross median full-time employee jobs/allsexes; sourcecell Full-Time!D379; CV 4.8%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ons-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8/2026provisional/ashetable82026provisional.zip",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.n09000003.workplace.weekly": {
+      "value": {
+        "en": "£813.30",
+        "zh": "£813.30"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; N09000003; gross median full-time employee jobs/allsexes; sourcecell Table7.1a Full-Time!D14; CV 2.3%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ni-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.nisra.gov.uk/files/nisra/documents/2026-10/ASHE-2026-work-lgd.zip",
+        "authority": "NISRA",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.n09000003.workplace.annual": {
+      "value": {
+        "en": "£40,810.20",
+        "zh": "£40,810.20"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; N09000003; gross median full-time employee jobs/allsexes; sourcecell Table7.7a Full-Time!D14; CV 2.8%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ni-workplace",
+        "title": "ASHE 2026 workplace tables",
+        "url": "https://www.nisra.gov.uk/files/nisra/documents/2026-10/ASHE-2026-work-lgd.zip",
+        "authority": "NISRA",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.n09000003.residence.weekly": {
+      "value": {
+        "en": "£765.50",
+        "zh": "£765.50"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "April 2026 survey pay period; N09000003; gross median full-time employee jobs/allsexes; sourcecell Table8.1a Full-Time!D14; CV 2.8%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ni-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.nisra.gov.uk/files/nisra/documents/2026-10/ASHE-2026-home-lgd.zip",
+        "authority": "NISRA",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.ashe2026.n09000003.residence.annual": {
+      "value": {
+        "en": "£38,403.90",
+        "zh": "£38,403.90"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "tax year ended 5 April 2026; same job for more than a year; N09000003; gross median full-time employee jobs/allsexes; sourcecell Table8.7a Full-Time!D14; CV 3.9%; annual estimate is not weekly×52.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-ni-residence",
+        "title": "ASHE 2026 residence tables",
+        "url": "https://www.nisra.gov.uk/files/nisra/documents/2026-10/ASHE-2026-home-lgd.zip",
+        "authority": "NISRA",
+        "checked_on": "2026-12-20",
+        "locator": "2026 provisional ZIP; full-time/allsexes median columnD; row code; estimate+CVworkbooks. Exact cells listed in article."
+      }
+    },
+    "income.rent2026.e12000007": {
+      "value": {
+        "en": "£2,351",
+        "zh": "£2,351"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "London region; 2026-11; allpropertysizes, not a room/one-bed/new-let quote; source collection differences must remain labelled",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-rent-e12000007",
+        "title": "ONS local rent context: London",
+        "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/december2026",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "16December2026 release; headlineall-size monthly private-rent estimate; London region; 2026-11"
+      }
+    },
+    "income.rent2026.e06000042": {
+      "value": {
+        "en": "£1,353",
+        "zh": "£1,353"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Milton Keynes local authority; 2026-11; allpropertysizes, not a room/one-bed/new-let quote; source collection differences must remain labelled",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-rent-e06000042",
+        "title": "ONS local rent context: Milton Keynes",
+        "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000042/",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "16December2026 release; headlineall-size monthly private-rent estimate; Milton Keynes local authority; 2026-11"
+      }
+    },
+    "income.rent2026.e08000025": {
+      "value": {
+        "en": "£1,117",
+        "zh": "£1,117"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Birmingham local authority; 2026-11; allpropertysizes, not a room/one-bed/new-let quote; source collection differences must remain labelled",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-rent-e08000025",
+        "title": "ONS local rent context: Birmingham",
+        "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000025/",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "16December2026 release; headlineall-size monthly private-rent estimate; Birmingham local authority; 2026-11"
+      }
+    },
+    "income.rent2026.e08000003": {
+      "value": {
+        "en": "£1,393",
+        "zh": "£1,393"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Manchester local authority; 2026-11; allpropertysizes, not a room/one-bed/new-let quote; source collection differences must remain labelled",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-rent-e08000003",
+        "title": "ONS local rent context: Manchester",
+        "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000003/",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "16December2026 release; headlineall-size monthly private-rent estimate; Manchester local authority; 2026-11"
+      }
+    },
+    "income.rent2026.w06000015": {
+      "value": {
+        "en": "£1,178",
+        "zh": "£1,178"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Cardiff local authority; 2026-11; allpropertysizes, not a room/one-bed/new-let quote; source collection differences must remain labelled",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-rent-w06000015",
+        "title": "ONS local rent context: Cardiff",
+        "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/W06000015/",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "16December2026 release; headlineall-size monthly private-rent estimate; Cardiff local authority; 2026-11"
+      }
+    },
+    "income.rent2026.s12000036": {
+      "value": {
+        "en": "£1,408",
+        "zh": "£1,408"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Lothian BRMA; 2026-11; allpropertysizes, not a room/one-bed/new-let quote; source collection differences must remain labelled",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-rent-s12000036",
+        "title": "ONS local rent context: Edinburgh",
+        "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/S12000036/",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "16December2026 release; headlineall-size monthly private-rent estimate; Lothian BRMA; 2026-11"
+      }
+    },
+    "income.rent2026.n09000003": {
+      "value": {
+        "en": "£1,143",
+        "zh": "£1,143"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Belfast BRMA (not full LA); 2026-09; allpropertysizes, not a room/one-bed/new-let quote; source collection differences must remain labelled",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-rent-n09000003",
+        "title": "ONS local rent context: Belfast",
+        "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/N09000003/",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "16December2026 release; headlineall-size monthly private-rent estimate; Belfast BRMA (not full LA); 2026-09"
+      }
+    },
+    "income.tax2026_27.allowance": {
+      "value": {
+        "en": "£12,570",
+        "zh": "£12,570"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Standardfullpersonalallowanceperyear;2026/27;notuniversalnetpayformula",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-hmrc2026",
+        "title": "Rates and thresholds for employers 2026 to 2027",
+        "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+        "authority": "HMRC",
+        "checked_on": "2026-12-20",
+        "locator": "Standardannualallowance; England/Wales/NIbasic-rate and categoryAemployeeNI for workedexample"
+      }
+    },
+    "income.tax2026_27.basic_rate": {
+      "value": {
+        "en": "20%",
+        "zh": "20%"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "England/Wales/NIbasicraterelevanttothisexample;2026/27;notuniversalnetpayformula",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-hmrc2026",
+        "title": "Rates and thresholds for employers 2026 to 2027",
+        "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+        "authority": "HMRC",
+        "checked_on": "2026-12-20",
+        "locator": "Standardannualallowance; England/Wales/NIbasic-rate and categoryAemployeeNI for workedexample"
+      }
+    },
+    "income.tax2026_27.employee_ni_rate": {
+      "value": {
+        "en": "8%",
+        "zh": "8%"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "EmployeeNIcategoryAaboveprimarythresholdanduptoupperlimit;2026/27;notuniversalnetpayformula",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-hmrc2026",
+        "title": "Rates and thresholds for employers 2026 to 2027",
+        "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+        "authority": "HMRC",
+        "checked_on": "2026-12-20",
+        "locator": "Standardannualallowance; England/Wales/NIbasic-rate and categoryAemployeeNI for workedexample"
+      }
+    },
+    "income.tax2026_27.ni_upper_limit": {
+      "value": {
+        "en": "£50,270",
+        "zh": "£50,270"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "AnnualisedemployeeNIupperlimit;notemployerNI;2026/27;notuniversalnetpayformula",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-hmrc2026",
+        "title": "Rates and thresholds for employers 2026 to 2027",
+        "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+        "authority": "HMRC",
+        "checked_on": "2026-12-20",
+        "locator": "Standardannualallowance; England/Wales/NIbasic-rate and categoryAemployeeNI for workedexample"
+      }
+    },
+    "english.b1b2.gese5.format": {
+      "value": {
+        "en": "GESE Grade 5 is a B1 speaking/listening test of approximately 10 minutes, with Topic and Conversation phases.",
+        "zh": "GESE Grade 5係B1聽講試，大約10分鐘，分題目討論同對話兩部分。"
+      },
+      "jurisdiction": [
+        "UK Trinity SELT centres"
+      ],
+      "applicability": "Provider-published Grade5 format; no general eligibility assurance",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "gese5",
+        "title": "Trinity GESE Grade5 product format",
+        "url": "https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5",
+        "authority": "Trinity College London",
+        "checked_on": "2026-12-20",
+        "locator": "B1 Grade 5: approximate duration, Topic and Conversation phases."
+      }
+    },
+    "english.b1b2.gese7.format": {
+      "value": {
+        "en": "Trinity publishes a Grade 7 B2 speaking/listening format of approximately 15 minutes: Topic, Interactive and Conversation phases.",
+        "zh": "Trinity公布Grade 7 B2聽講格式大約15分鐘，分題目、互動同對話三部分。"
+      },
+      "jurisdiction": [
+        "Trinity published UK format"
+      ],
+      "applicability": "Provider-published format only; current approved-product/effective-date and centre acceptance require reconciliation against government list",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "gese7",
+        "title": "Trinity published Grade7 product format",
+        "url": "https://www.trinitycollege.com/qualifications/SELT/B2-GESE-grade-7",
+        "authority": "Trinity College London",
+        "checked_on": "2026-12-20",
+        "locator": "Published B2 Grade 7 format: approximate duration and Topic, Interactive and Conversation phases."
+      }
+    },
+    "english.b1b2.uk.bno": {
+      "value": {
+        "en": "The current BN(O) settlement guidance specifies at least B1 speaking/listening or other accepted evidence; check exemptions and the actual evidence branch.",
+        "zh": "現時BN(O)永居指引列至少B1聽講或其他認可證明，仍要查豁免同實際證明分支。"
+      },
+      "jurisdiction": [
+        "UK BN(O) settlement"
+      ],
+      "applicability": "As reviewed20Dec2026; do not generalise to other settlement or citizenship routes",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "gov-bno",
+        "title": "BN(O) settlement requirements",
+        "url": "https://www.gov.uk/british-national-overseas-bno-visa/settle-in-the-uk",
+        "authority": "Home Office",
+        "checked_on": "2026-12-20",
+        "locator": "Settlement: knowledge of English and Life in the UK requirements and accepted evidence."
+      }
+    },
+    "english.b1b2.uk.future_settlement": {
+      "value": {
+        "en": "Published rule changes introduce B2 speaking/listening for specified settlement applications made on or after 26 March 2027, subject to the applicable route provisions and exemptions.",
+        "zh": "已公布條文對指定永居路線於2027年3月26日或之後提出嘅申請引入B2聽講要求，仍要按該路線條文同豁免處理。"
+      },
+      "jurisdiction": [
+        "Specified UK settlement routes"
+      ],
+      "applicability": "Application date, not test date; not blanket BN(O)/citizenship requirement",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "gov-changes",
+        "title": "HC1691 published March2026 immigration-rule changes",
+        "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1619-5-march-2026/statement-of-changes-to-the-immigration-rules-hc-1691-5-march-2026-accessible-version",
+        "authority": "Home Office",
+        "checked_on": "2026-12-20",
+        "locator": "Commencement provisions for 26 March 2027 and the specified settlement-route English-language amendments."
+      }
+    },
+    "english.b1b2.life.range": {
+      "value": {
+        "en": "IELTS Life Skills offers A1, A2 and B1; do not look for a Life Skills B2 product.",
+        "zh": "IELTS Life Skills有A1、A2同B1，唔好搵一款叫Life Skills B2嘅試。"
+      },
+      "jurisdiction": [
+        "Official IELTS Life Skills product range"
+      ],
+      "applicability": "Range verified against official public sample/product pages; distinct from four-skills IELTSforUKVI",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "ielts-life",
+        "title": "IELTS Life Skills sample papers and audio",
+        "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/life-skills-sample-questions",
+        "authority": "IELTS",
+        "checked_on": "2026-12-20",
+        "locator": "Available Life Skills levels and sample papers, audio and answer keys."
+      }
+    },
+    "english.b1b2.lc.range": {
+      "value": {
+        "en": "LANGUAGECERT’s speaking/listening SELT range is A1 to B1; its General and Academic SELT products assess four skills.",
+        "zh": "LANGUAGECERT聽講SELT範圍係A1至B1；General同Academic SELT係四項技能產品。"
+      },
+      "jurisdiction": [
+        "LANGUAGECERT UKVI SELT products"
+      ],
+      "applicability": "Do not treat ordinary B2Communicator or any provider name as approval for a two-skill B2SELT",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "lc-selt",
+        "title": "LANGUAGECERT SELT product types",
+        "url": "https://www.languagecert.org/en/about-us/faq/languagecert-selt-faq/exam-types",
+        "authority": "LANGUAGECERT",
+        "checked_on": "2026-12-20",
+        "locator": "Speaking/listening versus General and Academic SELT product types and levels."
+      }
+    },
+    "english.b1b2.pte.range": {
+      "value": {
+        "en": "The approved list includes PTE Home at A1, A2 and B1; PTE Academic UKVI is a separate four-skills product.",
+        "zh": "認可名單列有PTE Home A1、A2同B1；PTE Academic UKVI係另一款四項技能產品。"
+      },
+      "jurisdiction": [
+        "UK approved SELT product-list context"
+      ],
+      "applicability": "Current linked UK product download reviewed from actual downloaded XML; no PTEHomeB2 established",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "gov-selt",
+        "title": "GOV.UK approved SELT products, skills and centres",
+        "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
+        "authority": "Home Office",
+        "checked_on": "2026-12-20",
+        "locator": "Test skills by application purpose; approved provider/product and centre downloads; identification guidance."
+      }
+    },
+    "jobs.indeed.basic_free": {
+      "value": {
+        "en": "Basic job search, account creation and applications on Indeed are free; some tools depend on location or account eligibility.",
+        "zh": "Indeed 基本搵工、開戶同申請免費；部分工具要睇地區同戶口資格。"
+      },
+      "jurisdiction": [
+        "UnitedKingdom",
+        "UnitedStates"
+      ],
+      "applicability": "Platform-specific public services; exact relevant country in article row. No placement guarantee.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "indeed-tools",
+        "title": "Indeed job-seeker tools FAQ",
+        "url": "https://www.indeed.com/workers/cs",
+        "authority": "Indeed",
+        "checked_on": "2026-12-20",
+        "locator": "Basic search/account/apply free; feature eligibility; visibility; limited application tracking"
+      }
+    },
+    "jobs.linkedin.premium_optional": {
+      "value": {
+        "en": "Premium Career is an optional subscription; some additional filters and tools belong to it. An eligible trial can convert to a paid plan unless cancelled.",
+        "zh": "Premium Career 係可選擇嘅收費計劃，部分額外篩選同工具屬於呢個計劃；合資格試用如果冇取消，可以轉成收費。"
+      },
+      "jurisdiction": [
+        "UnitedKingdom",
+        "UnitedStates"
+      ],
+      "applicability": "Platform-specific public services; exact relevant country in article row. No placement guarantee.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "linkedin-premium",
+        "title": "Premium Career subscription",
+        "url": "https://www.linkedin.com/help/linkedin/answer/a7474394",
+        "authority": "LinkedIn",
+        "checked_on": "2026-12-20",
+        "locator": "Optional subscription, additional filters; trial eligibility and automatic paid conversion"
+      }
+    },
+    "jobs.dice.profile_free": {
+      "value": {
+        "en": "Dice advertises a free job-seeker profile.",
+        "zh": "Dice 提供免費求職者個人檔案。"
+      },
+      "jurisdiction": [
+        "UnitedStates"
+      ],
+      "applicability": "Platform-specific public services; exact relevant country in article row. No placement guarantee.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "dice-home",
+        "title": "Tech job search",
+        "url": "https://www.dice.com/",
+        "authority": "Dice",
+        "checked_on": "2026-12-20",
+        "locator": "Tech-specific roles; Create your free profile; no current fine filter or application screen certified"
+      }
+    },
+    "jobs.zip.account_free": {
+      "value": {
+        "en": "The job-seeker entry offers Create Free Account; employer job-posting plans are a different product.",
+        "zh": "求職者入口有 Create Free Account；僱主刊登招聘廣告係另一種服務。"
+      },
+      "jurisdiction": [
+        "UnitedStates"
+      ],
+      "applicability": "Platform-specific public services; exact relevant country in article row. No placement guarantee.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "zip-home",
+        "title": "Job-seeker entry",
+        "url": "https://www.ziprecruiter.com/",
+        "authority": "ZipRecruiter",
+        "checked_on": "2026-12-20",
+        "locator": "Create Free Account; Continue with Email; job alerts agreement; Search Jobs; employer Post a Job separate; homepage is not search form"
+      }
+    },
+    "jobs.roberthalf.candidate_free": {
+      "value": {
+        "en": "Robert Half says searching, applying, uploading a résumé and working with its recruiters are free for job seekers.",
+        "zh": "Robert Half 列明求職者搜尋、申請、上載履歷同透過佢哋招聘顧問搵工都免費。"
+      },
+      "jurisdiction": [
+        "UnitedStates"
+      ],
+      "applicability": "Platform-specific public services; exact relevant country in article row. No placement guarantee.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "robert-jobs",
+        "title": "Find jobs",
+        "url": "https://www.roberthalf.com/us/en/find-jobs",
+        "authority": "Robert Half US",
+        "checked_on": "2026-12-20",
+        "locator": "Free jobseeker search/apply/upload/recruiter; contract/contract-to-hire/fulltime; conditional client interest; no response guarantee"
+      }
+    },
+    "income.rent2026.scotland_collection": {
+      "value": {
+        "en": "Scotland now includes existing and new tenancies; data before September 2025 were mainly advertised new lets.",
+        "zh": "蘇格蘭現時包括現有同新租約；2025年9月之前嘅資料主要來自新出租廣告。"
+      },
+      "jurisdiction": [
+        "Scotland"
+      ],
+      "applicability": "ONS Edinburgh/Lothian private rent collection context as checked20December2026; not a city-only asking-price or availability claim.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "salary-rent-s12000036",
+        "title": "ONS local rent context: Edinburgh",
+        "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/S12000036/",
+        "authority": "ONS",
+        "checked_on": "2026-12-20",
+        "locator": "16December2026 release; headlineall-size monthly private-rent estimate; Lothian BRMA; 2026-11"
+      }
+    },
+    "uk.cima.isca.minimums": {
+      "value": {
+        "en": "The published ISCA pathway requires full active ISCA membership for at least 12 months and at least six years of relevant experience, alongside the stated qualification-route and other requirements.",
+        "zh": "公布ISCA路線要求至少12個月完整有效ISCA會員，同至少六年相關經驗，亦要符合指定取得資格路線同其他條件。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "CIMA–ISCA published pathway; not CPA Canada or general CIMA entry",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "cima-sg",
+        "title": "AICPA & CIMA: CIMA–ISCA pathway",
+        "url": "https://www.aicpa-cima.com/membership/landing/cima-isca-pathway",
+        "authority": "AICPA & CIMA",
+        "checked_on": "2026-12-19",
+        "locator": "Full active membership minimum, experience and conditional assessment route"
+      }
+    },
+    "uk.acca.audit.aq_ri_separation": {
+      "value": {
+        "en": "Under ACCA’s framework introduced in 2025, the Audit Qualification and practising certificate are decoupled; AQ alone, or AQ plus a practising certificate, does not itself confer RI signing authority.",
+        "zh": "ACCA自2025年制度將Audit Qualification同執業證分開；單靠AQ，或AQ加執業證，都唔會本身授予RI簽署權。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "UK statutory audit under ACCA; separate RI and firm requirements still apply",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "acca-audit",
+        "title": "ACCA: current statutory auditor framework",
+        "url": "https://www.accaglobal.com/gb/en/member/practising-certificates-and-licences/do-i-need-a-practising-certificate-/statutory-auditor-changes.html",
+        "authority": "ACCA",
+        "checked_on": "2026-12-19",
+        "locator": "AQ and practising certificate decoupled; RI and firm scope"
+      }
+    },
+    "uk.gmc.plab.mla_relationship": {
+      "value": {
+        "en": "PLAB is already compliant with the Medical Licensing Assessment (MLA) requirements; this route does not require an additional separate MLA test.",
+        "zh": "PLAB本身已符合Medical Licensing Assessment（MLA）要求；行呢條路唔使額外再考另一個MLA試。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Overseas doctors using the PLAB route",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "gmc-mla",
+        "title": "GMC: PLAB and the Medical Licensing Assessment",
+        "url": "https://www.gmc-uk.org/education/medical-licensing-assessment/plab-and-the-mla",
+        "authority": "GMC",
+        "checked_on": "2026-12-19",
+        "locator": "PLAB compliance with MLA; no additional standalone MLA for this route"
+      }
+    },
+    "uk.gmc.plab2.pass_window": {
+      "value": {
+        "en": "You must pass PLAB 2 within two years of the date you took PLAB 1.",
+        "zh": "要喺應考PLAB 1嗰日起兩年內考合格PLAB 2。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "PLAB 2 booking and pass timing; actual test date, not results date",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "gmc-plab2",
+        "title": "GMC: booking a PLAB 2 place",
+        "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/plab/plab-2-guide/information-on-booking-a-plab-2-place",
+        "authority": "GMC",
+        "checked_on": "2026-12-19",
+        "locator": "Valid PLAB1 and pass window counted from actual test date"
+      }
+    },
+    "uk.gmc.canada.overseas_exam_components_cutoff": {
+      "value": {
+        "en": "GMC specifies MCCQE Parts 1 and 2, in English, passed on or before 27 October 2020—not Part 1 alone.",
+        "zh": "GMC指定以英文考MCCQE Part 1同Part 2，並喺2020年10月27日或之前合格，唔係淨係Part 1。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Acceptable overseas registration-exam route; all additional conditions in full guide still apply",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "gmc-alt",
+        "title": "GMC: acceptable overseas registration examination route",
+        "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-guides/full-registration-for-imgs-who-have-passed-an-acceptable-overseas-registration-exam",
+        "authority": "GMC",
+        "checked_on": "2026-12-19",
+        "locator": "Canadian exact components/date/attempts/practice and contact-before-form branch"
+      }
+    },
+    "uk.sra.qualified_lawyer.qwe": {
+      "value": {
+        "en": "Qualified lawyers using the SRA route do not have to complete the two-year qualifying work experience requirement.",
+        "zh": "按SRA海外合資格律師路線，唔需要完成兩年qualifying work experience（QWE）。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales"
+      ],
+      "applicability": "Professionally qualified lawyers, not law graduates; England and Wales solicitor route",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sra-lawyers",
+        "title": "SRA: becoming a solicitor as a qualified lawyer",
+        "url": "https://www.sra.org.uk/become-solicitor/qualified-lawyers",
+        "authority": "SRA / SQE",
+        "checked_on": "2026-12-19",
+        "locator": "Professional qualification versus degree; qualified lawyers QWE branch"
+      }
+    },
+    "uk.sra.exemptions.before_booking": {
+      "value": {
+        "en": "Apply for an exemption before booking the assessment; a pending request is not an exemption, and you cannot claim exemption from an assessment you have failed.",
+        "zh": "考試預約前先申請豁免；待批唔係豁免，亦唔可以申請豁免自己已考失敗嗰個評核。"
+      },
+      "jurisdiction": [
+        "England",
+        "Wales"
+      ],
+      "applicability": "SQE assessment exemption process; E&W",
+      "verified_on": "2026-12-19",
+      "source": {
+        "id": "sra-exempt",
+        "title": "SQE: assessment exemptions",
+        "url": "https://sqe.sra.org.uk/registering/exemptions",
+        "authority": "SRA / SQE",
+        "checked_on": "2026-12-19",
+        "locator": "Apply before booking; pending is not exempt; failed assessment restriction"
+      }
+    },
+    "marketing.hubspot_foundation_free": {
+      "value": {
+        "en": "HubSpot Academy labels its Digital Marketing course as a free certification course.",
+        "zh": "HubSpot Academy將Digital Marketing列為免費證書課程。"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "Named foundational courses only; account/actual assessment completion required, no job or universal employer-recognition promise.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "hub-digital",
+        "title": "HubSpot Academy: Digital Marketing certification",
+        "url": "https://academy.hubspot.com/courses/digital-marketing",
+        "authority": "HubSpot",
+        "checked_on": "2026-12-20",
+        "locator": "Free certification entry, audience and course/curriculum gateway"
+      }
+    },
+    "marketing.hubspot_inbound_free": {
+      "value": {
+        "en": "HubSpot Academy also labels its Inbound Marketing course as a free certification course.",
+        "zh": "HubSpot Academy亦將Inbound Marketing列為免費證書課程。"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "Named Inbound Marketing course only; complete its actual assessment, not only lesson playback.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "hub-inbound",
+        "title": "HubSpot Academy: Inbound Marketing certification",
+        "url": "https://academy.hubspot.com/courses/inbound-marketing",
+        "authority": "HubSpot",
+        "checked_on": "2026-12-20",
+        "locator": "Free certification entry and course gateway"
+      }
+    },
+    "marketing.hubspot_software_access": {
+      "value": {
+        "en": "HubSpot Marketing Hub Software learning resources are free, but its certification practical exercises require Professional or Enterprise product access.",
+        "zh": "HubSpot Marketing Hub Software學習資源免費，但完成證書所需實作要有Professional或Enterprise產品使用權。"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "Do not generalise this software-practical restriction to all foundational courses.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "hub-software",
+        "title": "HubSpot Academy: Marketing Hub Software",
+        "url": "https://academy.hubspot.com/courses/hubspot-marketing-hub-software",
+        "authority": "HubSpot",
+        "checked_on": "2026-12-20",
+        "locator": "Resources free; practical certification requires Professional/Enterprise subscription"
+      }
+    },
+    "marketing.google_foundational_cost": {
+      "value": {
+        "en": "Google’s current Skillshop help says foundational certifications remain free; separate Professional certifications have limited availability and a stated future fee.",
+        "zh": "Google現行Skillshop支援話基礎證書仍免費；另一類Professional證書開放有限，並寫明將來會收費。"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "Current public help wording checked 20 December 2026; not a promise every Google-branded course or future assessment is free.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "google-foundational",
+        "title": "Google Skillshop: Professional versus foundational certifications",
+        "url": "https://support.google.com/skillshop/answer/14746215?hl=en",
+        "authority": "Google",
+        "checked_on": "2026-12-20",
+        "locator": "Foundational certifications free; Professional limited and future-fee statement, not assumed universally accessible"
+      }
+    },
+    "marketing.google_ads_validity": {
+      "value": {
+        "en": "Google Ads certification is issued to the individual who passes and normally lasts one year in that product area; renewal requires passing again.",
+        "zh": "Google Ads證書畀本人考過嗰位，該產品證書一般有效一年，要重新考過續期。"
+      },
+      "jurisdiction": [
+        "Global"
+      ],
+      "applicability": "Named Google Ads product assessment only; does not confer a company Google Partner badge.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "google-ads-certs",
+        "title": "Google Ads: Certifications",
+        "url": "https://support.google.com/google-ads/answer/9702955?hl=en",
+        "authority": "Google",
+        "checked_on": "2026-12-20",
+        "locator": "Skillshop account, assessments, credential validity and person-versus-Partner distinction"
+      }
+    },
+    "marketing.cim_cost_scope": {
+      "value": {
+        "en": "CIM Academy is an optional paid qualification route; its advertised tuition excludes assessment and membership fees.",
+        "zh": "CIM Academy係可選收費資歷途徑；廣告學費唔包考核同會員費。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Get an intake-specific full quote and entry assessment; no assumed need to buy for a first marketing job.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "cim-route",
+        "title": "CIM Academy qualification routes",
+        "url": "https://www.cim.co.uk/cim-academy/",
+        "authority": "Chartered Institute of Marketing",
+        "checked_on": "2026-12-20",
+        "locator": "Optional paid study; tuition excludes assessment/membership fees; current full quote needed"
+      }
+    },
+    "employment.minimum_wage_other_2026": {
+      "value": {
+        "en": "From 1 April 2026, the hourly statutory rates are £10.85 for ages 18–20, £8.00 for eligible workers under 18 and £8.00 for qualifying apprentices.",
+        "zh": "由2026年4月1日起，合資格工作人士法定時薪：18至20歲£10.85；合資格未滿18歲工作人士£8.00；符合學徒低薪率條件者£8.00。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Current 2026/27 rates; under18 rate subject to school-leaving-age entitlement.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "govuk-minimum-wage-rates",
+        "title": "GOV.UK: National Minimum Wage and National Living Wage rates",
+        "url": "https://www.gov.uk/national-minimum-wage-rates",
+        "authority": "Department for Business and Trade",
+        "checked_on": "2026-12-20",
+        "locator": "Current April2026 and announced April2027 statutory rate tables; apprentice eligibility branch"
+      }
+    },
+    "employment.apprentice_rate_branch": {
+      "value": {
+        "en": "The apprentice rate is for apprentices under 19, or aged 19 or over in their first apprenticeship year. At 19 or over after the first year, the age-related minimum applies.",
+        "zh": "學徒率適用未滿19歲，或19歲或以上仍喺學徒第一年；19歲或以上完成第一年後，按年齡最低率。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Statutory apprentice branch, not every trainee, probationer or warehouse beginner.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "govuk-minimum-wage-rates",
+        "title": "GOV.UK: National Minimum Wage and National Living Wage rates",
+        "url": "https://www.gov.uk/national-minimum-wage-rates",
+        "authority": "Department for Business and Trade",
+        "checked_on": "2026-12-20",
+        "locator": "Current April2026 and announced April2027 statutory rate tables; apprentice eligibility branch"
+      }
+    },
+    "employment.minimum_wage_announced_2027": {
+      "value": {
+        "en": "Announced for 1 April 2027: £13.21 an hour for ages 21+, £11.27 for ages 18–20, and £8.31 for eligible under 18 workers and qualifying apprentices. These are future rates at this article’s review date.",
+        "zh": "已公布2027年4月1日起：21歲或以上£13.21；18至20歲£11.27；合資格未滿18歲及符合低薪率條件學徒£8.31。今次核對時仍係未來費率。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Announced future statutory rates as at 20 December 2026, not current pay or advertised salary.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "govuk-minimum-wage-rates",
+        "title": "GOV.UK: National Minimum Wage and National Living Wage rates",
+        "url": "https://www.gov.uk/national-minimum-wage-rates",
+        "authority": "Department for Business and Trade",
+        "checked_on": "2026-12-20",
+        "locator": "Current April2026 and announced April2027 statutory rate tables; apprentice eligibility branch"
+      }
+    },
+    "employment.minimum_wage_pay_period": {
+      "value": {
+        "en": "A changed minimum-wage rate applies from the first pay reference period starting on or after the change takes effect.",
+        "zh": "最低工資改率，由變更生效當日或之後開始嘅第一個pay reference period起適用。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "HMRC NMWM03110 rate-change timing; payroll periods can straddle 1 April.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "hmrc-pay-period",
+        "title": "HMRC: date minimum-wage changes apply",
+        "url": "https://www.gov.uk/hmrc-internal-manuals/national-minimum-wage-manual/nmwm03110",
+        "authority": "HM Revenue and Customs",
+        "checked_on": "2026-12-20",
+        "locator": "NMWM03110: rate in force on first day of pay reference period; change from first period starting on/after change"
+      }
+    },
+    "warehouse.ad_snapshot_coventry": {
+      "value": {
+        "en": "Snapshot checked 20 December 2026: Staffline’s Coventry advert, posted 16 December, names DHL as client and advertises £13.89 gross/hour with a Monday–Friday 12:00–20:30 shift.",
+        "zh": "2026年12月20日核對快照：Staffline Coventry廣告12月16日刊登，客戶列DHL，廣告稅前時薪£13.89，星期一至五12:00–20:30。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Temporary agency advert facts, not a current availability or direct-DHL employment guarantee.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "staffline-coventry",
+        "title": "Staffline: Warehouse operative Coventry",
+        "url": "https://www.staffline.co.uk/job/77192",
+        "authority": "Staffline",
+        "checked_on": "2026-12-20",
+        "locator": "Advert posted 16 December2026; direct agency/client relationship, pay and shift facts only"
+      }
+    },
+    "warehouse.ad_snapshot_rushden": {
+      "value": {
+        "en": "Snapshot checked 20 December 2026: Staffline’s Rushden advert, posted 14 December, advertises £13.76 day/£14.50 night rates and a fixed 14:00–22:00 shift; confirm which rate that offered shift actually receives.",
+        "zh": "2026年12月20日核對快照：Staffline Rushden廣告12月14日刊登，列日更£13.76／夜更£14.50，並寫固定14:00–22:00；要問真正獲派更份用邊個率。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Advert contains rate/shift ambiguity; header county does not establish the workplace. No assumed night premium for14–22.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "staffline-rushden",
+        "title": "Staffline: Warehouse operative Rushden",
+        "url": "https://www.staffline.co.uk/job/77158",
+        "authority": "Staffline",
+        "checked_on": "2026-12-20",
+        "locator": "Advert posted 14 December2026; day/night advertised rates and14–22shift require confirmation"
+      }
+    },
+    "warehouse.ad_snapshot_severn": {
+      "value": {
+        "en": "Snapshot checked 20 December 2026: Staffline’s Severn Beach advert, posted 10 December, advertises £13.07 initially and £14.16 after 12 weeks, rotating 06:00–14:00/14:00–22:00 shifts, with WMS/computer skills required.",
+        "zh": "2026年12月20日核對快照：Staffline Severn Beach廣告12月10日刊登，列開始£13.07、12星期後£14.16，06:00–14:00／14:00–22:00輪更，要求WMS／電腦技能。"
+      },
+      "jurisdiction": [
+        "United Kingdom"
+      ],
+      "applicability": "Advertised future pay condition needs written contract confirmation; not an automatic statutory rise or generic beginner job.",
+      "verified_on": "2026-12-20",
+      "source": {
+        "id": "staffline-severn",
+        "title": "Staffline: Warehouse operative Severn Beach",
+        "url": "https://www.staffline.co.uk/job/77093",
+        "authority": "Staffline",
+        "checked_on": "2026-12-20",
+        "locator": "Advert posted 10 December2026; initial/later rate, rotating shifts and WMS requirement"
+      }
     }
   }
 }
