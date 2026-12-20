@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamcat 危險感知 3D 原型</title>
+<meta name="claude:search" content="A 3D driver's-eye hazard perception drill for the UK driving theory test. The viewer drives down a residential street lined with parked cars and clicks when a hazard starts to develop; a robot cat called Jamcat coaches in a cartoon speech bubble and the score runs 0 to 5 like the real test, with a replay timeline. Cantonese or English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Noto+Sans+HK:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0B1A4A;--navy:#0A1230;--red:#D7263D;--jade:#0B8F79;--line:#D3DBF0;--pan:#F4F7FF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Noto Sans HK",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--navy);color:#fff}
+.w{max-width:1000px;margin:0 auto;padding:0 clamp(14px,4vw,28px)}
+.top .w{display:flex;align-items:center;gap:10px;min-height:56px}
+.top b{font:800 19px "Baloo 2","Noto Sans HK",sans-serif;flex:1}
+.lang button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #3B4A7A;background:transparent;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+h1{font:800 clamp(28px,5vw,42px)/1.1 "Baloo 2","Noto Sans HK",sans-serif;margin:22px 0 6px}
+.lead{color:#44517A;margin:0 0 14px}
+.stage{position:relative;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#BFDDF7;cursor:crosshair;touch-action:manipulation}
+.stage canvas{display:block;width:100%;height:100%}
+.cat{position:absolute;left:12px;bottom:12px;width:clamp(54px,11vw,92px);filter:drop-shadow(0 3px 0 rgba(11,26,74,.35));pointer-events:none}
+.bub{position:absolute;left:clamp(74px,14vw,118px);bottom:clamp(30px,6vw,60px);max-width:min(62%,460px);background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:6px 12px;font-weight:700;font-size:clamp(13px,2.2vw,17px);line-height:1.35;pointer-events:none}
+.bub:before{content:"";position:absolute;left:-12px;bottom:12px;border:8px solid transparent;border-right-color:var(--ink)}
+.hud{position:absolute;right:10px;top:10px;display:flex;gap:4px;pointer-events:none}
+.hud i{width:18px;height:24px;background:var(--red);clip-path:polygon(0 0,100% 22%,0 44%,0 100%,0 100%)}
+.spd{position:absolute;left:10px;top:10px;background:rgba(10,18,48,.8);color:#fff;border-radius:10px;padding:2px 10px;font-weight:700;font-size:14px;pointer-events:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.go{font:inherit;font-weight:800;min-height:48px;padding:9px 22px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.go.s{background:var(--ink)}
+button:focus-visible,.stage:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.res{font:800 40px/1 "Baloo 2",sans-serif}
+.tl{position:relative;height:56px;border-radius:10px;background:var(--pan);overflow:hidden;margin:10px 0 4px}
+.tl .z{position:absolute;top:0;bottom:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.tl .f{position:absolute;top:4px;width:4px;height:48px;background:var(--ink);border-radius:2px}
+.tl .h{position:absolute;bottom:2px;font-size:12px;color:#44517A}
+.why{background:var(--pan);border-left:5px solid var(--red);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0}
+.note{color:#66729A;font-size:14px;margin:24px 0 40px}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><b id="brand">Jamcat 學車記 · 3D 原型</b><div class="lang" role="group" aria-label="Language"><button data-l="zh">繁</button> <button data-l="en">EN</button></div></div></header>
+<main class="w">
+<h1 id="h1">危險感知：泊滿車嘅住宅街</h1>
+<p class="lead" id="lead">由司機位望出去。見到「發展中嘅危險」就撳畫面（或者按空白鍵）。愈早撳，分數愈高，最高 5 分；亂撳會得 0 分。</p>
+<div class="stage" id="stage" tabindex="0" role="button" aria-label="Hazard perception scene">
+ <div class="load" id="load">Loading 3D…</div>
+ <div class="spd" id="spd">30 mph</div>
+ <div class="hud" id="flags"></div>
+ <svg class="cat" viewBox="0 0 32 32" aria-hidden="true" id="cat"></svg>
+ <div class="bub" id="bub"></div>
+</div>
+<div class="ctrl"><button class="go" id="go">▶ 開始</button><span id="out" aria-live="polite"></span></div>
+<div id="rev"></div>
+<p class="note" id="note">原型：3D 街景由本站自行製作，唔係官方 DVSA 片段。真試有 14 段片、15 個計分危險，總分 75 分要攞 44 分合格。之後會加入真實行車片（車牌同樣貌已模糊）。</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const T={
+ brand:['Jamcat 學車記 · 3D 原型','Jamcat Learns to Drive · 3D prototype'],
+ h1:['危險感知：泊滿車嘅住宅街','Hazard perception: a street of parked cars'],
+ lead:['由司機位望出去。見到「發展中嘅危險」就撳畫面（或者按空白鍵）。愈早撳，分數愈高，最高 5 分；亂撳會得 0 分。','You are in the driver\'s seat. Click the scene (or press Space) when you see a developing hazard. The earlier you click, the higher the score, up to 5. Clicking wildly scores 0.'],
+ go:['▶ 開始','▶ Start'],again:['↺ 再試','↺ Try again'],
+ b0:['準備好未？留意兩邊泊住嘅車。','Ready? Watch the gaps between the parked cars.'],
+ b1:['慢慢揸……學校附近，周圍有細路。','Easy now… there\'s a school nearby.'],
+ b2:['！','!'],
+ bWalk:['行人路上嗰個人喺度行，未係危險。','The person on the pavement is just walking. Not a hazard yet.'],
+ bBall:['個波！後面可能有細路！','A ball! A child may follow!'],
+ bStop:['好險，停得切！','Phew, stopped in time!'],
+ res:['你得 {s} / 5 分','You scored {s} out of 5'],
+ burst:['撳得太密，真試會當你亂撳，0 分。','Too many clicks in a row: the real test would score that 0.'],
+ none:['今次冇喺計分時間內撳到。','No click landed inside the scoring window.'],
+ why:['危險由個波彈出嚟嗰刻開始發展：波後面好多時跟住一個細路。一見到個波就應該撳，唔使等見到細路。','The hazard starts to develop the moment the ball appears: a child often follows a ball. Click when you see the ball, not when you see the child.'],
+ tlh:['計分時間（5 → 1 分）、你撳嘅位置','Scoring window (5 → 1) and your clicks'],
+ note:['原型：3D 街景由本站自行製作，唔係官方 DVSA 片段。真試有 14 段片、15 個計分危險，總分 75 分要攞 44 分合格。之後會加入真實行車片（車牌同樣貌已模糊）。','Prototype: our own 3D street, not official DVSA footage. The real test has 14 clips with 15 scored hazards; you need 44 out of 75. Real dashcam clips (plates and faces blurred) come next.']
+};
+let L=(()=>{try{return localStorage.getItem('jc3_l')||'zh'}catch(e){return 'zh'}})();
+const x=a=>a[L==='zh'?0:1],$=id=>document.getElementById(id);
+const FACE={normal:'<ellipse cx="11.6" cy="18.6" rx="2.9" ry="3.7" fill="#6CF5D6"/><ellipse cx="20.4" cy="18.6" rx="2.9" ry="3.7" fill="#6CF5D6"/><circle cx="12.6" cy="17.3" r="1" fill="#fff"/><circle cx="21.4" cy="17.3" r="1" fill="#fff"/>',happy:'<path d="M8.6 19.5q3-4 6 0M17.4 19.5q3-4 6 0" stroke="#6CF5D6" stroke-width="2" fill="none" stroke-linecap="round"/>',shock:'<circle cx="11.6" cy="18.6" r="3.4" fill="none" stroke="#FFC86B" stroke-width="1.6"/><circle cx="20.4" cy="18.6" r="3.4" fill="none" stroke="#FFC86B" stroke-width="1.6"/><ellipse cx="16" cy="23.6" rx="1.6" ry="1.2" fill="#FFC86B"/>'};
+const cat=m=>{$('cat').innerHTML=`<path d="M4.5 15L5.6 3.6Q6 2.4 7.1 3.1L14.5 9.5Z" fill="#C9D3EC" stroke="#0B1A4A" stroke-width=".6"/><path d="M27.5 15L26.4 3.6Q26 2.4 24.9 3.1L17.5 9.5Z" fill="#C9D3EC" stroke="#0B1A4A" stroke-width=".6"/><path d="M6.8 11L7.4 5.6 11.4 9.2Z" fill="#F6B7C8"/><path d="M25.2 11L24.6 5.6 20.6 9.2Z" fill="#F6B7C8"/><rect x="3" y="8" width="26" height="21" rx="10" fill="#C9D3EC" stroke="#0B1A4A" stroke-width=".8"/><rect x="6" y="11.5" width="20" height="14" rx="6.5" fill="#071028"/>${FACE[m]}`};
+const say=(k,m)=>{$('bub').textContent=x(T[k]);cat(m||'normal')};
+const txt=()=>{['brand','h1','lead','note'].forEach(k=>$(k).textContent=x(T[k]));document.documentElement.lang=L==='zh'?'zh-Hant-HK':'en';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));if(!run)$('go').textContent=x(T.go)};
+/* ---------- 3D scene ---------- */
+const H0=5.0,BAND=.5,END=10.5;
+let R,S,C,ball,kid,walker,run=false,t0=0,clicks=[],raf=0,last=0,z=0,v=13.4;
+const mat=c=>new THREE.MeshLambertMaterial({color:c});
+const box=(w,h,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);S.add(m);return m};
+const car=(x0,z0,c)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(1.8,.8,4.2),mat(c));b.position.y=.6;g.add(b);const cab=new THREE.Mesh(new THREE.BoxGeometry(1.6,.6,2.2),mat(0x9fc4e8));cab.position.set(0,1.25,-.2);g.add(cab);[[-.85,1.3],[.85,1.3],[-.85,-1.3],[.85,-1.3]].forEach(([a,b2])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.25,12),mat(0x222222));w.rotation.z=Math.PI/2;w.position.set(a,.34,b2);g.add(w)});g.position.set(x0,0,z0);S.add(g);return g};
+const person=(c)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,.9,10),mat(c));b.position.y=.75;g.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(.2,12,10),mat(0xf2c9a0));h.position.y=1.38;g.add(h);const l=new THREE.Mesh(new THREE.BoxGeometry(.32,.4,.2),mat(0x0b1a4a));l.position.y=.2;g.add(l);S.add(g);return g};
+const build=()=>{const st=$('stage');R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));st.prepend(R.domElement);
+ S=new THREE.Scene();S.background=new THREE.Color(0xbfddf7);S.fog=new THREE.Fog(0xbfddf7,40,140);
+ C=new THREE.PerspectiveCamera(60,16/9,.1,300);
+ S.add(new THREE.HemisphereLight(0xffffff,0x6a8a5a,.9));const d=new THREE.DirectionalLight(0xffffff,.6);d.position.set(5,10,4);S.add(d);
+ const LEN=240;
+ box(8,.02,LEN,0x5b6275,0,0,-LEN/2+10);
+ box(3,.15,LEN,0xc9ced8,-5.5,.07,-LEN/2+10);box(3,.15,LEN,0xc9ced8,5.5,.07,-LEN/2+10);
+ box(30,.01,LEN,0x8ec26c,-22,0,-LEN/2+10);box(30,.01,LEN,0x8ec26c,22,0,-LEN/2+10);
+ for(let i=0;i<LEN/6;i++)box(.15,.021,3,0xffffff,0,.011,-i*6);
+ const cols=[0xe94b5c,0x3d7bff,0xf2b705,0x7a7f8c,0xffffff,0x2e8b57,0x1f2a44];
+ for(let i=0;i<34;i++){const zz=-6-i*6.4;if(Math.abs(zz+49)<3.4)continue;car(-3.1,zz,cols[i%cols.length]);if(i%3===1)car(3.1,zz-2,cols[(i+3)%cols.length])}
+ const hc=[0xb7563c,0xd9c3a5,0x9c4a3a,0xe8e1d0,0xa65e46];
+ for(let i=0;i<24;i++){[-1,1].forEach(s=>{const zz=-4-i*10,c=hc[(i+(s>0?2:0))%hc.length];box(7,5.5,8.5,c,s*11.5,2.75,zz);const roof=new THREE.Mesh(new THREE.ConeGeometry(6.2,2.6,4),mat(0x4a3a35));roof.rotation.y=Math.PI/4;roof.position.set(s*11.5,6.8,zz);S.add(roof);box(1.2,1.4,.1,0xfff5c9,s*7.95,3.6,zz-2);box(1,2.2,.1,0x0b1a4a,s*7.95,1.1,zz+1.5);if(i%2)(()=>{const tr=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,2.2,8),mat(0x6b4a2b));tr.position.set(s*6.6,1.1,zz-5);S.add(tr);const cr=new THREE.Mesh(new THREE.SphereGeometry(1.3,10,8),mat(0x3f8f3a));cr.position.set(s*6.6,3,zz-5);S.add(cr)})()})}
+ /* school sign */
+ const post=box(.1,2.2,.1,0x666666,4.6,1.1,-30);const sg=new THREE.Mesh(new THREE.CircleGeometry(.5,3),mat(0xffffff));sg.position.set(4.6,2.4,-30);S.add(sg);const sr=new THREE.Mesh(new THREE.RingGeometry(.42,.52,3),mat(0xd7263d));sr.position.set(4.6,2.4,-29.99);S.add(sr);
+ ball=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),mat(0xd7263d));S.add(ball);
+ kid=person(0x3d7bff);kid.scale.set(.75,.75,.75);
+ walker=person(0x6b4fd8);
+ reset();resize();new ResizeObserver(resize).observe(st);$('load').remove();draw()};
+const resize=()=>{const st=$('stage'),w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();draw()};
+const reset=()=>{z=0;v=13.4;ball.position.set(-3.1,.22,-49);ball.visible=false;kid.position.set(-3.6,0,-49.5);kid.visible=false;walker.position.set(5.2,0,-24);C.position.set(-.9,1.25,0);C.lookAt(-.9,1.1,-20)};
+const draw=()=>{if(R)R.render(S,C)};
+/* timeline (seconds): ball appears at H0, child at H0+1.4, braking from H0+1.6 */
+const step=(t,dt)=>{
+ if(t>H0+1.6)v=Math.max(0,v-9*dt);z-=v*dt;C.position.z=z;C.lookAt(-.9,1.1,z-20);
+ walker.position.z=-24+t*1.2;
+ if(t>=H0){ball.visible=true;const k=Math.min(1,(t-H0)/2.2);ball.position.x=-3.1+k*4.2;ball.position.z=-49+Math.sin(k*3)*.2;ball.position.y=.22+Math.abs(Math.sin(k*9))*.35*(1-k);ball.rotation.z-=dt*8}
+ if(t>=H0+1.4){kid.visible=true;const k=Math.min(1,(t-H0-1.4)/1.6);kid.position.x=-3.6+k*2.6}
+ $('spd').textContent=Math.round(v*2.237)+' mph';
+};
+const coach=t=>{if(t<2)say('b0');else if(t<3.8)say('bWalk');else if(t<H0)say('b1');else if(t<H0+2.6)say('bBall','shock');else say('bStop','happy')};
+const loop=now=>{const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;step(t,dt);coach(t);draw();if(t<END)raf=requestAnimationFrame(loop);else finish()};
+const start=()=>{if(!R)return;cancelAnimationFrame(raf);reset();clicks=[];$('flags').innerHTML='';$('out').textContent='';$('rev').innerHTML='';run=true;$('go').textContent=x(T.again);$('go').className='go s';t0=last=performance.now();
+ const st=$('stage');st.focus({preventScroll:true});raf=requestAnimationFrame(loop)};
+const flag=()=>{if(!run)return;clicks.push((performance.now()-t0)/1000);$('flags').innerHTML=clicks.slice(-8).map(()=>'<i></i>').join('')};
+const finish=()=>{run=false;const burst=clicks.some((c,i)=>i>=3&&c-clicks[i-3]<1.5);const h=clicks.find(c=>c>=H0&&c<H0+5*BAND);const s=burst||h==null?0:5-Math.floor((h-H0)/BAND);
+ $('out').innerHTML=`<span class="res">${x(T.res).replace('{s}',s)}</span>`;
+ const span=END,pc=v=>v/span*100,zc=['#0B8F79','#2FA36B','#B9A21E','#D98A1E','#D7263D'];
+ $('rev').innerHTML=`<p style="margin:0">${x(T.tlh)}</p><div class="tl">${zc.map((c,i)=>`<div class="z" style="left:${pc(H0+i*BAND)}%;width:${pc(BAND)}%;background:${c}">${5-i}</div>`).join('')}${clicks.map(c=>`<div class="f" style="left:calc(${pc(Math.min(c,span))}% - 2px)"></div>`).join('')}<span class="h" style="left:4px">0s</span><span class="h" style="right:4px">${span}s</span></div>
+ ${burst?`<p>${x(T.burst)}</p>`:s===0?`<p>${x(T.none)}</p>`:''}<div class="why">${x(T.why)}</div>`;
+ say(s>=4?'bStop':'bBall',s>=4?'happy':'normal')};
+$('stage').addEventListener('pointerdown',flag);
+$('stage').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flag()}});
+$('go').onclick=start;
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('jc3_l',L)}catch(e){}txt();if(!run)say('b0')});
+txt();say('b0');
+if(window.THREE)build();else $('load').textContent='3D could not load. Check your connection.';
+}
+</script>
+</body>
+</html>
