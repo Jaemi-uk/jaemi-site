@@ -1,16 +1,19 @@
 {
   "name": "jaemi-pay",
+  "account_id": "ddc666f6659f407985e3f3b8b3e81d5f",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   // The Jaemi Pay API answers at api.jaemispace.com.
   "routes": [{ "pattern": "api.jaemispace.com", "custom_domain": true }],
   // Who has bought what, promo-code-free grants, and the paid lesson files (never in GitHub).
   // Replace the id with the one "wrangler kv namespace create JPAY" prints.
-  "kv_namespaces": [{ "binding": "JPAY", "id": "REPLACE_WITH_JPAY_NAMESPACE_ID" }],
+  "kv_namespaces": [{ "binding": "JPAY", "id": "42ee864d76db482881069f113a179535" }],
+  // Cloudflare's own AI (free daily allowance), used for free learners by default.
+  "ai": { "binding": "AI" },
   "vars": {
     "FIREBASE_PROJECT": "jaemi-member",
     "ALLOWED_ORIGINS": "https://jaemispace.com,https://www.jaemispace.com,https://jaemi.uk,https://www.jaemi.uk",
     "RETURN_HOSTS": "jaemispace.com,www.jaemispace.com,jaemi.uk,www.jaemi.uk"
   }
-  // Secrets (wrangler secret put ...): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY
+  // Secrets (wrangler secret put ...): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY (optional)
 }
