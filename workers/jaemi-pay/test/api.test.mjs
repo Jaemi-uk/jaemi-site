@@ -1,0 +1,172 @@
+// Run: node --test test/   (no network: Stripe and Google's keys are faked here)
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker, { verifyStripeSig, splitCourses } from "../src/index.js";
+
+const PROJECT = "jaemi-member";
+const enc = (s) => new TextEncoder().encode(s);
+const b64u = (b) => Buffer.from(b).toString("base64url");
+
+// --- fake Google signing key + Firebase tokens
+const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+const pubJwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "k1", alg: "RS256", use: "sig" };
+async function token(uid, email, extra = {}) {
+  const now = Math.floor(Date.now() / 1000);
+  const h = b64u(JSON.stringify({ alg: "RS256", kid: "k1", typ: "JWT" }));
+  const p = b64u(JSON.stringify({ aud: PROJECT, iss: "https://securetoken.google.com/" + PROJECT, sub: uid, email, email_verified: true, iat: now, exp: now + 3600, ...extra }));
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", kp.privateKey, enc(h + "." + p));
+  return h + "." + p + "." + b64u(sig);
+}
+
+// --- fake KV
+function kv() {
+  const m = new Map();
+  return {
+    m,
+    async get(k, t) { const v = m.get(k); if (!v) return null; return t === "json" ? JSON.parse(v.value) : v.value; },
+    async getWithMetadata(k) { const v = m.get(k); return v ? { value: v.value, metadata: v.metadata } : { value: null, metadata: null }; },
+    async put(k, value, o = {}) { m.set(k, { value, metadata: o.metadata }); },
+    async delete(k) { m.delete(k); },
+    async list({ prefix }) { return { keys: [...m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name, metadata: m.get(name).metadata })) }; },
+  };
+}
+
+// --- fake Stripe
+const st = { products: [], prices: [], sessions: {}, coupons: [], promos: [], n: 0 };
+const id = (p) => p + "_" + (++st.n).toString().padStart(12, "0");
+function stripeFetch(url, init = {}) {
+  const u = new URL(url), path = u.pathname.replace("/v1", ""), f = init.body ? Object.fromEntries(new URLSearchParams(String(init.body))) : {};
+  const ok = (j) => new Response(JSON.stringify(j), { status: 200 });
+  const withProd = (p) => ({ ...p, product: st.products.find((x) => x.id === p.product) });
+  if (path === "/products" && init.method === "POST") { const p = { id: id("prod"), name: f.name, active: true, metadata: { jaemi_courses: f["metadata[jaemi_courses]"] } }; st.products.push(p); return ok(p); }
+  if (path === "/products") return ok({ data: st.products });
+  if (path === "/prices" && init.method === "POST") { const p = { id: id("price"), product: f.product, unit_amount: +f.unit_amount, currency: f.currency, lookup_key: f.lookup_key, active: true }; st.prices.push(p); return ok(p); }
+  if (path === "/prices") { const lk = u.searchParams.getAll("lookup_keys[]"); return ok({ data: st.prices.filter((p) => !lk.length || lk.includes(p.lookup_key)).map(withProd) }); }
+  if (path === "/checkout/sessions" && init.method === "POST") { const s = { id: "cs_test_" + (++st.n) + "abcdefghijk", url: "https://checkout.stripe.com/pay/x", client_reference_id: f.client_reference_id, metadata: { uid: f["metadata[uid]"], courses: f["metadata[courses]"] }, status: "open", payment_status: "unpaid", f }; st.sessions[s.id] = s; return ok(s); }
+  if (path.startsWith("/checkout/sessions/")) return ok(st.sessions[path.split("/").pop()]);
+  if (path === "/coupons") { const c = { id: id("co"), ...f }; st.coupons.push(c); return ok(c); }
+  if (path === "/promotion_codes" && init.method === "POST") { const p = { id: "promo_" + (++st.n), code: f.code, coupon: f.coupon, max_redemptions: f.max_redemptions ? +f.max_redemptions : null, expires_at: f.expires_at ? +f.expires_at : null }; st.promos.push(p); return ok(p); }
+  return new Response(JSON.stringify({ error: { message: "unhandled " + path } }), { status: 400 });
+}
+globalThis.fetch = async (url, init) => {
+  if (String(url).startsWith("https://www.googleapis.com/")) return new Response(JSON.stringify({ keys: [pubJwk] }));
+  if (String(url).startsWith("https://api.stripe.com/")) return stripeFetch(url, init);
+  throw new Error("unexpected fetch " + url);
+};
+
+const env = { JPAY: kv(), STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", ADMIN_KEY: "admin-key-for-tests-0123456789", FIREBASE_PROJECT: PROJECT };
+const call = async (method, path, { auth, json, raw, headers = {} } = {}) => {
+  const h = { origin: "https://jaemispace.com", ...headers };
+  if (auth) h.authorization = "Bearer " + auth;
+  if (json) h["content-type"] = "application/json";
+  const r = await worker.fetch(new Request("https://api.jaemispace.com" + path, { method, headers: h, body: json ? JSON.stringify(json) : raw }), env, {});
+  const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; }
+  return { status: r.status, body: j, headers: r.headers };
+};
+const ADMIN = env.ADMIN_KEY;
+
+test("admin creates products: single course, bundle, whole site", async () => {
+  for (const [lk, courses, amount] of [["course_b1", ["b1"], 1999], ["course_driving", ["driving"], 1499], ["bundle_b1_b2", ["b1", "b2"], 2999], ["pass_all", ["*"], 4999]]) {
+    const r = await call("POST", "/v1/admin/products", { auth: ADMIN, json: { lookup_key: lk, name: lk, courses, amount } });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+  }
+  const c = await call("GET", "/v1/catalog");
+  assert.equal(c.body.products.length, 4);
+  assert.equal(c.body.products.find((p) => p.product === "course_b1").price, "£19.99");
+});
+
+test("admin endpoints need the admin key", async () => {
+  assert.equal((await call("POST", "/v1/admin/products", { json: {} })).status, 401);
+  assert.equal((await call("POST", "/v1/admin/products", { auth: "wrong", json: {} })).status, 401);
+});
+
+test("sign-in is required and bad tokens are refused", async () => {
+  assert.equal((await call("GET", "/v1/me")).status, 401);
+  assert.equal((await call("GET", "/v1/me", { auth: "a.b.c" })).status, 401);
+  const wrongProject = await token("u9", "x@y.com", { aud: "other-project" });
+  assert.equal((await call("GET", "/v1/me", { auth: wrongProject })).status, 401);
+  const tampered = (await token("u9", "x@y.com")).replace(/\.[^.]+\./, "." + b64u(JSON.stringify({ aud: PROJECT, iss: "https://securetoken.google.com/" + PROJECT, sub: "admin", exp: 9e9, iat: 1 })) + ".");
+  assert.equal((await call("GET", "/v1/me", { auth: tampered })).status, 401);
+});
+
+test("buy B1: checkout, paid content locked until paid, confirm unlocks", async () => {
+  const t = await token("u1", "amy@example.com");
+  await call("PUT", "/v1/admin/content/b1/lessons-paid.json", { auth: ADMIN, raw: '{"lessons":[3,4,5]}', headers: { "content-type": "application/json" } });
+  assert.equal((await call("GET", "/v1/content/b1/lessons-paid.json", { auth: t })).status, 402);
+  const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: "https://jaemispace.com/lab/b1-speak/#home" } });
+  assert.equal(co.status, 200, JSON.stringify(co.body));
+  const s = st.sessions[co.body.id];
+  assert.equal(s.f.allow_promotion_codes, "true");
+  assert.equal(s.f.success_url, "https://jaemispace.com/lab/b1-speak/?paid={CHECKOUT_SESSION_ID}");
+  assert.equal((await call("POST", "/v1/confirm", { auth: t, json: { session: s.id } })).body.paid, false);
+  Object.assign(s, { status: "complete", payment_status: "paid" });
+  const other = await token("u2", "bob@example.com");
+  assert.equal((await call("POST", "/v1/confirm", { auth: other, json: { session: s.id } })).status, 403);
+  const ok = await call("POST", "/v1/confirm", { auth: t, json: { session: s.id } });
+  assert.equal(ok.body.paid, true); assert.equal(ok.body.courses.b1, true);
+  const c = await call("GET", "/v1/content/b1/lessons-paid.json", { auth: t });
+  assert.equal(c.status, 200); assert.deepEqual(c.body, { lessons: [3, 4, 5] });
+  assert.equal((await call("GET", "/v1/content/driving/ep3.json", { auth: t })).status, 402);
+  assert.equal((await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: "https://jaemispace.com/x/" } })).body.already, true);
+});
+
+test("return URL cannot point to another website", async () => {
+  const t = await token("u3", "c@example.com");
+  const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_driving", return: "https://evil.example/steal" } });
+  assert.match(st.sessions[co.body.id].f.success_url, /^https:\/\/jaemispace\.com\/education\//);
+});
+
+test("webhook: signature checked, whole-site pass unlocks every course, replays ignored", async () => {
+  const t = await token("u4", "dee@example.com");
+  const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "pass_all", return: "https://jaemispace.com/education/" } });
+  const s = { ...st.sessions[co.body.id], status: "complete", payment_status: "no_payment_required", amount_total: 0, currency: "gbp" };
+  const raw = JSON.stringify({ type: "checkout.session.completed", data: { object: s } });
+  const ts = Math.floor(Date.now() / 1000);
+  const key = await crypto.subtle.importKey("raw", enc("whsec_test"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = Buffer.from(await crypto.subtle.sign("HMAC", key, enc(ts + "." + raw))).toString("hex");
+  assert.equal((await call("POST", "/v1/webhook", { raw, headers: { "stripe-signature": `t=${ts},v1=deadbeef` } })).status, 400);
+  assert.equal((await call("POST", "/v1/webhook", { raw, headers: { "stripe-signature": `t=${ts},v1=${sig}` } })).status, 200);
+  const me = await call("GET", "/v1/me", { auth: t });
+  assert.equal(me.body.all, true);
+  assert.equal((await call("GET", "/v1/content/b1/lessons-paid.json", { auth: t })).status, 200);
+  assert.ok(await verifyStripeSig(raw, `t=${ts},v1=${sig}`, "whsec_test"));
+  assert.equal(await verifyStripeSig(raw, `t=${ts - 1000},v1=${sig}`, "whsec_test"), false);
+});
+
+test("promo codes: one course, several courses, whole site", async () => {
+  const one = await call("POST", "/v1/admin/promos", { auth: ADMIN, json: { code: "b1launch", percent_off: 20, courses: ["b1"], expires_at: "2027-01-31" } });
+  assert.equal(one.status, 201, JSON.stringify(one.body)); assert.equal(one.body.code, "B1LAUNCH");
+  const c1 = st.coupons.at(-1);
+  const b1prod = st.products.find((p) => p.metadata.jaemi_courses === "b1").id;
+  assert.deepEqual(Object.entries(c1).filter(([k]) => k.startsWith("applies_to")).map(([, v]) => v), [b1prod]);
+
+  const two = await call("POST", "/v1/admin/promos", { auth: ADMIN, json: { code: "LANG10", amount_off: 500, courses: ["b1", "b2"] } });
+  assert.equal(two.status, 201);
+  const c2 = st.coupons.at(-1);
+  assert.equal(Object.keys(c2).filter((k) => k.startsWith("applies_to")).length, 2, "B1 course + B1/B2 bundle, not the whole-site pass");
+
+  const all = await call("POST", "/v1/admin/promos", { auth: ADMIN, json: { code: "FAMILY-AMY", percent_off: 100, courses: ["*"], max_redemptions: 1 } });
+  assert.equal(all.status, 201); assert.equal(all.body.covers, "whole site"); assert.equal(all.body.max_redemptions, 1);
+  assert.equal(Object.keys(st.coupons.at(-1)).filter((k) => k.startsWith("applies_to")).length, 0);
+
+  assert.equal((await call("POST", "/v1/admin/promos", { auth: ADMIN, json: { code: "X", percent_off: 10 } })).status, 400);
+  assert.equal((await call("POST", "/v1/admin/promos", { auth: ADMIN, json: { code: "NOPE", percent_off: 10, courses: ["chef"] } })).status, 400);
+});
+
+test("grant by email before sign-up, then revoke", async () => {
+  const g = await call("POST", "/v1/admin/grant", { auth: ADMIN, json: { email: "Wife@Example.com", courses: ["*"], note: "family" } });
+  assert.equal(g.body.pending, true);
+  const t = await token("u5", "wife@example.com");
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.all, true);
+  await call("POST", "/v1/admin/revoke", { auth: ADMIN, json: { email: "wife@example.com", courses: ["*"] } });
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.all, false);
+});
+
+test("content paths are checked and CORS only allows Jaemi sites", async () => {
+  const t = await token("u4", "dee@example.com");
+  assert.equal((await call("GET", "/v1/content/b1/..%2Fsecret", { auth: t })).status, 400);
+  const r = await call("GET", "/v1/catalog", { headers: { origin: "https://evil.example" } });
+  assert.equal(r.headers.get("access-control-allow-origin"), null);
+  assert.equal((await call("GET", "/v1/catalog")).headers.get("access-control-allow-origin"), "https://jaemispace.com");
+  assert.deepEqual(splitCourses(" B1, b2,*,bad course,b1"), ["b1", "b2", "*"]);
+});
