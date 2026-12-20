@@ -13,7 +13,7 @@
 // Bindings: KV namespace JPAY. Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY.
 // Vars: FIREBASE_PROJECT (default jaemi-member), ALLOWED_ORIGINS (comma list), RETURN_HOSTS (comma list).
 
-import { examinerTurn, examinerReport, spendGuard } from "./examiner.js";
+import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage } from "./examiner.js";
 
 const VERSION = "2026-12-20";
 const STRIPE = "https://api.stripe.com/v1";
@@ -56,8 +56,9 @@ async function route(req, env, url, ctx) {
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
     const kind = p.endsWith("report") ? "report" : "turn";
     const b = await body(req), course = COURSE_RE.test(b.course || "") ? b.course : "b1";
-    await spendGuard(env, user, kind, hasCourse(await getEnt(env, user.uid), course));
-    return json(kind === "turn" ? await examinerTurn(env, user, b) : await examinerReport(env, user, b));
+    const paid = hasCourse(await getEnt(env, user.uid), course);
+    await spendGuard(env, user, kind, paid);
+    return json(kind === "turn" ? await examinerTurn(env, user, b, paid) : await examinerReport(env, user, b, paid));
   }
   const c = p.match(/^\/v1\/content\/([^/]+)\/(.+)$/);
   if (c && m === "GET") return content(env, user, c[1], decodeURIComponent(c[2]));
@@ -261,6 +262,8 @@ async function admin(req, env, url, p, m) {
   if (p === "revoke" && m === "POST") return json(await adminGrant(env, await body(req), false));
   if (p === "user" && m === "GET") return json(await adminUser(env, url.searchParams));
   if (p === "sales" && m === "GET") return json(await adminSales(env));
+  if (p === "ai-config" && m === "GET") return json({ ...(await aiConfig(env)), usage: await aiUsage(env) });
+  if (p === "ai-config" && m === "PUT") return json(await setAiConfig(env, await body(req)));
   if (p === "refund" && m === "POST") {
     const b = await body(req); const sale = await env.JPAY.get("sess:" + String(b.purchase || ""), "json");
     if (!sale) throw err(404, "not_found", "No such purchase (use the cs_... id from /admin/sales).");

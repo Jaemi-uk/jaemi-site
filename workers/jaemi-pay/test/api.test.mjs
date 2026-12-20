@@ -64,7 +64,7 @@ globalThis.fetch = async (url, init) => {
 };
 
 const lastAI = [];
-const env = { JPAY: kv(), STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", ADMIN_KEY: "admin-key-for-tests-0123456789", FIREBASE_PROJECT: PROJECT, ANTHROPIC_API_KEY: "sk-ant-test", TURNS_PER_DAY_FREE: "3" };
+const env = { JPAY: kv(), STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", ADMIN_KEY: "admin-key-for-tests-0123456789", FIREBASE_PROJECT: PROJECT, AI: { calls: [], async run(model, input) { this.calls.push({ model, input }); const isReport = !!input.response_format.json_schema.properties.topic; return { response: isReport ? { topic: { grade: "C", why_zh: "a", flags: [] }, conversation: { grade: "C", why_zh: "b", flags: [] }, summary_zh: "s", corrections: [], fixes: [], model_answers: [] } : { say: "Free AI here.", action: "follow_up", relevance: "on_topic", issue: "", asked_examiner: false } }; } }, ANTHROPIC_API_KEY: "sk-ant-test", TURNS_PER_DAY_FREE: "3" };
 const call = async (method, path, { auth, json, raw, headers = {} } = {}) => {
   const h = { origin: "https://jaemispace.com", ...headers };
   if (auth) h.authorization = "Bearer " + auth;
@@ -181,20 +181,53 @@ test("content paths are checked and CORS only allows Jaemi sites", async () => {
   assert.deepEqual(splitCourses(" B1, b2,*,bad course,b1"), ["b1", "b2", "*"]);
 });
 
-test("AI examiner: turn and report call Claude with structured output, daily limits apply", async () => {
+test("AI examiner: free learners use the free AI, paying learners Claude; the switch changes it; daily limits apply", async () => {
   const t = await token("u7", "eve@example.com");
   const r = await call("POST", "/v1/examiner/turn", { auth: t, json: { phase: 1, topic: "My job", points: ["A normal day"], said: "you are stupid", next: "Tell me about a normal day.", history: [{ r: "e", t: "Tell me about your job." }] } });
-  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(r.body.action, "warn");
-  const req = lastAI.at(-1);
-  assert.equal(req.body.model, "claude-haiku-5-5"); assert.equal(req.headers["anthropic-version"], "2026-10-21");
-  assert.equal(req.body.output_config.format.type, "json_schema");
-  assert.match(req.body.messages[0].content, /Candidate just said: "you are stupid"/);
+  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(r.body.say, "Free AI here.");
+  assert.equal(env.AI.calls.at(-1).model, "@cf/google/gemma-4-26b-a4b-it");
+  assert.match(env.AI.calls.at(-1).input.messages[1].content, /Candidate just said: "you are stupid"/);
   const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { topic: "My job", history: [{ r: "c", p: 1, t: "blah" }] } });
-  assert.equal(rep.body.award, "Pass"); assert.equal(lastAI.at(-1).body.model, "claude-sonnet-5-5");
+  assert.equal(rep.body.award, "Pass");
   assert.equal((await call("POST", "/v1/examiner/report", { auth: t, json: {} })).status, 429, "free members get 1 AI report a day");
-  await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } }); await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } });
-  assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } })).status, 429);
+  // paying learner -> Claude
+  const pt = await token("u4", "dee@example.com"); // has the all-site pass from an earlier test
+  const pr = await call("POST", "/v1/examiner/turn", { auth: pt, json: { said: "you are stupid" } });
+  assert.equal(pr.body.action, "warn");
+  assert.equal(lastAI.at(-1).body.model, "claude-haiku-5-5"); assert.equal(lastAI.at(-1).headers["anthropic-version"], "2026-10-21");
+  assert.equal(lastAI.at(-1).body.output_config.format.type, "json_schema");
+  const prep = await call("POST", "/v1/examiner/report", { auth: pt, json: { lang: "pl", history: [{ r: "c", p: 1, t: "x" }] } });
+  assert.equal(prep.body.award, "Pass"); assert.equal(lastAI.at(-1).body.model, "claude-sonnet-5-5");
+  assert.match(lastAI.at(-1).body.messages[0].content, /Polish/);
+  // the switch
+  assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "rm -rf" } } })).status, 400);
+  const sw = await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "anthropic:claude-haiku-5-5" } } });
+  assert.equal(sw.body.free.turn, "anthropic:claude-haiku-5-5");
+  await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } });
+  assert.equal(lastAI.at(-1).body.model, "claude-haiku-5-5");
+  await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "off" } } });
+  assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } })).status, 503);
+  assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } })).status, 429, "free turn limit (3)");
   assert.equal((await call("POST", "/v1/examiner/turn", { json: { said: "hi" } })).status, 401);
+  await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "workers-ai:@cf/google/gemma-4-26b-a4b-it, anthropic:claude-haiku-5-5" } } });
+});
+
+test("AI chain: when the free Cloudflare allowance runs out, free learners overflow to Claude Haiku up to the monthly cap", async () => {
+  const t = await token("u21", "ivy@example.com");
+  const run = env.AI.run; env.AI.run = async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); };
+  try {
+    const before = lastAI.length, used0 = (await call("GET", "/v1/admin/ai-config", { auth: ADMIN })).body.usage.overflow_calls;
+    const r = await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hello" } });
+    assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(lastAI.length, before + 1); assert.equal(lastAI.at(-1).body.model, "claude-haiku-5-5");
+    let cfg = await call("GET", "/v1/admin/ai-config", { auth: ADMIN });
+    assert.equal(cfg.body.usage.overflow_calls, used0 + 1);
+    assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { overflow_calls_per_month: -5 } })).status, 400);
+    await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { overflow_calls_per_month: used0 + 1 } });
+    const r2 = await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hello again" } });
+    assert.equal(r2.status, 429); assert.equal(r2.body.error, "free_ai_used_up");
+    assert.equal(lastAI.length, before + 1, "cap reached: no more paid calls");
+    assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "a, b, c, d, e" } } })).status, 400);
+  } finally { env.AI.run = run; await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { overflow_calls_per_month: 6000 } }); }
 });
 
 test("refunds: learner self-refund within 14 days removes access; dashboard refund webhook too", async () => {
