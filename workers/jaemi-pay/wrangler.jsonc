@@ -7,10 +7,12 @@
   // Who has bought what, promo-code-free grants, and the paid lesson files (never in GitHub).
   // Replace the id with the one "wrangler kv namespace create JPAY" prints.
   "kv_namespaces": [{ "binding": "JPAY", "id": "REPLACE_WITH_JPAY_NAMESPACE_ID" }],
+  // Cloudflare's own AI (free daily allowance), used for free learners by default.
+  "ai": { "binding": "AI" },
   "vars": {
     "FIREBASE_PROJECT": "jaemi-member",
     "ALLOWED_ORIGINS": "https://jaemispace.com,https://www.jaemispace.com,https://jaemi.uk,https://www.jaemi.uk",
     "RETURN_HOSTS": "jaemispace.com,www.jaemispace.com,jaemi.uk,www.jaemi.uk"
   }
-  // Secrets (wrangler secret put ...): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY
+  // Secrets (wrangler secret put ...): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY (optional)
 }
