@@ -56,6 +56,9 @@
       const r = await call("/content/" + encodeURIComponent(course) + "/" + file.split("/").map(encodeURIComponent).join("/"), { raw: true });
       return as === "json" ? r.json() : as === "text" ? r.text() : r.blob();
     },
+    // Any signed-in API call, e.g. JaemiPay.post('/examiner/turn', {...})
+    post(path, body) { return call(path, { method: "POST", body }); },
+    async signedIn() { return !!(await idToken()); },
     signInURL,
   };
   window.JaemiPay = JaemiPay;
