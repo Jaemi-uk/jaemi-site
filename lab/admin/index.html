@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jaemi Pay admin</title>
+<style>
+  :root { --bg:#0f1530; --card:#182044; --ink:#eef1ff; --mute:#a9b1d6; --mint:#5ef2c4; --lilac:#b9a7ff; --red:#ff7a8a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:860px; margin:0 auto; padding:16px; }
+  h1 { font-size:22px; margin:8px 0 4px; } h2 { font-size:17px; margin:0 0 10px; color:var(--mint); }
+  .card { background:var(--card); border-radius:12px; padding:16px; margin:14px 0; }
+  label { display:block; font-size:13px; color:var(--mute); margin:8px 0 3px; }
+  input, select { width:100%; padding:9px 10px; border-radius:8px; border:1px solid #2c3770; background:#0f1530; color:var(--ink); font:inherit; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  button { margin-top:12px; padding:9px 14px; border:0; border-radius:8px; background:var(--mint); color:#0f1530; font-weight:600; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--lilac); border:1px solid var(--lilac); }
+  button.danger { background:var(--red); }
+  .out { white-space:pre-wrap; font:13px/1.4 ui-monospace,monospace; color:var(--mute); margin-top:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; } td, th { text-align:left; padding:6px 4px; border-bottom:1px solid #2c3770; }
+  .chips label { display:inline-flex; gap:5px; align-items:center; margin-right:12px; color:var(--ink); font-size:14px; } .chips input { width:auto; }
+  #sTable { overflow-x:auto; }
+  .hide { display:none; } .note { color:var(--mute); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Jaemi Pay admin</h1>
+  <p class="note">Private page. Your admin key stays in this browser tab only and is forgotten when you close it.</p>
+
+  <section class="card" id="login">
+    <h2>Admin key</h2>
+    <label for="key">Paste your ADMIN_KEY</label>
+    <input id="key" type="password" autocomplete="off">
+    <button id="go">Open</button>
+    <div class="out" id="loginOut"></div>
+  </section>
+
+  <div id="app" class="hide">
+    <section class="card">
+      <h2>AI examiner switch</h2>
+      <div class="row">
+        <div><label>Free learners</label><select id="freeMode">
+          <option value="anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it">Claude Haiku up to cap, then Gemma 4 (default)</option>
+          <option value="workers-ai:@cf/google/gemma-4-26b-a4b-it">Gemma 4 only (free, £0)</option>
+          <option value="off">Off (simple examiner only)</option></select></div>
+        <div><label>Paying learners</label><select id="paidMode">
+          <option value="std">Claude Haiku live + Sonnet report (default)</option>
+          <option value="haiku">Claude Haiku only (cheaper)</option>
+          <option value="off">Off (simple examiner only)</option></select></div>
+        <div><label>Monthly cap: paid AI calls for free learners (about 17 per mock)</label><input id="cap" type="number" min="0" step="100"></div>
+      </div>
+      <button id="aiSave">Save switch</button>
+      <div class="out" id="aiOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>Promo codes</h2>
+      <div class="row">
+        <div><label>Code</label><input id="pCode" placeholder="NEWYEAR20"></div>
+        <div><label>Discount</label><select id="pType"><option value="pct">% off</option><option value="amt">£ off</option></select></div>
+        <div><label>Amount (e.g. 20 = 20% or £20)</label><input id="pVal" type="number" min="1" step="0.01"></div>
+        <div><label>Max uses (blank = unlimited)</label><input id="pMax" type="number" min="1"></div>
+        <div><label>Expires (optional)</label><input id="pExp" type="date"></div>
+      </div>
+      <label>Works on</label>
+      <div class="chips" id="pCourses"><label><input type="checkbox" value="*" checked> Whole site</label></div>
+      <button id="pMake">Create code</button>
+      <button class="ghost" id="pList">Show codes</button>
+      <div class="out" id="pOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>Give or remove access (gifts, family, friends)</h2>
+      <div class="row">
+        <div><label>Email</label><input id="gEmail" type="email"></div>
+        <div><label>Course id (b1, b2, driving or * for everything)</label><input id="gCourse" value="b1"></div>
+      </div>
+      <button id="gGive">Give access</button>
+      <button class="ghost" id="gTake">Remove access</button>
+      <div class="out" id="gOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>Sales and refunds</h2>
+      <button class="ghost" id="sLoad">Show sales</button>
+      <div id="sTable"></div>
+      <div class="out" id="sOut"></div>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const API = window.JAEMI_PAY_API || "https://api.jaemispace.com/v1";
+  const $ = (id) => document.getElementById(id);
+  let KEY = sessionStorage.getItem("jpay_admin") || "";
+  const show = (el, x) => { $(el).textContent = typeof x === "string" ? x : JSON.stringify(x, null, 2); };
+  async function call(method, path, body) {
+    const r = await fetch(API + path, { method, headers: { authorization: "Bearer " + KEY, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.message || j.error || ("Error " + r.status));
+    return j;
+  }
+  const safe = (el, fn) => async () => { show(el, "Working…"); try { show(el, await fn()); } catch (e) { show(el, "❌ " + e.message); } };
+
+  const PAID = { std: { turn: "anthropic:claude-haiku-5-5", report: "anthropic:claude-sonnet-5-5" }, haiku: { turn: "anthropic:claude-haiku-5-5", report: "anthropic:claude-haiku-5-5" }, off: { turn: "off", report: "off" } };
+  async function loadAi() {
+    const c = await call("GET", "/admin/ai-config");
+    const f = $("freeMode"); if ([...f.options].some((o) => o.value === c.free.turn)) f.value = c.free.turn;
+    $("paidMode").value = c.paid.turn === "off" ? "off" : c.paid.report === "anthropic:claude-haiku-5-5" ? "haiku" : "std";
+    $("cap").value = c.overflow_calls_per_month;
+    return `This month (${c.usage.month}): ${c.usage.overflow_calls} of ${c.usage.limit} paid AI calls used for free learners.`;
+  }
+  async function loadCourses() {
+    const cat = await fetch(API + "/catalog").then((r) => r.json()).catch(() => ({ products: [] }));
+    const ids = [...new Set((cat.products || []).flatMap((p) => p.courses || []).filter((c) => c !== "*"))];
+    for (const id of ids) { const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" value="${id}"> ${id}`; $("pCourses").appendChild(l); }
+  }
+  async function open() {
+    try { show("aiOut", await loadAi()); $("login").classList.add("hide"); $("app").classList.remove("hide"); loadCourses(); }
+    catch (e) { sessionStorage.removeItem("jpay_admin"); KEY = ""; show("loginOut", "❌ " + e.message); }
+  }
+  $("go").onclick = () => { KEY = $("key").value.trim(); $("key").value = ""; sessionStorage.setItem("jpay_admin", KEY); open(); };
+
+  $("aiSave").onclick = safe("aiOut", async () => {
+    const free = $("freeMode").value;
+    await call("PUT", "/admin/ai-config", { free: { turn: free, report: free }, paid: PAID[$("paidMode").value], overflow_calls_per_month: parseInt($("cap").value || "0", 10) });
+    return "✅ Saved. " + (await loadAi());
+  });
+
+  $("pMake").onclick = safe("pOut", async () => {
+    const ticked = [...$("pCourses").querySelectorAll("input:checked")].map((i) => i.value);
+    const v = Number($("pVal").value); const b = { code: $("pCode").value.trim(), courses: ticked.includes("*") || !ticked.length ? ["*"] : ticked };
+    if ($("pType").value === "pct") b.percent_off = v; else b.amount_off = Math.round(v * 100);
+    if ($("pMax").value) b.max_redemptions = parseInt($("pMax").value, 10);
+    if ($("pExp").value) b.expires_at = $("pExp").value;
+    const r = await call("POST", "/admin/promos", b);
+    return `✅ ${r.code}: ${r.discount} off ${Array.isArray(r.covers) ? r.covers.join(", ") : r.covers}` + (r.max_redemptions ? `, ${r.max_redemptions} use(s)` : "") + (r.expires_at ? `, until ${r.expires_at.slice(0, 10)}` : "");
+  });
+  $("pList").onclick = safe("pOut", async () => {
+    const r = await call("GET", "/admin/promos");
+    return r.promos.map((p) => `${p.active ? "🟢" : "⚪"} ${p.code}  ${p.discount}  covers ${p.covers}  used ${p.used}${p.max ? "/" + p.max : ""}${p.expires_at ? "  until " + p.expires_at.slice(0, 10) : ""}`).join("\n") || "No codes yet.";
+  });
+
+  const grant = (on) => safe("gOut", async () => {
+    const r = await call("POST", on ? "/admin/grant" : "/admin/revoke", { email: $("gEmail").value.trim(), courses: [$("gCourse").value.trim()], note: "admin page" });
+    return "✅ " + (r.message || (on ? "Access given." : "Access removed."));
+  });
+  $("gGive").onclick = grant(true); $("gTake").onclick = grant(false);
+
+  $("sLoad").onclick = safe("sOut", async () => {
+    const r = await call("GET", "/admin/sales");
+    const t = document.createElement("table");
+    t.innerHTML = "<tr><th>Date</th><th>Email</th><th>Item</th><th>Paid</th><th>Status</th><th></th></tr>";
+    for (const s of r.sales) {
+      const tr = document.createElement("tr");
+      const paid = s.amount != null ? new Intl.NumberFormat("en-GB", { style: "currency", currency: (s.currency || "gbp").toUpperCase() }).format(s.amount / 100) : "";
+      [String(s.at || "").slice(0, 16).replace("T", " "), s.email || "", s.product || (s.courses || []).join(","), paid, s.status || "paid"].forEach((x) => { const td = document.createElement("td"); td.textContent = x; tr.appendChild(td); });
+      const td = document.createElement("td");
+      if (!s.status) { const b = document.createElement("button"); b.className = "danger"; b.textContent = "Refund"; b.style.marginTop = "0";
+        b.onclick = safe("sOut", async () => { if (!confirm(`Refund ${paid} to ${s.email}? This cannot be undone.`)) return "Cancelled."; const x = await call("POST", "/admin/refund", { purchase: s.id }); return `✅ Refunded ${x.refunded}.`; });
+        td.appendChild(b); }
+      tr.appendChild(td); t.appendChild(tr);
+    }
+    $("sTable").replaceChildren(t);
+    return `${r.count} sale(s).`;
+  });
+
+  if (KEY) open();
+})();
+</script>
+</body>
+</html>

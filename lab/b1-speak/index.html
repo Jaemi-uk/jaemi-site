@@ -434,7 +434,7 @@ function mockRun(){
  $('#quit').onclick=()=>{cleanup();done(true)};
  function done(early,why){if(finished)return;finished=true;cleanup();const secs=Math.round((Date.now()-t0)/1000);
   if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
-   JaemiPay.post('/examiner/report',{course:'b1',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist})
+   JaemiPay.post('/examiner/report',{course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist})
     .then(r=>aiReport(r,{F,fk,pair,secs,early,why,log,asked})).catch(()=>report(log,asked,F,fk,pair,secs,early,hards.length));return}
   report(log,asked,F,fk,pair,secs,early,hards.length)}
  setTimeout(step,600);
