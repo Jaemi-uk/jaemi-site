@@ -180,7 +180,7 @@ async function applySession(env, s) {
   const courses = splitCourses(s.metadata && s.metadata.courses);
   if (!uid || !courses.length) return false;
   await grant(env, uid, courses, "stripe:" + s.id);
-  const sale = { id: s.id, uid, courses, product: s.metadata && s.metadata.product, amount: s.amount_total, currency: s.currency, pi: s.payment_intent || null, at: new Date().toISOString() };
+  const sale = { id: s.id, uid, courses, product: s.metadata && s.metadata.product, amount: s.amount_total, currency: s.currency, email: (s.customer_details && s.customer_details.email) || s.customer_email || null, pi: s.payment_intent || null, at: new Date().toISOString() };
   await env.JPAY.put("sess:" + s.id, JSON.stringify(sale));
   if (sale.pi) await env.JPAY.put("pi:" + sale.pi, s.id);
   const list = (await env.JPAY.get("buys:" + uid, "json")) || []; list.push(s.id); await env.JPAY.put("buys:" + uid, JSON.stringify(list));
