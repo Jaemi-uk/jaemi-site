@@ -1,0 +1,29 @@
+name: Site after deploy (live check + IndexNow)
+on:
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-after-deploy
+  cancel-in-progress: false
+jobs:
+  live:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for the Cloudflare cache (10 minutes) to expire
+        if: github.event_name == 'workflow_run'
+        run: sleep 600
+      - name: Live sitemap pages return 200, then notify IndexNow of changed pages
+        run: python3 .github/scripts/post_deploy.py ${{ github.event.workflow_run.head_sha || github.sha }}
