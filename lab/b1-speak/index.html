@@ -41,6 +41,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pill{display:inline-block;font-size:13px;background:#ffffff26;padding:3px 10px;border-radius:99px}
 .status{font-size:15px;padding:8px 12px;border-radius:10px;background:var(--bg);margin-top:10px}
 .hide{display:none}
+.meter{height:16px;border-radius:8px;background:#1240e01f;overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;width:0;background:var(--good);transition:width .08s}
+select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;padding:0 12px;border:2px solid var(--blue);background:var(--card);color:var(--ink);max-width:100%}
 </style>
 </head>
 <body>
@@ -83,23 +85,33 @@ function norm(t){t=t.toLowerCase().replace(/[’‘]/g,"'");
  t=t.replace(/\b(\d{4}|\d)\b/g,m=>NUM[m]||m);
  t=t.replace(/\bi've\b/g,'i have').replace(/\bwe've\b/g,'we have').replace(/\bshe's\b/g,'she has').replace(/\bi'm\b/g,'i am').replace(/'ve\b/g,' have');
  t=t.replace(/twenty-/g,'twenty ').replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();return t.split(' ').filter(Boolean)}
+const HOMO={four:'for',fore:'for',since:'since',sins:'since',scents:'since',sense:'since',live:'lived',leave:'lived',work:'worked',i:'i',eye:'i',have:'have',has:'have',uk:'uk',years:'years',year:'years'};
+function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const same=(x,y)=>x===y||(HOMO[x]||x)===(HOMO[y]||y)||(x.length>=4&&lev(x,y)<=1)||(x.length>=7&&lev(x,y)<=2);
 function diff(target,said){const a=norm(target),b=norm(said),n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
- for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
- const hit=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){hit[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=same(a[i],b[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const hit=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(same(a[i],b[j])){hit[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
  return {words:a,hit,score:n?Math.round(100*hit.filter(Boolean).length/n):0}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- voice ---------- */
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>/en-GB/i.test(x.lang));if(v)u.voice=v;u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+let micStream=null,micId=LS('mic')||'';
+async function openMic(id){try{if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},echoCancellation:true,noiseSuppression:true,autoGainControl:true}:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return micStream}catch(e){micStream=null;throw e}}
 function listen(btn,out,done){
- if(!SR)return;const r=new SR();r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=false;
- let finalText='',alts=[];btn.classList.add('on');btn.textContent='● 聽緊你講…講完會自動停';btn.disabled=true;
- r.onresult=e=>{let t='';for(const res of e.results){t+=res[0].transcript;if(res.isFinal){finalText=t;alts=[...res].map(a=>a.transcript)}}out.textContent='你講咗：'+t};
- r.onerror=e=>{out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?'聽唔到聲，靠近啲部機再講一次。':'出咗少少問題（'+e.error+'），再試一次。'};
- r.onend=()=>{btn.classList.remove('on');btn.textContent='🎤 再講一次';btn.disabled=false;if(finalText)done(finalText,alts)};
- try{r.start()}catch(e){btn.disabled=false}
+ if(!SR)return;const r=new SR();r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=true;
+ let finalText='',alts=[],live='',stopped=false;
+ btn.classList.add('on');btn.textContent='■ 講完撳我';
+ const stop=()=>{if(stopped)return;stopped=true;try{r.stop()}catch(e){}};
+ btn.onclick=stop;
+ r.onresult=e=>{let f='',t='';alts=[];for(const res of e.results){t+=res[0].transcript+' ';if(res.isFinal){f+=res[0].transcript+' ';alts.push(...[...res].slice(1).map(a=>a.transcript))}}finalText=f.trim();live=t.trim();out.textContent='我聽到：'+live};
+ r.onerror=e=>{out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?'聽唔到聲。睇吓上面「揀咪」條音量 bar 有冇郁，靠近嗰部機再講。':e.error==='audio-capture'?'搵唔到咪，返上面揀過個咪。':'出咗少少問題（'+e.error+'），再試一次。'};
+ r.onend=()=>{const said=(finalText||live).trim();btn.classList.remove('on');btn.textContent='🎤 再講一次';btn.onclick=()=>listen(btn,out,done);if(said)done(said,alts)};
+ const tr=micStream&&micStream.getAudioTracks()[0];
+ if(tr&&window.chrome){try{r.start(tr)}catch(e){try{r.start()}catch(x){}}}
+ else{if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}try{r.start()}catch(x){}}
+ setTimeout(stop,20000);
 }
-
 /* ---------- UI ---------- */
 function jam(t){return `<div class="jam"><b>Jamcat：</b><div>${t}</div></div>`}
 function setSteps(){[...stepsEl.children].forEach((e,n)=>{e.className=n<stage?'done':n===stage?'on':''})}
@@ -107,14 +119,27 @@ function quietBtn(){return quiet?'':`<button class="sec" id="skip">暫時唔方�
 function bindSkip(key){const b=$('#skip');if(b)b.onclick=()=>{if(!skipped.includes(key))skipped.push(key);next()}}
 
 function start(){stage=0;setSteps();
- const supported=!!SR;
- app.innerHTML=`<div class="card"><h2>開始之前：試吓個咪</h2>
+ const supported=!!SR&&!!navigator.mediaDevices;
+ app.innerHTML=`<div class="card"><h2>開始之前：揀啱個咪</h2>
  ${jam('呢課我會叫你<b>開口講</b>，講完即刻幫你評分，話你知邊度要改。淨係聽唔練係學唔識㗎！放心，講錯唔緊要，我會教到你識為止 💪')}
- ${supported?`<p>撳紅色掣，講：<b>Hello, my name is …</b></p><div class="row"><button class="mic" id="mic">🎤 撳我開始講</button><button class="sec" id="quiet">我而家喺街／唔方便講</button></div><div class="heard" id="out"></div>`
+ ${supported?`<p><b>1.</b> 撳「開咪」，瀏覽器問你就撳「允許」。</p>
+ <div class="row"><button id="open">🎤 開咪</button><button class="sec" id="quiet">我而家喺街／唔方便講</button></div>
+ <div id="pick" class="hide"><p><b>2.</b> 對住你<b>面前嗰部機</b>講嘢，睇吓綠色 bar 有冇郁。唔郁就喺度揀第二個咪（例如 MacBook 內置咪，唔好揀 iPhone）。<br><span class="mute">用 Safari 嘅話，會用電腦預設嘅咪：喺「系統設定 → 聲音 → 輸入」揀 MacBook 內置咪。最穩陣係用 Chrome。</span></p>
+ <select id="dev" aria-label="揀咪"></select><div class="meter"><i id="lvl"></i></div>
+ <p><b>3.</b> 撳紅色掣講：<b>Hello, my name is …</b>，講完撳「■ 講完撳我」。</p>
+ <div class="row"><button class="mic" id="mic">🎤 試講</button></div><div class="heard" id="out"></div></div>`
  :`<div class="status">呢個瀏覽器未支援語音評分。手機請用 <b>Safari（iPhone）</b>或 <b>Chrome（Android）</b>；電腦請用 <b>Chrome、Edge 或 Safari</b>。你都可以先淨係聽住學。</div><div class="row"><button id="quiet">先淨係聽住學</button></div>`}
  </div>`;
- if(supported)$('#mic').onclick=()=>listen($('#mic'),$('#out'),t=>{$('#out').innerHTML='你講咗：<b>'+esc(t)+'</b><div class="fb good">✅ 個咪用得！我聽到你講嘢。準備好就開始。</div><div class="row"><button id="go">開始練習 ▶</button></div>';$('#go').onclick=()=>{quiet=false;stage=1;idx=0;show()}});
  $('#quiet').onclick=()=>{quiet=true;stage=1;idx=0;show()};
+ if(!supported)return;
+ let raf=0,ctx=null;
+ const meter=st=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
+  const loop=()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const el=$('#lvl');if(!el){try{ctx.close()}catch(e){}return}el.style.width=Math.min(100,m*1.6)+'%';raf=requestAnimationFrame(loop)};loop()};
+ const fill=async()=>{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');const cur=micStream&&micStream.getAudioTracks()[0].getSettings().deviceId;
+  $('#dev').innerHTML=ds.map((d,n)=>`<option value="${esc(d.deviceId)}" ${d.deviceId===cur?'selected':''}>${esc(d.label||('咪 '+(n+1)))}</option>`).join('')};
+ $('#open').onclick=async()=>{try{const st=await openMic(micId);$('#pick').classList.remove('hide');$('#open').classList.add('hide');meter(st);await fill()}catch(e){try{const st=await openMic('');micId='';$('#pick').classList.remove('hide');$('#open').classList.add('hide');meter(st);await fill()}catch(x){$('#out')&&($('#out').textContent='');app.querySelector('.card').insertAdjacentHTML('beforeend','<div class="status">開唔到咪。請喺瀏覽器網址列允許「麥克風」，或者喺電腦「系統設定 → 聲音 → 輸入」揀啱個咪，再重新整理呢頁。</div>')}}};
+ $('#dev').onchange=async e=>{micId=e.target.value;LS('mic',micId);try{meter(await openMic(micId))}catch(x){}};
+ $('#mic').onclick=()=>listen($('#mic'),$('#out'),t=>{$('#out').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！如果我聽錯晒，揀過第二個咪再試。準備好就開始。</div><div class="row"><button id="go">開始練習 ▶</button></div>';$('#go').onclick=()=>{quiet=false;cancelAnimationFrame(raf);stage=1;idx=0;show()}});
 }
 
 function show(){setSteps();if(stage===1)rep();else if(stage===2)blank();else if(stage===3)own();else end()}
@@ -148,7 +173,7 @@ function blank(){const it=BLANK[idx];
  if(quiet){$('#reveal').onclick=()=>{skipped.includes('b'+idx)||skipped.push('b'+idx);result(true,false)};return}
  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{
   const all=[t,...alts].map(x=>norm(x));const other=it.ans==='for'?'since':'for';
-  const ok=all.some(w=>w.includes(it.ans)&&!w.includes(other));result(ok,true)})
+  const ok=all.map(w=>w.map(x=>HOMO[x]||x)).some(w=>w.includes(it.ans)&&!w.includes(other));result(ok,true)})
 }
 
 function own(){const it=OWN[idx];
