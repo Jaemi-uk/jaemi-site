@@ -23,4 +23,4 @@ expanded_hashes={row['path']:row['sha256']for row in expanded}
 for row in out:
  if row['path']in expanded_hashes:row['sha256']=expanded_hashes[row['path']]
 (HERE/'remaining-build-manifest.json').write_text(json.dumps({'pages':out},indent=2)+'\n')
-print('EXPANSION BUILT:32new topics,64localeURLs; explicit172indexables/150articles')
+print('EXPANSION BUILT:39new topics,78localeURLs; explicit186indexables/164articles')
