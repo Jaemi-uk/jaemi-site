@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>B1 開口練習 · 測試版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ff;--ink:#0b1020;--blue:#1240e0;--card:#fff;--mute:#4a5470;--acc:#ffb400;--bad:#e6261f;--good:#00a05a}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0d18;--ink:#eef1fb;--card:#151b2e;--mute:#a9b3cc}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,"PingFang HK","Microsoft JhengHei",sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
+header{background:var(--blue);color:#fff;padding:14px 16px}
+header div{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.1;margin:14px 0 6px}
+h2{font-size:22px;margin:0 0 6px}
+.mute{color:var(--mute)}
+.card{background:var(--card);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 20px #1240e014}
+.jam{display:flex;gap:12px;align-items:flex-start;background:#ffb40024;border-radius:14px;padding:12px 14px;margin:10px 0}
+.jam b{white-space:nowrap}
+.en{font-size:clamp(20px,4vw,26px);font-weight:800;line-height:1.3;margin:8px 0}
+.zh{color:var(--mute);font-size:16px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 18px;cursor:pointer;background:var(--blue);color:#fff}
+button.sec{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+button.mic{background:var(--bad)}
+button.mic.on{animation:p 1s infinite}@keyframes p{50%{opacity:.6}}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.heard{margin-top:12px;font-size:18px;min-height:1.5em}
+.w{display:inline-block;padding:1px 5px;margin:2px;border-radius:6px;font-weight:700}
+.w.ok{background:#00a05a22;color:var(--good)}.w.no{background:#e6261f1c;color:var(--bad);text-decoration:underline}
+.score{font-size:34px;font-weight:800}
+.fb{border-left:6px solid var(--acc);padding:10px 14px;background:var(--bg);border-radius:10px;margin-top:12px}
+.fb.good{border-color:var(--good)}.fb.bad{border-color:var(--bad)}
+.steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:#1240e026}.steps i.on{background:var(--blue)}.steps i.done{background:var(--good)}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--blue);text-align:center;color:var(--blue)}
+.pill{display:inline-block;font-size:13px;background:#ffffff26;padding:3px 10px;border-radius:99px}
+.status{font-size:15px;padding:8px 12px;border-radius:10px;background:var(--bg);margin-top:10px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div><b>Jaemi Education · B1 英文口試</b><span class="pill">測試版 · 未公開</span></div></header>
+<main>
+<h1>基本功 1：講你喺英國住咗幾耐</h1>
+<p class="mute">Trinity GESE Grade 5 一定要識用 <b>present perfect + for / since</b>。考官好大機會問：<i>How long have you lived here?</i></p>
+<div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+<div id="app"></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),stepsEl=$('#steps');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('jb1_'+k));localStorage.setItem('jb1_'+k,JSON.stringify(v))}catch(e){return null}};
+let canSpeak=!!SR&&!!(navigator.mediaDevices||SR),quiet=false,skipped=[],stage=0,idx=0,results={};
+
+const REPEAT=[
+ {en:"I've lived in the UK for three years.",zh:"我喺英國住咗三年。"},
+ {en:"I've lived in Manchester since 2023.",zh:"我由2023年開始住喺曼徹斯特。"},
+ {en:"I've worked here for two years.",zh:"我喺度做咗兩年。"},
+ {en:"I've known my best friend since school.",zh:"我讀書嗰陣已經識我最好嘅朋友。"},
+ {en:"I've just finished an English course.",zh:"我啱啱讀完一個英文課程。"}
+];
+const BLANK=[
+ {pre:"I've lived here",post:"five years.",ans:"for",zh:"一段時間長度 → for",full:"I've lived here for five years."},
+ {pre:"I've lived here",post:"2021.",ans:"since",zh:"由某個時間點開始 → since",full:"I've lived here since 2021."},
+ {pre:"I've worked at the hospital",post:"last summer.",ans:"since",zh:"last summer 係時間點 → since",full:"I've worked at the hospital since last summer."},
+ {pre:"She has studied English",post:"six months.",ans:"for",zh:"six months 係長度 → for",full:"She has studied English for six months."},
+ {pre:"We've had our dog",post:"Christmas.",ans:"since",zh:"Christmas 係時間點 → since",full:"We've had our dog since Christmas."}
+];
+const OWN=[
+ {q:"How long have you lived in the UK?",zh:"你喺英國住咗幾耐？",model:"I've lived in the UK for three years. I came here because my husband found a job in Leeds."},
+ {q:"How long have you had your job?",zh:"你做而家份工做咗幾耐？（冇做嘢可以講讀書或者照顧屋企）",model:"I've worked as a cleaner since 2024. I like it because my colleagues are very friendly."}
+];
+
+/* ---------- text helpers ---------- */
+const NUM={'2021':'twenty twenty one','2023':'twenty twenty three','2024':'twenty twenty four','3':'three','2':'two','5':'five','6':'six'};
+function norm(t){t=t.toLowerCase().replace(/[’‘]/g,"'");
+ t=t.replace(/\b(\d{4}|\d)\b/g,m=>NUM[m]||m);
+ t=t.replace(/\bi've\b/g,'i have').replace(/\bwe've\b/g,'we have').replace(/\bshe's\b/g,'she has').replace(/\bi'm\b/g,'i am').replace(/'ve\b/g,' have');
+ t=t.replace(/twenty-/g,'twenty ').replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();return t.split(' ').filter(Boolean)}
+function diff(target,said){const a=norm(target),b=norm(said),n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const hit=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){hit[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return {words:a,hit,score:n?Math.round(100*hit.filter(Boolean).length/n):0}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- voice ---------- */
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(x=>/en-GB/i.test(x.lang));if(v)u.voice=v;u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function listen(btn,out,done){
+ if(!SR)return;const r=new SR();r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=false;
+ let finalText='',alts=[];btn.classList.add('on');btn.textContent='● 聽緊你講…講完會自動停';btn.disabled=true;
+ r.onresult=e=>{let t='';for(const res of e.results){t+=res[0].transcript;if(res.isFinal){finalText=t;alts=[...res].map(a=>a.transcript)}}out.textContent='你講咗：'+t};
+ r.onerror=e=>{out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?'聽唔到聲，靠近啲部機再講一次。':'出咗少少問題（'+e.error+'），再試一次。'};
+ r.onend=()=>{btn.classList.remove('on');btn.textContent='🎤 再講一次';btn.disabled=false;if(finalText)done(finalText,alts)};
+ try{r.start()}catch(e){btn.disabled=false}
+}
+
+/* ---------- UI ---------- */
+function jam(t){return `<div class="jam"><b>Jamcat：</b><div>${t}</div></div>`}
+function setSteps(){[...stepsEl.children].forEach((e,n)=>{e.className=n<stage?'done':n===stage?'on':''})}
+function quietBtn(){return quiet?'':`<button class="sec" id="skip">暫時唔方便講，淨係聽</button>`}
+function bindSkip(key){const b=$('#skip');if(b)b.onclick=()=>{if(!skipped.includes(key))skipped.push(key);next()}}
+
+function start(){stage=0;setSteps();
+ const supported=!!SR;
+ app.innerHTML=`<div class="card"><h2>開始之前：試吓個咪</h2>
+ ${jam('呢課我會叫你<b>開口講</b>，講完即刻幫你評分，話你知邊度要改。淨係聽唔練係學唔識㗎！放心，講錯唔緊要，我會教到你識為止 💪')}
+ ${supported?`<p>撳紅色掣，講：<b>Hello, my name is …</b></p><div class="row"><button class="mic" id="mic">🎤 撳我開始講</button><button class="sec" id="quiet">我而家喺街／唔方便講</button></div><div class="heard" id="out"></div>`
+ :`<div class="status">呢個瀏覽器未支援語音評分。手機請用 <b>Safari（iPhone）</b>或 <b>Chrome（Android）</b>；電腦請用 <b>Chrome、Edge 或 Safari</b>。你都可以先淨係聽住學。</div><div class="row"><button id="quiet">先淨係聽住學</button></div>`}
+ </div>`;
+ if(supported)$('#mic').onclick=()=>listen($('#mic'),$('#out'),t=>{$('#out').innerHTML='你講咗：<b>'+esc(t)+'</b><div class="fb good">✅ 個咪用得！我聽到你講嘢。準備好就開始。</div><div class="row"><button id="go">開始練習 ▶</button></div>';$('#go').onclick=()=>{quiet=false;stage=1;idx=0;show()}});
+ $('#quiet').onclick=()=>{quiet=true;stage=1;idx=0;show()};
+}
+
+function show(){setSteps();if(stage===1)rep();else if(stage===2)blank();else if(stage===3)own();else end()}
+function next(){idx++;const len=[0,REPEAT.length,BLANK.length,OWN.length][stage];if(idx>=len){stage++;idx=0}show()}
+
+function rep(){const it=REPEAT[idx];
+ app.innerHTML=`<div class="card"><div class="mute">第1步 · 跟讀 ${idx+1}/${REPEAT.length}</div>
+ ${idx===0?jam('先聽我讀，再跟住讀一次。I\'ve 即係 I have，讀快啲變成「I-v」。'):''}
+ <p class="en">${esc(it.en)}</p><p class="zh">${esc(it.zh)}</p>
+ <div class="row"><button class="sec" id="play">🔊 聽</button>${quiet?'':'<button class="mic" id="mic">🎤 跟住讀</button>'}${quietBtn()}${quiet?'<button id="nx">下一句 ▶</button>':''}</div>
+ <div class="heard" id="out"></div><div id="res"></div></div>`;
+ $('#play').onclick=()=>say(it.en);setTimeout(()=>say(it.en),300);bindSkip('r'+idx);
+ if(quiet){$('#nx').onclick=()=>{skipped.push('r'+idx);next()};return}
+ $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{
+  const best=[t,...alts].map(x=>diff(it.en,x)).sort((a,b)=>b.score-a.score)[0];results['r'+idx]=best.score;
+  const miss=best.words.filter((w,i)=>!best.hit[i]);
+  $('#res').innerHTML=`<div class="score">${best.score}%</div><div>${best.words.map((w,i)=>`<span class="w ${best.hit[i]?'ok':'no'}">${esc(w)}</span>`).join(' ')}</div>
+  <div class="fb ${best.score>=85?'good':best.score>=60?'':'bad'}">${best.score>=85?'讀得好好！句句都聽得清楚。':best.score>=60?`唔錯！要改善：<b>${esc(miss.slice(0,3).join(', '))}</b> 聽唔清楚，再讀慢啲、清楚啲。`:`差少少。重點留意 <b>${esc(miss.slice(0,3).join(', '))}</b>。撳「🔊 聽」再聽一次，慢慢讀。`}</div>
+  <div class="row"><button id="nx">下一句 ▶</button></div>`;$('#nx').onclick=()=>{skipped=skipped.filter(k=>k!=='r'+idx);next()}})
+}
+
+function blank(){const it=BLANK[idx];
+ app.innerHTML=`<div class="card"><div class="mute">第2步 · 填空講 ${idx+1}/${BLANK.length}</div>
+ ${idx===0?jam('今次冇答案睇。你要自己揀 <b>for</b> 定 <b>since</b>，然後<b>講出成句</b>。<br>for = 一段時間（three years）· since = 由某個時間開始（2021、last summer）'):''}
+ <p class="en">${esc(it.pre)} <span class="blank">___</span> ${esc(it.post)}</p>
+ <div class="row">${quiet?'<button id="reveal">睇答案</button>':'<button class="mic" id="mic">🎤 講出成句</button>'}${quietBtn()}</div>
+ <div class="heard" id="out"></div><div id="res"></div></div>`;bindSkip('b'+idx);
+ const result=(ok,said)=>{results['b'+idx]=ok?100:0;
+  $('#res').innerHTML=`<div class="fb ${ok?'good':'bad'}">${ok?`✅ 啱！係 <b>${it.ans}</b>。`:`今次唔啱。答案係 <b>${it.ans}</b>：${esc(it.zh)}`}<br><span class="mute">完整句子：</span><b>${esc(it.full)}</b></div><div class="row"><button class="sec" id="play">🔊 聽正確讀法</button><button id="nx">下一題 ▶</button></div>`;
+  $('#play').onclick=()=>say(it.full);$('#nx').onclick=()=>{if(said)skipped=skipped.filter(k=>k!=='b'+idx);next()}};
+ if(quiet){$('#reveal').onclick=()=>{skipped.includes('b'+idx)||skipped.push('b'+idx);result(true,false)};return}
+ $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{
+  const all=[t,...alts].map(x=>norm(x));const other=it.ans==='for'?'since':'for';
+  const ok=all.some(w=>w.includes(it.ans)&&!w.includes(other));result(ok,true)})
+}
+
+function own(){const it=OWN[idx];
+ app.innerHTML=`<div class="card"><div class="mute">第3步 · 自己答 ${idx+1}/${OWN.length}</div>
+ ${idx===0?jam('考官問你，你用自己真實資料答。記住公式：<b>答案 + 原因</b>，兩句就夠。例如：I\'ve lived … for … · I came here because …'):''}
+ <p class="en">“${esc(it.q)}”</p><p class="zh">${esc(it.zh)}</p>
+ <div class="row"><button class="sec" id="play">🔊 聽考官問</button>${quiet?'<button id="reveal">睇高分答案</button>':'<button class="mic" id="mic">🎤 回答</button>'}${quietBtn()}</div>
+ <div class="heard" id="out"></div><div id="res"></div></div>`;
+ $('#play').onclick=()=>say(it.q);setTimeout(()=>say(it.q),300);bindSkip('o'+idx);
+ const model=`<div class="fb"><span class="mute">高分答案例子：</span><br><b>${esc(it.model)}</b></div>`;
+ if(quiet){$('#reveal').onclick=()=>{skipped.includes('o'+idx)||skipped.push('o'+idx);$('#res').innerHTML=model+'<div class="row"><button id="nx">下一題 ▶</button></div>';$('#nx').onclick=next};return}
+ $('#mic').onclick=()=>listen($('#mic'),$('#out'),t=>{
+  const w=norm(t),s=' '+w.join(' ')+' ';
+  const checks=[
+   {ok:/ (i|we) have (lived|been|worked|had|studied|known|done)/.test(s)||/ have (lived|been|worked|had|studied)/.test(s),good:'用咗 present perfect（I have / I\'ve …）',fix:'用 <b>I\'ve + 動詞</b> 開頭，例如 <b>I\'ve lived…</b>，唔好講 I live here three years。'},
+   {ok:/ (for|since) /.test(s),good:'講咗 for / since',fix:'加 <b>for</b>（一段時間）或者 <b>since</b>（由幾時開始）。'},
+   {ok:/ because | so /.test(s),good:'有原因（because）',fix:'加一句原因：<b>I came here because…</b> 考官最想聽到原因。'},
+   {ok:w.length>=10,good:'講得夠長',fix:'講多一句，最少兩句。答一句太短，考官冇嘢同你傾。'}];
+  const pass=checks.filter(c=>c.ok).length,first=checks.find(c=>!c.ok);results['o'+idx]=pass*25;
+  $('#res').innerHTML=`<div class="score">${pass}/4</div>${checks.filter(c=>c.ok).map(c=>`<div>✅ ${c.good}</div>`).join('')}
+  <div class="fb ${first?'':'good'}">${first?`<b>最重要改善位：</b>${first.fix}`:'好叻！呢個答案已經有考試要嘅全部嘢。'}</div>${model}
+  <div class="row"><button id="nx">下一題 ▶</button></div>`;$('#nx').onclick=()=>{skipped=skipped.filter(k=>k!=='o'+idx);next()}})
+}
+
+function end(){stage=3;setSteps();[...stepsEl.children].forEach(e=>e.className='done');
+ const vals=Object.values(results),avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
+ LS('lesson1',{avg,skipped,at:new Date().toLocaleString('en-GB')});
+ const left=skipped.length;
+ app.innerHTML=`<div class="card"><h2>做完基本功 1 🎉</h2>
+ ${avg!==null?`<p>你今次平均分：<span class="score">${avg}%</span></p>`:''}
+ ${left?jam(`你今日有 <b>${left} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>淨係聽唔練，考試嗰陣講唔出㗎</b>。方便嘅時候返嚟講埋佢，好快㗎咋！`)+(SR?`<div class="row"><button id="redo">而家講埋未練嗰 ${left} 題 ▶</button></div>`:''):jam('好叻！今日全部都開口講咗。明日再返嚟講多次，記得更牢。我會陪你練到識為止！')}
+ <div class="row"><button class="sec" id="again">由頭再練一次</button></div></div>`;
+ const r=$('#redo');if(r)r.onclick=()=>{quiet=false;const todo=[...skipped];skipped=[];redo(todo)};
+ $('#again').onclick=()=>{results={};skipped=[];start()};
+}
+function redo(todo){if(!todo.length){end();return}const k=todo.shift(),t=k[0],n=+k.slice(1);stage={r:1,b:2,o:3}[t];idx=n;
+ const orig=next;next=()=>{next=orig;redo(todo)};show()}
+
+const prev=LS('lesson1');
+if(prev&&prev.skipped&&prev.skipped.length&&SR){app.innerHTML=`<div class="card">${jam(`歡迎返嚟！上次你有 <b>${prev.skipped.length} 題未開口講</b>。而家方便講嗎？`)}<div class="row"><button id="redo">而家講埋佢 ▶</button><button class="sec" id="fresh">由頭開始</button></div></div>`;
+ $('#redo').onclick=()=>{quiet=false;const todo=[...prev.skipped];skipped=[];redo(todo)};$('#fresh').onclick=start}
+else start();
+}
+</script>
+</body>
+</html>
