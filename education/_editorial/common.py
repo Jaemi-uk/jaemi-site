@@ -5,6 +5,9 @@ from datetime import date
 from ai_refresh import refresh_ai,related_labels
 from education_navigation import education_navigation
 from expansion_counts import update_counts
+from prompt_copy import install_prompt_copy
+from article_identity import article_identity
+from hub_ux import career_navigation
 HERE=Path(__file__).resolve().parent;LINKS=json.loads((HERE/'common-links.json').read_text())
 PAY={'cscs-card-hse-test','nmc-test-overseas-nurses','cloud-ai-certificates','choose-the-right-english-test','english-for-settlement','check-if-a-job-requires-a-licence','forklift-certificate-new-employer'}
 def clean_public_presentation(page,modified_date,zh,show_date=False):
@@ -33,7 +36,8 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
  if 'data-ai-refresh='in page:modified=True
  page=education_navigation(page,path,modified_date)
  if path in {'education/topics/index.html','education/zh/topics/index.html'}:modified=True
- page=re.sub(r'/member/account\.js\?v=[a-zA-Z0-9_-]+','/member/account.js?v=20261219-return',page)
+ account_version='20261220-current-return'if'/topics/'in path else'20261219-return'
+ page=re.sub(r'/member/account\.js\?v=[a-zA-Z0-9_-]+','/member/account.js?v='+account_version,page)
  for correction in json.loads((HERE/'content-overrides.json').read_text()):page=page.replace(correction['old'],correction['new'])
  if path in ('education/index.html','education/zh/index.html'):
   # Platform first; course-specific facts stay with their named course.
@@ -129,6 +133,11 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
   page=page.replace('<a href="https://jaemispace.com/">','<a href="https://jaemispace.com/" target="_blank" rel="noopener noreferrer">')
  page=clean_public_presentation(page,modified_date,zh,show_date=guide)
  page=related_labels(page)
+ page=install_prompt_copy(page,path)
  # Count-only navigation facts do not recertify policy dates.
  page=update_counts(page,path)
+ from expansion import frozen_registry
+ legacy={a["url"].removeprefix("https://jaemispace.com/")+"index.html"for a in frozen_registry()[0]["articles"]}
+ if path in legacy:page=article_identity(page,path)
+ page=career_navigation(page,path)
  return page,modified
