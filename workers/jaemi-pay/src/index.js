@@ -13,6 +13,8 @@
 // Bindings: KV namespace JPAY. Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY.
 // Vars: FIREBASE_PROJECT (default jaemi-member), ALLOWED_ORIGINS (comma list), RETURN_HOSTS (comma list).
 
+import { examinerTurn, examinerReport, spendGuard } from "./examiner.js";
+
 const VERSION = "2026-12-20";
 const STRIPE = "https://api.stripe.com/v1";
 const JWKS = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
@@ -49,6 +51,14 @@ async function route(req, env, url, ctx) {
   if (p === "/v1/me" && m === "GET") return json(await me(env, user));
   if (p === "/v1/checkout" && m === "POST") return json(await checkout(env, user, await body(req)));
   if (p === "/v1/confirm" && m === "POST") return json(await confirm(env, user, await body(req)));
+  if (p === "/v1/purchases" && m === "GET") return json(await purchases(env, user));
+  if (p === "/v1/refund" && m === "POST") return json(await selfRefund(env, user, await body(req)));
+  if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
+    const kind = p.endsWith("report") ? "report" : "turn";
+    const b = await body(req), course = COURSE_RE.test(b.course || "") ? b.course : "b1";
+    await spendGuard(env, user, kind, hasCourse(await getEnt(env, user.uid), course));
+    return json(kind === "turn" ? await examinerTurn(env, user, b) : await examinerReport(env, user, b));
+  }
   const c = p.match(/^\/v1\/content\/([^/]+)\/(.+)$/);
   if (c && m === "GET") return content(env, user, c[1], decodeURIComponent(c[2]));
   throw err(404, "not_found", "No such endpoint.");
@@ -137,6 +147,15 @@ async function checkout(env, user, b) {
     locale: b.lang === "zh" ? "zh-HK" : "en-GB",
   };
   if (user.email) f.customer_email = user.email;
+  // UK Consumer Contracts Regulations 2013 reg. 37: the buyer asks for access now and acknowledges the
+  // statutory 14-day cancellation right ends once they start; our own 14-day money-back promise still applies.
+  // Needs a Terms URL in Stripe Settings > Public details (TERMS_URL var switches it on).
+  if (env.TERMS_URL) {
+    f["consent_collection[terms_of_service]"] = "required";
+    f["custom_text[terms_of_service_acceptance][message]"] = b.lang === "zh"
+      ? `我同意[條款](${env.TERMS_URL})，想即刻開始上堂。我明白開始之後，法定 14 日取消權會結束；不過 Jaemi 嘅 ${refundDays(env)} 日退款保證仍然有效。`
+      : `I agree to the [Terms](${env.TERMS_URL}) and want access straight away. I understand the legal 14-day cancellation right ends once I start, but Jaemi's ${refundDays(env)}-day money-back promise still applies.`;
+  }
   const s = await stripe(env, "POST", "/checkout/sessions", f);
   return { url: s.url, id: s.id };
 }
@@ -160,7 +179,10 @@ async function applySession(env, s) {
   const courses = splitCourses(s.metadata && s.metadata.courses);
   if (!uid || !courses.length) return false;
   await grant(env, uid, courses, "stripe:" + s.id);
-  await env.JPAY.put("sess:" + s.id, JSON.stringify({ uid, courses, amount: s.amount_total, currency: s.currency, at: new Date().toISOString() }));
+  const sale = { id: s.id, uid, courses, product: s.metadata && s.metadata.product, amount: s.amount_total, currency: s.currency, pi: s.payment_intent || null, at: new Date().toISOString() };
+  await env.JPAY.put("sess:" + s.id, JSON.stringify(sale));
+  if (sale.pi) await env.JPAY.put("pi:" + sale.pi, s.id);
+  const list = (await env.JPAY.get("buys:" + uid, "json")) || []; list.push(s.id); await env.JPAY.put("buys:" + uid, JSON.stringify(list));
   return true;
 }
 
@@ -172,6 +194,12 @@ async function webhook(req, env) {
   if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
     const s = ev.data.object;
     if (paidStatus(s)) await applySession(env, s);
+  }
+  // Refund made in the Stripe dashboard, or a chargeback: take the access away again.
+  if ((ev.type === "charge.refunded" && ev.data.object.refunded) || ev.type === "charge.dispute.created") {
+    const pi = ev.data.object.payment_intent;
+    const sid = pi && (await env.JPAY.get("pi:" + pi));
+    if (sid) await revokeSale(env, sid, ev.type === "charge.refunded" ? "refunded" : "disputed");
   }
   return json({ received: true });
 }
@@ -187,6 +215,40 @@ export async function verifyStripeSig(raw, header, secret, now = Date.now()) {
   return sigs.some((s) => timingSafeEq(s, mac));
 }
 
+/* ---------------- purchases and refunds ---------------- */
+
+const refundDays = (env) => +(env.REFUND_DAYS || 14);
+
+async function purchases(env, user) {
+  const ids = (await env.JPAY.get("buys:" + user.uid, "json")) || [];
+  const rows = (await Promise.all(ids.map((id) => env.JPAY.get("sess:" + id, "json")))).filter(Boolean);
+  const days = refundDays(env), now = Date.now();
+  return { refund_days: days, purchases: rows.map((r) => ({ id: r.id, product: r.product, courses: r.courses, amount: fmtMoney(r.amount, r.currency), at: r.at, status: r.status || "active", refundable: !r.status && now - Date.parse(r.at) < days * 864e5 })) };
+}
+
+// Learner's own refund within the money-back period: no questions asked, refund to the card, access removed.
+async function selfRefund(env, user, b) {
+  const id = String(b.purchase || "");
+  const sale = /^cs_/.test(id) ? await env.JPAY.get("sess:" + id, "json") : null;
+  if (!sale || sale.uid !== user.uid) throw err(404, "not_found", "No such purchase.");
+  if (sale.status) throw err(409, "already_" + sale.status, "This purchase was already " + sale.status + ".");
+  if (Date.now() - Date.parse(sale.at) > refundDays(env) * 864e5) throw err(403, "too_late", `Refunds are available for ${refundDays(env)} days after purchase. Please contact us.`);
+  if (env.AUTO_REFUND === "false") { await env.JPAY.put("refreq:" + id, JSON.stringify({ uid: user.uid, reason: String(b.reason || "").slice(0, 500), at: new Date().toISOString() })); return { requested: true, message: "Thanks. We'll process your refund within 5 working days." }; }
+  if (sale.pi && sale.amount > 0) await stripe(env, "POST", "/refunds", { payment_intent: sale.pi, reason: "requested_by_customer", "metadata[why]": String(b.reason || "").slice(0, 400) });
+  await revokeSale(env, id, "refunded");
+  return { refunded: true, amount: fmtMoney(sale.amount, sale.currency), message: "Refund sent. It usually reaches your card in 5–10 days." };
+}
+
+async function revokeSale(env, sid, status) {
+  const sale = await env.JPAY.get("sess:" + sid, "json");
+  if (!sale || sale.status) return;
+  sale.status = status; sale.ended = new Date().toISOString();
+  await env.JPAY.put("sess:" + sid, JSON.stringify(sale));
+  const ent = await getEnt(env, sale.uid);
+  for (const c of sale.courses) if (ent.courses[c] && ent.courses[c].how === "stripe:" + sid) delete ent.courses[c];
+  await putEnt(env, sale.uid, ent);
+}
+
 /* ---------------- admin (Bearer ADMIN_KEY) ---------------- */
 
 async function admin(req, env, url, p, m) {
@@ -199,6 +261,14 @@ async function admin(req, env, url, p, m) {
   if (p === "revoke" && m === "POST") return json(await adminGrant(env, await body(req), false));
   if (p === "user" && m === "GET") return json(await adminUser(env, url.searchParams));
   if (p === "sales" && m === "GET") return json(await adminSales(env));
+  if (p === "refund" && m === "POST") {
+    const b = await body(req); const sale = await env.JPAY.get("sess:" + String(b.purchase || ""), "json");
+    if (!sale) throw err(404, "not_found", "No such purchase (use the cs_... id from /admin/sales).");
+    if (sale.status) throw err(409, "already_" + sale.status, "Already " + sale.status + ".");
+    if (sale.pi && sale.amount > 0) await stripe(env, "POST", "/refunds", { payment_intent: sale.pi, reason: "requested_by_customer", ...(b.amount ? { amount: String(b.amount) } : {}) });
+    if (!b.amount || b.amount >= sale.amount) await revokeSale(env, sale.id, "refunded");
+    return json({ ok: true, refunded: b.amount ? fmtMoney(b.amount, sale.currency) : fmtMoney(sale.amount, sale.currency), access_removed: !b.amount || b.amount >= sale.amount });
+  }
   const c = p.match(/^content\/([^/]+)\/(.+)$/);
   if (c) {
     const [course, file] = [c[1], decodeURIComponent(c[2])];
