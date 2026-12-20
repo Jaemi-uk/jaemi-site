@@ -71,12 +71,12 @@ So a `["b1"]` code works on `course_b1`; a `["b1","b2"]` code works on `course_b
 
 ```sh
 curl -X PUT https://api.jaemispace.com/v1/admin/ai-config -H "Authorization: Bearer $ADMIN_KEY" \
-  -d '{"free":{"turn":"workers-ai:@cf/google/gemma-4-26b-a4b-it, anthropic:claude-haiku-5-5"},"overflow_calls_per_month":6000}'
+  -d '{"free":{"turn":"anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it"},"overflow_calls_per_month":6000}'
 ```
 
 - Slots: `free.turn`, `free.report`, `paid.turn`, `paid.report`. Each is `off`, `anthropic:<model>`, `gemini:<model>` (paid Gemini plan only: Google's free tier is not allowed for UK/EU users) or `workers-ai:@cf/<model>`, or a chain of up to 4 separated by commas, tried in order when one is out of quota or down.
-- Default: free learners use Cloudflare Workers AI (Gemma 4, free 10,000 neurons a day), then overflow to Claude Haiku. Paying learners use Claude Haiku live and Claude Sonnet for the report.
-- `overflow_calls_per_month` caps paid AI calls made for free learners (default 6000, about £1–2). When it is reached, free learners see "free AI used up today" and the simple examiner takes over.
+- Default: free learners use Claude Haiku up to the monthly cap, then Gemma 4 on Cloudflare Workers AI (free 10,000 neurons a day, about 30 mocks) as the last option. With no Anthropic key, they go straight to Gemma 4. Paying learners use Claude Haiku live and Claude Sonnet for the report.
+- `overflow_calls_per_month` caps paid AI calls made for free learners (default 6000 calls, about 350 mocks, about £1). Past it, the chain moves on to the free model; when that is used up too, learners see "free AI used up today" and the simple examiner takes over.
 - Secrets: `ANTHROPIC_API_KEY` (Claude), `GEMINI_API_KEY` (optional). Workers AI needs only the `AI` binding in wrangler.jsonc.
 
 ## Switch it on (once)

@@ -138,9 +138,10 @@ export async function spendGuard(env, user, kind, paid) {
    Providers: anthropic (Claude), gemini (Google, PAID plan only: the free tier is not allowed for UK/EU users),
    workers-ai (Cloudflare, free daily allowance, then $0.011 per 1,000 neurons), off (simple examiner only). */
 export const AI_DEFAULTS = {
-  // Free learners: Cloudflare's free daily allowance first (Gemma 4 is ~4x cheaper in neurons than Llama 70B,
-  // so ~30-40 free mocks a day instead of ~8), then Claude Haiku as an overflow, capped each month.
-  free: { turn: "workers-ai:@cf/google/gemma-4-26b-a4b-it, anthropic:claude-haiku-5-5", report: "workers-ai:@cf/google/gemma-4-26b-a4b-it, anthropic:claude-haiku-5-5" },
+  // Free learners (Jaemi, 20 Dec: Gemma 4 is the LAST option): Claude Haiku first, capped each month
+  // (overflow_calls_per_month), then Gemma 4 on Cloudflare's free daily allowance (~30 mocks/day).
+  // With no ANTHROPIC_API_KEY set, the chain goes straight to Gemma 4.
+  free: { turn: "anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it", report: "anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it" },
   paid: { turn: "anthropic:claude-haiku-5-5", report: "anthropic:claude-sonnet-5-5" },
 };
 // A slot is one "provider:model" or a fallback chain "a, b, c": tried in order until one answers.
@@ -178,6 +179,8 @@ async function aiChain(env, slot, paid, ...args) {
   const chain = splitChain(slot); let last;
   for (let i = 0; i < chain.length; i++) {
     const spec = chain[i], costs = !paid && !spec.startsWith("workers-ai:") && spec !== "off";
+    if (spec.startsWith("anthropic:") && !env.ANTHROPIC_API_KEY) { last = aiErr("ai_error"); continue; }
+    if (spec.startsWith("gemini:") && !env.GEMINI_API_KEY) { last = aiErr("ai_error"); continue; }
     if (costs) {
       const m = new Date().toISOString().slice(0, 7), key = `ovf:${m}`;
       const n = +((await env.JPAY.get(key)) || 0), lim = (await aiConfig(env)).overflow_calls_per_month;
