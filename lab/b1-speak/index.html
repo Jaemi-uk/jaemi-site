@@ -69,6 +69,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <header><div><a href="#home">Jaemi Education · B1 英文口試</a><span class="pill">測試版 · 未公開</span></div></header>
 <main id="app"></main>
 <script src="lessons.js"></script>
+<script src="pool.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -167,10 +168,10 @@ function home(){
  <div class="row">${next?`<a class="btn" href="#${next.id}">${lessonBest(LESSONS[0].id)===null?'開始第一課':'繼續：'+esc(next.t)} ▶</a>`:'<a class="btn" href="#mock">做模擬試 ▶</a>'}<a class="btn sec" href="#intro">認識考試</a><a class="btn sec" href="#mic">設定咪</a></div></div>
  ${voicePicker()}
  <div class="card list"><h2>0 · 先認識考試</h2><a href="#intro"><span><b>B1 考咩？點樣先合格？</b><span class="mute">B1 同 B2 分別、考試流程、考官睇咩</span></span><span class="tag">${INTRO.length} 頁</span></a></div>
- ${groups.map((g,n)=>`<div class="card list"><h2>${n+1} · ${esc(g)}</h2>${LESSONS.filter(l=>l.grp===g).map(row).join('')}</div>`).join('')}
+ ${groups.map((g,n)=>`<div class="card list"><h2>${n+1} · ${esc(g)}</h2>${LESSONS.filter(l=>l.grp===g).map(row).join('')}${LESSONS.some(l=>l.grp===g&&l.id[0]==='c')?`<a href="#bank"><span><b>🎲 題庫隨機練</b><span class="mute">六大題目共 ${LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0)} 條考官問題 · 每次抽唔同</span></span><span class="tag">練</span></a>`:''}</div>`).join('')}
  <div class="card list"><h2>${groups.length+1} · Part 1 Topic</h2><a href="#topic"><span><b>準備你嘅 Topic</b><span class="mute">寫好 5 點，考官就住問你</span></span>${P.topic?`<span class="tag ${P.topic.best>=70?'g':'y'}">${P.topic.best}%</span>`:'<span class="tag">未練</span>'}</a></div>
- <div class="card list"><h2>${groups.length+2} · 模擬試（最後先做）</h2><a href="#mock"><span><b>全真模擬：Topic + Conversation</b><span class="mute">約 10 分鐘 · 每次題目唔同 · 做完話你知合唔合格</span></span>${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='near'?'y':'r'}">${last.score}%</span>`:'<span class="tag">未做</span>'}</a>
- ${P.mocks.length?`<p class="mute" style="font-size:15px">做過 ${P.mocks.length} 次 · 最近：${P.mocks.slice(-3).map(m=>m.score+'%').join('、')}</p>`:''}</div>`;
+ <div class="card list"><h2>${groups.length+2} · 模擬試（最後先做）</h2><a href="#mock"><span><b>全真模擬：Topic + Conversation</b><span class="mute">約 10 分鐘 · 每次題目唔同 · 做完話你知合唔合格</span></span>${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='near'?'y':'r'}">${last.grades||last.score+'%'}</span>`:'<span class="tag">未做</span>'}</a>
+ ${P.mocks.length?`<p class="mute" style="font-size:15px">做過 ${P.mocks.length} 次 · 最近：${P.mocks.slice(-3).map(m=>m.grades?m.grades+'（'+m.award+'）':m.score+'%').join('、')}</p>`:''}</div>`;
  bindVoice();
 }
 
@@ -294,8 +295,18 @@ function lesson(L){
 
 /* ---------- Topic ---------- */
 const TQ=["Tell me about {p}.","You've written '{o}' on your form. Can you tell me more about that?","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you explain {p} to me?"];
+TQ.push(...(window.TQ_MORE||[]));
 const FOLLOW=["Why do you say that?","Can you give me an example?","Can you tell me a bit more about that?","Really? Why is that?","Oh, interesting. Tell me more."];
-const ASKREPLY=["Good question! Yes, I do, actually. I really enjoy it.","Oh, not very often, but I'd like to. Thanks for asking.","Yes, I have. It was a few years ago, and I loved it.","Hmm, I usually just relax at home, to be honest.","That's a nice question. I think it's very important."];
+const ASKREPLY_BASE=["Good question! Yes, I do, actually. I really enjoy it.","Oh, not very often, but I'd like to. Thanks for asking.","Yes, I have. It was a few years ago, and I loved it.","Hmm, I usually just relax at home, to be honest.","That's a nice question. I think it's very important."];
+const ASKREPLY=[...ASKREPLY_BASE,...(window.ASKREPLY_MORE||[])];FOLLOW.push(...(window.FOLLOW_MORE||[]));
+/* Question pool per Conversation subject: lesson questions + window.POOL. Each {q, zh, plain?}. */
+function subjectPool(id){const L=LESSONS.find(l=>l.id===id);const base=L?[...L.qa.map(x=>({q:x.q,zh:''})),...L.own.map(x=>({q:x.q,zh:x.zh||''}))]:[];
+ const extra=((window.POOL||{})[id]||[]).map(x=>({q:x[0],zh:x[1]||'',plain:x[2]||''}));const seen=new Set();return [...base,...extra].filter(x=>!seen.has(x.q)&&seen.add(x.q))}
+/* pick n questions, preferring ones this learner has not heard recently */
+function freshPick(pool,n,opt){opt=opt||{};const seen=new Set(P.seenQ||[]);let c=shuffle(pool);
+ if(opt.hard)c=[...c.filter(x=>x.plain),...c.filter(x=>!x.plain)];else c=c.filter(x=>!x.plain).concat(c.filter(x=>x.plain));
+ const out=[...c.filter(x=>!seen.has(x.q)),...c.filter(x=>seen.has(x.q))].slice(0,n);
+ P.seenQ=[...(P.seenQ||[]).filter(q=>!out.some(o=>o.q===q)),...out.map(o=>o.q)].slice(-180);saveP();return out}
 function getTopic(){return LS('topic')||JSON.parse(JSON.stringify(window.TOPIC_SAMPLE||{topic:'',pts:['','','','','']}))}
 function lc(p){p=String(p).trim().replace(/[.!?]+$/,'');p=/^I\b/.test(p)?p:p.charAt(0).toLowerCase()+p.slice(1);
  return p.replace(/\bI've\b/g,"you've").replace(/\bI'm\b/g,"you're").replace(/\bI\b/g,'you').replace(/\b[Mm]y\b/g,'your').replace(/\bmine\b/g,'yours').replace(/\bme\b/g,'you').replace(/\bmyself\b/g,'yourself')}
@@ -318,7 +329,7 @@ function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let
    const checks=[{ok:n>=20,good:'講得夠長',fix:'每點講 2–3 句：<b>係咩 → 點解 → 一個例子</b>。'},{ok:RE.reason.test(s),good:'有原因',fix:'加 <b>because…</b> 講原因。'},{ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s),good:'用到過去 / 完成 / 將來式',fix:'加一句過去經歷（<b>Last year I…</b>）或者計劃（<b>Next year I\'m going to…</b>）。'},{ok:conf===0||conf>=.55,good:'講得清楚',fix:'講慢啲、每個字尾講清楚。'}];
    const pass=checks.filter(c=>c.ok).length,first=checks.find(c=>!c.ok);sc[i]=pass*25;
    $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${checks.filter(c=>c.ok).map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢點講得好完整。'}</div>`;
-   if(Math.random()<.5){const f=pick(FOLLOW);setTimeout(()=>{$('#res').insertAdjacentHTML('beforeend',`<div class="mute" style="margin-top:10px">考官追問：</div><p class="en" style="font-size:20px">“${f}”</p><p class="zh">真試考官會咁追問。再撳 🎤 答多一兩句。</p>`);say(f,w)},600)}},'🎤 再答');};
+   if(Math.random()<.5){const f=pick(RE.past.test(s)&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);setTimeout(()=>{$('#res').insertAdjacentHTML('beforeend',`<div class="mute" style="margin-top:10px">考官追問：</div><p class="en" style="font-size:20px">“${f}”</p><p class="zh">真試考官會咁追問。再撳 🎤 答多一兩句。</p>`);say(f,w)},600)}},'🎤 再答');};
  const askPart=()=>{app.innerHTML=`<h1>${esc(T.topic)}</h1><div class="card">${jam('Topic 部分完之前，<b>你要問考官最少一條問題</b>。例如：<b>Do you like your job?</b> / <b>Have you ever been to …?</b>')}
   <div class="row">${canMic()?'<button class="mic" id="mic">🎤 問考官</button>':''}<button class="sec" id="done">完成</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
   $('#done').onclick=fin;if(canMic())$('#mic').onclick=()=>listen($('#mic'),$('#out'),t=>{asked=isQ(t);const r=pick(ASKREPLY);$('#res').innerHTML=asked?`<div class="fb good">✅ 問得好！</div><p class="en" style="font-size:19px">“${r}”</p>`:'<div class="fb bad">聽落唔似問題。英文問題要倒轉：<b>Do you…? / Have you…? / What do you…?</b> 再試一次。</div>';if(asked)say(r,w)},'🎤 再問')};
@@ -355,7 +366,7 @@ function mockRun(){
  tp.forEach(p=>plan.push({part:1,q:pick(TQ).replace('{p}',lc(p)).replace('{o}',p)}));
  plan.push({part:1,end:true,prompt:F.prompt});
  plan.push({part:2,say:`Thank you. Now let's talk about something different. First, ${pair[0].t.toLowerCase()}.`,intro:true});
- pair.forEach((s,si)=>{const pool=shuffle([...s.qa.map(x=>x.q),...s.own.map(x=>x.q)]).slice(0,3);if(si===1)plan.push({part:2,say:`Now let's talk about ${s.t.toLowerCase()}.`,intro:true});pool.forEach(q=>plan.push({part:2,q,sub:s.id}))});
+ pair.forEach((s,si)=>{const pool=freshPick(subjectPool(s.id),3,{hard:fk==='fast'&&si===1});if(si===1)plan.push({part:2,say:`Now let's talk about ${s.t.toLowerCase()}.`,intro:true});pool.forEach(x=>plan.push({part:2,q:x.q,plain:x.plain||undefined,sub:s.id}))});
  hards.forEach(h=>{const pos=plan.findIndex((x,i)=>i>plan.length/2&&x.q);plan.splice(pos>0?pos:plan.length-1,0,{part:2,q:h[0],plain:h[1]})});
  plan.push({part:2,end:true,prompt:F.prompt});
  const log=[],asked={1:false,2:false};let i=0,t0=Date.now(),timer=0;
@@ -385,7 +396,7 @@ function mockRun(){
   if(isQ(t)&&!cur.followOf&&n<14&&!RE.rescue.test(S(t))){asked[cur.part]=true;log.push({part:cur.part,ask:true,t});examinerSays(pick(ASKREPLY)+' Anyway, back to you.',()=>examinerSays(cur.q,()=>{busy=false}));return}
   if(RE.rescue.test(S(t))&&n<=10){log.push({part:cur.part,rescue:true,hard:!!cur.plain});const again=cur.plain||cur.q;examinerSays('Of course. '+again,()=>{busy=false});return}
   log.push({part:cur.part,q:cur.q,t,n,conf,hard:!!cur.plain,sub:cur.sub});
-  if(!cur.followOf&&Math.random()<F.follow){const f=pick(FOLLOW);plan.splice(i+1,0,{part:cur.part,q:f,followOf:cur.q})}
+  if(!cur.followOf&&Math.random()<F.follow){const f=pick(RE.past.test(S(t))&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);plan.splice(i+1,0,{part:cur.part,q:f,followOf:cur.q})}
   i++;setTimeout(step,400)};
  $('#askbtn').onclick=()=>{const b=$('#askbtn');listen(b,out,t=>{b.textContent='🙋 我想問考官';if(isQ(t)){asked[cur&&cur.part||1]=true;log.push({part:cur.part,ask:true,t});examinerSays(pick(ASKREPLY)+' Anyway, back to you.',()=>{if(cur.q)examinerSays(cur.q)})}else out.textContent='聽落唔似問題。英文問題要倒轉：Do you…? / Have you…?'},'🙋 我想問考官')};
  const cleanup=()=>{clearInterval(timer);document.removeEventListener('talk',onTalk);try{speechSynthesis.cancel()}catch(e){}};
@@ -393,52 +404,95 @@ function mockRun(){
  function done(early){if(finished)return;finished=true;cleanup();report(log,asked,F,fk,pair,Math.round((Date.now()-t0)/1000),early,hards.length)}
  setTimeout(step,600);
 }
+/* Trinity GESE Grade 5 marking: one Task fulfilment grade A–D per phase (Topic, Conversation).
+   Elementary-stage conversion table (Trinity resource 3744): AA/AB Distinction; AC/BB/BC Merit; AD/BD/CC/CD Pass; DD Fail. */
+function phaseGrade(ans,asked){
+ if(!ans.length||ans.every(a=>a.n<3))return {g:'D',ntp:true,sc:0,per:[]};
+ const per=ans.map(a=>{const ss=S(a.t);return {ans:a.n>=6,len:a.n>=12,ext:a.n>=22,reason:RE.reason.test(ss),clear:!a.conf||a.conf>=.55,short:a.n<6}});
+ const pc=k=>per.filter(p=>p[k]).length/per.length;const s=S(ans.map(a=>a.t).join(' '));
+ const gN=[RE.past,RE.perf,RE.fut,RE.pref].filter(r=>r.test(s)).length;
+ /* weights: answered the question 35, two+ sentences 20, extended 10, reason 20, clear 5, grammar range 10 */
+ let sc=Math.round(100*(.35*pc('ans')+.2*pc('len')+.1*pc('ext')+.2*pc('reason')+.05*pc('clear')+.1*Math.min(gN,3)/3));if(!asked)sc=Math.min(sc,64);sc=Math.max(0,Math.min(100,sc));
+ const g=sc>=85?'A':sc>=68?'B':sc>=40?'C':'D';return {g,sc,per,pc,gN,asked}}
+function award(a,b){const k=[a,b].sort().join('');return k==='DD'?'Fail':/^A[AB]$/.test(k)?'Distinction':/^(AC|BB|BC)$/.test(k)?'Merit':'Pass'}
+const AWARD_ZH={Distinction:'Distinction（優異）',Merit:'Merit（良好）',Pass:'Pass（合格）',Fail:'Fail（不合格）'};
+const GRADE_ZH={A:'好有效，流暢自然',B:'大致有效，有少少錯同停頓',C:'部分做到，要考官幫手',D:'未做到，溝通斷咗'};
 function report(log,asked,F,fk,pair,secs,early,nHard){
- const ans=log.filter(x=>x.q);const all=ans.map(x=>x.t).join(' '),s=S(all);
- const per=ans.map(a=>{const ss=S(a.t);return {len:a.n>=12,ext:a.n>=22,reason:RE.reason.test(ss),clear:!a.conf||a.conf>=.55}});
- const pct=k=>per.length?per.filter(p=>p[k]).length/per.length:0;
- const gram={past:RE.past.test(s),perf:RE.perf.test(s),fut:RE.fut.test(s),pref:RE.pref.test(s)||RE.reason.test(s)};
- const gN=Object.values(gram).filter(Boolean).length;
- const short=ans.filter(a=>a.n<6).length;
- let score=Math.round(100*(.3*pct('len')+.15*pct('ext')+.2*pct('reason')+.15*pct('clear')+.2*gN/4));
- const req=[{ok:asked[1],t:'Part 1 有問考官問題'},{ok:asked[2],t:'Part 2 有問考官問題'},{ok:short<=1,t:'冇得一兩個字就答完'}];
- const resc=log.filter(x=>x.rescue).length;
- if(!asked[1])score-=8;if(!asked[2])score-=8;if(early)score=Math.min(score,Math.round(score*ans.length/10));score=Math.max(0,Math.min(100,score));
- const reqOK=req.every(r=>r.ok);
- const verdict=score>=75&&reqOK&&gN>=3?'ready':score>=60?'near':'notyet';
- const V={ready:['✅ 可以報考','var(--good)','如果真試咁樣講，你好大機會合格。'],near:['🟡 就快得','var(--mid)','你有基礎，但有幾樣嘢會令考官扣分。改好佢再做一次。'],notyet:['🔴 未得','var(--bad)','而家去考有風險。跟住下面次序練，一步一步嚟。']}[verdict];
+ const ans=log.filter(x=>x.q),a1=ans.filter(x=>x.part===1),a2=ans.filter(x=>x.part===2);
+ const p1=phaseGrade(a1,asked[1]),p2=phaseGrade(a2,asked[2]);
+ if(early){[[p1,a1,4],[p2,a2,6]].forEach(([p,a,need])=>{if(a.length<need&&p.g!=='D'){p.g=a.length<need/2?'D':String.fromCharCode(Math.min(68,p.g.charCodeAt(0)+1));p.cut=true}})}
+ const aw=award(p1.g,p2.g),score=Math.round((p1.sc+p2.sc)/2);
+ // Our marking is an estimate, so "ready" needs a safety margin: Merit or better and no D in either phase.
+ const verdict=aw==='Fail'?'notyet':(aw==='Distinction'||aw==='Merit')&&p1.g!=='D'&&p2.g!=='D'?'ready':'near';
+ const V={ready:['✅ 可以報考','var(--good)','預計成績有安全位。如果真試咁樣講，你好大機會合格。'],near:['🟡 就快得','var(--mid)','預計啱啱好合格，但冇乜安全位：考試日緊張少少就可能跌落 D。改好下面幾樣再做一次。'],notyet:['🔴 未得','var(--bad)','兩部分都係 D，真試會唔合格。跟住下面次序練，一步一步嚟。']}[verdict];
+ const all=S(ans.map(a=>a.t).join(' '));const gram={past:RE.past.test(all),perf:RE.perf.test(all),fut:RE.fut.test(all),pref:RE.pref.test(all)||RE.reason.test(all)};
+ const both=[...(p1.per||[]),...(p2.per||[])],pct=k=>both.length?both.filter(p=>p[k]).length/both.length:0;
  const fixes=[];
- if(!asked[1]||!asked[2])fixes.push(['每個 Part 都要問考官問題','真試唔會提你。每個 Part 揀個位問：<b>Do you…? / Have you ever…?</b>','l1']);
- if(pct('len')<.8)fixes.push(['答案太短','每題講 2–3 句：<b>直接答 → because → 例子</b>。','l4']);
+ if(!asked[1]||!asked[2])fixes.push(['每個 Part 都要問考官問題',`今次${!asked[1]&&!asked[2]?'兩個 Part 都':!asked[1]?'Part 1 Topic ':'Part 2 Conversation '}冇問。Trinity 要求每個部分都要問，唔問嗰部分最多攞 C。<b>Do you…? / Have you ever…?</b>`,'l1']);
+ if(pct('len')<.8)fixes.push(['答案太短','每題講 2–3 句：<b>直接答 → because → 例子</b>。一兩個字就答完會跌落 C 或 D。','l4']);
  if(pct('reason')<.6)fixes.push(['少咗講原因','加 <b>because / so</b>，考官先傾得落去。','l4']);
  if(!gram.past)fixes.push(['冇用過去式','講經歷要用 <b>went / visited / had</b>。','l2']);
  if(!gram.fut)fixes.push(['冇講將來計劃','用 <b>I\'m going to… / I think I\'ll…</b>。','l3']);
  if(!gram.perf)fixes.push(['冇用 present perfect','<b>I\'ve lived… / Have you ever…?</b> 係 Grade 5 必考文法。','l1']);
  if(pct('clear')<.7)fixes.push(['考官未必聽得明','講慢啲、字尾講清楚；聽唔明就講 <b>Sorry, could you say that again?</b>','l6']);
  const lessonT=id=>{const l=LESSONS.find(x=>x.id===id);return l?l.t:''};
- const rec={at:Date.now(),score,verdict,fmt:fk,subs:pair.map(p=>p.id),secs};P.mocks.push(rec);P.mocks=P.mocks.slice(-20);saveP();
+ const rec={at:Date.now(),score,verdict,grades:p1.g+p2.g,award:aw,fmt:fk,subs:pair.map(p=>p.id),secs};P.mocks.push(rec);P.mocks=P.mocks.slice(-20);saveP();
  const twoReady=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
+ const gc=g=>g==='A'||g==='B'?'var(--good)':g==='C'?'var(--mid)':'var(--bad)';
+ const phaseCard=(name,p,a,ok)=>`<div class="card"><h2>${name}：<span style="color:${gc(p.g)}">${p.g}</span></h2><p class="mute" style="margin-top:-6px">${GRADE_ZH[p.g]}${p.cut?'（提早結束，降咗級）':''}</p>
+  ${p.ntp?'<div class="ck">❌ 呢部分冇答到題目，真試會當冇完成（NTP），即係唔合格。</div>':`
+  <div class="ck">${ok?'✅':'❌'} 有問考官問題${ok?'':'（冇問，最多 C）'}</div>
+  <div class="ck">${p.pc('len')>=.8?'✅':'❌'} 答案夠長：${Math.round(p.pc('len')*100)}% 題</div>
+  <div class="ck">${p.pc('reason')>=.6?'✅':'❌'} 有講原因：${Math.round(p.pc('reason')*100)}% 題</div>
+  <div class="ck">${p.pc('clear')>=.7?'✅':'❌'} 講得清楚：${Math.round(p.pc('clear')*100)}% 題</div>
+  <div class="ck">${p.gN>=3?'✅':'❌'} 用到唔同時態：${p.gN}/4</div>`}</div>`;
  app.innerHTML=`<h1>模擬試結果</h1>
- <div class="card"><div class="verdict" style="color:${V[1]}">${V[0]}</div><p class="score" style="margin:6px 0">${score}%</p><p>${V[2]}</p>
+ <div class="card"><div class="verdict" style="color:${V[1]}">${V[0]}</div>
+ <p style="margin:8px 0"><span class="score">${p1.g} ${p2.g}</span> → 預計 <b>${AWARD_ZH[aw]}</b></p><p>${V[2]}</p>
  <p class="mute" style="font-size:15px">考法：${F.n} · 題目：Topic + ${pair.map(p=>esc(p.t)).join(' + ')} · 用時 ${Math.floor(secs/60)} 分 ${secs%60} 秒${early?' · 提早結束':''}</p></div>
- <div class="card"><h2>點解係呢個結果</h2>
- ${req.map(r=>`<div class="ck">${r.ok?'✅':'❌'} ${r.t}</div>`).join('')}
- <div class="ck">${pct('len')>=.8?'✅':'❌'} 答案夠長：${Math.round(pct('len')*100)}% 題</div>
- <div class="ck">${pct('reason')>=.6?'✅':'❌'} 有講原因：${Math.round(pct('reason')*100)}% 題</div>
- <div class="ck">${pct('clear')>=.7?'✅':'❌'} 講得清楚：${Math.round(pct('clear')*100)}% 題</div>
- <div class="ck">${gN>=3?'✅':'❌'} Grade 5 文法：過去式 ${gram.past?'✓':'✗'} · present perfect ${gram.perf?'✓':'✗'} · 將來式 ${gram.fut?'✓':'✗'} · 原因／比較 ${gram.pref?'✓':'✗'}</div>
- ${nHard?`<div class="ck">${resc?'✅ 聽唔明嗰陣識叫考官再講':'ℹ️ 考官今次用咗難啲嘅講法。聽唔明可以講 Sorry, could you say that again?'}</div>`:''}</div>
+ <div class="card"><h2>真試點計分</h2><p>Trinity 考官會俾 <b>Topic</b> 同 <b>Conversation</b> 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。</p>
+ <p class="mute" style="font-size:15px;margin-bottom:0">呢度係我哋按 Trinity 準則嘅練習估分，唔係官方成績。所以我哋要你攞到 Merit 或以上、冇 D，先叫「可以報考」，留返安全位。</p></div>
+ ${phaseCard('Part 1 · Topic',p1,a1,asked[1])}${phaseCard('Part 2 · Conversation',p2,a2,asked[2])}
+ ${nHard?`<div class="card"><div class="ck">${log.some(x=>x.rescue)?'✅ 聽唔明嗰陣識叫考官再講':'ℹ️ 考官今次用咗難啲嘅講法。聽唔明可以講 Sorry, could you say that again? 唔會扣分。'}</div></div>`:''}
  ${fixes.length?`<div class="card"><h2>最重要改善位（跟次序練）</h2>${fixes.slice(0,3).map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${f[0]}</b><br>${f[1]}<br><a href="#${f[2]}">去練：${esc(lessonT(f[2]))} →</a></div>`).join('')}</div>`:''}
  <div class="card"><h2>你講咗咩</h2>${ans.length?ans.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join(''):'<p class="mute">今次未有答案。</p>'}</div>
  <div class="card">${jam(twoReady?'連續兩次「可以報考」！你已經準備好，可以去報名。考試前一日再做一次熱身。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>先去報名最穩陣。我會陪你練到識為止！')}
- <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#home">返課程</a></div></div>`;
+ <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#bank">題庫隨機練</a><a class="btn sec" href="#home">返課程</a></div></div>`;
  $('#again').onclick=mockRun;scrollTo(0,0);
+}
+
+/* ---------- Question bank practice: random questions from the pool, open answers scored ---------- */
+function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
+ const total=subs.reduce((n,l)=>n+subjectPool(l.id).length,0);
+ if(!sid){app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>題庫隨機練</h1>
+  <div class="card">${jam(`Conversation 六大題目，共 <b>${total} 條</b>考官問題。每次隨機抽 5 條，你未聽過嘅先出。<b>唔好背答案</b>：用公式 <b>直接答 → because → 例子</b>，乜題都答到。`)}</div>
+  <div class="card list">${subs.map(l=>`<a href="#bank-${l.id}"><span><b>${esc(l.t)}</b><span class="mute">${esc(l.zh)} · ${subjectPool(l.id).length} 題</span></span><span class="tag">練 5 題</span></a>`).join('')}
+  <a href="#bank-mix"><span><b>六個題目混合</b><span class="mute">好似真試咁，唔知考邊個</span></span><span class="tag">練 6 題</span></a></div>`;return}
+ const mix=sid==='mix';const qs=mix?shuffle(subs).flatMap(l=>freshPick(subjectPool(l.id),1).map(x=>({...x,sub:l}))):freshPick(subjectPool(sid),5).map(x=>({...x,sub:subs.find(l=>l.id===sid)}));
+ let i=0,sc=[];const w=exWho(pick(['f','m']));
+ const draw=()=>{if(i>=qs.length)return fin();const x=qs[i];
+  app.innerHTML=`<div class="mute"><a href="#bank">← 題庫</a> · ${esc(x.sub.t)}</div><div class="steps">${qs.map((_,n)=>`<i class="${n<i?'done':n===i?'on':''}"></i>`).join('')}</div>
+  <div class="card"><div class="mute">${exName(w)}問 ${i+1}/${qs.length}：</div><p class="en">“${esc(x.q)}”</p>${x.zh?`<details><summary class="mute">睇中文意思</summary><p class="zh">${esc(x.zh)}</p></details>`:''}
+  <div class="row"><button class="sec" id="play">🔊 再聽</button>${canMic()?'<button class="mic" id="mic">🎤 回答</button>':''}<button class="sec" id="nx">下一題 ▶</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
+  setTimeout(()=>say(x.q,w),300);$('#play').onclick=()=>say(x.q,w);$('#nx').onclick=()=>{i++;draw()};
+  if(canMic())$('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length,q=x.q.toLowerCase();
+   const yn=/^(have you|do you|did you|are you|is |was |would you|can you|has )/.test(q);
+   const checks=[{ok:yn?/ (yes|no|not really|of course|i have|i haven't|i do|i don't|i did|i didn't|it is|it was) /.test(s):n>=6,good:'有直接答到問題',fix:yn?'先直接答：<b>Yes, I have / No, I don\'t…</b>，再講下去。':'第一句就直接答考官問嘅嘢。'},
+    {ok:RE.reason.test(s),good:'有原因（because / so）',fix:'加一句原因：<b>…because…</b>。'},
+    {ok:n>=14,good:'講得夠長',fix:'講 2–3 句：<b>答案 → 原因 → 例子</b>。'},
+    {ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s)||RE.pref.test(s),good:'用到 Grade 5 文法',fix:'加一句過去（<b>Last year I…</b>）、經驗（<b>I\'ve…</b>）或者計劃（<b>I\'m going to…</b>）。'}];
+   const pass=checks.filter(c=>c.ok).length,first=checks.find(c=>!c.ok);sc[i]=pass*25;
+   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${checks.filter(c=>c.ok).map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢個答案有齊考試要嘅嘢。'}</div>`},'🎤 再答');};
+ const fin=()=>{const v=sc.filter(x=>typeof x==='number'),avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
+  app.innerHTML=`<h1>題庫練完</h1><div class="card">${avg!==null?`<p>今次：<span class="score">${avg}%</span></p>`:''}${jam(v.length<qs.length?'有題目你冇開口答。<b>唔練習係學唔識㗎</b>，方便嘅時候再嚟。':'好！下次會抽其他題目，你未聽過嘅先出。')}
+  <div class="row"><button id="again">再抽 ${qs.length} 題</button><a class="btn sec" href="#bank">揀第二個題目</a><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=()=>bankPage(sid)};
+ draw();
 }
 
 /* ---------- router ---------- */
 function route(){try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);
  const L=LESSONS.find(l=>l.id===h);
- if(L)return lesson(L);if(h==='intro')return intro();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();
+ if(L)return lesson(L);if(h==='intro')return intro();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();if(h==='bank')return bankPage();if(h.startsWith('bank-'))return bankPage(h.slice(5));
  if(h==='home'&&!LS('introSeen')&&!Object.keys(P.lessons).length&&location.hash!=='#home')return intro();
  home()}
 addEventListener('hashchange',route);route();
