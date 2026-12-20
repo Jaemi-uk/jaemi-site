@@ -204,7 +204,7 @@ async function ai(env, spec, system, user, schema, maxTokens, effort) {
 async function gemini(env, model, system, user, schema, maxTokens) {
   if (!env.GEMINI_API_KEY) { const e = new Error("Gemini is not set up."); e.status = 503; e.code = "ai_not_configured"; throw e; }
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+    method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": String(env.GEMINI_API_KEY).trim() },
     body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: "user", parts: [{ text: user }] }],
       generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens: maxTokens } }),
   });
@@ -230,7 +230,7 @@ async function claude(env, model, system, user, schema, maxTokens, effort) {
   if (!env.ANTHROPIC_API_KEY) { const e = new Error("AI examiner is not switched on yet."); e.status = 503; e.code = "ai_not_configured"; throw e; }
   const r = await fetch(ANTHROPIC, {
     method: "POST",
-    headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2026-10-21" },
+    headers: { "content-type": "application/json", "x-api-key": String(env.ANTHROPIC_API_KEY).trim(), "anthropic-version": "2026-10-21" },
     body: JSON.stringify({
       model, max_tokens: maxTokens, system,
       messages: [{ role: "user", content: user }],

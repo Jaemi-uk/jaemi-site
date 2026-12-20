@@ -42,7 +42,9 @@ export default {
 async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "") || "/";
   const m = req.method;
-  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay" });
+  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay",
+    // Which settings exist (yes/no only, never values), so setup problems are easy to spot.
+    setup: { stripe: !!env.STRIPE_SECRET_KEY, stripe_test_mode: String(env.STRIPE_SECRET_KEY || "").trim().startsWith("sk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(), admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY } });
   if (p === "/v1/catalog" && m === "GET") return json(await catalog(env, url.searchParams.get("fresh") === "1"));
   if (p === "/v1/webhook" && m === "POST") return webhook(req, env);
   if (p.startsWith("/v1/admin/")) { requireAdmin(req, env); return admin(req, env, url, p.slice(10), m); }
@@ -189,7 +191,7 @@ async function applySession(env, s) {
 
 async function webhook(req, env) {
   const raw = await req.text();
-  const ok = await verifyStripeSig(raw, req.headers.get("stripe-signature") || "", env.STRIPE_WEBHOOK_SECRET);
+  const ok = await verifyStripeSig(raw, req.headers.get("stripe-signature") || "", String(env.STRIPE_WEBHOOK_SECRET || "").trim());
   if (!ok) return json({ error: "bad_signature" }, 400);
   const ev = JSON.parse(raw);
   if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
@@ -400,7 +402,7 @@ export async function verifyFirebaseToken(tok, project, getter, now = Date.now()
 
 async function stripe(env, method, path, form) {
   if (!env.STRIPE_SECRET_KEY) throw err(503, "not_configured", "Payments are not switched on yet.");
-  const init = { method, headers: { authorization: "Bearer " + env.STRIPE_SECRET_KEY, "stripe-version": "2024-06-20" } };
+  const init = { method, headers: { authorization: "Bearer " + String(env.STRIPE_SECRET_KEY).trim(), "stripe-version": "2024-06-20" } };
   if (form) {
     const f = new URLSearchParams(); for (const [k, v] of Object.entries(form)) if (v !== undefined && v !== null) f.append(k, String(v));
     init.body = f; init.headers["content-type"] = "application/x-www-form-urlencoded";
@@ -413,7 +415,11 @@ async function stripe(env, method, path, form) {
 
 function requireAdmin(req, env) {
   const h = req.headers.get("authorization") || "";
-  if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 24 || !timingSafeEq(h, "Bearer " + env.ADMIN_KEY)) throw err(401, "admin_only", "Admin key needed.");
+  const key = String(env.ADMIN_KEY || "").trim();
+  if (!key) throw err(401, "admin_not_set", "ADMIN_KEY is not set on the Worker (Cloudflare > jaemi-pay > Settings > Variables and Secrets, Production).");
+  if (key.length < 24) throw err(401, "admin_key_too_short", "ADMIN_KEY on the Worker is shorter than 24 characters. Make a longer one.");
+  const given = h.replace(/^Bearer\s+/i, "").trim();
+  if (!timingSafeEq(given, key)) throw err(401, "admin_only", "Wrong admin key (it doesn't match ADMIN_KEY on the Worker).");
 }
 
 function safeReturn(env, r) {
