@@ -29,10 +29,10 @@
       "轉行同職涯"
     ]
   },
-  "expected_topics": 32,
-  "expected_new_urls": 64,
-  "expected_total_urls": 172,
-  "expected_article_pages": 150,
+  "expected_topics": 39,
+  "expected_new_urls": 78,
+  "expected_total_urls": 186,
+  "expected_article_pages": 164,
   "minimum_unique_intents_per_category": 10,
   "articles": [
     {
@@ -289,6 +289,62 @@
       "urls": [
         "https://jaemispace.com/education/topics/settling-in-the-uk/uk-address-change-checklist/",
         "https://jaemispace.com/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "b1-vs-b2-english",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/b1-vs-b2-english/",
+        "https://jaemispace.com/education/zh/topics/english-tests/b1-vs-b2-english/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "warehouse-job-entry-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/warehouse-job-entry-uk/",
+        "https://jaemispace.com/education/zh/topics/career-change/warehouse-job-entry-uk/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "start-marketing-career",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/start-marketing-career/",
+        "https://jaemispace.com/education/zh/topics/career-change/start-marketing-career/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "uk-salary-cities-living-costs",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/uk-salary-cities-living-costs/",
+        "https://jaemispace.com/education/zh/topics/career-change/uk-salary-cities-living-costs/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "overseas-doctor-register-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/overseas-doctor-register-uk/",
+        "https://jaemispace.com/education/zh/topics/career-change/overseas-doctor-register-uk/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "overseas-solicitor-england-wales",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/overseas-solicitor-england-wales/",
+        "https://jaemispace.com/education/zh/topics/career-change/overseas-solicitor-england-wales/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "overseas-accountant-work-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/overseas-accountant-work-uk/",
+        "https://jaemispace.com/education/zh/topics/career-change/overseas-accountant-work-uk/"
       ]
     }
   ]
