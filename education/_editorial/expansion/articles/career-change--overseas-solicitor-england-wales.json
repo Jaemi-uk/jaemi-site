@@ -1,0 +1,170 @@
+{
+  "id": "career-change--overseas-solicitor-england-wales",
+  "category": "career-change",
+  "slug": "overseas-solicitor-england-wales",
+  "intent": "Qualified overseas lawyer versus law graduate; SRA route/exemption/booking/admission without claiming UK-wide reciprocity",
+  "jurisdiction": [
+    "England",
+    "Wales"
+  ],
+  "goal": "An evidence-backed E&W route plan and correct assessment/admission/practising boundaries",
+  "modified": "2026-12-20",
+  "sources": [
+    {
+      "id": "sra-lawyers",
+      "title": "SRA: becoming a solicitor as a qualified lawyer",
+      "url": "https://www.sra.org.uk/become-solicitor/qualified-lawyers",
+      "authority": "SRA / SQE",
+      "checked_on": "2026-12-19",
+      "locator": "Professional qualification versus degree; qualified lawyers QWE branch"
+    },
+    {
+      "id": "sra-exempt",
+      "title": "SQE: assessment exemptions",
+      "url": "https://sqe.sra.org.uk/registering/exemptions",
+      "authority": "SRA / SQE",
+      "checked_on": "2026-12-19",
+      "locator": "Apply before booking; pending is not exempt; failed assessment restriction"
+    },
+    {
+      "id": "sra-book",
+      "title": "SQE: how to book assessments",
+      "url": "https://sqe.sra.org.uk/booking/booking-sqe-assessments/how-to-book",
+      "authority": "SRA / SQE",
+      "checked_on": "2026-12-19",
+      "locator": "Own SQE account/SRA number; reservation versus completed booking"
+    },
+    {
+      "id": "sra-cost",
+      "title": "SQE: assessment costs",
+      "url": "https://sqe.sra.org.uk/about/cost",
+      "authority": "SRA / SQE",
+      "checked_on": "2026-12-19",
+      "locator": "Current assessment price categories; no fee totals copied"
+    },
+    {
+      "id": "sra-admission",
+      "title": "SRA: admission forms and fees",
+      "url": "https://www.sra.org.uk/become-solicitor/admission/admission-forms-fees/",
+      "authority": "SRA / SQE",
+      "checked_on": "2026-12-19",
+      "locator": "Screening, admission, language evidence and practising certificate steps"
+    },
+    {
+      "id": "scot",
+      "title": "Law Society of Scotland: requalifying into Scotland",
+      "url": "https://www.lawscot.org.uk/qualifying-and-education/qualifying-as-a-scottish-solicitor/requalifying-into-scotland/",
+      "authority": "Law Society of Scotland",
+      "checked_on": "2026-12-19",
+      "locator": "Certificate of Eligibility and separate QLA/roll/practising route"
+    },
+    {
+      "id": "ni",
+      "title": "Law Society of Northern Ireland: foreign-qualified lawyers",
+      "url": "https://lawsoc-ni.org/becoming-a-solicitor/qualified-solicitor/foreign-qualified-lawyer",
+      "authority": "Law Society of Northern Ireland",
+      "checked_on": "2026-12-19",
+      "locator": "Individual foreign-qualified-lawyer enquiry; consultation not a guaranteed operational route"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Overseas solicitor: qualify in England and Wales",
+      "description": "Check whether you are a qualified lawyer, request SQE exemptions before booking, and follow the separate admission and practising-certificate steps.",
+      "h1": "Overseas solicitor: qualify in England and Wales",
+      "lead": "Your foreign law degree, professional admission and right to practise are different evidence. Start with your actual status and destination, then choose the SRA route.",
+      "body_html": "<h2>First branch: destination and professional status</h2><p>This guide concerns becoming a solicitor of England and Wales under the Solicitors Regulation Authority (SRA). It is not a UK-wide conversion guide, a barrister route or permission to give every kind of legal service. Decide whether you want admission and practising rights, or an employed legal-support role with different duties.</p><p>Prepare your exact home jurisdiction, professional title, admission date, route to admission, current practising status/good standing, academic qualifications and desired work. A Canadian province and a Singapore professional admission are not interchangeable labels. A law degree alone does not make you a qualified lawyer for this route. <a href=\"https://www.sra.org.uk/become-solicitor/qualified-lawyers\" target=\"_blank\" rel=\"noopener noreferrer\">SRA’s qualified-lawyer guide</a> defines the relevant professional status. If you only have a degree or are still a trainee, use SRA’s applicable standard Solicitors Qualifying Examination (SQE) pathway from that page; do not claim the qualified-lawyer concessions.</p><p>Before buying training, use <a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">the legal-versus-employer requirement check</a>. A support-role offer and admission to the solicitor profession are different outcomes.</p><h2>1. Map the requirements before claiming an exemption</h2><p>{{claim:uk.sra.qualified_lawyer.qwe}} The qualified-lawyer route still requires the relevant degree/equivalent level, SQE assessments unless exempt, and character/suitability and admission requirements. Check how the exact qualifications are validated rather than assuming a course seller’s academic comparison is the SRA decision.</p><ol><li>Open <a href=\"https://www.sra.org.uk/become-solicitor/qualified-lawyers\" target=\"_blank\" rel=\"noopener noreferrer\">the current qualified-lawyer route</a> and note the evidence it requires for your actual professional admission.</li><li>Use <a href=\"https://sqe.sra.org.uk/registering/exemptions\" target=\"_blank\" rel=\"noopener noreferrer\">the SQE exemption instructions</a> to investigate any available exemption. {{claim:uk.sra.exemptions.before_booking}} Do not assume a Canadian/Singapore admission automatically removes SQE1 or SQE2. The route, jurisdiction and evidence matter.</li><li>Create/use your own mySRA profile through the SRA route, obtain your SRA number and keep the professional evidence/decision reference. Where an individual exemption is needed, provide the required mapping and supporting evidence. A pending request is not an approved exemption.</li><li>Make a personal assessment plan: SQE1 required/exempt/pending; SQE2 required/exempt/pending; English/Welsh evidence if required by the admission branch; suitability and screening; admission and practising certificate. Keep unresolved cells visible.</li></ol><h2>2. Book only the assessments you actually need</h2><p>Follow <a href=\"https://sqe.sra.org.uk/booking/booking-sqe-assessments/how-to-book\" target=\"_blank\" rel=\"noopener noreferrer\">the official SQE booking guide</a>. Create/use your own SQE account, enter the SRA number and complete the required registration/eligibility steps. Confirm approved exemptions are reflected before paying. Do not confuse a course-provider account with the assessment account.</p><ol><li>Check the assessment window, registration/booking deadlines and any adjustment application route before committing to travel or preparation.</li><li>Follow the currently available reservation or direct-booking process. A seat reservation is not yet a completed paid booking. For direct booking, use My Assessments, choose the assessment, location and date, review the details and pay through the official route.</li><li>Keep the official confirmation, exact dates/location and the provider’s ID/test-day instructions. If no suitable seat appears or eligibility/exemption is wrong, use official support before buying a second route.</li><li>Complete the assessments still required. Treat results, exemption decisions and admission as separate records; do not write “solicitor of England and Wales” merely because you sat or passed an exam.</li></ol><p>Use <a href=\"https://sqe.sra.org.uk/about/cost\" target=\"_blank\" rel=\"noopener noreferrer\">the current official SQE cost page</a> for assessment fees. Tuition, exemption/application charges where applicable, screening, admission, practising certificate, travel and resits are separate budget items. There is no single guaranteed “conversion package” price or completion date.</p><h2>3. Admission and practising permission are the last gates</h2><p>After the assessment requirements are met, use <a href=\"https://www.sra.org.uk/become-solicitor/admission/admission-forms-fees/\" target=\"_blank\" rel=\"noopener noreferrer\">SRA’s admission forms and fees guide</a> to select the applicable admission route, complete screening and requested evidence, and apply through mySRA. If you are exempt from SQE2, check the separate English/Welsh competence evidence requirement. Choose the admission date as instructed; apply for the first practising certificate through the specified route when appropriate.</p><p>Keep admission to the roll and a current practising certificate distinct. Reserved legal activities can require the relevant practising authorisation; firm/entity and employment arrangements may also matter. Check the rights and conditions for your planned duties rather than assuming admission alone permits all work. A job, immigration permission and professional indemnity or business arrangements are not supplied by an SQE pass.</p><h2>4. Worked fictional case and a precise enquiry</h2><p>Priya is a fictional practising lawyer admitted in Ontario through that jurisdiction’s own qualification route. Priya wants solicitor admission in England and Wales. Priya records the province, admission route, degree and good standing, checks the SRA qualified-lawyer guide and does not invent two years of QWE. Priya investigates an exemption before booking. Until the actual SRA decision arrives, the assessment plan says “pending”, not “exempt”.</p><p>If the decision grants an exemption from one assessment, Priya books only the remaining required assessment after the SQE account reflects eligibility. If refused, Priya reads the reason and follows the required assessment route or resolves an evidence error through official channels. After meeting assessment requirements, Priya completes admission and any practising-certificate step. Completion is the actual professional status required for the intended duties, not a preparation-course certificate. A Singapore-qualified lawyer uses the same decision method with their own precise evidence; Priya’s decision is not transferable.</p><blockquote>I am admitted as [title] in [jurisdiction] through [qualification route], with [current status]. I seek solicitor admission in England and Wales. Please confirm the applicable evidence/exemption route and any outstanding assessment, language, screening or admission steps. My proposed assessment booking is [pending/not yet paid].</blockquote><h2>Scotland or Northern Ireland? Change regulator, not just postcode</h2><p>For Scotland, start with <a href=\"https://www.lawscot.org.uk/qualifying-and-education/qualifying-as-a-scottish-solicitor/requalifying-into-scotland/\" target=\"_blank\" rel=\"noopener noreferrer\">the Law Society of Scotland requalification route</a>. Its Certificate of Eligibility, assessment/exemption and admission/practising steps are separate from SQE. For Northern Ireland, start with <a href=\"https://lawsoc-ni.org/becoming-a-solicitor/qualified-solicitor/foreign-qualified-lawyer\" target=\"_blank\" rel=\"noopener noreferrer\">the Law Society of Northern Ireland foreign-qualified-lawyer enquiry</a>; eligibility is individually addressed. Do not treat a consultation or proposed assessment as a currently guaranteed route.</p><p><strong>Your completion check:</strong> another reader can identify your destination, qualified-lawyer versus graduate branch, exact assessment/exemption decision, next booking/admission action, costs source and unresolved question. Update <a href=\"/education/topics/career-change/write-a-cv-for-a-new-career/\" target=\"_blank\" rel=\"noopener noreferrer\">your CV</a> with the true status and prepare <a href=\"/education/topics/career-change/prepare-interview-star-examples/\" target=\"_blank\" rel=\"noopener noreferrer\">confidentiality-safe interview examples</a>. Compare <a href=\"/education/topics/career-change/overseas-accountant-work-uk/\" target=\"_blank\" rel=\"noopener noreferrer\">membership versus regulated audit rights</a> if a second professional qualification is relevant; no profession’s shortcut automatically transfers to another.</p>",
+      "faqs": [
+        {
+          "q": "Does a foreign law degree make me a qualified lawyer?",
+          "a": "Not by itself. The SRA qualified-lawyer route concerns a professional qualification conferring practice rights. A graduate or trainee must use the applicable standard route."
+        },
+        {
+          "q": "Must a qualified overseas lawyer complete two years of QWE?",
+          "a": "{{claim:uk.sra.qualified_lawyer.qwe}} The other assessment, suitability and admission requirements still apply."
+        },
+        {
+          "q": "Should I book SQE while waiting for an exemption?",
+          "a": "{{claim:uk.sra.exemptions.before_booking}} Do not assume a booking can be refunded because an exemption is later granted."
+        },
+        {
+          "q": "Does Canadian or Singapore admission give automatic exemptions?",
+          "a": "No blanket exemption is promised here. Check the precise jurisdiction, qualification route and evidence, and obtain the SRA’s actual decision before treating a requirement as exempt."
+        },
+        {
+          "q": "Is an SQE pass the same as being admitted and allowed to practise?",
+          "a": "No. Screening/suitability, admission and the appropriate practising certificate or authorisation are separate. Check the rights required for the specific work."
+        },
+        {
+          "q": "Can I use the SQE route to claim Scottish or Northern Irish admission?",
+          "a": "No. Those destinations have separate Law Societies and requalification processes. Start with the relevant official route, not the England-and-Wales requirements."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Check professional requirements"
+        },
+        {
+          "path": "topics/career-change/overseas-doctor-register-uk/",
+          "label": "Overseas doctor route"
+        },
+        {
+          "path": "topics/career-change/overseas-accountant-work-uk/",
+          "label": "Overseas accountant route"
+        }
+      ]
+    },
+    "zh": {
+      "title": "海外律師：英格蘭及威爾斯入行路線",
+      "description": "分清法律畢業生同已具海外執業資格律師，先查SQE豁免再報試，逐步完成SRA准入同執業證，唔將英格蘭及威爾斯當成全英國一套路線。",
+      "h1": "海外律師：英格蘭及威爾斯入行路線",
+      "lead": "海外法律學位、專業准入同執業權係唔同證據。先對真正身份同目的地，再揀SRA路線，唔好先買一套「轉牌課」。",
+      "body_html": "<h2>第一個分支：去邊度、而家係咩身份</h2><p>呢篇係Solicitors Regulation Authority（SRA）管嘅英格蘭及威爾斯solicitor路線，唔係全英國轉牌、barrister路線，亦唔保證可以提供所有法律服務。先決定想攞solicitor准入同執業權，定只係做職責唔同嘅法律支援僱員。</p><p>準備原地司法管轄區、專業職銜、准入日、點取得資格、現行執業／良好紀錄、學歷同想做職責。加拿大邊個省，同新加坡准入唔可以只寫國家就算。淨係法律學位唔等於呢條路嘅qualified lawyer；睇<a href=\"https://www.sra.org.uk/become-solicitor/qualified-lawyers\" target=\"_blank\" rel=\"noopener noreferrer\">SRA海外合資格律師指南</a>定義。只係畢業生／實習生，就由該頁去適用一般Solicitors Qualifying Examination（SQE）路線，唔好聲稱有海外律師待遇。</p><p>買課前用<a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">法定同僱主要求核對</a>。法律支援offer同solicitor專業准入係兩個結果。</p><h2>1. 先畫要求表，再講豁免</h2><p>{{claim:uk.sra.qualified_lawyer.qwe}} 但仍要符合學位／同等程度、未獲豁免嘅SQE、品格適任同准入要求。對清資格點核實，唔好將賣課公司嘅學歷比較當SRA決定。</p><ol><li>開<a href=\"https://www.sra.org.uk/become-solicitor/qualified-lawyers\" target=\"_blank\" rel=\"noopener noreferrer\">現行海外合資格律師路線</a>，抄低自己專業身份要交咩。</li><li>用<a href=\"https://sqe.sra.org.uk/registering/exemptions\" target=\"_blank\" rel=\"noopener noreferrer\">SQE豁免指引</a>查有冇適用豁免。{{claim:uk.sra.exemptions.before_booking}} 加拿大／新加坡資格唔好自動當SQE1或SQE2豁免，要睇地區、取得資格路線同證據。</li><li>由SRA路線去開／用自己mySRA，攞SRA號碼，保存專業證據同決定編號。需要個別豁免，就交所需能力對照同證明；申請中唔等於已批。</li><li>列個人計劃：SQE1必須／豁免／待定；SQE2同樣；准入分支要求嘅英文／威爾斯文證明；品格審查；准入同執業證。欠答案就保留待定。</li></ol><h2>2. 只報真正需要嘅試</h2><p>跟<a href=\"https://sqe.sra.org.uk/booking/booking-sqe-assessments/how-to-book\" target=\"_blank\" rel=\"noopener noreferrer\">SQE官方預約指南</a>開／用自己SQE帳戶，輸入SRA號碼，完成註冊／資格步驟；付款前睇已批豁免有冇反映。溫習中心帳戶唔係官方考試帳戶。</p><ol><li>先對考期、註冊／預約截止，同需要調整安排嘅申請路線，先好訂交通同課程。</li><li>跟當期提供嘅留位或直接預約程序；留位唔等於已付款確認。直接預約按My Assessments，揀試、地點、日期，對資料後經正式服務付款。</li><li>保存正式確認、日期地點同考試ID指示。冇合適位、資格或豁免唔對，就問官方支援，唔係再買另一條路。</li><li>完成仍需考嘅部分。成績、豁免同准入分開留；坐過／考合格唔好即寫已係England and Wales solicitor。</li></ol><p>考試費用查<a href=\"https://sqe.sra.org.uk/about/cost\" target=\"_blank\" rel=\"noopener noreferrer\">SQE現行費表</a>；學費、適用豁免／申請費、審查、准入、執業證、交通同補考分開。唔存在一個保證總價同完成日嘅「轉牌套餐」。</p><h2>3. 准入同執業係最後關口</h2><p>考試要求做到後，用<a href=\"https://www.sra.org.uk/become-solicitor/admission/admission-forms-fees/\" target=\"_blank\" rel=\"noopener noreferrer\">SRA准入表格同費用指引</a>揀適用路線，完成審查同證據，經mySRA申請。SQE2獲豁免，要另對英文／威爾斯文能力證明。按指示揀准入日，同喺適用時經指定路線申請第一張執業證。</p><p>入咗roll，同持有效practising certificate要分開。Reserved legal activities可能要適當執業授權，事務所／業務同僱傭安排亦可能另有要求。按真正職責查權利同限制，唔好以為准入就乜都做得。考試唔會送offer、移民權或專業責任保險安排。</p><h2>4. 虛構例子同可用查詢</h2><p>Priya係虛構Ontario執業律師，經當地本身資格路線准入，想成為英格蘭及威爾斯solicitor。先記省份、取得資格途徑、學位同良好紀錄，讀海外律師指南，唔會作兩年QWE。報試前查豁免；真正SRA決定未有，就寫待定，唔係已豁免。</p><p>若獲豁免其中一試，先對SQE帳戶資格，再只報餘下需要部分；被拒就讀原因，跟需要嘅考試路線，或經官方改證據錯誤。考試要求做到，先完成准入同適用執業證。完成係真正具備目標職責所需身份，唔係有溫習課證書。新加坡律師用同一判斷法，但交自己確實資料；Priya結果唔可以移植。</p><blockquote>I am admitted as [title] in [jurisdiction] through [qualification route], with [current status]. I seek solicitor admission in England and Wales. Please confirm the applicable evidence/exemption route and any outstanding assessment, language, screening or admission steps. My proposed assessment booking is [pending/not yet paid].</blockquote><p>換入真身份、地區同路線，問未做步驟；唔好隱瞞仲未決定嘅報試。</p><h2>去蘇格蘭／北愛爾蘭？要換機構</h2><p>蘇格蘭用<a href=\"https://www.lawscot.org.uk/qualifying-and-education/qualifying-as-a-scottish-solicitor/requalifying-into-scotland/\" target=\"_blank\" rel=\"noopener noreferrer\">Law Society of Scotland重取資格路線</a>；Certificate of Eligibility、評核／豁免同准入／執業係另一套，唔係SQE。北愛爾蘭先用<a href=\"https://lawsoc-ni.org/becoming-a-solicitor/qualified-solicitor/foreign-qualified-lawyer\" target=\"_blank\" rel=\"noopener noreferrer\">Law Society of Northern Ireland海外律師查詢</a>做個別資格確認，唔好將諮詢或建議考試當已生效保證。</p><p><strong>完成檢查：</strong>另一個人睇得出目的地、海外律師定畢業生、真正考試／豁免決定、下一個預約／准入行動、費用來源同未解問題。<a href=\"/education/zh/topics/career-change/write-a-cv-for-a-new-career/\" target=\"_blank\" rel=\"noopener noreferrer\">CV</a>只寫真狀態；<a href=\"/education/zh/topics/career-change/prepare-interview-star-examples/\" target=\"_blank\" rel=\"noopener noreferrer\">面試例子</a>要守客戶保密。如果另一專業亦相關，睇<a href=\"/education/zh/topics/career-change/overseas-accountant-work-uk/\" target=\"_blank\" rel=\"noopener noreferrer\">會員同審計權分別</a>，唔好將一個專業捷徑套去另一個。</p>",
+      "faqs": [
+        {
+          "q": "有海外法律學位就係qualified lawyer？",
+          "a": "單靠學位唔係。SRA呢條路要求有賦予執業權嘅專業資格；畢業生或實習生要行適用一般路線。"
+        },
+        {
+          "q": "海外合資格律師都要兩年QWE？",
+          "a": "{{claim:uk.sra.qualified_lawyer.qwe}} 但其他考試、適任同准入要求仍適用。"
+        },
+        {
+          "q": "等豁免期間先報SQE得唔得？",
+          "a": "{{claim:uk.sra.exemptions.before_booking}} 唔好假設之後批豁免就有退款。"
+        },
+        {
+          "q": "加拿大或新加坡准入自動豁免？",
+          "a": "呢度唔承諾全面豁免。對確實地區、取得資格路線同證明，真正SRA決定先算。"
+        },
+        {
+          "q": "SQE合格即已准入同可以執業？",
+          "a": "唔係。審查／適任、准入同適當執業證／授權分開，要對真正職責需要嘅權利。"
+        },
+        {
+          "q": "SQE可以聲稱蘇格蘭／北愛爾蘭准入？",
+          "a": "唔可以，當地有各自Law Society同重取資格程序，要由相關官方路線開始。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "核對專業要求"
+        },
+        {
+          "path": "topics/career-change/overseas-doctor-register-uk/",
+          "label": "海外醫生路線"
+        },
+        {
+          "path": "topics/career-change/overseas-accountant-work-uk/",
+          "label": "海外會計路線"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "uk.sra.exemptions.before_booking",
+    "uk.sra.qualified_lawyer.qwe"
+  ]
+}

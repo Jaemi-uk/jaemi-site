@@ -1,0 +1,202 @@
+{
+  "id": "career-change--overseas-doctor-register-uk",
+  "category": "career-change",
+  "slug": "overseas-doctor-register-uk",
+  "intent": "Select and execute the correct GMC eligibility/exam/application route without assuming overseas portability",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "A dated route/evidence plan, correct official booking path and registration/licence completion boundary",
+  "modified": "2026-12-20",
+  "sources": [
+    {
+      "id": "gmc-pmq",
+      "title": "GMC: acceptable overseas primary medical qualifications",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/before-you-apply-guide-for-doctors/acceptable-overseas-qualifications-for-doctors",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "Overseas PMQ acceptability and qualification checks"
+    },
+    {
+      "id": "gmc-route",
+      "title": "GMC: application registration route finder",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-registration",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "Route choices by actual qualification/registration status"
+    },
+    {
+      "id": "gmc-full",
+      "title": "GMC: full registration",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/our-registers/a-guide-to-our-registers/full-registration",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "Full registration with licence versus GP/specialist status"
+    },
+    {
+      "id": "gmc-plab-route",
+      "title": "GMC: full registration for international medical graduates using PLAB",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-guides/full-registration-for-international-medical-graduates",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "PMQ, internship and complete PLAB-route application evidence"
+    },
+    {
+      "id": "gmc-mla",
+      "title": "GMC: PLAB and the Medical Licensing Assessment",
+      "url": "https://www.gmc-uk.org/education/medical-licensing-assessment/plab-and-the-mla",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "PLAB compliance with MLA; no additional standalone MLA for this route"
+    },
+    {
+      "id": "gmc-alt",
+      "title": "GMC: acceptable overseas registration examination route",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-guides/full-registration-for-imgs-who-have-passed-an-acceptable-overseas-registration-exam",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "Canadian exact components/date/attempts/practice and contact-before-form branch"
+    },
+    {
+      "id": "gmc-postgrad",
+      "title": "GMC: acceptable postgraduate qualifications",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/before-you-apply-guide-for-doctors/acceptable-postgraduate-qualifications",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "Exact award/body/date, including additional evidence conditions"
+    },
+    {
+      "id": "gmc-account",
+      "title": "GMC: how to set up a GMC Online account",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/managing-your-registration/a-doctors-guide-to-gmc-online/how-do-i-set-up-a-gmc-online-account",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "Public account setup entry; authenticated completion not tested"
+    },
+    {
+      "id": "gmc-plab1",
+      "title": "GMC: booking a PLAB 1 place",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/plab/plab-1-guide/information-on-booking-a-plab-1-place",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "Acceptable PMQ information; verified English opens booking access"
+    },
+    {
+      "id": "gmc-plab2",
+      "title": "GMC: booking a PLAB 2 place",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/plab/plab-2-guide/information-on-booking-a-plab-2-place",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "Valid PLAB1 and pass window counted from actual test date"
+    },
+    {
+      "id": "gmc-fees",
+      "title": "GMC: fees for doctors",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/managing-your-registration/fees-and-funding/fees-for-doctors",
+      "authority": "GMC",
+      "checked_on": "2026-12-19",
+      "locator": "Separate exam/registration categories; no amounts copied"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Overseas doctor: your UK registration route",
+      "description": "Choose a GMC route, check overseas qualifications, book required PLAB tests and separate a pass from registration, a licence and a UK clinical job.",
+      "h1": "Overseas doctor: your UK registration route",
+      "lead": "Trained outside the UK? Build a route and evidence plan before paying for exams. Your nationality or an overseas licence alone does not decide your GMC route.",
+      "body_html": "<h2>Start with the permission you actually need</h2><p>This guide is for a doctor with an overseas primary medical qualification (PMQ) considering UK clinical practice. It is not a medical-degree admission guide. The General Medical Council (GMC) decides registration and licensing; an employer separately decides appointment. <a href=\"https://www.gmc-uk.org/registration-and-licensing/our-registers/a-guide-to-our-registers/full-registration\" target=\"_blank\" rel=\"noopener noreferrer\">Full registration and a licence to practise</a> are distinct from a Professional and Linguistic Assessments Board (PLAB) test pass, specialist/GP register entry, immigration permission and a job offer. If you already have GMC registration, use your own status and restoration/licensing route instead of assuming you must start again.</p><p>Prepare a private route sheet: medical school/qualification/country/award date; internship rotations and dates; home registration and good standing; accepted English evidence; all relevant exam attempts/dates; recent practice; and the UK post you want. Do not send patient records or upload identity documents into an AI chat. Use <a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">the qualification-versus-authorisation checklist</a> to keep the decisions separate.</p><h2>1. Choose a route before an exam</h2><ol><li>Open <a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-registration\" target=\"_blank\" rel=\"noopener noreferrer\">GMC’s application route finder</a> and answer using your actual qualification and status. Save the resulting guide and date privately.</li><li>Check <a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/before-you-apply-guide-for-doctors/acceptable-overseas-qualifications-for-doctors\" target=\"_blank\" rel=\"noopener noreferrer\">GMC’s acceptable overseas primary medical qualification rules</a>. A country name, university agent or employer cannot replace the GMC decision. If your qualification or internship is unclear, resolve that with GMC before booking.</li><li>Read the route’s English-evidence and experience requirements. English evidence acceptable for a visa or another regulator is not automatically acceptable to GMC.</li><li>Compare the possible routes below. Use the exact current guide; do not combine the easiest parts of different routes.</li></ol><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Possible route</th><th scope=\"col\">What to check</th><th scope=\"col\">What it does not mean</th></tr></thead><tbody><tr><td>PLAB</td><td>PMQ, English, internship and the full application evidence; <a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-guides/full-registration-for-international-medical-graduates\" target=\"_blank\" rel=\"noopener noreferrer\">IMG full-registration guide</a></td><td>A pass is not registration.</td></tr><tr><td>Acceptable overseas registration exam</td><td>Exact components, dates, attempts and recent practice; <a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-guides/full-registration-for-imgs-who-have-passed-an-acceptable-overseas-registration-exam\" target=\"_blank\" rel=\"noopener noreferrer\">the separate overseas-exam guide</a></td><td>A Canadian licence or MCCQE Part 1 alone is not a blanket exemption.</td></tr><tr><td>Acceptable postgraduate qualification</td><td>Exact title, awarding body, award date and extra evidence; <a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/before-you-apply-guide-for-doctors/acceptable-postgraduate-qualifications\" target=\"_blank\" rel=\"noopener noreferrer\">the accepted-qualification list</a></td><td>Not automatic recognition of every Canadian/Singapore qualification or specialty.</td></tr></tbody></table></div><p>The route finder also covers other applicable routes, including approved sponsorship and specialist/GP pathways. Do not buy PLAB preparation until you know it is the appropriate route.</p><h2>2. If PLAB is your route: account, booking, evidence</h2><p>{{claim:uk.gmc.plab.mla_relationship}} Use <a href=\"https://www.gmc-uk.org/registration-and-licensing/managing-your-registration/a-doctors-guide-to-gmc-online/how-do-i-set-up-a-gmc-online-account\" target=\"_blank\" rel=\"noopener noreferrer\">GMC’s account-setup guide</a> to reach GMC Online, create your own account and keep control of the email/password. An account is an access tool, not an eligibility decision.</p><ol><li>Follow <a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/plab/plab-1-guide/information-on-booking-a-plab-1-place\" target=\"_blank\" rel=\"noopener noreferrer\">PLAB 1 booking instructions</a>. Hold an acceptable PMQ and provide the required qualification information. Once GMC verifies your English evidence, access to the booking service is available; later route-required qualification verification is a separate step. In your own account, inspect available dates, location, fee and conditions, then book and retain the official confirmation. No booking availability or completion time is guaranteed here.</li><li>After a valid PLAB 1 pass, follow <a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/plab/plab-2-guide/information-on-booking-a-plab-2-place\" target=\"_blank\" rel=\"noopener noreferrer\">PLAB 2 booking instructions</a>. {{claim:uk.gmc.plab2.pass_window}} Do not calculate that window from the results-release date. Use your own account; do not hand credentials to a reseller.</li><li>In parallel, use your chosen full-registration guide to arrange required qualification verification, internship evidence, good standing, activities, identity and fitness-to-practise information. Obtain authorised translations/verification as that guide requires; do not assume an English CV replaces evidence.</li><li>Submit the actual registration application when eligible, respond to GMC requests and complete the specified identity process. Keep the reference and check the decision. Do not describe yourself as licensed because you have paid or passed.</li></ol><h2>3. Canada and Singapore: ask the exact branch question</h2><p>For the acceptable Canadian registration-exam route, {{claim:uk.gmc.canada.overseas_exam_components_cutoff}} The guide also imposes attempt, internship, recent-practice and other conditions. If potentially eligible, follow its instruction to contact GMC about eligibility and the application form; do not select an ordinary online route by guesswork. A later failed PLAB attempt can matter under this route, so disclose the complete history.</p><p>A Canadian or Singapore postgraduate award must match the exact accepted list and date/evidence conditions. If it does not, return to the route finder or obtain a written GMC answer. “Not on this list” does not justify inventing a conversion certificate, nor prove there is no other route.</p><blockquote>I hold [exact PMQ, institution, country, award date], completed [internship details], and have [registration/exam history and dates]. I am seeking [UK post/register]. Please confirm which application guide applies and which evidence remains outstanding. I will not assume my overseas registration alone exempts me from PLAB.</blockquote><h2>4. Worked fictional route: from enquiry to a conditional plan</h2><p>Dr Lee trained and works in Singapore. This fictional example does not assert that any particular school or award is accepted. Lee wants a hospital clinical post, not GP/specialist recognition. The route sheet shows no separately confirmed acceptable-exam/postgraduate exemption. Lee checks the PMQ and internship requirements, follows the route finder and keeps the PLAB route pending until GMC’s required eligibility evidence is accepted.</p><p>Once eligible, Lee controls the GMC account, books PLAB 1, then eligible PLAB 2 within the required window, and assembles full application evidence. After the exams, Lee still applies for full registration with a licence. The end checkpoint is the actual GMC decision and licence status with any conditions checked. The hospital then checks role suitability, employment and right to work. This sequence is a worked plan, not a claim that Lee has completed real tests or been approved.</p><p>If English verification is rejected, Lee uses GMC’s reason to fix the evidence before another booking. If the window cannot be met, Lee asks GMC for the applicable next step rather than assuming an extension. Missing standing/verification stays an open application item; no document is invented.</p><h2>Costs, timing and your completion check</h2><p>Use <a href=\"https://www.gmc-uk.org/registration-and-licensing/managing-your-registration/fees-and-funding/fees-for-doctors\" target=\"_blank\" rel=\"noopener noreferrer\">GMC’s current fees page</a> for the relevant exam and registration/annual categories. Budget English evidence, verification, translation, travel and possible resits separately. Exam availability, documents and assessment affect timing; do not treat a course seller’s completion estimate as a GMC promise.</p><p>You are ready for the next real action when your route sheet names the guide, eligibility evidence, unresolved questions, booking/application step, cost source and deadline basis. You are ready to claim registration/licensing only after the actual decision. Prepare an honest <a href=\"/education/topics/career-change/write-a-cv-for-a-new-career/\" target=\"_blank\" rel=\"noopener noreferrer\">CV evidence record</a> and <a href=\"/education/topics/career-change/prepare-interview-star-examples/\" target=\"_blank\" rel=\"noopener noreferrer\">interview examples</a> without patient details. A nurse’s route is separately explained in <a href=\"/education/topics/career-change/nmc-test-overseas-nurses/\" target=\"_blank\" rel=\"noopener noreferrer\">the NMC guide</a>; it does not authorise medical practice.</p>",
+      "faqs": [
+        {
+          "q": "Do I need a separate MLA exam as well as PLAB?",
+          "a": "{{claim:uk.gmc.plab.mla_relationship}} This does not remove PLAB eligibility or the later registration application."
+        },
+        {
+          "q": "Does a Canadian licence exempt me automatically?",
+          "a": "No. The acceptable overseas-exam and postgraduate routes each have precise qualifications, dates and evidence conditions. Check the exact guide and obtain GMC confirmation where directed."
+        },
+        {
+          "q": "Can a Singapore qualification use the same route?",
+          "a": "Nationality or country alone is insufficient. Match the precise PMQ and any accepted postgraduate qualification, then use the route finder; do not assume a blanket exemption."
+        },
+        {
+          "q": "What must happen before PLAB 1 booking?",
+          "a": "Hold an acceptable primary medical qualification and provide the required qualification information in your own GMC Online account. Once GMC verifies your English evidence, booking-service access is available. Creating an account alone is not enough; later route-required qualification verification remains separate."
+        },
+        {
+          "q": "Does passing PLAB let me work as a GP or specialist?",
+          "a": "No. Registration with a licence, the appropriate register/role requirements, appointment and work permission are separate. Follow the relevant GMC route for GP/specialist recognition."
+        },
+        {
+          "q": "What if a document or time window is unresolved?",
+          "a": "Record the exact gap, contact GMC through the applicable guide and keep the step pending. Do not operate on a seller’s promise, invent evidence or assume an extension."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Check job requirements"
+        },
+        {
+          "path": "topics/career-change/overseas-solicitor-england-wales/",
+          "label": "Overseas solicitor route"
+        },
+        {
+          "path": "topics/career-change/overseas-accountant-work-uk/",
+          "label": "Overseas accountant route"
+        }
+      ]
+    },
+    "zh": {
+      "title": "海外醫生去英國：註冊同執照路線",
+      "description": "由海外醫學資格開始，揀GMC路線、核對PLAB預約同證明，分清考試合格、註冊、執照同真正入職。加拿大及新加坡資格要逐項核實，唔係自動互認。",
+      "h1": "海外醫生去英國：註冊同執照路線",
+      "lead": "海外受訓，想去英國做醫生？先整清楚路線同證據，先好畀錢報試。國籍或者海外醫生牌，唔會單獨決定你行邊條GMC路。",
+      "body_html": "<h2>先分清你要攞咩權利</h2><p>呢篇畀持海外基本醫學資格（primary medical qualification，PMQ）、考慮喺英國做臨床工作嘅醫生，唔係報讀醫科指南。General Medical Council（GMC）決定註冊同執照；僱主另外決定聘用。<a href=\"https://www.gmc-uk.org/registration-and-licensing/our-registers/a-guide-to-our-registers/full-registration\" target=\"_blank\" rel=\"noopener noreferrer\">Full registration同licence to practise</a>唔等於Professional and Linguistic Assessments Board（PLAB）考試合格、專科／GP名冊、工作簽證或者offer。已有GMC身份，就按真正狀態查恢復／執照路線，唔好以為一定重新考。</p><p>先開私人路線表：醫學院、資格完整名、國家、頒授日；實習輪科同日期；原地註冊／良好紀錄；英文證明；所有相關考試次數／日期；最近執業；想做嘅英國職位。唔好將病人紀錄或身份文件放入AI聊天。用<a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">資格同授權核對法</a>分開各個決定。</p><h2>1. 先揀申請路線，唔係先買考試課</h2><ol><li>開<a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-registration\" target=\"_blank\" rel=\"noopener noreferrer\">GMC申請路線工具</a>，按真實資格同狀態答，私人留低結果指引同日期。</li><li>對<a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/before-you-apply-guide-for-doctors/acceptable-overseas-qualifications-for-doctors\" target=\"_blank\" rel=\"noopener noreferrer\">海外基本醫學資格接受規則</a>。國家名、升學中介或僱主唔可以代GMC決定；資格／實習唔清楚，先問清再報。</li><li>讀該路線英文同經驗要求。簽證或其他監管機構接受嘅英文，唔自動等於GMC接受。</li><li>比較下面路線，用完整現行指引，唔好各揀最容易部分拼埋。</li></ol><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">可能路線</th><th scope=\"col\">要核對</th><th scope=\"col\">唔代表</th></tr></thead><tbody><tr><td>PLAB</td><td>基本資格、英文、實習同完整證據；<a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-guides/full-registration-for-international-medical-graduates\" target=\"_blank\" rel=\"noopener noreferrer\">海外醫生full registration指南</a></td><td>合格唔等於註冊。</td></tr><tr><td>接受嘅海外註冊試</td><td>確實試卷、日期、次數同近期執業；<a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/registration-applications/application-guides/full-registration-for-imgs-who-have-passed-an-acceptable-overseas-registration-exam\" target=\"_blank\" rel=\"noopener noreferrer\">海外考試路線</a></td><td>加拿大牌或MCCQE Part 1單獨唔係通用豁免。</td></tr><tr><td>接受嘅研究生資格</td><td>完整資格名、機構、日期同額外證明；<a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/before-you-apply-guide-for-doctors/acceptable-postgraduate-qualifications\" target=\"_blank\" rel=\"noopener noreferrer\">正式清單</a></td><td>唔係所有加拿大／新加坡資格或專科自動認可。</td></tr></tbody></table></div><p>工具亦有其他適用路線，例如獲批sponsorship同專科／GP。未搞清要唔要PLAB，先唔好買溫習課。</p><h2>2. 行PLAB：帳戶、預約、證明一齊規劃</h2><p>{{claim:uk.gmc.plab.mla_relationship}} 用<a href=\"https://www.gmc-uk.org/registration-and-licensing/managing-your-registration/a-doctors-guide-to-gmc-online/how-do-i-set-up-a-gmc-online-account\" target=\"_blank\" rel=\"noopener noreferrer\">GMC開帳戶指南</a>去GMC Online，自己開、自己保管電郵同密碼。帳戶只係使用工具，唔係合資格決定。</p><ol><li>跟<a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/plab/plab-1-guide/information-on-booking-a-plab-1-place\" target=\"_blank\" rel=\"noopener noreferrer\">PLAB 1預約指引</a>。要持可接受基本醫學資格，並提供所需資格資料；GMC核實英文證明後先可使用預約服務。之後申請路線要求嘅資格核實係另一個步驟；喺自己帳戶睇日期、地點、費用同條款，預約後保存正式確認。呢度唔保證有位或幾時完成。</li><li>有有效PLAB 1合格後跟<a href=\"https://www.gmc-uk.org/registration-and-licensing/join-our-registers/plab/plab-2-guide/information-on-booking-a-plab-2-place\" target=\"_blank\" rel=\"noopener noreferrer\">PLAB 2預約指引</a>。{{claim:uk.gmc.plab2.pass_window}} 唔好用公佈成績日去計。只用自己帳戶，唔交密碼畀中介搶位。</li><li>同時按full registration指南準備資格核實、實習、良好紀錄、活動紀錄、身份同fitness-to-practise資料，按指定要求翻譯／核實；英文CV唔代替證據。</li><li>符合條件先正式交註冊申請，回覆補件同做指定身份程序。保存編號，睇真正決定；付款／合格都唔可以寫已獲執照。</li></ol><h2>3. 加拿大／新加坡：問精確分支</h2><p>加拿大海外註冊考試路線：{{claim:uk.gmc.canada.overseas_exam_components_cutoff}} 指引仲有次數、實習、近期執業等條件。可能符合就按指引聯絡GMC核實同攞申請表，唔好估住揀一般網上路線。之後曾PLAB失敗亦可能影響，要交完整歷史。</p><p>加拿大或新加坡研究生資格，要對完整接受清單、日期同證明條件。唔啱就返路線工具或攞GMC書面答案；唔喺清單唔代表可以作一張轉換證，亦唔證明完全冇其他路。</p><blockquote>I hold [exact PMQ, institution, country, award date], completed [internship details], and have [registration/exam history and dates]. I am seeking [UK post/register]. Please confirm which application guide applies and which evidence remains outstanding. I will not assume my overseas registration alone exempts me from PLAB.</blockquote><p>用真資料換入，問邊份指南適用同欠咩，唔係叫GMC按國籍估你資格。</p><h2>4. 虛構例子：由查詢到有條件執行計劃</h2><p>Dr Lee喺新加坡受訓同工作；例子唔聲稱任何院校／資格已獲接受。Lee想做醫院臨床工作，唔係申請GP／專科認可。路線表冇已確認海外試／研究生豁免，所以先查基本資格同實習、跟工具；GMC要求證據未獲接受前，PLAB路線寫待確認。</p><p>合資格後，Lee自己管理GMC帳戶，預約PLAB 1，再喺指定時限內完成合資格PLAB 2，並整理完整申請證據。考完仍要申請full registration加licence。最後係真正GMC決定、執照狀態同任何限制已對清；醫院再查職位、聘用同工作權。呢個係完整計劃，唔係聲稱真人已考／獲批。</p><p>英文證明被拒就按GMC原因補，唔係再亂報。時限趕唔切就問GMC適用下一步，唔假設延長。良好紀錄／核實未齊，就繼續列未完成，唔造文件。</p><h2>成本、時間同完成檢查</h2><p>用<a href=\"https://www.gmc-uk.org/registration-and-licensing/managing-your-registration/fees-and-funding/fees-for-doctors\" target=\"_blank\" rel=\"noopener noreferrer\">GMC現行費表</a>查適用考試、註冊／年費，英文、核實、翻譯、交通同補考另計。有位時間、文件同審批都影響進度；賣家估幾耐唔係GMC保證。</p><p>可以行下一步，係因為路線表寫得出指南、證據、未解問題、預約／申請步驟、費用來源同時限點計。只有真正決定先可以聲稱已註冊／獲牌。另整誠實<a href=\"/education/zh/topics/career-change/write-a-cv-for-a-new-career/\" target=\"_blank\" rel=\"noopener noreferrer\">CV證據紀錄</a>同<a href=\"/education/zh/topics/career-change/prepare-interview-star-examples/\" target=\"_blank\" rel=\"noopener noreferrer\">面試例子</a>，唔用病人資料。護士係另外<a href=\"/education/zh/topics/career-change/nmc-test-overseas-nurses/\" target=\"_blank\" rel=\"noopener noreferrer\">NMC路線</a>，唔會授權做醫生。</p>",
+      "faqs": [
+        {
+          "q": "PLAB以外仲要另外考MLA？",
+          "a": "{{claim:uk.gmc.plab.mla_relationship}} 但PLAB資格同之後註冊申請仍然要做。"
+        },
+        {
+          "q": "加拿大醫生牌自動豁免？",
+          "a": "唔係。海外考試同研究生路線各有確實資格、日期同證明要求，要對完整指南，需要時由GMC確認。"
+        },
+        {
+          "q": "新加坡資格同一路？",
+          "a": "唔可以單靠國家或國籍。對基本醫學資格同任何接受研究生資格，再用路線工具，唔好假設全面豁免。"
+        },
+        {
+          "q": "PLAB 1預約前要乜？",
+          "a": "持可接受基本醫學資格，喺自己GMC Online提供所需資格資料；GMC核實英文證明後先可使用預約服務。開帳戶唔等於已合資格，之後路線要求嘅資格核實仍要另做。"
+        },
+        {
+          "q": "PLAB合格可以做GP／專科？",
+          "a": "唔可以直接咁講。註冊執照、名冊／職位要求、聘用同工作權分開，要跟相關GMC路線。"
+        },
+        {
+          "q": "文件或時限未清楚點算？",
+          "a": "寫低欠項，經適用指南聯絡GMC，保持待確認；唔靠賣家承諾、唔造證明、唔假設延期。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "分清工作資格要求"
+        },
+        {
+          "path": "topics/career-change/overseas-solicitor-england-wales/",
+          "label": "海外律師路線"
+        },
+        {
+          "path": "topics/career-change/overseas-accountant-work-uk/",
+          "label": "海外會計路線"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "uk.gmc.canada.overseas_exam_components_cutoff",
+    "uk.gmc.plab.mla_relationship",
+    "uk.gmc.plab2.pass_window"
+  ]
+}
