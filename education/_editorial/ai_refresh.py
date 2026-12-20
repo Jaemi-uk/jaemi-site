@@ -224,9 +224,6 @@ def refresh_ai(page,path,modified_date):
   page=page.replace('</footer>','<p class="reader-return"><a href="https://jaemispace.com/" target="_blank" rel="noopener noreferrer">'+('Jaemi Space 主頁'if zh else'Jaemi Space home')+'</a></p></footer>',1)
  else:
   page=re.sub(r'<a([^>]*href="https://jaemispace.com/"[^>]*)>',lambda m:'<a'+re.sub(r'\s(?:target|rel)="[^"]*"','',m.group(1))+' target="_blank" rel="noopener noreferrer">',page)
- # Replace the legacy unconditional clipboard-success handler, preserving other scripts.
- copy_js=(HERE/'prompt-copy.js.template').read_text().strip()
- for token,value in [('__OK__','已複製 ✓'if zh else'Copied ✓'),('__COPY__','複製'if zh else'Copy'),('__FAIL__','請選取提示文字，再手動複製'if zh else'Select the prompt and copy it manually')]:copy_js=copy_js.replace(token,json.dumps(value,ensure_ascii=False))
- page,n=re.subn(r'document\.querySelectorAll\("\.cp"\)\.forEach\(function\(b\)\{.*?(?=var s=document\.querySelector\("\.share"\))',lambda m:copy_js,page,count=1,flags=re.S)
- if n!=1:raise ValueError('Unknown prompt-copy handler: '+path)
+ from prompt_copy import install_prompt_copy
+ page=install_prompt_copy(page,path)
  return related_labels(page)

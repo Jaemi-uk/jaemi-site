@@ -19,6 +19,16 @@ class ExpansionTests(unittest.TestCase):
    with self.subTest(name=name):
     a=copy.deepcopy(topics);change(a)
     with self.assertRaises((AssertionError,ValueError,KeyError)):ex.validate_corpus(a,plan,claims)
+ def test_plan_migration_cannot_recertify_original_or_new_paths(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   data=Path(tmp);shutil.copy(ex.DATA/'baseline.json',data/'baseline.json');plan=ex.read(ex.DATA/'plan.json');old_data,old_sha=ex.DATA,ex.PLAN_SHA
+   try:
+    ex.DATA=data
+    for index in [0,38]:
+     with self.subTest(index=index):
+      changed=copy.deepcopy(plan);changed['articles'][index]['slug']='unapproved-path';raw=(json.dumps(changed,ensure_ascii=False,indent=2)+'\n').encode();(data/'plan.json').write_bytes(raw);ex.PLAN_SHA=hashlib.sha256(raw).hexdigest()
+      with self.assertRaises(AssertionError):ex.frozen_registry()
+   finally:ex.DATA,ex.PLAN_SHA=old_data,old_sha
  def test_conflicting_claim_is_transactional(self):
   _,plan=ex.frozen_registry();topics=ex.load_topics();a=next(copy.deepcopy(t)for t in topics if t['claim_ids']);key=a['claim_ids'][0];claims=ex.read(ex.DATA/'claims.json')['claims'];c=copy.deepcopy(claims[key]);source=c.pop('source');source['id']='mutation-source';a['sources'].append(source);c['source_id']=source['id'];c['value']['en']='Deliberately conflicting fixture value';a['claims']={key:c}
   with tempfile.TemporaryDirectory()as tmp:
@@ -42,7 +52,9 @@ class ExpansionTests(unittest.TestCase):
    a=ex.load_topics()[0];article=Path(ex.topic_path(a,'en'));hub=Path('education/topics/index.html');sitemap=Path('education/sitemap.xml');url=ex.url_for(str(article));rel=url.removeprefix('https://jaemispace.com');baseurl=ex.frozen_registry()[0]['indexable_urls'][0]
    def drop_schema(s):
     m=re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S);obj=json.loads(m[1]);coll=next(x for x in obj['@graph']if x['@type']=='CollectionPage');coll['mainEntity']['itemListElement']=[x for x in coll['mainEntity']['itemListElement']if x['url']!=url];return s[:m.start(1)]+json.dumps(obj,ensure_ascii=False)+s[m.end(1):]
-   changes=[('stale_visible_hub_count',hub,lambda s:s.replace('75 guides · 7 topics · free to read','43 guides · 7 topics · free to read')),('wrong_membership_return',article,lambda s:s.replace('return='+quote(url,safe=''),'return='+quote('https://jaemispace.com/education/life-in-the-uk/',safe=''),1)),('unbound_XML_namespace',sitemap,lambda s:s.replace(' xmlns:xhtml="http://www.w3.org/1999/xhtml"','')),('missing_baseline_url',sitemap,lambda s:re.sub(r'<url>\s*<loc>'+re.escape(baseurl)+r'</loc>.*?</url>','',s,flags=re.S)),('unexpected_url',sitemap,lambda s:s.replace('</urlset>','<url><loc>https://jaemispace.com/education/topics/unplanned/</loc></url></urlset>')),('orphan',hub,lambda s:re.sub(r'<a\b[^>]*href="'+re.escape(rel)+r'"[^>]*>.*?</a>','',s,flags=re.S)),('collection_schema_mismatch',hub,drop_schema),('rewritten_teaching_href',article,lambda s:re.sub(r'(<div class="abody">)(.*?)(<h2 id="related">)',lambda m:m[1]+re.sub(r'href="/education/([^"]+)"','href="'+rel+'"',m[2],count=1)+m[3],s,flags=re.S)),('rendered_body_missing_links',article,lambda s:re.sub(r'(<div class="abody">)(.*?)(<h2 id="related">)',lambda m:m[1]+re.sub(r'<a\b[^>]*>(.*?)</a>',r'\1',m[2],flags=re.S)+m[3],s,flags=re.S))]
+   changes=[('stale_visible_hub_count',hub,lambda s:s.replace('82 guides · 7 topics · free to read','43 guides · 7 topics · free to read')),('wrong_membership_return',article,lambda s:s.replace('return='+quote(url,safe=''),'return='+quote('https://jaemispace.com/education/life-in-the-uk/',safe=''),1)),('unbound_XML_namespace',sitemap,lambda s:s.replace(' xmlns:xhtml="http://www.w3.org/1999/xhtml"','')),('missing_baseline_url',sitemap,lambda s:re.sub(r'<url>\s*<loc>'+re.escape(baseurl)+r'</loc>.*?</url>','',s,flags=re.S)),('unexpected_url',sitemap,lambda s:s.replace('</urlset>','<url><loc>https://jaemispace.com/education/topics/unplanned/</loc></url></urlset>')),('orphan',hub,lambda s:re.sub(r'<a\b[^>]*href="'+re.escape(rel)+r'"[^>]*>.*?</a>','',s,flags=re.S)),('collection_schema_mismatch',hub,drop_schema),('rewritten_teaching_href',article,lambda s:re.sub(r'(<div class="abody">)(.*?)(<h2 id="related">)',lambda m:m[1]+re.sub(r'href="/education/([^"]+)"','href="'+rel+'"',m[2],count=1)+m[3],s,flags=re.S)),('rendered_body_missing_links',article,lambda s:re.sub(r'(<div class="abody">)(.*?)(<h2 id="related">)',lambda m:m[1]+re.sub(r'<a\b[^>]*>(.*?)</a>',r'\1',m[2],flags=re.S)+m[3],s,flags=re.S))]
+   for locale in ['', 'zh/']:
+    changes.append(('career_group_mismatch_'+locale,Path('education/'+locale+'topics/career-change/index.html'),lambda s:s.replace('data-career-group="application"','data-career-group="pay"',1)))
    # Both locales and both global/category routes must reject content-after-CTA.
    def move_marker_after_cta(s):
     s=s.replace(' data-expansion-list="true"','',1)

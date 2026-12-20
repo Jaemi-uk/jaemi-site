@@ -17,3 +17,5 @@ async function run({mode,fallback,lang}){
  if(mode!=='resolve')assert.equal(removed,true);
 }
 (async()=>{let count=0;for(const lang of ['en','zh'])for(const [mode,fallback]of [['resolve',false],['reject',true],['reject',false],['absent',false]]){await run({mode,fallback,lang});count++}console.log('PROMPT COPY OK: '+count+' EN/ZH async-success, fallback-success and total-failure fixtures; no false success')})().catch(e=>{console.error(e);process.exitCode=1});
+
+require("./test_generated_prompt_copy.cjs");

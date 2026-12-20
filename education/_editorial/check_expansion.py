@@ -7,13 +7,13 @@ from urllib.parse import urlsplit,parse_qs
 from expansion import ROOT,HERE,DATA,frozen_registry,load_topics,read,topic_path,url_for,validate_topic,validate_corpus,render,TOKEN,plain
 baseline,plan=frozen_registry();topics=load_topics();claims=read(DATA/'claims.json')['claims'];validate_corpus(topics,plan,claims)
 planned={(a['category'],a['slug'])for a in plan['articles']};assert {(a['category'],a['slug'])for a in topics}==planned
-assert len({a['intent'].casefold().strip()for a in topics})==32
-counts={c:baseline['category_counts'][c]+sum(a['category']==c for a in topics)for c in plan['categories']};assert sum(counts.values())==75 and all(n>=10 for n in counts.values())
-urls={u for a in plan['articles']for u in a['urls']};assert len(urls)==64
-actual_sitemap=set(re.findall('<loc>(.*?)</loc>',(ROOT/'education/sitemap.xml').read_text()));assert actual_sitemap==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|urls and len([u for u in actual_sitemap if u.startswith('https://jaemispace.com/education/')])==172
+assert len({a['intent'].casefold().strip()for a in topics})==39
+counts={c:baseline['category_counts'][c]+sum(a['category']==c for a in topics)for c in plan['categories']};assert counts=={'settling-in-the-uk':10,'driving':10,'work-cards':10,'english-tests':11,'ai-and-tech':15,'school-and-family':10,'career-change':16} and sum(counts.values())==82
+urls={u for a in plan['articles']for u in a['urls']};assert len(urls)==78
+actual_sitemap=set(re.findall('<loc>(.*?)</loc>',(ROOT/'education/sitemap.xml').read_text()));assert actual_sitemap==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|urls and len([u for u in actual_sitemap if u.startswith('https://jaemispace.com/education/')])==186
 sitemap_tree=ET.parse(ROOT/'education/sitemap.xml');ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
 xml_rows={row.find('s:loc',ns).text:row for row in sitemap_tree.getroot().findall('s:url',ns)}
-assert len(sitemap_tree.getroot().findall('s:url',ns))==176 and set(xml_rows)==actual_sitemap and len(xml_rows)==176,'XML sitemap scope/namespace mismatch'
+assert len(sitemap_tree.getroot().findall('s:url',ns))==190 and set(xml_rows)==actual_sitemap and len(xml_rows)==190,'XML sitemap scope/namespace mismatch'
 for topic in topics:
  expected_alternates={'en':url_for(topic_path(topic,'en')),'zh-HK':url_for(topic_path(topic,'zh')),'x-default':url_for(topic_path(topic,'en'))}
  for lang in ['en','zh']:
@@ -83,6 +83,17 @@ for lang in ['en','zh']:
   assert start<cta<disclaimer,'Hub content must precede course CTA and disclaimer: '+path
   cards=list(re.finditer(r'<a\b[^>]*class="[^"]*\bac\b[^>]*>',main))
   assert cards and all(m.start()<cta for m in cards),'Guide cards appear after promotion: '+path
+  if tail=='career-change/':
+   groups=read(DATA/'career-groups.json');assert [g['id']for g in groups]==['application','industry','pay']
+   assert len({slug for g in groups for slug in g['slugs']})==16
+   visible=[]
+   for g in groups:
+    block=re.search(r'<section data-career-group="'+g['id']+r'">(.*?)</section>',main,re.S);assert block,'Missing career task group'
+    assert '<h2 id="career-'+g['id']+'">'+html.escape(g['title'][lang])+'</h2>'in block[1]
+    actual=re.findall(r'<a\b[^>]*class="ac [^"]*"[^>]*href="([^"]+)"',block[1]);expected=['/education/'+('zh/'if lang=='zh'else'')+'topics/career-change/'+slug+'/'for slug in g['slugs']]
+    assert actual==expected,'Career task group cards differ';visible+=actual
+   graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)[1]);coll=next(x for x in graph['@graph']if x['@type']=='CollectionPage')
+   assert [x['url']for x in coll['mainEntity']['itemListElement']]==['https://jaemispace.com'+u for u in visible],'Career visible/schema order mismatch'
   if not tail:
    editorial='<p class="kk">'+('我哋點樣寫指南'if lang=='zh'else'How we write our guides')+'</p>'
    more='<p class="kk">'+('更多指南'if lang=='zh'else'More guides')+'</p>'
@@ -90,7 +101,7 @@ for lang in ['en','zh']:
 
 # Global search result cards and its literal data index must remain aligned and complete.
 for lang in ['en','zh']:
- p=ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/index.html');s=p.read_text();m=re.search(r'\bI=(\[.*?\])(?=,cs=)',s,re.S);assert m;records=json.loads(m[1]);assert len(records)==75,'Search index must contain all75articleintents'
+ p=ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/index.html');s=p.read_text();m=re.search(r'\bI=(\[.*?\])(?=,cs=)',s,re.S);assert m;records=json.loads(m[1]);assert len(records)==82,'Search index must contain all82articleintents'
  assert all(any(a['slug'].replace('-',' ')in r['q']for r in records)for a in topics)
- assert ('75 篇指南 · 7 個專題 · 免費閱讀'if lang=='zh'else'75 guides · 7 topics · free to read')in plain(s),'Visible global hub count is stale'
-print('EXPANSION GATES OK: exact108+64=172URLs;150articlepages/75intents;7categories>=10;author/claim/locale/schema/2hubinlinks+3bodyoutlinks/search/llms')
+ assert ('82 篇指南 · 7 個專題 · 免費閱讀'if lang=='zh'else'82 guides · 7 topics · free to read')in plain(s),'Visible global hub count is stale'
+print('EXPANSION GATES OK: exact108+78=186URLs;164articlepages/82intents;7categories>=10;author/claim/locale/schema/2hubinlinks+3bodyoutlinks/search/llms')

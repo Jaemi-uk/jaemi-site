@@ -17,3 +17,5 @@ assert.equal(safeTarget('https://jaemispace.com/member/privacy/',base,true),'htt
 
 assert.equal(safeTarget("https://jaemispace.com/%6dember/", "https://jaemispace.com/", true), null);
 console.log('MEMBER RETURN OK: article/deep-link, source vs next, locked-lesson loop, locale fallback, other Jaemi sections, unsafe URLs');
+
+require("./test_generated_member_return.cjs");
