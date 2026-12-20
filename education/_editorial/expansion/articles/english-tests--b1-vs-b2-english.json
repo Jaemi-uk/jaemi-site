@@ -1,0 +1,247 @@
+{
+  "id": "english.b1-vs-b2-english",
+  "category": "english-tests",
+  "slug": "b1-vs-b2-english",
+  "intent": "Explain global CEFR B1/B2 spoken differences through an original same-question comparison and transferable novice practice; keep UK route/product applicability separate.",
+  "jurisdiction": [
+    "Global CEFR communication learning; separate explicitly scoped UK immigration box"
+  ],
+  "goal": "Reader completes a first/second speaking attempt plus an unrehearsed follow-up, identifies one communication improvement and checks the correct formal evidence route if needed.",
+  "modified": "2026-12-20",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "cefr-spoken",
+      "title": "Council of Europe CEFR qualitative spoken descriptors",
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-3-cefr-3.3-common-reference-levels-qualitative-aspects-of-spoken-language-use",
+      "authority": "Council of Europe",
+      "checked_on": "2026-12-20",
+      "locator": "Table 3: B1 and B2 rows for range, accuracy, fluency, interaction and coherence."
+    },
+    {
+      "id": "gov-selt",
+      "title": "GOV.UK approved SELT products, skills and centres",
+      "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
+      "authority": "Home Office",
+      "checked_on": "2026-12-20",
+      "locator": "Test skills by application purpose; approved provider/product and centre downloads; identification guidance."
+    },
+    {
+      "id": "gov-bno",
+      "title": "BN(O) settlement requirements",
+      "url": "https://www.gov.uk/british-national-overseas-bno-visa/settle-in-the-uk",
+      "authority": "Home Office",
+      "checked_on": "2026-12-20",
+      "locator": "Settlement: knowledge of English and Life in the UK requirements and accepted evidence."
+    },
+    {
+      "id": "gov-changes",
+      "title": "HC1691 published March2026 immigration-rule changes",
+      "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1619-5-march-2026/statement-of-changes-to-the-immigration-rules-hc-1691-5-march-2026-accessible-version",
+      "authority": "Home Office",
+      "checked_on": "2026-12-20",
+      "locator": "Commencement provisions for 26 March 2027 and the specified settlement-route English-language amendments."
+    },
+    {
+      "id": "gov-citizen",
+      "title": "English evidence for citizenship/settlement",
+      "url": "https://www.gov.uk/english-language",
+      "authority": "Home Office",
+      "checked_on": "2026-12-20",
+      "locator": "English evidence requirements, accepted qualifications and exemption branches."
+    },
+    {
+      "id": "gese5",
+      "title": "Trinity GESE Grade5 product format",
+      "url": "https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-20",
+      "locator": "B1 Grade 5: approximate duration, Topic and Conversation phases."
+    },
+    {
+      "id": "gese7",
+      "title": "Trinity published Grade7 product format",
+      "url": "https://www.trinitycollege.com/qualifications/SELT/B2-GESE-grade-7",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-20",
+      "locator": "Published B2 Grade 7 format: approximate duration and Topic, Interactive and Conversation phases."
+    },
+    {
+      "id": "gese7-prep",
+      "title": "Trinity B2 preparation",
+      "url": "https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B2",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-20",
+      "locator": "Official B2 preparation links and task-specific materials."
+    },
+    {
+      "id": "gese7-study",
+      "title": "Trinity B2 study help, guides and published sample prompts",
+      "url": "https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B2/study-help-B2",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-20",
+      "locator": "B1-to-B2 videos, phase-specific preparation, guides and published sample prompts."
+    },
+    {
+      "id": "gese7-teacher",
+      "title": "Trinity Grade7 teacher guide",
+      "url": "https://www.trinitycollege.com/resource?id=11236",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-20",
+      "locator": "Grade 7 task and examiner/candidate guidance, including the Interactive phase."
+    },
+    {
+      "id": "gese7-results",
+      "title": "Trinity Grade7 results descriptors",
+      "url": "https://www.trinitycollege.com/resource?id=11237",
+      "authority": "Trinity College London",
+      "checked_on": "2026-12-20",
+      "locator": "Published performance descriptors for the Grade 7 phases."
+    },
+    {
+      "id": "ielts-life",
+      "title": "IELTS Life Skills sample papers and audio",
+      "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/life-skills-sample-questions",
+      "authority": "IELTS",
+      "checked_on": "2026-12-20",
+      "locator": "Available Life Skills levels and sample papers, audio and answer keys."
+    },
+    {
+      "id": "lc-selt",
+      "title": "LANGUAGECERT SELT product types",
+      "url": "https://www.languagecert.org/en/about-us/faq/languagecert-selt-faq/exam-types",
+      "authority": "LANGUAGECERT",
+      "checked_on": "2026-12-20",
+      "locator": "Speaking/listening versus General and Academic SELT product types and levels."
+    },
+    {
+      "id": "lc-practice",
+      "title": "LANGUAGECERT official SELT practice",
+      "url": "https://www.languagecert.org/en/preparation/practice-material/languagecert-selt",
+      "authority": "LANGUAGECERT",
+      "checked_on": "2026-12-20",
+      "locator": "Official SELT practice resources by exact product and level."
+    },
+    {
+      "id": "bc-a1",
+      "title": "British Council A1 listening",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a1",
+      "authority": "British Council",
+      "checked_on": "2026-12-20",
+      "locator": "A1 listening lessons with audio, transcript and practice activities."
+    },
+    {
+      "id": "bc-b1",
+      "title": "British Council B1 speaking",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/speaking/b1",
+      "authority": "British Council",
+      "checked_on": "2026-12-20",
+      "locator": "B1 speaking lessons: video-led exchange, agreeing/disagreeing and practice tasks."
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "B1 vs B2 English: speaking and practice",
+      "description": "See how B1 and B2 speaking differ, try original answers and follow-up practice, and separate global learning goals from UK test requirements.",
+      "h1": "B1 vs B2 English: what changes, and how can you practise?",
+      "lead": "B2 is more than a longer B1 answer. Compare the same question, try an unexpected follow-up, and choose a manageable next step wherever you live.",
+      "body_html": "<h2>What changes from B1 to B2?</h2>\n<p>B1 and B2 are levels in the Common European Framework of Reference for Languages, or CEFR. The framework is used internationally. It describes communication abilities; it is not a particular exam, a visa or a course. You can use this lesson for daily life, work or study wherever you live.</p>\n<p>At B1, aim to explain familiar experiences in a connected way and give reasons, even with noticeable pauses while finding language. At B2, develop a view in more detail, qualify it, handle follow-up questions and help move the exchange forward. Stronger control and a broader range matter; a longer answer or a few impressive words do not establish B2. These are our short explanations of the <a href=\"https://www.coe.int/en/web/common-european-framework-reference-languages/table-3-cefr-3.3-common-reference-levels-qualitative-aspects-of-spoken-language-use\" target=\"_blank\" rel=\"noopener noreferrer\">Council of Europe spoken descriptors</a>, not an official scoring rubric.</p>\n<p>You do not need a native accent or perfect grammar. Equally, a neat written paragraph does not demonstrate listening, spontaneous speaking or an overall CEFR level. This lesson gives you a practice task and a way to notice improvement, not a pass prediction.</p>\n<h2>One question, two original practice responses</h2>\n<p><strong>Question:</strong> “Would you prefer to learn English online or in a classroom?” These invented responses illustrate differences in development. They are not exam questions, marked performances or scripts to memorise.</p>\n<p><strong>B1-oriented response:</strong> “I prefer a classroom because I can ask the teacher questions. Last year I tried learning online, but I often stopped when I did not understand. In a classroom, I can practise with other people. Online lessons are useful when I am busy, but I would choose a classroom near my home.”</p>\n<p><strong>B2-oriented response:</strong> “For speaking practice, I would probably choose a classroom, although online learning would fit my working hours better. The main advantage of a classroom is that I have to respond to other people immediately, rather than prepare every answer. On the other hand, travelling could make it difficult to attend regularly. If an online course offered small live discussion groups, I might choose that instead. What kind of support would be available between lessons?”</p>\n<p>The first response connects a choice, reason and experience. The second weighs constraints, changes its recommendation under a condition and invites relevant information. Its value is those communication decisions, not length alone. Spoken delivery and responses still need to be heard.</p>\n<h2>Try it: choose your starting point</h2>\n<p>Have a notebook and an optional private recorder ready. Use fictional details; do not share recordings or personal documents publicly to do this activity. If it is hard to form a sentence, begin with “I prefer…because…” and one true reason. If you can already explain familiar things, start by comparing two options.</p>\n<ol><li><strong>Listen and understand.</strong> Ask a partner to read the question. Say what it asks before answering. Ask “Could you say that again?” when needed, rather than guessing.</li><li><strong>Make a first attempt.</strong> Choose your own answer and speak from a few key words. Save it privately or ask your partner what they understood.</li><li><strong>Find one unclear point.</strong> Could the listener identify your choice, reason and example? At the more developed stage, did you explain a limitation or condition?</li><li><strong>Change one thing.</strong> Add a real explanation or clearer example, then try again. Do not replace your answer with the model above.</li><li><strong>Try an unseen follow-up.</strong> Ask your partner to choose a question you have not rehearsed, such as a changed price, timetable or travel constraint. Respond to the new information; do not restart the old speech.</li></ol>\n<p><strong>Solo alternative:</strong> write several different follow-up constraints on folded slips, mix them and reveal one only after the first attempt. It is a useful variation drill, but cannot reproduce genuinely unpredictable listening with another person.</p>\n<h2>Make conversation a small information game</h2>\n<p><strong>Original fictional activity:</strong> help a friend choose an evening class. Your partner privately knows that they finish work late, cannot attend Tuesdays, have limited travel money and want live speaking practice. Ask questions to discover the constraints instead of receiving the full answer sheet first.</p>\n<p>Try “Which evenings are possible?”, “Would travelling be a problem?” and “If the online class had live discussion, would that help?” After a recommendation, the partner reveals that the chosen class starts earlier than expected. Explain whether your advice changes and why. Next time swap roles and change the information.</p>\n<p><strong>Completion checkpoint:</strong> keep a private note with what you understood, one useful question, one reason/example, how you used the new information and what became clearer in the second attempt. A partner can confirm whether they understood you. This is evidence for the next learning task, not proof of B2. Our <a href=\"/education/topics/english-tests/free-english-learning-plan/\" target=\"_blank\" rel=\"noopener noreferrer\">free learning plan</a> helps you organise small practice blocks. If you need a recognised result, use the <a href=\"/education/topics/english-tests/choose-the-right-english-test/\" target=\"_blank\" rel=\"noopener noreferrer\">purpose-first test chooser</a> before buying an exam.</p>\n<h2>UK applications: check your route and date separately</h2>\n<p>{{claim:english.b1b2.uk.bno}} {{claim:english.b1b2.uk.future_settlement}} Citizenship is a separate application. Start with <a href=\"https://www.gov.uk/british-national-overseas-bno-visa/settle-in-the-uk\" target=\"_blank\" rel=\"noopener noreferrer\">the BN(O) route page</a> or your own route’s current official instructions; <a href=\"https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1619-5-march-2026/statement-of-changes-to-the-immigration-rules-hc-1691-5-march-2026-accessible-version\" target=\"_blank\" rel=\"noopener noreferrer\">the published changes</a> do not mean that everyone now needs the same B2 product. Application date and required skills matter.</p>\n<p>Work or study routes can require reading and writing as well. An exam testing speaking/listening only cannot replace a required four-skills product. Use <a href=\"/education/topics/english-tests/english-for-settlement/\" target=\"_blank\" rel=\"noopener noreferrer\">the settlement evidence guide</a> to check existing evidence/exemptions, then <a href=\"/education/topics/english-tests/book-approved-selt-uk/\" target=\"_blank\" rel=\"noopener noreferrer\">the approved-product booking guide</a> for the actual transaction.</p>\n<h2>Know the product format you are preparing for</h2>\n<p>A Secure English Language Test (SELT) is test evidence for specified UK applications; the exact approved product, skills, level, centre and relevant date still matter. Trinity’s Graded Examinations in Spoken English (GESE) assess speaking and listening. A provider label alone does not establish approval for your application.</p>\n<ul><li>{{claim:english.b1b2.gese5.format}}</li><li>{{claim:english.b1b2.gese7.format}} In its Interactive phase, the candidate asks questions to uncover information and maintain the exchange. It is not simply a longer prepared Grade 5 answer.</li><li>{{claim:english.b1b2.life.range}}</li><li>{{claim:english.b1b2.lc.range}}</li><li>{{claim:english.b1b2.pte.range}}</li></ul>\n<p><strong>Check Grade 7 recognition before booking:</strong> Trinity has published its Grade 7 B2 information, but the GOV.UK UK approved-test list downloaded for this review did not show this product. The sources need to be brought into line, so its recognition status needs confirmation. Before booking, check the full product name, applicable date and test centre against <a href=\"https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt\" target=\"_blank\" rel=\"noopener noreferrer\">the latest government lists</a>. If anything remains unclear, check with the provider’s official support and wait for confirmation before paying.</p>\n<h2>Use free preparation matched to your task</h2>\n<p>For easier listening, start with <a href=\"https://learnenglish.britishcouncil.org/free-resources/listening/a1\" target=\"_blank\" rel=\"noopener noreferrer\">British Council A1 audio lessons</a>. For conversation, <a href=\"https://learnenglish.britishcouncil.org/free-resources/speaking/b1\" target=\"_blank\" rel=\"noopener noreferrer\">its B1 speaking lessons</a> include maintaining an exchange and agreeing/disagreeing. These are general-English resources, not approved SELT results.</p>\n<p>For the provider’s published B2 format, <a href=\"https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B2/study-help-B2\" target=\"_blank\" rel=\"noopener noreferrer\">Trinity Study Help</a> lists B1-to-B2 videos, phase-specific preparation, teacher/candidate guides and published sample prompts. Its <a href=\"https://www.trinitycollege.com/resource?id=11237\" target=\"_blank\" rel=\"noopener noreferrer\">results descriptors</a> explain assessment expectations. Use <a href=\"https://ielts.org/take-a-test/preparation-resources/sample-test-questions/life-skills-sample-questions\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS Life Skills samples and audio</a> or <a href=\"https://www.languagecert.org/en/preparation/practice-material/languagecert-selt\" target=\"_blank\" rel=\"noopener noreferrer\">LANGUAGECERT SELT practice</a> only for the matching product. Public samples are preparation material, not leaked live questions.</p>\n<p>Watch/read on the official service; a free resource is not a licence to republish its recordings or worksheets. Keep your own learning output original. If you need accessible materials, follow our <a href=\"/education/topics/english-tests/english-test-access-arrangements/\" target=\"_blank\" rel=\"noopener noreferrer\">support-request guide</a>. Your next task is one communication improvement or an unanswered official requirement—not a guaranteed level jump after a fixed number of lessons.</p>",
+      "faqs": [
+        {
+          "q": "Is B2 just a longer B1 answer?",
+          "a": "No. Development, responding to new information and maintaining interaction matter. More words alone do not establish a level."
+        },
+        {
+          "q": "My spoken English is limited. Where do I start?",
+          "a": "Use one familiar choice and “I prefer…because…”, listen for the question, and ask for repetition. Progress to a connected example before adding comparisons and unexpected constraints."
+        },
+        {
+          "q": "Are these model responses guaranteed passes?",
+          "a": "No. They are original teaching illustrations. Actual assessment includes spoken performance, listening, interaction and the product’s own criteria."
+        },
+        {
+          "q": "Can I book IELTS Life Skills B2 or PTE Home B2?",
+          "a": "Do not invent a product from a level label. {{claim:english.b1b2.life.range}} {{claim:english.b1b2.pte.range}} Check the current approved product for your actual required skills."
+        },
+        {
+          "q": "Does everyone applying in the UK need B2 now?",
+          "a": "No. {{claim:english.b1b2.uk.bno}} {{claim:english.b1b2.uk.future_settlement}} Check your own route, date, evidence and exemptions; citizenship and four-skills routes are separate checks."
+        },
+        {
+          "q": "Can I complete these exercises and claim I am B2?",
+          "a": "No. Finish with an observed improvement and a next task. This is neither a full course nor a formal level assessment, and it promises no pass rate or fixed study-hour result."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/english-tests/free-english-learning-plan/",
+          "label": "Plan manageable English practice"
+        },
+        {
+          "path": "topics/english-tests/choose-the-right-english-test/",
+          "label": "Choose the right accepted test"
+        },
+        {
+          "path": "topics/english-tests/english-for-settlement/",
+          "label": "Check UK settlement English evidence"
+        }
+      ]
+    },
+    "zh": {
+      "title": "B1同B2英文差幾遠？用同一條問題練聽講",
+      "description": "B1同B2唔只係字深啲或答案長啲。用原創示範、未準備過嘅追問同小練習睇清楚分別，再另外核對英國申請日期、技能同認可產品。",
+      "h1": "B1同B2差幾遠？睇清楚分別，再試一次點樣講",
+      "lead": "B2唔係將B1答案加長。先睇同一條問題點答，再試未準備過嘅追問；無論住邊，都可以由自己做得到嘅一步開始。",
+      "body_html": "<h2>B1同B2，實際差喺邊？</h2>\n<p>B1、B2係Common European Framework of Reference for Languages（CEFR，歐洲共同語言參考標準）嘅程度。世界各地都會用呢個框架，佢描述溝通能力，唔係某一款試、簽證或者課程。無論住邊、想生活、工作定讀書用英文，都可以做下面練習。</p>\n<p>B1要你有連貫咁講熟悉經驗同原因，搵字時有明顯停頓都可以理解。去到B2，要講得更有內容、識講條件同限制、應付追問，亦幫手推進對話。唔係加長篇幅或者塞幾個深字就變B2。呢啲係我哋按<a href=\"https://www.coe.int/en/web/common-european-framework-reference-languages/table-3-cefr-3.3-common-reference-levels-qualitative-aspects-of-spoken-language-use\" target=\"_blank\" rel=\"noopener noreferrer\">歐洲委員會口語描述</a>寫嘅簡介，唔係官方計分表。</p>\n<p>唔使講到母語口音，亦唔係零文法錯誤先溝通到。但一段寫得靚嘅答案，證明唔到聆聽、即時口語或者整體CEFR程度。呢一課幫你做一件練習、睇到一個改善，唔係預測合格。</p>\n<h2>同一條問題，兩個原創練習答案</h2>\n<p><strong>問題：</strong>“Would you prefer to learn English online or in a classroom?” 即係你想網上學，定去課室學英文？下面係虛構教學示範，唔係真題、已評分表現，亦唔係要你背嘅稿。</p>\n<p><strong>偏B1能力嘅示範：</strong>“I prefer a classroom because I can ask the teacher questions. Last year I tried learning online, but I often stopped when I did not understand. In a classroom, I can practise with other people. Online lessons are useful when I am busy, but I would choose a classroom near my home.”</p>\n<p><strong>偏B2能力嘅示範：</strong>“For speaking practice, I would probably choose a classroom, although online learning would fit my working hours better. The main advantage of a classroom is that I have to respond to other people immediately, rather than prepare every answer. On the other hand, travelling could make it difficult to attend regularly. If an online course offered small live discussion groups, I might choose that instead. What kind of support would be available between lessons?”</p>\n<p>第一個有選擇、有原因，亦講到試過嘅經驗。第二個比較時間同交通限制，按條件調整建議，最後問返相關資料。重點係呢啲溝通判斷，唔係淨係長啲；實際點講、點聽同點答追問，仍然要聽到先評得到。</p>\n<h2>即刻試：由自己做到嘅位置開始</h2>\n<p>準備筆記，想留底可以用私人錄音。用虛構資料，唔使公開錄音或者交身份文件。連一句都覺得難，就由“I prefer…because…”加一個自己嘅原因開始；已講到熟悉事情，就試比較兩個選擇。</p>\n<ol><li><strong>先聽明問題。</strong>請練習伙伴讀題，自己講返佢問乜。唔清楚就問“Could you say that again?”，唔好估完就答另一樣。</li><li><strong>試講第一次。</strong>用幾個關鍵字講自己答案，私下保存，或者請伙伴講返佢聽到乜。</li><li><strong>揀一個唔清楚位。</strong>對方知唔知你揀乜、點解、有咩例子？想發展多啲，就睇有冇講到限制或條件。</li><li><strong>只改一樣。</strong>加一個真解釋或者具體例子，再試；唔好成段換成上面範例。</li><li><strong>加未準備過嘅追問。</strong>請伙伴揀一條你未練過嘅價格、時間或交通限制問題。按新資料回應，唔好由頭背返舊篇。</li></ol>\n<p><strong>自己練嘅替代方法：</strong>將幾種唔同追問寫喺摺埋紙仔，混好，講完第一次先抽一張。可以練變化，但唔等於真係同另一個人即時聽講。</p>\n<h2>將對話變成一個搵資料小遊戲</h2>\n<p><strong>原創虛構活動：</strong>幫朋友揀夜晚英文班。伙伴自己知道：佢收工遲、星期二唔得、交通預算有限、想真人練口語。你唔好先睇晒答案，要問問題搵出限制。</p>\n<p>可以試“Which evenings are possible?”、“Would travelling be a problem?”同“If the online class had live discussion, would that help?”。提出建議後，伙伴再話你知嗰班原來早過預期開始。你要解釋會唔會改建議，同點解。下次交換角色，同改資料。</p>\n<p><strong>完成檢查：</strong>私下記低聽明咗乜、問咗一條咩有用問題、用咗咩原因／例子、點回應新資料，同第二次邊度清楚咗。伙伴可以確認聽唔聽得明；呢啲幫你揀下一個任務，唔係B2證明。<a href=\"/education/zh/topics/english-tests/free-english-learning-plan/\" target=\"_blank\" rel=\"noopener noreferrer\">免費英文計劃</a>幫你拆細練習；需要認可成績，就先用<a href=\"/education/zh/topics/english-tests/choose-the-right-english-test/\" target=\"_blank\" rel=\"noopener noreferrer\">按用途揀試指南</a>，唔好先買個試再算。</p>\n<h2>英國申請：路線同日期要另外核對</h2>\n<p>{{claim:english.b1b2.uk.bno}} {{claim:english.b1b2.uk.future_settlement}} 入籍係另一個申請，唔可以直接套同一個改動。由<a href=\"https://www.gov.uk/british-national-overseas-bno-visa/settle-in-the-uk\" target=\"_blank\" rel=\"noopener noreferrer\">BN(O)官方路線頁</a>或者你自己路線開始；<a href=\"https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1619-5-march-2026/statement-of-changes-to-the-immigration-rules-hc-1691-5-march-2026-accessible-version\" target=\"_blank\" rel=\"noopener noreferrer\">已公布改動</a>唔係話人人而家要考同一款B2。要睇申請日期，同要求邊幾項技能。</p>\n<p>工作或讀書路線可以另外要閱讀同寫作。只考聽講，唔可以代替要求四項技能嘅產品。用<a href=\"/education/zh/topics/english-tests/english-for-settlement/\" target=\"_blank\" rel=\"noopener noreferrer\">永居英文證明指南</a>先查已有證明同豁免，再用<a href=\"/education/zh/topics/english-tests/book-approved-selt-uk/\" target=\"_blank\" rel=\"noopener noreferrer\">認可產品報名指南</a>處理真報名。</p>\n<h2>先知實際產品考乜</h2>\n<p>Secure English Language Test（SELT）即指定英國申請可用嘅安全英文測試；仲要對完整認可產品、技能、級別、考場同適用日期。Trinity嘅Graded Examinations in Spoken English（GESE）係聽講考試。只見到供應商品牌或產品標籤，唔等於已確認適用你嘅申請。</p>\n<ul><li>{{claim:english.b1b2.gese5.format}}</li><li>{{claim:english.b1b2.gese7.format}} 互動部分要你問問題搵資料、維持交流，唔係只將Grade 5嘅準備答案加長。</li><li>{{claim:english.b1b2.life.range}}</li><li>{{claim:english.b1b2.lc.range}}</li><li>{{claim:english.b1b2.pte.range}}</li></ul>\n<p><strong>Grade 7認可核對：</strong>Trinity已公布Grade 7 B2介紹；本次從GOV.UK下載嘅英國認可試清單暫未見呢款產品。兩邊資料未對齊，認可狀態要再確認。報名前先用<a href=\"https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt\" target=\"_blank\" rel=\"noopener noreferrer\">政府最新清單</a>對完整產品名、適用日期同考場；仍有疑問就經供應商官方支援核實，確認前先唔付款。</p>\n<h2>用配合自己任務嘅免費材料</h2>\n<p>想容易啲開始聽，可以用<a href=\"https://learnenglish.britishcouncil.org/free-resources/listening/a1\" target=\"_blank\" rel=\"noopener noreferrer\">British Council A1錄音課</a>；想練對話，<a href=\"https://learnenglish.britishcouncil.org/free-resources/speaking/b1\" target=\"_blank\" rel=\"noopener noreferrer\">B1口語課</a>有維持對話、同意同唔同意等任務。呢啲係一般英文材料，唔係SELT成績。</p>\n<p>想了解供應商公布嘅B2格式，<a href=\"https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B2/study-help-B2\" target=\"_blank\" rel=\"noopener noreferrer\">Trinity Study Help</a>列有B1到B2影片、各環節準備、教師／考生指南同公開示範；<a href=\"https://www.trinitycollege.com/resource?id=11237\" target=\"_blank\" rel=\"noopener noreferrer\">結果描述</a>解釋評核期望。<a href=\"https://ielts.org/take-a-test/preparation-resources/sample-test-questions/life-skills-sample-questions\" target=\"_blank\" rel=\"noopener noreferrer\">IELTS Life Skills樣題同錄音</a>或者<a href=\"https://www.languagecert.org/en/preparation/practice-material/languagecert-selt\" target=\"_blank\" rel=\"noopener noreferrer\">LANGUAGECERT SELT練習</a>就要配合實際產品。公開示範係準備教材，唔係洩漏真題。</p>\n<p>去官方服務睇同練；免費唔等於可以將錄音或工作紙重新出版。自己輸出保持原創。需要可用材料或調適，可以跟<a href=\"/education/zh/topics/english-tests/english-test-access-arrangements/\" target=\"_blank\" rel=\"noopener noreferrer\">支援申請指南</a>做。下一步係一個溝通改善，或者問清楚未確認嘅正式要求，唔係上固定幾堂就保證升級。</p>",
+      "faqs": [
+        {
+          "q": "B2只係將B1答案講長啲？",
+          "a": "唔係。要發展內容、回應新資料，同維持交流；字多咗本身唔證明程度。"
+        },
+        {
+          "q": "我口語有限，點開始？",
+          "a": "先用熟悉選擇同“I prefer…because…”，聽清楚問題，唔明就請人重複。講到一個連貫例子後，再加比較同突如其來嘅限制。"
+        },
+        {
+          "q": "示範答案係咪包合格？",
+          "a": "唔係，全部係原創教學例子。實際評核要聽口語、聆聽、互動，同按產品本身準則。"
+        },
+        {
+          "q": "可唔可以報IELTS Life Skills B2或者PTE Home B2？",
+          "a": "唔好見到程度名就作一款產品。{{claim:english.b1b2.life.range}} {{claim:english.b1b2.pte.range}} 要核對真正技能要求同當前認可產品。"
+        },
+        {
+          "q": "喺英國申請，係咪人人而家要B2？",
+          "a": "唔係。{{claim:english.b1b2.uk.bno}} {{claim:english.b1b2.uk.future_settlement}} 自己路線、日期、證明同豁免要查；入籍同四項技能路線亦要分開。"
+        },
+        {
+          "q": "跟呢篇做完練習，可唔可以話自己有B2？",
+          "a": "唔可以。完成係睇到一個改善，同有下一個任務；呢篇唔係完整課程或正式程度評估，亦冇合格率或固定時數保證。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/english-tests/free-english-learning-plan/",
+          "label": "拆細免費英文練習"
+        },
+        {
+          "path": "topics/english-tests/choose-the-right-english-test/",
+          "label": "揀啱對方接受嘅試"
+        },
+        {
+          "path": "topics/english-tests/english-for-settlement/",
+          "label": "查英國永居英文證明"
+        }
+      ]
+    }
+  },
+  "claim_ids": [
+    "english.b1b2.gese5.format",
+    "english.b1b2.gese7.format",
+    "english.b1b2.lc.range",
+    "english.b1b2.life.range",
+    "english.b1b2.pte.range",
+    "english.b1b2.uk.bno",
+    "english.b1b2.uk.future_settlement"
+  ]
+}
