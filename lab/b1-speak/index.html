@@ -76,6 +76,8 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 .vc .face svg{width:78%;height:78%}
 .vc.talk .face{box-shadow:0 0 0 6px var(--edu),0 0 34px #5BE49B88}
 .vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc.talk::after{content:"";position:absolute;inset:0;border:4px solid var(--edu);border-radius:18px;pointer-events:none;z-index:2}
 .vc .nm{position:absolute;left:12px;bottom:10px;font-size:14px;background:#0008;padding:3px 10px;border-radius:8px}
 .vc .rec{position:absolute;left:12px;top:10px;font-size:13px;background:#0008;padding:3px 10px;border-radius:8px}
 .vc .tm{position:absolute;right:12px;top:10px;font-size:14px;background:#0008;padding:3px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
@@ -94,6 +96,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <nav id="dock" class="off" aria-label="Actions"><div class="in"></div></nav>
 <script src="lessons.js"></script>
 <script src="pool.js"></script>
+<script src="audio.js"></script>
 <script src="/assets/jaemi-pay.js"></script>
 <script>
 {
@@ -157,11 +160,14 @@ try{pickVoices();speechSynthesis.onvoiceschanged=pickVoices}catch(e){}
 const exWho=w=>SET.ex==='mix'?(w||'f'):SET.ex;
 const other=w=>w==='m'?'f':'m';
 let curAudio=null;
+/* Recorded lines: exact match, or a line built from recorded pieces ("Of course. " + question). Any unrecorded piece = device voice for the whole line, so one line never mixes two voices. */
+function audioPieces(txt,who){const A=window.AUDIO;if(!A)return null;if(A[who+':'+txt])return[A[who+':'+txt]];
+ const out=[];let r=txt.trim();while(r){let best='';for(const k in A){if(k.startsWith(who+':')){const t=k.slice(2);if(t.length>best.length&&r.startsWith(t))best=t}}if(!best)return null;out.push(A[who+':'+best]);r=r.slice(best.length).trim()}return out.length?out:null}
 function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');who=who||'f';
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
- const url=window.AUDIO&&window.AUDIO[who+':'+txt];
+ const urls=audioPieces(txt,who);
  const st=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true})),en=()=>{document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- if(url){curAudio=new Audio(url);curAudio.onplay=st;curAudio.onended=en;curAudio.onerror=en;curAudio.play().catch(en);return}
+ if(urls){let k=0;const nx=()=>{if(k>=urls.length){en();return}const a=new Audio(urls[k++]);curAudio=a;a.onplay=st;a.onended=()=>{if(curAudio===a)nx()};a.onerror=en;a.play().catch(en)};nx();return}
  try{const u=new SpeechSynthesisUtterance(txt);const v=VO[who];if(v)u.voice=v;u.lang='en-GB';u.onstart=st;u.onend=en;u.onerror=en;speechSynthesis.speak(u)}catch(e){en()}}
 const exName=w=>w==='m'?'考官（男）':'考官（女）';
 
@@ -455,7 +461,7 @@ function mockRun(){
  <div class="heard" id="out"></div><div class="mute" style="font-size:14px">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div>
  <div class="row" data-stay><button class="sec" id="quit">結束模擬試</button></div>`;
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
- const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(media&&media.still)vc.querySelector('.face').innerHTML=`<img src="${media.still}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+ const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(media&&media.still){vc.querySelector('.face').remove();vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
  let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').style.visibility=showCC?'visible':'hidden'};
  const askChip=()=>{const el=$('#askchip');if(!el||!cur)return;const part=cur.part,left=plan.slice(i+1).filter(x=>x.part===part&&x.q).length;
   el.style.background=asked[part]?'var(--mintb)':left<=1?'#FFF4D6':'';
