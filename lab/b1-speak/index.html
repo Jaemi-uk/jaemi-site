@@ -281,7 +281,7 @@ function lesson(L){
   $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
    const best=[t,...alts].map(x=>diff(it.ans,x)).sort((a,b)=>b.score-a.score)[0];if(SWEAR.test(t))best.score=0;results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=best.score>=70;
    const miss=best.words.filter((x,i)=>!best.hit[i]&&x!=='*');const fr=new RegExp(L.focus.re,'i').test(S(t));
-   $('#res').innerHTML=`<div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
+   $('#res').innerHTML=`<div class="mute" style="font-size:14px">練習分（唔係考試成績）</div><div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
    <div class="fb ${best.score>=85?'good':best.score>=60?'':'bad'}">${best.score>=85?'答得好！句子結構啱晒。':`<b>要改善：</b>${!fr?L.focus.fix:miss.length?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>，撳「聽答案」再聽一次，再答。':'再講清楚少少。'}`}</div>
    ${SWEAR.test(t)?'<div class="fb bad">考試講粗口會即刻扣分。用返答案入面嘅句子再答。</div>':''}${ok?'':`<div class="status">要答到 <b>70%</b> 或以上先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}</div>`}
    <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
@@ -436,7 +436,7 @@ function mockRun(){
  plan.push({part:2,end:true,prompt:F.prompt});
  const log=[],asked={1:false,2:false};let i=0,t0=Date.now(),timer=0;
  app.innerHTML=`<div class="mute">模擬試 · ${F.n}</div>
- <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● LIVE</span><span class="tm" id="tm">00:00</span><span class="nm">${esc(name)} · Examiner</span><span class="me"><i id="melvl"></i></span></div>
+ <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm">00:00</span><span class="nm">${esc(name)} · AI examiner (fictional)</span><span class="me"><i id="melvl"></i></span></div>
  <div class="mute" id="part" style="margin-top:10px"></div><div class="sub" id="sub"></div>
  <div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="askbtn">🙋 我想問考官</button><button class="sec" id="cc">字幕</button></div>
  <div class="heard" id="out"></div><div class="mute" style="font-size:14px">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div>
