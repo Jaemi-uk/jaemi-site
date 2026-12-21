@@ -69,7 +69,7 @@ async function route(req, env, url, ctx) {
   if (p.startsWith("/v1/admin/")) return admin(req, env, url, p.slice(10), m);
 
   const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
-  if (of && m === "GET") return json(await offer(env, of[1]));
+  if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null));
   const user = await requireUser(req, env);
   if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
   if (p === "/v1/me" && m === "GET") return json(await me(env, user));
@@ -121,10 +121,19 @@ function offerState(o, now = Date.now()) {
   const mode = o.mode === "free_beta" && end > now ? "free_beta" : o.mode === "closed" ? "closed" : "paid";
   return { mode, beta_until: mode === "free_beta" ? new Date(end).toISOString() : null };
 }
-async function offer(env, course) {
+// Private preview: a paid offer with a "preview" list of member emails is open to those signed-in, verified
+// members only; to everyone else it looks closed (offer, enrol and a direct checkout all refuse).
+const previewList = (o) => (Array.isArray(o && o.preview) ? o.preview : []).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
+const inPreview = (o, user) => !!(user && user.email && user.verified && previewList(o).includes(String(user.email).toLowerCase()));
+function offerFor(o, user) {
+  const st = offerState(o);
+  if (st.mode !== "closed" && previewList(o).length && !inPreview(o, user)) return { mode: "closed", beta_until: null };
+  return { ...st, preview: previewList(o).length ? true : undefined };
+}
+async function offer(env, course, user = null) {
   const o = (await offers(env))[course];
   if (!o) throw err(404, "no_offer", "This course is not open yet.");
-  const st = offerState(o);
+  const st = offerFor(o, user);
   let price = null;
   if (st.mode === "paid" && o.product) { try { const c = await catalog(env, false); const row = c.products.find((x) => x.product === o.product); price = row ? row.price : null; } catch { price = null; } }
   // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
@@ -135,7 +144,7 @@ async function enrol(env, req, user, b) {
   if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
   const o = (await offers(env))[course];
   if (!o) throw err(404, "no_offer", "This course is not open yet.");
-  const L = ledger(env), st = offerState(o);
+  const L = ledger(env), st = offerFor(o, user);
   if (await L.has({ uid: user.uid, course, paid_only: true })) return { ok: true, entitled: true, mode: "paid", already: true };
   if (st.mode === "closed") throw err(403, "closed", "Enrolment for this course is closed right now.");
   if (st.mode === "free_beta") {
@@ -290,6 +299,8 @@ async function checkout(env, user, b) {
   const price = await priceFor(env, b.product);
   const courses = splitCourses(price.product.metadata.jaemi_courses);
   const site = price.product.metadata.jaemi_site || "education";
+  const offs = await offers(env);
+  for (const c of courses) { const o = offs[c]; if (o && offerFor(o, user).mode === "closed") throw err(403, "closed", "This course can't be bought right now."); }
   const acc = await ledger(env).access({ uid: user.uid, paid_only: true }); // a free-beta learner can still buy
   if (courses.every((c) => acc.all || acc.courses[c])) return { already: true, courses };
   const ret = safeReturn(env, b.return);
@@ -646,7 +657,9 @@ async function adminRoute(req, env, url, p, m, who, L) {
       if (v.mode === "free_beta" && !(/^\d{4}-\d{2}-\d{2}$/.test(v.until || "") && Date.parse(v.until + "T23:59:59Z") > Date.now())) throw err(400, "bad_until", k + ": free beta needs a future end date (YYYY-MM-DD).");
       if (v.product && !/^[a-z0-9_]{2,60}$/.test(v.product)) throw err(400, "bad_product", k + ": product is a lookup key like course_b1.");
       if (v.mode === "paid" && !v.product) throw err(400, "bad_product", k + ": a paid course needs its product (lookup key).");
-      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80) };
+      const pv = (Array.isArray(v.preview) ? v.preview : String(v.preview || "").split(/[\s,;]+/)).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
+      if (pv.some((e) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) || pv.length > 20) throw err(400, "bad_preview", k + ": preview is up to 20 member emails.");
+      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80), ...(pv.length ? { preview: pv } : {}) };
     }
     return json({ offers: await L.setSetting({ k: "offers", v: next, ...act }) });
   }
@@ -813,9 +826,13 @@ async function launchCourse(env, L, b, act) {
     steps.push({ step: "product", done: "price changed", detail: r.old_price + " to " + r.new_price }); await L.log({ ...act, type: "product.price", target: key, data: r });
   } else steps.push({ step: "product", done: "already", detail: fmtMoney(ex.data[0].unit_amount, ex.data[0].currency) });
   // 2. offer: paid, never a free beta
-  const cur = await offers(env), want = { mode: "paid", until: null, product: key, name: String(b.name || (cur[course] && cur[course].name) || "").slice(0, 80) };
-  if (cur[course] && cur[course].mode === "paid" && cur[course].product === key) steps.push({ step: "offer", done: "already", detail: "paid, " + key });
-  else { await L.setSetting({ k: "offers", v: { ...cur, [course]: want }, ...act }); steps.push({ step: "offer", done: "set", detail: "paid, " + key }); }
+  const pv = (Array.isArray(b.preview) ? b.preview : String(b.preview || "").split(/[\s,;]+/)).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
+  if (pv.some((e) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) || pv.length > 20) throw err(400, "bad_preview", "Private preview: up to 20 member emails.");
+  const cur = await offers(env), want = { mode: "paid", until: null, product: key, name: String(b.name || (cur[course] && cur[course].name) || "").slice(0, 80), ...(pv.length ? { preview: pv } : {}) };
+  const label = "paid, " + key + (pv.length ? ", private preview for " + pv.length + (pv.length > 1 ? " people" : " person") : ", open to everyone");
+  const same = cur[course] && cur[course].mode === "paid" && cur[course].product === key && previewList(cur[course]).join() === pv.join();
+  if (same) steps.push({ step: "offer", done: "already", detail: label });
+  else { await L.setSetting({ k: "offers", v: { ...cur, [course]: want }, ...act }); steps.push({ step: "offer", done: "set", detail: label }); }
   const promos = (await adminPromoList(env)).promos.filter((x) => x.active);
   // 3. public promo code
   if (b.promo && b.promo.code) {
