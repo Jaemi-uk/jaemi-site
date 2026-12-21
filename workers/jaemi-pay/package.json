@@ -1,1 +1,1 @@
-{"name":"jaemi-pay","private":true,"type":"module","scripts":{"test":"node --test test/api.test.mjs"}}
+{"name":"jaemi-pay","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs"}}

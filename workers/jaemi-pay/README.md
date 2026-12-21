@@ -1,5 +1,10 @@
 # Jaemi Pay API
 
+> **21 Dec 2026 upgrade:** a ledger database (Durable Object + SQLite) with a hash-chained audit log, a full admin at
+> `/lab/admin/` (orders, partial refunds, disputes, subscriptions, customers, products, promo codes, paid content,
+> AI switch, reports, staff roles), 13 AI providers behind one switch, scheduled reports and a nightly check against
+> Stripe that repairs missed payments and refunds. See **Admin v2** below.
+
 One payment and access system for **every** Jaemi course on **every** Jaemi site (B1/B2, driving,
 Life in the UK, anything added later). It runs at **https://api.jaemispace.com**.
 
@@ -96,8 +101,46 @@ curl -X PUT https://api.jaemispace.com/v1/admin/ai-config -H "Authorization: Bea
 Or with the terminal: `npx wrangler kv namespace create JPAY` (put the id in `wrangler.jsonc`),
 `npx wrangler secret put STRIPE_SECRET_KEY` (and the other two), `npx wrangler deploy`.
 
+## Admin v2 (ledger, audit, reports, roles)
+
+**Ledger.** `src/ledger.js` is one Durable Object with its own SQLite database (free plan OK, created by `wrangler deploy`
+from the `migrations` block). It holds orders, refunds, disputes, subscriptions, access (with where each access came
+from and when it ends), members, staff, saved reports and the audit log. Each operation is one SQLite transaction and
+requests run one at a time, so a webhook racing the learner's confirm call, or a replayed webhook, is recorded once.
+Old KV records (`sess:`, `ent:`, `pending:`) are imported automatically on the first request.
+
+**Cases handled.** One course, bundles, an all-site pass, subscriptions (monthly/yearly, access until period end + 3
+grace days), time-limited gifts, gifts by email before sign-up (claimed only with a verified email), full and partial
+refunds (choose: remove access / keep / only if fully refunded), refunds made in the Stripe dashboard, disputes (access
+on hold → restored if won → removed if lost), price changes and archiving, promo codes by course, several courses, site
+or everything, %/£, single-use, expiry, first purchase only, minimum spend, subscription durations.
+
+**Audit log.** Every payment, refund, dispute, access change, setting, upload, AI switch change, failed admin key and
+report, with who, when and IP. Each entry stores SHA-256(previous hash + its content): `GET /v1/admin/audit/verify`
+proves nothing was edited or deleted. CSV export.
+
+**Roles.** `ADMIN_KEY` = owner. The owner makes staff keys (finance, support, viewer); only their SHA-256 is stored.
+20 wrong keys an hour from one IP are blocked. Admin writes accept `Idempotency-Key`, and Stripe refunds use Stripe
+idempotency keys, so a double click never refunds twice.
+
+**Reports.** `POST /v1/admin/reports/run {kind: summary|reconcile, period | from+to, site}`; CSV at
+`/v1/admin/reports/<id>.csv`. Cron (06:10 UTC daily) runs the schedules in admin > Reports: by default a daily check
+against Stripe (repairs missing orders/refunds, flags anything else), daily and weekly and monthly summaries. Delivery:
+saved in admin, plus optional secret `REPORT_WEBHOOK_URL` (Slack/Discord/Google Chat/Teams) and optional email
+(`send_email` binding `REPORT_EMAIL`).
+
+**AI providers.** `src/ai.js`: anthropic, openai, gemini, workers-ai, mistral, groq, deepseek, xai, openrouter, together,
+fireworks, cerebras, custom (any OpenAI-compatible URL), off. Chains fall back on errors/limits. Per-provider monthly call
+caps and $ budgets, editable prices for cost estimates, a Test button, usage by model. The free-learner overflow cap
+can only be raised with an explicit confirmation.
+
+**Stripe webhook events** to tick: checkout.session.completed, checkout.session.async_payment_succeeded,
+checkout.session.async_payment_failed, charge.refunded, charge.refund.updated, charge.dispute.created,
+charge.dispute.updated, charge.dispute.closed, customer.subscription.created, customer.subscription.updated,
+customer.subscription.deleted, invoice.paid, invoice.payment_failed.
+
 ## Tests
 
-`node --test test/api.test.mjs` runs the whole flow offline with a fake Stripe and fake sign-in tokens:
+`node --test test/*.test.mjs` (31 tests) runs the whole flow offline, with the real ledger on Node's SQLite, with a fake Stripe and fake sign-in tokens:
 products, bundles, all-site pass, checkout, confirm, webhook signature, locked content, promo-code scopes,
 grants by email, path and CORS checks.
