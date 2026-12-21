@@ -99,9 +99,11 @@ a.go{display:inline-block;text-decoration:none}.go.big{font-size:18px;padding:12
 @media(max-width:560px){.hw{grid-template-columns:1fr}.hcat{display:none}.stats b{font-size:18px}}
 </style>
 <script src="/assets/jaemi-pay.js" defer></script>
+<link rel="stylesheet" href="/assets/course-shell.css?v=a13b3de3">
+<script src="/assets/course-shell.js?v=a13b3de3" defer></script>
 </head>
 <body>
-<header class="top"><div class="w"><b id="brand">Jamcat 學車記</b><div class="lang" role="group" aria-label="Language"><button data-l="zh-Hant">繁中</button><button data-l="en">EN</button></div></div></header>
+<header class="top jx-top" data-course="driving" data-home="#home"><div class="wrap jx-bar"><a class="logo jx-logo" href="/education/" aria-label="Jaemi Education"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm"><b>Jaemi</b><i>Education</i></span><span class="beta" title="Beta">BETA</span></a><span class="jx-course"><span class="sep" aria-hidden="true">/</span><a id="brand" href="#home">Jamcat 學車記</a></span><span class="jx-tools"><a id="exitb" class="jx-exit" href="#home" hidden>✕ <span id="exitt">離開</span></a><div class="lang jx-lang" role="group" aria-label="Language"><button data-l="zh-Hant">繁中</button><button data-l="en">EN</button></div><span id="acct"></span></span></div></header>
 <main class="w" id="app"><p>Loading…</p></main>
 <script>
 {
@@ -353,7 +355,7 @@ let cur=-1;
 const route=()=>{clearInterval(drillTimer);const m=location.hash.match(/^#ep(\d)$/),i=m?+m[1]-1:-1;cur=(i>=0&&i<EPS.length)?i:-1;
  document.documentElement.lang=L==='en'?'en':'zh-Hant-HK';
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
- $('brand').textContent=y_(C.brand);document.title=y_(C.brand)+(cur>=0?' · '+y_(C.epN(cur+1)):'');
+ $('brand').textContent=L==='en'?'Driving theory':'學車理論試';{const x=$('exitb');if(x){x.hidden=cur<0;$('exitt').textContent=L==='en'?'Exit':'離開';x.setAttribute('aria-label',L==='en'?'Exit to course home':'離開，返課程主頁')}}document.title=y_(C.brand)+(cur>=0?' · '+y_(C.epN(cur+1)):'');
  $('app').innerHTML=cur<0?home():unlocked(cur)?ep(cur):lock(cur);
  if(cur>=0&&unlocked(cur)){idle();$('dgo').onclick=run;rcInit()}
  const o=$('own');if(o)o.onclick=()=>{OWN=true;put('own',true);route()};
@@ -383,5 +385,9 @@ route();
 window.addEventListener('jaemipay',()=>payCheck());window.addEventListener('load',payCheck);
 }
 </script>
+<script>(function(){var l='zh';try{var v=JSON.parse(localStorage.getItem('jcd_lang'));if(v==='en')l='en'}catch(e){}
+window.JFB={apiKey:'AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ',authDomain:'jaemi-member.firebaseapp.com',projectId:'jaemi-member',storageBucket:'jaemi-member.firebasestorage.app',messagingSenderId:'159629659551',appId:'1:159629659551:web:37e4a38a59b7e61cfb41aa'};
+window.JACCT={lang:l,member:l==='zh'?'/member/zh/':'/member/',courses:l==='zh'?'/education/zh/':'/education/',privacy:l==='zh'?'/member/zh/privacy/':'/member/privacy/'};})();</script>
+<script type="module" src="/member/account.js?v=20261219-return"></script>
 </body>
 </html>

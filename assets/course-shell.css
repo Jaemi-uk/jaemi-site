@@ -1,0 +1,80 @@
+/* Jaemi Education shared course shell: header, menu, footer, back-to-top.
+   Standard: education/COURSE-STANDARD.md. Do not restyle these classes inside a course page;
+   change this file instead so every course moves together. */
+:root{--jx-top:#0B0F17;--jx-top-line:#25324A;--jx-top-ink:#EEF3FA;--jx-pill:#121A28;--jx-pill-line:#43556D;--jx-mint:#5BE49B;--jx-ink:#0B1A4A;--jx-muted:#5E6A8C;--jx-line:#DCE3F2;--jx-navy:#0A1230;--jx-dock-h:0px}
+
+/* ---------- Header ---------- */
+html body header.jx-top{position:sticky!important;top:0!important;z-index:30!important;background:var(--jx-top)!important;color:var(--jx-top-ink)!important;border-bottom:1px solid var(--jx-top-line)!important;box-shadow:none!important;padding:0!important;margin:0!important}
+html body header.jx-top .jx-bar{box-sizing:border-box!important;max-width:1100px!important;margin:0 auto!important;padding:8px 16px!important;min-height:58px!important;display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
+html body header.jx-top .jx-logo{display:inline-flex!important;align-items:center!important;gap:8px!important;flex:none!important;color:#fff!important;text-decoration:none!important;min-height:44px!important;margin:0!important}
+html body header.jx-top .jx-logo svg{width:34px!important;height:34px!important;flex:none!important}
+html body header.jx-top .jx-logo .wm{display:inline-flex!important;align-items:baseline!important;gap:5px!important;font:800 1.12rem/1 Poppins,Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;white-space:nowrap!important}
+html body header.jx-top .jx-logo .wm b{color:#fff!important;font-weight:800!important;margin:0!important}
+html body header.jx-top .jx-logo .wm i{color:var(--jx-mint)!important;font-style:normal!important;font-weight:800!important;margin:0!important}
+html body header.jx-top .jx-logo .beta{font:800 9.5px/1 Inter,system-ui,sans-serif!important;letter-spacing:.06em!important;background:var(--jx-mint)!important;color:var(--jx-top)!important;border-radius:5px!important;padding:3px 5px!important;margin-left:0!important;align-self:center!important}
+html body header.jx-top .jx-course{display:inline-flex!important;align-items:center!important;gap:6px!important;min-width:0!important;flex:0 1 auto!important}
+html body header.jx-top .jx-course .sep{color:#5E6E8C!important;font-weight:700!important}
+html body header.jx-top .jx-course>a,html body header.jx-top .jx-course>button{display:inline-flex!important;align-items:center!important;min-height:36px!important;max-width:220px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font:700 14px Inter,system-ui,sans-serif!important;color:#BDE9CF!important;background:var(--jx-pill)!important;border:1px solid var(--jx-pill-line)!important;border-radius:999px!important;padding:6px 13px!important;text-decoration:none!important;cursor:pointer!important;margin:0!important}
+html body header.jx-top .jx-tools{display:flex!important;align-items:center!important;gap:8px!important;margin-left:auto!important;flex:none!important}
+html body header.jx-top .jx-btn,html body header.jx-top .jx-exit,html body header.jx-top .jx-lang,html body header.jx-top .jx-lang>button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:40px!important;min-width:40px!important;padding:6px 12px!important;border-radius:999px!important;border:1px solid var(--jx-pill-line)!important;background:var(--jx-pill)!important;color:var(--jx-top-ink)!important;font:700 14px Inter,system-ui,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important;margin:0!important}
+html body header.jx-top select.jx-lang{appearance:auto!important;padding:6px 8px!important;max-width:120px!important}
+html body header.jx-top select.jx-lang option{color:#0B0F17!important;background:#fff!important}
+html body header.jx-top div.jx-lang,html body header.jx-top span.jx-lang{padding:0!important;border:0!important;background:none!important;gap:4px!important}
+html body header.jx-top .jx-lang>button[aria-pressed=true]{background:#fff!important;color:var(--jx-top)!important;border-color:#fff!important}
+html body header.jx-top .jx-exit{border-color:#F3B4AE!important;color:#FFE2DE!important}
+html body header.jx-top .jx-exit[hidden]{display:none!important}
+html body header.jx-top .jx-btn:hover,html body header.jx-top .jx-exit:hover,html body header.jx-top .jx-lang:hover,html body header.jx-top .jx-course>a:hover,html body header.jx-top .jx-course>button:hover{border-color:var(--jx-mint)!important}
+html body header.jx-top :focus-visible{outline:3px solid #3D7BFF!important;outline-offset:2px!important}
+html body header.jx-top #acct{flex:none!important}
+html body header.jx-top .jx-btn,html body header.jx-top .jx-exit{width:auto!important;max-width:none!important;flex:none!important}
+html body header.jx-top .jx-btn .jx-t{display:inline!important;width:auto!important;max-width:none!important;overflow:visible!important}
+@media(max-width:700px){html body header.jx-top .jx-logo .wm{display:none!important}html body header.jx-top .jx-course>a,html body header.jx-top .jx-course>button{max-width:150px!important}}
+@media(max-width:480px){
+ html body header.jx-top .jx-bar{padding:7px 10px!important;gap:6px!important}
+ html body header.jx-top .jx-logo svg{width:30px!important;height:30px!important}
+ html body header.jx-top .jx-course .sep{display:none!important}
+ html body header.jx-top .jx-course>a,html body header.jx-top .jx-course>button{max-width:112px!important;font-size:13px!important;padding:5px 10px!important}
+ html body header.jx-top .jx-tools{gap:5px!important}
+ html body header.jx-top .jx-btn,html body header.jx-top .jx-exit,html body header.jx-top .jx-lang>button,html body header.jx-top select.jx-lang{padding:5px 9px!important;font-size:13px!important}
+ html body header.jx-top .jx-btn .jx-t{display:none!important}
+ html body header.jx-top .jx-bar:has(.jx-exit:not([hidden])) .jx-course{display:none!important}
+}
+@media(max-width:380px){html body header.jx-top .jx-logo .beta{display:none!important}html body header.jx-top .jx-course>a,html body header.jx-top .jx-course>button{max-width:96px!important}}
+
+/* ---------- Shell menu (pages without their own menu) ---------- */
+.jx-menu{position:fixed;top:64px;right:max(8px,calc((100vw - 1100px)/2 + 8px));width:min(340px,calc(100vw - 16px));max-height:calc(100vh - 80px);overflow:auto;background:#fff;color:var(--jx-ink);border:1px solid var(--jx-line);border-radius:16px;box-shadow:0 12px 40px rgba(10,18,48,.25);z-index:95;padding:6px;font:15px Inter,system-ui,sans-serif}
+.jx-menu[hidden],.jx-scrim[hidden]{display:none}
+.jx-scrim{position:fixed;inset:0;background:rgba(10,18,48,.25);z-index:94}
+.jx-msec{padding:6px 0;border-top:1px solid var(--jx-line)}
+.jx-msec:first-child{border-top:0}
+.jx-mh{margin:6px 10px 4px;font:800 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--jx-muted)}
+.jx-mi{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:44px;padding:10px;border-radius:10px;color:var(--jx-ink);text-decoration:none;font:600 15px Inter,system-ui,sans-serif;background:none;border:0;text-align:left;cursor:pointer}
+.jx-mi:hover,.jx-mi:focus-visible{background:#F1F5FD;outline:none}
+.jx-mi.cur{background:#E8F8F4;color:#0B6E5D}
+.jx-mi small{display:block;color:var(--jx-muted);font-weight:500;font-size:12.5px}
+
+/* ---------- Footer ---------- */
+footer.jx-foot{background:var(--jx-top);color:#C9D3E6;font:14px/1.6 Inter,system-ui,"PingFang HK","Noto Sans HK",sans-serif;margin-top:48px;padding:36px 0 calc(18px + var(--jx-dock-h));border-top:1px solid var(--jx-top-line)}
+footer.jx-foot .jx-fin{box-sizing:border-box;max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer.jx-foot .jx-logo{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;min-height:44px}
+footer.jx-foot .jx-logo svg{width:34px;height:34px}
+footer.jx-foot .wm{font:800 1.12rem/1 Poppins,Inter,system-ui,sans-serif;white-space:nowrap}
+footer.jx-foot .wm b{color:#fff}footer.jx-foot .wm i{color:var(--jx-mint);font-style:normal}
+footer.jx-foot .beta{font:800 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;background:var(--jx-mint);color:var(--jx-top);border-radius:5px;padding:3px 5px}
+footer.jx-foot p{margin:10px 0 0;max-width:42ch}
+footer.jx-foot h4{margin:6px 0 8px;font:800 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+footer.jx-foot ul{list-style:none;margin:0;padding:0}
+footer.jx-foot li a,footer.jx-foot p a{color:#E6ECF7;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+footer.jx-foot li a:hover,footer.jx-foot p a:hover{color:var(--jx-mint);text-decoration:underline}
+footer.jx-foot .jx-fend{box-sizing:border-box;max-width:1100px;margin:26px auto 0;padding:14px 16px 0;border-top:1px solid var(--jx-top-line);font-size:12.5px;color:#8D9AB5;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+@media(max-width:820px){footer.jx-foot .jx-fin{grid-template-columns:1fr 1fr}footer.jx-foot .jx-fabout{grid-column:1/-1}}
+@media(max-width:480px){footer.jx-foot .jx-fin{gap:18px 14px}footer.jx-foot .jx-fend{padding-right:72px}}
+
+/* ---------- Back to top (one look everywhere; sits above any fixed bottom bar) ---------- */
+.jx-totop{position:fixed;right:16px;bottom:calc(18px + var(--jx-dock-h) + env(safe-area-inset-bottom,0px));z-index:85;width:48px;height:48px;border-radius:999px;border:2px solid var(--jx-mint);background:var(--jx-top);color:var(--jx-mint);font:800 22px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.jx-totop.on{opacity:1;visibility:visible;transform:none}
+.jx-totop:hover{background:var(--jx-mint);color:var(--jx-top)}
+html.jx-shell .ac-top{bottom:calc(18px + var(--jx-dock-h) + env(safe-area-inset-bottom,0px))}
+@media(max-width:430px){.jx-totop{width:46px;height:46px;right:12px}}
+@media print{header.jx-top,footer.jx-foot,.jx-totop,.jx-menu{display:none!important}}
+html.jx-shell .reader-return{display:none}
