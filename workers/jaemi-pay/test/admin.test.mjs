@@ -330,3 +330,41 @@ test("old KV records are moved into the ledger once, and access is kept", async 
   await call2("GET", "/v1/me", { auth: await token("old1", "old@example.com") });
   assert.equal(env2._ledger.db.prepare("SELECT COUNT(*) n FROM ents").get().n, 3, "imported once");
 });
+
+test("mock exam voice (Google TTS): signed-in only, cached, daily and monthly caps; Simli stays off until switched on", async () => {
+  const calls = []; const real = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://texttospeech.googleapis.com/")) { calls.push(JSON.parse(init.body)); return new Response(JSON.stringify({ audioContent: Buffer.from("ID3fake").toString("base64") })); }
+    if (String(url) === "https://api.simli.ai/compose/token") { calls.push({ simli: JSON.parse(init.body), key: init.headers["x-simli-api-key"] }); return new Response(JSON.stringify({ session_token: "tok_123", warnings: [] })); }
+    return real(url, init);
+  };
+  try {
+    const t = await token("tts1", "tts@example.com");
+    assert.equal((await call("POST", "/v1/mock/tts", { json: { text: "Hello" } })).status, 401);
+    assert.equal((await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Good morning." } })).status, 503, "no key yet");
+    env.GOOGLE_TTS_KEY = "AIza-test"; env.TTS_CHARS_PER_DAY = "40";
+    const a = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Good morning. Please sit down.", voice: "f" } });
+    assert.equal(a.status, 200); assert.equal(a.headers.get("content-type"), "audio/mpeg"); assert.equal(a.headers.get("x-jaemi-cache"), "miss");
+    assert.equal(calls[0].voice.name, "en-GB-Chirp3-HD-Aoede"); assert.equal(calls[0].audioConfig.audioEncoding, "MP3");
+    const b = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Good morning.  Please sit down.", voice: "f" } });
+    assert.equal(b.headers.get("x-jaemi-cache"), "hit"); assert.equal(calls.length, 1, "repeated line comes from the cache");
+    const c = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Tell me about your favourite festival." } });
+    assert.equal(c.status, 429); assert.equal(c.body.error, "tts_daily_limit");
+    env.TTS_CHARS_PER_DAY = "3000"; env.TTS_CHARS_PER_MONTH = "50";
+    const d = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Tell me about your favourite festival." } });
+    assert.equal(d.status, 429); assert.equal(d.body.error, "tts_monthly_limit");
+    assert.equal((await call("POST", "/v1/mock/tts", { auth: t, json: { text: "x".repeat(700) } })).status, 400);
+    // Simli: off by default, owner switches on, key never reaches the browser
+    env.SIMLI_API_KEY = "simli-secret"; env.SIMLI_FACE_M = "face-m"; env.SIMLI_FACE_F = "face-f";
+    const off = await call("POST", "/v1/mock/simli-session", { auth: t, json: { voice: "m" } });
+    assert.equal(off.status, 503); assert.equal(off.body.error, "simli_off");
+    assert.equal((await A("PUT", "/v1/admin/features", { simli_enabled: true })).body.simli_enabled, true);
+    const on = await call("POST", "/v1/mock/simli-session", { auth: t, json: { voice: "m" } });
+    assert.equal(on.status, 200); assert.equal(on.body.session_token, "tok_123"); assert.equal(on.body.face, "face-m");
+    assert.ok(!JSON.stringify(on.body).includes("simli-secret")); assert.equal(calls.at(-1).key, "simli-secret");
+    await call("POST", "/v1/mock/simli-session", { auth: t, json: {} });
+    assert.equal((await call("POST", "/v1/mock/simli-session", { auth: t, json: {} })).body.error, "simli_daily_limit");
+    await A("PUT", "/v1/admin/features", { simli_enabled: false });
+    assert.equal((await A("GET", "/v1/admin/audit?type=settings.changed&target=simli_enabled")).body.events.length, 2);
+  } finally { globalThis.fetch = real; for (const k of ["GOOGLE_TTS_KEY", "TTS_CHARS_PER_DAY", "TTS_CHARS_PER_MONTH", "SIMLI_API_KEY", "SIMLI_FACE_M", "SIMLI_FACE_F"]) delete env[k]; }
+});
