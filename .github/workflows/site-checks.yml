@@ -1,0 +1,46 @@
+name: Site checks (links, images, screen sizes)
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Every internal link, image, share image and sitemap page must exist
+        run: python3 .github/scripts/check_site_links.py .
+  screens:
+    # Jaemi's standing rule: every page must work on phone, iPad, laptop and desktop.
+    # Pull requests check the pages they change (plus key hubs); pushes to main check every page.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Every page must fit 360, 390, 820, 1366 and 1920 px screens
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            CHANGED=$(git diff --name-only --diff-filter=AM "$BASE_SHA" HEAD -- '*.html' '*.css' '*.js' | grep '\.html$' || true)
+            if git diff --name-only "$BASE_SHA" HEAD | grep -qvE '\.html$'; then CHANGED="$CHANGED index.html education/index.html education/topics/index.html robots/index.html"; fi
+            node .github/scripts/check_responsive.cjs . $CHANGED index.html
+          else
+            node .github/scripts/check_responsive.cjs . --all
+          fi
