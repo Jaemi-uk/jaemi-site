@@ -21,6 +21,8 @@ Include in `<head>` (the `?v=` is the first 8 hex digits of md5(css + js); bump 
 
 And before `</body>`: `window.JFB` (Firebase config), `window.JACCT` (`lang`, `member`, `courses`, `privacy`) and `<script type="module" src="/member/account.js?v=…"></script>`.
 
+**Life in the UK pages are generated.** Their HTML comes from `education/_editorial/remaining-page-templates.json`. When the `?v=` or header changes, edit the template there and run the four editorial builders (`education/_editorial/README.md`). Never edit `education/life-in-the-uk/index.html` directly: the Education release gates will stop with "Upstream changed".
+
 **Never restyle the shell classes inside a page.** To change the look, change `course-shell.css` once and every course moves together.
 
 ## 2. Header (required markup)
