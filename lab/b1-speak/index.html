@@ -50,6 +50,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #FFD40
 #dock .in>*{flex:1 1 0;min-height:54px;padding:0 10px;font-size:16px;line-height:1.2;text-align:center}
 #dock .in>.sec{order:1}#dock .in>:not(.sec){order:2;flex:0 0 calc(50% - 5px)}
 @media(max-width:420px){#dock .in{gap:8px}#dock .in>*{font-size:15px;padding:0 6px}#dock .in>:not(.sec){flex-basis:calc(50% - 4px)}}
+#res{scroll-margin-top:110px}
 .heard{margin-top:12px;font-size:18px;min-height:1.6em}
 .w{display:inline-block;padding:1px 6px;margin:2px;border-radius:6px;font-weight:700}
 .w.ok{background:#0B8F7920;color:var(--good)}.w.no{background:#D62F2F18;color:var(--bad);text-decoration:underline}
@@ -615,6 +616,7 @@ function syncDock(recs){
   }
   if(keep.length){r.className='tools'}else if(!r.children.length)r.remove();
  }
+ const rs=recs&&recs.find(r=>r.target.id==='res'&&r.addedNodes.length);if(rs&&rs.target.firstElementChild)setTimeout(()=>rs.target.scrollIntoView({behavior:'smooth',block:'start'}),30);
  din.className='in n'+din.children.length;
  dock.classList.toggle('off',!din.children.length);
  dockMO.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
