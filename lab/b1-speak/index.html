@@ -87,6 +87,8 @@ body.nodock #totop{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .sh{font-size:16px;margin:18px 0 4px;color:var(--navy)}.pat{font-size:18px;background:var(--soft);border-radius:10px;padding:8px 12px}
 .bank{text-align:left}.bank .bg{margin-top:10px}.bank .bg .en{display:block;margin:2px 0 0}.chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:6px}.chip{min-height:40px;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-weight:600;display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}.chip small{font-weight:400;color:var(--mute);font-size:12px}.chip.on{border-color:var(--mint);background:var(--mintb)}
 .rules div{margin-top:8px}
+.sheet .card{max-height:calc(100dvh - 32px);overflow:auto}
+.howrow{display:flex;justify-content:flex-end;margin:6px 0 -4px}.howrow .howsay{min-height:38px;padding:4px 14px;font-size:15px;border-radius:99px}
 .fb{border-left:5px solid var(--acc);padding:12px 14px;background:var(--soft);border-radius:12px;margin-top:12px;animation:fd .2s ease-out}
 .fb.good{border-color:var(--good);background:var(--mintb)}.fb.bad{border-color:var(--bad);background:#FDF1F1}
 .steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:var(--soft2)}.steps i.on{background:var(--navy)}.steps i.done{background:var(--edu)}
@@ -404,7 +406,28 @@ function lesson(L){
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
-  <div class="steps">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div>`;
+  <div class="steps">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div><div class="howrow"><button class="sec howsay" type="button">🙋 點用英文講？</button></div>`;
+ /* "How do I say this in English?" helper (Jaemi 21 Dec): signed-in learners, server-capped (Jaemi Pay /lesson/help, Haiku, cached).
+    On any limit or error it falls back to this lesson's own patterns. */
+ app.onclick=e=>{if(e.target.closest('.howsay'))helpSheet()};
+ function helpSheet(){const sh=document.createElement('div');sh.className='sheet';
+  const pats=[...new Set([...L.qa,...(L.own||[])].map(x=>x.pat).filter(Boolean))];
+  const fallback=msg=>`<div class="fb">${msg}</div>${pats.length?`<div class="mute" style="margin-top:8px">今課嘅句式：</div>${pats.map(x=>`<p class="en pat">${esc(x)}</p>`).join('')}`:''}`;
+  sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="How do I say this in English?"><h3 style="margin-top:0">🙋 點用英文講？</h3><p class="zh">用你自己嘅語言打你想講嘅嘢，或者問今課嘅問題。我俾你一句簡單、考試用得嘅英文。</p>
+   <textarea id="hq" maxlength="200" rows="3" style="width:100%;font-size:17px;border:1.5px solid var(--line);border-radius:12px;padding:10px" placeholder="${ZH?'例如：我喺醫院做清潔，做咗兩年':'e.g. I clean at a hospital, for two years'}"></textarea>
+   <div class="row" data-stay><button id="hgo">問 ▶</button><button class="sec" id="hx">關閉</button></div><div id="hres"></div></div>`;
+  document.body.appendChild(sh);const close=()=>{sh.remove();removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc_);
+  sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector('#hx').onclick=close;sh.querySelector('#hq').focus();
+  const out=sh.querySelector('#hres');
+  sh.querySelector('#hgo').onclick=async()=>{const ask=sh.querySelector('#hq').value.trim();if(!ask)return;const go=sh.querySelector('#hgo');go.disabled=true;out.innerHTML='<p class="mute">諗緊…</p>';
+   try{if(!window.JaemiPay||!(await JaemiPay.signedIn())){out.innerHTML=fallback(`呢個幫手要先登入 Jaemi Member。<a href="${esc(window.JaemiPay?JaemiPay.signInURL():'/member/')}">登入</a>`);return}
+    const r=await JaemiPay.post('/lesson/help',{course:'b1',lesson:L.id,ask,lang:LANG});
+    if(!r||r.refuse||!r.en){out.innerHTML=fallback('我只可以幫你講同今課有關嘅英文，或者答今課嘅問題。');return}
+    out.innerHTML=`<p class="en" style="color:var(--blue)">${esc(r.en)}</p>${ZH&&r.zh?`<p class="zh">意思：${esc(r.zh)}</p>`:''}${r.pattern?`<p class="en pat">${esc(r.pattern)}</p>`:''}${r.tip?`<div class="fb">${esc(r.tip)}</div>`:''}
+     <div class="row" data-stay><button class="sec" id="hplay">🔊 聽</button><button class="mic" id="hmic">🎤 試下講</button></div><div class="heard" id="hout"></div><div id="hsc"></div>`;
+    const en=r.en;sh.querySelector('#hplay').onclick=()=>say(en,exWho());say(en,exWho());
+    const hm=sh.querySelector('#hmic');hm.onclick=()=>listen(hm,sh.querySelector('#hout'),(t,alts)=>{const sc=Math.max(...[t,...alts].map(x=>diff(en,x).score));sh.querySelector('#hsc').innerHTML=`<div class="score">${sc}%</div><div class="fb ${sc>=70?'good':''}">${sc>=70?'講得好！記住呢句，考試用得。':'再聽一次，慢慢跟住講。'}</div>`},'🎤 再講一次');
+   }catch(e){out.innerHTML=fallback(e&&e.status===429?'今日問問題嘅次數用晒，聽日再嚟。':'幫手暫時用唔到。')}finally{go.disabled=false}}}
  const qBtn=k=>quiet?'':`<button class="sec" data-skip="${k}">唔方便講？淨係聽</button>`;
  const bindSkip=()=>{const b=document.querySelector('[data-skip]');if(b)b.onclick=()=>{if(!skipped.includes(b.dataset.skip))skipped.push(b.dataset.skip);next()}};
  let queue=null;
