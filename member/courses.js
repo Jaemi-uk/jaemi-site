@@ -88,6 +88,32 @@
           at: Math.max(0, ...Object.values(d.lessons).map((r) => r.at || 0), ...(d.mocks.map((x) => x.at || x.t || 0)))
         };
       }
+    },
+    {
+      id: "driving", live: false, icon: "🚗",
+      name: T("駕駛理論試", "Driving theory test"),
+      blurb: T("Jamcat 學車記：故事、危險感知練習同模擬試。", "Jamcat learns to drive: story episodes, hazard drills and a mock test."),
+      home: "/lab/driving/",
+      local: () => ls("jcd_prog"),
+      merge(loc, rem) {
+        const a = loc || {}, b = rem || {}, eps = Object.assign({}, a.eps || {});
+        Object.entries(b.eps || {}).forEach(([k, r]) => { const l = eps[k]; eps[k] = !l || (r.at || 0) > (l.at || 0) ? r : l; });
+        const newer = (x, y) => (x && (!y || (x.at || 0) >= (y.at || 0))) ? x : y;
+        return { eps, summary: newer(b.summary, a.summary), last: newer(b.last, a.last) };
+      },
+      started: (d) => Object.keys(d.eps).length > 0 || !!(d.summary && d.summary.done),
+      view(d) {
+        const total = (d.summary && d.summary.total) || 3;
+        const done = Object.values(d.eps).filter((e) => e && e.q && e.q[2] && e.q[0] >= e.q[2]).length;
+        let pct = Math.round(done / total * 100), doneN = done, next = { href: this.home, label: T("下一集", "Next episode") };
+        const s = d.summary;
+        if (s && typeof s.pct === "number") { pct = Math.max(0, Math.min(100, Math.round(s.pct))); doneN = s.done != null ? s.done : done; }
+        if (s && s.next && s.next.href) next = { href: s.next.href, label: ZH ? (s.next.zh || s.next.en) : (s.next.en || s.next.zh) };
+        const lastEp = Object.entries(d.eps).filter(([, e]) => e && e.q && e.q[0]).sort((x, y) => (y[1].at || 0) - (x[1].at || 0))[0];
+        const res = lastEp ? T("最近小測：第 " + (+lastEp[0] + 1) + " 集 " + lastEp[1].q[1] + "/" + lastEp[1].q[2], "Latest quiz: Episode " + (+lastEp[0] + 1) + ", " + lastEp[1].q[1] + "/" + lastEp[1].q[2]) + (lastEp[1].at ? " · " + when(lastEp[1].at) : "") : "";
+        return { pct, done: doneN, total, unit: T("集", "episodes"), next: pct >= 100 ? null : next, result: res, practise: null,
+          at: Math.max((s && s.at) || 0, ...Object.values(d.eps).map((e) => (e && e.at) || 0)) };
+      }
     }
   ];
 
