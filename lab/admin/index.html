@@ -617,10 +617,16 @@
       <div class="card"><h2>Stripe webhook events</h2><p class="note">In Stripe > Developers > Webhooks > the "jaemi-pay" destination, make sure all of these are ticked, so refunds, disputes and subscriptions made in Stripe show up here:</p><p class="mono">${s.webhook_events.map(esc).join("<br>")}</p></div>
       <form class="card" id="siF"><h2>Sites</h2><p class="note">Every Jaemi site that sells through Jaemi Pay. Products and promo codes can be tied to a site.</p><div id="siRows">${Object.entries(st.sites).map(([id, v]) => siteRow(id, v)).join("")}</div>
         ${can("settings") ? `<div class="btns"><button type="button" class="ghost" id="siAdd">Add a site</button><button>Save sites</button></div>` : ""}<div class="msg" id="siMsg"></div></form>
+      <form class="card" id="muF"><h2>Usage warnings</h2><p class="note">An alert goes out once when a paid service passes ${esc(s.media.alert_steps.replace(",", "% and "))}% of its monthly cap (once each per month). At 100% it stops by itself until next month.</p>
+        ${table([{ h: "Service", f: (r) => esc(r[0]) }, { h: "This month", num: 1, f: (r) => esc(r[1].used.toLocaleString("en-GB") + " / " + r[1].cap.toLocaleString("en-GB") + " " + r[1].unit) }, { h: "Used", f: (r) => statusPill((r[1].pct >= 80 ? "warn " : r[1].pct >= 70 ? "warn " : "ok ") + r[1].pct + "%") }], [["Examiner voice (Google TTS)", s.media.tts], ["Examiner video (Simli)", s.media.simli]])}
+        <label>Send warnings to</label><input name="to" type="email" value="${esc(s.media.alert_email_to)}" ${can("settings") ? "" : "disabled"}>
+        <p class="note">Email sending: ${s.media.email_ready ? "set up" : "not set up yet (needs the Cloudflare email binding REPORT_EMAIL with this address verified). Until then warnings show here and in the audit log, and go to the chat webhook if set."}</p>
+        ${can("settings") ? `<div class="btns"><button>Save</button></div>` : ""}<div class="msg" id="muMsg"></div></form>
       <div class="card"><h2>Examiner video (Simli)</h2><p>Lip-synced examiner face in the B1 mock. It costs money per minute, so it stays off until payments start. Learners always get the voice-only mock.</p>
         <p>Now: ${statusPill((st.settings || {}).simli_enabled === true ? "on" : "off")}</p>${can("settings") ? `<div class="btns"><button class="ghost" id="simliT">${(st.settings || {}).simli_enabled === true ? "Switch off" : "Switch on"}</button></div>` : ""}<div class="msg" id="simliMsg"></div></div>
       <div class="card"><h2>Refunds</h2><p>Learners can refund themselves for ${esc(st.refund_days)} days after buying (${st.auto_refund ? "paid back straight away" : "request goes to you"}). Change it with the Worker settings REFUND_DAYS and AUTO_REFUND.</p></div>`;
     if (!can("settings")) return;
+    $("#muF").onsubmit = busy($("#muF button"), async () => { try { await call("PUT", "/admin/features", { alert_email_to: $("#muF").to.value.trim() }); say("#muMsg", "Saved.", true); } catch (e) { say("#muMsg", e.message); } });
     const sOn = (st.settings || {}).simli_enabled === true;
     $("#simliT").onclick = busy($("#simliT"), async () => {
       if (!sOn && !(await confirmBox("Switch on the examiner video?", "Each mock with video uses paid Simli minutes (caps: 2 per learner a day, 200 a month).", "Switch on", false))) return;

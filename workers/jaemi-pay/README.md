@@ -155,3 +155,7 @@ grants by email, path and CORS checks.
   admin > Setup (setting `simli_enabled`). Caps: `SIMLI_SESSIONS_PER_DAY` (2), `SIMLI_SESSIONS_PER_MONTH` (200),
   `SIMLI_MAX_SECONDS` (900). Secrets/vars: `SIMLI_API_KEY`, `SIMLI_FACE_M`, `SIMLI_FACE_F`. The key never reaches the browser.
 - Never raise these caps without Jaemi's OK. Usage shows in admin > AI switch (providers google-tts and simli).
+- **Early warnings:** when Google TTS (or Simli) passes 70% and again 80% of its monthly cap (`USAGE_ALERT_STEPS`), one alert per
+  threshold per month goes to the "Send warnings to" address in admin > Setup (needs the Cloudflare `send_email` binding
+  `REPORT_EMAIL` with that address verified in Email Routing) and to `REPORT_WEBHOOK_URL` if set. It is also in the audit log
+  (`usage.alert`) and admin > Setup shows this month's use. The 900k-character hard stop is unchanged.

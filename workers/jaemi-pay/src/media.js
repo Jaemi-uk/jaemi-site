@@ -29,8 +29,10 @@ export async function mockTts(env, user, b) {
   const L = ledger(env), n = text.length;
   const me = await L.take({ key: `tts:${user.uid}:${today()}`, amount: n, limit: +(env.TTS_CHARS_PER_DAY || 3000), ttl_s: 172800 });
   if (!me.ok) throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will show text instead.");
-  const all = await L.take({ key: `tts:all:${month()}`, amount: n, limit: +(env.TTS_CHARS_PER_MONTH || 900000), ttl_s: 40 * 86400 });
+  const cap = +(env.TTS_CHARS_PER_MONTH || 900000);
+  const all = await L.take({ key: `tts:all:${month()}`, amount: n, limit: cap, ttl_s: 40 * 86400 });
   if (!all.ok) throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will show text instead.");
+  await usageAlert(env, "Google TTS (examiner voice)", "tts", all.n - n, all.n, cap, "characters");
   const t0 = Date.now();
   const r = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
     method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": String(env.GOOGLE_TTS_KEY).trim() },
@@ -55,8 +57,10 @@ export async function simliSession(env, user, b, paid) {
   const perDay = paid ? +(env.SIMLI_SESSIONS_PER_DAY_PAID || env.SIMLI_SESSIONS_PER_DAY || 2) : +(env.SIMLI_SESSIONS_PER_DAY || 2);
   const me = await L.take({ key: `simli:${user.uid}:${today()}`, limit: perDay, ttl_s: 172800 });
   if (!me.ok) throw fail(429, "simli_daily_limit", "Today's video mock exams are used up. You can still do the mock with voice only.");
-  const all = await L.take({ key: `simli:all:${month()}`, limit: +(env.SIMLI_SESSIONS_PER_MONTH || 200), ttl_s: 40 * 86400 });
+  const simCap = +(env.SIMLI_SESSIONS_PER_MONTH || 200);
+  const all = await L.take({ key: `simli:all:${month()}`, limit: simCap, ttl_s: 40 * 86400 });
   if (!all.ok) throw fail(429, "simli_monthly_limit", "Video mock exams are resting this month. You can still do the mock with voice only.");
+  await usageAlert(env, "Simli (examiner video)", "simli", all.n - 1, all.n, simCap, "sessions");
   const maxSeconds = Math.min(+(env.SIMLI_MAX_SECONDS || 900), 3600);
   const t0 = Date.now();
   const r = await fetch("https://api.simli.ai/compose/token", {
@@ -67,4 +71,45 @@ export async function simliSession(env, user, b, paid) {
   await L.aiLog({ tier: paid ? "paid" : "free", kind: "face", provider: "simli", model: v, ok: r.ok && !!j.session_token, tok_in: 0, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
   if (!r.ok || !j.session_token) { console.error("simli", r.status, JSON.stringify(j).slice(0, 300)); throw fail(502, "simli_error", "The examiner video is busy. You can do the mock with voice only."); }
   return { session_token: j.session_token, face, max_seconds: maxSeconds, warnings: j.warnings || [] };
+}
+
+/* ---- early warnings: one alert per threshold per month (default 70% and 80% of the monthly cap) ---- */
+export async function usageAlert(env, label, id, before, after, cap, unit) {
+  const steps = String(env.USAGE_ALERT_STEPS || "70,80").split(",").map(Number).filter((x) => x > 0 && x < 100);
+  for (const pct of steps) {
+    const line = Math.floor((cap * pct) / 100);
+    if (!(before < line && after >= line)) continue;
+    const L = ledger(env), m = month();
+    if (!(await L.take({ key: `alert:${id}:${pct}:${m}`, limit: 1, ttl_s: 40 * 86400 })).ok) continue; // already sent this month
+    const text = `Jaemi Pay warning: ${label} has used ${pct}% of this month's cap (${after.toLocaleString("en-GB")} of ${cap.toLocaleString("en-GB")} ${unit}). At 100% it stops by itself until next month. Details: https://jaemispace.com/lab/admin/#settings`;
+    const sent = await sendAlert(env, `Jaemi Pay: ${label} at ${pct}% of the monthly cap`, text);
+    await L.log({ actor: "system", type: "usage.alert", target: id, data: { pct, used: after, cap, unit, month: m, sent } });
+  }
+}
+
+export async function sendAlert(env, subject, text) {
+  const L = ledger(env), sent = [];
+  const to = (await L.getSetting({ k: "alert_email_to" })) || (await L.getSetting({ k: "report_email_to" }));
+  if (env.REPORT_EMAIL && to) {
+    try {
+      const { EmailMessage } = await import("cloudflare:email");
+      const from = env.REPORT_EMAIL_FROM || "reports@jaemispace.com";
+      const raw = [`From: Jaemi Pay <${from}>`, `To: ${to}`, `Subject: ${subject}`, `Message-ID: <${crypto.randomUUID()}@jaemispace.com>`, `Date: ${new Date().toUTCString()}`, "MIME-Version: 1.0", "Content-Type: text/plain; charset=utf-8", "", text].join("\r\n");
+      await env.REPORT_EMAIL.send(new EmailMessage(from, to, raw)); sent.push({ to: "email", ok: true });
+    } catch (e) { sent.push({ to: "email", ok: false, error: String(e.message).slice(0, 100) }); }
+  }
+  if (env.REPORT_WEBHOOK_URL) {
+    try { const r = await fetch(String(env.REPORT_WEBHOOK_URL).trim(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, content: text }) }); sent.push({ to: "webhook", ok: r.ok }); }
+    catch (e) { sent.push({ to: "webhook", ok: false }); }
+  }
+  return sent;
+}
+
+// For admin > Setup: this month's use against each media cap.
+export async function mediaUsage(env) {
+  const L = ledger(env), m = month();
+  const tts = (await L.peek({ key: `tts:all:${m}` })).n, sim = (await L.peek({ key: `simli:all:${m}` })).n;
+  const ttsCap = +(env.TTS_CHARS_PER_MONTH || 900000), simCap = +(env.SIMLI_SESSIONS_PER_MONTH || 200);
+  return { month: m, alert_steps: String(env.USAGE_ALERT_STEPS || "70,80"), alert_email_to: (await L.getSetting({ k: "alert_email_to" })) || "", email_ready: !!env.REPORT_EMAIL,
+    tts: { used: tts, cap: ttsCap, pct: Math.round((tts / ttsCap) * 1000) / 10, unit: "characters" }, simli: { used: sim, cap: simCap, pct: Math.round((sim / simCap) * 1000) / 10, unit: "sessions" } };
 }
