@@ -391,7 +391,7 @@ window.LESSONS = [
     "qzh": "你有冇去過倫敦？",
     "tip_en": "Have you ever…? asks if you have done something. Say <b>Yes, I have</b> or <b>No, I haven't</b> first, then add one more sentence. For one time in the past, use <b>went</b>.",
     "tip": "Have you ever…? 即係「你有冇試過…？」。先答 <b>Yes, I have</b> 或者 <b>No, I haven't</b>，再加多一句。講某一次幾時去，就用過去式 <b>went</b>。",
-    "pat": "Yes, I have. I went there ___. ／ No, I haven't.",
+    "pat": "Yes, I have. I went there ___. / No, I haven't.",
     "patzh_en": "Say Yes, I have, then say when you went. If you haven't been, say No, I haven't, but I'd like to go.",
     "patzh": "先答 Yes, I have，再講幾時去。未去過就答 No, I haven't, but I'd like to go.",
     "slots": [
