@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fail when a course page drifts from education/COURSE-STANDARD.md.
 
-Course pages = the paths in COURSE_PAGES plus any HTML file that uses <header class="top jx-top">.
+Course pages = the paths in COURSE_PAGES plus any HTML file with <header class="top jx-top" data-course=...>.
+Other pages may reuse the shell header without data-course (e.g. /member/courses/) and are not checked.
 Run from the repo root:  python3 .github/scripts/check_course_shell.py
 """
 import hashlib, pathlib, re, sys
@@ -30,7 +31,7 @@ for p in ROOT.rglob("*.html"):
     if rel.startswith((".git/", "node_modules/")) or rel in EXEMPT:
         continue
     try:
-        if 'class="top jx-top"' in p.read_text(encoding="utf-8", errors="ignore"):
+        if '<header class="top jx-top" data-course=' in p.read_text(encoding="utf-8", errors="ignore"):
             pages.add(rel)
     except OSError:
         pass
