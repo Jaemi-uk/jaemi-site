@@ -792,7 +792,7 @@ function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L
  <div class="card">${jam(`你已經試咗頭兩課。${what}同之後嘅課堂、Topic、題庫同 AI 模擬試，要<b>報名</b>先用得。`)}
  <ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>12 課逐句練：考官問 → 你答 → 即刻評分</li><li>六大 Conversation 題目 + 你自己嘅 Topic</li><li>AI 考官模擬試，做完話你知合唔合格同點改善</li></ul>
  ${beta?`<p style="margin-top:12px"><b>${'Beta 期間免費'+(until?`，到 ${until}`:'')}</b> · 唔使俾卡</p>`:off&&off.price?`<div class="tiles" style="margin-top:12px">
- <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} 一次過</b><span>唔係月費，唔會自動續費</span></div>
+ <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} 一次過</b><span>唔係月費，買咗永久擁有</span></div>
  <div class="tile"><span class="e" aria-hidden="true">🔒</span><b>安全付款</b><span>Apple Pay、Google Pay 或者銀行卡，經 Stripe 處理</span></div>
  <div class="tile"><span class="e" aria-hidden="true">↩️</span><b>14 日退款保證</b><span>唔啱心水，14 日內全數退款</span></div></div>`:''}
  <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':off&&off.price?`${esc(off.price)} 報名 ▶`:'報名 ▶'}</button></div></div>`;
