@@ -1,0 +1,172 @@
+// Multi-provider AI for every Jaemi feature (today: the B1 examiner). One switch, many providers.
+//
+// A "slot" is one "provider:model" or a fallback chain "a, b, c" (up to 6), tried in order when one is
+// missing its key, over its monthly cap or budget, rate-limited or down.
+//
+// Providers with the same OpenAI-style API share one adapter, so adding a new one is one line in PROVIDERS.
+// Each provider reads its own secret (e.g. OPENAI_API_KEY) that Jaemi adds in Cloudflare herself.
+// Every call is logged (tokens, time, estimated cost) in the ledger; reports show it by provider and model.
+
+import { ledger } from "./ledger.js";
+import { usageAlert, onceAlert } from "./media.js";
+
+// Cloudflare Workers AI gives 10,000 free neurons a day; we count calls as an estimate (about 20 neurons a call).
+export const waiDailyCalls = (env) => +(env.WORKERS_AI_CALLS_PER_DAY || 450);
+const day = () => new Date().toISOString().slice(0, 10);
+
+export const PROVIDERS = {
+  anthropic:   { label: "Anthropic Claude", fmt: "anthropic", key: "ANTHROPIC_API_KEY", url: "https://api.anthropic.com/v1/messages" },
+  openai:      { label: "OpenAI", fmt: "openai", key: "OPENAI_API_KEY", url: "https://api.openai.com/v1/chat/completions", json: "schema" },
+  gemini:      { label: "Google Gemini (paid plan only in UK/EU)", fmt: "gemini", key: "GEMINI_API_KEY" },
+  "workers-ai":{ label: "Cloudflare Workers AI (free daily allowance)", fmt: "workers-ai", free: true },
+  mistral:     { label: "Mistral", fmt: "openai", key: "MISTRAL_API_KEY", url: "https://api.mistral.ai/v1/chat/completions", json: "schema" },
+  groq:        { label: "Groq", fmt: "openai", key: "GROQ_API_KEY", url: "https://api.groq.com/openai/v1/chat/completions", json: "object" },
+  deepseek:    { label: "DeepSeek", fmt: "openai", key: "DEEPSEEK_API_KEY", url: "https://api.deepseek.com/chat/completions", json: "object" },
+  xai:         { label: "xAI Grok", fmt: "openai", key: "XAI_API_KEY", url: "https://api.x.ai/v1/chat/completions", json: "schema" },
+  openrouter:  { label: "OpenRouter (hundreds of models)", fmt: "openai", key: "OPENROUTER_API_KEY", url: "https://openrouter.ai/api/v1/chat/completions", json: "schema" },
+  together:    { label: "Together AI", fmt: "openai", key: "TOGETHER_API_KEY", url: "https://api.together.xyz/v1/chat/completions", json: "schema" },
+  fireworks:   { label: "Fireworks AI", fmt: "openai", key: "FIREWORKS_API_KEY", url: "https://api.fireworks.ai/inference/v1/chat/completions", json: "schema" },
+  cerebras:    { label: "Cerebras", fmt: "openai", key: "CEREBRAS_API_KEY", url: "https://api.cerebras.ai/v1/chat/completions", json: "schema" },
+  custom:      { label: "Any OpenAI-compatible API (URL in AI settings)", fmt: "openai", key: "CUSTOM_AI_API_KEY", json: "schema" },
+  off:         { label: "Off (simple examiner only)", fmt: "off", free: true },
+};
+
+const ONE_RE = /^([a-z-]+)(?::(.{2,120}))?$/;
+const MODEL_RE = /^[A-Za-z0-9@._\/:+-]{2,120}$/;
+export const splitChain = (v) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
+export function parseSpec(spec) {
+  const m = ONE_RE.exec(spec); if (!m) return null;
+  const p = PROVIDERS[m[1]]; if (!p) return null;
+  if (m[1] === "off") return m[2] ? null : { provider: "off", model: "", p };
+  if (!m[2] || !MODEL_RE.test(m[2])) return null;
+  if (m[1] === "workers-ai" && !m[2].startsWith("@cf/")) return null;
+  return { provider: m[1], model: m[2], p };
+}
+export const validSlot = (v) => { const a = splitChain(v); return a.length > 0 && a.length <= 6 && a.every((x) => parseSpec(x)); };
+
+// Which providers are ready (key present: yes/no only, never the key).
+export function providerStatus(env) {
+  return Object.entries(PROVIDERS).map(([id, p]) => ({ id, label: p.label, ready: p.fmt === "off" || (p.fmt === "workers-ai" ? !!env.AI : !!(p.key && env[p.key])), secret: p.key || null, free: !!p.free }));
+}
+
+/* ---- settings stored in the ledger (settings key "ai_limits"):
+   { monthly_calls: {openai: 5000, ...}, monthly_budget_usd: {anthropic: 20, ...},
+     prices: {"anthropic:claude-haiku-5-5": [in_usd_per_mtok, out_usd_per_mtok], ...}, custom_url: "https://..." } */
+export async function aiLimits(env) { return (await ledger(env).getSetting({ k: "ai_limits" })) || {}; }
+
+// Runs the chain. ctx = {tier: "free"|"paid", kind: "turn"|"report"|"test", overflowLimit}
+export async function runChain(env, slot, ctx, system, user, schema, maxTokens, effort) {
+  const chain = splitChain(slot), L = ledger(env), limits = await aiLimits(env);
+  let last;
+  for (let i = 0; i < chain.length; i++) {
+    const s = parseSpec(chain[i]);
+    if (!s) { last = aiErr("ai_error"); continue; }
+    if (s.provider === "off") { last = Object.assign(new Error("AI examiner is switched off."), { status: 503, code: "ai_off" }); break; }
+    if (s.p.key && !env[s.p.key]) { last = aiErr("ai_not_configured"); continue; }
+    if (s.provider === "workers-ai" && !env.AI) { last = aiErr("ai_not_configured"); continue; }
+    // Per-provider monthly caps (calls and, when prices are set, dollars).
+    const capCalls = limits.monthly_calls && limits.monthly_calls[s.provider], capUsd = limits.monthly_budget_usd && limits.monthly_budget_usd[s.provider];
+    if (capCalls != null || capUsd != null) {
+      const used = await L.aiMonth({ provider: s.provider });
+      if ((capCalls != null && used.calls >= capCalls) || (capUsd != null && used.cost_micros >= capUsd * 1e6)) { last = aiErr(ctx.tier === "free" ? "free_ai_used_up" : "ai_cap_reached"); continue; }
+    }
+    // Free learners: every paid provider counts against the monthly overflow cap (atomic, can't overshoot).
+    if (ctx.tier === "free" && !s.p.free) {
+      const m = new Date().toISOString().slice(0, 7);
+      const t = await L.take({ key: "ovf:" + m, limit: ctx.overflowLimit, ttl_s: 40 * 86400 });
+      if (!t.ok) { last = aiErr("free_ai_used_up"); continue; }
+      await usageAlert(env, "Claude for free learners (overflow cap)", "ovf", t.n - 1, t.n, ctx.overflowLimit, "AI calls");
+    }
+    if (s.provider === "workers-ai") {
+      if ((await L.peek({ key: "wai:out:" + day() })).n > 0) { last = aiErr("free_ai_used_up"); continue; } // Cloudflare said "used up" in the last 10 minutes
+      const w = await L.take({ key: "wai:" + day(), limit: 1e9, ttl_s: 172800 });
+      await usageAlert(env, "Gemma 4 free daily allowance (estimate)", "wai", w.n - 1, w.n, waiDailyCalls(env), "AI calls", "day");
+    }
+    const t0 = Date.now();
+    try {
+      const { out, usage } = await callOne(env, s, limits, system, user, schema, maxTokens, effort);
+      await logCall(env, ctx, s, true, usage, Date.now() - t0, limits);
+      return out;
+    } catch (e) {
+      await logCall(env, ctx, s, false, {}, Date.now() - t0, limits);
+      if (s.provider === "workers-ai" && e.code === "free_ai_used_up") {
+        await L.take({ key: "wai:out:" + day(), limit: 1, ttl_s: 600 }); // skip Gemma for 10 minutes, then try again
+        await onceAlert(env, "wai-out", "day", "Jaemi Pay: Gemma 4 free allowance used up today", "Cloudflare's free daily AI allowance (Gemma 4) is used up for today. Free learners get the simple examiner until 00:00 UTC.");
+      }
+      last = e;
+      if (!(e.status >= 429) || i === chain.length - 1) break;
+    }
+  }
+  throw last || aiErr("ai_error");
+}
+
+async function logCall(env, ctx, s, ok, usage, ms, limits) {
+  const price = limits.prices && limits.prices[s.provider + ":" + s.model];
+  const cost = price ? Math.round(((usage.in || 0) * price[0] + (usage.out || 0) * price[1])) : 0; // $/Mtok * tokens = micro-dollars
+  try { await ledger(env).aiLog({ tier: ctx.tier, kind: ctx.kind, provider: s.provider, model: s.model, ok, tok_in: usage.in, tok_out: usage.out, cost_micros: cost, ms }); } catch (e) { console.error("aiLog", e.message); }
+}
+
+async function callOne(env, s, limits, system, user, schema, maxTokens, effort) {
+  if (s.p.fmt === "anthropic") return claude(env, s, system, user, schema, maxTokens, effort);
+  if (s.p.fmt === "gemini") return gemini(env, s, system, user, schema, maxTokens);
+  if (s.p.fmt === "workers-ai") return workersAi(env, s, system, user, schema, maxTokens);
+  return openaiLike(env, s, limits, system, user, schema, maxTokens);
+}
+
+async function claude(env, s, system, user, schema, maxTokens, effort) {
+  const r = await fetch(s.p.url, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-api-key": String(env[s.p.key]).trim(), "anthropic-version": "2026-10-21" },
+    body: JSON.stringify({ model: s.model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }], output_config: { effort, format: { type: "json_schema", schema } } }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error("anthropic", r.status, JSON.stringify(j).slice(0, 400)); throw httpErr(r.status); }
+  if (j.stop_reason === "refusal" || j.stop_reason === "max_tokens") throw Object.assign(new Error("The AI examiner couldn't answer. Please try again."), { status: 502, code: "ai_" + j.stop_reason });
+  const text = (j.content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
+  return { out: parseAi(text), usage: { in: j.usage && j.usage.input_tokens, out: j.usage && j.usage.output_tokens } };
+}
+
+async function openaiLike(env, s, limits, system, user, schema, maxTokens) {
+  const url = s.provider === "custom" ? limits.custom_url : s.p.url;
+  if (!url || !/^https:\/\//.test(url)) throw aiErr("ai_not_configured");
+  const sys = s.p.json === "object" ? system + "\n\nReply with ONLY a JSON object matching this JSON Schema:\n" + JSON.stringify(schema) : system;
+  const body = { model: s.model, max_tokens: maxTokens, messages: [{ role: "system", content: sys }, { role: "user", content: user }],
+    response_format: s.p.json === "object" ? { type: "json_object" } : { type: "json_schema", json_schema: { name: "answer", strict: true, schema } } };
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + String(env[s.p.key]).trim() }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error(s.provider, r.status, JSON.stringify(j).slice(0, 400)); throw httpErr(r.status); }
+  const c = (j.choices || [])[0] || {};
+  return { out: parseAi((c.message && c.message.content) || ""), usage: { in: j.usage && j.usage.prompt_tokens, out: j.usage && j.usage.completion_tokens } };
+}
+
+async function gemini(env, s, system, user, schema, maxTokens) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(s.model)}:generateContent`, {
+    method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": String(env.GEMINI_API_KEY).trim() },
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: "user", parts: [{ text: user }] }],
+      generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens: maxTokens } }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error("gemini", r.status, JSON.stringify(j).slice(0, 400)); throw httpErr(r.status); }
+  const text = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || "").join("");
+  return { out: parseAi(text), usage: { in: j.usageMetadata && j.usageMetadata.promptTokenCount, out: j.usageMetadata && j.usageMetadata.candidatesTokenCount } };
+}
+
+async function workersAi(env, s, system, user, schema, maxTokens) {
+  let out;
+  try { out = await env.AI.run(s.model, { messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: schema }, max_tokens: maxTokens }); }
+  catch (e) { console.error("workers-ai", e && e.message); throw aiErr(/limit|quota|neuron/i.test(String(e && e.message)) ? "free_ai_used_up" : "ai_error"); }
+  const res = out && out.response !== undefined ? out.response : out;
+  return { out: typeof res === "string" ? parseAi(res) : res, usage: { in: out && out.usage && out.usage.prompt_tokens, out: out && out.usage && out.usage.completion_tokens } };
+}
+
+// 429 and 5xx move on to the next model in the chain; other errors stop.
+function httpErr(status) { const e = aiErr("ai_error"); e.status = status === 429 ? 429 : status >= 500 ? 502 : 400; e.code = status === 429 ? "ai_rate_limited" : "ai_error"; return e; }
+export function aiErr(code) {
+  if (code === "ai_cap_reached") return Object.assign(new Error("The AI examiner has reached this month's limit. Please try again later."), { status: 429, code });
+  const msg = code === "free_ai_used_up" ? "今日免費 AI 考官用完，聽日再試，或者報名課程用全日 AI 考官。" : code === "ai_not_configured" ? "AI examiner is not switched on yet." : "The AI examiner is busy. Please try again.";
+  return Object.assign(new Error(msg), { status: code === "free_ai_used_up" ? 429 : code === "ai_not_configured" ? 503 : 502, code });
+}
+function parseAi(text) {
+  try { return JSON.parse(String(text).trim().replace(/^```(?:json)?\s*|\s*```$/g, "")); }
+  catch { throw Object.assign(new Error("The AI examiner gave a bad answer. Please try again."), { status: 502, code: "ai_bad_json" }); }
+}

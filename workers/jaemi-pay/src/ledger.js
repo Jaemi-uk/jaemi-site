@@ -1,0 +1,557 @@
+// The Jaemi Pay ledger: one Cloudflare Durable Object with its own SQLite database.
+//
+// It is the single source of truth for orders, refunds, disputes, subscriptions, who can open which
+// course (entitlements), staff accounts, usage counters, saved reports and the audit log.
+//
+// Why a Durable Object: every request to it runs one at a time, and every operation below is fully
+// synchronous SQL, so each one is atomic. Two webhooks for the same payment, or a webhook racing the
+// learner's own "confirm" call, can never double-count or half-apply. (KV, used before, is eventually
+// consistent and has no transactions.)
+//
+// The audit log is append-only and hash-chained: each event stores the SHA-256 of the previous event's
+// hash plus its own content, so any later edit or deletion of a row breaks the chain (GET admin/audit/verify).
+//
+// The Worker talks to it with POST {op, args} (see call() at the bottom); in tests the same class runs on
+// Node's built-in SQLite.
+
+import { sha256hex } from "./sha256.js";
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
+CREATE TABLE IF NOT EXISTS events (seq INTEGER PRIMARY KEY, at TEXT NOT NULL, actor TEXT NOT NULL, type TEXT NOT NULL, site TEXT, target TEXT, data TEXT, ip TEXT, prev TEXT NOT NULL, hash TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ev_type ON events(type, seq);
+CREATE INDEX IF NOT EXISTS ev_target ON events(target, seq);
+CREATE INDEX IF NOT EXISTS ev_at ON events(at);
+CREATE TABLE IF NOT EXISTS stripe_events (id TEXT PRIMARY KEY, type TEXT, at TEXT);
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, site TEXT, uid TEXT, email TEXT, customer TEXT, product TEXT, courses TEXT, mode TEXT,
+  currency TEXT, subtotal INTEGER NOT NULL DEFAULT 0, discount INTEGER NOT NULL DEFAULT 0, tax INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0,
+  refunded INTEGER NOT NULL DEFAULT 0, promo TEXT, pi TEXT, sub TEXT, status TEXT NOT NULL, dispute TEXT, livemode INTEGER, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ord_uid ON orders(uid);
+CREATE INDEX IF NOT EXISTS ord_email ON orders(email);
+CREATE INDEX IF NOT EXISTS ord_pi ON orders(pi);
+CREATE INDEX IF NOT EXISTS ord_created ON orders(created);
+CREATE TABLE IF NOT EXISTS refunds (id TEXT PRIMARY KEY, order_id TEXT NOT NULL, amount INTEGER NOT NULL, currency TEXT, reason TEXT, status TEXT, actor TEXT, access TEXT, created TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ref_order ON refunds(order_id);
+CREATE INDEX IF NOT EXISTS ref_created ON refunds(created);
+CREATE TABLE IF NOT EXISTS disputes (id TEXT PRIMARY KEY, order_id TEXT, amount INTEGER, currency TEXT, reason TEXT, status TEXT, due_by TEXT, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS subs (id TEXT PRIMARY KEY, uid TEXT, email TEXT, site TEXT, product TEXT, courses TEXT, status TEXT, period_end TEXT, cancel_at_end INTEGER DEFAULT 0, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS ents (id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT, email TEXT, course TEXT NOT NULL, source TEXT NOT NULL, granted TEXT NOT NULL,
+  expires TEXT, revoked TEXT, suspended TEXT, note TEXT, actor TEXT, UNIQUE(source, course));
+CREATE INDEX IF NOT EXISTS ent_uid ON ents(uid);
+CREATE INDEX IF NOT EXISTS ent_email ON ents(email);
+CREATE TABLE IF NOT EXISTS members (uid TEXT PRIMARY KEY, email TEXT, first_seen TEXT, last_seen TEXT);
+CREATE INDEX IF NOT EXISTS mem_email ON members(email);
+CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS ai_calls (day TEXT, tier TEXT, kind TEXT, provider TEXT, model TEXT, ok INTEGER, calls INTEGER, tok_in INTEGER, tok_out INTEGER, cost_micros INTEGER, ms INTEGER,
+  PRIMARY KEY(day, tier, kind, provider, model, ok));
+CREATE TABLE IF NOT EXISTS staff (id TEXT PRIMARY KEY, name TEXT, role TEXT, token_hash TEXT UNIQUE, created TEXT, revoked TEXT, last_used TEXT);
+CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, period TEXT, site TEXT, created TEXT, by TEXT, data TEXT);
+CREATE TABLE IF NOT EXISTS idem (k TEXT PRIMARY KEY, at TEXT, body TEXT);
+CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT, updated TEXT, by TEXT);
+CREATE TABLE IF NOT EXISTS blocks (uid TEXT PRIMARY KEY, at TEXT NOT NULL, actor TEXT, reason TEXT);
+`;
+
+const iso = (t) => new Date(t).toISOString();
+const J = (v) => (v == null ? null : JSON.stringify(v));
+const P = (s, d = null) => { try { return s == null ? d : JSON.parse(s); } catch { return d; } };
+const bad = (code, message, status = 400) => Object.assign(new Error(message), { status, code });
+const asList = (c) => (Array.isArray(c) ? c : String(c || "").split(",")).map((x) => String(x).trim().toLowerCase()).filter(Boolean);
+const GENESIS = "0".repeat(64);
+
+export class Ledger {
+  constructor(ctx, env) {
+    this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
+    this.now = () => Date.now();
+    this.sql.exec(SCHEMA);
+  }
+
+  async fetch(req) {
+    let op, args;
+    try { ({ op, args } = await req.json()); } catch { return reply({ error: "bad_json" }, 400); }
+    if (typeof op !== "string" || op.startsWith("_") || !OPS.has(op)) return reply({ error: "bad_op", message: "Unknown ledger op " + op }, 400);
+    try {
+      // One synchronous transaction per op: all of it happens, or none of it.
+      const out = this.ctx.storage.transactionSync(() => this[op](args || {}));
+      return reply({ ok: true, result: out === undefined ? null : out });
+    } catch (e) {
+      return reply({ error: e.code || "ledger_error", message: e.message, status: e.status || 500 }, e.status && e.status < 500 ? e.status : 500);
+    }
+  }
+
+  /* ---------- small SQL helpers ---------- */
+  all(q, ...b) { return this.sql.exec(q, ...b).toArray(); }
+  one(q, ...b) { return this.all(q, ...b)[0] || null; }
+  run(q, ...b) { return this.sql.exec(q, ...b).rowsWritten; }
+  t() { return iso(this.now()); }
+
+  /* ---------- audit log ---------- */
+  _log(actor, type, target, data, extra = {}) {
+    const last = this.one("SELECT seq, hash FROM events ORDER BY seq DESC LIMIT 1");
+    const seq = last ? last.seq + 1 : 1, prev = last ? last.hash : GENESIS, at = this.t();
+    const d = J(data) || "{}", a = String(actor || "system"), tg = target == null ? "" : String(target);
+    const site = extra.site || "", ip = extra.ip || "";
+    const hash = sha256hex([prev, seq, at, a, type, site, tg, d, ip].join("|"));
+    this.run("INSERT INTO events (seq, at, actor, type, site, target, data, ip, prev, hash) VALUES (?,?,?,?,?,?,?,?,?,?)", seq, at, a, type, site, tg, d, ip, prev, hash);
+    return seq;
+  }
+  log(a) { return { seq: this._log(a.actor, a.type, a.target, a.data, { site: a.site, ip: a.ip }) }; }
+
+  events(a) {
+    const w = [], b = [];
+    if (a.type) { w.push("type LIKE ?"); b.push(String(a.type).replace(/\*$/, "%")); }
+    if (a.target) { w.push("target = ?"); b.push(String(a.target)); }
+    if (a.actor) { w.push("actor LIKE ?"); b.push(String(a.actor).replace(/\*$/, "%")); }
+    if (a.site) { w.push("site = ?"); b.push(String(a.site)); }
+    if (a.q) { w.push("(data LIKE ? OR target LIKE ? OR actor LIKE ?)"); const q = "%" + String(a.q) + "%"; b.push(q, q, q); }
+    if (a.before) { w.push("seq < ?"); b.push(+a.before); }
+    if (a.from) { w.push("at >= ?"); b.push(String(a.from)); }
+    if (a.to) { w.push("at < ?"); b.push(String(a.to)); }
+    const lim = Math.min(Math.max(+a.limit || 100, 1), 1000);
+    const rows = this.all(`SELECT * FROM events ${w.length ? "WHERE " + w.join(" AND ") : ""} ORDER BY seq DESC LIMIT ${lim}`, ...b);
+    return { events: rows.map((r) => ({ ...r, data: P(r.data, {}) })), next: rows.length === lim ? rows[rows.length - 1].seq : null };
+  }
+
+  verifyChain() {
+    let prev = GENESIS, n = 0;
+    for (const r of this.sql.exec("SELECT * FROM events ORDER BY seq")) {
+      n++;
+      if (r.prev !== prev || r.seq !== n) return { ok: false, count: n, broken_at: r.seq, reason: r.seq !== n ? "missing event before this one" : "previous hash does not match" };
+      const h = sha256hex([r.prev, r.seq, r.at, r.actor, r.type, r.site, r.target, r.data, r.ip].join("|"));
+      if (h !== r.hash) return { ok: false, count: n, broken_at: r.seq, reason: "event content was changed" };
+      prev = r.hash;
+    }
+    return { ok: true, count: n, head: prev };
+  }
+
+  /* ---------- members and access ---------- */
+
+  // Called on every /v1/me: remembers uid <-> email and hands over grants made by email before sign-up.
+  seen(a) {
+    const t = this.t(), em = a.email ? String(a.email).toLowerCase() : null;
+    const m = this.one("SELECT * FROM members WHERE uid = ?", a.uid);
+    if (!m) { this.run("INSERT INTO members (uid, email, first_seen, last_seen) VALUES (?,?,?,?)", a.uid, em, t, t); this._log("user:" + a.uid, "member.first_seen", a.uid, { email: em }); }
+    else this.run("UPDATE members SET email = COALESCE(?, email), last_seen = ? WHERE uid = ?", em, t, a.uid);
+    let claimed = 0;
+    if (em && a.verified === true) {
+      const rows = this.all("SELECT id, course FROM ents WHERE uid IS NULL AND email = ?", em);
+      if (rows.length) {
+        claimed = this.run("UPDATE ents SET uid = ? WHERE uid IS NULL AND email = ?", a.uid, em);
+        this._log("user:" + a.uid, "access.claimed", a.uid, { email: em, courses: rows.map((r) => r.course) });
+      }
+    }
+    return { ...this.access({ uid: a.uid }), claimed };
+  }
+
+  access(a) {
+    const now = this.t();
+    // paid_only: leave out free-beta enrolments (source beta:...), e.g. to pick the AI tier or to allow buying.
+    const rows = this.all(`SELECT course, source, expires FROM ents WHERE uid = ? AND revoked IS NULL AND suspended IS NULL AND (expires IS NULL OR expires > ?)${a.paid_only ? " AND source NOT LIKE 'beta:%'" : ""}`, a.uid, now);
+    const courses = {};
+    for (const r of rows) { const c = courses[r.course]; if (!c || (c.expires && (!r.expires || r.expires > c.expires))) courses[r.course] = { source: r.source, expires: r.expires }; }
+    return { uid: a.uid, courses, all: !!courses["*"] };
+  }
+
+  has(a) { const x = this.access(a); return !!(x.all || x.courses[a.course]); }
+
+  _grantRows(uid, email, courses, source, expires, note, actor) {
+    const t = this.t(); let n = 0;
+    for (const c of courses) n += this.run("INSERT OR IGNORE INTO ents (uid, email, course, source, granted, expires, note, actor) VALUES (?,?,?,?,?,?,?,?)", uid || null, email || null, c, source, t, expires || null, note || null, actor || null);
+    return n;
+  }
+
+  // Free-beta enrolment: access to the course until the beta ends, no payment. One row per learner and course.
+  enrolBeta(a) {
+    if (!a.uid || !a.course || !(Date.parse(a.until) > this.now())) throw bad("bad_enrol", "uid, course and a future end date needed.");
+    const src = "beta:" + a.uid, exp = iso(Date.parse(a.until)), t = this.t();
+    const cur = this.one("SELECT id, expires, revoked FROM ents WHERE source = ? AND course = ?", src, a.course);
+    if (cur && !cur.revoked && cur.expires >= exp) return { ok: true, already: true, until: cur.expires };
+    if (cur && cur.revoked) throw bad("enrol_removed", "Your access to this course was removed. Please contact us.", 403);
+    if (cur) this.run("UPDATE ents SET expires = ? WHERE id = ?", exp, cur.id);
+    else this.run("INSERT INTO ents (uid, email, course, source, granted, expires, note, actor) VALUES (?,?,?,?,?,?,?,?)", a.uid, a.email || null, a.course, src, t, exp, "free beta", "user:" + a.uid);
+    this._log("user:" + a.uid, "enrol.free_beta", a.uid, { course: a.course, until: exp, email: a.email || null }, { ip: a.ip, site: a.site });
+    return { ok: true, already: false, until: exp };
+  }
+  enrolments(a) {
+    const from = a.from || "0000", rows = this.all("SELECT course, COUNT(*) n, SUM(CASE WHEN expires > ? THEN 1 ELSE 0 END) active FROM ents WHERE source LIKE 'beta:%' AND revoked IS NULL AND granted >= ? GROUP BY course", this.t(), from);
+    return { enrolments: rows };
+  }
+
+  _uidFor(email) { const m = email && this.one("SELECT uid FROM members WHERE email = ? ORDER BY last_seen DESC LIMIT 1", email); return m ? m.uid : null; }
+
+  // Admin grant: {uid | email, courses, expires?, note, actor}. Works before the person signs up.
+  grant(a) {
+    const courses = asList(a.courses); if (!courses.length) throw bad("bad_courses", "courses: e.g. [\"b1\"] or [\"*\"].");
+    const email = a.email ? String(a.email).toLowerCase().trim() : null;
+    const uid = a.uid || this._uidFor(email);
+    if (!uid && !email) throw bad("no_user", "Give an email or uid.");
+    if (a.expires && !(Date.parse(a.expires) > this.now())) throw bad("bad_date", "expires must be a future date.");
+    const exp = a.expires ? iso(Date.parse(a.expires)) : null;
+    const seq = this._log(a.actor, "access.granted", uid || email, { email, courses, expires: exp, note: a.note || "" }, { ip: a.ip });
+    this._grantRows(uid, email, courses, "grant:" + seq, exp, a.note, a.actor);
+    return { ok: true, uid, email, courses, expires: exp, pending: !uid, message: uid ? "Access given." : "Saved. Access starts when this email signs in to Jaemi Member." };
+  }
+
+  // Admin revoke: removes every active source of these courses (orders, grants, subscriptions).
+  revoke(a) {
+    const courses = asList(a.courses); if (!courses.length) throw bad("bad_courses", "courses: e.g. [\"b1\"].");
+    const email = a.email ? String(a.email).toLowerCase().trim() : null;
+    const uid = a.uid || this._uidFor(email);
+    if (!uid && !email) throw bad("no_user", "Give an email or uid.");
+    const t = this.t(), marks = courses.map(() => "?").join(",");
+    const n = uid
+      ? this.run(`UPDATE ents SET revoked = ?, note = COALESCE(note,'') || ? WHERE uid = ? AND course IN (${marks}) AND revoked IS NULL`, t, " | revoked: " + (a.note || ""), uid, ...courses)
+      : this.run(`UPDATE ents SET revoked = ? WHERE uid IS NULL AND email = ? AND course IN (${marks}) AND revoked IS NULL`, t, email, ...courses);
+    this._log(a.actor, "access.revoked", uid || email, { email, courses, rows: n, note: a.note || "" }, { ip: a.ip });
+    return { ok: true, uid, email, courses, removed: n };
+  }
+
+  /* ---------- orders ---------- */
+
+  // Records a paid Checkout Session once, whoever reports it first (learner's confirm call, webhook, reconciliation).
+  recordOrder(o) {
+    if (!/^cs_/.test(o.id || "")) throw bad("bad_order", "Order id must be a Checkout Session id.");
+    const courses = asList(o.courses); if (!o.uid || !courses.length) throw bad("bad_order", "Order needs uid and courses.");
+    const t = this.t();
+    const n = this.run(`INSERT OR IGNORE INTO orders (id, site, uid, email, customer, product, courses, mode, currency, subtotal, discount, tax, total, promo, pi, sub, status, livemode, created, updated)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.id, o.site || "education", o.uid, o.email ? String(o.email).toLowerCase() : null, o.customer || null, o.product || null, courses.join(","), o.mode || "payment",
+      (o.currency || "gbp").toLowerCase(), o.subtotal | 0, o.discount | 0, o.tax | 0, o.total | 0, o.promo || null, o.pi || null, o.sub || null, "paid", o.livemode ? 1 : 0, o.created || t, t);
+    if (!n) return { created: false, order: this.order({ id: o.id }).order };
+    const exp = o.sub ? null : null; // subscriptions get their own rows (sub:<id>) with an end date
+    if (!o.sub) this._grantRows(o.uid, o.email, courses, "order:" + o.id, exp, o.product, o.via || "stripe");
+    this._log(o.via || "stripe", "order.paid", o.id, { uid: o.uid, email: o.email || null, product: o.product, courses, total: o.total | 0, discount: o.discount | 0, currency: o.currency, promo: o.promo || null, site: o.site || "education" }, { site: o.site || "education" });
+    return { created: true, order: this.order({ id: o.id }).order };
+  }
+
+  order(a) {
+    const o = this.one("SELECT * FROM orders WHERE id = ?", String(a.id || ""));
+    if (!o) return { order: null };
+    return { order: o, refunds: this.all("SELECT * FROM refunds WHERE order_id = ? ORDER BY created", o.id), disputes: this.all("SELECT * FROM disputes WHERE order_id = ?", o.id),
+      access: this.all("SELECT course, source, expires, revoked, suspended FROM ents WHERE source IN (?, ?)", "order:" + o.id, "sub:" + (o.sub || "-")),
+      timeline: this.all("SELECT seq, at, actor, type, data FROM events WHERE target = ? ORDER BY seq", o.id).map((r) => ({ ...r, data: P(r.data, {}) })) };
+  }
+
+  orderByPi(a) { return this.one("SELECT * FROM orders WHERE pi = ?", String(a.pi || "")); }
+
+  orders(a) {
+    const w = [], b = [];
+    if (a.q) { const q = "%" + String(a.q).toLowerCase() + "%"; w.push("(lower(email) LIKE ? OR id LIKE ? OR uid LIKE ? OR product LIKE ? OR pi LIKE ?)"); b.push(q, q, q, q, q); }
+    if (a.status) { w.push("status = ?"); b.push(a.status); }
+    if (a.disputed) w.push("dispute IS NOT NULL");
+    if (a.site) { w.push("site = ?"); b.push(a.site); }
+    if (a.product) { w.push("product = ?"); b.push(a.product); }
+    if (a.uid) { w.push("uid = ?"); b.push(a.uid); }
+    if (a.from) { w.push("created >= ?"); b.push(a.from); }
+    if (a.to) { w.push("created < ?"); b.push(a.to); }
+    const lim = Math.min(Math.max(+a.limit || 50, 1), 500), off = Math.max(+a.offset || 0, 0);
+    const where = w.length ? "WHERE " + w.join(" AND ") : "";
+    return { total: this.one(`SELECT COUNT(*) n FROM orders ${where}`, ...b).n, orders: this.all(`SELECT * FROM orders ${where} ORDER BY created DESC LIMIT ${lim} OFFSET ${off}`, ...b) };
+  }
+
+  /* ---------- refunds ---------- */
+
+  // A refund we made (admin or the learner's own money-back request), recorded with Stripe's refund id.
+  // removeAccess: "auto" (full refund removes it, partial keeps it), "yes" or "no".
+  refund(a) {
+    const o = this.one("SELECT * FROM orders WHERE id = ?", a.order_id);
+    if (!o) throw bad("not_found", "No such order.", 404);
+    const amt = a.amount | 0;
+    if (amt < 0 || amt > o.total - o.refunded) throw bad("bad_amount", `Refund must be between £0 and what is left (${o.total - o.refunded}p).`);
+    const rid = a.refund_id || (amt === 0 ? "free_" + o.id + "_" + (this.one("SELECT COUNT(*) n FROM refunds WHERE order_id = ?", o.id).n + 1) : null);
+    if (!rid) throw bad("no_refund_id", "Missing Stripe refund id.");
+    const fresh = this.run("INSERT OR IGNORE INTO refunds (id, order_id, amount, currency, reason, status, actor, access, created) VALUES (?,?,?,?,?,?,?,?,?)",
+      rid, o.id, amt, o.currency, a.reason || "requested_by_customer", a.status || "succeeded", a.actor || "system", a.remove_access || "auto", this.t());
+    if (!fresh) return { duplicate: true, ...this.order({ id: o.id }) };
+    return this._afterRefund(o, a.actor, a.remove_access || "auto", rid, amt, a.reason, a.ip);
+  }
+
+  _afterRefund(o, actor, policy, rid, amt, reason, ip) {
+    const refunded = this.one("SELECT COALESCE(SUM(amount),0) s FROM refunds WHERE order_id = ? AND status != 'failed'", o.id).s;
+    const full = refunded >= o.total;
+    const status = full ? "refunded" : refunded > 0 ? "partially_refunded" : o.status;
+    this.run("UPDATE orders SET refunded = ?, status = ?, updated = ? WHERE id = ?", refunded, status, this.t(), o.id);
+    const remove = policy === "yes" || (policy === "auto" && full);
+    if (remove) this.run("UPDATE ents SET revoked = ? WHERE source = ? AND revoked IS NULL", this.t(), "order:" + o.id);
+    this._log(actor || "stripe", "order.refunded", o.id, { refund: rid, amount: amt, refunded_total: refunded, full, access_removed: remove, reason: reason || "" }, { site: o.site, ip });
+    return { ok: true, full, access_removed: remove, ...this.order({ id: o.id }) };
+  }
+
+  // charge.refunded from Stripe (dashboard refunds included): make our refunds match Stripe's list exactly.
+  syncRefunds(a) {
+    const o = a.order_id ? this.one("SELECT * FROM orders WHERE id = ?", a.order_id) : this.one("SELECT * FROM orders WHERE pi = ?", a.pi || "");
+    if (!o) return { ok: false, unknown: true };
+    let changed = 0, last = null;
+    for (const r of a.refunds || []) {
+      const ex = this.one("SELECT * FROM refunds WHERE id = ?", r.id);
+      if (!ex) { this.run("INSERT INTO refunds (id, order_id, amount, currency, reason, status, actor, access, created) VALUES (?,?,?,?,?,?,?,?,?)", r.id, o.id, r.amount | 0, o.currency, r.reason || "stripe", r.status || "succeeded", "stripe", "auto", r.created || this.t()); changed++; last = r; }
+      else if (ex.status !== (r.status || "succeeded")) { this.run("UPDATE refunds SET status = ? WHERE id = ?", r.status, r.id); changed++; last = r; }
+    }
+    if (!changed) return { ok: true, changed: 0 };
+    return this._afterRefund(o, "stripe", "auto", last.id, last.amount | 0, "stripe:" + (last.reason || "refund"));
+  }
+
+  /* ---------- disputes (chargebacks) ---------- */
+
+  // Upsert from charge.dispute.* events. Opening suspends access; won restores it; lost removes it.
+  dispute(a) {
+    const o = a.order_id ? this.one("SELECT * FROM orders WHERE id = ?", a.order_id) : this.one("SELECT * FROM orders WHERE pi = ?", a.pi || "");
+    const t = this.t(), ex = this.one("SELECT * FROM disputes WHERE id = ?", a.id);
+    if (ex && ex.status === a.status) return { ok: true, unchanged: true };
+    if (ex) this.run("UPDATE disputes SET status = ?, due_by = COALESCE(?, due_by), updated = ? WHERE id = ?", a.status, a.due_by || null, t, a.id);
+    else this.run("INSERT INTO disputes (id, order_id, amount, currency, reason, status, due_by, created, updated) VALUES (?,?,?,?,?,?,?,?,?)", a.id, o ? o.id : null, a.amount | 0, a.currency || null, a.reason || null, a.status, a.due_by || null, t, t);
+    if (o) {
+      this.run("UPDATE orders SET dispute = ?, updated = ? WHERE id = ?", a.status, t, o.id);
+      const src = "order:" + o.id;
+      if (a.status === "won" || a.status === "warning_closed") this.run("UPDATE ents SET suspended = NULL WHERE source = ? AND suspended = ?", src, a.id);
+      else if (a.status === "lost") this.run("UPDATE ents SET revoked = ?, suspended = NULL WHERE source = ? AND revoked IS NULL", t, src);
+      else this.run("UPDATE ents SET suspended = ? WHERE source = ? AND revoked IS NULL AND suspended IS NULL", a.id, src);
+    }
+    this._log("stripe", "dispute." + a.status, o ? o.id : a.id, { dispute: a.id, amount: a.amount | 0, reason: a.reason || null, due_by: a.due_by || null }, { site: o ? o.site : "" });
+    return { ok: true, order: o ? o.id : null };
+  }
+
+  disputesList() { return { disputes: this.all("SELECT d.*, o.email, o.product FROM disputes d LEFT JOIN orders o ON o.id = d.order_id ORDER BY d.created DESC LIMIT 200") }; }
+
+  /* ---------- subscriptions ---------- */
+
+  // Upsert from checkout (mode subscription) and customer.subscription.* / invoice.* events.
+  // Access runs to the end of the paid period plus a grace period while Stripe retries a failed card.
+  sub(a) {
+    const t = this.t(), ex = this.one("SELECT * FROM subs WHERE id = ?", a.id);
+    const courses = asList(a.courses || (ex && ex.courses)); const uid = a.uid || (ex && ex.uid);
+    if (!uid) return { ok: false, unknown: true };
+    const graceDays = a.grace_days == null ? 3 : +a.grace_days;
+    const end = a.period_end ? iso(Date.parse(a.period_end) + graceDays * 864e5) : null;
+    if (ex) this.run("UPDATE subs SET status = ?, period_end = COALESCE(?, period_end), cancel_at_end = ?, updated = ? WHERE id = ?", a.status, a.period_end || null, a.cancel_at_end ? 1 : 0, t, a.id);
+    else this.run("INSERT INTO subs (id, uid, email, site, product, courses, status, period_end, cancel_at_end, created, updated) VALUES (?,?,?,?,?,?,?,?,?,?,?)", a.id, uid, a.email || null, a.site || "education", a.product || null, courses.join(","), a.status, a.period_end || null, a.cancel_at_end ? 1 : 0, t, t);
+    const src = "sub:" + a.id;
+    const live = ["active", "trialing", "past_due"].includes(a.status);
+    if (live) {
+      this._grantRows(uid, a.email, courses, src, end, a.product, "stripe");
+      if (end) this.run("UPDATE ents SET expires = ?, revoked = NULL WHERE source = ?", end, src);
+    } else this.run("UPDATE ents SET expires = ? WHERE source = ? AND (expires IS NULL OR expires > ?)", t, src, t);
+    if (!ex || ex.status !== a.status || (a.period_end && ex.period_end !== a.period_end) || (!!ex.cancel_at_end !== !!a.cancel_at_end))
+      this._log("stripe", "subscription." + a.status, a.id, { uid, courses, period_end: a.period_end || null, cancel_at_end: !!a.cancel_at_end, note: a.note || "" }, { site: a.site || (ex && ex.site) || "" });
+    return { ok: true };
+  }
+
+  subsList(a) { return { subscriptions: this.all(`SELECT * FROM subs ${a.status ? "WHERE status = ?" : ""} ORDER BY updated DESC LIMIT 500`, ...(a.status ? [a.status] : [])) }; }
+  subGet(a) { return this.one("SELECT * FROM subs WHERE id = ?", a.id); }
+
+  /* ---------- customers ---------- */
+
+  customer(a) {
+    const email = a.email ? String(a.email).toLowerCase().trim() : null;
+    const uid = a.uid || this._uidFor(email);
+    const ents = this.all("SELECT * FROM ents WHERE " + (uid ? "uid = ? OR (uid IS NULL AND email = ?)" : "uid IS NULL AND email = ?") + " ORDER BY granted DESC", ...(uid ? [uid, email || ""] : [email || ""]));
+    return {
+      found: !!uid, uid, email: email || (uid && (this.one("SELECT email FROM members WHERE uid = ?", uid) || {}).email) || null,
+      member: uid ? this.one("SELECT * FROM members WHERE uid = ?", uid) : null,
+      access: uid ? this.access({ uid }) : null, ents,
+      orders: this.all("SELECT * FROM orders WHERE " + (uid ? "uid = ?" : "email = ?") + " ORDER BY created DESC", uid || email || ""),
+      subscriptions: uid ? this.all("SELECT * FROM subs WHERE uid = ?", uid) : [],
+      events: this.all("SELECT seq, at, actor, type, target, data FROM events WHERE target IN (?, ?) OR data LIKE ? ORDER BY seq DESC LIMIT 100", uid || "-", email || "-", email ? "%" + email + "%" : "-").map((r) => ({ ...r, data: P(r.data, {}) })),
+    };
+  }
+
+  members(a) {
+    const q = a.q ? "%" + String(a.q).toLowerCase() + "%" : null;
+    return { members: this.all(`SELECT m.*, (SELECT COUNT(*) FROM orders o WHERE o.uid = m.uid) orders FROM members m ${q ? "WHERE lower(m.email) LIKE ? OR m.uid LIKE ?" : ""} ORDER BY last_seen DESC LIMIT 200`, ...(q ? [q, q] : [])) };
+  }
+
+  /* ---------- Stripe event de-duplication ---------- */
+  stripeSeen(a) { return !!this.one("SELECT 1 x FROM stripe_events WHERE id = ?", a.id); }
+  stripeDone(a) { this.run("INSERT OR IGNORE INTO stripe_events (id, type, at) VALUES (?,?,?)", a.id, a.type, this.t()); return true; }
+
+  /* ---------- counters (hard caps for AI use) ---------- */
+
+  // Atomically add `amount` (default 1) to a counter unless that would pass the limit. {key, limit, amount, ttl_s}
+  take(a) {
+    const t = this.t();
+    if (Math.random() < 0.01) this.run("DELETE FROM counters WHERE exp < ?", t);
+    const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key);
+    const n = c && c.exp > t ? c.n : 0, add = Math.max(1, a.amount | 0);
+    if (n + add > a.limit) return { ok: false, n, limit: a.limit };
+    this.run("INSERT INTO counters (k, n, exp) VALUES (?,?,?) ON CONFLICT(k) DO UPDATE SET n = excluded.n, exp = CASE WHEN counters.exp > ? THEN counters.exp ELSE excluded.exp END", a.key, n + add, iso(this.now() + (a.ttl_s || 86400) * 1000), t);
+    return { ok: true, n: n + add, limit: a.limit };
+  }
+  peek(a) { const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key); return { n: c && c.exp > this.t() ? c.n : 0 }; }
+
+  /* ---------- abuse guard: blocked accounts and top users ---------- */
+  block(a) {
+    if (!a.uid) throw bad("bad_uid", "uid needed.");
+    this.run("INSERT INTO blocks (uid, at, actor, reason) VALUES (?,?,?,?) ON CONFLICT(uid) DO UPDATE SET at = excluded.at, actor = excluded.actor, reason = excluded.reason", a.uid, this.t(), a.actor || "system", a.reason || "");
+    this._log(a.actor || "system", "member.blocked", a.uid, { reason: a.reason || "" }, { ip: a.ip });
+    return true;
+  }
+  unblock(a) {
+    const n = this.sql.exec("DELETE FROM blocks WHERE uid = ?", a.uid).rowsWritten;
+    if (n) this._log(a.actor || "system", "member.unblocked", a.uid, {}, { ip: a.ip });
+    return n > 0;
+  }
+  isBlocked(a) { return !!this.one("SELECT 1 x FROM blocks WHERE uid = ?", a.uid); }
+  blocksList() { return { blocks: this.all("SELECT b.*, m.email FROM blocks b LEFT JOIN members m ON m.uid = b.uid ORDER BY b.at DESC LIMIT 500") }; }
+  // This month's heaviest users of the mock exam (counters mock:mon:<uid>:<month>), with today's AI turns and voice use.
+  topUsers(a) {
+    const month = a.month || this.t().slice(0, 7), day = this.t().slice(0, 10), t = this.t();
+    const n = (k) => { const c = this.one("SELECT n, exp FROM counters WHERE k = ?", k); return c && c.exp > t ? c.n : 0; };
+    const rows = this.all("SELECT k, n FROM counters WHERE k LIKE ? AND exp > ? ORDER BY n DESC LIMIT ?", "mock:mon:%:" + month, t, Math.min(+a.limit || 50, 200)).map((r) => {
+      const uid = r.k.slice(9, -(month.length + 1));
+      const m = this.one("SELECT email, first_seen, last_seen FROM members WHERE uid = ?", uid) || {};
+      return { uid, email: m.email || null, mocks_month: r.n, mocks_today: n(`mock:day:${uid}:${day}`), turns_today: n(`use:turn:${uid}:${day}`), tts_today: n(`tts:${uid}:${day}`),
+        hit_days: this.one("SELECT COUNT(*) c FROM counters WHERE k LIKE ? AND exp > ?", `hit:${uid}:%`, t).c,
+        first_seen: m.first_seen || null, last_seen: m.last_seen || null, blocked: !!this.one("SELECT 1 x FROM blocks WHERE uid = ?", uid),
+        paid: !!this.one("SELECT 1 x FROM ents WHERE uid = ? AND revoked IS NULL AND suspended IS NULL AND (expires IS NULL OR expires > ?)", uid, t) };
+    });
+    const ips = this.all("SELECT k, n FROM counters WHERE k LIKE 'ipn:%' AND exp > ? ORDER BY n DESC LIMIT 20", t).map((r) => { const m = r.k.split(":"); return { ip: m[1], day: m[2], accounts: r.n }; });
+    return { month, users: rows, busy_ips: ips, blocked: this.all("SELECT b.*, m.email FROM blocks b LEFT JOIN members m ON m.uid = b.uid ORDER BY b.at DESC LIMIT 200") };
+  }
+
+  /* ---------- AI usage ---------- */
+  aiLog(a) {
+    const day = this.t().slice(0, 10);
+    this.run(`INSERT INTO ai_calls (day, tier, kind, provider, model, ok, calls, tok_in, tok_out, cost_micros, ms) VALUES (?,?,?,?,?,?,1,?,?,?,?)
+      ON CONFLICT(day, tier, kind, provider, model, ok) DO UPDATE SET calls = calls + 1, tok_in = tok_in + excluded.tok_in, tok_out = tok_out + excluded.tok_out, cost_micros = cost_micros + excluded.cost_micros, ms = ms + excluded.ms`,
+      day, a.tier, a.kind, a.provider, a.model, a.ok ? 1 : 0, a.tok_in | 0, a.tok_out | 0, a.cost_micros | 0, a.ms | 0);
+    return true;
+  }
+  aiStats(a) {
+    const from = a.from || this.t().slice(0, 7) + "-01", to = a.to || "9999";
+    return {
+      from, to,
+      by_model: this.all("SELECT provider, model, tier, SUM(calls) calls, SUM(CASE WHEN ok=0 THEN calls ELSE 0 END) errors, SUM(tok_in) tok_in, SUM(tok_out) tok_out, SUM(cost_micros) cost_micros, CAST(SUM(ms) AS REAL)/MAX(SUM(calls),1) avg_ms FROM ai_calls WHERE day >= ? AND day < ? GROUP BY provider, model, tier ORDER BY calls DESC", from, to),
+      by_day: this.all("SELECT day, SUM(calls) calls, SUM(cost_micros) cost_micros FROM ai_calls WHERE day >= ? AND day < ? GROUP BY day ORDER BY day", from, to),
+    };
+  }
+  aiMonth(a) {
+    const m = (a.month || this.t().slice(0, 7)) + "-";
+    return this.one("SELECT COALESCE(SUM(calls),0) calls, COALESCE(SUM(cost_micros),0) cost_micros FROM ai_calls WHERE day LIKE ? AND provider = ?", m + "%", a.provider);
+  }
+
+  /* ---------- settings ---------- */
+  getSetting(a) { const r = this.one("SELECT v FROM settings WHERE k = ?", a.k); return r ? P(r.v) : null; }
+  settingsAll() { return Object.fromEntries(this.all("SELECT k, v FROM settings").map((r) => [r.k, P(r.v)])); }
+  setSetting(a) {
+    const before = this.getSetting(a);
+    this.run("INSERT INTO settings (k, v, updated, by) VALUES (?,?,?,?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated = excluded.updated, by = excluded.by", a.k, J(a.v), this.t(), a.actor || "");
+    this._log(a.actor, "settings.changed", a.k, { before, after: a.v }, { ip: a.ip });
+    return a.v;
+  }
+
+  /* ---------- staff (extra admin logins with roles) ---------- */
+  staffAdd(a) {
+    if (!/^[a-f0-9]{64}$/.test(a.token_hash || "")) throw bad("bad_hash", "token_hash must be a SHA-256 hex.");
+    const id = "stf_" + a.token_hash.slice(0, 10);
+    this.run("INSERT INTO staff (id, name, role, token_hash, created) VALUES (?,?,?,?,?)", id, String(a.name || "staff").slice(0, 60), a.role, a.token_hash, this.t());
+    this._log(a.actor, "staff.added", id, { name: a.name, role: a.role }, { ip: a.ip });
+    return { id, name: a.name, role: a.role };
+  }
+  staffList() { return { staff: this.all("SELECT id, name, role, created, revoked, last_used FROM staff ORDER BY created DESC") }; }
+  staffRevoke(a) { const n = this.run("UPDATE staff SET revoked = ? WHERE id = ? AND revoked IS NULL", this.t(), a.id); if (n) this._log(a.actor, "staff.revoked", a.id, {}, { ip: a.ip }); return { ok: !!n }; }
+  staffByHash(a) {
+    const s = this.one("SELECT id, name, role FROM staff WHERE token_hash = ? AND revoked IS NULL", a.token_hash);
+    if (s) this.run("UPDATE staff SET last_used = ? WHERE id = ?", this.t(), s.id);
+    return s;
+  }
+
+  /* ---------- idempotency for admin writes ---------- */
+  idemGet(a) { const r = this.one("SELECT body FROM idem WHERE k = ?", a.k); return r ? P(r.body) : null; }
+  idemPut(a) { this.run("DELETE FROM idem WHERE at < ?", iso(this.now() - 2 * 864e5)); this.run("INSERT OR IGNORE INTO idem (k, at, body) VALUES (?,?,?)", a.k, this.t(), J(a.body)); return true; }
+
+  /* ---------- reports ---------- */
+
+  // Money summary for [from, to): sales by when they were paid, refunds by when they were made (cash basis).
+  summary(a) {
+    const from = a.from, to = a.to, site = a.site && a.site !== "*" ? a.site : null;
+    const sw = site ? " AND site = ?" : "", sb = site ? [site] : [];
+    const sales = this.all(`SELECT currency, COUNT(*) orders, SUM(subtotal) gross, SUM(discount) discounts, SUM(tax) tax, SUM(total) collected, SUM(CASE WHEN total = 0 THEN 1 ELSE 0 END) free_orders
+      FROM orders WHERE created >= ? AND created < ?${sw} GROUP BY currency`, from, to, ...sb);
+    const refunds = this.all(`SELECT r.currency, COUNT(*) n, SUM(r.amount) amount FROM refunds r JOIN orders o ON o.id = r.order_id
+      WHERE r.created >= ? AND r.created < ? AND r.status != 'failed'${site ? " AND o.site = ?" : ""} GROUP BY r.currency`, from, to, ...sb);
+    const cur = {};
+    for (const s of sales) cur[s.currency] = { ...s, refunds: 0, refund_count: 0 };
+    for (const r of refunds) { cur[r.currency] = cur[r.currency] || { currency: r.currency, orders: 0, gross: 0, discounts: 0, tax: 0, collected: 0, free_orders: 0 }; cur[r.currency].refunds = r.amount; cur[r.currency].refund_count = r.n; }
+    for (const c of Object.values(cur)) c.net = c.collected - c.refunds;
+    const q = (sel, grp) => this.all(`SELECT ${sel}, currency, COUNT(*) orders, SUM(total) collected, SUM(discount) discounts, SUM(refunded) refunded FROM orders WHERE created >= ? AND created < ?${sw} GROUP BY ${grp}, currency ORDER BY collected DESC`, from, to, ...sb);
+    return {
+      from, to, site: site || "*",
+      totals: Object.values(cur),
+      by_product: q("product", "product"),
+      by_site: q("site", "site"),
+      by_promo: q("COALESCE(promo, '(none)') promo", "promo"),
+      by_day: this.all(`SELECT substr(created,1,10) day, currency, COUNT(*) orders, SUM(total) collected FROM orders WHERE created >= ? AND created < ?${sw} GROUP BY day, currency ORDER BY day`, from, to, ...sb),
+      refunds_list: this.all(`SELECT r.*, o.email, o.product FROM refunds r JOIN orders o ON o.id = r.order_id WHERE r.created >= ? AND r.created < ?${site ? " AND o.site = ?" : ""} ORDER BY r.created`, from, to, ...sb),
+      disputes_opened: this.one("SELECT COUNT(*) n, COALESCE(SUM(amount),0) amount FROM disputes WHERE created >= ? AND created < ?", from, to),
+      open_disputes: this.all("SELECT * FROM disputes WHERE status NOT IN ('won','lost','warning_closed') ORDER BY due_by"),
+      new_members: this.one("SELECT COUNT(*) n FROM members WHERE first_seen >= ? AND first_seen < ?", from, to).n,
+      grants: this.one("SELECT COUNT(*) n FROM events WHERE type = 'access.granted' AND at >= ? AND at < ?", from, to).n,
+      subscriptions: this.all("SELECT status, COUNT(*) n FROM subs GROUP BY status"),
+      ai: this.all("SELECT provider, model, SUM(calls) calls, SUM(CASE WHEN ok=0 THEN calls ELSE 0 END) errors, SUM(tok_in) tok_in, SUM(tok_out) tok_out, SUM(cost_micros) cost_micros FROM ai_calls WHERE day >= ? AND day < ? GROUP BY provider, model ORDER BY calls DESC", from.slice(0, 10), to.slice(0, 10)),
+    };
+  }
+
+  ordersBetween(a) { return this.all("SELECT * FROM orders WHERE created >= ? AND created < ? ORDER BY created", a.from, a.to); }
+  refundsFor(a) { return this.all("SELECT * FROM refunds WHERE order_id = ?", a.order_id); }
+
+  saveReport(a) {
+    this.run("INSERT INTO reports (kind, period, site, created, by, data) VALUES (?,?,?,?,?,?)", a.kind, a.period, a.site || "*", this.t(), a.by || "", J(a.data));
+    const id = this.one("SELECT last_insert_rowid() id").id;
+    this._log(a.by || "system", "report.created", "report:" + id, { kind: a.kind, period: a.period, site: a.site || "*" });
+    return { id };
+  }
+  reportsList(a) { return { reports: this.all(`SELECT id, kind, period, site, created, by FROM reports ${a.kind ? "WHERE kind = ?" : ""} ORDER BY id DESC LIMIT 200`, ...(a.kind ? [a.kind] : [])) }; }
+  reportGet(a) { const r = this.one("SELECT * FROM reports WHERE id = ?", +a.id); return r ? { ...r, data: P(r.data) } : null; }
+  hasReport(a) { return !!this.one("SELECT 1 x FROM reports WHERE kind = ? AND period = ? AND site = ?", a.kind, a.period, a.site || "*"); }
+
+  /* ---------- overview for the admin home page ---------- */
+  overview() {
+    const now = this.now(), d30 = iso(now - 30 * 864e5), d7 = iso(now - 7 * 864e5), today = this.t().slice(0, 10);
+    const money = (from) => this.all("SELECT currency, COUNT(*) orders, COALESCE(SUM(total),0) collected, COALESCE(SUM(refunded),0) refunded FROM orders WHERE created >= ? GROUP BY currency", from);
+    return {
+      today: money(today), last7: money(d7), last30: money(d30),
+      members: this.one("SELECT COUNT(*) n FROM members").n,
+      members_30: this.one("SELECT COUNT(*) n FROM members WHERE first_seen >= ?", d30).n,
+      paying: this.one("SELECT COUNT(DISTINCT uid) n FROM ents WHERE revoked IS NULL AND source NOT LIKE 'grant:%' AND source NOT LIKE 'beta:%'").n,
+      open_disputes: this.all("SELECT * FROM disputes WHERE status NOT IN ('won','lost','warning_closed') ORDER BY due_by"),
+      active_subs: this.one("SELECT COUNT(*) n FROM subs WHERE status IN ('active','trialing','past_due')").n,
+      past_due_subs: this.one("SELECT COUNT(*) n FROM subs WHERE status = 'past_due'").n,
+      pending_grants: this.one("SELECT COUNT(*) n FROM ents WHERE uid IS NULL AND revoked IS NULL").n,
+      last_reconcile: this.reportGet({ id: (this.one("SELECT id FROM reports WHERE kind = 'reconcile' ORDER BY id DESC LIMIT 1") || {}).id || 0 }),
+      by_day: this.all("SELECT substr(created,1,10) day, currency, COUNT(*) orders, SUM(total) collected FROM orders WHERE created >= ? GROUP BY day, currency ORDER BY day", d30),
+      recent: this.all("SELECT seq, at, actor, type, target, data FROM events ORDER BY seq DESC LIMIT 15").map((r) => ({ ...r, data: P(r.data, {}) })),
+      chain: { events: this.one("SELECT COUNT(*) n FROM events").n },
+    };
+  }
+
+  /* ---------- one-off import of the old KV records ---------- */
+  importLegacy(a) {
+    let orders = 0, ents = 0;
+    for (const s of a.sales || []) {
+      if (!s || !/^cs_/.test(s.id || "") || !s.uid) continue;
+      const n = this.run(`INSERT OR IGNORE INTO orders (id, site, uid, email, product, courses, mode, currency, subtotal, discount, tax, total, refunded, pi, status, created, updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        s.id, "education", s.uid, s.email || null, s.product || null, asList(s.courses).join(","), "payment", s.currency || "gbp", s.amount | 0, 0, 0, s.amount | 0, s.status === "refunded" ? s.amount | 0 : 0, s.pi || null, s.status || "paid", s.at || this.t(), this.t());
+      if (n) { orders++; if (!s.status) ents += this._grantRows(s.uid, s.email, asList(s.courses), "order:" + s.id, null, s.product, "import"); }
+    }
+    for (const e of a.ents || []) for (const [c, v] of Object.entries((e && e.courses) || {})) {
+      if (v && String(v.how || "").startsWith("stripe:")) continue; // covered by the order above
+      ents += this.run("INSERT OR IGNORE INTO ents (uid, email, course, source, granted, note, actor) VALUES (?,?,?,?,?,?,?)", e.uid || null, e.email || null, c, "legacy:" + (e.uid || e.email), (v && v.at) || this.t(), (v && v.how) || "", "import");
+    }
+    this._log(a.actor || "system", "legacy.imported", "kv", { orders, ents });
+    return { orders, ents };
+  }
+}
+
+const OPS = new Set(Object.getOwnPropertyNames(Ledger.prototype).filter((k) => k !== "constructor" && k !== "fetch" && !["all", "one", "run", "t"].includes(k)));
+const reply = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
+
+// Worker side: ledger(env).op(args)
+export function ledger(env) {
+  const stub = env.LEDGER.get(env.LEDGER.idFromName("main"));
+  return new Proxy({}, {
+    get: (_, op) => async (args = {}) => {
+      const r = await stub.fetch("https://ledger/", { method: "POST", body: JSON.stringify({ op, args }) });
+      const j = await r.json();
+      if (!j.ok) throw Object.assign(new Error(j.message || j.error), { status: j.status || r.status, code: j.error });
+      return j.result;
+    },
+  });
+}

@@ -2,173 +2,717 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Jaemi Pay admin</title>
 <style>
-  :root { --bg:#0f1530; --card:#182044; --ink:#eef1ff; --mute:#a9b1d6; --mint:#5ef2c4; --lilac:#b9a7ff; --red:#ff7a8a; }
+  :root { --bg:#0d1229; --panel:#151c3d; --panel2:#1b2350; --line:#2a3470; --ink:#eef1ff; --mute:#9aa3cc; --mint:#5ef2c4; --lilac:#b9a7ff; --red:#ff7a8a; --amber:#ffc65c; --r:12px; }
   * { box-sizing:border-box; }
-  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
-  main { max-width:860px; margin:0 auto; padding:16px; }
-  h1 { font-size:22px; margin:8px 0 4px; } h2 { font-size:17px; margin:0 0 10px; color:var(--mint); }
-  .card { background:var(--card); border-radius:12px; padding:16px; margin:14px 0; }
-  label { display:block; font-size:13px; color:var(--mute); margin:8px 0 3px; }
-  input, select { width:100%; padding:9px 10px; border-radius:8px; border:1px solid #2c3770; background:#0f1530; color:var(--ink); font:inherit; }
-  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
-  button { margin-top:12px; padding:9px 14px; border:0; border-radius:8px; background:var(--mint); color:#0f1530; font-weight:600; cursor:pointer; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  a { color:var(--lilac); }
+  button, input, select, textarea { font:inherit; }
+  .hide { display:none !important; }
+  /* layout: sidebar on laptop/desktop, scrolling tab bar on phone and iPad portrait */
+  #shell { display:grid; grid-template-columns:230px 1fr; min-height:100vh; }
+  nav { background:var(--panel); border-right:1px solid var(--line); padding:16px 10px; position:sticky; top:0; height:100vh; overflow:auto; }
+  nav .brand { font-weight:700; font-size:17px; padding:4px 10px 14px; }
+  nav .brand small { display:block; color:var(--mute); font-weight:400; font-size:12px; }
+  nav a { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:9px; color:var(--ink); text-decoration:none; font-size:14px; }
+  nav a:hover { background:var(--panel2); }
+  nav a.on { background:var(--panel2); color:var(--mint); font-weight:600; }
+  nav .badge { margin-left:auto; background:var(--red); color:#1a0b10; border-radius:20px; padding:0 7px; font-size:12px; font-weight:700; }
+  nav .foot { border-top:1px solid var(--line); margin-top:12px; padding:12px 10px 0; color:var(--mute); font-size:12px; }
+  main { padding:22px clamp(14px,3vw,34px) 60px; min-width:0; }
+  @media (max-width:1023px) {
+    #shell { grid-template-columns:1fr; }
+    nav { position:sticky; top:0; z-index:20; height:auto; display:flex; gap:4px; overflow-x:auto; padding:8px 8px calc(8px + env(safe-area-inset-top,0)) 8px; border-right:0; border-bottom:1px solid var(--line); scrollbar-width:none; }
+    nav::-webkit-scrollbar { display:none; }
+    nav .brand, nav .foot { display:none; }
+    nav a { white-space:nowrap; padding:8px 12px; flex:none; }
+  }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:0 0 12px; } h3 { font-size:15px; margin:16px 0 8px; color:var(--lilac); }
+  .sub { color:var(--mute); font-size:13px; margin:0 0 18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin:0 0 16px; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px; }
+  .kpi b { display:block; font-size:22px; } .kpi span { color:var(--mute); font-size:13px; }
+  .kpi.warn { border-color:var(--amber); } .kpi.bad { border-color:var(--red); }
+  label { display:block; font-size:13px; color:var(--mute); margin:10px 0 4px; }
+  input, select, textarea { width:100%; padding:10px 11px; border-radius:9px; border:1px solid var(--line); background:#0b1024; color:var(--ink); min-height:42px; }
+  textarea { min-height:120px; font:13px/1.4 ui-monospace,Menlo,Consolas,monospace; }
+  input[type=checkbox] { width:auto; min-height:0; }
+  .row { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); align-items:end; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  button { padding:10px 15px; min-height:42px; border:0; border-radius:9px; background:var(--mint); color:#0b1024; font-weight:650; cursor:pointer; }
   button.ghost { background:transparent; color:var(--lilac); border:1px solid var(--lilac); }
-  button.danger { background:var(--red); }
-  .out { white-space:pre-wrap; font:13px/1.4 ui-monospace,monospace; color:var(--mute); margin-top:10px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; } td, th { text-align:left; padding:6px 4px; border-bottom:1px solid #2c3770; }
-  .chips label { display:inline-flex; gap:5px; align-items:center; margin-right:12px; color:var(--ink); font-size:14px; } .chips input { width:auto; }
-  #sTable { overflow-x:auto; }
-  .hide { display:none; } .note { color:var(--mute); font-size:13px; }
+  button.danger { background:var(--red); color:#1a0b10; }
+  button.small { padding:6px 10px; min-height:34px; font-size:13px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px 14px; } .chips label { display:inline-flex; gap:6px; align-items:center; color:var(--ink); margin:4px 0; font-size:14px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:20px; font-size:12px; background:var(--panel2); border:1px solid var(--line); white-space:nowrap; }
+  .pill.ok { color:var(--mint); border-color:#2d7c66; } .pill.bad { color:var(--red); border-color:#7c2d3a; } .pill.warn { color:var(--amber); border-color:#7c642d; }
+  .msg { margin-top:10px; font-size:14px; white-space:pre-wrap; } .msg.err { color:var(--red); } .msg.ok { color:var(--mint); }
+  .note { color:var(--mute); font-size:13px; }
+  code, .mono { font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace; word-break:break-all; }
+  /* tables turn into cards on narrow screens */
+  .tbl { width:100%; border-collapse:collapse; font-size:14px; }
+  .tbl th { text-align:left; color:var(--mute); font-weight:500; font-size:12.5px; padding:8px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .tbl td { padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tbl tr.click { cursor:pointer; } .tbl tr.click:hover td { background:var(--panel2); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .scroll { overflow-x:auto; }
+  @media (max-width:700px) {
+    .tbl thead { display:none; }
+    .tbl tr { display:block; border:1px solid var(--line); border-radius:10px; margin:0 0 10px; padding:6px 10px; background:var(--panel2); }
+    .tbl td { display:flex; justify-content:space-between; gap:12px; border:0; padding:5px 0; text-align:right; }
+    .tbl td::before { content:attr(data-l); color:var(--mute); font-size:12.5px; text-align:left; }
+    .tbl td.num { white-space:normal; }
+  }
+  .chart { display:flex; align-items:flex-end; gap:3px; height:120px; padding-top:8px; }
+  .chart div { flex:1; background:linear-gradient(var(--mint),#2d9c80); border-radius:3px 3px 0 0; min-height:2px; position:relative; }
+  .chart div:hover::after { content:attr(data-t); position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#000; padding:3px 6px; border-radius:6px; font-size:12px; white-space:nowrap; }
+  /* drawer + modal */
+  #drawer { position:fixed; inset:0 0 0 auto; width:min(560px,100%); background:var(--bg); border-left:1px solid var(--line); z-index:40; overflow:auto; padding:18px 18px 60px; box-shadow:-20px 0 40px #0008; }
+  #drawer .close { position:sticky; top:0; float:right; }
+  #veil { position:fixed; inset:0; background:#0009; z-index:35; }
+  #modal { position:fixed; inset:0; display:grid; place-items:center; z-index:50; background:#000a; padding:16px; }
+  #modal .box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; width:min(460px,100%); }
+  .timeline { list-style:none; padding:0; margin:0; } .timeline li { border-left:2px solid var(--line); padding:0 0 12px 12px; position:relative; }
+  .timeline li::before { content:""; position:absolute; left:-6px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--lilac); }
+  #login { max-width:440px; margin:12vh auto; padding:0 16px; }
+  .keybox { background:#0b1024; border:1px dashed var(--amber); border-radius:10px; padding:12px; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Jaemi Pay admin</h1>
-  <p class="note">Private page. Your admin key stays in this browser tab only and is forgotten when you close it.</p>
 
-  <section class="card" id="login">
-    <h2>Admin key</h2>
-    <label for="key">Paste your ADMIN_KEY</label>
-    <input id="key" type="password" autocomplete="off">
-    <button id="go">Open</button>
-    <div class="out" id="loginOut"></div>
-  </section>
-
-  <div id="app" class="hide">
-    <section class="card">
-      <h2>AI examiner switch</h2>
-      <div class="row">
-        <div><label>Free learners</label><select id="freeMode">
-          <option value="anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it">Claude Haiku up to cap, then Gemma 4 (default)</option>
-          <option value="workers-ai:@cf/google/gemma-4-26b-a4b-it">Gemma 4 only (free, £0)</option>
-          <option value="off">Off (simple examiner only)</option></select></div>
-        <div><label>Paying learners</label><select id="paidMode">
-          <option value="std">Claude Haiku live + Sonnet report (default)</option>
-          <option value="haiku">Claude Haiku only (cheaper)</option>
-          <option value="off">Off (simple examiner only)</option></select></div>
-        <div><label>Monthly cap: paid AI calls for free learners (about 17 per mock)</label><input id="cap" type="number" min="0" step="100"></div>
-      </div>
-      <button id="aiSave">Save switch</button>
-      <div class="out" id="aiOut"></div>
-    </section>
-
-    <section class="card">
-      <h2>Promo codes</h2>
-      <div class="row">
-        <div><label>Code</label><input id="pCode" placeholder="NEWYEAR20"></div>
-        <div><label>Discount</label><select id="pType"><option value="pct">% off</option><option value="amt">£ off</option></select></div>
-        <div><label>Amount (e.g. 20 = 20% or £20)</label><input id="pVal" type="number" min="1" step="0.01"></div>
-        <div><label>Max uses (blank = unlimited)</label><input id="pMax" type="number" min="1"></div>
-        <div><label>Expires (optional)</label><input id="pExp" type="date"></div>
-      </div>
-      <label>Works on</label>
-      <div class="chips" id="pCourses"><label><input type="checkbox" value="*" checked> Whole site</label></div>
-      <button id="pMake">Create code</button>
-      <button class="ghost" id="pList">Show codes</button>
-      <div class="out" id="pOut"></div>
-    </section>
-
-    <section class="card">
-      <h2>Give or remove access (gifts, family, friends)</h2>
-      <div class="row">
-        <div><label>Email</label><input id="gEmail" type="email"></div>
-        <div><label>Course id (b1, b2, driving or * for everything)</label><input id="gCourse" value="b1"></div>
-      </div>
-      <button id="gGive">Give access</button>
-      <button class="ghost" id="gTake">Remove access</button>
-      <div class="out" id="gOut"></div>
-    </section>
-
-    <section class="card">
-      <h2>Sales and refunds</h2>
-      <button class="ghost" id="sLoad">Show sales</button>
-      <div id="sTable"></div>
-      <div class="out" id="sOut"></div>
-    </section>
+<section id="login" class="hide">
+  <div class="card">
+    <h1>Jaemi Pay admin</h1>
+    <p class="note">Private page. Your key stays in this browser tab only and is forgotten when you close it.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="key">Admin key (ADMIN_KEY) or your staff key</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+      <div class="btns"><button type="submit">Open</button></div>
+      <div class="msg err" id="loginMsg"></div>
+    </form>
   </div>
-</main>
+</section>
+
+<div id="shell" class="hide">
+  <nav id="nav">
+    <div class="brand">Jaemi Pay<small id="whoami"></small></div>
+    <a href="#overview" data-p="read">Overview</a>
+    <a href="#apis" data-p="read">APIs</a>
+    <a href="#orders" data-p="read">Orders &amp; refunds</a>
+    <a href="#customers" data-p="read">Customers &amp; access</a>
+    <a href="#products" data-p="read">Products</a>
+    <a href="#promos" data-p="read">Promo codes</a>
+    <a href="#subscriptions" data-p="read">Subscriptions</a>
+    <a href="#disputes" data-p="read">Disputes <span class="badge hide" id="dispBadge"></span></a>
+    <a href="#content" data-p="read">Paid content</a>
+    <a href="#ai" data-p="read">AI switch</a>
+    <a href="#guard" data-p="read">Abuse guard</a>
+    <a href="#reports" data-p="report">Reports</a>
+    <a href="#audit" data-p="read">Audit log</a>
+    <a href="#staff" data-p="staff">Staff</a>
+    <a href="#settings" data-p="read">Setup</a>
+    <a href="#logout">Sign out</a>
+    <div class="foot">Every change is written to the audit log.</div>
+  </nav>
+  <main id="main"></main>
+</div>
+<div id="veil" class="hide"></div>
+<aside id="drawer" class="hide"></aside>
+<div id="modal" class="hide"><div class="box" id="modalBox"></div></div>
+
 <script>
 (() => {
   const API = window.JAEMI_PAY_API || "https://api.jaemispace.com/v1";
-  const $ = (id) => document.getElementById(id);
-  let KEY = sessionStorage.getItem("jpay_admin") || "";
-  const show = (el, x) => { $(el).textContent = typeof x === "string" ? x : JSON.stringify(x, null, 2); };
-  async function call(method, path, body) {
-    const r = await fetch(API + path, { method, headers: { authorization: "Bearer " + KEY, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  let KEY = sessionStorage.getItem("jpay_admin") || "", ME = null, SITES = {}, COURSES = ["b1", "b2", "driving", "lituk", "*"];
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (p, cur = "gbp") => p == null ? "" : new Intl.NumberFormat("en-GB", { style: "currency", currency: String(cur || "gbp").toUpperCase() }).format(p / 100);
+  const dt = (s) => s ? new Date(s).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+  const day = (s) => s ? new Date(s).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  // "£12.50" or "12.5" -> 1250 pence, exactly (no floating point).
+  function pence(v) { const s = String(v || "").replace(/[£,\s]/g, ""); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; const [a, b = ""] = s.split("."); return parseInt(a, 10) * 100 + parseInt((b + "00").slice(0, 2), 10); }
+  const can = (p) => ME && ME.can.includes(p);
+  const idem = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok|free beta|^on$/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
+
+  async function call(method, path, body, opt = {}) {
+    const h = { authorization: "Bearer " + KEY };
+    if (body !== undefined && !opt.raw) h["content-type"] = "application/json";
+    if (opt.type) h["content-type"] = opt.type;
+    if (method !== "GET") h["idempotency-key"] = opt.idem || idem();
+    const r = await fetch(API + path, { method, headers: h, body: opt.raw ? body : body !== undefined ? JSON.stringify(body) : undefined });
+    if (opt.blob) { if (!r.ok) throw new Error("Download failed (" + r.status + ")"); return r.blob(); }
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.message || j.error || ("Error " + r.status));
+    if (r.status === 401) { if (path !== "/admin/whoami") signOut(j.message); throw new Error(j.message || "Please sign in again."); }
+    if (!r.ok) throw Object.assign(new Error(j.message || j.error || "Error " + r.status), { code: j.error, status: r.status });
     return j;
   }
-  const safe = (el, fn) => async () => { show(el, "Working…"); try { show(el, await fn()); } catch (e) { show(el, "❌ " + e.message); } };
+  async function download(path, name) { const b = await call("GET", path, undefined, { blob: true }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 
-  const PAID = { std: { turn: "anthropic:claude-haiku-5-5", report: "anthropic:claude-sonnet-5-5" }, haiku: { turn: "anthropic:claude-haiku-5-5", report: "anthropic:claude-haiku-5-5" }, off: { turn: "off", report: "off" } };
-  async function loadAi() {
-    const c = await call("GET", "/admin/ai-config");
-    const f = $("freeMode"); if ([...f.options].some((o) => o.value === c.free.turn)) f.value = c.free.turn;
-    $("paidMode").value = c.paid.turn === "off" ? "off" : c.paid.report === "anthropic:claude-haiku-5-5" ? "haiku" : "std";
-    $("cap").value = c.overflow_calls_per_month;
-    return `This month (${c.usage.month}): ${c.usage.overflow_calls} of ${c.usage.limit} paid AI calls used for free learners.`;
+  /* ---------- UI helpers ---------- */
+  const view = (html) => { $("#main").innerHTML = html; $("#main").scrollTop = 0; };
+  function busy(btn, fn) { return async (ev) => { ev && ev.preventDefault && ev.preventDefault(); if (btn.disabled) return; btn.disabled = true; try { await fn(ev); } finally { btn.disabled = false; } }; }
+  function say(el, text, ok) { if (typeof el === "string") el = $(el); if (!el) return; el.className = "msg " + (ok ? "ok" : "err"); el.textContent = text; }
+  function confirmBox(title, text, okLabel = "Yes, do it", danger = true, extra = "") {
+    return new Promise((res) => {
+      $("#modalBox").innerHTML = `<h2>${esc(title)}</h2><p>${esc(text)}</p>${extra}<div class="btns"><button class="${danger ? "danger" : ""}" id="mOk">${esc(okLabel)}</button><button class="ghost" id="mNo">Cancel</button></div>`;
+      $("#modal").classList.remove("hide");
+      const done = (v) => { $("#modal").classList.add("hide"); res(v); };
+      $("#mOk").onclick = () => done(true); $("#mNo").onclick = () => done(false);
+      $("#mOk").focus();
+    });
   }
-  async function loadCourses() {
-    const cat = await fetch(API + "/catalog").then((r) => r.json()).catch(() => ({ products: [] }));
-    const ids = [...new Set((cat.products || []).flatMap((p) => p.courses || []).filter((c) => c !== "*"))];
-    for (const id of ids) { const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" value="${id}"> ${id}`; $("pCourses").appendChild(l); }
+  function drawer(html) { $("#drawer").innerHTML = `<button class="ghost small close" id="dClose">Close</button>` + html; $("#drawer").classList.remove("hide"); $("#veil").classList.remove("hide"); $("#dClose").onclick = closeDrawer; }
+  function closeDrawer() { $("#drawer").classList.add("hide"); $("#veil").classList.add("hide"); }
+  $("#veil").onclick = closeDrawer;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); $("#modal").classList.add("hide"); } });
+  function table(cols, rows, onClick) {
+    if (!rows.length) return `<p class="note">Nothing here yet.</p>`;
+    return `<div class="scroll"><table class="tbl"><thead><tr>${cols.map((c) => `<th class="${c.num ? "num" : ""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr ${onClick ? `class="click" data-i="${i}"` : ""}>${cols.map((c) => `<td data-l="${esc(c.h)}" class="${c.num ? "num" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
-  async function open() {
-    try { show("aiOut", await loadAi()); $("login").classList.add("hide"); $("app").classList.remove("hide"); loadCourses(); }
-    catch (e) { sessionStorage.removeItem("jpay_admin"); KEY = ""; show("loginOut", "❌ " + e.message); }
+  function bindRows(rows, fn) { $$("tr.click").forEach((tr) => tr.onclick = () => fn(rows[+tr.dataset.i])); }
+  const courseChips = (name, picked = []) => `<div class="chips">${COURSES.map((c) => `<label><input type="checkbox" name="${name}" value="${esc(c)}" ${picked.includes(c) ? "checked" : ""}> ${c === "*" ? "Everything" : esc(c)}</label>`).join("")}<label><input type="text" name="${name}_other" placeholder="other id" style="width:110px;min-height:34px;padding:5px 8px"></label></div>`;
+  const pickCourses = (form, name) => [...$$(`input[name=${name}]:checked`, form).map((x) => x.value), ...String((form.elements[name + "_other"] || {}).value || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean)];
+  const siteSelect = (name, all = false, v = "") => `<select name="${name}">${all ? `<option value="*">All sites</option>` : ""}${Object.entries(SITES).map(([id, s]) => `<option value="${esc(id)}" ${v === id ? "selected" : ""}>${esc(s.name || id)}</option>`).join("")}</select>`;
+
+  /* ---------- sign-in ---------- */
+  function signOut(msg) { sessionStorage.removeItem("jpay_admin"); KEY = ""; ME = null; $("#shell").classList.add("hide"); $("#login").classList.remove("hide"); if (msg) say("#loginMsg", msg); }
+  $("#loginForm").onsubmit = busy($("#loginForm button"), async () => { KEY = $("#key").value.trim(); $("#key").value = ""; await start(); });
+  async function start() {
+    if (!KEY) return signOut();
+    try { ME = await call("GET", "/admin/whoami"); }
+    catch (e) { return signOut(e.message); }
+    sessionStorage.setItem("jpay_admin", KEY);
+    $("#login").classList.add("hide"); $("#shell").classList.remove("hide");
+    $("#whoami").textContent = ME.name + " · " + ME.role;
+    $$("#nav a[data-p]").forEach((a) => a.classList.toggle("hide", !can(a.dataset.p)));
+    try { const s = await call("GET", "/admin/settings"); SITES = s.sites || {}; } catch {}
+    route();
   }
-  $("go").onclick = () => { KEY = $("key").value.trim(); $("key").value = ""; sessionStorage.setItem("jpay_admin", KEY); open(); };
+  window.addEventListener("hashchange", route);
+  const PAGES = {};
+  function route() {
+    if (!ME) return;
+    const name = (location.hash.slice(1) || "overview").split("/")[0];
+    if (name === "logout") { signOut("Signed out."); location.hash = ""; return; }
+    $$("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + name));
+    closeDrawer();
+    (PAGES[name] || PAGES.overview)().catch((e) => view(`<div class="card"><h2>Couldn't load this page</h2><p class="msg err">${esc(e.message)}</p></div>`));
+  }
 
-  $("aiSave").onclick = safe("aiOut", async () => {
-    const free = $("freeMode").value;
-    await call("PUT", "/admin/ai-config", { free: { turn: free, report: free }, paid: PAID[$("paidMode").value], overflow_calls_per_month: parseInt($("cap").value || "0", 10) });
-    return "✅ Saved. " + (await loadAi());
-  });
+  /* ---------- Overview ---------- */
+  PAGES.overview = async () => {
+    view(`<h1>Overview</h1><p class="sub">Loading…</p>`);
+    const o = await call("GET", "/admin/overview");
+    const sum = (rows) => rows.map((r) => money(r.collected - r.refunded, r.currency)).join(" + ") || "£0.00";
+    const cnt = (rows) => rows.reduce((a, r) => a + r.orders, 0);
+    const rec = o.last_reconcile, recOk = rec && rec.data && rec.data.ok;
+    $("#dispBadge").textContent = o.open_disputes.length; $("#dispBadge").classList.toggle("hide", !o.open_disputes.length);
+    const days = []; for (let i = 29; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
+    const byDay = Object.fromEntries(days.map((d) => [d, 0])); for (const r of o.by_day) if (r.currency === "gbp" && byDay[r.day] != null) byDay[r.day] += r.collected;
+    const max = Math.max(1, ...Object.values(byDay));
+    view(`<h1>Overview</h1><p class="sub">Money after refunds. All Jaemi sites together.</p>
+      <div class="grid">
+        <div class="kpi"><span>Today</span><b>${sum(o.today)}</b><span>${cnt(o.today)} orders</span></div>
+        <div class="kpi"><span>Last 7 days</span><b>${sum(o.last7)}</b><span>${cnt(o.last7)} orders</span></div>
+        <div class="kpi"><span>Last 30 days</span><b>${sum(o.last30)}</b><span>${cnt(o.last30)} orders</span></div>
+        <div class="kpi"><span>Members</span><b>${o.members}</b><span>+${o.members_30} in 30 days</span></div>
+        <div class="kpi"><span>Paying learners</span><b>${o.paying}</b><span>${o.active_subs} subscriptions${o.past_due_subs ? `, ${o.past_due_subs} card problems` : ""}</span></div>
+        <div class="kpi ${o.open_disputes.length ? "bad" : ""}"><span>Open disputes</span><b>${o.open_disputes.length}</b><span>${o.open_disputes[0] ? "Reply by " + day(o.open_disputes[0].due_by) : "None"}</span></div>
+        <div class="kpi ${rec ? (recOk ? "" : "bad") : "warn"}"><span>Check against Stripe</span><b>${rec ? (recOk ? "All correct" : rec.data.problems.length + " problem(s)") : "Not run yet"}</b><span>${rec ? esc(rec.period) + (rec.data.fixed && rec.data.fixed.length ? ` · ${rec.data.fixed.length} repaired` : "") : "Runs every night at 06:10 UTC"}</span></div>
+        <div class="kpi"><span>Waiting for sign-up</span><b>${o.pending_grants}</b><span>gifts by email</span></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h2>Sales, last 30 days (£)</h2><div class="chart">${days.map((d) => `<div style="height:${Math.round((byDay[d] / max) * 100)}%" data-t="${esc(day(d))}: ${esc(money(byDay[d]))}"></div>`).join("")}</div></div>
+      <div class="card"><h2>Latest activity</h2>${activity(o.recent)}<div class="btns"><a href="#audit"><button class="ghost small">Full audit log</button></a></div></div>`);
+  };
+  const EV = { "order.paid": "Payment", "order.refunded": "Refund", "access.granted": "Access given", "access.revoked": "Access removed", "access.claimed": "Gift claimed", "member.first_seen": "New member", "auth.failed": "Wrong admin key", "settings.changed": "Setting changed", "ai.config_changed": "AI switch changed", "promo.created": "Promo code made", "product.created": "Product made", "report.created": "Report", "content.uploaded": "File uploaded" };
+  const evName = (t) => EV[t] || t.replace(/[._]/g, " ");
+  function evText(e) { const d = e.data || {}; return [d.email, d.product, d.courses && d.courses.join(", "), d.amount != null ? money(d.amount) : d.total != null ? money(d.total, d.currency) : "", d.note, d.kind && d.kind + " " + (d.period || "")].filter(Boolean).map(esc).join(" · "); }
+  const activity = (rows) => `<ul class="timeline">${rows.map((e) => `<li><b>${esc(evName(e.type))}</b> <span class="note">${esc(dt(e.at))} · ${esc(e.actor)}</span><br><span class="note">${evText(e) || esc(e.target)}</span></li>`).join("") || "<li>Nothing yet.</li>"}</ul>`;
 
-  $("pMake").onclick = safe("pOut", async () => {
-    const ticked = [...$("pCourses").querySelectorAll("input:checked")].map((i) => i.value);
-    const v = Number($("pVal").value); const b = { code: $("pCode").value.trim(), courses: ticked.includes("*") || !ticked.length ? ["*"] : ticked };
-    if ($("pType").value === "pct") b.percent_off = v; else b.amount_off = Math.round(v * 100);
-    if ($("pMax").value) b.max_redemptions = parseInt($("pMax").value, 10);
-    if ($("pExp").value) b.expires_at = $("pExp").value;
-    const r = await call("POST", "/admin/promos", b);
-    return `✅ ${r.code}: ${r.discount} off ${Array.isArray(r.covers) ? r.covers.join(", ") : r.covers}` + (r.max_redemptions ? `, ${r.max_redemptions} use(s)` : "") + (r.expires_at ? `, until ${r.expires_at.slice(0, 10)}` : "");
-  });
-  $("pList").onclick = safe("pOut", async () => {
-    const r = await call("GET", "/admin/promos");
-    return r.promos.map((p) => `${p.active ? "🟢" : "⚪"} ${p.code}  ${p.discount}  covers ${p.covers}  used ${p.used}${p.max ? "/" + p.max : ""}${p.expires_at ? "  until " + p.expires_at.slice(0, 10) : ""}`).join("\n") || "No codes yet.";
-  });
+  /* ---------- Orders ---------- */
+  PAGES.orders = async () => {
+    view(`<h1>Orders &amp; refunds</h1><p class="sub">Search by email, order id, product or user id. Tap an order to see it all and refund.</p>
+      <form class="card" id="oF"><div class="row">
+        <div><label>Search</label><input name="q" placeholder="email, cs_…, course_b1"></div>
+        <div><label>Status</label><select name="status"><option value="">Any</option><option>paid</option><option value="partially_refunded">partly refunded</option><option>refunded</option></select></div>
+        <div><label>Site</label>${siteSelect("site", true)}</div>
+        <div><label>From</label><input type="date" name="from"></div><div><label>To</label><input type="date" name="to"></div>
+      </div><div class="btns"><button>Search</button><button type="button" class="ghost" id="oCsv">Download CSV</button>${can("refund") ? `<button type="button" class="ghost" id="oSync">Fetch a missed payment</button>` : ""}</div></form>
+      <div class="card" id="oList"></div>`);
+    const params = () => { const f = $("#oF"), p = new URLSearchParams(); for (const k of ["q", "status", "from", "to"]) if (f[k].value) p.set(k, k === "to" ? new Date(Date.parse(f[k].value) + 864e5).toISOString().slice(0, 10) : f[k].value); if (f.site.value !== "*") p.set("site", f.site.value); return p; };
+    const load = async () => {
+      const r = await call("GET", "/admin/orders?limit=200&" + params());
+      $("#oList").innerHTML = `<p class="note">${r.total} order(s)${r.total > 200 ? ", newest 200 shown" : ""}</p>` + table([
+        { h: "When", f: (o) => esc(dt(o.created)) }, { h: "Email", f: (o) => esc(o.email || o.uid) }, { h: "Product", k: "product" }, { h: "Site", k: "site" },
+        { h: "Paid", num: 1, f: (o) => esc(money(o.total, o.currency)) + (o.discount ? `<br><span class="note">−${esc(money(o.discount, o.currency))} code</span>` : "") },
+        { h: "Refunded", num: 1, f: (o) => o.refunded ? esc(money(o.refunded, o.currency)) : "" }, { h: "Status", f: (o) => statusPill(o.status) + (o.dispute ? " " + statusPill("dispute " + o.dispute) : "") }], r.orders, true);
+      bindRows(r.orders, (o) => openOrder(o.id));
+    };
+    $("#oF").onsubmit = busy($("#oF button"), load);
+    $("#oCsv").onclick = busy($("#oCsv"), () => download("/admin/orders?format=csv&limit=500&" + params(), "jaemi-orders.csv"));
+    if ($("#oSync")) $("#oSync").onclick = async () => {
+      $("#modalBox").innerHTML = `<h2>Fetch a payment from Stripe</h2><p class="note">If Stripe took a payment but the learner has no access, paste the Checkout Session id (cs_…) from Stripe.</p><input id="syncId" placeholder="cs_live_…"><div class="msg" id="syncMsg"></div><div class="btns"><button id="syncGo">Fetch</button><button class="ghost" id="syncNo">Close</button></div>`;
+      $("#modal").classList.remove("hide"); $("#syncNo").onclick = () => $("#modal").classList.add("hide");
+      $("#syncGo").onclick = busy($("#syncGo"), async () => { try { const r = await call("POST", "/admin/sync-order", { session: $("#syncId").value.trim() }); say("#syncMsg", r.ok ? (r.created ? "Added. The learner has access now." : "Already recorded.") : "Not paid in Stripe (" + r.status + ").", r.ok); load(); } catch (e) { say("#syncMsg", e.message); } });
+    };
+    await load();
+    const deep = location.hash.split("/")[1]; if (deep) openOrder(deep);
+  };
 
-  const grant = (on) => safe("gOut", async () => {
-    const r = await call("POST", on ? "/admin/grant" : "/admin/revoke", { email: $("gEmail").value.trim(), courses: [$("gCourse").value.trim()], note: "admin page" });
-    return "✅ " + (r.message || (on ? "Access given." : "Access removed."));
-  });
-  $("gGive").onclick = grant(true); $("gTake").onclick = grant(false);
+  async function openOrder(id) {
+    const x = await call("GET", "/admin/orders/" + encodeURIComponent(id)), o = x.order, left = o.total - o.refunded;
+    drawer(`<h2>${esc(o.product)} · ${statusPill(o.status)}</h2><p class="mono">${esc(o.id)}</p>
+      <div class="card"><div class="row">
+        <div><span class="note">Customer</span><br>${esc(o.email || "")}<br><span class="mono note">${esc(o.uid)}</span></div>
+        <div><span class="note">Paid</span><br><b>${esc(money(o.total, o.currency))}</b>${o.discount ? `<br><span class="note">price ${esc(money(o.subtotal, o.currency))}, code −${esc(money(o.discount, o.currency))}</span>` : ""}</div>
+        <div><span class="note">Refunded</span><br>${esc(money(o.refunded, o.currency))}</div>
+        <div><span class="note">When</span><br>${esc(dt(o.created))}</div>
+      </div><p class="note">Unlocks: ${esc(o.courses)} · site ${esc(o.site)}${o.promo ? " · promo " + esc(o.promo) : ""}${o.sub ? " · subscription " + esc(o.sub) : ""}${o.pi ? ` · <a href="https://dashboard.stripe.com/${o.livemode ? "" : "test/"}payments/${encodeURIComponent(o.pi)}" target="_blank" rel="noopener">Stripe</a>` : ""}</p>
+      <p class="note">Access from this order: ${x.access.map((a) => esc(a.course) + " " + (a.revoked ? statusPill("removed") : a.suspended ? statusPill("on hold") : a.expires && a.expires < new Date().toISOString() ? statusPill("ended") : statusPill("active")) + (a.expires ? " until " + esc(day(a.expires)) : "")).join(", ") || "none"}</p></div>
+      ${o.sub ? `<div class="card"><p class="note">This is a subscription. To stop it, use <a href="#subscriptions">Subscriptions</a>. To refund a monthly payment, refund that invoice in Stripe: it shows up here by itself.</p></div>` : ""}
+      ${can("refund") && o.status !== "refunded" && !o.sub ? `<form class="card" id="rF"><h2>Refund</h2>
+        <div class="row"><div><label>Amount (£), up to ${esc(money(left, o.currency))}</label><input name="amt" inputmode="decimal" value="${(left / 100).toFixed(2)}"></div>
+        <div><label>Access</label><select name="acc"><option value="auto">Remove only if fully refunded</option><option value="yes">Remove access</option><option value="no">Keep access</option></select></div></div>
+        <label>Reason (kept in the audit log)</label><input name="why" maxlength="300" placeholder="e.g. asked within 14 days">
+        <div class="btns"><button class="danger">Refund</button></div><div class="msg" id="rMsg"></div></form>` : ""}
+      ${x.refunds.length ? `<div class="card"><h2>Refunds</h2>${table([{ h: "When", f: (r) => esc(dt(r.created)) }, { h: "Amount", num: 1, f: (r) => esc(money(r.amount, r.currency)) }, { h: "By", k: "actor" }, { h: "Status", f: (r) => statusPill(r.status) }, { h: "Reason", k: "reason" }], x.refunds)}</div>` : ""}
+      ${x.disputes.length ? `<div class="card"><h2>Disputes</h2>${table([{ h: "Status", f: (d) => statusPill(d.status) }, { h: "Reason", k: "reason" }, { h: "Reply by", f: (d) => esc(day(d.due_by)) }], x.disputes)}</div>` : ""}
+      <div class="card"><h2>History</h2>${activity(x.timeline.slice().reverse())}</div>`);
+    const f = $("#rF"); if (!f) return;
+    const key = idem();
+    f.onsubmit = busy($("button", f), async () => {
+      const p = pence(f.amt.value); if (p == null || p > left) return say("#rMsg", "Enter an amount like 5 or 19.99, up to " + money(left, o.currency) + ".");
+      if (!(await confirmBox("Refund " + money(p, o.currency) + "?", `To ${o.email || o.uid}. The money goes back to their card in 5–10 days. This can't be undone.`, "Refund " + money(p, o.currency)))) return;
+      try { const r = await call("POST", `/admin/orders/${encodeURIComponent(o.id)}/refund`, { amount: p, reason: f.why.value, remove_access: f.acc.value }, { idem: key + ":" + p });
+        say("#rMsg", `Refunded ${money(r.refunded_now, o.currency)}.${r.access_removed ? " Access removed." : " Access kept."}`, true); setTimeout(() => openOrder(o.id), 900); }
+      catch (e) { say("#rMsg", e.message); }
+    });
+  }
 
-  $("sLoad").onclick = safe("sOut", async () => {
-    const r = await call("GET", "/admin/sales");
-    const t = document.createElement("table");
-    t.innerHTML = "<tr><th>Date</th><th>Email</th><th>Item</th><th>Paid</th><th>Status</th><th></th></tr>";
-    for (const s of r.sales) {
-      const tr = document.createElement("tr");
-      const paid = s.amount != null ? new Intl.NumberFormat("en-GB", { style: "currency", currency: (s.currency || "gbp").toUpperCase() }).format(s.amount / 100) : "";
-      [String(s.at || "").slice(0, 16).replace("T", " "), s.email || "", s.product || (s.courses || []).join(","), paid, s.status || "paid"].forEach((x) => { const td = document.createElement("td"); td.textContent = x; tr.appendChild(td); });
-      const td = document.createElement("td");
-      if (!s.status) { const b = document.createElement("button"); b.className = "danger"; b.textContent = "Refund"; b.style.marginTop = "0";
-        b.onclick = safe("sOut", async () => { if (!confirm(`Refund ${paid} to ${s.email}? This cannot be undone.`)) return "Cancelled."; const x = await call("POST", "/admin/refund", { purchase: s.id }); return `✅ Refunded ${x.refunded}.`; });
-        td.appendChild(b); }
-      tr.appendChild(td); t.appendChild(tr);
+  /* ---------- Customers ---------- */
+  PAGES.customers = async () => {
+    view(`<h1>Customers &amp; access</h1><p class="sub">Look someone up, give free access (works before they sign up), or take it away.</p>
+      <form class="card" id="cF"><div class="row"><div><label>Email or user id</label><input name="who" required placeholder="name@example.com"></div></div><div class="btns"><button>Look up</button></div></form>
+      ${can("access") ? `<form class="card" id="gF"><h2>Give access</h2><div class="row"><div><label>Email</label><input name="email" type="email" required></div><div><label>Ends (optional)</label><input type="date" name="exp"></div></div>
+        <label>Courses</label>${courseChips("gc")}<label>Note (who and why)</label><input name="note" maxlength="200" placeholder="e.g. family, prize, teacher review">
+        <div class="btns"><button>Give access</button></div><div class="msg" id="gMsg"></div></form>` : ""}
+      <div id="cOut"></div><div class="card"><h2>Recent members</h2><div id="mList">Loading…</div></div>`);
+    const look = async (who) => {
+      const q = who.includes("@") ? "email=" + encodeURIComponent(who) : "uid=" + encodeURIComponent(who);
+      const c = await call("GET", "/admin/customer?" + q);
+      const acc = c.access ? Object.entries(c.access.courses) : [];
+      $("#cOut").innerHTML = `<div class="card"><h2>${esc(c.email || c.uid)} ${c.found ? statusPill("member") : statusPill("not signed up yet")}</h2>
+        ${c.member ? `<p class="note">Joined ${esc(dt(c.member.first_seen))} · last seen ${esc(dt(c.member.last_seen))} · <span class="mono">${esc(c.uid)}</span></p>` : ""}
+        <h3>Can open now</h3>${acc.length ? acc.map(([k, v]) => `<span class="pill ok">${esc(k === "*" ? "Everything" : k)}</span> <span class="note">${esc(v.source)}${v.expires ? " until " + esc(day(v.expires)) : ""}</span> ${can("access") ? `<button class="ghost small" data-rv="${esc(k)}">Remove</button>` : ""}<br>`).join("") : `<p class="note">Nothing.</p>`}
+        <h3>All access records</h3>${table([{ h: "Course", k: "course" }, { h: "From", k: "source" }, { h: "Given", f: (e) => esc(day(e.granted)) }, { h: "Ends", f: (e) => esc(day(e.expires)) }, { h: "State", f: (e) => e.revoked ? statusPill("removed") : e.suspended ? statusPill("on hold") : e.uid ? statusPill("active") : statusPill("waiting for sign-up") }, { h: "Note", k: "note" }], c.ents)}
+        <h3>Orders</h3>${table([{ h: "When", f: (o) => esc(dt(o.created)) }, { h: "Product", k: "product" }, { h: "Paid", num: 1, f: (o) => esc(money(o.total, o.currency)) }, { h: "Status", f: (o) => statusPill(o.status) }], c.orders, true)}
+        <h3>History</h3>${activity(c.events)}</div>`;
+      bindRows(c.orders, (o) => openOrder(o.id));
+      $$("[data-rv]").forEach((b) => b.onclick = busy(b, async () => {
+        if (!(await confirmBox("Remove " + b.dataset.rv + "?", "Takes away every way this person can open it (purchases, gifts, subscriptions). Money is not refunded: use Orders for that."))) return;
+        await call("POST", "/admin/revoke", c.uid ? { uid: c.uid, courses: [b.dataset.rv] } : { email: c.email, courses: [b.dataset.rv] }); look(who);
+      }));
+    };
+    $("#cF").onsubmit = busy($("#cF button"), async () => { try { await look($("#cF").who.value.trim()); } catch (e) { $("#cOut").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; } });
+    if ($("#gF")) $("#gF").onsubmit = busy($("#gF button"), async () => {
+      const f = $("#gF"), courses = pickCourses(f, "gc"); if (!courses.length) return say("#gMsg", "Pick at least one course.");
+      try { const r = await call("POST", "/admin/grant", { email: f.email.value.trim(), courses, note: f.note.value, expires: f.exp.value ? new Date(f.exp.value + "T23:59:59Z").toISOString() : undefined }); say("#gMsg", r.message, true); look(f.email.value.trim()); }
+      catch (e) { say("#gMsg", e.message); }
+    });
+    const m = await call("GET", "/admin/members");
+    $("#mList").innerHTML = table([{ h: "Email", f: (x) => esc(x.email || x.uid) }, { h: "Joined", f: (x) => esc(day(x.first_seen)) }, { h: "Last seen", f: (x) => esc(dt(x.last_seen)) }, { h: "Orders", num: 1, k: "orders" }], m.members, true);
+    bindRows(m.members, (x) => { $("#cF").who.value = x.email || x.uid; look(x.email || x.uid); scrollTo(0, 0); });
+  };
+
+  /* ---------- Products ---------- */
+  // Course offers: what the shared Enrol button does for each course (free beta / paid / closed). Free never touches Stripe.
+  async function loadOffers() {
+    const r = await call("GET", "/admin/offers"), ed = can("sell") ? "" : "disabled";
+    const rows = Object.entries(r.offers).map(([k, v]) => ({ k, ...v, st: r.state[k], n: (r.enrolments.find((e) => e.course === k) || {}).active || 0 }));
+    const line = (x) => `<div class="row of"><div><label>Course id</label><input name="k" value="${esc(x.k || "")}" pattern="[a-z0-9-]{1,40}" ${ed}></div>
+      <div><label>Name on the Enrol sheet</label><input name="nm" value="${esc(x.name || "")}" maxlength="80" ${ed}></div>
+      <div><label>Mode</label><select name="mode" ${ed}>${["free_beta", "paid", "closed"].map((m) => `<option value="${m}" ${x.mode === m ? "selected" : ""}>${{ free_beta: "Free beta (no card)", paid: "Paid (Stripe)", closed: "Closed" }[m]}</option>`).join("")}</select></div>
+      <div><label>Free beta ends</label><input name="until" type="date" value="${esc(x.until || "")}" ${ed}></div>
+      <div><label>Product when paid</label><input name="pr" value="${esc(x.product || "")}" placeholder="course_b1" ${ed}></div></div>`;
+    $("#ofCard").innerHTML = `<h2>Course offers (the Enrol button)</h2><p class="note">Free beta: a signed-in member gets the course until the end date, with no card and no Stripe at all. Paid: the same button goes to Stripe Checkout. After the end date a free beta turns into paid by itself.</p>
+      ${table([{ h: "Course", k: "k" }, { h: "Now", f: (x) => statusPill(x.st.mode === "free_beta" ? "free beta" : x.st.mode) }, { h: "Free until", f: (x) => esc(x.mode === "free_beta" ? x.until : "") }, { h: "Product", k: "product" }, { h: "Beta learners", num: 1, k: "n" }], rows)}
+      ${can("sell") ? `<form id="ofF"><div id="ofRows">${rows.map(line).join("")}</div><div class="btns"><button type="button" class="ghost" id="ofAdd">Add a course</button><button>Save offers</button></div><div class="msg" id="ofMsg"></div></form>` : ""}`;
+    if (!can("sell")) return;
+    $("#ofAdd").onclick = () => $("#ofRows").insertAdjacentHTML("beforeend", line({ mode: "free_beta" }));
+    $("#ofF").onsubmit = busy($("#ofF button:not([type])"), async () => {
+      const offers = {};
+      for (const r of $$(".of")) { const k = $("[name=k]", r).value.trim(); if (k) offers[k] = { mode: $("[name=mode]", r).value, until: $("[name=until]", r).value || null, product: $("[name=pr]", r).value.trim() || null, name: $("[name=nm]", r).value.trim() }; }
+      for (const k of Object.keys(r.offers)) if (!offers[k]) offers[k] = null;
+      try { await call("PUT", "/admin/offers", { offers }); say("#ofMsg", "Saved.", true); loadOffers(); } catch (e) { say("#ofMsg", e.message); }
+    });
+  }
+  PAGES.products = async () => {
+    view(`<h1>Products</h1><p class="sub">Anything Jaemi sells on any site: one course, a bundle, a pass for everything, or a subscription.</p>
+      <div class="card" id="ofCard">Loading…</div>
+      <div class="card" id="pList">Loading…</div>
+      ${can("sell") ? `<form class="card" id="pF"><h2>New product</h2><div class="row">
+        <div><label>Name buyers see</label><input name="name" required maxlength="80" placeholder="B1 Speaking Course"></div>
+        <div><label>Short id pages use</label><input name="lk" required pattern="[a-z0-9_]{2,60}" placeholder="course_b1"></div>
+        <div><label>Site</label>${siteSelect("site")}</div>
+        <div><label>Price (£)</label><input name="price" required inputmode="decimal" placeholder="19.99"></div>
+        <div><label>Type</label><select name="iv"><option value="">One payment, keep forever</option><option value="month">Monthly subscription</option><option value="year">Yearly subscription</option></select></div></div>
+        <label>Unlocks</label>${courseChips("pc")}
+        <label>Description (optional)</label><input name="desc" maxlength="300">
+        <div class="btns"><button>Create in Stripe</button></div><div class="msg" id="pMsg"></div></form>` : ""}`);
+    loadOffers();
+    const load = async () => {
+      const r = await call("GET", "/admin/products");
+      $("#pList").innerHTML = table([{ h: "Name", k: "name" }, { h: "Id", f: (p) => `<span class="mono">${esc(p.lookup_key || "(old price)")}</span>` }, { h: "Site", k: "site" }, { h: "Unlocks", f: (p) => esc(p.courses.join(", ")) },
+        { h: "Price", num: 1, f: (p) => esc(p.price) + (p.recurring ? " / " + esc(p.recurring.interval) : "") }, { h: "State", f: (p) => statusPill(p.active ? "active" : "archived") },
+        { h: "", f: (p) => can("sell") && p.lookup_key ? `<button class="ghost small" data-pp="${esc(p.lookup_key)}">Change price</button> <button class="ghost small" data-pa="${esc(p.lookup_key)}" data-on="${p.active ? 0 : 1}">${p.active ? "Archive" : "Restore"}</button>` : "" }], r.products.filter((p) => p.lookup_key || p.active));
+      $$("[data-pp]").forEach((b) => b.onclick = async () => {
+        $("#modalBox").innerHTML = `<h2>New price for ${esc(b.dataset.pp)}</h2><p class="note">People who already bought keep what they have. New buyers pay the new price.</p><label>Price (£)</label><input id="np" inputmode="decimal"><div class="msg" id="npMsg"></div><div class="btns"><button id="npGo">Save</button><button class="ghost" id="npNo">Cancel</button></div>`;
+        $("#modal").classList.remove("hide"); $("#npNo").onclick = () => $("#modal").classList.add("hide");
+        $("#npGo").onclick = busy($("#npGo"), async () => { const p = pence($("#np").value); if (p == null) return say("#npMsg", "Enter a price like 24.99."); try { const r = await call("PATCH", "/admin/products/" + b.dataset.pp, { amount: p }); $("#modal").classList.add("hide"); load(); } catch (e) { say("#npMsg", e.message); } });
+      });
+      $$("[data-pa]").forEach((b) => b.onclick = busy(b, async () => { if (b.dataset.on === "0" && !(await confirmBox("Archive " + b.dataset.pa + "?", "It stops being sold. Everyone who bought it keeps access."))) return; await call("PATCH", "/admin/products/" + b.dataset.pa, { active: b.dataset.on === "1" }); load(); }));
+    };
+    if ($("#pF")) $("#pF").onsubmit = busy($("#pF button"), async () => {
+      const f = $("#pF"), amount = pence(f.price.value), courses = pickCourses(f, "pc");
+      if (amount == null) return say("#pMsg", "Enter a price like 19.99."); if (!courses.length) return say("#pMsg", "Pick what it unlocks.");
+      try { const r = await call("POST", "/admin/products", { name: f.name.value, lookup_key: f.lk.value, site: f.site.value, amount, courses, interval: f.iv.value || undefined, description: f.desc.value || undefined }); say("#pMsg", `Created ${r.product} at ${r.price}${r.recurring ? " per " + r.recurring : ""}.`, true); f.reset(); load(); }
+      catch (e) { say("#pMsg", e.message); }
+    });
+    await load();
+  };
+
+  /* ---------- Promo codes ---------- */
+  PAGES.promos = async () => {
+    view(`<h1>Promo codes</h1><p class="sub">Buyers type these in Stripe checkout. A code can cover one course, several, one site, or everything.</p>
+      ${can("sell") ? `<form class="card" id="cdF"><h2>New code</h2><div class="row">
+        <div><label>Code</label><input name="code" required pattern="[A-Za-z0-9_-]{3,40}" placeholder="B1LAUNCH" style="text-transform:uppercase"></div>
+        <div><label>Discount</label><select name="kind"><option value="pct">% off</option><option value="amt">£ off</option></select></div>
+        <div><label>Amount</label><input name="val" required inputmode="decimal" placeholder="20"></div>
+        <div><label>Uses (blank = no limit)</label><input name="max" inputmode="numeric" placeholder="1 = single use"></div>
+        <div><label>Last day (optional)</label><input type="date" name="exp"></div>
+        <div><label>For subscriptions</label><select name="dur"><option value="once">First payment only</option><option value="forever">Every payment</option><option value="repeating">First … months</option></select></div>
+        <div><label>Months (if “first … months”)</label><input name="months" inputmode="numeric"></div>
+        <div><label>Minimum spend £ (optional)</label><input name="min" inputmode="decimal"></div></div>
+        <label>Works on</label>${courseChips("cc", ["*"])}
+        <label>Only on these sites (none ticked = all)</label><div class="chips">${Object.entries(SITES).map(([id, s]) => `<label><input type="checkbox" name="cs" value="${esc(id)}"> ${esc(s.name || id)}</label>`).join("")}</div>
+        <div class="chips"><label><input type="checkbox" name="first"> First purchase only</label></div>
+        <label>Note (who it's for)</label><input name="note" maxlength="100">
+        <div class="btns"><button>Create code</button></div><div class="msg" id="cdMsg"></div></form>` : ""}
+      <div class="card" id="cdList">Loading…</div>`);
+    const load = async () => {
+      const r = await call("GET", "/admin/promos");
+      $("#cdList").innerHTML = table([{ h: "Code", f: (p) => `<b class="mono">${esc(p.code)}</b>${p.note ? `<br><span class="note">${esc(p.note)}</span>` : ""}` }, { h: "Discount", f: (p) => esc(p.discount) + (p.duration && p.duration !== "once" ? " · " + esc(p.duration) : "") },
+        { h: "Covers", f: (p) => esc(p.covers === "*" ? "everything" : p.covers) + (p.sites && p.sites !== "*" ? " · " + esc(p.sites) : "") }, { h: "Used", num: 1, f: (p) => esc(p.used) + (p.max ? " / " + esc(p.max) : "") },
+        { h: "Ends", f: (p) => esc(day(p.expires_at)) }, { h: "State", f: (p) => statusPill(p.active ? "active" : "off") },
+        { h: "", f: (p) => p.active && can("sell") ? `<button class="ghost small" data-off="${esc(p.id)}" data-code="${esc(p.code)}">Switch off</button>` : "" }], r.promos);
+      $$("[data-off]").forEach((b) => b.onclick = busy(b, async () => { if (!(await confirmBox("Switch off " + b.dataset.code + "?", "Nobody can use it after this."))) return; await call("DELETE", "/admin/promos/" + b.dataset.off); load(); }));
+    };
+    if ($("#cdF")) $("#cdF").onsubmit = busy($("#cdF button"), async () => {
+      const f = $("#cdF"), b = { code: f.code.value.toUpperCase(), courses: pickCourses(f, "cc"), sites: $$("input[name=cs]:checked", f).map((x) => x.value), note: f.note.value, first_time_only: f.first.checked, duration: f.dur.value };
+      if (f.kind.value === "pct") { b.percent_off = Number(f.val.value); } else { b.amount_off = pence(f.val.value); if (b.amount_off == null) return say("#cdMsg", "Enter £ like 5 or 2.50."); }
+      if (f.max.value) b.max_redemptions = parseInt(f.max.value, 10);
+      if (f.exp.value) b.expires_at = f.exp.value + "T23:59:59Z";
+      if (f.dur.value === "repeating") b.duration_in_months = parseInt(f.months.value, 10);
+      if (f.min.value) { b.minimum_amount = pence(f.min.value); if (b.minimum_amount == null) return say("#cdMsg", "Minimum spend like 10."); }
+      try { const r = await call("POST", "/admin/promos", b); say("#cdMsg", `Created ${r.code}: ${r.discount}.`, true); f.reset(); load(); } catch (e) { say("#cdMsg", e.message); }
+    });
+    await load();
+  };
+
+  /* ---------- Subscriptions ---------- */
+  PAGES.subscriptions = async () => {
+    view(`<h1>Subscriptions</h1><p class="sub">Learners keep access while they pay, plus a few grace days if a card fails (Stripe retries it).</p><div class="card" id="sbList">Loading…</div>`);
+    const r = await call("GET", "/admin/subscriptions");
+    $("#sbList").innerHTML = table([{ h: "Email", f: (s) => esc(s.email || s.uid) }, { h: "Product", k: "product" }, { h: "Status", f: (s) => statusPill(s.status) + (s.cancel_at_end ? " " + statusPill("ends at period end") : "") },
+      { h: "Paid until", f: (s) => esc(day(s.period_end)) }, { h: "", f: (s) => can("refund") && ["active", "trialing", "past_due"].includes(s.status) ? `<button class="ghost small" data-sc="${esc(s.id)}">Cancel…</button>` : "" }], r.subscriptions);
+    $$("[data-sc]").forEach((b) => b.onclick = busy(b, async () => {
+      const ok = await confirmBox("Cancel this subscription?", "Choose when it should end. No refund is made automatically.", "Cancel", true, `<div class="chips"><label><input type="radio" name="when" value="end" checked> At the end of the paid period</label><label><input type="radio" name="when" value="now"> Now (access ends now)</label></div>`);
+      if (!ok) return; const now = ($("input[name=when]:checked") || {}).value === "now";
+      await call("POST", `/admin/subscriptions/${b.dataset.sc}/cancel`, { now }); PAGES.subscriptions();
+    }));
+  };
+
+  /* ---------- Disputes ---------- */
+  PAGES.disputes = async () => {
+    view(`<h1>Disputes</h1><p class="sub">When a buyer asks their bank for the money back. Access is put on hold while it's open, given back if you win, and removed if you lose. Reply in Stripe before the date.</p><div class="card" id="dList">Loading…</div>`);
+    const r = await call("GET", "/admin/disputes");
+    $("#dList").innerHTML = table([{ h: "Opened", f: (d) => esc(dt(d.created)) }, { h: "Email", k: "email" }, { h: "Product", k: "product" }, { h: "Amount", num: 1, f: (d) => esc(money(d.amount, d.currency)) }, { h: "Reason", k: "reason" },
+      { h: "Status", f: (d) => statusPill(d.status) }, { h: "Reply by", f: (d) => esc(day(d.due_by)) }, { h: "", f: (d) => `<a href="https://dashboard.stripe.com/disputes/${encodeURIComponent(d.id)}" target="_blank" rel="noopener">Open in Stripe</a>` }], r.disputes);
+  };
+
+  /* ---------- Paid content ---------- */
+  PAGES.content = async () => {
+    view(`<h1>Paid content</h1><p class="sub">Lesson files only paying learners can open. They are kept in Jaemi Pay's private storage, never on GitHub.</p>
+      ${can("content") ? `<form class="card" id="uF"><h2>Upload a file</h2><div class="row">
+        <div><label>Course id</label><input name="course" required pattern="[a-z0-9][a-z0-9-]{0,39}" placeholder="driving" list="courseIds"></div>
+        <div><label>File name</label><input name="file" required placeholder="ep3.json"></div>
+        <div><label>Choose a file…</label><input type="file" name="pick"></div></div>
+        <label>…or paste JSON here</label><textarea name="paste" placeholder='{"ep":3, ...}'></textarea>
+        <datalist id="courseIds">${COURSES.filter((c) => c !== "*").map((c) => `<option value="${esc(c)}">`).join("")}</datalist>
+        <div class="btns"><button>Upload</button></div><div class="msg" id="uMsg"></div></form>` : ""}
+      <div class="card"><h2>Files</h2><div id="fList">Loading…</div></div>`);
+    const load = async () => {
+      const r = await call("GET", "/admin/content");
+      $("#fList").innerHTML = table([{ h: "File", f: (x) => `<span class="mono">${esc(x.path)}</span>` }, { h: "Size", num: 1, f: (x) => x.bytes != null ? esc((x.bytes / 1024).toFixed(1) + " KB") : "" }, { h: "Uploaded", f: (x) => esc(dt(x.at)) + (x.by ? " · " + esc(x.by) : "") },
+        { h: "", f: (x) => can("content") ? `<button class="ghost small" data-del="${esc(x.path)}">Delete</button>` : "" }], r.files);
+      $$("[data-del]").forEach((b) => b.onclick = busy(b, async () => { if (!(await confirmBox("Delete " + b.dataset.del + "?", "Learners will no longer get this file."))) return; await call("DELETE", "/admin/content/" + b.dataset.del.split("/").map(encodeURIComponent).join("/")); load(); }));
+    };
+    const f = $("#uF");
+    if (f) {
+      f.pick.onchange = () => { const x = f.pick.files[0]; if (x && !f.file.value) f.file.value = x.name; };
+      f.onsubmit = busy($("button", f), async () => {
+        const x = f.pick.files[0], name = f.file.value.trim(), course = f.course.value.trim().toLowerCase();
+        let body, type;
+        if (x) { body = await x.arrayBuffer(); type = x.type || (/\.json$/i.test(name) ? "application/json" : "application/octet-stream"); }
+        else if (f.paste.value.trim()) { try { JSON.parse(f.paste.value); } catch (e) { return say("#uMsg", "The pasted text is not valid JSON: " + e.message); } body = f.paste.value; type = "application/json"; }
+        else return say("#uMsg", "Choose a file or paste JSON.");
+        try { const r = await call("PUT", `/admin/content/${encodeURIComponent(course)}/${name.split("/").map(encodeURIComponent).join("/")}`, body, { raw: true, type }); say("#uMsg", `Saved ${r.stored} (${(r.bytes / 1024).toFixed(1)} KB). Checksum ${r.sha256.slice(0, 12)}…`, true); f.reset(); load(); }
+        catch (e) { say("#uMsg", e.message); }
+      });
     }
-    $("sTable").replaceChildren(t);
-    return `${r.count} sale(s).`;
-  });
+    await load();
+  };
 
-  if (KEY) open();
+  /* ---------- AI switch ---------- */
+  PAGES.ai = async () => {
+    view(`<h1>AI switch</h1><p class="sub">Which AI runs for free and paying learners. Each box takes one model or a list separated by commas: if the first is down, out of quota or over its limit, the next one answers.</p><div id="aiBody">Loading…</div>`);
+    const [c, u] = await Promise.all([call("GET", "/admin/ai-config"), call("GET", "/admin/ai/usage")]);
+    const lim = c.limits || {}, ed = can("ai");
+    const slot = (tier, s, label) => `<div><label>${label}</label><input name="${tier}_${s}" value="${esc(c[tier][s])}" ${ed ? "" : "disabled"} spellcheck="false" class="mono"></div>`;
+    const presets = [["Claude Haiku, then Gemma 4 (default for free)", "anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it"], ["Gemma 4 only (free, £0)", "workers-ai:@cf/google/gemma-4-26b-a4b-it"], ["Claude Haiku", "anthropic:claude-haiku-5-5"], ["Claude Sonnet", "anthropic:claude-sonnet-5-5"], ["Off (simple examiner)", "off"]];
+    $("#aiBody").innerHTML = `
+      <form class="card" id="aF"><h2>Who answers</h2><div class="row">${slot("free", "turn", "Free learners: live examiner")}${slot("free", "report", "Free learners: mark report")}${slot("paid", "turn", "Paying learners: live examiner")}${slot("paid", "report", "Paying learners: mark report")}</div>
+        ${ed ? `<label>Quick fill</label><div class="btns">${presets.map(([n, v], i) => `<button type="button" class="ghost small" data-pre="${i}">${esc(n)}</button>`).join("")}</div><p class="note">Quick fill puts the choice in the box you last clicked.</p>` : ""}
+        <h3>Spending cap for free learners</h3><div class="row"><div><label>Paid AI calls a month for free learners</label><input name="ovf" inputmode="numeric" value="${esc(c.overflow_calls_per_month)}" ${ed ? "" : "disabled"}></div>
+        <div><span class="note">This month: <b>${esc(c.usage.overflow_calls)}</b> of ${esc(c.usage.limit)} used</span></div></div>
+        ${ed ? `<div class="chips"><label><input type="checkbox" name="raise"> I want to raise the cap (costs more)</label></div><div class="btns"><button>Save switch</button></div>` : ""}<div class="msg" id="aMsg"></div></form>
+      <div class="card"><h2>Providers</h2><p class="note">A provider is ready when its key is added in Cloudflare (jaemi-pay > Settings > Variables and Secrets). Jaemi adds keys herself; this page never shows them.</p>
+        ${table([{ h: "Provider", f: (p) => `<b>${esc(p.id)}</b><br><span class="note">${esc(p.label)}</span>` }, { h: "Ready", f: (p) => statusPill(p.ready ? "ok" : "no key") }, { h: "Secret name", f: (p) => p.secret ? `<span class="mono">${esc(p.secret)}</span>` : "" },
+          { h: "Calls this month", num: 1, f: (p) => esc(u.by_model.filter((m) => m.provider === p.id).reduce((a, m) => a + m.calls, 0)) },
+          { h: "", f: (p) => ed && p.ready && p.id !== "off" ? `<button class="ghost small" data-test="${esc(p.id)}">Test…</button>` : "" }], c.providers)}<div class="msg" id="tMsg"></div></div>
+      <form class="card" id="lF"><h2>Monthly limits per provider</h2><p class="note">Blank = no extra limit. Dollar limits work once prices are filled in below.</p>
+        <div class="scroll"><table class="tbl"><thead><tr><th>Provider</th><th>Max calls / month</th><th>Max $ / month</th></tr></thead><tbody>${c.providers.filter((p) => p.id !== "off").map((p) => `<tr><td data-l="Provider">${esc(p.id)}</td><td data-l="Max calls"><input name="mc_${esc(p.id)}" inputmode="numeric" value="${esc((lim.monthly_calls || {})[p.id] ?? "")}" ${ed ? "" : "disabled"}></td><td data-l="Max $"><input name="mb_${esc(p.id)}" inputmode="decimal" value="${esc((lim.monthly_budget_usd || {})[p.id] ?? "")}" ${ed ? "" : "disabled"}></td></tr>`).join("")}</tbody></table></div>
+        <label>Prices, US$ per million tokens: one per line as <span class="mono">provider:model = input, output</span> (copy them from each provider's price page)</label>
+        <textarea name="prices" ${ed ? "" : "disabled"} placeholder="anthropic:claude-haiku-5-5 = 1, 5">${esc(Object.entries(lim.prices || {}).map(([k, v]) => k + " = " + v.join(", ")).join("\n"))}</textarea>
+        <label>Custom OpenAI-compatible URL (for provider "custom")</label><input name="curl" value="${esc(lim.custom_url || "")}" placeholder="https://…/v1/chat/completions" ${ed ? "" : "disabled"}>
+        ${ed ? `<div class="btns"><button>Save limits</button></div>` : ""}<div class="msg" id="lMsg"></div></form>
+      <div class="card"><h2>Use this month</h2>${table([{ h: "Model", f: (m) => `<span class="mono">${esc(m.provider + ":" + m.model)}</span>` }, { h: "Learners", k: "tier" }, { h: "Calls", num: 1, k: "calls" }, { h: "Errors", num: 1, k: "errors" }, { h: "Tokens in/out", num: 1, f: (m) => esc((m.tok_in || 0).toLocaleString() + " / " + (m.tok_out || 0).toLocaleString()) }, { h: "Cost", num: 1, f: (m) => m.cost_micros ? "$" + (m.cost_micros / 1e6).toFixed(3) : "" }, { h: "Avg time", num: 1, f: (m) => esc(Math.round(m.avg_ms) + " ms") }], u.by_model)}</div>`;
+    let lastBox = $("#aF").free_turn;
+    $$("#aF input.mono").forEach((i) => i.onfocus = () => (lastBox = i));
+    $$("[data-pre]").forEach((b) => b.onclick = () => { lastBox.value = presets[+b.dataset.pre][1]; lastBox.focus(); });
+    if (!ed) return;
+    $("#aF").onsubmit = busy($("#aF button:not([type])"), async () => {
+      const f = $("#aF"), b = { free: { turn: f.free_turn.value, report: f.free_report.value }, paid: { turn: f.paid_turn.value, report: f.paid_report.value } };
+      const n = Number(f.ovf.value); if (n !== c.overflow_calls_per_month) { b.overflow_calls_per_month = n; b.confirm_raise_cap = f.raise.checked; }
+      try { await call("PUT", "/admin/ai-config", b); say("#aMsg", "Saved. Learners get the new setting straight away.", true); } catch (e) { say("#aMsg", e.message); }
+    });
+    $("#lF").onsubmit = busy($("#lF button"), async () => {
+      const f = $("#lF"), mc = {}, mb = {}, prices = {};
+      for (const p of c.providers) { const a = f["mc_" + p.id], d = f["mb_" + p.id]; if (a && a.value !== "") mc[p.id] = Number(a.value); if (d && d.value !== "") mb[p.id] = Number(d.value); }
+      for (const line of f.prices.value.split("\n").map((x) => x.trim()).filter(Boolean)) { const m = line.match(/^(\S+)\s*=\s*([\d.]+)\s*,\s*([\d.]+)$/); if (!m) return say("#lMsg", "Can't read: " + line); prices[m[1]] = [Number(m[2]), Number(m[3])]; }
+      try { await call("PUT", "/admin/ai/limits", { monthly_calls: mc, monthly_budget_usd: mb, prices, custom_url: f.curl.value.trim() }); say("#lMsg", "Saved.", true); } catch (e) { say("#lMsg", e.message); }
+    });
+    $$("[data-test]").forEach((b) => b.onclick = async () => {
+      $("#modalBox").innerHTML = `<h2>Test ${esc(b.dataset.test)}</h2><p class="note">Sends one tiny request (a fraction of a penny on paid providers).</p><label>Model</label><input id="tm" class="mono" placeholder="${b.dataset.test === "workers-ai" ? "@cf/google/gemma-4-26b-a4b-it" : "model name"}"><div class="msg" id="tmMsg"></div><div class="btns"><button id="tGo">Send test</button><button class="ghost" id="tNo">Close</button></div>`;
+      $("#modal").classList.remove("hide"); $("#tNo").onclick = () => $("#modal").classList.add("hide");
+      $("#tGo").onclick = busy($("#tGo"), async () => { try { const r = await call("POST", "/admin/ai/test", { spec: b.dataset.test + ":" + $("#tm").value.trim() }); say("#tmMsg", r.ok ? `Works (${r.ms} ms).` : `Failed: ${r.message} (${r.error})`, r.ok); } catch (e) { say("#tmMsg", e.message); } });
+    });
+  };
+
+  /* ---------- Reports ---------- */
+  PAGES.reports = async () => {
+    view(`<h1>Reports</h1><p class="sub">Run one now, or let them arrive by themselves. Every night Jaemi Pay also checks every payment against Stripe and repairs anything missing.</p>
+      <form class="card" id="rpF"><h2>Run a report</h2><div class="row">
+        <div><label>Report</label><select name="kind"><option value="summary">Sales summary</option><option value="reconcile">Check against Stripe</option></select></div>
+        <div><label>Period</label><select name="period"><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="week-to-date">This week</option><option value="last-week">Last week</option><option value="month-to-date" selected>This month</option><option value="last-month">Last month</option><option value="last-30-days">Last 30 days</option><option value="year-to-date">This year</option><option value="custom">Choose dates…</option></select></div>
+        <div><label>Site</label>${siteSelect("site", true)}</div>
+        <div class="cust hide"><label>From</label><input type="date" name="from"></div><div class="cust hide"><label>To (included)</label><input type="date" name="to"></div></div>
+        <div class="chips"><label><input type="checkbox" name="fix" checked> Repair what's missing (check against Stripe)</label></div>
+        <div class="btns"><button>Run</button></div><div class="msg" id="rpMsg"></div></form>
+      <div id="rpOut"></div>
+      <form class="card" id="scF"><h2>Scheduled reports</h2><div id="scBody">Loading…</div></form>
+      <div class="card"><h2>Saved reports</h2><div id="rpList">Loading…</div></div>`);
+    const f = $("#rpF");
+    f.period.onchange = () => $$(".cust", f).forEach((x) => x.classList.toggle("hide", f.period.value !== "custom"));
+    f.onsubmit = busy($("button", f), async () => {
+      const b = { kind: f.kind.value, site: f.site.value, fix: f.fix.checked };
+      if (f.period.value === "custom") { if (!f.from.value || !f.to.value) return say("#rpMsg", "Choose both dates."); b.from = f.from.value + "T00:00:00Z"; b.to = new Date(Date.parse(f.to.value) + 864e5).toISOString(); } else b.period = f.period.value;
+      try { say("#rpMsg", "Working…", true); const r = await call("POST", "/admin/reports/run", b); say("#rpMsg", "", true); showReport(r); loadList(); } catch (e) { say("#rpMsg", e.message); }
+    });
+    const loadList = async () => {
+      const r = await call("GET", "/admin/reports");
+      $("#rpList").innerHTML = table([{ h: "Made", f: (x) => esc(dt(x.created)) }, { h: "Report", f: (x) => esc(x.kind === "reconcile" ? "Check against Stripe" : "Sales summary") }, { h: "Period", k: "period" }, { h: "Site", k: "site" }, { h: "By", k: "by" }], r.reports, true);
+      bindRows(r.reports, async (x) => showReport({ ...(await call("GET", "/admin/reports/" + x.id)) }));
+    };
+    const s = await call("GET", "/admin/reports/schedules"), ed = can("settings");
+    const sRow = (x = {}) => `<div class="row sc"><div><label>Report</label><select name="k" ${ed ? "" : "disabled"}><option value="summary" ${x.kind === "summary" ? "selected" : ""}>Sales summary</option><option value="reconcile" ${x.kind === "reconcile" ? "selected" : ""}>Check against Stripe</option></select></div>
+      <div><label>How often</label><select name="e" ${ed ? "" : "disabled"}>${["daily", "weekly", "monthly"].map((v) => `<option ${x.every === v ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+      <div><label>Site</label>${siteSelect("s", true, x.site)}</div><div class="chips"><label><input type="checkbox" name="on" ${x.enabled !== false ? "checked" : ""}> On</label><label><input type="checkbox" name="d" ${x.deliver !== false ? "checked" : ""}> Send it</label>${ed ? `<button type="button" class="ghost small" data-rm>Remove</button>` : ""}</div></div>`;
+    $("#scBody").innerHTML = `<p class="note">Made at 06:10 UTC: daily ones each morning, weekly ones on Mondays, monthly ones on the 1st. "Send it" posts to your chat webhook (${s.delivery.webhook ? "set up" : "not set up: add the secret REPORT_WEBHOOK_URL"}) and email (${s.delivery.email ? "set up" : "not set up"}). A failed check against Stripe is always sent.</p>
+      <div id="scRows">${s.schedules.map(sRow).join("")}</div>
+      <label>Email reports to</label><input name="mail" type="email" value="${esc(s.delivery.email_to)}" ${ed ? "" : "disabled"}>
+      ${ed ? `<div class="btns"><button type="button" class="ghost" id="scAdd">Add a schedule</button><button>Save schedules</button></div>` : ""}<div class="msg" id="scMsg"></div>`;
+    const wire = () => $$("[data-rm]").forEach((b) => b.onclick = () => { b.closest(".sc").remove(); });
+    wire();
+    if (ed) {
+      $("#scAdd").onclick = () => { $("#scRows").insertAdjacentHTML("beforeend", sRow({ kind: "summary", every: "weekly", site: "*" })); wire(); };
+      $("#scF").onsubmit = busy($("#scF button:not([type])"), async () => {
+        const schedules = $$(".sc").map((r) => ({ kind: $("[name=k]", r).value, every: $("[name=e]", r).value, site: $("[name=s]", r).value, enabled: $("[name=on]", r).checked, deliver: $("[name=d]", r).checked }));
+        try { await call("PUT", "/admin/reports/schedules", { schedules, email_to: $("#scF").mail.value.trim() }); say("#scMsg", "Saved.", true); } catch (e) { say("#scMsg", e.message); }
+      });
+    }
+    await loadList();
+  };
+
+  function showReport(r) {
+    const d = r.data || {}, out = $("#rpOut");
+    const csvBtn = r.id ? `<button class="ghost small" id="rpCsv">Download CSV</button>` : "";
+    if (r.kind === "reconcile") {
+      out.innerHTML = `<div class="card"><h2>Check against Stripe · ${esc(r.period)} ${statusPill(d.ok ? "ok" : d.problems.length + " problem(s)")}</h2>
+        <p>Checked ${esc(d.checked)} paid checkouts in Stripe.${d.fixed && d.fixed.length ? ` Repaired ${d.fixed.length}.` : ""}</p>
+        ${d.problems.length ? `<h3>Problems</h3>${table([{ h: "Order", f: (x) => `<span class="mono">${esc(x.order)}</span>` }, { h: "What", k: "what" }], d.problems)}` : ""}
+        ${d.fixed && d.fixed.length ? `<h3>Repaired</h3>${table([{ h: "Order", f: (x) => `<span class="mono">${esc(x.order)}</span>` }, { h: "What", k: "what" }], d.fixed)}` : ""}<div class="btns">${csvBtn}</div></div>`;
+    } else {
+      out.innerHTML = `<div class="card"><h2>Sales summary · ${esc(r.period)}${r.site && r.site !== "*" ? " · " + esc(r.site) : ""}</h2><p class="note">${esc(dt(d.from || r.from))} to ${esc(dt(d.to || r.to))}. Sales by checkout time; refunds by the day they were made.</p>
+        <div class="grid">${(d.totals || []).map((t) => `<div class="kpi"><span>Collected</span><b>${esc(money(t.collected, t.currency))}</b><span>${t.orders} orders${t.free_orders ? `, ${t.free_orders} free` : ""}</span></div><div class="kpi"><span>Discounts</span><b>${esc(money(t.discounts, t.currency))}</b></div><div class="kpi"><span>Refunds</span><b>${esc(money(t.refunds, t.currency))}</b><span>${t.refund_count || 0} refunds</span></div><div class="kpi"><span>Net</span><b>${esc(money(t.net, t.currency))}</b></div>`).join("") || `<p class="note">No sales.</p>`}
+        <div class="kpi"><span>New members</span><b>${esc(d.new_members)}</b></div><div class="kpi"><span>Gifts given</span><b>${esc(d.grants)}</b></div><div class="kpi ${(d.open_disputes || []).length ? "bad" : ""}"><span>Open disputes</span><b>${(d.open_disputes || []).length}</b></div></div>
+        <h3>By product</h3>${table([{ h: "Product", k: "product" }, { h: "Orders", num: 1, k: "orders" }, { h: "Collected", num: 1, f: (x) => esc(money(x.collected, x.currency)) }, { h: "Discounts", num: 1, f: (x) => esc(money(x.discounts, x.currency)) }, { h: "Refunded", num: 1, f: (x) => esc(money(x.refunded, x.currency)) }], d.by_product || [])}
+        <h3>By site</h3>${table([{ h: "Site", k: "site" }, { h: "Orders", num: 1, k: "orders" }, { h: "Collected", num: 1, f: (x) => esc(money(x.collected, x.currency)) }], d.by_site || [])}
+        <h3>By promo code</h3>${table([{ h: "Code", k: "promo" }, { h: "Orders", num: 1, k: "orders" }, { h: "Discounts", num: 1, f: (x) => esc(money(x.discounts, x.currency)) }, { h: "Collected", num: 1, f: (x) => esc(money(x.collected, x.currency)) }], d.by_promo || [])}
+        <h3>AI use</h3>${table([{ h: "Model", f: (m) => `<span class="mono">${esc(m.provider + ":" + m.model)}</span>` }, { h: "Calls", num: 1, k: "calls" }, { h: "Errors", num: 1, k: "errors" }, { h: "Cost", num: 1, f: (m) => m.cost_micros ? "$" + (m.cost_micros / 1e6).toFixed(2) : "" }], d.ai || [])}
+        <div class="btns">${csvBtn}</div></div>`;
+    }
+    if (r.id) $("#rpCsv").onclick = busy($("#rpCsv"), () => download(`/admin/reports/${r.id}.csv`, `jaemi-${r.kind}-${r.period}.csv`));
+    out.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---------- Audit log ---------- */
+  PAGES.audit = async () => {
+    view(`<h1>Audit log</h1><p class="sub">Every payment, refund, access change, setting and admin action: who, when, from where. Each entry is sealed to the one before it, so any change to the past shows up.</p>
+      <form class="card" id="auF"><div class="row"><div><label>Type</label><select name="type"><option value="">Everything</option><option value="order.*">Payments &amp; refunds</option><option value="access.*">Access</option><option value="dispute.*">Disputes</option><option value="subscription.*">Subscriptions</option><option value="settings.*">Settings</option><option value="ai.*">AI switch</option><option value="promo.*">Promo codes</option><option value="product.*">Products</option><option value="staff.*">Staff</option><option value="auth.failed">Wrong keys</option><option value="report.*">Reports</option><option value="content.*">Content</option></select></div>
+        <div><label>Who</label><input name="actor" placeholder="admin:*, staff:*, stripe, user:…"></div><div><label>Search</label><input name="q" placeholder="email, order id…"></div></div>
+        <div class="btns"><button>Show</button><button type="button" class="ghost" id="auV">Check the seal</button><button type="button" class="ghost" id="auCsv">Download CSV</button></div><div class="msg" id="auMsg"></div></form>
+      <div class="card" id="auList">Loading…</div><div class="btns"><button class="ghost hide" id="auMore">Load older</button></div>`);
+    let before = null, rows = [];
+    const qs = () => { const f = $("#auF"), p = new URLSearchParams({ limit: "100" }); for (const k of ["type", "actor", "q"]) if (f[k].value) p.set(k, f[k].value); return p; };
+    const render = () => { $("#auList").innerHTML = table([{ h: "#", num: 1, k: "seq" }, { h: "When", f: (e) => esc(dt(e.at)) }, { h: "What", f: (e) => esc(evName(e.type)) }, { h: "Who", f: (e) => esc(e.actor) + (e.ip ? `<br><span class="note">${esc(e.ip)}</span>` : "") }, { h: "Item", f: (e) => `<span class="mono">${esc(e.target)}</span>` }, { h: "Details", f: (e) => evText(e) || `<span class="note mono">${esc(JSON.stringify(e.data).slice(0, 160))}</span>` }], rows, true); bindRows(rows, (e) => drawer(`<h2>${esc(evName(e.type))} #${e.seq}</h2><p class="note">${esc(dt(e.at))} · ${esc(e.actor)} ${esc(e.ip)}</p><pre class="mono" style="white-space:pre-wrap">${esc(JSON.stringify(e.data, null, 2))}</pre><p class="note">Seal: <span class="mono">${esc(e.hash)}</span></p>`)); };
+    const load = async (more) => { const p = qs(); if (more && before) p.set("before", before); const r = await call("GET", "/admin/audit?" + p); rows = more ? rows.concat(r.events) : r.events; before = r.next; $("#auMore").classList.toggle("hide", !r.next); render(); };
+    $("#auF").onsubmit = busy($("#auF button"), () => load(false));
+    $("#auMore").onclick = busy($("#auMore"), () => load(true));
+    $("#auV").onclick = busy($("#auV"), async () => { const v = await call("GET", "/admin/audit/verify"); say("#auMsg", v.ok ? `Seal intact: all ${v.count} entries match.` : `Problem at entry #${v.broken_at}: ${v.reason}.`, v.ok); });
+    $("#auCsv").onclick = busy($("#auCsv"), () => { const p = qs(); p.set("limit", "1000"); p.set("format", "csv"); return download("/admin/audit?" + p, "jaemi-audit.csv"); });
+    await load(false);
+  };
+
+  /* ---------- Staff ---------- */
+  PAGES.staff = async () => {
+    view(`<h1>Staff</h1><p class="sub">Give someone their own key with only the rights they need. You can switch a key off at any time.</p>
+      <div class="card"><h2>Roles</h2>${table([{ h: "Role", k: "r" }, { h: "Can", k: "c" }], [{ r: "owner (you, ADMIN_KEY)", c: "everything" }, { r: "finance", c: "see everything, refunds, products, promo codes, reports" }, { r: "support", c: "see everything, give and remove access" }, { r: "viewer", c: "see only" }])}</div>
+      <form class="card" id="stF"><h2>Add someone</h2><div class="row"><div><label>Name</label><input name="name" required maxlength="60"></div><div><label>Role</label><select name="role"><option>support</option><option>finance</option><option>viewer</option></select></div></div>
+        <div class="btns"><button>Make a key</button></div><div id="stKey"></div></form>
+      <div class="card" id="stList">Loading…</div>`);
+    const load = async () => { const r = await call("GET", "/admin/staff"); $("#stList").innerHTML = table([{ h: "Name", k: "name" }, { h: "Role", k: "role" }, { h: "Made", f: (s) => esc(day(s.created)) }, { h: "Last used", f: (s) => esc(dt(s.last_used)) }, { h: "State", f: (s) => statusPill(s.revoked ? "off" : "active") }, { h: "", f: (s) => s.revoked ? "" : `<button class="ghost small" data-rk="${esc(s.id)}">Switch off</button>` }], r.staff);
+      $$("[data-rk]").forEach((b) => b.onclick = busy(b, async () => { if (!(await confirmBox("Switch this key off?", "It stops working straight away."))) return; await call("DELETE", "/admin/staff/" + b.dataset.rk); load(); })); };
+    $("#stF").onsubmit = busy($("#stF button"), async () => {
+      const f = $("#stF");
+      if (!(await confirmBox("Make a new key?", "The key is shown once on this screen. Copy it and give it to " + (f.name.value || "them") + " privately.", "Make key", false))) return;
+      const r = await call("POST", "/admin/staff", { name: f.name.value, role: f.role.value });
+      $("#stKey").innerHTML = `<div class="keybox" style="margin-top:12px"><b>Key for ${esc(r.name)} (${esc(r.role)})</b><p class="mono" id="kv">${esc(r.key)}</p><div class="btns"><button type="button" class="small" id="kc">Copy</button><button type="button" class="ghost small" id="kh">Hide it</button></div><p class="note">${esc(r.message)}</p></div>`;
+      $("#kc").onclick = () => navigator.clipboard.writeText(r.key).then(() => ($("#kc").textContent = "Copied"));
+      $("#kh").onclick = () => ($("#stKey").innerHTML = "");
+      f.reset(); load();
+    });
+    await load();
+  };
+
+  /* ---------- APIs hub ---------- */
+  PAGES.apis = async () => {
+    view(`<h1>APIs</h1><p class="sub">Every Jaemi API in one place: what it does, whether it's switched on, and this month's use.</p><div id="apiBody">Loading…</div>`);
+    const r = await call("GET", "/admin/apis");
+    $("#apiBody").innerHTML = `<p class="note">Base address: <span class="mono">${esc(r.base)}</span> · version ${esc(r.version)} · ${esc(r.month)}</p>` + r.apis.map((a) => `<div class="card"><h2>${esc(a.name)} ${statusPill(a.on ? "on" : "off")}</h2><p>${esc(a.what)}</p>
+      ${a.use.length ? table([{ h: "This month", f: (u) => esc(u[0]) }, { h: "", num: 1, f: (u) => esc(String(u[1])) }], a.use) : ""}
+      <p class="note mono">${a.endpoints.map(esc).join("<br>")}</p>${a.needs.length ? `<p class="note">To switch on: ${a.needs.map(esc).join(", ")}</p>` : ""}</div>`).join("");
+  };
+
+  /* ---------- Abuse guard ---------- */
+  PAGES.guard = async () => {
+    view(`<h1>Abuse guard</h1><p class="sub">Stops anyone burning the free AI mock exams with many accounts or scripts. A mock is counted when it starts.</p><div id="gBody">Loading…</div>`);
+    const g = await call("GET", "/admin/guard"), c = g.config, ed = can("ai") ? "" : "disabled";
+    const n = (name, v) => `<input name="${name}" type="number" min="0" step="1" value="${esc(v)}" ${ed}>`;
+    const tsOn = g.turnstile_secret_set && c.turnstile;
+    $("#gBody").innerHTML = `
+      <div class="card"><h2>Robot check (Cloudflare Turnstile)</h2><p>${statusPill(tsOn ? "on" : "off")} ${g.turnstile_secret_set ? (c.turnstile ? "Checked when a mock starts." : "The secret is set but the check is switched off below.") : "Waiting for the TURNSTILE_SECRET_KEY secret (and the TURNSTILE_SITE_KEY setting for the page)."}</p>
+        <p class="note">Known AI crawlers and scripts are always refused on the mock exam and paid lessons. The public knowledge hub is not affected.</p></div>
+      <form class="card" id="gF"><h2>Limits</h2>
+        <div class="row"><div><label>Free: mocks a month</label>${n("free_month", c.mocks.free.month)}</div><div><label>Free: mocks a day</label>${n("free_day", c.mocks.free.day)}</div></div>
+        <div class="row"><div><label>Paid: mocks a month</label>${n("paid_month", c.mocks.paid.month)}</div><div><label>Paid: mocks a day</label>${n("paid_day", c.mocks.paid.day)}</div></div>
+        <div class="row"><div><label>Free mocks per network (IP) a day</label>${n("ip", c.ip_mocks_per_day)}</div><div><label>Alert when one IP has more than this many accounts a day</label>${n("ipa", c.ip_accounts_alert)}</div></div>
+        <div class="row"><div><label>Alert when an account hits a limit this many days in a row</label>${n("streak", c.streak_days_alert)}</div><div><label>Robot check</label><select name="ts" ${ed}><option value="1" ${c.turnstile ? "selected" : ""}>On</option><option value="0" ${c.turnstile ? "" : "selected"}>Off</option></select></div></div>
+        <p class="note">Defaults: free ${esc(g.defaults.mocks.free.month)} a month (${esc(g.defaults.mocks.free.day)} a day), paid ${esc(g.defaults.mocks.paid.month)} a month (${esc(g.defaults.mocks.paid.day)} a day), ${esc(g.defaults.ip_mocks_per_day)} free mocks per IP a day.</p>
+        ${can("ai") ? `<label><input type="checkbox" name="raise"> I want to raise a limit or switch a check off</label><div class="btns"><button>Save limits</button></div>` : ""}<div class="msg" id="gMsg"></div></form>
+      <div class="card"><h2>Top users this month (${esc(g.month)})</h2>${table([{ h: "Who", f: (u) => esc(u.email || u.uid) + (u.paid ? " " + statusPill("paid") : "") }, { h: "Mocks this month", num: 1, k: "mocks_month" }, { h: "Today", f: (u) => esc(u.mocks_today + " mocks, " + u.turns_today + " turns") }, { h: "Days at a limit", num: 1, k: "hit_days" }, { h: "State", f: (u) => statusPill(u.blocked ? "blocked" : "active") }, { h: "", f: (u) => can("access") ? `<button class="ghost small" data-bl="${esc(u.uid)}" data-on="${u.blocked ? 1 : 0}">${u.blocked ? "Unblock" : "Block"}</button>` : "" }], g.users)}</div>
+      <div class="card"><h2>Busy networks</h2><p class="note">Accounts that started a mock from the same IP on one day. IPs are kept only as a code, never the address.</p>${table([{ h: "IP code", f: (r) => `<span class="mono">${esc(r.ip)}</span>` }, { h: "Day", k: "day" }, { h: "Accounts", num: 1, k: "accounts" }], g.busy_ips)}</div>
+      <div class="card"><h2>Blocked accounts</h2>${table([{ h: "Who", f: (b) => esc(b.email || b.uid) }, { h: "Since", f: (b) => esc(dt(b.at)) }, { h: "Reason", k: "reason" }, { h: "By", k: "actor" }, { h: "", f: (b) => can("access") ? `<button class="ghost small" data-bl="${esc(b.uid)}" data-on="1">Unblock</button>` : "" }], g.blocked)}</div>`;
+    $$("[data-bl]").forEach((b) => b.onclick = busy(b, async () => {
+      const on = b.dataset.on === "1";
+      if (!on && !(await confirmBox("Block this account?", "It can't start or continue a mock exam until you unblock it. Paid lessons are not affected.", "Block", true))) return;
+      await call("POST", "/admin/guard/" + (on ? "unblock" : "block"), { uid: b.dataset.bl, reason: on ? "" : "blocked in admin" }); PAGES.guard();
+    }));
+    if (!can("ai")) return;
+    $("#gF").onsubmit = busy($("#gF button"), async () => {
+      const f = $("#gF");
+      try {
+        await call("PUT", "/admin/guard", { mocks: { free: { month: +f.free_month.value, day: +f.free_day.value }, paid: { month: +f.paid_month.value, day: +f.paid_day.value } }, ip_mocks_per_day: +f.ip.value, ip_accounts_alert: +f.ipa.value, streak_days_alert: +f.streak.value, turnstile: f.ts.value === "1", confirm_raise_cap: f.raise.checked });
+        say("#gMsg", "Saved.", true);
+      } catch (e) { say("#gMsg", e.message); }
+    });
+  };
+
+  /* ---------- Setup ---------- */
+  PAGES.settings = async () => {
+    view(`<h1>Setup</h1><p class="sub">What is switched on. Values are never shown, only yes or no.</p><div id="seBody">Loading…</div>`);
+    const s = await call("GET", "/admin/setup"), st = await call("GET", "/admin/settings"), fl = s.flags;
+    const rowsF = [["Stripe key", fl.stripe, fl.stripe_test_mode ? "test mode (no real money)" : "LIVE"], ["Stripe webhook secret", fl.webhook, ""], ["Admin key, 24+ characters", fl.admin_key_long_enough, ""], ["Ledger (database)", fl.ledger, ""], ["Claude key", fl.anthropic, ""], ["Cloudflare AI", fl.workers_ai, ""], ["Report chat webhook", fl.report_webhook, "optional"], ["Report email", fl.report_email, "optional"], ["Examiner voice (Azure Speech)", fl.azure_tts, "AZURE_SPEECH_KEY"], ["Examiner face (Simli)", fl.simli, "SIMLI_API_KEY, SIMLI_FACE_M, SIMLI_FACE_F"]];
+    $("#seBody").innerHTML = `<div class="card"><h2>Switched on</h2>${table([{ h: "Item", f: (r) => esc(r[0]) }, { h: "", f: (r) => statusPill(r[1] ? "ok" : "missing") }, { h: "", f: (r) => esc(r[2]) }], rowsF)}</div>
+      <div class="card"><h2>Stripe webhook events</h2><p class="note">In Stripe > Developers > Webhooks > the "jaemi-pay" destination, make sure all of these are ticked, so refunds, disputes and subscriptions made in Stripe show up here:</p><p class="mono">${s.webhook_events.map(esc).join("<br>")}</p></div>
+      <form class="card" id="siF"><h2>Sites</h2><p class="note">Every Jaemi site that sells through Jaemi Pay. Products and promo codes can be tied to a site.</p><div id="siRows">${Object.entries(st.sites).map(([id, v]) => siteRow(id, v)).join("")}</div>
+        ${can("settings") ? `<div class="btns"><button type="button" class="ghost" id="siAdd">Add a site</button><button>Save sites</button></div>` : ""}<div class="msg" id="siMsg"></div></form>
+      <form class="card" id="muF"><h2>Usage warnings</h2><p class="note">An alert goes out once when a paid service passes ${esc(s.media.alert_steps.replace(",", "% and "))}% of its monthly cap (once each per month). At 100% it stops by itself until next month.</p>
+        ${table([{ h: "Service", f: (r) => esc(r[0]) }, { h: "This month", num: 1, f: (r) => esc(r[1].used.toLocaleString("en-GB") + " / " + r[1].cap.toLocaleString("en-GB") + " " + r[1].unit) }, { h: "Used", f: (r) => statusPill((r[1].pct >= 80 ? "warn " : r[1].pct >= 70 ? "warn " : "ok ") + r[1].pct + "%") }], [["Examiner voice (Azure Speech)", s.media.tts], ["Examiner video (Simli)", s.media.simli]])}
+        <label>Send warnings to</label><input name="to" type="email" value="${esc(s.media.alert_email_to)}" ${can("settings") ? "" : "disabled"}>
+        <p class="note">Email sending: ${s.media.email_ready ? "set up" : "not set up yet (needs the Cloudflare email binding REPORT_EMAIL with this address verified). Until then warnings show here and in the audit log, and go to the chat webhook if set."}</p>
+        ${can("settings") ? `<div class="btns"><button>Save</button></div>` : ""}<div class="msg" id="muMsg"></div></form>
+      <form class="card" id="tvF"><h2>Examiner voices (Azure Speech)</h2><p class="note">Azure voice names. Defaults: ${esc(s.media.tts_voices.defaults.m)} (male), ${esc(s.media.tts_voices.defaults.f)} (female). A new voice always makes new audio.</p>
+        <div class="row"><div><label>Male examiner</label><input name="m" value="${esc(s.media.tts_voices.m)}" ${can("settings") ? "" : "disabled"}></div><div><label>Female examiner</label><input name="f" value="${esc(s.media.tts_voices.f)}" ${can("settings") ? "" : "disabled"}></div></div>
+        ${can("settings") ? `<div class="btns"><button>Save voices</button></div>` : ""}<div class="msg" id="tvMsg"></div></form>
+      <div class="card"><h2>Examiner video (Simli)</h2><p>Lip-synced examiner face in the B1 mock. It costs money per minute, so it stays off until payments start. Learners always get the voice-only mock.</p>
+        <p>Now: ${statusPill((st.settings || {}).simli_enabled === true ? "on" : "off")}</p>${can("settings") ? `<div class="btns"><button class="ghost" id="simliT">${(st.settings || {}).simli_enabled === true ? "Switch off" : "Switch on"}</button></div>` : ""}<div class="msg" id="simliMsg"></div></div>
+      <div class="card"><h2>Refunds</h2><p>Learners can refund themselves for ${esc(st.refund_days)} days after buying (${st.auto_refund ? "paid back straight away" : "request goes to you"}). Change it with the Worker settings REFUND_DAYS and AUTO_REFUND.</p></div>`;
+    if (!can("settings")) return;
+    $("#muF").onsubmit = busy($("#muF button"), async () => { try { await call("PUT", "/admin/features", { alert_email_to: $("#muF").to.value.trim() }); say("#muMsg", "Saved.", true); } catch (e) { say("#muMsg", e.message); } });
+    $("#tvF").onsubmit = busy($("#tvF button"), async () => { try { await call("PUT", "/admin/features", { tts_voices: { m: $("#tvF").m.value.trim(), f: $("#tvF").f.value.trim() } }); say("#tvMsg", "Saved.", true); } catch (e) { say("#tvMsg", e.message); } });
+    const sOn = (st.settings || {}).simli_enabled === true;
+    $("#simliT").onclick = busy($("#simliT"), async () => {
+      if (!sOn && !(await confirmBox("Switch on the examiner video?", "Each mock with video uses paid Simli minutes (caps: 2 per learner a day, 200 a month).", "Switch on", false))) return;
+      try { await call("PUT", "/admin/features", { simli_enabled: !sOn }); PAGES.settings(); } catch (e) { say("#simliMsg", e.message); }
+    });
+    $("#siAdd").onclick = () => $("#siRows").insertAdjacentHTML("beforeend", siteRow("", {}));
+    $("#siF").onsubmit = busy($("#siF button:not([type])"), async () => {
+      const sites = {}; for (const r of $$(".si")) { const id = $("[name=id]", r).value.trim(); if (id) sites[id] = { name: $("[name=nm]", r).value.trim(), url: $("[name=url]", r).value.trim() }; }
+      try { const r = await call("PUT", "/admin/sites", { sites }); SITES = r.sites; say("#siMsg", "Saved.", true); } catch (e) { say("#siMsg", e.message); }
+    });
+  };
+  const siteRow = (id, v) => `<div class="row si"><div><label>Id</label><input name="id" value="${esc(id)}" pattern="[a-z0-9][a-z0-9-]{0,29}" ${can("settings") ? "" : "disabled"}></div><div><label>Name</label><input name="nm" value="${esc(v.name || "")}" ${can("settings") ? "" : "disabled"}></div><div><label>Web address</label><input name="url" value="${esc(v.url || "")}" ${can("settings") ? "" : "disabled"}></div></div>`;
+
+  start();
 })();
 </script>
 </body>
