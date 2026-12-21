@@ -195,3 +195,28 @@ Turnstile setup (Jaemi, in Cloudflare > Turnstile, widget mode "Invisible", host
 - Optional secret: `IP_HASH_SALT`.
 
 Until the secret is set, mocks start without the robot check, but they are still counted and capped.
+
+## Enrol: one flow for free (beta) and paid courses
+
+On a course page: `JaemiPay.enrol('b1')` opens one sheet. It combines sign-up, sign-in and enrol or payment, with the fewest steps.
+
+**Signed in:** one button.
+- Free beta: `POST /v1/enrol` gives access straight away, with no card and no Stripe call at all, so no fee.
+- Paid: the button goes to Stripe Checkout with the email filled in (Apple Pay / Google Pay). The learner comes back unlocked.
+
+**Not signed in:**
+- The learner ticks 18+/parent, with an optional unticked news box.
+- **Continue with Google** creates or opens the Jaemi Member account and enrols in the same step.
+- **Use email instead** goes to the Jaemi Member page. On the way back, the enrol finishes by itself.
+
+**Ways out:** the quiet "Not now" link at the bottom is always visible. Esc, a tap outside and the Back button also close the sheet. Stripe's cancel returns to the same page and nothing is charged.
+
+**API:**
+- `GET /v1/offer/<course>` (no sign-in) returns `{course, name, mode: "free_beta"|"paid"|"closed", beta_until, product, price}`. No future price is shown during a free beta.
+- `POST /v1/enrol {course, return, lang}` returns `{ok, entitled, mode, until?, already?}` or `{ok, entitled:false, mode:"paid", checkout_url}`. Errors: `verify_email`, `closed`, `no_offer`, `account_blocked`.
+- `GET /v1/me` now also returns `beta: {b1: "<end date>"}`.
+
+**Access and admin:**
+- Free-beta access opens paid lessons until the end date. The AI examiner and the abuse guard still treat these learners as free.
+- A beta learner can still buy the course.
+- Admin > Products > Course offers sets each course to free beta (with an end date), paid (with its product) or closed. A free beta turns into paid by itself after the end date.
