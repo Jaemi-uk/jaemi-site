@@ -310,7 +310,7 @@ function home(){VIEW='home';
  const resumeL=P.last&&P.lessons[P.last.id]&&P.lessons[P.last.id].resume?LESSONS.find(l=>l.id===P.last.id&&(!l.locked||ENR.has)):null;
  const groups=[...new Set(LESSONS.map(l=>l.grp))];
  const row=l=>{const b=lessonBest(l.id),s=P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length;
-  return `<a href="#${l.id}"><span><b>${esc(l.t)}</b><span class="mute">${esc(l.zh)}</span></span>${l.locked&&!ENR.has?'<span class="tag">🔒 報名</span>':b===null?'<span class="tag">未練</span>':b>=70?`<span class="tag g">${b}%</span>`:`<span class="tag y">${b}%</span>`}${s?'<span class="tag r">有未講</span>':''}</a>`};
+  return `<a href="#${l.id}"><span><b>${esc(l.t)}</b><span class="mute">${esc(l.zh)}</span></span>${l.locked&&!ENR.has?'<span class="tag">🔒</span>':!l.locked&&!ENR.has&&b===null?'<span class="tag g">免費</span>':b===null?'<span class="tag">未練</span>':b>=70?`<span class="tag g">${b}%</span>`:`<span class="tag y">${b}%</span>`}${s?'<span class="tag r">有未講</span>':''}</a>`};
  app.innerHTML=`<h1>B1 英文口試：開口講到合格</h1>
  <p class="mute">Trinity GESE Grade 5（B1 聽講）· 考官問、你答 · 每句即刻評分</p>
  <div class="card"><h2>你準備得幾好</h2><div class="bar"><i style="width:${rd}%"></i></div><p><b>${rd}%</b> ${rd>=80?'· 差唔多可以報考':'· 一步一步嚟'}</p>
@@ -791,8 +791,11 @@ function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>報名繼續學</h1>
  <div class="card">${jam(`你已經試咗頭兩課。${what}同之後嘅課堂、Topic、題庫同 AI 模擬試，要<b>報名</b>先用得。`)}
  <ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>12 課逐句練：考官問 → 你答 → 即刻評分</li><li>六大 Conversation 題目 + 你自己嘅 Topic</li><li>AI 考官模擬試，做完話你知合唔合格同點改善</li></ul>
- <p style="margin-top:12px"><b>${beta?'Beta 期間免費'+(until?`，到 ${until}`:''):off&&off.price?esc(off.price):''}</b>${beta?' · 唔使俾卡':''}</p>
- <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':'報名 ▶'}</button></div></div>`;
+ ${beta?`<p style="margin-top:12px"><b>${'Beta 期間免費'+(until?`，到 ${until}`:'')}</b> · 唔使俾卡</p>`:off&&off.price?`<div class="tiles" style="margin-top:12px">
+ <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} 一次過</b><span>唔係月費，唔會自動續費</span></div>
+ <div class="tile"><span class="e" aria-hidden="true">🔒</span><b>安全付款</b><span>Apple Pay、Google Pay 或者銀行卡，經 Stripe 處理</span></div>
+ <div class="tile"><span class="e" aria-hidden="true">↩️</span><b>14 日退款保證</b><span>唔啱心水，14 日內全數退款</span></div></div>`:''}
+ <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':off&&off.price?`${esc(off.price)} 報名 ▶`:'報名 ▶'}</button></div></div>`;
  $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;try{const r=await JaemiPay.enrol('b1',{lang:'zh',return:location.href});if(r&&r.entitled){ENR.has=true;await loadPaid();route()}}catch(e){}finally{if(b.isConnected)b.disabled=false}}}
 window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
 function route(){VIEW='';{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
