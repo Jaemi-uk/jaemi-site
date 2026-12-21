@@ -6,44 +6,69 @@
 /* Lessons 3-12 are paid: only titles here; content comes from JaemiPay.content("b1","lessons.json") after enrolment. */
 window.INTRO = [
  {
+  "hero": true,
+  "t": "Hi！我係 Jamcat 👋",
+  "b": "我會陪你一步一步，開口講英文，講到合格為止。"
+ },
+ {
+  "ic": "🎤",
   "t": "呢個係咩試",
-  "b": "<b>Trinity GESE Grade 5</b> 係英國簽證用嘅 <b>B1 英文聽講</b>考試。冇筆試，冇讀寫，全程同一位考官用英文傾計，大約 <b>10 分鐘</b>。"
+  "b": "<p><b>Trinity GESE Grade 5</b> 係英國簽證用嘅 <b>B1 英文聽講</b>考試。</p><div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🗣️</span><b>只考聽同講</b><span>冇讀寫，冇筆試</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⏱️</span><b>大約 10 分鐘</b><span>好快就考完</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">👤</span><b>一位考官</b><span>一對一，用英文傾計</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎥</span><b>視像進行</b><span>喺考試中心經視像考</span></div></div>",
+  "tip": "唔使驚！考官好友善，佢想你講多啲，唔係想捉你錯處。"
  },
  {
+  "ic": "⚖️",
   "t": "B1 同 B2 分別",
-  "b": "<b>B1</b>：講日常生活、經歷、計劃，例如你份工、你屋企、你做過咩、打算做咩。<br><b>B2</b>：高一級，要講意見、比較好壞、提建議，同埋主動帶住對話走。"
+  "b": "<div class=\"vs\"><div class=\"b1\"><b>🌱 B1 · Grade 5</b><br>講日常生活：你份工、你屋企、你做過咩、打算做咩。</div><div class=\"b2\"><b>🌳 B2 · Grade 7</b><br>高一級：要講意見、比較好壞、提建議，同埋主動帶住對話走。</div></div>",
+  "tip": "呢個課程教 B1。B2 課程之後推出。"
  },
  {
+  "ic": "🗂️",
   "t": "B1 同 B2 點考",
-  "b": "<table class=\"t\"><tr><th></th><th>B1 · Grade 5</th><th>B2 · Grade 7</th></tr><tr><td>時間</td><td>約 10 分鐘</td><td>約 15 分鐘</td></tr><tr><td>Part 1</td><td>Topic ≤5 分鐘</td><td>Topic ≤5 分鐘</td></tr><tr><td>Part 2</td><td>Conversation ≤5 分鐘</td><td>Interactive ≤4 分鐘</td></tr><tr><td>Part 3</td><td>—</td><td>Conversation ≤5 分鐘</td></tr></table>"
+  "b": "<table class=\"t\"><tr><th></th><th>B1 · Grade 5</th><th>B2 · Grade 7</th></tr><tr><td>時間</td><td>約 10 分鐘</td><td>約 15 分鐘</td></tr><tr><td>Part 1</td><td>Topic ≤5 分鐘</td><td>Topic ≤5 分鐘</td></tr><tr><td>Part 2</td><td>Conversation ≤5 分鐘</td><td>Interactive ≤4 分鐘</td></tr><tr><td>Part 3</td><td>—</td><td>Conversation ≤5 分鐘</td></tr></table>",
+  "tip": "B1 只有兩部分，好易記：<b>Topic + Conversation</b>。"
  },
  {
+  "ic": "🧭",
   "t": "你要考 B1 定 B2？",
-  "b": "<b>而家</b>：好多簽證同定居（ILR）申請要 B1 聽講。<br><b>2027 年 3 月 26 日起</b>：大部分定居申請（例如工作簽證、伴侶、10 年居留）要 B2；有啲路線例外，例如 BN(O) 暫時仍然係 B1。<br>每條簽證路線要求唔同，報名前一定要喺 GOV.UK 睇清楚你嗰條路線嘅最新要求。"
+  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">📌</span><b>而家</b><span>好多簽證同定居（ILR）申請要 B1 聽講。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">📅</span><b>2027 年 3 月 26 日起</b><span>大部分定居申請（例如工作簽證、伴侶、10 年居留）要 B2；有啲路線例外，例如 BN(O) 暫時仍然係 B1。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✅</span><b>報名前睇清楚</b><span>每條簽證路線要求唔同，要喺 GOV.UK 睇你嗰條路線嘅最新要求。</span></div></div><div class=\"row\"><a class=\"btn sec ext\" href=\"https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt\" target=\"_blank\" rel=\"noopener\">🏛️ 睇 GOV.UK 官方要求 ↗</a></div>",
+  "tip": "唔肯定就睇 GOV.UK 或者問你嘅移民顧問，千祈唔好估。"
  },
  {
+  "ic": "📅",
   "t": "考試日流程",
-  "b": "1. 網上報名（£160）<br>2. 準備好 <b>Topic Form</b>（寫 5 個短點），考試要帶<br>3. 經視像同真人考官一對一傾 10 分鐘<br>4. 翌日早上 9 點前收初步結果，4–7 日後收證書。用嚟申請簽證，成績要喺兩年之內。"
+  "b": "<ol class=\"tl\"><li><span class=\"e\" aria-hidden=\"true\">💻</span><div><b>網上報名</b><br><span class=\"mute\">費用以 Trinity 報名網頁為準（現時大約 £150–£160）</span></div></li><li><span class=\"e\" aria-hidden=\"true\">📝</span><div><b>準備 Topic Form</b><br><span class=\"mute\">寫 5 個短點，考試要帶</span></div></li><li><span class=\"e\" aria-hidden=\"true\">🎥</span><div><b>同考官傾 10 分鐘</b><br><span class=\"mute\">經視像同真人考官一對一</span></div></li><li><span class=\"e\" aria-hidden=\"true\">📬</span><div><b>收結果</b><br><span class=\"mute\">翌日早上 9 點前收初步結果，4–7 日後收證書；用嚟申請簽證，成績要喺兩年之內</span></div></li></ol><div class=\"row\"><a class=\"btn ext\" href=\"https://www.trinitycollege.com/qualifications/SELT/GESE-B1-landing\" target=\"_blank\" rel=\"noopener\">📅 去 Trinity 官網報名 ↗</a></div>",
+  "tip": "考試日記得帶<b>護照</b>同 <b>Topic Form</b>！"
  },
  {
+  "ic": "💬",
   "t": "Part 1 · Topic",
-  "b": "你自己揀一個熟悉嘅題目（例如你份工、興趣），喺 Topic Form 寫 5 個短點。考官會就<b>最少 4 點</b>問你，次序唔一定。<b>唔好背稿</b>，考官會打斷你問新嘢。"
+  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⭐</span><b>自己揀題目</b><span>例如你份工、興趣</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✏️</span><b>寫 5 個短點</b><span>寫喺 Topic Form</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">❓</span><b>考官最少問 4 點</b><span>次序唔一定</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚫</span><b>唔好背稿</b><span>考官會打斷你問新嘢</span></div></div>",
+  "tip": "揀你真係鍾意講嘅嘢，講起嚟自然啲。"
  },
  {
+  "ic": "🎲",
   "t": "Part 2 · Conversation",
-  "b": "考官喺 6 個題目揀 2 個同你傾，事前唔會話你知：<br><b>Festivals</b> 節日 · <b>Means of transport</b> 交通 · <b>Special occasions</b> 特別日子 · <b>Entertainment</b> 娛樂 · <b>Music</b> 音樂 · <b>Recent personal experiences</b> 最近經歷"
+  "b": "<p>考官喺 6 個題目揀 2 個同你傾，事前唔會話你知：</p><div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎉</span><b>Festivals</b><span>節日</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚌</span><b>Means of transport</b><span>交通</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎂</span><b>Special occasions</b><span>特別日子</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎬</span><b>Entertainment</b><span>娛樂</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎵</span><b>Music</b><span>音樂</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🧳</span><b>Recent personal experiences</b><span>最近經歷</span></div></div>",
+  "tip": "六個題目，我哋每個都有一課，唔會俾你冇準備。"
  },
  {
+  "ic": "🎯",
   "t": "一定要做嘅兩件事",
-  "b": "1. <b>每個部分都要問考官最少一條問題</b>，唔問會失分。<br>2. <b>聽唔明可以叫考官講多次</b>：Sorry, could you say that again, please? 唔會扣分。"
+  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🙋</span><b>每個部分都問考官一條問題</b><span>唔問會失分</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🔁</span><b>聽唔明可以叫考官講多次</b><span>Sorry, could you say that again, please? 唔會扣分</span></div></div>",
+  "tip": "問考官問題係<b>加分位</b>，唔係考你難題。"
  },
  {
+  "ic": "🔍",
   "t": "考官睇咩",
-  "b": "唔係逐個字扣分，亦唔使英國口音。考官睇你：有冇答到問題、傾唔傾得落去、講唔講得清楚，同埋有冇用到 Grade 5 要嘅文法：<b>過去式、I've done（present perfect）、將來式、because、I prefer / I'd rather、數量詞</b>。"
+  "b": "<p>唔係逐個字扣分，亦唔使英國口音。考官睇你：</p><div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✅</span><b>有冇答到問題</b></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🤝</span><b>傾唔傾得落去</b></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🔊</span><b>講唔講得清楚</b></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🧩</span><b>有冇用 Grade 5 文法</b><span>過去式、I've done、將來式、because、I prefer / I'd rather、數量詞</span></div></div>",
+  "tip": "唔使英國口音，講得清楚就得。"
  },
  {
+  "ic": "🚀",
   "t": "點樣用呢個課程",
-  "b": "每課都係 <b>考官問 → 你答</b>：<br>① 考官會問乜、點答（你開口答）<br>② 你問考官<br>③ 考官問，你自己答（即刻評分 + 一個改善位）<br><b>一定要開口講</b>，淨係聽唔練係學唔識㗎！"
+  "b": "<p>每課都係 <b>考官問 → 你答</b>：</p><ol class=\"tl\"><li><span class=\"e\" aria-hidden=\"true\">👂</span><div><b>考官會問乜、點答</b><br><span class=\"mute\">你開口答</span></div></li><li><span class=\"e\" aria-hidden=\"true\">🙋</span><div><b>你問考官</b></div></li><li><span class=\"e\" aria-hidden=\"true\">⭐</span><div><b>考官問，你自己答</b><br><span class=\"mute\">即刻評分 + 一個改善位</span></div></li></ol><div class=\"row\"><a class=\"btn ext\" href=\"https://www.trinitycollege.com/qualifications/SELT/GESE-B1-landing\" target=\"_blank\" rel=\"noopener\">📅 去 Trinity 官網報名 ↗</a></div>",
+  "tip": "<b>一定要開口講</b>，淨係聽唔練係學唔識㗎！我陪你練到識為止。"
  }
 ];
 
