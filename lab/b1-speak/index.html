@@ -403,7 +403,7 @@ function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let
 
 /* ---------- Mock exam ---------- */
 const FACE=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="20" fill="#8c97b8"/><path d="M14 96c4-22 18-32 36-32s32 10 36 32z" fill="#8c97b8"/></svg>`;
-const NAMES={f:['Sarah','Emma','Claire','Rachel'],m:['James','Tom','David','Mark']};
+const NAMES={f:['Helen'],m:['Michael']};
 const HARD=[["What sort of things do you get up to at the weekend?","What do you usually do at the weekend?"],["How do you tend to get about in your town?","How do you usually travel around your town?"],["Is there a festival that you're particularly fond of?","Which festival do you like best?"],["What would you say is the best thing about where you live?","What is the best thing about your town?"]];
 const FORMATS={std:{n:'標準',d:'考官逐題問，Part 尾會俾機會你問問題。',follow:.25,prompt:true,hard:1},fu:{n:'追問型',d:'考官會成日追問 Why? / Example?，唔會提你問問題。',follow:.6,prompt:false,hard:1},fast:{n:'真實壓力',d:'考官會用難啲嘅講法、打斷你，唔會提你問問題。',follow:.45,prompt:false,hard:2}};
 function mockIntro(){const last=P.mocks[P.mocks.length-1];
@@ -413,7 +413,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  ${notReady?`<div class="status">你仲有 ${notReady} 課未練。建議練完先做，不過想試吓水溫都得。</div>`:''}
  ${canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
  <p class="mute" style="font-size:15px">準備：安靜地方 · 你嘅 Topic（${esc(getTopic().topic)}）· 唔好睇稿。呢個係練習評估，唔係 Trinity 官方分數。</p>
- <label style="display:block;margin-top:12px"><b>你嘅英文名（考官會叫你個名）</b><input type="text" id="myname" maxlength="30" value="${esc(LS('name')||'')}" placeholder="e.g. David"></label>
+ <label style="display:block;margin-top:12px"><b>你嘅名（顯示喺你嘅視像格）</b><input type="text" id="myname" maxlength="30" value="${esc(LS('name')||'')}" placeholder="e.g. David"></label>
  <div class="status">考試開始：考官打招呼 → 問你 How are you? → 叫你將證件（護照 / BRP）對住鏡頭 → 再開始 Topic。真試要帶齊證件同 Topic Form。</div>
  <div class="status" id="aist">檢查緊 AI 考官…</div><p class="privacy">🔒 我哋唔會上載或者儲存你把聲，連線加密。考試文字只用嚟評分，我哋唔會保存。<a href="/privacy/">私隱</a></p>
  <div class="row">${canMic()?'<button id="go">開始模擬試 ▶</button>':''}<a class="btn sec" href="#topic">改 Topic</a></div></div>${voicePicker()}`;
@@ -433,9 +433,9 @@ function mockRun(){
  const T=getTopic(),tp=shuffle(T.pts).slice(0,4);
  const hards=shuffle(HARD).slice(0,F.hard);
  const me=(LS('name')||'').trim();
- const plan=[{part:1,q:`Hello${me?', '+me:''}. I'm ${name}. How are you today?`,warm:1},
+ const plan=[{part:1,q:`Hello. I'm ${name}. How are you today?`,warm:1},
   {part:1,say:`Thank you. Before we start, can I see your ID, please? Just hold it up to the camera.`,intro:true,wait:3500},
-  {part:1,say:`Thank you. And I have your topic form here. Let's start with your topic. You've chosen ${T.topic}.`,intro:true}];
+  {part:1,say:`Thank you. And I have your topic form here. Let's start with your topic.`,intro:true}];
  tp.forEach(p=>plan.push({part:1,q:pick(TQ).replace('{p}',lc(p)).replace('{o}',p)}));
  plan.push({part:1,end:true,prompt:F.prompt});
  plan.push({part:2,say:`Thank you. Now let's talk about something different. First, ${pair[0].t.toLowerCase()}.`,intro:true});
@@ -444,7 +444,7 @@ function mockRun(){
  plan.push({part:2,end:true,prompt:F.prompt});
  const log=[],asked={1:false,2:false};let i=0,t0=Date.now(),timer=0;
  app.innerHTML=`<div class="mute">模擬試 · ${F.n}</div>
- <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm">00:00</span><span class="nm">${esc(name)} · AI examiner (fictional)</span><span class="me"><i id="melvl"></i></span></div>
+ <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm">00:00</span><span class="nm">${esc(name)} · AI examiner (fictional)</span><span class="me"><span style="position:absolute;left:6px;top:4px">${esc(me||"You")}</span><i id="melvl"></i></span></div>
  <div class="mute" id="part" style="margin-top:10px"></div><div class="sub" id="sub"></div>
  <div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="askbtn">🙋 我想問考官</button><button class="sec" id="cc">字幕</button></div>
  <div class="heard" id="out"></div><div class="mute" style="font-size:14px">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div>
