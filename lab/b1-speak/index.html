@@ -163,12 +163,47 @@ let curAudio=null;
 /* Recorded lines: exact match, or a line built from recorded pieces ("Of course. " + question). Any unrecorded piece = device voice for the whole line, so one line never mixes two voices. */
 function audioPieces(txt,who){const A=window.AUDIO;if(!A)return null;if(A[who+':'+txt])return[A[who+':'+txt]];
  const out=[];let r=txt.trim();while(r){let best='';for(const k in A){if(k.startsWith(who+':')){const t=k.slice(2);if(t.length>best.length&&r.startsWith(t))best=t}}if(!best)return null;out.push(A[who+':'+best]);r=r.slice(best.length).trim()}return out.length?out:null}
+/* Mock examiner voice: one Google en-GB voice for the whole mock via /mock/tts (cached, capped on the server).
+   If it's unavailable (signed out, cap hit, not set up yet), fall back to say(): recorded lines, then device voice. */
+const TTS={off:false,cache:new Map()};
+function ttsBlob(txt,who){const k=who+':'+txt;if(TTS.cache.has(k))return TTS.cache.get(k);
+ const p=window.JaemiPay&&JaemiPay.postBlob?JaemiPay.postBlob('/mock/tts',{text:txt,voice:who}).then(b=>{if(!b||!b.size||!/audio/.test(b.type))throw new Error('noaudio');return URL.createObjectURL(b)}):Promise.reject(new Error('nopay'));
+ p.catch(()=>{TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
+function mockSay(txt,who,cb,useTTS){if(!useTTS||TTS.off){say(txt,who,cb);return}
+ try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
+ let done=false;const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
+ ttsBlob(String(txt),who).then(url=>{const a=new Audio(url);curAudio=a;MOUTH.attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=fin;a.onerror=()=>{TTS.off=true;say(txt,who,fin)};a.play().catch(()=>say(txt,who,fin))}).catch(()=>say(txt,who,fin))}
+/* Examiner mouth on the still photo: the jaw below the lip line drops a few pixels with the loudness of the examiner audio
+   (or pulses on each word for the device voice) and closes as soon as the audio stops. Coordinates are fractions of each photo. */
+const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,buf:null,raf:0,
+ start(vc,media){if(!media||!media.mouth)return;const cv=document.createElement('canvas');cv.className='still';vc.insertBefore(cv,vc.firstChild);
+  const img=new Image();img.onload=()=>{this.cv=cv;this.img=img;this.geo=media.mouth;this.loop()};img.src=media.still;
+  try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();this.ctx.resume()}catch(e){this.ctx=null}},
+ stop(){cancelAnimationFrame(this.raf);this.cv=null;this.an=null},
+ attach(a){if(!this.cv||!this.ctx||this.ctx.state!=='running')return false;try{const src=this.ctx.createMediaElementSource(a),an=this.ctx.createAnalyser();an.fftSize=512;src.connect(an);an.connect(this.ctx.destination);this.an=an;this.buf=new Float32Array(an.fftSize);a.addEventListener('ended',()=>{if(this.an===an)this.an=null});a.addEventListener('pause',()=>{if(this.an===an)this.an=null});return true}catch(e){return false}},
+ pulse(){this.until=performance.now()+140},
+ quiet(){this.an=null;this.until=0},
+ loop(){const cv=this.cv;if(!cv||!cv.isConnected){this.cv=null;return}
+  const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  let t=0;if(this.an){this.an.getFloatTimeDomainData(this.buf);let e=0;for(const v of this.buf)e+=v*v;t=Math.min(1,Math.max(0,(Math.sqrt(e/this.buf.length)-.015)*9))}
+  else if(performance.now()<this.until)t=.45+Math.random()*.4;
+  this.open+=(t-this.open)*(t>this.open?.55:.35);if(this.open<.01)this.open=0;this.draw();this.raf=requestAnimationFrame(()=>this.loop())},
+ draw(){const c=this.cv.getContext('2d'),img=this.img,g=this.geo,W=this.cv.width,H=this.cv.height,iw=img.naturalWidth,ih=img.naturalHeight;
+  const sc=Math.max(W/iw,H/ih),ox=(W-iw*sc)/2,oy=(H-ih*sc)/2;c.drawImage(img,ox,oy,iw*sc,ih*sc);if(!this.open)return;
+  const d=this.open*g.drop*ih,lx0=g.jaw[0]*iw,lx1=g.jaw[1]*iw,ly=g.lip*ih,cy=g.chin*ih,mx=g.mx*iw,mw=g.mw*iw;
+  c.save();c.translate(ox,oy);c.scale(sc,sc);
+  c.fillStyle='rgba(58,22,26,.9)';c.beginPath();c.ellipse(mx,ly+d*.45,mw/2,Math.max(.5,d*.6),0,0,Math.PI*2);c.fill();
+  const jw=lx1-lx0,jh=cy-ly+d,off=this.off||(this.off=document.createElement('canvas'));off.width=Math.ceil(jw);off.height=Math.ceil(jh);const o=off.getContext('2d');
+  o.clearRect(0,0,jw,jh);o.drawImage(img,lx0,ly,jw,cy-ly,0,0,jw,cy-ly);o.globalCompositeOperation='destination-in';
+  const gr=o.createRadialGradient(jw/2,0,jw*.18,jw/2,0,jw*.5);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=gr;o.fillRect(0,0,jw,jh);o.globalCompositeOperation='source-over';
+  c.drawImage(off,lx0,ly+d);c.restore()}};
+window.__MOUTH=MOUTH;
 function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');who=who||'f';
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
  const urls=audioPieces(txt,who);
  const st=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true})),en=()=>{document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- if(urls){let k=0;const nx=()=>{if(k>=urls.length){en();return}const a=new Audio(urls[k++]);curAudio=a;a.onplay=st;a.onended=()=>{if(curAudio===a)nx()};a.onerror=en;a.play().catch(en)};nx();return}
- try{const u=new SpeechSynthesisUtterance(txt);const v=VO[who];if(v)u.voice=v;u.lang='en-GB';u.onstart=st;u.onend=en;u.onerror=en;speechSynthesis.speak(u)}catch(e){en()}}
+ if(urls){let k=0;const nx=()=>{if(k>=urls.length){en();return}const a=new Audio(urls[k++]);curAudio=a;MOUTH.attach(a);a.onplay=st;a.onended=()=>{if(curAudio===a)nx()};a.onerror=en;a.play().catch(en)};nx();return}
+ try{const u=new SpeechSynthesisUtterance(txt);const v=VO[who];if(v)u.voice=v;u.lang='en-GB';u.onstart=()=>{st();MOUTH.pulse()};u.onboundary=()=>MOUTH.pulse();u.onend=()=>{MOUTH.quiet();en()};u.onerror=en;speechSynthesis.speak(u)}catch(e){en()}}
 const exName=w=>w==='m'?'考官（男）':'考官（女）';
 
 /* ---------- mic ---------- */
@@ -461,7 +496,7 @@ function mockRun(){
  <div class="heard" id="out"></div><div class="mute" style="font-size:14px">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div>
  <div class="row" data-stay><button class="sec" id="quit">結束模擬試</button></div>`;
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
- const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(media&&media.still){vc.querySelector('.face').remove();vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
+ const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
  let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').style.visibility=showCC?'visible':'hidden'};
  const askChip=()=>{const el=$('#askchip');if(!el||!cur)return;const part=cur.part,left=plan.slice(i+1).filter(x=>x.part===part&&x.q).length;
   el.style.background=asked[part]?'var(--mintb)':left<=1?'#FFF4D6':'';
@@ -469,8 +504,8 @@ function mockRun(){
  timer=setInterval(()=>{askChip();const s=Math.floor((Date.now()-t0)/1000);const el=$('#tm');if(!el){clearInterval(timer);return}el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
  const mic=$('#mic'),out=$('#out');
  let cur=null,retried=false,busy=false,finished=false;
- const hist=[],AI=AI_STATE==='on';let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
- const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;mic.disabled=false;cb&&cb()};say(txt,w,go);setTimeout(go,1800+txt.length*90)};
+ const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&window.MOCK_TTS!==false;let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
+ const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS);setTimeout(go,2600+txt.length*90);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt)ttsBlob(nt,w).catch(()=>{})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});return}
