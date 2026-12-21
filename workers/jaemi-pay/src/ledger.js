@@ -345,15 +345,15 @@ export class Ledger {
 
   /* ---------- counters (hard caps for AI use) ---------- */
 
-  // Atomically add 1 to a counter unless it has reached the limit. {key, limit, ttl_s}
+  // Atomically add `amount` (default 1) to a counter unless that would pass the limit. {key, limit, amount, ttl_s}
   take(a) {
     const t = this.t();
     if (Math.random() < 0.01) this.run("DELETE FROM counters WHERE exp < ?", t);
     const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key);
-    const n = c && c.exp > t ? c.n : 0;
-    if (n >= a.limit) return { ok: false, n, limit: a.limit };
-    this.run("INSERT INTO counters (k, n, exp) VALUES (?,?,?) ON CONFLICT(k) DO UPDATE SET n = excluded.n, exp = CASE WHEN counters.exp > ? THEN counters.exp ELSE excluded.exp END", a.key, n + 1, iso(this.now() + (a.ttl_s || 86400) * 1000), t);
-    return { ok: true, n: n + 1, limit: a.limit };
+    const n = c && c.exp > t ? c.n : 0, add = Math.max(1, a.amount | 0);
+    if (n + add > a.limit) return { ok: false, n, limit: a.limit };
+    this.run("INSERT INTO counters (k, n, exp) VALUES (?,?,?) ON CONFLICT(k) DO UPDATE SET n = excluded.n, exp = CASE WHEN counters.exp > ? THEN counters.exp ELSE excluded.exp END", a.key, n + add, iso(this.now() + (a.ttl_s || 86400) * 1000), t);
+    return { ok: true, n: n + add, limit: a.limit };
   }
   peek(a) { const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key); return { n: c && c.exp > this.t() ? c.n : 0 }; }
 

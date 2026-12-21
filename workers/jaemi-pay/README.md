@@ -144,3 +144,14 @@ customer.subscription.deleted, invoice.paid, invoice.payment_failed.
 `node --test test/*.test.mjs` (31 tests) runs the whole flow offline, with the real ledger on Node's SQLite, with a fake Stripe and fake sign-in tokens:
 products, bundles, all-site pass, checkout, confirm, webhook signature, locked content, promo-code scopes,
 grants by email, path and CORS checks.
+
+## Mock exam voice and face (B1)
+
+- `POST /v1/mock/tts {text, voice:"m"|"f"}` → `audio/mpeg` (Google Cloud TTS, en-GB Chirp 3 HD: Charon / Aoede; change with vars
+  `TTS_VOICE_M` / `TTS_VOICE_F`). Signed-in members only (401 otherwise). Cached in KV by SHA-256(voice + text).
+  Caps count new audio only: `TTS_CHARS_PER_DAY` per learner (3000), `TTS_CHARS_PER_MONTH` overall (900000). A cap gives
+  429 `{error: "tts_daily_limit" | "tts_monthly_limit", message}`. Secret: `GOOGLE_TTS_KEY` (API key limited to Text-to-Speech).
+- `POST /v1/mock/simli-session {voice}` → `{session_token, face, max_seconds}`. **Off** until the owner switches it on in
+  admin > Setup (setting `simli_enabled`). Caps: `SIMLI_SESSIONS_PER_DAY` (2), `SIMLI_SESSIONS_PER_MONTH` (200),
+  `SIMLI_MAX_SECONDS` (900). Secrets/vars: `SIMLI_API_KEY`, `SIMLI_FACE_M`, `SIMLI_FACE_F`. The key never reaches the browser.
+- Never raise these caps without Jaemi's OK. Usage shows in admin > AI switch (providers google-tts and simli).

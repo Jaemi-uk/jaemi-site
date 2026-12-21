@@ -17,6 +17,7 @@ import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
+import { mockTts, simliSession } from "./media.js";
 
 export { Ledger };
 
@@ -80,6 +81,8 @@ async function route(req, env, url, ctx) {
     await spendGuard(env, user, kind, paid);
     return json(kind === "turn" ? await examinerTurn(env, user, b, paid) : await examinerReport(env, user, b, paid));
   }
+  if (p === "/v1/mock/tts" && m === "POST") return mockTts(env, user, await body(req));
+  if (p === "/v1/mock/simli-session" && m === "POST") { const b = await body(req); return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1" }))); }
   const c = p.match(/^\/v1\/content\/([^/]+)\/(.+)$/);
   if (c && m === "GET") return content(env, user, c[1], decodeURIComponent(c[2]));
   throw err(404, "not_found", "No such endpoint.");
@@ -89,7 +92,7 @@ function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: !!sk, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
     admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
-    report_webhook: !!env.REPORT_WEBHOOK_URL, report_email: !!env.REPORT_EMAIL };
+    report_webhook: !!env.REPORT_WEBHOOK_URL, report_email: !!env.REPORT_EMAIL, google_tts: !!env.GOOGLE_TTS_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
 
 /* ---------------- old KV records -> ledger (runs once, automatically) ---------------- */
@@ -501,6 +504,11 @@ async function adminRoute(req, env, url, p, m, who, L) {
     need(who, "settings"); const b = await body(req);
     const sites = Object.fromEntries(Object.entries(b.sites || {}).slice(0, 30).map(([id, v]) => { if (!SITE_RE.test(id)) throw err(400, "bad_site", "Site ids: lower case letters, digits, -."); return [id, { name: String((v && v.name) || id).slice(0, 60), url: String((v && v.url) || "").slice(0, 200) }]; }));
     return json({ sites: await L.setSetting({ k: "sites", v: sites, ...act }) });
+  }
+  if (p === "features" && m === "PUT") { // on/off switches for paid extras (owner only)
+    need(who, "settings"); const b = await body(req); const out = {};
+    if (b.simli_enabled !== undefined) out.simli_enabled = await L.setSetting({ k: "simli_enabled", v: b.simli_enabled === true, ...act });
+    return json(out);
   }
   if (p === "migrate-legacy" && m === "POST") { need(who, "settings"); migrated.delete(env); await env.JPAY.delete("migrated:ledger-v1"); return json({ ok: true, imported: await migrateLegacy(env, who.actor) }); }
 
