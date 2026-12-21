@@ -200,6 +200,20 @@ Turnstile setup (Jaemi, in Cloudflare > Turnstile, widget mode "Invisible", host
 
 Until the secret is set, mocks start without the robot check, but they are still counted and capped.
 
+## Refunds and the 14-day cancellation right (UK)
+
+`REFUND_DAYS` (wrangler.jsonc) is Jaemi's own money-back promise in days; `"0"` means none. Then, for one-off courses:
+- Checkout refuses to start until `TERMS_URL` is set (error `terms_needed`), so no sale happens without the tick.
+- One required tick at Stripe Checkout: the buyer agrees to the terms, asks for access to start straight away, and
+  acknowledges losing the 14-day right to cancel once access starts (Consumer Contracts Regulations 2013, reg. 37).
+- Confirmation on a durable medium: Stripe emails a paid invoice whose description and footer repeat both, plus the
+  Consumer Rights Act line for faulty content (`invoice_creation`; Stripe charges 0.4% per sale, capped at $2, so about
+  8p on £19.99; `CONSENT_INVOICE=false` turns it off, but then the confirmation must be sent another way). Turn on
+  Stripe > Settings > Customer emails > Successful payments.
+- The ticked consent is kept with the order in the audit log (`order.consent`).
+- Learners can't refund themselves (`no_self_refund`); Jaemi can still refund any order from admin > Orders.
+With `REFUND_DAYS` above 0 the tick mentions the promise, there is no invoice, and the self-refund button works as before.
+
 ## Enrol: one flow for free (beta) and paid courses
 
 On a course page: `JaemiPay.enrol('b1')` opens one sheet. It combines sign-up, sign-in and enrol or payment, with the fewest steps.
