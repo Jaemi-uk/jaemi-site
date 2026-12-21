@@ -135,7 +135,7 @@ async function mockStatus(env, req, user, courseQ) {
     if (ai === "simple" && !reason) reason = "no_ai_available";
   }
   const ttsDay = (await L.peek({ key: `tts:${user.uid}:${today}` })).n, ttsMonth = (await L.peek({ key: `tts:all:${month}` })).n;
-  const tts = !!env.GOOGLE_TTS_KEY && ttsDay < +(env.TTS_CHARS_PER_DAY || 3000) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 900000) - 200;
+  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < +(env.TTS_CHARS_PER_DAY || 3000) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
   const g = await mockAllowance(env, req, user, paid);
   let can_start = true, why_not = "";
   if (g.blocked) { can_start = false; why_not = "account_blocked"; }
@@ -151,7 +151,7 @@ function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: !!sk, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
     admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
-    report_webhook: !!env.REPORT_WEBHOOK_URL, report_email: !!env.REPORT_EMAIL, google_tts: !!env.GOOGLE_TTS_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
+    report_webhook: !!env.REPORT_WEBHOOK_URL, report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
 
 /* ---------------- old KV records -> ledger (runs once, automatically) ---------------- */
@@ -578,7 +578,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
     if (b.simli_enabled !== undefined) out.simli_enabled = await L.setSetting({ k: "simli_enabled", v: b.simli_enabled === true, ...act });
     if (b.tts_voices !== undefined) {
       const v = b.tts_voices || {}, nv = {};
-      for (const k of ["m", "f"]) if (v[k]) { if (!VOICE_RE.test(v[k])) throw err(400, "bad_voice", `tts_voices.${k}: a Google voice name like en-GB-Chirp3-HD-Schedar.`); nv[k] = v[k]; }
+      for (const k of ["m", "f"]) if (v[k]) { if (!VOICE_RE.test(v[k])) throw err(400, "bad_voice", `tts_voices.${k}: an Azure voice name like en-GB-RyanNeural.`); nv[k] = v[k]; }
       out.tts_voices = await L.setSetting({ k: "tts_voices", v: nv, ...act });
     }
     if (b.alert_email_to !== undefined) { if (b.alert_email_to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.alert_email_to)) throw err(400, "bad_email", "Bad email."); out.alert_email_to = await L.setSetting({ k: "alert_email_to", v: String(b.alert_email_to || ""), ...act }); }

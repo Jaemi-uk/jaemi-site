@@ -1,9 +1,11 @@
 // Examiner voice and face for the B1 mock exam.
 //
-// POST /v1/mock/tts {text, voice: "m"|"f"}  -> audio/mpeg (Google Cloud Text-to-Speech, en-GB Chirp 3 HD: Schedar / Sulafat)
-//   Cached in KV by SHA-256(voice + text), so fixed examiner lines are made once. Caps (only new audio counts):
-//   TTS_CHARS_PER_DAY per learner (default 3000) and TTS_CHARS_PER_MONTH for everyone (default 900000, under Google's
-//   free monthly allowance). Secret: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API).
+// POST /v1/mock/tts {text, voice: "m"|"f", rate: "-10%"|"0"|"+10%"}  -> audio/mpeg (Azure Speech, en-GB neural voices)
+//   Voices: m = en-GB-RyanNeural (Michael), f = en-GB-SoniaNeural (Helen); admin > Setup can change them (setting tts_voices).
+//   Cached in KV by SHA-256(provider + voice + rate + text), so fixed examiner lines are made once. Caps (only new audio counts):
+//   TTS_CHARS_PER_DAY per learner (default 3000) and TTS_CHARS_PER_MONTH for everyone (default 300000, well under Azure's
+//   free F0 allowance of 500k characters a month). Over a cap -> 429, and the page uses the device voice instead.
+//   Secrets/vars: AZURE_SPEECH_KEY (secret), AZURE_SPEECH_REGION (var, default uksouth).
 // POST /v1/mock/simli-session (OFF until the owner switches it on in admin > Setup: setting simli_enabled) {voice: "m"|"f"} -> {session_token, face, max_seconds}
 //   A short-lived Simli token so the browser can open the lip-sync stream; the API key never leaves the Worker.
 //   Caps: SIMLI_SESSIONS_PER_DAY per learner (default 2) and SIMLI_SESSIONS_PER_MONTH for everyone (default 200).
@@ -13,10 +15,11 @@
 import { ledger } from "./ledger.js";
 import { sha256hex } from "./sha256.js";
 
-// Picked 21 Dec after testing all 46 en-GB voices: serious, formal, steadiest pitch. Admin > Setup can change them
-// (setting tts_voices); the cache key holds the voice name, so a new voice never gets old audio.
-export const VOICES = { m: "en-GB-Chirp3-HD-Schedar", f: "en-GB-Chirp3-HD-Sulafat" };
+// Azure Speech neural voices chosen 21 Dec (B1 thread): Michael and Helen. The cache key holds the voice name and rate.
+export const VOICES = { m: "en-GB-RyanNeural", f: "en-GB-SoniaNeural" };
 export const VOICE_RE = /^[a-z]{2}-[A-Z]{2}-[A-Za-z0-9-]{2,60}$/;
+const RATES = { "-10%": "-10%", "0": "", "+10%": "+10%" };
+const xml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
 const month = () => new Date().toISOString().slice(0, 7), today = () => new Date().toISOString().slice(0, 10);
 
@@ -24,29 +27,38 @@ export async function mockTts(env, user, b) {
   const text = String(b.text || "").replace(/\s+/g, " ").trim();
   if (!text || text.length > 600) throw fail(400, "bad_text", "Text: 1–600 characters.");
   const v = b.voice === "f" ? "f" : "m";
+  const rate = RATES[String(b.rate ?? "0")];
+  if (rate === undefined) throw fail(400, "bad_rate", 'rate: "-10%", "0" or "+10%".');
   const set = (await ledger(env).getSetting({ k: "tts_voices" })) || {};
   const voice = set[v] || (v === "f" ? env.TTS_VOICE_F : env.TTS_VOICE_M) || VOICES[v];
-  const key = "tts:" + sha256hex(voice + "|" + text);
+  const key = "tts:" + sha256hex("azure|" + voice + "|" + rate + "|" + text);
   const hit = await env.JPAY.get(key, "arrayBuffer");
   if (hit) return audio(hit, "hit");
-  if (!env.GOOGLE_TTS_KEY) throw fail(503, "tts_not_configured", "Examiner voice is not switched on yet.");
-  const L = ledger(env), n = text.length;
+  if (!env.AZURE_SPEECH_KEY) throw fail(503, "tts_not_configured", "Examiner voice is not switched on yet.");
+  const inner = rate ? `<prosody rate="${rate}">${xml(text)}</prosody>` : xml(text);
+  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${voice.slice(0, 5)}"><voice name="${xml(voice)}">${inner}</voice></speak>`;
+  // Azure bills the text and any SSML markup inside <voice> (the speak and voice tags are free): count that against the monthly cap.
+  const L = ledger(env), n = text.length, billed = inner.length;
   const me = await L.take({ key: `tts:${user.uid}:${today()}`, amount: n, limit: +(env.TTS_CHARS_PER_DAY || 3000), ttl_s: 172800 });
-  if (!me.ok) throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will show text instead.");
-  const cap = +(env.TTS_CHARS_PER_MONTH || 900000);
-  const all = await L.take({ key: `tts:all:${month()}`, amount: n, limit: cap, ttl_s: 40 * 86400 });
-  if (!all.ok) throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will show text instead.");
-  await usageAlert(env, "Google TTS (examiner voice)", "tts", all.n - n, all.n, cap, "characters");
+  if (!me.ok) throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead.");
+  const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
+  const all = await L.take({ key: `tts:all:${month()}`, amount: billed, limit: cap, ttl_s: 40 * 86400 });
+  if (!all.ok) throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will use your device voice instead.");
+  await usageAlert(env, "Azure Speech (examiner voice)", "tts", all.n - billed, all.n, cap, "characters");
+  const region = String(env.AZURE_SPEECH_REGION || "uksouth").trim();
+  if (!/^[a-z0-9]{3,30}$/.test(region)) throw fail(503, "tts_not_configured", "Examiner voice region is wrong.");
   const t0 = Date.now();
-  const r = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
-    method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": String(env.GOOGLE_TTS_KEY).trim() },
-    body: JSON.stringify({ input: { text }, voice: { languageCode: voice.slice(0, 5), name: voice }, audioConfig: { audioEncoding: "MP3" } }),
-  });
-  const j = await r.json().catch(() => ({}));
-  await L.aiLog({ tier: "mock", kind: "tts", provider: "google-tts", model: voice, ok: r.ok, tok_in: n, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
-  if (!r.ok || !j.audioContent) { console.error("tts", r.status, JSON.stringify(j).slice(0, 300)); throw fail(502, "tts_error", "The examiner voice is busy. Please try again."); }
-  const buf = Uint8Array.from(atob(j.audioContent), (c) => c.charCodeAt(0)).buffer;
-  await env.JPAY.put(key, buf, { metadata: { voice, chars: n, at: new Date().toISOString() } });
+  let r;
+  try {
+    r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+      method: "POST", body,
+      headers: { "content-type": "application/ssml+xml", "x-microsoft-outputformat": "audio-24khz-48kbitrate-mono-mp3", "ocp-apim-subscription-key": String(env.AZURE_SPEECH_KEY).trim(), "user-agent": "jaemi-pay" },
+    });
+  } catch (e) { r = { ok: false, status: 0, text: async () => String(e.message) }; }
+  const buf = r.ok ? await r.arrayBuffer() : null;
+  await L.aiLog({ tier: "mock", kind: "tts", provider: "azure-speech", model: voice, ok: !!(buf && buf.byteLength), tok_in: billed, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
+  if (!buf || !buf.byteLength) { console.error("tts", r.status, String(await (r.text ? r.text() : "")).slice(0, 300)); throw fail(502, "tts_error", "The examiner voice is busy. The examiner will use your device voice instead."); }
+  await env.JPAY.put(key, buf, { metadata: { voice, rate, chars: n, at: new Date().toISOString() } });
   return audio(buf, "miss");
 }
 
@@ -114,7 +126,7 @@ export async function sendAlert(env, subject, text) {
 export async function mediaUsage(env) {
   const L = ledger(env), m = month();
   const tts = (await L.peek({ key: `tts:all:${m}` })).n, sim = (await L.peek({ key: `simli:all:${m}` })).n;
-  const ttsCap = +(env.TTS_CHARS_PER_MONTH || 900000), simCap = +(env.SIMLI_SESSIONS_PER_MONTH || 200);
+  const ttsCap = +(env.TTS_CHARS_PER_MONTH || 300000), simCap = +(env.SIMLI_SESSIONS_PER_MONTH || 200);
   const tv = (await L.getSetting({ k: "tts_voices" })) || {};
   return { tts_voices: { m: tv.m || env.TTS_VOICE_M || VOICES.m, f: tv.f || env.TTS_VOICE_F || VOICES.f, defaults: VOICES }, month: m, alert_steps: String(env.USAGE_ALERT_STEPS || "70,80"), alert_email_to: (await L.getSetting({ k: "alert_email_to" })) || "", email_ready: !!env.REPORT_EMAIL,
     tts: { used: tts, cap: ttsCap, pct: Math.round((tts / ttsCap) * 1000) / 10, unit: "characters" }, simli: { used: sim, cap: simCap, pct: Math.round((sim / simCap) * 1000) / 10, unit: "sessions" } };

@@ -331,10 +331,10 @@ test("old KV records are moved into the ledger once, and access is kept", async 
   assert.equal(env2._ledger.db.prepare("SELECT COUNT(*) n FROM ents").get().n, 3, "imported once");
 });
 
-test("mock exam voice (Google TTS): signed-in only, cached, daily and monthly caps; Simli stays off until switched on", async () => {
+test("mock exam voice (Azure Speech): signed-in only, cached, daily and monthly caps; Simli stays off until switched on", async () => {
   const calls = []; const real = globalThis.fetch;
   globalThis.fetch = async (url, init) => {
-    if (String(url).startsWith("https://texttospeech.googleapis.com/")) { calls.push(JSON.parse(init.body)); return new Response(JSON.stringify({ audioContent: Buffer.from("ID3fake").toString("base64") })); }
+    if (String(url) === "https://uksouth.tts.speech.microsoft.com/cognitiveservices/v1") { calls.push({ ssml: init.body, h: init.headers }); return new Response(Buffer.from("ID3fake"), { headers: { "content-type": "audio/mpeg" } }); }
     if (String(url) === "https://api.simli.ai/compose/token") { calls.push({ simli: JSON.parse(init.body), key: init.headers["x-simli-api-key"] }); return new Response(JSON.stringify({ session_token: "tok_123", warnings: [] })); }
     return real(url, init);
   };
@@ -342,10 +342,16 @@ test("mock exam voice (Google TTS): signed-in only, cached, daily and monthly ca
     const t = await token("tts1", "tts@example.com");
     assert.equal((await call("POST", "/v1/mock/tts", { json: { text: "Hello" } })).status, 401);
     assert.equal((await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Good morning." } })).status, 503, "no key yet");
-    env.GOOGLE_TTS_KEY = "AIza-test"; env.TTS_CHARS_PER_DAY = "40";
+    env.AZURE_SPEECH_KEY = "az-test"; env.TTS_CHARS_PER_DAY = "48";
     const a = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Good morning. Please sit down.", voice: "f" } });
     assert.equal(a.status, 200); assert.equal(a.headers.get("content-type"), "audio/mpeg"); assert.equal(a.headers.get("x-jaemi-cache"), "miss");
-    assert.equal(calls[0].voice.name, "en-GB-Chirp3-HD-Sulafat"); assert.equal(calls[0].audioConfig.audioEncoding, "MP3");
+    assert.match(calls[0].ssml, /<voice name="en-GB-SoniaNeural">Good morning\. Please sit down\.<\/voice>/); assert.equal(calls[0].h["ocp-apim-subscription-key"], "az-test");
+    assert.equal(calls[0].h["x-microsoft-outputformat"], "audio-24khz-48kbitrate-mono-mp3");
+    // slower take: SSML prosody, cached separately; bad rate refused
+    assert.equal((await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Sit down.", voice: "m", rate: "-10%" } })).headers.get("x-jaemi-cache"), "miss");
+    assert.match(calls[1].ssml, /<voice name="en-GB-RyanNeural"><prosody rate="-10%">Sit down\.<\/prosody><\/voice>/); calls.splice(1, 1);
+    assert.equal((await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Sit down.", rate: "+50%" } })).body.error, "bad_rate");
+    assert.equal((await call("POST", "/v1/mock/tts", { auth: t, json: { text: "<b>&</b>" } })).status, 200); assert.match(calls.at(-1).ssml, /&lt;b&gt;&amp;&lt;\/b&gt;/); calls.pop();
     const b = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Good morning.  Please sit down.", voice: "f" } });
     assert.equal(b.headers.get("x-jaemi-cache"), "hit"); assert.equal(calls.length, 1, "repeated line comes from the cache");
     const c = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Tell me about your favourite festival." } });
@@ -366,13 +372,13 @@ test("mock exam voice (Google TTS): signed-in only, cached, daily and monthly ca
     assert.equal((await call("POST", "/v1/mock/simli-session", { auth: t, json: {} })).body.error, "simli_daily_limit");
     await A("PUT", "/v1/admin/features", { simli_enabled: false });
     assert.equal((await A("GET", "/v1/admin/audit?type=settings.changed&target=simli_enabled")).body.events.length, 2);
-  } finally { globalThis.fetch = real; for (const k of ["GOOGLE_TTS_KEY", "TTS_CHARS_PER_DAY", "TTS_CHARS_PER_MONTH", "SIMLI_API_KEY", "SIMLI_FACE_M", "SIMLI_FACE_F"]) delete env[k]; }
+  } finally { globalThis.fetch = real; for (const k of ["AZURE_SPEECH_KEY", "TTS_CHARS_PER_DAY", "TTS_CHARS_PER_MONTH", "SIMLI_API_KEY", "SIMLI_FACE_M", "SIMLI_FACE_F"]) delete env[k]; }
 });
 
 test("usage warnings: one alert at 70% and one at 80% of the monthly TTS cap, never twice", async () => {
   const real = globalThis.fetch; globalThis.hooks = [];
-  globalThis.fetch = async (url, init) => String(url).startsWith("https://texttospeech.googleapis.com/") ? new Response(JSON.stringify({ audioContent: Buffer.from("ID3").toString("base64") })) : real(url, init);
-  env.GOOGLE_TTS_KEY = "AIza-test"; env.TTS_CHARS_PER_MONTH = "1000"; env.TTS_CHARS_PER_DAY = "100000"; env.REPORT_WEBHOOK_URL = "https://hooks.example/alerts";
+  globalThis.fetch = async (url, init) => String(url).includes(".tts.speech.microsoft.com/") ? new Response(Buffer.from("ID3")) : real(url, init);
+  env.AZURE_SPEECH_KEY = "az-test"; env.TTS_CHARS_PER_MONTH = "1000"; env.TTS_CHARS_PER_DAY = "100000"; env.REPORT_WEBHOOK_URL = "https://hooks.example/alerts";
   const used = (await A("GET", "/v1/admin/setup")).body.media.tts.used; // earlier test used some of this month
   try {
     const t = await token("tts2", "tts2@example.com");
@@ -387,5 +393,5 @@ test("usage warnings: one alert at 70% and one at 80% of the monthly TTS cap, ne
     assert.ok(s.tts.pct >= 80); assert.equal(s.alert_email_to, "owner@example.com");
     const ev = (await A("GET", "/v1/admin/audit?type=usage.alert")).body.events;
     assert.equal(ev.filter(e => e.target === "tts").length, 2);
-  } finally { globalThis.fetch = real; for (const k of ["GOOGLE_TTS_KEY", "TTS_CHARS_PER_MONTH", "TTS_CHARS_PER_DAY", "REPORT_WEBHOOK_URL"]) delete env[k]; }
+  } finally { globalThis.fetch = real; for (const k of ["AZURE_SPEECH_KEY", "TTS_CHARS_PER_MONTH", "TTS_CHARS_PER_DAY", "REPORT_WEBHOOK_URL"]) delete env[k]; }
 });
