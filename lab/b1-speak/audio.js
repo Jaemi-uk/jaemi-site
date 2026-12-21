@@ -1056,4 +1056,4 @@ window.AUDIO={
 "f:At this time yesterday I was working at the hospital.": "audio/f/eb7f20ab73.mp3",
 "f:I think it's better here than in my country, because the buses are on time.": "audio/f/826b4c901c.mp3"
 };
-window.EXAMINER_MEDIA={m:{still:"img/michael.jpg",mouth:{lip:.562,mx:.50,mw:.08,jaw:[.43,.575],chin:.70,drop:.011}},f:{still:"img/helen.jpg",mouth:{lip:.563,mx:.5125,mw:.07,jaw:[.45,.575],chin:.69,drop:.010}}};
+window.EXAMINER_MEDIA={m:{still:"img/michael.jpg",mouth:{lip:.562,mx:.50,mw:.08,jaw:[.43,.575],chin:.70,drop:.011}},f:{still:"img/helen.jpg"}};
