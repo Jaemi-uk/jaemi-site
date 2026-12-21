@@ -159,6 +159,13 @@ window.LESSONS = [
    },
    {
     "who": "m",
+    "q": "What were you doing at this time yesterday?",
+    "tip": "What were you doing…? 問你<b>嗰陣做緊咩</b>。用 <b>I was + 動詞-ing</b>。一時諗唔到，用過去式答都得：I worked all day.",
+    "ans": "At this time yesterday I was {working} at {the hospital}.",
+    "zh": "I was + -ing（嗰陣做緊）"
+   },
+   {
+    "who": "m",
     "q": "What did you have for dinner yesterday?",
     "tip": "have 嘅過去式係 <b>had</b>。",
     "ans": "I had {rice and chicken}. My {wife} cooked it.",
@@ -216,7 +223,7 @@ window.LESSONS = [
   "zh": "講原因同喜好",
   "g": "because · I prefer · I'd rather",
   "locked": true,
-  "n": 9
+  "n": 10
  },
  {
   "id": "l5",

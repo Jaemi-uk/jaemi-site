@@ -1050,6 +1050,10 @@ window.AUDIO={
 "f:Is there a festival that you're particularly fond of?": "audio/f/fba49aaaf3.mp3",
 "f:Which festival do you like best?": "audio/f/1cefc98502.mp3",
 "f:What would you say is the best thing about where you live?": "audio/f/96bdfa9773.mp3",
-"f:What is the best thing about your town?": "audio/f/bb9f92323a.mp3"
+"f:What is the best thing about your town?": "audio/f/bb9f92323a.mp3",
+"m:At this time yesterday I was working at the hospital.": "audio/m/eb7f20ab73.mp3",
+"m:I think it's better here than in my country, because the buses are on time.": "audio/m/826b4c901c.mp3",
+"f:At this time yesterday I was working at the hospital.": "audio/f/eb7f20ab73.mp3",
+"f:I think it's better here than in my country, because the buses are on time.": "audio/f/826b4c901c.mp3"
 };
 window.EXAMINER_MEDIA={m:{still:"img/michael.jpg",mouth:{lip:.562,mx:.50,mw:.08,jaw:[.43,.575],chin:.70,drop:.011}},f:{still:"img/helen.jpg",mouth:{lip:.563,mx:.5125,mw:.07,jaw:[.45,.575],chin:.69,drop:.010}}};
