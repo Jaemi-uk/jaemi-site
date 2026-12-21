@@ -63,6 +63,9 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #FFD40
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tools button{min-height:40px;padding:0 14px;font-size:15px;border-radius:999px}
+#totop{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;width:48px;height:48px;border-radius:999px;background:#0B1638;color:#fff;border:2px solid #5BE49B;font-size:22px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(11,22,56,.35);display:none;padding:0}
+#totop.show{display:grid;place-items:center}
+body.nodock #totop{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#ffffffee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 24px #0B1A4A12;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transition:transform .2s ease}
 #dock.off{transform:translateY(110%)}
 #dock .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
@@ -829,5 +832,8 @@ addEventListener('hashchange',route);route();
 loadPaid().then(()=>{if(VIEW==='home')home()});
 }
 </script>
+<button id="totop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<script>(()=>{const b=document.getElementById('totop'),d=document.getElementById('dock');const sync=()=>{b.classList.toggle('show',scrollY>Math.max(400,innerHeight*.6));document.body.classList.toggle('nodock',!d||!d.offsetHeight)};addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('hashchange',()=>setTimeout(sync,50));sync();
+b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})();</script>
 </body>
 </html>
