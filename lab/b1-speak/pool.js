@@ -1,7 +1,8 @@
 /* B1 (Trinity GESE Grade 5) examiner question pool. Original practice material, written 20 Dec 2026.
    Each item: [question, Cantonese gloss] or [harder wording, gloss, plain wording the examiner uses if the learner asks again].
-   Grade 5 language targets: present perfect (for/since/ever/never/just), past simple and past continuous,
-   will and going to, because/so, prefer/I'd rather, comparatives, quantifiers, zero conditional. */
+   Grade 5 language (Trinity GESE syllabus): present perfect with for/since/ever/never/just, past events,
+   will (and going to) for the future, because, I prefer / I'd rather, quantity (a lot of, many, not very much).
+   Subjects: festivals, means of transport, special occasions, entertainment, music, recent personal experiences. */
 window.POOL = {
  c1: [ // Festivals
   ["Which festivals do people celebrate in your home town?","你屋企嗰度慶祝邊啲節日？"],
