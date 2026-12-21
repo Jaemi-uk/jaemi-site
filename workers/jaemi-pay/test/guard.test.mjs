@@ -165,3 +165,11 @@ test("examiner voices: new defaults, admin can change them", async () => {
   assert.equal((await A("GET", "/v1/admin/setup")).body.media.tts_voices.m, "en-GB-ThomasNeural");
   assert.equal(lastAI.length >= 0, true);
 });
+
+test("admin APIs hub: every API listed with on/off, use and what it still needs", async () => {
+  const r = (await A("GET", "/v1/admin/apis")).body;
+  const ids = r.apis.map((a) => a.id);
+  for (const id of ["pay", "enrol", "content", "mock", "examiner", "voice", "video", "reports", "admin"]) assert.ok(ids.includes(id), id);
+  const voice = r.apis.find((a) => a.id === "voice"); assert.equal(voice.on, false); assert.deepEqual(voice.needs, ["AZURE_SPEECH_KEY"]);
+  assert.equal(r.apis.find((a) => a.id === "examiner").on, true);
+});

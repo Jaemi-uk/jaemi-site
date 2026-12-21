@@ -510,7 +510,7 @@ export class Ledger {
       today: money(today), last7: money(d7), last30: money(d30),
       members: this.one("SELECT COUNT(*) n FROM members").n,
       members_30: this.one("SELECT COUNT(*) n FROM members WHERE first_seen >= ?", d30).n,
-      paying: this.one("SELECT COUNT(DISTINCT uid) n FROM ents WHERE revoked IS NULL AND source NOT LIKE 'grant:%'").n,
+      paying: this.one("SELECT COUNT(DISTINCT uid) n FROM ents WHERE revoked IS NULL AND source NOT LIKE 'grant:%' AND source NOT LIKE 'beta:%'").n,
       open_disputes: this.all("SELECT * FROM disputes WHERE status NOT IN ('won','lost','warning_closed') ORDER BY due_by"),
       active_subs: this.one("SELECT COUNT(*) n FROM subs WHERE status IN ('active','trialing','past_due')").n,
       past_due_subs: this.one("SELECT COUNT(*) n FROM subs WHERE status = 'past_due'").n,

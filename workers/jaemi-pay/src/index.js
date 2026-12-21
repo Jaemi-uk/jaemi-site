@@ -190,6 +190,33 @@ async function mockStatus(env, req, user, courseQ) {
     can_start, why_not, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
 }
 
+/* ---------------- admin > APIs: every Jaemi API in one place, with on/off and this month's use ---------------- */
+async function apiHub(env, L) {
+  const f = setupFlags(env), day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7);
+  const ai = await L.aiStats({}), media = await mediaUsage(env), guard = await guardConfig(env), offs = await offers(env), ov = await L.overview();
+  const sum = (pred) => ai.by_model.filter(pred).reduce((a, r) => ({ calls: a.calls + r.calls, errors: a.errors + r.errors, cost_micros: a.cost_micros + r.cost_micros }), { calls: 0, errors: 0, cost_micros: 0 });
+  const peek = async (k) => (await L.peek({ key: k })).n;
+  const g = (id, name, on, what, endpoints, use, needs) => ({ id, name, on, what, endpoints, use, needs: on ? [] : needs });
+  return { version: VERSION, base: "https://api.jaemispace.com/v1", month, apis: [
+    g("pay", "Payments (Stripe)", f.stripe && f.webhook, "Checkout, refunds, subscriptions, promo codes for every Jaemi site.", ["GET /catalog", "POST /checkout", "POST /confirm", "GET /purchases", "POST /refund", "POST /portal", "POST /webhook"],
+      ov.last30.map((c) => ["Last 30 days (" + c.currency.toUpperCase() + ")", c.orders + " orders, " + (c.collected / 100).toFixed(2) + " collected"]).concat([["Paying learners", ov.paying]]), ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]),
+    g("enrol", "Enrol (one sheet: sign-up + sign-in + enrol/pay)", Object.keys(offs).length > 0, "Free beta courses open with no card and no Stripe; paid courses go to Checkout.", ["GET /offer/<course>", "POST /enrol", "GET /me"],
+      [["Courses offered", Object.keys(offs).join(", ") || "none yet"], ["Beta learners", (await L.enrolments({})).enrolments.reduce((a, r) => a + r.active, 0)]], ["a course offer in Products > Course offers"]),
+    g("content", "Paid lessons", f.storage, "Lesson files only paying or beta learners can open.", ["GET /content/<course>/<file>"], [], ["KV storage"]),
+    g("mock", "Mock exam (start, status, abuse guard)", f.ledger, "Counts mocks, robot check, per-IP caps, blocks.", ["GET /mock/status", "POST /mock/start"],
+      [["Robot check", env.TURNSTILE_SECRET_KEY && guard.turnstile ? "on" : "off"], ["Free / paid mocks a month", guard.mocks.free.month + " / " + guard.mocks.paid.month]], ["TURNSTILE_SECRET_KEY (robot check)"]),
+    g("examiner", "AI examiner", f.anthropic || f.workers_ai, "Live examiner turns and the final report, any of 13 AI providers with fallback.", ["POST /examiner/turn", "POST /examiner/report"],
+      [["AI calls this month", sum((r) => r.tier !== "mock").calls], ["Errors", sum((r) => r.tier !== "mock").errors], ["Cost this month", "$" + (sum((r) => r.tier !== "mock").cost_micros / 1e6).toFixed(2)], ["Simple examiner days", await peek("simple:" + day) ? "today: yes" : "today: no"]], ["ANTHROPIC_API_KEY or Cloudflare AI"]),
+    g("voice", "Examiner voice (Azure Speech)", !!env.AZURE_SPEECH_KEY, "British examiner voices, cached; device voice when over the cap.", ["POST /mock/tts"],
+      [["Characters this month", media.tts.used.toLocaleString("en-GB") + " / " + media.tts.cap.toLocaleString("en-GB") + " (" + media.tts.pct + "%)"]], ["AZURE_SPEECH_KEY"]),
+    g("video", "Examiner video (Simli)", f.simli && (await L.getSetting({ k: "simli_enabled" })) === true, "Lip-synced examiner face. Off until payments start.", ["POST /mock/simli-session"],
+      [["Sessions this month", media.simli.used + " / " + media.simli.cap]], ["SIMLI_API_KEY, SIMLI_FACE_M, SIMLI_FACE_F", "switch on in Setup"]),
+    g("reports", "Reports and alerts", f.report_webhook || f.report_email, "Daily/weekly/monthly reports, Stripe check, usage and abuse alerts.", ["admin: /reports, /reports/run, /audit"],
+      [["Send warnings to", media.alert_email_to || "not set"]], ["REPORT_WEBHOOK_URL or the REPORT_EMAIL binding"]),
+    g("admin", "Admin API", f.admin_key_long_enough, "Everything on this page, with roles and a tamper-proof audit log.", ["/admin/* (owner key or staff keys)"], [["Staff keys", (await L.staffList({})).staff.filter((s) => !s.revoked).length]], ["ADMIN_KEY"]),
+  ] };
+}
+
 function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: !!sk, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
@@ -468,6 +495,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
   let x;
 
   if (p === "whoami" && m === "GET") return json({ role: who.role, name: who.name, can: ROLES[who.role], version: VERSION });
+  if (p === "apis" && m === "GET") { need(who, "read"); return json(await apiHub(env, L)); }
   if (p === "setup" && m === "GET") { need(who, "read"); return json({ flags: setupFlags(env), webhook_events: WEBHOOK_EVENTS, ai: providerStatus(env), roles: ROLES, media: await mediaUsage(env) }); }
   if (p === "overview" && m === "GET") { need(who, "read"); return json(await L.overview()); }
 
