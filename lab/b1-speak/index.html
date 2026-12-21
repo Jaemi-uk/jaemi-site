@@ -142,7 +142,7 @@ const gate=(t,refs,checks)=>{const rel=onTopic(t,refs)>=1,bad=SWEAR.test(t);
  if(bad||!rel)checks.unshift({ok:false,good:'',fix:bad?'考試講粗口會即刻扣分，考官唔會再同你傾落去。用禮貌嘅英文答返個問題。':'你嘅答案好似<b>同問題無關</b>。第一句要直接答考官問嘅嘢，用返問題入面嘅字。'});
  let pass=checks.filter(c=>c.ok).length;if(bad)pass=0;else if(!rel)pass=Math.min(pass,1);
  return {pass,first:checks.find(c=>!c.ok),okList:bad||!rel?[]:checks.filter(c=>c.ok),ok:pass>=3&&rel&&!bad}};
-const VOCAB={life:'work job office company shop factory hospital school college university study course student teacher nurse driver cleaner carer care worker manager boss colleague customer home house flat family wife husband partner son daughter child children kid parent mother mum father dad brother sister friend neighbour live moved country city town london uk britain england hong kong year month week day weekend morning evening night time free hobby sport football gym walk run swim cook food eat drink friend holiday travel trip visit money pay buy price english language learn practise exam test pass plan future hope want need like love enjoy hate prefer favourite good bad better best happy sad tired busy',
+const VOCAB={life:'work job office company shop factory hospital school college university study course student teacher nurse driver cleaner carer care worker manager boss colleague customer home house flat family wife husband partner son daughter child children kid parent mother mum father dad brother sister friend neighbour live moved country city town london uk britain england hong kong india pakistan bangladesh nigeria ghana poland romania china taiwan philippines ukraine italy spain portugal brazil turkey iran sri lanka nepal home country back home abroad year month week day weekend morning evening night time free hobby sport football gym walk run swim cook food eat drink friend holiday travel trip visit money pay buy price english language learn practise exam test pass plan future hope want need like love enjoy hate prefer favourite good bad better best happy sad tired busy',
 c1:'festival christmas new year chinese lunar easter diwali eid ramadan bonfire halloween guy fawkes firework celebrate celebration tradition traditional present gift card turkey dinner lantern mooncake dragon parade decorate decoration tree carol church temple pray family dumpling red packet lucky',
 c2:'travel get about cyclist driven left town way here transport bus train tube underground metro tram taxi uber car drive driving driver licence lesson bike bicycle cycle cycling walk walking plane fly flight airport ferry boat ticket fare oyster card journey commute traffic jam station stop road motorway minute hour late delay cheap expensive fast slow safe pollution petrol electric park parking',
 c3:'special occasion day date wear wore clothes meal exam passed excited important memory remember birthday wedding anniversary graduation party celebrate celebration cake candle present gift card guest invite invitation dinner restaurant dress suit photo baby born christening retirement engagement ceremony speech surprise',
@@ -163,16 +163,24 @@ let curAudio=null;
 /* Recorded lines: exact match, or a line built from recorded pieces ("Of course. " + question). Any unrecorded piece = device voice for the whole line, so one line never mixes two voices. */
 function audioPieces(txt,who){const A=window.AUDIO;if(!A)return null;if(A[who+':'+txt])return[A[who+':'+txt]];
  const out=[];let r=txt.trim();while(r){let best='';for(const k in A){if(k.startsWith(who+':')){const t=k.slice(2);if(t.length>best.length&&r.startsWith(t))best=t}}if(!best)return null;out.push(A[who+':'+best]);r=r.slice(best.length).trim()}return out.length?out:null}
-/* Mock examiner voice: one Google en-GB voice for the whole mock via /mock/tts (cached, capped on the server).
-   If it's unavailable (signed out, cap hit, not set up yet), fall back to say(): recorded lines, then device voice. */
+/* Mock examiner voice, cheapest first: 1) a line we recorded once (Azure Ryan/Sonia, at the learner's chosen pace),
+   2) live Azure TTS for lines the AI examiner makes up (server-capped inside the free tier), 3) the device's own GB voice.
+   Pace = SSML prosody -10% / 0 / +10% at synthesis time: real speech, never time-stretched audio. */
+const PACE={slow:{r:'-10%',zh:'慢少少',en:'A bit slower'},normal:{r:'0',zh:'正常',en:'Normal'},fast:{r:'+10%',zh:'快少少',en:'A bit faster'}};
+const pace=()=>PACE[LS('pace')]?LS('pace'):'normal';
+function recorded(txt,who,pc){if(pc&&pc!=='normal'){const A=window.AUDIO_PACE&&window.AUDIO_PACE[pc];return A&&A[who+':'+txt]?[A[who+':'+txt]]:null}return audioPieces(txt,who)}
 const TTS={off:false,cache:new Map()};
-function ttsBlob(txt,who){const k=who+':'+txt;if(TTS.cache.has(k))return TTS.cache.get(k);
- const p=window.JaemiPay&&JaemiPay.postBlob?JaemiPay.postBlob('/mock/tts',{text:txt,voice:who}).then(b=>{if(!b||!b.size||!/audio/.test(b.type))throw new Error('noaudio');return URL.createObjectURL(b)}):Promise.reject(new Error('nopay'));
+function ttsBlob(txt,who,pc){const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache.has(k))return TTS.cache.get(k);
+ const M=window.JaemiPay&&JaemiPay.mock;
+ const p=M&&M.tts?M.tts(txt,who,PACE[pc||'normal'].r).then(b=>{if(!b||!b.size||!/audio/.test(b.type))throw new Error('noaudio');return URL.createObjectURL(b)}):Promise.reject(new Error('nopay'));
  p.catch(()=>{TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
-function mockSay(txt,who,cb,useTTS){if(!useTTS||TTS.off){say(txt,who,cb);return}
+function playUrls(urls,cb){let k=0,done=false;const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
+ const nx=()=>{if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;MOUTH.attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=()=>{if(curAudio===a)nx()};a.onerror=fin;a.play().catch(fin)};nx()}
+function mockSay(txt,who,cb,useTTS,pc){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
- let done=false;const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- ttsBlob(String(txt),who).then(url=>{const a=new Audio(url);curAudio=a;MOUTH.attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=fin;a.onerror=()=>{TTS.off=true;say(txt,who,fin)};a.play().catch(()=>say(txt,who,fin))}).catch(()=>say(txt,who,fin))}
+ const rec=recorded(txt,who,pc);if(rec){playUrls(rec,cb);return}
+ if(useTTS&&!TTS.off){ttsBlob(txt,who,pc).then(url=>playUrls([url],cb)).catch(()=>say(txt,who,cb));return}
+ say(txt,who,cb)}
 /* Examiner mouth on the still photo: the jaw below the lip line drops a few pixels with the loudness of the examiner audio
    (or pulses on each word for the device voice) and closes as soon as the audio stops. Coordinates are fractions of each photo. */
 const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,buf:null,raf:0,
@@ -238,16 +246,17 @@ function readiness(){const parts=LESSONS.map(l=>Math.min(100,lessonBest(l.id)||0
 function skippedAll(){return LESSONS.filter(l=>P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length)}
 function voicePicker(){return `<div class="card"><h2>揀考官</h2><p class="mute">真試係經視像同一位考官傾。練耳仔：男、女、輪流都試吓。</p>
  <div class="seg" id="exseg">${[['f','女考官'],['m','男考官'],['mix','男女輪流']].map(([k,t])=>`<button data-ex="${k}" aria-pressed="${SET.ex===k}">${t}</button>`).join('')}</div>
- <p class="mute" style="font-size:14px;margin-bottom:0">真人英國口音錄音製作中。未有錄音之前，暫時用你部機自帶嘅英國聲。</p></div>`}
+ <p class="mute" style="font-size:14px;margin-bottom:0">兩位考官都係自然嘅英式英語（AI 聲音，唔係真人）。</p></div>`}
 function bindVoice(){document.querySelectorAll('#exseg button').forEach(b=>b.onclick=()=>{SET.ex=b.dataset.ex;saveSet();document.querySelectorAll('#exseg button').forEach(x=>x.setAttribute('aria-pressed',x===b));say('Hello. Nice to meet you. Shall we start?',SET.ex==='mix'?'f':SET.ex)})}
 
 /* ---------- home ---------- */
-function home(){
+let VIEW='';
+function home(){VIEW='home';
  const rd=readiness(),sk=skippedAll(),last=P.mocks[P.mocks.length-1];
  const next=LESSONS.find(l=>lessonBest(l.id)===null)||null;
  const groups=[...new Set(LESSONS.map(l=>l.grp))];
  const row=l=>{const b=lessonBest(l.id),s=P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length;
-  return `<a href="#${l.id}"><span><b>${esc(l.t)}</b><span class="mute">${esc(l.zh)}</span></span>${b===null?'<span class="tag">未練</span>':b>=70?`<span class="tag g">${b}%</span>`:`<span class="tag y">${b}%</span>`}${s?'<span class="tag r">有未講</span>':''}</a>`};
+  return `<a href="#${l.id}"><span><b>${esc(l.t)}</b><span class="mute">${esc(l.zh)}</span></span>${l.locked&&!ENR.has?'<span class="tag">🔒 報名</span>':b===null?'<span class="tag">未練</span>':b>=70?`<span class="tag g">${b}%</span>`:`<span class="tag y">${b}%</span>`}${s?'<span class="tag r">有未講</span>':''}</a>`};
  app.innerHTML=`<h1>B1 英文口試：開口講到合格</h1>
  <p class="mute">Trinity GESE Grade 5（B1 聽講）· 考官問、你答 · 每句即刻評分</p>
  <div class="card"><h2>你準備得幾好</h2><div class="bar"><i style="width:${rd}%"></i></div><p><b>${rd}%</b> ${rd>=80?'· 差唔多可以報考':'· 一步一步嚟'}</p>
@@ -392,14 +401,14 @@ TQ.push(...(window.TQ_MORE||[]));
 const JOBQ=[["What do you do?","你做咩工作？","I work as a {job} at {a care home}. / I'm a {job}."],["What does a normal day look like for you?","你平時一日點過？","I usually start at {eight}. First I {…}, then I {…}."],["How long have you worked there?","你喺度做咗幾耐？","I've worked there for {three years}. / since {2022}."],["What do you like most about your job?","你最鍾意份工邊樣？","What I like most is {…} because {…}."],["What's the hardest part of your job?","份工最難係咩？","The hardest part is {…}, so I {…}."],["What would you like to do in the future?","你將來想做咩？","I'm going to {…}. / I hope to {…} because {…}."]];
 const TOPICQ={
  job:{re:/\b(job|work|career|nurse|carer|driver|chef|cleaner|teacher|business)\b/i,t:'💼 講你份工',q:JOBQ},
- family:{re:/\b(family|wife|husband|son|daughter|children|kids|parents|mum|dad|grand)/i,t:'👨‍👩‍👧 講你屋企人（Family）',q:[["Who is in your family?","你屋企有咩人？","There are {four} of us: my {wife}, my {two children} and me."],["What does your husband or wife do?","你老公／老婆做咩工作？","My {husband} works as a {driver}. He's worked there for {five years}."],["What kind of house do you live in?","你住咩屋？","We live in a {small terraced house} with a {garden}."],["How is your home now different from your old home?","而家間屋同以前有咩唔同？","Our home now is {bigger} than our flat in {Hong Kong}, but it's {colder}."],["What do you usually do together as a family?","你哋一家人通常一齊做咩？","We usually {go to the park} at the weekend because {the kids love it}."],["Have your children settled in well here?","你啲仔女喺度適應得好唔好？","Yes, they have. They've made {a lot of friends} at school."],["What would you like your children to do in the future?","你想你仔女將來做咩？","I hope they'll {go to university} because {education is important}."]]},
+ family:{re:/\b(family|wife|husband|son|daughter|children|kids|parents|mum|dad|grand)/i,t:'👨‍👩‍👧 講你屋企人（Family）',q:[["Who is in your family?","你屋企有咩人？","There are {four} of us: my {wife}, my {two children} and me."],["What does your husband or wife do?","你老公／老婆做咩工作？","My {husband} works as a {driver}. He's worked there for {five years}."],["What kind of house do you live in?","你住咩屋？","We live in a {small terraced house} with a {garden}."],["How is your home now different from your old home?","而家間屋同以前有咩唔同？","Our home now is {bigger} than our {old flat} back home, but it's {colder}."],["What do you usually do together as a family?","你哋一家人通常一齊做咩？","We usually {go to the park} at the weekend because {the kids love it}."],["Have your children settled in well here?","你啲仔女喺度適應得好唔好？","Yes, they have. They've made {a lot of friends} at school."],["What would you like your children to do in the future?","你想你仔女將來做咩？","I hope they'll {go to university} because {education is important}."]]},
  hobby:{re:/\b(hobby|hobbies|cook|cooking|garden|football|running|reading|photograph|travel|hiking|baking|music|sport)/i,t:'🎯 講你嘅興趣',q:[["How did you start this hobby?","你點樣開始呢個興趣？","I started {cooking} {five years} ago because {my mum taught me}."],["How often do you do it?","你幾耐做一次？","I do it {about twice a week}, usually {at the weekend}."],["What do you need for it?","要用啲咩？","You don't need much, just {a good knife} and {fresh food}."],["Why do you enjoy it so much?","點解咁鍾意？","I enjoy it because {it helps me relax} after work."],["Would you recommend it to other people?","你會唔會推薦俾人？","Yes, I would, because {it's cheap and fun}."]]},
  move:{re:/\b(uk|britain|england|moving|moved|move|new life|settle|hong kong|country)\b/i,t:'✈️ 講搬嚟英國',q:[["When did you come to the UK?","你幾時嚟英國？","I came here in {2022}. I've lived in {Leeds} since then."],["Why did you choose this town?","點解揀呢個地方？","We chose it because {the schools are good} and {it's quiet}."],["What was difficult at first?","初頭有咩難？","At first it was hard to {understand the accent}."],["What do you miss about your home country?","你掛住家鄉啲咩？","I miss {the food} and {my friends} the most."],["What are your plans for the future here?","你喺度將來有咩計劃？","I'm going to {apply for settlement} and I hope to {buy a house}."]]}};
 const FOLLOW=["Why do you say that?","Can you give me an example?","Can you tell me a bit more about that?","Really? Why is that?","Oh, interesting. Tell me more."];
 const ASKREPLY_BASE=["Good question! Yes, I do, actually. I really enjoy it.","Oh, not very often, but I'd like to. Thanks for asking.","Yes, I have. It was a few years ago, and I loved it.","Hmm, I usually just relax at home, to be honest.","That's a nice question. I think it's very important."];
 const ASKREPLY=[...ASKREPLY_BASE,...(window.ASKREPLY_MORE||[])];FOLLOW.push(...(window.FOLLOW_MORE||[]));
 /* Question pool per Conversation subject: lesson questions + window.POOL. Each {q, zh, plain?}. */
-function subjectPool(id){const L=LESSONS.find(l=>l.id===id);const base=L?[...L.qa.map(x=>({q:x.q,zh:''})),...L.own.map(x=>({q:x.q,zh:x.zh||''}))]:[];
+function subjectPool(id){const L=LESSONS.find(l=>l.id===id);const base=L&&L.qa?[...L.qa.map(x=>({q:x.q,zh:''})),...L.own.map(x=>({q:x.q,zh:x.zh||''}))]:[];
  const extra=((window.POOL||{})[id]||[]).map(x=>({q:x[0],zh:x[1]||'',plain:x[2]||''}));const seen=new Set();return [...base,...extra].filter(x=>!seen.has(x.q)&&seen.add(x.q))}
 /* pick n questions, preferring ones this learner has not heard recently */
 function freshPick(pool,n,opt){opt=opt||{};const seen=new Set(P.seenQ||[]);let c=shuffle(pool);
@@ -451,6 +460,10 @@ const FACE=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38
 const NAMES={f:['Helen'],m:['Michael']};
 const HARD=[["What sort of things do you get up to at the weekend?","What do you usually do at the weekend?"],["How do you tend to get about in your town?","How do you usually travel around your town?"],["Is there a festival that you're particularly fond of?","Which festival do you like best?"],["What would you say is the best thing about where you live?","What is the best thing about your town?"]];
 const FORMATS={std:{n:'標準',d:'考官逐題問，Part 尾會俾機會你問問題。',follow:.25,prompt:true,hard:1},fu:{n:'追問型',d:'考官會成日追問 Why? / Example?，唔會提你問問題。',follow:.6,prompt:false,hard:1},fast:{n:'真實壓力',d:'考官會用難啲嘅講法、打斷你，唔會提你問問題。',follow:.45,prompt:false,hard:2}};
+function pacePicker(){const c=pace();return `<div class="card"><h2 style="margin:0 0 6px">考官講嘢速度</h2><p class="mute" style="font-size:15px;margin:0 0 10px">真試考官用正常速度。想先熟習可以揀慢少少；想挑戰自己揀快少少。全部都係自然英式英語，唔係拉慢錄音。</p>
+ <div class="row" data-stay style="flex-wrap:wrap">${Object.entries(PACE).map(([k,v])=>`<button class="${k===c?'':'sec'}" data-pace="${k}" aria-pressed="${k===c}">${v.zh} · ${v.en}</button>`).join('')}</div></div>`}
+function bindPace(){document.querySelectorAll('[data-pace]').forEach(b=>b.onclick=()=>{LS('pace',b.dataset.pace);document.querySelectorAll('[data-pace]').forEach(x=>{const on=x===b;x.className=on?'':'sec';x.setAttribute('aria-pressed',on)});
+ const w=SET.ex==='mix'?'f':SET.ex;mockSay('How do you usually travel around your town?',w,null,AI_STATE==='on'&&MOCK_STATUS.tts!==false&&!!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.active&&JaemiPay.mock.active()),b.dataset.pace)})}
 function mockIntro(){const last=P.mocks[P.mocks.length-1];
  const notReady=LESSONS.filter(l=>lessonBest(l.id)===null).length;
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>全真模擬試</h1>
@@ -459,17 +472,31 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  ${canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
  <p class="mute" style="font-size:15px">準備：安靜地方 · 你嘅 Topic（${esc(getTopic().topic)}）· 唔好睇稿。呢個係練習評估，唔係 Trinity 官方分數。</p>
  <label style="display:block;margin-top:12px"><b>你嘅名（顯示喺你嘅視像格）</b><input type="text" id="myname" maxlength="30" value="${esc(LS('name')||'')}" placeholder="e.g. David"></label>
- <div class="status">考試開始：考官打招呼 → 問你 How are you? → 叫你將證件（護照 / BRP）對住鏡頭 → 再開始 Topic。真試要帶齊證件同 Topic Form。</div>
+ <div class="status">考試開始：考官打招呼 → 問你 How are you? → 叫你將證件（通常係護照）對住鏡頭 → 再開始 Topic。真試要帶齊 Trinity 接受嘅身份證明同 Topic Form。</div>
  <div class="status" id="aist">檢查緊 AI 考官…</div><p class="privacy">🔒 我哋唔會上載或者儲存你把聲，連線加密。考試文字只用嚟評分，我哋唔會保存。<a href="/privacy/">私隱</a></p>
- <div class="row">${canMic()?'<button id="go">開始模擬試 ▶</button>':''}<a class="btn sec" href="#topic">改 Topic</a></div></div>${voicePicker()}`;
- bindVoice();const g=$('#go');if(g)g.onclick=()=>{const n=($('#myname').value||'').replace(/[^A-Za-z' -]/g,'').trim().slice(0,30);LS('name',n);mockRun()};
- aiCheck().then(ok=>{const el=$('#aist');if(!el)return;el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'
+ <div class="row">${canMic()?'<button id="go">開始模擬試 ▶</button>':''}<a class="btn sec" href="#topic">改 Topic</a></div></div>${voicePicker()}${pacePicker()}`;
+ bindVoice();bindPace();const g=$('#go');if(g)g.onclick=async()=>{const n=($('#myname').value||'').replace(/[^A-Za-z' -]/g,'').trim().slice(0,30);LS('name',n);
+  if(AI_STATE==='on'&&window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start){g.disabled=true;g.textContent='準備緊考官…';
+   try{await JaemiPay.mock.start('b1')}catch(e){g.disabled=false;g.textContent='開始模擬試 ▶';if(e&&e.code==='cancelled')return;
+    AI_STATE='off';const el=$('#aist');if(el)el.innerHTML='⚠️ '+(LIMIT_MSG[e&&e.code]||'AI 考官暫時連線唔到。')+' 你仍然可以用<b>簡單版考官</b>練習（佢唔識理解你講咩，但題目同流程一樣）。';
+    g.textContent='用簡單版考官開始 ▶';g.onclick=()=>mockRun();return}}
+  mockRun()};
+ aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,left=st.mocks_left_month!=null?`（今個月仲有 <b>${st.mocks_left_month}</b> 次 AI 模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:'';
+  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>'+left+'：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'+(st.ai==='limited'?'<br>今日用緊<b>精簡版 AI 考官</b>：都識理解你，但追問會少啲。':'')
+  :ok==='limit'?'⚠️ '+(LIMIT_MSG[st.why_not]||'AI 模擬試暫時用晒。')+' 你仍然可以用<b>簡單版考官</b>練習。'
   :ok==='signin'?`🤖 AI 考官要先登入 Jaemi Member。<a href="${esc(window.JaemiPay.signInURL())}">登入</a>（未登入只可以用簡單版考官）`
   :'🤖 AI 考官暫時未開（測試緊）。而家用簡單版考官，佢唔識理解你講咩。'});
 }
-let AI_STATE=null;
+let AI_STATE=null,MOCK_STATUS={};
+const endPass=()=>{try{window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.end&&JaemiPay.mock.end()}catch(e){}};
+/* Friendly words for the server's limit codes. Shown BEFORE the mock starts, never in the middle of one. */
+const LIMIT_MSG={daily_limit:'今日嘅 AI 模擬試已經用晒，聽日再嚟。',monthly_limit:'今個月嘅 AI 模擬試已經用晒。',ip_daily_limit:'呢個網絡今日已經做咗好多次模擬試，聽日再試。',
+ account_blocked:'你嘅帳戶暫時唔可以用 AI 考官，請聯絡我哋。',bot_blocked:'系統認為呢部機唔似真人，請重新載入再試。',robot_check_failed:'真人驗證唔成功，請再試一次。',robot_check_needed:'請先完成真人驗證。',mock_pass_needed:'請重新開始模擬試。'};
 async function aiCheck(){if(!window.JaemiPay)return AI_STATE='off';try{if(!(await JaemiPay.signedIn()))return AI_STATE='signin';
- const r=await fetch((window.JAEMI_PAY_API||'https://api.jaemispace.com/v1')+'/catalog');return AI_STATE=r.status===404||r.status>=500&&r.status!==503?'off':'on'}catch(e){return AI_STATE='off'}}
+ if(!JaemiPay.mock||!JaemiPay.mock.status)return AI_STATE='off';
+ const st=await JaemiPay.mock.status('b1');MOCK_STATUS=st||{};
+ if(st&&st.can_start===false)return AI_STATE='limit';
+ return AI_STATE=st&&st.ai&&st.ai!=='simple'?'on':'off'}catch(e){return AI_STATE='off'}}
 function mockRun(){
  const subs=LESSONS.filter(l=>l.id[0]==='c'),lastPair=P.lastPair||[];
  let pair;for(let t=0;t<20;t++){pair=shuffle(subs).slice(0,2);if(!pair.every(p=>lastPair.includes(p.id)))break}
@@ -504,8 +531,8 @@ function mockRun(){
  timer=setInterval(()=>{askChip();const s=Math.floor((Date.now()-t0)/1000);const el=$('#tm');if(!el){clearInterval(timer);return}el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
  const mic=$('#mic'),out=$('#out');
  let cur=null,retried=false,busy=false,finished=false;
- const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&window.MOCK_TTS!==false;let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
- const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS);setTimeout(go,2600+txt.length*90);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt)ttsBlob(nt,w).catch(()=>{})};
+ const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&MOCK_STATUS.tts!==false&&window.MOCK_TTS!==false,PC=pace();let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
+ const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);setTimeout(go,2600+txt.length*(PC==='slow'?100:90));const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))ttsBlob(String(nt).replace(/[{}]/g,''),w,PC).catch(()=>{})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});return}
@@ -550,7 +577,8 @@ function mockRun(){
  function done(early,why){if(finished)return;finished=true;cleanup();const secs=Math.round((Date.now()-t0)/1000);
   if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
    JaemiPay.post('/examiner/report',{course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist})
-    .then(r=>aiReport(r,{F,fk,pair,secs,early,why,log,asked})).catch(()=>report(log,asked,F,fk,pair,secs,early,hards.length));return}
+    .then(r=>{endPass();aiReport(r,{F,fk,pair,secs,early,why,log,asked})}).catch(()=>{endPass();report(log,asked,F,fk,pair,secs,early,hards.length)});return}
+  endPass();
   report(log,asked,F,fk,pair,secs,early,hards.length)}
  setTimeout(step,600);
 }
@@ -685,12 +713,34 @@ function syncDock(recs){
  dockMO.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
 }
 dockMO=new MutationObserver(syncDock);dockMO.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
-function route(){try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
+/* ---------- enrolment: intro + lessons 1-2 are open; the rest needs a Jaemi Member enrolment (free during the beta).
+   Lessons 3-12 are not in this public file: they come from the server once the learner is enrolled. ---------- */
+const ENR={has:false,loaded:false,checked:false,offer:null};
+const PAID_ROUTES=['topic','mock','bank'];
+const needsEnrol=h=>{const L=LESSONS.find(l=>l.id===h);return !!(L&&L.locked)||PAID_ROUTES.includes(h)||h.startsWith('bank-')};
+async function loadPaid(){if(!window.JaemiPay)return false;
+ try{ENR.has=await JaemiPay.has('b1');ENR.checked=true;if(!ENR.has)return false;if(ENR.loaded)return true;
+  const d=await JaemiPay.content('b1','lessons.json');for(const L of LESSONS){const x=d&&d.lessons&&d.lessons[L.id];if(x){Object.assign(L,x);delete L.locked}}
+  ENR.loaded=!LESSONS.some(l=>l.locked);return ENR.loaded}catch(e){ENR.checked=true;ENR.err=e;return false}}
+function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L.t)}」`:h==='mock'?'模擬試':h==='topic'?'Topic 練習':'題庫';
+ const off=ENR.offer,beta=off&&off.mode==='free_beta',until=beta&&off.beta_until?new Date(off.beta_until).toLocaleDateString('zh-HK',{day:'numeric',month:'long',year:'numeric'}):'';
+ if(ENR.has&&!ENR.loaded){app.innerHTML=`<div class="card">${jam('載入緊你嘅課堂…')}</div>`;loadPaid().then(ok=>{if(ok)route();else app.innerHTML=`<div class="card">${jam('課堂暫時載入唔到，請過一陣再試。')}<div class="row"><button id="rt">再試 ▶</button><a class="btn sec" href="#home">返課程</a></div></div>`,$('#rt')&&($('#rt').onclick=route)});return}
+ app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>報名繼續學</h1>
+ <div class="card">${jam(`你已經試咗頭兩課。${what}同之後嘅課堂、Topic、題庫同 AI 模擬試，要<b>報名</b>先用得。`)}
+ <ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>12 課逐句練：考官問 → 你答 → 即刻評分</li><li>六大 Conversation 題目 + 你自己嘅 Topic</li><li>AI 考官模擬試，做完話你知合唔合格同點改善</li></ul>
+ <p style="margin-top:12px"><b>${beta?'Beta 期間免費'+(until?`，到 ${until}`:''):off&&off.price?esc(off.price):''}</b>${beta?' · 唔使俾卡':''}</p>
+ <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':'報名 ▶'}</button></div></div>`;
+ $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;try{const r=await JaemiPay.enrol('b1',{lang:'zh',return:location.href});if(r&&r.entitled){ENR.has=true;await loadPaid();route()}}catch(e){}finally{if(b.isConnected)b.disabled=false}}}
+window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
+function route(){VIEW='';try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
+ if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam('檢查緊你嘅報名…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
  const L=LESSONS.find(l=>l.id===h);
  if(L)return lesson(L);if(h==='intro')return intro();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();if(h==='bank')return bankPage();if(h.startsWith('bank-'))return bankPage(h.slice(5));
  if(h==='home'&&!LS('introSeen')&&!Object.keys(P.lessons).length&&location.hash!=='#home')return intro();
  home()}
 addEventListener('hashchange',route);route();
+/* Check the enrolment once in the background so the course list shows what is open. */
+loadPaid().then(()=>{if(VIEW==='home')home()});
 }
 </script>
 </body>
