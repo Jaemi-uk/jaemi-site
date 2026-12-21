@@ -5,6 +5,9 @@
      await JaemiPay.catalog()                     -> [{product:'course_b1', name, price:'£19.99', courses:['b1']}]
      await JaemiPay.buy('course_b1', {lang:'zh'}) -> goes to Stripe Checkout (asks to sign in first if needed)
      await JaemiPay.content('b1', 'lessons-paid.json') -> the paid file, or throws {code:'not_purchased'|'sign_in'}
+     Mock exam: await JaemiPay.mock.status('b1') -> /v1/mock/status JSON; await JaemiPay.mock.start('b1') -> {ok, mocks_left_today, ...}
+       (runs the Turnstile robot check itself, shown only if Cloudflare needs a tap), then JaemiPay.post('/examiner/turn', ...)
+       and JaemiPay.mock.tts(text, 'm'|'f', '-10%'|'0'|'+10%') -> Blob carry the mock pass automatically. JaemiPay.mock.end() drops it.
      await JaemiPay.enrol('b1')                   -> ONE sheet for sign-up, sign-in and enrol/pay (see below)
    Enrol sheet: shows the course and what it costs today (free beta, or the price). Signed in: one button.
    Not signed in: "Continue with Google" creates or opens the Jaemi Member account and enrols in the same step;
@@ -19,6 +22,7 @@
   const FB = window.JFB || { apiKey: "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", authDomain: "jaemi-member.firebaseapp.com", projectId: "jaemi-member", appId: "1:159629659551:web:37e4a38a59b7e61cfb41aa" };
   const G = "https://www.gstatic.com/firebasejs/10.12.2/";
   let authP = null, meCache = null;
+  const MOCK = { pass: null, until: 0 };
 
   function auth() {
     if (!authP) authP = (async () => {
@@ -34,7 +38,8 @@
   async function call(path, opt = {}) {
     const t = opt.anon ? null : await idToken();
     if (!opt.anon && !t) throw Object.assign(new Error("Please sign in to Jaemi Member."), { code: "sign_in", status: 401 });
-    const h = {}; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
+    const h = { ...(opt.headers || {}) }; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
+    if (MOCK.pass && /^\/(examiner|mock\/(tts|simli))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
     const r = await fetch(API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
     if (opt.raw && r.ok) return r;
     const j = await r.json().catch(() => ({}));
@@ -80,7 +85,40 @@
     signInURL,
     offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true }); },
     enrol(course, o = {}) { return sheet(course, o); },
+    mock: {
+      status(course = "b1") { return call("/mock/status?course=" + encodeURIComponent(course)); },
+      async start(course = "b1") {
+        const st = await call("/mock/status?course=" + encodeURIComponent(course));
+        const turnstile = st.robot_check && st.turnstile_site_key ? await robotCheck(st.turnstile_site_key) : undefined;
+        const r = await call("/mock/start", { method: "POST", body: { course, turnstile } });
+        MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0;
+        return { ok: true, expires_at: r.expires_at, mocks_left_today: r.mocks_left_today, mocks_left_month: r.mocks_left_month };
+      },
+      active() { return !!MOCK.pass && Date.now() < MOCK.until; },
+      async tts(text, voice = "m", rate = "0") { return (await call("/mock/tts", { method: "POST", body: { text, voice, rate }, raw: true })).blob(); },
+      end() { MOCK.pass = null; MOCK.until = 0; },
+    },
   };
+
+  // Cloudflare Turnstile: invisible unless Cloudflare needs a tap; then a small card appears with a way out.
+  let tsP = null;
+  function robotCheck(sitekey) {
+    if (!tsP) tsP = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true; sc.onload = () => res(window.turnstile); sc.onerror = () => { tsP = null; rej(Object.assign(new Error(T("機械人檢查載入唔到，請再試。", "The robot check couldn't load. Please try again.")), { code: "robot_check_needed" })); }; document.head.appendChild(sc); });
+    return tsP.then((ts) => new Promise((res, rej) => {
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483001;background:#fff;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,.2);padding:0;max-width:calc(100vw - 24px)";
+      const box = document.createElement("div"); wrap.appendChild(box); document.body.appendChild(wrap);
+      const later = document.createElement("button"); later.type = "button"; later.textContent = T("遲啲先", "Not now");
+      later.style.cssText = "display:none;margin:4px auto 8px;min-height:40px;border:0;background:none;color:#64748b;text-decoration:underline;font:15px system-ui;cursor:pointer";
+      const done = (fn, v) => { try { ts.remove(id); } catch (e) {} wrap.remove(); fn(v); };
+      later.onclick = () => done(rej, Object.assign(new Error(T("已取消。", "Cancelled.")), { code: "cancelled" })); wrap.appendChild(later);
+      const id = ts.render(box, { sitekey, appearance: "interaction-only", language: ZH() ? "zh-tw" : "en",
+        callback: (tok) => done(res, tok),
+        "before-interactive-callback": () => { wrap.style.padding = "8px"; later.style.display = "block"; },
+        "error-callback": () => done(rej, Object.assign(new Error(T("機械人檢查唔成功，請重新載入頁面。", "The robot check didn't pass. Please refresh the page.")), { code: "robot_check_failed" })),
+        "timeout-callback": () => done(rej, Object.assign(new Error(T("機械人檢查逾時，請再試。", "The robot check timed out. Please try again.")), { code: "robot_check_needed" })) });
+    }));
+  }
 
   /* ---------- the enrol sheet: sign-up + sign-in + enrol/pay in one place ---------- */
   const CSS = `.jpe-veil{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center}
