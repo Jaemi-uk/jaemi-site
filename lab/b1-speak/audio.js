@@ -111,4 +111,5 @@ window.AUDIO={
 "f:Take your time.": "audio/f/45.mp3",
 "f:That's the end of the exam. Thank you very much. Goodbye.": "audio/f/46.mp3"
 };
-window.EXAMINER_MEDIA={m:{still:"img/michael.jpg"},f:{still:"img/helen.jpg"}};
+/* mouth: fractions of the photo. lip = line between the lips, mx/mw = mouth centre/width, jaw = x range that moves, chin = bottom of the moving part, drop = max jaw drop. */
+window.EXAMINER_MEDIA={m:{still:"img/michael.jpg",mouth:{lip:.562,mx:.50,mw:.08,jaw:[.43,.575],chin:.70,drop:.011}},f:{still:"img/helen.jpg",mouth:{lip:.563,mx:.5125,mw:.07,jaw:[.45,.575],chin:.69,drop:.010}}};
