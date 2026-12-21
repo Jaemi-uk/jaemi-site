@@ -140,7 +140,7 @@
   function pence(v) { const s = String(v || "").replace(/[£,\s]/g, ""); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; const [a, b = ""] = s.split("."); return parseInt(a, 10) * 100 + parseInt((b + "00").slice(0, 2), 10); }
   const can = (p) => ME && ME.can.includes(p);
   const idem = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
-  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok|free beta|^on$/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
+  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok|free beta|^on$|^created$|^set$|^already$/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
 
   async function call(method, path, body, opt = {}) {
     const h = { authorization: "Bearer " + KEY };
@@ -341,21 +341,32 @@
       <div><label>Name on the Enrol sheet</label><input name="nm" value="${esc(x.name || "")}" maxlength="80" ${ed}></div>
       <div><label>Mode</label><select name="mode" ${ed}>${["free_beta", "paid", "closed"].map((m) => `<option value="${m}" ${x.mode === m ? "selected" : ""}>${{ free_beta: "Free beta (no card)", paid: "Paid (Stripe)", closed: "Closed" }[m]}</option>`).join("")}</select></div>
       <div><label>Free beta ends</label><input name="until" type="date" value="${esc(x.until || "")}" ${ed}></div>
-      <div><label>Product when paid</label><input name="pr" value="${esc(x.product || "")}" placeholder="course_b1" ${ed}></div></div>`;
+      <div><label>Product when paid</label><input name="pr" value="${esc(x.product || "")}" placeholder="course_b1" ${ed}></div>
+      <div><label>Private preview emails</label><input name="pv" value="${esc((x.preview || []).join(", "))}" placeholder="empty = everyone" ${ed}></div></div>`;
     $("#ofCard").innerHTML = `<h2>Course offers (the Enrol button)</h2><p class="note">Free beta: a signed-in member gets the course until the end date, with no card and no Stripe at all. Paid: the same button goes to Stripe Checkout. After the end date a free beta turns into paid by itself.</p>
-      ${table([{ h: "Course", k: "k" }, { h: "Now", f: (x) => statusPill(x.st.mode === "free_beta" ? "free beta" : x.st.mode) }, { h: "Free until", f: (x) => esc(x.mode === "free_beta" ? x.until : "") }, { h: "Product", k: "product" }, { h: "Beta learners", num: 1, k: "n" }], rows)}
+      ${table([{ h: "Course", k: "k" }, { h: "Now", f: (x) => statusPill(x.st.mode === "free_beta" ? "free beta" : x.preview && x.preview.length && x.st.mode === "paid" ? "private preview" : x.st.mode) }, { h: "Free until", f: (x) => esc(x.mode === "free_beta" ? x.until : "") }, { h: "Product", k: "product" }, { h: "Beta learners", num: 1, k: "n" }], rows)}
       ${can("sell") ? `<form id="ofF"><div id="ofRows">${rows.map(line).join("")}</div><div class="btns"><button type="button" class="ghost" id="ofAdd">Add a course</button><button>Save offers</button></div><div class="msg" id="ofMsg"></div></form>` : ""}`;
     if (!can("sell")) return;
     $("#ofAdd").onclick = () => $("#ofRows").insertAdjacentHTML("beforeend", line({ mode: "free_beta" }));
     $("#ofF").onsubmit = busy($("#ofF button:not([type])"), async () => {
       const offers = {};
-      for (const r of $$(".of")) { const k = $("[name=k]", r).value.trim(); if (k) offers[k] = { mode: $("[name=mode]", r).value, until: $("[name=until]", r).value || null, product: $("[name=pr]", r).value.trim() || null, name: $("[name=nm]", r).value.trim() }; }
+      for (const r of $$(".of")) { const k = $("[name=k]", r).value.trim(); if (k) offers[k] = { mode: $("[name=mode]", r).value, until: $("[name=until]", r).value || null, product: $("[name=pr]", r).value.trim() || null, name: $("[name=nm]", r).value.trim(), preview: $("[name=pv]", r).value.trim() }; }
       for (const k of Object.keys(r.offers)) if (!offers[k]) offers[k] = null;
       try { await call("PUT", "/admin/offers", { offers }); say("#ofMsg", "Saved.", true); loadOffers(); } catch (e) { say("#ofMsg", e.message); }
     });
   }
   PAGES.products = async () => {
     view(`<h1>Products</h1><p class="sub">Anything Jaemi sells on any site: one course, a bundle, a pass for everything, or a subscription.</p>
+      ${can("sell") && can("access") ? `<form class="card" id="lnF"><h2>Launch a course for sale</h2><p class="note">One press: makes the product and price in Stripe, sets the Enrol button to paid, makes the public promo code and a private gift code. Pressing it again only fixes what is missing.</p><div class="row">
+        <div><label>Course id</label><input name="course" value="b1" required pattern="[a-z0-9-]{1,40}"></div>
+        <div><label>Name buyers see</label><input name="name" value="B1 Speaking Course" required maxlength="80"></div>
+        <div><label>Price (£)</label><input name="price" value="19.99" required inputmode="decimal"></div></div><div class="row">
+        <div><label>Public promo code</label><input name="code" value="XMAS25" pattern="[A-Za-z0-9_-]{3,40}"></div>
+        <div><label>% off</label><input name="pct" value="25" inputmode="numeric"></div>
+        <div><label>Code ends (last day)</label><input name="ends" type="date" value="2027-01-05"></div></div>
+        <div class="chips"><label><input type="checkbox" name="gift" checked> Also make a private gift code (100% off, one use, never expires)</label></div>
+        <label>Private preview (optional): only these member emails can buy. Leave empty to open it to everyone.</label><input name="preview" placeholder="you@example.com" autocomplete="off">
+        <div class="btns"><button>Set it up</button></div><div class="msg" id="lnMsg"></div><div id="lnOut"></div></form>` : ""}
       <div class="card" id="ofCard">Loading…</div>
       <div class="card" id="pList">Loading…</div>
       ${can("sell") ? `<form class="card" id="pF"><h2>New product</h2><div class="row">
@@ -368,6 +379,21 @@
         <label>Description (optional)</label><input name="desc" maxlength="300">
         <div class="btns"><button>Create in Stripe</button></div><div class="msg" id="pMsg"></div></form>` : ""}`);
     loadOffers();
+    if ($("#lnF")) $("#lnF").onsubmit = busy($("#lnF button"), async () => {
+      const f = $("#lnF"), amount = pence(f.price.value), code = f.code.value.trim(), pct = Number(f.pct.value);
+      if (amount == null) return say("#lnMsg", "Enter a price like 19.99.");
+      if (code && !(pct > 0 && pct < 100)) return say("#lnMsg", "% off: 1 to 99.");
+      const st = (await call("GET", "/admin/setup")).flags, mode = st.stripe_test_mode ? "TEST mode (no real money)" : "LIVE mode (real payments)";
+      if (!(await confirmBox("Put " + f.course.value + " on sale at £" + (amount / 100).toFixed(2) + "?", "Stripe is in " + mode + ". " + (f.preview.value.trim() ? "Only " + f.preview.value.trim() + " can buy it (private preview); everyone else sees it closed." : "New learners will pay to enrol.") + (code ? " Code " + code.toUpperCase() + " gives " + pct + "% off until the end of " + f.ends.value + "." : ""), "Set it up", false))) return;
+      try {
+        const r = await call("POST", "/admin/launch", { course: f.course.value.trim(), name: f.name.value.trim(), amount, promo: code ? { code, percent_off: pct, expires_at: f.ends.value ? f.ends.value + "T23:59:59Z" : undefined } : undefined, gift: f.gift.checked, preview: f.preview.value.trim() });
+        say("#lnMsg", (r.live ? "Done (live)." : "Done (test mode).") + (r.terms_url ? "" : " Course terms link not set yet."), true);
+        $("#lnOut").innerHTML = table([{ h: "Step", k: "step" }, { h: "Result", f: (x) => statusPill(x.done) }, { h: "", k: "detail" }], r.steps) +
+          (r.gift_code ? `<div class="keybox" style="margin-top:12px"><b>Private gift code</b><p class="mono" id="gv">${esc(r.gift_code)}</p><div class="btns"><button type="button" class="small" id="gc">Copy</button><button type="button" class="ghost small" id="gh">Hide it</button></div><p class="note">Send it privately. Never post it. It works once and the course stays in that account for good.</p></div>` : "");
+        if (r.gift_code) { $("#gc").onclick = () => navigator.clipboard.writeText(r.gift_code).then(() => ($("#gc").textContent = "Copied")); $("#gh").onclick = () => $("#gv").closest(".keybox").remove(); }
+        loadOffers(); load();
+      } catch (e) { say("#lnMsg", e.message); }
+    });
     const load = async () => {
       const r = await call("GET", "/admin/products");
       $("#pList").innerHTML = table([{ h: "Name", k: "name" }, { h: "Id", f: (p) => `<span class="mono">${esc(p.lookup_key || "(old price)")}</span>` }, { h: "Site", k: "site" }, { h: "Unlocks", f: (p) => esc(p.courses.join(", ")) },
