@@ -17,6 +17,8 @@ jobs:
           python-version: '3.12'
       - name: Every internal link, image, share image and sitemap page must exist
         run: python3 .github/scripts/check_site_links.py .
+      - name: Course pages share one header, footer and branding (education/COURSE-STANDARD.md)
+        run: python3 .github/scripts/check_course_shell.py
   screens:
     # Jaemi's standing rule: every page must work on phone, iPad, laptop and desktop.
     # Pull requests check the pages they change (plus key hubs); pushes to main check every page.
@@ -40,6 +42,7 @@ jobs:
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             CHANGED=$(git diff --name-only --diff-filter=AM "$BASE_SHA" HEAD -- '*.html' '*.css' '*.js' | grep '\.html$' || true)
             if git diff --name-only "$BASE_SHA" HEAD | grep -qvE '\.html$'; then CHANGED="$CHANGED index.html education/index.html education/topics/index.html robots/index.html"; fi
+            if git diff --name-only "$BASE_SHA" HEAD | grep -qE '^assets/course-shell|^member/account\.js'; then CHANGED="$CHANGED education/life-in-the-uk/index.html education/zh/life-in-the-uk/index.html lab/b1-speak/index.html lab/driving/index.html"; fi
             node .github/scripts/check_responsive.cjs . $CHANGED index.html
           else
             node .github/scripts/check_responsive.cjs . --all
