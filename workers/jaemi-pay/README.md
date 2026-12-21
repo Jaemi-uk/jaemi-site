@@ -149,6 +149,14 @@ customer.subscription.deleted, invoice.paid, invoice.payment_failed.
 products, bundles, all-site pass, checkout, confirm, webhook signature, locked content, promo-code scopes,
 grants by email, path and CORS checks.
 
+## Lesson helper (B1)
+
+- `POST /v1/lesson/help {course, lesson, ask (1–200 chars, any language), lang}` (signed in) → `{en, zh, pattern, tip}` or `{refuse: true}`; `cached: true` when served from KV.
+  Claude Haiku 5.5 only (`HELP_MODEL`), low effort, 400 output tokens max, no fallback. Caps: `HELP_PER_DAY_PAID` 10 / `HELP_PER_DAY_FREE` 3 per learner a day (cache hits are free),
+  `HELP_CALLS_PER_MONTH` 1500 for everyone; free learners also count against the monthly overflow cap. Same bot check and block list as the mock.
+  Errors: 429 `help_daily_limit` / `help_monthly_limit` / `help_ai_cap`, 503 `help_unavailable` / `help_off`. Calls are logged as kind `help` in the AI log.
+  Cost: about 450 input + 150–300 output tokens ≈ $0.0002 a question (worst case at 400 output tokens $0.00025), so the monthly cap is at most ≈ $0.40.
+
 ## Mock exam voice and face (B1)
 
 - `POST /v1/mock/tts {text, voice:"m"|"f", rate:"-10%"|"0"|"+10%"}` → `audio/mpeg` (Azure Speech neural voices: m = en-GB-RyanNeural
