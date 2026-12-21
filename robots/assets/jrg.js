@@ -284,6 +284,10 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     var css = document.createElement("style");
     css.textContent = ".mk-off{display:none!important}.mk-note{font-size:.88rem;color:inherit;background:rgba(255,200,60,.12);border:1px solid rgba(255,200,60,.55);border-radius:8px;padding:.5rem .7rem;margin:.4rem 0}" +
       ".mk-pick{font:inherit;font-size:.8rem;border:1px solid #ccd;border-radius:6px;padding:.15rem .3rem;background:#fff;margin-right:.4rem;max-width:7.5rem}" +
+      /* phones: the country switch drops to its own row so "Find my robot" stays on screen */
+      "@media(max-width:600px){header nav.top{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}header nav.top .mk-pick{order:3;margin-right:0}}" +
+      /* grid columns may shrink below their content's width, so long words or images never push the page sideways */
+      ".hero>*{min-width:0}" +
       ".mk-guide{color:inherit;background:rgba(57,208,255,.12);border:1px solid rgba(57,208,255,.6);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0;font-size:.95rem}.mk-guide a{color:#39d0ff;font-weight:600}";
     document.head.appendChild(css);
     function apply() {
@@ -533,7 +537,7 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     d.className='img-fb';d.setAttribute('role','img');d.setAttribute('aria-label',img.alt||'Robot photo');
     d.textContent=img.alt||'Photo coming soon';
     var w=img.getAttribute('width'),h=img.getAttribute('height');
-    d.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:12px;background:#eef1f5;color:#445;border-radius:10px;font:600 .9rem/1.3 Inter,system-ui,sans-serif;width:'+(r.width?r.width+'px':(w?w+'px':'100%'))+';min-height:'+(r.height>40?r.height+'px':(h?h+'px':'140px'))+';aspect-ratio:'+(r.height>40?'auto':'4/3');
+    d.style.cssText='max-width:100%;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:12px;background:#eef1f5;color:#445;border-radius:10px;font:600 .9rem/1.3 Inter,system-ui,sans-serif;width:'+(r.width?r.width+'px':(w?w+'px':'100%'))+';min-height:'+(r.height>40?r.height+'px':(h?h+'px':'140px'))+';aspect-ratio:'+(r.height>40?'auto':'4/3');
     img.replaceWith(d);
   }
   document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&!/cloudflareinsights|hs-|googletag/.test(t.src))swap(t);},true);
