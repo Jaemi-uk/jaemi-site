@@ -349,6 +349,11 @@ function lesson(L){
 const TQ=["Tell me about {p}.","You've written '{o}' on your form. Can you tell me more about that?","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you explain {p} to me?"];
 TQ.push(...(window.TQ_MORE||[]));
 const JOBQ=[["What do you do?","你做咩工作？","I work as a {job} at {a care home}. / I'm a {job}."],["What does a normal day look like for you?","你平時一日點過？","I usually start at {eight}. First I {…}, then I {…}."],["How long have you worked there?","你喺度做咗幾耐？","I've worked there for {three years}. / since {2022}."],["What do you like most about your job?","你最鍾意份工邊樣？","What I like most is {…} because {…}."],["What's the hardest part of your job?","份工最難係咩？","The hardest part is {…}, so I {…}."],["What would you like to do in the future?","你將來想做咩？","I'm going to {…}. / I hope to {…} because {…}."]];
+const TOPICQ={
+ job:{re:/\b(job|work|career|nurse|carer|driver|chef|cleaner|teacher|business)\b/i,t:'💼 講你份工',q:JOBQ},
+ family:{re:/\b(family|wife|husband|son|daughter|children|kids|parents|mum|dad|grand)/i,t:'👨‍👩‍👧 講你屋企人（Family）',q:[["Who is in your family?","你屋企有咩人？","There are {four} of us: my {wife}, my {two children} and me."],["What does your husband or wife do?","你老公／老婆做咩工作？","My {husband} works as a {driver}. He's worked there for {five years}."],["What kind of house do you live in?","你住咩屋？","We live in a {small terraced house} with a {garden}."],["How is your home now different from your old home?","而家間屋同以前有咩唔同？","Our home now is {bigger} than our flat in {Hong Kong}, but it's {colder}."],["What do you usually do together as a family?","你哋一家人通常一齊做咩？","We usually {go to the park} at the weekend because {the kids love it}."],["Have your children settled in well here?","你啲仔女喺度適應得好唔好？","Yes, they have. They've made {a lot of friends} at school."],["What would you like your children to do in the future?","你想你仔女將來做咩？","I hope they'll {go to university} because {education is important}."]]},
+ hobby:{re:/\b(hobby|hobbies|cook|cooking|garden|football|running|reading|photograph|travel|hiking|baking|music|sport)/i,t:'🎯 講你嘅興趣',q:[["How did you start this hobby?","你點樣開始呢個興趣？","I started {cooking} {five years} ago because {my mum taught me}."],["How often do you do it?","你幾耐做一次？","I do it {about twice a week}, usually {at the weekend}."],["What do you need for it?","要用啲咩？","You don't need much, just {a good knife} and {fresh food}."],["Why do you enjoy it so much?","點解咁鍾意？","I enjoy it because {it helps me relax} after work."],["Would you recommend it to other people?","你會唔會推薦俾人？","Yes, I would, because {it's cheap and fun}."]]},
+ move:{re:/\b(uk|britain|england|moving|moved|move|new life|settle|hong kong|country)\b/i,t:'✈️ 講搬嚟英國',q:[["When did you come to the UK?","你幾時嚟英國？","I came here in {2022}. I've lived in {Leeds} since then."],["Why did you choose this town?","點解揀呢個地方？","We chose it because {the schools are good} and {it's quiet}."],["What was difficult at first?","初頭有咩難？","At first it was hard to {understand the accent}."],["What do you miss about your home country?","你掛住家鄉啲咩？","I miss {the food} and {my friends} the most."],["What are your plans for the future here?","你喺度將來有咩計劃？","I'm going to {apply for settlement} and I hope to {buy a house}."]]}};
 const FOLLOW=["Why do you say that?","Can you give me an example?","Can you tell me a bit more about that?","Really? Why is that?","Oh, interesting. Tell me more."];
 const ASKREPLY_BASE=["Good question! Yes, I do, actually. I really enjoy it.","Oh, not very often, but I'd like to. Thanks for asking.","Yes, I have. It was a few years ago, and I loved it.","Hmm, I usually just relax at home, to be honest.","That's a nice question. I think it's very important."];
 const ASKREPLY=[...ASKREPLY_BASE,...(window.ASKREPLY_MORE||[])];FOLLOW.push(...(window.FOLLOW_MORE||[]));
@@ -369,10 +374,9 @@ function topicPage(){const T=getTopic();
  <label><b>題目 Topic</b><input type="text" id="tt" value="${esc(T.topic)}" placeholder="e.g. My job as a care worker"></label>
  ${T.pts.map((p,i)=>`<label style="display:block;margin-top:10px">第 ${i+1} 點<input type="text" class="tp" value="${esc(p)}" placeholder="e.g. A normal day"></label>`).join('')}
  <p class="mute" style="font-size:14px">而家係例子，改成你自己嘅題目。只會儲喺你部機。</p>
- <details class="fb" style="margin-top:14px"><summary><b>💼 講你份工？考官通常會咁問</b></summary>
- <p class="zh" style="margin:8px 0">Grade 5 嘅 Conversation 六大題目冇「工作」（佢係 Grade 4 題目），但好多人揀份工做 Topic，考官就會問以下問題。交通、最近經歷都可能講到返工。冇返工可以講讀書或者照顧屋企。</p>
- ${JOBQ.map(([q,z,a])=>`<div style="margin:10px 0"><b>${esc(q)}</b> <span class="zh">${esc(z)}</span><br><span style="color:var(--mint)">${esc(a).replace(/\{([^}]*)\}/g,'<u>$1</u>')}</span></div>`).join('')}
- </details>
+ ${Object.values(TOPICQ).map(S2=>`<details class="fb" style="margin-top:12px"><summary><b>${S2.t}？考官通常會咁問</b></summary>
+ ${S2.q===JOBQ?'<p class="zh" style="margin:8px 0">Grade 5 嘅 Conversation 六大題目冇「工作」（佢係 Grade 4 題目），但好多人揀份工做 Topic，考官就會問以下問題。冇返工可以講讀書或者照顧屋企。</p>':''}
+ ${S2.q.map(([q,z,a])=>`<div style="margin:10px 0"><b>${esc(q)}</b> <span class="zh">${esc(z)}</span><br><span style="color:var(--mint)">${esc(a).replace(/\{([^}]*)\}/g,'<u>$1</u>')}</span></div>`).join('')}</details>`).join('')}
  <div id="tw"></div><div class="row"><button id="go">${canMic()?'🎤 開始練 Topic':'睇考官會點問'}</button></div></div>`;
  $('#go').onclick=()=>{const nt={topic:$('#tt').value.trim()||T.topic,pts:[...document.querySelectorAll('.tp')].map((x,i)=>x.value.trim()||T.pts[i])};
   const bad=/^\s*(my\s+)?(festivals?|transport|means of transport|special occasions?|entertainment|music|recent (personal )?experiences?)\s*$/i.test(nt.topic)?'Topic 唔可以直接用 Conversation 六大題目（例如 Music、Festivals），考官會要求你換。揀一個你自己嘅題目，例如 <b>My job as a chef</b>。'
@@ -380,7 +384,7 @@ function topicPage(){const T=getTopic();
   const w=$('#tw');if(bad){w.innerHTML='<div class="fb bad">'+bad+'</div>';return}LS('topic',nt);topicRun(nt)};
 }
 function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let i=0,sc=[],asked=false;const w=exWho('f');
- const job=/\b(job|work|career|nurse|carer|driver|chef|cleaner|teacher)\b/i.test(T.topic),jq=shuffle(JOBQ.map(x=>x[0]));
+ const set=Object.values(TOPICQ).find(x=>x.re.test(T.topic+' '+T.pts.join(' '))),job=!!set,jq=set?shuffle(set.q.map(x=>x[0])):[];
  const draw=()=>{const p=pts[i],q=job&&i%2===1&&jq.length?jq.pop():pick(TQ).replace('{p}',lc(p.p)).replace('{o}',p.p);
   app.innerHTML=`<div class="mute"><a href="#topic">← 改 Topic</a></div><h1>${esc(T.topic)}</h1><div class="steps">${pts.map((x,n)=>`<i class="${n<i?'done':n===i?'on':''}"></i>`).join('')}<i class="${i>=pts.length?'on':''}"></i></div>
   <div class="card"><div class="mute">${exName(w)}問（第 ${p.i+1} 點）：</div><p class="en">“${esc(q)}”</p>
@@ -389,7 +393,7 @@ function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let
   if(canMic())$('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length;
    const checks=[{ok:n>=20,good:'講得夠長',fix:'每點講 2–3 句：<b>係咩 → 點解 → 一個例子</b>。'},{ok:RE.reason.test(s),good:'有原因',fix:'加 <b>because…</b> 講原因。'},{ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s),good:'用到過去 / 完成 / 將來式',fix:'加一句過去經歷（<b>Last year I…</b>）或者計劃（<b>Next year I\'m going to…</b>）。'},{ok:conf===0||conf>=.55,good:'講得清楚',fix:'講慢啲、每個字尾講清楚。'}];
    const {pass,first,okList}=gate(t,[q,T.topic,...T.pts,VOCAB.life],checks);sc[i]=Math.max(sc[i]||0,pass*25);
-   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢點講得好完整。'}</div>`;
+   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢點講得好完整。'}</div>${!asked?`<div class="fb" style="margin-top:10px">🙋 <b>練埋反問考官：</b>答完可以咁問返佢 → <b>And what about you? ${esc(q)}</b></div>`:''}`;
    if(Math.random()<.5){const f=pick(RE.past.test(s)&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);setTimeout(()=>{$('#res').insertAdjacentHTML('beforeend',`<div class="mute" style="margin-top:10px">考官追問：</div><p class="en" style="font-size:20px">“${f}”</p><p class="zh">真試考官會咁追問。再撳 🎤 答多一兩句。</p>`);say(f,w)},600)}},'🎤 再答');};
  const askPart=()=>{app.innerHTML=`<h1>${esc(T.topic)}</h1><div class="card">${jam('Topic 部分完之前，<b>你要問考官最少一條問題</b>。例如：<b>Do you like your job?</b> / <b>Have you ever been to …?</b>')}
   <div class="row">${canMic()?'<button class="mic" id="mic">🎤 問考官</button>':''}<button class="sec" id="done">完成</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
@@ -436,7 +440,8 @@ function mockRun(){
  const plan=[{part:1,q:`Hello. I'm ${name}. How are you today?`,warm:1},
   {part:1,say:`Thank you. Before we start, can I see your ID, please? Just hold it up to the camera.`,intro:true,wait:3500},
   {part:1,say:`Thank you. And I have your topic form here. Let's start with your topic.`,intro:true}];
- tp.forEach(p=>plan.push({part:1,q:pick(TQ).replace('{p}',lc(p)).replace('{o}',p)}));
+ const tset=Object.values(TOPICQ).find(x=>x.re.test(T.topic+' '+T.pts.join(' '))),tq=tset?shuffle(tset.q.map(x=>x[0])):[];
+ tp.forEach((p,k)=>plan.push({part:1,q:k%2===1&&tq.length?tq.pop():pick(TQ).replace('{p}',lc(p)).replace('{o}',p)}));
  plan.push({part:1,end:true,prompt:F.prompt});
  plan.push({part:2,say:`Thank you. Now let's talk about something different. First, ${pair[0].t.toLowerCase()}.`,intro:true});
  pair.forEach((s,si)=>{const pool=freshPick(subjectPool(s.id),3,{hard:fk==='fast'&&si===1});if(si===1)plan.push({part:2,say:`Now let's talk about ${s.t.toLowerCase()}.`,intro:true});pool.forEach(x=>plan.push({part:2,q:x.q,plain:x.plain||undefined,sub:s.id}))});
@@ -445,14 +450,17 @@ function mockRun(){
  const log=[],asked={1:false,2:false};let i=0,t0=Date.now(),timer=0;
  app.innerHTML=`<div class="mute">模擬試 · ${F.n}</div>
  <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm">00:00</span><span class="nm">${esc(name)} · AI examiner (fictional)</span><span class="me"><span style="position:absolute;left:6px;top:4px">${esc(me||"You")}</span><i id="melvl"></i></span></div>
- <div class="mute" id="part" style="margin-top:10px"></div><div class="sub" id="sub"></div>
+ <div class="mute" id="part" style="margin-top:10px"></div><div class="status" id="askchip" style="margin-top:6px"></div><div class="sub" id="sub"></div>
  <div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="askbtn">🙋 我想問考官</button><button class="sec" id="cc">字幕</button></div>
  <div class="heard" id="out"></div><div class="mute" style="font-size:14px">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div>
  <div class="row" data-stay><button class="sec" id="quit">結束模擬試</button></div>`;
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(media&&media.still)vc.querySelector('.face').innerHTML=`<img src="${media.still}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
  let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').style.visibility=showCC?'visible':'hidden'};
- timer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);const el=$('#tm');if(!el){clearInterval(timer);return}el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+ const askChip=()=>{const el=$('#askchip');if(!el||!cur)return;const part=cur.part,left=plan.slice(i+1).filter(x=>x.part===part&&x.q).length;
+  el.style.background=asked[part]?'var(--mintb)':left<=1?'#FFF4D6':'';
+  el.innerHTML=asked[part]?'✅ 呢部分已經問咗考官問題，做得好！':left<=1?'⚠️ <b>呢部分就快完，你仲未問考官問題！</b> 而家撳「🙋 我想問考官」，例如：<b>And what about you? Do you like '+(part===1?'your job':'music')+'?</b>':'🙋 記住：呢部分你要<b>問考官最少一條問題</b>。答完可以反問：<b>And you? / What about you?</b>'};
+ timer=setInterval(()=>{askChip();const s=Math.floor((Date.now()-t0)/1000);const el=$('#tm');if(!el){clearInterval(timer);return}el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
  const mic=$('#mic'),out=$('#out');
  let cur=null,retried=false,busy=false,finished=false;
  const hist=[],AI=AI_STATE==='on';let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
@@ -605,7 +613,7 @@ function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
     {ok:n>=14,good:'講得夠長',fix:'講 2–3 句：<b>答案 → 原因 → 例子</b>。'},
     {ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s)||RE.pref.test(s),good:'用到 Grade 5 文法',fix:'加一句過去（<b>Last year I…</b>）、經驗（<b>I\'ve…</b>）或者計劃（<b>I\'m going to…</b>）。'}];
    const {pass,first,okList}=gate(t,[x.q,x.sub.t,VOCAB.life,VOCAB[x.sub.id]||'',...subjectPool(x.sub.id).map(y=>y.q),...((LESSONS.find(l=>l.id===x.sub.id)||{}).own||[]).map(y=>y.model)],checks);sc[i]=Math.max(sc[i]||0,pass*25);
-   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢個答案有齊考試要嘅嘢。'}</div>`},'🎤 再答');};
+   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢個答案有齊考試要嘅嘢。'}</div><div class="fb" style="margin-top:10px">🙋 <b>真試每部分都要問考官問題。</b>試吓反問：<b>And what about you? ${esc(x.q)}</b></div>`},'🎤 再答');};
  const fin=()=>{const v=sc.filter(x=>typeof x==='number'),avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
   app.innerHTML=`<h1>題庫練完</h1><div class="card">${avg!==null?`<p>今次：<span class="score">${avg}%</span></p>`:''}${jam(v.length<qs.length?'有題目你冇開口答。<b>唔練習係學唔識㗎</b>，方便嘅時候再嚟。':'好！下次會抽其他題目，你未聽過嘅先出。')}
   <div class="row"><button id="again">再抽 ${qs.length} 題</button><a class="btn sec" href="#bank">揀第二個題目</a><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=()=>bankPage(sid)};
