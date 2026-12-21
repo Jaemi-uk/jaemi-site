@@ -151,6 +151,7 @@ grants by email, path and CORS checks.
 
 ## Mock exam voice and face (B1)
 
+- `GET /v1/voice?v=m|f&t=<text>` (no sign-in) → `audio/mpeg`: the teacher's voice for a course line. Only text whose SHA-256 is in the course allowlist `VOICE_ALLOW_URL` (default `https://jaemispace.com/lab/b1-speak/voice-ok.json`, an array of hex hashes) is voiced. Same KV cache and monthly cap as the mock voice. Used to record lesson lines once; the mp3s are kept with the page.
 - `POST /v1/mock/tts {text, voice:"m"|"f", rate:"-10%"|"0"|"+10%"}` → `audio/mpeg` (Azure Speech neural voices: m = en-GB-RyanNeural
   "Michael", f = en-GB-SoniaNeural "Helen"; change in admin > Setup). Send the `x-jaemi-mock-pass` header. Cached in KV by
   SHA-256(provider + voice + rate + text). Caps count new audio only: `TTS_CHARS_PER_DAY` per learner (3000) and
