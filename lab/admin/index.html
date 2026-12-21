@@ -139,7 +139,7 @@
   function pence(v) { const s = String(v || "").replace(/[£,\s]/g, ""); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; const [a, b = ""] = s.split("."); return parseInt(a, 10) * 100 + parseInt((b + "00").slice(0, 2), 10); }
   const can = (p) => ME && ME.can.includes(p);
   const idem = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
-  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
+  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok|free beta/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
 
   async function call(method, path, body, opt = {}) {
     const h = { authorization: "Bearer " + KEY };
@@ -332,8 +332,30 @@
   };
 
   /* ---------- Products ---------- */
+  // Course offers: what the shared Enrol button does for each course (free beta / paid / closed). Free never touches Stripe.
+  async function loadOffers() {
+    const r = await call("GET", "/admin/offers"), ed = can("sell") ? "" : "disabled";
+    const rows = Object.entries(r.offers).map(([k, v]) => ({ k, ...v, st: r.state[k], n: (r.enrolments.find((e) => e.course === k) || {}).active || 0 }));
+    const line = (x) => `<div class="row of"><div><label>Course id</label><input name="k" value="${esc(x.k || "")}" pattern="[a-z0-9-]{1,40}" ${ed}></div>
+      <div><label>Name on the Enrol sheet</label><input name="nm" value="${esc(x.name || "")}" maxlength="80" ${ed}></div>
+      <div><label>Mode</label><select name="mode" ${ed}>${["free_beta", "paid", "closed"].map((m) => `<option value="${m}" ${x.mode === m ? "selected" : ""}>${{ free_beta: "Free beta (no card)", paid: "Paid (Stripe)", closed: "Closed" }[m]}</option>`).join("")}</select></div>
+      <div><label>Free beta ends</label><input name="until" type="date" value="${esc(x.until || "")}" ${ed}></div>
+      <div><label>Product when paid</label><input name="pr" value="${esc(x.product || "")}" placeholder="course_b1" ${ed}></div></div>`;
+    $("#ofCard").innerHTML = `<h2>Course offers (the Enrol button)</h2><p class="note">Free beta: a signed-in member gets the course until the end date, with no card and no Stripe at all. Paid: the same button goes to Stripe Checkout. After the end date a free beta turns into paid by itself.</p>
+      ${table([{ h: "Course", k: "k" }, { h: "Now", f: (x) => statusPill(x.st.mode === "free_beta" ? "free beta" : x.st.mode) }, { h: "Free until", f: (x) => esc(x.mode === "free_beta" ? x.until : "") }, { h: "Product", k: "product" }, { h: "Beta learners", num: 1, k: "n" }], rows)}
+      ${can("sell") ? `<form id="ofF"><div id="ofRows">${rows.map(line).join("")}</div><div class="btns"><button type="button" class="ghost" id="ofAdd">Add a course</button><button>Save offers</button></div><div class="msg" id="ofMsg"></div></form>` : ""}`;
+    if (!can("sell")) return;
+    $("#ofAdd").onclick = () => $("#ofRows").insertAdjacentHTML("beforeend", line({ mode: "free_beta" }));
+    $("#ofF").onsubmit = busy($("#ofF button:not([type])"), async () => {
+      const offers = {};
+      for (const r of $$(".of")) { const k = $("[name=k]", r).value.trim(); if (k) offers[k] = { mode: $("[name=mode]", r).value, until: $("[name=until]", r).value || null, product: $("[name=pr]", r).value.trim() || null, name: $("[name=nm]", r).value.trim() }; }
+      for (const k of Object.keys(r.offers)) if (!offers[k]) offers[k] = null;
+      try { await call("PUT", "/admin/offers", { offers }); say("#ofMsg", "Saved.", true); loadOffers(); } catch (e) { say("#ofMsg", e.message); }
+    });
+  }
   PAGES.products = async () => {
     view(`<h1>Products</h1><p class="sub">Anything Jaemi sells on any site: one course, a bundle, a pass for everything, or a subscription.</p>
+      <div class="card" id="ofCard">Loading…</div>
       <div class="card" id="pList">Loading…</div>
       ${can("sell") ? `<form class="card" id="pF"><h2>New product</h2><div class="row">
         <div><label>Name buyers see</label><input name="name" required maxlength="80" placeholder="B1 Speaking Course"></div>
@@ -344,6 +366,7 @@
         <label>Unlocks</label>${courseChips("pc")}
         <label>Description (optional)</label><input name="desc" maxlength="300">
         <div class="btns"><button>Create in Stripe</button></div><div class="msg" id="pMsg"></div></form>` : ""}`);
+    loadOffers();
     const load = async () => {
       const r = await call("GET", "/admin/products");
       $("#pList").innerHTML = table([{ h: "Name", k: "name" }, { h: "Id", f: (p) => `<span class="mono">${esc(p.lookup_key || "(old price)")}</span>` }, { h: "Site", k: "site" }, { h: "Unlocks", f: (p) => esc(p.courses.join(", ")) },

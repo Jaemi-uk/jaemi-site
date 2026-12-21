@@ -68,7 +68,10 @@ async function route(req, env, url, ctx) {
   if (p === "/v1/webhook" && m === "POST") return webhook(req, env);
   if (p.startsWith("/v1/admin/")) return admin(req, env, url, p.slice(10), m);
 
+  const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
+  if (of && m === "GET") return json(await offer(env, of[1]));
   const user = await requireUser(req, env);
+  if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
   if (p === "/v1/me" && m === "GET") return json(await me(env, user));
   if (p === "/v1/checkout" && m === "POST") return json(await checkout(env, user, await body(req)));
   if (p === "/v1/confirm" && m === "POST") return json(await confirm(env, user, await body(req)));
@@ -78,7 +81,7 @@ async function route(req, env, url, ctx) {
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
     const kind = p.endsWith("report") ? "report" : "turn";
     const b = await body(req), course = COURSE_RE.test(b.course || "") ? b.course : "b1";
-    const paid = await ledger(env).has({ uid: user.uid, course });
+    const paid = await ledger(env).has({ uid: user.uid, course, paid_only: true });
     await guardCheck(env, req, user);
     try {
       await spendGuard(env, user, kind, paid);
@@ -94,18 +97,58 @@ async function route(req, env, url, ctx) {
     }
   }
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
-  if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1" }))); }
+  if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);
     const b = await body(req);
     try {
       if (p === "/v1/mock/tts") return await mockTts(env, user, b);
-      return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1" })));
+      return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
     } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
   }
   const c = p.match(/^\/v1\/content\/([^/]+)\/(.+)$/);
   if (c && m === "GET") { botCheck(req); return content(env, user, c[1], decodeURIComponent(c[2])); }
   throw err(404, "not_found", "No such endpoint.");
+}
+
+/* ---------------- enrol: one flow for free (beta) and paid courses ----------------
+   Setting "offers" (admin > Products > Course offers): {b1: {mode: "free_beta"|"paid"|"closed", until: "2027-01-31",
+   product: "course_b1", name: "B1 speaking"}}. free_beta: signed-in member gets the course until the beta ends, no
+   payment, no card. paid (or the beta is over): the same call returns a Stripe Checkout address. */
+async function offers(env) { return (await ledger(env).getSetting({ k: "offers" })) || {}; }
+function offerState(o, now = Date.now()) {
+  const end = o.until ? Date.parse(o.until + "T23:59:59Z") : 0;
+  const mode = o.mode === "free_beta" && end > now ? "free_beta" : o.mode === "closed" ? "closed" : "paid";
+  return { mode, beta_until: mode === "free_beta" ? new Date(end).toISOString() : null };
+}
+async function offer(env, course) {
+  const o = (await offers(env))[course];
+  if (!o) throw err(404, "no_offer", "This course is not open yet.");
+  const st = offerState(o);
+  let price = null;
+  if (st.mode === "paid" && o.product) { try { const c = await catalog(env, false); const row = c.products.find((x) => x.product === o.product); price = row ? row.price : null; } catch { price = null; } }
+  // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
+  return { course, name: o.name || course, ...st, product: st.mode === "paid" ? o.product || null : null, price };
+}
+async function enrol(env, req, user, b) {
+  const course = String(b.course || "").toLowerCase();
+  if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
+  const o = (await offers(env))[course];
+  if (!o) throw err(404, "no_offer", "This course is not open yet.");
+  const L = ledger(env), st = offerState(o);
+  if (await L.has({ uid: user.uid, course, paid_only: true })) return { ok: true, entitled: true, mode: "paid", already: true };
+  if (st.mode === "closed") throw err(403, "closed", "Enrolment for this course is closed right now.");
+  if (st.mode === "free_beta") {
+    if (!user.email || !user.verified) throw err(403, "verify_email", "Please confirm your email address in Jaemi Member first, then enrol.");
+    if (await L.isBlocked({ uid: user.uid })) throw err(403, "account_blocked", "This account can't enrol right now. Please contact us.");
+    await L.seen({ uid: user.uid, email: user.email, verified: user.verified });
+    const r = await L.enrolBeta({ uid: user.uid, email: user.email, course, until: st.beta_until, ip: req.headers.get("cf-connecting-ip") || "" });
+    return { ok: true, entitled: true, mode: "free_beta", until: r.until, already: r.already };
+  }
+  if (!o.product) throw err(503, "no_product", "This course can't be bought yet.");
+  const r = await checkout(env, user, { product: o.product, return: b.return, lang: b.lang });
+  if (r.already) return { ok: true, entitled: true, mode: "paid", already: true };
+  return { ok: true, entitled: false, mode: "paid", checkout_url: r.url };
 }
 
 const SIMPLE_CODES = ["free_ai_used_up", "ai_off", "ai_not_configured", "ai_cap_reached", "daily_limit"];
@@ -114,7 +157,7 @@ const SIMPLE_CODES = ["free_ai_used_up", "ai_off", "ai_not_configured", "ai_cap_
 // ai: "full" (first choice AI), "limited" (a fallback AI, e.g. Gemma), "simple" (no AI); resets_at: when it gets better.
 async function mockStatus(env, req, user, courseQ) {
   const L = ledger(env), course = COURSE_RE.test(courseQ || "") ? courseQ : "b1", today = new Date().toISOString().slice(0, 10), month = today.slice(0, 7);
-  const paid = await L.has({ uid: user.uid, course }), cfg = await aiConfig(env), limits = await aiLimits(env);
+  const paid = await L.has({ uid: user.uid, course, paid_only: true }), cfg = await aiConfig(env), limits = await aiLimits(env);
   const tier = paid ? "paid" : "free", resets = [];
   let ai = "simple", reason = "";
   const turns = (await L.peek({ key: `use:turn:${user.uid}:${today}` })).n, reports = (await L.peek({ key: `use:report:${user.uid}:${today}` })).n;
@@ -177,7 +220,7 @@ async function me(env, user) {
   await migrateLegacy(env);
   const a = await ledger(env).seen({ uid: user.uid, email: user.email, verified: user.verified });
   return { uid: user.uid, email: user.email || null, verified: !!user.verified, courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
-    access: a.courses };
+    access: a.courses, beta: Object.fromEntries(Object.entries(a.courses).filter(([, v]) => String(v.source).startsWith("beta:")).map(([k, v]) => [k, v.expires])) };
 }
 
 async function content(env, user, course, file) {
@@ -220,7 +263,7 @@ async function checkout(env, user, b) {
   const price = await priceFor(env, b.product);
   const courses = splitCourses(price.product.metadata.jaemi_courses);
   const site = price.product.metadata.jaemi_site || "education";
-  const acc = await ledger(env).access({ uid: user.uid });
+  const acc = await ledger(env).access({ uid: user.uid, paid_only: true }); // a free-beta learner can still buy
   if (courses.every((c) => acc.all || acc.courses[c])) return { already: true, courses };
   const ret = safeReturn(env, b.return);
   const sep = ret.includes("?") ? "&" : "?";
@@ -564,6 +607,22 @@ async function adminRoute(req, env, url, p, m, who, L) {
     const sites = Object.fromEntries(Object.entries(b.sites || {}).slice(0, 30).map(([id, v]) => { if (!SITE_RE.test(id)) throw err(400, "bad_site", "Site ids: lower case letters, digits, -."); return [id, { name: String((v && v.name) || id).slice(0, 60), url: String((v && v.url) || "").slice(0, 200) }]; }));
     return json({ sites: await L.setSetting({ k: "sites", v: sites, ...act }) });
   }
+  /* course offers: free beta / paid / closed */
+  if (p === "offers" && m === "GET") { need(who, "read"); const o = await offers(env); return json({ offers: o, state: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, offerState(v)])), ...(await L.enrolments({})) }); }
+  if (p === "offers" && m === "PUT") {
+    need(who, "sell"); const b = await body(req), cur = await offers(env), next = { ...cur };
+    for (const [k, v] of Object.entries(b.offers || {})) {
+      if (!COURSE_RE.test(k)) throw err(400, "bad_course", "Course id: " + k);
+      if (v === null) { delete next[k]; continue; }
+      if (!["free_beta", "paid", "closed"].includes(v.mode)) throw err(400, "bad_mode", k + ": mode is free_beta, paid or closed.");
+      if (v.mode === "free_beta" && !(/^\d{4}-\d{2}-\d{2}$/.test(v.until || "") && Date.parse(v.until + "T23:59:59Z") > Date.now())) throw err(400, "bad_until", k + ": free beta needs a future end date (YYYY-MM-DD).");
+      if (v.product && !/^[a-z0-9_]{2,60}$/.test(v.product)) throw err(400, "bad_product", k + ": product is a lookup key like course_b1.");
+      if (v.mode === "paid" && !v.product) throw err(400, "bad_product", k + ": a paid course needs its product (lookup key).");
+      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80) };
+    }
+    return json({ offers: await L.setSetting({ k: "offers", v: next, ...act }) });
+  }
+
   /* abuse guard: caps, top users, block / unblock */
   if (p === "guard" && m === "GET") { need(who, "read"); return json({ config: await guardConfig(env), defaults: GUARD_DEFAULTS, turnstile_secret_set: !!env.TURNSTILE_SECRET_KEY, turnstile_site_key: env.TURNSTILE_SITE_KEY || null, ...(await L.topUsers({ month: q.month, limit: q.limit })) }); }
   if (p === "guard" && m === "PUT") { need(who, "ai"); return json({ config: await setGuardConfig(env, await body(req), who.actor, who.ip) }); }

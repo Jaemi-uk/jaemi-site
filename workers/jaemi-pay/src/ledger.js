@@ -144,7 +144,8 @@ export class Ledger {
 
   access(a) {
     const now = this.t();
-    const rows = this.all("SELECT course, source, expires FROM ents WHERE uid = ? AND revoked IS NULL AND suspended IS NULL AND (expires IS NULL OR expires > ?)", a.uid, now);
+    // paid_only: leave out free-beta enrolments (source beta:...), e.g. to pick the AI tier or to allow buying.
+    const rows = this.all(`SELECT course, source, expires FROM ents WHERE uid = ? AND revoked IS NULL AND suspended IS NULL AND (expires IS NULL OR expires > ?)${a.paid_only ? " AND source NOT LIKE 'beta:%'" : ""}`, a.uid, now);
     const courses = {};
     for (const r of rows) { const c = courses[r.course]; if (!c || (c.expires && (!r.expires || r.expires > c.expires))) courses[r.course] = { source: r.source, expires: r.expires }; }
     return { uid: a.uid, courses, all: !!courses["*"] };
@@ -156,6 +157,23 @@ export class Ledger {
     const t = this.t(); let n = 0;
     for (const c of courses) n += this.run("INSERT OR IGNORE INTO ents (uid, email, course, source, granted, expires, note, actor) VALUES (?,?,?,?,?,?,?,?)", uid || null, email || null, c, source, t, expires || null, note || null, actor || null);
     return n;
+  }
+
+  // Free-beta enrolment: access to the course until the beta ends, no payment. One row per learner and course.
+  enrolBeta(a) {
+    if (!a.uid || !a.course || !(Date.parse(a.until) > this.now())) throw bad("bad_enrol", "uid, course and a future end date needed.");
+    const src = "beta:" + a.uid, exp = iso(Date.parse(a.until)), t = this.t();
+    const cur = this.one("SELECT id, expires, revoked FROM ents WHERE source = ? AND course = ?", src, a.course);
+    if (cur && !cur.revoked && cur.expires >= exp) return { ok: true, already: true, until: cur.expires };
+    if (cur && cur.revoked) throw bad("enrol_removed", "Your access to this course was removed. Please contact us.", 403);
+    if (cur) this.run("UPDATE ents SET expires = ? WHERE id = ?", exp, cur.id);
+    else this.run("INSERT INTO ents (uid, email, course, source, granted, expires, note, actor) VALUES (?,?,?,?,?,?,?,?)", a.uid, a.email || null, a.course, src, t, exp, "free beta", "user:" + a.uid);
+    this._log("user:" + a.uid, "enrol.free_beta", a.uid, { course: a.course, until: exp, email: a.email || null }, { ip: a.ip, site: a.site });
+    return { ok: true, already: false, until: exp };
+  }
+  enrolments(a) {
+    const from = a.from || "0000", rows = this.all("SELECT course, COUNT(*) n, SUM(CASE WHEN expires > ? THEN 1 ELSE 0 END) active FROM ents WHERE source LIKE 'beta:%' AND revoked IS NULL AND granted >= ? GROUP BY course", this.t(), from);
+    return { enrolments: rows };
   }
 
   _uidFor(email) { const m = email && this.one("SELECT uid FROM members WHERE email = ? ORDER BY last_seen DESC LIMIT 1", email); return m ? m.uid : null; }
