@@ -17,7 +17,7 @@ import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
-import { mockTts, simliSession } from "./media.js";
+import { mockTts, simliSession, mediaUsage } from "./media.js";
 
 export { Ledger };
 
@@ -366,7 +366,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
   let x;
 
   if (p === "whoami" && m === "GET") return json({ role: who.role, name: who.name, can: ROLES[who.role], version: VERSION });
-  if (p === "setup" && m === "GET") { need(who, "read"); return json({ flags: setupFlags(env), webhook_events: WEBHOOK_EVENTS, ai: providerStatus(env), roles: ROLES }); }
+  if (p === "setup" && m === "GET") { need(who, "read"); return json({ flags: setupFlags(env), webhook_events: WEBHOOK_EVENTS, ai: providerStatus(env), roles: ROLES, media: await mediaUsage(env) }); }
   if (p === "overview" && m === "GET") { need(who, "read"); return json(await L.overview()); }
 
   /* orders, refunds */
@@ -508,6 +508,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
   if (p === "features" && m === "PUT") { // on/off switches for paid extras (owner only)
     need(who, "settings"); const b = await body(req); const out = {};
     if (b.simli_enabled !== undefined) out.simli_enabled = await L.setSetting({ k: "simli_enabled", v: b.simli_enabled === true, ...act });
+    if (b.alert_email_to !== undefined) { if (b.alert_email_to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.alert_email_to)) throw err(400, "bad_email", "Bad email."); out.alert_email_to = await L.setSetting({ k: "alert_email_to", v: String(b.alert_email_to || ""), ...act }); }
     return json(out);
   }
   if (p === "migrate-legacy" && m === "POST") { need(who, "settings"); migrated.delete(env); await env.JPAY.delete("migrated:ledger-v1"); return json({ ok: true, imported: await migrateLegacy(env, who.actor) }); }

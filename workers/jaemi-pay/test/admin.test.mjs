@@ -368,3 +368,23 @@ test("mock exam voice (Google TTS): signed-in only, cached, daily and monthly ca
     assert.equal((await A("GET", "/v1/admin/audit?type=settings.changed&target=simli_enabled")).body.events.length, 2);
   } finally { globalThis.fetch = real; for (const k of ["GOOGLE_TTS_KEY", "TTS_CHARS_PER_DAY", "TTS_CHARS_PER_MONTH", "SIMLI_API_KEY", "SIMLI_FACE_M", "SIMLI_FACE_F"]) delete env[k]; }
 });
+
+test("usage warnings: one alert at 70% and one at 80% of the monthly TTS cap, never twice", async () => {
+  const real = globalThis.fetch; globalThis.hooks = [];
+  globalThis.fetch = async (url, init) => String(url).startsWith("https://texttospeech.googleapis.com/") ? new Response(JSON.stringify({ audioContent: Buffer.from("ID3").toString("base64") })) : real(url, init);
+  env.GOOGLE_TTS_KEY = "AIza-test"; env.TTS_CHARS_PER_MONTH = "1000"; env.TTS_CHARS_PER_DAY = "100000"; env.REPORT_WEBHOOK_URL = "https://hooks.example/alerts";
+  const used = (await A("GET", "/v1/admin/setup")).body.media.tts.used; // earlier test used some of this month
+  try {
+    const t = await token("tts2", "tts2@example.com");
+    assert.equal((await A("PUT", "/v1/admin/features", { alert_email_to: "owner@example.com" })).body.alert_email_to, "owner@example.com");
+    let i = 0; const say = (len) => call("POST", "/v1/mock/tts", { auth: t, json: { text: String(i++).padEnd(len, "a") } });
+    await say(400); await say(250 - used); assert.equal(globalThis.hooks.length, 0);
+    await say(60); assert.equal(globalThis.hooks.length, 1); assert.match(globalThis.hooks[0].text, /70%/);
+    await say(20); assert.equal(globalThis.hooks.length, 1, "no repeat inside the same band");
+    await say(80); assert.equal(globalThis.hooks.length, 2); assert.match(globalThis.hooks[1].text, /80%/);
+    await say(50); assert.equal(globalThis.hooks.length, 2);
+    const s = (await A("GET", "/v1/admin/setup")).body.media;
+    assert.ok(s.tts.pct >= 80); assert.equal(s.alert_email_to, "owner@example.com");
+    assert.equal((await A("GET", "/v1/admin/audit?type=usage.alert")).body.events.length, 2);
+  } finally { globalThis.fetch = real; for (const k of ["GOOGLE_TTS_KEY", "TTS_CHARS_PER_MONTH", "TTS_CHARS_PER_DAY", "REPORT_WEBHOOK_URL"]) delete env[k]; }
+});
