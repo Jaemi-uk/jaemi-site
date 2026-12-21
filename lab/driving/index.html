@@ -352,17 +352,28 @@ ${e.quiz.map((q,k)=>{const a=(answers[i]||{})[k];return `<div class="q"><h3>${k+
 ${i+1<EPS.length?`<p style="text-align:right"><a class="go big" href="#ep${i+2}">${esc(y_(C.next))}${i+1>=FREE&&!OWN?' 🔒':''}</a></p>`:''}
 <p class="note">${esc(y_(UI.note))}</p>`};
 let cur=-1;
+/* ---------- progress (this browser: jcd_prog; members: Firestore members/{uid}/progress/driving) ---------- */
+const PR=get('prog',null)||{eps:{},ans:{}};PR.eps=PR.eps||{};PR.ans=PR.ans||{};
+Object.entries(PR.ans).forEach(([e,a])=>{answers[e]=Object.assign({},a)});
+const epDone=i=>{const q=(EPS[i].quiz||[]).length,a=answers[i]||{};return q>0&&Object.keys(a).length>=q};
+const summ=()=>{const tot=EPS.length,dn=EPS.filter((x,i)=>epDone(i)).length,n=EPS.findIndex((x,i)=>!epDone(i));
+ return {pct:Math.round(dn/tot*100),done:dn,total:tot,next:n<0?null:{href:'/lab/driving/#ep'+(n+1),en:'Episode '+(n+1)+': '+EPS[n].title[2],zh:'第 '+(n+1)+' 集：'+EPS[n].title[0]},at:Date.now()}};
+let syncT=null;const SYNCF={push:null};
+const save=()=>{EPS.forEach((x,i)=>{const a=answers[i];if(a&&Object.keys(a).length){PR.ans[i]=Object.assign({},a);const sc=score(i),r=PR.eps[i]=PR.eps[i]||{};r.q=[sc[0],sc[1],(x.quiz||[]).length];r.at=Date.now()}});
+ PR.summary=summ();PR.at=Date.now();put('prog',PR);if(SYNCF.push){clearTimeout(syncT);syncT=setTimeout(SYNCF.push,800)}};
+const seen=i=>{const r=PR.eps[i]=PR.eps[i]||{};if(!r.seen){r.seen=1;r.at=Date.now()}PR.last=i;save()};
+const drillDone=(i,sc)=>{const r=PR.eps[i]=PR.eps[i]||{};r.d=Math.max(r.d||0,sc);r.at=Date.now();save()};
 const route=()=>{clearInterval(drillTimer);const m=location.hash.match(/^#ep(\d)$/),i=m?+m[1]-1:-1;cur=(i>=0&&i<EPS.length)?i:-1;
  document.documentElement.lang=L==='en'?'en':'zh-Hant-HK';
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  $('brand').textContent=L==='en'?'Driving theory':'學車理論試';{const x=$('exitb');if(x){x.hidden=cur<0;$('exitt').textContent=L==='en'?'Exit':'離開';x.setAttribute('aria-label',L==='en'?'Exit to course home':'離開，返課程主頁')}}document.title=y_(C.brand)+(cur>=0?' · '+y_(C.epN(cur+1)):'');
  $('app').innerHTML=cur<0?home():unlocked(cur)?ep(cur):lock(cur);
- if(cur>=0&&unlocked(cur)){idle();$('dgo').onclick=run;rcInit()}
+ if(cur>=0&&unlocked(cur)){idle();$('dgo').onclick=run;rcInit();if(!EPS[cur].paid)seen(cur)}
  const o=$('own');if(o)o.onclick=()=>{OWN=true;put('own',true);route()};
  const by=$('buy');if(by)by.onclick=async()=>{by.disabled=true;try{if(!window.JaemiPay)throw 0;await JaemiPay.buy('course_driving',{lang:L==='en'?'en':'zh'})}catch(e){by.disabled=false;by.nextElementSibling.textContent=y_(C.buyNote)}};
  const f=$('ownoff');if(f)f.onclick=()=>{OWN=false;put('own',false);route()};
  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{asked[b.dataset.ask]=+b.dataset.k;keep()});
- document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const [e,k]=b.dataset.q.split('-').map(Number);(answers[e]=answers[e]||{})[k]=+b.dataset.k;keep()});};
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const [e,k]=b.dataset.q.split('-').map(Number);(answers[e]=answers[e]||{})[k]=+b.dataset.k;save();keep()});};
 const keep=()=>{const y=window.scrollY;route();window.scrollTo(0,y)};
 const rcInit=()=>{const e=EPS[cur],v=$('rcv');if(!e.rc||!v)return;let k=0;const ring=$('rcr'),bub=$('rcb'),go=$('rcgo');
  const hide=()=>{ring.hidden=true;bub.hidden=true};
@@ -378,8 +389,18 @@ const run=()=>{clearInterval(drillTimer);const d=D[EPS[cur].drill],clicks=[],t0=
   if(t>=d.end){clearInterval(drillTimer);art.onclick=null;art.onkeydown=null;
    const burst=clicks.some((c,i)=>i>=3&&c-clicks[i-3]<1.5),h=clicks.find(c=>c>=d.H&&c<d.H+3.5);
    const sc=burst||!h?0:Math.max(1,5-Math.floor((h-d.H)/0.6));
-   $('dres').textContent=y_(UI.res(sc,y_(sc===5?(d.e5||UI.e5):sc?UI.eMid:UI.e0)))}},50)};
+   drillDone(cur,sc);$('dres').textContent=y_(UI.res(sc,y_(sc===5?(d.e5||UI.e5):sc?UI.eMid:UI.e0)))}},50)};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;put('lang',L);keep()});
+(async()=>{try{if(!/jaemispace\.com$/.test(location.hostname))return;const G="https://www.gstatic.com/firebasejs/10.12.2/",FB=window.JFB;if(!FB)return;
+ const AM=await import(G+"firebase-app.js"),app0=AM.getApps().length?AM.getApp():AM.initializeApp(FB),Au=await import(G+"firebase-auth.js"),Fs=await import(G+"firebase-firestore.js");
+ const A=Au.getAuth(app0),Db=Fs.getFirestore(app0);let ref=null;
+ SYNCF.push=()=>{if(ref)Fs.setDoc(ref,JSON.parse(JSON.stringify({eps:PR.eps,ans:PR.ans,last:PR.last??null,summary:PR.summary||summ(),at:PR.at||Date.now()})),{merge:true}).catch(e=>console.log('sync',e.code||e.message))};
+ Au.onAuthStateChanged(A,async u=>{if(!u){ref=null;return}ref=Fs.doc(Db,"members",u.uid,"progress","driving");
+  try{const sn=await Fs.getDoc(ref);if(sn.exists()){const d=sn.data();
+   Object.entries(d.ans||{}).forEach(([e,a])=>{if(!answers[e]||Object.keys(a).length>Object.keys(answers[e]).length)answers[e]=Object.assign({},a)});
+   Object.entries(d.eps||{}).forEach(([e,r])=>{const l=PR.eps[e];PR.eps[e]=!l?r:Object.assign({},l,{seen:l.seen||r.seen,d:Math.max(l.d||0,r.d||0),at:Math.max(l.at||0,r.at||0)})});
+   if(PR.last==null&&d.last!=null)PR.last=d.last}}catch(e){console.log('sync',e.code||e.message)}
+  save();SYNCF.push();keep()})}catch(e){}})();
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 route();
 window.addEventListener('jaemipay',()=>payCheck());window.addEventListener('load',payCheck);
