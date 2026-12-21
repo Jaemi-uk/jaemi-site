@@ -13,12 +13,13 @@
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
 import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { lessonHelp } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
-import { mockTts, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
+import { mockTts, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
 
 export { Ledger };
 
@@ -70,6 +71,7 @@ async function route(req, env, url, ctx) {
 
   const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
   if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null));
+  if (p === "/v1/voice" && m === "GET") { botCheck(req); return lessonVoice(env, url); }
   const user = await requireUser(req, env);
   if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
   if (p === "/v1/me" && m === "GET") return json(await me(env, user));
@@ -95,6 +97,10 @@ async function route(req, env, url, ctx) {
       }
       throw e;
     }
+  }
+  if (p === "/v1/lesson/help" && m === "POST") {
+    const b = await body(req);
+    return json(await lessonHelp(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
   }
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
