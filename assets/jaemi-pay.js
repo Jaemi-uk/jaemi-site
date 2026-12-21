@@ -81,6 +81,8 @@
     },
     // Any signed-in API call, e.g. JaemiPay.post('/examiner/turn', {...})
     post(path, body) { return call(path, { method: "POST", body }); },
+    // Signed-in POST that returns a Blob (e.g. examiner audio from /mock/tts).
+    async postBlob(path, body) { return (await call(path, { method: "POST", body, raw: true })).blob(); },
     async signedIn() { return !!(await idToken()); },
     signInURL,
     offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true }); },
