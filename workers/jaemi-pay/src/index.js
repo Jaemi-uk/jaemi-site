@@ -13,7 +13,7 @@
 // Bindings: KV namespace JPAY. Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY.
 // Vars: FIREBASE_PROJECT (default jaemi-member), ALLOWED_ORIGINS (comma list), RETURN_HOSTS (comma list).
 
-import { examinerTurn, examinerReport, spendGuard } from "./examiner.js";
+import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage } from "./examiner.js";
 
 const VERSION = "2026-12-20";
 const STRIPE = "https://api.stripe.com/v1";
@@ -42,7 +42,9 @@ export default {
 async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "") || "/";
   const m = req.method;
-  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay" });
+  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay",
+    // Which settings exist (yes/no only, never values), so setup problems are easy to spot.
+    setup: { stripe: !!env.STRIPE_SECRET_KEY, stripe_test_mode: String(env.STRIPE_SECRET_KEY || "").trim().startsWith("sk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(), admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY } });
   if (p === "/v1/catalog" && m === "GET") return json(await catalog(env, url.searchParams.get("fresh") === "1"));
   if (p === "/v1/webhook" && m === "POST") return webhook(req, env);
   if (p.startsWith("/v1/admin/")) { requireAdmin(req, env); return admin(req, env, url, p.slice(10), m); }
@@ -56,8 +58,9 @@ async function route(req, env, url, ctx) {
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
     const kind = p.endsWith("report") ? "report" : "turn";
     const b = await body(req), course = COURSE_RE.test(b.course || "") ? b.course : "b1";
-    await spendGuard(env, user, kind, hasCourse(await getEnt(env, user.uid), course));
-    return json(kind === "turn" ? await examinerTurn(env, user, b) : await examinerReport(env, user, b));
+    const paid = hasCourse(await getEnt(env, user.uid), course);
+    await spendGuard(env, user, kind, paid);
+    return json(kind === "turn" ? await examinerTurn(env, user, b, paid) : await examinerReport(env, user, b, paid));
   }
   const c = p.match(/^\/v1\/content\/([^/]+)\/(.+)$/);
   if (c && m === "GET") return content(env, user, c[1], decodeURIComponent(c[2]));
@@ -179,7 +182,7 @@ async function applySession(env, s) {
   const courses = splitCourses(s.metadata && s.metadata.courses);
   if (!uid || !courses.length) return false;
   await grant(env, uid, courses, "stripe:" + s.id);
-  const sale = { id: s.id, uid, courses, product: s.metadata && s.metadata.product, amount: s.amount_total, currency: s.currency, pi: s.payment_intent || null, at: new Date().toISOString() };
+  const sale = { id: s.id, uid, courses, product: s.metadata && s.metadata.product, amount: s.amount_total, currency: s.currency, email: (s.customer_details && s.customer_details.email) || s.customer_email || null, pi: s.payment_intent || null, at: new Date().toISOString() };
   await env.JPAY.put("sess:" + s.id, JSON.stringify(sale));
   if (sale.pi) await env.JPAY.put("pi:" + sale.pi, s.id);
   const list = (await env.JPAY.get("buys:" + uid, "json")) || []; list.push(s.id); await env.JPAY.put("buys:" + uid, JSON.stringify(list));
@@ -188,7 +191,7 @@ async function applySession(env, s) {
 
 async function webhook(req, env) {
   const raw = await req.text();
-  const ok = await verifyStripeSig(raw, req.headers.get("stripe-signature") || "", env.STRIPE_WEBHOOK_SECRET);
+  const ok = await verifyStripeSig(raw, req.headers.get("stripe-signature") || "", String(env.STRIPE_WEBHOOK_SECRET || "").trim());
   if (!ok) return json({ error: "bad_signature" }, 400);
   const ev = JSON.parse(raw);
   if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
@@ -261,6 +264,8 @@ async function admin(req, env, url, p, m) {
   if (p === "revoke" && m === "POST") return json(await adminGrant(env, await body(req), false));
   if (p === "user" && m === "GET") return json(await adminUser(env, url.searchParams));
   if (p === "sales" && m === "GET") return json(await adminSales(env));
+  if (p === "ai-config" && m === "GET") return json({ ...(await aiConfig(env)), usage: await aiUsage(env) });
+  if (p === "ai-config" && m === "PUT") return json(await setAiConfig(env, await body(req)));
   if (p === "refund" && m === "POST") {
     const b = await body(req); const sale = await env.JPAY.get("sess:" + String(b.purchase || ""), "json");
     if (!sale) throw err(404, "not_found", "No such purchase (use the cs_... id from /admin/sales).");
@@ -397,7 +402,7 @@ export async function verifyFirebaseToken(tok, project, getter, now = Date.now()
 
 async function stripe(env, method, path, form) {
   if (!env.STRIPE_SECRET_KEY) throw err(503, "not_configured", "Payments are not switched on yet.");
-  const init = { method, headers: { authorization: "Bearer " + env.STRIPE_SECRET_KEY, "stripe-version": "2024-06-20" } };
+  const init = { method, headers: { authorization: "Bearer " + String(env.STRIPE_SECRET_KEY).trim(), "stripe-version": "2024-06-20" } };
   if (form) {
     const f = new URLSearchParams(); for (const [k, v] of Object.entries(form)) if (v !== undefined && v !== null) f.append(k, String(v));
     init.body = f; init.headers["content-type"] = "application/x-www-form-urlencoded";
@@ -410,7 +415,11 @@ async function stripe(env, method, path, form) {
 
 function requireAdmin(req, env) {
   const h = req.headers.get("authorization") || "";
-  if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 24 || !timingSafeEq(h, "Bearer " + env.ADMIN_KEY)) throw err(401, "admin_only", "Admin key needed.");
+  const key = String(env.ADMIN_KEY || "").trim();
+  if (!key) throw err(401, "admin_not_set", "ADMIN_KEY is not set on the Worker (Cloudflare > jaemi-pay > Settings > Variables and Secrets, Production).");
+  if (key.length < 24) throw err(401, "admin_key_too_short", "ADMIN_KEY on the Worker is shorter than 24 characters. Make a longer one.");
+  const given = h.replace(/^Bearer\s+/i, "").trim();
+  if (!timingSafeEq(given, key)) throw err(401, "admin_only", "Wrong admin key (it doesn't match ADMIN_KEY on the Worker).");
 }
 
 function safeReturn(env, r) {
