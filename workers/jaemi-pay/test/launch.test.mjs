@@ -78,3 +78,31 @@ test("a publishable key pasted as the secret key is reported plainly", async () 
   const r = await c2("POST", "/v1/admin/launch", { auth: e2.ADMIN_KEY, json: B1 });
   assert.equal(r.status, 503); assert.equal(r.body.error, "wrong_stripe_key");
 });
+
+test("private preview: only listed members can see and buy; everyone else sees it closed", async () => {
+  const e3 = makeEnv(), c3 = caller(e3), ADM = (m, p, json) => c3(m, p, { auth: e3.ADMIN_KEY, json });
+  const r = await ADM("POST", "/v1/admin/launch", { course: "b1", name: "B1 Speaking Course", amount: 1999, gift: true, preview: "Jaemi@Example.com" });
+  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.match(r.body.steps.find((x) => x.step === "offer").detail, /private preview for 1 person/);
+  const ret = "https://jaemispace.com/lab/b1-speak/";
+  // public and strangers: closed, and a direct checkout is refused too
+  assert.equal((await c3("GET", "/v1/offer/b1")).body.mode, "closed");
+  const other = await token("u_other", "other@example.com");
+  assert.equal((await c3("GET", "/v1/offer/b1", { auth: other })).body.mode, "closed");
+  assert.equal((await c3("POST", "/v1/enrol", { auth: other, json: { course: "b1", return: ret } })).status, 403);
+  assert.equal((await c3("POST", "/v1/checkout", { auth: other, json: { product: "course_b1", return: ret } })).status, 403);
+  // the listed member (any letter case) sees it paid and gets a checkout where the gift code can be typed
+  const me = await token("u_jaemi", "jaemi@example.com");
+  const of = (await c3("GET", "/v1/offer/b1", { auth: me })).body;
+  assert.equal(of.mode, "paid"); assert.equal(of.preview, true);
+  const en = await c3("POST", "/v1/enrol", { auth: me, json: { course: "b1", return: ret } });
+  assert.equal(en.status, 200, JSON.stringify(en.body)); assert.ok(en.body.checkout_url);
+  const s = Object.values(st.sessions).at(-1); assert.equal(s.f.allow_promotion_codes, "true");
+  // with the gift code the total is £0; confirm grants B1 for good
+  Object.assign(s, { amount_total: 0, status: "complete", payment_status: "no_payment_required" });
+  assert.equal((await c3("POST", "/v1/confirm", { auth: me, json: { session: s.id } })).status, 200);
+  assert.equal((await c3("GET", "/v1/me", { auth: me })).body.courses.b1, true);
+  // opening it to everyone later = launch again without a preview list
+  const open = await ADM("POST", "/v1/admin/launch", { course: "b1", name: "B1 Speaking Course", amount: 1999 });
+  assert.match(open.body.steps.find((x) => x.step === "offer").detail, /open to everyone/);
+  assert.equal((await c3("GET", "/v1/offer/b1")).body.mode, "paid");
+});
