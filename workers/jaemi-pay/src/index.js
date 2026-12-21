@@ -308,13 +308,21 @@ async function checkout(env, user, b) {
   if (sub) { f["subscription_data[metadata][uid]"] = user.uid; f["subscription_data[metadata][courses]"] = courses.join(","); f["subscription_data[metadata][product]"] = b.product; f["subscription_data[metadata][site]"] = site; }
   else f.customer_creation = "always";
   if (user.email) f.customer_email = user.email;
-  // UK Consumer Contracts Regulations 2013 reg. 37: the buyer asks for access now and acknowledges the
-  // statutory 14-day cancellation right ends once they start; our own money-back promise still applies.
+  // UK Consumer Contracts Regulations 2013 reg. 37: before paying, the buyer expressly asks for access now and
+  // acknowledges the statutory 14-day cancellation right ends once access starts (one required tick), and the
+  // order confirmation repeats both on a durable medium (the emailed paid invoice, see consentConfirmation).
+  const days = refundDays(env), c = consentText(env, b.lang, days);
+  if (!sub && !days && !env.TERMS_URL) throw err(503, "terms_needed", "Sales are paused until the course terms are published.");
   if (env.TERMS_URL) {
     f["consent_collection[terms_of_service]"] = "required";
-    f["custom_text[terms_of_service_acceptance][message]"] = b.lang === "zh"
-      ? `我同意[條款](${env.TERMS_URL})，想即刻開始上堂。我明白開始之後，法定 14 日取消權會結束；不過 Jaemi 嘅 ${refundDays(env)} 日退款保證仍然有效。`
-      : `I agree to the [Terms](${env.TERMS_URL}) and want access straight away. I understand the legal 14-day cancellation right ends once I start, but Jaemi's ${refundDays(env)}-day money-back promise still applies.`;
+    f["custom_text[terms_of_service_acceptance][message]"] = c.tick;
+    f["metadata[consent]"] = CONSENT_VERSION + (days ? "-promise" + days : "-noncancel");
+  }
+  if (!sub && !days && env.CONSENT_INVOICE !== "false") {
+    f["invoice_creation[enabled]"] = "true";
+    f["invoice_creation[invoice_data][description]"] = c.confirm.slice(0, 1500);
+    f["invoice_creation[invoice_data][footer]"] = c.footer.slice(0, 5000);
+    f["invoice_creation[invoice_data][metadata][consent]"] = CONSENT_VERSION;
   }
   const s = await stripe(env, "POST", "/checkout/sessions", f, { idem: "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000) });
   return { url: s.url, id: s.id };
@@ -349,6 +357,7 @@ async function applySession(env, s, via = "stripe") {
     sub: typeof s.subscription === "string" ? s.subscription : s.subscription && s.subscription.id, livemode: s.livemode,
     created: s.created ? new Date(s.created * 1000).toISOString() : undefined,
   });
+  if (r && r.created && s.consent && s.consent.terms_of_service) await ledger(env).log({ actor: via, type: "order.consent", target: s.id, data: { terms_of_service: s.consent.terms_of_service, version: (s.metadata && s.metadata.consent) || null, invoice: s.invoice || null } });
   if (s.subscription) {
     const subId = typeof s.subscription === "string" ? s.subscription : s.subscription.id;
     const sb = await stripe(env, "GET", "/subscriptions/" + subId);
@@ -406,13 +415,31 @@ export async function verifyStripeSig(raw, header, secret, now = Date.now()) {
 
 /* ---------------- learner's purchases, refunds, subscription portal ---------------- */
 
-const refundDays = (env) => +(env.REFUND_DAYS || 14);
+// Days of Jaemi's own money-back promise. 0 = none (then the statutory cancellation right is removed at checkout
+// by the buyer's express request + acknowledgement, and confirmed on the emailed invoice).
+const refundDays = (env) => { const v = String(env.REFUND_DAYS ?? "").trim(); const n = v === "" ? 14 : parseInt(v, 10); return n > 0 ? n : 0; };
+const CONSENT_VERSION = "c1-2026-12";
+// The exact words the buyer ticks, and the confirmation they get afterwards.
+function consentText(env, lang, days = refundDays(env)) {
+  const t = env.TERMS_URL || "https://jaemispace.com/education/course-terms/";
+  const zh = lang === "zh";
+  if (days) return {
+    tick: zh ? `我同意[條款](${t})，想即刻開始上堂。我明白開始之後，法定 14 日取消權會結束；不過 Jaemi 嘅 ${days} 日退款保證仍然有效。`
+             : `I agree to the [Terms](${t}) and want access straight away. I understand the legal 14-day cancellation right ends once I start, but Jaemi's ${days}-day money-back promise still applies.`,
+    confirm: "", footer: "" };
+  const tick = zh ? `我同意[條款](${t})。我要求即刻開始使用課程，並明白一開始使用，我就會失去法定嘅 14 日取消權。`
+                  : `I agree to the [Terms](${t}). I ask for access to the course to start straight away, and I understand that I lose my 14-day right to cancel once access starts.`;
+  const confirm = "Your order confirmation. Before paying you asked for access to start straight away and acknowledged that you lose your 14-day right to cancel once access starts. Access started when your payment went through.";
+  const footer = `Terms: ${t}. If the course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected: contact us for a repair, replacement or refund. 你喺付款前要求即刻開始使用課程，並確認一開始使用就會失去 14 日取消權。如果課程有問題，你嘅法定權利不受影響。`;
+  return { tick, confirm, footer };
+}
+
 
 async function purchases(env, user) {
   const c = await ledger(env).customer({ uid: user.uid });
   const days = refundDays(env), now = Date.now();
   return { refund_days: days, purchases: c.orders.map((r) => ({ id: r.id, product: r.product, courses: splitCourses(r.courses), amount: fmtMoney(r.total, r.currency), at: r.created,
-    status: r.status === "paid" ? "active" : r.status, subscription: r.sub || null, refundable: r.status === "paid" && !r.sub && !r.dispute && now - Date.parse(r.created) < days * 864e5 })) };
+    status: r.status === "paid" ? "active" : r.status, subscription: r.sub || null, refundable: days > 0 && r.status === "paid" && !r.sub && !r.dispute && now - Date.parse(r.created) < days * 864e5 })) };
 }
 
 // Learner's own refund within the money-back period: refund to the card, access removed.
@@ -423,6 +450,7 @@ async function selfRefund(env, user, b) {
   if (!o || o.uid !== user.uid) throw err(404, "not_found", "No such purchase.");
   if (o.status !== "paid") throw err(409, "already_" + o.status, "This purchase was already " + o.status.replace("_", " ") + ".");
   if (o.sub) throw err(409, "subscription", "This is a subscription: cancel it from Manage subscription.");
+  if (!refundDays(env)) throw err(403, "no_self_refund", "Refunds aren't available for courses once access has started. If something doesn't work or isn't as described, please contact us and we'll put it right.");
   if (Date.now() - Date.parse(o.created) > refundDays(env) * 864e5) throw err(403, "too_late", `Refunds are available for ${refundDays(env)} days after purchase. Please contact us.`);
   const reason = String(b.reason || "").slice(0, 400);
   if (env.AUTO_REFUND === "false") { await L.log({ actor: "user:" + user.uid, type: "refund.requested", target: o.id, data: { reason } }); return { requested: true, message: "Thanks. We'll process your refund within 5 working days." }; }
