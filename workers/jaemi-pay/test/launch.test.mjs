@@ -70,3 +70,11 @@ test("bad input is refused", async () => {
   assert.equal((await A("POST", "/v1/admin/launch", { ...B1, course: "B 1" })).status, 400);
   assert.equal((await A("POST", "/v1/admin/launch", { ...B1, course: "b2", promo: { code: "OLD", percent_off: 5, expires_at: "2020-01-01" } })).status, 400);
 });
+
+test("a publishable key pasted as the secret key is reported plainly", async () => {
+  const e2 = makeEnv({ STRIPE_SECRET_KEY: "pk_live_example" }), c2 = caller(e2);
+  const root = (await c2("GET", "/v1")).body.setup;
+  assert.equal(root.stripe, false); assert.equal(root.stripe_key_kind, "pk");
+  const r = await c2("POST", "/v1/admin/launch", { auth: e2.ADMIN_KEY, json: B1 });
+  assert.equal(r.status, 503); assert.equal(r.body.error, "wrong_stripe_key");
+});

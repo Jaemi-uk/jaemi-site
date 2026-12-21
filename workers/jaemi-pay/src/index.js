@@ -219,7 +219,7 @@ async function apiHub(env, L) {
 
 function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
-  return { stripe: !!sk, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
+  return { stripe: /^(sk|rk)_(test|live)_/.test(sk), stripe_key_kind: sk ? sk.split("_")[0] : null, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
     admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
     report_webhook: !!env.REPORT_WEBHOOK_URL, report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
@@ -857,6 +857,7 @@ const deps = { stripe: (...a) => stripe(...a), applySession: (...a) => applySess
 
 async function stripe(env, method, path, form, opt = {}) {
   if (!env.STRIPE_SECRET_KEY) throw err(503, "not_configured", "Payments are not switched on yet.");
+  if (/^pk_/.test(String(env.STRIPE_SECRET_KEY).trim())) throw err(503, "wrong_stripe_key", "STRIPE_SECRET_KEY holds the publishable key (pk_…). Paste the Secret key (sk_live_…) instead.");
   const init = { method, headers: { authorization: "Bearer " + String(env.STRIPE_SECRET_KEY).trim(), "stripe-version": "2024-06-20" } };
   if (opt.idem && method === "POST") init.headers["idempotency-key"] = String(opt.idem).slice(0, 255);
   if (form) {
