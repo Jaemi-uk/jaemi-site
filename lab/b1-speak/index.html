@@ -6,68 +6,91 @@
 <meta name="robots" content="noindex,nofollow">
 <title>B1 英文口試課程 · 測試版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2ff;--ink:#0b1020;--blue:#1240e0;--card:#fff;--mute:#4a5470;--acc:#ffb400;--bad:#e6261f;--good:#00a05a;--mid:#d98a00}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0d18;--ink:#eef1fb;--card:#151b2e;--mute:#a9b3cc}}
+:root{--bg:#fff;--soft:#F4F7FF;--soft2:#EAF0FF;--line:#D3DBF0;--ink:#0B1A4A;--navy:#0F2240;--top:#0B0F17;--tink:#EEF3FA;--edu:#5BE49B;--mint:#0B8F79;--mintb:#E8F8F4;--card:#fff;--mute:#44517A;--blue:#0F2240;--acc:#FFB400;--bad:#D62F2F;--good:#0B8F79;--mid:#B26B00;--disp:"Poppins","Arial Black",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,"PingFang HK","Microsoft JhengHei",sans-serif;overflow-x:clip}
-main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
-header{background:var(--blue);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5}
-header div{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-header a{color:#fff;text-decoration:none;font-weight:800}
-h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:14px 0 6px}
-h2{font-size:22px;margin:0 0 6px}h3{margin:18px 0 6px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:18px 16px calc(120px + env(safe-area-inset-bottom))}
+main.fade{animation:fd .22s ease-out}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+header.top{position:sticky;top:0;z-index:30;background:var(--top);border-bottom:1px solid #25324A;color:var(--tink)}
+header.top .wrap{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 16px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--tink);flex:none}
+.logo svg{width:30px;height:30px;flex:none}
+.wm{display:flex;align-items:baseline;line-height:1;white-space:nowrap;font:800 1.05rem var(--disp);letter-spacing:-.02em}
+.wm i{font-style:normal;color:var(--edu);margin-left:.3em}
+.crumb{font:600 14px var(--body);color:#BDE9CF;border:1px solid #43556D;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.pill{margin-left:auto;font:800 11px var(--body);letter-spacing:.06em;color:#0B0F17;background:var(--edu);border-radius:6px;padding:3px 7px;white-space:nowrap}
+h1{font:800 clamp(26px,5.4vw,36px)/1.15 var(--disp);letter-spacing:-.02em;margin:10px 0 8px;color:var(--ink)}
+h2{font:700 21px/1.25 var(--disp);margin:0 0 8px}h3{font:700 18px/1.3 var(--disp);margin:20px 0 6px}
+a{color:var(--mint)}
 .mute{color:var(--mute)}
-.card{background:var(--card);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 20px #1240e014}
-.jam{display:flex;gap:12px;align-items:flex-start;background:#ffb40024;border-radius:14px;padding:12px 14px;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 6px 24px #0B1A4A0d}
+.jam{display:flex;gap:12px;align-items:flex-start;background:var(--mintb);border:1px solid #C7EED8;border-radius:14px;padding:12px 14px;margin:12px 0;color:#0B3D33}
 .jam>b{white-space:nowrap;flex:none}
-.en{font-size:clamp(20px,4vw,26px);font-weight:800;line-height:1.3;margin:8px 0}
+@media(max-width:560px){.jam{flex-direction:column;gap:2px}}
+.en{font:700 clamp(20px,4vw,26px)/1.35 var(--disp);margin:8px 0;color:var(--ink)}
 .zh{color:var(--mute);font-size:16px}
-button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 18px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-button.sec,.btn.sec{background:transparent;color:var(--blue);border:2px solid var(--blue)}
-button.mic{background:var(--bad)}
-button.mic.on{animation:p 1s infinite}@keyframes p{50%{opacity:.6}}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.heard{margin-top:12px;font-size:18px;min-height:1.5em}
-.w{display:inline-block;padding:1px 5px;margin:2px;border-radius:6px;font-weight:700}
-.w.ok{background:#00a05a22;color:var(--good)}.w.no{background:#e6261f1c;color:var(--bad);text-decoration:underline}
-.score{font-size:34px;font-weight:800}
-.fb{border-left:6px solid var(--acc);padding:10px 14px;background:var(--bg);border-radius:10px;margin-top:12px}
-.fb.good{border-color:var(--good)}.fb.bad{border-color:var(--bad)}
-.steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:#1240e026}.steps i.on{background:var(--blue)}.steps i.done{background:var(--good)}
-.pill{display:inline-block;font-size:13px;background:#ffffff26;padding:3px 10px;border-radius:99px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:#1240e01a;color:var(--blue)}
-.tag.g{background:#00a05a22;color:var(--good)}.tag.r{background:#e6261f1c;color:var(--bad)}.tag.y{background:#ffb40033;color:var(--mid)}
-.status{font-size:15px;padding:8px 12px;border-radius:10px;background:var(--bg);margin-top:10px}
+button,.btn{font:700 16px var(--body);border:0;border-radius:14px;min-height:50px;padding:0 20px;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s,background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+button.sec,.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+button.sec:hover,.btn.sec:hover{border-color:var(--navy)}
+button.mic{background:var(--edu);color:#0B0F17;font-weight:800}
+button.mic.on{background:var(--bad);color:#fff;animation:p 1.2s infinite}@keyframes p{0%,100%{box-shadow:0 0 0 0 #D62F2F66}50%{box-shadow:0 0 0 8px #D62F2F00}}
+button:disabled{opacity:.45;cursor:default;transform:none}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #FFD400;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools button{min-height:40px;padding:0 14px;font-size:15px;border-radius:999px}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#ffffffee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 24px #0B1A4A12;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transition:transform .2s ease}
+#dock.off{transform:translateY(110%)}
+#dock .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+#dock .in{justify-content:flex-end}
+#dock .in>*{flex:1 1 0;min-height:54px;padding:0 10px;font-size:16px;line-height:1.2;text-align:center}
+#dock .in>.sec{order:1}#dock .in>:not(.sec){order:2;flex:0 0 calc(50% - 5px)}
+@media(max-width:420px){#dock .in{gap:8px}#dock .in>*{font-size:15px;padding:0 6px}#dock .in>:not(.sec){flex-basis:calc(50% - 4px)}}
+.heard{margin-top:12px;font-size:18px;min-height:1.6em}
+.w{display:inline-block;padding:1px 6px;margin:2px;border-radius:6px;font-weight:700}
+.w.ok{background:#0B8F7920;color:var(--good)}.w.no{background:#D62F2F18;color:var(--bad);text-decoration:underline}
+.score{font:800 36px var(--disp)}
+.fb{border-left:5px solid var(--acc);padding:12px 14px;background:var(--soft);border-radius:12px;margin-top:12px;animation:fd .2s ease-out}
+.fb.good{border-color:var(--good);background:var(--mintb)}.fb.bad{border-color:var(--bad);background:#FDF1F1}
+.steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:var(--soft2)}.steps i.on{background:var(--navy)}.steps i.done{background:var(--edu)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft2);color:var(--navy)}
+.tag.g{background:var(--mintb);color:var(--good)}.tag.r{background:#FDF1F1;color:var(--bad)}.tag.y{background:#FFF4D6;color:var(--mid)}
+.status{font-size:15px;padding:10px 14px;border-radius:12px;background:var(--soft);margin-top:10px}
 .hide{display:none}
-.meter{height:16px;border-radius:8px;background:#1240e01f;overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;width:0;background:var(--good);transition:width .08s}
-select,input[type=text]{font:inherit;font-size:16px;min-height:48px;border-radius:12px;padding:0 12px;border:2px solid var(--blue);background:var(--card);color:var(--ink);max-width:100%;width:100%}
-.list a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg);margin:8px 0;color:var(--ink);text-decoration:none}
+.meter{height:14px;border-radius:7px;background:var(--soft2);overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;width:0;background:var(--edu);transition:width .08s}
+select,input[type=text]{font:inherit;font-size:16px;min-height:50px;border-radius:12px;padding:0 12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);max-width:100%;width:100%}
+select:focus,input[type=text]:focus{border-color:var(--navy);outline:none}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);margin:8px 0;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.list a:hover{border-color:var(--navy);background:var(--soft)}
 .list a b{display:block}.list a span.mute{font-size:15px}
-.bar{height:12px;border-radius:6px;background:#1240e01f;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
-.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:90px}.seg button[aria-pressed=false]{background:transparent;color:var(--blue);border:2px solid var(--blue)}
-table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th{border:1px solid #1240e033;padding:6px;text-align:left}
-.vc{position:relative;background:#101522;border-radius:16px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#fff}
+.bar{height:10px;border-radius:5px;background:var(--soft2);overflow:hidden}.bar i{display:block;height:100%;background:var(--edu)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:90px}.seg button[aria-pressed=false]{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th{border:1px solid var(--line);padding:7px;text-align:left}table.t th{background:var(--soft)}
+.vc{position:relative;background:#101522;border-radius:18px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#fff}
 .vc .face{width:min(46%,240px);aspect-ratio:1;border-radius:50%;background:#2a3350;display:flex;align-items:center;justify-content:center;transition:box-shadow .2s}
 .vc .face svg{width:78%;height:78%}
-.vc.talk .face{box-shadow:0 0 0 6px #00a05a,0 0 34px #00a05a88}
+.vc.talk .face{box-shadow:0 0 0 6px var(--edu),0 0 34px #5BE49B88}
 .vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vc .nm{position:absolute;left:12px;bottom:10px;font-size:14px;background:#0008;padding:3px 10px;border-radius:8px}
 .vc .rec{position:absolute;left:12px;top:10px;font-size:13px;background:#0008;padding:3px 10px;border-radius:8px}
 .vc .tm{position:absolute;right:12px;top:10px;font-size:14px;background:#0008;padding:3px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
 .vc .me{position:absolute;right:12px;bottom:10px;width:24%;aspect-ratio:4/3;background:#2a3350;border-radius:10px;display:flex;align-items:flex-end;padding:6px;font-size:12px}
-.vc .me i{display:block;height:6px;border-radius:3px;background:#00a05a;width:0;transition:width .08s}
-.sub{min-height:2.6em;font-size:clamp(19px,3.6vw,24px);font-weight:800;margin:12px 0 4px}
-.verdict{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.1}
+.vc .me i{display:block;height:6px;border-radius:3px;background:var(--edu);width:0;transition:width .08s}
+.sub{min-height:2.6em;font:700 clamp(19px,3.6vw,24px)/1.35 var(--disp);margin:12px 0 4px}
+.verdict{font:800 clamp(28px,6vw,42px)/1.1 var(--disp)}
 .ck{margin:4px 0}
+.privacy{font-size:13px;color:var(--mute);margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div><a href="#home">Jaemi Education · B1 英文口試</a><span class="pill">測試版 · 未公開</span></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="jc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#3D7BFF"/></linearGradient></defs><symbol id="jamcat" viewBox="0 0 64 64"><path d="M11 24 13 4 27 15Z" fill="url(#jc-g)"/><path d="M53 24 51 4 37 15Z" fill="url(#jc-g)"/><path d="M15.5 17 16.5 9 22.5 14Z" fill="#0B0F17" opacity=".35"/><path d="M48.5 17 47.5 9 41.5 14Z" fill="#0B0F17" opacity=".35"/><rect x="7" y="13" width="50" height="45" rx="17" fill="url(#jc-g)"/><rect x="14" y="26" width="36" height="17" rx="8.5" fill="#0B0F17"/><circle cx="24.5" cy="34.5" r="4.2" fill="#FFD400"/><circle cx="39.5" cy="34.5" r="4.2" fill="#FFD400"/><circle cx="25.8" cy="33.2" r="1.3" fill="#fff"/><circle cx="40.8" cy="33.2" r="1.3" fill="#fff"/><path d="M28.5 48.5q3.5 2.6 7 0" stroke="#0B0F17" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 45h7M8 50h6M56 45h-7M56 50h-6" stroke="#0B0F17" stroke-width="2" stroke-linecap="round" opacity=".55"/></symbol></svg><header class="top"><div class="wrap"><a class="logo" href="#home" aria-label="Jaemi Education"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm"><b>Jaemi</b><i>Education</i></span></a><span class="crumb">B1 口試</span><span class="pill">TEST</span></div></header>
 <main id="app"></main>
+<nav id="dock" class="off" aria-label="Actions"><div class="in"></div></nav>
 <script src="lessons.js"></script>
 <script src="pool.js"></script>
 <script src="/assets/jaemi-pay.js"></script>
@@ -106,6 +129,22 @@ const RE={past:/\b(went|was|were|had|did|saw|made|got|came|took|bought|ate|met|l
  q:/^(what|how|do|did|have|are|is|can|could|where|when|why|which|who|would|was|were)\b/,
  rescue:/\b(sorry|pardon|again|repeat|mean|slowly)\b/};
 const S=t=>' '+norm(t).join(' ')+' ';
+const STOP=new Set('a an the i you he she it we they me my your our their is am are was were be been do does did have has had will would can could to of in on at for with and or but so because about what how when where why which who this that there here very really yes no not just also then like go get some any one lot lots much many more most'.split(' '));
+const SWEAR=/\b(fuck\w*|shit\w*|bitch\w*|bastard|cunt|dick|piss\w*|wank\w*|bollocks|crap|damn)\b/i;
+const content=t=>norm(t).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''));
+const onTopic=(ans,refs)=>{const r=new Set(refs.flatMap(content)),a=content(ans);return a.filter(w=>r.has(w)).length};
+const tries={};const tryN=k=>(tries[k]=(tries[k]||0)+1);
+const gate=(t,refs,checks)=>{const rel=onTopic(t,refs)>=1,bad=SWEAR.test(t);
+ if(bad||!rel)checks.unshift({ok:false,good:'',fix:bad?'考試講粗口會即刻扣分，考官唔會再同你傾落去。用禮貌嘅英文答返個問題。':'你嘅答案好似<b>同問題無關</b>。第一句要直接答考官問嘅嘢，用返問題入面嘅字。'});
+ let pass=checks.filter(c=>c.ok).length;if(bad)pass=0;else if(!rel)pass=Math.min(pass,1);
+ return {pass,first:checks.find(c=>!c.ok),okList:bad||!rel?[]:checks.filter(c=>c.ok),ok:pass>=3&&rel&&!bad}};
+const VOCAB={life:'work job office company shop factory hospital school college university study course student teacher nurse driver cleaner carer care worker manager boss colleague customer home house flat family wife husband partner son daughter child children kid parent mother mum father dad brother sister friend neighbour live moved country city town london uk britain england hong kong year month week day weekend morning evening night time free hobby sport football gym walk run swim cook food eat drink friend holiday travel trip visit money pay buy price english language learn practise exam test pass plan future hope want need like love enjoy hate prefer favourite good bad better best happy sad tired busy',
+c1:'festival christmas new year chinese lunar easter diwali eid ramadan bonfire halloween guy fawkes firework celebrate celebration tradition traditional present gift card turkey dinner lantern mooncake dragon parade decorate decoration tree carol church temple pray family dumpling red packet lucky',
+c2:'travel get about cyclist driven left town way here transport bus train tube underground metro tram taxi uber car drive driving driver licence lesson bike bicycle cycle cycling walk walking plane fly flight airport ferry boat ticket fare oyster card journey commute traffic jam station stop road motorway minute hour late delay cheap expensive fast slow safe pollution petrol electric park parking',
+c3:'special occasion day date wear wore clothes meal exam passed excited important memory remember birthday wedding anniversary graduation party celebrate celebration cake candle present gift card guest invite invitation dinner restaurant dress suit photo baby born christening retirement engagement ceremony speech surprise',
+c4:'fun relax evening weekend rainy tv out stay day place young free film movie cinema television series show watch netflix channel programme theatre play concert game video youtube news comedy drama horror documentary actor actress story ticket club museum gallery book read reading social media phone',
+c5:'sung sang music song sing singer singing band group concert listen listening radio spotify album instrument piano guitar violin drum play classical pop rock jazz hip hop dance karaoke voice lyric tune festival choir headphone',
+c6:'lately breakfast today been up recently last week month yesterday weekend ago new started finished moved visited bought learned happened experience trip holiday course job house exam interview met joined tried'};
 const isQ=t=>RE.q.test(norm(t).join(' '))&&/\byou\b|\byour\b/.test(S(t));
 
 /* ---------- voices ---------- */
@@ -192,7 +231,7 @@ function micPage(){
  <div id="pick" class="hide"><p><b>2.</b> 對住你<b>面前嗰部機</b>講嘢，睇吓綠色 bar 有冇郁。唔郁就揀第二個咪（例如 MacBook 內置咪，唔好揀隔籬嘅 iPhone）。</p>
  <select id="dev" aria-label="揀咪"></select><div class="meter"><i id="lvl"></i></div>
  <p><b>3.</b> 撳紅色掣講：<b>Hello, my name is …</b>，講完撳「■ 講完撳我」。</p>
- <div class="row"><button class="mic" id="mic">🎤 試講</button></div><div class="heard" id="out"></div></div>`
+ <div class="row"><button class="mic" id="mic">🎤 試講</button></div><div class="heard" id="out"></div><p class="privacy">🔒 我哋唔會錄低或者儲存你把聲，連線全程加密（HTTPS）。你講嘅嘢由瀏覽器嘅語音服務（Chrome 係 Google、Safari 係 Apple）即時轉做文字嚟評分；模擬試嘅文字會交俾 AI 考官評分，我哋唔會保存。分數只儲喺你部機。<br><span lang="en">We never record or keep your voice, and every connection is encrypted. Your browser\'s speech service turns speech into text for scoring; in the mock, the text goes to the AI examiner for marking and we don\'t save it.</span> <a href="/privacy/">Privacy</a></p></div>`
  :`<div class="status">呢個瀏覽器未支援語音評分。iPhone 請用 <b>Safari</b>，Android 同電腦請用 <b>Chrome</b> 或 <b>Edge</b>。你可以先淨係聽住學，之後轉瀏覽器再開口練。</div><div class="row"><a class="btn" href="#home">返課程</a></div>`}</div>`;
  if(!canMic())return;
  const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?'iPhone / iPad':/Android/.test(ua)?'Android 手機':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows 電腦':'電腦',br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'瀏覽器';
@@ -210,12 +249,12 @@ function micPage(){
 
 /* ---------- lesson ---------- */
 function lesson(L){
- let stage=1,idx=0,results={},skipped=[];quiet=!canMic();
+ let stage=1,idx=0,results={},skipped=[],autoMic=false;quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1><p class="mute" style="margin-top:0">${esc(L.zh)}</p>
   <div class="steps">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div>`;
- const qBtn=k=>quiet?'':`<button class="sec" data-skip="${k}">暫時唔方便講，淨係聽</button>`;
+ const qBtn=k=>quiet?'':`<button class="sec" data-skip="${k}">唔方便講？淨係聽</button>`;
  const bindSkip=()=>{const b=document.querySelector('[data-skip]');if(b)b.onclick=()=>{if(!skipped.includes(b.dataset.skip))skipped.push(b.dataset.skip);next()}};
  let queue=null;
  function next(){if(queue){if(!queue.length){finish();return}const k=queue.shift();stage={q:1,a:2,o:3}[k[0]];idx=+k.slice(1);show();return}
@@ -230,15 +269,17 @@ function lesson(L){
   <p class="zh">底線嘅字換成你自己嘅資料都得。</p>
   <div class="row"><button class="sec" id="play">🔊 再聽考官問</button><button class="sec" id="playa">🔊 聽答案</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></div>`;
-  $('#play').onclick=()=>say(it.q,w);$('#playa').onclick=()=>say(it.ans,other(w));setTimeout(()=>say(it.q,w),300);bindSkip();
+  $('#play').onclick=()=>say(it.q,w);$('#playa').onclick=()=>say(it.ans,other(w));bindSkip();
+  if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
   $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
-   const best=[t,...alts].map(x=>diff(it.ans,x)).sort((a,b)=>b.score-a.score)[0];results[k]=Math.max(results[k]||0,best.score);
+   const best=[t,...alts].map(x=>diff(it.ans,x)).sort((a,b)=>b.score-a.score)[0];if(SWEAR.test(t))best.score=0;results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=best.score>=70;
    const miss=best.words.filter((x,i)=>!best.hit[i]&&x!=='*');const fr=new RegExp(L.focus.re,'i').test(S(t));
    $('#res').innerHTML=`<div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
    <div class="fb ${best.score>=85?'good':best.score>=60?'':'bad'}">${best.score>=85?'答得好！句子結構啱晒。':`<b>要改善：</b>${!fr?L.focus.fix:miss.length?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>，撳「聽答案」再聽一次，再答。':'再講清楚少少。'}`}</div>
-   <div class="row">${best.score<80?'<button class="sec" id="again">🎤 用改善位再答一次</button>':''}<button id="nx">下一題 ▶</button></div>`;
-   const a=$('#again');if(a)a.onclick=()=>qa();$('#nx').onclick=()=>{clear(k);next()}},'🎤 再答一次');
+   ${SWEAR.test(t)?'<div class="fb bad">考試講粗口會即刻扣分。用返答案入面嘅句子再答。</div>':''}${ok?'':`<div class="status">要答到 <b>70%</b> 或以上先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}</div>`}
+   <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
+   const a=$('#again');if(a)a.onclick=()=>{autoMic=true;qa()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
  function ask(){const it=L.ask[idx],w=exWho(it.who),k='a'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第2步 · 你問考官 ${idx+1}/${L.ask.length}</div>
@@ -248,13 +289,15 @@ function lesson(L){
   <div id="hintbox" class="hide fb">開頭：<b>${esc(it.ans.split(' ').slice(0,3).join(' '))} …?</b></div>
   <div class="heard" id="out"></div><div id="res"></div></div>`;bindSkip();
   $('#hint').onclick=()=>$('#hintbox').classList.toggle('hide');
-  const result=(sc,said)=>{if(sc!=null)results[k]=Math.max(results[k]||0,sc);
+  const result=(sc,said)=>{if(sc!=null)results[k]=Math.max(results[k]||0,sc);const n=sc!=null?tryN(k):0,ok=sc==null||sc>=70;
    $('#res').innerHTML=(sc!=null?`<div class="score">${sc}%</div>`:'')+`<div class="fb ${sc==null?'':sc>=80?'good':'bad'}">${sc==null?'':(sc>=80?'✅ 問得啱！':'差少少。英文問題要倒轉：<b>Do you…? / Have you…? / What do you…?</b>')+'<br>'}標準問法：<b>${esc(it.ans)}</b></div>
    <div class="mute" style="margin-top:10px">${exName(w)}答你：</div><p class="en" style="font-size:19px">“${esc(it.reply)}”</p>
-   <div class="row"><button class="sec" id="play">🔊 聽考官答</button>${sc!=null&&sc<80?'<button class="sec" id="again">🎤 再問一次</button>':''}<button id="nx">下一題 ▶</button></div>`;
-   say(it.reply,w);$('#play').onclick=()=>say(it.reply,w);const a=$('#again');if(a)a.onclick=()=>ask();$('#nx').onclick=()=>{if(said)clear(k);next()}};
+   ${ok?'':`<div class="status">要問到 <b>70%</b> 或以上先去下一題（第 ${n} 次）。${n>=3?'可以<b>遲啲再練</b>。':''}</div>`}
+   <div class="row"><button class="sec" id="play">🔊 聽考官答</button>${ok?(sc!=null&&sc<85?'<button class="sec" id="again">🎤 再問一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 再問一次</button>'}</div>`;
+   say(it.reply,w);$('#play').onclick=()=>say(it.reply,w);const a=$('#again');if(a)a.onclick=()=>{autoMic=true;ask()};const nb=$('#nx');if(nb)nb.onclick=()=>{if(said)clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
+  if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);result(null,false)};return}
-  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{let best=[t,...alts].map(x=>diff(it.ans,x).score).sort((a,b)=>b-a)[0];if(![t,...alts].some(isQ))best=Math.min(best,70);result(best,true)},'🎤 再問一次');
+  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{let best=[t,...alts].map(x=>diff(it.ans,x).score).sort((a,b)=>b-a)[0];if(![t,...alts].some(isQ))best=Math.min(best,60);if(SWEAR.test(t))best=0;result(best,true)},'🎤 再問一次');
  }
  function own(){const it=L.own[idx],w=exWho(it.who),k='o'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
@@ -262,8 +305,9 @@ function lesson(L){
   <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><p class="zh">${esc(it.zh)}</p>
   <div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?'<button id="reveal">睇高分答案</button>':'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></div>`;
-  $('#play').onclick=()=>say(it.q,w);setTimeout(()=>say(it.q,w),300);bindSkip();
+  $('#play').onclick=()=>say(it.q,w);bindSkip();
   const model=`<div class="fb"><span class="mute">高分答案例子：</span><br><b>${esc(it.model)}</b> <button class="sec" id="pm" style="min-height:36px;margin-top:6px">🔊</button></div>`;
+  if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);$('#res').innerHTML=model+'<div class="row"><button id="nx">下一題 ▶</button></div>';$('#pm').onclick=()=>say(it.model,other(w));$('#nx').onclick=next};return}
   $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
    const s=S(t),n=norm(t).length,q=it.q.toLowerCase();
@@ -271,11 +315,12 @@ function lesson(L){
    const checks=[{ok:new RegExp(L.focus.re,'i').test(s),good:L.focus.good,fix:L.focus.fix},{ok:direct[0],good:direct[1],fix:direct[2]},
     {ok:RE.reason.test(s),good:'有原因（because / so）',fix:'加一句原因：<b>…because…</b>。考官最想聽原因，咁先傾得落去。'},
     {ok:n>=14,good:'講得夠長（兩句或以上）',fix:'最少講兩至三句：<b>答案 → 原因 → 例子</b>。一句太短，考官冇嘢同你傾。'}];
-   const pass=checks.filter(c=>c.ok).length,first=checks.find(c=>!c.ok);results[k]=Math.max(results[k]||0,pass*25);
-   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${checks.filter(c=>c.ok).map(c=>`<div>✅ ${c.good}</div>`).join('')}
+   const {pass,first,okList,ok}=gate(t,[it.q,it.model,VOCAB.life,VOCAB[L.id]||'',...L.qa.map(y=>y.q+' '+y.ans),...L.own.map(y=>y.q+' '+y.model)],checks),tn=tryN(k);results[k]=Math.max(results[k]||0,pass*25);
+   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}
    <div class="fb ${first?'':'good'}">${first?`<b>最重要改善位：</b>${first.fix}`:'好叻！呢個答案已經有考試要嘅嘢。'}</div>${model}
-   <div class="row">${first?'<button class="sec" id="again">🎤 用改善位再答一次</button>':''}<button id="nx">下一題 ▶</button></div>`;
-   $('#pm').onclick=()=>say(it.model,other(w));const a=$('#again');if(a)a.onclick=()=>own();$('#nx').onclick=()=>{clear(k);next()}},'🎤 再答一次');
+   ${ok?'':`<div class="status">要有 <b>3/4</b> 或以上、答啱題目先去下一題（第 ${tn} 次）。${tn>=3?'可以<b>遲啲再練</b>。':''}</div>`}
+   <div class="row">${ok?(first?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(tn>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
+   $('#pm').onclick=()=>say(it.model,other(w));const a=$('#again');if(a)a.onclick=()=>{autoMic=true;own()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
  function finish(){
   const vals=Object.values(results),avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
@@ -297,6 +342,7 @@ function lesson(L){
 /* ---------- Topic ---------- */
 const TQ=["Tell me about {p}.","You've written '{o}' on your form. Can you tell me more about that?","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you explain {p} to me?"];
 TQ.push(...(window.TQ_MORE||[]));
+const JOBQ=[["What do you do?","你做咩工作？","I work as a {job} at {a care home}. / I'm a {job}."],["What does a normal day look like for you?","你平時一日點過？","I usually start at {eight}. First I {…}, then I {…}."],["How long have you worked there?","你喺度做咗幾耐？","I've worked there for {three years}. / since {2022}."],["What do you like most about your job?","你最鍾意份工邊樣？","What I like most is {…} because {…}."],["What's the hardest part of your job?","份工最難係咩？","The hardest part is {…}, so I {…}."],["What would you like to do in the future?","你將來想做咩？","I'm going to {…}. / I hope to {…} because {…}."]];
 const FOLLOW=["Why do you say that?","Can you give me an example?","Can you tell me a bit more about that?","Really? Why is that?","Oh, interesting. Tell me more."];
 const ASKREPLY_BASE=["Good question! Yes, I do, actually. I really enjoy it.","Oh, not very often, but I'd like to. Thanks for asking.","Yes, I have. It was a few years ago, and I loved it.","Hmm, I usually just relax at home, to be honest.","That's a nice question. I think it's very important."];
 const ASKREPLY=[...ASKREPLY_BASE,...(window.ASKREPLY_MORE||[])];FOLLOW.push(...(window.FOLLOW_MORE||[]));
@@ -313,23 +359,28 @@ function lc(p){p=String(p).trim().replace(/[.!?]+$/,'');p=/^I\b/.test(p)?p:p.cha
  return p.replace(/\bI've\b/g,"you've").replace(/\bI'm\b/g,"you're").replace(/\bI\b/g,'you').replace(/\b[Mm]y\b/g,'your').replace(/\bmine\b/g,'yours').replace(/\bme\b/g,'you').replace(/\bmyself\b/g,'yourself')}
 function topicPage(){const T=getTopic();
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a> · Part 1</div><h1>準備你嘅 Topic</h1>
- <div class="card">${jam('揀一個你好熟、有嘢講嘅題目：你份工、興趣、屋企、搬嚟英國嘅經歷都得。寫 <b>5 個短點</b>（唔係句子）。考官會揀最少 4 點問你，次序唔一定。<b>唔好背稿</b>：每點準備 2–3 句同一個例子就夠。')}
+ <div class="card">${jam('揀一個你好熟、有嘢講嘅題目：你份工、興趣、屋企、搬嚟英國嘅經歷都得。寫 <b>5 個短點</b>（唔係句子）。考官會就呢 5 點問你（未必問晒），次序唔一定。<b>唔好背稿</b>：每點準備 2–3 句同一個例子就夠。')}
  <label><b>題目 Topic</b><input type="text" id="tt" value="${esc(T.topic)}" placeholder="e.g. My job as a care worker"></label>
  ${T.pts.map((p,i)=>`<label style="display:block;margin-top:10px">第 ${i+1} 點<input type="text" class="tp" value="${esc(p)}" placeholder="e.g. A normal day"></label>`).join('')}
  <p class="mute" style="font-size:14px">而家係例子，改成你自己嘅題目。只會儲喺你部機。</p>
+ <details class="fb" style="margin-top:14px"><summary><b>💼 講你份工？考官通常會咁問</b></summary>
+ <p class="zh" style="margin:8px 0">Grade 5 嘅 Conversation 六大題目冇「工作」（佢係 Grade 4 題目），但好多人揀份工做 Topic，考官就會問以下問題。交通、最近經歷都可能講到返工。冇返工可以講讀書或者照顧屋企。</p>
+ ${JOBQ.map(([q,z,a])=>`<div style="margin:10px 0"><b>${esc(q)}</b> <span class="zh">${esc(z)}</span><br><span style="color:var(--mint)">${esc(a).replace(/\{([^}]*)\}/g,'<u>$1</u>')}</span></div>`).join('')}
+ </details>
  <div class="row"><button id="go">${canMic()?'🎤 開始練 Topic':'睇考官會點問'}</button></div></div>`;
  $('#go').onclick=()=>{const nt={topic:$('#tt').value.trim()||T.topic,pts:[...document.querySelectorAll('.tp')].map((x,i)=>x.value.trim()||T.pts[i])};LS('topic',nt);topicRun(nt)};
 }
 function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let i=0,sc=[],asked=false;const w=exWho('f');
- const draw=()=>{const p=pts[i],q=pick(TQ).replace('{p}',lc(p.p)).replace('{o}',p.p);
+ const job=/\b(job|work|career|nurse|carer|driver|chef|cleaner|teacher)\b/i.test(T.topic),jq=shuffle(JOBQ.map(x=>x[0]));
+ const draw=()=>{const p=pts[i],q=job&&i%2===1&&jq.length?jq.pop():pick(TQ).replace('{p}',lc(p.p)).replace('{o}',p.p);
   app.innerHTML=`<div class="mute"><a href="#topic">← 改 Topic</a></div><h1>${esc(T.topic)}</h1><div class="steps">${pts.map((x,n)=>`<i class="${n<i?'done':n===i?'on':''}"></i>`).join('')}<i class="${i>=pts.length?'on':''}"></i></div>
   <div class="card"><div class="mute">${exName(w)}問（第 ${p.i+1} 點）：</div><p class="en">“${esc(q)}”</p>
   <div class="row"><button class="sec" id="play">🔊 再聽</button>${canMic()?'<button class="mic" id="mic">🎤 回答</button>':''}<button class="sec" id="nx">下一點 ▶</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
   setTimeout(()=>say(q,w),300);$('#play').onclick=()=>say(q,w);$('#nx').onclick=()=>{i++;i<pts.length?draw():askPart()};
   if(canMic())$('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length;
    const checks=[{ok:n>=20,good:'講得夠長',fix:'每點講 2–3 句：<b>係咩 → 點解 → 一個例子</b>。'},{ok:RE.reason.test(s),good:'有原因',fix:'加 <b>because…</b> 講原因。'},{ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s),good:'用到過去 / 完成 / 將來式',fix:'加一句過去經歷（<b>Last year I…</b>）或者計劃（<b>Next year I\'m going to…</b>）。'},{ok:conf===0||conf>=.55,good:'講得清楚',fix:'講慢啲、每個字尾講清楚。'}];
-   const pass=checks.filter(c=>c.ok).length,first=checks.find(c=>!c.ok);sc[i]=pass*25;
-   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${checks.filter(c=>c.ok).map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢點講得好完整。'}</div>`;
+   const {pass,first,okList}=gate(t,[q,T.topic,...T.pts,VOCAB.life],checks);sc[i]=Math.max(sc[i]||0,pass*25);
+   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢點講得好完整。'}</div>`;
    if(Math.random()<.5){const f=pick(RE.past.test(s)&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);setTimeout(()=>{$('#res').insertAdjacentHTML('beforeend',`<div class="mute" style="margin-top:10px">考官追問：</div><p class="en" style="font-size:20px">“${f}”</p><p class="zh">真試考官會咁追問。再撳 🎤 答多一兩句。</p>`);say(f,w)},600)}},'🎤 再答');};
  const askPart=()=>{app.innerHTML=`<h1>${esc(T.topic)}</h1><div class="card">${jam('Topic 部分完之前，<b>你要問考官最少一條問題</b>。例如：<b>Do you like your job?</b> / <b>Have you ever been to …?</b>')}
   <div class="row">${canMic()?'<button class="mic" id="mic">🎤 問考官</button>':''}<button class="sec" id="done">完成</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
@@ -353,7 +404,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  ${notReady?`<div class="status">你仲有 ${notReady} 課未練。建議練完先做，不過想試吓水溫都得。</div>`:''}
  ${canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
  <p class="mute" style="font-size:15px">準備：安靜地方 · 你嘅 Topic（${esc(getTopic().topic)}）· 唔好睇稿。呢個係練習評估，唔係 Trinity 官方分數。</p>
- <div class="status" id="aist">檢查緊 AI 考官…</div>
+ <div class="status" id="aist">檢查緊 AI 考官…</div><p class="privacy">🔒 我哋唔會錄低你把聲，連線加密。考試文字只用嚟評分，我哋唔會保存。<a href="/privacy/">私隱</a></p>
  <div class="row">${canMic()?'<button id="go">開始模擬試 ▶</button>':''}<a class="btn sec" href="#topic">改 Topic</a></div></div>${voicePicker()}`;
  bindVoice();const g=$('#go');if(g)g.onclick=mockRun;
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'
@@ -383,7 +434,7 @@ function mockRun(){
  <div class="mute" id="part" style="margin-top:10px"></div><div class="sub" id="sub"></div>
  <div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="askbtn">🙋 我想問考官</button><button class="sec" id="cc">字幕</button></div>
  <div class="heard" id="out"></div><div class="mute" style="font-size:14px">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div>
- <div class="row"><button class="sec" id="quit">結束模擬試</button></div>`;
+ <div class="row" data-stay><button class="sec" id="quit">結束模擬試</button></div>`;
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(media&&media.still)vc.querySelector('.face').innerHTML=`<img src="${media.still}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
  let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').style.visibility=showCC?'visible':'hidden'};
@@ -538,8 +589,8 @@ function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
     {ok:RE.reason.test(s),good:'有原因（because / so）',fix:'加一句原因：<b>…because…</b>。'},
     {ok:n>=14,good:'講得夠長',fix:'講 2–3 句：<b>答案 → 原因 → 例子</b>。'},
     {ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s)||RE.pref.test(s),good:'用到 Grade 5 文法',fix:'加一句過去（<b>Last year I…</b>）、經驗（<b>I\'ve…</b>）或者計劃（<b>I\'m going to…</b>）。'}];
-   const pass=checks.filter(c=>c.ok).length,first=checks.find(c=>!c.ok);sc[i]=pass*25;
-   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${checks.filter(c=>c.ok).map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢個答案有齊考試要嘅嘢。'}</div>`},'🎤 再答');};
+   const {pass,first,okList}=gate(t,[x.q,x.sub.t,VOCAB.life,VOCAB[x.sub.id]||'',...subjectPool(x.sub.id).map(y=>y.q),...((LESSONS.find(l=>l.id===x.sub.id)||{}).own||[]).map(y=>y.model)],checks);sc[i]=Math.max(sc[i]||0,pass*25);
+   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢個答案有齊考試要嘅嘢。'}</div>`},'🎤 再答');};
  const fin=()=>{const v=sc.filter(x=>typeof x==='number'),avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
   app.innerHTML=`<h1>題庫練完</h1><div class="card">${avg!==null?`<p>今次：<span class="score">${avg}%</span></p>`:''}${jam(v.length<qs.length?'有題目你冇開口答。<b>唔練習係學唔識㗎</b>，方便嘅時候再嚟。':'好！下次會抽其他題目，你未聽過嘅先出。')}
   <div class="row"><button id="again">再抽 ${qs.length} 題</button><a class="btn sec" href="#bank">揀第二個題目</a><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=()=>bankPage(sid)};
@@ -547,7 +598,29 @@ function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
 }
 
 /* ---------- router ---------- */
-function route(){try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);
+// Fixed action bar: the current screen's main buttons always sit in the same place at the bottom.
+const dock=$('#dock'),din=dock.querySelector('.in'),dold=document.createElement('div');dold.hidden=true;dock.appendChild(dold);
+let dockMO;
+function syncDock(recs){
+ dockMO.disconnect();
+ if(recs&&recs.some(r=>r.target===app&&r.type==='childList')){din.innerHTML='';dold.innerHTML=''}
+ const rows=[...app.querySelectorAll('.row:not([data-stay])')].filter(r=>r.children.length&&!r.closest('.hide,[hidden]'));
+ const r=rows[rows.length-1];
+ if(r){
+  const keep=[],move=[];[...r.children].forEach(el=>(/^\s*🔊/.test(el.textContent)&&!el.classList.contains('mic')?keep:move).push(el));
+  if(move.length){
+   [...din.children].forEach(el=>dold.appendChild(el));
+   move.forEach(el=>{if(el.id)[...dold.querySelectorAll('#'+CSS.escape(el.id))].forEach(o=>o.remove());din.appendChild(el)});
+   [...app.querySelectorAll('.row:not([data-stay])')].forEach(x=>{if(x!==r&&![...x.children].length)x.remove()});
+  }
+  if(keep.length){r.className='tools'}else if(!r.children.length)r.remove();
+ }
+ din.className='in n'+din.children.length;
+ dock.classList.toggle('off',!din.children.length);
+ dockMO.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+}
+dockMO=new MutationObserver(syncDock);dockMO.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+function route(){try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  const L=LESSONS.find(l=>l.id===h);
  if(L)return lesson(L);if(h==='intro')return intro();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();if(h==='bank')return bankPage();if(h.startsWith('bank-'))return bankPage(h.slice(5));
  if(h==='home'&&!LS('introSeen')&&!Object.keys(P.lessons).length&&location.hash!=='#home')return intro();
