@@ -1,5 +1,10 @@
 # Jaemi Pay API
 
+> **21 Dec 2026 upgrade:** a ledger database (Durable Object + SQLite) with a hash-chained audit log, a full admin at
+> `/lab/admin/` (orders, partial refunds, disputes, subscriptions, customers, products, promo codes, paid content,
+> AI switch, reports, staff roles), 13 AI providers behind one switch, scheduled reports and a nightly check against
+> Stripe that repairs missed payments and refunds. See **Admin v2** below.
+
 One payment and access system for **every** Jaemi course on **every** Jaemi site (B1/B2, driving,
 Life in the UK, anything added later). It runs at **https://api.jaemispace.com**.
 
@@ -96,8 +101,122 @@ curl -X PUT https://api.jaemispace.com/v1/admin/ai-config -H "Authorization: Bea
 Or with the terminal: `npx wrangler kv namespace create JPAY` (put the id in `wrangler.jsonc`),
 `npx wrangler secret put STRIPE_SECRET_KEY` (and the other two), `npx wrangler deploy`.
 
+## Admin v2 (ledger, audit, reports, roles)
+
+**Ledger.** `src/ledger.js` is one Durable Object with its own SQLite database (free plan OK, created by `wrangler deploy`
+from the `migrations` block). It holds orders, refunds, disputes, subscriptions, access (with where each access came
+from and when it ends), members, staff, saved reports and the audit log. Each operation is one SQLite transaction and
+requests run one at a time, so a webhook racing the learner's confirm call, or a replayed webhook, is recorded once.
+Old KV records (`sess:`, `ent:`, `pending:`) are imported automatically on the first request.
+
+**Cases handled.** One course, bundles, an all-site pass, subscriptions (monthly/yearly, access until period end + 3
+grace days), time-limited gifts, gifts by email before sign-up (claimed only with a verified email), full and partial
+refunds (choose: remove access / keep / only if fully refunded), refunds made in the Stripe dashboard, disputes (access
+on hold → restored if won → removed if lost), price changes and archiving, promo codes by course, several courses, site
+or everything, %/£, single-use, expiry, first purchase only, minimum spend, subscription durations.
+
+**Audit log.** Every payment, refund, dispute, access change, setting, upload, AI switch change, failed admin key and
+report, with who, when and IP. Each entry stores SHA-256(previous hash + its content): `GET /v1/admin/audit/verify`
+proves nothing was edited or deleted. CSV export.
+
+**Roles.** `ADMIN_KEY` = owner. The owner makes staff keys (finance, support, viewer); only their SHA-256 is stored.
+20 wrong keys an hour from one IP are blocked. Admin writes accept `Idempotency-Key`, and Stripe refunds use Stripe
+idempotency keys, so a double click never refunds twice.
+
+**Reports.** `POST /v1/admin/reports/run {kind: summary|reconcile, period | from+to, site}`; CSV at
+`/v1/admin/reports/<id>.csv`. Cron (06:10 UTC daily) runs the schedules in admin > Reports: by default a daily check
+against Stripe (repairs missing orders/refunds, flags anything else), daily and weekly and monthly summaries. Delivery:
+saved in admin, plus optional secret `REPORT_WEBHOOK_URL` (Slack/Discord/Google Chat/Teams) and optional email
+(`send_email` binding `REPORT_EMAIL`).
+
+**AI providers.** `src/ai.js`: anthropic, openai, gemini, workers-ai, mistral, groq, deepseek, xai, openrouter, together,
+fireworks, cerebras, custom (any OpenAI-compatible URL), off. Chains fall back on errors/limits. Per-provider monthly call
+caps and $ budgets, editable prices for cost estimates, a Test button, usage by model. The free-learner overflow cap
+can only be raised with an explicit confirmation.
+
+**Stripe webhook events** to tick: checkout.session.completed, checkout.session.async_payment_succeeded,
+checkout.session.async_payment_failed, charge.refunded, charge.refund.updated, charge.dispute.created,
+charge.dispute.updated, charge.dispute.closed, customer.subscription.created, customer.subscription.updated,
+customer.subscription.deleted, invoice.paid, invoice.payment_failed.
+
 ## Tests
 
-`node --test test/api.test.mjs` runs the whole flow offline with a fake Stripe and fake sign-in tokens:
+`node --test test/*.test.mjs` (31 tests) runs the whole flow offline, with the real ledger on Node's SQLite, with a fake Stripe and fake sign-in tokens:
 products, bundles, all-site pass, checkout, confirm, webhook signature, locked content, promo-code scopes,
 grants by email, path and CORS checks.
+
+## Mock exam voice and face (B1)
+
+- `POST /v1/mock/tts {text, voice:"m"|"f", rate:"-10%"|"0"|"+10%"}` → `audio/mpeg` (Azure Speech neural voices: m = en-GB-RyanNeural
+  "Michael", f = en-GB-SoniaNeural "Helen"; change in admin > Setup). Send the `x-jaemi-mock-pass` header. Cached in KV by
+  SHA-256(provider + voice + rate + text). Caps count new audio only: `TTS_CHARS_PER_DAY` per learner (3000) and
+  `TTS_CHARS_PER_MONTH` overall (300000, well under Azure F0's free 500k a month; the whole SSML body is counted to be safe).
+  Over a cap: 429 `tts_daily_limit` / `tts_monthly_limit`, and the page uses the device voice. Secret `AZURE_SPEECH_KEY`,
+  var `AZURE_SPEECH_REGION` (uksouth).
+- `POST /v1/mock/simli-session {voice}` → `{session_token, face, max_seconds}`. **Off** until the owner switches it on in
+  admin > Setup (setting `simli_enabled`). Caps: `SIMLI_SESSIONS_PER_DAY` (2), `SIMLI_SESSIONS_PER_MONTH` (200),
+  `SIMLI_MAX_SECONDS` (900). Secrets/vars: `SIMLI_API_KEY`, `SIMLI_FACE_M`, `SIMLI_FACE_F`. The key never reaches the browser.
+- Never raise these caps without Jaemi's OK. Usage shows in admin > AI switch (providers google-tts and simli).
+- **Early warnings:** when Google TTS (or Simli) passes 70% and again 80% of its monthly cap (`USAGE_ALERT_STEPS`), one alert per
+  threshold per month goes to the "Send warnings to" address in admin > Setup (needs the Cloudflare `send_email` binding
+  `REPORT_EMAIL` with that address verified in Email Routing) and to `REPORT_WEBHOOK_URL` if set. It is also in the audit log
+  (`usage.alert`) and admin > Setup shows this month's use. The 900k-character hard stop is unchanged.
+
+## Mock exam: status, start and abuse guard
+
+The B1 page does this, in order:
+
+1. `GET /v1/mock/status?course=b1` gives `{ai: "full"|"limited"|"simple", tts, resets_at, reason, tier, reports_left, turns_left, can_start, why_not, mocks_left_today, mocks_left_month, robot_check, turnstile_site_key}`. Show the learner what they will get before the mock starts. When `robot_check` is true, render the invisible Turnstile widget with `turnstile_site_key`.
+2. `POST /v1/mock/start {course, turnstile}` counts one mock and gives back `{mock_pass, expires_at, mocks_left_today, mocks_left_month}`. Errors: `robot_check_needed` / `robot_check_failed` (403), `daily_limit` / `monthly_limit` / `ip_daily_limit` (429), `account_blocked` / `bot_blocked` (403).
+3. Every `/v1/examiner/turn`, `/v1/examiner/report`, `/v1/mock/tts` and `/v1/mock/simli-session` call sends the header `x-jaemi-mock-pass: <mock_pass>`. The pass lasts 3 hours. Without it the answer is 403 `mock_pass_needed`.
+
+Default limits (admin > Abuse guard, ledger setting `guard`):
+- Free accounts: 3 mocks a month, 1 a day.
+- Paid accounts: 30 a month, 3 a day.
+- Free mocks from one IP: 6 a day across all accounts. The IP is stored only as a salted hash.
+
+Raising a limit, or switching the robot check off, needs the `confirm_raise_cap` tick.
+
+The examiner's daily turn and report limits and the voice character caps still apply on top of these.
+
+Alerts go through the usual warning channel:
+- An account hits a limit 3 days in a row.
+- One IP has more than 3 accounts in a day.
+- Claude's free overflow cap reaches 70% or 80%.
+- Gemma's daily estimate reaches 70% or 80%, or Gemma is used up.
+- A learner gets the simple examiner, at most once a day.
+
+The bot check refuses known AI crawler and script user agents on `/v1/mock/*`, `/v1/examiner/*` and `/v1/content/*`. Where Cloudflare Bot Management data exists, it also refuses verified bots and bot scores under 30. The public knowledge hub is not served by this Worker, so it is untouched.
+
+Turnstile setup (Jaemi, in Cloudflare > Turnstile, widget mode "Invisible", hostname jaemispace.com):
+- Put the site key, which is public, in `wrangler.jsonc` vars `TURNSTILE_SITE_KEY`.
+- Paste the secret with `wrangler secret put TURNSTILE_SECRET_KEY`.
+- Optional: set `TURNSTILE_HOSTNAMES` (e.g. `jaemispace.com`) to also check the hostname.
+- Optional secret: `IP_HASH_SALT`.
+
+Until the secret is set, mocks start without the robot check, but they are still counted and capped.
+
+## Enrol: one flow for free (beta) and paid courses
+
+On a course page: `JaemiPay.enrol('b1')` opens one sheet. It combines sign-up, sign-in and enrol or payment, with the fewest steps.
+
+**Signed in:** one button.
+- Free beta: `POST /v1/enrol` gives access straight away, with no card and no Stripe call at all, so no fee.
+- Paid: the button goes to Stripe Checkout with the email filled in (Apple Pay / Google Pay). The learner comes back unlocked.
+
+**Not signed in:**
+- The learner ticks 18+/parent, with an optional unticked news box.
+- **Continue with Google** creates or opens the Jaemi Member account and enrols in the same step.
+- **Use email instead** goes to the Jaemi Member page. On the way back, the enrol finishes by itself.
+
+**Ways out:** the quiet "Not now" link at the bottom is always visible. Esc, a tap outside and the Back button also close the sheet. Stripe's cancel returns to the same page and nothing is charged.
+
+**API:**
+- `GET /v1/offer/<course>` (no sign-in) returns `{course, name, mode: "free_beta"|"paid"|"closed", beta_until, product, price}`. No future price is shown during a free beta.
+- `POST /v1/enrol {course, return, lang}` returns `{ok, entitled, mode, until?, already?}` or `{ok, entitled:false, mode:"paid", checkout_url}`. Errors: `verify_email`, `closed`, `no_offer`, `account_blocked`.
+- `GET /v1/me` now also returns `beta: {b1: "<end date>"}`.
+
+**Access and admin:**
+- Free-beta access opens paid lessons until the end date. The AI examiner and the abuse guard still treat these learners as free.
+- A beta learner can still buy the course.
+- Admin > Products > Course offers sets each course to free beta (with an end date), paid (with its product) or closed. A free beta turns into paid by itself after the end date.

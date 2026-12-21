@@ -1,9 +1,10 @@
 // AI examiner for the B1 (Trinity GESE Grade 5) speaking mock.
 // POST /v1/examiner/turn   -> what the examiner says next, reacting to what the learner actually said
 // POST /v1/examiner/report -> A–D per phase with reasons, quotes, corrections and fixes (in the learner's language + English)
-// Uses the Claude API. Models are set by vars EXAMINER_MODEL (live turns) and MARKER_MODEL (report).
+// Which AI answers is set by the admin AI switch (see aiConfig below and ai.js).
 
-const ANTHROPIC = "https://api.anthropic.com/v1/messages";
+import { runChain, splitChain, validSlot, PROVIDERS } from "./ai.js";
+import { ledger } from "./ledger.js";
 
 const SUBJECTS = ["Festivals", "Means of transport", "Special occasions", "Entertainment", "Music", "Recent personal experiences"];
 
@@ -103,7 +104,7 @@ export async function examinerTurn(env, user, b, paid) {
     "", "Conversation so far:", ...hist.map((h) => `${h.r === "e" ? "Examiner" : "Candidate"}: ${h.t}`),
     "", `Candidate just said: "${last || "(nothing)"}"`,
   ];
-  const out = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].turn, paid, TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
+  const out = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].turn, paid, "turn", TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
   return out;
 }
 
@@ -117,26 +118,26 @@ export async function examinerReport(env, user, b, paid) {
     "", "Transcript (E = examiner, C = candidate; [1] = Topic phase, [2] = Conversation phase):",
     ...hist.map((h) => `[${h.p === 2 ? 2 : 1}] ${h.r === "e" ? "E" : "C"}: ${h.t}`),
   ];
-  const r = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].report, paid, REPORT_SYSTEM, lines.join("\n"), REPORT_SCHEMA, 4000, "medium");
+  const r = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].report, paid, "report", REPORT_SYSTEM, lines.join("\n"), REPORT_SCHEMA, 4000, "medium");
   const k = [r.topic.grade, r.conversation.grade].sort().join("");
   r.award = k === "DD" ? "Fail" : /^A[AB]$/.test(k) ? "Distinction" : /^(AC|BB|BC)$/.test(k) ? "Merit" : "Pass";
   return r;
 }
 
-// Daily limits so a bill can't run away: KV counter per member per day.
+export const dailyLimit = (env, kind, paid) => kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 6) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 200) : +(env.TURNS_PER_DAY_FREE || 40));
+
+// Daily limits so a bill can't run away: an atomic counter per member per day in the ledger.
 export async function spendGuard(env, user, kind, paid) {
   const day = new Date().toISOString().slice(0, 10);
-  const key = `use:${kind}:${user.uid}:${day}`;
-  const n = +((await env.JPAY.get(key)) || 0);
-  const lim = kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 6) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 200) : +(env.TURNS_PER_DAY_FREE || 40));
-  if (n >= lim) { const e = new Error(paid ? "今日嘅 AI 模擬試已經用完，聽日再嚟。" : "免費 AI 模擬試今日已經用完。報名課程可以每日做更多次。"); e.status = 429; e.code = "daily_limit"; throw e; }
-  await env.JPAY.put(key, String(n + 1), { expirationTtl: 172800 });
+  const lim = dailyLimit(env, kind, paid);
+  const t = await ledger(env).take({ key: `use:${kind}:${user.uid}:${day}`, limit: lim, ttl_s: 172800 });
+  if (!t.ok) { const e = new Error(paid ? "今日嘅 AI 模擬試已經用完，聽日再嚟。" : "免費 AI 模擬試今日已經用完。報名課程可以每日做更多次。"); e.status = 429; e.code = "daily_limit"; throw e; }
 }
 
 /* ---- the switch: which AI runs for free and for paying learners ----
-   Stored in KV (cfg:ai), changed with PUT /v1/admin/ai-config. Each slot is "provider:model".
-   Providers: anthropic (Claude), gemini (Google, PAID plan only: the free tier is not allowed for UK/EU users),
-   workers-ai (Cloudflare, free daily allowance, then $0.011 per 1,000 neurons), off (simple examiner only). */
+   Stored in KV (cfg:ai), changed with PUT /v1/admin/ai-config. Each slot is "provider:model" or a chain
+   "a, b, c" (see ai.js for every provider: anthropic, openai, gemini, workers-ai, mistral, groq, deepseek,
+   xai, openrouter, together, fireworks, cerebras, custom, off). */
 export const AI_DEFAULTS = {
   // Free learners (Jaemi, 20 Dec: Gemma 4 is the LAST option): Claude Haiku first, capped each month
   // (overflow_calls_per_month), then Gemma 4 on Cloudflare's free daily allowance (~30 mocks/day).
@@ -144,10 +145,6 @@ export const AI_DEFAULTS = {
   free: { turn: "anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it", report: "anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it" },
   paid: { turn: "anthropic:claude-haiku-5-5", report: "anthropic:claude-sonnet-5-5" },
 };
-// A slot is one "provider:model" or a fallback chain "a, b, c": tried in order until one answers.
-const ONE_RE = /^(off|anthropic:[a-z0-9.-]{3,60}|gemini:[a-z0-9.-]{3,60}|workers-ai:@cf\/[A-Za-z0-9._\/-]{3,100})$/;
-const splitChain = (v) => String(v).split(",").map((x) => x.trim()).filter(Boolean);
-const validSlot = (v) => { const a = splitChain(v); return a.length > 0 && a.length <= 4 && a.every((x) => ONE_RE.test(x)); };
 export async function aiConfig(env) {
   const c = (await env.JPAY.get("cfg:ai", "json")) || {};
   return { free: { ...AI_DEFAULTS.free, ...(c.free || {}) }, paid: { ...AI_DEFAULTS.paid, ...(c.paid || {}) },
@@ -158,7 +155,7 @@ export async function setAiConfig(env, b) {
   for (const tier of ["free", "paid"]) for (const slot of ["turn", "report"]) {
     const v = b && b[tier] && b[tier][slot];
     if (v === undefined) continue;
-    if (!validSlot(v)) { const e = new Error(`${tier}.${slot}: use "off", "anthropic:<model>", "gemini:<model>" or "workers-ai:@cf/<model>", or up to 4 of them separated by commas.`); e.status = 400; e.code = "bad_ai_config"; throw e; }
+    if (!validSlot(v)) { const e = new Error(`${tier}.${slot}: use "off" or "provider:model" (e.g. anthropic:claude-haiku-5-5, openai:gpt-5-mini, workers-ai:@cf/...), or up to 6 of them separated by commas. Providers: ${Object.keys(PROVIDERS).join(", ")}.`); e.status = 400; e.code = "bad_ai_config"; throw e; }
     cur[tier][slot] = splitChain(v).join(", ");
   }
   if (b && b.overflow_calls_per_month !== undefined) {
@@ -171,78 +168,10 @@ export async function setAiConfig(env, b) {
 }
 export async function aiUsage(env) {
   const m = new Date().toISOString().slice(0, 7);
-  return { month: m, overflow_calls: +((await env.JPAY.get(`ovf:${m}`)) || 0), limit: (await aiConfig(env)).overflow_calls_per_month };
+  return { month: m, overflow_calls: (await ledger(env).peek({ key: "ovf:" + m })).n, limit: (await aiConfig(env)).overflow_calls_per_month };
 }
 
-// Try each model of the chain. In the FREE tier every paid provider counts against the monthly overflow cap.
-async function aiChain(env, slot, paid, ...args) {
-  const chain = splitChain(slot); let last;
-  for (let i = 0; i < chain.length; i++) {
-    const spec = chain[i], costs = !paid && !spec.startsWith("workers-ai:") && spec !== "off";
-    if (spec.startsWith("anthropic:") && !env.ANTHROPIC_API_KEY) { last = aiErr("ai_error"); continue; }
-    if (spec.startsWith("gemini:") && !env.GEMINI_API_KEY) { last = aiErr("ai_error"); continue; }
-    if (costs) {
-      const m = new Date().toISOString().slice(0, 7), key = `ovf:${m}`;
-      const n = +((await env.JPAY.get(key)) || 0), lim = (await aiConfig(env)).overflow_calls_per_month;
-      if (n >= lim) { last = aiErr("free_ai_used_up"); continue; }
-      await env.JPAY.put(key, String(n + 1), { expirationTtl: 40 * 86400 });
-    }
-    try { return await ai(env, spec, ...args); }
-    catch (e) { last = e; if (!(e.status >= 429) || i === chain.length - 1) break; }
-  }
-  throw last || aiErr("ai_error");
-}
-
-async function ai(env, spec, system, user, schema, maxTokens, effort) {
-  const i = spec.indexOf(":"), provider = i < 0 ? spec : spec.slice(0, i), model = spec.slice(i + 1);
-  if (provider === "off") { const e = new Error("AI examiner is switched off."); e.status = 503; e.code = "ai_off"; throw e; }
-  if (provider === "gemini") return gemini(env, model, system, user, schema, maxTokens);
-  if (provider === "workers-ai") return workersAi(env, model, system, user, schema, maxTokens);
-  return claude(env, model, system, user, schema, maxTokens, effort);
-}
-
-async function gemini(env, model, system, user, schema, maxTokens) {
-  if (!env.GEMINI_API_KEY) { const e = new Error("Gemini is not set up."); e.status = 503; e.code = "ai_not_configured"; throw e; }
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": String(env.GEMINI_API_KEY).trim() },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: "user", parts: [{ text: user }] }],
-      generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens: maxTokens } }),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) { console.error("gemini", r.status, JSON.stringify(j).slice(0, 500)); throw aiErr("ai_error"); }
-  const text = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || "").join("");
-  return parseAi(text);
-}
-
-async function workersAi(env, model, system, user, schema, maxTokens) {
-  if (!env.AI) { const e = new Error("Cloudflare AI is not set up."); e.status = 503; e.code = "ai_not_configured"; throw e; }
-  let out;
-  try { out = await env.AI.run(model, { messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: schema }, max_tokens: maxTokens }); }
-  catch (e) { console.error("workers-ai", e && e.message); throw aiErr(/limit|quota|neuron/i.test(String(e && e.message)) ? "free_ai_used_up" : "ai_error"); }
-  const res = out && out.response !== undefined ? out.response : out;
-  return typeof res === "string" ? parseAi(res) : res;
-}
-
-function aiErr(code) { const e = new Error(code === "free_ai_used_up" ? "今日免費 AI 考官用完，聽日再試，或者報名課程用全日 AI 考官。" : "The AI examiner is busy. Please try again."); e.status = code === "free_ai_used_up" ? 429 : 502; e.code = code; return e; }
-function parseAi(text) { try { return JSON.parse(String(text).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch { const e = new Error("The AI examiner gave a bad answer. Please try again."); e.status = 502; e.code = "ai_bad_json"; throw e; } }
-
-async function claude(env, model, system, user, schema, maxTokens, effort) {
-  if (!env.ANTHROPIC_API_KEY) { const e = new Error("AI examiner is not switched on yet."); e.status = 503; e.code = "ai_not_configured"; throw e; }
-  const r = await fetch(ANTHROPIC, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-api-key": String(env.ANTHROPIC_API_KEY).trim(), "anthropic-version": "2026-10-21" },
-    body: JSON.stringify({
-      model, max_tokens: maxTokens, system,
-      messages: [{ role: "user", content: user }],
-      output_config: { effort, format: { type: "json_schema", schema } },
-    }),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) { console.error("anthropic", r.status, JSON.stringify(j).slice(0, 500)); const e = new Error("The AI examiner is busy. Please try again."); e.status = 502; e.code = "ai_error"; throw e; }
-  if (j.stop_reason === "refusal" || j.stop_reason === "max_tokens") { const e = new Error("The AI examiner couldn't answer. Please try again."); e.status = 502; e.code = "ai_" + j.stop_reason; throw e; }
-  const text = (j.content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
-  try { return JSON.parse(text); } catch { const e = new Error("The AI examiner gave a bad answer. Please try again."); e.status = 502; e.code = "ai_bad_json"; throw e; }
-}
+const aiChain = async (env, slot, paid, kind, ...args) => runChain(env, slot, { tier: paid ? "paid" : "free", kind, overflowLimit: (await aiConfig(env)).overflow_calls_per_month }, ...args);
 
 function cleanHistory(h, max = 40) {
   return (Array.isArray(h) ? h : []).slice(-max).map((x) => ({ r: x && x.r === "e" ? "e" : "c", p: x && x.p === 2 ? 2 : 1, t: clip(x && x.t, 600) })).filter((x) => x.t);

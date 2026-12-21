@@ -1,26 +1,43 @@
-// Jaemi Pay API: one payment and access system for every Jaemi course, on every Jaemi site.
+// Jaemi Pay API: one payment, access and admin system for every Jaemi site (Education, Robot Guide, Shop, later ones).
 //
-// - Sign-in: the one Jaemi Member account (Firebase project jaemi-member). Every call except
+// - Sign-in: the one Jaemi Member account (Firebase project jaemi-member). Every learner call except
 //   /v1/catalog sends "Authorization: Bearer <Firebase ID token>".
-// - Payment: Stripe Checkout. Products are ordinary Stripe products whose metadata
-//   "jaemi_courses" says what they unlock: "b1", "b1,b2" (a bundle) or "*" (the whole site).
-//   The price's lookup_key is the name pages use, e.g. course_b1, bundle_b1_b2, pass_all.
-// - Promo codes: Stripe promotion codes. A code can cover one course, several, or the whole site,
-//   be single-use, expire, or be 100% off (private codes for family and friends).
-// - Access: entitlements are kept in KV (ent:<uid>). Paid lesson files are kept in the same KV
-//   (c:<course>/<file>), never in the public GitHub repo, and served only to people who have access.
+// - Payment: Stripe Checkout. Products are ordinary Stripe products whose metadata "jaemi_courses" says what
+//   they unlock ("b1", a bundle "b1,b2", or "*" for everything) and "jaemi_site" which site sells them.
+//   One-off prices sell lifetime access; recurring prices are subscriptions (access while paid).
+// - The ledger (src/ledger.js, a Durable Object with SQLite) is the source of truth for orders, refunds,
+//   disputes, subscriptions, access, staff, reports and the hash-chained audit log.
+// - Paid lesson files live in KV (c:<course>/<file>), never in the public GitHub repo.
 //
-// Bindings: KV namespace JPAY. Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY.
-// Vars: FIREBASE_PROJECT (default jaemi-member), ALLOWED_ORIGINS (comma list), RETURN_HOSTS (comma list).
+// Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
+// Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage } from "./examiner.js";
+import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
+import { ledger, Ledger } from "./ledger.js";
+import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
+import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
+import { sha256hex } from "./sha256.js";
+import { mockTts, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
 
-const VERSION = "2026-12-20";
+export { Ledger };
+
+const VERSION = "2026-12-21";
 const STRIPE = "https://api.stripe.com/v1";
 const JWKS = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const DEF_ORIGINS = "https://jaemispace.com,https://www.jaemispace.com,https://jaemi.uk,https://www.jaemi.uk";
 const COURSE_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._\/-]{0,199}$/;
+const SITE_RE = /^[a-z0-9][a-z0-9-]{0,29}$/;
+
+// The Stripe events the webhook understands (add these in Stripe > Developers > Webhooks).
+export const WEBHOOK_EVENTS = [
+  "checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed",
+  "charge.refunded", "charge.refund.updated",
+  "charge.dispute.created", "charge.dispute.updated", "charge.dispute.closed",
+  "customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted",
+  "invoice.paid", "invoice.payment_failed",
+];
 
 export default {
   async fetch(req, env, ctx) {
@@ -34,71 +51,208 @@ export default {
     } catch (e) {
       const status = e.status || 500;
       if (status >= 500) console.error(e && e.stack || e);
-      return json({ error: e.code || "server_error", message: status >= 500 ? "Something went wrong. Please try again." : e.message }, status, cors);
+      return json({ error: e.code || "server_error", message: status >= 500 && !e.code ? "Something went wrong. Please try again." : e.message }, status, cors);
     }
+  },
+  // Cron (wrangler.jsonc "triggers"): scheduled reports and the nightly check against Stripe.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runSchedules(env, deps, new Date(event.scheduledTime || Date.now())).catch((e) => console.error("schedules", e && e.stack || e)));
   },
 };
 
 async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "") || "/";
   const m = req.method;
-  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay",
-    // Which settings exist (yes/no only, never values), so setup problems are easy to spot.
-    setup: { stripe: !!env.STRIPE_SECRET_KEY, stripe_test_mode: String(env.STRIPE_SECRET_KEY || "").trim().startsWith("sk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(), admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY } });
-  if (p === "/v1/catalog" && m === "GET") return json(await catalog(env, url.searchParams.get("fresh") === "1"));
+  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay", setup: setupFlags(env) });
+  if (p === "/v1/catalog" && m === "GET") return json(await catalog(env, url.searchParams.get("fresh") === "1", url.searchParams.get("site")));
   if (p === "/v1/webhook" && m === "POST") return webhook(req, env);
-  if (p.startsWith("/v1/admin/")) { requireAdmin(req, env); return admin(req, env, url, p.slice(10), m); }
+  if (p.startsWith("/v1/admin/")) return admin(req, env, url, p.slice(10), m);
 
+  const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
+  if (of && m === "GET") return json(await offer(env, of[1]));
   const user = await requireUser(req, env);
+  if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
   if (p === "/v1/me" && m === "GET") return json(await me(env, user));
   if (p === "/v1/checkout" && m === "POST") return json(await checkout(env, user, await body(req)));
   if (p === "/v1/confirm" && m === "POST") return json(await confirm(env, user, await body(req)));
   if (p === "/v1/purchases" && m === "GET") return json(await purchases(env, user));
   if (p === "/v1/refund" && m === "POST") return json(await selfRefund(env, user, await body(req)));
+  if (p === "/v1/portal" && m === "POST") return json(await portal(env, user, await body(req)));
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
     const kind = p.endsWith("report") ? "report" : "turn";
     const b = await body(req), course = COURSE_RE.test(b.course || "") ? b.course : "b1";
-    const paid = hasCourse(await getEnt(env, user.uid), course);
-    await spendGuard(env, user, kind, paid);
-    return json(kind === "turn" ? await examinerTurn(env, user, b, paid) : await examinerReport(env, user, b, paid));
+    const paid = await ledger(env).has({ uid: user.uid, course, paid_only: true });
+    await guardCheck(env, req, user);
+    try {
+      await spendGuard(env, user, kind, paid);
+      return json(kind === "turn" ? await examinerTurn(env, user, b, paid) : await examinerReport(env, user, b, paid));
+    } catch (e) {
+      // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
+      if (e.code === "daily_limit") await capHit(env, null, user, kind, "day");
+      if (SIMPLE_CODES.includes(e.code)) {
+        await ledger(env).take({ key: "simple:" + new Date().toISOString().slice(0, 10), limit: 1e9, ttl_s: 40 * 86400 });
+        await onceAlert(env, "simple", "day", "Jaemi Pay: a learner got the simple examiner today", `A ${paid ? "paying" : "free"} learner was given the simple (non-AI) examiner today (reason: ${e.code}). This alert is sent once a day.`, { reason: e.code, paid });
+      }
+      throw e;
+    }
+  }
+  if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
+  if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
+  if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
+    await guardCheck(env, req, user);
+    const b = await body(req);
+    try {
+      if (p === "/v1/mock/tts") return await mockTts(env, user, b);
+      return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
+    } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
   }
   const c = p.match(/^\/v1\/content\/([^/]+)\/(.+)$/);
-  if (c && m === "GET") return content(env, user, c[1], decodeURIComponent(c[2]));
+  if (c && m === "GET") { botCheck(req); return content(env, user, c[1], decodeURIComponent(c[2])); }
   throw err(404, "not_found", "No such endpoint.");
+}
+
+/* ---------------- enrol: one flow for free (beta) and paid courses ----------------
+   Setting "offers" (admin > Products > Course offers): {b1: {mode: "free_beta"|"paid"|"closed", until: "2027-01-31",
+   product: "course_b1", name: "B1 speaking"}}. free_beta: signed-in member gets the course until the beta ends, no
+   payment, no card. paid (or the beta is over): the same call returns a Stripe Checkout address. */
+async function offers(env) { return (await ledger(env).getSetting({ k: "offers" })) || {}; }
+function offerState(o, now = Date.now()) {
+  const end = o.until ? Date.parse(o.until + "T23:59:59Z") : 0;
+  const mode = o.mode === "free_beta" && end > now ? "free_beta" : o.mode === "closed" ? "closed" : "paid";
+  return { mode, beta_until: mode === "free_beta" ? new Date(end).toISOString() : null };
+}
+async function offer(env, course) {
+  const o = (await offers(env))[course];
+  if (!o) throw err(404, "no_offer", "This course is not open yet.");
+  const st = offerState(o);
+  let price = null;
+  if (st.mode === "paid" && o.product) { try { const c = await catalog(env, false); const row = c.products.find((x) => x.product === o.product); price = row ? row.price : null; } catch { price = null; } }
+  // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
+  return { course, name: o.name || course, ...st, product: st.mode === "paid" ? o.product || null : null, price };
+}
+async function enrol(env, req, user, b) {
+  const course = String(b.course || "").toLowerCase();
+  if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
+  const o = (await offers(env))[course];
+  if (!o) throw err(404, "no_offer", "This course is not open yet.");
+  const L = ledger(env), st = offerState(o);
+  if (await L.has({ uid: user.uid, course, paid_only: true })) return { ok: true, entitled: true, mode: "paid", already: true };
+  if (st.mode === "closed") throw err(403, "closed", "Enrolment for this course is closed right now.");
+  if (st.mode === "free_beta") {
+    if (!user.email || !user.verified) throw err(403, "verify_email", "Please confirm your email address in Jaemi Member first, then enrol.");
+    if (await L.isBlocked({ uid: user.uid })) throw err(403, "account_blocked", "This account can't enrol right now. Please contact us.");
+    await L.seen({ uid: user.uid, email: user.email, verified: user.verified });
+    const r = await L.enrolBeta({ uid: user.uid, email: user.email, course, until: st.beta_until, ip: req.headers.get("cf-connecting-ip") || "" });
+    return { ok: true, entitled: true, mode: "free_beta", until: r.until, already: r.already };
+  }
+  if (!o.product) throw err(503, "no_product", "This course can't be bought yet.");
+  const r = await checkout(env, user, { product: o.product, return: b.return, lang: b.lang });
+  if (r.already) return { ok: true, entitled: true, mode: "paid", already: true };
+  return { ok: true, entitled: false, mode: "paid", checkout_url: r.url };
+}
+
+const SIMPLE_CODES = ["free_ai_used_up", "ai_off", "ai_not_configured", "ai_cap_reached", "daily_limit"];
+
+// Before a mock starts: which examiner the learner will get, so the page can say so up front.
+// ai: "full" (first choice AI), "limited" (a fallback AI, e.g. Gemma), "simple" (no AI); resets_at: when it gets better.
+async function mockStatus(env, req, user, courseQ) {
+  const L = ledger(env), course = COURSE_RE.test(courseQ || "") ? courseQ : "b1", today = new Date().toISOString().slice(0, 10), month = today.slice(0, 7);
+  const paid = await L.has({ uid: user.uid, course, paid_only: true }), cfg = await aiConfig(env), limits = await aiLimits(env);
+  const tier = paid ? "paid" : "free", resets = [];
+  let ai = "simple", reason = "";
+  const turns = (await L.peek({ key: `use:turn:${user.uid}:${today}` })).n, reports = (await L.peek({ key: `use:report:${user.uid}:${today}` })).n;
+  if (turns >= dailyLimit(env, "turn", paid)) { reason = "learner_daily_limit"; resets.push(nextMidnight()); }
+  else {
+    const chain = splitChain(cfg[tier].turn);
+    for (let i = 0; i < chain.length; i++) {
+      const s = parseSpec(chain[i]); if (!s) continue;
+      if (s.provider === "off") { reason = reason || "ai_off"; break; }
+      if (s.p.key && !env[s.p.key]) continue;
+      if (s.provider === "workers-ai" && !env.AI) continue;
+      const capC = limits.monthly_calls && limits.monthly_calls[s.provider], capU = limits.monthly_budget_usd && limits.monthly_budget_usd[s.provider];
+      if (capC != null || capU != null) { const u = await L.aiMonth({ provider: s.provider }); if ((capC != null && u.calls >= capC) || (capU != null && u.cost_micros >= capU * 1e6)) { reason = "provider_monthly_cap"; resets.push(nextMonth()); continue; } }
+      if (!paid && !s.p.free && (await L.peek({ key: "ovf:" + month })).n >= cfg.overflow_calls_per_month) { reason = "free_monthly_cap"; resets.push(nextMonth()); continue; }
+      if (s.provider === "workers-ai" && ((await L.peek({ key: "wai:out:" + today })).n > 0 || (await L.peek({ key: "wai:" + today })).n >= waiDailyCalls(env))) { reason = "free_daily_allowance"; resets.push(nextMidnight()); continue; }
+      ai = i === 0 ? "full" : "limited"; break;
+    }
+    if (ai === "simple" && !reason) reason = "no_ai_available";
+  }
+  const ttsDay = (await L.peek({ key: `tts:${user.uid}:${today}` })).n, ttsMonth = (await L.peek({ key: `tts:all:${month}` })).n;
+  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < +(env.TTS_CHARS_PER_DAY || 3000) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
+  const g = await mockAllowance(env, req, user, paid);
+  let can_start = true, why_not = "";
+  if (g.blocked) { can_start = false; why_not = "account_blocked"; }
+  else if (g.mocks_left_month <= 0) { can_start = false; why_not = "monthly_limit"; resets.push(nextMonth()); }
+  else if (g.mocks_left_today <= 0) { can_start = false; why_not = "daily_limit"; resets.push(nextMidnight()); }
+  else if (g.ip_full) { can_start = false; why_not = "ip_daily_limit"; resets.push(nextMidnight()); }
+  return { ai, tts, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
+    reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
+    can_start, why_not, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
+}
+
+/* ---------------- admin > APIs: every Jaemi API in one place, with on/off and this month's use ---------------- */
+async function apiHub(env, L) {
+  const f = setupFlags(env), day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7);
+  const ai = await L.aiStats({}), media = await mediaUsage(env), guard = await guardConfig(env), offs = await offers(env), ov = await L.overview();
+  const sum = (pred) => ai.by_model.filter(pred).reduce((a, r) => ({ calls: a.calls + r.calls, errors: a.errors + r.errors, cost_micros: a.cost_micros + r.cost_micros }), { calls: 0, errors: 0, cost_micros: 0 });
+  const peek = async (k) => (await L.peek({ key: k })).n;
+  const g = (id, name, on, what, endpoints, use, needs) => ({ id, name, on, what, endpoints, use, needs: on ? [] : needs });
+  return { version: VERSION, base: "https://api.jaemispace.com/v1", month, apis: [
+    g("pay", "Payments (Stripe)", f.stripe && f.webhook, "Checkout, refunds, subscriptions, promo codes for every Jaemi site.", ["GET /catalog", "POST /checkout", "POST /confirm", "GET /purchases", "POST /refund", "POST /portal", "POST /webhook"],
+      ov.last30.map((c) => ["Last 30 days (" + c.currency.toUpperCase() + ")", c.orders + " orders, " + (c.collected / 100).toFixed(2) + " collected"]).concat([["Paying learners", ov.paying]]), ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]),
+    g("enrol", "Enrol (one sheet: sign-up + sign-in + enrol/pay)", Object.keys(offs).length > 0, "Free beta courses open with no card and no Stripe; paid courses go to Checkout.", ["GET /offer/<course>", "POST /enrol", "GET /me"],
+      [["Courses offered", Object.keys(offs).join(", ") || "none yet"], ["Beta learners", (await L.enrolments({})).enrolments.reduce((a, r) => a + r.active, 0)]], ["a course offer in Products > Course offers"]),
+    g("content", "Paid lessons", f.storage, "Lesson files only paying or beta learners can open.", ["GET /content/<course>/<file>"], [], ["KV storage"]),
+    g("mock", "Mock exam (start, status, abuse guard)", f.ledger, "Counts mocks, robot check, per-IP caps, blocks.", ["GET /mock/status", "POST /mock/start"],
+      [["Robot check", env.TURNSTILE_SECRET_KEY && guard.turnstile ? "on" : "off"], ["Free / paid mocks a month", guard.mocks.free.month + " / " + guard.mocks.paid.month]], ["TURNSTILE_SECRET_KEY (robot check)"]),
+    g("examiner", "AI examiner", f.anthropic || f.workers_ai, "Live examiner turns and the final report, any of 13 AI providers with fallback.", ["POST /examiner/turn", "POST /examiner/report"],
+      [["AI calls this month", sum((r) => r.tier !== "mock").calls], ["Errors", sum((r) => r.tier !== "mock").errors], ["Cost this month", "$" + (sum((r) => r.tier !== "mock").cost_micros / 1e6).toFixed(2)], ["Simple examiner days", await peek("simple:" + day) ? "today: yes" : "today: no"]], ["ANTHROPIC_API_KEY or Cloudflare AI"]),
+    g("voice", "Examiner voice (Azure Speech)", !!env.AZURE_SPEECH_KEY, "British examiner voices, cached; device voice when over the cap.", ["POST /mock/tts"],
+      [["Characters this month", media.tts.used.toLocaleString("en-GB") + " / " + media.tts.cap.toLocaleString("en-GB") + " (" + media.tts.pct + "%)"]], ["AZURE_SPEECH_KEY"]),
+    g("video", "Examiner video (Simli)", f.simli && (await L.getSetting({ k: "simli_enabled" })) === true, "Lip-synced examiner face. Off until payments start.", ["POST /mock/simli-session"],
+      [["Sessions this month", media.simli.used + " / " + media.simli.cap]], ["SIMLI_API_KEY, SIMLI_FACE_M, SIMLI_FACE_F", "switch on in Setup"]),
+    g("reports", "Reports and alerts", f.report_webhook || f.report_email, "Daily/weekly/monthly reports, Stripe check, usage and abuse alerts.", ["admin: /reports, /reports/run, /audit"],
+      [["Send warnings to", media.alert_email_to || "not set"]], ["REPORT_WEBHOOK_URL or the REPORT_EMAIL binding"]),
+    g("admin", "Admin API", f.admin_key_long_enough, "Everything on this page, with roles and a tamper-proof audit log.", ["/admin/* (owner key or staff keys)"], [["Staff keys", (await L.staffList({})).staff.filter((s) => !s.revoked).length]], ["ADMIN_KEY"]),
+  ] };
+}
+
+function setupFlags(env) {
+  const sk = String(env.STRIPE_SECRET_KEY || "").trim();
+  return { stripe: !!sk, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
+    admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
+    report_webhook: !!env.REPORT_WEBHOOK_URL, report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
+}
+
+/* ---------------- old KV records -> ledger (runs once, automatically) ---------------- */
+
+const migrated = new WeakSet();
+async function migrateLegacy(env, actor = "system") {
+  if (migrated.has(env) || !env.JPAY || !env.LEDGER) return null;
+  if (await env.JPAY.get("migrated:ledger-v1")) { migrated.add(env); return null; }
+  const grab = async (prefix) => { const out = []; let cursor; do { const l = await env.JPAY.list({ prefix, cursor }); out.push(...l.keys.map((k) => k.name)); cursor = l.list_complete === false ? l.cursor : null; } while (cursor); return out; };
+  const sales = (await Promise.all((await grab("sess:")).map((k) => env.JPAY.get(k, "json")))).filter(Boolean);
+  const ents = [];
+  for (const k of await grab("ent:")) { const v = await env.JPAY.get(k, "json"); if (v) ents.push({ uid: k.slice(4), courses: v.courses }); }
+  for (const k of await grab("pending:")) { const v = await env.JPAY.get(k, "json"); if (v) ents.push({ email: k.slice(8), courses: v.courses }); }
+  const r = await ledger(env).importLegacy({ sales, ents, actor });
+  await env.JPAY.put("migrated:ledger-v1", JSON.stringify({ at: new Date().toISOString(), ...r }));
+  migrated.add(env);
+  return r;
 }
 
 /* ---------------- people and access ---------------- */
 
 async function me(env, user) {
-  const ent = await getEnt(env, user.uid);
-  // Remember email -> uid so access can be granted by email, and apply grants made before sign-in.
-  if (user.email) {
-    const em = user.email.toLowerCase();
-    await env.JPAY.put("email:" + em, user.uid);
-    const pending = await env.JPAY.get("pending:" + em, "json");
-    if (pending) {
-      for (const [k, v] of Object.entries(pending.courses || {})) if (!ent.courses[k]) ent.courses[k] = v;
-      ent.email = em; await putEnt(env, user.uid, ent); await env.JPAY.delete("pending:" + em);
-    }
-  }
-  return { uid: user.uid, email: user.email || null, verified: !!user.verified, courses: Object.fromEntries(Object.keys(ent.courses).map((k) => [k, true])), all: !!ent.courses["*"] };
-}
-
-const hasCourse = (ent, course) => !!(ent.courses["*"] || ent.courses[course]);
-async function getEnt(env, uid) { return (await env.JPAY.get("ent:" + uid, "json")) || { courses: {} }; }
-async function putEnt(env, uid, ent) { await env.JPAY.put("ent:" + uid, JSON.stringify(ent)); }
-
-async function grant(env, uid, courses, how) {
-  const ent = await getEnt(env, uid);
-  for (const c of courses) ent.courses[c] = { at: new Date().toISOString(), how };
-  await putEnt(env, uid, ent);
-  return ent;
+  await migrateLegacy(env);
+  const a = await ledger(env).seen({ uid: user.uid, email: user.email, verified: user.verified });
+  return { uid: user.uid, email: user.email || null, verified: !!user.verified, courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
+    access: a.courses, beta: Object.fromEntries(Object.entries(a.courses).filter(([, v]) => String(v.source).startsWith("beta:")).map(([k, v]) => [k, v.expires])) };
 }
 
 async function content(env, user, course, file) {
   if (!COURSE_RE.test(course) || !FILE_RE.test(file) || file.includes("..")) throw err(400, "bad_path", "Bad file name.");
-  const ent = await getEnt(env, user.uid);
-  if (!hasCourse(ent, course)) return json({ error: "not_purchased", course, message: "This lesson is part of the paid course." }, 402);
+  if (!(await ledger(env).has({ uid: user.uid, course }))) return json({ error: "not_purchased", course, message: "This lesson is part of the paid course." }, 402);
   const v = await env.JPAY.getWithMetadata("c:" + course + "/" + file, "arrayBuffer");
   if (!v.value) throw err(404, "not_found", "No such lesson file.");
   return new Response(v.value, { headers: { "content-type": (v.metadata && v.metadata.type) || typeFor(file), "cache-control": "private, no-store" } });
@@ -106,22 +260,22 @@ async function content(env, user, course, file) {
 
 /* ---------------- Stripe: catalogue, checkout, confirmation ---------------- */
 
-async function catalog(env, fresh) {
-  if (!fresh) { const c = await env.JPAY.get("cache:catalog", "json"); if (c) return c; }
-  const r = await stripe(env, "GET", "/prices?active=true&limit=100&expand[]=data.product");
-  const items = r.data
-    .filter((p) => p.lookup_key && p.product && p.product.active && p.product.metadata && p.product.metadata.jaemi_courses)
-    .map((p) => ({
-      product: p.lookup_key,
-      name: p.product.name,
-      description: p.product.description || "",
-      courses: splitCourses(p.product.metadata.jaemi_courses),
-      amount: p.unit_amount, currency: p.currency,
-      price: fmtMoney(p.unit_amount, p.currency),
-    }));
-  const out = { products: items, at: new Date().toISOString() };
-  await env.JPAY.put("cache:catalog", JSON.stringify(out), { expirationTtl: 600 });
-  return out;
+const productRow = (p) => ({
+  product: p.lookup_key, name: p.product.name, description: p.product.description || "",
+  courses: splitCourses(p.product.metadata.jaemi_courses), site: p.product.metadata.jaemi_site || "education",
+  amount: p.unit_amount, currency: p.currency, price: fmtMoney(p.unit_amount, p.currency),
+  recurring: p.recurring ? { interval: p.recurring.interval, count: p.recurring.interval_count || 1 } : null,
+});
+
+async function catalog(env, fresh, site) {
+  let out = !fresh && (await env.JPAY.get("cache:catalog", "json"));
+  if (!out) {
+    const r = await stripe(env, "GET", "/prices?active=true&limit=100&expand[]=data.product");
+    const items = r.data.filter((p) => p.lookup_key && p.product && p.product.active && p.product.metadata && p.product.metadata.jaemi_courses).map(productRow);
+    out = { products: items, at: new Date().toISOString() };
+    await env.JPAY.put("cache:catalog", JSON.stringify(out), { expirationTtl: 600 });
+  }
+  return site && SITE_RE.test(site) ? { ...out, products: out.products.filter((x) => x.site === site) } : out;
 }
 
 async function priceFor(env, lookupKey) {
@@ -135,31 +289,34 @@ async function priceFor(env, lookupKey) {
 async function checkout(env, user, b) {
   const price = await priceFor(env, b.product);
   const courses = splitCourses(price.product.metadata.jaemi_courses);
-  const ent = await getEnt(env, user.uid);
-  if (courses.every((c) => hasCourse(ent, c))) return { already: true, courses };
+  const site = price.product.metadata.jaemi_site || "education";
+  const acc = await ledger(env).access({ uid: user.uid, paid_only: true }); // a free-beta learner can still buy
+  if (courses.every((c) => acc.all || acc.courses[c])) return { already: true, courses };
   const ret = safeReturn(env, b.return);
   const sep = ret.includes("?") ? "&" : "?";
+  const sub = !!price.recurring;
   const f = {
-    mode: "payment",
+    mode: sub ? "subscription" : "payment",
     "line_items[0][price]": price.id, "line_items[0][quantity]": "1",
     allow_promotion_codes: "true",
     client_reference_id: user.uid,
-    "metadata[uid]": user.uid, "metadata[product]": b.product, "metadata[courses]": courses.join(","),
+    "metadata[uid]": user.uid, "metadata[product]": b.product, "metadata[courses]": courses.join(","), "metadata[site]": site,
     success_url: ret + sep + "paid={CHECKOUT_SESSION_ID}",
     cancel_url: ret,
     locale: b.lang === "zh" ? "zh-HK" : "en-GB",
   };
+  if (sub) { f["subscription_data[metadata][uid]"] = user.uid; f["subscription_data[metadata][courses]"] = courses.join(","); f["subscription_data[metadata][product]"] = b.product; f["subscription_data[metadata][site]"] = site; }
+  else f.customer_creation = "always";
   if (user.email) f.customer_email = user.email;
   // UK Consumer Contracts Regulations 2013 reg. 37: the buyer asks for access now and acknowledges the
-  // statutory 14-day cancellation right ends once they start; our own 14-day money-back promise still applies.
-  // Needs a Terms URL in Stripe Settings > Public details (TERMS_URL var switches it on).
+  // statutory 14-day cancellation right ends once they start; our own money-back promise still applies.
   if (env.TERMS_URL) {
     f["consent_collection[terms_of_service]"] = "required";
     f["custom_text[terms_of_service_acceptance][message]"] = b.lang === "zh"
       ? `我同意[條款](${env.TERMS_URL})，想即刻開始上堂。我明白開始之後，法定 14 日取消權會結束；不過 Jaemi 嘅 ${refundDays(env)} 日退款保證仍然有效。`
       : `I agree to the [Terms](${env.TERMS_URL}) and want access straight away. I understand the legal 14-day cancellation right ends once I start, but Jaemi's ${refundDays(env)}-day money-back promise still applies.`;
   }
-  const s = await stripe(env, "POST", "/checkout/sessions", f);
+  const s = await stripe(env, "POST", "/checkout/sessions", f, { idem: "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000) });
   return { url: s.url, id: s.id };
 }
 
@@ -170,40 +327,69 @@ async function confirm(env, user, b) {
   const s = await stripe(env, "GET", "/checkout/sessions/" + id);
   if (s.client_reference_id !== user.uid) throw err(403, "not_yours", "This payment belongs to another account.");
   if (!paidStatus(s)) return { paid: false, status: s.payment_status };
-  await applySession(env, s);
+  await applySession(env, s, "user:" + user.uid);
   return { paid: true, ...(await me(env, user)) };
 }
 
 const paidStatus = (s) => s.status === "complete" && (s.payment_status === "paid" || s.payment_status === "no_payment_required");
 
-async function applySession(env, s) {
-  if (await env.JPAY.get("sess:" + s.id)) return false;
+// Turns a paid Checkout Session into an order (and a subscription when it is one). Safe to call many times.
+async function applySession(env, s, via = "stripe") {
   const uid = s.client_reference_id || (s.metadata && s.metadata.uid);
   const courses = splitCourses(s.metadata && s.metadata.courses);
-  if (!uid || !courses.length) return false;
-  await grant(env, uid, courses, "stripe:" + s.id);
-  const sale = { id: s.id, uid, courses, product: s.metadata && s.metadata.product, amount: s.amount_total, currency: s.currency, email: (s.customer_details && s.customer_details.email) || s.customer_email || null, pi: s.payment_intent || null, at: new Date().toISOString() };
-  await env.JPAY.put("sess:" + s.id, JSON.stringify(sale));
-  if (sale.pi) await env.JPAY.put("pi:" + sale.pi, s.id);
-  const list = (await env.JPAY.get("buys:" + uid, "json")) || []; list.push(s.id); await env.JPAY.put("buys:" + uid, JSON.stringify(list));
-  return true;
+  if (!uid || !courses.length) return { created: false, ignored: true };
+  const td = s.total_details || {};
+  const promo = (s.discounts || []).map((d) => d.promotion_code || d.coupon).filter(Boolean)[0] || null;
+  const site = (s.metadata && s.metadata.site) || "education";
+  const r = await ledger(env).recordOrder({
+    id: s.id, uid, courses, via, site, product: s.metadata && s.metadata.product, email: (s.customer_details && s.customer_details.email) || s.customer_email || null,
+    customer: typeof s.customer === "string" ? s.customer : s.customer && s.customer.id, mode: s.mode, currency: s.currency,
+    subtotal: s.amount_subtotal, discount: td.amount_discount, tax: td.amount_tax, total: s.amount_total, promo: typeof promo === "string" ? promo : promo && promo.id,
+    pi: typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent && s.payment_intent.id,
+    sub: typeof s.subscription === "string" ? s.subscription : s.subscription && s.subscription.id, livemode: s.livemode,
+    created: s.created ? new Date(s.created * 1000).toISOString() : undefined,
+  });
+  if (s.subscription) {
+    const subId = typeof s.subscription === "string" ? s.subscription : s.subscription.id;
+    const sb = await stripe(env, "GET", "/subscriptions/" + subId);
+    await syncSub(env, sb, { uid, courses, site, product: s.metadata && s.metadata.product, email: (s.customer_details && s.customer_details.email) || null });
+  }
+  return r;
+}
+
+async function syncSub(env, sb, extra = {}) {
+  const md = sb.metadata || {};
+  const end = sb.current_period_end || (sb.items && sb.items.data && sb.items.data[0] && sb.items.data[0].current_period_end);
+  return ledger(env).sub({ id: sb.id, uid: extra.uid || md.uid, courses: extra.courses || md.courses, site: extra.site || md.site, product: extra.product || md.product, email: extra.email,
+    status: sb.status, period_end: end ? new Date(end * 1000).toISOString() : null, cancel_at_end: !!sb.cancel_at_period_end, grace_days: +(env.SUB_GRACE_DAYS || 3) });
 }
 
 async function webhook(req, env) {
   const raw = await req.text();
   const ok = await verifyStripeSig(raw, req.headers.get("stripe-signature") || "", String(env.STRIPE_WEBHOOK_SECRET || "").trim());
   if (!ok) return json({ error: "bad_signature" }, 400);
-  const ev = JSON.parse(raw);
-  if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
-    const s = ev.data.object;
-    if (paidStatus(s)) await applySession(env, s);
+  const ev = JSON.parse(raw), L = ledger(env), o = ev.data && ev.data.object;
+  if (!ev.id || !ev.type) return json({ error: "bad_event" }, 400);
+  if (await L.stripeSeen({ id: ev.id })) return json({ received: true, duplicate: true });
+  await migrateLegacy(env);
+  const t = ev.type;
+  if (t === "checkout.session.completed" || t === "checkout.session.async_payment_succeeded") { if (paidStatus(o)) await applySession(env, o, "stripe"); }
+  else if (t === "checkout.session.async_payment_failed") await L.log({ actor: "stripe", type: "payment.failed", target: o.id, data: { uid: o.client_reference_id, product: o.metadata && o.metadata.product } });
+  else if (t === "charge.refunded" || t === "charge.refund.updated" || t === "refund.updated") {
+    const pi = o.payment_intent || (o.object === "refund" && o.payment_intent);
+    if (pi) {
+      const rl = await stripe(env, "GET", "/refunds?limit=100&payment_intent=" + encodeURIComponent(pi));
+      await L.syncRefunds({ pi, refunds: rl.data.map((r) => ({ id: r.id, amount: r.amount, status: r.status, reason: r.reason, created: new Date(r.created * 1000).toISOString() })) });
+    }
+  } else if (t.startsWith("charge.dispute.")) {
+    await L.dispute({ id: o.id, pi: o.payment_intent, amount: o.amount, currency: o.currency, reason: o.reason, status: o.status,
+      due_by: o.evidence_details && o.evidence_details.due_by ? new Date(o.evidence_details.due_by * 1000).toISOString() : null });
+  } else if (t.startsWith("customer.subscription.")) await syncSub(env, o);
+  else if (t === "invoice.paid" || t === "invoice.payment_failed") {
+    await L.log({ actor: "stripe", type: t, target: o.subscription || o.id, data: { amount: o.amount_paid || o.amount_due, currency: o.currency, email: o.customer_email || null, attempt: o.attempt_count || null } });
+    if (o.subscription) await syncSub(env, await stripe(env, "GET", "/subscriptions/" + o.subscription));
   }
-  // Refund made in the Stripe dashboard, or a chargeback: take the access away again.
-  if ((ev.type === "charge.refunded" && ev.data.object.refunded) || ev.type === "charge.dispute.created") {
-    const pi = ev.data.object.payment_intent;
-    const sid = pi && (await env.JPAY.get("pi:" + pi));
-    if (sid) await revokeSale(env, sid, ev.type === "charge.refunded" ? "refunded" : "disputed");
-  }
+  await L.stripeDone({ id: ev.id, type: t });
   return json({ received: true });
 }
 
@@ -218,155 +404,417 @@ export async function verifyStripeSig(raw, header, secret, now = Date.now()) {
   return sigs.some((s) => timingSafeEq(s, mac));
 }
 
-/* ---------------- purchases and refunds ---------------- */
+/* ---------------- learner's purchases, refunds, subscription portal ---------------- */
 
 const refundDays = (env) => +(env.REFUND_DAYS || 14);
 
 async function purchases(env, user) {
-  const ids = (await env.JPAY.get("buys:" + user.uid, "json")) || [];
-  const rows = (await Promise.all(ids.map((id) => env.JPAY.get("sess:" + id, "json")))).filter(Boolean);
+  const c = await ledger(env).customer({ uid: user.uid });
   const days = refundDays(env), now = Date.now();
-  return { refund_days: days, purchases: rows.map((r) => ({ id: r.id, product: r.product, courses: r.courses, amount: fmtMoney(r.amount, r.currency), at: r.at, status: r.status || "active", refundable: !r.status && now - Date.parse(r.at) < days * 864e5 })) };
+  return { refund_days: days, purchases: c.orders.map((r) => ({ id: r.id, product: r.product, courses: splitCourses(r.courses), amount: fmtMoney(r.total, r.currency), at: r.created,
+    status: r.status === "paid" ? "active" : r.status, subscription: r.sub || null, refundable: r.status === "paid" && !r.sub && !r.dispute && now - Date.parse(r.created) < days * 864e5 })) };
 }
 
-// Learner's own refund within the money-back period: no questions asked, refund to the card, access removed.
+// Learner's own refund within the money-back period: refund to the card, access removed.
 async function selfRefund(env, user, b) {
-  const id = String(b.purchase || "");
-  const sale = /^cs_/.test(id) ? await env.JPAY.get("sess:" + id, "json") : null;
-  if (!sale || sale.uid !== user.uid) throw err(404, "not_found", "No such purchase.");
-  if (sale.status) throw err(409, "already_" + sale.status, "This purchase was already " + sale.status + ".");
-  if (Date.now() - Date.parse(sale.at) > refundDays(env) * 864e5) throw err(403, "too_late", `Refunds are available for ${refundDays(env)} days after purchase. Please contact us.`);
-  if (env.AUTO_REFUND === "false") { await env.JPAY.put("refreq:" + id, JSON.stringify({ uid: user.uid, reason: String(b.reason || "").slice(0, 500), at: new Date().toISOString() })); return { requested: true, message: "Thanks. We'll process your refund within 5 working days." }; }
-  if (sale.pi && sale.amount > 0) await stripe(env, "POST", "/refunds", { payment_intent: sale.pi, reason: "requested_by_customer", "metadata[why]": String(b.reason || "").slice(0, 400) });
-  await revokeSale(env, id, "refunded");
-  return { refunded: true, amount: fmtMoney(sale.amount, sale.currency), message: "Refund sent. It usually reaches your card in 5–10 days." };
+  const id = String(b.purchase || ""), L = ledger(env);
+  const x = /^cs_/.test(id) ? await L.order({ id }) : { order: null };
+  const o = x.order;
+  if (!o || o.uid !== user.uid) throw err(404, "not_found", "No such purchase.");
+  if (o.status !== "paid") throw err(409, "already_" + o.status, "This purchase was already " + o.status.replace("_", " ") + ".");
+  if (o.sub) throw err(409, "subscription", "This is a subscription: cancel it from Manage subscription.");
+  if (Date.now() - Date.parse(o.created) > refundDays(env) * 864e5) throw err(403, "too_late", `Refunds are available for ${refundDays(env)} days after purchase. Please contact us.`);
+  const reason = String(b.reason || "").slice(0, 400);
+  if (env.AUTO_REFUND === "false") { await L.log({ actor: "user:" + user.uid, type: "refund.requested", target: o.id, data: { reason } }); return { requested: true, message: "Thanks. We'll process your refund within 5 working days." }; }
+  const rf = o.pi && o.total > 0 ? await stripe(env, "POST", "/refunds", { payment_intent: o.pi, reason: "requested_by_customer", "metadata[why]": reason, "metadata[by]": "learner" }, { idem: "self_" + o.id }) : null;
+  await L.refund({ order_id: o.id, amount: o.total, refund_id: rf && rf.id, reason: "learner: " + reason, actor: "user:" + user.uid, remove_access: "yes" });
+  return { refunded: true, amount: fmtMoney(o.total, o.currency), message: "Refund sent. It usually reaches your card in 5–10 days." };
 }
 
-async function revokeSale(env, sid, status) {
-  const sale = await env.JPAY.get("sess:" + sid, "json");
-  if (!sale || sale.status) return;
-  sale.status = status; sale.ended = new Date().toISOString();
-  await env.JPAY.put("sess:" + sid, JSON.stringify(sale));
-  const ent = await getEnt(env, sale.uid);
-  for (const c of sale.courses) if (ent.courses[c] && ent.courses[c].how === "stripe:" + sid) delete ent.courses[c];
-  await putEnt(env, sale.uid, ent);
+// Stripe's customer portal: learners manage or cancel their own subscriptions and update their card.
+async function portal(env, user, b) {
+  const c = await ledger(env).customer({ uid: user.uid });
+  const cust = (c.orders.find((o) => o.customer) || {}).customer;
+  if (!cust) throw err(404, "no_customer", "No subscriptions or payments yet.");
+  const s = await stripe(env, "POST", "/billing_portal/sessions", { customer: cust, return_url: safeReturn(env, b.return), locale: b.lang === "zh" ? "zh-HK" : "en-GB" });
+  return { url: s.url };
 }
 
-/* ---------------- admin (Bearer ADMIN_KEY) ---------------- */
+/* ---------------- admin ---------------- */
+//
+// Sign-in: "Authorization: Bearer <key>". ADMIN_KEY (Cloudflare secret) is the owner. The owner can add
+// staff logins with a role; only a SHA-256 hash of each staff key is stored.
+// Every change is written to the audit log with who, when, what and from which IP.
+
+const ROLES = {
+  owner:   ["read", "refund", "sell", "access", "report", "content", "ai", "settings", "staff"],
+  finance: ["read", "refund", "sell", "report"],
+  support: ["read", "access"],
+  viewer:  ["read"],
+};
+
+async function requireStaff(req, env) {
+  const ip = req.headers.get("cf-connecting-ip") || "";
+  const h = req.headers.get("authorization") || "";
+  const given = h.replace(/^Bearer\s+/i, "").trim();
+  const key = String(env.ADMIN_KEY || "").trim();
+  if (!key) throw err(401, "admin_not_set", "ADMIN_KEY is not set on the Worker (Cloudflare > jaemi-pay > Settings > Variables and Secrets, Production).");
+  if (key.length < 24) throw err(401, "admin_key_too_short", "ADMIN_KEY on the Worker is shorter than 24 characters. Make a longer one.");
+  const L = ledger(env);
+  // Slow down guessing: 20 wrong keys an hour per IP.
+  const gate = ip ? await L.peek({ key: "authfail:" + ip }) : { n: 0 };
+  if (gate.n >= 20) throw err(429, "too_many_attempts", "Too many wrong keys from this connection. Try again in an hour.");
+  if (given && timingSafeEq(given, key)) return { actor: "admin:owner", role: "owner", name: "Owner", ip };
+  if (given.length >= 24) {
+    const s = await L.staffByHash({ token_hash: sha256hex(given) });
+    if (s) return { actor: "staff:" + s.id + ":" + s.name, role: s.role, name: s.name, ip };
+  }
+  if (ip) await L.take({ key: "authfail:" + ip, limit: 1e9, ttl_s: 3600 });
+  await L.log({ actor: "anon", type: "auth.failed", target: "", data: { ua: (req.headers.get("user-agent") || "").slice(0, 120) }, ip });
+  throw err(401, "admin_only", "Wrong admin key (it doesn't match ADMIN_KEY on the Worker or any staff key).");
+}
+
+const need = (who, perm) => { if (!ROLES[who.role] || !ROLES[who.role].includes(perm)) throw err(403, "forbidden", `Your role (${who.role}) can't do this. Ask the owner.`); };
 
 async function admin(req, env, url, p, m) {
-  if (p === "products" && m === "POST") return json(await adminProduct(env, await body(req)), 201);
-  if (p === "promos" && m === "POST") return json(await adminPromo(env, await body(req)), 201);
-  if (p === "promos" && m === "GET") return json(await adminPromoList(env));
-  const off = p.match(/^promos\/(promo_[A-Za-z0-9]+)$/);
-  if (off && m === "DELETE") { await stripe(env, "POST", "/promotion_codes/" + off[1], { active: "false" }); return json({ ok: true, deactivated: off[1] }); }
-  if (p === "grant" && m === "POST") return json(await adminGrant(env, await body(req), true));
-  if (p === "revoke" && m === "POST") return json(await adminGrant(env, await body(req), false));
-  if (p === "user" && m === "GET") return json(await adminUser(env, url.searchParams));
-  if (p === "sales" && m === "GET") return json(await adminSales(env));
-  if (p === "ai-config" && m === "GET") return json({ ...(await aiConfig(env)), usage: await aiUsage(env) });
-  if (p === "ai-config" && m === "PUT") return json(await setAiConfig(env, await body(req)));
-  if (p === "refund" && m === "POST") {
-    const b = await body(req); const sale = await env.JPAY.get("sess:" + String(b.purchase || ""), "json");
-    if (!sale) throw err(404, "not_found", "No such purchase (use the cs_... id from /admin/sales).");
-    if (sale.status) throw err(409, "already_" + sale.status, "Already " + sale.status + ".");
-    if (sale.pi && sale.amount > 0) await stripe(env, "POST", "/refunds", { payment_intent: sale.pi, reason: "requested_by_customer", ...(b.amount ? { amount: String(b.amount) } : {}) });
-    if (!b.amount || b.amount >= sale.amount) await revokeSale(env, sale.id, "refunded");
-    return json({ ok: true, refunded: b.amount ? fmtMoney(b.amount, sale.currency) : fmtMoney(sale.amount, sale.currency), access_removed: !b.amount || b.amount >= sale.amount });
+  const who = await requireStaff(req, env);
+  await migrateLegacy(env, who.actor);
+  // Admin writes can carry an Idempotency-Key: a retried click never refunds or creates twice.
+  const idem = m !== "GET" && req.headers.get("idempotency-key");
+  const L = ledger(env);
+  if (idem) { const prev = await L.idemGet({ k: who.role + ":" + idem }); if (prev) return json({ ...prev, idempotent_replay: true }); }
+  const res = await adminRoute(req, env, url, p, m, who, L);
+  if (idem && res.status < 300) { const body = await res.clone().json().catch(() => null); if (body) await L.idemPut({ k: who.role + ":" + idem, body }); }
+  return res;
+}
+
+async function adminRoute(req, env, url, p, m, who, L) {
+  const q = Object.fromEntries(url.searchParams);
+  const act = { actor: who.actor, ip: who.ip };
+  const csv = (rows, name) => new Response(toCsv(rows), { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${name}.csv"`, "cache-control": "no-store" } });
+  let x;
+
+  if (p === "whoami" && m === "GET") return json({ role: who.role, name: who.name, can: ROLES[who.role], version: VERSION });
+  if (p === "apis" && m === "GET") { need(who, "read"); return json(await apiHub(env, L)); }
+  if (p === "setup" && m === "GET") { need(who, "read"); return json({ flags: setupFlags(env), webhook_events: WEBHOOK_EVENTS, ai: providerStatus(env), roles: ROLES, media: await mediaUsage(env) }); }
+  if (p === "overview" && m === "GET") { need(who, "read"); return json(await L.overview()); }
+
+  /* orders, refunds */
+  if (p === "orders" && m === "GET") { need(who, "read"); x = await L.orders(q); return q.format === "csv" ? csv(x.orders, "orders") : json(x); }
+  if ((x = p.match(/^orders\/(cs_[A-Za-z0-9_]+)$/)) && m === "GET") { need(who, "read"); const o = await L.order({ id: x[1] }); if (!o.order) throw err(404, "not_found", "No such order."); return json(o); }
+  if ((x = p.match(/^orders\/(cs_[A-Za-z0-9_]+)\/refund$/)) && m === "POST") { need(who, "refund"); return json(await adminRefund(env, L, x[1], await body(req), who)); }
+  if (p === "refund" && m === "POST") { // older admin page: {purchase, amount?}
+    need(who, "refund"); const b = await body(req);
+    const r = await adminRefund(env, L, String(b.purchase || ""), { amount: b.amount, reason: b.reason }, who);
+    return json({ ok: true, refunded: fmtMoney(r.refunded_now, r.order.currency), access_removed: r.access_removed });
   }
-  const c = p.match(/^content\/([^/]+)\/(.+)$/);
-  if (c) {
-    const [course, file] = [c[1], decodeURIComponent(c[2])];
+  if (p === "sales" && m === "GET") { need(who, "read"); const r = await L.orders({ limit: 500 }); return json({ count: r.total, sales: r.orders.map((o) => ({ id: o.id, uid: o.uid, email: o.email, product: o.product, courses: splitCourses(o.courses), amount: o.total, currency: o.currency, status: o.status === "paid" ? undefined : o.status, at: o.created, pi: o.pi })) }); }
+  if (p === "sync-order" && m === "POST") { // pull one Checkout Session from Stripe and record it (fix a missed webhook)
+    need(who, "refund"); const b = await body(req); const id = String(b.session || "");
+    if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(id)) throw err(400, "bad_session", "Give a cs_... id.");
+    const s = await stripe(env, "GET", "/checkout/sessions/" + id);
+    if (!paidStatus(s)) return json({ ok: false, status: s.payment_status });
+    const r = await applySession(env, s, who.actor); return json({ ok: true, ...r });
+  }
+
+  /* customers and access */
+  if ((p === "customer" || p === "user") && m === "GET") { need(who, "read"); return json(await L.customer({ email: q.email, uid: q.uid })); }
+  if (p === "members" && m === "GET") { need(who, "read"); return json(await L.members(q)); }
+  if (p === "grant" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.grant({ uid: b.uid, email: b.email, courses: b.courses, expires: b.expires || b.expires_at, note: b.note, ...act })); }
+  if (p === "revoke" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.revoke({ uid: b.uid, email: b.email, courses: b.courses, note: b.note, ...act })); }
+
+  /* products (courses, bundles, passes, subscriptions, any item on any site) */
+  if (p === "products" && m === "GET") { need(who, "read"); return json(await adminProductList(env)); }
+  if (p === "products" && m === "POST") { need(who, "sell"); const r = await adminProduct(env, await body(req)); await L.log({ ...act, type: "product.created", target: r.product, data: r }); return json(r, 201); }
+  if ((x = p.match(/^products\/([a-z0-9_]{2,60})$/)) && m === "PATCH") { need(who, "sell"); const r = await adminProductEdit(env, x[1], await body(req)); await L.log({ ...act, type: "product.changed", target: x[1], data: r }); return json(r); }
+
+  /* promo codes */
+  if (p === "promos" && m === "POST") { need(who, "sell"); const r = await adminPromo(env, await body(req)); await L.log({ ...act, type: "promo.created", target: r.code, data: r }); return json(r, 201); }
+  if (p === "promos" && m === "GET") { need(who, "read"); return json(await adminPromoList(env)); }
+  if ((x = p.match(/^promos\/(promo_[A-Za-z0-9]+)$/)) && m === "DELETE") { need(who, "sell"); const r = await stripe(env, "POST", "/promotion_codes/" + x[1], { active: "false" }); await L.log({ ...act, type: "promo.deactivated", target: r.code || x[1], data: { id: x[1] } }); return json({ ok: true, deactivated: x[1] }); }
+
+  /* subscriptions, disputes */
+  if (p === "subscriptions" && m === "GET") { need(who, "read"); return json(await L.subsList(q)); }
+  if ((x = p.match(/^subscriptions\/(sub_[A-Za-z0-9]+)\/cancel$/)) && m === "POST") {
+    need(who, "refund"); const b = await body(req);
+    const sb = b.now ? await stripe(env, "DELETE", "/subscriptions/" + x[1]) : await stripe(env, "POST", "/subscriptions/" + x[1], { cancel_at_period_end: "true" });
+    await L.log({ ...act, type: b.now ? "subscription.cancelled_now" : "subscription.cancel_at_period_end", target: x[1], data: { reason: b.reason || "" } });
+    await syncSub(env, sb); return json({ ok: true, status: sb.status, cancel_at_period_end: !!sb.cancel_at_period_end });
+  }
+  if (p === "disputes" && m === "GET") { need(who, "read"); return json(await L.disputesList()); }
+
+  /* paid lesson files */
+  if (p === "content" && m === "GET") { need(who, "read"); const l = await env.JPAY.list({ prefix: "c:" + (q.course || "") }); return json({ files: l.keys.map((k) => ({ path: k.name.slice(2), ...(k.metadata || {}) })) }); }
+  if ((x = p.match(/^content\/([^/]+)\/(.+)$/))) {
+    need(who, "content");
+    const [course, file] = [x[1], decodeURIComponent(x[2])];
     if (!COURSE_RE.test(course) || !FILE_RE.test(file) || file.includes("..")) throw err(400, "bad_path", "Bad file name.");
     const k = "c:" + course + "/" + file;
-    if (m === "PUT") { const buf = await req.arrayBuffer(); await env.JPAY.put(k, buf, { metadata: { type: req.headers.get("content-type") || typeFor(file), at: new Date().toISOString(), bytes: buf.byteLength } }); return json({ ok: true, stored: course + "/" + file, bytes: buf.byteLength }); }
-    if (m === "DELETE") { await env.JPAY.delete(k); return json({ ok: true }); }
+    if (m === "PUT") {
+      const buf = await req.arrayBuffer();
+      if (buf.byteLength > 24 * 1024 * 1024) throw err(413, "too_big", "Files up to 24 MB.");
+      const type = req.headers.get("content-type") || typeFor(file);
+      if (/json/.test(type)) { try { JSON.parse(new TextDecoder().decode(buf)); } catch { throw err(400, "bad_json_file", "This file is not valid JSON. Nothing was saved."); } }
+      const sum = hex(await crypto.subtle.digest("SHA-256", buf));
+      await env.JPAY.put(k, buf, { metadata: { type, at: new Date().toISOString(), bytes: buf.byteLength, sha256: sum.slice(0, 16), by: who.name } });
+      await L.log({ ...act, type: "content.uploaded", target: course + "/" + file, data: { bytes: buf.byteLength, sha256: sum } });
+      return json({ ok: true, stored: course + "/" + file, bytes: buf.byteLength, sha256: sum });
+    }
+    if (m === "DELETE") { await env.JPAY.delete(k); await L.log({ ...act, type: "content.deleted", target: course + "/" + file, data: {} }); return json({ ok: true }); }
   }
-  if (p === "content" && m === "GET") {
-    const l = await env.JPAY.list({ prefix: "c:" + (url.searchParams.get("course") || "") });
-    return json({ files: l.keys.map((k) => ({ path: k.name.slice(2), ...(k.metadata || {}) })) });
+
+  /* AI switch */
+  if (p === "ai-config" && m === "GET") { need(who, "read"); return json({ ...(await aiConfig(env)), usage: await aiUsage(env), providers: providerStatus(env), limits: (await L.getSetting({ k: "ai_limits" })) || {} }); }
+  if (p === "ai-config" && m === "PUT") {
+    need(who, "ai"); const b = await body(req), before = await aiConfig(env);
+    if (b.overflow_calls_per_month !== undefined && Number(b.overflow_calls_per_month) > before.overflow_calls_per_month && b.confirm_raise_cap !== true)
+      throw err(409, "confirm_raise_cap", "This raises the free-learner spending cap. Tick 'I want to raise the cap' to confirm.");
+    const after = await setAiConfig(env, b); await L.log({ ...act, type: "ai.config_changed", target: "ai", data: { before, after } }); return json(after);
   }
+  if (p === "ai/providers" && m === "GET") { need(who, "read"); return json({ providers: providerStatus(env) }); }
+  if (p === "ai/usage" && m === "GET") { need(who, "read"); return json({ ...(await L.aiStats(q)), overflow: await aiUsage(env) }); }
+  if (p === "ai/limits" && m === "PUT") {
+    need(who, "ai"); const b = await body(req);
+    const v = { monthly_calls: numMap(b.monthly_calls), monthly_budget_usd: numMap(b.monthly_budget_usd), prices: priceMap(b.prices), custom_url: b.custom_url ? String(b.custom_url) : "" };
+    if (v.custom_url && !/^https:\/\/[^\s]+$/.test(v.custom_url)) throw err(400, "bad_url", "custom_url must start with https://");
+    return json(await L.setSetting({ k: "ai_limits", v, ...act }));
+  }
+  if (p === "ai/test" && m === "POST") { // one tiny call to check a provider works (costs a fraction of a penny)
+    need(who, "ai"); const b = await body(req);
+    if (!validSlot(b.spec) || String(b.spec).includes(",")) throw err(400, "bad_spec", "Give one provider:model.");
+    const t0 = Date.now();
+    try { const out = await runChain(env, b.spec, { tier: "paid", kind: "test" }, "You check that an API works.", "Reply with ok true.", { type: "object", additionalProperties: false, required: ["ok"], properties: { ok: { type: "boolean" } } }, 20, "low");
+      return json({ ok: true, answer: out, ms: Date.now() - t0 }); }
+    catch (e) { return json({ ok: false, error: e.code, message: e.message, ms: Date.now() - t0 }); }
+  }
+
+  /* reports */
+  if (p === "reports" && m === "GET") { need(who, "report"); return json(await L.reportsList(q)); }
+  if ((x = p.match(/^reports\/(\d+)(\.csv)?$/)) && m === "GET") {
+    need(who, "report"); const r = await L.reportGet({ id: x[1] }); if (!r) throw err(404, "not_found", "No such report.");
+    return x[2] ? csv(reportRows(r), `jaemi-${r.kind}-${r.period}`) : json(r);
+  }
+  if (p === "reports/run" && m === "POST") {
+    need(who, "report"); const b = await body(req);
+    const per = b.from && b.to ? { from: new Date(b.from).toISOString(), to: new Date(b.to).toISOString(), label: b.from.slice(0, 10) + "_" + b.to.slice(0, 10) } : periodOf(b.period || "month-to-date", new Date());
+    if (!(Date.parse(per.from) < Date.parse(per.to))) throw err(400, "bad_period", "from must be before to.");
+    const r = await runReport(env, deps, { kind: b.kind || "summary", site: b.site || "*", ...per, by: who.actor, save: b.save !== false, fix: b.fix === true });
+    return json(r);
+  }
+  if (p === "reports/schedules" && m === "GET") { need(who, "report"); return json({ schedules: (await L.getSetting({ k: "report_schedules" })) || DEFAULT_SCHEDULES, delivery: { webhook: !!env.REPORT_WEBHOOK_URL, email: !!env.REPORT_EMAIL, email_to: (await L.getSetting({ k: "report_email_to" })) || "" } }); }
+  if (p === "reports/schedules" && m === "PUT") {
+    need(who, "settings"); const b = await body(req);
+    const list = (Array.isArray(b.schedules) ? b.schedules : []).slice(0, 20).map((s, i) => {
+      if (!["summary", "reconcile"].includes(s.kind) || !["daily", "weekly", "monthly"].includes(s.every)) throw err(400, "bad_schedule", "kind: summary|reconcile, every: daily|weekly|monthly.");
+      if (s.site && s.site !== "*" && !SITE_RE.test(s.site)) throw err(400, "bad_site", "Bad site id.");
+      return { id: s.id || "s" + (i + 1), kind: s.kind, every: s.every, site: s.site || "*", enabled: s.enabled !== false, deliver: s.deliver !== false };
+    });
+    if (b.email_to !== undefined) { if (b.email_to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email_to)) throw err(400, "bad_email", "Bad email."); await L.setSetting({ k: "report_email_to", v: b.email_to || "", ...act }); }
+    return json({ schedules: await L.setSetting({ k: "report_schedules", v: list, ...act }) });
+  }
+
+  /* audit log */
+  if (p === "audit" && m === "GET") { need(who, "read"); x = await L.events(q); return q.format === "csv" ? csv(x.events.map((e) => ({ ...e, data: JSON.stringify(e.data) })), "jaemi-audit") : json(x); }
+  if (p === "audit/verify" && m === "GET") { need(who, "read"); return json(await L.verifyChain()); }
+
+  /* staff */
+  if (p === "staff" && m === "GET") { need(who, "staff"); return json({ ...(await L.staffList()), roles: ROLES }); }
+  if (p === "staff" && m === "POST") {
+    need(who, "staff"); const b = await body(req);
+    if (!ROLES[b.role] || b.role === "owner") throw err(400, "bad_role", "role: finance, support or viewer.");
+    const bytes = crypto.getRandomValues(new Uint8Array(24)); const token = "jps_" + [...bytes].map((v) => v.toString(16).padStart(2, "0")).join("");
+    const s = await L.staffAdd({ name: String(b.name || "").slice(0, 60) || "staff", role: b.role, token_hash: sha256hex(token), ...act });
+    return json({ ...s, key: token, message: "Copy this key now and give it to the person privately. It is shown once and never stored." }, 201);
+  }
+  if ((x = p.match(/^staff\/(stf_[a-f0-9]{10})$/)) && m === "DELETE") { need(who, "staff"); return json(await L.staffRevoke({ id: x[1], ...act })); }
+
+  /* sites and general settings */
+  if (p === "settings" && m === "GET") { need(who, "read"); const s = await L.settingsAll(); return json({ sites: s.sites || DEFAULT_SITES, refund_days: refundDays(env), auto_refund: env.AUTO_REFUND !== "false", settings: s }); }
+  if (p === "sites" && m === "PUT") {
+    need(who, "settings"); const b = await body(req);
+    const sites = Object.fromEntries(Object.entries(b.sites || {}).slice(0, 30).map(([id, v]) => { if (!SITE_RE.test(id)) throw err(400, "bad_site", "Site ids: lower case letters, digits, -."); return [id, { name: String((v && v.name) || id).slice(0, 60), url: String((v && v.url) || "").slice(0, 200) }]; }));
+    return json({ sites: await L.setSetting({ k: "sites", v: sites, ...act }) });
+  }
+  /* course offers: free beta / paid / closed */
+  if (p === "offers" && m === "GET") { need(who, "read"); const o = await offers(env); return json({ offers: o, state: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, offerState(v)])), ...(await L.enrolments({})) }); }
+  if (p === "offers" && m === "PUT") {
+    need(who, "sell"); const b = await body(req), cur = await offers(env), next = { ...cur };
+    for (const [k, v] of Object.entries(b.offers || {})) {
+      if (!COURSE_RE.test(k)) throw err(400, "bad_course", "Course id: " + k);
+      if (v === null) { delete next[k]; continue; }
+      if (!["free_beta", "paid", "closed"].includes(v.mode)) throw err(400, "bad_mode", k + ": mode is free_beta, paid or closed.");
+      if (v.mode === "free_beta" && !(/^\d{4}-\d{2}-\d{2}$/.test(v.until || "") && Date.parse(v.until + "T23:59:59Z") > Date.now())) throw err(400, "bad_until", k + ": free beta needs a future end date (YYYY-MM-DD).");
+      if (v.product && !/^[a-z0-9_]{2,60}$/.test(v.product)) throw err(400, "bad_product", k + ": product is a lookup key like course_b1.");
+      if (v.mode === "paid" && !v.product) throw err(400, "bad_product", k + ": a paid course needs its product (lookup key).");
+      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80) };
+    }
+    return json({ offers: await L.setSetting({ k: "offers", v: next, ...act }) });
+  }
+
+  /* abuse guard: caps, top users, block / unblock */
+  if (p === "guard" && m === "GET") { need(who, "read"); return json({ config: await guardConfig(env), defaults: GUARD_DEFAULTS, turnstile_secret_set: !!env.TURNSTILE_SECRET_KEY, turnstile_site_key: env.TURNSTILE_SITE_KEY || null, ...(await L.topUsers({ month: q.month, limit: q.limit })) }); }
+  if (p === "guard" && m === "PUT") { need(who, "ai"); return json({ config: await setGuardConfig(env, await body(req), who.actor, who.ip) }); }
+  if ((p === "guard/block" || p === "guard/unblock") && m === "POST") {
+    need(who, "access"); const b = await body(req), uid = String(b.uid || "").trim();
+    if (!/^[A-Za-z0-9:_-]{1,128}$/.test(uid)) throw err(400, "bad_uid", "uid needed.");
+    const done = p.endsWith("unblock") ? await L.unblock({ uid, ...act }) : await L.block({ uid, reason: String(b.reason || "").slice(0, 200), ...act });
+    return json({ uid, blocked: !p.endsWith("unblock"), changed: done });
+  }
+  if (p === "features" && m === "PUT") { // on/off switches for paid extras (owner only)
+    need(who, "settings"); const b = await body(req); const out = {};
+    if (b.simli_enabled !== undefined) out.simli_enabled = await L.setSetting({ k: "simli_enabled", v: b.simli_enabled === true, ...act });
+    if (b.tts_voices !== undefined) {
+      const v = b.tts_voices || {}, nv = {};
+      for (const k of ["m", "f"]) if (v[k]) { if (!VOICE_RE.test(v[k])) throw err(400, "bad_voice", `tts_voices.${k}: an Azure voice name like en-GB-RyanNeural.`); nv[k] = v[k]; }
+      out.tts_voices = await L.setSetting({ k: "tts_voices", v: nv, ...act });
+    }
+    if (b.alert_email_to !== undefined) { if (b.alert_email_to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.alert_email_to)) throw err(400, "bad_email", "Bad email."); out.alert_email_to = await L.setSetting({ k: "alert_email_to", v: String(b.alert_email_to || ""), ...act }); }
+    return json(out);
+  }
+  if (p === "migrate-legacy" && m === "POST") { need(who, "settings"); migrated.delete(env); await env.JPAY.delete("migrated:ledger-v1"); return json({ ok: true, imported: await migrateLegacy(env, who.actor) }); }
+
   throw err(404, "not_found", "No such admin endpoint.");
 }
 
-// Create a sellable product in one call: {lookup_key, name, courses:["b1"] | ["*"], amount: 1999, currency: "gbp", description}
+const DEFAULT_SITES = { education: { name: "Jaemi Education", url: "https://jaemispace.com/education/" }, robots: { name: "Robot Guide", url: "https://jaemispace.com/robots/" }, shop: { name: "Jaemi Shop", url: "" } };
+const numMap = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => PROVIDERS[k] && v !== "" && v != null && Number(v) >= 0).map(([k, v]) => [k, Number(v)]));
+const priceMap = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => /^[a-z-]+:.{2,120}$/.test(k) && Array.isArray(v) && v.length === 2 && v.every((n) => Number(n) >= 0)).map(([k, v]) => [k, v.map(Number)]));
+
+function reportRows(r) {
+  const d = r.data || {};
+  if (r.kind === "reconcile") return [...(d.problems || []).map((x) => ({ type: "problem", ...x })), ...(d.fixed || []).map((x) => ({ type: "fixed", ...x }))];
+  const rows = [];
+  for (const t of d.totals || []) rows.push({ section: "total", key: t.currency, orders: t.orders, gross: t.gross, discounts: t.discounts, collected: t.collected, refunds: t.refunds, net: t.net, currency: t.currency });
+  for (const t of d.by_product || []) rows.push({ section: "product", key: t.product, orders: t.orders, collected: t.collected, discounts: t.discounts, refunds: t.refunded, currency: t.currency });
+  for (const t of d.by_promo || []) rows.push({ section: "promo", key: t.promo, orders: t.orders, collected: t.collected, discounts: t.discounts, currency: t.currency });
+  for (const t of d.by_site || []) rows.push({ section: "site", key: t.site, orders: t.orders, collected: t.collected, currency: t.currency });
+  for (const t of d.by_day || []) rows.push({ section: "day", key: t.day, orders: t.orders, collected: t.collected, currency: t.currency });
+  for (const t of d.refunds_list || []) rows.push({ section: "refund", key: t.id, order: t.order_id, email: t.email, refunds: t.amount, currency: t.currency, at: t.created, by: t.actor });
+  return rows;
+}
+
+async function adminRefund(env, L, orderId, b, who) {
+  const x = await L.order({ id: orderId }); const o = x.order;
+  if (!o) throw err(404, "not_found", "No such order (use the cs_... id).");
+  const left = o.total - o.refunded;
+  const amount = b.amount == null || b.amount === "" ? left : Number(b.amount);
+  if (!Number.isInteger(amount) || amount < 0 || amount > left) throw err(400, "bad_amount", `Amount in pence, from 0 to ${left} (what is left to refund).`);
+  if (o.status === "refunded") throw err(409, "already_refunded", "Already fully refunded.");
+  const policy = ["auto", "yes", "no"].includes(b.remove_access) ? b.remove_access : "auto";
+  let rf = null;
+  if (amount > 0) {
+    if (!o.pi) throw err(409, "no_payment", "This order has no card payment to refund.");
+    const n = x.refunds.length + 1;
+    rf = await stripe(env, "POST", "/refunds", { payment_intent: o.pi, amount: String(amount), reason: ["duplicate", "fraudulent", "requested_by_customer"].includes(b.stripe_reason) ? b.stripe_reason : "requested_by_customer", "metadata[by]": who.actor, "metadata[note]": String(b.reason || "").slice(0, 400) }, { idem: `adm_${o.id}_${n}_${amount}` });
+  }
+  const r = await L.refund({ order_id: o.id, amount, refund_id: rf && rf.id, status: rf ? rf.status : "succeeded", reason: String(b.reason || "admin").slice(0, 400), actor: who.actor, ip: who.ip, remove_access: amount === 0 ? (policy === "auto" ? "yes" : policy) : policy });
+  return { ...r, refunded_now: amount };
+}
+
+async function adminProductList(env) {
+  const r = await stripe(env, "GET", "/prices?limit=100&expand[]=data.product");
+  return { products: r.data.filter((p) => p.product && p.product.metadata && p.product.metadata.jaemi_courses)
+    .map((p) => ({ ...productRow(p), lookup_key: p.lookup_key, active: p.active && p.product.active, stripe_product: p.product.id, stripe_price: p.id })) };
+}
+
+// Create a sellable item in one call:
+// {lookup_key, name, courses:["b1"] | ["b1","b2"] | ["*"], amount: 1999, currency: "gbp", site: "education", description, interval: "month"|"year" (subscription)}
 async function adminProduct(env, b) {
   if (!/^[a-z0-9_]{2,60}$/.test(b.lookup_key || "")) throw err(400, "bad_lookup_key", "lookup_key: lower case letters, digits and _ only.");
   const courses = splitCourses(Array.isArray(b.courses) ? b.courses.join(",") : b.courses);
   if (!courses.length) throw err(400, "bad_courses", "courses: e.g. [\"b1\"], [\"b1\",\"b2\"] or [\"*\"].");
   if (!Number.isInteger(b.amount) || b.amount < 0) throw err(400, "bad_amount", "amount in pence, e.g. 1999 for £19.99.");
-  const prod = await stripe(env, "POST", "/products", { name: String(b.name || b.lookup_key), description: b.description ? String(b.description) : undefined, "metadata[jaemi_courses]": courses.join(",") });
-  const price = await stripe(env, "POST", "/prices", { product: prod.id, unit_amount: String(b.amount), currency: (b.currency || "gbp").toLowerCase(), lookup_key: b.lookup_key, transfer_lookup_key: "true" });
+  const site = b.site || "education"; if (!SITE_RE.test(site)) throw err(400, "bad_site", "Bad site id.");
+  if (b.interval && !["week", "month", "year"].includes(b.interval)) throw err(400, "bad_interval", "interval: week, month or year.");
+  const exists = await stripe(env, "GET", "/prices?active=true&lookup_keys[]=" + encodeURIComponent(b.lookup_key));
+  if (exists.data.length && !b.replace) throw err(409, "exists", "A product with this lookup_key already exists. Use Change price instead.");
+  const prod = await stripe(env, "POST", "/products", { name: String(b.name || b.lookup_key), description: b.description ? String(b.description) : undefined, "metadata[jaemi_courses]": courses.join(","), "metadata[jaemi_site]": site }, { idem: "prod_" + b.lookup_key + "_" + (b.idem || "1") });
+  const pf = { product: prod.id, unit_amount: String(b.amount), currency: (b.currency || "gbp").toLowerCase(), lookup_key: b.lookup_key, transfer_lookup_key: "true" };
+  if (b.interval) pf["recurring[interval]"] = b.interval;
+  const price = await stripe(env, "POST", "/prices", pf);
   await env.JPAY.delete("cache:catalog");
-  return { product: b.lookup_key, stripe_product: prod.id, stripe_price: price.id, courses, price: fmtMoney(price.unit_amount, price.currency) };
+  return { product: b.lookup_key, stripe_product: prod.id, stripe_price: price.id, courses, site, price: fmtMoney(price.unit_amount, price.currency), recurring: b.interval || null };
 }
 
-// Create a promo code. {code, percent_off | amount_off(pence), courses:["b1"] | ["b1","driving"] | ["*"],
-//  max_redemptions, expires_at (ISO date), once_per_customer, first_time_only, minimum_amount, note}
-// courses ["*"] (or none) = the whole site. Otherwise the code works only on products that unlock
+// {active: false|true, name, amount (new price, same lookup key)}
+async function adminProductEdit(env, key, b) {
+  const r = await stripe(env, "GET", "/prices?lookup_keys[]=" + encodeURIComponent(key) + "&expand[]=data.product");
+  const p = r.data[0]; if (!p) throw err(404, "not_found", "No such product.");
+  const out = { product: key };
+  if (b.name || b.active !== undefined) { await stripe(env, "POST", "/products/" + p.product.id, { ...(b.name ? { name: String(b.name) } : {}), ...(b.active !== undefined ? { active: String(!!b.active) } : {}) }); Object.assign(out, { name: b.name, active: b.active }); }
+  if (b.amount !== undefined) {
+    if (!Number.isInteger(b.amount) || b.amount < 0) throw err(400, "bad_amount", "amount in pence.");
+    const pf = { product: p.product.id, unit_amount: String(b.amount), currency: p.currency, lookup_key: key, transfer_lookup_key: "true" };
+    if (p.recurring) pf["recurring[interval]"] = p.recurring.interval;
+    const np = await stripe(env, "POST", "/prices", pf);
+    await stripe(env, "POST", "/prices/" + p.id, { active: "false" });
+    Object.assign(out, { old_price: fmtMoney(p.unit_amount, p.currency), new_price: fmtMoney(np.unit_amount, np.currency), stripe_price: np.id });
+  }
+  await env.JPAY.delete("cache:catalog");
+  return out;
+}
+
+// Create a promo code. {code, percent_off | amount_off(pence), courses:["b1"] | ["b1","driving"] | ["*"], sites:["education"],
+//  max_redemptions, expires_at (ISO date), first_time_only, minimum_amount, duration ("once"|"forever"|"repeating" + months, for subscriptions), note}
+// courses ["*"] (or none) = everything. Otherwise the code works only on products that unlock
 // nothing outside those courses (so a B1 code works on the B1 course, not on the all-site pass).
 async function adminPromo(env, b) {
   const code = String(b.code || "").toUpperCase();
   if (!/^[A-Z0-9_-]{3,40}$/.test(code)) throw err(400, "bad_code", "code: 3–40 letters, digits, - or _.");
-  const pct = b.percent_off != null ? Number(b.percent_off) : null, amt = b.amount_off != null ? Number(b.amount_off) : null;
+  const pct = b.percent_off != null && b.percent_off !== "" ? Number(b.percent_off) : null, amt = b.amount_off != null && b.amount_off !== "" ? Number(b.amount_off) : null;
   if (!((pct > 0 && pct <= 100) || (Number.isInteger(amt) && amt > 0))) throw err(400, "bad_discount", "Give percent_off (1–100) or amount_off in pence.");
   const courses = splitCourses(Array.isArray(b.courses) ? b.courses.join(",") : (b.courses || "*"));
-  const whole = !courses.length || courses.includes("*");
-  const cf = { duration: "once", name: String(b.note || code).slice(0, 40), "metadata[jaemi_courses]": whole ? "*" : courses.join(",") };
+  const sites = (Array.isArray(b.sites) ? b.sites : []).filter((s) => SITE_RE.test(s));
+  const whole = (!courses.length || courses.includes("*")) && !sites.length;
+  const duration = ["once", "forever", "repeating"].includes(b.duration) ? b.duration : "once";
+  const cf = { duration, name: String(b.note || code).slice(0, 40), "metadata[jaemi_courses]": courses.includes("*") || !courses.length ? "*" : courses.join(","), "metadata[jaemi_sites]": sites.join(",") || "*" };
+  if (duration === "repeating") { const n = parseInt(b.duration_in_months, 10); if (!(n > 0 && n <= 36)) throw err(400, "bad_duration", "duration_in_months: 1–36."); cf.duration_in_months = String(n); }
   if (pct) cf.percent_off = String(pct); else { cf.amount_off = String(amt); cf.currency = (b.currency || "gbp").toLowerCase(); }
   if (!whole) {
     const r = await stripe(env, "GET", "/products?active=true&limit=100");
-    const ids = r.data.filter((p) => p.metadata && p.metadata.jaemi_courses).filter((p) => { const pc = splitCourses(p.metadata.jaemi_courses); return !pc.includes("*") && pc.every((c) => courses.includes(c)); }).map((p) => p.id);
-    if (!ids.length) throw err(400, "no_products", "No product sells only these courses yet. Create the product first.");
+    const ids = r.data.filter((p) => p.metadata && p.metadata.jaemi_courses).filter((p) => {
+      const pc = splitCourses(p.metadata.jaemi_courses), ps = p.metadata.jaemi_site || "education";
+      const courseOk = courses.includes("*") || !courses.length || (!pc.includes("*") && pc.every((c) => courses.includes(c)));
+      return courseOk && (!sites.length || sites.includes(ps));
+    }).map((p) => p.id);
+    if (!ids.length) throw err(400, "no_products", "No product matches these courses/sites yet. Create the product first.");
     ids.forEach((id, i) => (cf["applies_to[products][" + i + "]"] = id));
   }
-  if (b.expires_at) { const t = Math.floor(Date.parse(b.expires_at) / 1000); if (!t) throw err(400, "bad_date", "expires_at must be a date like 2027-01-31."); cf.redeem_by = String(t); }
+  if (b.expires_at) { const t = Math.floor(Date.parse(b.expires_at) / 1000); if (!t || t * 1000 < Date.now()) throw err(400, "bad_date", "expires_at must be a future date like 2027-01-31."); cf.redeem_by = String(t); }
   const coupon = await stripe(env, "POST", "/coupons", cf);
-  const pf = { coupon: coupon.id, code, "metadata[jaemi_courses]": cf["metadata[jaemi_courses]"] };
+  const pf = { coupon: coupon.id, code, "metadata[jaemi_courses]": cf["metadata[jaemi_courses]"], "metadata[jaemi_sites]": cf["metadata[jaemi_sites]"], "metadata[note]": String(b.note || "").slice(0, 200) };
   if (b.max_redemptions) pf.max_redemptions = String(parseInt(b.max_redemptions, 10));
   if (cf.redeem_by) pf.expires_at = cf.redeem_by;
   if (b.first_time_only) pf["restrictions[first_time_transaction]"] = "true";
   if (b.minimum_amount) { pf["restrictions[minimum_amount]"] = String(b.minimum_amount); pf["restrictions[minimum_amount_currency]"] = "gbp"; }
   const promo = await stripe(env, "POST", "/promotion_codes", pf);
-  return { id: promo.id, code: promo.code, covers: whole ? "whole site" : courses, discount: pct ? pct + "%" : fmtMoney(amt, cf.currency), max_redemptions: promo.max_redemptions, expires_at: promo.expires_at ? new Date(promo.expires_at * 1000).toISOString() : null };
+  return { id: promo.id, code: promo.code, covers: whole ? "everything" : { courses: cf["metadata[jaemi_courses]"], sites: cf["metadata[jaemi_sites]"] }, discount: pct ? pct + "%" : fmtMoney(amt, cf.currency), duration, max_redemptions: promo.max_redemptions, expires_at: promo.expires_at ? new Date(promo.expires_at * 1000).toISOString() : null };
 }
 
 async function adminPromoList(env) {
   const r = await stripe(env, "GET", "/promotion_codes?limit=100&expand[]=data.coupon");
-  return { promos: r.data.map((p) => ({ id: p.id, code: p.code, active: p.active, covers: (p.metadata && p.metadata.jaemi_courses) || (p.coupon.metadata && p.coupon.metadata.jaemi_courses) || "*", discount: p.coupon.percent_off ? p.coupon.percent_off + "%" : fmtMoney(p.coupon.amount_off, p.coupon.currency), used: p.times_redeemed, max: p.max_redemptions, expires_at: p.expires_at ? new Date(p.expires_at * 1000).toISOString() : null })) };
+  return { promos: r.data.map((p) => ({ id: p.id, code: p.code, active: p.active, covers: (p.metadata && p.metadata.jaemi_courses) || (p.coupon.metadata && p.coupon.metadata.jaemi_courses) || "*", sites: (p.metadata && p.metadata.jaemi_sites) || "*", note: (p.metadata && p.metadata.note) || "",
+    discount: p.coupon.percent_off ? p.coupon.percent_off + "%" : fmtMoney(p.coupon.amount_off, p.coupon.currency), duration: p.coupon.duration, used: p.times_redeemed, max: p.max_redemptions, expires_at: p.expires_at ? new Date(p.expires_at * 1000).toISOString() : null,
+    first_time_only: !!(p.restrictions && p.restrictions.first_time_transaction) })) };
 }
 
-// {email | uid, courses:["b1"] | ["*"], note}. Grant by email works before the person has signed up.
-async function adminGrant(env, b, on) {
-  const courses = splitCourses(Array.isArray(b.courses) ? b.courses.join(",") : b.courses);
-  if (!courses.length) throw err(400, "bad_courses", "courses: e.g. [\"b1\"] or [\"*\"].");
-  let uid = b.uid; const email = b.email ? String(b.email).toLowerCase().trim() : null;
-  if (!uid && email) uid = await env.JPAY.get("email:" + email);
-  if (!uid && email && on) {
-    const pend = (await env.JPAY.get("pending:" + email, "json")) || { courses: {} };
-    for (const c of courses) pend.courses[c] = { at: new Date().toISOString(), how: "admin:" + (b.note || "") };
-    await env.JPAY.put("pending:" + email, JSON.stringify(pend));
-    return { ok: true, pending: true, email, courses, message: "Saved. Access starts when this email signs in to Jaemi Member." };
+// What reports.js needs from here (kept as a parameter so reports.js has no circular import).
+const deps = { stripe: (...a) => stripe(...a), applySession: (...a) => applySession(...a), paidStatus, fmtMoney: (...a) => fmtMoney(...a) };
+
+/* ---------------- Stripe ---------------- */
+
+async function stripe(env, method, path, form, opt = {}) {
+  if (!env.STRIPE_SECRET_KEY) throw err(503, "not_configured", "Payments are not switched on yet.");
+  const init = { method, headers: { authorization: "Bearer " + String(env.STRIPE_SECRET_KEY).trim(), "stripe-version": "2024-06-20" } };
+  if (opt.idem && method === "POST") init.headers["idempotency-key"] = String(opt.idem).slice(0, 255);
+  if (form) {
+    const f = new URLSearchParams(); for (const [k, v] of Object.entries(form)) if (v !== undefined && v !== null) f.append(k, String(v));
+    init.body = f; init.headers["content-type"] = "application/x-www-form-urlencoded";
   }
-  if (!uid) throw err(404, "no_user", "No member with that email yet.");
-  const ent = await getEnt(env, uid);
-  for (const c of courses) { if (on) ent.courses[c] = { at: new Date().toISOString(), how: "admin:" + (b.note || "") }; else delete ent.courses[c]; }
-  await putEnt(env, uid, ent);
-  return { ok: true, uid, courses: Object.keys(ent.courses) };
-}
-
-async function adminUser(env, q) {
-  let uid = q.get("uid"); const email = q.get("email") && q.get("email").toLowerCase();
-  if (!uid && email) uid = await env.JPAY.get("email:" + email);
-  const pending = email ? await env.JPAY.get("pending:" + email, "json") : null;
-  if (!uid) return { found: false, pending };
-  return { found: true, uid, ...(await getEnt(env, uid)), pending };
-}
-
-async function adminSales(env) {
-  const l = await env.JPAY.list({ prefix: "sess:" });
-  const rows = (await Promise.all(l.keys.map((k) => env.JPAY.get(k.name, "json")))).filter(Boolean);
-  return { count: rows.length, sales: rows.sort((a, b) => (a.at < b.at ? 1 : -1)) };
+  const r = await fetch(STRIPE + path, init);
+  const j = await r.json();
+  if (!r.ok) throw err(r.status >= 500 ? 502 : 400, "stripe_" + ((j.error && j.error.code) || "error"), (j.error && j.error.message) || "Payment provider error.");
+  return j;
 }
 
 /* ---------------- Firebase ID token check ---------------- */
@@ -394,33 +842,11 @@ export async function verifyFirebaseToken(tok, project, getter, now = Date.now()
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
   const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlBytes(parts[2]), enc(parts[0] + "." + parts[1]));
   if (!ok) throw err(401, "bad_token", "Please sign in again.");
-  const verified = !!pay.email_verified || (pay.firebase && pay.firebase.sign_in_provider === "google.com");
+  const verified = !!pay.email_verified || !!(pay.firebase && pay.firebase.sign_in_provider === "google.com");
   return { uid: pay.sub, email: pay.email || null, verified };
 }
 
 /* ---------------- helpers ---------------- */
-
-async function stripe(env, method, path, form) {
-  if (!env.STRIPE_SECRET_KEY) throw err(503, "not_configured", "Payments are not switched on yet.");
-  const init = { method, headers: { authorization: "Bearer " + String(env.STRIPE_SECRET_KEY).trim(), "stripe-version": "2024-06-20" } };
-  if (form) {
-    const f = new URLSearchParams(); for (const [k, v] of Object.entries(form)) if (v !== undefined && v !== null) f.append(k, String(v));
-    init.body = f; init.headers["content-type"] = "application/x-www-form-urlencoded";
-  }
-  const r = await fetch(STRIPE + path, init);
-  const j = await r.json();
-  if (!r.ok) { const e = err(r.status >= 500 ? 502 : 400, "stripe_" + ((j.error && j.error.code) || "error"), (j.error && j.error.message) || "Payment provider error."); throw e; }
-  return j;
-}
-
-function requireAdmin(req, env) {
-  const h = req.headers.get("authorization") || "";
-  const key = String(env.ADMIN_KEY || "").trim();
-  if (!key) throw err(401, "admin_not_set", "ADMIN_KEY is not set on the Worker (Cloudflare > jaemi-pay > Settings > Variables and Secrets, Production).");
-  if (key.length < 24) throw err(401, "admin_key_too_short", "ADMIN_KEY on the Worker is shorter than 24 characters. Make a longer one.");
-  const given = h.replace(/^Bearer\s+/i, "").trim();
-  if (!timingSafeEq(given, key)) throw err(401, "admin_only", "Wrong admin key (it doesn't match ADMIN_KEY on the Worker).");
-}
 
 function safeReturn(env, r) {
   const hosts = (env.RETURN_HOSTS || "jaemispace.com,www.jaemispace.com,jaemi.uk,www.jaemi.uk").split(",").map((x) => x.trim());
@@ -431,7 +857,7 @@ function safeReturn(env, r) {
 function corsHeaders(req, env) {
   const o = req.headers.get("origin") || "";
   const allowed = (env.ALLOWED_ORIGINS || DEF_ORIGINS).split(",").map((x) => x.trim());
-  const h = { "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type", "access-control-max-age": "86400", vary: "Origin" };
+  const h = { "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,idempotency-key,x-jaemi-mock-pass", "access-control-expose-headers": "content-disposition", "access-control-max-age": "86400", vary: "Origin" };
   if (allowed.includes(o)) h["access-control-allow-origin"] = o;
   return h;
 }

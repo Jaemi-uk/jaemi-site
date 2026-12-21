@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Tests (offline, fake Stripe and Claude)
-        run: node --test test/api.test.mjs
+        run: node --test test/*.test.mjs
       - name: Check setup
         id: ready
         env: { TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }

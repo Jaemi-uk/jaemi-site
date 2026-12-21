@@ -1,0 +1,145 @@
+// Examiner voice and face for the B1 mock exam.
+//
+// POST /v1/mock/tts {text, voice: "m"|"f", rate: "-10%"|"0"|"+10%"}  -> audio/mpeg (Azure Speech, en-GB neural voices)
+//   Voices: m = en-GB-RyanNeural (Michael), f = en-GB-SoniaNeural (Helen); admin > Setup can change them (setting tts_voices).
+//   Cached in KV by SHA-256(provider + voice + rate + text), so fixed examiner lines are made once. Caps (only new audio counts):
+//   TTS_CHARS_PER_DAY per learner (default 3000) and TTS_CHARS_PER_MONTH for everyone (default 300000, well under Azure's
+//   free F0 allowance of 500k characters a month). Over a cap -> 429, and the page uses the device voice instead.
+//   Secrets/vars: AZURE_SPEECH_KEY (secret), AZURE_SPEECH_REGION (var, default uksouth).
+// POST /v1/mock/simli-session (OFF until the owner switches it on in admin > Setup: setting simli_enabled) {voice: "m"|"f"} -> {session_token, face, max_seconds}
+//   A short-lived Simli token so the browser can open the lip-sync stream; the API key never leaves the Worker.
+//   Caps: SIMLI_SESSIONS_PER_DAY per learner (default 2) and SIMLI_SESSIONS_PER_MONTH for everyone (default 200).
+//   Secrets: SIMLI_API_KEY. Vars: SIMLI_FACE_M, SIMLI_FACE_F (face ids), SIMLI_MAX_SECONDS (default 900).
+// Caps are Jaemi's spending guard: never raise the defaults without Jaemi's OK.
+
+import { ledger } from "./ledger.js";
+import { sha256hex } from "./sha256.js";
+
+// Azure Speech neural voices chosen 21 Dec (B1 thread): Michael and Helen. The cache key holds the voice name and rate.
+export const VOICES = { m: "en-GB-RyanNeural", f: "en-GB-SoniaNeural" };
+export const VOICE_RE = /^[a-z]{2}-[A-Z]{2}-[A-Za-z0-9-]{2,60}$/;
+const RATES = { "-10%": "-10%", "0": "", "+10%": "+10%" };
+const xml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
+const month = () => new Date().toISOString().slice(0, 7), today = () => new Date().toISOString().slice(0, 10);
+
+export async function mockTts(env, user, b) {
+  const text = String(b.text || "").replace(/\s+/g, " ").trim();
+  if (!text || text.length > 600) throw fail(400, "bad_text", "Text: 1–600 characters.");
+  const v = b.voice === "f" ? "f" : "m";
+  const rate = RATES[String(b.rate ?? "0")];
+  if (rate === undefined) throw fail(400, "bad_rate", 'rate: "-10%", "0" or "+10%".');
+  const set = (await ledger(env).getSetting({ k: "tts_voices" })) || {};
+  const voice = set[v] || (v === "f" ? env.TTS_VOICE_F : env.TTS_VOICE_M) || VOICES[v];
+  const key = "tts:" + sha256hex("azure|" + voice + "|" + rate + "|" + text);
+  const hit = await env.JPAY.get(key, "arrayBuffer");
+  if (hit) return audio(hit, "hit");
+  if (!env.AZURE_SPEECH_KEY) throw fail(503, "tts_not_configured", "Examiner voice is not switched on yet.");
+  const inner = rate ? `<prosody rate="${rate}">${xml(text)}</prosody>` : xml(text);
+  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${voice.slice(0, 5)}"><voice name="${xml(voice)}">${inner}</voice></speak>`;
+  // Azure bills the text and any SSML markup inside <voice> (the speak and voice tags are free): count that against the monthly cap.
+  const L = ledger(env), n = text.length, billed = inner.length;
+  const me = await L.take({ key: `tts:${user.uid}:${today()}`, amount: n, limit: +(env.TTS_CHARS_PER_DAY || 3000), ttl_s: 172800 });
+  if (!me.ok) throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead.");
+  const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
+  const all = await L.take({ key: `tts:all:${month()}`, amount: billed, limit: cap, ttl_s: 40 * 86400 });
+  if (!all.ok) throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will use your device voice instead.");
+  await usageAlert(env, "Azure Speech (examiner voice)", "tts", all.n - billed, all.n, cap, "characters");
+  const region = String(env.AZURE_SPEECH_REGION || "uksouth").trim();
+  if (!/^[a-z0-9]{3,30}$/.test(region)) throw fail(503, "tts_not_configured", "Examiner voice region is wrong.");
+  const t0 = Date.now();
+  let r;
+  try {
+    r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+      method: "POST", body,
+      headers: { "content-type": "application/ssml+xml", "x-microsoft-outputformat": "audio-24khz-48kbitrate-mono-mp3", "ocp-apim-subscription-key": String(env.AZURE_SPEECH_KEY).trim(), "user-agent": "jaemi-pay" },
+    });
+  } catch (e) { r = { ok: false, status: 0, text: async () => String(e.message) }; }
+  const buf = r.ok ? await r.arrayBuffer() : null;
+  await L.aiLog({ tier: "mock", kind: "tts", provider: "azure-speech", model: voice, ok: !!(buf && buf.byteLength), tok_in: billed, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
+  if (!buf || !buf.byteLength) { console.error("tts", r.status, String(await (r.text ? r.text() : "")).slice(0, 300)); throw fail(502, "tts_error", "The examiner voice is busy. The examiner will use your device voice instead."); }
+  await env.JPAY.put(key, buf, { metadata: { voice, rate, chars: n, at: new Date().toISOString() } });
+  return audio(buf, "miss");
+}
+
+const audio = (buf, cache) => new Response(buf, { headers: { "content-type": "audio/mpeg", "cache-control": "private, max-age=86400", "x-jaemi-cache": cache } });
+
+export async function simliSession(env, user, b, paid) {
+  if ((await ledger(env).getSetting({ k: "simli_enabled" })) !== true) throw fail(503, "simli_off", "The examiner video is not switched on yet. You can do the mock with voice only.");
+  const v = b.voice === "f" ? "f" : "m";
+  const face = v === "f" ? env.SIMLI_FACE_F : env.SIMLI_FACE_M;
+  if (!env.SIMLI_API_KEY || !face) throw fail(503, "simli_not_configured", "The examiner face is not switched on yet.");
+  const L = ledger(env);
+  const perDay = paid ? +(env.SIMLI_SESSIONS_PER_DAY_PAID || env.SIMLI_SESSIONS_PER_DAY || 2) : +(env.SIMLI_SESSIONS_PER_DAY || 2);
+  const me = await L.take({ key: `simli:${user.uid}:${today()}`, limit: perDay, ttl_s: 172800 });
+  if (!me.ok) throw fail(429, "simli_daily_limit", "Today's video mock exams are used up. You can still do the mock with voice only.");
+  const simCap = +(env.SIMLI_SESSIONS_PER_MONTH || 200);
+  const all = await L.take({ key: `simli:all:${month()}`, limit: simCap, ttl_s: 40 * 86400 });
+  if (!all.ok) throw fail(429, "simli_monthly_limit", "Video mock exams are resting this month. You can still do the mock with voice only.");
+  await usageAlert(env, "Simli (examiner video)", "simli", all.n - 1, all.n, simCap, "sessions");
+  const maxSeconds = Math.min(+(env.SIMLI_MAX_SECONDS || 900), 3600);
+  const t0 = Date.now();
+  const r = await fetch("https://api.simli.ai/compose/token", {
+    method: "POST", headers: { "content-type": "application/json", "x-simli-api-key": String(env.SIMLI_API_KEY).trim() },
+    body: JSON.stringify({ faceId: face, handleSilence: true, maxSessionLength: maxSeconds, maxIdleTime: 120 }),
+  });
+  const j = await r.json().catch(() => ({}));
+  await L.aiLog({ tier: paid ? "paid" : "free", kind: "face", provider: "simli", model: v, ok: r.ok && !!j.session_token, tok_in: 0, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
+  if (!r.ok || !j.session_token) { console.error("simli", r.status, JSON.stringify(j).slice(0, 300)); throw fail(502, "simli_error", "The examiner video is busy. You can do the mock with voice only."); }
+  return { session_token: j.session_token, face, max_seconds: maxSeconds, warnings: j.warnings || [] };
+}
+
+/* ---- early warnings: one alert per threshold per month (default 70% and 80% of the monthly cap) ---- */
+// period "month" (default) or "day": the alert can fire once per threshold per period.
+export async function usageAlert(env, label, id, before, after, cap, unit, period = "month") {
+  const steps = String(env.USAGE_ALERT_STEPS || "70,80").split(",").map(Number).filter((x) => x > 0 && x < 100);
+  for (const pct of steps) {
+    const line = Math.floor((cap * pct) / 100);
+    if (!(before < line && after >= line)) continue;
+    const L = ledger(env), m = period === "day" ? today() : month(), word = period === "day" ? "today's" : "this month's";
+    if (!(await L.take({ key: `alert:${id}:${pct}:${m}`, limit: 1, ttl_s: 40 * 86400 })).ok) continue; // already sent this period
+    const text = `Jaemi Pay warning: ${label} has used ${pct}% of ${word} cap (${after.toLocaleString("en-GB")} of ${cap.toLocaleString("en-GB")} ${unit}). At 100% it stops by itself until ${period === "day" ? "tomorrow (00:00 UTC)" : "next month"}. Details: https://jaemispace.com/lab/admin/#settings`;
+    const sent = await sendAlert(env, `Jaemi Pay: ${label} at ${pct}% of ${word} cap`, text);
+    await L.log({ actor: "system", type: "usage.alert", target: id, data: { pct, used: after, cap, unit, period: m, sent } });
+  }
+}
+
+export async function sendAlert(env, subject, text) {
+  const L = ledger(env), sent = [];
+  const to = (await L.getSetting({ k: "alert_email_to" })) || (await L.getSetting({ k: "report_email_to" }));
+  if (env.REPORT_EMAIL && to) {
+    try {
+      const { EmailMessage } = await import("cloudflare:email");
+      const from = env.REPORT_EMAIL_FROM || "reports@jaemispace.com";
+      const raw = [`From: Jaemi Pay <${from}>`, `To: ${to}`, `Subject: ${subject}`, `Message-ID: <${crypto.randomUUID()}@jaemispace.com>`, `Date: ${new Date().toUTCString()}`, "MIME-Version: 1.0", "Content-Type: text/plain; charset=utf-8", "", text].join("\r\n");
+      await env.REPORT_EMAIL.send(new EmailMessage(from, to, raw)); sent.push({ to: "email", ok: true });
+    } catch (e) { sent.push({ to: "email", ok: false, error: String(e.message).slice(0, 100) }); }
+  }
+  if (env.REPORT_WEBHOOK_URL) {
+    try { const r = await fetch(String(env.REPORT_WEBHOOK_URL).trim(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, content: text }) }); sent.push({ to: "webhook", ok: r.ok }); }
+    catch (e) { sent.push({ to: "webhook", ok: false }); }
+  }
+  return sent;
+}
+
+// For admin > Setup: this month's use against each media cap.
+export async function mediaUsage(env) {
+  const L = ledger(env), m = month();
+  const tts = (await L.peek({ key: `tts:all:${m}` })).n, sim = (await L.peek({ key: `simli:all:${m}` })).n;
+  const ttsCap = +(env.TTS_CHARS_PER_MONTH || 300000), simCap = +(env.SIMLI_SESSIONS_PER_MONTH || 200);
+  const tv = (await L.getSetting({ k: "tts_voices" })) || {};
+  return { tts_voices: { m: tv.m || env.TTS_VOICE_M || VOICES.m, f: tv.f || env.TTS_VOICE_F || VOICES.f, defaults: VOICES }, month: m, alert_steps: String(env.USAGE_ALERT_STEPS || "70,80"), alert_email_to: (await L.getSetting({ k: "alert_email_to" })) || "", email_ready: !!env.REPORT_EMAIL,
+    tts: { used: tts, cap: ttsCap, pct: Math.round((tts / ttsCap) * 1000) / 10, unit: "characters" }, simli: { used: sim, cap: simCap, pct: Math.round((sim / simCap) * 1000) / 10, unit: "sessions" } };
+}
+
+// One alert the first time something happens in a period (e.g. a learner gets the simple examiner today).
+export async function onceAlert(env, id, period, subject, text, data = {}) {
+  const L = ledger(env), m = period === "day" ? today() : month();
+  if (!(await L.take({ key: `alert:${id}:${m}`, limit: 1, ttl_s: 40 * 86400 })).ok) return false;
+  const sent = await sendAlert(env, subject, text + " Details: https://jaemispace.com/lab/admin/#ai");
+  await L.log({ actor: "system", type: "usage.alert", target: id, data: { ...data, period: m, sent } });
+  return true;
+}
+
+export const nextMidnight = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1)).toISOString(); };
+export const nextMonth = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString(); };
