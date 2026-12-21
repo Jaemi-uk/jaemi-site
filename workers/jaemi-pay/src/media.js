@@ -1,6 +1,6 @@
 // Examiner voice and face for the B1 mock exam.
 //
-// POST /v1/mock/tts {text, voice: "m"|"f"}  -> audio/mpeg (Google Cloud Text-to-Speech, en-GB Chirp 3 HD)
+// POST /v1/mock/tts {text, voice: "m"|"f"}  -> audio/mpeg (Google Cloud Text-to-Speech, en-GB Chirp 3 HD: Schedar / Sulafat)
 //   Cached in KV by SHA-256(voice + text), so fixed examiner lines are made once. Caps (only new audio counts):
 //   TTS_CHARS_PER_DAY per learner (default 3000) and TTS_CHARS_PER_MONTH for everyone (default 900000, under Google's
 //   free monthly allowance). Secret: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API).
@@ -13,7 +13,10 @@
 import { ledger } from "./ledger.js";
 import { sha256hex } from "./sha256.js";
 
-const VOICES = { m: "en-GB-Chirp3-HD-Charon", f: "en-GB-Chirp3-HD-Aoede" };
+// Picked 21 Dec after testing all 46 en-GB voices: serious, formal, steadiest pitch. Admin > Setup can change them
+// (setting tts_voices); the cache key holds the voice name, so a new voice never gets old audio.
+export const VOICES = { m: "en-GB-Chirp3-HD-Schedar", f: "en-GB-Chirp3-HD-Sulafat" };
+export const VOICE_RE = /^[a-z]{2}-[A-Z]{2}-[A-Za-z0-9-]{2,60}$/;
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
 const month = () => new Date().toISOString().slice(0, 7), today = () => new Date().toISOString().slice(0, 10);
 
@@ -21,7 +24,8 @@ export async function mockTts(env, user, b) {
   const text = String(b.text || "").replace(/\s+/g, " ").trim();
   if (!text || text.length > 600) throw fail(400, "bad_text", "Text: 1–600 characters.");
   const v = b.voice === "f" ? "f" : "m";
-  const voice = (v === "f" ? env.TTS_VOICE_F : env.TTS_VOICE_M) || VOICES[v];
+  const set = (await ledger(env).getSetting({ k: "tts_voices" })) || {};
+  const voice = set[v] || (v === "f" ? env.TTS_VOICE_F : env.TTS_VOICE_M) || VOICES[v];
   const key = "tts:" + sha256hex(voice + "|" + text);
   const hit = await env.JPAY.get(key, "arrayBuffer");
   if (hit) return audio(hit, "hit");
@@ -36,7 +40,7 @@ export async function mockTts(env, user, b) {
   const t0 = Date.now();
   const r = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
     method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": String(env.GOOGLE_TTS_KEY).trim() },
-    body: JSON.stringify({ input: { text }, voice: { languageCode: "en-GB", name: voice }, audioConfig: { audioEncoding: "MP3" } }),
+    body: JSON.stringify({ input: { text }, voice: { languageCode: voice.slice(0, 5), name: voice }, audioConfig: { audioEncoding: "MP3" } }),
   });
   const j = await r.json().catch(() => ({}));
   await L.aiLog({ tier: "mock", kind: "tts", provider: "google-tts", model: voice, ok: r.ok, tok_in: n, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
@@ -74,16 +78,17 @@ export async function simliSession(env, user, b, paid) {
 }
 
 /* ---- early warnings: one alert per threshold per month (default 70% and 80% of the monthly cap) ---- */
-export async function usageAlert(env, label, id, before, after, cap, unit) {
+// period "month" (default) or "day": the alert can fire once per threshold per period.
+export async function usageAlert(env, label, id, before, after, cap, unit, period = "month") {
   const steps = String(env.USAGE_ALERT_STEPS || "70,80").split(",").map(Number).filter((x) => x > 0 && x < 100);
   for (const pct of steps) {
     const line = Math.floor((cap * pct) / 100);
     if (!(before < line && after >= line)) continue;
-    const L = ledger(env), m = month();
-    if (!(await L.take({ key: `alert:${id}:${pct}:${m}`, limit: 1, ttl_s: 40 * 86400 })).ok) continue; // already sent this month
-    const text = `Jaemi Pay warning: ${label} has used ${pct}% of this month's cap (${after.toLocaleString("en-GB")} of ${cap.toLocaleString("en-GB")} ${unit}). At 100% it stops by itself until next month. Details: https://jaemispace.com/lab/admin/#settings`;
-    const sent = await sendAlert(env, `Jaemi Pay: ${label} at ${pct}% of the monthly cap`, text);
-    await L.log({ actor: "system", type: "usage.alert", target: id, data: { pct, used: after, cap, unit, month: m, sent } });
+    const L = ledger(env), m = period === "day" ? today() : month(), word = period === "day" ? "today's" : "this month's";
+    if (!(await L.take({ key: `alert:${id}:${pct}:${m}`, limit: 1, ttl_s: 40 * 86400 })).ok) continue; // already sent this period
+    const text = `Jaemi Pay warning: ${label} has used ${pct}% of ${word} cap (${after.toLocaleString("en-GB")} of ${cap.toLocaleString("en-GB")} ${unit}). At 100% it stops by itself until ${period === "day" ? "tomorrow (00:00 UTC)" : "next month"}. Details: https://jaemispace.com/lab/admin/#settings`;
+    const sent = await sendAlert(env, `Jaemi Pay: ${label} at ${pct}% of ${word} cap`, text);
+    await L.log({ actor: "system", type: "usage.alert", target: id, data: { pct, used: after, cap, unit, period: m, sent } });
   }
 }
 
@@ -110,6 +115,19 @@ export async function mediaUsage(env) {
   const L = ledger(env), m = month();
   const tts = (await L.peek({ key: `tts:all:${m}` })).n, sim = (await L.peek({ key: `simli:all:${m}` })).n;
   const ttsCap = +(env.TTS_CHARS_PER_MONTH || 900000), simCap = +(env.SIMLI_SESSIONS_PER_MONTH || 200);
-  return { month: m, alert_steps: String(env.USAGE_ALERT_STEPS || "70,80"), alert_email_to: (await L.getSetting({ k: "alert_email_to" })) || "", email_ready: !!env.REPORT_EMAIL,
+  const tv = (await L.getSetting({ k: "tts_voices" })) || {};
+  return { tts_voices: { m: tv.m || env.TTS_VOICE_M || VOICES.m, f: tv.f || env.TTS_VOICE_F || VOICES.f, defaults: VOICES }, month: m, alert_steps: String(env.USAGE_ALERT_STEPS || "70,80"), alert_email_to: (await L.getSetting({ k: "alert_email_to" })) || "", email_ready: !!env.REPORT_EMAIL,
     tts: { used: tts, cap: ttsCap, pct: Math.round((tts / ttsCap) * 1000) / 10, unit: "characters" }, simli: { used: sim, cap: simCap, pct: Math.round((sim / simCap) * 1000) / 10, unit: "sessions" } };
 }
+
+// One alert the first time something happens in a period (e.g. a learner gets the simple examiner today).
+export async function onceAlert(env, id, period, subject, text, data = {}) {
+  const L = ledger(env), m = period === "day" ? today() : month();
+  if (!(await L.take({ key: `alert:${id}:${m}`, limit: 1, ttl_s: 40 * 86400 })).ok) return false;
+  const sent = await sendAlert(env, subject, text + " Details: https://jaemispace.com/lab/admin/#ai");
+  await L.log({ actor: "system", type: "usage.alert", target: id, data: { ...data, period: m, sent } });
+  return true;
+}
+
+export const nextMidnight = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1)).toISOString(); };
+export const nextMonth = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString(); };

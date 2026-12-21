@@ -345,7 +345,7 @@ test("mock exam voice (Google TTS): signed-in only, cached, daily and monthly ca
     env.GOOGLE_TTS_KEY = "AIza-test"; env.TTS_CHARS_PER_DAY = "40";
     const a = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Good morning. Please sit down.", voice: "f" } });
     assert.equal(a.status, 200); assert.equal(a.headers.get("content-type"), "audio/mpeg"); assert.equal(a.headers.get("x-jaemi-cache"), "miss");
-    assert.equal(calls[0].voice.name, "en-GB-Chirp3-HD-Aoede"); assert.equal(calls[0].audioConfig.audioEncoding, "MP3");
+    assert.equal(calls[0].voice.name, "en-GB-Chirp3-HD-Sulafat"); assert.equal(calls[0].audioConfig.audioEncoding, "MP3");
     const b = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Good morning.  Please sit down.", voice: "f" } });
     assert.equal(b.headers.get("x-jaemi-cache"), "hit"); assert.equal(calls.length, 1, "repeated line comes from the cache");
     const c = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Tell me about your favourite festival." } });
@@ -381,10 +381,11 @@ test("usage warnings: one alert at 70% and one at 80% of the monthly TTS cap, ne
     await say(400); await say(250 - used); assert.equal(globalThis.hooks.length, 0);
     await say(60); assert.equal(globalThis.hooks.length, 1); assert.match(globalThis.hooks[0].text, /70%/);
     await say(20); assert.equal(globalThis.hooks.length, 1, "no repeat inside the same band");
-    await say(80); assert.equal(globalThis.hooks.length, 2); assert.match(globalThis.hooks[1].text, /80%/);
+    await say(80); assert.equal(globalThis.hooks.length, 2, JSON.stringify(globalThis.hooks.map(h => h.text))); assert.match(globalThis.hooks[1].text, /80%/);
     await say(50); assert.equal(globalThis.hooks.length, 2);
     const s = (await A("GET", "/v1/admin/setup")).body.media;
     assert.ok(s.tts.pct >= 80); assert.equal(s.alert_email_to, "owner@example.com");
-    assert.equal((await A("GET", "/v1/admin/audit?type=usage.alert")).body.events.length, 2);
+    const ev = (await A("GET", "/v1/admin/audit?type=usage.alert")).body.events;
+    assert.equal(ev.filter(e => e.target === "tts").length, 2);
   } finally { globalThis.fetch = real; for (const k of ["GOOGLE_TTS_KEY", "TTS_CHARS_PER_MONTH", "TTS_CHARS_PER_DAY", "REPORT_WEBHOOK_URL"]) delete env[k]; }
 });

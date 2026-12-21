@@ -163,6 +163,11 @@ test("AI chain (default): free learners get Claude Haiku up to the monthly cap, 
   const run = env.AI.run; env.AI.run = async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); };
   try { const r3 = await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "and again" } }); assert.equal(r3.status, 429); assert.equal(r3.body.error, "free_ai_used_up"); }
   finally { env.AI.run = run; }
+  // for the next 10 minutes Gemma is skipped without a call (Cloudflare said "used up")
+  const n = env.AI.calls.length;
+  const r3b = await call("POST", "/v1/examiner/turn", { auth: await token("u21b", "ivy2@example.com"), json: { said: "once more" } });
+  assert.equal(r3b.body.error, "free_ai_used_up"); assert.equal(env.AI.calls.length, n, "no wasted call while marked used up");
+  env._ledger.db.prepare("DELETE FROM counters WHERE k LIKE 'wai:out:%'").run();
   // no Anthropic key yet -> straight to Gemma, nothing counted
   assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { overflow_calls_per_month: 6000 } })).status, 409, "raising the cap needs a tick");
   assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { overflow_calls_per_month: 6000, confirm_raise_cap: true } })).status, 200);

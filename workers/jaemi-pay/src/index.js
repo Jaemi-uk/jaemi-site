@@ -12,12 +12,13 @@
 // Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage } from "./examiner.js";
+import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
-import { providerStatus, runChain, validSlot, PROVIDERS } from "./ai.js";
+import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
-import { mockTts, simliSession, mediaUsage } from "./media.js";
+import { mockTts, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
 
 export { Ledger };
 
@@ -78,14 +79,72 @@ async function route(req, env, url, ctx) {
     const kind = p.endsWith("report") ? "report" : "turn";
     const b = await body(req), course = COURSE_RE.test(b.course || "") ? b.course : "b1";
     const paid = await ledger(env).has({ uid: user.uid, course });
-    await spendGuard(env, user, kind, paid);
-    return json(kind === "turn" ? await examinerTurn(env, user, b, paid) : await examinerReport(env, user, b, paid));
+    await guardCheck(env, req, user);
+    try {
+      await spendGuard(env, user, kind, paid);
+      return json(kind === "turn" ? await examinerTurn(env, user, b, paid) : await examinerReport(env, user, b, paid));
+    } catch (e) {
+      // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
+      if (e.code === "daily_limit") await capHit(env, null, user, kind, "day");
+      if (SIMPLE_CODES.includes(e.code)) {
+        await ledger(env).take({ key: "simple:" + new Date().toISOString().slice(0, 10), limit: 1e9, ttl_s: 40 * 86400 });
+        await onceAlert(env, "simple", "day", "Jaemi Pay: a learner got the simple examiner today", `A ${paid ? "paying" : "free"} learner was given the simple (non-AI) examiner today (reason: ${e.code}). This alert is sent once a day.`, { reason: e.code, paid });
+      }
+      throw e;
+    }
   }
-  if (p === "/v1/mock/tts" && m === "POST") return mockTts(env, user, await body(req));
-  if (p === "/v1/mock/simli-session" && m === "POST") { const b = await body(req); return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1" }))); }
+  if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
+  if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1" }))); }
+  if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
+    await guardCheck(env, req, user);
+    const b = await body(req);
+    try {
+      if (p === "/v1/mock/tts") return await mockTts(env, user, b);
+      return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1" })));
+    } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
+  }
   const c = p.match(/^\/v1\/content\/([^/]+)\/(.+)$/);
-  if (c && m === "GET") return content(env, user, c[1], decodeURIComponent(c[2]));
+  if (c && m === "GET") { botCheck(req); return content(env, user, c[1], decodeURIComponent(c[2])); }
   throw err(404, "not_found", "No such endpoint.");
+}
+
+const SIMPLE_CODES = ["free_ai_used_up", "ai_off", "ai_not_configured", "ai_cap_reached", "daily_limit"];
+
+// Before a mock starts: which examiner the learner will get, so the page can say so up front.
+// ai: "full" (first choice AI), "limited" (a fallback AI, e.g. Gemma), "simple" (no AI); resets_at: when it gets better.
+async function mockStatus(env, req, user, courseQ) {
+  const L = ledger(env), course = COURSE_RE.test(courseQ || "") ? courseQ : "b1", today = new Date().toISOString().slice(0, 10), month = today.slice(0, 7);
+  const paid = await L.has({ uid: user.uid, course }), cfg = await aiConfig(env), limits = await aiLimits(env);
+  const tier = paid ? "paid" : "free", resets = [];
+  let ai = "simple", reason = "";
+  const turns = (await L.peek({ key: `use:turn:${user.uid}:${today}` })).n, reports = (await L.peek({ key: `use:report:${user.uid}:${today}` })).n;
+  if (turns >= dailyLimit(env, "turn", paid)) { reason = "learner_daily_limit"; resets.push(nextMidnight()); }
+  else {
+    const chain = splitChain(cfg[tier].turn);
+    for (let i = 0; i < chain.length; i++) {
+      const s = parseSpec(chain[i]); if (!s) continue;
+      if (s.provider === "off") { reason = reason || "ai_off"; break; }
+      if (s.p.key && !env[s.p.key]) continue;
+      if (s.provider === "workers-ai" && !env.AI) continue;
+      const capC = limits.monthly_calls && limits.monthly_calls[s.provider], capU = limits.monthly_budget_usd && limits.monthly_budget_usd[s.provider];
+      if (capC != null || capU != null) { const u = await L.aiMonth({ provider: s.provider }); if ((capC != null && u.calls >= capC) || (capU != null && u.cost_micros >= capU * 1e6)) { reason = "provider_monthly_cap"; resets.push(nextMonth()); continue; } }
+      if (!paid && !s.p.free && (await L.peek({ key: "ovf:" + month })).n >= cfg.overflow_calls_per_month) { reason = "free_monthly_cap"; resets.push(nextMonth()); continue; }
+      if (s.provider === "workers-ai" && ((await L.peek({ key: "wai:out:" + today })).n > 0 || (await L.peek({ key: "wai:" + today })).n >= waiDailyCalls(env))) { reason = "free_daily_allowance"; resets.push(nextMidnight()); continue; }
+      ai = i === 0 ? "full" : "limited"; break;
+    }
+    if (ai === "simple" && !reason) reason = "no_ai_available";
+  }
+  const ttsDay = (await L.peek({ key: `tts:${user.uid}:${today}` })).n, ttsMonth = (await L.peek({ key: `tts:all:${month}` })).n;
+  const tts = !!env.GOOGLE_TTS_KEY && ttsDay < +(env.TTS_CHARS_PER_DAY || 3000) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 900000) - 200;
+  const g = await mockAllowance(env, req, user, paid);
+  let can_start = true, why_not = "";
+  if (g.blocked) { can_start = false; why_not = "account_blocked"; }
+  else if (g.mocks_left_month <= 0) { can_start = false; why_not = "monthly_limit"; resets.push(nextMonth()); }
+  else if (g.mocks_left_today <= 0) { can_start = false; why_not = "daily_limit"; resets.push(nextMidnight()); }
+  else if (g.ip_full) { can_start = false; why_not = "ip_daily_limit"; resets.push(nextMidnight()); }
+  return { ai, tts, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
+    reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
+    can_start, why_not, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
 }
 
 function setupFlags(env) {
@@ -505,9 +564,23 @@ async function adminRoute(req, env, url, p, m, who, L) {
     const sites = Object.fromEntries(Object.entries(b.sites || {}).slice(0, 30).map(([id, v]) => { if (!SITE_RE.test(id)) throw err(400, "bad_site", "Site ids: lower case letters, digits, -."); return [id, { name: String((v && v.name) || id).slice(0, 60), url: String((v && v.url) || "").slice(0, 200) }]; }));
     return json({ sites: await L.setSetting({ k: "sites", v: sites, ...act }) });
   }
+  /* abuse guard: caps, top users, block / unblock */
+  if (p === "guard" && m === "GET") { need(who, "read"); return json({ config: await guardConfig(env), defaults: GUARD_DEFAULTS, turnstile_secret_set: !!env.TURNSTILE_SECRET_KEY, turnstile_site_key: env.TURNSTILE_SITE_KEY || null, ...(await L.topUsers({ month: q.month, limit: q.limit })) }); }
+  if (p === "guard" && m === "PUT") { need(who, "ai"); return json({ config: await setGuardConfig(env, await body(req), who.actor, who.ip) }); }
+  if ((p === "guard/block" || p === "guard/unblock") && m === "POST") {
+    need(who, "access"); const b = await body(req), uid = String(b.uid || "").trim();
+    if (!/^[A-Za-z0-9:_-]{1,128}$/.test(uid)) throw err(400, "bad_uid", "uid needed.");
+    const done = p.endsWith("unblock") ? await L.unblock({ uid, ...act }) : await L.block({ uid, reason: String(b.reason || "").slice(0, 200), ...act });
+    return json({ uid, blocked: !p.endsWith("unblock"), changed: done });
+  }
   if (p === "features" && m === "PUT") { // on/off switches for paid extras (owner only)
     need(who, "settings"); const b = await body(req); const out = {};
     if (b.simli_enabled !== undefined) out.simli_enabled = await L.setSetting({ k: "simli_enabled", v: b.simli_enabled === true, ...act });
+    if (b.tts_voices !== undefined) {
+      const v = b.tts_voices || {}, nv = {};
+      for (const k of ["m", "f"]) if (v[k]) { if (!VOICE_RE.test(v[k])) throw err(400, "bad_voice", `tts_voices.${k}: a Google voice name like en-GB-Chirp3-HD-Schedar.`); nv[k] = v[k]; }
+      out.tts_voices = await L.setSetting({ k: "tts_voices", v: nv, ...act });
+    }
     if (b.alert_email_to !== undefined) { if (b.alert_email_to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.alert_email_to)) throw err(400, "bad_email", "Bad email."); out.alert_email_to = await L.setSetting({ k: "alert_email_to", v: String(b.alert_email_to || ""), ...act }); }
     return json(out);
   }
@@ -697,7 +770,7 @@ function safeReturn(env, r) {
 function corsHeaders(req, env) {
   const o = req.headers.get("origin") || "";
   const allowed = (env.ALLOWED_ORIGINS || DEF_ORIGINS).split(",").map((x) => x.trim());
-  const h = { "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,idempotency-key", "access-control-expose-headers": "content-disposition", "access-control-max-age": "86400", vary: "Origin" };
+  const h = { "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,idempotency-key,x-jaemi-mock-pass", "access-control-expose-headers": "content-disposition", "access-control-max-age": "86400", vary: "Origin" };
   if (allowed.includes(o)) h["access-control-allow-origin"] = o;
   return h;
 }

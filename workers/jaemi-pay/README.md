@@ -159,3 +159,37 @@ grants by email, path and CORS checks.
   threshold per month goes to the "Send warnings to" address in admin > Setup (needs the Cloudflare `send_email` binding
   `REPORT_EMAIL` with that address verified in Email Routing) and to `REPORT_WEBHOOK_URL` if set. It is also in the audit log
   (`usage.alert`) and admin > Setup shows this month's use. The 900k-character hard stop is unchanged.
+
+## Mock exam: status, start and abuse guard
+
+The B1 page does this, in order:
+
+1. `GET /v1/mock/status?course=b1` gives `{ai: "full"|"limited"|"simple", tts, resets_at, reason, tier, reports_left, turns_left, can_start, why_not, mocks_left_today, mocks_left_month, robot_check, turnstile_site_key}`. Show the learner what they will get before the mock starts. When `robot_check` is true, render the invisible Turnstile widget with `turnstile_site_key`.
+2. `POST /v1/mock/start {course, turnstile}` counts one mock and gives back `{mock_pass, expires_at, mocks_left_today, mocks_left_month}`. Errors: `robot_check_needed` / `robot_check_failed` (403), `daily_limit` / `monthly_limit` / `ip_daily_limit` (429), `account_blocked` / `bot_blocked` (403).
+3. Every `/v1/examiner/turn`, `/v1/examiner/report`, `/v1/mock/tts` and `/v1/mock/simli-session` call sends the header `x-jaemi-mock-pass: <mock_pass>`. The pass lasts 3 hours. Without it the answer is 403 `mock_pass_needed`.
+
+Default limits (admin > Abuse guard, ledger setting `guard`):
+- Free accounts: 3 mocks a month, 1 a day.
+- Paid accounts: 30 a month, 3 a day.
+- Free mocks from one IP: 6 a day across all accounts. The IP is stored only as a salted hash.
+
+Raising a limit, or switching the robot check off, needs the `confirm_raise_cap` tick.
+
+The examiner's daily turn and report limits and the voice character caps still apply on top of these.
+
+Alerts go through the usual warning channel:
+- An account hits a limit 3 days in a row.
+- One IP has more than 3 accounts in a day.
+- Claude's free overflow cap reaches 70% or 80%.
+- Gemma's daily estimate reaches 70% or 80%, or Gemma is used up.
+- A learner gets the simple examiner, at most once a day.
+
+The bot check refuses known AI crawler and script user agents on `/v1/mock/*`, `/v1/examiner/*` and `/v1/content/*`. Where Cloudflare Bot Management data exists, it also refuses verified bots and bot scores under 30. The public knowledge hub is not served by this Worker, so it is untouched.
+
+Turnstile setup (Jaemi, in Cloudflare > Turnstile, widget mode "Invisible", hostname jaemispace.com):
+- Put the site key, which is public, in `wrangler.jsonc` vars `TURNSTILE_SITE_KEY`.
+- Paste the secret with `wrangler secret put TURNSTILE_SECRET_KEY`.
+- Optional: set `TURNSTILE_HOSTNAMES` (e.g. `jaemispace.com`) to also check the hostname.
+- Optional secret: `IP_HASH_SALT`.
+
+Until the secret is set, mocks start without the robot check, but they are still counted and capped.

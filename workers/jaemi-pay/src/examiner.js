@@ -124,10 +124,12 @@ export async function examinerReport(env, user, b, paid) {
   return r;
 }
 
+export const dailyLimit = (env, kind, paid) => kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 6) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 200) : +(env.TURNS_PER_DAY_FREE || 40));
+
 // Daily limits so a bill can't run away: an atomic counter per member per day in the ledger.
 export async function spendGuard(env, user, kind, paid) {
   const day = new Date().toISOString().slice(0, 10);
-  const lim = kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 6) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 200) : +(env.TURNS_PER_DAY_FREE || 40));
+  const lim = dailyLimit(env, kind, paid);
   const t = await ledger(env).take({ key: `use:${kind}:${user.uid}:${day}`, limit: lim, ttl_s: 172800 });
   if (!t.ok) { const e = new Error(paid ? "今日嘅 AI 模擬試已經用完，聽日再嚟。" : "免費 AI 模擬試今日已經用完。報名課程可以每日做更多次。"); e.status = 429; e.code = "daily_limit"; throw e; }
 }
