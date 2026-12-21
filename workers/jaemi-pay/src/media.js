@@ -23,6 +23,20 @@ const xml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
 const month = () => new Date().toISOString().slice(0, 7), today = () => new Date().toISOString().slice(0, 10);
 
+// GET /v1/voice?v=m|f&t=<text>  (no sign-in) -> audio/mpeg. Course lines only: sha256(text) must be listed in the course's
+//   voice allowlist (VOICE_ALLOW_URL, default https://jaemispace.com/lab/b1-speak/voice-ok.json, a JSON array of hex hashes,
+//   so paid text is never published). Same KV cache and the same monthly cap as the mock voice; no per-learner cap.
+//   Used to record the teacher's lines for the lesson pages (the mp3s are then kept with the page).
+export async function lessonVoice(env, url) {
+  const text = String(url.searchParams.get("t") || "").replace(/\s+/g, " ").trim();
+  if (!text || text.length > 600) throw fail(400, "bad_text", "Text: 1–600 characters.");
+  const allowUrl = String(env.VOICE_ALLOW_URL || "https://jaemispace.com/lab/b1-speak/voice-ok.json");
+  let list = [];
+  try { const r = await fetch(allowUrl, { cf: { cacheTtl: 60 } }); if (r.ok) list = await r.json(); } catch { list = []; }
+  if (!Array.isArray(list) || !list.includes(sha256hex(text))) throw fail(403, "not_a_course_line", "Only course lines can be voiced here.");
+  return mockTts(env, null, { text, voice: url.searchParams.get("v"), rate: "0" });
+}
+
 export async function mockTts(env, user, b) {
   const text = String(b.text || "").replace(/\s+/g, " ").trim();
   if (!text || text.length > 600) throw fail(400, "bad_text", "Text: 1–600 characters.");
@@ -39,7 +53,7 @@ export async function mockTts(env, user, b) {
   const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${voice.slice(0, 5)}"><voice name="${xml(voice)}">${inner}</voice></speak>`;
   // Azure bills the text and any SSML markup inside <voice> (the speak and voice tags are free): count that against the monthly cap.
   const L = ledger(env), n = text.length, billed = inner.length;
-  const me = await L.take({ key: `tts:${user.uid}:${today()}`, amount: n, limit: +(env.TTS_CHARS_PER_DAY || 3000), ttl_s: 172800 });
+  const me = user ? await L.take({ key: `tts:${user.uid}:${today()}`, amount: n, limit: +(env.TTS_CHARS_PER_DAY || 3000), ttl_s: 172800 }) : { ok: true };
   if (!me.ok) throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead.");
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
   const all = await L.take({ key: `tts:all:${month()}`, amount: billed, limit: cap, ttl_s: 40 * 86400 });
