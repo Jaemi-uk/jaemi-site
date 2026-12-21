@@ -82,6 +82,11 @@ body.nodock #totop{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .w{display:inline-block;padding:1px 6px;margin:2px;border-radius:6px;font-weight:700}
 .w.ok{background:#0B8F7920;color:var(--good)}.w.no{background:#D62F2F18;color:var(--bad);text-decoration:underline}
 .score{font:800 36px var(--disp)}
+.ch{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--line);border-radius:14px;padding:10px 56px 10px 12px;background:#fff;cursor:pointer;margin-top:8px}.ch.on{border-color:var(--mint);background:var(--mintb)}.ch .che{font:700 17px/1.35 var(--disp);color:var(--ink)}.ch .chz{color:var(--mute);font-size:15px}.ch .chp{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:40px;min-width:40px;padding:0 8px}
+.lv{align-self:flex-start;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--soft2);color:var(--navy)}.lv2{background:#FFF1D6;color:#7A4A00}.lv3{background:var(--mintb);color:var(--mint)}
+.sh{font-size:16px;margin:18px 0 4px;color:var(--navy)}.pat{font-size:18px;background:var(--soft);border-radius:10px;padding:8px 12px}
+.bank{text-align:left}.bank .bg{margin-top:10px}.bank .bg .en{display:block;margin:2px 0 0}.chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:6px}.chip{min-height:40px;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-weight:600;display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}.chip small{font-weight:400;color:var(--mute);font-size:12px}.chip.on{border-color:var(--mint);background:var(--mintb)}
+.rules div{margin-top:8px}
 .fb{border-left:5px solid var(--acc);padding:12px 14px;background:var(--soft);border-radius:12px;margin-top:12px;animation:fd .2s ease-out}
 .fb.good{border-color:var(--good);background:var(--mintb)}.fb.bad{border-color:var(--bad);background:#FDF1F1}
 .steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:var(--soft2)}.steps i.on{background:var(--navy)}.steps i.done{background:var(--edu)}
@@ -140,6 +145,7 @@ const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('jb
    unless the browser is set to Hong Kong Chinese / Cantonese. Exam English (questions, answers) is never translated. ---------- */
 window.JFB={apiKey:'AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ',authDomain:'jaemi-member.firebaseapp.com',projectId:'jaemi-member',storageBucket:'jaemi-member.firebasestorage.app',messagingSenderId:'159629659551',appId:'1:159629659551:web:37e4a38a59b7e61cfb41aa'};
 const LANG=(()=>{const l=LS('lang');if(l)return l;const n=(navigator.languages||[navigator.language||'']).join(',');return /zh-HK|zh-Hant-HK|yue/i.test(n)?'zh':'en'})();
+const ZH=LANG==='zh';const tx=(o,k)=>ZH?o[k]:(o[k+'_en']||o[k]);
 const I18N={dict:Object.assign({},(window.B1_I18N||{})[LANG]||{}),re:null};
 function i18nAdd(d){if(!d)return;Object.assign(I18N.dict,d);I18N.re=null}
 function i18nRe(){if(!I18N.re){const k=Object.keys(I18N.dict).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));I18N.re=k.length?new RegExp(k.join('|'),'g'):null}return I18N.re}
@@ -394,7 +400,7 @@ function micPage(){
 
 /* ---------- lesson ---------- */
 function lesson(L){
- const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();if(canMic()&&!micStream&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.mediaDevices)openMic(micId).catch(()=>{});const goMic=()=>{const m=$('#mic');if(m)m.click()};
+ const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();if(canMic()&&!micStream&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.mediaDevices)openMic(micId).catch(()=>{});const goMic=()=>{const m=$('#mic');if(m)m.click()};
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
@@ -406,7 +412,47 @@ function lesson(L){
   idx++;if(idx>=items[stage].length){stage++;idx=0}show()}
  function show(){scrollTo(0,0);if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP();if(welcome){welcome=false;setTimeout(()=>{const a=app.querySelector('.card');if(a)a.insertAdjacentHTML('afterbegin',jam('歡迎返嚟！由你上次停低嘅地方繼續。'))},0)}}if(stage===1)qa();else if(stage===2)ask();else if(stage===3)own();else finish()}
  const clear=k=>{skipped=skipped.filter(x=>x!==k)};
- function qa(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;
+ /* Teaching step (Jaemi 21 Dec): every question = meaning in the learner's language + several answers to pick (easy -> stronger,
+    each with translation + teacher audio) + the sentence pattern with a word bank to build your own, then say it. */
+ function teach(){const T=L.teach;app.innerHTML=head()+`<div class="card"><div class="mute">開始之前</div><h2>${esc(tx(T,'h'))}</h2>${jam(tx(T,'b'))}
+  <div class="chs">${T.ex.map((c,i)=>`<div class="ch"><span class="che">${esc(c.en)}</span>${ZH?`<span class="chz">${esc(c.zh)}</span>`:''}<button class="sec chp" data-tx="${i}" aria-label="Listen">🔊</button></div>`).join('')}</div>
+  <div class="rules">${T.rules.map(r=>`<div><b class="en" style="font-size:18px">${esc(r.k)}</b> <span>${tx(r,'v')}</span></div>`).join('')}</div>
+  <div class="row"><button id="go">開始練習 ▶</button></div></div>`;
+  app.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>say(T.ex[b.dataset.tx].en,exWho()));$('#go').onclick=()=>{taught=true;show()}}
+ const LVN={1:'簡單',2:'好啲',3:'高分'};
+ const chList=(list,sel)=>`<div class="chs">${list.map((c,i)=>`<div class="ch${i===sel?' on':''}" data-ch="${i}" role="button" tabindex="0" aria-pressed="${i===sel}">${c.lv?`<span class="lv lv${c.lv}">${LVN[c.lv]}</span>`:''}<span class="che">${esc(c.en)}</span>${ZH&&c.zh?`<span class="chz">${esc(c.zh)}</span>`:''}<button class="sec chp" data-play="${i}" aria-label="Listen">🔊</button></div>`).join('')}</div>`;
+ const bankHtml=gs=>`<div class="bank">${gs.map((g,gi)=>`<div class="bg"><div class="mute">${esc((ZH?g.zh:g.en)||'')}<span class="en" style="font-size:15px">${esc(g.t)}</span></div><div class="chips">${g.w.map((x,i)=>`<button class="chip" data-g="${gi}" data-i="${i}">${esc(x[0])}${ZH?`<small>${esc(x[1])}</small>`:''}</button>`).join('')}</div></div>`).join('')}</div>`;
+ /* wire a choice list + word bank; onPick(text) gets the learner's chosen sentence */
+ function wirePick(list,gs,w,onPick){
+  app.querySelectorAll('[data-ch]').forEach(el=>{const pick=()=>{app.querySelectorAll('[data-ch]').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-pressed',x===el)});const m=$('#mine');if(m)m.classList.add('hide');onPick(list[+el.dataset.ch].en)};el.onclick=e=>{if(e.target.closest('[data-play]'))return;pick()};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+  app.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>say(list[+b.dataset.play].en,w));
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const g=gs[+b.dataset.g],x=g.w[+b.dataset.i],t=g.t.replace('___',x[0]);app.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));app.querySelectorAll('[data-ch]').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});const m=$('#mine');m.classList.remove('hide');m.innerHTML=`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(t)}</b>`;onPick(t)})}
+ function qa(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;if(L.teach&&idx===0&&!taught&&!queue&&!RS){teach();return}
+  if(!it.choices){qaOld();return}
+  let target=picked[k]||it.choices[0].en;const sel=it.choices.findIndex(c=>c.en===target),own=sel<0;
+  app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
+  ${idx===0&&!queue?jam('考試唔會叫你讀句子，係<b>考官問、你答</b>。每條問題我都俾幾個答案你揀，由簡單到高分，揀一個啱你嘅，或者用句式砌你自己嘅答案，然後開口答。'):''}
+  <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div>
+  <h3 class="sh">① 揀一個答案（由簡單到高分）</h3>${chList(it.choices,sel)}
+  <h3 class="sh">② 想講自己嘅？用呢個句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div>
+  <h3 class="sh">③ 開口答考官</h3><p class="zh">撳 🎤，講你揀咗嗰句，或者你自己砌嘅句。</p>
+  <div class="row"><button class="sec" id="play">🔊 再聽考官問</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
+  <div class="heard" id="out"></div><div id="res"></div></div>`;
+  $('#play').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t});
+  if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
+  if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
+  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
+   const tg=[target,...it.choices.map(c=>c.en)],said=[t,...alts];let best=null;
+   for(const a of tg)for(const x of said){const r=diff(a,x);if(!best||r.score>best.score)best=r}
+   if(SWEAR.test(t))best.score=0;results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=best.score>=70;
+   const miss=best.words.filter((x,i)=>!best.hit[i]&&x!=='*');
+   $('#res').innerHTML=`<div class="mute" style="font-size:14px">練習分（唔係考試成績）</div><div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
+   <div class="fb ${best.score>=85?'good':best.score>=60?'':'bad'}">${best.score>=85?'答得好！句子結構啱晒。':`<b>要改善：</b>${miss.length?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。撳答案旁邊嘅 🔊 再聽一次，跟住講。':'再講清楚少少。'}`}</div>
+   ${SWEAR.test(t)?'<div class="fb bad">考試講粗口會即刻扣分。用返答案入面嘅句子再答。</div>':''}${ok?'':`<div class="status">要答到 <b>70%</b> 或以上先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}</div>`}
+   <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
+   const a=$('#again');if(a)a.onclick=()=>{autoMic=true;qa()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
+ }
+ function qaOld(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
   ${idx===0&&!queue?jam('考試唔會叫你讀句子，係<b>考官問、你答</b>。我先話你知考官會問咩、點答，你再開口答一次。'):''}
   <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><div class="fb">${it.tip}</div>
@@ -430,10 +476,11 @@ function lesson(L){
   app.innerHTML=head()+`<div class="card"><div class="mute">第2步 · 你問考官 ${idx+1}/${L.ask.length}</div>
   ${idx===0&&!queue?jam('考試入面你<b>每個部分都要問考官最少一條問題</b>，唔問會失分。今次換你問，用英文問佢。'):''}
   <p class="en" style="font-size:22px">${esc(it.zh)}</p>
-  <div class="row">${quiet?'<button id="reveal">睇點問</button>':'<button class="mic" id="mic">🎤 問考官</button>'}<button class="sec" id="hint">💡 提示</button>${qBtn(k)}</div>
-  <div id="hintbox" class="hide fb">開頭：<b>${esc(it.ans.split(' ').slice(0,3).join(' '))} …?</b></div>
+  ${it.alts?`<h3 class="sh">① 揀一個問法</h3>${chList(it.alts,0)}<h3 class="sh">② 句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p><h3 class="sh">③ 開口問考官</h3>`:''}
+  <div class="row">${quiet?'<button id="reveal">睇點問</button>':'<button class="mic" id="mic">🎤 問考官</button>'}${it.alts?'':'<button class="sec" id="hint">💡 提示</button>'}${qBtn(k)}</div>
+  ${it.alts?'':`<div id="hintbox" class="hide fb">開頭：<b>${esc(it.ans.split(' ').slice(0,3).join(' '))} …?</b></div>`}
   <div class="heard" id="out"></div><div id="res"></div></div>`;bindSkip();
-  $('#hint').onclick=()=>$('#hintbox').classList.toggle('hide');
+  if(it.alts)wirePick(it.alts,[],w,()=>{});else $('#hint').onclick=()=>$('#hintbox').classList.toggle('hide');
   const result=(sc,said)=>{if(sc!=null)results[k]=Math.max(results[k]||0,sc);const n=sc!=null?tryN(k):0,ok=sc==null||sc>=70;
    $('#res').innerHTML=(sc!=null?`<div class="score">${sc}%</div>`:'')+`<div class="fb ${sc==null?'':sc>=80?'good':'bad'}">${sc==null?'':(sc>=80?'✅ 問得啱！':'差少少。英文問題要倒轉：<b>Do you…? / Have you…? / What do you…?</b>')+'<br>'}標準問法：<b>${esc(it.ans)}</b></div>
    <div class="mute" style="margin-top:10px">${exName(w)}答你：</div><p class="en" style="font-size:19px">“${esc(it.reply)}”</p>
@@ -442,15 +489,17 @@ function lesson(L){
    say(it.reply,w);$('#play').onclick=()=>say(it.reply,w);const a=$('#again');if(a)a.onclick=()=>{autoMic=true;ask()};const nb=$('#nx');if(nb)nb.onclick=()=>{if(said)clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);result(null,false)};return}
-  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{let best=[t,...alts].map(x=>diff(it.ans,x).score).sort((a,b)=>b-a)[0];if(![t,...alts].some(isQ))best=Math.min(best,60);if(SWEAR.test(t))best=0;result(best,true)},'🎤 再問一次');
+  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{let best=[t,...alts].flatMap(x=>[it.ans,...(it.alts||[]).map(a=>a.en)].map(a=>diff(a,x).score)).sort((a,b)=>b-a)[0];if(![t,...alts].some(isQ))best=Math.min(best,60);if(SWEAR.test(t))best=0;result(best,true)},'🎤 再問一次');
  }
  function own(){const it=L.own[idx],w=exWho(it.who),k='o'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
-  ${idx===0&&!queue?jam('今次冇答案睇，好似真考試咁。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>直接答 + 原因 + 多一句例子</b>。'):''}
-  <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><p class="zh">${esc(it.zh)}</p>
+  ${idx===0&&!queue?jam('好似真考試咁，先試下自己答。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>直接答 + 原因 + 多一句例子</b>。唔識答就撳 💡 睇例子同句式。'):''}
+  <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH?`<p class="zh">意思：${esc(it.zh)}</p>`:''}
+  ${it.samples?`<button class="sec" id="help" style="margin-top:6px">💡 唔識答？睇答案例子同句式</button><div id="helpbox" class="hide"><h3 class="sh">答案例子（由簡單到高分）</h3>${chList(it.samples,-1)}<h3 class="sh">句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml([it.words])}<div id="mine" class="fb good hide"></div><p class="zh">揀一句、或者自己砌一句，用你自己真實嘅資料講。</p></div>`:''}
   <div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?'<button id="reveal">睇高分答案</button>':'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></div>`;
   $('#play').onclick=()=>say(it.q,w);bindSkip();
+  if(it.samples){$('#help').onclick=()=>{$('#helpbox').classList.toggle('hide')};wirePick(it.samples,[it.words],w,()=>{})}
   const model=`<div class="fb"><span class="mute">高分答案例子：</span><br><b>${esc(it.model)}</b> <button class="sec" id="pm" style="min-height:36px;margin-top:6px">🔊</button></div>`;
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);$('#res').innerHTML=model+'<div class="row"><button id="nx">下一題 ▶</button></div>';$('#pm').onclick=()=>say(it.model,other(w));$('#nx').onclick=next};return}
@@ -458,7 +507,7 @@ function lesson(L){
    const s=S(t),n=norm(t).length,q=it.q.toLowerCase();
    const direct=/^(have you|do you|did you|are you|is|was|would you|can you)/.test(q)?[/ (yes|no|not really|of course|i have|i haven't|i do|i did) /.test(s),'有直接答 Yes / No','先直接答：<b>Yes, I have / No, I don\'t…</b>，再講下去。']:/how long/.test(q)?[/ (for|since) /.test(s),'講咗 for / since','講埋幾耐：<b>for five years</b> 或 <b>since 2020</b>。']:[n>=6,'有直接答到問題','第一句就直接答考官問嘅嘢。'];
    /* Saying (close to) our own example answer must always pass: the learner did exactly what we showed them. */
-   const likeModel=[t,...(alts||[])].some(x=>diff(it.model,x).score>=70);
+   const likeModel=[t,...(alts||[])].some(x=>[it.model,...(it.samples||[]).map(c=>c.en)].some(m=>diff(m,x).score>=70));
    const checks=[{ok:likeModel||new RegExp(L.focus.re,'i').test(s),good:L.focus.good,fix:L.focus.fix},{ok:likeModel||direct[0],good:direct[1],fix:direct[2]},
     {ok:RE.reason.test(s),good:'有原因（because / so）',fix:'加一句原因：<b>…because…</b>。考官最想聽原因，咁先傾得落去。'},
     {ok:n>=14,good:'講得夠長（兩句或以上）',fix:'最少講兩至三句：<b>答案 → 原因 → 例子</b>。一句太短，考官冇嘢同你傾。'}];

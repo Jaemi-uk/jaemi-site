@@ -80,36 +80,372 @@ window.LESSONS = [
   "zh": "講你…咗幾耐",
   "g": "present perfect + for / since",
   "focus": {
-   "re": "have (lived|been|worked|had|studied|known|done|learned|learnt|tried|made|met|seen|eaten|visited)|have (never|ever|just|also|already)",
+   "re": "have (lived|been|worked|had|studied|known|done|learned|learnt|tried|made|met|seen|eaten|visited|looked)|have (never|ever|just|also|already)|\\bi've\\b",
    "good": "用咗 I've + 動詞（present perfect）",
    "fix": "用 <b>I've + 動詞</b> 答，例如 <b>I've lived… / I've worked…</b>，唔好講 I live here three years。"
+  },
+  "teach": {
+   "h_en": "This lesson: say how long you have done something",
+   "h": "今課學：講你做咗一樣嘢幾耐",
+   "b_en": "Examiners love asking <b>How long have you…?</b> The answer always uses one pattern: <b>I've + verb + for / since</b>. I've means I have. It means you started in the past and you still do it now.",
+   "b": "考官好鍾意問「你…咗幾耐？」。答案永遠用同一條公式：<b>I've + 動詞 + for / since</b>。I've 即係 I have，意思係「由以前做到而家，仲做緊」。",
+   "ex": [
+    {
+     "en": "I've lived in the UK for two years.",
+     "zh": "我喺英國住咗兩年（而家仲住緊）。"
+    },
+    {
+     "en": "I've worked here since 2021.",
+     "zh": "我由 2021 年開始喺度做，做到而家。"
+    },
+    {
+     "en": "Yes, I have. / No, I haven't.",
+     "zh": "有呀，試過。／未試過。（答 Have you ever…? 用）"
+    }
+   ],
+   "rules": [
+    {
+     "k": "for",
+     "v_en": "for + how long: for two years, for six months, for a long time",
+     "v": "for + 一段時間：for two years、for six months、for a long time"
+    },
+    {
+     "k": "since",
+     "v_en": "since + when it started: since 2021, since last year, since March",
+     "v": "since + 開始嗰個時間：since 2021、since last year、since March"
+    }
+   ]
   },
   "qa": [
    {
     "who": "f",
     "q": "How long have you lived in the UK?",
-    "tip": "How long have you…? 即係問「你…咗幾耐」。答案要用返 <b>I've + 動詞 + for / since</b>。",
+    "qzh": "你喺英國住咗幾耐？",
+    "tip_en": "The examiner wants to know how long you have lived in the UK. Say <b>I've lived in the UK for…</b> (how long) or <b>since…</b> (when it started).",
+    "tip": "考官想知你喺英國住咗幾耐。用 <b>I've lived in the UK for…</b>（住咗幾耐）或者 <b>since…</b>（由幾時開始）。",
+    "pat": "I've lived in the UK for / since ___.",
+    "patzh_en": "Pick for or since, then pick a time, to build your own answer.",
+    "patzh": "揀 for 或者 since，再揀一個時間，砌你自己嘅答案。",
+    "slots": [
+     {
+      "k": "for",
+      "t": "I've lived in the UK for ___.",
+      "zh": "for（一段時間）",
+      "en": "for + how long",
+      "w": [
+       [
+        "six months",
+        "六個月"
+       ],
+       [
+        "one year",
+        "一年"
+       ],
+       [
+        "two years",
+        "兩年"
+       ],
+       [
+        "five years",
+        "五年"
+       ],
+       [
+        "a long time",
+        "好耐"
+       ]
+      ]
+     },
+     {
+      "k": "since",
+      "t": "I've lived in the UK since ___.",
+      "zh": "since（由幾時開始）",
+      "en": "since + when it started",
+      "w": [
+       [
+        "2019",
+        "2019 年"
+       ],
+       [
+        "2022",
+        "2022 年"
+       ],
+       [
+        "last year",
+        "舊年"
+       ],
+       [
+        "last summer",
+        "舊年夏天"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I've lived in the UK for two years.",
+      "zh": "我喺英國住咗兩年。"
+     },
+     {
+      "lv": 1,
+      "en": "I've lived here since 2022.",
+      "zh": "我由 2022 年開始住喺度。"
+     },
+     {
+      "lv": 2,
+      "en": "I've lived in the UK for about five years. I moved here with my family.",
+      "zh": "我喺英國住咗大概五年。我同屋企人一齊搬嚟。"
+     },
+     {
+      "lv": 3,
+      "en": "I've lived here for eight months, so everything is still quite new to me.",
+      "zh": "我喺度住咗八個月，所以所有嘢對我嚟講都仲幾新。"
+     }
+    ],
     "ans": "I've lived in the UK for {three} years.",
     "zh": "for + 一段時間"
    },
    {
     "who": "m",
     "q": "And how long have you lived in your town?",
-    "tip": "試用 <b>since + 開始嘅時間</b>。",
+    "qzh": "咁你喺你而家住嗰個地方住咗幾耐？",
+    "tip_en": "Your town is the city or town where you live now. Say its name, for example Leeds, Cardiff or Belfast.",
+    "tip": "town 係你而家住嘅城市或者鎮。講埋地方名，例如 Leeds、Cardiff、Belfast。",
+    "pat": "I've lived in [your town] for / since ___.",
+    "patzh_en": "Say the name of your town, then for or since and a time.",
+    "patzh": "講你住嘅地方名，再加 for 或者 since 同時間。",
+    "slots": [
+     {
+      "k": "since",
+      "t": "I've lived here since ___.",
+      "zh": "since（由幾時開始）",
+      "en": "since + when it started",
+      "w": [
+       [
+        "2020",
+        "2020 年"
+       ],
+       [
+        "last year",
+        "舊年"
+       ],
+       [
+        "last summer",
+        "舊年夏天"
+       ],
+       [
+        "January",
+        "一月"
+       ]
+      ]
+     },
+     {
+      "k": "for",
+      "t": "I've lived here for ___.",
+      "zh": "for（一段時間）",
+      "en": "for + how long",
+      "w": [
+       [
+        "six months",
+        "六個月"
+       ],
+       [
+        "a year",
+        "一年"
+       ],
+       [
+        "three years",
+        "三年"
+       ],
+       [
+        "a long time",
+        "好耐"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I've lived in Birmingham for three years.",
+      "zh": "我喺伯明翰住咗三年。"
+     },
+     {
+      "lv": 1,
+      "en": "I've lived in Leeds since 2022.",
+      "zh": "我由 2022 年開始住喺列斯。"
+     },
+     {
+      "lv": 2,
+      "en": "I've lived in a small town near Bristol since last summer. It's very quiet.",
+      "zh": "我由舊年夏天開始住喺布里斯托附近一個細鎮。嗰度好靜。"
+     },
+     {
+      "lv": 3,
+      "en": "I've lived in Glasgow for a year, but I lived in London before that.",
+      "zh": "我喺格拉斯哥住咗一年，不過之前我住喺倫敦。"
+     }
+    ],
     "ans": "I've lived in {Leeds} since {2022}.",
     "zh": "since + 年份 / last year"
    },
    {
     "who": "f",
     "q": "How long have you had your job?",
-    "tip": "冇返工可以講讀書或者照顧屋企：I've looked after my family for…",
+    "qzh": "你做而家呢份工做咗幾耐？",
+    "tip_en": "No job? You can still answer: talk about studying, looking after your family or looking for work. Use <b>I've… for / since</b> in the same way.",
+    "tip": "冇返工都答得：講你讀緊書、照顧屋企人、或者搵緊工。一樣用 <b>I've…for / since</b>。",
+    "pat": "I've worked as [your job] for / since ___.",
+    "patzh_en": "Pick your job, then for or since and a time.",
+    "patzh": "揀你嘅工作，再加 for 或者 since 同時間。",
+    "slots": [
+     {
+      "k": "job",
+      "t": "I've worked as ___ for two years.",
+      "zh": "工作",
+      "en": "your job",
+      "w": [
+       [
+        "a driver",
+        "司機"
+       ],
+       [
+        "a cleaner",
+        "清潔工"
+       ],
+       [
+        "a nurse",
+        "護士"
+       ],
+       [
+        "a carer",
+        "護理員"
+       ],
+       [
+        "a shop assistant",
+        "店員"
+       ],
+       [
+        "a cook",
+        "廚師"
+       ],
+       [
+        "an engineer",
+        "工程師"
+       ]
+      ]
+     },
+     {
+      "k": "for",
+      "t": "I've worked as a cleaner for ___.",
+      "zh": "for（一段時間）",
+      "en": "for + how long",
+      "w": [
+       [
+        "six months",
+        "六個月"
+       ],
+       [
+        "a year",
+        "一年"
+       ],
+       [
+        "two years",
+        "兩年"
+       ],
+       [
+        "ten years",
+        "十年"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I've worked as a cleaner for two years.",
+      "zh": "我做清潔工做咗兩年。"
+     },
+     {
+      "lv": 1,
+      "en": "I've been a nurse since 2020.",
+      "zh": "我由 2020 年開始做護士。"
+     },
+     {
+      "lv": 2,
+      "en": "I've worked in a restaurant for about a year. I'm a cook.",
+      "zh": "我喺餐廳做咗大概一年。我係廚師。"
+     },
+     {
+      "lv": 3,
+      "en": "I don't work at the moment. I've looked after my children for three years.",
+      "zh": "我而家冇返工。我照顧咗我啲仔女三年。"
+     }
+    ],
     "ans": "I've worked as a {cleaner} for {two} years.",
     "zh": "I've worked as a … for …"
    },
    {
     "who": "m",
     "q": "Have you ever been to London?",
-    "tip": "Have you ever…? =「你有冇試過…」。先答 <b>Yes, I have / No, I haven't</b>，再加一句。",
+    "qzh": "你有冇去過倫敦？",
+    "tip_en": "Have you ever…? asks if you have done something. Say <b>Yes, I have</b> or <b>No, I haven't</b> first, then add one more sentence. For one time in the past, use <b>went</b>.",
+    "tip": "Have you ever…? 即係「你有冇試過…？」。先答 <b>Yes, I have</b> 或者 <b>No, I haven't</b>，再加多一句。講某一次幾時去，就用過去式 <b>went</b>。",
+    "pat": "Yes, I have. I went there ___. ／ No, I haven't.",
+    "patzh_en": "Say Yes, I have, then say when you went. If you haven't been, say No, I haven't, but I'd like to go.",
+    "patzh": "先答 Yes, I have，再講幾時去。未去過就答 No, I haven't, but I'd like to go.",
+    "slots": [
+     {
+      "k": "when",
+      "t": "Yes, I have. I went there ___.",
+      "zh": "幾時",
+      "en": "when",
+      "w": [
+       [
+        "last summer",
+        "舊年夏天"
+       ],
+       [
+        "last month",
+        "上個月"
+       ],
+       [
+        "at Christmas",
+        "聖誕節"
+       ],
+       [
+        "two years ago",
+        "兩年前"
+       ],
+       [
+        "with my family",
+        "同屋企人一齊"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "Yes, I have. I went there last summer.",
+      "zh": "有呀，我舊年夏天去過。"
+     },
+     {
+      "lv": 1,
+      "en": "No, I haven't, but I'd like to go.",
+      "zh": "未去過，不過我想去。"
+     },
+     {
+      "lv": 2,
+      "en": "Yes, I have. I've been there twice. I visited the British Museum.",
+      "zh": "有呀，我去過兩次。我去咗大英博物館。"
+     },
+     {
+      "lv": 3,
+      "en": "No, I haven't. It's quite expensive, so I haven't had the chance yet.",
+      "zh": "未去過。去倫敦幾貴，所以我仲未有機會去。"
+     }
+    ],
     "ans": "Yes, I have. I went there {last summer} with my family.",
     "zh": "有確實時間就轉用過去式 went"
    }
@@ -119,13 +455,47 @@ window.LESSONS = [
     "zh": "問考官佢喺呢度住咗幾耐。",
     "ans": "How long have you lived here?",
     "who": "f",
-    "reply": "I've lived here for about ten years. I really like it."
+    "reply": "I've lived here for about ten years. I really like it.",
+    "pat": "How long have you + verb…?",
+    "patzh_en": "To ask how long: put How long have you first, then the verb.",
+    "patzh": "問「你…咗幾耐？」：How long have you 放最前，後面跟住動詞。",
+    "alts": [
+     {
+      "en": "How long have you lived here?",
+      "zh": "你喺度住咗幾耐？"
+     },
+     {
+      "en": "How long have you lived in this town?",
+      "zh": "你喺呢個鎮住咗幾耐？"
+     },
+     {
+      "en": "Have you lived here for a long time?",
+      "zh": "你喺度住咗好耐未？"
+     }
+    ]
    },
    {
     "zh": "問考官有冇去過蘇格蘭。",
     "ans": "Have you ever been to Scotland?",
     "who": "m",
-    "reply": "Yes, I have. I went to Edinburgh last year. It was beautiful."
+    "reply": "Yes, I have. I went to Edinburgh last year. It was beautiful.",
+    "pat": "Have you ever been to + [place]?",
+    "patzh_en": "To ask if someone has been somewhere: Have you ever been to, then the place.",
+    "patzh": "問「你有冇去過…？」：Have you ever been to，再講地方。",
+    "alts": [
+     {
+      "en": "Have you ever been to Scotland?",
+      "zh": "你有冇去過蘇格蘭？"
+     },
+     {
+      "en": "Have you been to Scotland?",
+      "zh": "你去過蘇格蘭未？"
+     },
+     {
+      "en": "Have you ever visited Scotland?",
+      "zh": "你有冇去過蘇格蘭玩？"
+     }
+    ]
    }
   ],
   "own": [
@@ -133,19 +503,154 @@ window.LESSONS = [
     "who": "f",
     "q": "How long have you lived in the UK, and why did you come here?",
     "zh": "你喺英國住咗幾耐？點解嚟？",
-    "model": "I've lived in the UK for five years. I came here because I wanted a better future for my children."
+    "model": "I've lived in the UK for five years. I came here because I wanted a better future for my children.",
+    "pat": "I've lived in the UK for ___. I came here because ___.",
+    "patzh_en": "Two sentences are enough: first how long, then why, with because.",
+    "patzh": "兩句就夠：第一句講幾耐，第二句用 because 講原因。",
+    "words": {
+     "t": "I've lived in the UK for two years. I came here ___.",
+     "w": [
+      [
+       "to work",
+       "嚟工作"
+      ],
+      [
+       "to study",
+       "嚟讀書"
+      ],
+      [
+       "to join my family",
+       "同屋企人團聚"
+      ],
+      [
+       "for a safer life",
+       "想生活安全啲"
+      ],
+      [
+       "for my children's future",
+       "為咗仔女嘅將來"
+      ]
+     ]
+    },
+    "samples": [
+     {
+      "lv": 1,
+      "en": "I've lived in the UK for two years. I came here to work.",
+      "zh": "我喺英國住咗兩年。我嚟呢度工作。"
+     },
+     {
+      "lv": 2,
+      "en": "I've lived here since 2021. I came here because my husband got a job here.",
+      "zh": "我由 2021 年開始住喺度。我嚟係因為我老公喺度搵到工。"
+     },
+     {
+      "lv": 3,
+      "en": "I've lived in the UK for five years. I came here because I wanted a better future for my children.",
+      "zh": "我喺英國住咗五年。我嚟係因為想俾我啲仔女一個更好嘅將來。"
+     }
+    ]
    },
    {
     "who": "m",
     "q": "What have you learned since you moved here?",
     "zh": "你搬嚟之後學識咗啲咩？",
-    "model": "I've learned to drive on the left. I've also made some good friends at church."
+    "model": "I've learned to use the buses and trains. I've also made some good friends at work.",
+    "pat": "I've learned to ___. I've also ___.",
+    "patzh_en": "Use I've learned to + verb for something you can do now, then add one more with I've also.",
+    "patzh": "用 I've learned to + 動詞，講你學識咗嘅嘢，再用 I've also 加多一樣。",
+    "words": {
+     "t": "I've learned to ___.",
+     "w": [
+      [
+       "drive on the left",
+       "靠左揸車"
+      ],
+      [
+       "cook British food",
+       "煮英國菜"
+      ],
+      [
+       "use the buses and trains",
+       "搭巴士同火車"
+      ],
+      [
+       "speak more English",
+       "講多啲英文"
+      ],
+      [
+       "make new friends",
+       "識新朋友"
+      ]
+     ]
+    },
+    "samples": [
+     {
+      "lv": 1,
+      "en": "I've learned to cook British food.",
+      "zh": "我學識咗煮英國菜。"
+     },
+     {
+      "lv": 2,
+      "en": "I've learned to drive on the left, and I've made some new friends.",
+      "zh": "我學識咗靠左揸車，亦都識咗啲新朋友。"
+     },
+     {
+      "lv": 3,
+      "en": "I've learned to use the buses and trains. I've also made some good friends at work.",
+      "zh": "我學識咗搭巴士同火車。我喺公司亦都識咗幾個好朋友。"
+     }
+    ]
    },
    {
     "who": "f",
     "q": "Have you ever tried any British food?",
     "zh": "你有冇試過英國嘢食？",
-    "model": "Yes, I have. I've tried fish and chips many times. I like it because it's simple and hot."
+    "model": "Yes, I have. I've tried fish and chips many times. I like it because it's simple and hot.",
+    "pat": "Yes, I have. I've tried ___. I like it because ___.",
+    "patzh_en": "Say Yes, I have, say what you tried, then say if you liked it and why, with because.",
+    "patzh": "先答 Yes, I have，講你試過咩，再用 because 講你鍾唔鍾意、點解。",
+    "words": {
+     "t": "Yes, I have. I've tried ___.",
+     "w": [
+      [
+       "fish and chips",
+       "炸魚薯條"
+      ],
+      [
+       "a Sunday roast",
+       "星期日烤肉餐"
+      ],
+      [
+       "a full English breakfast",
+       "全套英式早餐"
+      ],
+      [
+       "scones",
+       "英式鬆餅（司康）"
+      ],
+      [
+       "shepherd's pie",
+       "牧羊人批"
+      ]
+     ]
+    },
+    "samples": [
+     {
+      "lv": 1,
+      "en": "Yes, I have. I like fish and chips.",
+      "zh": "有呀，我鍾意炸魚薯條。"
+     },
+     {
+      "lv": 2,
+      "en": "Yes, I have. I've tried a Sunday roast. It was delicious.",
+      "zh": "有呀，我試過星期日烤肉餐，好好食。"
+     },
+     {
+      "lv": 3,
+      "en": "Yes, I have. I've tried fish and chips many times. I like it because it's simple and hot.",
+      "zh": "有呀，我食過好多次炸魚薯條。我鍾意因為佢簡單又熱辣辣。"
+     }
+    ]
    }
   ]
  },
