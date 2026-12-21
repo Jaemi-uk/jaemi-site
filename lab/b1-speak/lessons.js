@@ -9,7 +9,7 @@ window.INTRO = [
   {t: 'B1 同 B2 點考', b: '<table class="t"><tr><th></th><th>B1 · Grade 5</th><th>B2 · Grade 7</th></tr><tr><td>時間</td><td>約 10 分鐘</td><td>約 15 分鐘</td></tr><tr><td>Part 1</td><td>Topic ≤5 分鐘</td><td>Topic ≤5 分鐘</td></tr><tr><td>Part 2</td><td>Conversation ≤5 分鐘</td><td>Interactive ≤4 分鐘</td></tr><tr><td>Part 3</td><td>—</td><td>Conversation ≤5 分鐘</td></tr></table>'},
   {t: '你要考 B1 定 B2？', b: '<b>而家</b>：好多簽證同定居（ILR）申請要 B1 聽講。<br><b>2027 年 3 月 26 日起</b>：大部分定居申請（例如工作簽證、伴侶、10 年居留）要 B2；有啲路線例外，例如 BN(O) 暫時仍然係 B1。<br>每條簽證路線要求唔同，報名前一定要喺 GOV.UK 睇清楚你嗰條路線嘅最新要求。'},
   {t: '考試日流程', b: '1. 網上報名（£160）<br>2. 準備好 <b>Topic Form</b>（寫 5 個短點），考試要帶<br>3. 經視像同真人考官一對一傾 10 分鐘<br>4. 翌日早上 9 點前收初步結果，4–7 日後收證書。用嚟申請簽證，成績要喺兩年之內。'},
-  {t: 'Part 1 · Topic', b: '你自己揀一個熟悉嘅題目（例如你份工、興趣），喺 Topic Form 寫 5 個短點。考官會就呢 5 點問你（未必問晒），次序唔一定。<b>唔好背稿</b>，考官會打斷你問新嘢。'},
+  {t: 'Part 1 · Topic', b: '你自己揀一個熟悉嘅題目（例如你份工、興趣），喺 Topic Form 寫 5 個短點。考官會就<b>最少 4 點</b>問你，次序唔一定。<b>唔好背稿</b>，考官會打斷你問新嘢。'},
   {t: 'Part 2 · Conversation', b: '考官喺 6 個題目揀 2 個同你傾，事前唔會話你知：<br><b>Festivals</b> 節日 · <b>Means of transport</b> 交通 · <b>Special occasions</b> 特別日子 · <b>Entertainment</b> 娛樂 · <b>Music</b> 音樂 · <b>Recent personal experiences</b> 最近經歷'},
   {t: '一定要做嘅兩件事', b: '1. <b>每個部分都要問考官最少一條問題</b>，唔問會失分。<br>2. <b>聽唔明可以叫考官講多次</b>：Sorry, could you say that again, please? 唔會扣分。'},
   {t: '考官睇咩', b: '唔係逐個字扣分，亦唔使英國口音。考官睇你：有冇答到問題、傾唔傾得落去、講唔講得清楚，同埋有冇用到 Grade 5 要嘅文法：<b>過去式、I\'ve done（present perfect）、將來式、because、I prefer / I\'d rather、數量詞</b>。'},

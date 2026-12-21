@@ -365,7 +365,7 @@ function lc(p){p=String(p).trim().replace(/[.!?]+$/,'');p=/^I\b/.test(p)?p:p.cha
  return p.replace(/\bI've\b/g,"you've").replace(/\bI'm\b/g,"you're").replace(/\bI\b/g,'you').replace(/\b[Mm]y\b/g,'your').replace(/\bmine\b/g,'yours').replace(/\bme\b/g,'you').replace(/\bmyself\b/g,'yourself')}
 function topicPage(){const T=getTopic();
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a> · Part 1</div><h1>準備你嘅 Topic</h1>
- <div class="card">${jam('揀一個你好熟、有嘢講嘅題目：你份工、興趣、屋企、搬嚟英國嘅經歷都得。寫 <b>5 個短點</b>（唔係句子）。考官會就呢 5 點問你（未必問晒），次序唔一定。<b>唔好背稿</b>：每點準備 2–3 句同一個例子就夠。')}
+ <div class="card">${jam('揀一個你好熟、有嘢講嘅題目：你份工、興趣、屋企、搬嚟英國嘅經歷都得。寫 <b>5 個短點</b>（唔係句子）。考官會揀<b>最少 4 點</b>問你，次序唔一定。<b>唔好背稿</b>：每點準備 2–3 句同一個例子就夠。')}
  <label><b>題目 Topic</b><input type="text" id="tt" value="${esc(T.topic)}" placeholder="e.g. My job as a care worker"></label>
  ${T.pts.map((p,i)=>`<label style="display:block;margin-top:10px">第 ${i+1} 點<input type="text" class="tp" value="${esc(p)}" placeholder="e.g. A normal day"></label>`).join('')}
  <p class="mute" style="font-size:14px">而家係例子，改成你自己嘅題目。只會儲喺你部機。</p>
@@ -373,8 +373,11 @@ function topicPage(){const T=getTopic();
  <p class="zh" style="margin:8px 0">Grade 5 嘅 Conversation 六大題目冇「工作」（佢係 Grade 4 題目），但好多人揀份工做 Topic，考官就會問以下問題。交通、最近經歷都可能講到返工。冇返工可以講讀書或者照顧屋企。</p>
  ${JOBQ.map(([q,z,a])=>`<div style="margin:10px 0"><b>${esc(q)}</b> <span class="zh">${esc(z)}</span><br><span style="color:var(--mint)">${esc(a).replace(/\{([^}]*)\}/g,'<u>$1</u>')}</span></div>`).join('')}
  </details>
- <div class="row"><button id="go">${canMic()?'🎤 開始練 Topic':'睇考官會點問'}</button></div></div>`;
- $('#go').onclick=()=>{const nt={topic:$('#tt').value.trim()||T.topic,pts:[...document.querySelectorAll('.tp')].map((x,i)=>x.value.trim()||T.pts[i])};LS('topic',nt);topicRun(nt)};
+ <div id="tw"></div><div class="row"><button id="go">${canMic()?'🎤 開始練 Topic':'睇考官會點問'}</button></div></div>`;
+ $('#go').onclick=()=>{const nt={topic:$('#tt').value.trim()||T.topic,pts:[...document.querySelectorAll('.tp')].map((x,i)=>x.value.trim()||T.pts[i])};
+  const bad=/^\s*(my\s+)?(festivals?|transport|means of transport|special occasions?|entertainment|music|recent (personal )?experiences?)\s*$/i.test(nt.topic)?'Topic 唔可以直接用 Conversation 六大題目（例如 Music、Festivals），考官會要求你換。揀一個你自己嘅題目，例如 <b>My job as a chef</b>。'
+   :nt.pts.some(p=>/^\s*(introduction|intro|conclusion|summary|about me)\s*$/i.test(p))?'Topic 嘅點唔好寫 <b>Introduction / Conclusion</b> 呢類空泛字，每點要係一樣具體內容，例如 <b>A normal day</b>。':'';
+  const w=$('#tw');if(bad){w.innerHTML='<div class="fb bad">'+bad+'</div>';return}LS('topic',nt);topicRun(nt)};
 }
 function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let i=0,sc=[],asked=false;const w=exWho('f');
  const job=/\b(job|work|career|nurse|carer|driver|chef|cleaner|teacher)\b/i.test(T.topic),jq=shuffle(JOBQ.map(x=>x[0]));
@@ -410,9 +413,11 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  ${notReady?`<div class="status">你仲有 ${notReady} 課未練。建議練完先做，不過想試吓水溫都得。</div>`:''}
  ${canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
  <p class="mute" style="font-size:15px">準備：安靜地方 · 你嘅 Topic（${esc(getTopic().topic)}）· 唔好睇稿。呢個係練習評估，唔係 Trinity 官方分數。</p>
+ <label style="display:block;margin-top:12px"><b>你嘅英文名（考官會叫你個名）</b><input type="text" id="myname" maxlength="30" value="${esc(LS('name')||'')}" placeholder="e.g. David"></label>
+ <div class="status">考試開始：考官打招呼 → 問你 How are you? → 叫你將證件（護照 / BRP）對住鏡頭 → 再開始 Topic。真試要帶齊證件同 Topic Form。</div>
  <div class="status" id="aist">檢查緊 AI 考官…</div><p class="privacy">🔒 我哋唔會上載或者儲存你把聲，連線加密。考試文字只用嚟評分，我哋唔會保存。<a href="/privacy/">私隱</a></p>
  <div class="row">${canMic()?'<button id="go">開始模擬試 ▶</button>':''}<a class="btn sec" href="#topic">改 Topic</a></div></div>${voicePicker()}`;
- bindVoice();const g=$('#go');if(g)g.onclick=mockRun;
+ bindVoice();const g=$('#go');if(g)g.onclick=()=>{const n=($('#myname').value||'').replace(/[^A-Za-z' -]/g,'').trim().slice(0,30);LS('name',n);mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'
   :ok==='signin'?`🤖 AI 考官要先登入 Jaemi Member。<a href="${esc(window.JaemiPay.signInURL())}">登入</a>（未登入只可以用簡單版考官）`
   :'🤖 AI 考官暫時未開（測試緊）。而家用簡單版考官，佢唔識理解你講咩。'});
@@ -427,7 +432,10 @@ function mockRun(){
  const w=SET.ex==='mix'?pick(['f','m']):SET.ex,name=pick(NAMES[w]);
  const T=getTopic(),tp=shuffle(T.pts).slice(0,4);
  const hards=shuffle(HARD).slice(0,F.hard);
- const plan=[{part:1,say:`Hello, I'm ${name}. Nice to meet you. Let's start with your topic. You've chosen ${T.topic}.`,intro:true}];
+ const me=(LS('name')||'').trim();
+ const plan=[{part:1,q:`Hello${me?', '+me:''}. I'm ${name}. How are you today?`,warm:1},
+  {part:1,say:`Thank you. Before we start, can I see your ID, please? Just hold it up to the camera.`,intro:true,wait:3500},
+  {part:1,say:`Thank you. And I have your topic form here. Let's start with your topic. You've chosen ${T.topic}.`,intro:true}];
  tp.forEach(p=>plan.push({part:1,q:pick(TQ).replace('{p}',lc(p)).replace('{o}',p)}));
  plan.push({part:1,end:true,prompt:F.prompt});
  plan.push({part:2,say:`Thank you. Now let's talk about something different. First, ${pair[0].t.toLowerCase()}.`,intro:true});
@@ -451,7 +459,7 @@ function mockRun(){
  const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;mic.disabled=false;cb&&cb()};say(txt,w,go);setTimeout(go,1800+txt.length*90)};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
-  if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,500)});return}
+  if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});return}
   if(cur.end){if(cur.prompt&&!asked[cur.part]){examinerSays('Is there anything you would like to ask me?');mic.textContent='🎤 問考官';mic.onclick=()=>listen(mic,out,heardAsk,'🎤 問考官');return}
    i++;step();return}
   if(cur.part===2&&!cur.t0Set){cur.t0Set=1;if(!plan.slice(0,i).some(x=>x.part===2&&x.q))phaseT0=Date.now()}
@@ -479,6 +487,7 @@ function mockRun(){
  let AI_OFF=!AI;
  const heardAsk=t=>{if(busy)return;busy=true;hist.push({r:'c',p:cur.part,t});if(isQ(t)){asked[cur.part]=true;log.push({part:cur.part,ask:true,t});examinerSays(pick(ASKREPLY),()=>{i++;setTimeout(step,600)})}else{log.push({part:cur.part,askfail:true,t});examinerSays("OK. Thank you.",()=>{i++;step()})}};
  const heardAns=(t,alts,conf)=>{if(busy)return;busy=true;mic.disabled=true;
+  if(cur.warm){hist.push({r:'c',p:1,t});examinerSays(SWEAR.test(t)?'Please keep your language polite in the exam.':pick(['Good, thank you.','Good to hear.','Fine, thank you.']),()=>{i++;setTimeout(step,300)});return}
   if(!AI_OFF&&!cur.end){aiTurn(t,conf);return}
   const n=norm(t).length;
   if(isQ(t)&&!cur.followOf&&n<14&&!RE.rescue.test(S(t))){asked[cur.part]=true;log.push({part:cur.part,ask:true,t});examinerSays(pick(ASKREPLY)+' Anyway, back to you.',()=>examinerSays(cur.q,()=>{busy=false}));return}
