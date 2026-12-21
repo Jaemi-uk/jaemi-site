@@ -104,6 +104,7 @@
   <nav id="nav">
     <div class="brand">Jaemi Pay<small id="whoami"></small></div>
     <a href="#overview" data-p="read">Overview</a>
+    <a href="#apis" data-p="read">APIs</a>
     <a href="#orders" data-p="read">Orders &amp; refunds</a>
     <a href="#customers" data-p="read">Customers &amp; access</a>
     <a href="#products" data-p="read">Products</a>
@@ -139,7 +140,7 @@
   function pence(v) { const s = String(v || "").replace(/[£,\s]/g, ""); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; const [a, b = ""] = s.split("."); return parseInt(a, 10) * 100 + parseInt((b + "00").slice(0, 2), 10); }
   const can = (p) => ME && ME.can.includes(p);
   const idem = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
-  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok|free beta/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
+  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok|free beta|^on$/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
 
   async function call(method, path, body, opt = {}) {
     const h = { authorization: "Bearer " + KEY };
@@ -630,6 +631,15 @@
       f.reset(); load();
     });
     await load();
+  };
+
+  /* ---------- APIs hub ---------- */
+  PAGES.apis = async () => {
+    view(`<h1>APIs</h1><p class="sub">Every Jaemi API in one place: what it does, whether it's switched on, and this month's use.</p><div id="apiBody">Loading…</div>`);
+    const r = await call("GET", "/admin/apis");
+    $("#apiBody").innerHTML = `<p class="note">Base address: <span class="mono">${esc(r.base)}</span> · version ${esc(r.version)} · ${esc(r.month)}</p>` + r.apis.map((a) => `<div class="card"><h2>${esc(a.name)} ${statusPill(a.on ? "on" : "off")}</h2><p>${esc(a.what)}</p>
+      ${a.use.length ? table([{ h: "This month", f: (u) => esc(u[0]) }, { h: "", num: 1, f: (u) => esc(String(u[1])) }], a.use) : ""}
+      <p class="note mono">${a.endpoints.map(esc).join("<br>")}</p>${a.needs.length ? `<p class="note">To switch on: ${a.needs.map(esc).join(", ")}</p>` : ""}</div>`).join("");
   };
 
   /* ---------- Abuse guard ---------- */
