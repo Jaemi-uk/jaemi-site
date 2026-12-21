@@ -651,6 +651,9 @@ async function adminRoute(req, env, url, p, m, who, L) {
     return json({ offers: await L.setSetting({ k: "offers", v: next, ...act }) });
   }
 
+  /* one button: sell a course (product + price, paid offer, public promo code, private single-use gift code) */
+  if (p === "launch" && m === "POST") { need(who, "sell"); need(who, "access"); return json(await launchCourse(env, L, await body(req), act)); }
+
   /* abuse guard: caps, top users, block / unblock */
   if (p === "guard" && m === "GET") { need(who, "read"); return json({ config: await guardConfig(env), defaults: GUARD_DEFAULTS, turnstile_secret_set: !!env.TURNSTILE_SECRET_KEY, turnstile_site_key: env.TURNSTILE_SITE_KEY || null, ...(await L.topUsers({ month: q.month, limit: q.limit })) }); }
   if (p === "guard" && m === "PUT") { need(who, "ai"); return json({ config: await setGuardConfig(env, await body(req), who.actor, who.ip) }); }
@@ -767,7 +770,7 @@ async function adminPromo(env, b) {
   const sites = (Array.isArray(b.sites) ? b.sites : []).filter((s) => SITE_RE.test(s));
   const whole = (!courses.length || courses.includes("*")) && !sites.length;
   const duration = ["once", "forever", "repeating"].includes(b.duration) ? b.duration : "once";
-  const cf = { duration, name: String(b.note || code).slice(0, 40), "metadata[jaemi_courses]": courses.includes("*") || !courses.length ? "*" : courses.join(","), "metadata[jaemi_sites]": sites.join(",") || "*" };
+  const cf = { duration, name: String(b.label || b.note || code).slice(0, 40), "metadata[jaemi_courses]": courses.includes("*") || !courses.length ? "*" : courses.join(","), "metadata[jaemi_sites]": sites.join(",") || "*" };
   if (duration === "repeating") { const n = parseInt(b.duration_in_months, 10); if (!(n > 0 && n <= 36)) throw err(400, "bad_duration", "duration_in_months: 1–36."); cf.duration_in_months = String(n); }
   if (pct) cf.percent_off = String(pct); else { cf.amount_off = String(amt); cf.currency = (b.currency || "gbp").toLowerCase(); }
   if (!whole) {
@@ -789,6 +792,55 @@ async function adminPromo(env, b) {
   if (b.minimum_amount) { pf["restrictions[minimum_amount]"] = String(b.minimum_amount); pf["restrictions[minimum_amount_currency]"] = "gbp"; }
   const promo = await stripe(env, "POST", "/promotion_codes", pf);
   return { id: promo.id, code: promo.code, covers: whole ? "everything" : { courses: cf["metadata[jaemi_courses]"], sites: cf["metadata[jaemi_sites]"] }, discount: pct ? pct + "%" : fmtMoney(amt, cf.currency), duration, max_redemptions: promo.max_redemptions, expires_at: promo.expires_at ? new Date(promo.expires_at * 1000).toISOString() : null };
+}
+
+// One press sets a course up for sale. Safe to press again: each step that is already done is left as it is.
+// {course, name, amount (pence), product?, promo?: {code, percent_off, expires_at}, gift?: true}
+async function launchCourse(env, L, b, act) {
+  const course = String(b.course || "");
+  if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Course id, e.g. b1.");
+  if (!Number.isInteger(b.amount) || b.amount < 50) throw err(400, "bad_amount", "amount in pence, at least 50 (e.g. 1999 for £19.99).");
+  const key = b.product || "course_" + course.replace(/-/g, "_");
+  if (!/^[a-z0-9_]{2,60}$/.test(key)) throw err(400, "bad_product", "product is a lookup key like course_b1.");
+  const steps = [], live = !String(env.STRIPE_SECRET_KEY || "").includes("_test_");
+  // 1. product + price
+  const ex = await stripe(env, "GET", "/prices?active=true&lookup_keys[]=" + encodeURIComponent(key));
+  if (!ex.data.length) {
+    const r = await adminProduct(env, { lookup_key: key, name: b.name || key, courses: [course], amount: b.amount, site: b.site || "education" });
+    steps.push({ step: "product", done: "created", detail: r.price }); await L.log({ ...act, type: "product.created", target: key, data: r });
+  } else if (ex.data[0].unit_amount !== b.amount || ex.data[0].recurring) {
+    const r = await adminProductEdit(env, key, { amount: b.amount });
+    steps.push({ step: "product", done: "price changed", detail: r.old_price + " to " + r.new_price }); await L.log({ ...act, type: "product.price", target: key, data: r });
+  } else steps.push({ step: "product", done: "already", detail: fmtMoney(ex.data[0].unit_amount, ex.data[0].currency) });
+  // 2. offer: paid, never a free beta
+  const cur = await offers(env), want = { mode: "paid", until: null, product: key, name: String(b.name || (cur[course] && cur[course].name) || "").slice(0, 80) };
+  if (cur[course] && cur[course].mode === "paid" && cur[course].product === key) steps.push({ step: "offer", done: "already", detail: "paid, " + key });
+  else { await L.setSetting({ k: "offers", v: { ...cur, [course]: want }, ...act }); steps.push({ step: "offer", done: "set", detail: "paid, " + key }); }
+  const promos = (await adminPromoList(env)).promos.filter((x) => x.active);
+  // 3. public promo code
+  if (b.promo && b.promo.code) {
+    const code = String(b.promo.code).toUpperCase(), have = promos.find((x) => x.code === code);
+    if (have) steps.push({ step: "promo", done: "already", detail: code + " " + have.discount + (have.expires_at ? ", ends " + have.expires_at.slice(0, 10) : "") });
+    else {
+      const r = await adminPromo(env, { code, percent_off: b.promo.percent_off, courses: [course], expires_at: b.promo.expires_at, note: "launch:" + course + ":public", label: b.promo.label || (b.promo.percent_off + "% off") });
+      steps.push({ step: "promo", done: "created", detail: r.code + " " + r.discount + (r.expires_at ? ", ends " + r.expires_at.slice(0, 10) : "") }); await L.log({ ...act, type: "promo.created", target: r.code, data: r });
+    }
+  }
+  // 4. private gift code: 100% off, one use, no end date. Shown here only; the audit log keeps the last 4 characters.
+  let gift = null;
+  if (b.gift) {
+    const tag = "launch:" + course + ":gift", have = promos.find((x) => x.note === tag && x.used < (x.max || 1));
+    if (have) { gift = have.code; steps.push({ step: "gift", done: "already", detail: "unused code kept" }); }
+    else {
+      const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", rnd = crypto.getRandomValues(new Uint8Array(10));
+      const code = course.toUpperCase().replace(/[^A-Z0-9]/g, "") + "-GIFT-" + Array.from(rnd, (x) => abc[x % abc.length]).join("");
+      const r = await adminPromo(env, { code, percent_off: 100, courses: [course], max_redemptions: 1, note: tag, label: "Gift" });
+      gift = r.code; steps.push({ step: "gift", done: "created", detail: "100% off, one use, no end date" });
+      await L.log({ ...act, type: "promo.created", target: "…" + code.slice(-4), data: { discount: "100%", max_redemptions: 1, private: true } });
+    }
+  }
+  await L.log({ ...act, type: "course.launch", target: course, data: { live, steps } });
+  return { ok: true, course, live, steps, gift_code: gift, terms_url: env.TERMS_URL || null };
 }
 
 async function adminPromoList(env) {

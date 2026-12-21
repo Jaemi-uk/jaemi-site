@@ -97,7 +97,7 @@ export function stripeFetch(url, init = {}) {
   }
   if (path === "/billing_portal/sessions") return ok({ url: "https://billing.stripe.com/p/session/x", f });
   if (path === "/coupons") { const c = { id: id("co"), ...f }; st.coupons.push(c); return ok(c); }
-  if (path === "/promotion_codes" && method === "POST") { const p = { id: "promo_" + (++st.n), code: f.code, coupon: f.coupon, active: true, metadata: { jaemi_courses: f["metadata[jaemi_courses]"], jaemi_sites: f["metadata[jaemi_sites]"] }, times_redeemed: 0, max_redemptions: f.max_redemptions ? +f.max_redemptions : null, expires_at: f.expires_at ? +f.expires_at : null }; st.promos.push(p); return ok(p); }
+  if (path === "/promotion_codes" && method === "POST") { const p = { id: "promo_" + (++st.n), code: f.code, coupon: f.coupon, active: true, metadata: { jaemi_courses: f["metadata[jaemi_courses]"], jaemi_sites: f["metadata[jaemi_sites]"], note: f["metadata[note]"] || "" }, times_redeemed: 0, max_redemptions: f.max_redemptions ? +f.max_redemptions : null, expires_at: f.expires_at ? +f.expires_at : null }; st.promos.push(p); return ok(p); }
   if (path === "/promotion_codes") return ok({ data: st.promos.map((p) => ({ ...p, coupon: st.coupons.find((c) => c.id === p.coupon) })) });
   if ((m = path.match(/^\/promotion_codes\/(promo_\w+)$/))) { const p = st.promos.find((x) => x.id === m[1]); p.active = f.active !== "false"; return ok(p); }
   return fail("unhandled", "unhandled " + method + " " + path);

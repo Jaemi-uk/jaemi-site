@@ -45,6 +45,10 @@ Every call except `catalog` sends `Authorization: Bearer <Firebase ID token>`.
 
 ```sh
 API=https://api.jaemispace.com/v1; K="Authorization: Bearer $ADMIN_KEY"
+# One press puts a course on sale (admin page > Products > "Launch a course for sale"): product + price,
+# Enrol button set to paid, a public code, and a private 100% one-use gift code (returned once; the audit log keeps
+# only its last 4 characters). Safe to repeat: finished steps are left alone; a different price is changed.
+curl -H "$K" -d '{"course":"b1","name":"B1 Speaking Course","amount":1999,"promo":{"code":"XMAS25","percent_off":25,"expires_at":"2027-01-05T23:59:59Z"},"gift":true}' $API/admin/launch
 # Sell a new course (creates the Stripe product and price)
 curl -H "$K" -d '{"lookup_key":"course_b1","name":"B1 Speaking Course","courses":["b1"],"amount":1999}' $API/admin/products
 # A bundle and an all-site pass
