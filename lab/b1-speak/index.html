@@ -30,8 +30,26 @@ a{color:var(--mint)}
 .mute{color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 6px 24px #0B1A4A0d}
 .jam{display:flex;gap:12px;align-items:flex-start;background:var(--mintb);border:1px solid #C7EED8;border-radius:14px;padding:12px 14px;margin:12px 0;color:#0B3D33}
-.jam>b{white-space:nowrap;flex:none}
-@media(max-width:560px){.jam{flex-direction:column;gap:2px}}
+.jam .jcw{flex:none;width:48px;height:48px;border-radius:50%;background:#0B1638;display:grid;place-items:center;box-shadow:0 2px 6px rgba(11,22,56,.25)}
+.jam .jn{display:block;font-weight:700;font-size:14px;color:#13795B;margin-bottom:2px}
+.jc{width:40px;height:40px;--eye:#5BE49B}.jc .eye{fill:var(--eye)}.jc .mouth,.jc .pulse,.jc .eye-happy{stroke:var(--eye)}.jc .eye-happy{opacity:0}.jc .tail-tip,.jc .ear-in{fill:var(--eye)}.jc .ear-in{opacity:.6}.jc .whiskers{stroke:var(--eye);opacity:.7}.jc .collar{stroke:var(--eye)}.jc .bell{fill:#FFD27A}.jc .pad{fill:#FF8FB1}.jc .eye-shine circle{fill:#fff}.jc .scan{fill:var(--eye);opacity:.35}
+.ihead{display:flex;align-items:center;gap:14px;margin-bottom:6px}.ihead .ic{flex:none;width:56px;height:56px;border-radius:16px;background:var(--mintb);display:grid;place-items:center;font-size:30px}
+.ihead h2{margin:0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tile{border:1px solid var(--line,#E3E8F2);border-radius:14px;padding:12px;background:#fff}.tile .e{font-size:26px;line-height:1;display:block;margin-bottom:6px}.tile b{display:block}.tile span{font-size:15px;color:var(--mute,#5A6478)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}@media(max-width:560px){.vs{grid-template-columns:1fr}}
+.vs>div{border-radius:14px;padding:14px;border:1px solid #E3E8F2}.vs .b1{background:#EEFBF3}.vs .b2{background:#F1EEFF}
+.tl{list-style:none;padding:0;margin:12px 0}.tl li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #E3E8F2}.tl li:last-child{border:0}.tl .e{flex:none;width:40px;height:40px;border-radius:12px;background:#FFF6E0;display:grid;place-items:center;font-size:22px}
+.ext{display:inline-flex;align-items:center;gap:6px}
+.hero{text-align:center;padding:8px 4px 4px}.hero .big{width:168px;height:168px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1B2A5C,#0B1638);display:grid;place-items:center;box-shadow:0 10px 30px rgba(11,22,56,.25)}
+.hero .big .jc{width:136px;height:136px}.hero .big .body-float{animation:jf 5s ease-in-out infinite}.hero .big .tail{transform-origin:262px 320px;animation:jsw 3.6s ease-in-out infinite}
+@keyframes jf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes jsw{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.hero .big *{animation:none!important}}
+.hero h2{font-size:28px;margin:4px 0}.hero .lead{font-size:18px;margin:6px 0 14px}
+.path{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:14px 0}.path>div{flex:1;max-width:150px;border-radius:16px;padding:12px 6px;background:#fff;border:1px solid #E3E8F2}.path .e{font-size:32px;display:block}.path b{font-size:15px}.path i{align-self:center;font-style:normal;color:#9AA6BF}
+.apbar{height:5px;background:#E3E8F2;border-radius:5px;overflow:hidden;margin:4px 0 10px}.apbar i{display:block;height:100%;width:0;background:#5BE49B;transition:width linear}
+.aprow{display:flex;justify-content:flex-end;margin-bottom:4px}.aprow button{padding:6px 14px;font-size:15px;min-height:36px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 4px}.chips span{background:#FFF6E0;border-radius:999px;padding:6px 12px;font-size:15px}
+
 .en{font:700 clamp(20px,4vw,26px)/1.35 var(--disp);margin:8px 0;color:var(--ink)}
 .zh{color:var(--mute);font-size:16px}
 button,.btn{font:700 16px var(--body);border:0;border-radius:14px;min-height:50px;padding:0 20px;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s,background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
@@ -129,7 +147,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LESSONS=window.LESSONS||[],INTRO=window.INTRO||[];
-const P=LS('prog')||{lessons:{},topic:null,mocks:[]};const saveP=()=>LS('prog',P);
+const P=LS('prog')||{lessons:{},topic:null,mocks:[]};const saveP=()=>{LS('prog',P);if(window.B1SYNC)B1SYNC()};
+const SYNC={user:null,ok:null};
 const SET=Object.assign({ex:'mix'},LS('set')||{});const saveSet=()=>LS('set',SET);
 let quiet=false;
 
@@ -260,7 +279,8 @@ function listen(btn,out,done,label){
 const heardFb=conf=>!conf?'':conf>=.8?'<div>👂 我好清楚聽到你講咩，考官都會聽得明。</div>':conf>=.55?'<div>👂 大致聽得明。講慢少少、每個字尾講清楚會更好。</div>':'<div>👂 我聽得唔係好清楚。講慢啲、大聲啲，對住咪講。</div>';
 
 /* ---------- shared bits ---------- */
-const jam=t=>`<div class="jam"><b>Jamcat：</b><div>${t}</div></div>`;
+const CAT='<svg class="jc" viewBox="120 40 250 315" aria-hidden="true"><defs><linearGradient id="jc-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F8FF"/><stop offset=".55" stop-color="#C3CEE6"/><stop offset="1" stop-color="#7787AC"/></linearGradient><radialGradient id="jc-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><g class="body-float"><g class="tail"><path d="M262 320C320 326 344 290 334 250C328 226 346 210 358 220" fill="none" stroke="#B4C2DE" stroke-width="16" stroke-linecap="round"/><circle class="tail-tip" cx="358" cy="220" r="9"/></g><path d="M150 336C140 268 168 222 210 222S280 268 270 336Z" fill="url(#jc-metal)"/><rect x="192" y="262" width="48" height="34" rx="14" fill="#071028"/><path class="pulse" d="M197 280h7l5-8 7 16 6-10h12" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="174" cy="337" rx="24" ry="11" fill="url(#jc-metal)"/><ellipse cx="246" cy="337" rx="24" ry="11" fill="url(#jc-metal)"/><path d="M172 254q-6 40 0 72" stroke="#C3CEE6" stroke-width="22" stroke-linecap="round" fill="none"/><ellipse cx="172" cy="330" rx="16" ry="11" fill="url(#jc-metal)"/><path d="M126 132L136 44Q140 34 149 41L208 94Z" fill="url(#jc-metal)"/><path class="ear-in" d="M143 112L149 62 188 96Z"/><path d="M294 132L284 44Q280 34 271 41L212 94Z" fill="url(#jc-metal)"/><path class="ear-in" d="M277 112L271 62 232 96Z"/><rect x="110" y="78" width="200" height="144" rx="68" fill="url(#jc-metal)"/><rect class="visor" x="133" y="102" width="154" height="96" rx="44" fill="#071028"/><rect class="scan" x="142" y="106" width="136" height="3" rx="1.5"/><g class="eyes"><g class="eye-l"><ellipse class="eye eye-open" cx="178" cy="146" rx="21" ry="26"/><g class="eye-shine"><circle cx="186" cy="136" r="7"/><circle cx="171" cy="155" r="3"/></g><path class="eye-happy" d="M158 152q20-24 40 0" fill="none" stroke-width="7" stroke-linecap="round"/></g><g class="eye-r"><ellipse class="eye eye-open" cx="242" cy="146" rx="21" ry="26"/><g class="eye-shine"><circle cx="250" cy="136" r="7"/><circle cx="235" cy="155" r="3"/></g><path class="eye-happy" d="M222 152q20-24 40 0" fill="none" stroke-width="7" stroke-linecap="round"/></g></g><path d="M205 175h10l-5 6z" fill="#FF8FB1" stroke="#FF8FB1" stroke-width="2" stroke-linejoin="round"/><path class="mouth" d="M199 186q5.5 5 11 0q5.5 5 11 0" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g class="whiskers" stroke-width="3" stroke-linecap="round"><path d="M128 160L88 152M128 172L90 179M292 160L332 152M292 172L330 179"/></g><ellipse cx="150" cy="209" rx="10" ry="5" fill="#B9A4FF" opacity=".4"/><ellipse cx="270" cy="209" rx="10" ry="5" fill="#B9A4FF" opacity=".4"/><path class="collar" d="M166 228Q210 246 254 228" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="bell" cx="210" cy="242" r="8"/><g class="arm"><path d="M248 254Q300 250 318 200" fill="none" stroke="#C3CEE6" stroke-width="22" stroke-linecap="round"/><ellipse cx="322" cy="182" rx="22" ry="21" fill="url(#jc-metal)"/><ellipse class="pad" cx="322" cy="188" rx="8" ry="6"/><circle class="pad" cx="311" cy="174" r="3.6"/><circle class="pad" cx="322" cy="170" r="3.6"/><circle class="pad" cx="333" cy="174" r="3.6"/></g></g></svg>';
+const jam=t=>`<div class="jam"><span class="jcw">${CAT}</span><div><span class="jn">Jamcat</span>${t}</div></div>`;
 const canMic=()=>!!SR&&!!navigator.mediaDevices;
 function lessonBest(id){const r=P.lessons[id];return r&&typeof r.best==='number'?r.best:null}
 function readiness(){const parts=LESSONS.map(l=>Math.min(100,lessonBest(l.id)||0));parts.push(P.topic?P.topic.best:0);const m=P.mocks.slice(-2);parts.push(m.length?Math.round(m.reduce((a,b)=>a+b.score,0)/m.length):0);
@@ -289,16 +309,25 @@ function home(){VIEW='home';
  ${groups.map((g,n)=>`<div class="card list"><h2>${n+1} · ${esc(g)}</h2>${LESSONS.filter(l=>l.grp===g).map(row).join('')}${LESSONS.some(l=>l.grp===g&&l.id[0]==='c')?`<a href="#bank"><span><b>🎲 題庫隨機練</b><span class="mute">六大題目共 ${LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0)} 條考官問題 · 每次抽唔同</span></span><span class="tag">練</span></a>`:''}</div>`).join('')}
  <div class="card list"><h2>${groups.length+1} · Part 1 Topic</h2><a href="#topic"><span><b>準備你嘅 Topic</b><span class="mute">寫好 5 點，考官就住問你</span></span>${P.topic?`<span class="tag ${P.topic.best>=70?'g':'y'}">${P.topic.best}%</span>`:'<span class="tag">未練</span>'}</a></div>
  <div class="card list"><h2>${groups.length+2} · 模擬試（最後先做）</h2><a href="#mock"><span><b>全真模擬：Topic + Conversation</b><span class="mute">約 10 分鐘 · 每次題目唔同 · 做完話你知合唔合格</span></span>${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='near'?'y':'r'}">${last.grades||last.score+'%'}</span>`:'<span class="tag">未做</span>'}</a>
- ${P.mocks.length?`<p class="mute" style="font-size:15px">做過 ${P.mocks.length} 次 · 最近：${P.mocks.slice(-3).map(m=>m.grades?m.grades+'（'+m.award+'）':m.score+'%').join('、')}</p>`:''}</div>`;
+ ${P.mocks.length?`<p class="mute" style="font-size:15px">做過 ${P.mocks.length} 次 · 最近：${P.mocks.slice(-3).map(m=>m.grades?m.grades+'（'+m.award+'）':m.score+'%').join('、')}</p><a href="#history"><span><b>📈 我嘅模擬試紀錄</b><span class="mute">每次成績、題目同要改善嘅地方</span></span><span class="tag">睇</span></a>`:''}</div>`;
  bindVoice();
 }
 
 /* ---------- intro ---------- */
-function intro(){let i=0;const draw=()=>{const c=INTRO[i];
+let AUTO=false,autoT=null;
+function intro(){let i=0;VIEW='intro';AUTO=false;const stop=()=>{clearTimeout(autoT);autoT=null};const draw=()=>{stop();const c=INTRO[i];
  app.innerHTML=`<div class="steps">${INTRO.map((x,n)=>`<i class="${n<i?'done':n===i?'on':''}"></i>`).join('')}</div>
- <div class="card"><div class="mute">認識考試 ${i+1}/${INTRO.length}</div><h2>${esc(c.t)}</h2><div>${c.b}</div>
- <div class="row">${i?'<button class="sec" id="pv">◀ 上一頁</button>':''}${i<INTRO.length-1?'<button id="nx">下一頁 ▶</button>':`<a class="btn" href="#mic">設定咪，開始練 ▶</a>`}</div></div>`;
- const p=$('#pv');if(p)p.onclick=()=>{i--;draw()};const n=$('#nx');if(n)n.onclick=()=>{i++;draw();scrollTo(0,0)}};draw();LS('introSeen',1)}
+ ${c.hero?`<div class="card hero"><div class="big">${CAT}</div><h2>${esc(c.t)}</h2><p class="lead">${c.b}</p>
+ <div class="path"><div><span class="e" aria-hidden="true">📖</span><b>認識考試</b></div><i aria-hidden="true">›</i><div><span class="e" aria-hidden="true">🗣️</span><b>開口練習</b></div><i aria-hidden="true">›</i><div><span class="e" aria-hidden="true">🏆</span><b>做模擬試</b></div></div>
+ <div class="chips"><span>🐢 慢慢嚟</span><span>💛 唔使驚</span><span>📱 隨時練</span></div>
+ <div class="row"><button id="ap">▶ 自動播放</button><button class="sec" id="nx">自己逐頁睇</button></div></div>`:`<div class="card">${AUTO?'<div class="aprow"><button class="sec" id="ap">⏸ 暫停</button></div><div class="apbar"><i></i></div>':''}<div class="mute">認識考試 ${i}/${INTRO.length-1}</div><div class="ihead">${c.ic?`<span class="ic" aria-hidden="true">${c.ic}</span>`:''}<h2>${esc(c.t)}</h2></div><div>${c.b}</div>${c.tip?jam(c.tip):''}
+ <div class="row">${i?'<button class="sec" id="pv">◀ 上一頁</button>':''}${i<INTRO.length-1?'<button id="nx">下一頁 ▶</button>':`<a class="btn" href="#mic">設定咪，開始練 ▶</a>`}</div></div>`}`;
+ const p=$('#pv');if(p)p.onclick=()=>{i--;draw()};const n=$('#nx');if(n)n.onclick=()=>{if(c.hero)AUTO=false;i++;draw();scrollTo(0,0)};
+ const a=$('#ap');if(a)a.onclick=()=>{if(c.hero){AUTO=true;i++;draw();scrollTo(0,0)}else{AUTO=false;draw()}};
+ if(AUTO&&!c.hero&&i<INTRO.length-1){const card=app.querySelector('.card'),len=(card?card.innerText:'').length,ms=Math.min(25000,Math.max(8000,len*85));
+  const bar=app.querySelector('.apbar i');if(bar){bar.style.transitionDuration=ms+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width='100%'))}
+  autoT=setTimeout(()=>{if(VIEW==='intro'&&location.hash.slice(1)==='intro'){i++;draw();scrollTo(0,0)}},ms)}
+ if(i===INTRO.length-1)AUTO=false};draw();LS('introSeen',1)}
 
 /* ---------- mic setup ---------- */
 function micPage(){
@@ -636,7 +665,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard){
  if(!gram.perf)fixes.push(['冇用 present perfect','<b>I\'ve lived… / Have you ever…?</b> 係 Grade 5 必考文法。','l1']);
  if(pct('clear')<.7)fixes.push(['考官未必聽得明','講慢啲、字尾講清楚；聽唔明就講 <b>Sorry, could you say that again?</b>','l6']);
  const lessonT=id=>{const l=LESSONS.find(x=>x.id===id);return l?l.t:''};
- const rec={at:Date.now(),score,verdict,grades:p1.g+p2.g,award:aw,fmt:fk,subs:pair.map(p=>p.id),secs};P.mocks.push(rec);P.mocks=P.mocks.slice(-20);saveP();
+ const rec={at:Date.now(),score,verdict,grades:p1.g+p2.g,award:aw,fmt:fk,subs:pair.map(p=>p.id),secs,weak:fixes.slice(0,3).map(f=>f[2])};P.mocks.push(rec);P.mocks=P.mocks.slice(-50);saveP();
  const twoReady=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
  const gc=g=>g==='A'||g==='B'?'var(--good)':g==='C'?'var(--mid)':'var(--bad)';
  const phaseCard=(name,p,a,ok)=>`<div class="card"><h2>${name}：<span style="color:${gc(p.g)}">${p.g}</span></h2><p class="mute" style="margin-top:-6px">${GRADE_ZH[p.g]}${p.cut?'（提早結束，降咗級）':''}</p>
@@ -657,7 +686,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard){
  ${fixes.length?`<div class="card"><h2>最重要改善位（跟次序練）</h2>${fixes.slice(0,3).map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${f[0]}</b><br>${f[1]}<br><a href="#${f[2]}">去練：${esc(lessonT(f[2]))} →</a></div>`).join('')}</div>`:''}
  <div class="card"><h2>你講咗咩</h2>${ans.length?ans.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join(''):'<p class="mute">今次未有答案。</p>'}</div>
  <div class="card">${jam(twoReady?'連續兩次「可以報考」！你已經準備好，可以去報名。考試前一日再做一次熱身。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>先去報名最穩陣。我會陪你練到識為止！')}
- <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#bank">題庫隨機練</a><a class="btn sec" href="#home">返課程</a></div></div>`;
+ <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#history">我嘅模擬試紀錄</a><a class="btn sec" href="#home">返課程</a></div></div>`;
  $('#again').onclick=mockRun;scrollTo(0,0);
 }
 
@@ -665,7 +694,7 @@ function aiReport(r,c){const k=r.topic.grade+r.conversation.grade;const aw=r.awa
  const verdict=aw==='Fail'?'notyet':(aw==='Distinction'||aw==='Merit')&&!k.includes('D')?'ready':'near';
  const V={ready:['✅ 可以報考','var(--good)'],near:['🟡 就快得','var(--mid)'],notyet:['🔴 未得','var(--bad)']}[verdict];
  const sc={A:95,B:80,C:60,D:30};const score=Math.round((sc[r.topic.grade]+sc[r.conversation.grade])/2);
- P.mocks.push({at:Date.now(),score,verdict,grades:k,award:aw,fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:1});P.mocks=P.mocks.slice(-20);saveP();
+ P.mocks.push({at:Date.now(),score,verdict,grades:k,award:aw,fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:1,flags:[...new Set([...(r.topic.flags||[]),...(r.conversation.flags||[])])]});P.mocks=P.mocks.slice(-50);saveP();
  const twoReady=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
  const gc=g=>g==='A'||g==='B'?'var(--good)':g==='C'?'var(--mid)':'var(--bad)';
  const FL={CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'};
@@ -680,7 +709,7 @@ function aiReport(r,c){const k=r.topic.grade+r.conversation.grade;const aw=r.awa
  ${r.model_answers.length?`<div class="card"><h2>高分答案示範</h2>${r.model_answers.map(m=>`<p><span class="mute">Q: ${esc(m.question)}</span><br><b>${esc(m.answer)}</b></p>`).join('')}</div>`:''}
  <div class="card"><h2>真試點計分</h2><p>Topic 同 Conversation 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。我哋要你攞到 Merit 或以上、冇 D，先叫「可以報考」。</p></div>
  <div class="card">${jam(twoReady?'連續兩次「可以報考」！你已經準備好，可以去報名。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>先去報名最穩陣。我會陪你練到識為止！')}
- <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#bank">題庫隨機練</a><a class="btn sec" href="#home">返課程</a></div></div>`;
+ <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#history">我嘅模擬試紀錄</a><a class="btn sec" href="#home">返課程</a></div></div>`;
  $('#again').onclick=mockRun;scrollTo(0,0)}
 
 /* ---------- Question bank practice: random questions from the pool, open answers scored ---------- */
@@ -757,9 +786,44 @@ window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e
 function route(){VIEW='';try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam('檢查緊你嘅報名…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
  const L=LESSONS.find(l=>l.id===h);
- if(L)return lesson(L);if(h==='intro')return intro();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();if(h==='bank')return bankPage();if(h.startsWith('bank-'))return bankPage(h.slice(5));
+ if(L)return lesson(L);if(h==='intro')return intro();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();if(h==='history')return historyPage();if(h==='bank')return bankPage();if(h.startsWith('bank-'))return bankPage(h.slice(5));
  if(h==='home'&&!LS('introSeen')&&!Object.keys(P.lessons).length&&location.hash!=='#home')return intro();
  home()}
+/* Mock history: grades, award, subjects and what to fix. Saved in this browser and, for signed-in members, in their Jaemi account. Never voice, never answer text. */
+function historyPage(){VIEW='history';
+ const V={ready:['✅ 可以報考','g'],near:['🟡 就快得','y'],notyet:['🔴 未得','r']};
+ const FL={CS:'l6',G:'l2',L:'l4',P:'l6'},FLN={CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'};
+ const lt=id=>{const l=LESSONS.find(x=>x.id===id);return l?l.t:id};
+ const loc=LANG==='zh'?'zh-HK':'en-GB',dt=t=>new Date(t).toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})+' · '+new Date(t).toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});
+ const ms=[...P.mocks].reverse();
+ const st=SYNC.user?(SYNC.ok===false?'<p class="mute">⚠️ 暫時未能同步到你嘅 Jaemi 帳戶，紀錄仍然儲存喺呢部機。</p>':'<div class="fb good">✓ 已登入：紀錄會儲存喺你嘅 Jaemi 會員帳戶，換機都睇到。</div>')
+  :`<div class="fb">💾 <b>登入 Jaemi 會員，紀錄就會跟住你個帳戶</b><br><span class="mute">而家只係儲存喺呢部機。</span><div class="row"><a class="btn sec" href="/member/?next=${encodeURIComponent(location.href.split('#')[0]+'#history')}">登入 / 免費登記</a></div></div>`;
+ const row=m=>{const v=V[m.verdict]||V.near,weak=(m.weak||[]).map(id=>`<a href="#${id}">${esc(lt(id))}</a>`).concat((m.flags||[]).map(f=>FL[f]?`<a href="#${FL[f]}">${esc(FLN[f]||f)}</a>`:'')).filter(Boolean);
+  return `<div class="card"><p class="mute" style="margin:0 0 4px">${esc(dt(m.at))}${m.ai?' · AI 考官':''}</p>
+  <p style="margin:0"><span class="score">${esc(m.grades||m.score+'%')}</span> ${m.award?'→ <b>'+esc(AWARD_ZH[m.award]||m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span></p>
+  ${m.subs&&m.subs.length?`<p class="mute" style="font-size:15px;margin:6px 0 0">題目：Topic + ${m.subs.map(id=>esc(lt(id))).join(' + ')}</p>`:''}
+  ${weak.length?`<p style="font-size:15px;margin:6px 0 0">要改善：${weak.join(' · ')}</p>`:''}</div>`};
+ const two=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
+ app.innerHTML=`<h1>我嘅模擬試紀錄</h1>
+ <div class="card">${st}<p class="mute" style="font-size:15px;margin-bottom:0">我哋只記低成績、日期、題目同改善位，唔會錄低或者儲存你把聲。</p></div>
+ ${ms.length?`<div class="card">${jam(two?'連續兩次「可以報考」！你已經準備好，可以去報名。':'目標：<b>連續兩次「可以報考」</b>先去報名最穩陣。')}</div>`+ms.map(row).join(''):`<div class="card">${jam('你未做過模擬試。練完課堂就嚟試吓！')}</div>`}
+ <div class="row"><a class="btn" href="#mock">做模擬試 ▶</a><a class="btn sec" href="#home">返課程</a></div>`;scrollTo(0,0)}
+function mergeRemote(d){if(!d)return;
+ Object.entries(d.lessons||{}).forEach(([id,r])=>{const l=P.lessons[id];if(!l){P.lessons[id]=r;return}
+  const b=Math.max(l.best??-1,r.best??-1);if(b>=0)l.best=b;if((r.at||0)>(l.at||0)){l.skipped=r.skipped||[];l.at=r.at}});
+ if(d.topic&&(!P.topic||d.topic.best>P.topic.best))P.topic=d.topic;
+ const seen=new Set(P.mocks.map(m=>m.at));(d.mocks||[]).forEach(m=>{if(m&&!seen.has(m.at))P.mocks.push(m)});
+ P.mocks.sort((a,b)=>a.at-b.at);P.mocks=P.mocks.slice(-50)}
+(async()=>{try{const G="https://www.gstatic.com/firebasejs/10.12.2/";
+ const FB=window.JFB||{apiKey:"AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ",authDomain:"jaemi-member.firebaseapp.com",projectId:"jaemi-member",appId:"1:159629659551:web:37e4a38a59b7e61cfb41aa"};
+ const AM=await import(G+"firebase-app.js"),app0=AM.getApps().length?AM.getApp():AM.initializeApp(FB),Au=await import(G+"firebase-auth.js"),Fs=await import(G+"firebase-firestore.js");
+ const A=Au.getAuth(app0),D=Fs.getFirestore(app0);let ref=null,tm=null;
+ const push=()=>ref&&Fs.setDoc(ref,JSON.parse(JSON.stringify({lessons:P.lessons,topic:P.topic||null,mocks:P.mocks})),{merge:true}).then(()=>{SYNC.ok=true}).catch(()=>{SYNC.ok=false});
+ window.B1SYNC=()=>{if(!ref)return;clearTimeout(tm);tm=setTimeout(push,800)};
+ Au.onAuthStateChanged(A,async u=>{if(!u){ref=null;SYNC.user=null;return}SYNC.user=u.uid;ref=Fs.doc(D,"members",u.uid,"progress","b1");
+  try{const sn=await Fs.getDoc(ref);if(sn.exists())mergeRemote(sn.data());SYNC.ok=true}catch(e){SYNC.ok=false;if(VIEW==='history')historyPage();return}
+  LS('prog',P);push();if(VIEW==='home')home();else if(VIEW==='history')historyPage()});
+}catch(e){}})();
 addEventListener('hashchange',route);route();
 /* Check the enrolment once in the background so the course list shows what is open. */
 loadPaid().then(()=>{if(VIEW==='home')home()});
