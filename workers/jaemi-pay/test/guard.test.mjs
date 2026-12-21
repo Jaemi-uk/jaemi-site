@@ -29,8 +29,8 @@ test("mock status: full, limited (fallback AI), simple, with resets_at and the v
   L.db.prepare("DELETE FROM counters WHERE k LIKE 'wai:out:%'").run();
   s = (await call("GET", "/v1/mock/status", { auth: t })).body; assert.equal(s.ai, "limited");
   // voice on with a key and room under the caps
-  env.GOOGLE_TTS_KEY = "AIza-test";
-  try { assert.equal((await call("GET", "/v1/mock/status", { auth: t })).body.tts, true); } finally { delete env.GOOGLE_TTS_KEY; }
+  env.AZURE_SPEECH_KEY = "az-test";
+  try { assert.equal((await call("GET", "/v1/mock/status", { auth: t })).body.tts, true); } finally { delete env.AZURE_SPEECH_KEY; }
   await A("PUT", "/v1/admin/ai-config", { overflow_calls_per_month: 6000, confirm_raise_cap: true });
 });
 
@@ -159,9 +159,9 @@ test("bot check: AI crawlers and scripts are refused on mock and paid content ro
 
 test("examiner voices: new defaults, admin can change them", async () => {
   const s = (await A("GET", "/v1/admin/setup")).body.media.tts_voices;
-  assert.equal(s.m, "en-GB-Chirp3-HD-Schedar"); assert.equal(s.f, "en-GB-Chirp3-HD-Sulafat");
+  assert.equal(s.m, "en-GB-RyanNeural"); assert.equal(s.f, "en-GB-SoniaNeural");
   assert.equal((await A("PUT", "/v1/admin/features", { tts_voices: { m: "bad voice" } })).status, 400);
-  await A("PUT", "/v1/admin/features", { tts_voices: { m: "en-GB-Chirp3-HD-Iapetus" } });
-  assert.equal((await A("GET", "/v1/admin/setup")).body.media.tts_voices.m, "en-GB-Chirp3-HD-Iapetus");
+  await A("PUT", "/v1/admin/features", { tts_voices: { m: "en-GB-ThomasNeural" } });
+  assert.equal((await A("GET", "/v1/admin/setup")).body.media.tts_voices.m, "en-GB-ThomasNeural");
   assert.equal(lastAI.length >= 0, true);
 });

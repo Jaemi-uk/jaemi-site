@@ -147,10 +147,12 @@ grants by email, path and CORS checks.
 
 ## Mock exam voice and face (B1)
 
-- `POST /v1/mock/tts {text, voice:"m"|"f"}` → `audio/mpeg` (Google Cloud TTS, en-GB Chirp 3 HD: Charon / Aoede; change with vars
-  `TTS_VOICE_M` / `TTS_VOICE_F`). Signed-in members only (401 otherwise). Cached in KV by SHA-256(voice + text).
-  Caps count new audio only: `TTS_CHARS_PER_DAY` per learner (3000), `TTS_CHARS_PER_MONTH` overall (900000). A cap gives
-  429 `{error: "tts_daily_limit" | "tts_monthly_limit", message}`. Secret: `GOOGLE_TTS_KEY` (API key limited to Text-to-Speech).
+- `POST /v1/mock/tts {text, voice:"m"|"f", rate:"-10%"|"0"|"+10%"}` → `audio/mpeg` (Azure Speech neural voices: m = en-GB-RyanNeural
+  "Michael", f = en-GB-SoniaNeural "Helen"; change in admin > Setup). Send the `x-jaemi-mock-pass` header. Cached in KV by
+  SHA-256(provider + voice + rate + text). Caps count new audio only: `TTS_CHARS_PER_DAY` per learner (3000) and
+  `TTS_CHARS_PER_MONTH` overall (300000, well under Azure F0's free 500k a month; the whole SSML body is counted to be safe).
+  Over a cap: 429 `tts_daily_limit` / `tts_monthly_limit`, and the page uses the device voice. Secret `AZURE_SPEECH_KEY`,
+  var `AZURE_SPEECH_REGION` (uksouth).
 - `POST /v1/mock/simli-session {voice}` → `{session_token, face, max_seconds}`. **Off** until the owner switches it on in
   admin > Setup (setting `simli_enabled`). Caps: `SIMLI_SESSIONS_PER_DAY` (2), `SIMLI_SESSIONS_PER_MONTH` (200),
   `SIMLI_MAX_SECONDS` (900). Secrets/vars: `SIMLI_API_KEY`, `SIMLI_FACE_M`, `SIMLI_FACE_F`. The key never reaches the browser.
