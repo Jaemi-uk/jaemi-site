@@ -112,6 +112,7 @@
     <a href="#disputes" data-p="read">Disputes <span class="badge hide" id="dispBadge"></span></a>
     <a href="#content" data-p="read">Paid content</a>
     <a href="#ai" data-p="read">AI switch</a>
+    <a href="#guard" data-p="read">Abuse guard</a>
     <a href="#reports" data-p="report">Reports</a>
     <a href="#audit" data-p="read">Audit log</a>
     <a href="#staff" data-p="staff">Staff</a>
@@ -138,7 +139,7 @@
   function pence(v) { const s = String(v || "").replace(/[£,\s]/g, ""); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; const [a, b = ""] = s.split("."); return parseInt(a, 10) * 100 + parseInt((b + "00").slice(0, 2), 10); }
   const can = (p) => ME && ME.can.includes(p);
   const idem = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
-  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
+  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
 
   async function call(method, path, body, opt = {}) {
     const h = { authorization: "Bearer " + KEY };
@@ -608,6 +609,40 @@
     await load();
   };
 
+  /* ---------- Abuse guard ---------- */
+  PAGES.guard = async () => {
+    view(`<h1>Abuse guard</h1><p class="sub">Stops anyone burning the free AI mock exams with many accounts or scripts. A mock is counted when it starts.</p><div id="gBody">Loading…</div>`);
+    const g = await call("GET", "/admin/guard"), c = g.config, ed = can("ai") ? "" : "disabled";
+    const n = (name, v) => `<input name="${name}" type="number" min="0" step="1" value="${esc(v)}" ${ed}>`;
+    const tsOn = g.turnstile_secret_set && c.turnstile;
+    $("#gBody").innerHTML = `
+      <div class="card"><h2>Robot check (Cloudflare Turnstile)</h2><p>${statusPill(tsOn ? "on" : "off")} ${g.turnstile_secret_set ? (c.turnstile ? "Checked when a mock starts." : "The secret is set but the check is switched off below.") : "Waiting for the TURNSTILE_SECRET_KEY secret (and the TURNSTILE_SITE_KEY setting for the page)."}</p>
+        <p class="note">Known AI crawlers and scripts are always refused on the mock exam and paid lessons. The public knowledge hub is not affected.</p></div>
+      <form class="card" id="gF"><h2>Limits</h2>
+        <div class="row"><div><label>Free: mocks a month</label>${n("free_month", c.mocks.free.month)}</div><div><label>Free: mocks a day</label>${n("free_day", c.mocks.free.day)}</div></div>
+        <div class="row"><div><label>Paid: mocks a month</label>${n("paid_month", c.mocks.paid.month)}</div><div><label>Paid: mocks a day</label>${n("paid_day", c.mocks.paid.day)}</div></div>
+        <div class="row"><div><label>Free mocks per network (IP) a day</label>${n("ip", c.ip_mocks_per_day)}</div><div><label>Alert when one IP has more than this many accounts a day</label>${n("ipa", c.ip_accounts_alert)}</div></div>
+        <div class="row"><div><label>Alert when an account hits a limit this many days in a row</label>${n("streak", c.streak_days_alert)}</div><div><label>Robot check</label><select name="ts" ${ed}><option value="1" ${c.turnstile ? "selected" : ""}>On</option><option value="0" ${c.turnstile ? "" : "selected"}>Off</option></select></div></div>
+        <p class="note">Defaults: free ${esc(g.defaults.mocks.free.month)} a month (${esc(g.defaults.mocks.free.day)} a day), paid ${esc(g.defaults.mocks.paid.month)} a month (${esc(g.defaults.mocks.paid.day)} a day), ${esc(g.defaults.ip_mocks_per_day)} free mocks per IP a day.</p>
+        ${can("ai") ? `<label><input type="checkbox" name="raise"> I want to raise a limit or switch a check off</label><div class="btns"><button>Save limits</button></div>` : ""}<div class="msg" id="gMsg"></div></form>
+      <div class="card"><h2>Top users this month (${esc(g.month)})</h2>${table([{ h: "Who", f: (u) => esc(u.email || u.uid) + (u.paid ? " " + statusPill("paid") : "") }, { h: "Mocks this month", num: 1, k: "mocks_month" }, { h: "Today", f: (u) => esc(u.mocks_today + " mocks, " + u.turns_today + " turns") }, { h: "Days at a limit", num: 1, k: "hit_days" }, { h: "State", f: (u) => statusPill(u.blocked ? "blocked" : "active") }, { h: "", f: (u) => can("access") ? `<button class="ghost small" data-bl="${esc(u.uid)}" data-on="${u.blocked ? 1 : 0}">${u.blocked ? "Unblock" : "Block"}</button>` : "" }], g.users)}</div>
+      <div class="card"><h2>Busy networks</h2><p class="note">Accounts that started a mock from the same IP on one day. IPs are kept only as a code, never the address.</p>${table([{ h: "IP code", f: (r) => `<span class="mono">${esc(r.ip)}</span>` }, { h: "Day", k: "day" }, { h: "Accounts", num: 1, k: "accounts" }], g.busy_ips)}</div>
+      <div class="card"><h2>Blocked accounts</h2>${table([{ h: "Who", f: (b) => esc(b.email || b.uid) }, { h: "Since", f: (b) => esc(dt(b.at)) }, { h: "Reason", k: "reason" }, { h: "By", k: "actor" }, { h: "", f: (b) => can("access") ? `<button class="ghost small" data-bl="${esc(b.uid)}" data-on="1">Unblock</button>` : "" }], g.blocked)}</div>`;
+    $$("[data-bl]").forEach((b) => b.onclick = busy(b, async () => {
+      const on = b.dataset.on === "1";
+      if (!on && !(await confirmBox("Block this account?", "It can't start or continue a mock exam until you unblock it. Paid lessons are not affected.", "Block", true))) return;
+      await call("POST", "/admin/guard/" + (on ? "unblock" : "block"), { uid: b.dataset.bl, reason: on ? "" : "blocked in admin" }); PAGES.guard();
+    }));
+    if (!can("ai")) return;
+    $("#gF").onsubmit = busy($("#gF button"), async () => {
+      const f = $("#gF");
+      try {
+        await call("PUT", "/admin/guard", { mocks: { free: { month: +f.free_month.value, day: +f.free_day.value }, paid: { month: +f.paid_month.value, day: +f.paid_day.value } }, ip_mocks_per_day: +f.ip.value, ip_accounts_alert: +f.ipa.value, streak_days_alert: +f.streak.value, turnstile: f.ts.value === "1", confirm_raise_cap: f.raise.checked });
+        say("#gMsg", "Saved.", true);
+      } catch (e) { say("#gMsg", e.message); }
+    });
+  };
+
   /* ---------- Setup ---------- */
   PAGES.settings = async () => {
     view(`<h1>Setup</h1><p class="sub">What is switched on. Values are never shown, only yes or no.</p><div id="seBody">Loading…</div>`);
@@ -622,11 +657,15 @@
         <label>Send warnings to</label><input name="to" type="email" value="${esc(s.media.alert_email_to)}" ${can("settings") ? "" : "disabled"}>
         <p class="note">Email sending: ${s.media.email_ready ? "set up" : "not set up yet (needs the Cloudflare email binding REPORT_EMAIL with this address verified). Until then warnings show here and in the audit log, and go to the chat webhook if set."}</p>
         ${can("settings") ? `<div class="btns"><button>Save</button></div>` : ""}<div class="msg" id="muMsg"></div></form>
+      <form class="card" id="tvF"><h2>Examiner voices (Google TTS)</h2><p class="note">Google voice names. Defaults: ${esc(s.media.tts_voices.defaults.m)} (male), ${esc(s.media.tts_voices.defaults.f)} (female). A new voice always makes new audio.</p>
+        <div class="row"><div><label>Male examiner</label><input name="m" value="${esc(s.media.tts_voices.m)}" ${can("settings") ? "" : "disabled"}></div><div><label>Female examiner</label><input name="f" value="${esc(s.media.tts_voices.f)}" ${can("settings") ? "" : "disabled"}></div></div>
+        ${can("settings") ? `<div class="btns"><button>Save voices</button></div>` : ""}<div class="msg" id="tvMsg"></div></form>
       <div class="card"><h2>Examiner video (Simli)</h2><p>Lip-synced examiner face in the B1 mock. It costs money per minute, so it stays off until payments start. Learners always get the voice-only mock.</p>
         <p>Now: ${statusPill((st.settings || {}).simli_enabled === true ? "on" : "off")}</p>${can("settings") ? `<div class="btns"><button class="ghost" id="simliT">${(st.settings || {}).simli_enabled === true ? "Switch off" : "Switch on"}</button></div>` : ""}<div class="msg" id="simliMsg"></div></div>
       <div class="card"><h2>Refunds</h2><p>Learners can refund themselves for ${esc(st.refund_days)} days after buying (${st.auto_refund ? "paid back straight away" : "request goes to you"}). Change it with the Worker settings REFUND_DAYS and AUTO_REFUND.</p></div>`;
     if (!can("settings")) return;
     $("#muF").onsubmit = busy($("#muF button"), async () => { try { await call("PUT", "/admin/features", { alert_email_to: $("#muF").to.value.trim() }); say("#muMsg", "Saved.", true); } catch (e) { say("#muMsg", e.message); } });
+    $("#tvF").onsubmit = busy($("#tvF button"), async () => { try { await call("PUT", "/admin/features", { tts_voices: { m: $("#tvF").m.value.trim(), f: $("#tvF").f.value.trim() } }); say("#tvMsg", "Saved.", true); } catch (e) { say("#tvMsg", e.message); } });
     const sOn = (st.settings || {}).simli_enabled === true;
     $("#simliT").onclick = busy($("#simliT"), async () => {
       if (!sOn && !(await confirmBox("Switch on the examiner video?", "Each mock with video uses paid Simli minutes (caps: 2 per learner a day, 200 a month).", "Switch on", false))) return;

@@ -8,6 +8,11 @@
 // Every call is logged (tokens, time, estimated cost) in the ledger; reports show it by provider and model.
 
 import { ledger } from "./ledger.js";
+import { usageAlert, onceAlert } from "./media.js";
+
+// Cloudflare Workers AI gives 10,000 free neurons a day; we count calls as an estimate (about 20 neurons a call).
+export const waiDailyCalls = (env) => +(env.WORKERS_AI_CALLS_PER_DAY || 450);
+const day = () => new Date().toISOString().slice(0, 10);
 
 export const PROVIDERS = {
   anthropic:   { label: "Anthropic Claude", fmt: "anthropic", key: "ANTHROPIC_API_KEY", url: "https://api.anthropic.com/v1/messages" },
@@ -70,6 +75,12 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
       const m = new Date().toISOString().slice(0, 7);
       const t = await L.take({ key: "ovf:" + m, limit: ctx.overflowLimit, ttl_s: 40 * 86400 });
       if (!t.ok) { last = aiErr("free_ai_used_up"); continue; }
+      await usageAlert(env, "Claude for free learners (overflow cap)", "ovf", t.n - 1, t.n, ctx.overflowLimit, "AI calls");
+    }
+    if (s.provider === "workers-ai") {
+      if ((await L.peek({ key: "wai:out:" + day() })).n > 0) { last = aiErr("free_ai_used_up"); continue; } // Cloudflare said "used up" in the last 10 minutes
+      const w = await L.take({ key: "wai:" + day(), limit: 1e9, ttl_s: 172800 });
+      await usageAlert(env, "Gemma 4 free daily allowance (estimate)", "wai", w.n - 1, w.n, waiDailyCalls(env), "AI calls", "day");
     }
     const t0 = Date.now();
     try {
@@ -78,6 +89,10 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
       return out;
     } catch (e) {
       await logCall(env, ctx, s, false, {}, Date.now() - t0, limits);
+      if (s.provider === "workers-ai" && e.code === "free_ai_used_up") {
+        await L.take({ key: "wai:out:" + day(), limit: 1, ttl_s: 600 }); // skip Gemma for 10 minutes, then try again
+        await onceAlert(env, "wai-out", "day", "Jaemi Pay: Gemma 4 free allowance used up today", "Cloudflare's free daily AI allowance (Gemma 4) is used up for today. Free learners get the simple examiner until 00:00 UTC.");
+      }
       last = e;
       if (!(e.status >= 429) || i === chain.length - 1) break;
     }

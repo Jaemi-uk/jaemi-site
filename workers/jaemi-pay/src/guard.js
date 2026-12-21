@@ -1,0 +1,158 @@
+// Abuse guard for the mock exam (/v1/mock/*, /v1/examiner/*) and paid content (/v1/content/*).
+//
+// Stops one person (or a competitor's script) from burning the free AI, voice and video allowance with many
+// accounts or bots. On top of the daily per-account limits already in examiner.js and media.js:
+//   1. A mock is counted when it starts: POST /v1/mock/start {course, turnstile} -> {mock_pass, ...}. Caps per
+//      account: free 3 a month (1 a day), paid 30 a month (3 a day). Every later call of that mock (examiner
+//      turn/report, tts, simli) sends the pass in the x-jaemi-mock-pass header; it lasts 3 hours.
+//   2. Per IP (stored only as a hash): 6 free mocks a day across every account on that IP.
+//   3. Cloudflare Turnstile is checked server-side at mock start (once the TURNSTILE_SECRET_KEY secret is set;
+//      the page reads the public site key from GET /v1/mock/status -> turnstile_site_key, var TURNSTILE_SITE_KEY).
+//   4. Bot check on these routes: known AI crawler / scraper user agents are refused, and where Cloudflare Bot
+//      Management data exists (request.cf.botManagement) verified bots and low bot scores are refused too.
+//   5. Abuse alerts through the usual warning channel: an account hits a cap 3 days in a row, or one IP has
+//      more than 3 accounts in a day.
+//   6. Blocked accounts get 403 account_blocked (admin > Abuse guard: top users, block / unblock).
+// All numbers live in the ledger setting "guard" (admin > Abuse guard). Raising any cap needs confirm_raise_cap.
+
+import { ledger } from "./ledger.js";
+import { sha256hex } from "./sha256.js";
+import { onceAlert } from "./media.js";
+
+const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
+const today = () => new Date().toISOString().slice(0, 10), month = () => today().slice(0, 7);
+const dayBefore = (d, n) => new Date(Date.parse(d + "T00:00:00Z") - n * 86400000).toISOString().slice(0, 10);
+
+// Defaults agreed 21 Dec (Jaemi asked for conservative numbers; all editable in admin).
+export const GUARD_DEFAULTS = {
+  mocks: { free: { month: 3, day: 1 }, paid: { month: 30, day: 3 } },
+  ip_mocks_per_day: 6, // free mocks from one IP per day, all accounts together
+  turnstile: true, // takes effect once the TURNSTILE_SECRET_KEY secret is set
+  require_mock_pass: true, // examiner/tts/simli calls must belong to a started mock
+  bot_score_min: 30, // only where Cloudflare Bot Management gives a score
+  ip_accounts_alert: 3, // alert when one IP has MORE than this many accounts in a day
+  streak_days_alert: 3, // alert when an account hits a cap this many days in a row
+  pass_hours: 3,
+};
+
+export async function guardConfig(env) {
+  const c = (await ledger(env).getSetting({ k: "guard" })) || {}, d = GUARD_DEFAULTS, cm = c.mocks || {};
+  return { ...d, ...c, mocks: { free: { ...d.mocks.free, ...(cm.free || {}) }, paid: { ...d.mocks.paid, ...(cm.paid || {}) } } };
+}
+
+// PUT /v1/admin/guard: validates, refuses a raise (or a protection switched off) without confirm_raise_cap.
+export async function setGuardConfig(env, b, actor, ip) {
+  const cur = await guardConfig(env), next = JSON.parse(JSON.stringify(cur));
+  const num = (v, path, lo = 0, hi = 1e6) => { const n = Number(v); if (!Number.isFinite(n) || Math.floor(n) !== n || n < lo || n > hi) throw fail(400, "bad_guard", `${path}: a whole number from ${lo} to ${hi}.`); return n; };
+  let raised = false;
+  const put = (obj, key, v, path, lo, hi, higherIsLooser = true) => { if (v === undefined) return; const n = num(v, path, lo, hi); if (higherIsLooser ? n > obj[key] : n < obj[key]) raised = true; obj[key] = n; };
+  for (const tier of ["free", "paid"]) for (const k of ["month", "day"]) put(next.mocks[tier], k, b.mocks && b.mocks[tier] && b.mocks[tier][k], `mocks.${tier}.${k}`);
+  put(next, "ip_mocks_per_day", b.ip_mocks_per_day, "ip_mocks_per_day");
+  put(next, "ip_accounts_alert", b.ip_accounts_alert, "ip_accounts_alert", 1, 1000);
+  put(next, "streak_days_alert", b.streak_days_alert, "streak_days_alert", 1, 30);
+  put(next, "pass_hours", b.pass_hours, "pass_hours", 1, 12);
+  put(next, "bot_score_min", b.bot_score_min, "bot_score_min", 0, 99, false);
+  for (const k of ["turnstile", "require_mock_pass"]) if (b[k] !== undefined) { if (typeof b[k] !== "boolean") throw fail(400, "bad_guard", k + ": true or false."); if (cur[k] && !b[k]) raised = true; next[k] = b[k]; }
+  if (raised && b.confirm_raise_cap !== true) throw fail(409, "confirm_raise_cap", "This raises a limit or switches a protection off. Tick 'I want to raise the cap' to confirm.");
+  await ledger(env).setSetting({ k: "guard", v: next, actor, ip });
+  return next;
+}
+
+// Known AI crawlers and scrapers. They have no business on the mock exam or paid lesson routes (the public
+// knowledge hub is not served by this Worker, so its SEO/GEO is untouched).
+const BOT_UA = /(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|CCBot|PerplexityBot|Perplexity-User|Bytespider|Amazonbot|Applebot|Google-Extended|GoogleOther|meta-externalagent|FacebookBot|Diffbot|cohere-ai|YouBot|ImagesiftBot|Omgili|Timpibot|PetalBot|DataForSeoBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|HeadlessChrome|PhantomJS|python-requests|python-httpx|aiohttp|Scrapy|curl\/|Wget|Go-http-client|node-fetch|axios\/|okhttp|Java\/|libwww-perl)/i;
+
+export function botCheck(req, cfg) {
+  const ua = req.headers.get("user-agent") || "";
+  if (!ua || BOT_UA.test(ua)) throw fail(403, "bot_blocked", "Automated access is not allowed here.");
+  const bm = req.cf && req.cf.botManagement;
+  if (bm && (bm.verifiedBot || (typeof bm.score === "number" && bm.score > 0 && bm.score < (cfg ? cfg.bot_score_min : GUARD_DEFAULTS.bot_score_min))))
+    throw fail(403, "bot_blocked", "Automated access is not allowed here.");
+}
+
+export const ipHash = (env, req) => {
+  const ip = req.headers.get("cf-connecting-ip") || "";
+  return ip ? sha256hex("jaemi-ip|" + String(env.IP_HASH_SALT || "") + "|" + ip).slice(0, 16) : "none";
+};
+const turnstileOn = (env, cfg) => !!env.TURNSTILE_SECRET_KEY && cfg.turnstile;
+const blocked = () => fail(403, "account_blocked", "This account can't use the mock exam right now. If you think this is a mistake, please contact us.");
+
+// What is left for this learner (used by GET /v1/mock/status and POST /v1/mock/start).
+export async function mockAllowance(env, req, user, paid, cfg) {
+  cfg = cfg || (await guardConfig(env));
+  const L = ledger(env), tier = paid ? "paid" : "free", c = cfg.mocks[tier], ip = ipHash(env, req);
+  const day = (await L.peek({ key: `mock:day:${user.uid}:${today()}` })).n, mon = (await L.peek({ key: `mock:mon:${user.uid}:${month()}` })).n;
+  const ipUsed = paid || ip === "none" ? 0 : (await L.peek({ key: `mock:ip:${ip}:${today()}` })).n;
+  return { mocks_left_today: Math.max(0, Math.min(c.day - day, c.month - mon)), mocks_left_month: Math.max(0, c.month - mon), mocks_per_day: c.day, mocks_per_month: c.month,
+    ip_full: !paid && ip !== "none" && ipUsed >= cfg.ip_mocks_per_day, blocked: await L.isBlocked({ uid: user.uid }), robot_check: turnstileOn(env, cfg), turnstile_site_key: env.TURNSTILE_SITE_KEY || null };
+}
+
+// POST /v1/mock/start {course, turnstile} -> {mock_pass, expires_at, mocks_left_today, mocks_left_month}
+export async function startMock(env, req, user, b, paid) {
+  const L = ledger(env), cfg = await guardConfig(env), g = { cfg, paid, ip: ipHash(env, req) };
+  botCheck(req, cfg);
+  if (await L.isBlocked({ uid: user.uid })) throw blocked();
+  if (turnstileOn(env, cfg)) {
+    const tok = String(b.turnstile || "");
+    if (!tok || tok.length > 2048) throw fail(403, "robot_check_needed", "Please complete the quick robot check, then start the mock again.");
+    const form = new FormData();
+    form.append("secret", String(env.TURNSTILE_SECRET_KEY).trim()); form.append("response", tok);
+    const rip = req.headers.get("cf-connecting-ip"); if (rip) form.append("remoteip", rip);
+    form.append("idempotency_key", crypto.randomUUID());
+    let j;
+    try { j = await (await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form })).json(); } catch { j = { success: false, "error-codes": ["network"] }; }
+    const hosts = String(env.TURNSTILE_HOSTNAMES || "").split(",").map((x) => x.trim()).filter(Boolean);
+    if (!j.success || (hosts.length && !hosts.includes(j.hostname))) {
+      await L.log({ actor: "user:" + user.uid, type: "guard.robot_check_failed", target: user.uid, data: { codes: j["error-codes"] || [], hostname: j.hostname || "" }, ip: g.ip });
+      throw fail(403, "robot_check_failed", "The robot check didn't pass. Please refresh the page and try again.");
+    }
+  }
+  await noteIp(env, g, user);
+  // Count the mock: per account per day and per month, and (free) per IP per day. Check all first, then count.
+  const tier = paid ? "paid" : "free", c = cfg.mocks[tier], d = today(), m = month();
+  const kDay = `mock:day:${user.uid}:${d}`, kMon = `mock:mon:${user.uid}:${m}`, kIp = `mock:ip:${g.ip}:${d}`;
+  const useIp = !paid && g.ip !== "none";
+  if ((await L.peek({ key: kMon })).n >= c.month) { await capHit(env, g, user, "mock", "month"); throw fail(429, "monthly_limit", paid ? "This month's AI mock exams are used up. They reset on the 1st." : `Free members get ${c.month} AI mock exams a month, and they're used up. Join the course for more.`); }
+  if ((await L.peek({ key: kDay })).n >= c.day) { await capHit(env, g, user, "mock", "day"); throw fail(429, "daily_limit", paid ? `You've done today's ${c.day} AI mock exams. More tomorrow!` : "You've done today's free AI mock exam. More tomorrow!"); }
+  if (useIp && (await L.peek({ key: kIp })).n >= cfg.ip_mocks_per_day) { await capHit(env, g, user, "mock", "ip"); throw fail(429, "ip_daily_limit", "Too many free mock exams from this network today. Please try again tomorrow."); }
+  await L.take({ key: kMon, limit: 1e9, ttl_s: 40 * 86400 });
+  await L.take({ key: kDay, limit: 1e9, ttl_s: 172800 });
+  if (useIp) await L.take({ key: kIp, limit: 1e9, ttl_s: 172800 });
+  const pass = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, ""), ttl = cfg.pass_hours * 3600;
+  await L.take({ key: `pass:${user.uid}:${sha256hex(pass)}`, limit: 1, ttl_s: ttl });
+  const left = await mockAllowance(env, req, user, paid, cfg);
+  return { mock_pass: pass, expires_at: new Date(Date.now() + ttl * 1000).toISOString(), mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
+}
+
+// Before every examiner / tts / simli call: bot check, block, and the mock pass.
+export async function guardCheck(env, req, user) {
+  const L = ledger(env), cfg = await guardConfig(env);
+  botCheck(req, cfg);
+  if (await L.isBlocked({ uid: user.uid })) throw blocked();
+  if (cfg.require_mock_pass) {
+    const pass = req.headers.get("x-jaemi-mock-pass") || "";
+    if (!pass || pass.length > 128 || !(await L.peek({ key: `pass:${user.uid}:${sha256hex(pass)}` })).n) throw fail(403, "mock_pass_needed", "Please start the mock again.");
+  }
+}
+
+// Which accounts use this IP today; alert when more than ip_accounts_alert.
+async function noteIp(env, g, user) {
+  if (g.ip === "none") return;
+  const L = ledger(env), d = today();
+  if (!(await L.take({ key: `ipacct:${g.ip}:${user.uid}:${d}`, limit: 1, ttl_s: 172800 })).ok) return;
+  const n = (await L.take({ key: `ipn:${g.ip}:${d}`, limit: 1e9, ttl_s: 3 * 86400 })).n;
+  if (n > g.cfg.ip_accounts_alert)
+    await onceAlert(env, "abuse-ip:" + g.ip, "day", "Jaemi Pay: many accounts from one IP",
+      `${n} different accounts started a mock exam from one IP address today (more than ${g.cfg.ip_accounts_alert}). It may be one person making many free accounts. IP hash ${g.ip}. See admin > Abuse guard.`, { ip: g.ip, accounts: n });
+}
+
+// Record that this account hit a cap today; alert when it happens N days in a row (once a day per account).
+export async function capHit(env, g, user, kind, why) {
+  const L = ledger(env), d = today(), cfg = (g && g.cfg) || (await guardConfig(env));
+  await L.take({ key: `hit:${user.uid}:${d}`, limit: 1, ttl_s: 40 * 86400 });
+  let streak = 0;
+  for (let i = 0; i < cfg.streak_days_alert; i++) if ((await L.peek({ key: `hit:${user.uid}:${dayBefore(d, i)}` })).n) streak++; else break;
+  if (streak >= cfg.streak_days_alert)
+    await onceAlert(env, "abuse-streak:" + user.uid, "day", "Jaemi Pay: one account hits its limit every day",
+      `Account ${user.email || user.uid} has hit a mock exam limit ${streak} days in a row (today: ${kind}, ${why}). It may be a script. You can block it in admin > Abuse guard.`, { uid: user.uid, streak, kind, why });
+}

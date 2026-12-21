@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS staff (id TEXT PRIMARY KEY, name TEXT, role TEXT, tok
 CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, period TEXT, site TEXT, created TEXT, by TEXT, data TEXT);
 CREATE TABLE IF NOT EXISTS idem (k TEXT PRIMARY KEY, at TEXT, body TEXT);
 CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT, updated TEXT, by TEXT);
+CREATE TABLE IF NOT EXISTS blocks (uid TEXT PRIMARY KEY, at TEXT NOT NULL, actor TEXT, reason TEXT);
 `;
 
 const iso = (t) => new Date(t).toISOString();
@@ -356,6 +357,36 @@ export class Ledger {
     return { ok: true, n: n + add, limit: a.limit };
   }
   peek(a) { const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key); return { n: c && c.exp > this.t() ? c.n : 0 }; }
+
+  /* ---------- abuse guard: blocked accounts and top users ---------- */
+  block(a) {
+    if (!a.uid) throw bad("bad_uid", "uid needed.");
+    this.run("INSERT INTO blocks (uid, at, actor, reason) VALUES (?,?,?,?) ON CONFLICT(uid) DO UPDATE SET at = excluded.at, actor = excluded.actor, reason = excluded.reason", a.uid, this.t(), a.actor || "system", a.reason || "");
+    this._log(a.actor || "system", "member.blocked", a.uid, { reason: a.reason || "" }, { ip: a.ip });
+    return true;
+  }
+  unblock(a) {
+    const n = this.sql.exec("DELETE FROM blocks WHERE uid = ?", a.uid).rowsWritten;
+    if (n) this._log(a.actor || "system", "member.unblocked", a.uid, {}, { ip: a.ip });
+    return n > 0;
+  }
+  isBlocked(a) { return !!this.one("SELECT 1 x FROM blocks WHERE uid = ?", a.uid); }
+  blocksList() { return { blocks: this.all("SELECT b.*, m.email FROM blocks b LEFT JOIN members m ON m.uid = b.uid ORDER BY b.at DESC LIMIT 500") }; }
+  // This month's heaviest users of the mock exam (counters mock:mon:<uid>:<month>), with today's AI turns and voice use.
+  topUsers(a) {
+    const month = a.month || this.t().slice(0, 7), day = this.t().slice(0, 10), t = this.t();
+    const n = (k) => { const c = this.one("SELECT n, exp FROM counters WHERE k = ?", k); return c && c.exp > t ? c.n : 0; };
+    const rows = this.all("SELECT k, n FROM counters WHERE k LIKE ? AND exp > ? ORDER BY n DESC LIMIT ?", "mock:mon:%:" + month, t, Math.min(+a.limit || 50, 200)).map((r) => {
+      const uid = r.k.slice(9, -(month.length + 1));
+      const m = this.one("SELECT email, first_seen, last_seen FROM members WHERE uid = ?", uid) || {};
+      return { uid, email: m.email || null, mocks_month: r.n, mocks_today: n(`mock:day:${uid}:${day}`), turns_today: n(`use:turn:${uid}:${day}`), tts_today: n(`tts:${uid}:${day}`),
+        hit_days: this.one("SELECT COUNT(*) c FROM counters WHERE k LIKE ? AND exp > ?", `hit:${uid}:%`, t).c,
+        first_seen: m.first_seen || null, last_seen: m.last_seen || null, blocked: !!this.one("SELECT 1 x FROM blocks WHERE uid = ?", uid),
+        paid: !!this.one("SELECT 1 x FROM ents WHERE uid = ? AND revoked IS NULL AND suspended IS NULL AND (expires IS NULL OR expires > ?)", uid, t) };
+    });
+    const ips = this.all("SELECT k, n FROM counters WHERE k LIKE 'ipn:%' AND exp > ? ORDER BY n DESC LIMIT 20", t).map((r) => { const m = r.k.split(":"); return { ip: m[1], day: m[2], accounts: r.n }; });
+    return { month, users: rows, busy_ips: ips, blocked: this.all("SELECT b.*, m.email FROM blocks b LEFT JOIN members m ON m.uid = b.uid ORDER BY b.at DESC LIMIT 200") };
+  }
 
   /* ---------- AI usage ---------- */
   aiLog(a) {

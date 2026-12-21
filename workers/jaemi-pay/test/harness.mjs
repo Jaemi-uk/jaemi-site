@@ -122,6 +122,10 @@ globalThis.fetch = async (url, init) => {
     const isReport = JSON.stringify(b).includes("why_zh");
     return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(isReport ? aiReplies.report : { ...aiReplies.turn, say: "OpenAI-style says hi." }) } }], usage: { prompt_tokens: 500, completion_tokens: 50 } }));
   }
+  if (url.startsWith("https://challenges.cloudflare.com/turnstile/v0/siteverify")) {
+    const tok = init.body.get("response"); (globalThis.turnstile = globalThis.turnstile || []).push({ secret: init.body.get("secret"), tok, ip: init.body.get("remoteip") });
+    return new Response(JSON.stringify(tok === "ok-token" ? { success: true, hostname: "jaemispace.com" } : { success: false, "error-codes": ["invalid-input-response"] }));
+  }
   if (url.startsWith("https://hooks.example/")) { (globalThis.hooks = globalThis.hooks || []).push(JSON.parse(init.body)); return new Response("ok"); }
   throw new Error("unexpected fetch " + url);
 };
@@ -131,12 +135,16 @@ export function makeEnv(extra = {}) {
     AI: { calls: [], async run(model, input) { this.calls.push({ model, input }); const isReport = !!input.response_format.json_schema.properties.topic; return { response: isReport ? { topic: { grade: "C", why_zh: "a", flags: [] }, conversation: { grade: "C", why_zh: "b", flags: [] }, summary_zh: "s", corrections: [], fixes: [], model_answers: [] } : { say: "Free AI here.", action: "follow_up", relevance: "on_topic", issue: "", asked_examiner: false } }; } },
     ...extra };
   const L = fakeLedger(env); env.LEDGER = L.ns; env._ledger = L;
+  // Older tests call the examiner directly: relax the abuse guard here; test "abuse guard" turns it back on.
+  L.db.prepare("INSERT INTO settings (k, v, updated, by) VALUES ('guard', ?, '', 'test')").run(JSON.stringify(RELAXED_GUARD));
   return env;
 }
 
+export const RELAXED_GUARD = { require_mock_pass: false, ip_mocks_per_day: 1e6, mocks: { free: { month: 1e6, day: 1e6 }, paid: { month: 1e6, day: 1e6 } } };
+
 export function caller(env) {
   return async (method, path, { auth, json, raw, headers = {} } = {}) => {
-    const h = { origin: "https://jaemispace.com", "cf-connecting-ip": "203.0.113.9", ...headers };
+    const h = { origin: "https://jaemispace.com", "cf-connecting-ip": "203.0.113.9", "user-agent": "Mozilla/5.0 (test)", ...headers };
     if (auth) h.authorization = "Bearer " + auth;
     if (json) h["content-type"] = "application/json";
     const r = await worker.fetch(new Request("https://api.jaemispace.com" + path, { method, headers: h, body: json ? JSON.stringify(json) : raw }), env, {});
