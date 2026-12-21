@@ -36,7 +36,7 @@
   }
   async function idToken() { const A = await auth(); return A.currentUser ? A.currentUser.getIdToken() : null; }
   async function call(path, opt = {}) {
-    const t = opt.anon ? null : await idToken();
+    const t = opt.anon ? (opt.ifSignedIn ? await idToken().catch(() => null) : null) : await idToken();
     if (!opt.anon && !t) throw Object.assign(new Error("Please sign in to Jaemi Member."), { code: "sign_in", status: 401 });
     const h = { ...(opt.headers || {}) }; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
     if (MOCK.pass && /^\/(examiner|mock\/(tts|simli))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
@@ -85,7 +85,7 @@
     async postBlob(path, body) { return (await call(path, { method: "POST", body, raw: true })).blob(); },
     async signedIn() { return !!(await idToken()); },
     signInURL,
-    offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true }); },
+    offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true, ifSignedIn: true }); },
     enrol(course, o = {}) { return sheet(course, o); },
     mock: {
       status(course = "b1") { return call("/mock/status?course=" + encodeURIComponent(course)); },
