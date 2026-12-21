@@ -57,6 +57,8 @@ for (const v of VIEWS) {
   await ctx.route('**/*', r => {
     const u = r.request().url();
     if (u.startsWith(base) || u.startsWith('data:')) return r.continue();
+    // Web fonts load as they do for visitors: a fallback font can be much wider and would give false alarms.
+    if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)) return r.continue();
     if (r.request().resourceType() === 'image') return r.fulfill({ status: 200, contentType: 'image/png', body: PIXEL });
     return r.abort();
   });
@@ -64,6 +66,7 @@ for (const v of VIEWS) {
   for (const f of files) {
     const url = base + f.replace(/index\.html$/, '');
     try { await page.goto(url, { waitUntil: 'load', timeout: 20000 }); } catch (e) { fails.push(`${f} [${v.name}] did not load: ${e.message.split('\n')[0]}`); continue; }
+    await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
     await page.waitForTimeout(150);
     const r = await page.evaluate(({ mobile }) => {
       const W = document.documentElement.clientWidth;
