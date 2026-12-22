@@ -7,82 +7,104 @@
 <meta name="referrer" content="no-referrer">
 <title>Jaemi Pay admin</title>
 <style>
-  :root { --bg:#0d1229; --panel:#151c3d; --panel2:#1b2350; --line:#2a3470; --ink:#eef1ff; --mute:#9aa3cc; --mint:#5ef2c4; --lilac:#b9a7ff; --red:#ff7a8a; --amber:#ffc65c; --r:12px; }
+  :root { --bg:#f5f7fc; --panel:#ffffff; --panel2:#eef2fb; --line:#dfe4f1; --ink:#14193a; --mute:#5c6487; --navy:#1d2b5c; --mint:#0b8f6c; --mintbg:#e6f8f1; --lilac:#4338b8; --red:#c0303d; --amber:#8a5a00; --r:14px; }
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
-  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
   a { color:var(--lilac); }
   button, input, select, textarea { font:inherit; }
   .hide { display:none !important; }
-  /* layout: sidebar on laptop/desktop, scrolling tab bar on phone and iPad portrait */
-  #shell { display:grid; grid-template-columns:230px 1fr; min-height:100vh; }
+  /* layout: sidebar on laptop/desktop; on phone and iPad portrait a bottom bar with the everyday jobs + More */
+  #shell { display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
   nav { background:var(--panel); border-right:1px solid var(--line); padding:16px 10px; position:sticky; top:0; height:100vh; overflow:auto; }
-  nav .brand { font-weight:700; font-size:17px; padding:4px 10px 14px; }
+  nav .brand { font-weight:750; font-size:18px; padding:4px 12px 12px; color:var(--navy); }
   nav .brand small { display:block; color:var(--mute); font-weight:400; font-size:12px; }
-  nav a { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:9px; color:var(--ink); text-decoration:none; font-size:14px; }
+  nav .grp { font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); padding:14px 12px 4px; }
+  nav a { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; color:var(--ink); text-decoration:none; font-size:15px; }
   nav a:hover { background:var(--panel2); }
-  nav a.on { background:var(--panel2); color:var(--mint); font-weight:600; }
-  nav .badge { margin-left:auto; background:var(--red); color:#1a0b10; border-radius:20px; padding:0 7px; font-size:12px; font-weight:700; }
-  nav .foot { border-top:1px solid var(--line); margin-top:12px; padding:12px 10px 0; color:var(--mute); font-size:12px; }
-  main { padding:22px clamp(14px,3vw,34px) 60px; min-width:0; }
+  nav a.on { background:var(--mintbg); color:var(--navy); font-weight:650; box-shadow:inset 3px 0 0 var(--mint); }
+  nav .badge { margin-left:auto; background:var(--red); color:#fff; border-radius:20px; padding:0 7px; font-size:12px; font-weight:700; }
+  nav .foot { border-top:1px solid var(--line); margin-top:12px; padding:12px 12px 0; color:var(--mute); font-size:12px; }
+  main { padding:26px clamp(16px,3vw,38px) 70px; min-width:0; max-width:1180px; }
+  #tabs { display:none; }
   @media (max-width:1023px) {
     #shell { grid-template-columns:1fr; }
-    nav { position:sticky; top:0; z-index:20; height:auto; display:flex; gap:4px; overflow-x:auto; padding:8px 8px calc(8px + env(safe-area-inset-top,0)) 8px; border-right:0; border-bottom:1px solid var(--line); scrollbar-width:none; }
-    nav::-webkit-scrollbar { display:none; }
-    nav .brand, nav .foot { display:none; }
-    nav a { white-space:nowrap; padding:8px 12px; flex:none; }
+    nav { position:fixed; inset:auto 0 64px 0; height:auto; max-height:75vh; z-index:30; border-right:0; border-top:1px solid var(--line); border-radius:18px 18px 0 0; box-shadow:0 -12px 40px #14193a33; transform:translateY(110%); transition:transform .2s; }
+    body.menu nav { transform:none; }
+    nav .grp:first-of-type, nav a.every { display:none; }
+    #tabs { display:grid; grid-template-columns:repeat(5,1fr); position:fixed; left:0; right:0; bottom:0; z-index:31; background:var(--panel); border-top:1px solid var(--line); padding:4px 4px calc(4px + env(safe-area-inset-bottom,0)); }
+    #tabs a { display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 2px; text-decoration:none; color:var(--mute); font-size:11.5px; border-radius:10px; min-height:52px; justify-content:center; }
+    #tabs a span { font-size:20px; line-height:1; }
+    #tabs a.on { color:var(--navy); font-weight:650; background:var(--mintbg); }
+    main { padding-bottom:110px; }
   }
-  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:0 0 12px; } h3 { font-size:15px; margin:16px 0 8px; color:var(--lilac); }
-  .sub { color:var(--mute); font-size:13px; margin:0 0 18px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin:0 0 16px; }
-  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
-  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px; }
-  .kpi b { display:block; font-size:22px; } .kpi span { color:var(--mute); font-size:13px; }
-  .kpi.warn { border-color:var(--amber); } .kpi.bad { border-color:var(--red); }
-  label { display:block; font-size:13px; color:var(--mute); margin:10px 0 4px; }
-  input, select, textarea { width:100%; padding:10px 11px; border-radius:9px; border:1px solid var(--line); background:#0b1024; color:var(--ink); min-height:42px; }
+  h1 { font-size:24px; margin:0 0 4px; color:var(--navy); } h2 { font-size:18px; margin:0 0 12px; } h3 { font-size:15.5px; margin:18px 0 8px; color:var(--navy); }
+  .sub { color:var(--mute); font-size:14px; margin:0 0 18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:18px; margin:0 0 16px; box-shadow:0 1px 2px #14193a0a; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; }
+  .kpi b { display:block; font-size:24px; color:var(--navy); } .kpi span { color:var(--mute); font-size:13px; }
+  .kpi.warn { border-color:#e9c46a; background:#fffaf0; } .kpi.bad { border-color:#f0a3ab; background:#fff5f6; }
+  .jobs { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); margin:0 0 18px; }
+  .job { display:flex; gap:12px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px; text-decoration:none; color:var(--ink); min-height:72px; }
+  .job:hover { border-color:var(--mint); background:var(--mintbg); }
+  .job span { font-size:26px; } .job b { display:block; color:var(--navy); } .job small { color:var(--mute); }
+  .find { display:flex; gap:8px; } .find input { flex:1; }
+  label { display:block; font-size:13.5px; color:var(--mute); margin:12px 0 4px; }
+  input, select, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #c9d0e4; background:#fff; color:var(--ink); min-height:44px; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--mint); outline-offset:1px; }
   textarea { min-height:120px; font:13px/1.4 ui-monospace,Menlo,Consolas,monospace; }
-  input[type=checkbox] { width:auto; min-height:0; }
-  .row { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); align-items:end; }
-  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-  button { padding:10px 15px; min-height:42px; border:0; border-radius:9px; background:var(--mint); color:#0b1024; font-weight:650; cursor:pointer; }
-  button.ghost { background:transparent; color:var(--lilac); border:1px solid var(--lilac); }
-  button.danger { background:var(--red); color:#1a0b10; }
-  button.small { padding:6px 10px; min-height:34px; font-size:13px; }
+  input[type=checkbox], input[type=radio] { width:20px; height:20px; min-height:0; accent-color:var(--navy); }
+  .row { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); align-items:end; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  button { padding:10px 18px; min-height:44px; border:2px solid var(--navy); border-radius:999px; background:var(--navy); color:#fff; font-weight:650; cursor:pointer; }
+  button:hover { box-shadow:0 0 0 3px #5ef2c466; }
+  button.ghost { background:#fff; color:var(--navy); border-color:#c9d0e4; }
+  button.danger { background:var(--red); border-color:var(--red); color:#fff; }
+  button.small { padding:6px 12px; min-height:36px; font-size:13.5px; }
   button:disabled { opacity:.5; cursor:default; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px 14px; } .chips label { display:inline-flex; gap:6px; align-items:center; color:var(--ink); margin:4px 0; font-size:14px; }
-  .pill { display:inline-block; padding:1px 8px; border-radius:20px; font-size:12px; background:var(--panel2); border:1px solid var(--line); white-space:nowrap; }
-  .pill.ok { color:var(--mint); border-color:#2d7c66; } .pill.bad { color:var(--red); border-color:#7c2d3a; } .pill.warn { color:var(--amber); border-color:#7c642d; }
-  .msg { margin-top:10px; font-size:14px; white-space:pre-wrap; } .msg.err { color:var(--red); } .msg.ok { color:var(--mint); }
-  .note { color:var(--mute); font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; } .chips label { display:inline-flex; gap:8px; align-items:center; color:var(--ink); margin:2px 0; font-size:15px; border:1px solid var(--line); border-radius:999px; padding:7px 14px 7px 10px; background:#fff; cursor:pointer; }
+  .chips label:has(input:checked) { border-color:var(--mint); background:var(--mintbg); }
+  .pill { display:inline-block; padding:1px 9px; border-radius:20px; font-size:12.5px; background:var(--panel2); border:1px solid var(--line); white-space:nowrap; color:var(--ink); }
+  .pill.ok { color:#08684f; border-color:#9fdcc8; background:#e8f8f2; } .pill.bad { color:#a3202d; border-color:#f3b8bf; background:#fdecee; } .pill.warn { color:#7a4f00; border-color:#f0d18c; background:#fff4dc; }
+  .msg { margin-top:10px; font-size:14.5px; white-space:pre-wrap; } .msg.err { color:var(--red); } .msg.ok { color:var(--mint); font-weight:600; }
+  .note { color:var(--mute); font-size:13.5px; }
+  .done { background:#e8f8f2; border:1px solid #9fdcc8; color:#08684f; border-radius:12px; padding:12px 14px; margin:10px 0; font-weight:600; }
+  .wait { background:#fff7e6; border:1px solid #f0d18c; color:#6b4600; border-radius:12px; padding:12px 14px; margin:10px 0; }
+  .access { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+  .access b { color:var(--navy); min-width:140px; }
+  details > summary { cursor:pointer; color:var(--lilac); font-size:14px; margin:12px 0 4px; }
   code, .mono { font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace; word-break:break-all; }
   /* tables turn into cards on narrow screens */
-  .tbl { width:100%; border-collapse:collapse; font-size:14px; }
+  .tbl { width:100%; border-collapse:collapse; font-size:14.5px; }
   .tbl th { text-align:left; color:var(--mute); font-weight:500; font-size:12.5px; padding:8px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
-  .tbl td { padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tbl td { padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   .tbl tr.click { cursor:pointer; } .tbl tr.click:hover td { background:var(--panel2); }
   .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .scroll { overflow-x:auto; }
   @media (max-width:700px) {
     .tbl thead { display:none; }
-    .tbl tr { display:block; border:1px solid var(--line); border-radius:10px; margin:0 0 10px; padding:6px 10px; background:var(--panel2); }
+    .tbl tr { display:block; border:1px solid var(--line); border-radius:12px; margin:0 0 10px; padding:6px 12px; background:#fff; }
     .tbl td { display:flex; justify-content:space-between; gap:12px; border:0; padding:5px 0; text-align:right; }
     .tbl td::before { content:attr(data-l); color:var(--mute); font-size:12.5px; text-align:left; }
     .tbl td.num { white-space:normal; }
   }
   .chart { display:flex; align-items:flex-end; gap:3px; height:120px; padding-top:8px; }
-  .chart div { flex:1; background:linear-gradient(var(--mint),#2d9c80); border-radius:3px 3px 0 0; min-height:2px; position:relative; }
-  .chart div:hover::after { content:attr(data-t); position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#000; padding:3px 6px; border-radius:6px; font-size:12px; white-space:nowrap; }
-  /* drawer + modal */
-  #drawer { position:fixed; inset:0 0 0 auto; width:min(560px,100%); background:var(--bg); border-left:1px solid var(--line); z-index:40; overflow:auto; padding:18px 18px 60px; box-shadow:-20px 0 40px #0008; }
-  #drawer .close { position:sticky; top:0; float:right; }
-  #veil { position:fixed; inset:0; background:#0009; z-index:35; }
-  #modal { position:fixed; inset:0; display:grid; place-items:center; z-index:50; background:#000a; padding:16px; }
-  #modal .box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; width:min(460px,100%); }
+  .chart div { flex:1; background:linear-gradient(#5ef2c4,#1d2b5c); border-radius:3px 3px 0 0; min-height:2px; position:relative; }
+  .chart div:hover::after { content:attr(data-t); position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:3px 6px; border-radius:6px; font-size:12px; white-space:nowrap; }
+  /* drawer + modal + toast */
+  #drawer { position:fixed; inset:0 0 0 auto; width:min(580px,100%); background:var(--bg); border-left:1px solid var(--line); z-index:40; overflow:auto; padding:18px 18px 90px; box-shadow:-20px 0 40px #14193a22; }
+  #drawer .close { position:sticky; top:0; float:right; z-index:2; }
+  #veil { position:fixed; inset:0; background:#14193a55; z-index:35; }
+  #modal { position:fixed; inset:0; display:grid; place-items:center; z-index:50; background:#14193a66; padding:16px; }
+  #modal .box { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; width:min(480px,100%); }
+  #toast { font-size:14.5px; position:fixed; left:50%; bottom:84px; transform:translateX(-50%); z-index:60; background:#08684f; color:#fff; padding:12px 18px; border-radius:12px; font-weight:600; box-shadow:0 8px 24px #14193a44; max-width:min(560px,92vw); }
+  @media (min-width:1024px) { #toast { bottom:28px; } }
   .timeline { list-style:none; padding:0; margin:0; } .timeline li { border-left:2px solid var(--line); padding:0 0 12px 12px; position:relative; }
-  .timeline li::before { content:""; position:absolute; left:-6px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--lilac); }
+  .timeline li::before { content:""; position:absolute; left:-6px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--mint); }
   #login { max-width:440px; margin:12vh auto; padding:0 16px; }
-  .keybox { background:#0b1024; border:1px dashed var(--amber); border-radius:10px; padding:12px; }
+  .keybox { background:#fffbea; border:1px dashed #d9a400; border-radius:12px; padding:12px; }
+  label.tick { display:flex; gap:10px; align-items:center; margin-top:14px; cursor:pointer; color:var(--ink); font-size:15px; } label.tick input { margin:0; }
 </style>
 </head>
 <body>
@@ -102,30 +124,40 @@
 
 <div id="shell" class="hide">
   <nav id="nav">
-    <div class="brand">Jaemi Pay<small id="whoami"></small></div>
-    <a href="#overview" data-p="read">Overview</a>
-    <a href="#apis" data-p="read">APIs</a>
-    <a href="#orders" data-p="read">Orders &amp; refunds</a>
-    <a href="#customers" data-p="read">Customers &amp; access</a>
-    <a href="#products" data-p="read">Products</a>
-    <a href="#promos" data-p="read">Promo codes</a>
-    <a href="#subscriptions" data-p="read">Subscriptions</a>
+    <div class="brand">Jaemi admin<small id="whoami"></small></div>
+    <div class="grp">Everyday</div>
+    <a href="#overview" data-p="read" class="every">Home</a>
+    <a href="#customers" data-p="read" class="every">People &amp; access</a>
+    <a href="#orders" data-p="read" class="every">Sales &amp; refunds</a>
+    <a href="#promos" data-p="read" class="every">Promo codes</a>
+    <div class="grp">Courses and more</div>
+    <a href="#products" data-p="read">Courses for sale</a>
     <a href="#disputes" data-p="read">Disputes <span class="badge hide" id="dispBadge"></span></a>
-    <a href="#content" data-p="read">Paid content</a>
-    <a href="#ai" data-p="read">AI switch</a>
-    <a href="#guard" data-p="read">Abuse guard</a>
+    <a href="#subscriptions" data-p="read">Subscriptions</a>
     <a href="#reports" data-p="report">Reports</a>
+    <a href="#content" data-p="read">Lesson files</a>
+    <a href="#ai" data-p="read">AI examiner</a>
+    <a href="#guard" data-p="read">Abuse guard</a>
     <a href="#audit" data-p="read">Audit log</a>
     <a href="#staff" data-p="staff">Staff</a>
     <a href="#settings" data-p="read">Setup</a>
+    <a href="#apis" data-p="read">APIs</a>
     <a href="#logout">Sign out</a>
     <div class="foot">Every change is written to the audit log.</div>
   </nav>
+  <div id="tabs">
+    <a href="#overview"><span>⌂</span>Home</a>
+    <a href="#customers"><span>☺</span>People</a>
+    <a href="#orders"><span>£</span>Sales</a>
+    <a href="#promos"><span>%</span>Codes</a>
+    <a href="#more" id="moreTab"><span>☰</span>More</a>
+  </div>
   <main id="main"></main>
 </div>
 <div id="veil" class="hide"></div>
 <aside id="drawer" class="hide"></aside>
 <div id="modal" class="hide"><div class="box" id="modalBox"></div></div>
+<div id="toast" class="hide" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
@@ -140,7 +172,17 @@
   function pence(v) { const s = String(v || "").replace(/[£,\s]/g, ""); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; const [a, b = ""] = s.split("."); return parseInt(a, 10) * 100 + parseInt((b + "00").slice(0, 2), 10); }
   const can = (p) => ME && ME.can.includes(p);
   const idem = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
-  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok|free beta|^on$|^created$|^set$|^already$/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(String(s || "").replace(/_/g, " "))}</span>`;
+  const COURSE_NAMES = { b1: "B1 speaking", b2: "B2 speaking", driving: "Driving theory", lituk: "Life in the UK", "*": "Everything" };
+  const courseName = (c) => COURSE_NAMES[c] || c;
+  const prodName = (p) => { const x = String(p || ""); let m;
+    if ((m = x.match(/^course_(.+)$/))) return courseName(m[1]);
+    if ((m = x.match(/^bundle_(.+)$/))) return "Bundle: " + m[1].split("_").map(courseName).join(" + ");
+    if (x === "pass_all") return "All-courses pass";
+    return x.replace(/_/g, " "); };
+  const SRC = { order: "Bought", grant: "Given by you", sub: "Subscription", beta: "Free beta", legacy: "Earlier system" };
+  const srcName = (s) => SRC[String(s || "").split(":")[0]] || s;
+  const WORDS = { partially_refunded: "part refunded", needs_response: "reply needed", past_due: "card problem", canceled: "cancelled" };
+  const statusPill = (s) => `<span class="pill ${/paid|active|won|succeeded|ok|free beta|has an account|^on$|^created$|^set$|^already$/.test(s) ? "ok" : /refunded|lost|canceled|failed|unpaid|blocked/.test(s) ? "bad" : "warn"}">${esc(WORDS[s] || String(s || "").replace(/_/g, " "))}</span>`;
 
   async function call(method, path, body, opt = {}) {
     const h = { authorization: "Bearer " + KEY };
@@ -159,7 +201,10 @@
   /* ---------- UI helpers ---------- */
   const view = (html) => { $("#main").innerHTML = html; $("#main").scrollTop = 0; };
   function busy(btn, fn) { return async (ev) => { ev && ev.preventDefault && ev.preventDefault(); if (btn.disabled) return; btn.disabled = true; try { await fn(ev); } finally { btn.disabled = false; } }; }
-  function say(el, text, ok) { if (typeof el === "string") el = $(el); if (!el) return; el.className = "msg " + (ok ? "ok" : "err"); el.textContent = text; }
+  let toastT = 0;
+  function toast(text) { const t = $("#toast"); t.textContent = "✓ " + text; t.classList.remove("hide"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add("hide"), 5000); }
+  // Every result is shown next to the button; a success also pops up as a green note, so it can't be missed.
+  function say(el, text, ok) { if (typeof el === "string") el = $(el); if (!el) return; el.className = "msg " + (ok ? "ok" : "err"); el.textContent = text; if (ok && text && text !== "Working…") toast(text); }
   function confirmBox(title, text, okLabel = "Yes, do it", danger = true, extra = "") {
     return new Promise((res) => {
       $("#modalBox").innerHTML = `<h2>${esc(title)}</h2><p>${esc(text)}</p>${extra}<div class="btns"><button class="${danger ? "danger" : ""}" id="mOk">${esc(okLabel)}</button><button class="ghost" id="mNo">Cancel</button></div>`;
@@ -173,12 +218,15 @@
   function closeDrawer() { $("#drawer").classList.add("hide"); $("#veil").classList.add("hide"); }
   $("#veil").onclick = closeDrawer;
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); $("#modal").classList.add("hide"); } });
+  // Clickable tables are numbered, so a row only ever opens its own table's item (two lists on one page never mix up).
+  let tableG = 0;
   function table(cols, rows, onClick) {
     if (!rows.length) return `<p class="note">Nothing here yet.</p>`;
-    return `<div class="scroll"><table class="tbl"><thead><tr>${cols.map((c) => `<th class="${c.num ? "num" : ""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr ${onClick ? `class="click" data-i="${i}"` : ""}>${cols.map((c) => `<td data-l="${esc(c.h)}" class="${c.num ? "num" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const g = onClick ? ++tableG : 0;
+    return `<div class="scroll"><table class="tbl" ${g ? `data-g="${g}"` : ""}><thead><tr>${cols.map((c) => `<th class="${c.num ? "num" : ""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr ${onClick ? `class="click" data-i="${i}"` : ""}>${cols.map((c) => `<td data-l="${esc(c.h)}" class="${c.num ? "num" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
-  function bindRows(rows, fn) { $$("tr.click").forEach((tr) => tr.onclick = () => fn(rows[+tr.dataset.i])); }
-  const courseChips = (name, picked = []) => `<div class="chips">${COURSES.map((c) => `<label><input type="checkbox" name="${name}" value="${esc(c)}" ${picked.includes(c) ? "checked" : ""}> ${c === "*" ? "Everything" : esc(c)}</label>`).join("")}<label><input type="text" name="${name}_other" placeholder="other id" style="width:110px;min-height:34px;padding:5px 8px"></label></div>`;
+  function bindRows(rows, fn) { $$(`table[data-g="${tableG}"] tr.click`).forEach((tr) => tr.onclick = () => fn(rows[+tr.dataset.i])); }
+  const courseChips = (name, picked = []) => `<div class="chips">${COURSES.map((c) => `<label><input type="checkbox" name="${name}" value="${esc(c)}" ${picked.includes(c) ? "checked" : ""}> ${esc(courseName(c))}</label>`).join("")}</div><details><summary>Another course (by its short id)</summary><input type="text" name="${name}_other" placeholder="e.g. b2-writing"></details>`;
   const pickCourses = (form, name) => [...$$(`input[name=${name}]:checked`, form).map((x) => x.value), ...String((form.elements[name + "_other"] || {}).value || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean)];
   const siteSelect = (name, all = false, v = "") => `<select name="${name}">${all ? `<option value="*">All sites</option>` : ""}${Object.entries(SITES).map(([id, s]) => `<option value="${esc(id)}" ${v === id ? "selected" : ""}>${esc(s.name || id)}</option>`).join("")}</select>`;
 
@@ -191,8 +239,9 @@
     catch (e) { return signOut(e.message); }
     sessionStorage.setItem("jpay_admin", KEY);
     $("#login").classList.add("hide"); $("#shell").classList.remove("hide");
-    $("#whoami").textContent = ME.name + " · " + ME.role;
+    $("#whoami").textContent = ME.role === "owner" ? "Signed in as owner" : ME.name + " · " + ME.role;
     $$("#nav a[data-p]").forEach((a) => a.classList.toggle("hide", !can(a.dataset.p)));
+    $("#moreTab").onclick = (e) => { e.preventDefault(); document.body.classList.toggle("menu"); };
     try { const s = await call("GET", "/admin/settings"); SITES = s.sites || {}; } catch {}
     route();
   }
@@ -202,14 +251,16 @@
     if (!ME) return;
     const name = (location.hash.slice(1) || "overview").split("/")[0];
     if (name === "logout") { signOut("Signed out."); location.hash = ""; return; }
-    $$("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + name));
+    $$("#nav a, #tabs a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + name));
+    const every = ["overview", "customers", "orders", "promos"]; $("#moreTab").classList.toggle("on", !every.includes(name));
+    document.body.classList.remove("menu");
     closeDrawer();
     (PAGES[name] || PAGES.overview)().catch((e) => view(`<div class="card"><h2>Couldn't load this page</h2><p class="msg err">${esc(e.message)}</p></div>`));
   }
 
   /* ---------- Overview ---------- */
   PAGES.overview = async () => {
-    view(`<h1>Overview</h1><p class="sub">Loading…</p>`);
+    view(`<h1>Home</h1><p class="sub">Loading…</p>`);
     const o = await call("GET", "/admin/overview");
     const sum = (rows) => rows.map((r) => money(r.collected - r.refunded, r.currency)).join(" + ") || "£0.00";
     const cnt = (rows) => rows.reduce((a, r) => a + r.orders, 0);
@@ -218,40 +269,53 @@
     const days = []; for (let i = 29; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
     const byDay = Object.fromEntries(days.map((d) => [d, 0])); for (const r of o.by_day) if (r.currency === "gbp" && byDay[r.day] != null) byDay[r.day] += r.collected;
     const max = Math.max(1, ...Object.values(byDay));
-    view(`<h1>Overview</h1><p class="sub">Money after refunds. All Jaemi sites together.</p>
-      <div class="grid">
-        <div class="kpi"><span>Today</span><b>${sum(o.today)}</b><span>${cnt(o.today)} orders</span></div>
-        <div class="kpi"><span>Last 7 days</span><b>${sum(o.last7)}</b><span>${cnt(o.last7)} orders</span></div>
-        <div class="kpi"><span>Last 30 days</span><b>${sum(o.last30)}</b><span>${cnt(o.last30)} orders</span></div>
-        <div class="kpi"><span>Members</span><b>${o.members}</b><span>+${o.members_30} in 30 days</span></div>
-        <div class="kpi"><span>Paying learners</span><b>${o.paying}</b><span>${o.active_subs} subscriptions${o.past_due_subs ? `, ${o.past_due_subs} card problems` : ""}</span></div>
-        <div class="kpi ${o.open_disputes.length ? "bad" : ""}"><span>Open disputes</span><b>${o.open_disputes.length}</b><span>${o.open_disputes[0] ? "Reply by " + day(o.open_disputes[0].due_by) : "None"}</span></div>
-        <div class="kpi ${rec ? (recOk ? "" : "bad") : "warn"}"><span>Check against Stripe</span><b>${rec ? (recOk ? "All correct" : rec.data.problems.length + " problem(s)") : "Not run yet"}</b><span>${rec ? esc(rec.period) + (rec.data.fixed && rec.data.fixed.length ? ` · ${rec.data.fixed.length} repaired` : "") : "Runs every night at 06:10 UTC"}</span></div>
-        <div class="kpi"><span>Waiting for sign-up</span><b>${o.pending_grants}</b><span>gifts by email</span></div>
+    const needs = [];
+    if (o.open_disputes.length) needs.push(`<a href="#disputes">${o.open_disputes.length} dispute${o.open_disputes.length > 1 ? "s" : ""}: reply in Stripe by ${esc(day(o.open_disputes[0].due_by))}</a>`);
+    if (rec && !recOk) needs.push(`<a href="#reports">The nightly check against Stripe found ${rec.data.problems.length} problem(s)</a>`);
+    if (o.past_due_subs) needs.push(`<a href="#subscriptions">${o.past_due_subs} subscription card problem(s)</a>`);
+    view(`<h1>Hello${ME.role === "owner" ? "" : ", " + esc(ME.name)}</h1><p class="sub">What do you want to do?</p>
+      <form class="card find" id="hFind"><input name="who" type="search" placeholder="Find a person: type their email" aria-label="Find a person by email" autocomplete="off"><button>Find</button></form>
+      <div class="jobs">
+        ${can("access") ? `<a class="job" href="#customers/give"><span>🎁</span><div><b>Give free access</b><small>Family, friends, testers</small></div></a>` : ""}
+        <a class="job" href="#orders"><span>↩︎</span><div><b>Refund a sale</b><small>Find the order, press Refund</small></div></a>
+        ${can("sell") ? `<a class="job" href="#promos/new"><span>%</span><div><b>Make a promo code</b><small>Discount or free gift code</small></div></a>` : ""}
+        <a class="job" href="#products"><span>🛒</span><div><b>Courses for sale</b><small>Prices, launch, open or close</small></div></a>
       </div>
-      <div class="card" style="margin-top:16px"><h2>Sales, last 30 days (£)</h2><div class="chart">${days.map((d) => `<div style="height:${Math.round((byDay[d] / max) * 100)}%" data-t="${esc(day(d))}: ${esc(money(byDay[d]))}"></div>`).join("")}</div></div>
-      <div class="card"><h2>Latest activity</h2>${activity(o.recent)}<div class="btns"><a href="#audit"><button class="ghost small">Full audit log</button></a></div></div>`);
+      <div class="card">${needs.length ? `<h2>Needs you</h2><ul>${needs.map((n) => `<li>${n}</li>`).join("")}</ul>` : `<p class="done" style="margin:0">Nothing needs you right now.</p>`}</div>
+      <h2>Sales (after refunds, all Jaemi sites)</h2>
+      <div class="grid">
+        <div class="kpi"><span>Today</span><b>${sum(o.today)}</b><span>${cnt(o.today)} sale${cnt(o.today) === 1 ? "" : "s"}</span></div>
+        <div class="kpi"><span>Last 7 days</span><b>${sum(o.last7)}</b><span>${cnt(o.last7)} sale${cnt(o.last7) === 1 ? "" : "s"}</span></div>
+        <div class="kpi"><span>Last 30 days</span><b>${sum(o.last30)}</b><span>${cnt(o.last30)} sale${cnt(o.last30) === 1 ? "" : "s"}</span></div>
+        <div class="kpi"><span>Members</span><b>${o.members}</b><span>+${o.members_30} in 30 days</span></div>
+        <div class="kpi"><span>Paying learners</span><b>${o.paying}</b><span>${o.active_subs} on subscriptions</span></div>
+        <div class="kpi"><span>Gifts not claimed yet</span><b>${o.pending_grants}</b><span>waiting for sign-up</span></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h2>Sales, last 30 days (£)</h2><div class="chart">${days.map((d) => `<div style="height:${Math.round((byDay[d] / max) * 100)}%" data-t="${esc(day(d))}: ${esc(money(byDay[d]))}"></div>`).join("")}</div>
+        <p class="note">${rec ? (recOk ? "Checked against Stripe: all correct" : "Checked against Stripe: problems found") + " (" + esc(rec.period) + ")." : "The check against Stripe runs every night."}</p></div>
+      <div class="card"><h2>Latest activity</h2>${activity(o.recent.slice(0, 8))}<div class="btns"><a href="#audit"><button class="ghost small">Everything (audit log)</button></a></div></div>`);
+    $("#hFind").onsubmit = (e) => { e.preventDefault(); const v = $("#hFind").who.value.trim(); if (v) location.hash = "#customers/" + encodeURIComponent(v); };
   };
-  const EV = { "order.paid": "Payment", "order.refunded": "Refund", "access.granted": "Access given", "access.revoked": "Access removed", "access.claimed": "Gift claimed", "member.first_seen": "New member", "auth.failed": "Wrong admin key", "settings.changed": "Setting changed", "ai.config_changed": "AI switch changed", "promo.created": "Promo code made", "product.created": "Product made", "report.created": "Report", "content.uploaded": "File uploaded" };
+  const EV = { "reviewer.on": "Reviewer switched on", "reviewer.off": "Reviewer switched off", "order.consent": "Agreed to the terms", "order.paid": "Payment", "order.refunded": "Refund", "access.granted": "Access given", "access.revoked": "Access removed", "access.claimed": "Gift claimed", "member.first_seen": "New member", "auth.failed": "Wrong admin key", "settings.changed": "Setting changed", "ai.config_changed": "AI switch changed", "promo.created": "Promo code made", "product.created": "Product made", "report.created": "Report", "content.uploaded": "File uploaded" };
   const evName = (t) => EV[t] || t.replace(/[._]/g, " ");
   function evText(e) { const d = e.data || {}; return [d.email, d.product, d.courses && d.courses.join(", "), d.amount != null ? money(d.amount) : d.total != null ? money(d.total, d.currency) : "", d.note, d.kind && d.kind + " " + (d.period || "")].filter(Boolean).map(esc).join(" · "); }
   const activity = (rows) => `<ul class="timeline">${rows.map((e) => `<li><b>${esc(evName(e.type))}</b> <span class="note">${esc(dt(e.at))} · ${esc(e.actor)}</span><br><span class="note">${evText(e) || esc(e.target)}</span></li>`).join("") || "<li>Nothing yet.</li>"}</ul>`;
 
   /* ---------- Orders ---------- */
   PAGES.orders = async () => {
-    view(`<h1>Orders &amp; refunds</h1><p class="sub">Search by email, order id, product or user id. Tap an order to see it all and refund.</p>
-      <form class="card" id="oF"><div class="row">
-        <div><label>Search</label><input name="q" placeholder="email, cs_…, course_b1"></div>
-        <div><label>Status</label><select name="status"><option value="">Any</option><option>paid</option><option value="partially_refunded">partly refunded</option><option>refunded</option></select></div>
+    view(`<h1>Sales &amp; refunds</h1><p class="sub">Every sale, newest first. Tap one to see it and to refund.</p>
+      <form class="card" id="oF"><div class="find"><input name="q" type="search" placeholder="Search: email or order number" aria-label="Search sales"><button>Search</button></div>
+        <details><summary>More filters</summary><div class="row">
+        <div><label>Status</label><select name="status"><option value="">Any</option><option value="paid">Paid</option><option value="partially_refunded">Part refunded</option><option value="refunded">Refunded</option></select></div>
         <div><label>Site</label>${siteSelect("site", true)}</div>
-        <div><label>From</label><input type="date" name="from"></div><div><label>To</label><input type="date" name="to"></div>
-      </div><div class="btns"><button>Search</button><button type="button" class="ghost" id="oCsv">Download CSV</button>${can("refund") ? `<button type="button" class="ghost" id="oSync">Fetch a missed payment</button>` : ""}</div></form>
+        <div><label>From</label><input type="date" name="from"></div><div><label>To</label><input type="date" name="to"></div></div></details>
+        <div class="btns"><button type="button" class="ghost small" id="oCsv">Download as a spreadsheet (CSV)</button>${can("refund") ? `<button type="button" class="ghost small" id="oSync">Someone paid but has no access?</button>` : ""}</div></form>
       <div class="card" id="oList"></div>`);
     const params = () => { const f = $("#oF"), p = new URLSearchParams(); for (const k of ["q", "status", "from", "to"]) if (f[k].value) p.set(k, k === "to" ? new Date(Date.parse(f[k].value) + 864e5).toISOString().slice(0, 10) : f[k].value); if (f.site.value !== "*") p.set("site", f.site.value); return p; };
     const load = async () => {
       const r = await call("GET", "/admin/orders?limit=200&" + params());
-      $("#oList").innerHTML = `<p class="note">${r.total} order(s)${r.total > 200 ? ", newest 200 shown" : ""}</p>` + table([
-        { h: "When", f: (o) => esc(dt(o.created)) }, { h: "Email", f: (o) => esc(o.email || o.uid) }, { h: "Product", k: "product" }, { h: "Site", k: "site" },
+      $("#oList").innerHTML = `<p class="note">${r.total} sale${r.total === 1 ? "" : "s"}${r.total > 200 ? ", newest 200 shown" : ""}</p>` + table([
+        { h: "When", f: (o) => esc(dt(o.created)) }, { h: "Who", f: (o) => esc(o.email || o.uid) }, { h: "What", f: (o) => esc(prodName(o.product)) },
         { h: "Paid", num: 1, f: (o) => esc(money(o.total, o.currency)) + (o.discount ? `<br><span class="note">−${esc(money(o.discount, o.currency))} code</span>` : "") },
         { h: "Refunded", num: 1, f: (o) => o.refunded ? esc(money(o.refunded, o.currency)) : "" }, { h: "Status", f: (o) => statusPill(o.status) + (o.dispute ? " " + statusPill("dispute " + o.dispute) : "") }], r.orders, true);
       bindRows(r.orders, (o) => openOrder(o.id));
@@ -259,7 +323,7 @@
     $("#oF").onsubmit = busy($("#oF button"), load);
     $("#oCsv").onclick = busy($("#oCsv"), () => download("/admin/orders?format=csv&limit=500&" + params(), "jaemi-orders.csv"));
     if ($("#oSync")) $("#oSync").onclick = async () => {
-      $("#modalBox").innerHTML = `<h2>Fetch a payment from Stripe</h2><p class="note">If Stripe took a payment but the learner has no access, paste the Checkout Session id (cs_…) from Stripe.</p><input id="syncId" placeholder="cs_live_…"><div class="msg" id="syncMsg"></div><div class="btns"><button id="syncGo">Fetch</button><button class="ghost" id="syncNo">Close</button></div>`;
+      $("#modalBox").innerHTML = `<h2>Someone paid but has no access?</h2><p class="note">This is rare: the nightly check repairs it by itself. To fix it now, open the payment in Stripe, copy its "Checkout Session" number (starts with cs_) and paste it here.</p><input id="syncId" placeholder="cs_live_…"><div class="msg" id="syncMsg"></div><div class="btns"><button id="syncGo">Fetch</button><button class="ghost" id="syncNo">Close</button></div>`;
       $("#modal").classList.remove("hide"); $("#syncNo").onclick = () => $("#modal").classList.add("hide");
       $("#syncGo").onclick = busy($("#syncGo"), async () => { try { const r = await call("POST", "/admin/sync-order", { session: $("#syncId").value.trim() }); say("#syncMsg", r.ok ? (r.created ? "Added. The learner has access now." : "Already recorded.") : "Not paid in Stripe (" + r.status + ").", r.ok); load(); } catch (e) { say("#syncMsg", e.message); } });
     };
@@ -269,19 +333,19 @@
 
   async function openOrder(id) {
     const x = await call("GET", "/admin/orders/" + encodeURIComponent(id)), o = x.order, left = o.total - o.refunded;
-    drawer(`<h2>${esc(o.product)} · ${statusPill(o.status)}</h2><p class="mono">${esc(o.id)}</p>
+    drawer(`<h2>${esc(prodName(o.product))} · ${statusPill(o.status)}</h2>
       <div class="card"><div class="row">
-        <div><span class="note">Customer</span><br>${esc(o.email || "")}<br><span class="mono note">${esc(o.uid)}</span></div>
+        <div><span class="note">Who</span><br><a href="#customers/${encodeURIComponent(o.email || o.uid)}">${esc(o.email || o.uid)}</a></div>
         <div><span class="note">Paid</span><br><b>${esc(money(o.total, o.currency))}</b>${o.discount ? `<br><span class="note">price ${esc(money(o.subtotal, o.currency))}, code −${esc(money(o.discount, o.currency))}</span>` : ""}</div>
         <div><span class="note">Refunded</span><br>${esc(money(o.refunded, o.currency))}</div>
         <div><span class="note">When</span><br>${esc(dt(o.created))}</div>
-      </div><p class="note">Unlocks: ${esc(o.courses)} · site ${esc(o.site)}${o.promo ? " · promo " + esc(o.promo) : ""}${o.sub ? " · subscription " + esc(o.sub) : ""}${o.pi ? ` · <a href="https://dashboard.stripe.com/${o.livemode ? "" : "test/"}payments/${encodeURIComponent(o.pi)}" target="_blank" rel="noopener">Stripe</a>` : ""}</p>
-      <p class="note">Access from this order: ${x.access.map((a) => esc(a.course) + " " + (a.revoked ? statusPill("removed") : a.suspended ? statusPill("on hold") : a.expires && a.expires < new Date().toISOString() ? statusPill("ended") : statusPill("active")) + (a.expires ? " until " + esc(day(a.expires)) : "")).join(", ") || "none"}</p></div>
+      </div><p class="note">Unlocks: ${esc(String(o.courses || "").split(",").map(courseName).join(", "))} · site ${esc(o.site)}${o.promo ? " · promo " + esc(o.promo) : ""}${o.sub ? " · subscription " + esc(o.sub) : ""}${o.pi ? ` · <a href="https://dashboard.stripe.com/${o.livemode ? "" : "test/"}payments/${encodeURIComponent(o.pi)}" target="_blank" rel="noopener">Stripe</a>` : ""}</p>
+      <details><summary>Technical details</summary><p class="mono note">Order ${esc(o.id)}<br>Member ${esc(o.uid)}</p></details><p class="note">Access from this sale: ${x.access.map((a) => esc(courseName(a.course)) + " " + (a.revoked ? statusPill("removed") : a.suspended ? statusPill("on hold") : a.expires && a.expires < new Date().toISOString() ? statusPill("ended") : statusPill("active")) + (a.expires ? " until " + esc(day(a.expires)) : "")).join(", ") || "none"}</p></div>
       ${o.sub ? `<div class="card"><p class="note">This is a subscription. To stop it, use <a href="#subscriptions">Subscriptions</a>. To refund a monthly payment, refund that invoice in Stripe: it shows up here by itself.</p></div>` : ""}
       ${can("refund") && o.status !== "refunded" && !o.sub ? `<form class="card" id="rF"><h2>Refund</h2>
         <div class="row"><div><label>Amount (£), up to ${esc(money(left, o.currency))}</label><input name="amt" inputmode="decimal" value="${(left / 100).toFixed(2)}"></div>
-        <div><label>Access</label><select name="acc"><option value="auto">Remove only if fully refunded</option><option value="yes">Remove access</option><option value="no">Keep access</option></select></div></div>
-        <label>Reason (kept in the audit log)</label><input name="why" maxlength="300" placeholder="e.g. asked within 14 days">
+        <div><label>Their course access</label><select name="acc"><option value="auto">Take it away only if refunded in full</option><option value="yes">Take it away</option><option value="no">Let them keep it</option></select></div></div>
+        <label>Reason (kept in the audit log)</label><input name="why" maxlength="300" placeholder="e.g. money-back promise, or course not working">
         <div class="btns"><button class="danger">Refund</button></div><div class="msg" id="rMsg"></div></form>` : ""}
       ${x.refunds.length ? `<div class="card"><h2>Refunds</h2>${table([{ h: "When", f: (r) => esc(dt(r.created)) }, { h: "Amount", num: 1, f: (r) => esc(money(r.amount, r.currency)) }, { h: "By", k: "actor" }, { h: "Status", f: (r) => statusPill(r.status) }, { h: "Reason", k: "reason" }], x.refunds)}</div>` : ""}
       ${x.disputes.length ? `<div class="card"><h2>Disputes</h2>${table([{ h: "Status", f: (d) => statusPill(d.status) }, { h: "Reason", k: "reason" }, { h: "Reply by", f: (d) => esc(day(d.due_by)) }], x.disputes)}</div>` : ""}
@@ -292,44 +356,58 @@
       const p = pence(f.amt.value); if (p == null || p > left) return say("#rMsg", "Enter an amount like 5 or 19.99, up to " + money(left, o.currency) + ".");
       if (!(await confirmBox("Refund " + money(p, o.currency) + "?", `To ${o.email || o.uid}. The money goes back to their card in 5–10 days. This can't be undone.`, "Refund " + money(p, o.currency)))) return;
       try { const r = await call("POST", `/admin/orders/${encodeURIComponent(o.id)}/refund`, { amount: p, reason: f.why.value, remove_access: f.acc.value }, { idem: key + ":" + p });
-        say("#rMsg", `Refunded ${money(r.refunded_now, o.currency)}.${r.access_removed ? " Access removed." : " Access kept."}`, true); setTimeout(() => openOrder(o.id), 900); }
+        say("#rMsg", `Refunded ${money(r.refunded_now, o.currency)} to ${o.email || "their card"}. It reaches their card in 5–10 days.${r.access_removed ? " Their access to this course has been taken away." : " They keep their access."}`, true); setTimeout(() => openOrder(o.id), 900); }
       catch (e) { say("#rMsg", e.message); }
     });
   }
 
   /* ---------- Customers ---------- */
   PAGES.customers = async () => {
-    view(`<h1>Customers &amp; access</h1><p class="sub">Look someone up, give free access (works before they sign up), or take it away.</p>
-      <form class="card" id="cF"><div class="row"><div><label>Email or user id</label><input name="who" required placeholder="name@example.com"></div></div><div class="btns"><button>Look up</button></div></form>
-      ${can("access") ? `<form class="card" id="gF"><h2>Give access</h2><div class="row"><div><label>Email</label><input name="email" type="email" required></div><div><label>Ends (optional)</label><input type="date" name="exp"></div></div>
-        <label>Courses</label>${courseChips("gc")}<label>Note (who and why)</label><input name="note" maxlength="200" placeholder="e.g. family, prize, reviewer (reviewer turns on test tools)">
-        <div class="btns"><button>Give access</button></div><div class="msg" id="gMsg"></div></form>` : ""}
-      <div id="cOut"></div><div class="card"><h2>Recent members</h2><div id="mList">Loading…</div></div>`);
+    const arg = decodeURIComponent(location.hash.split("/").slice(1).join("/") || "");
+    view(`<h1>People &amp; access</h1><p class="sub">Find someone to see what they can open, or give free access. Free access works even before they sign up.</p>
+      <form class="card find" id="cF"><input name="who" type="search" required placeholder="Type their email" aria-label="Email" autocomplete="off"><button>Find</button></form>
+      <div id="cOut"></div>
+      ${can("access") ? `<details class="card" id="gD" ${arg === "give" ? "open" : ""}><summary style="font-size:17px;font-weight:650;color:var(--navy);margin:0">🎁 Give free access</summary>
+        <form id="gF"><label>Their email</label><input name="email" type="email" required autocomplete="off" placeholder="name@example.com">
+        <label>Which courses</label>${courseChips("gc")}
+        <label class="tick"><input type="checkbox" name="rev"> Reviewer: can type answers instead of speaking (for testers)</label>
+        <div class="row"><div><label>Ends (leave empty to keep for good)</label><input type="date" name="exp"></div><div><label>Note for yourself (optional)</label><input name="note" maxlength="200" placeholder="e.g. my wife, prize winner"></div></div>
+        <div class="btns"><button>Give access</button></div><div class="msg" id="gMsg"></div></form></details>` : ""}
+      <div class="card"><h2>Newest members</h2><div id="mList">Loading…</div></div>`);
     const look = async (who) => {
       const q = who.includes("@") ? "email=" + encodeURIComponent(who) : "uid=" + encodeURIComponent(who);
       const c = await call("GET", "/admin/customer?" + q);
       const acc = c.access ? Object.entries(c.access.courses) : [];
-      $("#cOut").innerHTML = `<div class="card"><h2>${esc(c.email || c.uid)} ${c.found ? statusPill("member") : statusPill("not signed up yet")}</h2>
-        ${c.member ? `<p class="note">Joined ${esc(dt(c.member.first_seen))} · last seen ${esc(dt(c.member.last_seen))} · <span class="mono">${esc(c.uid)}</span></p>` : ""}
-        <h3>Can open now</h3>${acc.length ? acc.map(([k, v]) => `<span class="pill ok">${esc(k === "*" ? "Everything" : k)}</span> <span class="note">${esc(v.source)}${v.expires ? " until " + esc(day(v.expires)) : ""}</span> ${can("access") ? `<button class="ghost small" data-rv="${esc(k)}">Remove</button>` : ""}<br>`).join("") : `<p class="note">Nothing.</p>`}
-        <h3>All access records</h3>${table([{ h: "Course", k: "course" }, { h: "From", k: "source" }, { h: "Given", f: (e) => esc(day(e.granted)) }, { h: "Ends", f: (e) => esc(day(e.expires)) }, { h: "State", f: (e) => e.revoked ? statusPill("removed") : e.suspended ? statusPill("on hold") : e.uid ? statusPill("active") : statusPill("waiting for sign-up") }, { h: "Note", k: "note" }], c.ents)}
-        <h3>Orders</h3>${table([{ h: "When", f: (o) => esc(dt(o.created)) }, { h: "Product", k: "product" }, { h: "Paid", num: 1, f: (o) => esc(money(o.total, o.currency)) }, { h: "Status", f: (o) => statusPill(o.status) }], c.orders, true)}
-        <h3>History</h3>${activity(c.events)}</div>`;
+      const rv = c.reviewer && c.reviewer.on, waiting = (c.ents || []).filter((e) => !e.uid && !e.revoked);
+      $("#cOut").innerHTML = `<div class="card"><h2>${esc(c.email || c.uid)}</h2>
+        <p>${c.found ? statusPill("has an account") + ` <span class="note">joined ${esc(day(c.member.first_seen))}, last seen ${esc(dt(c.member.last_seen))}</span>` : statusPill("hasn't signed up yet")}</p>
+        ${waiting.length ? `<div class="wait">Waiting for them: ${esc(waiting.map((e) => courseName(e.course)).join(", "))} will open the first time they sign in to Jaemi Member with this email and confirm it (Google sign-in counts). Nothing more for you to do.</div>` : ""}
+        <h3>Can open now</h3>${acc.length ? acc.map(([k, v]) => `<div class="access"><b>${esc(courseName(k))}</b> <span class="note">${esc(srcName(v.source))}${v.expires ? " · until " + esc(day(v.expires)) : " · for good"}</span> ${can("access") ? `<button class="ghost small" data-rv="${esc(k)}">Take away</button>` : ""}</div>`).join("") : `<p class="note">Nothing yet.</p>`}
+        <div class="access"><b>Reviewer</b> ${rv ? statusPill("on") + ` <span class="note">can type answers instead of speaking</span>` : statusPill("off")} ${can("access") ? `<button class="ghost small" id="revT">${rv ? "Turn off" : "Turn on"}</button>` : ""}</div>
+        ${can("access") ? `<div class="btns"><button class="ghost small" id="cGive">🎁 Give more access</button></div>` : ""}
+        <h3>Sales</h3>${table([{ h: "When", f: (o) => esc(dt(o.created)) }, { h: "What", f: (o) => esc(prodName(o.product)) }, { h: "Paid", num: 1, f: (o) => esc(money(o.total, o.currency)) }, { h: "Status", f: (o) => statusPill(o.status) }], c.orders, true)}
+        <details><summary>All access records and history</summary>
+          ${table([{ h: "Course", f: (e) => esc(courseName(e.course)) }, { h: "How", f: (e) => esc(srcName(e.source)) }, { h: "Given", f: (e) => esc(day(e.granted)) }, { h: "Ends", f: (e) => esc(e.expires ? day(e.expires) : "never") }, { h: "State", f: (e) => e.revoked ? statusPill("taken away") : e.suspended ? statusPill("on hold") : e.uid ? statusPill("active") : statusPill("waiting for sign-up") }, { h: "Note", k: "note" }], c.ents)}
+          <h3>History</h3>${activity(c.events)}${c.uid ? `<p class="note mono">Member id ${esc(c.uid)}</p>` : ""}</details></div>`;
+      if ($("#cGive")) $("#cGive").onclick = () => { $("#gD").open = true; $("#gF").email.value = c.email || ""; $("#gD").scrollIntoView({ behavior: "smooth" }); };
       bindRows(c.orders, (o) => openOrder(o.id));
+      if ($("#revT")) $("#revT").onclick = busy($("#revT"), async () => { await call("POST", "/admin/reviewer", c.uid ? { uid: c.uid, on: !rv } : { email: c.email, on: !rv }); toast("Reviewer " + (rv ? "off" : "on") + " for " + (c.email || c.uid) + "."); look(who); });
       $$("[data-rv]").forEach((b) => b.onclick = busy(b, async () => {
-        if (!(await confirmBox("Remove " + b.dataset.rv + "?", "Takes away every way this person can open it (purchases, gifts, subscriptions). Money is not refunded: use Orders for that."))) return;
-        await call("POST", "/admin/revoke", c.uid ? { uid: c.uid, courses: [b.dataset.rv] } : { email: c.email, courses: [b.dataset.rv] }); look(who);
+        if (!(await confirmBox("Take away " + courseName(b.dataset.rv) + "?", "They won't be able to open it any more (bought, given or subscribed). No money is refunded: use Sales & refunds for that.", "Take it away"))) return;
+        await call("POST", "/admin/revoke", c.uid ? { uid: c.uid, courses: [b.dataset.rv] } : { email: c.email, courses: [b.dataset.rv] }); toast(courseName(b.dataset.rv) + " taken away from " + (c.email || c.uid) + "."); look(who);
       }));
     };
-    $("#cF").onsubmit = busy($("#cF button"), async () => { try { await look($("#cF").who.value.trim()); } catch (e) { $("#cOut").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; } });
+    const find = async (v) => { try { await look(v); } catch (e) { $("#cOut").innerHTML = `<p class="card msg err">${esc(e.message)}</p>`; } };
+    $("#cF").onsubmit = busy($("#cF button"), () => find($("#cF").who.value.trim()));
+    if (arg && arg !== "give") { $("#cF").who.value = arg; find(arg); }
     if ($("#gF")) $("#gF").onsubmit = busy($("#gF button"), async () => {
       const f = $("#gF"), courses = pickCourses(f, "gc"); if (!courses.length) return say("#gMsg", "Pick at least one course.");
-      try { const r = await call("POST", "/admin/grant", { email: f.email.value.trim(), courses, note: f.note.value, expires: f.exp.value ? new Date(f.exp.value + "T23:59:59Z").toISOString() : undefined }); say("#gMsg", r.message, true); look(f.email.value.trim()); }
+      try { const r = await call("POST", "/admin/grant", { email: f.email.value.trim(), courses, note: f.note.value, reviewer: f.rev.checked ? true : undefined, expires: f.exp.value ? new Date(f.exp.value + "T23:59:59Z").toISOString() : undefined }); const names = courses.map(courseName).join(", "); say("#gMsg", (r.pending ? `Saved. ${names} will open for ${r.email} the first time they sign in with this email.` : `Done. ${r.email || "They"} can open ${names} now.`) + (r.reviewer ? " Reviewer: on." : ""), true); $("#cF").who.value = f.email.value.trim(); look(f.email.value.trim()); f.reset(); $("#cOut").scrollIntoView({ behavior: "smooth" }); }
       catch (e) { say("#gMsg", e.message); }
     });
     const m = await call("GET", "/admin/members");
-    $("#mList").innerHTML = table([{ h: "Email", f: (x) => esc(x.email || x.uid) }, { h: "Joined", f: (x) => esc(day(x.first_seen)) }, { h: "Last seen", f: (x) => esc(dt(x.last_seen)) }, { h: "Orders", num: 1, k: "orders" }], m.members, true);
-    bindRows(m.members, (x) => { $("#cF").who.value = x.email || x.uid; look(x.email || x.uid); scrollTo(0, 0); });
+    $("#mList").innerHTML = table([{ h: "Email", f: (x) => esc(x.email || x.uid) }, { h: "Joined", f: (x) => esc(day(x.first_seen)) }, { h: "Last seen", f: (x) => esc(dt(x.last_seen)) }, { h: "Sales", num: 1, k: "orders" }], m.members.slice(0, 30), true);
+    bindRows(m.members, (x) => { $("#cF").who.value = x.email || x.uid; find(x.email || x.uid); scrollTo(0, 0); });
   };
 
   /* ---------- Products ---------- */
@@ -343,8 +421,8 @@
       <div><label>Free beta ends</label><input name="until" type="date" value="${esc(x.until || "")}" ${ed}></div>
       <div><label>Product when paid</label><input name="pr" value="${esc(x.product || "")}" placeholder="course_b1" ${ed}></div>
       <div><label>Private preview emails</label><input name="pv" value="${esc((x.preview || []).join(", "))}" placeholder="empty = everyone" ${ed}></div></div>`;
-    $("#ofCard").innerHTML = `<h2>Course offers (the Enrol button)</h2><p class="note">Free beta: a signed-in member gets the course until the end date, with no card and no Stripe at all. Paid: the same button goes to Stripe Checkout. After the end date a free beta turns into paid by itself.</p>
-      ${table([{ h: "Course", k: "k" }, { h: "Now", f: (x) => statusPill(x.st.mode === "free_beta" ? "free beta" : x.preview && x.preview.length && x.st.mode === "paid" ? "private preview" : x.st.mode) }, { h: "Free until", f: (x) => esc(x.mode === "free_beta" ? x.until : "") }, { h: "Product", k: "product" }, { h: "Beta learners", num: 1, k: "n" }], rows)}
+    $("#ofCard").innerHTML = `<h2>What each course's Enrol button does</h2><p class="note">Free beta: a signed-in member gets the course until the end date, with no card and no Stripe at all. Paid: the same button goes to Stripe Checkout. After the end date a free beta turns into paid by itself.</p>
+      ${table([{ h: "Course", f: (x) => esc(x.name || courseName(x.k)) }, { h: "Now", f: (x) => statusPill(x.st.mode === "free_beta" ? "free beta" : x.preview && x.preview.length && x.st.mode === "paid" ? "private preview" : x.st.mode) }, { h: "Free until", f: (x) => esc(x.mode === "free_beta" ? x.until : "") }, { h: "Product", k: "product" }, { h: "Beta learners", num: 1, k: "n" }], rows)}
       ${can("sell") ? `<form id="ofF"><div id="ofRows">${rows.map(line).join("")}</div><div class="btns"><button type="button" class="ghost" id="ofAdd">Add a course</button><button>Save offers</button></div><div class="msg" id="ofMsg"></div></form>` : ""}`;
     if (!can("sell")) return;
     $("#ofAdd").onclick = () => $("#ofRows").insertAdjacentHTML("beforeend", line({ mode: "free_beta" }));
@@ -356,7 +434,7 @@
     });
   }
   PAGES.products = async () => {
-    view(`<h1>Products</h1><p class="sub">Anything Jaemi sells on any site: one course, a bundle, a pass for everything, or a subscription.</p>
+    view(`<h1>Courses for sale</h1><p class="sub">Put a course on sale, see what each course's Enrol button does, and change prices.</p>
       ${can("sell") && can("access") ? `<form class="card" id="lnF"><h2>Launch a course for sale</h2><p class="note">One press: makes the product and price in Stripe, sets the Enrol button to paid, makes the public promo code and a private gift code. Pressing it again only fixes what is missing.</p><div class="row">
         <div><label>Course id</label><input name="course" value="b1" required pattern="[a-z0-9-]{1,40}"></div>
         <div><label>Name buyers see</label><input name="name" value="B1 Speaking Course" required maxlength="80"></div>
@@ -368,8 +446,8 @@
         <label>Private preview (optional): only these member emails can buy. Leave empty to open it to everyone.</label><input name="preview" placeholder="you@example.com" autocomplete="off">
         <div class="btns"><button>Set it up</button></div><div class="msg" id="lnMsg"></div><div id="lnOut"></div></form>` : ""}
       <div class="card" id="ofCard">Loading…</div>
-      <div class="card" id="pList">Loading…</div>
-      ${can("sell") ? `<form class="card" id="pF"><h2>New product</h2><div class="row">
+      <div class="card"><h2>Products and prices</h2><div id="pList">Loading…</div></div>
+      ${can("sell") ? `<details class="card"><summary style="font-weight:650;color:var(--navy);margin:0">Make another product (bundle, pass or subscription)</summary><form id="pF"><div class="row">
         <div><label>Name buyers see</label><input name="name" required maxlength="80" placeholder="B1 Speaking Course"></div>
         <div><label>Short id pages use</label><input name="lk" required pattern="[a-z0-9_]{2,60}" placeholder="course_b1"></div>
         <div><label>Site</label>${siteSelect("site")}</div>
@@ -377,7 +455,7 @@
         <div><label>Type</label><select name="iv"><option value="">One payment, keep forever</option><option value="month">Monthly subscription</option><option value="year">Yearly subscription</option></select></div></div>
         <label>Unlocks</label>${courseChips("pc")}
         <label>Description (optional)</label><input name="desc" maxlength="300">
-        <div class="btns"><button>Create in Stripe</button></div><div class="msg" id="pMsg"></div></form>` : ""}`);
+        <div class="btns"><button>Create in Stripe</button></div><div class="msg" id="pMsg"></div></form></details>` : ""}`);
     loadOffers();
     if ($("#lnF")) $("#lnF").onsubmit = busy($("#lnF button"), async () => {
       const f = $("#lnF"), amount = pence(f.price.value), code = f.code.value.trim(), pct = Number(f.pct.value);
@@ -396,7 +474,7 @@
     });
     const load = async () => {
       const r = await call("GET", "/admin/products");
-      $("#pList").innerHTML = table([{ h: "Name", k: "name" }, { h: "Id", f: (p) => `<span class="mono">${esc(p.lookup_key || "(old price)")}</span>` }, { h: "Site", k: "site" }, { h: "Unlocks", f: (p) => esc(p.courses.join(", ")) },
+      $("#pList").innerHTML = table([{ h: "Name", f: (p) => esc(p.name) + `<br><span class="note mono">${esc(p.lookup_key || "(old price)")}</span>` }, { h: "Site", k: "site" }, { h: "Unlocks", f: (p) => esc(p.courses.map(courseName).join(", ")) },
         { h: "Price", num: 1, f: (p) => esc(p.price) + (p.recurring ? " / " + esc(p.recurring.interval) : "") }, { h: "State", f: (p) => statusPill(p.active ? "active" : "archived") },
         { h: "", f: (p) => can("sell") && p.lookup_key ? `<button class="ghost small" data-pp="${esc(p.lookup_key)}">Change price</button> <button class="ghost small" data-pa="${esc(p.lookup_key)}" data-on="${p.active ? 0 : 1}">${p.active ? "Archive" : "Restore"}</button>` : "" }], r.products.filter((p) => p.lookup_key || p.active));
       $$("[data-pp]").forEach((b) => b.onclick = async () => {
@@ -417,30 +495,34 @@
 
   /* ---------- Promo codes ---------- */
   PAGES.promos = async () => {
-    view(`<h1>Promo codes</h1><p class="sub">Buyers type these in Stripe checkout. A code can cover one course, several, one site, or everything.</p>
-      ${can("sell") ? `<form class="card" id="cdF"><h2>New code</h2><div class="row">
+    view(`<h1>Promo codes</h1><p class="sub">Buyers type these at checkout. A code can cover one course, several, or everything.</p>
+      ${can("sell") ? `<form class="card" id="cdF"><h2>Make a code</h2><div class="btns" style="margin:0 0 6px"><button type="button" class="ghost small" id="cdGift">🎁 Free gift code (100% off, one use)</button><button type="button" class="ghost small" id="cdSale">Sale code (25% off)</button></div><div class="row">
         <div><label>Code</label><input name="code" required pattern="[A-Za-z0-9_-]{3,40}" placeholder="B1LAUNCH" style="text-transform:uppercase"></div>
         <div><label>Discount</label><select name="kind"><option value="pct">% off</option><option value="amt">£ off</option></select></div>
         <div><label>Amount</label><input name="val" required inputmode="decimal" placeholder="20"></div>
         <div><label>Uses (blank = no limit)</label><input name="max" inputmode="numeric" placeholder="1 = single use"></div>
         <div><label>Last day (optional)</label><input type="date" name="exp"></div>
-        <div><label>For subscriptions</label><select name="dur"><option value="once">First payment only</option><option value="forever">Every payment</option><option value="repeating">First … months</option></select></div>
+        </div><details><summary>More options (subscriptions, minimum spend, sites)</summary><div class="row"><div><label>For subscriptions</label><select name="dur"><option value="once">First payment only</option><option value="forever">Every payment</option><option value="repeating">First … months</option></select></div>
         <div><label>Months (if “first … months”)</label><input name="months" inputmode="numeric"></div>
         <div><label>Minimum spend £ (optional)</label><input name="min" inputmode="decimal"></div></div>
-        <label>Works on</label>${courseChips("cc", ["*"])}
         <label>Only on these sites (none ticked = all)</label><div class="chips">${Object.entries(SITES).map(([id, s]) => `<label><input type="checkbox" name="cs" value="${esc(id)}"> ${esc(s.name || id)}</label>`).join("")}</div>
-        <div class="chips"><label><input type="checkbox" name="first"> First purchase only</label></div>
+        <div class="chips"><label><input type="checkbox" name="first"> First purchase only</label></div></details>
+        <label>Works on</label>${courseChips("cc", ["*"])}
         <label>Note (who it's for)</label><input name="note" maxlength="100">
         <div class="btns"><button>Create code</button></div><div class="msg" id="cdMsg"></div></form>` : ""}
       <div class="card" id="cdList">Loading…</div>`);
     const load = async () => {
       const r = await call("GET", "/admin/promos");
       $("#cdList").innerHTML = table([{ h: "Code", f: (p) => `<b class="mono">${esc(p.code)}</b>${p.note ? `<br><span class="note">${esc(p.note)}</span>` : ""}` }, { h: "Discount", f: (p) => esc(p.discount) + (p.duration && p.duration !== "once" ? " · " + esc(p.duration) : "") },
-        { h: "Covers", f: (p) => esc(p.covers === "*" ? "everything" : p.covers) + (p.sites && p.sites !== "*" ? " · " + esc(p.sites) : "") }, { h: "Used", num: 1, f: (p) => esc(p.used) + (p.max ? " / " + esc(p.max) : "") },
+        { h: "Covers", f: (p) => esc(String(p.covers || "").split(",").map((c) => courseName(c.trim())).join(", ")) + (p.sites && p.sites !== "*" ? " · " + esc(p.sites) : "") }, { h: "Used", num: 1, f: (p) => esc(p.used) + (p.max ? " / " + esc(p.max) : "") },
         { h: "Ends", f: (p) => esc(day(p.expires_at)) }, { h: "State", f: (p) => statusPill(p.active ? "active" : "off") },
         { h: "", f: (p) => p.active && can("sell") ? `<button class="ghost small" data-off="${esc(p.id)}" data-code="${esc(p.code)}">Switch off</button>` : "" }], r.promos);
       $$("[data-off]").forEach((b) => b.onclick = busy(b, async () => { if (!(await confirmBox("Switch off " + b.dataset.code + "?", "Nobody can use it after this."))) return; await call("DELETE", "/admin/promos/" + b.dataset.off); load(); }));
     };
+    if ($("#cdGift")) { const f = $("#cdF");
+      $("#cdGift").onclick = () => { f.code.value = "GIFT-" + Math.random().toString(36).slice(2, 8).toUpperCase(); f.kind.value = "pct"; f.val.value = "100"; f.max.value = "1"; f.exp.value = ""; f.note.focus(); };
+      $("#cdSale").onclick = () => { f.code.value = ""; f.kind.value = "pct"; f.val.value = "25"; f.max.value = ""; f.code.focus(); };
+      if (location.hash.split("/")[1] === "new") f.code.focus(); }
     if ($("#cdF")) $("#cdF").onsubmit = busy($("#cdF button"), async () => {
       const f = $("#cdF"), b = { code: f.code.value.toUpperCase(), courses: pickCourses(f, "cc"), sites: $$("input[name=cs]:checked", f).map((x) => x.value), note: f.note.value, first_time_only: f.first.checked, duration: f.dur.value };
       if (f.kind.value === "pct") { b.percent_off = Number(f.val.value); } else { b.amount_off = pence(f.val.value); if (b.amount_off == null) return say("#cdMsg", "Enter £ like 5 or 2.50."); }
@@ -448,7 +530,7 @@
       if (f.exp.value) b.expires_at = f.exp.value + "T23:59:59Z";
       if (f.dur.value === "repeating") b.duration_in_months = parseInt(f.months.value, 10);
       if (f.min.value) { b.minimum_amount = pence(f.min.value); if (b.minimum_amount == null) return say("#cdMsg", "Minimum spend like 10."); }
-      try { const r = await call("POST", "/admin/promos", b); say("#cdMsg", `Created ${r.code}: ${r.discount}.`, true); f.reset(); load(); } catch (e) { say("#cdMsg", e.message); }
+      try { const r = await call("POST", "/admin/promos", b); say("#cdMsg", `Made ${r.code}: ${r.discount}. Buyers type it at checkout.`, true); f.reset(); load(); } catch (e) { say("#cdMsg", e.message); }
     });
     await load();
   };
@@ -476,7 +558,7 @@
 
   /* ---------- Paid content ---------- */
   PAGES.content = async () => {
-    view(`<h1>Paid content</h1><p class="sub">Lesson files only paying learners can open. They are kept in Jaemi Pay's private storage, never on GitHub.</p>
+    view(`<h1>Lesson files</h1><p class="sub">Lesson files only paying learners can open. They are kept in Jaemi Pay's private storage, never on GitHub.</p>
       ${can("content") ? `<form class="card" id="uF"><h2>Upload a file</h2><div class="row">
         <div><label>Course id</label><input name="course" required pattern="[a-z0-9][a-z0-9-]{0,39}" placeholder="driving" list="courseIds"></div>
         <div><label>File name</label><input name="file" required placeholder="ep3.json"></div>
@@ -509,7 +591,7 @@
 
   /* ---------- AI switch ---------- */
   PAGES.ai = async () => {
-    view(`<h1>AI switch</h1><p class="sub">Which AI runs for free and paying learners. Each box takes one model or a list separated by commas: if the first is down, out of quota or over its limit, the next one answers.</p><div id="aiBody">Loading…</div>`);
+    view(`<h1>AI examiner</h1><p class="sub">Which AI runs for free and paying learners. Each box takes one model or a list separated by commas: if the first is down, out of quota or over its limit, the next one answers.</p><div id="aiBody">Loading…</div>`);
     const [c, u] = await Promise.all([call("GET", "/admin/ai-config"), call("GET", "/admin/ai/usage")]);
     const lim = c.limits || {}, ed = can("ai");
     const slot = (tier, s, label) => `<div><label>${label}</label><input name="${tier}_${s}" value="${esc(c[tier][s])}" ${ed ? "" : "disabled"} spellcheck="false" class="mono"></div>`;
