@@ -104,7 +104,7 @@ export async function examinerTurn(env, user, b, paid) {
     "", "Conversation so far:", ...hist.map((h) => `${h.r === "e" ? "Examiner" : "Candidate"}: ${h.t}`),
     "", `Candidate just said: "${last || "(nothing)"}"`,
   ];
-  const out = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].turn, paid, "turn", TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
+  const out = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].turn, paid, "turn", b._mk || null, TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
   return out;
 }
 
@@ -118,13 +118,13 @@ export async function examinerReport(env, user, b, paid) {
     "", "Transcript (E = examiner, C = candidate; [1] = Topic phase, [2] = Conversation phase):",
     ...hist.map((h) => `[${h.p === 2 ? 2 : 1}] ${h.r === "e" ? "E" : "C"}: ${h.t}`),
   ];
-  const r = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].report, paid, "report", REPORT_SYSTEM, lines.join("\n"), REPORT_SCHEMA, 4000, "medium");
+  const r = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].report, paid, "report", b._mk || null, REPORT_SYSTEM, lines.join("\n"), REPORT_SCHEMA, 4000, "medium");
   const k = [r.topic.grade, r.conversation.grade].sort().join("");
   r.award = k === "DD" ? "Fail" : /^A[AB]$/.test(k) ? "Distinction" : /^(AC|BB|BC)$/.test(k) ? "Merit" : "Pass";
   return r;
 }
 
-export const dailyLimit = (env, kind, paid) => kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 6) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 200) : +(env.TURNS_PER_DAY_FREE || 40));
+export const dailyLimit = (env, kind, paid) => kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 12) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 400) : +(env.TURNS_PER_DAY_FREE || 40));
 
 // Daily limits so a bill can't run away: an atomic counter per member per day in the ledger.
 export async function spendGuard(env, user, kind, paid) {
@@ -171,7 +171,7 @@ export async function aiUsage(env) {
   return { month: m, overflow_calls: (await ledger(env).peek({ key: "ovf:" + m })).n, limit: (await aiConfig(env)).overflow_calls_per_month };
 }
 
-const aiChain = async (env, slot, paid, kind, ...args) => runChain(env, slot, { tier: paid ? "paid" : "free", kind, overflowLimit: (await aiConfig(env)).overflow_calls_per_month }, ...args);
+const aiChain = async (env, slot, paid, kind, mock, ...args) => runChain(env, slot, { tier: paid ? "paid" : "free", kind, mock, overflowLimit: (await aiConfig(env)).overflow_calls_per_month }, ...args);
 
 function cleanHistory(h, max = 40) {
   return (Array.isArray(h) ? h : []).slice(-max).map((x) => ({ r: x && x.r === "e" ? "e" : "c", p: x && x.p === 2 ? 2 : 1, t: clip(x && x.t, 600) })).filter((x) => x.t);
