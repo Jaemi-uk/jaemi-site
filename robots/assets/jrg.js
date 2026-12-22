@@ -138,7 +138,7 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
      accepts analytics cookies (see hubspot() above).
      Three places:
        1) Robot pages: "Email me if the price drops" under "Where to buy".
-       2) Guides and the home page: "Robot deals before Christmas" box near the end.
+       2) Guides and the home page: the weekly deals box near the end (heading follows the date, see dealsHead).
        3) Leaving without visiting a shop: one gentle reminder, at most once every 14 days.
      Settings you can change:
        EXIT_DAYS   days before the leaving reminder can show again after someone closes it
@@ -148,6 +148,14 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
   var EXIT_DAYS = 14, EXIT_DELAY = 12;
   var BP = "/robots";
   var LKEY = "jrg-lead";
+  function dealsHead(){ /* 22 Dec 2026: the deals box heading follows the UK date (no "before Christmas" once delivery can't make it) */
+    var t; try { t = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); } catch(e){ t = new Date().toISOString().slice(0,10); }
+    var md = t.slice(5);
+    if (md >= "11-01" && md <= "12-17") return "Robot deals before Christmas";
+    if (md >= "12-18" && md <= "12-24") return "This week's best robot deals";
+    if (md >= "12-25" && md <= "12-31") return "Boxing Day robot deals";
+    if (md >= "01-01" && md <= "01-31") return "January robot deals";
+    return "The week's best robot deals"; }
   function lead(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(LKEY) || "{}"); localStorage.setItem(LKEY, JSON.stringify(v)); } catch (e) { return {}; } }
   function ptype() { var d = window.dataLayer || [], t = ""; for (var i = 0; i < d.length; i++) if (d[i] && d[i].page_type) t = d[i].page_type; return t; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -179,7 +187,7 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     if (kind === "alert") { head = "Price alert: " + rb.name; text = "Not buying today? We will email you when " + rb.name + " drops in price, plus the week's best robot deals."; btn = "Alert me"; }
     else if (kind === "exit" && rb) { head = "Not ready to buy " + rb.name + " yet?"; text = "Leave your email and we will tell you when the price drops. One short deals email a week at most."; btn = "Alert me"; }
     else if (kind === "exit") { head = "Before you go: this week's best robot deals"; text = "Robot prices change daily. Get the best deals and price drops by email, at most once a week."; btn = "Send me deals"; }
-    else { head = "Robot deals before Christmas"; text = "Prices change daily. Get the week's best robot deals and price drops by email, at most once a week. Unsubscribe in one click."; btn = "Send me deals"; }
+    else { head = dealsHead(); text = "Prices change daily. Get the week's best robot deals and price drops by email, at most once a week. Unsubscribe in one click."; btn = "Send me deals"; }
     var d = document.createElement("section");
     d.className = "jl"; d.setAttribute("aria-label", head); if (kind === "alert") d.id = "price-alert";
     d.innerHTML = (kind === "exit" ? '<button class="x" type="button" aria-label="Close">×</button>' : "") +

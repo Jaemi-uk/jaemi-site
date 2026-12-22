@@ -71,6 +71,7 @@ export function stripeFetch(url, init = {}) {
   if (path === "/prices") { const lk = u.searchParams.getAll("lookup_keys[]"), act = u.searchParams.get("active"); return ok({ data: st.prices.filter((p) => (!lk.length || lk.includes(p.lookup_key)) && (act !== "true" || p.active)).map(withProd) }); }
   if (path === "/checkout/sessions" && method === "POST") {
     const price = st.prices.find((p) => p.id === f["line_items[0][price]"]);
+    if (!price || !price.active) return fail("resource_missing", "No such price or the price is archived.");
     const s = { id: "cs_test_" + (++st.n) + "abcdefghijk", object: "checkout.session", created: Math.floor(Date.now() / 1000), livemode: false, mode: f.mode, payment_intent: f.mode === "subscription" ? null : "pi_" + st.n,
       amount_subtotal: price.unit_amount, amount_total: price.unit_amount, total_details: { amount_discount: 0, amount_tax: 0 }, currency: price.currency, customer: "cus_" + st.n, url: "https://checkout.stripe.com/pay/x",
       client_reference_id: f.client_reference_id, customer_email: f.customer_email, metadata: { uid: f["metadata[uid]"], courses: f["metadata[courses]"], product: f["metadata[product]"], site: f["metadata[site]"] }, status: "open", payment_status: "unpaid", f };
@@ -105,6 +106,7 @@ export function stripeFetch(url, init = {}) {
 
 export const lastAI = [];
 export const aiReplies = { turn: { say: "Please keep your language polite. This is an exam.", action: "warn", relevance: "rude", issue: "", asked_examiner: false },
+  help: { refuse: false, en: "I've lived in Manchester for three years.", zh: "我喺曼徹斯特住咗三年。", pattern: "I've lived in ___ for ___ years.", tip: "講完可以加一句原因。" },
   report: { topic: { grade: "D", why_zh: "x", flags: ["CS"] }, conversation: { grade: "C", why_zh: "y", flags: [] }, summary_zh: "s", corrections: [], fixes: [], model_answers: [] } };
 export const otherAI = [];
 globalThis.fetch = async (url, init) => {
@@ -113,7 +115,7 @@ globalThis.fetch = async (url, init) => {
   if (url.startsWith("https://api.stripe.com/")) return stripeFetch(url, init);
   if (url === "https://api.anthropic.com/v1/messages") {
     const b = JSON.parse(init.body); lastAI.push({ headers: init.headers, body: b });
-    const out = b.output_config.format.schema.properties.topic ? aiReplies.report : b.output_config.format.schema.properties.ok ? { ok: true } : aiReplies.turn;
+    const out = b.output_config.format.schema.properties.topic ? aiReplies.report : b.output_config.format.schema.properties.ok ? { ok: true } : b.output_config.format.schema.properties.pattern ? aiReplies.help : aiReplies.turn;
     return new Response(JSON.stringify({ content: [{ type: "text", text: JSON.stringify(out) }], stop_reason: "end_turn", usage: { input_tokens: 1000, output_tokens: 100 } }));
   }
   if (/chat\/completions$/.test(url)) {

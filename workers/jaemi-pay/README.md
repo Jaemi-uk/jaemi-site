@@ -149,11 +149,20 @@ customer.subscription.deleted, invoice.paid, invoice.payment_failed.
 products, bundles, all-site pass, checkout, confirm, webhook signature, locked content, promo-code scopes,
 grants by email, path and CORS checks.
 
+## Lesson helper (B1)
+
+- `POST /v1/lesson/help {course, lesson, ask (1–200 chars, any language), lang}` (signed in) → `{en, zh, pattern, tip}` or `{refuse: true}`; `cached: true` when served from KV.
+  Claude Haiku 5.5 only (`HELP_MODEL`), low effort, 400 output tokens max, no fallback. Caps: `HELP_PER_DAY_PAID` 10 / `HELP_PER_DAY_FREE` 3 per learner a day (cache hits are free),
+  `HELP_CALLS_PER_MONTH` 1500 for everyone; free learners also count against the monthly overflow cap. Same bot check and block list as the mock.
+  Errors: 429 `help_daily_limit` / `help_monthly_limit` / `help_ai_cap`, 503 `help_unavailable` / `help_off`. Calls are logged as kind `help` in the AI log.
+  Cost: about 450 input + 150–300 output tokens ≈ $0.0002 a question (worst case at 400 output tokens $0.00025), so the monthly cap is at most ≈ $0.40.
+
 ## Mock exam voice and face (B1)
 
+- `GET /v1/voice?v=m|f&t=<text>` (no sign-in) → `audio/mpeg`: the teacher's voice for a course line. Only text whose SHA-256 is in the course allowlist `VOICE_ALLOW_URL` (default `https://jaemispace.com/lab/b1-speak/voice-ok.json`, an array of hex hashes) is voiced. Same KV cache and monthly cap as the mock voice. Used to record lesson lines once; the mp3s are kept with the page.
 - `POST /v1/mock/tts {text, voice:"m"|"f", rate:"-10%"|"0"|"+10%"}` → `audio/mpeg` (Azure Speech neural voices: m = en-GB-RyanNeural
   "Michael", f = en-GB-SoniaNeural "Helen"; change in admin > Setup). Send the `x-jaemi-mock-pass` header. Cached in KV by
-  SHA-256(provider + voice + rate + text). Caps count new audio only: `TTS_CHARS_PER_DAY` per learner (3000) and
+  SHA-256(provider + voice + rate + text). Caps count new audio only: `TTS_CHARS_PER_DAY` per free learner (3000), `TTS_CHARS_PER_DAY_PAID` per paying learner (3000 unless set), and
   `TTS_CHARS_PER_MONTH` overall (300000, well under Azure F0's free 500k a month; the whole SSML body is counted to be safe).
   Over a cap: 429 `tts_daily_limit` / `tts_monthly_limit`, and the page uses the device voice. Secret `AZURE_SPEECH_KEY`,
   var `AZURE_SPEECH_REGION` (uksouth).
@@ -176,7 +185,10 @@ The B1 page does this, in order:
 
 Default limits (admin > Abuse guard, ledger setting `guard`):
 - Free accounts: 3 mocks a month, 1 a day.
-- Paid accounts: 30 a month, 3 a day.
+- Reviewers: an admin grant whose note contains "reviewer" makes `GET /v1/me` return `reviewer: true` and `flags: ["reviewer"]` while it lasts (course pages then show test tools, such as typed answers in the B1 mock).
+- `POST /v1/mock/cancel` (with the mock pass): a mock that failed or was left at the start (no report, at most 3 answered examiner turns) is given back to the day and month counts (audit `mock.not_counted`); the pass ends either way. `GET /v1/mock/status` also returns `voice_chars_left` (the smaller of the learner's day and the site's month).
+- Measured cost: every finished mock writes `mock.measured` to the audit log (AI cost from token counts, new voice characters); admin > APIs shows the month's average per mock.
+- Paid accounts: 60 a month, 10 a day (with 400 AI turns and 12 AI reports a day). If admin > Abuse guard was ever saved, the saved numbers win: set them there too.
 - Free mocks from one IP: 6 a day across all accounts. The IP is stored only as a salted hash.
 
 Raising a limit, or switching the robot check off, needs the `confirm_raise_cap` tick.

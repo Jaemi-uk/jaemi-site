@@ -84,10 +84,10 @@ test("abuse guard: robot check at mock start, mock pass on every call, free 1 a 
     L.db.prepare("UPDATE counters SET n = 3 WHERE k = ?").run(`mock:mon:g1:${day().slice(0, 7)}`);
     L.db.prepare("DELETE FROM counters WHERE k = ?").run(`mock:day:g1:${day()}`);
     assert.equal((await call("POST", "/v1/mock/start", { auth: t, json: { turnstile: "ok-token" } })).body.error, "monthly_limit");
-    // a paying learner: 3 a day
+    // a paying learner: 10 a day
     await A("POST", "/v1/admin/grant", { uid: "g3", courses: ["b1"] });
     const t3 = await token("g3", "g3@example.com");
-    for (let i = 0; i < 3; i++) assert.equal((await call("POST", "/v1/mock/start", { auth: t3, json: { turnstile: "ok-token" }, headers: { "cf-connecting-ip": "198.51.100.3" } })).status, 200);
+    for (let i = 0; i < 10; i++) assert.equal((await call("POST", "/v1/mock/start", { auth: t3, json: { turnstile: "ok-token" }, headers: { "cf-connecting-ip": "198.51.100.3" } })).status, 200);
     assert.equal((await call("POST", "/v1/mock/start", { auth: t3, json: { turnstile: "ok-token" }, headers: { "cf-connecting-ip": "198.51.100.3" } })).body.error, "daily_limit");
     // voice needs the pass too
     assert.equal((await call("POST", "/v1/mock/tts", { auth: t3, json: { text: "Hello" } })).body.error, "mock_pass_needed");
@@ -172,4 +172,46 @@ test("admin APIs hub: every API listed with on/off, use and what it still needs"
   for (const id of ["pay", "enrol", "content", "mock", "examiner", "voice", "video", "reports", "admin"]) assert.ok(ids.includes(id), id);
   const voice = r.apis.find((a) => a.id === "voice"); assert.equal(voice.on, false); assert.deepEqual(voice.needs, ["AZURE_SPEECH_KEY"]);
   assert.equal(r.apis.find((a) => a.id === "examiner").on, true);
+});
+
+test("voice per learner a day: 3,000 characters for free and paid unless TTS_CHARS_PER_DAY_PAID is set", async () => {
+  const { ttsDayLimit } = await import("../src/media.js");
+  assert.equal(ttsDayLimit({}, false), 3000); assert.equal(ttsDayLimit({}, true), 3000);
+  assert.equal(ttsDayLimit({ TTS_CHARS_PER_DAY_PAID: "8000" }, true), 8000);
+});
+
+test("each finished mock logs its measured AI cost and voice characters", async () => {
+  await A("PUT", "/v1/admin/guard", { turnstile: false, confirm_raise_cap: true });
+  await A("POST", "/v1/admin/grant", { uid: "mm1", courses: ["b1"] });
+  const t = await token("mm1", "mm1@example.com");
+  const s = await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: { "cf-connecting-ip": "198.51.100.77" } });
+  assert.equal(s.status, 200, JSON.stringify(s.body));
+  const h = { "x-jaemi-mock-pass": s.body.mock_pass };
+  for (let i = 0; i < 2; i++) assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "I like cooking", phase: 1 }, headers: h })).status, 200);
+  const r = await call("POST", "/v1/examiner/report", { auth: t, json: { history: [{ r: "e", t: "Hello" }, { r: "c", t: "Hi" }] }, headers: h });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const ev = (await A("GET", "/v1/admin/audit?type=mock.measured&target=mm1")).body.events[0];
+  assert.ok(ev, "mock.measured logged");
+  // harness: 1000 in + 100 out tokens per call. 2 Haiku turns ($0.00015 each) + 1 Sonnet report ($0.003) = $0.0033
+  assert.equal(ev.data.ai_usd, 0.0033); assert.equal(ev.data.tier, "paid");
+});
+
+test("a mock that failed or was left at the start is given back; a real mock is not; status shows voice left", async () => {
+  await A("PUT", "/v1/admin/guard", { turnstile: false, confirm_raise_cap: true });
+  const t = await token("cx1", "cx1@example.com");
+  const ip = { "cf-connecting-ip": "198.51.100.88" };
+  const start = async () => (await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: ip })).body;
+  let s = await start(); assert.ok(s.mock_pass, JSON.stringify(s)); assert.equal(s.mocks_left_today, 0);
+  const c = await call("POST", "/v1/mock/cancel", { auth: t, json: {}, headers: { ...ip, "x-jaemi-mock-pass": s.mock_pass } });
+  assert.equal(c.body.refunded, true); assert.equal(c.body.mocks_left_today, 1);
+  // the pass has ended, and a second cancel can't give back twice
+  assert.equal((await call("POST", "/v1/mock/cancel", { auth: t, json: {}, headers: { ...ip, "x-jaemi-mock-pass": s.mock_pass } })).status, 403);
+  assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" }, headers: { "x-jaemi-mock-pass": s.mock_pass } })).body.error, "mock_pass_needed");
+  // a real mock (report made) stays counted
+  s = await start(); const h = { ...ip, "x-jaemi-mock-pass": s.mock_pass };
+  assert.equal((await call("POST", "/v1/examiner/report", { auth: t, json: { history: [{ r: "e", t: "Hello" }] }, headers: h })).status, 200);
+  const c2 = await call("POST", "/v1/mock/cancel", { auth: t, json: {}, headers: h });
+  assert.equal(c2.body.refunded, false); assert.equal(c2.body.mocks_left_today, 0);
+  const st = (await call("GET", "/v1/mock/status", { auth: t })).body;
+  assert.equal(typeof st.voice_chars_left, "number");
 });
