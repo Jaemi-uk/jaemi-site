@@ -71,6 +71,7 @@ export function stripeFetch(url, init = {}) {
   if (path === "/prices") { const lk = u.searchParams.getAll("lookup_keys[]"), act = u.searchParams.get("active"); return ok({ data: st.prices.filter((p) => (!lk.length || lk.includes(p.lookup_key)) && (act !== "true" || p.active)).map(withProd) }); }
   if (path === "/checkout/sessions" && method === "POST") {
     const price = st.prices.find((p) => p.id === f["line_items[0][price]"]);
+    if (!price || !price.active) return fail("resource_missing", "No such price or the price is archived.");
     const s = { id: "cs_test_" + (++st.n) + "abcdefghijk", object: "checkout.session", created: Math.floor(Date.now() / 1000), livemode: false, mode: f.mode, payment_intent: f.mode === "subscription" ? null : "pi_" + st.n,
       amount_subtotal: price.unit_amount, amount_total: price.unit_amount, total_details: { amount_discount: 0, amount_tax: 0 }, currency: price.currency, customer: "cus_" + st.n, url: "https://checkout.stripe.com/pay/x",
       client_reference_id: f.client_reference_id, customer_email: f.customer_email, metadata: { uid: f["metadata[uid]"], courses: f["metadata[courses]"], product: f["metadata[product]"], site: f["metadata[site]"] }, status: "open", payment_status: "unpaid", f };

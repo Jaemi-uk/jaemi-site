@@ -318,21 +318,27 @@ async function catalog(env, fresh, site) {
   return site && SITE_RE.test(site) ? { ...out, products: out.products.filter((x) => x.site === site) } : out;
 }
 
-async function priceFor(env, lookupKey) {
+// The price behind a lookup key. Kept in KV for 5 minutes so "Pay and start" skips one Stripe round trip;
+// admin product changes clear it, and checkout asks Stripe afresh if the kept price was refused.
+async function priceFor(env, lookupKey, fresh) {
   if (!/^[a-z0-9_]{2,60}$/.test(lookupKey || "")) throw err(400, "bad_product", "Unknown product.");
+  const ck = "cache:price:" + lookupKey;
+  if (!fresh) { const hit = await env.JPAY.get(ck, "json"); if (hit) return { ...hit, _cached: true }; }
   const r = await stripe(env, "GET", "/prices?active=true&expand[]=data.product&lookup_keys[]=" + encodeURIComponent(lookupKey));
   const p = r.data[0];
-  if (!p || !p.product || !p.product.active || !p.product.metadata.jaemi_courses) throw err(404, "bad_product", "Unknown product.");
-  return p;
+  if (!p || !p.product || !p.product.active || !p.product.metadata.jaemi_courses) { await env.JPAY.delete(ck); throw err(404, "bad_product", "Unknown product."); }
+  const keep = { id: p.id, recurring: p.recurring || null, unit_amount: p.unit_amount, currency: p.currency, product: { id: p.product.id, active: p.product.active, metadata: p.product.metadata } };
+  await env.JPAY.put(ck, JSON.stringify(keep), { expirationTtl: 300 });
+  return keep;
 }
+const forgetPrices = async (env) => { const l = await env.JPAY.list({ prefix: "cache:price:" }); await Promise.all(l.keys.map((k) => env.JPAY.delete(k.name))); };
 
 async function checkout(env, user, b) {
-  const price = await priceFor(env, b.product);
+  // Three independent look-ups at once (price, offers, what the learner already has) to keep "Pay and start" quick.
+  let [price, offs, acc] = await Promise.all([priceFor(env, b.product), offers(env), ledger(env).access({ uid: user.uid, paid_only: true })]); // a free-beta learner can still buy
   const courses = splitCourses(price.product.metadata.jaemi_courses);
   const site = price.product.metadata.jaemi_site || "education";
-  const offs = await offers(env);
   for (const c of courses) { const o = offs[c]; if (o && offerFor(o, user).mode === "closed") throw err(403, "closed", "This course can't be bought right now."); }
-  const acc = await ledger(env).access({ uid: user.uid, paid_only: true }); // a free-beta learner can still buy
   if (courses.every((c) => acc.all || acc.courses[c])) return { already: true, courses };
   const ret = safeReturn(env, b.return);
   const sep = ret.includes("?") ? "&" : "?";
@@ -358,7 +364,16 @@ async function checkout(env, user, b) {
       ? `我同意[條款](${env.TERMS_URL})，想即刻開始上堂。我明白開始之後，法定 14 日取消權會結束；不過 Jaemi 嘅 ${refundDays(env)} 日退款保證仍然有效。`
       : `I agree to the [Terms](${env.TERMS_URL}) and want access straight away. I understand the legal 14-day cancellation right ends once I start, but Jaemi's ${refundDays(env)}-day money-back promise still applies.`;
   }
-  const s = await stripe(env, "POST", "/checkout/sessions", f, { idem: "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000) });
+  const idem = "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000);
+  let s;
+  try { s = await stripe(env, "POST", "/checkout/sessions", f, { idem }); }
+  catch (e) {
+    if (!price._cached || !(e.status >= 400 && e.status < 500)) throw e;
+    // The kept price was changed in Stripe meanwhile: ask Stripe afresh and try once more.
+    price = await priceFor(env, b.product, true);
+    f["line_items[0][price]"] = price.id;
+    s = await stripe(env, "POST", "/checkout/sessions", f, { idem: idem + "_r" });
+  }
   return { url: s.url, id: s.id };
 }
 
@@ -779,7 +794,7 @@ async function adminProduct(env, b) {
   const pf = { product: prod.id, unit_amount: String(b.amount), currency: (b.currency || "gbp").toLowerCase(), lookup_key: b.lookup_key, transfer_lookup_key: "true" };
   if (b.interval) pf["recurring[interval]"] = b.interval;
   const price = await stripe(env, "POST", "/prices", pf);
-  await env.JPAY.delete("cache:catalog");
+  await env.JPAY.delete("cache:catalog"); await forgetPrices(env);
   return { product: b.lookup_key, stripe_product: prod.id, stripe_price: price.id, courses, site, price: fmtMoney(price.unit_amount, price.currency), recurring: b.interval || null };
 }
 
@@ -797,7 +812,7 @@ async function adminProductEdit(env, key, b) {
     await stripe(env, "POST", "/prices/" + p.id, { active: "false" });
     Object.assign(out, { old_price: fmtMoney(p.unit_amount, p.currency), new_price: fmtMoney(np.unit_amount, np.currency), stripe_price: np.id });
   }
-  await env.JPAY.delete("cache:catalog");
+  await env.JPAY.delete("cache:catalog"); await forgetPrices(env);
   return out;
 }
 
