@@ -185,6 +185,7 @@ The B1 page does this, in order:
 
 Default limits (admin > Abuse guard, ledger setting `guard`):
 - Free accounts: 3 mocks a month, 1 a day.
+- `POST /v1/mock/cancel` (with the mock pass): a mock that failed or was left at the start (no report, at most 3 answered examiner turns) is given back to the day and month counts (audit `mock.not_counted`); the pass ends either way. `GET /v1/mock/status` also returns `voice_chars_left` (the smaller of the learner's day and the site's month).
 - Measured cost: every finished mock writes `mock.measured` to the audit log (AI cost from token counts, new voice characters); admin > APIs shows the month's average per mock.
 - Paid accounts: 60 a month, 10 a day (with 400 AI turns and 12 AI reports a day). If admin > Abuse guard was ever saved, the saved numbers win: set them there too.
 - Free mocks from one IP: 6 a day across all accounts. The IP is stored only as a salted hash.
