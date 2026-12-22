@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, kind T
 CREATE TABLE IF NOT EXISTS idem (k TEXT PRIMARY KEY, at TEXT, body TEXT);
 CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT, updated TEXT, by TEXT);
 CREATE TABLE IF NOT EXISTS blocks (uid TEXT PRIMARY KEY, at TEXT NOT NULL, actor TEXT, reason TEXT);
+CREATE TABLE IF NOT EXISTS usage (uid TEXT NOT NULL, course TEXT NOT NULL, kind TEXT NOT NULL, item TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (uid, course, kind, item));
 `;
 
 const iso = (t) => new Date(t).toISOString();
@@ -351,6 +352,7 @@ export class Ledger {
       access: uid ? this.access({ uid }) : null, ents,
       orders: this.all("SELECT * FROM orders WHERE " + (uid ? "uid = ?" : "email = ?") + " ORDER BY created DESC", uid || email || ""),
       subscriptions: uid ? this.all("SELECT * FROM subs WHERE uid = ?", uid) : [],
+      usage: uid ? this.all("SELECT course, kind, item, at FROM usage WHERE uid = ? ORDER BY at DESC LIMIT 200", uid) : [],
       events: this.all("SELECT seq, at, actor, type, target, data FROM events WHERE target IN (?, ?) OR data LIKE ? ORDER BY seq DESC LIMIT 100", uid || "-", email || "-", email ? "%" + email + "%" : "-").map((r) => ({ ...r, data: P(r.data, {}) })),
     };
   }
@@ -385,6 +387,15 @@ export class Ledger {
     return { n };
   }
   peek(a) { const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key); return { n: c && c.exp > this.t() ? c.n : 0 }; }
+
+  /* ---------- what a buyer has used (for the money-back promise) ---------- */
+  // One row per paid lesson opened / full mock finished; the first time counts. {uid, course, kind: "lesson"|"mock", item}
+  useRecord(a) { return { added: this.run("INSERT OR IGNORE INTO usage (uid, course, kind, item, at) VALUES (?,?,?,?,?)", a.uid, a.course, a.kind, String(a.item).slice(0, 80), this.t()) > 0 }; }
+  // {uid, course?, since?} -> {lessons, mocks, rows}
+  usage(a) {
+    const rows = this.all("SELECT course, kind, item, at FROM usage WHERE uid = ?" + (a.course ? " AND course = ?" : "") + (a.since ? " AND at >= ?" : "") + " ORDER BY at", a.uid, ...(a.course ? [a.course] : []), ...(a.since ? [a.since] : []));
+    return { lessons: rows.filter((r) => r.kind === "lesson").length, mocks: rows.filter((r) => r.kind === "mock").length, rows };
+  }
 
   /* ---------- abuse guard: blocked accounts and top users ---------- */
   block(a) {

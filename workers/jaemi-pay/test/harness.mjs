@@ -133,7 +133,7 @@ globalThis.fetch = async (url, init) => {
 };
 
 export function makeEnv(extra = {}) {
-  const env = { JPAY: kv(), STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", ADMIN_KEY: "admin-key-for-tests-0123456789", FIREBASE_PROJECT: PROJECT, ANTHROPIC_API_KEY: "sk-ant-test", TURNS_PER_DAY_FREE: "3",
+  const env = { JPAY: kv(), STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", ADMIN_KEY: "admin-key-for-tests-0123456789", FIREBASE_PROJECT: PROJECT, ANTHROPIC_API_KEY: "sk-ant-test", TURNS_PER_DAY_FREE: "3", TERMS_URL: "https://jaemispace.com/education/course-terms/",
     AI: { calls: [], async run(model, input) { this.calls.push({ model, input }); const isReport = !!input.response_format.json_schema.properties.topic; return { response: isReport ? { topic: { grade: "C", why_zh: "a", flags: [] }, conversation: { grade: "C", why_zh: "b", flags: [] }, summary_zh: "s", corrections: [], fixes: [], model_answers: [] } : { say: "Free AI here.", action: "follow_up", relevance: "on_topic", issue: "", asked_examiner: false } }; } },
     ...extra };
   const L = fakeLedger(env); env.LEDGER = L.ns; env._ledger = L;

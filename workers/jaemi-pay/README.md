@@ -214,17 +214,28 @@ Until the secret is set, mocks start without the robot check, but they are still
 
 ## Refunds and the 14-day cancellation right (UK)
 
-`REFUND_DAYS` (wrangler.jsonc) is Jaemi's own money-back promise in days; `"0"` means none. Then, for one-off courses:
+For one-off courses (Jaemi's decision, 22 Dec 2026):
 - Checkout refuses to start until `TERMS_URL` is set (error `terms_needed`), so no sale happens without the tick.
 - One required tick at Stripe Checkout: the buyer agrees to the terms, asks for access to start straight away, and
   acknowledges losing the 14-day right to cancel once access starts (Consumer Contracts Regulations 2013, reg. 37).
-- Confirmation on a durable medium: Stripe emails a paid invoice whose description and footer repeat both, plus the
+  The same tick states Jaemi Space's own money-back promise and its conditions (below).
+- Confirmation on a durable medium: Stripe emails a paid invoice whose description and footer repeat all of it, plus the
   Consumer Rights Act line for faulty content (`invoice_creation`; Stripe charges 0.4% per sale, capped at $2, so about
   8p on £19.99; `CONSENT_INVOICE=false` turns it off, but then the confirmation must be sent another way). Turn on
   Stripe > Settings > Customer emails > Successful payments.
-- The ticked consent is kept with the order in the audit log (`order.consent`).
-- Learners can't refund themselves (`no_self_refund`); Jaemi can still refund any order from admin > Orders.
-With `REFUND_DAYS` above 0 the tick mentions the promise, there is no invoice, and the self-refund button works as before.
+- The ticked consent is kept with the order in the audit log (`order.consent`, version `c2-2026-12-promise5`).
+- **Money-back promise** (voluntary): `REFUND_DAYS` days after purchase (`"5"`), only if the buyer has opened no more
+  than `REFUND_MAX_LESSONS` paid lessons (`"2"`) and finished no more than `REFUND_MAX_MOCKS` full mock exams (`"0"`).
+  `GET /v1/purchases` gives each purchase `refundable`, `refund_until`, `used {lessons, mocks}` and `refund_note`;
+  `POST /v1/refund` refuses with `too_late` or `used` (logged as `refund.refused`). `REFUND_DAYS "0"` = no promise.
+- Jaemi can still refund any order from admin > Orders (for example a faulty course), whatever the promise says.
+
+What counts as used:
+- **Paid lesson opened**: the course page calls `POST /v1/usage {course, lesson}` when a learner with paid access opens a
+  paid lesson (not the free ones). Recorded once per lesson; ignored (`recorded: false`) without paid access.
+- **Full mock**: recorded by the Worker when a paying learner's mock report is made (`/v1/examiner/report`). A mock
+  ended early with no report doesn't count.
+- Admin shows it: Customers > "What they've used", and each order's "Money-back promise" box (lessons, mocks, end date).
 
 ## Enrol: one flow for free (beta) and paid courses
 

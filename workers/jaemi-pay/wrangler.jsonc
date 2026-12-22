@@ -25,12 +25,15 @@
     "TURNSTILE_HOSTNAMES": "jaemispace.com,www.jaemispace.com",
     // Azure Speech (examiner voice). The key is the secret AZURE_SPEECH_KEY.
     "AZURE_SPEECH_REGION": "uksouth",
-    // Course terms page. Checkout shows the required consent tick only when this is set; with REFUND_DAYS 0,
-    // sales stay paused until it is. Set it here (a deploy replaces variables set in the dashboard).
+    // Course terms page. Checkout shows the required consent tick only when this is set; one-off sales stay
+    // paused until it is. Set it here (a deploy replaces variables set in the dashboard).
     "TERMS_URL": "",
-    // Jaemi's own money-back promise in days. "0" = none: buyers give up the 14-day cancellation right at checkout
-    // (express request + acknowledgement) and get it confirmed on the emailed invoice (Stripe: 0.4% per sale, max $2).
-    "REFUND_DAYS": "0"
+    // Buyers give up the 14-day cancellation right at checkout (express request + acknowledgement), confirmed on the
+    // emailed invoice (Stripe: 0.4% per sale, max $2). On top, Jaemi Space's own money-back promise (Jaemi 22 Dec):
+    // REFUND_DAYS days, only if no more than REFUND_MAX_LESSONS paid lessons opened and REFUND_MAX_MOCKS full mocks taken.
+    "REFUND_DAYS": "5",
+    "REFUND_MAX_LESSONS": "2",
+    "REFUND_MAX_MOCKS": "0"
   }
   // Secrets (Jaemi adds them in Cloudflare): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, ANTHROPIC_API_KEY.
   // Optional: OPENAI_API_KEY, GEMINI_API_KEY, MISTRAL_API_KEY, GROQ_API_KEY, DEEPSEEK_API_KEY, XAI_API_KEY, OPENROUTER_API_KEY,
