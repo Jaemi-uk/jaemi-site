@@ -124,7 +124,7 @@ export async function examinerReport(env, user, b, paid) {
   return r;
 }
 
-export const dailyLimit = (env, kind, paid) => kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 6) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 200) : +(env.TURNS_PER_DAY_FREE || 40));
+export const dailyLimit = (env, kind, paid) => kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 15) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 600) : +(env.TURNS_PER_DAY_FREE || 40));
 
 // Daily limits so a bill can't run away: an atomic counter per member per day in the ledger.
 export async function spendGuard(env, user, kind, paid) {

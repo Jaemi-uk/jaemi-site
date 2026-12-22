@@ -19,7 +19,7 @@ import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
-import { mockTts, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
+import { mockTts, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
 
 export { Ledger };
 
@@ -108,7 +108,7 @@ async function route(req, env, url, ctx) {
     await guardCheck(env, req, user);
     const b = await body(req);
     try {
-      if (p === "/v1/mock/tts") return await mockTts(env, user, b);
+      if (p === "/v1/mock/tts") return await mockTts(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }));
       return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
     } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
   }
@@ -193,7 +193,7 @@ async function mockStatus(env, req, user, courseQ) {
     if (ai === "simple" && !reason) reason = "no_ai_available";
   }
   const ttsDay = (await L.peek({ key: `tts:${user.uid}:${today}` })).n, ttsMonth = (await L.peek({ key: `tts:all:${month}` })).n;
-  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < +(env.TTS_CHARS_PER_DAY || 3000) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
+  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < ttsDayLimit(env, paid) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
   const g = await mockAllowance(env, req, user, paid);
   let can_start = true, why_not = "";
   if (g.blocked) { can_start = false; why_not = "account_blocked"; }

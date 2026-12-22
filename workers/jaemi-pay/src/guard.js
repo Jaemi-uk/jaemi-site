@@ -25,7 +25,7 @@ const dayBefore = (d, n) => new Date(Date.parse(d + "T00:00:00Z") - n * 86400000
 
 // Defaults agreed 21 Dec (Jaemi asked for conservative numbers; all editable in admin).
 export const GUARD_DEFAULTS = {
-  mocks: { free: { month: 3, day: 1 }, paid: { month: 30, day: 3 } },
+  mocks: { free: { month: 3, day: 1 }, paid: { month: 200, day: 10 } }, // paid raised 22 Dec (Jaemi): 10 a day
   ip_mocks_per_day: 6, // free mocks from one IP per day, all accounts together
   turnstile: true, // takes effect once the TURNSTILE_SECRET_KEY secret is set
   require_mock_pass: true, // examiner/tts/simli calls must belong to a started mock
