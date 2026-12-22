@@ -1,0 +1,55 @@
+// Recorded examiner lines (B1 mock). The AI picks these by id, so the page can play recordings of the exact words
+// and only the short "own" part of a turn needs live voice. Every text here is recorded in both voices
+// (lab/b1-speak/audio/{m,f}, AUDIO map); change a text = record it again.
+export const OPEN = {
+  o1: "I see.", o2: "OK.", o3: "Right.", o4: "Thank you.", o5: "Good.", o6: "Interesting.",
+  o7: "That sounds lovely.", o8: "That sounds interesting.", o9: "That sounds like fun.", o10: "That sounds difficult.",
+  o11: "Oh, really?", o12: "How nice.", o13: "That's great.", o14: "Lovely.", o15: "I understand.", o16: "Fair enough.",
+  o17: "Oh, I'm sorry to hear that.", o18: "Oh, that's a shame.", o19: "That must be nice.", o20: "That's interesting.",
+  o21: "Sorry, I didn't quite follow that.", o22: "Let me ask that again.", o23: "Take your time.",
+  o24: "That isn't a suitable answer for the exam.",
+  o25: "Answers like that are not acceptable in the exam. Please answer the question properly.",
+  o26: "Please keep your language polite in the exam.", o27: "You've already said that.",
+  o28: "Thank you for telling me.", o29: "Let's move on.", o30: "Let's talk about something else now.",
+  o31: "That's fine.", o32: "Good question.",
+};
+export const FOLLOW = {
+  f1: "Why?", f2: "Why is that?", f3: "Can you tell me more about that?", f4: "What happened next?", f5: "When was that?",
+  f6: "Who did you go with?", f7: "How did you feel about it?", f8: "How long have you done that?", f9: "How often do you do that?",
+  f10: "What did you like most about it?", f11: "What was the best part?", f12: "Would you like to do it again?", f13: "Where was that?",
+  f14: "What do you usually do there?", f15: "Is it popular in your country?", f16: "How is it different in your country?",
+  f17: "What are you going to do next time?", f18: "Have you ever done that before?", f19: "Do you prefer that or something else?",
+  f20: "What do you think about that?", f21: "Is that easy or difficult?", f22: "Can you give me an example?", f23: "Why do you like it?",
+  f24: "How did you get there?", f25: "What was the weather like?", f26: "Was it expensive?", f27: "Who taught you?",
+  f28: "Do your friends like it too?", f29: "What do you like about it?", f30: "How did it start?", f31: "What will you do in the future?",
+  f32: "Could you tell me a bit more?", f33: "Please answer this question.",
+};
+export const CLOSE = {
+  c1: "I'm going to stop the exam here. Thank you.",
+  c2: "Thank you. That's the end of this part.",
+  c3: "Is there anything you'd like to ask me?",
+  c4: "Please talk to someone you trust today.",
+};
+export const ALL_LINES = [...Object.values(OPEN), ...Object.values(FOLLOW), ...Object.values(CLOSE)];
+const list = (o) => Object.entries(o).map(([k, v]) => `${k} "${v}"`).join("; ");
+export const LINE_MENU = `Openers (open): ${list(OPEN)}.\nFollow-up questions (line): ${list(FOLLOW)}.\nClosing lines (line): ${list(CLOSE)}.`;
+
+// The last question the examiner asked (its last sentence ending in "?"), to ask it again word for word.
+export function lastQuestion(hist, fallback) {
+  for (let i = hist.length - 1; i >= 0; i--) {
+    if (hist[i].r !== "e") continue;
+    const qs = String(hist[i].t).match(/[^.?!]+\?/g);
+    if (qs) return qs[qs.length - 1].trim();
+  }
+  return fallback || "";
+}
+// Builds what the examiner says from the AI's choices: opener + own words + line. Old-style answers with "say" pass through.
+export function composeSay(out, b, hist) {
+  if (!out || typeof out !== "object" || !("line" in out || "open" in out)) return out;
+  const own = String(out.own || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 25).join(" ");
+  const line = out.line === "planned" ? String(b.next || "").trim() : out.line === "last" ? lastQuestion(hist, b.next) : FOLLOW[out.line] || CLOSE[out.line] || "";
+  const parts = [OPEN[out.open] || "", own, line].filter(Boolean);
+  const say = parts.join(" ") || "Could you tell me a bit more?";
+  const { open, own: _o, line: _l, ...rest } = out;
+  return { ...rest, say };
+}

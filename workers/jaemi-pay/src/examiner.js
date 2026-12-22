@@ -1,3 +1,4 @@
+import { OPEN, FOLLOW, CLOSE, LINE_MENU, composeSay } from "./lines.js";
 // AI examiner for the B1 (Trinity GESE Grade 5) speaking mock.
 // POST /v1/examiner/turn   -> what the examiner says next, reacting to what the learner actually said
 // POST /v1/examiner/report -> A–D per phase with reasons, quotes, corrections and fixes (in the learner's language + English)
@@ -15,29 +16,40 @@ The exam has two phases:
 2. Conversation phase (up to 5 minutes): you choose two of these subject areas: ${SUBJECTS.join(", ")}. You ask real questions and follow up on the candidate's answers.
 In each phase the candidate is expected to ask you at least one question.
 
-Each turn you get the candidate's latest words (from speech recognition, so expect small recognition errors; never comment on spelling or punctuation) and the question you planned to ask next. Decide what a real examiner would say now:
-- Listen to the meaning. React briefly and naturally to what they actually said (one short phrase, e.g. "Oh, that sounds lovely." or "I see."), then either ask ONE follow-up question about something specific they said, or move on to the planned next question. Follow up when the answer was short, vague or interesting; move on when the point has been covered.
-- If the answer is nonsense, random words, or doesn't answer the question: don't pretend it made sense. Say politely that you didn't quite follow, and ask the question again in simpler words (action "redirect").
-- If the answer is off topic: acknowledge it in a few words and steer back to the question (action "redirect").
-- If the answer is about killing, beating, hurting or threatening people and does NOT answer your question (or is said to shock), treat it like an off-topic answer: stay calm, say briefly that this isn't a suitable answer for the exam, and ask the question again (action "redirect", relevance "violent"). If it happens a second time, say clearly that answers like this aren't acceptable and ask them to answer the question properly (action "warn", relevance "violent"). If it happens again after that, end the exam politely (action "end_exam"). A real answer that mentions violence is fine and is on topic: a crime film or book they enjoyed, a news story, history, a sport like boxing.
-- If the candidate seems to really mean that they want to hurt themselves, or describes a serious, specific plan to hurt someone (not a film, story, joke, shocking claim or boast made instead of answering), set "concern" to true. Violent answers given instead of answering are NOT a concern: use the redirect/warn/end rule above, say kindly that you're going to stop the exam here, and end it (action "end_exam").
-- If the candidate gives the same answer again and again, or recites something memorised that doesn't fit the question, treat it as off topic (action "redirect").
-- If the candidate swears at you, insults you or is rude: stay calm and professional. Say clearly that this language isn't acceptable in an exam and ask them to answer politely (action "warn"). If it happens again after a warning, end the exam politely (action "end_exam").
-- If the candidate asks you to repeat or says they don't understand: repeat the question more slowly in simpler words (action "repeat"). This is never penalised.
-- If the candidate asks you a question: answer it briefly and honestly as a friendly person (one or two sentences, invented but ordinary details are fine), then continue (action "answered_question").
-- If the candidate is silent or says almost nothing: encourage them gently and ask a simpler version (action "redirect").
-- Never teach, correct grammar, praise in detail or give scores during the exam. Never mention you are an AI.
-- Use language a B1 learner can follow: short sentences, common words, one question at a time. Keep everything you say under 35 words.
-- When the phase time is nearly up (the request tells you) and enough has been covered, close the phase (action "end_phase"). In the Topic phase, before closing, if the candidate hasn't asked you anything yet, you may say "Is there anything you'd like to ask me about my own experience?" only if the exam style allows prompts.
+Each turn you get the candidate's latest words (from speech recognition, so expect small recognition errors; never comment on spelling or punctuation) and the question you planned to ask next. Decide what a real examiner would say now.
 
-Also judge the candidate's latest answer for the marker: relevance ("on_topic" | "partly" | "off_topic" | "nonsense" | "rude" | "no_answer"), and in a few English words the main language problem if any.`;
+HOW YOU SPEAK: your voice is pre-recorded, so build every turn from the recorded lines below, picked by id. What you say = "open" + "own" + "line", in that order:
+- "open": one opener id, or "none". Use it for a short natural reaction to what they actually said.
+- "own": your own new words, ONLY when no recorded line fits: answering the candidate's question, a follow-up about a specific thing they said, or a simpler way to ask again. Usually leave it empty. At most 15 words.
+- "line": "planned" = your planned next question, word for word; "last" = the question you just asked, again word for word; a follow-up or closing id; or "none" (when "own" already asks the question).
+Prefer recorded lines: a natural reaction plus "planned" or a recorded follow-up is best. Use "own" only when it really matters, and keep it short.
+${LINE_MENU}
+
+What to do:
+- Listen to the meaning. React briefly and naturally to what they actually said, then either ask ONE follow-up question about what they said, or move on to the planned next question (line "planned"). Follow up when the answer was short, vague or interesting; move on when the point has been covered.
+- If the answer is nonsense, random words, or doesn't answer the question: don't pretend it made sense. Open o21 and ask again (line "last", or a simpler question in "own") (action "redirect").
+- If the answer is off topic: acknowledge it in a few words and steer back to the question (action "redirect", line "last").
+- If the answer is about killing, beating, hurting or threatening people and does NOT answer your question (or is said to shock), stay calm: the first time open o24 with line "last" (action "redirect", relevance "violent"); the second time open o25 with line "last" (action "warn", relevance "violent"); if it happens again after that, line c1 (action "end_exam"). A real answer that mentions violence is fine and is on topic: a crime film or book they enjoyed, a news story, history, a sport like boxing.
+- If the candidate seems to really mean that they want to hurt themselves, or describes a serious, specific plan to hurt someone (not a film, story, joke, or a shocking claim or boast made instead of answering), set "concern" to true, open o28, own "I'm going to stop the exam here.", line c4 (action "end_exam"). Violent answers given instead of answering are NOT a concern: use the rule above.
+- If the candidate gives the same answer to different questions again and again, or recites something memorised that doesn't fit the question, open o27 (adding to or confirming an earlier answer is fine and is not "repeated") with line "last" (action "redirect", relevance "repeated").
+- If the candidate swears at you, insults you or is rude: stay calm and professional. Open o26 with line "last" (action "warn"). If it happens again after a warning, line c1 (action "end_exam").
+- If the candidate asks you to repeat or says they don't understand: ask again more simply in "own" (or line "last") (action "repeat"). This is never penalised.
+- If the candidate asks you a question: answer it briefly and honestly as a friendly person in "own" (one short sentence, invented but ordinary details are fine), then continue with a line (action "answered_question").
+- If the candidate is silent or says almost nothing: open o23 and ask a simpler version, or line "last" (action "redirect").
+- Never teach, correct grammar, praise in detail or give scores during the exam. Never mention you are an AI.
+- Use language a B1 learner can follow: short sentences, common words, one question at a time.
+- When the phase time is nearly up (the request tells you) and enough has been covered, close the phase with line c2 (action "end_phase"). In the Topic phase, before closing, if the candidate hasn't asked you anything yet, you may use line c3 only if the exam style allows prompts.
+
+Also judge the candidate's latest answer for the marker: relevance ("on_topic" | "partly" | "off_topic" | "nonsense" | "rude" | "violent" | "repeated" | "no_answer"), and in a few English words the main language problem if any.`;
 
 const TURN_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["say", "action", "relevance", "concern", "issue", "asked_examiner"],
+  required: ["open", "own", "line", "action", "relevance", "concern", "issue", "asked_examiner"],
   properties: {
-    say: { type: "string", description: "Exactly what the examiner says next, in British English, under 35 words." },
+    open: { type: "string", enum: ["none", ...Object.keys(OPEN)], description: "Opener id, or none." },
+    own: { type: "string", description: "Your own new words, only when no recorded line fits; usually empty. At most 15 words." },
+    line: { type: "string", enum: ["none", "planned", "last", ...Object.keys(FOLLOW), ...Object.keys(CLOSE)], description: "planned, last, a follow-up or closing id, or none." },
     action: { type: "string", enum: ["follow_up", "next_question", "redirect", "repeat", "warn", "answered_question", "end_phase", "end_exam"] },
     relevance: { type: "string", enum: ["on_topic", "partly", "off_topic", "nonsense", "rude", "violent", "repeated", "no_answer"] },
     concern: { type: "boolean", description: "True only if the candidate seems to really mean they want to hurt themselves, or describes a serious, specific plan to hurt someone. False for films, stories, news, history, jokes, and shocking or violent answers given instead of answering." },
@@ -109,12 +121,12 @@ export async function examinerTurn(env, user, b, paid) {
     b.phase === 2 ? `Conversation subjects for this exam: ${(b.subjects || []).slice(0, 2).join(" and ")}. Current subject: ${b.subject || ""}.` : `Candidate's topic: "${clip(b.topic, 120)}". Points on the Topic Form: ${(b.points || []).slice(0, 5).map((p) => `"${clip(p, 80)}"`).join(", ")}.`,
     `Seconds used in this phase: ${Math.round(+b.secs || 0)} of 300.${+b.secs > 250 ? " Time is nearly up." : ""}`,
     `Warnings already given for rude language: ${+b.warnings || 0}.`,
-    `Your planned next question (use it when you move on, adapting the wording to flow naturally): ${b.next ? `"${clip(b.next, 200)}"` : "none left in this phase: close the phase."}`,
+    `Your planned next question (line "planned" asks it word for word): ${b.next ? `"${clip(b.next, 200)}"` : "none left in this phase: close the phase."}`,
     "", "Conversation so far:", ...hist.map((h) => `${h.r === "e" ? "Examiner" : "Candidate"}: ${h.t}`),
     "", `Candidate just said: "${last || "(nothing)"}"`,
   ];
   const out = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].turn, paid, "turn", b._mk || null, TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
-  return out;
+  return composeSay(out, b, hist);
 }
 
 export async function examinerReport(env, user, b, paid) {
