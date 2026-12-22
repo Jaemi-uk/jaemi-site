@@ -12,13 +12,14 @@
 // Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, cancelMock, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { lessonHelp } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
-import { mockTts, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
+import { mockTts, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
 
 export { Ledger };
 
@@ -69,7 +70,8 @@ async function route(req, env, url, ctx) {
   if (p.startsWith("/v1/admin/")) return admin(req, env, url, p.slice(10), m);
 
   const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
-  if (of && m === "GET") return json(await offer(env, of[1]));
+  if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null));
+  if (p === "/v1/voice" && m === "GET") { botCheck(req); return lessonVoice(env, url); }
   const user = await requireUser(req, env);
   if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
   if (p === "/v1/me" && m === "GET") return json(await me(env, user));
@@ -85,7 +87,12 @@ async function route(req, env, url, ctx) {
     await guardCheck(env, req, user);
     try {
       await spendGuard(env, user, kind, paid);
-      return json(kind === "turn" ? await examinerTurn(env, user, b, paid) : await examinerReport(env, user, b, paid));
+      b._mk = mockKey(req);
+      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await ledger(env).take({ key: "mt:" + b._mk, limit: 1e9, ttl_s: 86400 }); return json(out); }
+      const rep = await examinerReport(env, user, b, paid);
+      if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
+      await mockMeasured(env, user, b._mk, paid);
+      return json(rep);
     } catch (e) {
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
       if (e.code === "daily_limit") await capHit(env, null, user, kind, "day");
@@ -96,13 +103,19 @@ async function route(req, env, url, ctx) {
       throw e;
     }
   }
+  if (p === "/v1/lesson/help" && m === "POST") {
+    const b = await body(req);
+    return json(await lessonHelp(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
+  }
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
+  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);
     const b = await body(req);
     try {
-      if (p === "/v1/mock/tts") return await mockTts(env, user, b);
+      b._mk = mockKey(req);
+      if (p === "/v1/mock/tts") return await mockTts(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }));
       return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
     } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
   }
@@ -121,10 +134,19 @@ function offerState(o, now = Date.now()) {
   const mode = o.mode === "free_beta" && end > now ? "free_beta" : o.mode === "closed" ? "closed" : "paid";
   return { mode, beta_until: mode === "free_beta" ? new Date(end).toISOString() : null };
 }
-async function offer(env, course) {
+// Private preview: a paid offer with a "preview" list of member emails is open to those signed-in, verified
+// members only; to everyone else it looks closed (offer, enrol and a direct checkout all refuse).
+const previewList = (o) => (Array.isArray(o && o.preview) ? o.preview : []).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
+const inPreview = (o, user) => !!(user && user.email && user.verified && previewList(o).includes(String(user.email).toLowerCase()));
+function offerFor(o, user) {
+  const st = offerState(o);
+  if (st.mode !== "closed" && previewList(o).length && !inPreview(o, user)) return { mode: "closed", beta_until: null };
+  return { ...st, preview: previewList(o).length ? true : undefined };
+}
+async function offer(env, course, user = null) {
   const o = (await offers(env))[course];
   if (!o) throw err(404, "no_offer", "This course is not open yet.");
-  const st = offerState(o);
+  const st = offerFor(o, user);
   let price = null;
   if (st.mode === "paid" && o.product) { try { const c = await catalog(env, false); const row = c.products.find((x) => x.product === o.product); price = row ? row.price : null; } catch { price = null; } }
   // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
@@ -135,7 +157,7 @@ async function enrol(env, req, user, b) {
   if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
   const o = (await offers(env))[course];
   if (!o) throw err(404, "no_offer", "This course is not open yet.");
-  const L = ledger(env), st = offerState(o);
+  const L = ledger(env), st = offerFor(o, user);
   if (await L.has({ uid: user.uid, course, paid_only: true })) return { ok: true, entitled: true, mode: "paid", already: true };
   if (st.mode === "closed") throw err(403, "closed", "Enrolment for this course is closed right now.");
   if (st.mode === "free_beta") {
@@ -178,16 +200,33 @@ async function mockStatus(env, req, user, courseQ) {
     if (ai === "simple" && !reason) reason = "no_ai_available";
   }
   const ttsDay = (await L.peek({ key: `tts:${user.uid}:${today}` })).n, ttsMonth = (await L.peek({ key: `tts:all:${month}` })).n;
-  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < +(env.TTS_CHARS_PER_DAY || 3000) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
+  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < ttsDayLimit(env, paid) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
   const g = await mockAllowance(env, req, user, paid);
   let can_start = true, why_not = "";
   if (g.blocked) { can_start = false; why_not = "account_blocked"; }
   else if (g.mocks_left_month <= 0) { can_start = false; why_not = "monthly_limit"; resets.push(nextMonth()); }
   else if (g.mocks_left_today <= 0) { can_start = false; why_not = "daily_limit"; resets.push(nextMidnight()); }
   else if (g.ip_full) { can_start = false; why_not = "ip_daily_limit"; resets.push(nextMidnight()); }
-  return { ai, tts, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
+  const voice_chars_left = env.AZURE_SPEECH_KEY ? Math.max(0, Math.min(ttsDayLimit(env, paid) - ttsDay, +(env.TTS_CHARS_PER_MONTH || 300000) - ttsMonth)) : 0;
+  return { ai, tts, voice_chars_left, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
     reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
     can_start, why_not, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
+}
+
+/* ---------------- measured cost of each mock ----------------
+   Every examiner call adds its cost to mc:<mock> and every new voice clip its characters to mv:<mock> (the mock is
+   identified by a hash of its mock pass). When the report is made, the totals are written to the audit log
+   (mock.measured) and added to this month's counters, so admin > APIs shows the real average per finished mock. */
+async function mockMeasured(env, user, mk, paid) {
+  if (!mk) return;
+  try {
+    const L = ledger(env), m = new Date().toISOString().slice(0, 7);
+    const usd = (await L.peek({ key: "mc:" + mk })).n, chars = (await L.peek({ key: "mv:" + mk })).n;
+    await L.take({ key: `mstat:n:${m}`, limit: 1e12, ttl_s: 400 * 86400 });
+    if (usd) await L.take({ key: `mstat:usd:${m}`, amount: usd, limit: 1e15, ttl_s: 400 * 86400 });
+    if (chars) await L.take({ key: `mstat:chars:${m}`, amount: chars, limit: 1e15, ttl_s: 400 * 86400 });
+    await L.log({ actor: "user:" + user.uid, type: "mock.measured", target: user.uid, data: { tier: paid ? "paid" : "free", ai_usd: +(usd / 1e6).toFixed(4), voice_chars: chars } });
+  } catch (e) { console.error("mockMeasured", e.message); }
 }
 
 /* ---------------- admin > APIs: every Jaemi API in one place, with on/off and this month's use ---------------- */
@@ -206,7 +245,8 @@ async function apiHub(env, L) {
     g("mock", "Mock exam (start, status, abuse guard)", f.ledger, "Counts mocks, robot check, per-IP caps, blocks.", ["GET /mock/status", "POST /mock/start"],
       [["Robot check", env.TURNSTILE_SECRET_KEY && guard.turnstile ? "on" : "off"], ["Free / paid mocks a month", guard.mocks.free.month + " / " + guard.mocks.paid.month]], ["TURNSTILE_SECRET_KEY (robot check)"]),
     g("examiner", "AI examiner", f.anthropic || f.workers_ai, "Live examiner turns and the final report, any of 13 AI providers with fallback.", ["POST /examiner/turn", "POST /examiner/report"],
-      [["AI calls this month", sum((r) => r.tier !== "mock").calls], ["Errors", sum((r) => r.tier !== "mock").errors], ["Cost this month", "$" + (sum((r) => r.tier !== "mock").cost_micros / 1e6).toFixed(2)], ["Simple examiner days", await peek("simple:" + day) ? "today: yes" : "today: no"]], ["ANTHROPIC_API_KEY or Cloudflare AI"]),
+      [["AI calls this month", sum((r) => r.tier !== "mock").calls], ["Errors", sum((r) => r.tier !== "mock").errors], ["Cost this month", "$" + (sum((r) => r.tier !== "mock").cost_micros / 1e6).toFixed(2)], ["Simple examiner days", await peek("simple:" + day) ? "today: yes" : "today: no"],
+       ["Measured per finished mock (this month)", await (async () => { const n = await peek("mstat:n:" + month); return n ? "$" + ((await peek("mstat:usd:" + month)) / 1e6 / n).toFixed(3) + " AI, " + Math.round((await peek("mstat:chars:" + month)) / n).toLocaleString("en-GB") + " voice characters (" + n + " mocks)" : "no finished mocks yet"; })()]], ["ANTHROPIC_API_KEY or Cloudflare AI"]),
     g("voice", "Examiner voice (Azure Speech)", !!env.AZURE_SPEECH_KEY, "British examiner voices, cached; device voice when over the cap.", ["POST /mock/tts"],
       [["Characters this month", media.tts.used.toLocaleString("en-GB") + " / " + media.tts.cap.toLocaleString("en-GB") + " (" + media.tts.pct + "%)"]], ["AZURE_SPEECH_KEY"]),
     g("video", "Examiner video (Simli)", f.simli && (await L.getSetting({ k: "simli_enabled" })) === true, "Lip-synced examiner face. Off until payments start.", ["POST /mock/simli-session"],
@@ -246,7 +286,8 @@ async function migrateLegacy(env, actor = "system") {
 async function me(env, user) {
   await migrateLegacy(env);
   const a = await ledger(env).seen({ uid: user.uid, email: user.email, verified: user.verified });
-  return { uid: user.uid, email: user.email || null, verified: !!user.verified, courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
+  const reviewer = await ledger(env).isReviewer({ uid: user.uid });
+  return { uid: user.uid, email: user.email || null, verified: !!user.verified, reviewer, flags: reviewer ? ["reviewer"] : [], courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
     access: a.courses, beta: Object.fromEntries(Object.entries(a.courses).filter(([, v]) => String(v.source).startsWith("beta:")).map(([k, v]) => [k, v.expires])) };
 }
 
@@ -278,19 +319,27 @@ async function catalog(env, fresh, site) {
   return site && SITE_RE.test(site) ? { ...out, products: out.products.filter((x) => x.site === site) } : out;
 }
 
-async function priceFor(env, lookupKey) {
+// The price behind a lookup key. Kept in KV for 5 minutes so "Pay and start" skips one Stripe round trip;
+// admin product changes clear it, and checkout asks Stripe afresh if the kept price was refused.
+async function priceFor(env, lookupKey, fresh) {
   if (!/^[a-z0-9_]{2,60}$/.test(lookupKey || "")) throw err(400, "bad_product", "Unknown product.");
+  const ck = "cache:price:" + lookupKey;
+  if (!fresh) { const hit = await env.JPAY.get(ck, "json"); if (hit) return { ...hit, _cached: true }; }
   const r = await stripe(env, "GET", "/prices?active=true&expand[]=data.product&lookup_keys[]=" + encodeURIComponent(lookupKey));
   const p = r.data[0];
-  if (!p || !p.product || !p.product.active || !p.product.metadata.jaemi_courses) throw err(404, "bad_product", "Unknown product.");
-  return p;
+  if (!p || !p.product || !p.product.active || !p.product.metadata.jaemi_courses) { await env.JPAY.delete(ck); throw err(404, "bad_product", "Unknown product."); }
+  const keep = { id: p.id, recurring: p.recurring || null, unit_amount: p.unit_amount, currency: p.currency, product: { id: p.product.id, active: p.product.active, metadata: p.product.metadata } };
+  await env.JPAY.put(ck, JSON.stringify(keep), { expirationTtl: 300 });
+  return keep;
 }
+const forgetPrices = async (env) => { const l = await env.JPAY.list({ prefix: "cache:price:" }); await Promise.all(l.keys.map((k) => env.JPAY.delete(k.name))); };
 
 async function checkout(env, user, b) {
-  const price = await priceFor(env, b.product);
+  // Three independent look-ups at once (price, offers, what the learner already has) to keep "Pay and start" quick.
+  let [price, offs, acc] = await Promise.all([priceFor(env, b.product), offers(env), ledger(env).access({ uid: user.uid, paid_only: true })]); // a free-beta learner can still buy
   const courses = splitCourses(price.product.metadata.jaemi_courses);
   const site = price.product.metadata.jaemi_site || "education";
-  const acc = await ledger(env).access({ uid: user.uid, paid_only: true }); // a free-beta learner can still buy
+  for (const c of courses) { const o = offs[c]; if (o && offerFor(o, user).mode === "closed") throw err(403, "closed", "This course can't be bought right now."); }
   if (courses.every((c) => acc.all || acc.courses[c])) return { already: true, courses };
   const ret = safeReturn(env, b.return);
   const sep = ret.includes("?") ? "&" : "?";
@@ -324,7 +373,16 @@ async function checkout(env, user, b) {
     f["invoice_creation[invoice_data][footer]"] = c.footer.slice(0, 5000);
     f["invoice_creation[invoice_data][metadata][consent]"] = CONSENT_VERSION;
   }
-  const s = await stripe(env, "POST", "/checkout/sessions", f, { idem: "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000) });
+  const idem = "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000);
+  let s;
+  try { s = await stripe(env, "POST", "/checkout/sessions", f, { idem }); }
+  catch (e) {
+    if (!price._cached || !(e.status >= 400 && e.status < 500)) throw e;
+    // The kept price was changed in Stripe meanwhile: ask Stripe afresh and try once more.
+    price = await priceFor(env, b.product, true);
+    f["line_items[0][price]"] = price.id;
+    s = await stripe(env, "POST", "/checkout/sessions", f, { idem: idem + "_r" });
+  }
   return { url: s.url, id: s.id };
 }
 
@@ -674,7 +732,9 @@ async function adminRoute(req, env, url, p, m, who, L) {
       if (v.mode === "free_beta" && !(/^\d{4}-\d{2}-\d{2}$/.test(v.until || "") && Date.parse(v.until + "T23:59:59Z") > Date.now())) throw err(400, "bad_until", k + ": free beta needs a future end date (YYYY-MM-DD).");
       if (v.product && !/^[a-z0-9_]{2,60}$/.test(v.product)) throw err(400, "bad_product", k + ": product is a lookup key like course_b1.");
       if (v.mode === "paid" && !v.product) throw err(400, "bad_product", k + ": a paid course needs its product (lookup key).");
-      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80) };
+      const pv = (Array.isArray(v.preview) ? v.preview : String(v.preview || "").split(/[\s,;]+/)).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
+      if (pv.some((e) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) || pv.length > 20) throw err(400, "bad_preview", k + ": preview is up to 20 member emails.");
+      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80), ...(pv.length ? { preview: pv } : {}) };
     }
     return json({ offers: await L.setSetting({ k: "offers", v: next, ...act }) });
   }
@@ -763,7 +823,7 @@ async function adminProduct(env, b) {
   const pf = { product: prod.id, unit_amount: String(b.amount), currency: (b.currency || "gbp").toLowerCase(), lookup_key: b.lookup_key, transfer_lookup_key: "true" };
   if (b.interval) pf["recurring[interval]"] = b.interval;
   const price = await stripe(env, "POST", "/prices", pf);
-  await env.JPAY.delete("cache:catalog");
+  await env.JPAY.delete("cache:catalog"); await forgetPrices(env);
   return { product: b.lookup_key, stripe_product: prod.id, stripe_price: price.id, courses, site, price: fmtMoney(price.unit_amount, price.currency), recurring: b.interval || null };
 }
 
@@ -781,7 +841,7 @@ async function adminProductEdit(env, key, b) {
     await stripe(env, "POST", "/prices/" + p.id, { active: "false" });
     Object.assign(out, { old_price: fmtMoney(p.unit_amount, p.currency), new_price: fmtMoney(np.unit_amount, np.currency), stripe_price: np.id });
   }
-  await env.JPAY.delete("cache:catalog");
+  await env.JPAY.delete("cache:catalog"); await forgetPrices(env);
   return out;
 }
 
@@ -841,9 +901,13 @@ async function launchCourse(env, L, b, act) {
     steps.push({ step: "product", done: "price changed", detail: r.old_price + " to " + r.new_price }); await L.log({ ...act, type: "product.price", target: key, data: r });
   } else steps.push({ step: "product", done: "already", detail: fmtMoney(ex.data[0].unit_amount, ex.data[0].currency) });
   // 2. offer: paid, never a free beta
-  const cur = await offers(env), want = { mode: "paid", until: null, product: key, name: String(b.name || (cur[course] && cur[course].name) || "").slice(0, 80) };
-  if (cur[course] && cur[course].mode === "paid" && cur[course].product === key) steps.push({ step: "offer", done: "already", detail: "paid, " + key });
-  else { await L.setSetting({ k: "offers", v: { ...cur, [course]: want }, ...act }); steps.push({ step: "offer", done: "set", detail: "paid, " + key }); }
+  const pv = (Array.isArray(b.preview) ? b.preview : String(b.preview || "").split(/[\s,;]+/)).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
+  if (pv.some((e) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) || pv.length > 20) throw err(400, "bad_preview", "Private preview: up to 20 member emails.");
+  const cur = await offers(env), want = { mode: "paid", until: null, product: key, name: String(b.name || (cur[course] && cur[course].name) || "").slice(0, 80), ...(pv.length ? { preview: pv } : {}) };
+  const label = "paid, " + key + (pv.length ? ", private preview for " + pv.length + (pv.length > 1 ? " people" : " person") : ", open to everyone");
+  const same = cur[course] && cur[course].mode === "paid" && cur[course].product === key && previewList(cur[course]).join() === pv.join();
+  if (same) steps.push({ step: "offer", done: "already", detail: label });
+  else { await L.setSetting({ k: "offers", v: { ...cur, [course]: want }, ...act }); steps.push({ step: "offer", done: "set", detail: label }); }
   const promos = (await adminPromoList(env)).promos.filter((x) => x.active);
   // 3. public promo code
   if (b.promo && b.promo.code) {

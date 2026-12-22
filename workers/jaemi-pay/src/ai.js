@@ -100,9 +100,13 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
   throw last || aiErr("ai_error");
 }
 
+// Fallback prices ($ per million tokens, in, out) so costs are measured even before admin sets prices.
+export const DEFAULT_PRICES = { "anthropic:claude-haiku-5-5": [0.1, 0.5], "anthropic:claude-sonnet-5-5": [2, 10] };
 async function logCall(env, ctx, s, ok, usage, ms, limits) {
-  const price = limits.prices && limits.prices[s.provider + ":" + s.model];
+  const price = (limits.prices && limits.prices[s.provider + ":" + s.model]) || DEFAULT_PRICES[s.provider + ":" + s.model];
   const cost = price ? Math.round(((usage.in || 0) * price[0] + (usage.out || 0) * price[1])) : 0; // $/Mtok * tokens = micro-dollars
+  // Per mock: add this call's cost to the mock's running total (finished in the report route).
+  if (ctx.mock && cost > 0) try { await ledger(env).take({ key: "mc:" + ctx.mock, amount: cost, limit: 1e12, ttl_s: 86400 }); } catch (e) { console.error("mock cost", e.message); }
   try { await ledger(env).aiLog({ tier: ctx.tier, kind: ctx.kind, provider: s.provider, model: s.model, ok, tok_in: usage.in, tok_out: usage.out, cost_micros: cost, ms }); } catch (e) { console.error("aiLog", e.message); }
 }
 
@@ -117,7 +121,9 @@ async function claude(env, s, system, user, schema, maxTokens, effort) {
   const r = await fetch(s.p.url, {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": String(env[s.p.key]).trim(), "anthropic-version": "2026-10-21" },
-    body: JSON.stringify({ model: s.model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }], output_config: { effort, format: { type: "json_schema", schema } } }),
+    body: JSON.stringify({ model: s.model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }], output_config: { effort, format: { type: "json_schema", schema } },
+      // Haiku at low/medium effort: no thinking, so short examiner turns are never cut off by thinking tokens (ai_max_tokens) and cost less.
+      ...(/haiku/.test(s.model) && /^(low|medium)$/.test(effort || "") ? { thinking: { type: "disabled" } } : {}) }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { console.error("anthropic", r.status, JSON.stringify(j).slice(0, 400)); throw httpErr(r.status); }

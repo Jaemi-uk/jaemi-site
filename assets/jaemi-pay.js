@@ -36,7 +36,7 @@
   }
   async function idToken() { const A = await auth(); return A.currentUser ? A.currentUser.getIdToken() : null; }
   async function call(path, opt = {}) {
-    const t = opt.anon ? null : await idToken();
+    const t = opt.anon ? (opt.ifSignedIn ? await idToken().catch(() => null) : null) : await idToken();
     if (!opt.anon && !t) throw Object.assign(new Error("Please sign in to Jaemi Member."), { code: "sign_in", status: 401 });
     const h = { ...(opt.headers || {}) }; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
     if (MOCK.pass && /^\/(examiner|mock\/(tts|simli))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
@@ -85,7 +85,7 @@
     async postBlob(path, body) { return (await call(path, { method: "POST", body, raw: true })).blob(); },
     async signedIn() { return !!(await idToken()); },
     signInURL,
-    offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true }); },
+    offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true, ifSignedIn: true }); },
     enrol(course, o = {}) { return sheet(course, o); },
     mock: {
       status(course = "b1") { return call("/mock/status?course=" + encodeURIComponent(course)); },
@@ -137,10 +137,31 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
   const PEND = "jpay_enrol";
+  function preconnect() {
+    for (const h of ["https://checkout.stripe.com", "https://js.stripe.com", "https://m.stripe.network"]) {
+      if (document.querySelector('link[rel="preconnect"][href="' + h + '"]')) continue;
+      const l = el("link"); l.rel = "preconnect"; l.href = h; l.crossOrigin = "anonymous"; document.head.appendChild(l);
+    }
+  }
+  // A small status bar for the return from Stripe, so the learner always sees what is happening.
+  function banner() {
+    const b = el("div"); b.setAttribute("role", "status"); b.setAttribute("aria-live", "polite");
+    b.style.cssText = "position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483002;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:12px 18px;border-radius:16px;background:#0f172a;color:#fff;font:600 15px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans HK',sans-serif;box-shadow:0 6px 30px rgba(0,0,0,.25)";
+    const dot = el("span"); dot.style.cssText = "width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#5eead4;animation:jpe-spin .8s linear infinite";
+    const t = el("span"); b.append(dot, t);
+    if (!document.getElementById("jpe-spin")) { const st = el("style"); st.id = "jpe-spin"; st.textContent = "@keyframes jpe-spin{to{transform:rotate(360deg)}}"; document.head.appendChild(st); }
+    const show = () => { if (!b.isConnected) (document.body || document.documentElement).appendChild(b); };
+    if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
+    return {
+      say(text, kind) { t.textContent = text; dot.style.display = kind ? "none" : ""; b.style.background = kind === "ok" ? "#0f766e" : kind === "err" ? "#b91c1c" : "#0f172a"; },
+      done(ms) { setTimeout(() => b.remove(), ms); },
+    };
+  }
 
   async function sheet(course, o) {
     if (!document.getElementById("jpe-css")) { const st = el("style"); st.id = "jpe-css"; st.textContent = CSS; document.head.appendChild(st); }
-    const off = await JaemiPay.offer(course);
+    const [off] = await Promise.all([JaemiPay.offer(course), JaemiPay.me()]); // both at once: the sheet opens sooner
+    if (off.mode === "paid") preconnect(); // warm up the road to Stripe while the learner reads the sheet
     if (await JaemiPay.has(course) && !(off.mode === "paid" && (await JaemiPay.me()).beta && (await JaemiPay.me()).beta[course])) return { entitled: true, already: true, mode: off.mode };
     return new Promise((resolve) => {
       const veil = el("div", "jpe-veil"), box = el("div", "jpe"), prev = document.activeElement;
@@ -160,7 +181,7 @@
       const say = (t, ok) => { msg.textContent = t; msg.className = "jpe-m" + (ok ? " ok" : ""); };
       const goLabel = off.mode === "free_beta" ? T("免費報名", "Enrol free") : T("付款並開始", "Pay and start");
       async function proceed(btn) {
-        btn.disabled = true; say(T("處理緊…", "One moment…"), true);
+        btn.disabled = true; say(off.mode === "paid" ? T("打開緊安全付款頁…", "Opening secure payment…") : T("處理緊…", "One moment…"), true);
         try {
           const r = await call("/enrol", { method: "POST", body: { course, return: o.return || location.href, lang: o.lang || (ZH() ? "zh" : "en") } });
           try { localStorage.removeItem(PEND); } catch (e) {}
@@ -210,13 +231,33 @@
   // Back from Stripe: confirm the purchase, tidy the address bar, tell the page.
   const sid = new URLSearchParams(location.search).get("paid");
   if (sid && /^cs_/.test(sid)) {
+    const bar = banner();
+    bar.say(T("確認緊你嘅付款…", "Confirming your payment…"));
     JaemiPay.ready = (async () => {
-      try {
-        const r = await call("/confirm", { method: "POST", body: { session: sid } });
-        meCache = null; const m = await JaemiPay.me(true);
-        window.dispatchEvent(new CustomEvent("jaemipay", { detail: { ...m, justPaid: !!r.paid } }));
-      } catch (e) { window.dispatchEvent(new CustomEvent("jaemipay", { detail: { error: e.code || "error" } })); }
       const u = new URL(location.href); u.searchParams.delete("paid"); history.replaceState(null, "", u.pathname + u.search + u.hash);
+      try {
+        // We ask Stripe directly (no waiting for the webhook). Card and wallet payments are paid at once;
+        // a slower method can still be "processing", so ask again a few times before giving up.
+        let r, tries = 0;
+        for (;;) {
+          r = await call("/confirm", { method: "POST", body: { session: sid } });
+          if (r.paid || ++tries >= 8) break;
+          bar.say(T("Stripe 仲處理緊付款，請等等…", "Stripe is still processing the payment…"));
+          await new Promise((ok) => setTimeout(ok, 1500));
+        }
+        if (r.paid) {
+          // /confirm already returns the account, so no second request is needed.
+          const { paid, ...m } = r; meCache = { signedIn: true, ...m };
+          bar.say(T("付款完成，課程已經解鎖！", "Payment done. Your course is unlocked!"), "ok"); bar.done(3500);
+          window.dispatchEvent(new CustomEvent("jaemipay", { detail: { ...meCache, justPaid: true } }));
+        } else {
+          bar.say(T("付款仲處理緊。完成後課程會自動解鎖。", "Your payment is still processing. The course unlocks by itself when it's done."), "err"); bar.done(9000);
+          window.dispatchEvent(new CustomEvent("jaemipay", { detail: { justPaid: false, pending: true } }));
+        }
+      } catch (e) {
+        bar.say(T("暫時確認唔到付款。請重新載入頁面；如果已經扣款，課程會自動解鎖。", "Couldn't confirm the payment yet. Please reload the page; if you were charged, the course unlocks by itself."), "err"); bar.done(10000);
+        window.dispatchEvent(new CustomEvent("jaemipay", { detail: { error: e.code || "error" } }));
+      }
     })();
   } else JaemiPay.ready = (async () => {
     // Back from the Jaemi Member page after "Use email": finish the enrol without another tap.

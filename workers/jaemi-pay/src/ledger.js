@@ -151,6 +151,8 @@ export class Ledger {
     return { uid: a.uid, courses, all: !!courses["*"] };
   }
 
+  // A reviewer: an active admin grant whose note contains "reviewer" (Give access > Note). Turns on test tools on course pages.
+  isReviewer(a) { return !!this.one("SELECT 1 x FROM ents WHERE uid = ? AND source LIKE 'grant:%' AND revoked IS NULL AND suspended IS NULL AND (expires IS NULL OR expires > ?) AND lower(COALESCE(note,'')) LIKE '%reviewer%'", a.uid, this.t()); }
   has(a) { const x = this.access(a); return !!(x.all || x.courses[a.course]); }
 
   _grantRows(uid, email, courses, source, expires, note, actor) {
@@ -373,6 +375,14 @@ export class Ledger {
     if (n + add > a.limit) return { ok: false, n, limit: a.limit };
     this.run("INSERT INTO counters (k, n, exp) VALUES (?,?,?) ON CONFLICT(k) DO UPDATE SET n = excluded.n, exp = CASE WHEN counters.exp > ? THEN counters.exp ELSE excluded.exp END", a.key, n + add, iso(this.now() + (a.ttl_s || 86400) * 1000), t);
     return { ok: true, n: n + add, limit: a.limit };
+  }
+  // Give back `amount` (default 1) to a counter, never below 0 (an abandoned mock that is not counted). {key, amount}
+  give(a) {
+    const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key);
+    if (!c || c.exp <= this.t()) return { n: 0 };
+    const n = Math.max(0, c.n - Math.max(1, a.amount | 0));
+    this.run("UPDATE counters SET n = ? WHERE k = ?", n, a.key);
+    return { n };
   }
   peek(a) { const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key); return { n: c && c.exp > this.t() ? c.n : 0 }; }
 

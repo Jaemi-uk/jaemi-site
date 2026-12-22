@@ -395,3 +395,33 @@ test("usage warnings: one alert at 70% and one at 80% of the monthly TTS cap, ne
     assert.equal(ev.filter(e => e.target === "tts").length, 2);
   } finally { globalThis.fetch = real; for (const k of ["AZURE_SPEECH_KEY", "TTS_CHARS_PER_MONTH", "TTS_CHARS_PER_DAY", "REPORT_WEBHOOK_URL"]) delete env[k]; }
 });
+
+test("lesson voice: no sign-in, only lines whose hash is in the course allowlist, cached", async () => {
+  const calls = []; const real = globalThis.fetch;
+  const ok = "I've lived in the UK for three years.";
+  globalThis.fetch = async (url, init) => {
+    url = String(url);
+    if (url === "https://jaemispace.com/lab/b1-speak/voice-ok.json") return new Response(JSON.stringify([sha256hex(ok)]));
+    if (url === "https://uksouth.tts.speech.microsoft.com/cognitiveservices/v1") { calls.push(init.body); return new Response(Buffer.from("ID3fake"), { headers: { "content-type": "audio/mpeg" } }); }
+    return real(url, init);
+  };
+  try {
+    env.AZURE_SPEECH_KEY = "az-test"; env.TTS_CHARS_PER_MONTH = "300000";
+    const ua = { "user-agent": "Mozilla/5.0 (Macintosh) Safari/605" };
+    const no = await call("GET", "/v1/voice?v=m&t=" + encodeURIComponent("Say something rude."), { headers: ua });
+    assert.equal(no.status, 403); assert.equal(no.body.error, "not_a_course_line"); assert.equal(calls.length, 0);
+    const a = await call("GET", "/v1/voice?v=f&t=" + encodeURIComponent(ok), { headers: ua });
+    assert.equal(a.status, 200); assert.equal(a.headers.get("content-type"), "audio/mpeg"); assert.match(calls[0], /SoniaNeural/);
+    const b = await call("GET", "/v1/voice?v=f&t=" + encodeURIComponent(ok), { headers: ua });
+    assert.equal(b.headers.get("x-jaemi-cache"), "hit"); assert.equal(calls.length, 1);
+  } finally { globalThis.fetch = real; }
+});
+
+test("reviewer flag: an admin grant noted 'reviewer' (claimed by email) shows reviewer:true in /v1/me; others don't", async () => {
+  await A("POST", "/v1/admin/grant", { email: "rev1@example.com", courses: ["b1"], expires: new Date(Date.now() + 5 * 86400e3).toISOString(), note: "Outside reviewer (Jamie)" });
+  const t = await token("rev1", "rev1@example.com");
+  const m = (await call("GET", "/v1/me", { auth: t })).body;
+  assert.equal(m.reviewer, true); assert.deepEqual(m.flags, ["reviewer"]); assert.equal(m.courses.b1, true);
+  await A("POST", "/v1/admin/grant", { uid: "plain1", courses: ["b1"], note: "family" });
+  assert.equal((await call("GET", "/v1/me", { auth: await token("plain1", "plain1@example.com") })).body.reviewer, false);
+});

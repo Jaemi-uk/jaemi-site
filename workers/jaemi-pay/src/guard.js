@@ -25,7 +25,7 @@ const dayBefore = (d, n) => new Date(Date.parse(d + "T00:00:00Z") - n * 86400000
 
 // Defaults agreed 21 Dec (Jaemi asked for conservative numbers; all editable in admin).
 export const GUARD_DEFAULTS = {
-  mocks: { free: { month: 3, day: 1 }, paid: { month: 30, day: 3 } },
+  mocks: { free: { month: 3, day: 1 }, paid: { month: 60, day: 10 } }, // paid raised 22 Dec (Jaemi): 10 a day, 60 a month
   ip_mocks_per_day: 6, // free mocks from one IP per day, all accounts together
   turnstile: true, // takes effect once the TURNSTILE_SECRET_KEY secret is set
   require_mock_pass: true, // examiner/tts/simli calls must belong to a started mock
@@ -120,11 +120,39 @@ export async function startMock(env, req, user, b, paid) {
   if (useIp) await L.take({ key: kIp, limit: 1e9, ttl_s: 172800 });
   const pass = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, ""), ttl = cfg.pass_hours * 3600;
   await L.take({ key: `pass:${user.uid}:${sha256hex(pass)}`, limit: 1, ttl_s: ttl });
+  // Remember what was counted (start day, and whether the IP counter was used) so a failed start can be given back.
+  await L.take({ key: "ms:" + mockKeyOf(pass), amount: (Date.parse(d + "T00:00:00Z") / 86400000) * 10 + (useIp ? 1 : 0), limit: 1e12, ttl_s: ttl });
   const left = await mockAllowance(env, req, user, paid, cfg);
   return { mock_pass: pass, expires_at: new Date(Date.now() + ttl * 1000).toISOString(), mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
 }
 
 // Before every examiner / tts / simli call: bot check, block, and the mock pass.
+export const mockKeyOf = (pass) => sha256hex("mock|" + pass).slice(0, 24);
+export const mockKey = (req) => { const p = req.headers.get("x-jaemi-mock-pass") || ""; return p && p.length <= 128 ? mockKeyOf(p) : null; };
+export const CANCEL_MAX_TURNS = 3;
+
+// POST /v1/mock/cancel (with the mock pass): a mock that failed or was left at the very start (no report and at most
+// CANCEL_MAX_TURNS answered examiner turns) is not counted against the learner's day and month. The pass ends.
+export async function cancelMock(env, req, user, paid) {
+  const L = ledger(env), pass = req.headers.get("x-jaemi-mock-pass") || "";
+  if (!pass || pass.length > 128 || !(await L.peek({ key: `pass:${user.uid}:${sha256hex(pass)}` })).n) throw fail(403, "mock_pass_needed", "Please start the mock again.");
+  const mk = mockKeyOf(pass), st = (await L.peek({ key: "ms:" + mk })).n;
+  const turns = (await L.peek({ key: "mt:" + mk })).n, reported = (await L.peek({ key: "mr:" + mk })).n;
+  await L.give({ key: `pass:${user.uid}:${sha256hex(pass)}` }); // the pass ends either way
+  let refunded = false;
+  if (st && !reported && turns <= CANCEL_MAX_TURNS) {
+    const d = new Date(Math.floor(st / 10) * 86400000).toISOString().slice(0, 10);
+    await L.give({ key: `mock:day:${user.uid}:${d}` });
+    await L.give({ key: `mock:mon:${user.uid}:${d.slice(0, 7)}` });
+    if (st % 10 === 1) await L.give({ key: `mock:ip:${ipHash(env, req)}:${d}` });
+    await L.give({ key: "ms:" + mk, amount: st });
+    refunded = true;
+  }
+  await L.log({ actor: "user:" + user.uid, type: refunded ? "mock.not_counted" : "mock.ended", target: user.uid, data: { turns, reported: !!reported } });
+  const left = await mockAllowance(env, req, user, paid);
+  return { refunded, turns, mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
+}
+
 export async function guardCheck(env, req, user) {
   const L = ledger(env), cfg = await guardConfig(env);
   botCheck(req, cfg);
