@@ -158,6 +158,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <main id="app"></main>
 <nav id="dock" class="off" aria-label="Actions"><div class="in"></div></nav>
 <script src="lessons.js"></script>
+<script src="judge.js"></script>
 <script src="pool.js"></script>
 <script src="examiner-art.js"></script>
 <script src="audio.js"></script>
@@ -248,6 +249,31 @@ function meaning(q,said,refs){const s=S(said),n=norm(said).length,ql=String(q).t
  const pos=/ (yes|i have (?!not|never)\w+ed|i have been|i have had) /.test(s),contra=pos&&/ (i have not|i have never|i do not|no i) /.test(s);
  const direct=howlong?dur:yn?(ynAns||(rel&&n>=4)):(rel&&n>=3);
  return {rel,direct,contra,ok:rel&&direct&&!contra&&!SWEAR.test(said),n,neg:NEG.test(s),reason:RE.reason.test(s),more:n>=12}}
+/* One judge verdict for several things the recogniser heard: be generous, take the best. */
+const JRANK={ok:4,unsure:3,part:2,clarify:1,contra:1,off:0};
+// the lesson's own example answers (a rescue lesson's examples are clarification requests)
+const jEx=it=>[it.ans,it.model,...(it.choices||[]).map(c=>c.en),...(it.samples||[]).map(c=>c.en)].filter(Boolean);
+const jRun=(q,x,o)=>Object.assign(JUDGE.judge(q,x,o),{said:x,rq:q});
+const judgeBest=(q,said,o)=>said.filter(Boolean).map(x=>jRun(q,x,o)).reduce((a,b)=>JRANK[b.v]>JRANK[a.v]?b:a);
+const jMsg=(J,bad)=>{const add=m=>m==='time'?(ZH?'講埋<b>幾耐</b>：<b>for</b> + 時間，或者 <b>since</b> + 開始嘅時間。':'Now say <b>how long</b>: <b>for</b> + a length of time, or <b>since</b> + when it started.'):m==='why'?(ZH?'講埋<b>點解</b>：<b>because …</b>':'Now say <b>why</b>: <b>because …</b>'):m==='when'?(ZH?'講埋<b>幾時</b>：例如 <b>in 2020</b>、<b>two years ago</b>。':'Now say <b>when</b>: for example <b>in 2020</b> or <b>two years ago</b>.'):m==='where'?(ZH?'講埋<b>去咗邊</b>：<b>I went to …</b>':'Now say <b>where</b>: <b>I went to …</b>'):m==='qty'?(ZH?'講埋<b>幾多</b>：例如 <b>about two hours</b>、<b>not many</b>。':'Now say <b>how much / how many</b>: for example <b>about two hours</b> or <b>not many</b>.'):(ZH?'答埋問題嘅另一部分。':'Answer the other part of the question too.');
+ return J.inj?(ZH?'呢句唔係答案。考試入面要用你自己嘅說話答考官嘅問題。':'That isn\'t an answer. In the exam, answer the examiner\'s question in your own words.'):bad?(ZH?'考試講粗口會即刻扣分。用禮貌嘅英文再答。':'Swearing loses marks straight away. Answer politely.'):J.v==='contra'?(ZH?'你嘅答案前後意思相反（又話有、又話冇）。揀一個意思再答。':'Your answer says two opposite things (yes and no). Pick one and answer again.'):J.v==='clarify'?(ZH?'叫考官解釋係好事！跟住要答返個問題。':'Asking the examiner to explain is good! Now answer the question.'):J.v==='part'?(ZH?'開頭好！':'Good start! ')+[...new Set(J.missing)].map(add).join(' '):(ZH?'你嘅答案好似講緊<b>另一樣嘢</b>，冇答到呢條問題。短答都得，用你自己真實嘅資料。':'Your answer seems to be about <b>something else</b>, so it doesn\'t answer this question yet. A short true answer is fine.')};
+/* Unclear answers only (Jaemi OK 22 Dec): the word rules couldn't decide, so a signed-in learner's answer is double-checked
+   by the server (Jaemi Pay /lesson/check: Haiku, cached, shares the helper's 1,500/month cap, 20 a day paid / 5 free).
+   Any limit or error: the soft note stays and the lesson carries on. Never says "wrong" without a check. */
+let jsN=0;
+const jSoft=J=>{if(J.v!=='unsure')return'';
+ if(J.lang)return`<div class="mute" style="font-size:14px">${ZH?'你講咗一個唔係英文嘅字。試下用英文講返嗰個字，考官先聽得明。':'You used a word that isn\'t English. Try saying that word in English so the examiner understands.'}</div>`;
+ const id='jsoft'+(++jsN);setTimeout(()=>jAiCheck(J,id),0);
+ return`<div class="mute" id="${id}" style="font-size:14px">${ZH?'呢句我哋未能逐字核對。如果佢答到問題，就啱㗎。':'We couldn\'t check every word of this one. If it answers the question, that\'s right.'}</div>`};
+window.__jt={jSoft:J=>jSoft(J),jRun:(q,x,o)=>jRun(q,x,o)}; // for tests
+async function jAiCheck(J,id){const el=document.getElementById(id);if(!el||!J.said||!J.rq||!window.JaemiPay)return;
+ try{if(!(await JaemiPay.signedIn()))return;el.insertAdjacentHTML('beforeend',`<span class="jsw"> ${ZH?'（核對緊…）':'(checking…)'}</span>`);
+  const L0=(typeof L!=='undefined'&&L&&L.id)||'bank';
+  const r=await JaemiPay.post('/lesson/check',{course:'b1',lesson:String(L0).replace(/[^a-z0-9-]/g,'')||'bank',q:String(J.rq).slice(0,200),said:String(J.said).slice(0,400),lang:ZH?'zh-HK':'en'});
+  const e2=document.getElementById(id);if(!e2||!r||!r.verdict)return;
+  if(r.verdict==='ok')e2.outerHTML=`<div class="fb good" style="font-size:14px">✅ ${ZH?'再核對過：你答到問題。':'Double-checked: this answers the question.'}</div>`;
+  else e2.outerHTML=`<div class="fb" style="font-size:14px">${r.verdict==='part'?(ZH?'開頭好！再講埋：':'Good start! Also say: ')+esc(r.missing||''):(ZH?'再核對過：呢句好似未答到個問題。再試一次，答返考官問嘅嘢。':'Double-checked: this doesn\'t seem to answer the question yet. Try again and answer what the examiner asked.')}${r.note?`<br><span class="mute">${esc(r.note)}</span>`:''}</div>`;
+ }catch(e){const e3=document.getElementById(id);if(e3){const w=e3.querySelector('.jsw');if(w)w.remove()}}}
 /* Fill a sentence-builder template with words the learner said ("Two years" -> "I've lived in the UK for two years.") */
 function coachLine(build,slots,said,fallback){if(!build)return fallback;const st={...build.def},s=S(said);let hit=false;
  (slots||[]).forEach(g=>g.w.forEach(x=>{if(s.includes(' '+norm(x[0]).join(' ')+' ')){st[g.to||g.k]=(g.pre||'')+x[0];hit=true}}));
@@ -567,9 +593,9 @@ function lesson(L){
   if(!it.choices){qaOld();return}
   let target=picked[k]||it.choices[0].en;const sel=it.choices.findIndex(c=>c.en===target),own=sel<0;
   app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
-  ${idx===0&&!queue?jam('考試唔會叫你讀句子，係<b>考官問、你答</b>。每條問題我都俾幾個答案你揀，由簡單到高分，揀一個啱你嘅，或者用句式砌你自己嘅答案，然後開口答。'):''}
+  ${idx===0&&!queue?jam(ZH?'考試唔會叫你讀句子，係<b>考官問、你答</b>。每條問題我都俾幾個答案你揀，由簡短到詳細，揀一個啱你嘅，或者用句式砌你自己嘅答案，然後開口答。':'The exam won\'t ask you to read sentences. <b>The examiner asks you questions, and you answer in your own words.</b> For every question there are a few answers, from simple to more detailed. Pick one that is true for you, or build your own with the pattern, then say it.'):''}
   <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div>
-  <h3 class="sh">① 揀一個答案（由簡單到高分）</h3>${chList(it.choices,sel)}
+  <h3 class="sh">① ${ZH?'揀一個答案（簡短答案 → 加長答案 → 更多細節）':'Pick an answer (simple → extended → more detail)'}</h3>${chList(it.choices,sel)}
   <h3 class="sh">② 想講自己嘅？用呢個句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div>
   <h3 class="sh">③ ${ZH?'開口答考官':'Answer the examiner'}</h3><p class="zh">${ZH?'撳 🎤：講你揀咗嗰句練習，或者用你自己嘅說話答。短答都得，例如 <b>Two years</b>，我會教你講成完整句子。':'Press 🎤: say the sentence you picked, or answer in your own words. A short answer like <b>Two years</b> is fine too; I\'ll show you the full sentence.'}</p>
   <div class="row"><button class="sec" id="play">🔊 再聽考官問</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
@@ -580,23 +606,25 @@ function lesson(L){
   $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
    const tg=[target,...it.choices.map(c=>c.en)],said=[t,...alts];let best=null;
    for(const a of tg)for(const x of said){const r=diff(a,x);if(!best||r.score>best.score)best=r}
-   const refs=[it.q,it.pat||'',...it.choices.map(c=>c.en),...(it.slots||[]).flatMap(g=>g.w.map(x=>x[0]))];
-   const mm=said.map(x=>meaning(it.q,x,refs)),m=mm.find(x=>x.ok)||mm[0];
-   /* Saying the chosen sentence but adding the opposite meaning is not a pass */
-   if(m.contra||(m.neg&&!NEG.test(S(target))&&best.score>=70&&!/^no\b/i.test(t.trim())))best.score=Math.min(best.score,60);
-   if(SWEAR.test(t))best.score=0;
-   const own=best.score<70&&m.ok&&!SWEAR.test(t),coach=own?coachLine(it.build,it.slots,t,(it.choices.find(c=>NEG.test(S(c.en))===m.neg)||it.choices[0]).en):'';
-   if(own)best.score=Math.max(best.score,75);
-   results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=best.score>=70;
+   /* Meaning first (judge.js): similarity to our example never passes an answer about something else; an answer we
+      can't check is never called wrong; a missing part gets a friendly "now add…". */
+   const jj=said.map(x=>jRun(it.q,x,{chk:it.chk,ex:jEx(it)})),J=jj.reduce((a,b)=>(JRANK[b.v]||0)>(JRANK[a.v]||0)?b:a);
+   const bad=SWEAR.test(t),v=bad?'rude':J.v,pass=v==='ok'||v==='unsure';
+   if(!pass)best.score=Math.min(best.score,bad?0:60);
+   const own=pass&&best.score<70,cc=own?JUDGE.coach(it,t,v):null,coach=cc?cc.text:'';
+   if(pass)best.score=Math.max(best.score,own?75:best.score);
+   results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=pass;
    const miss=best.words.filter((x,i)=>!best.hit[i]&&x!=='*');
-   $('#res').innerHTML=own?`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">✅</div>${heardFb(conf)}
-   <div class="fb good">${ZH?'答到問題！':'That answers the question!'} ${ZH?'講成完整句子會更好：':'Say it as a full sentence to sound even better:'}<br><b class="en" style="font-size:19px">${esc(coach)}</b> <button class="sec" id="pcoach" style="min-height:36px">🔊</button></div>
-   <div class="row"><button class="sec" id="again">🎤 ${ZH?'講完整句子':'Say the full sentence'}</button><button id="nx">下一題 ▶</button></div>`:
-   `<div class="mute" style="font-size:14px">練習分（唔係考試成績）</div><div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
-   ${m.contra?`<div class="fb bad">${ZH?'你嘅答案前後意思相反（又話有、又話冇）。揀一個意思再答。':'Your answer says two opposite things. Pick one and answer again.'}</div>`:''}
-   <div class="fb ${best.score>=85?'good':best.score>=60?'':'bad'}">${best.score>=85?'答得好！句子結構啱晒。':`<b>要改善：</b>${!m.rel&&best.score<60?(ZH?'你嘅答案好似<b>冇答到呢條問題</b>。用你自己嘅說話直接答都得。':'Your answer doesn\'t seem to <b>answer this question</b>. A short answer in your own words is fine.'):miss.length?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。撳答案旁邊嘅 🔊 再聽一次，跟住講。':'再講清楚少少。'}`}</div>
-   ${SWEAR.test(t)?'<div class="fb bad">考試講粗口會即刻扣分。用返答案入面嘅句子再答。</div>':''}${ok?'':`<div class="status">要答到 <b>70%</b> 或以上先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}</div>`}
-   <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
+   const addMsg=m=>m==='time'?(ZH?'講埋<b>幾耐</b>：<b>for</b> + 時間（for two years），或者 <b>since</b> + 開始嘅時間（since 2022）。':'Now say <b>how long</b>: <b>for</b> + a length of time (for two years) or <b>since</b> + when it started (since 2022).'):m==='why'?(ZH?'講埋<b>點解</b>：<b>because …</b> 或者 <b>I came here to …</b>':'Now say <b>why</b>: <b>because …</b> or <b>I came here to …</b>'):(ZH?'答埋問題嘅另一部分。':'Answer the other part of the question too.');
+   const why=bad?(ZH?'考試講粗口會即刻扣分。用禮貌嘅英文再答。':'Swearing loses marks straight away. Answer politely.'):v==='contra'?(ZH?'你嘅答案前後意思相反（又話有、又話冇）。揀一個意思再答。':'Your answer says two opposite things (yes and no). Pick one and answer again.'):v==='part'?(ZH?'開頭好！':'Good start! ')+J.missing.map(addMsg).join(' '):(ZH?'你嘅答案好似講緊<b>另一樣嘢</b>，冇答到呢條問題。短答都得，例如 <b>Two years</b>，用你自己真實嘅資料。':'Your answer seems to be about <b>something else</b>, so it doesn\'t answer this question yet. A short true answer is fine, for example <b>Two years</b>.');
+   const soft=v==='unsure'?jSoft(J):'';
+   $('#res').innerHTML=own?`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">✅</div>${heardFb(conf)}${soft}
+   <div class="fb good">${ZH?'答到問題！':'That answers the question!'} ${cc.example?(ZH?'用呢個句式講成完整句子，<b>___</b> 填你自己嘅資料：':'Say it as a full sentence with this pattern. Fill <b>___</b> with your own facts:'):cc.own&&cc.text===JUDGE.tidy(t)?(ZH?'句子完整，講得好。再講一次練熟佢：':'That\'s a full sentence. Say it once more to practise:'):(ZH?'講成完整句子會更好：':'Say it as a full sentence to sound even better:')}<br><b class="en" style="font-size:19px">${esc(coach)}</b> ${cc.example?'':'<button class="sec" id="pcoach" style="min-height:36px">🔊</button>'}</div>
+   <div class="row"><button class="sec" id="again">🎤 ${ZH?'講完整句子':'Say the full sentence'}</button><button id="nx">${ZH?'下一題 ▶':'Next ▶'}</button></div>`:
+   `<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div>${pass?`<div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>`:''}${heardFb(conf)}${soft}
+   <div class="fb ${pass?(best.score>=85?'good':''):v==='part'?'':'bad'}">${pass?(best.score>=85?(ZH?'答得好！句子結構啱晒。':'Well done! The sentence is right.'):`<b>${ZH?'要改善：':'To improve:'}</b>${miss.length?(ZH?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。撳答案旁邊嘅 🔊 再聽一次，跟住講。':'Listen for <b>'+esc(miss.slice(0,3).join(', '))+'</b>. Press 🔊 next to the answer and say it again.'):(ZH?'再講清楚少少。':'Say it a little more clearly.')}`):why}</div>
+   ${ok?'':`<div class="status">${ZH?`答到考官問嘅嘢先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}`:`Answer the examiner's question to go on (try ${n}).${n>=3?' You can <b>practise later</b>; I\'ll remind you.':''}`}</div>`}
+   <div class="row">${ok?(best.score<85?`<button class="sec" id="again">🎤 ${ZH?'再答一次':'Answer again'}</button>`:'')+`<button id="nx">${ZH?'下一題 ▶':'Next ▶'}</button>`:(n>=3?`<button class="sec" id="later">${ZH?'遲啲再練':'Practise later'}</button>`:'')+`<button class="mic" id="again">🎤 ${ZH?'再答一次':'Answer again'}</button>`}</div>`;
    const pc=$('#pcoach');if(pc)pc.onclick=()=>say(coach,exWho());
    const a=$('#again');if(a)a.onclick=()=>{autoMic=true;qa()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
@@ -612,12 +640,15 @@ function lesson(L){
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
   $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
-   const best=[t,...alts].map(x=>diff(it.ans,x)).sort((a,b)=>b.score-a.score)[0];if(SWEAR.test(t))best.score=0;results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=best.score>=70;
+   const best=[t,...alts].map(x=>diff(it.ans,x)).sort((a,b)=>b.score-a.score)[0];if(SWEAR.test(t))best.score=0;
+   const J=judgeBest(it.q,[t,...alts],{ex:jEx(it)}),jok=(J.v==='ok'||J.v==='unsure')&&!SWEAR.test(t);if(!jok)best.score=Math.min(best.score,60);else best.score=Math.max(best.score,75);
+   results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=jok;
    const miss=best.words.filter((x,i)=>!best.hit[i]&&x!=='*');const fr=new RegExp(L.focus.re,'i').test(S(t));
    $('#res').innerHTML=`<div class="mute" style="font-size:14px">練習分（唔係考試成績）</div><div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
-   <div class="fb ${best.score>=85?'good':best.score>=60?'':'bad'}">${best.score>=85?'答得好！句子結構啱晒。':`<b>要改善：</b>${!fr?L.focus.fix:miss.length?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>，撳「聽答案」再聽一次，再答。':'再講清楚少少。'}`}</div>
-   ${SWEAR.test(t)?'<div class="fb bad">考試講粗口會即刻扣分。用返答案入面嘅句子再答。</div>':''}${ok?'':`<div class="status">要答到 <b>70%</b> 或以上先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}</div>`}
-   <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
+   ${jok?'':`<div class="fb ${J.v==='part'?'':'bad'}">${jMsg(J,SWEAR.test(t))}</div>`}${jSoft(J)}
+   <div class="fb ${best.score>=85?'good':''}">${best.score>=85?(ZH?'答得好！句子結構啱晒。':'Well done! The sentence is right.'):`<b>${ZH?'想講得更好：':'To make it better:'}</b>${!fr?tx(L.focus,'fix'):miss.length?(ZH?'可以參考答案例子，留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。':'Compare with the example and listen for <b>'+esc(miss.slice(0,3).join(', '))+'</b>.'):(ZH?'再講清楚少少。':'Say it a little more clearly.')}`}</div>
+   ${SWEAR.test(t)?'<div class="fb bad">考試講粗口會即刻扣分。用返答案入面嘅句子再答。</div>':''}${ok?'':`<div class="status">${ZH?`答到考官問嘅嘢先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}`:`Answer the examiner's question to go on (try ${n}).${n>=3?' You can <b>practise later</b>.':''}`}</div>`}
+   <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 再答一次</button>'}</div>`;
    const a=$('#again');if(a)a.onclick=()=>{autoMic=true;qa()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
  function ask(){const it=L.ask[idx],w=exWho(it.who),k='a'+idx;
@@ -643,31 +674,33 @@ function lesson(L){
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
   ${idx===0&&!queue?jam('好似真考試咁，先試下自己答。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>直接答 + 原因 + 多一句例子</b>。唔識答就撳 💡 睇例子同句式。'):''}
   <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH?`<p class="zh">意思：${esc(it.zh)}</p>`:''}
-  ${it.samples?`<button class="sec" id="help" style="margin-top:6px">💡 唔識答？睇答案例子同句式</button><div id="helpbox" class="hide"><h3 class="sh">答案例子（由簡單到高分）</h3>${chList(it.samples,-1)}<h3 class="sh">句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots||[it.words])}<div id="mine" class="fb good hide"></div><p class="zh">揀一句、或者自己砌一句，用你自己真實嘅資料講。</p></div>`:''}
-  <div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?'<button id="reveal">睇高分答案</button>':'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
+  ${it.samples?`<button class="sec" id="help" style="margin-top:6px">💡 唔識答？睇答案例子同句式</button><div id="helpbox" class="hide"><h3 class="sh">${ZH?'答案例子（簡短 → 詳細）':'Example answers (simple → more detail)'}</h3>${chList(it.samples,-1)}<h3 class="sh">句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots||[it.words])}<div id="mine" class="fb good hide"></div><p class="zh">揀一句、或者自己砌一句，用你自己真實嘅資料講。</p></div>`:''}
+  <div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?`<button id="reveal">${ZH?'睇詳細答案例子':'See a detailed example'}</button>`:'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></div>`;
   $('#play').onclick=()=>say(it.q,w);bindSkip();
   if(it.samples){$('#help').onclick=()=>{$('#helpbox').classList.toggle('hide')};wirePick(it.samples,it.slots||[it.words],w,()=>{},it.build)}
-  const model=`<div class="fb"><span class="mute">高分答案例子：</span><br><b>${esc(it.model)}</b> <button class="sec" id="pm" style="min-height:36px;margin-top:6px">🔊</button></div>`;
+  const model=`<div class="fb"><span class="mute">${ZH?'詳細答案例子：':'A more detailed example:'}</span><br><b>${esc(it.model)}</b> <button class="sec" id="pm" style="min-height:36px;margin-top:6px">🔊</button></div>`;
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);$('#res').innerHTML=model+'<div class="row"><button id="nx">下一題 ▶</button></div>';$('#pm').onclick=()=>say(it.model,other(w));$('#nx').onclick=next};return}
   $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
    const s=S(t);
-   /* Saying (close to) our own example answer always passes: the learner did exactly what we showed them. */
-   const likeModel=[t,...(alts||[])].some(x=>[it.model,...(it.samples||[]).map(c=>c.en)].some(m=>diff(m,x).score>=70));
-   const refs=[it.q,it.model,it.pat||'',...(it.samples||[]).map(c=>c.en),it.words?it.words.t:'',...(it.words?it.words.w.map(x=>x[0]):[]),...(it.slots||[]).flatMap(g=>g.w.map(x=>x[0]))];
-   const mm=[t,...(alts||[])].map(x=>meaning(it.q,x,refs)),m=mm.find(x=>x.ok)||mm[0],bad=SWEAR.test(t);
-   const answered=!bad&&!m.contra&&(m.ok||likeModel),reason=m.reason,more=m.more,pat=new RegExp(L.focus.re,'i').test(s);
-   const pass=answered?2+(reason?1:0)+(more?1:0):(m.rel&&!bad?1:0),ok=answered,tn=tryN(k);
+   /* Meaning first (judge.js). Saying our example is fine because the example answers the question; length and
+      "because" are only tips, never a reason to pass an answer about something else. */
+   const jj=[t,...(alts||[])].filter(Boolean).map(x=>jRun(it.q,x,{chk:it.chk,ex:jEx(it)})),J=jj.reduce((a,b)=>(JRANK[b.v]||0)>(JRANK[a.v]||0)?b:a);
+   const bad=SWEAR.test(t),v=bad?'rude':J.v,answered=v==='ok'||v==='unsure';
+   const neg=NEG.test(s)||/ never | not /.test(s),reason=RE.reason.test(s)||/ to (work|study|join|live|be|get|find|learn)/.test(s),more=norm(t).length>=12,pat=new RegExp(L.focus.re,'i').test(s);
+   const pass=answered?2+(reason?1:0)+(more?1:0):v==='part'?1:0,ok=answered,tn=tryN(k);
    results[k]=Math.max(results[k]||0,answered?50+(reason?25:0)+(more?25:0):pass*20);
-   const ext=(it.samples||[]).find(c=>c.lv>=2&&NEG.test(S(c.en))===m.neg)||(it.samples||[])[1]||{en:it.model};
-   const tips=[];if(answered&&!reason)tips.push(ZH?'加一個原因：<b>…because…</b>':'Add a reason: <b>…because…</b>');if(answered&&!more)tips.push(ZH?'多講一句細節或者例子':'Add one more sentence with a detail or an example');if(answered&&!pat&&!m.neg)tips.push(tx(L.focus,'fix'));
-   const why=bad?(ZH?'考試講粗口會即刻扣分。用禮貌嘅英文答返個問題。':'Swearing loses marks straight away. Answer politely.'):m.contra?(ZH?'你嘅答案前後意思相反。揀一個意思再答。':'Your answer says two opposite things. Pick one and answer again.'):!m.rel?(ZH?'你嘅答案好似<b>冇答到呢條問題</b>。講長都冇用，先直接答考官問嘅嘢。':'Your answer doesn\'t seem to <b>answer this question</b>. Being long doesn\'t help: answer what the examiner asked first.'):(ZH?'第一句就直接答考官問嘅嘢。':'Answer what the examiner asked in your first sentence.');
-   $('#res').innerHTML=`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">${pass}/4</div>${heardFb(conf)}
+   const ext=(it.samples||[]).find(c=>c.lv>=2&&NEG.test(S(c.en))===neg)||(it.samples||[])[1]||{en:it.model};
+   const tips=[];if(answered&&!reason&&!neg)tips.push(ZH?'可以加一個原因：<b>…because…</b>':'You could add a reason: <b>…because…</b>');if(answered&&!more)tips.push(ZH?'可以多講一句細節或者例子':'You could add one more sentence with a detail or an example');if(answered&&!pat&&!neg)tips.push(tx(L.focus,'fix'));
+   const addMsg=m=>m==='time'?(ZH?'講埋<b>幾耐</b>：<b>for</b> + 時間，或者 <b>since</b> + 開始嘅時間。':'Now say <b>how long</b>: <b>for</b> + a length of time, or <b>since</b> + when it started.'):m==='why'?(ZH?'講埋<b>點解</b>：<b>because …</b> 或者 <b>I came here to …</b>':'Now say <b>why</b>: <b>because …</b> or <b>I came here to …</b>'):(ZH?'答埋問題嘅另一部分。':'Answer the other part of the question too.');
+   const why=bad?(ZH?'考試講粗口會即刻扣分。用禮貌嘅英文答返個問題。':'Swearing loses marks straight away. Answer politely.'):v==='contra'?(ZH?'你嘅答案前後意思相反（又話有、又話冇）。揀一個意思再答。':'Your answer says two opposite things (yes and no). Pick one and answer again.'):v==='part'?(ZH?'開頭好！':'Good start! ')+J.missing.map(addMsg).join(' '):(ZH?'你嘅答案好似講緊<b>另一樣嘢</b>，冇答到呢條問題。講長都冇用，用你自己真實嘅資料直接答。':'Your answer seems to be about <b>something else</b>, so it doesn\'t answer this question yet. Being long doesn\'t help: answer what the examiner asked, with your own true facts.');
+   const soft=v==='unsure'?jSoft(J):'';
+   $('#res').innerHTML=`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">${pass}/4</div>${heardFb(conf)}${soft}
    ${answered?`<div>✅ ${ZH?'答到問題':'Answered the question'}</div>${reason?`<div>✅ ${ZH?'有講原因':'Gave a reason'}</div>`:''}${more?`<div>✅ ${ZH?'講得夠詳細':'Gave detail'}</div>`:''}`:''}
-   <div class="fb ${answered?'good':'bad'}">${answered?(tips.length?`<b>${ZH?'想講得更好：':'To make it stronger:'}</b> ${tips.join(' · ')}<br><span class="mute">${ZH?'例如：':'For example:'}</span> <b>${esc(ext.en)}</b>`:(ZH?'好叻！答到問題，又有原因同細節。':'Great: you answered the question, with a reason and detail.')):`<b>${ZH?'最重要改善位：':'Most important:'}</b>${why}`}</div>${model}
+   <div class="fb ${answered?'good':v==='part'?'':'bad'}">${answered?(tips.length?`<b>${ZH?'想講得更好：':'To make it stronger:'}</b> ${tips.join(' · ')}<br><span class="mute">${ZH?'例如（換成你自己嘅資料）：':'For example (change it to your own facts):'}</span> <b>${esc(ext.en)}</b>`:(ZH?'好叻！答到問題，又有原因同細節。':'Great: you answered the question, with a reason and detail.')):`<b>${ZH?'最重要改善位：':'Most important:'}</b> ${why}`}</div>${model}
    ${ok?'':`<div class="status">${ZH?`要答到考官問嘅嘢先去下一題（第 ${tn} 次）。${tn>=3?'可以<b>遲啲再練</b>。':''}`:`Answer the examiner's question to go on (try ${tn}).${tn>=3?' You can <b>practise later</b>.':''}`}</div>`}
-   <div class="row">${ok?(tips.length?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(tn>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
+   <div class="row">${ok?(tips.length?`<button class="sec" id="again">🎤 ${ZH?'再答一次':'Answer again'}</button>`:'')+`<button id="nx">${ZH?'下一題 ▶':'Next ▶'}</button>`:(tn>=3?`<button class="sec" id="later">${ZH?'遲啲再練':'Practise later'}</button>`:'')+`<button class="mic" id="again">🎤 ${ZH?'用改善位再答':'Answer again'}</button>`}</div>`;
    $('#pm').onclick=()=>say(it.model,other(w));const a=$('#again');if(a)a.onclick=()=>{autoMic=true;own()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
  function finish(){
@@ -693,7 +726,6 @@ TQ.push(...(window.TQ_MORE||[]));
 const JOBQ=[["What do you do?","你做咩工作？","I work as a {job} at {a care home}. / I'm a {job}."],["What does a normal day look like for you?","你平時一日點過？","I usually start at {eight}. First I {…}, then I {…}."],["How long have you worked there?","你喺度做咗幾耐？","I've worked there for {three years}. / since {2022}."],["What do you like most about your job?","你最鍾意份工邊樣？","What I like most is {…} because {…}."],["What's the hardest part of your job?","份工最難係咩？","The hardest part is {…}, so I {…}."],["What would you like to do in the future?","你將來想做咩？","I'm going to {…}. / I hope to {…} because {…}."]];
 const TOPICQ={
  job:{re:/\b(job|work|career|nurse|carer|driver|chef|cleaner|teacher|business)\b/i,t:'💼 講你份工',q:JOBQ},
- family:{re:/\b(family|wife|husband|son|daughter|children|kids|parents|mum|dad|grand)/i,t:'👨‍👩‍👧 講你屋企人（Family）',q:[["Who is in your family?","你屋企有咩人？","There are {four} of us: my {wife}, my {two children} and me."],["What does your husband or wife do?","你老公／老婆做咩工作？","My {husband} works as a {driver}. He's worked there for {five years}."],["What kind of house do you live in?","你住咩屋？","We live in a {small terraced house} with a {garden}."],["How is your home now different from your old home?","而家間屋同以前有咩唔同？","Our home now is {bigger} than our {old flat} back home, but it's {colder}."],["What do you usually do together as a family?","你哋一家人通常一齊做咩？","We usually {go to the park} at the weekend because {the kids love it}."],["Have your children settled in well here?","你啲仔女喺度適應得好唔好？","Yes, they have. They've made {a lot of friends} at school."],["What would you like your children to do in the future?","你想你仔女將來做咩？","I hope they'll {go to university} because {education is important}."]]},
  hobby:{re:/\b(hobby|hobbies|cook|cooking|garden|football|running|reading|photograph|travel|hiking|baking|music|sport)/i,t:'🎯 講你嘅興趣',q:[["How did you start this hobby?","你點樣開始呢個興趣？","I started {cooking} {five years} ago because {my mum taught me}."],["How often do you do it?","你幾耐做一次？","I do it {about twice a week}, usually {at the weekend}."],["What do you need for it?","要用啲咩？","You don't need much, just {a good knife} and {fresh food}."],["Why do you enjoy it so much?","點解咁鍾意？","I enjoy it because {it helps me relax} after work."],["Would you recommend it to other people?","你會唔會推薦俾人？","Yes, I would, because {it's cheap and fun}."]]},
  move:{re:/\b(uk|britain|england|moving|moved|move|new life|settle|hong kong|country)\b/i,t:'✈️ 講搬嚟英國',q:[["When did you come to the UK?","你幾時嚟英國？","I came here in {2022}. I've lived in {Leeds} since then."],["Why did you choose this town?","點解揀呢個地方？","We chose it because {the schools are good} and {it's quiet}."],["What was difficult at first?","初頭有咩難？","At first it was hard to {understand the accent}."],["What do you miss about your home country?","你掛住家鄉啲咩？","I miss {the food} and {my friends} the most."],["What are your plans for the future here?","你喺度將來有咩計劃？","I'm going to {apply for settlement} and I hope to {buy a house}."]]}};
 const FOLLOW=["Why do you say that?","Can you give me an example?","Can you tell me a bit more about that?","Really? Why is that?","Oh, interesting. Tell me more."];
@@ -720,8 +752,10 @@ function askAnswer(said,about){const qs=String(said).split(/(?<=[.!?])\s+/).filt
 /* A question to the examiner inside an answer: the last sentence is a question about the examiner, or "And you? / What about you?" */
 function askedBack(t){const s=S(t);if(/\b(and you|what about you|how about you)\b/.test(s))return true;const parts=String(t).split(/[.!?]+\s*|\b(?=and (?:do|did|have|are|what|how) you\b)/i).map(x=>(x||'').trim()).filter(Boolean);const last=parts[parts.length-1]||'';return isQ(last)}FOLLOW.push(...(window.FOLLOW_MORE||[]));
 /* Question pool per Conversation subject: lesson questions + window.POOL. Each {q, zh, plain?}. */
-function subjectPool(id){const L=LESSONS.find(l=>l.id===id);const base=L&&L.qa?[...L.qa.map(x=>({q:x.q,zh:''})),...L.own.map(x=>({q:x.q,zh:x.zh||''}))]:[];
- const extra=((window.POOL||{})[id]||[]).map(x=>({q:x[0],zh:x[1]||'',plain:x[2]||''}));const seen=new Set();return [...base,...extra].filter(x=>!seen.has(x.q)&&seen.add(x.q))}
+function subjectPool(id){const L=LESSONS.find(l=>l.id===id);const base=L&&L.qa?[...L.qa.map(x=>({q:x.q,zh:x.qzh||''})),...L.own.map(x=>({q:x.q,zh:x.qzh||x.zh||''}))]:[];
+ const extra=((window.POOL||{})[id]||[]).map(x=>({q:x[0],zh:x[1]||'',plain:x[2]||''}));
+ // one entry per question; a blank translation never replaces a real one
+ const by=new Map();for(const x of [...base,...extra]){const o=by.get(x.q);if(!o)by.set(x.q,{...x});else{if(!o.zh&&x.zh)o.zh=x.zh;if(!o.plain&&x.plain)o.plain=x.plain}}return [...by.values()]}
 /* pick n questions, preferring ones this learner has not heard recently */
 function freshPick(pool,n,opt){opt=opt||{};const seen=new Set(P.seenQ||[]);let c=shuffle(pool);
  if(opt.hard)c=[...c.filter(x=>x.plain),...c.filter(x=>!x.plain)];else c=c.filter(x=>!x.plain).concat(c.filter(x=>x.plain));
@@ -732,7 +766,7 @@ function lc(p){p=String(p).trim().replace(/[.!?]+$/,'');p=/^I\b/.test(p)?p:p.cha
  return p.replace(/\bI've\b/g,"you've").replace(/\bI'm\b/g,"you're").replace(/\bI\b/g,'you').replace(/\b[Mm]y\b/g,'your').replace(/\bmine\b/g,'yours').replace(/\bme\b/g,'you').replace(/\bmyself\b/g,'yourself')}
 function topicPage(){const T=getTopic();
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a> · Part 1</div><h1>準備你嘅 Topic</h1>
- <div class="card">${jam('揀一個你好熟、有嘢講嘅題目：你份工、興趣、屋企、搬嚟英國嘅經歷都得。寫 <b>5 個短點</b>（唔係句子）。考官會揀<b>最少 4 點</b>問你，次序唔一定。<b>唔好背稿</b>：每點準備 2–3 句同一個例子就夠。')}
+ <div class="card">${jam(ZH?'揀一個你好熟、有嘢講嘅<b>具體</b>題目，例如你份工、一個義工活動、你學緊嘅新技能、你打理嘅花園。唔好用六大 Conversation 題目（例如音樂、節日），亦唔好揀太闊嘅題目（例如「我屋企人」）。寫 <b>5 個短點</b>（唔係句子）。考官會揀<b>最少 4 點</b>問你，次序唔一定。<b>唔好背稿</b>：每點準備 2–3 句同一個例子就夠。':'Pick a <b>specific</b> topic you know well and can talk about, for example your job, a volunteer project, a new skill you are learning or a garden you look after. Don\'t use the six Conversation subjects (like music or festivals), and avoid very broad topics like "My family". Write <b>5 short points</b> (not sentences). The examiner picks <b>at least 4</b> to ask about, in any order. <b>Don\'t learn a script</b>: prepare 2–3 sentences and one example for each point.')}
  <label><b>題目 Topic</b><input type="text" id="tt" value="${esc(T.topic)}" placeholder="e.g. My job as a care worker"></label>
  ${T.pts.map((p,i)=>`<label style="display:block;margin-top:10px">第 ${i+1} 點<input type="text" class="tp" value="${esc(p)}" placeholder="e.g. A normal day"></label>`).join('')}
  <p class="mute" style="font-size:14px">而家係例子，改成你自己嘅題目。只會儲喺你部機。</p>
@@ -741,7 +775,7 @@ function topicPage(){const T=getTopic();
  ${S2.q.map(([q,z,a])=>`<div style="margin:10px 0"><b>${esc(q)}</b> <span class="zh">${esc(z)}</span><br><span style="color:var(--mint)">${esc(a).replace(/\{([^}]*)\}/g,'<u>$1</u>')}</span></div>`).join('')}</details>`).join('')}
  <div id="tw"></div><div class="row"><button id="go">${canMic()?'🎤 開始練 Topic':'睇考官會點問'}</button></div></div>`;
  $('#go').onclick=()=>{const nt={topic:$('#tt').value.trim()||T.topic,pts:[...document.querySelectorAll('.tp')].map((x,i)=>x.value.trim()||T.pts[i])};
-  const bad=/^\s*(my\s+)?(festivals?|transport|means of transport|special occasions?|entertainment|music|recent (personal )?experiences?)\s*$/i.test(nt.topic)?'Topic 唔可以直接用 Conversation 六大題目（例如 Music、Festivals），考官會要求你換。揀一個你自己嘅題目，例如 <b>My job as a chef</b>。'
+  const bad=/^\s*(my\s+)?(favourite\s+|love of\s+|best\s+|last\s+)?(festivals?|transport|means of transport|travel(ling)?|special occasions?|entertainment|films?|movies?|tv|music|songs?|singers?|bands?|concerts?|recent (personal )?experiences?|holidays?|birthdays?|weddings?)\b/i.test(nt.topic)?(ZH?'呢個題目同 Conversation 六大題目（節日、交通、特別場合、娛樂、音樂、近期經歷）重疊，考官會要求你換。揀一個你自己嘅題目，例如 <b>My job as a chef</b>。':'This topic overlaps with the six Conversation subjects (festivals, transport, special occasions, entertainment, music, recent experiences), so the examiner would ask you to change it. Choose your own topic, for example <b>My job as a chef</b>.'):/^\s*(my\s+)?(family|home|life|myself|me|hobbies|my country)\s*$/i.test(nt.topic)?(ZH?'呢個題目太闊。揀一樣具體嘅嘢，例如 <b>Learning to bake bread</b> 或者 <b>My volunteer work at a food bank</b>。':'This topic is too broad. Choose something specific, for example <b>Learning to bake bread</b> or <b>My volunteer work at a food bank</b>.')
    :nt.pts.some(p=>/^\s*(introduction|intro|conclusion|summary|about me)\s*$/i.test(p))?'Topic 嘅點唔好寫 <b>Introduction / Conclusion</b> 呢類空泛字，每點要係一樣具體內容，例如 <b>A normal day</b>。':'';
   const w=$('#tw');if(bad){w.innerHTML='<div class="fb bad">'+bad+'</div>';return}LS('topic',nt);topicRun(nt)};
 }
@@ -777,19 +811,21 @@ function pacePicker(){const c=pace();return `<div class="card"><h2 style="margin
 function bindPace(){document.querySelectorAll('[data-pace]').forEach(b=>b.onclick=()=>{LS('pace',b.dataset.pace);document.querySelectorAll('[data-pace]').forEach(x=>{const on=x===b;x.className=on?'':'sec';x.setAttribute('aria-pressed',on)});
  const w=SET.ex;mockSay('How do you usually travel around your town?',w,null,AI_STATE==='on'&&MOCK_STATUS.tts!==false&&!!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.active&&JaemiPay.mock.active()),b.dataset.pace)})}
 function mockIntro(){const last=P.mocks[P.mocks.length-1];
+ /* Reviewer status can arrive after sign-in loads: check now and redraw this start page once it says reviewer. */
+ if(!REVIEWER)reviewerCheck(true);
  const notReady=LESSONS.filter(l=>lessonBest(l.id)===null).length;
  const w=SET.ex==='f'?'f':'m',exName=w==='f'?'Helen':'Michael';
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>全真模擬試</h1>
  <div class="card mkintro"><div class="exprev"><div class="exart" aria-hidden="true">${window.CARTOON_SVG?CARTOON_SVG(w):''}</div><div><b>${exName}</b> · ${ZH?'AI 考官':'AI examiner'}<p class="mute" style="margin:4px 0 0;font-size:14px">${ZH?'虛構卡通人物：樣、名同聲都係電腦整，唔係真人，亦唔係 Trinity 考官。':'A fictional cartoon: the face, name and voice are computer-made. Not a real person, and not a Trinity examiner.'}</p><a href="#" id="chex" style="font-size:14px">${ZH?'換考官':'Change examiner'}</a></div></div>
  <ol class="mksteps"><li><span>📝</span><b>Part 1 · Topic</b><small>${ZH?'約 5 分鐘':'about 5 min'}</small></li><li><span>💬</span><b>Part 2 · ${ZH?'傾偈':'Conversation'}</b><small>${ZH?'約 5 分鐘 · 2 個題目':'about 5 min · 2 subjects'}</small></li><li><span>🏆</span><b>${ZH?'結果':'Result'}</b><small>${ZH?'合唔合格 · 點改善':'pass or not · what to fix'}</small></li></ol>
  ${notReady?`<div class="status">你仲有 ${notReady} 課未練。建議練完先做，不過想試吓水溫都得。</div>`:''}
- ${canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
+ ${REVIEWER?`<div class="status" id="revst">⌨️ ${ZH?'審閱模式：考試入面可以打字作答（唔測試咪）。':'Reviewer mode: you can type your answers in the mock (this does not test the mic).'}</div>`:canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
  <div class="status" id="aist">檢查緊 AI 考官…</div>
  <div class="row">${canMic()||REVIEWER?'<button id="go">開始模擬試 ▶</button>':''}<a class="btn sec" href="#topic">改 Topic</a></div>
  <details class="mkmore"><summary>${ZH?'考試前要知':'Good to know before you start'}</summary>
  ${jam(ZH?'同真試一樣：考官同你傾大約 <b>10 分鐘</b>。Part 1 問你嘅 Topic，Part 2 喺 6 個題目隨機揀 2 個。<b>每次題目同考法都唔同</b>。10 分鐘一到考官就會結束考試。每部分記住自然咁反問考官最少一條問題。':'Like the real exam: the examiner talks with you for about <b>10 minutes</b>. Part 1 is about your Topic; Part 2 uses 2 of the 6 subjects, picked at random. <b>The questions change every time</b>. The examiner ends the exam at 10 minutes. In each part, remember to ask the examiner at least one question, naturally.')}
  <p class="mute" style="font-size:15px">準備：安靜地方 · 你嘅 Topic（${esc(getTopic().topic)}）· 唔好睇稿。呢個係練習評估，唔係 Trinity 官方分數。</p>
- <p class="mute" style="font-size:15px">真試開始：考官打招呼 → 問你 How are you? → 叫你將證件（通常係護照）對住鏡頭 → 再開始 Topic。真試要帶齊 Trinity 接受嘅身份證明同 Topic Form。</p>
+ <p class="mute" style="font-size:15px">${ZH?'真試開始：喺考試中心做完身份檢查，考官（多數用視像通話）同你打招呼 → 問你 How are you? → 再開始 Topic。記得帶 Trinity 接受嘅<b>正本</b>身份證明（例如護照；UK eVisa 會喺網上核對，唔收副本）同 Topic Form。':'How the real test starts: after the ID check at the test centre, the examiner (usually on a video call) greets you → asks How are you? → then the Topic. Bring <b>original</b> ID that Trinity accepts (for example your passport; a UK eVisa is checked online, copies are not accepted) and your Topic Form.'}</p>
  <p class="privacy">🔒 我哋唔會上載或者儲存你把聲，連線加密。考試文字只用嚟評分，我哋唔會保存。<a href="/privacy/">私隱</a></p></details></div>`;
  const ce=$('#chex');if(ce)ce.onclick=e=>{e.preventDefault();settingsSheet({onClose:()=>{if(location.hash==='#mock')mockIntro()}})};
  const g=$('#go');if(g)g.onclick=async()=>{
@@ -808,6 +844,8 @@ let AI_STATE=null,MOCK_STATUS={};
 const HARD_AI=/^(free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached|daily_limit|monthly_limit|sign_in)$/;
 const postRetry=(path,body,n=2)=>JaemiPay.post(path,body).catch(e=>{if(n>1&&!HARD_AI.test(e&&e.code||'')&&!(e&&e.code==='ai_refusal'))return new Promise(r=>setTimeout(r,900)).then(()=>postRetry(path,body,n-1));throw e});
 const endPass=()=>{try{window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.end&&JaemiPay.mock.end()}catch(e){}};
+/* Leaving before any report: closes the pass, and with 3 turns or fewer the server gives the mock back. */
+const cancelPass=()=>{try{if(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.cancel)return JaemiPay.mock.cancel('b1');endPass()}catch(e){}};
 /* Friendly words for the server's limit codes. Shown BEFORE the mock starts, never in the middle of one. */
 const LIMIT_MSG={daily_limit:'今日嘅 AI 模擬試已經用晒，聽日再嚟。',monthly_limit:'今個月嘅 AI 模擬試已經用晒。',ip_daily_limit:'呢個網絡今日已經做咗好多次模擬試，聽日再試。',
  account_blocked:'你嘅帳戶暫時唔可以用 AI 考官，請聯絡我哋。',bot_blocked:'系統認為呢部機唔似真人，請重新載入再試。',robot_check_failed:'真人驗證唔成功，請再試一次。',robot_check_needed:'請先完成真人驗證。',mock_pass_needed:'請重新開始模擬試。'};
@@ -837,9 +875,9 @@ function mockRun(){
  app.innerHTML=`<div class="mk" id="mk"><div class="mkbar"><span class="mute"><span>模擬試 · ${F.n}</span> · <span id="part"></span></span><span class="mktools">${FS_OK?'<button class="sec" id="mkfs" type="button">⛶ 全螢幕</button>':''}<button class="sec" id="mkset" type="button">⚙️ 咪</button><button class="sec" id="quit" type="button">結束模擬試</button></span></div>
  <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm" title="Time left">10:00</span><span class="nm">${esc(name)} · AI examiner (fictional)</span></div>
  <div class="mkinfo"><div class="status hide" id="askchip"></div><div class="sub" id="sub"></div><div class="heard" id="out"></div><div class="mute cchint">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div></div>
- ${REVIEWER?`<form class="typeans" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`:''}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div></div>`;
+ ${`<form class="typeans${REVIEWER?'':' hide'}" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div></div>`;
  document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);
- const tf=$('#tform');if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);heardAns(t,[],1)};
+ const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);heardAns(t,[],1)};
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
  const onSilent=()=>{const el=$('#sub');if(el){el.style.visibility='visible';el.classList.add('nosnd')}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(window.CARTOON){vc.querySelector('.face').remove();CARTOON.start(vc,w)}else if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
@@ -917,16 +955,20 @@ function mockRun(){
   if(!cur.followOf&&Math.random()<F.follow){const f=pick(RE.past.test(S(t))&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);plan.splice(i+1,0,{part:cur.part,q:f,followOf:cur.q})}
   i++;setTimeout(step,400)};
  const cleanup=()=>{clearInterval(timer);document.removeEventListener('talk',onTalk);document.removeEventListener('mocksilent',onSilent);SAYGEN++;if(curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}unMock()};
- $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null};
- function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;cleanup();const secs=Math.round((Date.now()-t0)/1000);
+ const realN=()=>log.filter(x=>x.q&&x.t&&!x.remindNo&&!x.bad).length;
+ const onHide=()=>{if(!finished){finished=true;cancelPass()}};addEventListener('pagehide',onHide);
+ $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null;cancelPass()};
+ function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;removeEventListener('pagehide',onHide);cleanup();const secs=Math.round((Date.now()-t0)/1000);
+  /* Ended early with fewer than 3 real answers: incomplete, no assessment; the server gives the mock back (3 turns or fewer). */
+  if(early&&realN()<3&&why!=='conduct'&&why!=='ended'){const back=cancelPass();incompleteScreen(log,back);return}
   if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
   /* AI dropped out midway (Jamie 22 Dec): no grade from half the evidence. Every answer is kept and shown, practice only. */
   if(AI&&AI_OFF)window.__aiDegraded=1;
   if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
-   const body={course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist},c={F,fk,pair,secs,early,why,log,asked,reminds};endPass();
+   const body={course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist},c={F,fk,pair,secs,early,why,log,asked,reminds};
    /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
    const mark=()=>{app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
-    postRetry('/examiner/report',body,3).then(r=>aiReport(r,c)).catch(e=>{app.innerHTML=`<h1>評分暫時做唔到</h1><div class="card"><p>${esc(LIMIT_MSG[e&&e.code]||'AI 評分連線唔到。')}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
+    postRetry('/examiner/report',body,3).then(r=>{endPass();aiReport(r,c)}).catch(e=>{app.innerHTML=`<h1>評分暫時做唔到</h1><div class="card"><p>${esc(LIMIT_MSG[e&&e.code]||'AI 評分連線唔到。')}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
    mark();return}
   endPass();
   report(log,asked,F,fk,pair,secs,early,hards.length,reminds)}
@@ -958,7 +1000,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard,reminds){setTimeout(()=>{wi
  const fixes=[];
  if(badN)fixes.push(['答返考官嘅問題',`今次有 ${badN} 個答案唔係答問題（例如暴力、冒犯或者重複）。真試咁樣答會唔合格。直接答問題，講你自己真實嘅經驗。`,'l4']);
  if(!asked[1]||!asked[2])fixes.push([ZH?'每個 Part 都要問考官問題':'Ask the examiner a question in each part',(ZH?`今次${!asked[1]&&!asked[2]?'兩個 Part 都':!asked[1]?'Part 1 Topic ':'Part 2 Conversation '}冇問${reminds?`，我哋提咗你 ${reminds} 次`:''}。Trinity 要求每個部分最少問一條，我哋評分時嗰部分最多攞 C。<b>真試考官未必會提你</b>，要自己記住問：<b>Do you…? / Have you ever…?</b>`:`This time you didn't ask in ${!asked[1]&&!asked[2]?'either part':!asked[1]?'Part 1 Topic':'Part 2 Conversation'}${reminds?`, even after ${reminds} reminder${reminds>1?'s':''}`:''}. Trinity expects at least one question in each part, so our marking gives that part C at most. <b>The real examiner may not remind you</b>, so remember to ask: <b>Do you…? / Have you ever…?</b>`),'l1']);
- if(pct('len')<.8)fixes.push(['答案太短','每題講 2–3 句：<b>直接答 → because → 例子</b>。一兩個字就答完會跌落 C 或 D。','l4']);
+ if(pct('len')<.8)fixes.push(['答案太短','每題講 2–3 句：<b>直接答 → because → 例子</b>。短答都算開咗個頭，試下加一個有用嘅細節或者原因。','l4']);
  if(pct('reason')<.6)fixes.push(['少咗講原因','加 <b>because / so</b>，考官先傾得落去。','l4']);
  if(!gram.past)fixes.push(['冇用過去式','講經歷要用 <b>went / visited / had</b>。','l2']);
  if(!gram.fut)fixes.push(['冇講將來計劃','用 <b>I\'m going to… / I think I\'ll…</b>。','l3']);
@@ -989,6 +1031,14 @@ function report(log,asked,F,fk,pair,secs,early,nHard,reminds){setTimeout(()=>{wi
  $('#again').onclick=mockRun;scrollTo(0,0);
 }
 
+function incompleteScreen(log,back){const said=log.filter(x=>x.q&&x.t);
+ app.innerHTML=`<h1>${ZH?'模擬試未完成':'Mock not finished'}</h1><div class="card"><div class="verdict">⏸️ ${ZH?'未完成，冇評估':'Incomplete: no assessment'}</div>
+ <p>${ZH?'你提早結束咗，答案太少，冇得評估，所以今次<b>唔俾分</b>，亦唔俾練習回饋。':'You ended early with too few answers to assess, so there is <b>no mark</b> and no feedback this time.'}</p>
+ <p id="giveback" class="mute">${ZH?'如果你答咗 3 條或以下，今次唔會計你用咗一次模擬試。':'If you answered 3 questions or fewer, this mock is not counted.'}</p>
+ ${said.length?`<h3 class="sh">${ZH?'你講咗咩':'What you said'}</h3>${said.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join('')}`:''}
+ <div class="row"><button id="again">${ZH?'重新開始':'Start again'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;
+ $('#again').onclick=mockRun;scrollTo(0,0);
+ Promise.resolve(back).then(r=>{const el=$('#giveback');if(el&&r&&r.counted===false)el.textContent=ZH?'✅ 今次唔計：你仲有 '+(r.mocks_left_today??'')+' 次今日可以做。':'✅ Not counted: this mock has been given back.'}).catch(()=>{})}
 function supportScreen(){app.innerHTML=`<h1>我哋停咗個模擬試</h1><div class="card"><p>你頭先講嘅嘢，聽落好似你或者身邊嘅人可能有危險。我哋唔會俾分。</p>
  <p><b>如果有人即時有危險，請打 999。</b></p><p>想搵人傾，可以打 <b>Samaritans 116 123</b>（免費、24 小時），或者發短訊 <b>SHOUT</b> 去 <b>85258</b>。你唔使自己一個人面對。</p>
  <div class="row"><a class="btn sec" href="#home">返課程</a></div></div>`;scrollTo(0,0)}
@@ -1043,13 +1093,17 @@ function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
   <div class="row"><button class="sec" id="play">🔊 再聽</button>${canMic()?'<button class="mic" id="mic">🎤 回答</button>':''}<button class="sec" id="nx">下一題 ▶</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
   setTimeout(()=>say(x.q,w),300);$('#play').onclick=()=>say(x.q,w);$('#nx').onclick=()=>{i++;draw()};
   if(canMic())$('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length,q=x.q.toLowerCase();
-   const yn=/^(have you|do you|did you|are you|is |was |would you|can you|has )/.test(q);
-   const checks=[{ok:yn?/ (yes|no|not really|of course|i have|i haven't|i do|i don't|i did|i didn't|it is|it was) /.test(s):n>=6,good:'有直接答到問題',fix:yn?'先直接答：<b>Yes, I have / No, I don\'t…</b>，再講下去。':'第一句就直接答考官問嘅嘢。'},
-    {ok:RE.reason.test(s),good:'有原因（because / so）',fix:'加一句原因：<b>…because…</b>。'},
-    {ok:n>=14,good:'講得夠長',fix:'講 2–3 句：<b>答案 → 原因 → 例子</b>。'},
-    {ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s)||RE.pref.test(s),good:'用到 Grade 5 文法',fix:'加一句過去（<b>Last year I…</b>）、經驗（<b>I\'ve…</b>）或者計劃（<b>I\'m going to…</b>）。'}];
-   const {pass,first,okList}=gate(t,[x.q,x.sub.t,VOCAB.life,VOCAB[x.sub.id]||'',...subjectPool(x.sub.id).map(y=>y.q),...((LESSONS.find(l=>l.id===x.sub.id)||{}).own||[]).map(y=>y.model)],checks);sc[i]=Math.max(sc[i]||0,pass*25);
-   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢個答案有齊考試要嘅嘢。'}</div><div class="fb" style="margin-top:10px">🙋 <b>真試每部分都要問考官問題。</b>試吓反問：<b>And what about you? ${esc(x.q)}</b></div>`},'🎤 再答');};
+   const FAMOF={c1:['festival'],c2:['transport'],c3:['occasion'],c4:['film','free'],c5:['music'],c6:['week']};
+   const J=judgeBest(x.q,[t,...(a||[])],{fams:FAMOF[x.sub.id]}),bad=SWEAR.test(t),answered=(J.v==='ok'||J.v==='unsure')&&!bad;
+   const tips=[{ok:RE.reason.test(s),good:ZH?'有原因（because / so）':'Gave a reason (because / so)',fix:ZH?'可以加一句原因：<b>…because…</b>':'You could add a reason: <b>…because…</b>'},
+    {ok:n>=14,good:ZH?'講得夠詳細':'Gave detail',fix:ZH?'可以講 2–3 句：<b>答案 → 原因 → 例子</b>':'You could say 2–3 sentences: <b>answer → reason → example</b>'},
+    {ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s)||RE.pref.test(s),good:ZH?'用到 Grade 5 文法':'Used Grade 5 grammar',fix:ZH?'可以加一句過去（<b>Last year I…</b>）、經驗（<b>I\'ve…</b>）或者計劃（<b>I\'m going to…</b>）':'You could add the past (<b>Last year I…</b>), an experience (<b>I\'ve…</b>) or a plan (<b>I\'m going to…</b>)'}];
+   const pass=answered?1+tips.filter(c=>c.ok).length:0;sc[i]=Math.max(sc[i]||0,pass*25);const first=answered?tips.find(c=>!c.ok):null;
+   const sub=LESSONS.find(l=>l.id===x.sub.id)||{},LQ={c1:['Which festival do you like best?','How do you usually celebrate New Year?'],c2:['How do you usually get to work?','Do you prefer the bus or the train?'],c3:['How do you usually celebrate your birthday?','Have you been to a wedding recently?'],c4:['Have you seen any good films recently?','What do you like doing at the weekend?'],c5:['What kind of music do you like?','Do you play an instrument?'],c6:['What did you do last weekend?','Have you done anything interesting this week?']};
+   const lq=[...(sub.ask||[]).map(y=>y.ans),...(LQ[x.sub.id]||[])].filter(y=>y&&String(y).toLowerCase().replace(/[^a-z]/g,'')!==String(x.q).toLowerCase().replace(/[^a-z]/g,''))[0]||'What about you?';
+   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${jSoft(J)}${answered?`<div>✅ ${ZH?'答到問題':'Answered the question'}</div>${tips.filter(c=>c.ok).map(c=>`<div>✅ ${c.good}</div>`).join('')}`:''}
+   <div class="fb ${!answered?(J.v==='part'?'':'bad'):first?'':'good'}">${!answered?`<b>${ZH?'最重要改善位：':'Most important:'}</b> ${jMsg(J,bad)}`:first?`<b>${ZH?'想講得更好：':'To make it stronger:'}</b> ${first.fix}`:(ZH?'好！呢個答案有齊考試要嘅嘢。':'Good! This answer has what the exam needs.')}</div>
+   <div class="fb" style="margin-top:10px">🙋 <b>${ZH?'真試每部分都要問考官最少一條問題。':'In the real exam, ask the examiner at least one question in each part.'}</b> ${ZH?'例如問一條同題目有關嘅問題：':'For example, a question about the same subject:'} <b>${esc(lq)}</b></div>`},'🎤 再答');};
  const fin=()=>{const v=sc.filter(x=>typeof x==='number'),avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
   app.innerHTML=`<h1>題庫練完</h1><div class="card">${avg!==null?`<p>今次：<span class="score">${avg}%</span></p>`:''}${jam(v.length<qs.length?'有題目你冇開口答。<b>唔練習係學唔識㗎</b>，方便嘅時候再嚟。':'好！下次會抽其他題目，你未聽過嘅先出。')}
   <div class="row"><button id="again">再抽 ${qs.length} 題</button><a class="btn sec" href="#bank">揀第二個題目</a><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=()=>bankPage(sid)};
@@ -1087,7 +1141,10 @@ const ENR={has:false,loaded:false,checked:false,offer:null};
 const PAID_IDS=new Set(LESSONS.filter(l=>l.locked).map(l=>l.id));const usedSent=new Set();
 const noteUsage=id=>{if(!PAID_IDS.has(id)||usedSent.has(id)||!ENR.has||!window.JaemiPay)return;usedSent.add(id);try{JaemiPay.post('/usage',{course:'b1',lesson:id}).catch(()=>{})}catch(e){}};
 /* Reviewer accounts (Jamie, Jaemi 22 Dec) may type answers in the mock instead of speaking: same AI examiner and marking. Never shown to learners. */
-let REVIEWER=false;const reviewerCheck=()=>{try{window.JaemiPay&&JaemiPay.me&&JaemiPay.me().then(m=>{REVIEWER=!!(m&&(m.reviewer||(m.flags||[]).includes('reviewer')))}).catch(()=>{})}catch(e){}};reviewerCheck();addEventListener('jaemipay',reviewerCheck);
+let REVIEWER=false;const reviewerCheck=fresh=>{try{if(!(window.JaemiPay&&JaemiPay.me))return Promise.resolve(false);return JaemiPay.me(fresh).then(m=>{REVIEWER=!!(m&&(m.reviewer||(m.flags||[]).includes('reviewer')));const tf=document.getElementById('tform');if(tf){tf.classList.toggle('hide',!REVIEWER);try{fitMock()}catch(e){}}
+ if(REVIEWER&&document.querySelector('.mkintro')&&!document.getElementById('revst')&&!document.getElementById('mk')&&!(document.getElementById('go')||{}).disabled)mockIntro();return REVIEWER}).catch(()=>REVIEWER)}catch(e){return Promise.resolve(REVIEWER)}};
+/* Sign-in loads after the page, so check again once it has (Jamie's typing box was missing because the first check ran signed out). */
+reviewerCheck();addEventListener('jaemipay',()=>reviewerCheck(true));setTimeout(()=>reviewerCheck(true),2500);setTimeout(()=>reviewerCheck(true),8000);
 const PAID_ROUTES=['topic','mock','bank'];
 const needsEnrol=h=>{const L=LESSONS.find(l=>l.id===h);return !!(L&&L.locked)||PAID_ROUTES.includes(h)||h.startsWith('bank-')};
 async function loadPaid(){if(!window.JaemiPay)return false;
@@ -1103,7 +1160,7 @@ function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L
  ${beta?`<p style="margin-top:12px"><b>${'Beta 期間免費'+(until?`，到 ${until}`:'')}</b> · 唔使俾卡</p>`:off&&off.price?`<div class="tiles" style="margin-top:12px">
  <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} 一次過</b><span>唔係月費，買咗永久擁有</span></div>
  <div class="tile"><span class="e" aria-hidden="true">🔒</span><b>安全付款</b><span>Apple Pay、Google Pay 或者銀行卡，經 Stripe 處理</span></div>
- <div class="tile"><span class="e" aria-hidden="true">↩️</span><b>14 日退款保證</b><span>唔啱心水，14 日內全數退款</span></div></div>`:''}
+ <div class="tile"><span class="e" aria-hidden="true">↩️</span><b>${ZH?'5 日退款承諾':'5-day money-back promise'}</b><span>${ZH?'買咗 5 日內，如果只開咗 2 課付費課堂或以下、又未做過完整模擬試，可以全數退款。':'Within 5 days of buying, if you have opened 2 paid lessons or fewer and not done a full mock, you get a full refund.'}</span></div></div>`:''}
  <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':off&&off.price?`${esc(off.price)} 報名 ▶`:'報名 ▶'}</button></div></div>`;
  $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;try{const r=await JaemiPay.enrol('b1',{lang:'zh',return:location.href});if(r&&r.entitled){ENR.has=true;await loadPaid();route()}}catch(e){}finally{if(b.isConnected)b.disabled=false}}}
 window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
@@ -1147,7 +1204,12 @@ function mergeRemote(d){if(!d)return;
  const A=Au.getAuth(app0),D=Fs.getFirestore(app0);let ref=null,tm=null;
  const push=()=>ref&&Fs.setDoc(ref,JSON.parse(JSON.stringify({lessons:P.lessons,topic:P.topic||null,mocks:P.mocks,last:P.last||null,summary:b1Summary()})),{merge:true}).then(()=>{SYNC.ok=true}).catch(()=>{SYNC.ok=false});
  window.B1SYNC=()=>{if(!ref)return;clearTimeout(tm);tm=setTimeout(push,800)};
- Au.onAuthStateChanged(A,async u=>{if(!u){ref=null;SYNC.user=null;return}SYNC.user=u.uid;ref=Fs.doc(D,"members",u.uid,"progress","b1");
+ /* One device, several people (Jamie 22 Dec): local progress belongs to the account that made it. Another account starts
+    clean (then loads its own saved copy); signing out starts a clean guest copy. Guest progress made before signing in is kept. */
+ const resetP=()=>{Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,{lessons:{},topic:null,mocks:[]});try{localStorage.removeItem('jb1_topic')}catch(e){}};
+ Au.onAuthStateChanged(A,async u=>{if(!u){ref=null;SYNC.user=null;if(P.owner){resetP();LS('prog',P);if(VIEW==='home')home();else if(VIEW==='history')historyPage()}return}
+  if(P.owner&&P.owner!==u.uid)resetP();P.owner=u.uid;LS('prog',P);reviewerCheck(true);
+  SYNC.user=u.uid;ref=Fs.doc(D,"members",u.uid,"progress","b1");
   try{const sn=await Fs.getDoc(ref);if(sn.exists())mergeRemote(sn.data());SYNC.ok=true}catch(e){SYNC.ok=false;if(VIEW==='history')historyPage();return}
   LS('prog',P);push();if(VIEW==='home')home();else if(VIEW==='history')historyPage()});
 }catch(e){}})();

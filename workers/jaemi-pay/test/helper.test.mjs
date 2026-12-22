@@ -31,7 +31,7 @@ test("lesson help: repeated ask is a cache hit (no AI call, no count); refuse pa
   const again = await H(t, ask("  how do I say i like COOKING ?? "));
   assert.equal(again.body.cached, true); assert.equal(lastAI.length, n + 1);
   const keep = aiReplies.help; aiReplies.help = { refuse: true, en: "", zh: "", pattern: "", tip: "" };
-  try { const r = await H(t, ask("write my essay about cars")); assert.deepEqual(r.body, { refuse: true }); } finally { aiReplies.help = keep; }
+  try { const r = await H(t, ask("what are bitcoin prices today")); assert.deepEqual(r.body, { refuse: true }); } finally { aiReplies.help = keep; }
 });
 
 test("lesson help: free learners 3 a day (429 help_daily_limit), monthly cap 429 help_monthly_limit", async () => {
