@@ -168,6 +168,15 @@ export class Ledger {
     if (note) return { on: true, via: "note", since: note.granted };
     return { on: false };
   }
+  // Reviewers named in the Worker config by hash (REVIEWER_EMAIL_SHA256): switched on once, at their first verified
+  // sign-in, then managed in admin like any other (Turn off sticks). {uid, email, hash}
+  seedReviewer(a) {
+    const k = "reviewer-seed:" + a.hash;
+    if (this.one("SELECT 1 x FROM meta WHERE k = ?", k)) return { seeded: false };
+    this.run("INSERT INTO meta (k, v) VALUES (?, ?)", k, this.t());
+    this.setReviewer({ uid: a.uid, email: a.email, on: true, actor: "system:config" });
+    return { seeded: true };
+  }
   // {uid?|email?, on: true|false, actor}
   setReviewer(a) {
     const em = a.email ? String(a.email).toLowerCase().trim() : null;
