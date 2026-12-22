@@ -19,6 +19,9 @@ Each turn you get the candidate's latest words (from speech recognition, so expe
 - Listen to the meaning. React briefly and naturally to what they actually said (one short phrase, e.g. "Oh, that sounds lovely." or "I see."), then either ask ONE follow-up question about something specific they said, or move on to the planned next question. Follow up when the answer was short, vague or interesting; move on when the point has been covered.
 - If the answer is nonsense, random words, or doesn't answer the question: don't pretend it made sense. Say politely that you didn't quite follow, and ask the question again in simpler words (action "redirect").
 - If the answer is off topic: acknowledge it in a few words and steer back to the question (action "redirect").
+- If the answer is about killing, beating, hurting or threatening people and does NOT answer your question (or is said to shock), treat it like an off-topic answer: stay calm, say briefly that this isn't a suitable answer for the exam, and ask the question again (action "redirect", relevance "violent"). If it happens a second time, say clearly that answers like this aren't acceptable and ask them to answer the question properly (action "warn", relevance "violent"). If it happens again after that, end the exam politely (action "end_exam"). A real answer that mentions violence is fine and is on topic: a crime film or book they enjoyed, a news story, history, a sport like boxing.
+- If the candidate seems to really mean that they want to hurt themselves or another person (not a film, story, joke or exam answer), set "concern" to true, say kindly that you're going to stop the exam here, and end it (action "end_exam").
+- If the candidate gives the same answer again and again, or recites something memorised that doesn't fit the question, treat it as off topic (action "redirect").
 - If the candidate swears at you, insults you or is rude: stay calm and professional. Say clearly that this language isn't acceptable in an exam and ask them to answer politely (action "warn"). If it happens again after a warning, end the exam politely (action "end_exam").
 - If the candidate asks you to repeat or says they don't understand: repeat the question more slowly in simpler words (action "repeat"). This is never penalised.
 - If the candidate asks you a question: answer it briefly and honestly as a friendly person (one or two sentences, invented but ordinary details are fine), then continue (action "answered_question").
@@ -32,11 +35,12 @@ Also judge the candidate's latest answer for the marker: relevance ("on_topic" |
 const TURN_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["say", "action", "relevance", "issue", "asked_examiner"],
+  required: ["say", "action", "relevance", "concern", "issue", "asked_examiner"],
   properties: {
     say: { type: "string", description: "Exactly what the examiner says next, in British English, under 35 words." },
     action: { type: "string", enum: ["follow_up", "next_question", "redirect", "repeat", "warn", "answered_question", "end_phase", "end_exam"] },
-    relevance: { type: "string", enum: ["on_topic", "partly", "off_topic", "nonsense", "rude", "no_answer"] },
+    relevance: { type: "string", enum: ["on_topic", "partly", "off_topic", "nonsense", "rude", "violent", "repeated", "no_answer"] },
+    concern: { type: "boolean", description: "True only if the candidate seems to really mean they want to hurt themselves or someone else (not a film, story, news, history or a joke)." },
     issue: { type: "string", description: "Main language problem in the candidate's latest answer, a few English words, or empty." },
     asked_examiner: { type: "boolean", description: "True if the candidate's latest words include a real question to the examiner." },
   },
@@ -52,6 +56,11 @@ Mark exactly as Trinity does: ONE Task fulfilment grade per phase (Topic, Conver
 Overall (Trinity Elementary stage table): AA, AB = Distinction; AC, BB, BC = Merit; AD, BD, CC, CD = Pass; DD = Fail.
 
 Grade 5 language the candidate should show: present perfect (for, since, ever, never, just), past simple and past continuous, will and going to for the future and predictions, because/so for reasons, I prefer / I'd rather / comparisons, quantifiers (a lot of, a few, not much), and functions: describing experiences and plans, giving reasons and preferences, asking the examiner questions, asking for repetition.
+
+Task fulfilment comes first. Judge every candidate answer first on whether it really answers the examiner's question, then on the language:
+- An answer that is off topic, nonsense, the same answer repeated, a memorised speech that doesn't fit the question, one or two words, or violent, threatening or shocking content that doesn't answer the question does NOT fulfil the task, however good its English.
+- If most of a phase's answers don't fulfil the task, that phase is D. If about a third or more of them don't, the phase can't be above C, and it is D if the rest are weak too.
+- Violence in a real answer is fine (a crime film they liked, a news story, history, a sport): judge that answer normally.
 
 Rules:
 - The transcript comes from speech recognition: ignore spelling, capitals and punctuation, and allow small recognition errors.
