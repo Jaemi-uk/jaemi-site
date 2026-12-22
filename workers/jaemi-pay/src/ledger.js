@@ -374,6 +374,14 @@ export class Ledger {
     this.run("INSERT INTO counters (k, n, exp) VALUES (?,?,?) ON CONFLICT(k) DO UPDATE SET n = excluded.n, exp = CASE WHEN counters.exp > ? THEN counters.exp ELSE excluded.exp END", a.key, n + add, iso(this.now() + (a.ttl_s || 86400) * 1000), t);
     return { ok: true, n: n + add, limit: a.limit };
   }
+  // Give back `amount` (default 1) to a counter, never below 0 (an abandoned mock that is not counted). {key, amount}
+  give(a) {
+    const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key);
+    if (!c || c.exp <= this.t()) return { n: 0 };
+    const n = Math.max(0, c.n - Math.max(1, a.amount | 0));
+    this.run("UPDATE counters SET n = ? WHERE k = ?", n, a.key);
+    return { n };
+  }
   peek(a) { const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key); return { n: c && c.exp > this.t() ? c.n : 0 }; }
 
   /* ---------- abuse guard: blocked accounts and top users ---------- */
