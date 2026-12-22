@@ -286,7 +286,8 @@ async function migrateLegacy(env, actor = "system") {
 async function me(env, user) {
   await migrateLegacy(env);
   const a = await ledger(env).seen({ uid: user.uid, email: user.email, verified: user.verified });
-  return { uid: user.uid, email: user.email || null, verified: !!user.verified, courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
+  const reviewer = await ledger(env).isReviewer({ uid: user.uid });
+  return { uid: user.uid, email: user.email || null, verified: !!user.verified, reviewer, flags: reviewer ? ["reviewer"] : [], courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
     access: a.courses, beta: Object.fromEntries(Object.entries(a.courses).filter(([, v]) => String(v.source).startsWith("beta:")).map(([k, v]) => [k, v.expires])) };
 }
 

@@ -151,6 +151,8 @@ export class Ledger {
     return { uid: a.uid, courses, all: !!courses["*"] };
   }
 
+  // A reviewer: an active admin grant whose note contains "reviewer" (Give access > Note). Turns on test tools on course pages.
+  isReviewer(a) { return !!this.one("SELECT 1 x FROM ents WHERE uid = ? AND source LIKE 'grant:%' AND revoked IS NULL AND suspended IS NULL AND (expires IS NULL OR expires > ?) AND lower(COALESCE(note,'')) LIKE '%reviewer%'", a.uid, this.t()); }
   has(a) { const x = this.access(a); return !!(x.all || x.courses[a.course]); }
 
   _grantRows(uid, email, courses, source, expires, note, actor) {
