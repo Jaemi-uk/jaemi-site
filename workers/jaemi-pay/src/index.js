@@ -290,8 +290,8 @@ async function migrateLegacy(env, actor = "system") {
 async function me(env, user) {
   await migrateLegacy(env);
   const a = await ledger(env).seen({ uid: user.uid, email: user.email, verified: user.verified });
-  const reviewer = await ledger(env).isReviewer({ uid: user.uid });
-  return { uid: user.uid, email: user.email || null, verified: !!user.verified, reviewer, flags: reviewer ? ["reviewer"] : [], courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
+  const reviewer = await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified });
+  return { uid: user.uid, email: user.email || null, verified: !!user.verified, reviewer, flags: reviewer ? ["reviewer"] : [], waiting_for_email_confirm: a.waiting || [], courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
     access: a.courses, beta: Object.fromEntries(Object.entries(a.courses).filter(([, v]) => String(v.source).startsWith("beta:")).map(([k, v]) => [k, v.expires])) };
 }
 
@@ -582,7 +582,8 @@ async function adminRoute(req, env, url, p, m, who, L) {
   /* customers and access */
   if ((p === "customer" || p === "user") && m === "GET") { need(who, "read"); return json(await L.customer({ email: q.email, uid: q.uid })); }
   if (p === "members" && m === "GET") { need(who, "read"); return json(await L.members(q)); }
-  if (p === "grant" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.grant({ uid: b.uid, email: b.email, courses: b.courses, expires: b.expires || b.expires_at, note: b.note, ...act })); }
+  if (p === "grant" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.grant({ uid: b.uid, email: b.email, courses: b.courses, expires: b.expires || b.expires_at, note: b.note, reviewer: typeof b.reviewer === "boolean" ? b.reviewer : undefined, ...act })); }
+  if (p === "reviewer" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.setReviewer({ uid: b.uid, email: b.email, on: !!b.on, ...act })); }
   if (p === "revoke" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.revoke({ uid: b.uid, email: b.email, courses: b.courses, note: b.note, ...act })); }
 
   /* products (courses, bundles, passes, subscriptions, any item on any site) */
