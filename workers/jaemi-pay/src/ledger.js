@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS idem (k TEXT PRIMARY KEY, at TEXT, body TEXT);
 CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT, updated TEXT, by TEXT);
 CREATE TABLE IF NOT EXISTS blocks (uid TEXT PRIMARY KEY, at TEXT NOT NULL, actor TEXT, reason TEXT);
 CREATE TABLE IF NOT EXISTS usage (uid TEXT NOT NULL, course TEXT NOT NULL, kind TEXT NOT NULL, item TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (uid, course, kind, item));
+CREATE TABLE IF NOT EXISTS reviewers (k TEXT PRIMARY KEY, uid TEXT, email TEXT, added TEXT NOT NULL, actor TEXT);
 `;
 
 const iso = (t) => new Date(t).toISOString();
@@ -139,8 +140,11 @@ export class Ledger {
         claimed = this.run("UPDATE ents SET uid = ? WHERE uid IS NULL AND email = ?", a.uid, em);
         this._log("user:" + a.uid, "access.claimed", a.uid, { email: em, courses: rows.map((r) => r.course) });
       }
+      this.run("UPDATE reviewers SET uid = ? WHERE uid IS NULL AND email = ?", a.uid, em);
     }
-    return { ...this.access({ uid: a.uid }), claimed };
+    // access waiting for this email that can't be handed over until the address is confirmed
+    const waiting = em && a.verified !== true ? this.all("SELECT DISTINCT course FROM ents WHERE uid IS NULL AND email = ? AND revoked IS NULL", em).map((r) => r.course) : [];
+    return { ...this.access({ uid: a.uid }), claimed, waiting };
   }
 
   access(a) {
@@ -152,8 +156,33 @@ export class Ledger {
     return { uid: a.uid, courses, all: !!courses["*"] };
   }
 
-  // A reviewer: an active admin grant whose note contains "reviewer" (Give access > Note). Turns on test tools on course pages.
-  isReviewer(a) { return !!this.one("SELECT 1 x FROM ents WHERE uid = ? AND source LIKE 'grant:%' AND revoked IS NULL AND suspended IS NULL AND (expires IS NULL OR expires > ?) AND lower(COALESCE(note,'')) LIKE '%reviewer%'", a.uid, this.t()); }
+  // A reviewer (admin > Give access > "Reviewer" tick): turns on test tools (typed answers) on course pages.
+  // Kept by email and/or uid in its own table, so it doesn't depend on any access row. Older grants whose note
+  // contains "reviewer" still count. An email-only entry counts only for a signed-in, verified email.
+  isReviewer(a) { return this.reviewer(a).on; }
+  reviewer(a) {
+    const em = a.email ? String(a.email).toLowerCase().trim() : null, uid = a.uid || null;
+    const row = (uid && this.one("SELECT * FROM reviewers WHERE uid = ?", uid)) || (em && (a.verified !== false) && this.one("SELECT * FROM reviewers WHERE email = ?", em));
+    if (row) return { on: true, via: "tick", since: row.added };
+    const note = uid && this.one("SELECT granted FROM ents WHERE uid = ? AND source LIKE 'grant:%' AND revoked IS NULL AND suspended IS NULL AND (expires IS NULL OR expires > ?) AND lower(COALESCE(note,'')) LIKE '%reviewer%'", uid, this.t());
+    if (note) return { on: true, via: "note", since: note.granted };
+    return { on: false };
+  }
+  // {uid?|email?, on: true|false, actor}
+  setReviewer(a) {
+    const em = a.email ? String(a.email).toLowerCase().trim() : null;
+    const uid = a.uid || this._uidFor(em);
+    if (!uid && !em) throw bad("no_user", "Give an email or uid.");
+    if (a.on) this.run("INSERT INTO reviewers (k, uid, email, added, actor) VALUES (?,?,?,?,?) ON CONFLICT(k) DO UPDATE SET uid = COALESCE(excluded.uid, reviewers.uid), email = COALESCE(excluded.email, reviewers.email)", uid || "email:" + em, uid, em, this.t(), a.actor || null);
+    else {
+      this.run("DELETE FROM reviewers WHERE uid = ? OR email = ?", uid || "-", em || "-");
+      // switching off also clears the old note word, so "off" really means off
+      if (uid) this.run("UPDATE ents SET note = trim(replace(replace(replace(note, 'reviewer', ''), 'Reviewer', ''), 'REVIEWER', '')) WHERE uid = ? AND source LIKE 'grant:%' AND lower(COALESCE(note,'')) LIKE '%reviewer%'", uid);
+      if (em) this.run("UPDATE ents SET note = trim(replace(replace(replace(note, 'reviewer', ''), 'Reviewer', ''), 'REVIEWER', '')) WHERE uid IS NULL AND email = ? AND source LIKE 'grant:%' AND lower(COALESCE(note,'')) LIKE '%reviewer%'", em);
+    }
+    this._log(a.actor, a.on ? "reviewer.on" : "reviewer.off", uid || em, { email: em }, { ip: a.ip });
+    return { ok: true, uid, email: em, reviewer: this.reviewer({ uid, email: em }).on, pending: !uid };
+  }
   has(a) { const x = this.access(a); return !!(x.all || x.courses[a.course]); }
 
   _grantRows(uid, email, courses, source, expires, note, actor) {
@@ -191,7 +220,8 @@ export class Ledger {
     const exp = a.expires ? iso(Date.parse(a.expires)) : null;
     const seq = this._log(a.actor, "access.granted", uid || email, { email, courses, expires: exp, note: a.note || "" }, { ip: a.ip });
     this._grantRows(uid, email, courses, "grant:" + seq, exp, a.note, a.actor);
-    return { ok: true, uid, email, courses, expires: exp, pending: !uid, message: uid ? "Access given." : "Saved. Access starts when this email signs in to Jaemi Member." };
+    if (a.reviewer === true || a.reviewer === false) this.setReviewer({ uid, email, on: a.reviewer, actor: a.actor, ip: a.ip });
+    return { ok: true, uid, email, courses, expires: exp, pending: !uid, reviewer: this.reviewer({ uid, email }).on, message: uid ? "Access given." : "Saved. Access starts when this email signs in to Jaemi Member." };
   }
 
   // Admin revoke: removes every active source of these courses (orders, grants, subscriptions).
@@ -353,6 +383,7 @@ export class Ledger {
       orders: this.all("SELECT * FROM orders WHERE " + (uid ? "uid = ?" : "email = ?") + " ORDER BY created DESC", uid || email || ""),
       subscriptions: uid ? this.all("SELECT * FROM subs WHERE uid = ?", uid) : [],
       usage: uid ? this.all("SELECT course, kind, item, at FROM usage WHERE uid = ? ORDER BY at DESC LIMIT 200", uid) : [],
+      reviewer: this.reviewer({ uid, email }),
       events: this.all("SELECT seq, at, actor, type, target, data FROM events WHERE target IN (?, ?) OR data LIKE ? ORDER BY seq DESC LIMIT 100", uid || "-", email || "-", email ? "%" + email + "%" : "-").map((r) => ({ ...r, data: P(r.data, {}) })),
     };
   }
