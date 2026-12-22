@@ -103,3 +103,4 @@ Every course page must fit 360, 390, 820, 1366 and 1920px wide with no sideways 
 - [ ] No page-made `<footer>`, no restyled header.
 - [ ] Fixed bottom bar uses `#dock` or `.jx-dock`.
 - [ ] `python3 .github/scripts/check_course_shell.py` passes; screens pass at all widths.
+- [ ] Readable without JavaScript: the course home has plain HTML text (title, intro and a short summary of every lesson) so search engines and AI crawlers, which do not run scripts, can read it. `python3 .github/scripts/check_course_text.py .` must pass (about 300 words, or the Chinese equivalent). Test pages marked noindex only warn; they fail as soon as noindex is removed. Life in the UK's `#lsum` section is the model.
