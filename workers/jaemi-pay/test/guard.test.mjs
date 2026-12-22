@@ -84,10 +84,10 @@ test("abuse guard: robot check at mock start, mock pass on every call, free 1 a 
     L.db.prepare("UPDATE counters SET n = 3 WHERE k = ?").run(`mock:mon:g1:${day().slice(0, 7)}`);
     L.db.prepare("DELETE FROM counters WHERE k = ?").run(`mock:day:g1:${day()}`);
     assert.equal((await call("POST", "/v1/mock/start", { auth: t, json: { turnstile: "ok-token" } })).body.error, "monthly_limit");
-    // a paying learner: 3 a day
+    // a paying learner: 10 a day
     await A("POST", "/v1/admin/grant", { uid: "g3", courses: ["b1"] });
     const t3 = await token("g3", "g3@example.com");
-    for (let i = 0; i < 3; i++) assert.equal((await call("POST", "/v1/mock/start", { auth: t3, json: { turnstile: "ok-token" }, headers: { "cf-connecting-ip": "198.51.100.3" } })).status, 200);
+    for (let i = 0; i < 10; i++) assert.equal((await call("POST", "/v1/mock/start", { auth: t3, json: { turnstile: "ok-token" }, headers: { "cf-connecting-ip": "198.51.100.3" } })).status, 200);
     assert.equal((await call("POST", "/v1/mock/start", { auth: t3, json: { turnstile: "ok-token" }, headers: { "cf-connecting-ip": "198.51.100.3" } })).body.error, "daily_limit");
     // voice needs the pass too
     assert.equal((await call("POST", "/v1/mock/tts", { auth: t3, json: { text: "Hello" } })).body.error, "mock_pass_needed");
@@ -172,4 +172,10 @@ test("admin APIs hub: every API listed with on/off, use and what it still needs"
   for (const id of ["pay", "enrol", "content", "mock", "examiner", "voice", "video", "reports", "admin"]) assert.ok(ids.includes(id), id);
   const voice = r.apis.find((a) => a.id === "voice"); assert.equal(voice.on, false); assert.deepEqual(voice.needs, ["AZURE_SPEECH_KEY"]);
   assert.equal(r.apis.find((a) => a.id === "examiner").on, true);
+});
+
+test("voice per learner a day: 3,000 characters free, 25,000 paid; monthly cap unchanged", async () => {
+  const { ttsDayLimit } = await import("../src/media.js");
+  assert.equal(ttsDayLimit({}, false), 3000); assert.equal(ttsDayLimit({}, true), 25000);
+  assert.equal(ttsDayLimit({ TTS_CHARS_PER_DAY_PAID: "8000" }, true), 8000);
 });

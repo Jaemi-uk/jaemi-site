@@ -162,7 +162,7 @@ grants by email, path and CORS checks.
 - `GET /v1/voice?v=m|f&t=<text>` (no sign-in) → `audio/mpeg`: the teacher's voice for a course line. Only text whose SHA-256 is in the course allowlist `VOICE_ALLOW_URL` (default `https://jaemispace.com/lab/b1-speak/voice-ok.json`, an array of hex hashes) is voiced. Same KV cache and monthly cap as the mock voice. Used to record lesson lines once; the mp3s are kept with the page.
 - `POST /v1/mock/tts {text, voice:"m"|"f", rate:"-10%"|"0"|"+10%"}` → `audio/mpeg` (Azure Speech neural voices: m = en-GB-RyanNeural
   "Michael", f = en-GB-SoniaNeural "Helen"; change in admin > Setup). Send the `x-jaemi-mock-pass` header. Cached in KV by
-  SHA-256(provider + voice + rate + text). Caps count new audio only: `TTS_CHARS_PER_DAY` per learner (3000) and
+  SHA-256(provider + voice + rate + text). Caps count new audio only: `TTS_CHARS_PER_DAY` per free learner (3000), `TTS_CHARS_PER_DAY_PAID` per paying learner (25000), and
   `TTS_CHARS_PER_MONTH` overall (300000, well under Azure F0's free 500k a month; the whole SSML body is counted to be safe).
   Over a cap: 429 `tts_daily_limit` / `tts_monthly_limit`, and the page uses the device voice. Secret `AZURE_SPEECH_KEY`,
   var `AZURE_SPEECH_REGION` (uksouth).
@@ -185,7 +185,7 @@ The B1 page does this, in order:
 
 Default limits (admin > Abuse guard, ledger setting `guard`):
 - Free accounts: 3 mocks a month, 1 a day.
-- Paid accounts: 30 a month, 3 a day.
+- Paid accounts: 200 a month, 10 a day (with 600 AI turns and 15 AI reports a day). If admin > Abuse guard was ever saved, the saved numbers win: set them there too.
 - Free mocks from one IP: 6 a day across all accounts. The IP is stored only as a salted hash.
 
 Raising a limit, or switching the robot check off, needs the `confirm_raise_cap` tick.
