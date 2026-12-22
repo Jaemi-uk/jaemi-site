@@ -27,7 +27,7 @@
     "AZURE_SPEECH_REGION": "uksouth",
     // Course terms page. Checkout shows the required consent tick only when this is set; one-off sales stay
     // paused until it is. Set it here (a deploy replaces variables set in the dashboard).
-    "TERMS_URL": "",
+    "TERMS_URL": "https://jaemispace.com/education/course-terms/",
     // Buyers give up the 14-day cancellation right at checkout (express request + acknowledgement), confirmed on the
     // emailed invoice (Stripe: 0.4% per sale, max $2). On top, Jaemi Space's own money-back promise (Jaemi 22 Dec):
     // REFUND_DAYS days, only if no more than REFUND_MAX_LESSONS paid lessons opened and REFUND_MAX_MOCKS full mocks taken.
