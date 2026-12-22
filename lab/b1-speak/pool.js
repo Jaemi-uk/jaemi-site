@@ -5,7 +5,7 @@
    Subjects: festivals, means of transport, special occasions, entertainment, music, recent personal experiences. */
 window.POOL = {
  c1: [ // Festivals
-  ["Which festivals do people celebrate in your home town?","你屋企嗰度慶祝邊啲節日？"],
+  ["Which festivals do people celebrate in your home town?","你家鄉（從小住嘅地方）嗰度慶祝邊啲節日？"],
   ["What did you eat at the last festival you celebrated?","上一個節日你食咗啲咩？"],
   ["Do you prefer Christmas or New Year? Why?","你鍾意聖誕定新年多啲？點解？"],
   ["Have you ever given a present at a festival?","你有冇試過喺節日送禮物？"],
@@ -44,7 +44,7 @@ window.POOL = {
   ["How did you travel here today?","你今日點樣嚟呢度？"],
   ["How long does it take you to get to the shops?","你去買嘢要幾耐？"],
   ["Have you got a driving licence?","你有冇車牌？"],
-  ["What's the cheapest way to travel in the UK?","喺英國點樣去最平？"],
+  ["What's the cheapest way to travel in the UK?","喺英國出行，邊種交通工具最平？"],
   ["Do you think trains in the UK are expensive?","你覺得英國火車貴唔貴？"],
   ["Have you ever missed a train or a bus? What happened?","你有冇試過趕唔切火車或者巴士？發生咩事？"],
   ["Is it easy to park where you live?","你住嘅地方易唔易泊車？"],
@@ -64,16 +64,16 @@ window.POOL = {
   ["Is your town good for cyclists?","你住嘅地方啱唔啱踩單車？"],
   ["Which is faster in your town, the bus or a car?","喺你住嘅地方巴士定私家車快？"],
   ["Are you going to buy a car in the future?","你將來會唔會買車？"],
-  ["What do you think about the traffic where you live?","你覺得你住嘅地方塞唔塞車？"],
+  ["What do you think about the traffic where you live?","你覺得你住嗰區交通情況點？"],
   ["Have you ever driven on the left?","你有冇試過靠左揸車？"],
   ["How did you get to school when you were a child?","你細個點樣返學？"],
   ["What's the best way to travel from here to London?","由呢度去倫敦點去最好？"],
   ["Do you use any apps to plan your journeys?","你有冇用 app 計劃路線？"],
   ["Would you like to travel more by train? Why?","你想唔想多啲坐火車？點解？"],
   ["What happens to the roads here when it snows?","呢度落雪嗰陣啲路會點？"],
-  ["How do you tend to get about when you're in town?","你出城通常點樣周圍去？","How do you usually travel around town?"],
+  ["How do you tend to get about when you're in town?","喺市中心周圍去嗰陣，你通常搭咩／點去？","How do you usually travel around town?"],
   ["What's your take on cycling to work?","你點睇踩單車返工？","What do you think about cycling to work?"],
-  ["Have you had any trouble with the trains lately?","最近火車有冇搞到你麻煩？","Have you had any problems with trains recently?"],
+  ["Have you had any trouble with the trains lately?","你最近搭火車有冇遇到問題？","Have you had any problems with trains recently?"],
   ["Was the traffic heavy when you were coming here today?","你今日嚟嗰陣塞唔塞車？"]
  ],
  c3: [ // Special occasions
@@ -142,7 +142,7 @@ window.POOL = {
   ["Which is better, a film or the book of the film? Why?","電影同原著邊樣好啲？點解？"],
   ["How much time do you spend on social media?","你用幾多時間喺社交媒體？"],
   ["What would you like to see at the theatre?","你想去劇院睇啲咩？"],
-  ["Have you ever been to a festival or a show outdoors?","你有冇去過戶外表演？"],
+  ["Have you ever been to a festival or a show outdoors?","你有冇去過戶外嘅節日活動或者表演？"],
   ["What do you get up to when you've got a free evening?","你得閒嘅夜晚會做啲咩？","What do you do when you have a free evening?"],
   ["Is there a series you've been hooked on lately?","最近有冇一套劇令你追住睇？","Is there a TV series you've really enjoyed recently?"],
   ["What would you say is the best thing to do round here at the weekend?","你覺得週末喺附近做咩最好？","What's the best thing to do here at the weekend?"],
@@ -160,7 +160,7 @@ window.POOL = {
   ["Have you learned any English songs?","你有冇學過英文歌？"],
   ["Did you learn music at school?","你喺學校有冇學音樂？"],
   ["Would you like to learn an instrument? Which one?","你想唔想學一樣樂器？邊樣？"],
-  ["What's the best concert you've ever been to?","你去過最好嘅演唱會係邊個？"],
+  ["What's the best concert you've ever been to?","你去過最好嘅演唱會係邊場？"],
   ["Do you listen to music when you work or study?","你做嘢或者溫書會唔會聽歌？"],
   ["Has your taste in music changed since you were young?","你嘅音樂口味由細到大有冇變？"],
   ["What music do you play at parties?","派對你會播咩歌？"],
@@ -169,7 +169,7 @@ window.POOL = {
   ["Is music important at weddings in your country?","喺你家鄉婚禮音樂重唔重要？"],
   ["What kind of music don't you like? Why not?","你唔鍾意咩音樂？點解？"],
   ["Have you ever listened to British music from the 1960s, like the Beatles?","你有冇聽過六十年代英國音樂，例如 The Beatles？"],
-  ["How much music do you listen to every day?","你每日聽幾多音樂？"],
+  ["How much music do you listen to every day?","你每日用幾多時間聽歌？"],
   ["Do you think music helps people learn languages?","你覺得音樂幫唔幫到人學語言？"],
   ["What song did you listen to most recently?","你最近聽過嘅一首歌係咩？"],
   ["Do you prefer old songs or new songs? Why?","你鍾意舊歌定新歌？點解？"],
@@ -204,7 +204,7 @@ window.POOL = {
   ["Have you had a busy week? Why?","你今個星期忙唔忙？點解？"],
   ["What was the last thing that made you laugh?","上一次令你笑嘅係咩？"],
   ["Have you changed anything in your home recently?","你最近有冇喺屋企改過啲咩？"],
-  ["What did you do on your last day off?","你上一日放假做咗咩？"],
+  ["What did you do on your last day off?","最近一次放假嗰日你做咗咩？"],
   ["Have you spoken to your family back home recently?","你最近有冇同家鄉嘅屋企人傾偈？"],
   ["What was the last trip you went on?","你上次去旅行係去邊？"],
   ["Has the weather been good this week?","今個星期天氣好唔好？"],
@@ -217,7 +217,7 @@ window.POOL = {
   ["What was the last good decision you made?","你最近做過嘅一個好決定係咩？"],
   ["What have you been up to lately?","你最近忙緊啲咩？","What have you done recently?"],
   ["Has anything out of the ordinary happened to you this week?","今個星期有冇發生過啲唔尋常嘅事？","Has anything unusual happened to you this week?"],
-  ["How did you spend the bank holiday?","銀行假期你點過？","What did you do on the last public holiday?"],
+  ["How did you spend the bank holiday?","英國公眾假期（bank holiday）你點過？","What did you do on the last public holiday?"],
   ["What were you doing when you heard about this exam?","你知道有呢個考試嗰陣做緊咩？"]
  ]
 };
