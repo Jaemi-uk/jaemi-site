@@ -79,6 +79,7 @@ async function route(req, env, url, ctx) {
   if (p === "/v1/confirm" && m === "POST") return json(await confirm(env, user, await body(req)));
   if (p === "/v1/purchases" && m === "GET") return json(await purchases(env, user));
   if (p === "/v1/refund" && m === "POST") return json(await selfRefund(env, user, await body(req)));
+  if (p === "/v1/usage" && m === "POST") return json(await recordUsage(env, user, await body(req)));
   if (p === "/v1/portal" && m === "POST") return json(await portal(env, user, await body(req)));
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
     const kind = p.endsWith("report") ? "report" : "turn";
@@ -92,6 +93,7 @@ async function route(req, env, url, ctx) {
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       await mockMeasured(env, user, b._mk, paid);
+      if (paid) await ledger(env).useRecord({ uid: user.uid, course, kind: "mock", item: b._mk || new Date().toISOString() }).catch((e) => console.error("usage", e.message));
       return json(rep);
     } catch (e) {
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
@@ -361,13 +363,13 @@ async function checkout(env, user, b) {
   // acknowledges the statutory 14-day cancellation right ends once access starts (one required tick), and the
   // order confirmation repeats both on a durable medium (the emailed paid invoice, see consentConfirmation).
   const days = refundDays(env), c = consentText(env, b.lang, days);
-  if (!sub && !days && !env.TERMS_URL) throw err(503, "terms_needed", "Sales are paused until the course terms are published.");
+  if (!sub && !env.TERMS_URL) throw err(503, "terms_needed", "Sales are paused until the course terms are published.");
   if (env.TERMS_URL) {
     f["consent_collection[terms_of_service]"] = "required";
     f["custom_text[terms_of_service_acceptance][message]"] = c.tick;
     f["metadata[consent]"] = CONSENT_VERSION + (days ? "-promise" + days : "-noncancel");
   }
-  if (!sub && !days && env.CONSENT_INVOICE !== "false") {
+  if (!sub && env.CONSENT_INVOICE !== "false") {
     f["invoice_creation[enabled]"] = "true";
     f["invoice_creation[invoice_data][description]"] = c.confirm.slice(0, 1500);
     f["invoice_creation[invoice_data][footer]"] = c.footer.slice(0, 5000);
@@ -473,34 +475,59 @@ export async function verifyStripeSig(raw, header, secret, now = Date.now()) {
 
 /* ---------------- learner's purchases, refunds, subscription portal ---------------- */
 
-// Days of Jaemi's own money-back promise. 0 = none (then the statutory cancellation right is removed at checkout
-// by the buyer's express request + acknowledgement, and confirmed on the emailed invoice).
+// Jaemi Space's own money-back promise (Jaemi 22 Dec 2026): REFUND_DAYS days after purchase, and only while the buyer
+// has opened no more than REFUND_MAX_LESSONS paid lessons and finished no full mock exam (REFUND_MAX_MOCKS).
+// It is voluntary and sits on top of the law: at checkout the buyer asks for access to start straight away and
+// acknowledges the statutory 14-day cancellation right ends once it starts (CCR 2013 reg. 36/37), confirmed on the
+// emailed invoice. 0 days = no promise. Rights over a faulty course (CRA 2015) are never affected.
 const refundDays = (env) => { const v = String(env.REFUND_DAYS ?? "").trim(); const n = v === "" ? 14 : parseInt(v, 10); return n > 0 ? n : 0; };
-const CONSENT_VERSION = "c1-2026-12";
+const refundRules = (env) => ({ days: refundDays(env), lessons: Math.max(0, parseInt(env.REFUND_MAX_LESSONS ?? "2", 10) || 0), mocks: Math.max(0, parseInt(env.REFUND_MAX_MOCKS ?? "0", 10) || 0) });
+const CONSENT_VERSION = "c2-2026-12";
 // The exact words the buyer ticks, and the confirmation they get afterwards.
 function consentText(env, lang, days = refundDays(env)) {
   const t = env.TERMS_URL || "https://jaemispace.com/education/course-terms/";
-  const zh = lang === "zh";
-  if (days) return {
-    tick: zh ? `我同意[條款](${t})，想即刻開始上堂。我明白開始之後，法定 14 日取消權會結束；不過 Jaemi 嘅 ${days} 日退款保證仍然有效。`
-             : `I agree to the [Terms](${t}) and want access straight away. I understand the legal 14-day cancellation right ends once I start, but Jaemi's ${days}-day money-back promise still applies.`,
-    confirm: "", footer: "" };
-  const tick = zh ? `我同意[條款](${t})。我要求即刻開始使用課程，並明白一開始使用，我就會失去法定嘅 14 日取消權。`
-                  : `I agree to the [Terms](${t}). I ask for access to the course to start straight away, and I understand that I lose my 14-day right to cancel once access starts.`;
-  const confirm = "Your order confirmation. Before paying you asked for access to start straight away and acknowledged that you lose your 14-day right to cancel once access starts. Access started when your payment went through.";
-  const footer = `Terms: ${t}. If the course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected: contact us for a repair, replacement or refund. 你喺付款前要求即刻開始使用課程，並確認一開始使用就會失去 14 日取消權。如果課程有問題，你嘅法定權利不受影響。`;
+  const r = refundRules(env), zh = lang === "zh";
+  const lessonsEn = r.lessons === 1 ? "1 paid lesson" : `${r.lessons} paid lessons`;
+  const mocksEn = r.mocks ? `no more than ${r.mocks} full mock exam${r.mocks > 1 ? "s" : ""}` : "no full mock exam";
+  const promiseEn = days ? ` Jaemi Space's own ${days}-day money-back promise still applies if I have opened no more than ${lessonsEn} and taken ${mocksEn}.` : "";
+  const promiseZh = days ? `不過 Jaemi Space 自己嘅 ${days} 日退款保證仍然有效，條件係我開咗唔多過 ${r.lessons} 堂付費課堂，${r.mocks ? `模擬考試唔多過 ${r.mocks} 次` : "而且未做過完整模擬考試"}。` : "";
+  const tick = zh ? `我同意[條款](${t})。我要求即刻開始使用課程，並明白一開始使用，我就會失去法定嘅 14 日取消權。${promiseZh}`
+                  : `I agree to the [Terms](${t}). I ask for access to the course to start straight away, and I understand that I lose my legal 14-day right to cancel once access starts.${promiseEn}`;
+  const confirm = "Your order confirmation. Before paying you asked for access to start straight away and acknowledged that you lose your 14-day right to cancel once access starts. Access started when your payment went through."
+    + (days ? ` Our own money-back promise: you can ask for a full refund within ${days} days of purchase if you have opened no more than ${lessonsEn} and taken ${mocksEn}.` : "");
+  const footer = `Terms: ${t}. If the course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected: contact us for a repair, replacement or refund. 你喺付款前要求即刻開始使用課程，並確認一開始使用就會失去 14 日取消權。${days ? `${days} 日退款保證：${days} 日內、開咗唔多過 ${r.lessons} 堂付費課堂${r.mocks ? "" : "而且未做過完整模擬考試"}，可以申請全數退款。` : ""}如果課程有問題，你嘅法定權利不受影響。`;
   return { tick, confirm, footer };
 }
 
+// Can this one-off order still use the money-back promise? -> {ok, code, message, until, used}
+async function refundCheck(env, o) {
+  const r = refundRules(env), until = new Date(Date.parse(o.created) + r.days * 864e5).toISOString();
+  const used = { lessons: 0, mocks: 0 };
+  if (o.uid) for (const c of splitCourses(o.courses)) {
+    const u = await ledger(env).usage({ uid: o.uid, course: c === "*" ? undefined : c, since: o.created });
+    used.lessons += u.lessons; used.mocks += u.mocks;
+  }
+  const no = (code, message) => ({ ok: false, code, message, until, used });
+  if (!r.days) return no("no_self_refund", "Refunds aren't available for courses once access has started. If something doesn't work or isn't as described, please contact us and we'll put it right.");
+  if (Date.now() > Date.parse(until)) return no("too_late", `The money-back promise lasts ${r.days} days after purchase, and that time has passed. If something doesn't work or isn't as described, please contact us and we'll put it right.`);
+  if (used.lessons > r.lessons || used.mocks > r.mocks) return no("used", `The money-back promise covers purchases where no more than ${r.lessons} paid lessons have been opened and ${r.mocks ? "no more than " + r.mocks + " full mock exams" : "no full mock exam has been"} taken. This purchase has ${used.lessons} paid lesson${used.lessons === 1 ? "" : "s"} opened and ${used.mocks} full mock${used.mocks === 1 ? "" : "s"} taken. If something doesn't work or isn't as described, please contact us and we'll put it right.`);
+  return { ok: true, until, used };
+}
 
 async function purchases(env, user) {
   const c = await ledger(env).customer({ uid: user.uid });
-  const days = refundDays(env), now = Date.now();
-  return { refund_days: days, purchases: c.orders.map((r) => ({ id: r.id, product: r.product, courses: splitCourses(r.courses), amount: fmtMoney(r.total, r.currency), at: r.created,
-    status: r.status === "paid" ? "active" : r.status, subscription: r.sub || null, refundable: days > 0 && r.status === "paid" && !r.sub && !r.dispute && now - Date.parse(r.created) < days * 864e5 })) };
+  const r = refundRules(env), out = [];
+  for (const o of c.orders) {
+    const one = o.status === "paid" && !o.sub && !o.dispute;
+    const chk = one && r.days ? await refundCheck(env, o) : null;
+    out.push({ id: o.id, product: o.product, courses: splitCourses(o.courses), amount: fmtMoney(o.total, o.currency), at: o.created,
+      status: o.status === "paid" ? "active" : o.status, subscription: o.sub || null,
+      refundable: !!(chk && chk.ok), refund_until: chk ? chk.until : null, refund_note: chk && !chk.ok ? chk.message : null, used: chk ? chk.used : undefined });
+  }
+  return { refund_days: r.days, refund_rules: r, purchases: out };
 }
 
-// Learner's own refund within the money-back period: refund to the card, access removed.
+// Learner's own refund under the money-back promise: refund to the card, access removed.
 async function selfRefund(env, user, b) {
   const id = String(b.purchase || ""), L = ledger(env);
   const x = /^cs_/.test(id) ? await L.order({ id }) : { order: null };
@@ -508,13 +535,22 @@ async function selfRefund(env, user, b) {
   if (!o || o.uid !== user.uid) throw err(404, "not_found", "No such purchase.");
   if (o.status !== "paid") throw err(409, "already_" + o.status, "This purchase was already " + o.status.replace("_", " ") + ".");
   if (o.sub) throw err(409, "subscription", "This is a subscription: cancel it from Manage subscription.");
-  if (!refundDays(env)) throw err(403, "no_self_refund", "Refunds aren't available for courses once access has started. If something doesn't work or isn't as described, please contact us and we'll put it right.");
-  if (Date.now() - Date.parse(o.created) > refundDays(env) * 864e5) throw err(403, "too_late", `Refunds are available for ${refundDays(env)} days after purchase. Please contact us.`);
+  const chk = await refundCheck(env, o);
+  if (!chk.ok) { if (chk.code === "used") await L.log({ actor: "user:" + user.uid, type: "refund.refused", target: o.id, data: { reason: "used", ...chk.used } }); throw err(403, chk.code, chk.message); }
   const reason = String(b.reason || "").slice(0, 400);
-  if (env.AUTO_REFUND === "false") { await L.log({ actor: "user:" + user.uid, type: "refund.requested", target: o.id, data: { reason } }); return { requested: true, message: "Thanks. We'll process your refund within 5 working days." }; }
+  if (env.AUTO_REFUND === "false") { await L.log({ actor: "user:" + user.uid, type: "refund.requested", target: o.id, data: { reason, ...chk.used } }); return { requested: true, message: "Thanks. We'll process your refund within 5 working days." }; }
   const rf = o.pi && o.total > 0 ? await stripe(env, "POST", "/refunds", { payment_intent: o.pi, reason: "requested_by_customer", "metadata[why]": reason, "metadata[by]": "learner" }, { idem: "self_" + o.id }) : null;
   await L.refund({ order_id: o.id, amount: o.total, refund_id: rf && rf.id, reason: "learner: " + reason, actor: "user:" + user.uid, remove_access: "yes" });
   return { refunded: true, amount: fmtMoney(o.total, o.currency), message: "Refund sent. It usually reaches your card in 5–10 days." };
+}
+
+// Paid lesson opened (the course page calls this when a learner with paid access opens a paid lesson).
+async function recordUsage(env, user, b) {
+  const course = String(b.course || ""), lesson = String(b.lesson || "");
+  if (!COURSE_RE.test(course) || !/^[a-z0-9][a-z0-9_-]{0,39}$/i.test(lesson)) throw err(400, "bad_request", "course and lesson are needed.");
+  if (!(await ledger(env).has({ uid: user.uid, course, paid_only: true }))) return { recorded: false };
+  const r = await ledger(env).useRecord({ uid: user.uid, course, kind: "lesson", item: lesson });
+  return { recorded: true, first_time: r.added };
 }
 
 // Stripe's customer portal: learners manage or cancel their own subscriptions and update their card.
@@ -587,7 +623,9 @@ async function adminRoute(req, env, url, p, m, who, L) {
 
   /* orders, refunds */
   if (p === "orders" && m === "GET") { need(who, "read"); x = await L.orders(q); return q.format === "csv" ? csv(x.orders, "orders") : json(x); }
-  if ((x = p.match(/^orders\/(cs_[A-Za-z0-9_]+)$/)) && m === "GET") { need(who, "read"); const o = await L.order({ id: x[1] }); if (!o.order) throw err(404, "not_found", "No such order."); return json(o); }
+  if ((x = p.match(/^orders\/(cs_[A-Za-z0-9_]+)$/)) && m === "GET") { need(who, "read"); const o = await L.order({ id: x[1] }); if (!o.order) throw err(404, "not_found", "No such order.");
+    if (o.order.status === "paid" && !o.order.sub) { const c = await refundCheck(env, o.order); o.promise = { ok: c.ok, until: c.until, used: c.used, why: c.ok ? null : c.code }; }
+    return json(o); }
   if ((x = p.match(/^orders\/(cs_[A-Za-z0-9_]+)\/refund$/)) && m === "POST") { need(who, "refund"); return json(await adminRefund(env, L, x[1], await body(req), who)); }
   if (p === "refund" && m === "POST") { // older admin page: {purchase, amount?}
     need(who, "refund"); const b = await body(req);
@@ -715,7 +753,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
   if ((x = p.match(/^staff\/(stf_[a-f0-9]{10})$/)) && m === "DELETE") { need(who, "staff"); return json(await L.staffRevoke({ id: x[1], ...act })); }
 
   /* sites and general settings */
-  if (p === "settings" && m === "GET") { need(who, "read"); const s = await L.settingsAll(); return json({ sites: s.sites || DEFAULT_SITES, refund_days: refundDays(env), auto_refund: env.AUTO_REFUND !== "false", settings: s }); }
+  if (p === "settings" && m === "GET") { need(who, "read"); const s = await L.settingsAll(); return json({ sites: s.sites || DEFAULT_SITES, refund_days: refundDays(env), refund_rules: refundRules(env), auto_refund: env.AUTO_REFUND !== "false", settings: s }); }
   if (p === "sites" && m === "PUT") {
     need(who, "settings"); const b = await body(req);
     const sites = Object.fromEntries(Object.entries(b.sites || {}).slice(0, 30).map(([id, v]) => { if (!SITE_RE.test(id)) throw err(400, "bad_site", "Site ids: lower case letters, digits, -."); return [id, { name: String((v && v.name) || id).slice(0, 60), url: String((v && v.url) || "").slice(0, 200) }]; }));
