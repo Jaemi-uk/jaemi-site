@@ -178,7 +178,7 @@ test("AI chain (default): free learners get Claude Haiku up to the monthly cap, 
   assert.ok(gem < env.AI.calls.length);
 });
 
-test("refunds: learner self-refund within 14 days removes access; dashboard refund webhook too", async () => {
+test("refunds: learner self-refund within the 5-day promise removes access; dashboard refund webhook too", async () => {
   const t = await token("u8", "fay@example.com");
   const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: "https://jaemispace.com/lab/b1-speak/" } });
   Object.assign(st.sessions[co.body.id], { status: "complete", payment_status: "paid" });
