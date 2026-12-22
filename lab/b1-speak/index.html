@@ -490,6 +490,7 @@ function micPage(){
 
 /* ---------- lesson ---------- */
 function lesson(L){
+ noteUsage(L.id);
  const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();if(canMic()&&!micStream&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.mediaDevices)openMic(micId).catch(()=>{});const goMic=()=>{const m=$('#mic');if(m)m.click()};
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
@@ -1035,6 +1036,9 @@ dockMO=new MutationObserver(syncDock);dockMO.observe(app,{childList:true,subtree
 /* ---------- enrolment: intro + lessons 1-2 are open; the rest needs a Jaemi Member enrolment (free during the beta).
    Lessons 3-12 are not in this public file: they come from the server once the learner is enrolled. ---------- */
 const ENR={has:false,loaded:false,checked:false,offer:null};
+/* Paid lessons opened count toward the 5-day money-back promise (payments thread, 22 Dec). Each lesson counts once server-side; fails quietly. */
+const PAID_IDS=new Set(LESSONS.filter(l=>l.locked).map(l=>l.id));const usedSent=new Set();
+const noteUsage=id=>{if(!PAID_IDS.has(id)||usedSent.has(id)||!ENR.has||!window.JaemiPay)return;usedSent.add(id);try{JaemiPay.post('/usage',{course:'b1',lesson:id}).catch(()=>{})}catch(e){}};
 /* Reviewer accounts (Jamie, Jaemi 22 Dec) may type answers in the mock instead of speaking: same AI examiner and marking. Never shown to learners. */
 let REVIEWER=false;const reviewerCheck=()=>{try{window.JaemiPay&&JaemiPay.me&&JaemiPay.me().then(m=>{REVIEWER=!!(m&&(m.reviewer||(m.flags||[]).includes('reviewer')))}).catch(()=>{})}catch(e){}};reviewerCheck();addEventListener('jaemipay',reviewerCheck);
 const PAID_ROUTES=['topic','mock','bank'];
