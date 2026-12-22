@@ -665,39 +665,388 @@ window.LESSONS = [
    "good": "用咗過去式（went / visited…）",
    "fix": "講過去要用過去式：<b>go → went, have → had, visit → visited</b>。"
   },
+  "teach": {
+   "h": "今課學：講過去發生咗嘅事",
+   "h_en": "This lesson: talk about things that happened",
+   "b": "考官問 <b>What did you…?</b> 或者 <b>When did you…?</b>，即係問已經發生咗嘅事。答嗰陣動詞要轉做<b>過去式</b>，唔好再講 did。",
+   "b_en": "When the examiner asks <b>What did you…?</b> or <b>When did you…?</b>, it is about the past. In your answer, change the verb to the <b>past tense</b>. Don't say did again.",
+   "ex": [
+    {
+     "en": "I visited my friend.",
+     "zh": "我去探咗我朋友。"
+    },
+    {
+     "en": "I went to the park.",
+     "zh": "我去咗公園。"
+    },
+    {
+     "en": "I had rice for dinner.",
+     "zh": "我晚餐食咗飯。"
+    }
+   ],
+   "rules": [
+    {
+     "k": "-ed",
+     "v": "大部分動詞加 -ed：visit → visited、cook → cooked、stay → stayed",
+     "v_en": "Most verbs add -ed: visit → visited, cook → cooked, stay → stayed"
+    },
+    {
+     "k": "went / had / came",
+     "v": "常用嘅特別變法：go → went、have → had、come → came、see → saw、eat → ate",
+     "v_en": "Common special ones: go → went, have → had, come → came, see → saw, eat → ate"
+    }
+   ]
+  },
   "qa": [
    {
     "who": "f",
     "q": "What did you do last weekend?",
-    "tip": "What did you…? 問過去。答案一定要用<b>過去式</b>，唔好再講 did。",
+    "qzh": "你上個週末做咗啲咩？",
+    "tip": "What did you do…? 問過去。答案用<b>過去式</b>：visited、went、stayed。",
+    "tip_en": "What did you do…? is about the past. Answer with the <b>past tense</b>: visited, went, stayed.",
+    "pat": "Last weekend I ___.",
+    "patzh": "Last weekend I 後面放一個過去式動詞，講你做咗咩。",
+    "patzh_en": "After Last weekend I, put a past tense verb to say what you did.",
+    "slots": [
+     {
+      "k": "did",
+      "t": "Last weekend I ___.",
+      "zh": "做咗咩",
+      "en": "what you did",
+      "w": [
+       [
+        "visited my friend",
+        "去探朋友"
+       ],
+       [
+        "went shopping",
+        "去咗買嘢"
+       ],
+       [
+        "stayed at home",
+        "留咗喺屋企"
+       ],
+       [
+        "cleaned the house",
+        "執屋"
+       ],
+       [
+        "watched a film",
+        "睇咗套戲"
+       ],
+       [
+        "worked",
+        "返咗工"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "Last weekend I stayed at home.",
+      "zh": "上個週末我留咗喺屋企。"
+     },
+     {
+      "lv": 1,
+      "en": "I went shopping with my family.",
+      "zh": "我同屋企人去咗買嘢。"
+     },
+     {
+      "lv": 2,
+      "en": "Last weekend I visited my friend in Leeds. We had lunch together.",
+      "zh": "上個週末我去咗列斯探朋友。我哋一齊食咗午餐。"
+     },
+     {
+      "lv": 3,
+      "en": "I worked on Saturday, but on Sunday I relaxed and watched a film with my kids.",
+      "zh": "星期六我返咗工，不過星期日我休息咗，同我啲仔女睇咗套戲。"
+     }
+    ],
     "ans": "Last weekend I {visited my friend} in {Leeds}.",
     "zh": "visit → visited"
    },
    {
     "who": "m",
     "q": "Where did you go on your last holiday?",
-    "tip": "go 嘅過去式係 <b>went</b>。",
+    "qzh": "你上次放假去咗邊度？",
+    "tip": "go 嘅過去式係 <b>went</b>。講地方，再講幾時同做咗咩。",
+    "tip_en": "The past of go is <b>went</b>. Say the place, then when, and what you did.",
+    "pat": "I went to ___ last ___.",
+    "patzh": "I went to + 地方，再加 last summer / last year。",
+    "patzh_en": "I went to + place, then add last summer or last year.",
+    "slots": [
+     {
+      "k": "place",
+      "t": "I went to ___ last summer.",
+      "zh": "地方",
+      "en": "place",
+      "w": [
+       [
+        "Spain",
+        "西班牙"
+       ],
+       [
+        "Wales",
+        "威爾斯"
+       ],
+       [
+        "the seaside",
+        "海邊"
+       ],
+       [
+        "my home country",
+        "我自己嘅國家"
+       ],
+       [
+        "Paris",
+        "巴黎"
+       ]
+      ]
+     },
+     {
+      "k": "when",
+      "t": "I went to Spain ___.",
+      "zh": "幾時",
+      "en": "when",
+      "w": [
+       [
+        "last summer",
+        "舊年夏天"
+       ],
+       [
+        "last year",
+        "舊年"
+       ],
+       [
+        "in August",
+        "八月"
+       ],
+       [
+        "at Easter",
+        "復活節"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I went to Spain last summer.",
+      "zh": "我舊年夏天去咗西班牙。"
+     },
+     {
+      "lv": 1,
+      "en": "I went to the seaside in August.",
+      "zh": "我八月去咗海邊。"
+     },
+     {
+      "lv": 2,
+      "en": "I went to Wales last year. We stayed there for a week.",
+      "zh": "我舊年去咗威爾斯。我哋喺度住咗一個星期。"
+     },
+     {
+      "lv": 3,
+      "en": "I went back to my home country last summer, because I wanted to see my parents.",
+      "zh": "我舊年夏天返咗自己國家，因為我想見我爸媽。"
+     }
+    ],
     "ans": "I went to {Spain} last {summer}. We stayed there for a week.",
     "zh": "go → went, stay → stayed"
    },
    {
     "who": "f",
     "q": "When did you come to the UK?",
-    "tip": "come 嘅過去式係 <b>came</b>。",
+    "qzh": "你幾時嚟英國㗎？",
+    "tip": "come 嘅過去式係 <b>came</b>。用 <b>in + 年份</b>。",
+    "tip_en": "The past of come is <b>came</b>. Use <b>in + year</b>.",
+    "pat": "I came to the UK in ___.",
+    "patzh": "I came to the UK，再講年份或者月份。",
+    "patzh_en": "Say I came to the UK, then the year or month.",
+    "slots": [
+     {
+      "k": "when",
+      "t": "I came to the UK in ___.",
+      "zh": "年份",
+      "en": "year",
+      "w": [
+       [
+        "2019",
+        "2019 年"
+       ],
+       [
+        "2021",
+        "2021 年"
+       ],
+       [
+        "2023",
+        "2023 年"
+       ],
+       [
+        "March 2022",
+        "2022 年三月"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I came to the UK in 2021.",
+      "zh": "我 2021 年嚟英國。"
+     },
+     {
+      "lv": 1,
+      "en": "I came here two years ago.",
+      "zh": "我兩年前嚟呢度。"
+     },
+     {
+      "lv": 2,
+      "en": "I came to the UK in March 2022, with my husband and my son.",
+      "zh": "我 2022 年三月同老公同仔一齊嚟英國。"
+     },
+     {
+      "lv": 3,
+      "en": "I came to the UK in 2019 to study, and then I decided to stay.",
+      "zh": "我 2019 年嚟英國讀書，之後決定留低。"
+     }
+    ],
     "ans": "I came to the UK in {2021}.",
     "zh": "come → came"
    },
    {
     "who": "m",
     "q": "What were you doing at this time yesterday?",
-    "tip": "What were you doing…? 問你<b>嗰陣做緊咩</b>。用 <b>I was + 動詞-ing</b>。一時諗唔到，用過去式答都得：I worked all day.",
+    "qzh": "尋日呢個時間你做緊咩？",
+    "tip": "What were you doing…? 問<b>嗰陣做緊咩</b>。用 <b>I was + 動詞-ing</b>。",
+    "tip_en": "What were you doing…? asks what you were in the middle of. Use <b>I was + verb-ing</b>.",
+    "pat": "At this time yesterday I was ___.",
+    "patzh": "I was 後面放一個 -ing 動詞。",
+    "patzh_en": "After I was, put a verb with -ing.",
+    "slots": [
+     {
+      "k": "doing",
+      "t": "At this time yesterday I was ___.",
+      "zh": "做緊咩",
+      "en": "what you were doing",
+      "w": [
+       [
+        "working",
+        "返緊工"
+       ],
+       [
+        "cooking dinner",
+        "煮緊晚飯"
+       ],
+       [
+        "shopping",
+        "買緊嘢"
+       ],
+       [
+        "studying English",
+        "讀緊英文"
+       ],
+       [
+        "watching TV",
+        "睇緊電視"
+       ],
+       [
+        "driving home",
+        "揸緊車返屋企"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I was working.",
+      "zh": "我返緊工。"
+     },
+     {
+      "lv": 1,
+      "en": "At this time yesterday I was cooking dinner.",
+      "zh": "尋日呢個時間我煮緊晚飯。"
+     },
+     {
+      "lv": 2,
+      "en": "I was studying English at home. I had a lesson online.",
+      "zh": "我喺屋企讀緊英文，我上緊網上堂。"
+     },
+     {
+      "lv": 3,
+      "en": "At this time yesterday I was driving home from work, and the traffic was terrible.",
+      "zh": "尋日呢個時間我揸緊車放工返屋企，塞車塞到好犀利。"
+     }
+    ],
     "ans": "At this time yesterday I was {working} at {the hospital}.",
     "zh": "I was + -ing（嗰陣做緊）"
    },
    {
     "who": "m",
     "q": "What did you have for dinner yesterday?",
-    "tip": "have 嘅過去式係 <b>had</b>。",
+    "qzh": "你尋日晚餐食咗咩？",
+    "tip": "have 嘅過去式係 <b>had</b>。可以加埋邊個煮、喺邊度食。",
+    "tip_en": "The past of have is <b>had</b>. You can add who cooked it or where you ate.",
+    "pat": "I had ___ for dinner.",
+    "patzh": "I had + 食物，再加多一句。",
+    "patzh_en": "I had + food, then add one more sentence.",
+    "slots": [
+     {
+      "k": "food",
+      "t": "I had ___ for dinner.",
+      "zh": "食物",
+      "en": "food",
+      "w": [
+       [
+        "rice and chicken",
+        "雞同飯"
+       ],
+       [
+        "pasta",
+        "意粉"
+       ],
+       [
+        "fish and chips",
+        "炸魚薯條"
+       ],
+       [
+        "a salad",
+        "沙律"
+       ],
+       [
+        "noodle soup",
+        "湯麵"
+       ],
+       [
+        "a curry",
+        "咖喱"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I had pasta.",
+      "zh": "我食咗意粉。"
+     },
+     {
+      "lv": 1,
+      "en": "I had rice and chicken for dinner.",
+      "zh": "我晚餐食咗雞同飯。"
+     },
+     {
+      "lv": 2,
+      "en": "I had a curry. My wife cooked it.",
+      "zh": "我食咗咖喱，係我老婆煮嘅。"
+     },
+     {
+      "lv": 3,
+      "en": "I had fish and chips with my friends, because we were too tired to cook.",
+      "zh": "我同朋友食咗炸魚薯條，因為我哋太攰唔想煮。"
+     }
+    ],
     "ans": "I had {rice and chicken}. My {wife} cooked it.",
     "zh": "have → had, cook → cooked"
    }
@@ -707,13 +1056,47 @@ window.LESSONS = [
     "zh": "問考官上個週末做咗咩。",
     "ans": "What did you do last weekend?",
     "who": "f",
-    "reply": "I went for a long walk by the sea. It was cold but lovely."
+    "reply": "I went for a long walk by the sea. It was cold but lovely.",
+    "pat": "What did you do + time?",
+    "patzh": "問過去：What did you do，再加時間。",
+    "patzh_en": "To ask about the past: What did you do, then a time.",
+    "alts": [
+     {
+      "en": "What did you do last weekend?",
+      "zh": "你上個週末做咗咩？"
+     },
+     {
+      "en": "Did you do anything nice last weekend?",
+      "zh": "你上個週末有冇做啲開心嘢？"
+     },
+     {
+      "en": "How was your weekend?",
+      "zh": "你個週末過得點？"
+     }
+    ]
    },
    {
     "zh": "問考官上次去咗邊度旅行。",
     "ans": "Where did you go on your last holiday?",
     "who": "m",
-    "reply": "I went to Portugal in October. The food was wonderful."
+    "reply": "I went to Portugal in October. The food was wonderful.",
+    "pat": "Where did you go + …?",
+    "patzh": "問去咗邊：Where did you go，再加 on your last holiday。",
+    "patzh_en": "To ask where: Where did you go, then on your last holiday.",
+    "alts": [
+     {
+      "en": "Where did you go on your last holiday?",
+      "zh": "你上次放假去咗邊？"
+     },
+     {
+      "en": "Did you go anywhere nice last year?",
+      "zh": "你舊年有冇去啲好地方？"
+     },
+     {
+      "en": "Where did you go last summer?",
+      "zh": "你舊年夏天去咗邊？"
+     }
+    ]
    }
   ],
   "own": [
@@ -721,19 +1104,154 @@ window.LESSONS = [
     "who": "f",
     "q": "Tell me about a good day you had recently.",
     "zh": "講吓最近過得開心嘅一日。",
-    "model": "Last Sunday was a good day. We went to the park and had a picnic because the weather was sunny."
+    "model": "Last Sunday was a good day. We went to the park and had a picnic because the weather was sunny.",
+    "pat": "Last ___ was a good day. I ___ because ___.",
+    "patzh": "講係邊日，做咗咩（過去式），再用 because 講點解開心。",
+    "patzh_en": "Say which day, what you did (past tense), then why it was good, with because.",
+    "words": {
+     "t": "Last Sunday was a good day. I ___.",
+     "w": [
+      [
+       "went to the park",
+       "去咗公園"
+      ],
+      [
+       "met my friends",
+       "見咗朋友"
+      ],
+      [
+       "cooked a big lunch",
+       "煮咗一大餐午餐"
+      ],
+      [
+       "went to the beach",
+       "去咗海灘"
+      ],
+      [
+       "had a day off",
+       "放咗一日假"
+      ]
+     ]
+    },
+    "samples": [
+     {
+      "lv": 1,
+      "en": "Last Sunday was a good day. I met my friends.",
+      "zh": "上個星期日好開心，我見咗朋友。"
+     },
+     {
+      "lv": 2,
+      "en": "Last Saturday was a good day. I went to the beach with my children.",
+      "zh": "上個星期六好開心，我同仔女去咗海灘。"
+     },
+     {
+      "lv": 3,
+      "en": "Last Sunday was a good day. We went to the park and had a picnic because the weather was sunny.",
+      "zh": "上個星期日好開心。我哋去咗公園野餐，因為天氣好好。"
+     }
+    ]
    },
    {
     "who": "m",
     "q": "What did you do on your last birthday?",
     "zh": "你上次生日做咗咩？",
-    "model": "On my last birthday I went out for dinner with my family. My son gave me a lovely card."
+    "model": "On my last birthday I went out for dinner with my family. My son gave me a lovely card.",
+    "pat": "On my last birthday I ___.",
+    "patzh": "On my last birthday I + 過去式，再講多一句。",
+    "patzh_en": "On my last birthday I + past tense, then one more sentence.",
+    "words": {
+     "t": "On my last birthday I ___.",
+     "w": [
+      [
+       "went out for dinner",
+       "出去食飯"
+      ],
+      [
+       "had a party",
+       "搞咗個派對"
+      ],
+      [
+       "stayed at home",
+       "留喺屋企"
+      ],
+      [
+       "worked all day",
+       "成日返工"
+      ],
+      [
+       "got a cake",
+       "收到個蛋糕"
+      ]
+     ]
+    },
+    "samples": [
+     {
+      "lv": 1,
+      "en": "On my last birthday I had a party.",
+      "zh": "我上次生日搞咗個派對。"
+     },
+     {
+      "lv": 2,
+      "en": "On my last birthday I worked all day, but my friends gave me a cake.",
+      "zh": "我上次生日成日返工，不過朋友俾咗個蛋糕我。"
+     },
+     {
+      "lv": 3,
+      "en": "On my last birthday I went out for dinner with my family. My son gave me a lovely card.",
+      "zh": "我上次生日同屋企人出去食飯。我個仔俾咗張好靚嘅卡我。"
+     }
+    ]
    },
    {
     "who": "f",
     "q": "Tell me about your first week in the UK.",
     "zh": "講吓你嚟英國第一個星期。",
-    "model": "My first week was difficult because it rained every day. But I found a nice flat and I met my neighbours."
+    "model": "My first week was difficult because it rained every day. But I found a nice flat and I met my neighbours.",
+    "pat": "My first week was ___ because ___.",
+    "patzh": "講第一個星期點（easy / difficult / exciting），再用 because 同過去式講發生咩事。",
+    "patzh_en": "Say how your first week was (easy, difficult, exciting), then what happened, with because and the past tense.",
+    "words": {
+     "t": "My first week was ___.",
+     "w": [
+      [
+       "difficult",
+       "好難"
+      ],
+      [
+       "exciting",
+       "好興奮"
+      ],
+      [
+       "very busy",
+       "好忙"
+      ],
+      [
+       "a bit lonely",
+       "有啲孤單"
+      ],
+      [
+       "cold",
+       "好凍"
+      ]
+     ]
+    },
+    "samples": [
+     {
+      "lv": 1,
+      "en": "My first week was very busy.",
+      "zh": "我第一個星期好忙。"
+     },
+     {
+      "lv": 2,
+      "en": "My first week was exciting because everything was new.",
+      "zh": "我第一個星期好興奮，因為樣樣都好新鮮。"
+     },
+     {
+      "lv": 3,
+      "en": "My first week was difficult because it rained every day. But I found a nice flat and I met my neighbours.",
+      "zh": "我第一個星期好難過，因為日日落雨。不過我搵到間好屋，又識咗啲鄰居。"
+     }
+    ]
    }
   ]
  },
