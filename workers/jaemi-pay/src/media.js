@@ -37,7 +37,7 @@ export async function lessonVoice(env, url) {
   return mockTts(env, null, { text, voice: url.searchParams.get("v"), rate: "0" });
 }
 
-export const ttsDayLimit = (env, paid) => paid ? +(env.TTS_CHARS_PER_DAY_PAID || 25000) : +(env.TTS_CHARS_PER_DAY || 3000);
+export const ttsDayLimit = (env, paid) => paid ? +(env.TTS_CHARS_PER_DAY_PAID || env.TTS_CHARS_PER_DAY || 3000) : +(env.TTS_CHARS_PER_DAY || 3000);
 export async function mockTts(env, user, b, paid) {
   const text = String(b.text || "").replace(/\s+/g, " ").trim();
   if (!text || text.length > 600) throw fail(400, "bad_text", "Text: 1–600 characters.");
@@ -59,6 +59,7 @@ export async function mockTts(env, user, b, paid) {
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
   const all = await L.take({ key: `tts:all:${month()}`, amount: billed, limit: cap, ttl_s: 40 * 86400 });
   if (!all.ok) throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will use your device voice instead.");
+  if (b._mk) await L.take({ key: "mv:" + b._mk, amount: billed, limit: 1e12, ttl_s: 86400 }); // voice characters for this mock
   await usageAlert(env, "Azure Speech (examiner voice)", "tts", all.n - billed, all.n, cap, "characters");
   const region = String(env.AZURE_SPEECH_REGION || "uksouth").trim();
   if (!/^[a-z0-9]{3,30}$/.test(region)) throw fail(503, "tts_not_configured", "Examiner voice region is wrong.");
