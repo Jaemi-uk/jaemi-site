@@ -12,7 +12,7 @@
 // Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, cancelMock, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
 import { lessonHelp } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
@@ -88,8 +88,9 @@ async function route(req, env, url, ctx) {
     try {
       await spendGuard(env, user, kind, paid);
       b._mk = mockKey(req);
-      if (kind === "turn") return json(await examinerTurn(env, user, b, paid));
+      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await ledger(env).take({ key: "mt:" + b._mk, limit: 1e9, ttl_s: 86400 }); return json(out); }
       const rep = await examinerReport(env, user, b, paid);
+      if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       await mockMeasured(env, user, b._mk, paid);
       return json(rep);
     } catch (e) {
@@ -107,6 +108,7 @@ async function route(req, env, url, ctx) {
     return json(await lessonHelp(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
   }
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
+  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);
@@ -205,7 +207,8 @@ async function mockStatus(env, req, user, courseQ) {
   else if (g.mocks_left_month <= 0) { can_start = false; why_not = "monthly_limit"; resets.push(nextMonth()); }
   else if (g.mocks_left_today <= 0) { can_start = false; why_not = "daily_limit"; resets.push(nextMidnight()); }
   else if (g.ip_full) { can_start = false; why_not = "ip_daily_limit"; resets.push(nextMidnight()); }
-  return { ai, tts, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
+  const voice_chars_left = env.AZURE_SPEECH_KEY ? Math.max(0, Math.min(ttsDayLimit(env, paid) - ttsDay, +(env.TTS_CHARS_PER_MONTH || 300000) - ttsMonth)) : 0;
+  return { ai, tts, voice_chars_left, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
     reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
     can_start, why_not, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
 }
@@ -214,7 +217,6 @@ async function mockStatus(env, req, user, courseQ) {
    Every examiner call adds its cost to mc:<mock> and every new voice clip its characters to mv:<mock> (the mock is
    identified by a hash of its mock pass). When the report is made, the totals are written to the audit log
    (mock.measured) and added to this month's counters, so admin > APIs shows the real average per finished mock. */
-const mockKey = (req) => { const p = req.headers.get("x-jaemi-mock-pass") || ""; return p && p.length <= 128 ? sha256hex("mock|" + p).slice(0, 24) : null; };
 async function mockMeasured(env, user, mk, paid) {
   if (!mk) return;
   try {

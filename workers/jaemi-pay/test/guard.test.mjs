@@ -195,3 +195,23 @@ test("each finished mock logs its measured AI cost and voice characters", async 
   // harness: 1000 in + 100 out tokens per call. 2 Haiku turns ($0.00015 each) + 1 Sonnet report ($0.003) = $0.0033
   assert.equal(ev.data.ai_usd, 0.0033); assert.equal(ev.data.tier, "paid");
 });
+
+test("a mock that failed or was left at the start is given back; a real mock is not; status shows voice left", async () => {
+  await A("PUT", "/v1/admin/guard", { turnstile: false, confirm_raise_cap: true });
+  const t = await token("cx1", "cx1@example.com");
+  const ip = { "cf-connecting-ip": "198.51.100.88" };
+  const start = async () => (await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: ip })).body;
+  let s = await start(); assert.ok(s.mock_pass, JSON.stringify(s)); assert.equal(s.mocks_left_today, 0);
+  const c = await call("POST", "/v1/mock/cancel", { auth: t, json: {}, headers: { ...ip, "x-jaemi-mock-pass": s.mock_pass } });
+  assert.equal(c.body.refunded, true); assert.equal(c.body.mocks_left_today, 1);
+  // the pass has ended, and a second cancel can't give back twice
+  assert.equal((await call("POST", "/v1/mock/cancel", { auth: t, json: {}, headers: { ...ip, "x-jaemi-mock-pass": s.mock_pass } })).status, 403);
+  assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" }, headers: { "x-jaemi-mock-pass": s.mock_pass } })).body.error, "mock_pass_needed");
+  // a real mock (report made) stays counted
+  s = await start(); const h = { ...ip, "x-jaemi-mock-pass": s.mock_pass };
+  assert.equal((await call("POST", "/v1/examiner/report", { auth: t, json: { history: [{ r: "e", t: "Hello" }] }, headers: h })).status, 200);
+  const c2 = await call("POST", "/v1/mock/cancel", { auth: t, json: {}, headers: h });
+  assert.equal(c2.body.refunded, false); assert.equal(c2.body.mocks_left_today, 0);
+  const st = (await call("GET", "/v1/mock/status", { auth: t })).body;
+  assert.equal(typeof st.voice_chars_left, "number");
+});
