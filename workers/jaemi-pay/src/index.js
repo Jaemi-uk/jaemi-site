@@ -19,7 +19,7 @@ import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
-import { mockTts, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
+import { mockTts, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
 
 export { Ledger };
 
@@ -87,7 +87,11 @@ async function route(req, env, url, ctx) {
     await guardCheck(env, req, user);
     try {
       await spendGuard(env, user, kind, paid);
-      return json(kind === "turn" ? await examinerTurn(env, user, b, paid) : await examinerReport(env, user, b, paid));
+      b._mk = mockKey(req);
+      if (kind === "turn") return json(await examinerTurn(env, user, b, paid));
+      const rep = await examinerReport(env, user, b, paid);
+      await mockMeasured(env, user, b._mk, paid);
+      return json(rep);
     } catch (e) {
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
       if (e.code === "daily_limit") await capHit(env, null, user, kind, "day");
@@ -108,7 +112,8 @@ async function route(req, env, url, ctx) {
     await guardCheck(env, req, user);
     const b = await body(req);
     try {
-      if (p === "/v1/mock/tts") return await mockTts(env, user, b);
+      b._mk = mockKey(req);
+      if (p === "/v1/mock/tts") return await mockTts(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }));
       return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
     } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
   }
@@ -193,7 +198,7 @@ async function mockStatus(env, req, user, courseQ) {
     if (ai === "simple" && !reason) reason = "no_ai_available";
   }
   const ttsDay = (await L.peek({ key: `tts:${user.uid}:${today}` })).n, ttsMonth = (await L.peek({ key: `tts:all:${month}` })).n;
-  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < +(env.TTS_CHARS_PER_DAY || 3000) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
+  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < ttsDayLimit(env, paid) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
   const g = await mockAllowance(env, req, user, paid);
   let can_start = true, why_not = "";
   if (g.blocked) { can_start = false; why_not = "account_blocked"; }
@@ -203,6 +208,23 @@ async function mockStatus(env, req, user, courseQ) {
   return { ai, tts, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
     reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
     can_start, why_not, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
+}
+
+/* ---------------- measured cost of each mock ----------------
+   Every examiner call adds its cost to mc:<mock> and every new voice clip its characters to mv:<mock> (the mock is
+   identified by a hash of its mock pass). When the report is made, the totals are written to the audit log
+   (mock.measured) and added to this month's counters, so admin > APIs shows the real average per finished mock. */
+const mockKey = (req) => { const p = req.headers.get("x-jaemi-mock-pass") || ""; return p && p.length <= 128 ? sha256hex("mock|" + p).slice(0, 24) : null; };
+async function mockMeasured(env, user, mk, paid) {
+  if (!mk) return;
+  try {
+    const L = ledger(env), m = new Date().toISOString().slice(0, 7);
+    const usd = (await L.peek({ key: "mc:" + mk })).n, chars = (await L.peek({ key: "mv:" + mk })).n;
+    await L.take({ key: `mstat:n:${m}`, limit: 1e12, ttl_s: 400 * 86400 });
+    if (usd) await L.take({ key: `mstat:usd:${m}`, amount: usd, limit: 1e15, ttl_s: 400 * 86400 });
+    if (chars) await L.take({ key: `mstat:chars:${m}`, amount: chars, limit: 1e15, ttl_s: 400 * 86400 });
+    await L.log({ actor: "user:" + user.uid, type: "mock.measured", target: user.uid, data: { tier: paid ? "paid" : "free", ai_usd: +(usd / 1e6).toFixed(4), voice_chars: chars } });
+  } catch (e) { console.error("mockMeasured", e.message); }
 }
 
 /* ---------------- admin > APIs: every Jaemi API in one place, with on/off and this month's use ---------------- */
@@ -221,7 +243,8 @@ async function apiHub(env, L) {
     g("mock", "Mock exam (start, status, abuse guard)", f.ledger, "Counts mocks, robot check, per-IP caps, blocks.", ["GET /mock/status", "POST /mock/start"],
       [["Robot check", env.TURNSTILE_SECRET_KEY && guard.turnstile ? "on" : "off"], ["Free / paid mocks a month", guard.mocks.free.month + " / " + guard.mocks.paid.month]], ["TURNSTILE_SECRET_KEY (robot check)"]),
     g("examiner", "AI examiner", f.anthropic || f.workers_ai, "Live examiner turns and the final report, any of 13 AI providers with fallback.", ["POST /examiner/turn", "POST /examiner/report"],
-      [["AI calls this month", sum((r) => r.tier !== "mock").calls], ["Errors", sum((r) => r.tier !== "mock").errors], ["Cost this month", "$" + (sum((r) => r.tier !== "mock").cost_micros / 1e6).toFixed(2)], ["Simple examiner days", await peek("simple:" + day) ? "today: yes" : "today: no"]], ["ANTHROPIC_API_KEY or Cloudflare AI"]),
+      [["AI calls this month", sum((r) => r.tier !== "mock").calls], ["Errors", sum((r) => r.tier !== "mock").errors], ["Cost this month", "$" + (sum((r) => r.tier !== "mock").cost_micros / 1e6).toFixed(2)], ["Simple examiner days", await peek("simple:" + day) ? "today: yes" : "today: no"],
+       ["Measured per finished mock (this month)", await (async () => { const n = await peek("mstat:n:" + month); return n ? "$" + ((await peek("mstat:usd:" + month)) / 1e6 / n).toFixed(3) + " AI, " + Math.round((await peek("mstat:chars:" + month)) / n).toLocaleString("en-GB") + " voice characters (" + n + " mocks)" : "no finished mocks yet"; })()]], ["ANTHROPIC_API_KEY or Cloudflare AI"]),
     g("voice", "Examiner voice (Azure Speech)", !!env.AZURE_SPEECH_KEY, "British examiner voices, cached; device voice when over the cap.", ["POST /mock/tts"],
       [["Characters this month", media.tts.used.toLocaleString("en-GB") + " / " + media.tts.cap.toLocaleString("en-GB") + " (" + media.tts.pct + "%)"]], ["AZURE_SPEECH_KEY"]),
     g("video", "Examiner video (Simli)", f.simli && (await L.getSetting({ k: "simli_enabled" })) === true, "Lip-synced examiner face. Off until payments start.", ["POST /mock/simli-session"],

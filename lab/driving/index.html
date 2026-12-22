@@ -7,18 +7,18 @@
 <title>Jamcat 學車記</title>
 <meta name="claude:search" content="A sample episode of a story-led UK driving theory course. A robot cat called Jamcat gets a provisional licence and takes a first lesson, told in comic panels in Traditional Chinese, Simplified Chinese or English, with a hazard-spotting drill, key English road words and a quiz. White pages with navy text, like a children's comic crossed with a study app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE a friendly comic narrator: short sentences, one rule per scene, a cliffhanger at the end
    IDEA the Highway Code learnt as a road trip with Jamcat
    PICTURE comic panels drawn in SVG, each scene a frame of the trip
    COLOUR white ground, navy ink, road-sign red for danger, L-plate red, jade for correct, sky blue in panels
-   TYPE Baloo 2 for titles + Noto Sans HK / SC
+   TYPE Baloo 2 for titles + Inter / system Chinese fonts (PingFang, Noto Sans CJK, JhengHei): no web-font CJK download (was ~1 MB)
    LAYOUT navy header with language switch; episode title; panels down the page, each with caption; hazard drill; words; quiz; teaser */
 :root{color-scheme:light;--bg:#fff;--ink:#0B1A4A;--mute:#44517A;--line:#D3DBF0;--pan:#F4F7FF;--navy:#0A1230;--red:#D7263D;--jade:#0B8F79;--amb:#A86A12;--sky:#CFE6FF}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans HK","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-html[lang=zh-Hans] body{font-family:"Noto Sans SC","Noto Sans HK",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;overflow-x:clip}
+html[lang=zh-Hans] body{font-family:Inter,system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
 .top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
 .top .w{display:flex;align-items:center;gap:10px;min-height:56px}
 .top b{font:800 19px/1 "Baloo 2",sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

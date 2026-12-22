@@ -82,6 +82,23 @@ body.nodock #totop{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .w{display:inline-block;padding:1px 6px;margin:2px;border-radius:6px;font-weight:700}
 .w.ok{background:#0B8F7920;color:var(--good)}.w.no{background:#D62F2F18;color:var(--bad);text-decoration:underline}
 .score{font:800 36px var(--disp)}
+.ch{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--line);border-radius:14px;padding:10px 56px 10px 12px;background:#fff;cursor:pointer;margin-top:8px}.ch.on{border-color:var(--mint);background:var(--mintb)}.ch .che{font:700 17px/1.35 var(--disp);color:var(--ink)}.ch .chz{color:var(--mute);font-size:15px}.ch .chp{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:40px;min-width:40px;padding:0 8px}
+.lv{align-self:flex-start;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--soft2);color:var(--navy)}.lv2{background:#FFF1D6;color:#7A4A00}.lv3{background:var(--mintb);color:var(--mint)}
+.sh{font-size:16px;margin:18px 0 4px;color:var(--navy)}.pat{font-size:18px;background:var(--soft);border-radius:10px;padding:8px 12px}
+.bank{text-align:left}.bank .bg{margin-top:10px}.bank .bg .en{display:block;margin:2px 0 0}.chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:6px}.chip{min-height:40px;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-weight:600;display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}.chip small{font-weight:400;color:var(--mute);font-size:12px}.chip.on{border-color:var(--mint);background:var(--mintb)}
+.rules div{margin-top:8px}
+.sheet .card{max-height:calc(100dvh - 32px);overflow:auto}
+.mk{display:flex;flex-direction:column;gap:8px;height:calc(100dvh - var(--toph,58px) - var(--dockh,76px) - 14px);min-height:330px}
+.mkbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}.mkbar>.mute{flex:1 1 auto;font-size:14px;min-width:0}
+.mktools{display:flex;gap:6px;margin-left:auto}.mktools button{min-height:36px;padding:4px 12px;font-size:14px;border-radius:99px}
+.mk .vc{flex:1 1 0;min-height:110px;aspect-ratio:auto}.mk .vc .face{max-height:80%;width:auto;height:min(240px,70%)}
+.mkinfo{flex:0 1 auto;max-height:46%;overflow:auto}.mkinfo .sub{margin:2px 0}.mkinfo .heard{margin-top:4px}.mkinfo .status{margin:0 0 6px}.mkinfo .cchint{font-size:13px}
+.mk>.row{flex:none}
+body.mocking main{padding-top:8px;padding-bottom:0}body.mocking .jx-foot,body.mocking footer{display:none}
+body.fs .jx-top{display:none!important}
+@media(max-height:560px) and (orientation:landscape){.mk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:12px}.mkbar{grid-column:1/-1}.mk .vc{grid-row:2;min-height:0}.mkinfo{grid-row:2;max-height:none}.mk{min-height:0}.mkinfo .cchint{display:none}.mkinfo .sub{font-size:18px}}
+@media(max-width:420px){.mkinfo .cchint{display:none}.mkbar>.mute{font-size:13px}}
+.howrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 -4px}.howrow button{min-height:38px;padding:4px 12px;font-size:14px;border-radius:99px;flex:0 0 auto}.howrow .howsay{margin-left:auto}.howrow button:disabled{opacity:.4}
 .fb{border-left:5px solid var(--acc);padding:12px 14px;background:var(--soft);border-radius:12px;margin-top:12px;animation:fd .2s ease-out}
 .fb.good{border-color:var(--good);background:var(--mintb)}.fb.bad{border-color:var(--bad);background:#FDF1F1}
 .steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:var(--soft2)}.steps i.on{background:var(--navy)}.steps i.done{background:var(--edu)}
@@ -110,7 +127,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 .vc .rec{position:absolute;left:12px;top:10px;font-size:13px;background:#0008;padding:3px 10px;border-radius:8px}
 .vc .tm{position:absolute;right:12px;top:10px;font-size:14px;background:#0008;padding:3px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
 .vc .tm.low{background:#C0392Bcc}
-.sub{min-height:2.6em;font:700 clamp(19px,3.6vw,24px)/1.35 var(--disp);margin:12px 0 4px}
+.sub.nosnd::before{content:"🔇 ";font-size:.8em}.sub{min-height:2.6em;font:700 clamp(19px,3.6vw,24px)/1.35 var(--disp);margin:12px 0 4px}
 .verdict{font:800 clamp(28px,6vw,42px)/1.1 var(--disp)}
 .ck{margin:4px 0}
 .privacy{font-size:13px;color:var(--mute);margin-top:14px}
@@ -140,6 +157,7 @@ const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('jb
    unless the browser is set to Hong Kong Chinese / Cantonese. Exam English (questions, answers) is never translated. ---------- */
 window.JFB={apiKey:'AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ',authDomain:'jaemi-member.firebaseapp.com',projectId:'jaemi-member',storageBucket:'jaemi-member.firebasestorage.app',messagingSenderId:'159629659551',appId:'1:159629659551:web:37e4a38a59b7e61cfb41aa'};
 const LANG=(()=>{const l=LS('lang');if(l)return l;const n=(navigator.languages||[navigator.language||'']).join(',');return /zh-HK|zh-Hant-HK|yue/i.test(n)?'zh':'en'})();
+const ZH=LANG==='zh';const tx=(o,k)=>ZH?o[k]:(o[k+'_en']||o[k]);
 const I18N={dict:Object.assign({},(window.B1_I18N||{})[LANG]||{}),re:null};
 function i18nAdd(d){if(!d)return;Object.assign(I18N.dict,d);I18N.re=null}
 function i18nRe(){if(!I18N.re){const k=Object.keys(I18N.dict).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));I18N.re=k.length?new RegExp(k.join('|'),'g'):null}return I18N.re}
@@ -190,6 +208,11 @@ const RE={past:/\b(went|was|were|had|did|saw|made|got|came|took|bought|ate|met|l
  rescue:/\b(sorry|pardon|again|repeat|mean|slowly)\b/};
 const S=t=>' '+norm(t).join(' ')+' ';
 const STOP=new Set('a an the i you he she it we they me my your our their is am are was were be been do does did have has had will would can could to of in on at for with and or but so because about what how when where why which who this that there here very really yes no not just also then like go get some any one lot lots much many more most'.split(' '));
+/* Answers that don't answer the question (Jaemi 22 Dec: a mock full of "murder" answers got C C). Violence in a real answer
+   (a crime film, the news, history, boxing) is fine; talking about really hurting someone stops the mock with a support message. */
+const VIOL=/\b(kill(s|ed|ing|er)?|murder\w*|stab(s|bed|bing)?|shoot(ing)? (him|her|them|people|someone|you)|shot (him|her|them|people|someone)|beat(ing)? (up|him|her|them|people|someone|you)|punch(ed|ing)? (him|her|them|people|someone|you)|hurt (him|her|them|people|someone|you)|rape\w*|tortur\w*|bomb(s|ed|ing)? |massacre\w*)\b/i;
+const VCTX=/\b(film|films|movie|movies|book|books|novel|series|show|tv|news|history|historical|war|game|games|story|stories|documentary|boxing|police|detective|crime drama|thriller)\b/i;
+const CONCERN=/\b(kill(ing)? myself|hurt(ing)? myself|harm(ing)? myself|suicid\w*|end my life|take my (own )?life|self[- ]harm\w*|don'?t want to (live|be alive))\b/i;
 const SWEAR=/\b(fuck\w*|shit\w*|bitch\w*|bastard|cunt|dick|piss\w*|wank\w*|bollocks|crap|damn)\b/i;
 const content=t=>norm(t).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''));
 const onTopic=(ans,refs)=>{const r=new Set(refs.flatMap(content)),a=content(ans);return a.filter(w=>r.has(w)).length};
@@ -230,14 +253,26 @@ const TTS={off:false,cache:new Map()};
 function ttsBlob(txt,who,pc){const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache.has(k))return TTS.cache.get(k);
  const M=window.JaemiPay&&JaemiPay.mock;
  const p=M&&M.tts?M.tts(txt,who,PACE[pc||'normal'].r).then(b=>{if(!b||!b.size||!/audio/.test(b.type))throw new Error('noaudio');return URL.createObjectURL(b)}):Promise.reject(new Error('nopay'));
- p.catch(()=>{TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
-function playUrls(urls,cb){let k=0,done=false;const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- const nx=()=>{if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;MOUTH.attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=()=>{if(curAudio===a)nx()};a.onerror=fin;a.play().catch(fin)};nx()}
-function mockSay(txt,who,cb,useTTS,pc){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';
+ p.catch(()=>{TTS.fails=(TTS.fails||0)+1;if(TTS.fails>=2)TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
+/* One voice at a time (Jaemi 22 Dec heard two voices): every new line bumps SAYGEN, and audio from an older line that was still loading never starts. */
+let SAYGEN=0;
+function playUrls(urls,cb,gen){let k=0,done=false;const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
+ const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;MOUTH.attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=()=>{if(curAudio===a)nx()};a.onerror=fin;a.play().catch(fin)};nx()}
+/* Mock: the examiner's own voice only. Recorded line, else live voice in the same voice, else the words on screen with no sound.
+   Never the device voice: it is a different person and sounded like a second examiner. */
+function mockSay(txt,who,cb,useTTS,pc){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';const gen=++SAYGEN;
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
- const rec=recorded(txt,who,pc);if(rec){playUrls(rec,cb);return}
- if(useTTS&&!TTS.off){ttsBlob(txt,who,pc).then(url=>playUrls([url],cb)).catch(()=>say(txt,who,cb));return}
- say(txt,who,cb)}
+ const silent=()=>{if(gen!==SAYGEN)return;window.__silentLines=(window.__silentLines||0)+1;document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}));setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},1200+txt.length*55)};
+ const rec=recorded(txt,who,pc);if(rec){playUrls(rec,cb,gen);return}
+ /* Split into sentences: recorded sentences play from the recording, only the new ones use live voice (same voice), so a line like
+    "That sounds lovely. <recorded question>" costs only its first sentence from the daily voice allowance. */
+ const segs=voiceSegs(txt,who,pc);if(!segs.some(x=>x.rec)&&!(useTTS&&!TTS.off)){silent();return}
+ const jobs=segs.map(x=>x.rec?Promise.resolve(x.rec):(useTTS&&!TTS.off?ttsBlob(x.t,who,pc).then(u=>[u]).catch(()=>null):Promise.resolve(null)));
+ let k=0,anySilent=false;const nx=()=>{if(gen!==SAYGEN)return;if(k>=jobs.length){if(anySilent)document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}));cb&&cb();return}
+  jobs[k++].then(urls=>{if(gen!==SAYGEN)return;if(!urls){anySilent=true;window.__silentLines=(window.__silentLines||0)+1;document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}));setTimeout(nx,600+segs[k-1].t.length*55);return}playUrls(urls,nx,gen)})};nx()}
+function voiceSegs(txt,who,pc){const parts=(txt.match(/[^.?!]+[.?!]+["')]*\s*|[^.?!]+$/g)||[txt]).map(x=>x.trim()).filter(Boolean);const out=[];
+ for(const t of parts){const r=recorded(t,who,pc);const last=out[out.length-1];if(r)out.push({t,rec:r});else if(last&&!last.rec)last.t+=' '+t;else out.push({t,rec:null})}return out}
+function ttsChars(txt,who,pc){return voiceSegs(txt,who,pc).filter(x=>!x.rec).reduce((n,x)=>n+x.t.length,0)}
 /* Examiner mouth on the still photo: the jaw below the lip line drops a few pixels with the loudness of the examiner audio
    (or pulses on each word for the device voice) and closes as soon as the audio stops. Coordinates are fractions of each photo. */
 const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,buf:null,raf:0,
@@ -263,7 +298,7 @@ const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,
   const gr=o.createRadialGradient(jw/2,0,jw*.18,jw/2,0,jw*.5);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=gr;o.fillRect(0,0,jw,jh);o.globalCompositeOperation='source-over';
   c.drawImage(off,lx0,ly+d);c.restore()}};
 window.__MOUTH=MOUTH;
-function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');who=who||'f';
+function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');who=who||'f';SAYGEN++;
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
  const urls=audioPieces(txt,who);
  const st=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true})),en=()=>{document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
@@ -272,6 +307,42 @@ function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');who=who||'f';
 const exName=w=>w==='m'?'Michael ':'Helen ';
 
 /* ---------- mic ---------- */
+/* Mock fits one screen (Jaemi 21 Dec): examiner, words, timer and buttons all visible; full screen where the browser allows it. */
+const FS_OK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+function toggleFS(){const d=document.documentElement;try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}}catch(e){}}
+function fitMock(){const t=document.querySelector('.jx-top'),d=document.getElementById('dock');const st=document.documentElement.style;
+ st.setProperty('--toph',(t&&!document.body.classList.contains('fs')?t.offsetHeight:0)+'px');st.setProperty('--dockh',(d&&!d.classList.contains('off')?d.offsetHeight:0)+'px');
+ const b=document.getElementById('mkfs');if(b)b.textContent=fsEl()?'✕ 全螢幕':'⛶ 全螢幕'}
+function unMock(){document.body.classList.remove('mocking','fs');if(fsEl())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+['fullscreenchange','webkitfullscreenchange'].forEach(e=>document.addEventListener(e,()=>{document.body.classList.toggle('fs',!!fsEl()&&document.body.classList.contains('mocking'));fitMock()}));
+addEventListener('resize',()=>document.body.classList.contains('mocking')&&fitMock());
+/* Settings any time (Jaemi 21 Dec): mic check + mic choice + teacher + language, in a sheet over the page so nobody loses their place. */
+function settingsSheet(o={}){document.querySelectorAll('.sheet.set').forEach(x=>x.remove());const sh=document.createElement('div');sh.className='sheet set';
+ const ua=navigator.userAgent,isSaf=/Safari\//.test(ua)&&!/Chrome\//.test(ua);
+ sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Settings"><h3 style="margin-top:0">⚙️ 咪同設定</h3>
+  ${canMic()?`<h3 class="sh">🎤 檢查咪</h3><p class="zh">對住部機講嘢，綠色 bar 會郁。唔郁就揀第二個咪。</p>
+  <select id="sdev" aria-label="揀咪" style="width:100%"></select><div class="meter"><i id="slvl"></i></div>
+  <div class="row" data-stay><button class="mic" id="smic">🎤 試講</button></div><div class="heard" id="sout"></div>
+  <p class="zh" style="font-size:14px">揀咗咪都聽唔到？${isSaf?'Safari 用電腦預設嘅咪：系統設定 → 聲音 → 輸入。':'撳網址列左邊嘅 🔒 → 麥克風，揀啱個咪；或者喺電腦系統設定 → 聲音 → 輸入揀。'}揀完再撳「🎤 試講」。</p>`
+  :`<div class="status">呢個瀏覽器未支援語音評分。iPhone 請用 Safari，Android 同電腦請用 Chrome 或 Edge。</div>`}
+  ${o.mock?'<p class="zh" style="font-size:14px">⏸ 計時已經暫停。考緊試唔可以轉老師或者語言。</p>':`<h3 class="sh">🧑‍🏫 老師</h3><div class="seg" id="sex">${[['m','Michael（男）'],['f','Helen（女）']].map(([k,t])=>`<button data-ex="${k}" aria-pressed="${SET.ex===k}">${t}</button>`).join('')}</div>
+  <h3 class="sh">🌐 語言</h3><div class="seg" id="slang">${[['en','English'],['zh','廣東話']].map(([k,t])=>`<button data-l="${k}" aria-pressed="${LANG===k}">${t}</button>`).join('')}</div>`}
+  <div class="row" data-stay style="margin-top:16px"><button id="sclose">✓ 返去繼續</button></div></div>`;
+ document.body.appendChild(sh);trNode(sh);
+ let raf=0,ctx=null;const end=()=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}sh.remove();removeEventListener('keydown',k);o.onClose&&o.onClose()},k=e=>{if(e.key==='Escape')end()};addEventListener('keydown',k);
+ sh.onclick=e=>{if(e.target===sh)end()};sh.querySelector('#sclose').onclick=end;
+ sh.querySelectorAll('#sex button').forEach(b=>b.onclick=()=>{SET.ex=b.dataset.ex;saveSet();sh.querySelectorAll('#sex button').forEach(x=>x.setAttribute('aria-pressed',x===b));say('Hello. Nice to meet you.',SET.ex)});
+ sh.querySelectorAll('#slang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===LANG)return;LS('lang',b.dataset.l);location.reload()});
+ if(!canMic())return;
+ const meter=st=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
+  const loop=()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const el=sh.querySelector('#slvl');if(!el||!sh.isConnected)return;el.style.width=Math.min(100,m*1.6)+'%';raf=requestAnimationFrame(loop)};loop()};
+ const fill=async()=>{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');const cur=micStream&&micStream.getAudioTracks()[0]&&micStream.getAudioTracks()[0].getSettings().deviceId;
+  sh.querySelector('#sdev').innerHTML=ds.map((d,n)=>`<option value="${esc(d.deviceId)}" ${d.deviceId===cur?'selected':''}>${esc(d.label||('咪 '+(n+1)))}</option>`).join('')};
+ (async()=>{try{meter(await openMic(micId))}catch(e){try{micId='';meter(await openMic(''))}catch(x){sh.querySelector('#sout').innerHTML='<div class="status">開唔到咪。請喺網址列允許「麥克風」，再試一次。</div>'}}try{await fill()}catch(e){}})();
+ sh.querySelector('#sdev').onchange=async e=>{micId=e.target.value;LS('mic',micId);try{meter(await openMic(micId))}catch(x){}};
+ const sm=sh.querySelector('#smic');sm.onclick=()=>listen(sm,sh.querySelector('#sout'),t=>{LS('micok',1);sh.querySelector('#sout').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！</div>'},'🎤 再試');
+}
 let micStream=null,micId=LS('mic')||'';
 async function openMic(id){if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},echoCancellation:true,noiseSuppression:true,autoGainControl:true}:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return micStream}
 function listen(btn,out,done,label){
@@ -289,7 +360,8 @@ function listen(btn,out,done,label){
  if(window.MediaRecorder&&live0&&!isIOS){try{rec=new MediaRecorder(micStream);rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.start()}catch(e){rec=null}}
  const stop=()=>{if(stopped)return;stopped=true;mark('stop');try{r.stop()}catch(e){}};btn.onclick=stop;
  r.onresult=e=>{mark('first');TM.last=Math.round(performance.now()-T0);let f='',t='';alts=[];conf=[];for(const res of e.results){t+=res[0].transcript+' ';if(res.isFinal){f+=res[0].transcript+' ';if(res[0].confidence)conf.push(res[0].confidence);alts.push(...[...res].slice(1).map(a=>a.transcript))}}finalText=f.trim();live=t.trim();if(out)out.textContent='我聽到：'+live};
- r.onerror=e=>{if(out)out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?'聽唔到聲。返去「設定咪」睇吓音量 bar 有冇郁，靠近部機再講。':e.error==='audio-capture'?'搵唔到咪，返去「設定咪」揀過個咪。':'出咗少少問題（'+e.error+'），再試一次。'};
+ r.onerror=e=>{if(out)out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?(window.__micHelp?'聽唔到聲。靠近部機再講；或者撳下面「⚙️ 檢查咪」睇吓音量 bar 有冇郁。':'聽唔到聲。返去「設定咪」睇吓音量 bar 有冇郁，靠近部機再講。'):e.error==='audio-capture'?(window.__micHelp?'搵唔到咪。撳下面「⚙️ 檢查咪」揀過個咪。':'搵唔到咪，返去「設定咪」揀過個咪。'):'出咗少少問題（'+e.error+'），再試一次。';
+  if(out&&window.__micHelp&&/no-speech|audio-capture|not-allowed/.test(e.error)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}};
  r.onend=()=>{mark('end');if(prep){prep=false;btn.disabled=false}
   /* Keep the longer of the final text and what was on screen: when the learner taps "done" quickly, the last words may still be interim. */
   const said=(live.trim().length>finalText.trim().length+2?live:finalText||live).trim();
@@ -343,7 +415,7 @@ function home(){VIEW='home';
  ${groups.map((g,n)=>`<div class="card list"><h2>${n+1} · ${esc(g)}</h2>${LESSONS.filter(l=>l.grp===g).map(row).join('')}${LESSONS.some(l=>l.grp===g&&l.id[0]==='c')?`<a href="#bank"><span><b>🎲 題庫隨機練</b><span class="mute">六大題目共 ${LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0)} 條考官問題 · 每次抽唔同</span></span><span class="tag">練</span></a>`:''}</div>`).join('')}
  <div class="card list"><h2>${groups.length+1} · Part 1 Topic</h2><a href="#topic"><span><b>準備你嘅 Topic</b><span class="mute">寫好 5 點，考官就住問你</span></span>${P.topic?`<span class="tag ${P.topic.best>=70?'g':'y'}">${P.topic.best}%</span>`:'<span class="tag">未練</span>'}</a></div>
  <div class="card list"><h2>${groups.length+2} · 模擬試（最後先做）</h2><a href="#mock"><span><b>全真模擬：Topic + Conversation</b><span class="mute">約 10 分鐘 · 每次題目唔同 · 做完話你知合唔合格</span></span>${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='near'?'y':'r'}">${last.grades||last.score+'%'}</span>`:'<span class="tag">未做</span>'}</a>
- ${P.mocks.length?`<p class="mute" style="font-size:15px">做過 ${P.mocks.length} 次 · 最近：${P.mocks.slice(-3).map(m=>m.grades?m.grades+'（'+m.award+'）':m.score+'%').join('、')}</p><a href="#history"><span><b>📈 我嘅模擬試紀錄</b><span class="mute">每次成績、題目同要改善嘅地方</span></span><span class="tag">睇</span></a>`:''}</div>`;
+ ${P.mocks.length?`<p class="mute" style="font-size:15px">做過 ${P.mocks.length} 次 · 最近：${P.mocks.slice(-3).map(m=>m.verdict==='practice'?'練習':m.grades?m.grades+'（'+m.award+'）':m.score+'%').join('、')}</p><a href="#history"><span><b>📈 我嘅模擬試紀錄</b><span class="mute">每次成績、題目同要改善嘅地方</span></span><span class="tag">睇</span></a>`:''}</div>`;
  bindVoice();
 }
 
@@ -394,11 +466,35 @@ function micPage(){
 
 /* ---------- lesson ---------- */
 function lesson(L){
- const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();if(canMic()&&!micStream&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.mediaDevices)openMic(micId).catch(()=>{});const goMic=()=>{const m=$('#mic');if(m)m.click()};
+ const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();if(canMic()&&!micStream&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.mediaDevices)openMic(micId).catch(()=>{});const goMic=()=>{const m=$('#mic');if(m)m.click()};
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
-  <div class="steps">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div>`;
+  <div class="steps">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div><div class="howrow"><button class="sec lback" type="button" ${atStart()?'disabled':''}>‹ 上一題</button><button class="sec lset" type="button">⚙️ 咪同設定</button><button class="sec howsay" type="button">🙋 點用英文講？</button></div>`;
+ /* "How do I say this in English?" helper (Jaemi 21 Dec): signed-in learners, server-capped (Jaemi Pay /lesson/help, Haiku, cached).
+    On any limit or error it falls back to this lesson's own patterns. */
+ window.__micHelp=()=>settingsSheet();
+ const atStart=()=>queue?true:(stage===1&&idx===0&&(!L.teach||!taught));
+ function back(){if(atStart())return;if(stage===1&&idx===0){taught=false;skipTeach=false;show();return}if(idx>0)idx--;else{stage--;idx=items[stage].length-1}autoMic=false;show()}
+ app.onclick=e=>{if(e.target.closest('.howsay'))helpSheet();else if(e.target.closest('.lset'))settingsSheet();else if(e.target.closest('.lback'))back()};
+ function helpSheet(){const sh=document.createElement('div');sh.className='sheet';
+  const pats=[...new Set([...L.qa,...(L.own||[])].map(x=>x.pat).filter(Boolean))];
+  const fallback=msg=>`<div class="fb">${msg}</div>${pats.length?`<div class="mute" style="margin-top:8px">今課嘅句式：</div>${pats.map(x=>`<p class="en pat">${esc(x)}</p>`).join('')}`:''}`;
+  sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="How do I say this in English?"><h3 style="margin-top:0">🙋 點用英文講？</h3><p class="zh">用你自己嘅語言打你想講嘅嘢，或者問今課嘅問題。我俾你一句簡單、考試用得嘅英文。</p>
+   <textarea id="hq" maxlength="200" rows="3" style="width:100%;font-size:17px;border:1.5px solid var(--line);border-radius:12px;padding:10px" placeholder="${ZH?'例如：我喺醫院做清潔，做咗兩年':'e.g. I clean at a hospital, for two years'}"></textarea>
+   <div class="row" data-stay><button id="hgo">問 ▶</button><button class="sec" id="hx">關閉</button></div><div id="hres"></div></div>`;
+  document.body.appendChild(sh);const close=()=>{sh.remove();removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc_);
+  sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector('#hx').onclick=close;sh.querySelector('#hq').focus();
+  const out=sh.querySelector('#hres');
+  sh.querySelector('#hgo').onclick=async()=>{const ask=sh.querySelector('#hq').value.trim();if(!ask)return;const go=sh.querySelector('#hgo');go.disabled=true;out.innerHTML='<p class="mute">諗緊…</p>';
+   try{if(!window.JaemiPay||!(await JaemiPay.signedIn())){out.innerHTML=fallback(`呢個幫手要先登入 Jaemi Member。<a href="${esc(window.JaemiPay?JaemiPay.signInURL():'/member/')}">登入</a>`);return}
+    const r=await JaemiPay.post('/lesson/help',{course:'b1',lesson:L.id,ask,lang:LANG});
+    if(!r||r.refuse||!r.en){out.innerHTML=fallback('我只可以幫你講同今課有關嘅英文，或者答今課嘅問題。');return}
+    out.innerHTML=`<p class="en" style="color:var(--blue)">${esc(r.en)}</p>${ZH&&r.zh?`<p class="zh">意思：${esc(r.zh)}</p>`:''}${r.pattern?`<p class="en pat">${esc(r.pattern)}</p>`:''}${r.tip?`<div class="fb">${esc(r.tip)}</div>`:''}
+     <div class="row" data-stay><button class="sec" id="hplay">🔊 聽</button><button class="mic" id="hmic">🎤 試下講</button></div><div class="heard" id="hout"></div><div id="hsc"></div>`;
+    const en=r.en;sh.querySelector('#hplay').onclick=()=>say(en,exWho());say(en,exWho());
+    const hm=sh.querySelector('#hmic');hm.onclick=()=>listen(hm,sh.querySelector('#hout'),(t,alts)=>{const sc=Math.max(...[t,...alts].map(x=>diff(en,x).score));sh.querySelector('#hsc').innerHTML=`<div class="score">${sc}%</div><div class="fb ${sc>=70?'good':''}">${sc>=70?'講得好！記住呢句，考試用得。':'再聽一次，慢慢跟住講。'}</div>`},'🎤 再講一次');
+   }catch(e){out.innerHTML=fallback(e&&e.status===429?'今日問問題嘅次數用晒，聽日再嚟。':'幫手暫時用唔到。')}finally{go.disabled=false}}}
  const qBtn=k=>quiet?'':`<button class="sec" data-skip="${k}">唔方便講？淨係聽</button>`;
  const bindSkip=()=>{const b=document.querySelector('[data-skip]');if(b)b.onclick=()=>{if(!skipped.includes(b.dataset.skip))skipped.push(b.dataset.skip);next()}};
  let queue=null;
@@ -406,7 +502,47 @@ function lesson(L){
   idx++;if(idx>=items[stage].length){stage++;idx=0}show()}
  function show(){scrollTo(0,0);if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP();if(welcome){welcome=false;setTimeout(()=>{const a=app.querySelector('.card');if(a)a.insertAdjacentHTML('afterbegin',jam('歡迎返嚟！由你上次停低嘅地方繼續。'))},0)}}if(stage===1)qa();else if(stage===2)ask();else if(stage===3)own();else finish()}
  const clear=k=>{skipped=skipped.filter(x=>x!==k)};
- function qa(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;
+ /* Teaching step (Jaemi 21 Dec): every question = meaning in the learner's language + several answers to pick (easy -> stronger,
+    each with translation + teacher audio) + the sentence pattern with a word bank to build your own, then say it. */
+ function teach(){const T=L.teach;app.innerHTML=head()+`<div class="card"><div class="mute">開始之前</div><h2>${esc(tx(T,'h'))}</h2>${jam(tx(T,'b'))}
+  <div class="chs">${T.ex.map((c,i)=>`<div class="ch"><span class="che">${esc(c.en)}</span>${ZH?`<span class="chz">${esc(c.zh)}</span>`:''}<button class="sec chp" data-tx="${i}" aria-label="Listen">🔊</button></div>`).join('')}</div>
+  <div class="rules">${T.rules.map(r=>`<div><b class="en" style="font-size:18px">${esc(r.k)}</b> <span>${tx(r,'v')}</span></div>`).join('')}</div>
+  <div class="row"><button id="go">開始練習 ▶</button></div></div>`;
+  app.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>say(T.ex[b.dataset.tx].en,exWho()));$('#go').onclick=()=>{taught=true;show()}}
+ const LVN={1:'簡單',2:'好啲',3:'高分'};
+ const chList=(list,sel)=>`<div class="chs">${list.map((c,i)=>`<div class="ch${i===sel?' on':''}" data-ch="${i}" role="button" tabindex="0" aria-pressed="${i===sel}">${c.lv?`<span class="lv lv${c.lv}">${LVN[c.lv]}</span>`:''}<span class="che">${esc(c.en)}</span>${ZH&&c.zh?`<span class="chz">${esc(c.zh)}</span>`:''}<button class="sec chp" data-play="${i}" aria-label="Listen">🔊</button></div>`).join('')}</div>`;
+ const bankHtml=gs=>`<div class="bank">${gs.map((g,gi)=>`<div class="bg"><div class="mute">${esc((ZH?g.zh:g.en)||'')}<span class="en" style="font-size:15px">${esc(g.t)}</span></div><div class="chips">${g.w.map((x,i)=>`<button class="chip" data-g="${gi}" data-i="${i}">${esc(x[0])}${ZH?`<small>${esc(x[1])}</small>`:''}</button>`).join('')}</div></div>`).join('')}</div>`;
+ /* wire a choice list + word bank; onPick(text) gets the learner's chosen sentence */
+ function wirePick(list,gs,w,onPick){
+  app.querySelectorAll('[data-ch]').forEach(el=>{const pick=()=>{app.querySelectorAll('[data-ch]').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-pressed',x===el)});const m=$('#mine');if(m)m.classList.add('hide');onPick(list[+el.dataset.ch].en)};el.onclick=e=>{if(e.target.closest('[data-play]'))return;pick()};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+  app.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>say(list[+b.dataset.play].en,w));
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const g=gs[+b.dataset.g],x=g.w[+b.dataset.i],t=g.t.replace('___',x[0]);app.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));app.querySelectorAll('[data-ch]').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});const m=$('#mine');m.classList.remove('hide');m.innerHTML=`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(t)}</b>`;onPick(t)})}
+ function qa(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;if(L.teach&&idx===0&&!taught&&!queue&&!skipTeach){teach();return}
+  if(!it.choices){qaOld();return}
+  let target=picked[k]||it.choices[0].en;const sel=it.choices.findIndex(c=>c.en===target),own=sel<0;
+  app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
+  ${idx===0&&!queue?jam('考試唔會叫你讀句子，係<b>考官問、你答</b>。每條問題我都俾幾個答案你揀，由簡單到高分，揀一個啱你嘅，或者用句式砌你自己嘅答案，然後開口答。'):''}
+  <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div>
+  <h3 class="sh">① 揀一個答案（由簡單到高分）</h3>${chList(it.choices,sel)}
+  <h3 class="sh">② 想講自己嘅？用呢個句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div>
+  <h3 class="sh">③ 開口答考官</h3><p class="zh">撳 🎤，講你揀咗嗰句，或者你自己砌嘅句。</p>
+  <div class="row"><button class="sec" id="play">🔊 再聽考官問</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
+  <div class="heard" id="out"></div><div id="res"></div></div>`;
+  $('#play').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t});
+  if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
+  if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
+  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
+   const tg=[target,...it.choices.map(c=>c.en)],said=[t,...alts];let best=null;
+   for(const a of tg)for(const x of said){const r=diff(a,x);if(!best||r.score>best.score)best=r}
+   if(SWEAR.test(t))best.score=0;results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=best.score>=70;
+   const miss=best.words.filter((x,i)=>!best.hit[i]&&x!=='*');
+   $('#res').innerHTML=`<div class="mute" style="font-size:14px">練習分（唔係考試成績）</div><div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
+   <div class="fb ${best.score>=85?'good':best.score>=60?'':'bad'}">${best.score>=85?'答得好！句子結構啱晒。':`<b>要改善：</b>${miss.length?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。撳答案旁邊嘅 🔊 再聽一次，跟住講。':'再講清楚少少。'}`}</div>
+   ${SWEAR.test(t)?'<div class="fb bad">考試講粗口會即刻扣分。用返答案入面嘅句子再答。</div>':''}${ok?'':`<div class="status">要答到 <b>70%</b> 或以上先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}</div>`}
+   <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
+   const a=$('#again');if(a)a.onclick=()=>{autoMic=true;qa()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
+ }
+ function qaOld(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
   ${idx===0&&!queue?jam('考試唔會叫你讀句子，係<b>考官問、你答</b>。我先話你知考官會問咩、點答，你再開口答一次。'):''}
   <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><div class="fb">${it.tip}</div>
@@ -430,10 +566,11 @@ function lesson(L){
   app.innerHTML=head()+`<div class="card"><div class="mute">第2步 · 你問考官 ${idx+1}/${L.ask.length}</div>
   ${idx===0&&!queue?jam('考試入面你<b>每個部分都要問考官最少一條問題</b>，唔問會失分。今次換你問，用英文問佢。'):''}
   <p class="en" style="font-size:22px">${esc(it.zh)}</p>
-  <div class="row">${quiet?'<button id="reveal">睇點問</button>':'<button class="mic" id="mic">🎤 問考官</button>'}<button class="sec" id="hint">💡 提示</button>${qBtn(k)}</div>
-  <div id="hintbox" class="hide fb">開頭：<b>${esc(it.ans.split(' ').slice(0,3).join(' '))} …?</b></div>
+  ${it.alts?`<h3 class="sh">① 揀一個問法</h3>${chList(it.alts,0)}<h3 class="sh">② 句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p><h3 class="sh">③ 開口問考官</h3>`:''}
+  <div class="row">${quiet?'<button id="reveal">睇點問</button>':'<button class="mic" id="mic">🎤 問考官</button>'}${it.alts?'':'<button class="sec" id="hint">💡 提示</button>'}${qBtn(k)}</div>
+  ${it.alts?'':`<div id="hintbox" class="hide fb">開頭：<b>${esc(it.ans.split(' ').slice(0,3).join(' '))} …?</b></div>`}
   <div class="heard" id="out"></div><div id="res"></div></div>`;bindSkip();
-  $('#hint').onclick=()=>$('#hintbox').classList.toggle('hide');
+  if(it.alts)wirePick(it.alts,[],w,()=>{});else $('#hint').onclick=()=>$('#hintbox').classList.toggle('hide');
   const result=(sc,said)=>{if(sc!=null)results[k]=Math.max(results[k]||0,sc);const n=sc!=null?tryN(k):0,ok=sc==null||sc>=70;
    $('#res').innerHTML=(sc!=null?`<div class="score">${sc}%</div>`:'')+`<div class="fb ${sc==null?'':sc>=80?'good':'bad'}">${sc==null?'':(sc>=80?'✅ 問得啱！':'差少少。英文問題要倒轉：<b>Do you…? / Have you…? / What do you…?</b>')+'<br>'}標準問法：<b>${esc(it.ans)}</b></div>
    <div class="mute" style="margin-top:10px">${exName(w)}答你：</div><p class="en" style="font-size:19px">“${esc(it.reply)}”</p>
@@ -442,15 +579,17 @@ function lesson(L){
    say(it.reply,w);$('#play').onclick=()=>say(it.reply,w);const a=$('#again');if(a)a.onclick=()=>{autoMic=true;ask()};const nb=$('#nx');if(nb)nb.onclick=()=>{if(said)clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);result(null,false)};return}
-  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{let best=[t,...alts].map(x=>diff(it.ans,x).score).sort((a,b)=>b-a)[0];if(![t,...alts].some(isQ))best=Math.min(best,60);if(SWEAR.test(t))best=0;result(best,true)},'🎤 再問一次');
+  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{let best=[t,...alts].flatMap(x=>[it.ans,...(it.alts||[]).map(a=>a.en)].map(a=>diff(a,x).score)).sort((a,b)=>b-a)[0];if(![t,...alts].some(isQ))best=Math.min(best,60);if(SWEAR.test(t))best=0;result(best,true)},'🎤 再問一次');
  }
  function own(){const it=L.own[idx],w=exWho(it.who),k='o'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
-  ${idx===0&&!queue?jam('今次冇答案睇，好似真考試咁。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>直接答 + 原因 + 多一句例子</b>。'):''}
-  <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><p class="zh">${esc(it.zh)}</p>
+  ${idx===0&&!queue?jam('好似真考試咁，先試下自己答。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>直接答 + 原因 + 多一句例子</b>。唔識答就撳 💡 睇例子同句式。'):''}
+  <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH?`<p class="zh">意思：${esc(it.zh)}</p>`:''}
+  ${it.samples?`<button class="sec" id="help" style="margin-top:6px">💡 唔識答？睇答案例子同句式</button><div id="helpbox" class="hide"><h3 class="sh">答案例子（由簡單到高分）</h3>${chList(it.samples,-1)}<h3 class="sh">句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml([it.words])}<div id="mine" class="fb good hide"></div><p class="zh">揀一句、或者自己砌一句，用你自己真實嘅資料講。</p></div>`:''}
   <div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?'<button id="reveal">睇高分答案</button>':'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></div>`;
   $('#play').onclick=()=>say(it.q,w);bindSkip();
+  if(it.samples){$('#help').onclick=()=>{$('#helpbox').classList.toggle('hide')};wirePick(it.samples,[it.words],w,()=>{})}
   const model=`<div class="fb"><span class="mute">高分答案例子：</span><br><b>${esc(it.model)}</b> <button class="sec" id="pm" style="min-height:36px;margin-top:6px">🔊</button></div>`;
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);$('#res').innerHTML=model+'<div class="row"><button id="nx">下一題 ▶</button></div>';$('#pm').onclick=()=>say(it.model,other(w));$('#nx').onclick=next};return}
@@ -458,7 +597,7 @@ function lesson(L){
    const s=S(t),n=norm(t).length,q=it.q.toLowerCase();
    const direct=/^(have you|do you|did you|are you|is|was|would you|can you)/.test(q)?[/ (yes|no|not really|of course|i have|i haven't|i do|i did) /.test(s),'有直接答 Yes / No','先直接答：<b>Yes, I have / No, I don\'t…</b>，再講下去。']:/how long/.test(q)?[/ (for|since) /.test(s),'講咗 for / since','講埋幾耐：<b>for five years</b> 或 <b>since 2020</b>。']:[n>=6,'有直接答到問題','第一句就直接答考官問嘅嘢。'];
    /* Saying (close to) our own example answer must always pass: the learner did exactly what we showed them. */
-   const likeModel=[t,...(alts||[])].some(x=>diff(it.model,x).score>=70);
+   const likeModel=[t,...(alts||[])].some(x=>[it.model,...(it.samples||[]).map(c=>c.en)].some(m=>diff(m,x).score>=70));
    const checks=[{ok:likeModel||new RegExp(L.focus.re,'i').test(s),good:L.focus.good,fix:L.focus.fix},{ok:likeModel||direct[0],good:direct[1],fix:direct[2]},
     {ok:RE.reason.test(s),good:'有原因（because / so）',fix:'加一句原因：<b>…because…</b>。考官最想聽原因，咁先傾得落去。'},
     {ok:n>=14,good:'講得夠長（兩句或以上）',fix:'最少講兩至三句：<b>答案 → 原因 → 例子</b>。一句太短，考官冇嘢同你傾。'}];
@@ -593,12 +732,14 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
     g.textContent='用簡單版考官開始 ▶';g.onclick=()=>mockRun();return}}
   mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次 AI 模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> AI mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'';
-  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>'+left+'：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'+(st.ai==='limited'?'<br>今日用緊<b>精簡版 AI 考官</b>：都識理解你，但追問會少啲。':'')
+  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>'+left+'：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'+(st.ai==='limited'?'<br>今日用緊<b>精簡版 AI 考官</b>：都識理解你，但追問會少啲。':'')+(st.tts===false?'<br>🔇 今日考官即場講嘅聲用晒（每人每日有限額）。錄好嘅句子照樣有聲，AI 即場講嘅句子就只會出字、冇聲。英國時間午夜（夏令時間凌晨 1 點）重置。':'')
   :ok==='limit'?'⚠️ '+(LIMIT_MSG[st.why_not]||'AI 模擬試暫時用晒。')+' 你仍然可以用<b>簡單版考官</b>練習。'
   :ok==='signin'?`🤖 AI 考官要先登入 Jaemi Member。<a href="${esc(window.JaemiPay.signInURL())}">登入</a>（未登入只可以用簡單版考官）`
   :'🤖 AI 考官暫時未開（測試緊）。而家用簡單版考官，佢唔識理解你講咩。'});
 }
 let AI_STATE=null,MOCK_STATUS={};
+const HARD_AI=/^(free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached|daily_limit|monthly_limit|sign_in)$/;
+const postRetry=(path,body,n=2)=>JaemiPay.post(path,body).catch(e=>{if(n>1&&!HARD_AI.test(e&&e.code||'')&&!(e&&e.code==='ai_refusal'))return new Promise(r=>setTimeout(r,900)).then(()=>postRetry(path,body,n-1));throw e});
 const endPass=()=>{try{window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.end&&JaemiPay.mock.end()}catch(e){}};
 /* Friendly words for the server's limit codes. Shown BEFORE the mock starts, never in the middle of one. */
 const LIMIT_MSG={daily_limit:'今日嘅 AI 模擬試已經用晒，聽日再嚟。',monthly_limit:'今個月嘅 AI 模擬試已經用晒。',ip_daily_limit:'呢個網絡今日已經做咗好多次模擬試，聽日再試。',
@@ -626,24 +767,31 @@ function mockRun(){
  hards.forEach(h=>{const pos=plan.findIndex((x,i)=>i>plan.length/2&&x.q);plan.splice(pos>0?pos:plan.length-1,0,{part:2,q:h[0],plain:h[1]})});
  plan.push({part:2,end:true,prompt:F.prompt});
  const log=[],asked={1:false,2:false};let i=0,t0=Date.now(),timer=0;
- app.innerHTML=`<div class="mute">模擬試 · ${F.n}</div>
+ app.innerHTML=`<div class="mk" id="mk"><div class="mkbar"><span class="mute"><span>模擬試 · ${F.n}</span> · <span id="part"></span></span><span class="mktools">${FS_OK?'<button class="sec" id="mkfs" type="button">⛶ 全螢幕</button>':''}<button class="sec" id="mkset" type="button">⚙️ 咪</button><button class="sec" id="quit" type="button">結束模擬試</button></span></div>
  <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm" title="Time left">10:00</span><span class="nm">${esc(name)} · AI examiner (fictional)</span></div>
- <div class="mute" id="part" style="margin-top:10px"></div><div class="status hide" id="askchip" style="margin-top:6px"></div><div class="sub" id="sub"></div>
- <div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div>
- <div class="heard" id="out"></div><div class="mute" style="font-size:14px">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div>
- <div class="row" data-stay><button class="sec" id="quit">結束模擬試</button></div>`;
+ <div class="mkinfo"><div class="status hide" id="askchip"></div><div class="sub" id="sub"></div><div class="heard" id="out"></div><div class="mute cchint">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div></div>
+ <div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div></div>`;
+ document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
+ const onSilent=()=>{const el=$('#sub');if(el){el.style.visibility='visible';el.classList.add('nosnd')}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
  let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').style.visibility=showCC?'visible':'hidden'};
  let hinted={1:false,2:false};
  const hint=on=>{const el=$('#askchip');if(!el)return;if(!on){el.classList.add('hide');return}el.classList.remove('hide');el.innerHTML='💡 <b>小貼士：</b>真試每個部分你都要<b>問考官最少一條問題</b>。答完可以自然咁反問，例如：<b>And what about you?</b>'};
- const T_ALL=600,T_P1=300,left=()=>T_ALL-Math.floor((Date.now()-t0)/1000);
+ let pausedAt=0;const T_ALL=600,T_P1=300,left=()=>T_ALL-Math.floor(((pausedAt||Date.now())-t0)/1000);
+ const mset=()=>{if(pausedAt)return;pausedAt=Date.now();settingsSheet({mock:true,onClose:()=>{t0+=Date.now()-pausedAt;phaseT0+=Date.now()-pausedAt;pausedAt=0}})};window.__micHelp=mset;$('#mkset').onclick=mset;
+ if($('#mkfs'))$('#mkfs').onclick=toggleFS;
  timer=setInterval(()=>{const el=$('#tm');if(!el){clearInterval(timer);return}const s=Math.max(0,left());el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');el.classList.toggle('low',s<=60);
   if(left()<=-25&&!finished){clearInterval(timer);done(false,'time')}},500);
  const mic=$('#mic'),out=$('#out');
  let cur=null,retried=false,busy=false,finished=false;
+ let strikes=0;const isRepeat=t=>{const w=new Set(norm(t));if(w.size<4)return false;return log.some(a=>{if(!a.t)return false;const v=new Set(norm(a.t));let c=0;w.forEach(x=>v.has(x)&&c++);return c/Math.max(w.size,v.size)>=.8})};
+ const badAns=(bad,t,n,conf)=>{strikes++;log.push({part:cur.part,q:cur.q,t,n,conf,bad});
+  if(strikes>=3){examinerSays("I'm going to stop the exam here, because the answers haven't been suitable for the exam. Thank you.",()=>done(false,'conduct'));return}
+  const again=cur.plain||cur.q;examinerSays((strikes===1?(bad==='rude'?'Please keep your language polite in the exam.':bad==='repeated'?"You've already said that. Please answer this question.":"That isn't a suitable answer for the exam."):'Answers like that are not acceptable in the exam. Please answer the question properly.')+' '+again,()=>{busy=false;mic.disabled=false})};
+ const concernStop=()=>{if(finished)return;finished=true;window.__mockLeave=null;cleanup();endPass();supportScreen()};
  const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&MOCK_STATUS.tts!==false&&window.MOCK_TTS!==false,PC=pace();let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
- const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);setTimeout(go,2600+txt.length*(PC==='slow'?100:90));const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))ttsBlob(String(nt).replace(/[{}]/g,''),w,PC).catch(()=>{})};
+ const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;$('#sub').classList.remove('nosnd');mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);setTimeout(go,8000+txt.length*100);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});return}
@@ -661,9 +809,10 @@ function mockRun(){
  const aiTurn=(t,conf)=>{const part=cur.part,j=nextQIdx();hist.push({r:'c',p:part,t});
   const sub=part===2&&cur.sub?(LESSONS.find(l=>l.id===cur.sub)||{}).t:'';
   out.textContent='我聽到：'+t+'　…考官諗緊';
-  JaemiPay.post('/examiner/turn',{course:'b1',phase:part,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',history:hist.slice(0,-1),said:t}).then(r=>{
-   aiFails=0;log.push({part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub,ai:r.relevance,issue:r.issue});
+  postRetry('/examiner/turn',{course:'b1',phase:part,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',history:hist.slice(0,-1),said:t}).then(r=>{
+   aiFails=0;if(r.concern){concernStop();return}log.push({part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub,ai:r.relevance,issue:r.issue});
    if(r.asked_examiner||askedBack(t))asked[part]=true;
+   if(/^(rude|violent|repeated)$/.test(r.relevance||'')&&log.filter(x=>/^(rude|violent|repeated)$/.test(x.ai||'')).length>=3&&r.action!=='end_exam'){r.action='end_exam';r.say="I'm going to stop the exam here, because the answers haven't been suitable for the exam. Thank you."}
    const a=r.action;
    if(a==='warn')warnings++;
    if(a==='end_exam'){examinerSays(r.say,()=>done(false,'ended'));return}
@@ -672,12 +821,21 @@ function mockRun(){
    if(a==='next_question'||(fcount>=3&&a!=='warn')){fcount=0;if(j<0){examinerSays(r.say,()=>{i=plan.findIndex((x,n)=>n>i&&x.end);if(i<0)i=plan.length;step()});return}
     i=j;cur=plan[i];cur.aiAsked=true;examinerSays(r.say,()=>{busy=false;step()});return}
    cur.q=r.say;examinerSays(r.say,()=>{busy=false;mic.disabled=false});
-  }).catch(e=>{aiFails++;out.textContent=e.code==='daily_limit'?e.message:'AI 考官連線唔到，轉用簡單版。';if(e.code==='daily_limit'||aiFails>=2)AI_OFF=true;busy=false;heardAns(t,[],conf)})};
+  }).catch(e=>{const c=e&&e.code||'';
+   /* The AI declined to answer: almost always an unsuitable answer, so it goes through the same warning rule. */
+   if(c==='ai_refusal'){out.textContent='';badAns('unsuitable',t,norm(t).length,conf);return}
+   if(HARD_AI.test(c)){AI_OFF=true;out.textContent=(LIMIT_MSG[c]||'AI 考官今日用唔到。')+' 之後會用簡單版考官，完咗只會俾練習回饋。';busy=false;heardAns(t,[],conf);return}
+   /* A slow or failed connection: the examiner asks again, like a real call; the mock stays on the AI examiner. */
+   aiFails++;if(aiFails>=4){AI_OFF=true;out.textContent='AI 考官連線唔穩定，之後用簡單版考官，完咗只會俾練習回饋。';busy=false;heardAns(t,[],conf);return}
+   hist.pop();out.textContent='';examinerSays("Sorry, I didn't quite catch that. Could you say it again, please?",()=>{busy=false;mic.disabled=false})})};
  let AI_OFF=!AI;
  const heardAns=(t,alts,conf)=>{if(busy||!cur||cur.intro||cur.end)return;busy=true;mic.disabled=true;hint(false);
   if(cur.warm){hist.push({r:'c',p:1,t});examinerSays(SWEAR.test(t)?'Please keep your language polite in the exam.':askedBack(t)?"I'm very well, thank you.":pick(['Good, thank you.','Good to hear.','Fine, thank you.']),()=>{i++;setTimeout(step,300)});return}
+  if(CONCERN.test(t)){concernStop();return}
   if(!AI_OFF&&!cur.end){aiTurn(t,conf);return}
   const n=norm(t).length;
+  const bad=SWEAR.test(t)?'rude':VIOL.test(t)&&!VCTX.test(t)?'violent':isRepeat(t)?'repeated':null;
+  if(bad){badAns(bad,t,n,conf);return}
   if(askedBack(t)&&!RE.rescue.test(S(t))){asked[cur.part]=true;log.push({part:cur.part,ask:true,t});const ans=askAnswer(t,cur.q);
    if(n<10){examinerSays(ans+' But tell me about you.',()=>examinerSays(cur.q,()=>{busy=false;mic.disabled=false}));return}
    log.push({part:cur.part,q:cur.q,t,n,conf,hard:!!cur.plain,sub:cur.sub});examinerSays(ans,()=>{i++;setTimeout(step,500)});return}
@@ -685,12 +843,16 @@ function mockRun(){
   log.push({part:cur.part,q:cur.q,t,n,conf,hard:!!cur.plain,sub:cur.sub});
   if(!cur.followOf&&Math.random()<F.follow){const f=pick(RE.past.test(S(t))&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);plan.splice(i+1,0,{part:cur.part,q:f,followOf:cur.q})}
   i++;setTimeout(step,400)};
- const cleanup=()=>{clearInterval(timer);document.removeEventListener('talk',onTalk);try{speechSynthesis.cancel()}catch(e){}};
+ const cleanup=()=>{clearInterval(timer);document.removeEventListener('talk',onTalk);document.removeEventListener('mocksilent',onSilent);SAYGEN++;if(curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}unMock()};
  $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null};
  function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;cleanup();const secs=Math.round((Date.now()-t0)/1000);
-  if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
-   JaemiPay.post('/examiner/report',{course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist})
-    .then(r=>{endPass();aiReport(r,{F,fk,pair,secs,early,why,log,asked})}).catch(()=>{endPass();report(log,asked,F,fk,pair,secs,early,hards.length)});return}
+  if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
+  if(AI&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
+   const body={course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist},c={F,fk,pair,secs,early,why,log,asked};endPass();
+   /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
+   const mark=()=>{app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
+    postRetry('/examiner/report',body,3).then(r=>aiReport(r,c)).catch(e=>{app.innerHTML=`<h1>評分暫時做唔到</h1><div class="card"><p>${esc(LIMIT_MSG[e&&e.code]||'AI 評分連線唔到。')}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
+   mark();return}
   endPass();
   report(log,asked,F,fk,pair,secs,early,hards.length)}
  setTimeout(step,600);
@@ -708,8 +870,8 @@ function phaseGrade(ans,asked){
 function award(a,b){const k=[a,b].sort().join('');return k==='DD'?'Fail':/^A[AB]$/.test(k)?'Distinction':/^(AC|BB|BC)$/.test(k)?'Merit':'Pass'}
 const AWARD_ZH={Distinction:'Distinction（優異）',Merit:'Merit（良好）',Pass:'Pass（合格）',Fail:'Fail（不合格）'};
 const GRADE_ZH={A:'好有效，流暢自然',B:'大致有效，有少少錯同停頓',C:'部分做到，要考官幫手',D:'未做到，溝通斷咗'};
-function report(log,asked,F,fk,pair,secs,early,nHard){
- const ans=log.filter(x=>x.q),a1=ans.filter(x=>x.part===1),a2=ans.filter(x=>x.part===2);
+function report(log,asked,F,fk,pair,secs,early,nHard){setTimeout(()=>{window.__aiMarkFail=0},0);
+ const badN=log.filter(x=>x.bad).length,ans=log.filter(x=>x.q&&!x.bad),a1=ans.filter(x=>x.part===1),a2=ans.filter(x=>x.part===2);
  const p1=phaseGrade(a1,asked[1]),p2=phaseGrade(a2,asked[2]);
  if(early){[[p1,a1,4],[p2,a2,6]].forEach(([p,a,need])=>{if(a.length<need&&p.g!=='D'){p.g=a.length<need/2?'D':String.fromCharCode(Math.min(68,p.g.charCodeAt(0)+1));p.cut=true}})}
  const aw=award(p1.g,p2.g),score=Math.round((p1.sc+p2.sc)/2);
@@ -719,6 +881,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard){
  const all=S(ans.map(a=>a.t).join(' '));const gram={past:RE.past.test(all),perf:RE.perf.test(all),fut:RE.fut.test(all),pref:RE.pref.test(all)||RE.reason.test(all)};
  const both=[...(p1.per||[]),...(p2.per||[])],pct=k=>both.length?both.filter(p=>p[k]).length/both.length:0;
  const fixes=[];
+ if(badN)fixes.push(['答返考官嘅問題',`今次有 ${badN} 個答案唔係答問題（例如暴力、冒犯或者重複）。真試咁樣答會唔合格。直接答問題，講你自己真實嘅經驗。`,'l4']);
  if(!asked[1]||!asked[2])fixes.push(['每個 Part 都要問考官問題',`今次${!asked[1]&&!asked[2]?'兩個 Part 都':!asked[1]?'Part 1 Topic ':'Part 2 Conversation '}冇問。Trinity 要求每個部分都要問，唔問嗰部分最多攞 C。<b>Do you…? / Have you ever…?</b>`,'l1']);
  if(pct('len')<.8)fixes.push(['答案太短','每題講 2–3 句：<b>直接答 → because → 例子</b>。一兩個字就答完會跌落 C 或 D。','l4']);
  if(pct('reason')<.6)fixes.push(['少咗講原因','加 <b>because / so</b>，考官先傾得落去。','l4']);
@@ -727,22 +890,21 @@ function report(log,asked,F,fk,pair,secs,early,nHard){
  if(!gram.perf)fixes.push(['冇用 present perfect','<b>I\'ve lived… / Have you ever…?</b> 係 Grade 5 必考文法。','l1']);
  if(pct('clear')<.7)fixes.push(['考官未必聽得明','講慢啲、字尾講清楚；聽唔明就講 <b>Sorry, could you say that again?</b>','l6']);
  const lessonT=id=>{const l=LESSONS.find(x=>x.id===id);return l?l.t:''};
- const rec={at:Date.now(),score,verdict,grades:p1.g+p2.g,award:aw,fmt:fk,subs:pair.map(p=>p.id),secs,weak:fixes.slice(0,3).map(f=>f[2])};P.mocks.push(rec);P.mocks=P.mocks.slice(-50);saveP();
- const twoReady=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
- const gc=g=>g==='A'||g==='B'?'var(--good)':g==='C'?'var(--mid)':'var(--bad)';
- const phaseCard=(name,p,a,ok)=>`<div class="card"><h2>${name}：<span style="color:${gc(p.g)}">${p.g}</span></h2><p class="mute" style="margin-top:-6px">${GRADE_ZH[p.g]}${p.cut?'（提早結束，降咗級）':''}</p>
-  ${p.ntp?'<div class="ck">❌ 呢部分冇答到題目，真試會當冇完成（NTP），即係唔合格。</div>':`
+ const rec={at:Date.now(),score:null,verdict:'practice',grades:'',award:'',fmt:fk,subs:pair.map(p=>p.id),secs,weak:fixes.slice(0,3).map(f=>f[2])};P.mocks.push(rec);P.mocks=P.mocks.slice(-50);saveP();
+ const twoReady=false;
+ const phaseCard=(name,p,a,ok)=>`<div class="card"><h2>${name}</h2>
+  ${p.ntp?'<div class="ck">❌ 呢部分冇答到題目。</div>':`
   <div class="ck">${ok?'✅':'❌'} 有問考官問題${ok?'':'（冇問，最多 C）'}</div>
   <div class="ck">${p.pc('len')>=.8?'✅':'❌'} 答案夠長：${Math.round(p.pc('len')*100)}% 題</div>
   <div class="ck">${p.pc('reason')>=.6?'✅':'❌'} 有講原因：${Math.round(p.pc('reason')*100)}% 題</div>
   <div class="ck">${p.pc('clear')>=.7?'✅':'❌'} 講得清楚：${Math.round(p.pc('clear')*100)}% 題</div>
   <div class="ck">${p.gN>=3?'✅':'❌'} 用到唔同時態：${p.gN}/4</div>`}</div>`;
  app.innerHTML=`<h1>模擬試結果</h1>
- <div class="card"><div class="verdict" style="color:${V[1]}">${V[0]}</div>
- <p style="margin:8px 0"><span class="score">${p1.g} ${p2.g}</span> → 預計 <b>${AWARD_ZH[aw]}</b></p><p>${V[2]}</p>
+ <div class="card"><div class="verdict">📝 練習回饋</div>
+ <p>${window.__aiMarkFail?'⚠️ AI 評分今次用唔到（可能係今日次數用完或者連線問題），所以':''}今次用咗<b>簡單版考官</b>評估。佢聽唔明你講嘅內容，所以今次唔俾 A–D，亦唔話你合格定唔合格。下面係你答題嘅長度、原因同文法等練習回饋。想要按 Trinity 準則估分，要用 AI 考官做模擬試。</p>
  <p class="mute" style="font-size:15px">考法：${F.n} · 題目：Topic + ${pair.map(p=>esc(p.t)).join(' + ')} · 用時 ${Math.floor(secs/60)} 分 ${secs%60} 秒${early?' · 提早結束':''}</p></div>
  <div class="card"><h2>真試點計分</h2><p>Trinity 考官會俾 <b>Topic</b> 同 <b>Conversation</b> 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。</p>
- <p class="mute" style="font-size:15px;margin-bottom:0">呢度係我哋按 Trinity 準則嘅練習估分，唔係官方成績。所以我哋要你攞到 Merit 或以上、冇 D，先叫「可以報考」，留返安全位。</p></div>
+ <p class="mute" style="font-size:15px;margin-bottom:0">考官最先睇你有冇答到條問題。冇答到問題，英文幾好都唔會合格。</p></div>
  ${phaseCard('Part 1 · Topic',p1,a1,asked[1])}${phaseCard('Part 2 · Conversation',p2,a2,asked[2])}
  ${nHard?`<div class="card"><div class="ck">${log.some(x=>x.rescue)?'✅ 聽唔明嗰陣識叫考官再講':'ℹ️ 考官今次用咗難啲嘅講法。聽唔明可以講 Sorry, could you say that again? 唔會扣分。'}</div></div>`:''}
  ${fixes.length?`<div class="card"><h2>最重要改善位（跟次序練）</h2>${fixes.slice(0,3).map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${f[0]}</b><br>${f[1]}<br><a href="#${f[2]}">去練：${esc(lessonT(f[2]))} →</a></div>`).join('')}</div>`:''}
@@ -752,7 +914,21 @@ function report(log,asked,F,fk,pair,secs,early,nHard){
  $('#again').onclick=mockRun;scrollTo(0,0);
 }
 
-function aiReport(r,c){const k=r.topic.grade+r.conversation.grade;const aw=r.award;
+function supportScreen(){app.innerHTML=`<h1>我哋停咗個模擬試</h1><div class="card"><p>你頭先講嘅嘢，聽落好似你或者身邊嘅人可能有危險。我哋唔會俾分。</p>
+ <p><b>如果有人即時有危險，請打 999。</b></p><p>想搵人傾，可以打 <b>Samaritans 116 123</b>（免費、24 小時），或者發短訊 <b>SHOUT</b> 去 <b>85258</b>。你唔使自己一個人面對。</p>
+ <div class="row"><a class="btn sec" href="#home">返課程</a></div></div>`;scrollTo(0,0)}
+function stoppedScreen(c){P.mocks.push({at:Date.now(),score:0,verdict:'notyet',grades:'DD',award:'Fail',fmt:c&&c.fk,subs:c&&c.pair?c.pair.map(p=>p.id):[],secs:c&&c.secs,stopped:1,weak:['l4']});P.mocks=P.mocks.slice(-50);saveP();
+ app.innerHTML=`<h1>模擬試已經停咗</h1><div class="card"><div class="verdict" style="color:var(--bad)">🔴 Fail（不合格）</div>
+ <p><b>原因：</b>考官警告咗你之後，你仍然冇答考官嘅問題（例如講暴力、冒犯嘅嘢，或者重複同一句）。所以考官停咗個試，成績係 Fail。</p>
+ <p>真試都係咁：答案要答到條問題。英文幾好，冇答到問題都唔會合格。</p>
+ <p>下次請直接答考官問嘅嘢，講你自己真實嘅經驗。講到電影、新聞或者歷史都冇問題，只要係答緊條問題。</p>
+ <div class="row"><button id="again">再做一次</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=mockRun;scrollTo(0,0)}
+function aiReport(r,c){
+ /* Safety net on top of the AI marker: answers that didn't answer the question can't pass. */
+ const BAD=/^(off_topic|nonsense|rude|violent|repeated|no_answer)$/;[['topic',1],['conversation',2]].forEach(([ph,n])=>{const a=(c.log||[]).filter(x=>x.part===n&&(x.ai||x.bad));const okN=a.filter(x=>!BAD.test(x.ai||x.bad||'')).length;if(okN<2&&r[ph].grade!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 呢部分答到問題嘅答案太少，所以係 D。';return}if(!a.length)return;const share=a.filter(x=>BAD.test(x.ai||x.bad||'')).length/a.length;
+  const g=r[ph].grade;if(share>=.5&&g!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 好多答案都冇答到考官嘅問題，所以呢部分係 D。'}else if(share>=1/3&&(g==='A'||g==='B')){r[ph].grade='C';r[ph].why_zh=(r[ph].why_zh||'')+' 有幾個答案冇答到問題，所以最多係 C。'}});
+ {const kk=[r.topic.grade,r.conversation.grade].sort().join('');r.award=kk==='DD'?'Fail':/^A[AB]$/.test(kk)?'Distinction':/^(AC|BB|BC)$/.test(kk)?'Merit':'Pass'}
+ const k=r.topic.grade+r.conversation.grade;const aw=r.award;
  const verdict=aw==='Fail'?'notyet':(aw==='Distinction'||aw==='Merit')&&!k.includes('D')?'ready':'near';
  const V={ready:['✅ 可以報考','var(--good)'],near:['🟡 就快得','var(--mid)'],notyet:['🔴 未得','var(--bad)']}[verdict];
  const sc={A:95,B:80,C:60,D:30};const score=Math.round((sc[r.topic.grade]+sc[r.conversation.grade])/2);
@@ -856,7 +1032,7 @@ function route(){VIEW='';{const x=document.getElementById('exitb'),hh=(location.
  home()}
 /* Mock history: grades, award, subjects and what to fix. Saved in this browser and, for signed-in members, in their Jaemi account. Never voice, never answer text. */
 function historyPage(){VIEW='history';
- const V={ready:['✅ 可以報考','g'],near:['🟡 就快得','y'],notyet:['🔴 未得','r']};
+ const V={ready:['✅ 可以報考','g'],near:['🟡 就快得','y'],notyet:['🔴 未得','r'],practice:['📝 練習（簡單版考官，冇評分）','y']};
  const FL={CS:'l6',G:'l2',L:'l4',P:'l6'},FLN={CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'};
  const lt=id=>{const l=LESSONS.find(x=>x.id===id);return l?l.t:id};
  const loc=LANG==='zh'?'zh-HK':'en-GB',dt=t=>new Date(t).toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})+' · '+new Date(t).toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});
@@ -865,7 +1041,7 @@ function historyPage(){VIEW='history';
   :`<div class="fb">💾 <b>登入 Jaemi 會員，紀錄就會跟住你個帳戶</b><br><span class="mute">而家只係儲存喺呢部機。</span><div class="row"><a class="btn sec" href="/member/?next=${encodeURIComponent(location.href.split('#')[0]+'#history')}">登入 / 免費登記</a></div></div>`;
  const row=m=>{const v=V[m.verdict]||V.near,weak=(m.weak||[]).map(id=>`<a href="#${id}">${esc(lt(id))}</a>`).concat((m.flags||[]).map(f=>FL[f]?`<a href="#${FL[f]}">${esc(FLN[f]||f)}</a>`:'')).filter(Boolean);
   return `<div class="card"><p class="mute" style="margin:0 0 4px">${esc(dt(m.at))}${m.ai?' · AI 考官':''}</p>
-  <p style="margin:0"><span class="score">${esc(m.grades||m.score+'%')}</span> ${m.award?'→ <b>'+esc(AWARD_ZH[m.award]||m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span></p>
+  <p style="margin:0"><span class="score">${esc(m.verdict==='practice'?'—':m.grades||m.score+'%')}</span> ${m.award?'→ <b>'+esc(AWARD_ZH[m.award]||m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span></p>
   ${m.subs&&m.subs.length?`<p class="mute" style="font-size:15px;margin:6px 0 0">題目：Topic + ${m.subs.map(id=>esc(lt(id))).join(' + ')}</p>`:''}
   ${weak.length?`<p style="font-size:15px;margin:6px 0 0">要改善：${weak.join(' · ')}</p>`:''}</div>`};
  const two=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
@@ -896,7 +1072,7 @@ document.getElementById('exitb').addEventListener('click',e=>{if(!window.__mockL
  const sh=document.createElement('div');sh.className='sheet';sh.innerHTML=`<div class="card" role="dialog" aria-modal="true">${jam('你而家喺模擬試中途。離開嘅話，今次唔會計分。')}<div class="row" data-stay><button id="stay">繼續考試</button><button class="sec" id="leave">離開</button></div></div>`;document.body.appendChild(sh);
  const close=()=>sh.remove();sh.querySelector('#stay').onclick=close;sh.onclick=ev=>{if(ev.target===sh)close()};addEventListener('keydown',function k(ev){if(ev.key==='Escape'){close();removeEventListener('keydown',k)}});
  sh.querySelector('#leave').onclick=()=>{close();window.__mockLeave&&window.__mockLeave();location.hash='#home'}});
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',()=>{window.__micHelp=null;unMock();route()});route();
 /* Check the enrolment once in the background so the course list shows what is open. */
 loadPaid().then(()=>{if(VIEW==='home')home()});
 }
