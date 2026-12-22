@@ -302,7 +302,7 @@
     view(`<h1>Customers &amp; access</h1><p class="sub">Look someone up, give free access (works before they sign up), or take it away.</p>
       <form class="card" id="cF"><div class="row"><div><label>Email or user id</label><input name="who" required placeholder="name@example.com"></div></div><div class="btns"><button>Look up</button></div></form>
       ${can("access") ? `<form class="card" id="gF"><h2>Give access</h2><div class="row"><div><label>Email</label><input name="email" type="email" required></div><div><label>Ends (optional)</label><input type="date" name="exp"></div></div>
-        <label>Courses</label>${courseChips("gc")}<label>Note (who and why)</label><input name="note" maxlength="200" placeholder="e.g. family, prize, teacher review">
+        <label>Courses</label>${courseChips("gc")}<label>Note (who and why)</label><input name="note" maxlength="200" placeholder="e.g. family, prize, reviewer (reviewer turns on test tools)">
         <div class="btns"><button>Give access</button></div><div class="msg" id="gMsg"></div></form>` : ""}
       <div id="cOut"></div><div class="card"><h2>Recent members</h2><div id="mList">Loading…</div></div>`);
     const look = async (who) => {

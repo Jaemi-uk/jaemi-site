@@ -416,3 +416,12 @@ test("lesson voice: no sign-in, only lines whose hash is in the course allowlist
     assert.equal(b.headers.get("x-jaemi-cache"), "hit"); assert.equal(calls.length, 1);
   } finally { globalThis.fetch = real; }
 });
+
+test("reviewer flag: an admin grant noted 'reviewer' (claimed by email) shows reviewer:true in /v1/me; others don't", async () => {
+  await A("POST", "/v1/admin/grant", { email: "rev1@example.com", courses: ["b1"], expires: new Date(Date.now() + 5 * 86400e3).toISOString(), note: "Outside reviewer (Jamie)" });
+  const t = await token("rev1", "rev1@example.com");
+  const m = (await call("GET", "/v1/me", { auth: t })).body;
+  assert.equal(m.reviewer, true); assert.deepEqual(m.flags, ["reviewer"]); assert.equal(m.courses.b1, true);
+  await A("POST", "/v1/admin/grant", { uid: "plain1", courses: ["b1"], note: "family" });
+  assert.equal((await call("GET", "/v1/me", { auth: await token("plain1", "plain1@example.com") })).body.reviewer, false);
+});
