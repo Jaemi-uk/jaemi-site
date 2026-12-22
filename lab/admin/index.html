@@ -83,6 +83,7 @@
   .timeline li::before { content:""; position:absolute; left:-6px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--lilac); }
   #login { max-width:440px; margin:12vh auto; padding:0 16px; }
   .keybox { background:#0b1024; border:1px dashed var(--amber); border-radius:10px; padding:12px; }
+label.tick{display:flex;gap:8px;align-items:center;margin-top:12px;cursor:pointer}label.tick input{width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -302,7 +303,8 @@
     view(`<h1>Customers &amp; access</h1><p class="sub">Look someone up, give free access (works before they sign up), or take it away.</p>
       <form class="card" id="cF"><div class="row"><div><label>Email or user id</label><input name="who" required placeholder="name@example.com"></div></div><div class="btns"><button>Look up</button></div></form>
       ${can("access") ? `<form class="card" id="gF"><h2>Give access</h2><div class="row"><div><label>Email</label><input name="email" type="email" required></div><div><label>Ends (optional)</label><input type="date" name="exp"></div></div>
-        <label>Courses</label>${courseChips("gc")}<label>Note (who and why)</label><input name="note" maxlength="200" placeholder="e.g. family, prize, reviewer (reviewer turns on test tools)">
+        <label>Courses</label>${courseChips("gc")}<label class="tick"><input type="checkbox" name="rev"> Reviewer (can type answers instead of speaking, for testing)</label>
+        <label>Note (who and why)</label><input name="note" maxlength="200" placeholder="e.g. family, prize, tester">
         <div class="btns"><button>Give access</button></div><div class="msg" id="gMsg"></div></form>` : ""}
       <div id="cOut"></div><div class="card"><h2>Recent members</h2><div id="mList">Loading…</div></div>`);
     const look = async (who) => {
@@ -311,11 +313,15 @@
       const acc = c.access ? Object.entries(c.access.courses) : [];
       $("#cOut").innerHTML = `<div class="card"><h2>${esc(c.email || c.uid)} ${c.found ? statusPill("member") : statusPill("not signed up yet")}</h2>
         ${c.member ? `<p class="note">Joined ${esc(dt(c.member.first_seen))} · last seen ${esc(dt(c.member.last_seen))} · <span class="mono">${esc(c.uid)}</span></p>` : ""}
+        <p><b>Reviewer:</b> ${c.reviewer && c.reviewer.on ? statusPill("on") + ` <span class="note">can type answers instead of speaking${c.found ? "" : " · starts when they sign in with this email"}</span>` : statusPill("off")}
+          ${can("access") ? `<button class="ghost small" id="revT">${c.reviewer && c.reviewer.on ? "Turn off" : "Turn on"}</button>` : ""}</p>
+        ${!c.found && (c.ents || []).some((e) => !e.uid && !e.revoked) ? `<p class="msg">Waiting for this person: their access starts the first time they sign in to Jaemi Member with this email and confirm the address (Google sign-in counts as confirmed). Nothing more for you to do.</p>` : ""}
         <h3>Can open now</h3>${acc.length ? acc.map(([k, v]) => `<span class="pill ok">${esc(k === "*" ? "Everything" : k)}</span> <span class="note">${esc(v.source)}${v.expires ? " until " + esc(day(v.expires)) : ""}</span> ${can("access") ? `<button class="ghost small" data-rv="${esc(k)}">Remove</button>` : ""}<br>`).join("") : `<p class="note">Nothing.</p>`}
         <h3>All access records</h3>${table([{ h: "Course", k: "course" }, { h: "From", k: "source" }, { h: "Given", f: (e) => esc(day(e.granted)) }, { h: "Ends", f: (e) => esc(day(e.expires)) }, { h: "State", f: (e) => e.revoked ? statusPill("removed") : e.suspended ? statusPill("on hold") : e.uid ? statusPill("active") : statusPill("waiting for sign-up") }, { h: "Note", k: "note" }], c.ents)}
         <h3>Orders</h3>${table([{ h: "When", f: (o) => esc(dt(o.created)) }, { h: "Product", k: "product" }, { h: "Paid", num: 1, f: (o) => esc(money(o.total, o.currency)) }, { h: "Status", f: (o) => statusPill(o.status) }], c.orders, true)}
         <h3>History</h3>${activity(c.events)}</div>`;
       bindRows(c.orders, (o) => openOrder(o.id));
+      if ($("#revT")) $("#revT").onclick = busy($("#revT"), async () => { await call("POST", "/admin/reviewer", c.uid ? { uid: c.uid, on: !(c.reviewer && c.reviewer.on) } : { email: c.email, on: !(c.reviewer && c.reviewer.on) }); look(who); });
       $$("[data-rv]").forEach((b) => b.onclick = busy(b, async () => {
         if (!(await confirmBox("Remove " + b.dataset.rv + "?", "Takes away every way this person can open it (purchases, gifts, subscriptions). Money is not refunded: use Orders for that."))) return;
         await call("POST", "/admin/revoke", c.uid ? { uid: c.uid, courses: [b.dataset.rv] } : { email: c.email, courses: [b.dataset.rv] }); look(who);
@@ -324,7 +330,7 @@
     $("#cF").onsubmit = busy($("#cF button"), async () => { try { await look($("#cF").who.value.trim()); } catch (e) { $("#cOut").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; } });
     if ($("#gF")) $("#gF").onsubmit = busy($("#gF button"), async () => {
       const f = $("#gF"), courses = pickCourses(f, "gc"); if (!courses.length) return say("#gMsg", "Pick at least one course.");
-      try { const r = await call("POST", "/admin/grant", { email: f.email.value.trim(), courses, note: f.note.value, expires: f.exp.value ? new Date(f.exp.value + "T23:59:59Z").toISOString() : undefined }); say("#gMsg", r.message, true); look(f.email.value.trim()); }
+      try { const r = await call("POST", "/admin/grant", { email: f.email.value.trim(), courses, note: f.note.value, reviewer: f.rev.checked ? true : undefined, expires: f.exp.value ? new Date(f.exp.value + "T23:59:59Z").toISOString() : undefined }); say("#gMsg", r.message + (r.reviewer ? " Reviewer: on" + (r.pending ? " (starts when they sign in with this email)." : ".") : ""), true); look(f.email.value.trim()); }
       catch (e) { say("#gMsg", e.message); }
     });
     const m = await call("GET", "/admin/members");
