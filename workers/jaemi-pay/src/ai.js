@@ -100,9 +100,13 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
   throw last || aiErr("ai_error");
 }
 
+// Fallback prices ($ per million tokens, in, out) so costs are measured even before admin sets prices.
+export const DEFAULT_PRICES = { "anthropic:claude-haiku-5-5": [0.1, 0.5], "anthropic:claude-sonnet-5-5": [2, 10] };
 async function logCall(env, ctx, s, ok, usage, ms, limits) {
-  const price = limits.prices && limits.prices[s.provider + ":" + s.model];
+  const price = (limits.prices && limits.prices[s.provider + ":" + s.model]) || DEFAULT_PRICES[s.provider + ":" + s.model];
   const cost = price ? Math.round(((usage.in || 0) * price[0] + (usage.out || 0) * price[1])) : 0; // $/Mtok * tokens = micro-dollars
+  // Per mock: add this call's cost to the mock's running total (finished in the report route).
+  if (ctx.mock && cost > 0) try { await ledger(env).take({ key: "mc:" + ctx.mock, amount: cost, limit: 1e12, ttl_s: 86400 }); } catch (e) { console.error("mock cost", e.message); }
   try { await ledger(env).aiLog({ tier: ctx.tier, kind: ctx.kind, provider: s.provider, model: s.model, ok, tok_in: usage.in, tok_out: usage.out, cost_micros: cost, ms }); } catch (e) { console.error("aiLog", e.message); }
 }
 

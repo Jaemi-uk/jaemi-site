@@ -174,8 +174,24 @@ test("admin APIs hub: every API listed with on/off, use and what it still needs"
   assert.equal(r.apis.find((a) => a.id === "examiner").on, true);
 });
 
-test("voice per learner a day: 3,000 characters free, 25,000 paid; monthly cap unchanged", async () => {
+test("voice per learner a day: 3,000 characters for free and paid unless TTS_CHARS_PER_DAY_PAID is set", async () => {
   const { ttsDayLimit } = await import("../src/media.js");
-  assert.equal(ttsDayLimit({}, false), 3000); assert.equal(ttsDayLimit({}, true), 25000);
+  assert.equal(ttsDayLimit({}, false), 3000); assert.equal(ttsDayLimit({}, true), 3000);
   assert.equal(ttsDayLimit({ TTS_CHARS_PER_DAY_PAID: "8000" }, true), 8000);
+});
+
+test("each finished mock logs its measured AI cost and voice characters", async () => {
+  await A("PUT", "/v1/admin/guard", { turnstile: false, confirm_raise_cap: true });
+  await A("POST", "/v1/admin/grant", { uid: "mm1", courses: ["b1"] });
+  const t = await token("mm1", "mm1@example.com");
+  const s = await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: { "cf-connecting-ip": "198.51.100.77" } });
+  assert.equal(s.status, 200, JSON.stringify(s.body));
+  const h = { "x-jaemi-mock-pass": s.body.mock_pass };
+  for (let i = 0; i < 2; i++) assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "I like cooking", phase: 1 }, headers: h })).status, 200);
+  const r = await call("POST", "/v1/examiner/report", { auth: t, json: { history: [{ r: "e", t: "Hello" }, { r: "c", t: "Hi" }] }, headers: h });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const ev = (await A("GET", "/v1/admin/audit?type=mock.measured&target=mm1")).body.events[0];
+  assert.ok(ev, "mock.measured logged");
+  // harness: 1000 in + 100 out tokens per call. 2 Haiku turns ($0.00015 each) + 1 Sonnet report ($0.003) = $0.0033
+  assert.equal(ev.data.ai_usd, 0.0033); assert.equal(ev.data.tier, "paid");
 });
