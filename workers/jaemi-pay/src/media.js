@@ -37,7 +37,8 @@ export async function lessonVoice(env, url) {
   return mockTts(env, null, { text, voice: url.searchParams.get("v"), rate: "0" });
 }
 
-export async function mockTts(env, user, b) {
+export const ttsDayLimit = (env, paid) => paid ? +(env.TTS_CHARS_PER_DAY_PAID || env.TTS_CHARS_PER_DAY || 3000) : +(env.TTS_CHARS_PER_DAY || 3000);
+export async function mockTts(env, user, b, paid) {
   const text = String(b.text || "").replace(/\s+/g, " ").trim();
   if (!text || text.length > 600) throw fail(400, "bad_text", "Text: 1–600 characters.");
   const v = b.voice === "f" ? "f" : "m";
@@ -53,11 +54,12 @@ export async function mockTts(env, user, b) {
   const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${voice.slice(0, 5)}"><voice name="${xml(voice)}">${inner}</voice></speak>`;
   // Azure bills the text and any SSML markup inside <voice> (the speak and voice tags are free): count that against the monthly cap.
   const L = ledger(env), n = text.length, billed = inner.length;
-  const me = user ? await L.take({ key: `tts:${user.uid}:${today()}`, amount: n, limit: +(env.TTS_CHARS_PER_DAY || 3000), ttl_s: 172800 }) : { ok: true };
+  const me = user ? await L.take({ key: `tts:${user.uid}:${today()}`, amount: n, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
   if (!me.ok) throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead.");
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
   const all = await L.take({ key: `tts:all:${month()}`, amount: billed, limit: cap, ttl_s: 40 * 86400 });
   if (!all.ok) throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will use your device voice instead.");
+  if (b._mk) await L.take({ key: "mv:" + b._mk, amount: billed, limit: 1e12, ttl_s: 86400 }); // voice characters for this mock
   await usageAlert(env, "Azure Speech (examiner voice)", "tts", all.n - billed, all.n, cap, "characters");
   const region = String(env.AZURE_SPEECH_REGION || "uksouth").trim();
   if (!/^[a-z0-9]{3,30}$/.test(region)) throw fail(503, "tts_not_configured", "Examiner voice region is wrong.");
