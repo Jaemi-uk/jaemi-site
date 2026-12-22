@@ -70,4 +70,13 @@ assert len(snapshot['watchedPolicies'])==3
 for a in json.loads((HERE/'articles.json').read_text())['articles']:
  assert ('data-facts-revision="'+snapshot['revision']+'"')in(ROOT/a['path']).read_text(),'API/article revision mismatch'
 assert all(c['source'].startswith('https://')and c['verified_on']and c['jurisdiction']and c['applicability']for c in snapshot['claims'])
-print(f'RELEASE GATES OK: {len(urls)} indexable URLs, {articles} compact guide update dates, {faq_count} visible/schema FAQ answers, {script_count} inline scripts, 3 API claims and member navigation syntax')
+# Dates: sitemap lastmod must equal the page's own JSON-LD dateModified (articles' visible date is checked against it in check_expansion).
+date_rows=0
+for u,lm in re.findall(r'<loc>(https://jaemispace\.com/[^<]*)</loc><lastmod>([^<]+)</lastmod>',(EDU/'sitemap.xml').read_text()):
+ f=ROOT/(u.removeprefix('https://jaemispace.com/')+'index.html')
+ if not f.exists():continue
+ page=f.read_text();declared=set(re.findall(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})',page))
+ assert len(declared)<=1,'Page declares more than one modified date: '+u+' '+str(sorted(declared))
+ assert not declared or declared=={lm},'Sitemap lastmod '+lm+' differs from page date '+str(sorted(declared))+': '+u
+ date_rows+=bool(declared)
+print(f'RELEASE GATES OK: {len(urls)} indexable URLs, {articles} compact guide update dates, {faq_count} visible/schema FAQ answers, {script_count} inline scripts, 3 API claims, member navigation syntax and {date_rows} sitemap/page dates in agreement')

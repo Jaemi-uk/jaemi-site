@@ -425,3 +425,55 @@ test("reviewer flag: an admin grant noted 'reviewer' (claimed by email) shows re
   await A("POST", "/v1/admin/grant", { uid: "plain1", courses: ["b1"], note: "family" });
   assert.equal((await call("GET", "/v1/me", { auth: await token("plain1", "plain1@example.com") })).body.reviewer, false);
 });
+
+test("reviewer tick: before sign-up, after sign-up, mixed-case email, turn off; Look up shows on/off; unverified email can't claim it", async () => {
+  // ticked before the person has ever signed in: saved by email, claimed at first verified sign-in
+  const g = (await A("POST", "/v1/admin/grant", { email: "Tick.Rev@Example.com", courses: ["b1", "driving"], note: "Jamie bar raiser", reviewer: true })).body;
+  assert.equal(g.reviewer, true); assert.equal(g.pending, true);
+  assert.equal((await A("GET", "/v1/admin/customer?email=tick.rev@example.com")).body.reviewer.on, true);
+  // someone signing up with that address but not confirming it gets nothing
+  assert.equal((await call("GET", "/v1/me", { auth: await token("fake", "tick.rev@example.com", { email_verified: false }) })).body.reviewer, false);
+  const t = await token("tickrev", "tick.rev@example.com");
+  const m = (await call("GET", "/v1/me", { auth: t })).body;
+  assert.equal(m.reviewer, true); assert.deepEqual(m.flags, ["reviewer"]); assert.equal(m.courses.b1, true); assert.equal(m.courses.driving, true);
+  const c = (await A("GET", "/v1/admin/customer?uid=tickrev")).body;
+  assert.equal(c.reviewer.on, true); assert.equal(c.reviewer.via, "tick");
+  // a second, plain grant later doesn't switch it off
+  await A("POST", "/v1/admin/grant", { email: "tick.rev@example.com", courses: ["b2"], note: "more" });
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.reviewer, true);
+  // Turn off from Look up
+  const off = (await A("POST", "/v1/admin/reviewer", { uid: "tickrev", on: false })).body;
+  assert.equal(off.reviewer, false);
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.reviewer, false);
+  assert.equal((await A("GET", "/v1/admin/customer?uid=tickrev")).body.reviewer.on, false);
+  // and on again for an existing member, straight away
+  assert.equal((await A("POST", "/v1/admin/reviewer", { email: "TICK.REV@example.com", on: true })).body.reviewer, true);
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.reviewer, true);
+  // old note-word grants: shown as on, and Turn off really turns them off
+  await A("POST", "/v1/admin/grant", { uid: "oldrev", courses: ["b1"], note: "Reviewer" });
+  assert.equal((await A("GET", "/v1/admin/customer?uid=oldrev")).body.reviewer.via, "note");
+  await A("POST", "/v1/admin/reviewer", { uid: "oldrev", on: false });
+  assert.equal((await call("GET", "/v1/me", { auth: await token("oldrev", "old@example.com") })).body.reviewer, false);
+});
+
+test("signed in but email not confirmed: /v1/me says which access is waiting for the confirmation", async () => {
+  await A("POST", "/v1/admin/grant", { email: "unconf@example.com", courses: ["b1"], reviewer: true });
+  const m = (await call("GET", "/v1/me", { auth: await token("unconf", "unconf@example.com", { email_verified: false }) })).body;
+  assert.deepEqual(m.waiting_for_email_confirm, ["b1"]); assert.equal(m.courses.b1, undefined); assert.equal(m.reviewer, false);
+  const ok = (await call("GET", "/v1/me", { auth: await token("unconf", "unconf@example.com") })).body;
+  assert.equal(ok.courses.b1, true); assert.equal(ok.reviewer, true); assert.deepEqual(ok.waiting_for_email_confirm, []);
+});
+
+test("config reviewer (by hash): switched on at first verified sign-in, once; Turn off in admin sticks; unverified never", async () => {
+  const { sha256hex } = await import("../src/sha256.js");
+  env.REVIEWER_EMAIL_SHA256 = "abc, " + sha256hex("jaemi-reviewer|cfg.rev@example.com");
+  try {
+    assert.equal((await call("GET", "/v1/me", { auth: await token("cfgx", "cfg.rev@example.com", { email_verified: false }) })).body.reviewer, false);
+    const t = await token("cfgrev", "Cfg.Rev@example.com");
+    assert.equal((await call("GET", "/v1/me", { auth: t })).body.reviewer, true);
+    assert.equal((await A("GET", "/v1/admin/customer?uid=cfgrev")).body.reviewer.on, true);
+    await A("POST", "/v1/admin/reviewer", { uid: "cfgrev", on: false });
+    assert.equal((await call("GET", "/v1/me", { auth: t })).body.reviewer, false, "turn off sticks");
+    assert.equal((await call("GET", "/v1/me", { auth: await token("other9", "other9@example.com") })).body.reviewer, false);
+  } finally { delete env.REVIEWER_EMAIL_SHA256; }
+});
