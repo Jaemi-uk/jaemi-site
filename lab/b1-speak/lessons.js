@@ -81,14 +81,16 @@ window.LESSONS = [
   "g": "present perfect + for / since",
   "focus": {
    "re": "have (lived|been|worked|had|studied|known|done|learned|learnt|tried|made|met|seen|eaten|visited|looked)|have (never|ever|just|also|already)|\\bi've\\b",
-   "good": "用咗 I've + 動詞（present perfect）",
-   "fix": "用 <b>I've + 動詞</b> 答，例如 <b>I've lived… / I've worked…</b>，唔好講 I live here three years。"
+   "good": "用咗 I've + 過去分詞（present perfect）",
+   "good_en": "Used I've + past participle (present perfect)",
+   "fix": "用 <b>I've + 過去分詞</b> 答，例如 <b>I've lived… / I've worked… / I've been…</b>，唔好講 I live here three years。",
+   "fix_en": "Answer with <b>I've + past participle</b>, for example <b>I've lived… / I've worked… / I've been…</b>, not I live here three years."
   },
   "teach": {
    "h_en": "This lesson: say how long you have done something",
    "h": "今課學：講你做咗一樣嘢幾耐",
-   "b_en": "Examiners love asking <b>How long have you…?</b> The answer always uses one pattern: <b>I've + verb + for / since</b>. I've means I have. It means you started in the past and you still do it now.",
-   "b": "考官好鍾意問「你…咗幾耐？」。答案永遠用同一條公式：<b>I've + 動詞 + for / since</b>。I've 即係 I have，意思係「由以前做到而家，仲做緊」。",
+   "b_en": "Examiners love asking <b>How long have you…?</b> The answer usually uses one pattern: <b>I've + past participle + for / since</b>, for example lived, worked, been. I've means I have. It means you started in the past and you still do it now.",
+   "b": "考官好鍾意問「你…咗幾耐？」。答案通常用呢條公式：<b>I've + 過去分詞 + for / since</b>，例如 lived、worked、been。I've 即係 I have，意思係「由以前做到而家，仲做緊」。",
    "ex": [
     {
      "en": "I've lived in the UK for two years.",
@@ -129,6 +131,8 @@ window.LESSONS = [
     "slots": [
      {
       "k": "for",
+      "to": "time",
+      "pre": "for ",
       "t": "I've lived in the UK for ___.",
       "zh": "for（一段時間）",
       "en": "for + how long",
@@ -157,6 +161,8 @@ window.LESSONS = [
      },
      {
       "k": "since",
+      "to": "time",
+      "pre": "since ",
       "t": "I've lived in the UK since ___.",
       "zh": "since（由幾時開始）",
       "en": "since + when it started",
@@ -180,6 +186,12 @@ window.LESSONS = [
       ]
      }
     ],
+    "build": {
+     "t": "I've lived in the UK {time}.",
+     "def": {
+      "time": "for two years"
+     }
+    },
     "choices": [
      {
       "lv": 1,
@@ -209,14 +221,49 @@ window.LESSONS = [
     "who": "m",
     "q": "And how long have you lived in your town?",
     "qzh": "咁你喺你而家住嗰個地方住咗幾耐？",
-    "tip_en": "Your town is the city or town where you live now. Say its name, for example Leeds, Cardiff or Belfast.",
-    "tip": "town 係你而家住嘅城市或者鎮。講埋地方名，例如 Leeds、Cardiff、Belfast。",
+    "tip_en": "Your town is the city or town where you live now. Say its name, for example Leeds, Cardiff or Belfast, or just say <b>here</b>.",
+    "tip": "town 係你而家住嘅城市或者鎮。講埋地方名，例如 Leeds、Cardiff、Belfast，或者直接講 <b>here</b>。",
     "pat": "I've lived in [your town] for / since ___.",
     "patzh_en": "Say the name of your town, then for or since and a time.",
     "patzh": "講你住嘅地方名，再加 for 或者 since 同時間。",
     "slots": [
      {
+      "k": "place",
+      "to": "place",
+      "t": "I've lived ___ …",
+      "zh": "邊度（唔想講地方名就揀 here）",
+      "en": "where (or just say here)",
+      "w": [
+       [
+        "here",
+        "喺度"
+       ],
+       [
+        "in Leeds",
+        "喺列斯"
+       ],
+       [
+        "in Manchester",
+        "喺曼徹斯特"
+       ],
+       [
+        "in Glasgow",
+        "喺格拉斯哥"
+       ],
+       [
+        "in Cardiff",
+        "喺卡迪夫"
+       ],
+       [
+        "in a small town",
+        "喺一個細鎮"
+       ]
+      ]
+     },
+     {
       "k": "since",
+      "to": "time",
+      "pre": "since ",
       "t": "I've lived here since ___.",
       "zh": "since（由幾時開始）",
       "en": "since + when it started",
@@ -241,6 +288,8 @@ window.LESSONS = [
      },
      {
       "k": "for",
+      "to": "time",
+      "pre": "for ",
       "t": "I've lived here for ___.",
       "zh": "for（一段時間）",
       "en": "for + how long",
@@ -264,6 +313,13 @@ window.LESSONS = [
       ]
      }
     ],
+    "build": {
+     "t": "I've lived {place} {time}.",
+     "def": {
+      "place": "here",
+      "time": "since last year"
+     }
+    },
     "choices": [
      {
       "lv": 1,
@@ -296,48 +352,63 @@ window.LESSONS = [
     "tip_en": "No job? You can still answer: talk about studying, looking after your family or looking for work. Use <b>I've… for / since</b> in the same way.",
     "tip": "冇返工都答得：講你讀緊書、照顧屋企人、或者搵緊工。一樣用 <b>I've…for / since</b>。",
     "pat": "I've worked as [your job] for / since ___.",
-    "patzh_en": "Pick your job, then for or since and a time.",
-    "patzh": "揀你嘅工作，再加 for 或者 since 同時間。",
+    "patzh_en": "Pick your job (or student, retired, looking after children), then for or since and a time.",
+    "patzh": "揀你嘅工作（或者學生、退休、照顧仔女），再加 for 或者 since 同時間。",
     "slots": [
      {
       "k": "job",
-      "t": "I've worked as ___ for two years.",
-      "zh": "工作",
-      "en": "your job",
+      "to": "job",
+      "t": "I've ___ …",
+      "zh": "你做緊乜（冇返工都有得揀）",
+      "en": "what you do (no job is fine too)",
       "w": [
        [
-        "a driver",
-        "司機"
+        "worked as a driver",
+        "做司機"
        ],
        [
-        "a cleaner",
-        "清潔工"
+        "worked as a cleaner",
+        "做清潔工"
        ],
        [
-        "a nurse",
-        "護士"
+        "worked as a nurse",
+        "做護士"
        ],
        [
-        "a carer",
-        "護理員"
+        "worked as a carer",
+        "做護理員"
        ],
        [
-        "a shop assistant",
-        "店員"
+        "worked in a shop",
+        "喺商店做"
        ],
        [
-        "a cook",
-        "廚師"
+        "worked as a cook",
+        "做廚師"
        ],
        [
-        "an engineer",
-        "工程師"
+        "been a student",
+        "做學生"
+       ],
+       [
+        "been retired",
+        "退咗休"
+       ],
+       [
+        "looked after my children",
+        "照顧仔女"
+       ],
+       [
+        "been looking for work",
+        "搵緊工"
        ]
       ]
      },
      {
       "k": "for",
-      "t": "I've worked as a cleaner for ___.",
+      "to": "time",
+      "pre": "for ",
+      "t": "… for ___.",
       "zh": "for（一段時間）",
       "en": "for + how long",
       "w": [
@@ -358,8 +429,41 @@ window.LESSONS = [
         "十年"
        ]
       ]
+     },
+     {
+      "k": "since",
+      "to": "time",
+      "pre": "since ",
+      "t": "… since ___.",
+      "zh": "since（由幾時開始）",
+      "en": "since + when it started",
+      "w": [
+       [
+        "2020",
+        "2020 年"
+       ],
+       [
+        "last year",
+        "舊年"
+       ],
+       [
+        "January",
+        "一月"
+       ],
+       [
+        "I came to the UK",
+        "我嚟英國"
+       ]
+      ]
      }
     ],
+    "build": {
+     "t": "I've {job} {time}.",
+     "def": {
+      "job": "worked as a cleaner",
+      "time": "for two years"
+     }
+    },
     "choices": [
      {
       "lv": 1,
@@ -507,6 +611,88 @@ window.LESSONS = [
     "pat": "I've lived in the UK for ___. I came here because ___.",
     "patzh_en": "Two sentences are enough: first how long, then why, with because.",
     "patzh": "兩句就夠：第一句講幾耐，第二句用 because 講原因。",
+    "slots": [
+     {
+      "k": "for",
+      "to": "time",
+      "pre": "for ",
+      "t": "I've lived in the UK for ___.",
+      "zh": "for（一段時間）",
+      "en": "for + how long",
+      "w": [
+       [
+        "six months",
+        "六個月"
+       ],
+       [
+        "two years",
+        "兩年"
+       ],
+       [
+        "five years",
+        "五年"
+       ],
+       [
+        "a long time",
+        "好耐"
+       ]
+      ]
+     },
+     {
+      "k": "since",
+      "to": "time",
+      "pre": "since ",
+      "t": "I've lived in the UK since ___.",
+      "zh": "since（由幾時開始）",
+      "en": "since + when it started",
+      "w": [
+       [
+        "2021",
+        "2021 年"
+       ],
+       [
+        "last year",
+        "舊年"
+       ]
+      ]
+     },
+     {
+      "k": "why",
+      "to": "why",
+      "t": "I came here ___.",
+      "zh": "點解嚟",
+      "en": "why you came",
+      "w": [
+       [
+        "to work",
+        "嚟工作"
+       ],
+       [
+        "to study",
+        "嚟讀書"
+       ],
+       [
+        "to join my family",
+        "同屋企人團聚"
+       ],
+       [
+        "for a safer life",
+        "想生活安全啲"
+       ],
+       [
+        "for my children's future",
+        "為咗仔女嘅將來"
+       ]
+      ]
+     }
+    ],
+    "build": {
+     "t": "I've lived in the UK {time}. I came here {why}.",
+     "def": {
+      "time": "for two years",
+      "why": "to work"
+     }
+    },
     "words": {
      "t": "I've lived in the UK for two years. I came here ___.",
      "w": [
