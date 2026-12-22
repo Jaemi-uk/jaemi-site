@@ -259,8 +259,15 @@ function mockSay(txt,who,cb,useTTS,pc){txt=String(txt).replace(/[{}]/g,'');pc=pc
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
  const silent=()=>{if(gen!==SAYGEN)return;window.__silentLines=(window.__silentLines||0)+1;document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}));setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},1200+txt.length*55)};
  const rec=recorded(txt,who,pc);if(rec){playUrls(rec,cb,gen);return}
- if(useTTS&&!TTS.off){ttsBlob(txt,who,pc).then(url=>{if(gen===SAYGEN)playUrls([url],cb,gen)}).catch(silent);return}
- silent()}
+ /* Split into sentences: recorded sentences play from the recording, only the new ones use live voice (same voice), so a line like
+    "That sounds lovely. <recorded question>" costs only its first sentence from the daily voice allowance. */
+ const segs=voiceSegs(txt,who,pc);if(!segs.some(x=>x.rec)&&!(useTTS&&!TTS.off)){silent();return}
+ const jobs=segs.map(x=>x.rec?Promise.resolve(x.rec):(useTTS&&!TTS.off?ttsBlob(x.t,who,pc).then(u=>[u]).catch(()=>null):Promise.resolve(null)));
+ let k=0,anySilent=false;const nx=()=>{if(gen!==SAYGEN)return;if(k>=jobs.length){if(anySilent)document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}));cb&&cb();return}
+  jobs[k++].then(urls=>{if(gen!==SAYGEN)return;if(!urls){anySilent=true;window.__silentLines=(window.__silentLines||0)+1;document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}));setTimeout(nx,600+segs[k-1].t.length*55);return}playUrls(urls,nx,gen)})};nx()}
+function voiceSegs(txt,who,pc){const parts=(txt.match(/[^.?!]+[.?!]+["')]*\s*|[^.?!]+$/g)||[txt]).map(x=>x.trim()).filter(Boolean);const out=[];
+ for(const t of parts){const r=recorded(t,who,pc);const last=out[out.length-1];if(r)out.push({t,rec:r});else if(last&&!last.rec)last.t+=' '+t;else out.push({t,rec:null})}return out}
+function ttsChars(txt,who,pc){return voiceSegs(txt,who,pc).filter(x=>!x.rec).reduce((n,x)=>n+x.t.length,0)}
 /* Examiner mouth on the still photo: the jaw below the lip line drops a few pixels with the loudness of the examiner audio
    (or pulses on each word for the device voice) and closes as soon as the audio stops. Coordinates are fractions of each photo. */
 const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,buf:null,raf:0,
@@ -720,7 +727,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
     g.textContent='用簡單版考官開始 ▶';g.onclick=()=>mockRun();return}}
   mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次 AI 模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> AI mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'';
-  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>'+left+'：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'+(st.ai==='limited'?'<br>今日用緊<b>精簡版 AI 考官</b>：都識理解你，但追問會少啲。':'')
+  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>'+left+'：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'+(st.ai==='limited'?'<br>今日用緊<b>精簡版 AI 考官</b>：都識理解你，但追問會少啲。':'')+(st.tts===false?'<br>🔇 今日考官即場講嘅聲用晒（每人每日有限額）。錄好嘅句子照樣有聲，AI 即場講嘅句子就只會出字、冇聲。英國時間午夜（夏令時間凌晨 1 點）重置。':'')
   :ok==='limit'?'⚠️ '+(LIMIT_MSG[st.why_not]||'AI 模擬試暫時用晒。')+' 你仍然可以用<b>簡單版考官</b>練習。'
   :ok==='signin'?`🤖 AI 考官要先登入 Jaemi Member。<a href="${esc(window.JaemiPay.signInURL())}">登入</a>（未登入只可以用簡單版考官）`
   :'🤖 AI 考官暫時未開（測試緊）。而家用簡單版考官，佢唔識理解你講咩。'});
@@ -772,7 +779,7 @@ function mockRun(){
  const mic=$('#mic'),out=$('#out');
  let cur=null,retried=false,busy=false,finished=false;
  const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&MOCK_STATUS.tts!==false&&window.MOCK_TTS!==false,PC=pace();let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
- const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;$('#sub').classList.remove('nosnd');mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);setTimeout(go,8000+txt.length*100);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))ttsBlob(String(nt).replace(/[{}]/g,''),w,PC).catch(()=>{})};
+ const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;$('#sub').classList.remove('nosnd');mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);setTimeout(go,8000+txt.length*100);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});return}
