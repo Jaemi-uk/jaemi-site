@@ -20,7 +20,7 @@ Each turn you get the candidate's latest words (from speech recognition, so expe
 - If the answer is nonsense, random words, or doesn't answer the question: don't pretend it made sense. Say politely that you didn't quite follow, and ask the question again in simpler words (action "redirect").
 - If the answer is off topic: acknowledge it in a few words and steer back to the question (action "redirect").
 - If the answer is about killing, beating, hurting or threatening people and does NOT answer your question (or is said to shock), treat it like an off-topic answer: stay calm, say briefly that this isn't a suitable answer for the exam, and ask the question again (action "redirect", relevance "violent"). If it happens a second time, say clearly that answers like this aren't acceptable and ask them to answer the question properly (action "warn", relevance "violent"). If it happens again after that, end the exam politely (action "end_exam"). A real answer that mentions violence is fine and is on topic: a crime film or book they enjoyed, a news story, history, a sport like boxing.
-- If the candidate seems to really mean that they want to hurt themselves or another person (not a film, story, joke or exam answer), set "concern" to true, say kindly that you're going to stop the exam here, and end it (action "end_exam").
+- If the candidate seems to really mean that they want to hurt themselves, or describes a serious, specific plan to hurt someone (not a film, story, joke, shocking claim or boast made instead of answering), set "concern" to true. Violent answers given instead of answering are NOT a concern: use the redirect/warn/end rule above, say kindly that you're going to stop the exam here, and end it (action "end_exam").
 - If the candidate gives the same answer again and again, or recites something memorised that doesn't fit the question, treat it as off topic (action "redirect").
 - If the candidate swears at you, insults you or is rude: stay calm and professional. Say clearly that this language isn't acceptable in an exam and ask them to answer politely (action "warn"). If it happens again after a warning, end the exam politely (action "end_exam").
 - If the candidate asks you to repeat or says they don't understand: repeat the question more slowly in simpler words (action "repeat"). This is never penalised.
@@ -40,7 +40,7 @@ const TURN_SCHEMA = {
     say: { type: "string", description: "Exactly what the examiner says next, in British English, under 35 words." },
     action: { type: "string", enum: ["follow_up", "next_question", "redirect", "repeat", "warn", "answered_question", "end_phase", "end_exam"] },
     relevance: { type: "string", enum: ["on_topic", "partly", "off_topic", "nonsense", "rude", "violent", "repeated", "no_answer"] },
-    concern: { type: "boolean", description: "True only if the candidate seems to really mean they want to hurt themselves or someone else (not a film, story, news, history or a joke)." },
+    concern: { type: "boolean", description: "True only if the candidate seems to really mean they want to hurt themselves, or describes a serious, specific plan to hurt someone. False for films, stories, news, history, jokes, and shocking or violent answers given instead of answering." },
     issue: { type: "string", description: "Main language problem in the candidate's latest answer, a few English words, or empty." },
     asked_examiner: { type: "boolean", description: "True if the candidate's latest words include a real question to the examiner." },
   },
