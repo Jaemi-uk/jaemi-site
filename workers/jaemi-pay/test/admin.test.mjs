@@ -463,3 +463,17 @@ test("signed in but email not confirmed: /v1/me says which access is waiting for
   const ok = (await call("GET", "/v1/me", { auth: await token("unconf", "unconf@example.com") })).body;
   assert.equal(ok.courses.b1, true); assert.equal(ok.reviewer, true); assert.deepEqual(ok.waiting_for_email_confirm, []);
 });
+
+test("config reviewer (by hash): switched on at first verified sign-in, once; Turn off in admin sticks; unverified never", async () => {
+  const { sha256hex } = await import("../src/sha256.js");
+  env.REVIEWER_EMAIL_SHA256 = "abc, " + sha256hex("jaemi-reviewer|cfg.rev@example.com");
+  try {
+    assert.equal((await call("GET", "/v1/me", { auth: await token("cfgx", "cfg.rev@example.com", { email_verified: false }) })).body.reviewer, false);
+    const t = await token("cfgrev", "Cfg.Rev@example.com");
+    assert.equal((await call("GET", "/v1/me", { auth: t })).body.reviewer, true);
+    assert.equal((await A("GET", "/v1/admin/customer?uid=cfgrev")).body.reviewer.on, true);
+    await A("POST", "/v1/admin/reviewer", { uid: "cfgrev", on: false });
+    assert.equal((await call("GET", "/v1/me", { auth: t })).body.reviewer, false, "turn off sticks");
+    assert.equal((await call("GET", "/v1/me", { auth: await token("other9", "other9@example.com") })).body.reviewer, false);
+  } finally { delete env.REVIEWER_EMAIL_SHA256; }
+});

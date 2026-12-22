@@ -290,6 +290,10 @@ async function migrateLegacy(env, actor = "system") {
 async function me(env, user) {
   await migrateLegacy(env);
   const a = await ledger(env).seen({ uid: user.uid, email: user.email, verified: user.verified });
+  if (user.verified && user.email && env.REVIEWER_EMAIL_SHA256) {
+    const h = sha256hex("jaemi-reviewer|" + String(user.email).toLowerCase().trim());
+    if (String(env.REVIEWER_EMAIL_SHA256).split(",").map((x) => x.trim()).includes(h)) await ledger(env).seedReviewer({ uid: user.uid, email: user.email, hash: h.slice(0, 16) });
+  }
   const reviewer = await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified });
   return { uid: user.uid, email: user.email || null, verified: !!user.verified, reviewer, flags: reviewer ? ["reviewer"] : [], waiting_for_email_confirm: a.waiting || [], courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
     access: a.courses, beta: Object.fromEntries(Object.entries(a.courses).filter(([, v]) => String(v.source).startsWith("beta:")).map(([k, v]) => [k, v.expires])) };
