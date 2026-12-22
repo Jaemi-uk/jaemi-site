@@ -8,7 +8,7 @@ window.INTRO = [
  {
   "hero": true,
   "t": "Hi！我係 Jamcat 👋",
-  "b": "我會陪你一步一步，開口講英文，講到合格為止。"
+  "b": "我會陪你一步一步，開口講英文，講到有信心為止。"
  },
  {
   "ic": "🎤",
@@ -38,12 +38,12 @@ window.INTRO = [
   "ic": "📅",
   "t": "考試日流程",
   "b": "<ol class=\"tl\"><li><span class=\"e\" aria-hidden=\"true\">💻</span><div><b>網上報名</b><br><span class=\"mute\">費用以 Trinity 報名網頁為準（現時大約 £150–£160）</span></div></li><li><span class=\"e\" aria-hidden=\"true\">📝</span><div><b>準備 Topic Form</b><br><span class=\"mute\">寫 5 個短點，考試要帶</span></div></li><li><span class=\"e\" aria-hidden=\"true\">🎥</span><div><b>同考官傾 10 分鐘</b><br><span class=\"mute\">經視像同真人考官一對一</span></div></li><li><span class=\"e\" aria-hidden=\"true\">📬</span><div><b>收結果</b><br><span class=\"mute\">翌日早上 9 點前收初步結果，4–7 日後收證書；用嚟申請簽證，成績要喺兩年之內</span></div></li></ol><div class=\"row\"><a class=\"btn ext\" href=\"https://www.trinitycollege.com/qualifications/SELT/GESE-B1-landing\" target=\"_blank\" rel=\"noopener\">📅 去 Trinity 官網報名 ↗</a></div>",
-  "tip": "考試日記得帶<b>護照</b>同 <b>Topic Form</b>！"
+  "tip": "考試日記得帶<b>Trinity 接受嘅正本身份證明</b>（例如護照；UK eVisa 會喺網上核對）同 <b>Topic Form</b>！"
  },
  {
   "ic": "💬",
   "t": "Part 1 · Topic",
-  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⭐</span><b>自己揀題目</b><span>例如你份工、興趣</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✏️</span><b>寫 5 個短點</b><span>寫喺 Topic Form</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">❓</span><b>考官最少問 4 點</b><span>次序唔一定</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚫</span><b>唔好背稿</b><span>考官會打斷你問新嘢</span></div></div>",
+  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⭐</span><b>自己揀題目</b><span>例如你份工、義工或者學緊嘅技能</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✏️</span><b>寫 5 個短點</b><span>寫喺 Topic Form</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">❓</span><b>考官最少問 4 點</b><span>次序唔一定</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚫</span><b>唔好背稿</b><span>考官會打斷你問新嘢</span></div></div>",
   "tip": "揀你真係鍾意講嘅嘢，講起嚟自然啲。"
  },
  {

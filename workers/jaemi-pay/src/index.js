@@ -13,7 +13,7 @@
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
 import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, cancelMock, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
-import { lessonHelp } from "./helper.js";
+import { lessonHelp, lessonCheck } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
@@ -104,6 +104,10 @@ async function route(req, env, url, ctx) {
       }
       throw e;
     }
+  }
+  if (p === "/v1/lesson/check" && m === "POST") {
+    const b = await body(req);
+    return json(await lessonCheck(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
   }
   if (p === "/v1/lesson/help" && m === "POST") {
     const b = await body(req);
