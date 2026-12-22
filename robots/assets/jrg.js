@@ -138,7 +138,7 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
      accepts analytics cookies (see hubspot() above).
      Three places:
        1) Robot pages: "Email me if the price drops" under "Where to buy".
-       2) Guides and the home page: "Robot deals before Christmas" box near the end.
+       2) Guides and the home page: the weekly deals box near the end (heading follows the date, see dealsHead).
        3) Leaving without visiting a shop: one gentle reminder, at most once every 14 days.
      Settings you can change:
        EXIT_DAYS   days before the leaving reminder can show again after someone closes it
