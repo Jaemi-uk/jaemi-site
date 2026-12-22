@@ -127,7 +127,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 .vc .rec{position:absolute;left:12px;top:10px;font-size:13px;background:#0008;padding:3px 10px;border-radius:8px}
 .vc .tm{position:absolute;right:12px;top:10px;font-size:14px;background:#0008;padding:3px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
 .vc .tm.low{background:#C0392Bcc}
-.sub{min-height:2.6em;font:700 clamp(19px,3.6vw,24px)/1.35 var(--disp);margin:12px 0 4px}
+.sub.nosnd::before{content:"🔇 ";font-size:.8em}.sub{min-height:2.6em;font:700 clamp(19px,3.6vw,24px)/1.35 var(--disp);margin:12px 0 4px}
 .verdict{font:800 clamp(28px,6vw,42px)/1.1 var(--disp)}
 .ck{margin:4px 0}
 .privacy{font-size:13px;color:var(--mute);margin-top:14px}
@@ -248,14 +248,19 @@ const TTS={off:false,cache:new Map()};
 function ttsBlob(txt,who,pc){const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache.has(k))return TTS.cache.get(k);
  const M=window.JaemiPay&&JaemiPay.mock;
  const p=M&&M.tts?M.tts(txt,who,PACE[pc||'normal'].r).then(b=>{if(!b||!b.size||!/audio/.test(b.type))throw new Error('noaudio');return URL.createObjectURL(b)}):Promise.reject(new Error('nopay'));
- p.catch(()=>{TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
-function playUrls(urls,cb){let k=0,done=false;const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- const nx=()=>{if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;MOUTH.attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=()=>{if(curAudio===a)nx()};a.onerror=fin;a.play().catch(fin)};nx()}
-function mockSay(txt,who,cb,useTTS,pc){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';
+ p.catch(()=>{TTS.fails=(TTS.fails||0)+1;if(TTS.fails>=2)TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
+/* One voice at a time (Jaemi 22 Dec heard two voices): every new line bumps SAYGEN, and audio from an older line that was still loading never starts. */
+let SAYGEN=0;
+function playUrls(urls,cb,gen){let k=0,done=false;const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
+ const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;MOUTH.attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=()=>{if(curAudio===a)nx()};a.onerror=fin;a.play().catch(fin)};nx()}
+/* Mock: the examiner's own voice only. Recorded line, else live voice in the same voice, else the words on screen with no sound.
+   Never the device voice: it is a different person and sounded like a second examiner. */
+function mockSay(txt,who,cb,useTTS,pc){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';const gen=++SAYGEN;
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
- const rec=recorded(txt,who,pc);if(rec){playUrls(rec,cb);return}
- if(useTTS&&!TTS.off){ttsBlob(txt,who,pc).then(url=>playUrls([url],cb)).catch(()=>say(txt,who,cb));return}
- say(txt,who,cb)}
+ const silent=()=>{if(gen!==SAYGEN)return;window.__silentLines=(window.__silentLines||0)+1;document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}));setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},1200+txt.length*55)};
+ const rec=recorded(txt,who,pc);if(rec){playUrls(rec,cb,gen);return}
+ if(useTTS&&!TTS.off){ttsBlob(txt,who,pc).then(url=>{if(gen===SAYGEN)playUrls([url],cb,gen)}).catch(silent);return}
+ silent()}
 /* Examiner mouth on the still photo: the jaw below the lip line drops a few pixels with the loudness of the examiner audio
    (or pulses on each word for the device voice) and closes as soon as the audio stops. Coordinates are fractions of each photo. */
 const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,buf:null,raf:0,
@@ -281,7 +286,7 @@ const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,
   const gr=o.createRadialGradient(jw/2,0,jw*.18,jw/2,0,jw*.5);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=gr;o.fillRect(0,0,jw,jh);o.globalCompositeOperation='source-over';
   c.drawImage(off,lx0,ly+d);c.restore()}};
 window.__MOUTH=MOUTH;
-function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');who=who||'f';
+function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');who=who||'f';SAYGEN++;
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
  const urls=audioPieces(txt,who);
  const st=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true})),en=()=>{document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
@@ -754,6 +759,7 @@ function mockRun(){
  <div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div></div>`;
  document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
+ const onSilent=()=>{const el=$('#sub');if(el){el.style.visibility='visible';el.classList.add('nosnd')}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
  let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').style.visibility=showCC?'visible':'hidden'};
  let hinted={1:false,2:false};
@@ -766,7 +772,7 @@ function mockRun(){
  const mic=$('#mic'),out=$('#out');
  let cur=null,retried=false,busy=false,finished=false;
  const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&MOCK_STATUS.tts!==false&&window.MOCK_TTS!==false,PC=pace();let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
- const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);setTimeout(go,2600+txt.length*(PC==='slow'?100:90));const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))ttsBlob(String(nt).replace(/[{}]/g,''),w,PC).catch(()=>{})};
+ const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;$('#sub').classList.remove('nosnd');mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);setTimeout(go,8000+txt.length*100);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))ttsBlob(String(nt).replace(/[{}]/g,''),w,PC).catch(()=>{})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});return}
@@ -808,7 +814,7 @@ function mockRun(){
   log.push({part:cur.part,q:cur.q,t,n,conf,hard:!!cur.plain,sub:cur.sub});
   if(!cur.followOf&&Math.random()<F.follow){const f=pick(RE.past.test(S(t))&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);plan.splice(i+1,0,{part:cur.part,q:f,followOf:cur.q})}
   i++;setTimeout(step,400)};
- const cleanup=()=>{clearInterval(timer);document.removeEventListener('talk',onTalk);try{speechSynthesis.cancel()}catch(e){}unMock()};
+ const cleanup=()=>{clearInterval(timer);document.removeEventListener('talk',onTalk);document.removeEventListener('mocksilent',onSilent);SAYGEN++;if(curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}unMock()};
  $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null};
  function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;cleanup();const secs=Math.round((Date.now()-t0)/1000);
   if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
