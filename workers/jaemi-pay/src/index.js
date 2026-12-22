@@ -480,7 +480,7 @@ export async function verifyStripeSig(raw, header, secret, now = Date.now()) {
 // It is voluntary and sits on top of the law: at checkout the buyer asks for access to start straight away and
 // acknowledges the statutory 14-day cancellation right ends once it starts (CCR 2013 reg. 36/37), confirmed on the
 // emailed invoice. 0 days = no promise. Rights over a faulty course (CRA 2015) are never affected.
-const refundDays = (env) => { const v = String(env.REFUND_DAYS ?? "").trim(); const n = v === "" ? 14 : parseInt(v, 10); return n > 0 ? n : 0; };
+const refundDays = (env) => { const v = String(env.REFUND_DAYS ?? "").trim(); const n = v === "" ? 5 : parseInt(v, 10); return n > 0 ? n : 0; };
 const refundRules = (env) => ({ days: refundDays(env), lessons: Math.max(0, parseInt(env.REFUND_MAX_LESSONS ?? "2", 10) || 0), mocks: Math.max(0, parseInt(env.REFUND_MAX_MOCKS ?? "0", 10) || 0) });
 const CONSENT_VERSION = "c2-2026-12";
 // The exact words the buyer ticks, and the confirmation they get afterwards.
