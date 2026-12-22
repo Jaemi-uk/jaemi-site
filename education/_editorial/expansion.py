@@ -282,6 +282,14 @@ def build_expansion():
    old[u]='<loc>'+u+'</loc><lastmod>'+info['dateModified']+'</lastmod>'+alternates
   elif u in old:old[u]=re.sub(r'<lastmod>.*?</lastmod>','<lastmod>'+modified+'</lastmod>',old[u])
  assert set(old)==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|new_urls,'Unexpected sitemap additions'
+ # One date source: every sitemap lastmod is the page's own declared JSON-LD dateModified
+ # (which the generators also print as the visible Updated date). Pages without one keep their row.
+ for u in list(old):
+  path=u.removeprefix('https://jaemispace.com/')+'index.html';page=staged.get(path)
+  if page is None and (ROOT/path).exists():page=(ROOT/path).read_text()
+  dates=set(re.findall(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})',page or''))
+  if len(dates)>1:raise ValueError('Conflicting dateModified values in '+path+': '+', '.join(sorted(dates)))
+  if dates:old[u]=re.sub(r'<lastmod>.*?</lastmod>','<lastmod>'+dates.pop()+'</lastmod>',old[u])
  staged['education/sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join('<url>'+old[u]+'</url>\n'for u in sorted(old))+'</urlset>\n';metadata['education/sitemap.xml']={'kind':'sitemap'}
  for lang in ['en','zh']:
   docs=['# Jaemi Education','',('Practical learning, work and education guides for readers worldwide. Language, country and learning goal are separate; each guide states its jurisdiction. Many current procedure guides cover the UK; global methods and regional branches remain explicitly scoped. Written by Jaemi N.; official guidance supports procedural claims.'if lang=='en'else'畀想學新技能、搵下一步嘅讀者。語言、國家／地區同學習目標分開；每篇會講適用範圍。現時好多程序專頁以英國為主，通用方法同其他地區分支會清楚標示。作者Jaemi N.，程序資料以官方指引為來源。'),'']
