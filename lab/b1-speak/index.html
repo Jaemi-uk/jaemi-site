@@ -208,6 +208,11 @@ const RE={past:/\b(went|was|were|had|did|saw|made|got|came|took|bought|ate|met|l
  rescue:/\b(sorry|pardon|again|repeat|mean|slowly)\b/};
 const S=t=>' '+norm(t).join(' ')+' ';
 const STOP=new Set('a an the i you he she it we they me my your our their is am are was were be been do does did have has had will would can could to of in on at for with and or but so because about what how when where why which who this that there here very really yes no not just also then like go get some any one lot lots much many more most'.split(' '));
+/* Answers that don't answer the question (Jaemi 22 Dec: a mock full of "murder" answers got C C). Violence in a real answer
+   (a crime film, the news, history, boxing) is fine; talking about really hurting someone stops the mock with a support message. */
+const VIOL=/\b(kill(s|ed|ing|er)?|murder\w*|stab(s|bed|bing)?|shoot(ing)? (him|her|them|people|someone|you)|shot (him|her|them|people|someone)|beat(ing)? (up|him|her|them|people|someone|you)|punch(ed|ing)? (him|her|them|people|someone|you)|hurt (him|her|them|people|someone|you)|rape\w*|tortur\w*|bomb(s|ed|ing)? |massacre\w*)\b/i;
+const VCTX=/\b(film|films|movie|movies|book|books|novel|series|show|tv|news|history|historical|war|game|games|story|stories|documentary|boxing|police|detective|crime drama|thriller)\b/i;
+const CONCERN=/\b(kill(ing)? myself|hurt(ing)? myself|harm(ing)? myself|suicid\w*|end my life|take my (own )?life|self[- ]harm\w*|don'?t want to (live|be alive))\b/i;
 const SWEAR=/\b(fuck\w*|shit\w*|bitch\w*|bastard|cunt|dick|piss\w*|wank\w*|bollocks|crap|damn)\b/i;
 const content=t=>norm(t).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''));
 const onTopic=(ans,refs)=>{const r=new Set(refs.flatMap(content)),a=content(ans);return a.filter(w=>r.has(w)).length};
@@ -410,7 +415,7 @@ function home(){VIEW='home';
  ${groups.map((g,n)=>`<div class="card list"><h2>${n+1} · ${esc(g)}</h2>${LESSONS.filter(l=>l.grp===g).map(row).join('')}${LESSONS.some(l=>l.grp===g&&l.id[0]==='c')?`<a href="#bank"><span><b>🎲 題庫隨機練</b><span class="mute">六大題目共 ${LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0)} 條考官問題 · 每次抽唔同</span></span><span class="tag">練</span></a>`:''}</div>`).join('')}
  <div class="card list"><h2>${groups.length+1} · Part 1 Topic</h2><a href="#topic"><span><b>準備你嘅 Topic</b><span class="mute">寫好 5 點，考官就住問你</span></span>${P.topic?`<span class="tag ${P.topic.best>=70?'g':'y'}">${P.topic.best}%</span>`:'<span class="tag">未練</span>'}</a></div>
  <div class="card list"><h2>${groups.length+2} · 模擬試（最後先做）</h2><a href="#mock"><span><b>全真模擬：Topic + Conversation</b><span class="mute">約 10 分鐘 · 每次題目唔同 · 做完話你知合唔合格</span></span>${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='near'?'y':'r'}">${last.grades||last.score+'%'}</span>`:'<span class="tag">未做</span>'}</a>
- ${P.mocks.length?`<p class="mute" style="font-size:15px">做過 ${P.mocks.length} 次 · 最近：${P.mocks.slice(-3).map(m=>m.grades?m.grades+'（'+m.award+'）':m.score+'%').join('、')}</p><a href="#history"><span><b>📈 我嘅模擬試紀錄</b><span class="mute">每次成績、題目同要改善嘅地方</span></span><span class="tag">睇</span></a>`:''}</div>`;
+ ${P.mocks.length?`<p class="mute" style="font-size:15px">做過 ${P.mocks.length} 次 · 最近：${P.mocks.slice(-3).map(m=>m.verdict==='practice'?'練習':m.grades?m.grades+'（'+m.award+'）':m.score+'%').join('、')}</p><a href="#history"><span><b>📈 我嘅模擬試紀錄</b><span class="mute">每次成績、題目同要改善嘅地方</span></span><span class="tag">睇</span></a>`:''}</div>`;
  bindVoice();
 }
 
@@ -733,6 +738,8 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
   :'🤖 AI 考官暫時未開（測試緊）。而家用簡單版考官，佢唔識理解你講咩。'});
 }
 let AI_STATE=null,MOCK_STATUS={};
+const HARD_AI=/^(free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached|daily_limit|monthly_limit|sign_in)$/;
+const postRetry=(path,body,n=2)=>JaemiPay.post(path,body).catch(e=>{if(n>1&&!HARD_AI.test(e&&e.code||'')&&!(e&&e.code==='ai_refusal'))return new Promise(r=>setTimeout(r,900)).then(()=>postRetry(path,body,n-1));throw e});
 const endPass=()=>{try{window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.end&&JaemiPay.mock.end()}catch(e){}};
 /* Friendly words for the server's limit codes. Shown BEFORE the mock starts, never in the middle of one. */
 const LIMIT_MSG={daily_limit:'今日嘅 AI 模擬試已經用晒，聽日再嚟。',monthly_limit:'今個月嘅 AI 模擬試已經用晒。',ip_daily_limit:'呢個網絡今日已經做咗好多次模擬試，聽日再試。',
@@ -778,6 +785,11 @@ function mockRun(){
   if(left()<=-25&&!finished){clearInterval(timer);done(false,'time')}},500);
  const mic=$('#mic'),out=$('#out');
  let cur=null,retried=false,busy=false,finished=false;
+ let strikes=0;const isRepeat=t=>{const w=new Set(norm(t));if(w.size<4)return false;return log.some(a=>{if(!a.t)return false;const v=new Set(norm(a.t));let c=0;w.forEach(x=>v.has(x)&&c++);return c/Math.max(w.size,v.size)>=.8})};
+ const badAns=(bad,t,n,conf)=>{strikes++;log.push({part:cur.part,q:cur.q,t,n,conf,bad});
+  if(strikes>=3){examinerSays("I'm going to stop the exam here, because the answers haven't been suitable for the exam. Thank you.",()=>done(false,'conduct'));return}
+  const again=cur.plain||cur.q;examinerSays((strikes===1?(bad==='rude'?'Please keep your language polite in the exam.':bad==='repeated'?"You've already said that. Please answer this question.":"That isn't a suitable answer for the exam."):'Answers like that are not acceptable in the exam. Please answer the question properly.')+' '+again,()=>{busy=false;mic.disabled=false})};
+ const concernStop=()=>{if(finished)return;finished=true;window.__mockLeave=null;cleanup();endPass();supportScreen()};
  const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&MOCK_STATUS.tts!==false&&window.MOCK_TTS!==false,PC=pace();let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
  const examinerSays=(txt,cb)=>{hist.push({r:'e',p:cur&&cur.part||1,t:txt});$('#sub').textContent=txt;$('#sub').classList.remove('nosnd');mic.disabled=true;let fired=false;const go=()=>{if(fired)return;fired=true;if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);setTimeout(go,8000+txt.length*100);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
@@ -797,9 +809,10 @@ function mockRun(){
  const aiTurn=(t,conf)=>{const part=cur.part,j=nextQIdx();hist.push({r:'c',p:part,t});
   const sub=part===2&&cur.sub?(LESSONS.find(l=>l.id===cur.sub)||{}).t:'';
   out.textContent='我聽到：'+t+'　…考官諗緊';
-  JaemiPay.post('/examiner/turn',{course:'b1',phase:part,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',history:hist.slice(0,-1),said:t}).then(r=>{
-   aiFails=0;log.push({part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub,ai:r.relevance,issue:r.issue});
+  postRetry('/examiner/turn',{course:'b1',phase:part,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',history:hist.slice(0,-1),said:t}).then(r=>{
+   aiFails=0;if(r.concern){concernStop();return}log.push({part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub,ai:r.relevance,issue:r.issue});
    if(r.asked_examiner||askedBack(t))asked[part]=true;
+   if(/^(rude|violent|repeated)$/.test(r.relevance||'')&&log.filter(x=>/^(rude|violent|repeated)$/.test(x.ai||'')).length>=3&&r.action!=='end_exam'){r.action='end_exam';r.say="I'm going to stop the exam here, because the answers haven't been suitable for the exam. Thank you."}
    const a=r.action;
    if(a==='warn')warnings++;
    if(a==='end_exam'){examinerSays(r.say,()=>done(false,'ended'));return}
@@ -808,12 +821,21 @@ function mockRun(){
    if(a==='next_question'||(fcount>=3&&a!=='warn')){fcount=0;if(j<0){examinerSays(r.say,()=>{i=plan.findIndex((x,n)=>n>i&&x.end);if(i<0)i=plan.length;step()});return}
     i=j;cur=plan[i];cur.aiAsked=true;examinerSays(r.say,()=>{busy=false;step()});return}
    cur.q=r.say;examinerSays(r.say,()=>{busy=false;mic.disabled=false});
-  }).catch(e=>{aiFails++;out.textContent=e.code==='daily_limit'?e.message:'AI 考官連線唔到，轉用簡單版。';if(e.code==='daily_limit'||aiFails>=2)AI_OFF=true;busy=false;heardAns(t,[],conf)})};
+  }).catch(e=>{const c=e&&e.code||'';
+   /* The AI declined to answer: almost always an unsuitable answer, so it goes through the same warning rule. */
+   if(c==='ai_refusal'){out.textContent='';badAns('unsuitable',t,norm(t).length,conf);return}
+   if(HARD_AI.test(c)){AI_OFF=true;out.textContent=(LIMIT_MSG[c]||'AI 考官今日用唔到。')+' 之後會用簡單版考官，完咗只會俾練習回饋。';busy=false;heardAns(t,[],conf);return}
+   /* A slow or failed connection: the examiner asks again, like a real call; the mock stays on the AI examiner. */
+   aiFails++;if(aiFails>=4){AI_OFF=true;out.textContent='AI 考官連線唔穩定，之後用簡單版考官，完咗只會俾練習回饋。';busy=false;heardAns(t,[],conf);return}
+   hist.pop();out.textContent='';examinerSays("Sorry, I didn't quite catch that. Could you say it again, please?",()=>{busy=false;mic.disabled=false})})};
  let AI_OFF=!AI;
  const heardAns=(t,alts,conf)=>{if(busy||!cur||cur.intro||cur.end)return;busy=true;mic.disabled=true;hint(false);
   if(cur.warm){hist.push({r:'c',p:1,t});examinerSays(SWEAR.test(t)?'Please keep your language polite in the exam.':askedBack(t)?"I'm very well, thank you.":pick(['Good, thank you.','Good to hear.','Fine, thank you.']),()=>{i++;setTimeout(step,300)});return}
+  if(CONCERN.test(t)){concernStop();return}
   if(!AI_OFF&&!cur.end){aiTurn(t,conf);return}
   const n=norm(t).length;
+  const bad=SWEAR.test(t)?'rude':VIOL.test(t)&&!VCTX.test(t)?'violent':isRepeat(t)?'repeated':null;
+  if(bad){badAns(bad,t,n,conf);return}
   if(askedBack(t)&&!RE.rescue.test(S(t))){asked[cur.part]=true;log.push({part:cur.part,ask:true,t});const ans=askAnswer(t,cur.q);
    if(n<10){examinerSays(ans+' But tell me about you.',()=>examinerSays(cur.q,()=>{busy=false;mic.disabled=false}));return}
    log.push({part:cur.part,q:cur.q,t,n,conf,hard:!!cur.plain,sub:cur.sub});examinerSays(ans,()=>{i++;setTimeout(step,500)});return}
@@ -824,9 +846,13 @@ function mockRun(){
  const cleanup=()=>{clearInterval(timer);document.removeEventListener('talk',onTalk);document.removeEventListener('mocksilent',onSilent);SAYGEN++;if(curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}unMock()};
  $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null};
  function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;cleanup();const secs=Math.round((Date.now()-t0)/1000);
-  if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
-   JaemiPay.post('/examiner/report',{course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist})
-    .then(r=>{endPass();aiReport(r,{F,fk,pair,secs,early,why,log,asked})}).catch(()=>{endPass();report(log,asked,F,fk,pair,secs,early,hards.length)});return}
+  if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
+  if(AI&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
+   const body={course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist},c={F,fk,pair,secs,early,why,log,asked};endPass();
+   /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
+   const mark=()=>{app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
+    postRetry('/examiner/report',body,3).then(r=>aiReport(r,c)).catch(e=>{app.innerHTML=`<h1>評分暫時做唔到</h1><div class="card"><p>${esc(LIMIT_MSG[e&&e.code]||'AI 評分連線唔到。')}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
+   mark();return}
   endPass();
   report(log,asked,F,fk,pair,secs,early,hards.length)}
  setTimeout(step,600);
@@ -844,8 +870,8 @@ function phaseGrade(ans,asked){
 function award(a,b){const k=[a,b].sort().join('');return k==='DD'?'Fail':/^A[AB]$/.test(k)?'Distinction':/^(AC|BB|BC)$/.test(k)?'Merit':'Pass'}
 const AWARD_ZH={Distinction:'Distinction（優異）',Merit:'Merit（良好）',Pass:'Pass（合格）',Fail:'Fail（不合格）'};
 const GRADE_ZH={A:'好有效，流暢自然',B:'大致有效，有少少錯同停頓',C:'部分做到，要考官幫手',D:'未做到，溝通斷咗'};
-function report(log,asked,F,fk,pair,secs,early,nHard){
- const ans=log.filter(x=>x.q),a1=ans.filter(x=>x.part===1),a2=ans.filter(x=>x.part===2);
+function report(log,asked,F,fk,pair,secs,early,nHard){setTimeout(()=>{window.__aiMarkFail=0},0);
+ const badN=log.filter(x=>x.bad).length,ans=log.filter(x=>x.q&&!x.bad),a1=ans.filter(x=>x.part===1),a2=ans.filter(x=>x.part===2);
  const p1=phaseGrade(a1,asked[1]),p2=phaseGrade(a2,asked[2]);
  if(early){[[p1,a1,4],[p2,a2,6]].forEach(([p,a,need])=>{if(a.length<need&&p.g!=='D'){p.g=a.length<need/2?'D':String.fromCharCode(Math.min(68,p.g.charCodeAt(0)+1));p.cut=true}})}
  const aw=award(p1.g,p2.g),score=Math.round((p1.sc+p2.sc)/2);
@@ -855,6 +881,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard){
  const all=S(ans.map(a=>a.t).join(' '));const gram={past:RE.past.test(all),perf:RE.perf.test(all),fut:RE.fut.test(all),pref:RE.pref.test(all)||RE.reason.test(all)};
  const both=[...(p1.per||[]),...(p2.per||[])],pct=k=>both.length?both.filter(p=>p[k]).length/both.length:0;
  const fixes=[];
+ if(badN)fixes.push(['答返考官嘅問題',`今次有 ${badN} 個答案唔係答問題（例如暴力、冒犯或者重複）。真試咁樣答會唔合格。直接答問題，講你自己真實嘅經驗。`,'l4']);
  if(!asked[1]||!asked[2])fixes.push(['每個 Part 都要問考官問題',`今次${!asked[1]&&!asked[2]?'兩個 Part 都':!asked[1]?'Part 1 Topic ':'Part 2 Conversation '}冇問。Trinity 要求每個部分都要問，唔問嗰部分最多攞 C。<b>Do you…? / Have you ever…?</b>`,'l1']);
  if(pct('len')<.8)fixes.push(['答案太短','每題講 2–3 句：<b>直接答 → because → 例子</b>。一兩個字就答完會跌落 C 或 D。','l4']);
  if(pct('reason')<.6)fixes.push(['少咗講原因','加 <b>because / so</b>，考官先傾得落去。','l4']);
@@ -863,22 +890,21 @@ function report(log,asked,F,fk,pair,secs,early,nHard){
  if(!gram.perf)fixes.push(['冇用 present perfect','<b>I\'ve lived… / Have you ever…?</b> 係 Grade 5 必考文法。','l1']);
  if(pct('clear')<.7)fixes.push(['考官未必聽得明','講慢啲、字尾講清楚；聽唔明就講 <b>Sorry, could you say that again?</b>','l6']);
  const lessonT=id=>{const l=LESSONS.find(x=>x.id===id);return l?l.t:''};
- const rec={at:Date.now(),score,verdict,grades:p1.g+p2.g,award:aw,fmt:fk,subs:pair.map(p=>p.id),secs,weak:fixes.slice(0,3).map(f=>f[2])};P.mocks.push(rec);P.mocks=P.mocks.slice(-50);saveP();
- const twoReady=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
- const gc=g=>g==='A'||g==='B'?'var(--good)':g==='C'?'var(--mid)':'var(--bad)';
- const phaseCard=(name,p,a,ok)=>`<div class="card"><h2>${name}：<span style="color:${gc(p.g)}">${p.g}</span></h2><p class="mute" style="margin-top:-6px">${GRADE_ZH[p.g]}${p.cut?'（提早結束，降咗級）':''}</p>
-  ${p.ntp?'<div class="ck">❌ 呢部分冇答到題目，真試會當冇完成（NTP），即係唔合格。</div>':`
+ const rec={at:Date.now(),score:null,verdict:'practice',grades:'',award:'',fmt:fk,subs:pair.map(p=>p.id),secs,weak:fixes.slice(0,3).map(f=>f[2])};P.mocks.push(rec);P.mocks=P.mocks.slice(-50);saveP();
+ const twoReady=false;
+ const phaseCard=(name,p,a,ok)=>`<div class="card"><h2>${name}</h2>
+  ${p.ntp?'<div class="ck">❌ 呢部分冇答到題目。</div>':`
   <div class="ck">${ok?'✅':'❌'} 有問考官問題${ok?'':'（冇問，最多 C）'}</div>
   <div class="ck">${p.pc('len')>=.8?'✅':'❌'} 答案夠長：${Math.round(p.pc('len')*100)}% 題</div>
   <div class="ck">${p.pc('reason')>=.6?'✅':'❌'} 有講原因：${Math.round(p.pc('reason')*100)}% 題</div>
   <div class="ck">${p.pc('clear')>=.7?'✅':'❌'} 講得清楚：${Math.round(p.pc('clear')*100)}% 題</div>
   <div class="ck">${p.gN>=3?'✅':'❌'} 用到唔同時態：${p.gN}/4</div>`}</div>`;
  app.innerHTML=`<h1>模擬試結果</h1>
- <div class="card"><div class="verdict" style="color:${V[1]}">${V[0]}</div>
- <p style="margin:8px 0"><span class="score">${p1.g} ${p2.g}</span> → 預計 <b>${AWARD_ZH[aw]}</b></p><p>${V[2]}</p>
+ <div class="card"><div class="verdict">📝 練習回饋</div>
+ <p>${window.__aiMarkFail?'⚠️ AI 評分今次用唔到（可能係今日次數用完或者連線問題），所以':''}今次用咗<b>簡單版考官</b>評估。佢聽唔明你講嘅內容，所以今次唔俾 A–D，亦唔話你合格定唔合格。下面係你答題嘅長度、原因同文法等練習回饋。想要按 Trinity 準則估分，要用 AI 考官做模擬試。</p>
  <p class="mute" style="font-size:15px">考法：${F.n} · 題目：Topic + ${pair.map(p=>esc(p.t)).join(' + ')} · 用時 ${Math.floor(secs/60)} 分 ${secs%60} 秒${early?' · 提早結束':''}</p></div>
  <div class="card"><h2>真試點計分</h2><p>Trinity 考官會俾 <b>Topic</b> 同 <b>Conversation</b> 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。</p>
- <p class="mute" style="font-size:15px;margin-bottom:0">呢度係我哋按 Trinity 準則嘅練習估分，唔係官方成績。所以我哋要你攞到 Merit 或以上、冇 D，先叫「可以報考」，留返安全位。</p></div>
+ <p class="mute" style="font-size:15px;margin-bottom:0">考官最先睇你有冇答到條問題。冇答到問題，英文幾好都唔會合格。</p></div>
  ${phaseCard('Part 1 · Topic',p1,a1,asked[1])}${phaseCard('Part 2 · Conversation',p2,a2,asked[2])}
  ${nHard?`<div class="card"><div class="ck">${log.some(x=>x.rescue)?'✅ 聽唔明嗰陣識叫考官再講':'ℹ️ 考官今次用咗難啲嘅講法。聽唔明可以講 Sorry, could you say that again? 唔會扣分。'}</div></div>`:''}
  ${fixes.length?`<div class="card"><h2>最重要改善位（跟次序練）</h2>${fixes.slice(0,3).map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${f[0]}</b><br>${f[1]}<br><a href="#${f[2]}">去練：${esc(lessonT(f[2]))} →</a></div>`).join('')}</div>`:''}
@@ -888,7 +914,21 @@ function report(log,asked,F,fk,pair,secs,early,nHard){
  $('#again').onclick=mockRun;scrollTo(0,0);
 }
 
-function aiReport(r,c){const k=r.topic.grade+r.conversation.grade;const aw=r.award;
+function supportScreen(){app.innerHTML=`<h1>我哋停咗個模擬試</h1><div class="card"><p>你頭先講嘅嘢，聽落好似你或者身邊嘅人可能有危險。我哋唔會俾分。</p>
+ <p><b>如果有人即時有危險，請打 999。</b></p><p>想搵人傾，可以打 <b>Samaritans 116 123</b>（免費、24 小時），或者發短訊 <b>SHOUT</b> 去 <b>85258</b>。你唔使自己一個人面對。</p>
+ <div class="row"><a class="btn sec" href="#home">返課程</a></div></div>`;scrollTo(0,0)}
+function stoppedScreen(c){P.mocks.push({at:Date.now(),score:0,verdict:'notyet',grades:'DD',award:'Fail',fmt:c&&c.fk,subs:c&&c.pair?c.pair.map(p=>p.id):[],secs:c&&c.secs,stopped:1,weak:['l4']});P.mocks=P.mocks.slice(-50);saveP();
+ app.innerHTML=`<h1>模擬試已經停咗</h1><div class="card"><div class="verdict" style="color:var(--bad)">🔴 Fail（不合格）</div>
+ <p><b>原因：</b>考官警告咗你之後，你仍然冇答考官嘅問題（例如講暴力、冒犯嘅嘢，或者重複同一句）。所以考官停咗個試，成績係 Fail。</p>
+ <p>真試都係咁：答案要答到條問題。英文幾好，冇答到問題都唔會合格。</p>
+ <p>下次請直接答考官問嘅嘢，講你自己真實嘅經驗。講到電影、新聞或者歷史都冇問題，只要係答緊條問題。</p>
+ <div class="row"><button id="again">再做一次</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=mockRun;scrollTo(0,0)}
+function aiReport(r,c){
+ /* Safety net on top of the AI marker: answers that didn't answer the question can't pass. */
+ const BAD=/^(off_topic|nonsense|rude|violent|repeated|no_answer)$/;[['topic',1],['conversation',2]].forEach(([ph,n])=>{const a=(c.log||[]).filter(x=>x.part===n&&(x.ai||x.bad));const okN=a.filter(x=>!BAD.test(x.ai||x.bad||'')).length;if(okN<2&&r[ph].grade!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 呢部分答到問題嘅答案太少，所以係 D。';return}if(!a.length)return;const share=a.filter(x=>BAD.test(x.ai||x.bad||'')).length/a.length;
+  const g=r[ph].grade;if(share>=.5&&g!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 好多答案都冇答到考官嘅問題，所以呢部分係 D。'}else if(share>=1/3&&(g==='A'||g==='B')){r[ph].grade='C';r[ph].why_zh=(r[ph].why_zh||'')+' 有幾個答案冇答到問題，所以最多係 C。'}});
+ {const kk=[r.topic.grade,r.conversation.grade].sort().join('');r.award=kk==='DD'?'Fail':/^A[AB]$/.test(kk)?'Distinction':/^(AC|BB|BC)$/.test(kk)?'Merit':'Pass'}
+ const k=r.topic.grade+r.conversation.grade;const aw=r.award;
  const verdict=aw==='Fail'?'notyet':(aw==='Distinction'||aw==='Merit')&&!k.includes('D')?'ready':'near';
  const V={ready:['✅ 可以報考','var(--good)'],near:['🟡 就快得','var(--mid)'],notyet:['🔴 未得','var(--bad)']}[verdict];
  const sc={A:95,B:80,C:60,D:30};const score=Math.round((sc[r.topic.grade]+sc[r.conversation.grade])/2);
@@ -992,7 +1032,7 @@ function route(){VIEW='';{const x=document.getElementById('exitb'),hh=(location.
  home()}
 /* Mock history: grades, award, subjects and what to fix. Saved in this browser and, for signed-in members, in their Jaemi account. Never voice, never answer text. */
 function historyPage(){VIEW='history';
- const V={ready:['✅ 可以報考','g'],near:['🟡 就快得','y'],notyet:['🔴 未得','r']};
+ const V={ready:['✅ 可以報考','g'],near:['🟡 就快得','y'],notyet:['🔴 未得','r'],practice:['📝 練習（簡單版考官，冇評分）','y']};
  const FL={CS:'l6',G:'l2',L:'l4',P:'l6'},FLN={CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'};
  const lt=id=>{const l=LESSONS.find(x=>x.id===id);return l?l.t:id};
  const loc=LANG==='zh'?'zh-HK':'en-GB',dt=t=>new Date(t).toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})+' · '+new Date(t).toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});
@@ -1001,7 +1041,7 @@ function historyPage(){VIEW='history';
   :`<div class="fb">💾 <b>登入 Jaemi 會員，紀錄就會跟住你個帳戶</b><br><span class="mute">而家只係儲存喺呢部機。</span><div class="row"><a class="btn sec" href="/member/?next=${encodeURIComponent(location.href.split('#')[0]+'#history')}">登入 / 免費登記</a></div></div>`;
  const row=m=>{const v=V[m.verdict]||V.near,weak=(m.weak||[]).map(id=>`<a href="#${id}">${esc(lt(id))}</a>`).concat((m.flags||[]).map(f=>FL[f]?`<a href="#${FL[f]}">${esc(FLN[f]||f)}</a>`:'')).filter(Boolean);
   return `<div class="card"><p class="mute" style="margin:0 0 4px">${esc(dt(m.at))}${m.ai?' · AI 考官':''}</p>
-  <p style="margin:0"><span class="score">${esc(m.grades||m.score+'%')}</span> ${m.award?'→ <b>'+esc(AWARD_ZH[m.award]||m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span></p>
+  <p style="margin:0"><span class="score">${esc(m.verdict==='practice'?'—':m.grades||m.score+'%')}</span> ${m.award?'→ <b>'+esc(AWARD_ZH[m.award]||m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span></p>
   ${m.subs&&m.subs.length?`<p class="mute" style="font-size:15px;margin:6px 0 0">題目：Topic + ${m.subs.map(id=>esc(lt(id))).join(' + ')}</p>`:''}
   ${weak.length?`<p style="font-size:15px;margin:6px 0 0">要改善：${weak.join(' · ')}</p>`:''}</div>`};
  const two=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
