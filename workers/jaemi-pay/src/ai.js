@@ -117,7 +117,9 @@ async function claude(env, s, system, user, schema, maxTokens, effort) {
   const r = await fetch(s.p.url, {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": String(env[s.p.key]).trim(), "anthropic-version": "2026-10-21" },
-    body: JSON.stringify({ model: s.model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }], output_config: { effort, format: { type: "json_schema", schema } } }),
+    body: JSON.stringify({ model: s.model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }], output_config: { effort, format: { type: "json_schema", schema } },
+      // Haiku at low/medium effort: no thinking, so short examiner turns are never cut off by thinking tokens (ai_max_tokens) and cost less.
+      ...(/haiku/.test(s.model) && /^(low|medium)$/.test(effort || "") ? { thinking: { type: "disabled" } } : {}) }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { console.error("anthropic", r.status, JSON.stringify(j).slice(0, 400)); throw httpErr(r.status); }
