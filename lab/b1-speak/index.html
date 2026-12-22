@@ -235,6 +235,25 @@ const SWEAR=/\b(fuck\w*|shit\w*|bitch\w*|bastard|cunt|dick|piss\w*|wank\w*|bollo
 const content=t=>norm(t).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''));
 const onTopic=(ans,refs)=>{const r=new Set(refs.flatMap(content)),a=content(ans);return a.filter(w=>r.has(w)).length};
 const tries={};const tryN=k=>(tries[k]=(tries[k]||0)+1);
+/* Does the answer answer THIS question? Meaning first (Jamie's review 22 Dec): a short true answer ("Two years",
+   "No, I haven't") answers it; a long answer about something else does not. Length and "because" are only tips. */
+const YNQ=/^(have|has|do|does|did|are|is|was|were|would|can|could|will)\b/;
+const NEG=/ (no|not|never|nope|nobody|nothing) /;
+function meaning(q,said,refs){const s=S(said),n=norm(said).length,ql=String(q).toLowerCase().replace(/^(and|so|ok|okay|now|right)\W+/,'');
+ const yn=YNQ.test(ql),howlong=/how long/.test(ql);
+ const ynAns=/ (yes|yeah|yep|no|nope|not really|of course|sure|i have|i have not|i do|i do not|i did|i did not|never|not yet) /.test(s);
+ const dur=/ (for|since|years?|months?|weeks?|days?|long time|ago|whole life|all my life|while) /.test(s)||/\b(19|20)\d\d\b/.test(said);
+ const rel=onTopic(said,refs)>=1||(yn&&ynAns);
+ /* "I've lived here for two years ... I have never lived here": the answer says opposite things */
+ const pos=/ (yes|i have (?!not|never)\w+ed|i have been|i have had) /.test(s),contra=pos&&/ (i have not|i have never|i do not|no i) /.test(s);
+ const direct=howlong?dur:yn?(ynAns||(rel&&n>=4)):(rel&&n>=3);
+ return {rel,direct,contra,ok:rel&&direct&&!contra&&!SWEAR.test(said),n,neg:NEG.test(s),reason:RE.reason.test(s),more:n>=12}}
+/* Fill a sentence-builder template with words the learner said ("Two years" -> "I've lived in the UK for two years.") */
+function coachLine(build,slots,said,fallback){if(!build)return fallback;const st={...build.def},s=S(said);let hit=false;
+ (slots||[]).forEach(g=>g.w.forEach(x=>{if(s.includes(' '+norm(x[0]).join(' ')+' ')){st[g.to||g.k]=(g.pre||'')+x[0];hit=true}}));
+ if('time' in st){const lo=' '+String(said).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ',m=lo.match(/ (for|since) ((?:about |almost |nearly )?(?:[a-z0-9]+ ){0,1}(?:years?|months?|weeks?|days?|\d{4}|last year|last summer|a long time)) /)||lo.match(/ ((?:a|one|two|three|four|five|six|seven|eight|nine|ten|\d+) (?:years?|months?|weeks?)) /);
+  if(m){st.time=m[2]?m[1]+' '+m[2]:'for '+m[1];hit=true}}
+ return hit?build.t.replace(/\{(\w+)\}/g,(m,k)=>st[k]||''):fallback}
 const gate=(t,refs,checks)=>{const rel=onTopic(t,refs)>=1,bad=SWEAR.test(t);
  if(bad||!rel)checks.unshift({ok:false,good:'',fix:bad?'考試講粗口會即刻扣分，考官唔會再同你傾落去。用禮貌嘅英文答返個問題。':'你嘅答案好似<b>同問題無關</b>。第一句要直接答考官問嘅嘢，用返問題入面嘅字。'});
  let pass=checks.filter(c=>c.ok).length;if(bad)pass=0;else if(!rel)pass=Math.min(pass,1);
@@ -534,14 +553,16 @@ function lesson(L){
   <div class="rules">${T.rules.map(r=>`<div><b class="en" style="font-size:18px">${esc(r.k)}</b> <span>${tx(r,'v')}</span></div>`).join('')}</div>
   <div class="row"><button id="go">開始練習 ▶</button></div></div>`;
   app.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>say(T.ex[b.dataset.tx].en,exWho()));$('#go').onclick=()=>{taught=true;show()}}
- const LVN={1:'簡單',2:'好啲',3:'高分'};
+ const LVN=ZH?{1:'簡單',2:'加長',3:'更多細節'}:{1:'Simple',2:'Extended',3:'More detail'};
  const chList=(list,sel)=>`<div class="chs">${list.map((c,i)=>`<div class="ch${i===sel?' on':''}" data-ch="${i}" role="button" tabindex="0" aria-pressed="${i===sel}">${c.lv?`<span class="lv lv${c.lv}">${LVN[c.lv]}</span>`:''}<span class="che">${esc(c.en)}</span>${ZH&&c.zh?`<span class="chz">${esc(c.zh)}</span>`:''}<button class="sec chp" data-play="${i}" aria-label="Listen">🔊</button></div>`).join('')}</div>`;
  const bankHtml=gs=>`<div class="bank">${gs.map((g,gi)=>`<div class="bg"><div class="mute">${esc((ZH?g.zh:g.en)||'')}<span class="en" style="font-size:15px">${esc(g.t)}</span></div><div class="chips">${g.w.map((x,i)=>`<button class="chip" data-g="${gi}" data-i="${i}">${esc(x[0])}${ZH?`<small>${esc(x[1])}</small>`:''}</button>`).join('')}</div></div>`).join('')}</div>`;
  /* wire a choice list + word bank; onPick(text) gets the learner's chosen sentence */
- function wirePick(list,gs,w,onPick){
+ function wirePick(list,gs,w,onPick,build){const st=build?{...build.def}:null;
   app.querySelectorAll('[data-ch]').forEach(el=>{const pick=()=>{app.querySelectorAll('[data-ch]').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-pressed',x===el)});const m=$('#mine');if(m)m.classList.add('hide');onPick(list[+el.dataset.ch].en)};el.onclick=e=>{if(e.target.closest('[data-play]'))return;pick()};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
   app.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>say(list[+b.dataset.play].en,w));
-  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const g=gs[+b.dataset.g],x=g.w[+b.dataset.i],t=g.t.replace('___',x[0]);app.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));app.querySelectorAll('[data-ch]').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});const m=$('#mine');m.classList.remove('hide');m.innerHTML=`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(t)}</b>`;onPick(t)})}
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const g=gs[+b.dataset.g],x=g.w[+b.dataset.i];let t;
+   if(st){const key=g.to||g.k;st[key]=(g.pre||'')+x[0];t=build.t.replace(/\{(\w+)\}/g,(m,k)=>st[k]||'');app.querySelectorAll('.chip').forEach(c=>{const h=gs[+c.dataset.g];if((h.to||h.k)===key)c.classList.toggle('on',c===b)})}
+   else{t=g.t.replace('___',x[0]);app.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))}app.querySelectorAll('[data-ch]').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});const m=$('#mine');m.classList.remove('hide');m.innerHTML=`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(t)}</b>`;onPick(t)})}
  function qa(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;if(L.teach&&idx===0&&!taught&&!queue&&!skipTeach){teach();return}
   if(!it.choices){qaOld();return}
   let target=picked[k]||it.choices[0].en;const sel=it.choices.findIndex(c=>c.en===target),own=sel<0;
@@ -550,21 +571,33 @@ function lesson(L){
   <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div>
   <h3 class="sh">① 揀一個答案（由簡單到高分）</h3>${chList(it.choices,sel)}
   <h3 class="sh">② 想講自己嘅？用呢個句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div>
-  <h3 class="sh">③ 開口答考官</h3><p class="zh">撳 🎤，講你揀咗嗰句，或者你自己砌嘅句。</p>
+  <h3 class="sh">③ ${ZH?'開口答考官':'Answer the examiner'}</h3><p class="zh">${ZH?'撳 🎤：講你揀咗嗰句練習，或者用你自己嘅說話答。短答都得，例如 <b>Two years</b>，我會教你講成完整句子。':'Press 🎤: say the sentence you picked, or answer in your own words. A short answer like <b>Two years</b> is fine too; I\'ll show you the full sentence.'}</p>
   <div class="row"><button class="sec" id="play">🔊 再聽考官問</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></div>`;
-  $('#play').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t});
+  $('#play').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t},it.build);
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
   $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
    const tg=[target,...it.choices.map(c=>c.en)],said=[t,...alts];let best=null;
    for(const a of tg)for(const x of said){const r=diff(a,x);if(!best||r.score>best.score)best=r}
-   if(SWEAR.test(t))best.score=0;results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=best.score>=70;
+   const refs=[it.q,it.pat||'',...it.choices.map(c=>c.en),...(it.slots||[]).flatMap(g=>g.w.map(x=>x[0]))];
+   const mm=said.map(x=>meaning(it.q,x,refs)),m=mm.find(x=>x.ok)||mm[0];
+   /* Saying the chosen sentence but adding the opposite meaning is not a pass */
+   if(m.contra||(m.neg&&!NEG.test(S(target))&&best.score>=70&&!/^no\b/i.test(t.trim())))best.score=Math.min(best.score,60);
+   if(SWEAR.test(t))best.score=0;
+   const own=best.score<70&&m.ok&&!SWEAR.test(t),coach=own?coachLine(it.build,it.slots,t,(it.choices.find(c=>NEG.test(S(c.en))===m.neg)||it.choices[0]).en):'';
+   if(own)best.score=Math.max(best.score,75);
+   results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=best.score>=70;
    const miss=best.words.filter((x,i)=>!best.hit[i]&&x!=='*');
-   $('#res').innerHTML=`<div class="mute" style="font-size:14px">練習分（唔係考試成績）</div><div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
-   <div class="fb ${best.score>=85?'good':best.score>=60?'':'bad'}">${best.score>=85?'答得好！句子結構啱晒。':`<b>要改善：</b>${miss.length?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。撳答案旁邊嘅 🔊 再聽一次，跟住講。':'再講清楚少少。'}`}</div>
+   $('#res').innerHTML=own?`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">✅</div>${heardFb(conf)}
+   <div class="fb good">${ZH?'答到問題！':'That answers the question!'} ${ZH?'講成完整句子會更好：':'Say it as a full sentence to sound even better:'}<br><b class="en" style="font-size:19px">${esc(coach)}</b> <button class="sec" id="pcoach" style="min-height:36px">🔊</button></div>
+   <div class="row"><button class="sec" id="again">🎤 ${ZH?'講完整句子':'Say the full sentence'}</button><button id="nx">下一題 ▶</button></div>`:
+   `<div class="mute" style="font-size:14px">練習分（唔係考試成績）</div><div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
+   ${m.contra?`<div class="fb bad">${ZH?'你嘅答案前後意思相反（又話有、又話冇）。揀一個意思再答。':'Your answer says two opposite things. Pick one and answer again.'}</div>`:''}
+   <div class="fb ${best.score>=85?'good':best.score>=60?'':'bad'}">${best.score>=85?'答得好！句子結構啱晒。':`<b>要改善：</b>${!m.rel&&best.score<60?(ZH?'你嘅答案好似<b>冇答到呢條問題</b>。用你自己嘅說話直接答都得。':'Your answer doesn\'t seem to <b>answer this question</b>. A short answer in your own words is fine.'):miss.length?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。撳答案旁邊嘅 🔊 再聽一次，跟住講。':'再講清楚少少。'}`}</div>
    ${SWEAR.test(t)?'<div class="fb bad">考試講粗口會即刻扣分。用返答案入面嘅句子再答。</div>':''}${ok?'':`<div class="status">要答到 <b>70%</b> 或以上先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}</div>`}
    <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
+   const pc=$('#pcoach');if(pc)pc.onclick=()=>say(coach,exWho());
    const a=$('#again');if(a)a.onclick=()=>{autoMic=true;qa()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
  function qaOld(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;
@@ -610,27 +643,31 @@ function lesson(L){
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
   ${idx===0&&!queue?jam('好似真考試咁，先試下自己答。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>直接答 + 原因 + 多一句例子</b>。唔識答就撳 💡 睇例子同句式。'):''}
   <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH?`<p class="zh">意思：${esc(it.zh)}</p>`:''}
-  ${it.samples?`<button class="sec" id="help" style="margin-top:6px">💡 唔識答？睇答案例子同句式</button><div id="helpbox" class="hide"><h3 class="sh">答案例子（由簡單到高分）</h3>${chList(it.samples,-1)}<h3 class="sh">句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml([it.words])}<div id="mine" class="fb good hide"></div><p class="zh">揀一句、或者自己砌一句，用你自己真實嘅資料講。</p></div>`:''}
+  ${it.samples?`<button class="sec" id="help" style="margin-top:6px">💡 唔識答？睇答案例子同句式</button><div id="helpbox" class="hide"><h3 class="sh">答案例子（由簡單到高分）</h3>${chList(it.samples,-1)}<h3 class="sh">句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots||[it.words])}<div id="mine" class="fb good hide"></div><p class="zh">揀一句、或者自己砌一句，用你自己真實嘅資料講。</p></div>`:''}
   <div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?'<button id="reveal">睇高分答案</button>':'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></div>`;
   $('#play').onclick=()=>say(it.q,w);bindSkip();
-  if(it.samples){$('#help').onclick=()=>{$('#helpbox').classList.toggle('hide')};wirePick(it.samples,[it.words],w,()=>{})}
+  if(it.samples){$('#help').onclick=()=>{$('#helpbox').classList.toggle('hide')};wirePick(it.samples,it.slots||[it.words],w,()=>{},it.build)}
   const model=`<div class="fb"><span class="mute">高分答案例子：</span><br><b>${esc(it.model)}</b> <button class="sec" id="pm" style="min-height:36px;margin-top:6px">🔊</button></div>`;
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);$('#res').innerHTML=model+'<div class="row"><button id="nx">下一題 ▶</button></div>';$('#pm').onclick=()=>say(it.model,other(w));$('#nx').onclick=next};return}
   $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
-   const s=S(t),n=norm(t).length,q=it.q.toLowerCase();
-   const direct=/^(have you|do you|did you|are you|is|was|would you|can you)/.test(q)?[/ (yes|no|not really|of course|i have|i haven't|i do|i did) /.test(s),'有直接答 Yes / No','先直接答：<b>Yes, I have / No, I don\'t…</b>，再講下去。']:/how long/.test(q)?[/ (for|since) /.test(s),'講咗 for / since','講埋幾耐：<b>for five years</b> 或 <b>since 2020</b>。']:[n>=6,'有直接答到問題','第一句就直接答考官問嘅嘢。'];
-   /* Saying (close to) our own example answer must always pass: the learner did exactly what we showed them. */
+   const s=S(t);
+   /* Saying (close to) our own example answer always passes: the learner did exactly what we showed them. */
    const likeModel=[t,...(alts||[])].some(x=>[it.model,...(it.samples||[]).map(c=>c.en)].some(m=>diff(m,x).score>=70));
-   const checks=[{ok:likeModel||new RegExp(L.focus.re,'i').test(s),good:L.focus.good,fix:L.focus.fix},{ok:likeModel||direct[0],good:direct[1],fix:direct[2]},
-    {ok:RE.reason.test(s),good:'有原因（because / so）',fix:'加一句原因：<b>…because…</b>。考官最想聽原因，咁先傾得落去。'},
-    {ok:n>=14,good:'講得夠長（兩句或以上）',fix:'最少講兩至三句：<b>答案 → 原因 → 例子</b>。一句太短，考官冇嘢同你傾。'}];
-   const {pass,first,okList,ok}=gate(t,[it.q,it.model,VOCAB.life,VOCAB[L.id]||'',...L.qa.map(y=>y.q+' '+y.ans),...L.own.map(y=>y.q+' '+y.model)],checks),tn=tryN(k);results[k]=Math.max(results[k]||0,pass*25);
-   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}
-   <div class="fb ${first?'':'good'}">${first?`<b>最重要改善位：</b>${first.fix}`:'好叻！呢個答案已經有考試要嘅嘢。'}</div>${model}
-   ${ok?'':`<div class="status">要有 <b>3/4</b> 或以上、答啱題目先去下一題（第 ${tn} 次）。${tn>=3?'可以<b>遲啲再練</b>。':''}</div>`}
-   <div class="row">${ok?(first?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(tn>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
+   const refs=[it.q,it.model,it.pat||'',...(it.samples||[]).map(c=>c.en),it.words?it.words.t:'',...(it.words?it.words.w.map(x=>x[0]):[]),...(it.slots||[]).flatMap(g=>g.w.map(x=>x[0]))];
+   const mm=[t,...(alts||[])].map(x=>meaning(it.q,x,refs)),m=mm.find(x=>x.ok)||mm[0],bad=SWEAR.test(t);
+   const answered=!bad&&!m.contra&&(m.ok||likeModel),reason=m.reason,more=m.more,pat=new RegExp(L.focus.re,'i').test(s);
+   const pass=answered?2+(reason?1:0)+(more?1:0):(m.rel&&!bad?1:0),ok=answered,tn=tryN(k);
+   results[k]=Math.max(results[k]||0,answered?50+(reason?25:0)+(more?25:0):pass*20);
+   const ext=(it.samples||[]).find(c=>c.lv>=2&&NEG.test(S(c.en))===m.neg)||(it.samples||[])[1]||{en:it.model};
+   const tips=[];if(answered&&!reason)tips.push(ZH?'加一個原因：<b>…because…</b>':'Add a reason: <b>…because…</b>');if(answered&&!more)tips.push(ZH?'多講一句細節或者例子':'Add one more sentence with a detail or an example');if(answered&&!pat&&!m.neg)tips.push(tx(L.focus,'fix'));
+   const why=bad?(ZH?'考試講粗口會即刻扣分。用禮貌嘅英文答返個問題。':'Swearing loses marks straight away. Answer politely.'):m.contra?(ZH?'你嘅答案前後意思相反。揀一個意思再答。':'Your answer says two opposite things. Pick one and answer again.'):!m.rel?(ZH?'你嘅答案好似<b>冇答到呢條問題</b>。講長都冇用，先直接答考官問嘅嘢。':'Your answer doesn\'t seem to <b>answer this question</b>. Being long doesn\'t help: answer what the examiner asked first.'):(ZH?'第一句就直接答考官問嘅嘢。':'Answer what the examiner asked in your first sentence.');
+   $('#res').innerHTML=`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">${pass}/4</div>${heardFb(conf)}
+   ${answered?`<div>✅ ${ZH?'答到問題':'Answered the question'}</div>${reason?`<div>✅ ${ZH?'有講原因':'Gave a reason'}</div>`:''}${more?`<div>✅ ${ZH?'講得夠詳細':'Gave detail'}</div>`:''}`:''}
+   <div class="fb ${answered?'good':'bad'}">${answered?(tips.length?`<b>${ZH?'想講得更好：':'To make it stronger:'}</b> ${tips.join(' · ')}<br><span class="mute">${ZH?'例如：':'For example:'}</span> <b>${esc(ext.en)}</b>`:(ZH?'好叻！答到問題，又有原因同細節。':'Great: you answered the question, with a reason and detail.')):`<b>${ZH?'最重要改善位：':'Most important:'}</b>${why}`}</div>${model}
+   ${ok?'':`<div class="status">${ZH?`要答到考官問嘅嘢先去下一題（第 ${tn} 次）。${tn>=3?'可以<b>遲啲再練</b>。':''}`:`Answer the examiner's question to go on (try ${tn}).${tn>=3?' You can <b>practise later</b>.':''}`}</div>`}
+   <div class="row">${ok?(tips.length?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(tn>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 用改善位再答</button>'}</div>`;
    $('#pm').onclick=()=>say(it.model,other(w));const a=$('#again');if(a)a.onclick=()=>{autoMic=true;own()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
  function finish(){
@@ -807,9 +844,11 @@ function mockRun(){
  const onSilent=()=>{const el=$('#sub');if(el){el.style.visibility='visible';el.classList.add('nosnd')}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(window.CARTOON){vc.querySelector('.face').remove();CARTOON.start(vc,w)}else if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
  let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').style.visibility=showCC?'visible':'hidden'};
- let hinted={1:false,2:false};
- const hint=on=>{const el=$('#askchip');if(!el)return;if(!on){el.classList.add('hide');return}el.classList.remove('hide');el.innerHTML='💡 <b>小貼士：</b>真試每個部分你都要<b>問考官最少一條問題</b>。答完可以自然咁反問，例如：<b>And what about you?</b>'};
- let pausedAt=0;const T_ALL=600,T_P1=300,left=()=>T_ALL-Math.floor(((pausedAt||Date.now())-t0)/1000);
+ /* Up to 3 natural reminders in the whole mock to ask the examiner a question (Jaemi 22 Dec). Trinity's Grade 5 guide
+    asks for at least one question per phase but lists no examiner reminder, so the report says not to rely on one. */
+ let reminds=0;const remindAt={1:[2,4],2:[2,4]},remindPart={1:0,2:0};
+ const hint=on=>{const el=$('#askchip');if(!el)return;if(!on){el.classList.add('hide');return}el.classList.remove('hide');el.innerHTML=ZH?`💡 <b>提你（第 ${reminds}/3 次）：</b>每個部分都要<b>問考官最少一條問題</b>。例如：<b>Have you ever…? / Do you like…?</b>`:`💡 <b>Reminder ${reminds}/3:</b> ask the examiner <b>at least one question</b> in each part, for example <b>Have you ever…? / Do you like…?</b>`};
+ let pausedAt=0;const T_ALL=600,T_P1=300,left=()=>T_ALL-Math.floor(((pausedAt||Date.now())-t0)/1000),left0=()=>left()<=20;
  const mset=()=>{if(pausedAt)return;pausedAt=Date.now();settingsSheet({mock:true,onClose:()=>{t0+=Date.now()-pausedAt;phaseT0+=Date.now()-pausedAt;pausedAt=0}})};window.__micHelp=mset;$('#mkset').onclick=mset;
  if($('#mkfs'))$('#mkfs').onclick=toggleFS;
  timer=setInterval(()=>{const el=$('#tm');if(!el){clearInterval(timer);return}const s=Math.max(0,left());el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');el.classList.toggle('low',s<=60);
@@ -829,7 +868,9 @@ function mockRun(){
   if(left()<=0){finished||examinerSays("Thank you. That's the end of the test.",()=>done(false,'time'));return}
   if(cur.part===1&&!cur.intro&&!cur.end&&Date.now()-t0>=T_P1*1000){const k=plan.findIndex((x,n)=>n>i&&x.part===2);if(k>0){i=k;step();return}}
   if(cur.end){i++;step();return}
-  if(cur.q&&!cur.warm&&!hinted[cur.part]){hinted[cur.part]=true;hint(true)}else hint(false);
+  if(cur.q&&!cur.warm&&!cur.remind&&!asked[cur.part]&&reminds<3&&!left0()){const nAns=log.filter(x=>x.part===cur.part&&x.q&&!x.bad).length,at=remindAt[cur.part][remindPart[cur.part]];
+   if(at!==undefined&&nAns>=at&&(cur.part===2||remindPart[1]<1||reminds<2)){reminds++;remindPart[cur.part]++;plan.splice(i,0,{part:cur.part,q:"Is there anything you'd like to ask me?",remind:reminds});cur=plan[i]}}
+  hint(!!cur.remind);
   if(cur.part===2&&!cur.t0Set){cur.t0Set=1;if(!plan.slice(0,i).some(x=>x.part===2&&x.q))phaseT0=Date.now()}
   const openMic=en=>{if(en)mic.disabled=false;mic.textContent='🎤 回答';mic.onclick=()=>listen(mic,out,heardAns,'🎤 回答')};
   if(cur.aiAsked){openMic(true);return}
@@ -863,6 +904,7 @@ function mockRun(){
  const heardAns=(t,alts,conf)=>{if(busy||!cur||cur.intro||cur.end)return;busy=true;mic.disabled=true;hint(false);
   if(cur.warm){hist.push({r:'c',p:1,t});examinerSays(SWEAR.test(t)?'Please keep your language polite in the exam.':askedBack(t)?"I'm very well, thank you.":pick(['Good, thank you.','Good to hear.','Fine, thank you.']),()=>{i++;setTimeout(step,300)});return}
   if(CONCERN.test(t)){concernStop();return}
+  if(cur.remind&&!SWEAR.test(t)&&!(VIOL.test(t)&&!VCTX.test(t))&&!(askedBack(t)&&!RE.rescue.test(S(t)))){hist.push({r:'c',p:cur.part,t});log.push({part:cur.part,q:cur.q,t,n:norm(t).length,conf,remindNo:true});examinerSays(pick(["That's fine.",'OK.','All right.']),()=>{i++;setTimeout(step,300)});return}
   if(!AI_OFF&&!cur.end){aiTurn(t,conf);return}
   const n=norm(t).length;
   const bad=SWEAR.test(t)?'rude':VIOL.test(t)&&!VCTX.test(t)?'violent':isRepeat(t)?'repeated':null;
@@ -878,14 +920,16 @@ function mockRun(){
  $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null};
  function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;cleanup();const secs=Math.round((Date.now()-t0)/1000);
   if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
-  if(AI&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
-   const body={course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist},c={F,fk,pair,secs,early,why,log,asked};endPass();
+  /* AI dropped out midway (Jamie 22 Dec): no grade from half the evidence. Every answer is kept and shown, practice only. */
+  if(AI&&AI_OFF)window.__aiDegraded=1;
+  if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
+   const body={course:'b1',lang:'zh-HK',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist},c={F,fk,pair,secs,early,why,log,asked,reminds};endPass();
    /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
    const mark=()=>{app.innerHTML='<h1>模擬試結果</h1><div class="card">'+jam('考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…')+'</div>';
     postRetry('/examiner/report',body,3).then(r=>aiReport(r,c)).catch(e=>{app.innerHTML=`<h1>評分暫時做唔到</h1><div class="card"><p>${esc(LIMIT_MSG[e&&e.code]||'AI 評分連線唔到。')}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
    mark();return}
   endPass();
-  report(log,asked,F,fk,pair,secs,early,hards.length)}
+  report(log,asked,F,fk,pair,secs,early,hards.length,reminds)}
  setTimeout(step,600);
 }
 /* Trinity GESE Grade 5 marking: one Task fulfilment grade A–D per phase (Topic, Conversation).
@@ -901,8 +945,8 @@ function phaseGrade(ans,asked){
 function award(a,b){const k=[a,b].sort().join('');return k==='DD'?'Fail':/^A[AB]$/.test(k)?'Distinction':/^(AC|BB|BC)$/.test(k)?'Merit':'Pass'}
 const AWARD_ZH={Distinction:'Distinction（優異）',Merit:'Merit（良好）',Pass:'Pass（合格）',Fail:'Fail（不合格）'};
 const GRADE_ZH={A:'好有效，流暢自然',B:'大致有效，有少少錯同停頓',C:'部分做到，要考官幫手',D:'未做到，溝通斷咗'};
-function report(log,asked,F,fk,pair,secs,early,nHard){setTimeout(()=>{window.__aiMarkFail=0},0);
- const badN=log.filter(x=>x.bad).length,ans=log.filter(x=>x.q&&!x.bad),a1=ans.filter(x=>x.part===1),a2=ans.filter(x=>x.part===2);
+function report(log,asked,F,fk,pair,secs,early,nHard,reminds){setTimeout(()=>{window.__aiMarkFail=0;window.__aiDegraded=0},0);
+ const badN=log.filter(x=>x.bad).length,ans=log.filter(x=>x.q&&!x.bad&&!x.remindNo),said=log.filter(x=>x.q&&x.t),a1=ans.filter(x=>x.part===1),a2=ans.filter(x=>x.part===2);
  const p1=phaseGrade(a1,asked[1]),p2=phaseGrade(a2,asked[2]);
  if(early){[[p1,a1,4],[p2,a2,6]].forEach(([p,a,need])=>{if(a.length<need&&p.g!=='D'){p.g=a.length<need/2?'D':String.fromCharCode(Math.min(68,p.g.charCodeAt(0)+1));p.cut=true}})}
  const aw=award(p1.g,p2.g),score=Math.round((p1.sc+p2.sc)/2);
@@ -913,7 +957,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard){setTimeout(()=>{window.__a
  const both=[...(p1.per||[]),...(p2.per||[])],pct=k=>both.length?both.filter(p=>p[k]).length/both.length:0;
  const fixes=[];
  if(badN)fixes.push(['答返考官嘅問題',`今次有 ${badN} 個答案唔係答問題（例如暴力、冒犯或者重複）。真試咁樣答會唔合格。直接答問題，講你自己真實嘅經驗。`,'l4']);
- if(!asked[1]||!asked[2])fixes.push(['每個 Part 都要問考官問題',`今次${!asked[1]&&!asked[2]?'兩個 Part 都':!asked[1]?'Part 1 Topic ':'Part 2 Conversation '}冇問。Trinity 要求每個部分都要問，唔問嗰部分最多攞 C。<b>Do you…? / Have you ever…?</b>`,'l1']);
+ if(!asked[1]||!asked[2])fixes.push([ZH?'每個 Part 都要問考官問題':'Ask the examiner a question in each part',(ZH?`今次${!asked[1]&&!asked[2]?'兩個 Part 都':!asked[1]?'Part 1 Topic ':'Part 2 Conversation '}冇問${reminds?`，我哋提咗你 ${reminds} 次`:''}。Trinity 要求每個部分最少問一條，我哋評分時嗰部分最多攞 C。<b>真試考官未必會提你</b>，要自己記住問：<b>Do you…? / Have you ever…?</b>`:`This time you didn't ask in ${!asked[1]&&!asked[2]?'either part':!asked[1]?'Part 1 Topic':'Part 2 Conversation'}${reminds?`, even after ${reminds} reminder${reminds>1?'s':''}`:''}. Trinity expects at least one question in each part, so our marking gives that part C at most. <b>The real examiner may not remind you</b>, so remember to ask: <b>Do you…? / Have you ever…?</b>`),'l1']);
  if(pct('len')<.8)fixes.push(['答案太短','每題講 2–3 句：<b>直接答 → because → 例子</b>。一兩個字就答完會跌落 C 或 D。','l4']);
  if(pct('reason')<.6)fixes.push(['少咗講原因','加 <b>because / so</b>，考官先傾得落去。','l4']);
  if(!gram.past)fixes.push(['冇用過去式','講經歷要用 <b>went / visited / had</b>。','l2']);
@@ -932,14 +976,14 @@ function report(log,asked,F,fk,pair,secs,early,nHard){setTimeout(()=>{window.__a
   <div class="ck">${p.gN>=3?'✅':'❌'} 用到唔同時態：${p.gN}/4</div>`}</div>`;
  app.innerHTML=`<h1>模擬試結果</h1>
  <div class="card"><div class="verdict">📝 練習回饋</div>
- <p>${window.__aiMarkFail?'⚠️ AI 評分今次用唔到（可能係今日次數用完或者連線問題），所以':''}今次用咗<b>簡單版考官</b>評估。佢聽唔明你講嘅內容，所以今次唔俾 A–D，亦唔話你合格定唔合格。下面係你答題嘅長度、原因同文法等練習回饋。想要按 Trinity 準則估分，要用 AI 考官做模擬試。</p>
+ <p>${window.__aiDegraded?(ZH?'⚠️ AI 考官今次中途斷咗線，所以<b>今次只係練習，唔估成績</b>，亦唔建議用今次結果決定報考。你所有答案都保留咗喺下面。':'⚠️ The AI examiner dropped out during this mock, so <b>this one is practice only and not marked</b>. Don\'t use it to decide when to book. All your answers are kept below.')+'</p><p>':''}${window.__aiMarkFail?'⚠️ AI 評分今次用唔到（可能係今日次數用完或者連線問題），所以':''}今次用咗<b>簡單版考官</b>評估。佢聽唔明你講嘅內容，所以今次唔俾 A–D，亦唔話你合格定唔合格。下面係你答題嘅長度、原因同文法等練習回饋。想要按 Trinity 準則估分，要用 AI 考官做模擬試。</p>
  <p class="mute" style="font-size:15px">考法：${F.n} · 題目：Topic + ${pair.map(p=>esc(p.t)).join(' + ')} · 用時 ${Math.floor(secs/60)} 分 ${secs%60} 秒${early?' · 提早結束':''}</p></div>
  <div class="card"><h2>真試點計分</h2><p>Trinity 考官會俾 <b>Topic</b> 同 <b>Conversation</b> 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。</p>
  <p class="mute" style="font-size:15px;margin-bottom:0">考官最先睇你有冇答到條問題。冇答到問題，英文幾好都唔會合格。</p></div>
  ${phaseCard('Part 1 · Topic',p1,a1,asked[1])}${phaseCard('Part 2 · Conversation',p2,a2,asked[2])}
  ${nHard?`<div class="card"><div class="ck">${log.some(x=>x.rescue)?'✅ 聽唔明嗰陣識叫考官再講':'ℹ️ 考官今次用咗難啲嘅講法。聽唔明可以講 Sorry, could you say that again? 唔會扣分。'}</div></div>`:''}
  ${fixes.length?`<div class="card"><h2>最重要改善位（跟次序練）</h2>${fixes.slice(0,3).map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${f[0]}</b><br>${f[1]}<br><a href="#${f[2]}">去練：${esc(lessonT(f[2]))} →</a></div>`).join('')}</div>`:''}
- <div class="card"><h2>你講咗咩</h2>${ans.length?ans.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join(''):'<p class="mute">今次未有答案。</p>'}</div>
+ <div class="card"><h2>你講咗咩</h2>${said.length?said.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join(''):'<p class="mute">今次未有答案。</p>'}</div>
  <div class="card">${jam(twoReady?'連續兩次「可以報考」！你已經準備好，可以去報名。考試前一日再做一次熱身。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>先去報名最穩陣。我會陪你練到識為止！')}
  <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#history">我嘅模擬試紀錄</a><a class="btn sec" href="#home">返課程</a></div></div>`;
  $('#again').onclick=mockRun;scrollTo(0,0);
@@ -958,6 +1002,9 @@ function aiReport(r,c){
  /* Safety net on top of the AI marker: answers that didn't answer the question can't pass. */
  const BAD=/^(off_topic|nonsense|rude|violent|repeated|no_answer)$/;[['topic',1],['conversation',2]].forEach(([ph,n])=>{const a=(c.log||[]).filter(x=>x.part===n&&(x.ai||x.bad));const okN=a.filter(x=>!BAD.test(x.ai||x.bad||'')).length;if(okN<2&&r[ph].grade!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 呢部分答到問題嘅答案太少，所以係 D。';return}if(!a.length)return;const share=a.filter(x=>BAD.test(x.ai||x.bad||'')).length/a.length;
   const g=r[ph].grade;if(share>=.5&&g!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 好多答案都冇答到考官嘅問題，所以呢部分係 D。'}else if(share>=1/3&&(g==='A'||g==='B')){r[ph].grade='C';r[ph].why_zh=(r[ph].why_zh||'')+' 有幾個答案冇答到問題，所以最多係 C。'}});
+ /* No question to the examiner in a phase: that phase can't be A or B (Trinity asks for one per phase at Grade 5). */
+ [['topic',1],['conversation',2]].forEach(([ph,n])=>{if(c.asked&&!c.asked[n]&&(r[ph].grade==='A'||r[ph].grade==='B')){r[ph].grade='C'}
+  if(c.asked&&!c.asked[n])r[ph].why_zh=(r[ph].why_zh||'')+(ZH?` 呢部分你冇問考官問題${c.reminds?`（我哋提咗你 ${c.reminds} 次）`:''}，所以最多係 C。真試考官未必會提你，要自己記住問。`:` You didn't ask the examiner a question in this part${c.reminds?` (we reminded you ${c.reminds} time${c.reminds>1?'s':''})`:''}, so it can't be above C. The real examiner may not remind you.`)});
  {const kk=[r.topic.grade,r.conversation.grade].sort().join('');r.award=kk==='DD'?'Fail':/^A[AB]$/.test(kk)?'Distinction':/^(AC|BB|BC)$/.test(kk)?'Merit':'Pass'}
  const k=r.topic.grade+r.conversation.grade;const aw=r.award;
  const verdict=aw==='Fail'?'notyet':(aw==='Distinction'||aw==='Merit')&&!k.includes('D')?'ready':'near';
