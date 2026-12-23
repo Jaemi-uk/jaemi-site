@@ -1,0 +1,215 @@
+{
+  "id": "understand-school-performance-ofsted-data",
+  "category": "school-and-family",
+  "slug": "understand-school-performance-ofsted-data",
+  "intent": "Read Ofsted report cards and school performance data to compare schools in England",
+  "jurisdiction": [
+    "England"
+  ],
+  "goal": "Read the new five-point report cards, safeguarding and performance data, then ask the school good questions",
+  "modified": "2026-12-23",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "understand-sch-s1",
+      "title": "Reports.ofsted.gov.uk",
+      "url": "https://reports.ofsted.gov.uk/",
+      "authority": "reports.ofsted.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s2",
+      "title": "Ofsted explore an area",
+      "url": "https://www.gov.uk/guidance/ofsted-explore-an-area",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s3",
+      "title": "Understanding ofsted report cards and grades",
+      "url": "https://www.gov.uk/guidance/understanding-ofsted-report-cards-and-grades",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s4",
+      "title": "Methodology state funded schools inspections and outcomes as at 31 august 2026",
+      "url": "https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s5",
+      "title": "Education inspection framework for use from november 2025",
+      "url": "https://www.gov.uk/government/publications/education-inspection-framework-eif/education-inspection-framework-for-use-from-november-2025",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s6",
+      "title": "School inspection toolkit operating guide and information",
+      "url": "https://www.gov.uk/government/publications/school-inspection-toolkit-operating-guide-and-information",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s7",
+      "title": "Find compare schools colleges",
+      "url": "https://www.gov.uk/find-compare-schools-colleges",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s8",
+      "title": "Parentview.ofsted.gov.uk",
+      "url": "https://parentview.ofsted.gov.uk/",
+      "authority": "parentview.ofsted.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s9",
+      "title": "Admissions criteria",
+      "url": "https://www.gov.uk/schools-admissions/admissions-criteria",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s10",
+      "title": "How to apply",
+      "url": "https://www.gov.uk/schools-admissions/how-to-apply",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s11",
+      "title": "Find an inspection report",
+      "url": "https://educationinspectorate.gov.scot/inspection-reports/find-an-inspection-report/",
+      "authority": "educationinspectorate.gov.scot",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s12",
+      "title": "Latest inspection reports",
+      "url": "https://estyn.gov.wales/latest-inspection-reports/",
+      "authority": "estyn.gov.wales",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s13",
+      "title": "Inspection reports",
+      "url": "https://www.etini.gov.uk/publications/type/inspection-reports",
+      "authority": "etini.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "understand-sch-s14",
+      "title": "School performance tables",
+      "url": "https://www.gov.uk/school-performance-tables",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Ofsted Report Cards: How to Compare Schools",
+      "description": "Understand Ofsted's five grades since November 2025, compare real school reports and performance data, and turn findings into questions for your child's school visit.",
+      "h1": "Ofsted Report Cards: How to Compare Schools",
+      "lead": "Don't choose a school by an old Ofsted badge or a single league-table number. English state-funded schools inspected under the renewed framework since 10 November 2025 receive a report card with separate grades for different parts of school life, rather than one overall grade. Read the safeguarding judgement, the individual evaluation areas, the reasons behind those findings, and the practical steps the school needs to take. Then check performance information, visit the school and read its entry requirements.",
+      "body_html": "<p>Start with <a href=\"https://reports.ofsted.gov.uk/\">Find an Ofsted inspection report</a> or <a href=\"https://www.gov.uk/guidance/ofsted-explore-an-area\">Ofsted: Explore an area</a>.</p><h2>Key facts</h2><ul><li>The five current grades, highest to lowest, are Exceptional, Strong standard, Expected standard, Needs attention and Urgent improvement.</li><li>Safeguarding is assessed separately as Met or Not met.</li><li>Expected standard means the relevant requirements are met. It is not a failing or mediocre grade.</li><li>Older Ofsted grades still appear on historical reports; the new grades cannot be converted directly into older ones.</li><li>The inspection records the evidence at a particular time. It is not an admissions decision or a guarantee of a place.</li></ul><p>Sources: <a href=\"https://www.gov.uk/guidance/understanding-ofsted-report-cards-and-grades\">Ofsted's guide to report cards and grades</a> and <a href=\"https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026\">official statistical methodology, published November 2026</a>.</p><h2>Who is this for?</h2><p>Parents and carers researching primary and secondary schools in England, especially families considering moving areas, grammar-school applications, or support for a child with special educational needs and/or disabilities (SEND). The guide is also useful for parents whose child already attends a school and who want to understand a recent inspection.</p><p>It focuses on Ofsted-inspected schools, mainly state-funded schools. Not every independent school has an Ofsted report; confirm the inspector shown on the school's own website. If you live in Scotland, Wales or Northern Ireland, use the separate inspection services listed below.</p><h2>Step 1: Find the correct school and report</h2><ol><li>Go to <a href=\"https://reports.ofsted.gov.uk/\">Ofsted's report finder</a>.</li><li>Search the full school name, postcode or unique reference number (URN). Check the address, school type and age range; different schools can have very similar names.</li><li>Open the most recent published report or report card. Record the inspection date, publication date and URN, and whether the report is a full inspection or a monitoring visit.</li><li>Check older reports and any subsequent monitoring reports. If you are comparing a newly converted academy with an older predecessor school, establish which organisation the report covers.</li><li>If the school has not yet received a report card under the new framework, read its existing report and note the date. A missing new rating is not proof that a school is poor.</li></ol><p>For a postcode-based shortlist, use <a href=\"https://www.gov.uk/guidance/ofsted-explore-an-area\">Ofsted: Explore an area</a>, which links to local providers and inspection information. Don't mistake its map for a catchment or admissions checker.</p><h2>Step 2: Understand the five grades without converting them</h2><p>Exceptional: performance in that area meets the strong standards and extra requirements for the highest category.</p><p>Strong standard: the area meets the expected requirements and additional higher standards.</p><p>Expected standard: the relevant legal, professional and guidance requirements have been met.</p><p>Needs attention: the area falls short in some way, perhaps through inconsistent practice or gaps in provision.</p><p>Urgent improvement: prompt intervention is needed to provide appropriate standards of education or care.</p><p>Safeguarding: separately assessed as Met or Not met. If safeguarding is Not met, read the explanations, any monitoring information, and ask school leaders specifically about corrective action before making a decision.</p><p>The exact descriptors are in the <a href=\"https://www.gov.uk/government/publications/education-inspection-framework-eif/education-inspection-framework-for-use-from-november-2025\">renewed education inspection framework</a>.</p><p>Do not give every category a numerical score or calculate an imaginary overall Ofsted rating. A school might show excellent pastoral care while needing to improve attainment. Both findings matter.</p><h2>Step 3: Read the areas that matter to your child</h2><p>The new framework grades six areas at ordinary schools, with early years and post-16 provision assessed separately where applicable, so there can be up to eight graded areas plus the separate safeguarding decision.</p><ul><li>Inclusion: how the school identifies and helps pupils facing barriers to learning, including SEND.</li><li>Curriculum and teaching: what pupils learn and how effectively teachers help them understand and remember it.</li><li>Achievement: evidence of what pupils have learned and accomplished, with context.</li><li>Attendance and behaviour: attendance, conduct, routines and action when difficulties arise.</li><li>Personal development and wellbeing: opportunities to develop confidence, relationships and wider skills and interests.</li><li>Leadership and governance: whether school leaders and governors understand and improve provision.</li><li>Early years and post-16 provision: only look for these if the school has relevant provision.</li></ul><p>Refer to the <a href=\"https://www.gov.uk/government/publications/education-inspection-framework-eif/education-inspection-framework-for-use-from-november-2025\">framework's school evaluation section</a> and the <a href=\"https://www.gov.uk/government/publications/school-inspection-toolkit-operating-guide-and-information\">current school inspection toolkit and guides</a>.</p><p>Read the explanatory paragraphs, not just the labels. Note examples of what works, what does not work consistently, and the inspector's recommended next steps.</p><h2>Step 4: Understand historical reports and data</h2><p>Three periods matter for state-funded schools:</p><ul><li>Before September 2024: many graded reports included an overall judgement such as Outstanding, Good, Requires improvement or Inadequate.</li><li>1 September 2024 to 9 November 2025: the overall effectiveness grade was removed from graded inspections under the old framework. Other inspection judgements still appeared.</li><li>From 10 November 2025: Ofsted began inspecting state-funded schools using the renewed framework and five-point evaluation areas.</li></ul><p>The <a href=\"https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026\">Ofsted statistical methodology</a> says the inspection outcomes cannot be compared directly across the frameworks. It also explains why schools inspected in any single year do not necessarily represent schools nationally.</p><p>So an old Good cannot be converted to Expected or Strong, and an old Outstanding cannot automatically be translated into Exceptional. A change in framework is not, by itself, a change in school quality.</p><h2>Step 5: Compare performance data fairly</h2><p>The <a href=\"https://www.gov.uk/find-compare-schools-colleges\">Department for Education's Find and Compare Schools and Colleges service</a> lets you research exam results and other school information. Compare the same school phase, measurement and reporting year.</p><p>For primary schools, look at relevant Key Stage 2 reading, writing and mathematics results where available. For secondary schools, check the GCSE measures, subject options and what pupils go on to do. Avoid comparing a selective grammar school and a non-selective comprehensive solely by their raw grades: their intake and circumstances can differ.</p><p>Where results are absent, small or suppressed, record that as unavailable rather than zero. Look for more than one year and read the explanations for data and pupil intake. Ofsted's report-card data is captured at the inspection date; newer DfE information may be available.</p><p>Read the school website for its curriculum, clubs, practical routines and SEND information. <a href=\"https://parentview.ofsted.gov.uk/\">Ofsted Parent View</a> provides anonymised parental views, but the people who respond may not represent all parents.</p><h2>Step 6: Make a shortlist for your family, not a national ranking</h2><p>Aisha, a fictional parent in England, compares two schools for her 10-year-old child, who finds reading difficult.</p><p>School A has a 2026 report card describing Strong standard teaching, Expected standard inclusion and safeguarding Met. School B has a 2023 Good report without a new report card. She does not rank A above B simply because the label is newer.</p><p>She notes five comparison fields: inspection date and framework; learning support; pupil wellbeing; school journey time; and admissions requirements. On open days she asks:</p><ul><li>“How do you identify pupils who are falling behind in reading?”</li><li>“How and when do you review each child's progress?”</li><li>“Can you explain how the school's recent improvement priorities are being addressed?”</li><li>“What happens if a child struggles to settle socially?”</li></ul><p>She also checks whether both schools are realistically accessible and whether her child meets their entry criteria.</p><p>A school may consider distance, siblings, faith or an admission test depending on its published policies. Contact your local council and verify the school's arrangements for the relevant intake year. In England, the normal application route runs via your home council, including applications to schools in other council areas. <a href=\"https://www.gov.uk/schools-admissions/admissions-criteria\">Official school admissions criteria</a> and <a href=\"https://www.gov.uk/schools-admissions/how-to-apply\">how to apply</a>. A grammar-school entrance-test pass does not by itself establish a guaranteed place.</p><h2>Other UK nations</h2><p>For inspection findings, use these official national websites and interpret each according to its own framework:</p><ul><li>Scotland — <a href=\"https://educationinspectorate.gov.scot/inspection-reports/find-an-inspection-report/\">His Majesty's Inspectorate of Education (HMIE): find a report</a>.</li><li>Wales — <a href=\"https://estyn.gov.wales/latest-inspection-reports/\">Estyn: latest inspection reports</a>.</li><li>Northern Ireland — <a href=\"https://www.etini.gov.uk/publications/type/inspection-reports\">Education and Training Inspectorate (ETI): inspection reports</a>.</li></ul><p>The <a href=\"https://www.gov.uk/school-performance-tables\">GOV.UK school performance page</a> links to separate performance information for the other nations. Do not apply English Ofsted categories or English admissions criteria elsewhere.</p><h2>Common mistakes</h2><ul><li>Using an old Ofsted logo as if it were today's judgement.</li><li>Equating Expected standard with failure.</li><li>Looking only at the highest grade and overlooking safeguarding or areas that need attention.</li><li>Treating test-score data from different years, school types or cohorts as interchangeable.</li><li>Assuming the report, a postcode search or a high test score guarantees admission.</li></ul><h2>Parent checklist</h2><ol><li>Record exact school identity, URN, inspection type and dates.</li><li>Read safeguarding, applicable grades, narrative and next steps.</li><li>Read the most recent report and earlier or monitoring findings.</li><li>Compare like-for-like performance data and note missing figures.</li><li>Arrange a visit or speak to staff about child-specific learning and wellbeing.</li><li>Check actual admissions rules, deadlines and a realistic travel plan.</li><li>Keep a dated evidence note, not an unverified numerical ranking.</li></ol><h2>Key English words</h2><p>Inspection — formal review of the school.</p><p>Safeguarding — measures to protect pupils from harm.</p><p>Inclusion — support for all pupils to participate and learn.</p><p>Attainment — the academic standard pupils have reached.</p><p>Achievement — what pupils have accomplished through learning.</p><p>Curriculum — what the school plans to teach.</p><p>Oversubscription — more applications than available places.</p><p>URN — a school's unique reference number.</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/school-and-family/compare-schools-visit-scorecard/\">Compare two schools with a simple scorecard</a></li><li><a href=\"/education/topics/school-and-family/apply-for-school-place-mid-year/\">Moving mid-year: how to apply for a school place</a></li><li><a href=\"/education/topics/school-and-family/school-attendance-term-time-leave/\">School absence: holidays, illness and fines</a></li></ul><h2>Official sources</h2><p>Opened and checked 23 December 2026.</p><ul><li><a href=\"https://reports.ofsted.gov.uk/\">Ofsted report finder</a></li><li><a href=\"https://www.gov.uk/guidance/ofsted-explore-an-area\">Ofsted: Explore an area</a></li><li><a href=\"https://www.gov.uk/guidance/understanding-ofsted-report-cards-and-grades\">Understanding Ofsted report cards and grades</a></li><li><a href=\"https://www.gov.uk/government/publications/education-inspection-framework-eif/education-inspection-framework-for-use-from-november-2025\">Education inspection framework for use from November 2025, updated September 2026</a></li><li><a href=\"https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026\">Ofsted state-funded school inspection methodology, August 2026</a></li><li><a href=\"https://www.gov.uk/find-compare-schools-colleges\">Department for Education: Find and compare schools</a></li><li><a href=\"https://parentview.ofsted.gov.uk/\">Ofsted Parent View</a></li><li><a href=\"https://www.gov.uk/schools-admissions/how-to-apply\">England school admissions</a></li><li><a href=\"https://educationinspectorate.gov.scot/inspection-reports/find-an-inspection-report/\">Scotland HMIE</a></li><li><a href=\"https://estyn.gov.wales/latest-inspection-reports/\">Estyn Wales</a></li><li><a href=\"https://www.etini.gov.uk/publications/type/inspection-reports\">Northern Ireland ETI</a></li></ul>",
+      "faqs": [
+        {
+          "q": "Does Expected standard mean the school is just average?",
+          "a": "No. It means the relevant standards have been met. It is not a percentile score or a failure. See Ofsted's report-card guidance."
+        },
+        {
+          "q": "Can I convert my old Good or Outstanding grade into a new grade?",
+          "a": "No. The new and old frameworks are not directly comparable. Read the findings and dates."
+        },
+        {
+          "q": "Why doesn't the school have a grade for early years or post-16?",
+          "a": "Those areas apply only where the school offers the relevant provision. Also check the inspection type and date."
+        },
+        {
+          "q": "If the latest report says Needs attention, should I reject that school?",
+          "a": "Not automatically. Identify the area, read the reasons and any subsequent monitoring, and ask school leaders what has changed. Safeguarding is a separate decision."
+        },
+        {
+          "q": "Will a top Ofsted grade or a grammar entrance-test score guarantee admission?",
+          "a": "No. Admission depends on the school's published arrangements and allocation process, not its inspection results. Check the official admissions guide."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/compare-schools-visit-scorecard/",
+          "label": "Compare two schools with a simple scorecard"
+        },
+        {
+          "path": "topics/school-and-family/apply-for-school-place-mid-year/",
+          "label": "Moving mid-year: how to apply for a school place"
+        },
+        {
+          "path": "topics/school-and-family/school-attendance-term-time-leave/",
+          "label": "School absence: holidays, illness and fines"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國 Ofsted 新評級：家長點樣揀學校？",
+      "description": "認識 2025 年 11 月起英格蘭 Ofsted 新報告卡五級評分同保障學生安全評估，學識比較學校成績數據，再準備參觀學校問題。",
+      "h1": "英國 Ofsted 新評級：家長點樣揀學校？",
+      "lead": "揀學校唔好淨係睇舊款 Ofsted 「Outstanding」標誌，或者一個排名。英格蘭公帑資助學校由 2025 年 11 月 10 日起按新框架接受視學，報告卡會列出各方面獨立評級，而唔再畀全校一個總評。先睇保障學生安全嘅結果，再睇教學、融合支援、學生成就等各項評級背後嘅原因同改善方向；跟住核對成績數據、實地睇學校、查清楚收生規則。",
+      "body_html": "<p><a href=\"https://reports.ofsted.gov.uk/\">搵 Ofsted 官方視學報告</a> 或 <a href=\"https://www.gov.uk/guidance/ofsted-explore-an-area\">Ofsted：按地區搵學校</a>。</p><h2>重點速覽</h2><ul><li>五個新評級由高至低：Exceptional、Strong standard、Expected standard、Needs attention、Urgent improvement。</li><li>保障學生安全 Safeguarding 另外評為 Met（達標）或 Not met（未達標）。</li><li>Expected standard 係符合相關要求，唔等於表現差或者不合格。</li><li>舊款評級仍然會喺歷史視學報告出現，但新舊評級唔可以直接換算。</li><li>視學結果反映當時嘅情況，唔係收生決定，亦唔保證獲學位。</li></ul><p>來源：<a href=\"https://www.gov.uk/guidance/understanding-ofsted-report-cards-and-grades\">Ofsted 官方 report card 及評級指引</a>、<a href=\"https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026\">2026 年 11 月公布嘅官方統計方法</a>。</p><h2>呢篇指南適合邊啲人？</h2><p>適合英格蘭研究小學、中學、考慮搬屋、申請文法學校（Grammar school），又或者希望了解有特殊教育需要及／或殘疾（SEND）小朋友可以獲得咩支援嘅家長。子女已經返緊學，而你想睇明新視學報告，一樣啱用。</p><p>文章重點係 Ofsted 視學嘅學校，主要包括公帑資助學校。唔係所有私校都由 Ofsted 視學，請睇返學校官方網站列出嘅視學機構。蘇格蘭、威爾斯、北愛爾蘭有獨立制度，文末有官方連結。</p><h2>第一步：搵啱學校同最新報告</h2><ol><li>打開 <a href=\"https://reports.ofsted.gov.uk/\">Ofsted 官方視學報告搜尋器</a>。</li><li>輸入學校全名、郵區編號或者學校獨立參考號碼（URN）。確認校址、學校類別及年齡範圍，避免同名學校撈亂。</li><li>開啟最近已公布嘅報告或 report card，記低視學日期、公布日期、URN，同埋係全面視學定後續監察。</li><li>查看舊報告同之後有冇監察報告。如果學校轉為 academy，要分清楚前身學校同現時機構。</li><li>如果暫時未有新制報告，就先睇現有報告同日期，唔可以因為未有新評級就當學校差。</li></ol><p>想由住址附近搵起，可用 <a href=\"https://www.gov.uk/guidance/ofsted-explore-an-area\">Ofsted: Explore an area</a> 查地區資料同視學報告。地圖唔係確認校網或者學位資格嘅工具。</p><h2>第二步：五個新評級點理解？</h2><p>Exceptional（卓越）：該項符合較高水平要求，亦達到最高評級嘅額外標準。</p><p>Strong standard（較高水平）：符合基本預期標準，再達到額外較高要求。</p><p>Expected standard（達到預期標準）：符合相關法律、專業及指引要求；唔等於差。</p><p>Needs attention（需要跟進）：某部分未達預期標準，例如執行唔一致或者支援不足。</p><p>Urgent improvement（急須改善）：需要盡快採取行動，令教育或照顧達到適切水平。</p><p>Safeguarding（保障學生安全）另作 Met 或 Not met 評估。如果 Not met，務必睇清楚原因及後續監察資料，向學校管理層問清楚針對性改善措施，再作決定。</p><p>詳細定義見 <a href=\"https://www.gov.uk/government/publications/education-inspection-framework-eif/education-inspection-framework-for-use-from-november-2025\">Ofsted 新視學框架</a>。</p><p>唔好自己每項打分，再計一個虛構 Ofsted 全校平均分。例如學校可能情緒支援做得非常好，同時學業成績方面仍然要改善；兩樣都重要。</p><h2>第三步：睇最關乎自己小朋友嘅項目</h2><p>一般學校有六項評級，如果設有相關幼兒或十六歲以上教育，就會另外評核，合共最多八項，再加獨立保障學生安全結果。</p><ul><li>Inclusion（融合及支援）：學校點樣辨識同支援有學習障礙或其他困難嘅學生，包括 SEND。</li><li>Curriculum and teaching（課程及教學）：教乜嘢，老師點樣確保學生理解同記得學過嘅內容。</li><li>Achievement（學習成就）：學生學咗乜、掌握咗乜，並配合學校背景理解。</li><li>Attendance and behaviour（出席及行為）：出席、紀律、日常規範，以及遇到問題點樣處理。</li><li>Personal development and wellbeing（個人成長及身心健康）：培養自信、人際關係、生活技能同興趣嘅機會。</li><li>Leadership and governance（領導及管治）：管理層同校董係咪了解學校情況、推動改善。</li><li>Early years 及 Post-16 provision：只有設有相應教育嘅學校先會評核。</li></ul><p>參考 <a href=\"https://www.gov.uk/government/publications/education-inspection-framework-eif/education-inspection-framework-for-use-from-november-2025\">官方框架學校評核章節</a> 及 <a href=\"https://www.gov.uk/government/publications/school-inspection-toolkit-operating-guide-and-information\">現行視學工具及指引</a>。</p><p>每個評級下面嘅文字都值得睇，尤其視學人員指出咩有成效、咩未一致做到，以及建議下一步要改善乜。</p><h2>第四步：分清楚新舊報告，唔好直接換算</h2><p>英格蘭公帑資助學校要留意三個時段：</p><ul><li>2024 年 9 月之前：好多評級視學報告有全校總評，例如 Outstanding、Good、Requires improvement 或 Inadequate。</li><li>2024 年 9 月 1 日至 2025 年 11 月 9 日：舊框架嘅評級視學已取消全校總評，但仍有其他評核項目。</li><li>2025 年 11 月 10 日起：Ofsted 開始按新框架、五級分項評核公帑資助學校。</li></ul><p><a href=\"https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026\">Ofsted 官方統計方法</a> 說明新舊結果唔可以直接比較，而且每年接受視學嘅學校未必代表全國整體。</p><p>所以舊制 Good 唔可以直接當作新制 Expected 或 Strong；Outstanding 亦唔可以直接等於 Exceptional。改咗視學制度，本身唔代表學校質素有升跌。</p><h2>第五步：學校成績點樣先比較得公平？</h2><p>打開 <a href=\"https://www.gov.uk/find-compare-schools-colleges\">英國教育部 DfE 官方搵學校及比較服務</a>，睇考試成績同其他資料。比較相同學習階段、相同指標、相同學年嘅數據。</p><p>小學可以睇適用 Key Stage 2 閱讀、寫作及數學結果；中學就睇 GCSE 指標、科目選擇、學生畢業後去向。文法學校同普通綜合中學嘅收生群體同背景可能唔同，唔應該淨係睇考試分數高低。</p><p>如果數據暫時未公布、樣本細或者因私隱原因唔公開，要記低未有資料，唔可以當零分。最好睇幾個年度，了解數據解釋同學生背景。Ofsted report card 數據係視學時間點嘅資料，DfE 可能已有更新版本。</p><p>學校網站可以查課程、課外活動、日常安排同 SEND 資料。<a href=\"https://parentview.ofsted.gov.uk/\">Ofsted Parent View 家長意見</a> 亦可以參考，但有填問卷嘅家長唔一定代表全校家長。</p><h2>第六步：為自己家庭整入選名單，唔係全國排名</h2><p>Aisha 係一位住喺英格蘭嘅虛構家長，十歲小朋友閱讀方面比較吃力，佢比較兩間學校。</p><p>A 校 2026 年報告卡，教學 Strong standard、融合支援 Expected standard、保障學生安全 Met。B 校暫時只有 2023 年 Good 報告，未有新報告卡。Aisha 唔會因為 A 校用新評級而直接當 A 校較好。</p><p>佢記錄五個比較項目：視學日期同制度、學習支援、學生身心健康、實際返學交通時間、收生要求。參加學校開放日時，佢問：</p><ul><li>“How do you identify pupils who are falling behind in reading?”（點樣識別閱讀跟唔上嘅學生？）</li><li>“How and when do you review each child's progress?”（點樣、幾時檢視學生進度？）</li><li>“Can you explain how the school's recent improvement priorities are being addressed?”（最近報告提到要改善嘅重點，依家點處理？）</li><li>“What happens if a child struggles to settle socially?”（小朋友難以融入同學群體時，學校會點幫？）</li></ul><p>佢亦會查清楚實際交通同入學資格。各校公開收生規則可能包括距離、兄弟姊妹、信仰或者入學測試。向所屬地方政府同學校查核指定入學年度。英格蘭一般經居住地 Council 申請，包括跨 Council 地區嘅學校。<a href=\"https://www.gov.uk/schools-admissions/admissions-criteria\">官方收生標準</a> 及 <a href=\"https://www.gov.uk/schools-admissions/how-to-apply\">申請學位方法</a>。文法學校入學試合格唔等於保證分到學位。</p><h2>英國其他地區</h2><p>各地有自己嘅視學制度，唔可以套用英格蘭 Ofsted 評級：</p><ul><li>蘇格蘭：<a href=\"https://educationinspectorate.gov.scot/inspection-reports/find-an-inspection-report/\">His Majesty's Inspectorate of Education（HMIE）官方視學報告</a>。</li><li>威爾斯：<a href=\"https://estyn.gov.wales/latest-inspection-reports/\">Estyn 官方最新視學報告</a>。</li><li>北愛爾蘭：<a href=\"https://www.etini.gov.uk/publications/type/inspection-reports\">Education and Training Inspectorate（ETI）官方視學報告</a>。</li></ul><p><a href=\"https://www.gov.uk/school-performance-tables\">GOV.UK 學校成績頁</a> 亦有另外三地官方學校資訊連結。</p><h2>常見錯誤</h2><ul><li>將學校舊 Ofsted 標誌當成而家評級。</li><li>將 Expected standard 誤解做唔合格。</li><li>淨係睇最高評級，忽略保障學生安全或者其他需要改善嘅項目。</li><li>將唔同學年、不同類型學校、不同學生群體嘅數據硬比較。</li><li>以為視學評級、郵區搜尋或者入學試高分可以保證得到學位。</li></ul><h2>家長檢查清單</h2><ol><li>確認學校全名、URN、視學類別及日期。</li><li>睇保障學生安全、適用項目評級、原因同下一步改善。</li><li>睇最新及歷史報告、後續監察資料。</li><li>比較同類同年數據，清楚標記缺失數據。</li><li>安排睇學校或者同老師傾小朋友實際學習及身心支援。</li><li>查收生規則、期限同現實返學交通安排。</li><li>記低資料來源同日期，唔好自行作排名。</li></ol><h2>必識英文詞彙</h2><p>Inspection — 視學、學校正式評核。</p><p>Safeguarding — 保障學生安全，防止學生受到傷害。</p><p>Inclusion — 融合教育及學生支援。</p><p>Attainment — 學生已達到嘅學業水平。</p><p>Achievement — 學生嘅學習成就。</p><p>Curriculum — 學校計劃教授嘅課程。</p><p>Oversubscription — 申請人數多過學位數目。</p><p>URN — 學校獨立參考號碼。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/school-and-family/compare-schools-visit-scorecard/\">用一張表比較兩間學校</a></li><li><a href=\"/education/zh/topics/school-and-family/apply-for-school-place-mid-year/\">學年中途搬屋：點樣申請學位</a></li><li><a href=\"/education/zh/topics/school-and-family/school-attendance-term-time-leave/\">英格蘭學校請假：病假、旅行及罰款</a></li></ul><h2>官方資料</h2><p>以下於 2026 年 12 月 23 日開啟及核對：</p><ul><li><a href=\"https://reports.ofsted.gov.uk/\">Ofsted 官方報告搜尋器</a></li><li><a href=\"https://www.gov.uk/guidance/ofsted-explore-an-area\">Ofsted 地區搜尋</a></li><li><a href=\"https://www.gov.uk/guidance/understanding-ofsted-report-cards-and-grades\">理解 Ofsted 新報告及評級</a></li><li><a href=\"https://www.gov.uk/government/publications/education-inspection-framework-eif/education-inspection-framework-for-use-from-november-2025\">2025 年 11 月起視學框架，2026 年 9 月更新</a></li><li><a href=\"https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026\">Ofsted 公帑資助學校視學統計方法</a></li><li><a href=\"https://www.gov.uk/find-compare-schools-colleges\">英國教育部學校比較服務</a></li><li><a href=\"https://parentview.ofsted.gov.uk/\">Ofsted Parent View 家長意見</a></li><li><a href=\"https://www.gov.uk/schools-admissions/how-to-apply\">英格蘭學位申請</a></li><li><a href=\"https://educationinspectorate.gov.scot/inspection-reports/find-an-inspection-report/\">蘇格蘭 HMIE</a></li><li><a href=\"https://estyn.gov.wales/latest-inspection-reports/\">威爾斯 Estyn</a></li><li><a href=\"https://www.etini.gov.uk/publications/type/inspection-reports\">北愛爾蘭 ETI</a></li></ul><p>延伸工具：<a href=\"/education/zh/topics/school-and-family/grammar-school-finder/\">Grammar School Finder and Helper</a>。用嚟計劃升學，唔係學校排名或校網入學保證。</p>",
+      "faqs": [
+        {
+          "q": "Expected standard 係咪代表學校只係一般，甚至唔合格？",
+          "a": "唔係。係代表該項符合相關標準，唔係百分位排名或不合格。見 Ofsted 官方報告卡指引。"
+        },
+        {
+          "q": "舊 Good 或 Outstanding 可唔可以換算新評級？",
+          "a": "唔可以直接換算。要睇實際內容同日期。"
+        },
+        {
+          "q": "點解睇唔到 Early years 或 Post-16 評級？",
+          "a": "只有學校設有相應教育，先會評相關項目。亦要確認視學日期及類別。"
+        },
+        {
+          "q": "某一項 Needs attention，係咪一定唔應該揀？",
+          "a": "唔一定。要睇邊一項、原因、後續監察、學校改善措施。同時分開睇保障學生安全結果。"
+        },
+        {
+          "q": "Ofsted 評級高，或者文法學校入學試合格，係咪保證入到？",
+          "a": "唔係。分配學位要按公開收生安排，唔係視學結果。見 官方收生標準。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/compare-schools-visit-scorecard/",
+          "label": "用一張表比較兩間學校"
+        },
+        {
+          "path": "topics/school-and-family/apply-for-school-place-mid-year/",
+          "label": "學年中途搬屋：點樣申請學位"
+        },
+        {
+          "path": "topics/school-and-family/school-attendance-term-time-leave/",
+          "label": "英格蘭學校請假：病假、旅行及罰款"
+        }
+      ]
+    }
+  }
+}
