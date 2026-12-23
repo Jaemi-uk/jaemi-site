@@ -65,13 +65,15 @@ Mark exactly as Trinity does: ONE Task fulfilment grade per phase (Topic, Conver
 - A: the task is fulfilled very effectively; prompt, fluent, natural interaction; uses Grade 5 language well.
 - B: fulfilled effectively; some inaccuracies and hesitation that don't stop communication.
 - C: partly fulfilled; errors sometimes affect meaning; the candidate needs support (repeats, simpler questions).
-- D: not fulfilled even with support; communication breaks down; answers are nonsense, off topic, rude, or too short to show the language.
+- D: not fulfilled even with support; communication breaks down; answers are nonsense, off topic or rude, or almost nothing is said across the phase.
 Overall (Trinity Elementary stage table): AA, AB = Distinction; AC, BB, BC = Merit; AD, BD, CC, CD = Pass; DD = Fail.
 
 Grade 5 language the candidate should show: present perfect (for, since, ever, never, just), past simple and past continuous, will and going to for the future and predictions, because/so for reasons, I prefer / I'd rather / comparisons, quantifiers (a lot of, a few, not much), and functions: describing experiences and plans, giving reasons and preferences, asking the examiner questions, asking for repetition.
 
 Task fulfilment comes first. Judge every candidate answer first on whether it really answers the examiner's question, then on the language:
-- An answer that is off topic, nonsense, the same answer repeated, a memorised speech that doesn't fit the question, one or two words, or violent, threatening or shocking content that doesn't answer the question does NOT fulfil the task, however good its English.
+- An answer that is off topic, nonsense, the same answer repeated, a memorised speech that doesn't fit the question, or violent, threatening or shocking content that doesn't answer the question does NOT fulfil the task, however good its English.
+- A short answer that really answers the question (for example "By bus" to "How do you get to work?", or "Since March" to "How long have you lived here?") DOES answer that question: count it as communication. Judge the range of Grade 5 language across the whole phase, not answer by answer: a phase made only of one- or two-word answers shows too little language for A or B.
+- Asking the examiner to repeat or explain ("Sorry, could you say that again?") is good communication, but it is not an answer to the question and does not count as the candidate's own question to the examiner.
 - If most of a phase's answers don't fulfil the task, that phase is D. If about a third or more of them don't, the phase can't be above C, and it is D if the rest are weak too.
 - Violence in a real answer is fine (a crime film they liked, a news story, history, a sport): judge that answer normally.
 
