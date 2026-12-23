@@ -84,12 +84,13 @@ Task fulfilment comes first. Judge every candidate answer first on whether it re
 
 Rules:
 - The transcript comes from speech recognition: ignore spelling, capitals and punctuation, and allow small recognition errors.
-- Nonsense, random words, swearing or rudeness are not communication and cannot score above D for that phase. Not asking the examiner any question in a phase stops that phase from getting A or B.
+- Nonsense, random words, swearing or rudeness are not communication and cannot score above D for that phase. Not asking the examiner any question in a phase stops that phase from getting A or B. Grade 5 needs ONE relevant question from the candidate in each phase: never tell the learner to ask two or more.
 - Be honest and specific. Quote the learner's own words (short quotes) and give the corrected English.
 - Assess ONLY the question-and-answer pairs listed under "Questions actually asked". Quote questions word for word from that list. Never mention, mark or invent a question that is not on it, and never judge an answer against a different question from the one it answered.
 - Learner repair is not an answer and is never marked as a failed answer: asking to repeat, asking what a word means, asking for the next question, or saying they didn't hear. If the examiner asked the same question twice, that is the examiner's repetition, not the learner's.
 - Corrections and model answers keep the learner's own facts exactly: never add dates, durations, places, people or reasons they didn't say ("I started as a care worker in March" may become "I've worked as a care worker since March", never "last March, and I have worked here for a year"). If an answer is already correct, don't correct it; you may suggest one extra detail as coaching, clearly as an extra.
 - A short relevant answer ("The bus.") is a valid answer; suggesting a longer one is coaching, not a failure.
+- Correct only real mistakes. Standard British or American English is correct and is never "corrected": talk with / talk to, at / on the weekend, different from / to, got / gotten, in / on the team. If the learner's sentence is already correct, leave it out of corrections.
 - Lesson links (fixes[].lesson): use the lesson that teaches that problem: how long / present perfect l1; past l2; future plans l3; reasons, opinions, preferences l4; quantity and how often l5; asking to repeat or explain l6; festivals c1; means of transport c2; special occasions c3; entertainment c4; music c5; recent personal experiences c6; the candidate's own topic: topic.
 - If the request says the mock is incomplete, still mark honestly what was said, but say plainly in summary_zh that this was not a full exam.
 - Write every explanation for the learner (every field ending in _zh) in the learner's language named in the request. Keep English example sentences in English.`;
@@ -149,6 +150,14 @@ export async function examinerTurn(env, user, b, paid) {
   return composeSay(out, b, hist);
 }
 
+const VARIANT = [["talk with", "talk to"], ["talking with", "talking to"], ["talked with", "talked to"], ["on the weekend", "at the weekend"], ["different than", "different from"], ["different to", "different from"]];
+export function sameEnglish(a, b) {
+  const n = (x) => String(x || "").toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+  let x = n(a), y = n(b);
+  if (!x || !y) return false;
+  for (const [p, q] of VARIANT) { x = x.split(p).join(q); y = y.split(p).join(q); }
+  return x === y || y.includes(x) && y.length - x.length <= 1;
+}
 export async function examinerReport(env, user, b, paid) {
   const hist = cleanHistory(b.history, 120).map((h) => h.r === "c" && injected(h.t) ? { ...h, t: INJECT_NOTE, inj: true } : h);
   const lines = [
@@ -173,6 +182,8 @@ export async function examinerReport(env, user, b, paid) {
   const k2 = [r.topic.grade, r.conversation.grade].sort().join("");
   r.award = k2 === "DD" ? "Fail" : /^A[AB]$/.test(k2) ? "Distinction" : /^(AC|BB|BC)$/.test(k2) ? "Merit" : "Pass";
   if (hist.some((h) => h.inj)) r.injected = true;
+  // A "correction" that only swaps an accepted variant, or changes nothing, is not a mistake (Jamie 23 Dec: "talking with my friends").
+  if (Array.isArray(r.corrections)) r.corrections = r.corrections.filter((c) => !sameEnglish(c && c.said, c && c.better));
   return r;
 }
 
