@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>B1 Lesson 1 sample: the waiting room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#F4F7FF;--line:#D3DBF0;--ink:#0B1A4A;--top:#0B0F17;--tink:#EEF3FA;--edu:#5BE49B;--mint:#0B8F79;--mintb:#E8F8F4;--mute:#44517A;--acc:#FFB400;--bad:#D62F2F;--disp:Poppins,system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:20;background:var(--top);color:var(--tink)}
+header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 16px}
+header a{color:var(--tink);text-decoration:none;font-weight:700;font-size:14px;border:1px solid #43556D;border-radius:999px;padding:7px 12px;white-space:nowrap}
+header .t{font:800 16px var(--disp);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{display:flex;border:1px solid #43556D;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--tink);font:700 14px var(--body);padding:8px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--edu);color:#0B0F17}
+main{max-width:760px;margin:0 auto;padding:18px 16px 110px}
+.note{font-size:14px;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.hero{border-radius:22px;background:linear-gradient(160deg,#0F2240,#13365F);color:#fff;padding:22px 20px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;align-items:center}
+.hero h1{font:800 clamp(26px,5.6vw,38px)/1.1 var(--disp);margin:6px 0 8px}
+.hero p{margin:0;color:#D7E3F5}
+.hero img{width:120px;height:120px;border-radius:18px;object-fit:cover;border:3px solid #ffffff30}
+.kick{font:700 13px var(--body);color:var(--edu)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;margin:0}
+.scroll a{flex:none;font-size:14px;font-weight:700;color:var(--ink);background:var(--soft);border-radius:999px;padding:8px 12px;text-decoration:none}
+section{border-top:1px solid var(--line);padding:26px 0 8px;margin-top:22px}
+h2{font:800 clamp(22px,4.6vw,28px)/1.2 var(--disp);margin:0 0 4px}
+.no{font:700 14px var(--body);color:var(--mint)}
+.story p{margin:10px 0}
+.say{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;margin:12px 0}
+.say .who{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#0F2240;display:grid;place-items:center;color:#fff;font:800 14px var(--disp)}
+.say .who img{width:100%;height:100%;object-fit:cover}.say .who svg{width:38px;height:38px}
+.say .b{background:var(--soft);border-radius:4px 16px 16px 16px;padding:10px 14px}
+.say.you .b{background:#FFF6DD}
+.say.cat .b{background:var(--mintb)}
+.say .n{font:700 13px var(--body);color:var(--mute);display:block}
+.say .zh{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.hook{margin:16px 0;border-radius:16px;background:var(--acc);color:#1A1300;padding:14px 16px;font-weight:600}
+.hook b{font-family:var(--disp)}
+.exam{margin:16px 0;border:2px solid var(--ink);border-radius:18px;padding:14px 16px}
+.exam .q{font:700 clamp(19px,4vw,23px)/1.3 var(--disp);margin:4px 0 10px}
+.ans{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ans li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
+.ans .lv{font:700 12px var(--body);color:var(--mint);display:block}
+.ans .zh{display:block;font-size:14px;color:var(--mute)}
+button.play{border:0;background:var(--ink);color:#fff;border-radius:999px;min-width:44px;min-height:44px;font-size:16px;cursor:pointer}
+.try{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.try input{flex:1 1 220px;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px}
+.try button{font:700 16px var(--body);border:0;border-radius:12px;padding:11px 16px;min-height:44px;background:var(--mint);color:#fff;cursor:pointer}
+.try button.mic{background:var(--ink)}
+.fb{margin-top:8px;min-height:1.6em;font-weight:600}
+.fb.ok{color:var(--mint)}.fb.part{color:#9A5B00}.fb.off{color:var(--bad)}
+.quiz .qq{margin:16px 0}
+.quiz .opts{display:grid;gap:8px;margin-top:8px}
+.quiz .opts button{text-align:left;font:600 16px var(--body);border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
+.quiz .opts button.r{border-color:var(--mint);background:var(--mintb)}
+.quiz .opts button.w{border-color:var(--bad);background:#FDECEC}
+.next{margin:26px 0 0;border-radius:18px;background:var(--top);color:var(--tink);padding:18px}
+.next b{color:var(--edu)}
+.top{position:fixed;right:16px;bottom:18px;z-index:15;border:0;border-radius:999px;width:48px;height:48px;background:var(--ink);color:#fff;font-size:20px;box-shadow:0 6px 18px #0B1A4A40;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.top.on{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html[lang=en] .zh{display:none}
+@media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr) 84px}.hero img{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../#l1" data-en="← Course" data-zh="← 課程">← Course</a><span class="t" data-en="Lesson 1 sample" data-zh="第 1 課樣本">Lesson 1 sample</span>
+<div class="lang" role="group" aria-label="Language"><button id="len" aria-pressed="true">EN</button><button id="lzh" aria-pressed="false">中文</button></div></div></header>
+<main id="m"></main>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+<script src="../judge.js"></script>
+<script src="../audio.js"></script>
+<script src="../lessons.js"></script>
+<script>
+{
+/* Lesson 1 told as one story (Life in the UK style): you, the examiner Michael, and Jamcat in your bag.
+   Every scene still teaches one real exam question with answers from easy to strong. Recorded lines play in Michael's voice; story lines are text only until voices are approved. */
+const S={
+ title:['The waiting room','等候室'],
+ kick:['Lesson 1 · How long have you…?','第 1 課 · How long have you…?'],
+ lead:['Your B1 test starts in two minutes. Jamcat is hiding in your bag, and the examiner is about to ask the question everyone gets.','仲有兩分鐘就考 B1。Jamcat 匿咗喺你個袋度，考官就快問一條人人都會被問嘅問題。'],
+ scenes:[
+ {id:'s1',t:['Two magic words','兩個神奇字'],
+  story:[['9:58. The waiting room smells of coffee. Your hands are cold and your mind is empty.','九點五十八分。等候室有陣咖啡味，你手凍凍哋，個腦一片空白。'],
+   ['Something moves in your bag. A small robot cat puts its head out: Jamcat.','個袋郁咗一下。一隻細細隻嘅機械貓探個頭出嚟：Jamcat。']],
+  talk:[['cat','Relax. The first questions are always about you. And Michael loves one question: "How long have you…?"','放鬆啲。頭幾條問題實係問你自己。Michael 最鍾意問一條：「How long have you…？」'],
+   ['cat','You only need two words. FOR is a ruler: it measures how long. SINCE is a pin in a calendar: it marks the day it started.','你只要記兩個字。FOR 係一把尺：量有幾長。SINCE 係釘喺月曆上面嘅一支釘：釘住開始嗰日。']],
+  hook:['<b>FOR</b> = a ruler 📏 for two years, for six months · <b>SINCE</b> = a pin 📌 since 2022, since March','<b>FOR</b> = 一把尺 📏 for two years、for six months · <b>SINCE</b> = 一支釘 📌 since 2022、since March'],
+  q:'How long have you lived in the UK?',qzh:'你喺英國住咗幾耐？',
+  a:[[1,"I've lived in the UK for two years.",'我喺英國住咗兩年。'],[1,"I've lived here since 2022.",'我由 2022 年開始住喺度。'],[2,"I've lived in the UK for about five years. I moved here with my family.",'我喺英國住咗大概五年。我同屋企人一齊搬嚟。'],[3,"I've lived here since 2021. I came here because my husband got a job here.",'我由 2021 年住到而家。因為我老公喺度搵到工，所以我哋搬嚟。']]},
+ {id:'s2',t:['The trap','陷阱'],
+  story:[['The door opens. "Good morning. I\'m Michael." He smiles and asks the question. You answer quickly:','門打開。「Good morning. I\'m Michael.」佢笑一笑就問。你即刻答：']],
+  talk:[['ex','How long have you lived in the UK?','你喺英國住咗幾耐？'],['you','I live here since 2022.','（我由 2022 年開始住喺度。時態錯咗。）'],
+   ['cat','(whispering from the bag) Ouch. "I live" is today only. You started in 2022 and you still live here, so you need the bridge from then to now: I\'ve.','（喺袋入面細細聲）唉。「I live」淨係講今日。你由 2022 年開始住，而家仲住緊，所以要用一條由以前通去而家嘅橋：I\'ve。'],
+   ['you',"Sorry. I've lived here since 2022.",'（唔好意思。我由 2022 年住到而家。）'],['ex','Thank you.','多謝。']],
+  hook:["<b>I've</b> is a bridge from then to now. I live → <b>I've lived</b> · I work → <b>I've worked</b> · I am → <b>I've been</b>","<b>I've</b> 係一條由以前通到而家嘅橋。I live → <b>I've lived</b> · I work → <b>I've worked</b> · I am → <b>I've been</b>"],
+  fix:true},
+ {id:'s3',t:['For my wife?','For my wife？'],
+  story:[['Michael looks at your form. "You live in Birmingham."','Michael 睇一睇你張表。「你住喺 Birmingham。」']],
+  talk:[['ex','How long have you lived in this town?','你喺呢個城市住咗幾耐？'],['you','For my wife.','（為咗我老婆。）'],['ex','That\'s nice. And how long is that?','好呀。咁住咗幾耐呢？'],
+   ['cat','Two different FORs! "For my wife" says WHY. "For three years" says HOW LONG. He asked how long. Give him the time first, then the reason if you like.','兩個唔同嘅 FOR！「For my wife」講點解。「For three years」先係講幾耐。佢問幾耐，就先講時間，想講原因就放喺後面。']],
+  hook:['for + <b>a time</b> = how long · for + <b>a person</b> = why. Time first, reason second: a strong B1 answer.','for + <b>時間</b> = 幾耐 · for + <b>人</b> = 點解。先講時間，再講原因：好嘅 B1 答案。'],
+  q:'How long have you lived in this town?',qzh:'你喺呢個城市住咗幾耐？',
+  a:[[1,"I've lived in Birmingham for three years.",'我喺 Birmingham 住咗三年。'],[3,"I've lived in a small town near Bristol since last summer. It's very quiet.",'我由舊年夏天開始住喺 Bristol 附近一個小鎮。好靜。']]},
+ {id:'s4',t:['No job? No problem.','冇返工？冇問題。'],
+  story:[['Next, work. Your heart beats faster: you are not working at the moment.','跟住問工作。你心跳快咗：你而家冇返工。']],
+  talk:[['ex','How long have you had your job?','你做呢份工做咗幾耐？'],
+   ['cat','Tell the truth. Examiners mark your English, not your life. "I don\'t work at the moment" is a perfect start.','照直講。考官評你嘅英文，唔係評你嘅人生。「I don\'t work at the moment」已經係好好嘅開頭。']],
+  hook:['The honest answer is a good answer. Add one more sentence and it becomes a strong one.','老實答就係好答案。再加多一句，就變成高分答案。'],
+  q:'How long have you had your job?',qzh:'你做呢份工做咗幾耐？',
+  a:[[1,"I've been a nurse since 2020.",'我由 2020 年開始做護士。'],[2,"I've worked in a restaurant for about a year. I'm a cook.",'我喺餐廳做咗大概一年。我係廚師。'],[2,"I don't work at the moment. I've looked after my children for three years.",'我而家冇返工。我照顧咗啲仔女三年。']]},
+ {id:'s5',t:['Answer plus one','答案加一句'],
+  story:[['Michael changes the question a little. Jamcat holds up one paw: one finger, one extra sentence.','Michael 轉一轉問法。Jamcat 舉起一隻爪：一隻手指，即係加多一句。']],
+  talk:[['ex','Have you ever been to London?','你有冇去過倫敦？'],['you','Yes, I have.','（有，去過。）'],['cat','Good. Now plus one! When? Or what did you do?','好！而家加一句！幾時去？定係做咗啲咩？'],['you','Yes, I have. I went there last summer.','（有，我舊年夏天去過。）']],
+  hook:['<b>Yes, I have. / No, I haven\'t.</b> + one more sentence. Saying <b>when</b>? Switch to the past: I <b>went</b> there last summer.','<b>Yes, I have. / No, I haven\'t.</b> + 多一句。講<b>幾時</b>？就轉返過去式：I <b>went</b> there last summer。'],
+  q:'Have you ever been to London?',qzh:'你有冇去過倫敦？',
+  a:[[1,"Yes, I have. I went there last summer.",'有，我舊年夏天去過。'],[1,"No, I haven't, but I'd like to go.",'未去過，不過我好想去。'],[3,"Yes, I have. I've been there twice. I visited the British Museum.",'有，我去過兩次。我去咗大英博物館。']]}
+ ],
+ quiz:[
+  {q:['Which word fits? "I\'ve lived here ___ 2022."','邊個字啱？「I\'ve lived here ___ 2022.」'],o:['for','since'],a:1,e:['2022 is a start point: a pin, so SINCE.','2022 係開始嘅時間：一支釘，所以用 SINCE。']},
+  {q:['Which word fits? "I\'ve worked there ___ six months."','邊個字啱？「I\'ve worked there ___ six months.」'],o:['for','since'],a:0,e:['Six months is a length: a ruler, so FOR.','六個月係一段時間：一把尺，所以用 FOR。']},
+  {q:['"How long have you lived in the UK?" Which answer really answers it?','「How long have you lived in the UK?」邊個答案真係答到？'],o:['For my children.',"I've lived here for four years."],a:1,e:['"For my children" gives a reason, not a time.','「For my children」講原因，唔係講時間。']},
+  {q:['Fix it: "I live in London since March."','改啱佢：「I live in London since March.」'],o:["I've lived in London since March.",'I am live in London since March.'],a:0,e:["Started in March, still true now: I've lived.","由三月開始，而家仲係：I've lived。"]}
+ ],
+ end:['Michael writes a note and looks up. "Thank you. Now, what did you do last weekend?" Jamcat\'s ears go flat. That\'s a different time machine. <b>Lesson 2.</b>','Michael 寫低少少嘢，抬頭問：「Thank you. Now, what did you do last weekend?」Jamcat 對耳即刻垂低。呢部係另一部時光機。<b>第 2 課見。</b>']
+};
+const $=s=>document.querySelector(s),m=$('#m');
+let ZH=false;try{ZH=localStorage.getItem('jb1_lang')==='"zh"'}catch(e){}
+const L=a=>ZH?a[1]:a[0];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT='<svg class="jc" viewBox="120 40 250 315" aria-hidden="true"><defs><linearGradient id="jc-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F8FF"/><stop offset=".55" stop-color="#C3CEE6"/><stop offset="1" stop-color="#7787AC"/></linearGradient><radialGradient id="jc-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><g class="body-float"><g class="tail"><path d="M262 320C320 326 344 290 334 250C328 226 346 210 358 220" fill="none" stroke="#B4C2DE" stroke-width="16" stroke-linecap="round"/><circle class="tail-tip" cx="358" cy="220" r="9"/></g><path d="M150 336C140 268 168 222 210 222S280 268 270 336Z" fill="url(#jc-metal)"/><rect x="192" y="262" width="48" height="34" rx="14" fill="#071028"/><path class="pulse" d="M197 280h7l5-8 7 16 6-10h12" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="174" cy="337" rx="24" ry="11" fill="url(#jc-metal)"/><ellipse cx="246" cy="337" rx="24" ry="11" fill="url(#jc-metal)"/><path d="M172 254q-6 40 0 72" stroke="#C3CEE6" stroke-width="22" stroke-linecap="round" fill="none"/><ellipse cx="172" cy="330" rx="16" ry="11" fill="url(#jc-metal)"/><path d="M126 132L136 44Q140 34 149 41L208 94Z" fill="url(#jc-metal)"/><path class="ear-in" d="M143 112L149 62 188 96Z"/><path d="M294 132L284 44Q280 34 271 41L212 94Z" fill="url(#jc-metal)"/><path class="ear-in" d="M277 112L271 62 232 96Z"/><rect x="110" y="78" width="200" height="144" rx="68" fill="url(#jc-metal)"/><rect class="visor" x="133" y="102" width="154" height="96" rx="44" fill="#071028"/><rect class="scan" x="142" y="106" width="136" height="3" rx="1.5"/><g class="eyes"><g class="eye-l"><ellipse class="eye eye-open" cx="178" cy="146" rx="21" ry="26"/><g class="eye-shine"><circle cx="186" cy="136" r="7"/><circle cx="171" cy="155" r="3"/></g><path class="eye-happy" d="M158 152q20-24 40 0" fill="none" stroke-width="7" stroke-linecap="round"/></g><g class="eye-r"><ellipse class="eye eye-open" cx="242" cy="146" rx="21" ry="26"/><g class="eye-shine"><circle cx="250" cy="136" r="7"/><circle cx="235" cy="155" r="3"/></g><path class="eye-happy" d="M222 152q20-24 40 0" fill="none" stroke-width="7" stroke-linecap="round"/></g></g><path d="M205 175h10l-5 6z" fill="#FF8FB1" stroke="#FF8FB1" stroke-width="2" stroke-linejoin="round"/><path class="mouth" d="M199 186q5.5 5 11 0q5.5 5 11 0" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g class="whiskers" stroke-width="3" stroke-linecap="round"><path d="M128 160L88 152M128 172L90 179M292 160L332 152M292 172L330 179"/></g><ellipse cx="150" cy="209" rx="10" ry="5" fill="#B9A4FF" opacity=".4"/><ellipse cx="270" cy="209" rx="10" ry="5" fill="#B9A4FF" opacity=".4"/><path class="collar" d="M166 228Q210 246 254 228" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="bell" cx="210" cy="242" r="8"/><g class="arm"><path d="M248 254Q300 250 318 200" fill="none" stroke="#C3CEE6" stroke-width="22" stroke-linecap="round"/><ellipse cx="322" cy="182" rx="22" ry="21" fill="url(#jc-metal)"/><ellipse class="pad" cx="322" cy="188" rx="8" ry="6"/><circle class="pad" cx="311" cy="174" r="3.6"/><circle class="pad" cx="322" cy="170" r="3.6"/><circle class="pad" cx="333" cy="174" r="3.6"/></g></g></svg>';
+const A=window.AUDIO||{};const clip=t=>A['m:'+t];
+const lv=n=>ZH?['','易','中','高分'][n]:['','Easy','Good','Strong'][n];
+const who={ex:['Michael','<img src="../img/michael.jpg" alt="">'],you:['You','你'],cat:['Jamcat',CAT]};
+const play=t=>clip(t)?`<button class="play" data-t="${esc(t)}" aria-label="Play">▶</button>`:'';
+const say=([w,en,zh])=>`<div class="say ${w}"><div class="who">${who[w][1]}</div><div class="b"><span class="n">${w==='you'?(ZH?'你':'You'):who[w][0]}</span>${esc(ZH&&w!=='ex'&&w!=='you'?zh:en)}${w==='ex'||w==='you'?`<span class="zh">${esc(zh)}</span>`:''}</div></div>`;
+const exam=(s,i)=>s.q?`<div class="exam"><span class="no">${ZH?'考試問題':'Exam question'}</span><div class="q">${esc(s.q)} ${play(s.q)}</div><span class="zh">${esc(s.qzh)}</span>
+ <ul class="ans">${s.a.map(([n,en,zh])=>`<li><div><span class="lv">${lv(n)}</span>${esc(en)}<span class="zh">${esc(zh)}</span></div>${play(en)}</li>`).join('')}</ul>
+ <div class="try"><input id="in${i}" placeholder="${ZH?'用英文打你自己嘅答案':'Type your own answer in English'}" autocomplete="off">${SR?`<button class="mic" data-i="${i}">🎤 ${ZH?'講':'Say it'}</button>`:''}<button data-c="${i}">${ZH?'檢查':'Check'}</button></div><div class="fb" id="fb${i}" aria-live="polite"></div></div>`:'';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function render(){document.documentElement.lang=ZH?'zh-HK':'en';$('#len').setAttribute('aria-pressed',!ZH);$('#lzh').setAttribute('aria-pressed',ZH);
+ document.querySelectorAll('[data-en]').forEach(e=>e.textContent=ZH?e.dataset.zh:e.dataset.en);document.title=ZH?'B1 第 1 課樣本：等候室':'B1 Lesson 1 sample: the waiting room';
+ m.innerHTML=`<p class="note">${ZH?'樣本：用 Life in the UK 嘅講故事方式教第 1 課。▶ 係已經錄好嘅 Michael 聲；故事對白暫時只有文字。':'Sample: Lesson 1 taught as a story, in the Life in the UK style. ▶ plays Michael\'s recorded voice; story lines are text only for now.'}</p>
+ <div class="hero"><div><span class="kick">${esc(L(S.kick))}</span><h1>${esc(L(S.title))}</h1><p>${esc(L(S.lead))}</p></div><img src="../img/michael.jpg" alt="${ZH?'考官 Michael':'Michael, the examiner'}"></div>
+ <nav class="scroll" aria-label="Scenes">${S.scenes.map((s,i)=>`<a href="#${s.id}">${i+1}. ${esc(L(s.t))}</a>`).join('')}<a href="#quiz">${ZH?'小測':'Quick quiz'}</a></nav>
+ ${S.scenes.map((s,i)=>`<section id="${s.id}"><span class="no">${ZH?'第 '+(i+1)+' 幕':'Scene '+(i+1)}</span><h2>${esc(L(s.t))}</h2><div class="story">${s.story.map(p=>`<p>${esc(L(p))}</p>`).join('')}</div>
+  ${s.talk.map(say).join('')}<div class="hook">${L(s.hook)}</div>${s.fix?fixer(i):exam(s,i)}</section>`).join('')}
+ <section id="quiz" class="quiz"><h2>${ZH?'小測：四條':'Quick quiz: four questions'}</h2>${S.quiz.map((q,i)=>`<div class="qq"><b>${i+1}. ${esc(L(q.q))}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" id="qf${i}" aria-live="polite"></div></div>`).join('')}</section>
+ <div class="next">${L(S.end)}</div>`;
+ window.scrollTo(0,0)}
+function fixer(i){const items=[['I live here since 2022.',"I've lived here since 2022."],['I work in a shop for two years.',"I've worked in a shop for two years."],['I am a cleaner since 2019.',"I've been a cleaner since 2019."]];
+ return `<div class="exam"><span class="no">${ZH?'到你：改啱佢':'Your turn: fix it'}</span>${items.map(([b,g],k)=>`<p style="margin:10px 0 4px"><s>${esc(b)}</s></p><div class="try"><input id="fx${i}_${k}" placeholder="${ZH?'用 I\'ve 改啱':'Fix it with I\'ve'}" autocomplete="off"><button data-fx="${i}_${k}" data-g="${esc(g)}">${ZH?'檢查':'Check'}</button></div><div class="fb" id="ff${i}_${k}" aria-live="polite"></div>`).join('')}</div>`}
+const norm=t=>String(t).toLowerCase().replace(/’/g,"'").replace(/i have/g,"i've").replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+function check(i,text){const s=S.scenes[i],fb=$('#fb'+i);if(!text.trim()){fb.className='fb';fb.textContent=ZH?'先打或者講一句答案。':'Type or say an answer first.';return}
+ const J=window.B1Judge||window.JUDGE||window.judgeAnswer;const r=J&&J.judge?J.judge(s.q,text):null;const v=r?r.v:'ok';
+ const it=(window.LESSONS||[]).flatMap(l=>[...(l.qa||[]),...(l.own||[])]).find(x=>x.q===s.q||x.q.replace('your town','this town')===s.q);
+ const c=r&&J.coach&&it?J.coach(it,text,v):null;
+ const tip={time:ZH?'講埋幾耐：for + 一段時間，或者 since + 開始嘅時間。':'Now say how long: for + a length of time, or since + when it started.',tense:ZH?'問題問緊另一個時間，再試吓。':'The question is about a different time. Try again.',when:ZH?'講埋幾時：例如 last summer。':'Now say when: for example last summer.'};
+ if(v==='ok'||v==='unsure'){fb.className='fb ok';fb.innerHTML=(ZH?'好！':'Good! ')+(c&&c.text&&norm(c.text)!==norm(text)?(ZH?'更好嘅講法：':'Even better: ')+'<b>'+esc(c.text)+'</b>':'')}
+ else if(v==='part'){fb.className='fb part';fb.textContent=(r.missing||[]).map(k=>tip[k]).filter(Boolean)[0]||(ZH?'答埋問題嘅另一部分。':'Answer the other part of the question too.')}
+ else{fb.className='fb off';fb.textContent=ZH?'呢句未答到問題。睇吓上面嘅答案再試。':"That doesn't answer the question yet. Look at the answers above and try again."}}
+let au=null;
+m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){const u=clip(b.dataset.t);if(!u)return;try{au&&au.pause();au=new Audio('../'+u);au.play().catch(()=>{})}catch(x){}return}
+ if(b.dataset.c!==undefined){check(+b.dataset.c,$('#in'+b.dataset.c).value);return}
+ if(b.dataset.fx){const k=b.dataset.fx,v=$('#fx'+k).value,f=$('#ff'+k);const ok=norm(v)===norm(b.dataset.g);f.className='fb '+(ok?'ok':'part');f.innerHTML=ok?(ZH?'啱晒！':'Correct!'):(ZH?'答案：':'Answer: ')+'<b>'+esc(b.dataset.g)+'</b>';return}
+ if(b.dataset.q!==undefined){const q=S.quiz[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentNode.querySelectorAll('button').forEach((x,j)=>{x.classList.remove('r','w');if(j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');const f=$('#qf'+b.dataset.q);f.className='fb '+(ok?'ok':'off');f.textContent=(ok?(ZH?'啱！':'Right! '):(ZH?'唔係。':'Not quite. '))+L(q.e);return}
+ if(b.classList.contains('mic')&&SR){const i=+b.dataset.i,r=new SR();r.lang='en-GB';r.interimResults=false;b.textContent=ZH?'🎤 聽緊…':'🎤 Listening…';r.onresult=ev=>{const t=ev.results[0][0].transcript;$('#in'+i).value=t;check(i,t)};r.onend=()=>{b.textContent=ZH?'🎤 講':'🎤 Say it'};try{r.start()}catch(x){b.textContent=ZH?'🎤 講':'🎤 Say it'}}});
+m.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('in'))check(+e.target.id.slice(2),e.target.value)});
+$('#len').onclick=()=>{ZH=false;render()};$('#lzh').onclick=()=>{ZH=true;render()};
+const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('on',scrollY>600),{passive:true});top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+render();
+}
+</script>
+</body>
+</html>

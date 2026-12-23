@@ -514,7 +514,7 @@
         <label>Works on</label>${courseChips("cc", ["*"])}
         <label>Note (who it's for)</label><input name="note" maxlength="100">
         <div class="btns"><button>Create code</button></div><div class="msg" id="cdMsg"></div></form>` : ""}
-      <div class="card" id="ccCard"><h2>Filled in at checkout</h2><p class="sub" style="margin:0 0 10px">The code buyers see already applied in the cart. They can remove it or type another. Private gift codes are never filled in. When a code ends, the cart simply shows the normal price.</p><div id="ccRows">Loading…</div><div class="msg" id="ccMsg"></div></div>
+      <div class="card" id="ccCard"><h2>Code applied at checkout</h2><p class="sub" style="margin:0 0 10px">The code already applied in the buyer's basket. They can remove it or enter another. Private gift codes are never applied automatically. When a code expires, the basket shows the full price.</p><div id="ccRows">Loading…</div><div class="msg" id="ccMsg"></div></div>
       <div class="card" id="cdList">Loading…</div>`);
     const loadCC = async (promos) => {
       const og = await call("GET", "/admin/offers"), o = og.offers || {}, sales = og.sales || {}, now = Date.now();
@@ -525,10 +525,10 @@
         const fits = pub.filter((p) => p.covers === "*" || String(p.covers).split(",").map((x) => x.trim()).includes(c));
         const cur = v.cart_code === undefined || v.cart_code === null ? "__auto" : v.cart_code;
         return `<div class="row" style="align-items:end"><div><label>${esc(courseName(c))}</label><select data-cc="${esc(c)}" ${can("sell") ? "" : "disabled"}>
-          <option value="__auto"${cur === "__auto" ? " selected" : ""}>${sales[c] ? "Automatic: " + esc(sales[c].code) + " (" + esc(sales[c].label || "running offer") + ", to " + esc(day(sales[c].until)) + ")" : "Automatic: none running, normal price"}</option>
-          <option value=""${cur === "" ? " selected" : ""}>No code: normal price</option>
+          <option value="__auto"${cur === "__auto" ? " selected" : ""}>${sales[c] ? "Automatic: " + esc(sales[c].code) + " (" + esc(sales[c].label || "running offer") + ", to " + esc(day(sales[c].until)) + ")" : "Automatic: no offer running (full price)"}</option>
+          <option value=""${cur === "" ? " selected" : ""}>No code (full price)</option>
           ${fits.map((p) => `<option value="${esc(p.code)}"${cur === p.code ? " selected" : ""}>${esc(p.code)} · ${esc(p.discount)}${p.expires_at ? " · ends " + esc(day(p.expires_at)) : ""}</option>`).join("")}
-          ${cur !== "__auto" && cur !== "" && !fits.some((p) => p.code === cur) ? `<option value="${esc(cur)}" selected>${esc(cur)} (ended or switched off: not filled in)</option>` : ""}
+          ${cur !== "__auto" && cur !== "" && !fits.some((p) => p.code === cur) ? `<option value="${esc(cur)}" selected>${esc(cur)} (expired or switched off, so not applied)</option>` : ""}
         </select></div>${can("sell") ? `<div><button class="small" data-ccsave="${esc(c)}">Save</button></div>` : ""}</div>`; }).join("");
       $$("[data-ccsave]").forEach((b) => b.onclick = busy(b, async () => {
         const c = b.dataset.ccsave, v = $(`[data-cc="${c}"]`).value;
