@@ -57,9 +57,9 @@ export function thankYouEmail(o) {
   return { subject, html, text };
 }
 
-export async function sendEmail(env, to, m) {
+export async function sendEmail(env, to, m, key) {
   if (!env.RESEND_API_KEY || !env.MAIL_FROM) return { sent: false, reason: "no_email_service" };
-  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json", ...(key ? { "idempotency-key": key } : {}) },
     body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: m.subject, html: m.html, text: m.text, ...(env.MAIL_REPLY_TO ? { reply_to: env.MAIL_REPLY_TO } : {}) }) });
   const j = await r.json().catch(() => ({}));
   return r.ok ? { sent: true, id: j.id } : { sent: false, reason: (j && j.message) || "send_failed", status: r.status };
