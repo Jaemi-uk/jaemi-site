@@ -29,10 +29,10 @@
       "轉行同職涯"
     ]
   },
-  "expected_topics": 39,
-  "expected_new_urls": 78,
-  "expected_total_urls": 186,
-  "expected_article_pages": 164,
+  "expected_topics": 53,
+  "expected_new_urls": 106,
+  "expected_total_urls": 214,
+  "expected_article_pages": 192,
   "minimum_unique_intents_per_category": 10,
   "articles": [
     {
@@ -345,6 +345,118 @@
       "urls": [
         "https://jaemispace.com/education/topics/career-change/overseas-accountant-work-uk/",
         "https://jaemispace.com/education/zh/topics/career-change/overseas-accountant-work-uk/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "private-driving-practice-with-family",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/private-driving-practice-with-family/",
+        "https://jaemispace.com/education/zh/topics/driving/private-driving-practice-with-family/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "npors-construction-plant-operator-card",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/npors-construction-plant-operator-card/",
+        "https://jaemispace.com/education/zh/topics/work-cards/npors-construction-plant-operator-card/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "become-bus-driver-training",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/become-bus-driver-training/",
+        "https://jaemispace.com/education/zh/topics/career-change/become-bus-driver-training/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "compare-mobile-plans-ai-switch",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/compare-mobile-plans-ai-switch/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/compare-mobile-plans-ai-switch/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "check-tenancy-deposit-return",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/check-tenancy-deposit-return/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/check-tenancy-deposit-return/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "energy-bill-moving-home",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/energy-bill-moving-home/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/energy-bill-moving-home/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "find-nhs-dentist-england",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/find-nhs-dentist-england/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/find-nhs-dentist-england/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "check-driving-licence-share-code",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/check-driving-licence-share-code/",
+        "https://jaemispace.com/education/zh/topics/driving/check-driving-licence-share-code/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "trinity-b1-topic-form-five-points",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/trinity-b1-topic-form-five-points/",
+        "https://jaemispace.com/education/zh/topics/english-tests/trinity-b1-topic-form-five-points/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "check-payslip-tax-code",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/check-payslip-tax-code/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/check-payslip-tax-code/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "dbs-check-job-basic-standard-enhanced",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/dbs-check-job-basic-standard-enhanced/",
+        "https://jaemispace.com/education/zh/topics/work-cards/dbs-check-job-basic-standard-enhanced/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "clean-air-zone-check-before-driving",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/clean-air-zone-check-before-driving/",
+        "https://jaemispace.com/education/zh/topics/driving/clean-air-zone-check-before-driving/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "school-attendance-term-time-leave",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/school-attendance-term-time-leave/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/school-attendance-term-time-leave/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "understand-school-performance-ofsted-data",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/understand-school-performance-ofsted-data/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/understand-school-performance-ofsted-data/"
       ]
     }
   ]

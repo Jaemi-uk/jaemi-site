@@ -1,0 +1,242 @@
+{
+  "id": "dbs-check-job-basic-standard-enhanced",
+  "category": "work-cards",
+  "slug": "dbs-check-job-basic-standard-enhanced",
+  "intent": "Choose the right DBS check level (Basic, Standard, Enhanced) for a job and know the 2026 fees",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Confirm the legal level with the employer, know who applies and pays, and use the Update Service safely",
+  "modified": "2026-12-23",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "dbs-check-job--s1",
+      "title": "Dbs reduces fees for checks and update service from 5 october 2026",
+      "url": "https://www.gov.uk/government/news/dbs-reduces-fees-for-checks-and-update-service-from-5-october-2026",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s2",
+      "title": "Dbs check requests guidance for employers",
+      "url": "https://www.gov.uk/guidance/dbs-check-requests-guidance-for-employers",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s3",
+      "title": "Disclosure application process for volunteers",
+      "url": "https://www.gov.uk/government/publications/dbs-check-application-process-for-volunteers/disclosure-application-process-for-volunteers",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s4",
+      "title": "Dbs check applicant criminal record",
+      "url": "https://www.gov.uk/dbs-check-applicant-criminal-record",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s5",
+      "title": "Dbs eligibility guidance",
+      "url": "https://www.gov.uk/government/collections/dbs-eligibility-guidance",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s6",
+      "title": "Find out dbs check",
+      "url": "https://www.gov.uk/find-out-dbs-check",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s7",
+      "title": "Request copy criminal record",
+      "url": "https://www.gov.uk/request-copy-criminal-record",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s8",
+      "title": "Where to apply for your criminal record check",
+      "url": "https://www.gov.uk/government/publications/where-to-apply-for-criminal-record-checks-in-the-uk-and-overseas/where-to-apply-for-your-criminal-record-check",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s9",
+      "title": "Self employed workers and personal employees can now apply for enhanced dbs checks",
+      "url": "https://www.gov.uk/government/news/self-employed-workers-and-personal-employees-can-now-apply-for-enhanced-dbs-checks",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s10",
+      "title": "Dbs checks for self employed people and personal employees",
+      "url": "https://www.gov.uk/guidance/dbs-checks-for-self-employed-people-and-personal-employees",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s11",
+      "title": "Find dbs umbrella body",
+      "url": "https://www.gov.uk/find-dbs-umbrella-body",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s12",
+      "title": "Private individuals employing self employed workers or personal employees",
+      "url": "https://www.gov.uk/guidance/private-individuals-employing-self-employed-workers-or-personal-employees",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s13",
+      "title": "Guide to basic dbs checks",
+      "url": "https://www.gov.uk/government/publications/basic-dbs-checks-key-benefits-for-employers/guide-to-basic-dbs-checks",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s14",
+      "title": "Id checking guidelines for standardenhanced dbs check applications from 22 april 2025",
+      "url": "https://www.gov.uk/government/publications/dbs-identity-checking-guidelines/id-checking-guidelines-for-standardenhanced-dbs-check-applications-from-22-april-2025",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s15",
+      "title": "Track a dbs application",
+      "url": "https://www.gov.uk/guidance/track-a-dbs-application",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s16",
+      "title": "Dbs update service",
+      "url": "https://www.gov.uk/dbs-update-service",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "dbs-check-job--s17",
+      "title": "Dbs update service applicant guide",
+      "url": "https://www.gov.uk/government/publications/dbs-update-service-guide-for-applicants/dbs-update-service-applicant-guide",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "DBS checks: choose the right level for your job",
+      "description": "Understand Basic, Standard and Enhanced DBS checks, current fees, self-employed applications and safe verification.",
+      "h1": "DBS checks: choose the right level for your job",
+      "lead": "A job advert says “DBS required”. Before paying, ask which level, what exact activities require it, who will submit the application, who pays, and whether an existing certificate is acceptable. Basic DBS can generally be requested yourself. More detailed checks depend on the role's legal eligibility; you cannot simply buy the highest level. From 21 January 2026, eligible paid self-employed workers and private personal employees gained a new route to Enhanced checks through registered umbrella bodies. From 5 October 2026 DBS reduced its fees.",
+      "body_html": "<h2>Key facts</h2><ul><li>DBS (Disclosure and Barring Service) is the criminal-record disclosure service used for appropriate England and Wales applications. A DBS certificate informs recruitment; it is not proof of right to work, professional accreditation, suitability or a safety guarantee.</li><li>A Basic check costs £20; Standard £20; Enhanced (including an eligible barred list check) £41. Update Service subscription is £15/year from 5 October 2026. Intermediary administration charges may apply. <a href=\"https://www.gov.uk/government/news/dbs-reduces-fees-for-checks-and-update-service-from-5-october-2026\">DBS official fee change</a>; <a href=\"https://www.gov.uk/guidance/dbs-check-requests-guidance-for-employers\">guidance for employers</a>.</li><li>Eligible volunteer Standard, Enhanced and Enhanced with Barred List(s) checks have no DBS charge, but a Basic check still costs £20, even for volunteers. Intermediary fees may apply; use the official volunteer definition. <a href=\"https://www.gov.uk/government/publications/dbs-check-application-process-for-volunteers/disclosure-application-process-for-volunteers\">DBS volunteer checks</a>.</li><li>A DBS check does not have a universal expiry date. It records information at the time of check. The hiring organisation may require a new one, and sector-specific requirements can apply. <a href=\"https://www.gov.uk/dbs-check-applicant-criminal-record\">Official checking rules</a>.</li></ul><h2>Who is this for?</h2><p>People applying for jobs, volunteers, agency workers, self-employed tutors or carers and families who may hire an individual privately. This guide helps you choose a correct initial route, not decide a person's legal eligibility based on a job title alone. For overseas criminal-history certificates, licensing and immigration checks, follow the relevant authority's instructions rather than assuming a DBS is a substitute.</p><h2>Step 1: Understand the four types of check</h2><p>Basic: shows unspent convictions and relevant unspent conditional cautions. Anyone aged 16 or over can seek a Basic check in the appropriate jurisdiction. An employer can request it where appropriate.</p><p>Standard: shows spent and unspent convictions/cautions subject to filtering; only available for legally eligible roles. A person cannot request this simply to strengthen their CV.</p><p>Enhanced: the Standard level of information plus relevant local police information, when considered appropriate for disclosure; limited to eligible activities or positions.</p><p>Enhanced with Barred List(s): an Enhanced check plus access to relevant barred-list information for eligible roles, not an upgrade requested merely because contact with vulnerable people sounds possible.</p><p>Detailed information is subject to statutory filtering; never promise that a certificate shows every past event, conviction or overseas record. <a href=\"https://www.gov.uk/dbs-check-applicant-criminal-record\">DBS levels</a>; <a href=\"https://www.gov.uk/government/collections/dbs-eligibility-guidance\">DBS role eligibility guidance</a>.</p><p>Ask the recruiter for actual duties: who you work with, where, frequency and supervision; whether there is regulated activity and which workforce (child, adult, both or other). Then use the official <a href=\"https://www.gov.uk/find-out-dbs-check\">DBS eligibility checker</a> and relevant eligibility guidance. The checker is for England/Wales organisations or applicants assessing a role. A higher-level check is not automatically lawful because an employer wants reassurance; eligibility alone also does not establish a universal statutory requirement for every role. The sector or recruitment policy can impose a specific requirement. If unsure, ask the registered checking body before paying.</p><h2>Step 2: Select the correct service and applicant route</h2><p>For an ordinary personal Basic check, use <a href=\"https://www.gov.uk/request-copy-criminal-record\">GOV.UK Request a basic DBS check</a> where the England/Wales route is appropriate. A person living in Scotland or NI may need DBS for a role in England or Wales. For purely personal use without an underlying recruitment decision, official cross-border guidance says the service depends on where you live. If an employer asks for Basic, the service should be based on where the role will be undertaken.</p><p>For Standard and Enhanced cases, the provider depends on where the suitability decision is made, not just where the applicant lives. Normally a verified employer, voluntary organisation or registered body starts an eligible Standard or Enhanced application; organisations may use an umbrella body to process it. <a href=\"https://www.gov.uk/government/publications/where-to-apply-for-criminal-record-checks-in-the-uk-and-overseas/where-to-apply-for-your-criminal-record-check\">Official cross-border rules</a>.</p><p>Do not pay an online seller claiming “everyone eligible for Enhanced”. A site that takes money does not establish legal eligibility. Ask the organisation to confirm the exact route, type, workforce, barred-list eligibility, whether a previous check is accepted, and how to protect your identity documents.</p><h2>Step 3: Know the new 2026 route for eligible self-employed workers</h2><p>From 21 January 2026, a paid self-employed person or personal employee directly hired by a private individual can obtain an eligible Enhanced or Enhanced with Barred List(s) DBS check through a registered umbrella body. This can help eligible privately employed carers or independent tutors of children where the precise duties qualify. An organisation contracting someone's services may still apply for them through the usual route. A private parent/client cannot apply on the worker's behalf. The check remains role-specific and eligibility has not changed. <a href=\"https://www.gov.uk/government/news/self-employed-workers-and-personal-employees-can-now-apply-for-enhanced-dbs-checks\">DBS January 2026 announcement</a>; <a href=\"https://www.gov.uk/guidance/dbs-checks-for-self-employed-people-and-personal-employees\">full application guidance</a>.</p><p>Use the official <a href=\"https://www.gov.uk/find-dbs-umbrella-body\">umbrella body finder</a>, filter for bodies processing self-employed applications, check their eligibility assessment, secure ID process, time and total fees. If you contract through a tutoring agency or other organisation, ask whether that organisation will handle the application instead. An independent plumber visiting customers' homes is not automatically eligible for Enhanced or barred-list checks merely because children or adults may be present; Basic may be appropriate. For private clients, the official <a href=\"https://www.gov.uk/guidance/private-individuals-employing-self-employed-workers-or-personal-employees\">private-employer guidance</a> explains how the appropriate certificate may be viewed with consent and how to use wider recruitment safeguards.</p><h2>Step 4: Check the total cost before paying</h2><p>England/Wales official DBS fees, effective 5 October 2026:</p><p>Basic: £20 (previously £21.50).</p><p>Standard: £20 (previously £21.50).</p><p>Enhanced, including appropriate barred list(s): £41 (previously £49.50).</p><p>Update Service subscription: £15 each year (previously £16).</p><p>DBS may charge no fee for a qualifying Standard or Enhanced volunteer application, but Basic remains £20 for volunteers. An umbrella/registered body may add its own administrative fee and these charges are not regulated by DBS. <a href=\"https://www.gov.uk/government/news/dbs-reduces-fees-for-checks-and-update-service-from-5-october-2026\">DBS revised fees</a>, <a href=\"https://www.gov.uk/government/publications/basic-dbs-checks-key-benefits-for-employers/guide-to-basic-dbs-checks\">breakdown of check types</a>, <a href=\"https://www.gov.uk/government/publications/dbs-check-application-process-for-volunteers/disclosure-application-process-for-volunteers\">volunteer policy</a>.</p><p>Ask for a written total including provider admin, any relevant tax, ID verification and who pays. Your employer may cover or reimburse the cost, but do not assume reimbursement. Do not buy two Basic checks while waiting for an Enhanced certificate unless the requester specifically explains why both are permitted and needed; a Basic is not a substitute for Enhanced.</p><p>Message to recruiter: “Thank you for explaining the role. Could you confirm the legally appropriate DBS check type, workforce and whether a barred list is required? Who starts the application, which registered provider do you use, what is the full fee, and is any existing certificate or Update Service subscription acceptable?”</p><h2>Step 5: Apply securely, then verify the result</h2><p>For a direct Basic application, GOV.UK explains that you prove identity through GOV.UK One Login, give your addresses for the last five years with dates and, if held, passport, driving licence and National Insurance details. The official service states processing usually takes up to three days, with a paper certificate posted afterwards; not a guaranteed arrival date. Do not pay a stranger who simply asks for photos of your passport via a personal number. <a href=\"https://www.gov.uk/request-copy-criminal-record\">Direct Basic application</a>. For Standard/Enhanced, the registered body provides the correct current ID process; routes and acceptable documents vary. Read its instructions with <a href=\"https://www.gov.uk/government/publications/dbs-identity-checking-guidelines/id-checking-guidelines-for-standardenhanced-dbs-check-applications-from-22-april-2025\">official Standard/Enhanced ID checking rules</a>. Make sure name, address history and dates are correct.</p><p>Get your application reference. Use <a href=\"https://www.gov.uk/guidance/track-a-dbs-application\">official tracking</a> rather than submitting duplicates if the application is delayed. When you receive the certificate, check the name, check type, workforce and information. If something is wrong, contact the appropriate registered organisation and follow the DBS dispute route in <a href=\"https://www.gov.uk/guidance/dbs-check-requests-guidance-for-employers\">employer guidance</a>. Do not alter a certificate or send unnecessary history to unrelated individuals. As part of the normal employer process, the original Standard/Enhanced paper certificate must be checked in person rather than accepting an edited photo; Basic has its own secure online service options.</p><p>For an overseas applicant, DBS searches UK sources, so overseas convictions may not be recorded. <a href=\"https://www.gov.uk/government/publications/where-to-apply-for-criminal-record-checks-in-the-uk-and-overseas/where-to-apply-for-your-criminal-record-check\">Cross-border guidance</a>. If a separate right-to-work check or overseas police certificate is needed, follow that process separately.</p><h2>Step 6: Reuse a check when genuinely appropriate</h2><p>If eligible and regularly changing employers, consider the <a href=\"https://www.gov.uk/dbs-update-service\">DBS Update Service</a>, available for Standard/Enhanced only. Join with your reference when applying (DBS must receive your application within 28 days), or within 30 days from the certificate issue date. Paid subscriptions cost £15/year; qualifying volunteers may use a free subscription. Renew before expiry. Reuse is conditional on the correct level, workforce and barred lists where relevant, a current subscription, a lawful need and permission to check. Employers can decide to require a new certificate. The original certificate must be checked with identity; the online status check for an eligible employer/client is free, while the applicant's paid subscription is not. <a href=\"https://www.gov.uk/government/publications/dbs-update-service-guide-for-applicants/dbs-update-service-applicant-guide\">Applicant Update Service guide</a>.</p><p>Named fictional example: Eleanor, private music tutor in Bristol</p><p>Eleanor wants to teach children regularly, independently rather than through a school. Her parents/clients ask for an Enhanced check. Eleanor checks the actual duties and legal eligibility with an umbrella body, confirms whether the children's barred list check is eligible and applies herself under the 2026 route if the body confirms eligibility. A fictional umbrella quote lists DBS £41 plus £18 administration including VAT = £59 total. If she takes a £15 paid Update Service subscription, her illustrative first-year outlay becomes £74. The umbrella quote is an example, not a live price or eligibility guarantee. She shows a genuine certificate with consent, supplies relevant references, and agrees safeguarding arrangements. The family cannot initiate her private Enhanced application or consider the certificate a substitute for safer recruitment. A job through an established school could instead be processed by the organisation.</p><h2>Common mistakes and checklist</h2><p>Mistakes: buying highest check without eligibility; confusing a DBS with right to work; relying on fee figures from before October; assuming all volunteers are free; trusting a screenshot of an Enhanced certificate or claiming it proves worldwide history/fitness.</p><ol><li>Obtain real role description and required level and workforce.</li><li>Confirm correct jurisdiction/provider and application route; if self-employed, check official eligibility and umbrella.</li><li>Verify itemised cost, payer and secure ID process before paying.</li><li>Keep application reference; track through official service.</li><li>Check original certificate/result, address any error, follow proper verification.</li><li>Check Update Service deadline/type, consent and whether a new role needs a different check.</li></ol><h2>Key English words</h2><p>DBS check (刑事紀錄審查); unspent conviction (仍未失效／未經法定復康期嘅定罪); filtering (依法過濾資料); barred list (禁止從事指定工作人士名單); umbrella body (註冊代辦審查機構); workforce (適用工作類別); regulated activity (法定受規管活動); Update Service (證書狀態更新服務).</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/work-cards/prove-right-to-work-share-code/\">Prove your right to work: give the employer the right evidence</a></li><li><a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\">Does this job really need a licence?</a></li><li><a href=\"/education/topics/work-cards/sia-security-licence-apply/\">Apply for your first SIA security licence</a></li></ul>",
+      "faqs": [
+        {
+          "q": "Can I apply for my own Enhanced?",
+          "a": "Since 21 January 2026, eligible paid self-employed/private personal employees can through a registered umbrella body; ordinary employment routes still apply. DBS guidance."
+        },
+        {
+          "q": "Is DBS free if I volunteer?",
+          "a": "Qualifying eligible Standard/Enhanced checks have no DBS fee; Basic remains £20. Intermediary fees may apply. Volunteer rules."
+        },
+        {
+          "q": "Can I use a three-year-old DBS?",
+          "a": "No automatic expiry date, but details may have changed and a sector or employer may need a new check. Check issue date, suitability of type/workforce and Update Service if available."
+        },
+        {
+          "q": "Does a clear DBS mean I can legally work or am automatically suitable?",
+          "a": "No. It is one part of safer recruitment; right-to-work and other checks are separate. Employer guidance."
+        },
+        {
+          "q": "Can I apply through DBS anywhere in the UK?",
+          "a": "Not automatically. Use England/Wales DBS as appropriate, Disclosure Scotland Level 1 and its separate PVG route for self-employed/personal assistants, or AccessNI. Northern Ireland's published current check fees are Basic £16, Standard £16, Enhanced £32 NI costs. Its eligible self-employed/personal employees can use an AccessNI umbrella body. Check jurisdiction based on suitability decision for more detailed checks, role location for employer-requested Basic, residence for personal Basic. Neither NI nor Scotland automatically follows the DBS October fee change. Official cross-border rules. Official source check: 23 December 2026. All GOV.UK DBS pages linked, Scottish Level 1/PVG and nidirect pages individually opened. No application or personal data submitted. The exact legal eligibility of a real individual must be established from actual duties."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/prove-right-to-work-share-code/",
+          "label": "Prove your right to work: give the employer the right evidence"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Does this job really need a licence?"
+        },
+        {
+          "path": "topics/work-cards/sia-security-licence-apply/",
+          "label": "Apply for your first SIA security licence"
+        }
+      ]
+    },
+    "zh": {
+      "title": "搵工要 DBS？Basic、Standard、Enhanced 點分",
+      "description": "搵工要 DBS？按實際職務分清 Basic、Standard、Enhanced 審查級別，了解 2026 年 10 月新收費、自僱人士申請途徑同安全核對方法。",
+      "h1": "搵工要 DBS？Basic、Standard、Enhanced 點分",
+      "lead": "招聘寫住「DBS required」，畀錢之前先問需要邊個級別、實際職務係咩、由邊個申請、邊個畀錢同接唔接受舊證書。Basic通常可以自己申請，較詳細嘅級別要符合職務法定資格，唔係想買最高級就買得。2026年1月21日起，合資格有報酬自僱或私人直接聘用人士可以經註冊代辦機構申請Enhanced。2026年10月5日起DBS亦調低費用。",
+      "body_html": "<h2>重點速覽</h2><ul><li>DBS全名Disclosure and Barring Service，為適用英格蘭及威爾斯嘅刑事紀錄審查。只係招聘及安全判斷其中一環，唔係工作權利、專業資格或者安全保證。</li><li>2026年10月5日起Basic £20、Standard £20、Enhanced（包括合資格barred list）£41，Update Service年費£15，代辦機構可能另收行政費。<a href=\"https://www.gov.uk/government/news/dbs-reduces-fees-for-checks-and-update-service-from-5-october-2026\">DBS官方調價</a>、<a href=\"https://www.gov.uk/guidance/dbs-check-requests-guidance-for-employers\">僱主指引</a>。</li><li>合資格義工Standard、Enhanced兼Barred List(s)冇DBS收費，不過義工Basic仍然£20；代辦費另計，亦要符合官方義工定義。<a href=\"https://www.gov.uk/government/publications/dbs-check-application-process-for-volunteers/disclosure-application-process-for-volunteers\">義工規則</a>。</li><li>DBS證書冇統一正式有效期，係當時紀錄。招聘方或指定行業可能要求新核對。<a href=\"https://www.gov.uk/dbs-check-applicant-criminal-record\">官方核對規則</a>。</li></ul><h2>適合邊個睇？</h2><p>英國搵工、做義工、透過中介做工、自僱導師、護理員以及直接聘用私人服務嘅家庭。本指南協助選擇正確途徑，唔單憑職銜判定法律資格。海外刑事紀錄、牌照及移民所需證明另有規定，唔好當DBS一份搞掂。</p><h2>第一步：了解四種級別</h2><p>Basic：顯示指定仍未失效嘅定罪及conditional cautions。適用管轄區16歲或以上一般可申請。</p><p>Standard：顯示依法過濾後可披露嘅已失效或未失效定罪、警誡資料，須工作合資格，唔係自己想令CV睇落好啲就申請。</p><p>Enhanced：Standard資料，加警方認為與指定工作相關而適合披露嘅資料，只限合資格工作。</p><p>Enhanced with Barred List(s)：Enhanced再加合資格嘅禁止從事指定工作人士名單核查，唔係接觸到任何兒童或成人就自動有資格。</p><p>資料有法定過濾，唔好話證書一定列出一生所有紀錄或者海外事件。<a href=\"https://www.gov.uk/dbs-check-applicant-criminal-record\">各類型DBS</a>、<a href=\"https://www.gov.uk/government/collections/dbs-eligibility-guidance\">資格詳細指引</a>。</p><p>問公司實際職責：同邊啲人士接觸、喺咩地方、幾頻密及監督安排、有冇受規管活動、屬兒童、成人、兩者或其他workforce。再用<a href=\"https://www.gov.uk/find-out-dbs-check\">官方資格查詢工具</a>和詳細資格指引核對。工具適用英格蘭威爾斯機構／申請人，不是全英國通用。公司想放心唔代表法律上可以要求更高級；合資格亦唔代表所有情況都一定法定必須，仲要睇行業要求。如有疑問，先問註冊代辦核實。</p><h2>第二步：揀正確地方同申請人</h2><p>如果屬一般純個人Basic，適用英格蘭威爾斯可用<a href=\"https://www.gov.uk/request-copy-criminal-record\">GOV.UK直接申請Basic</a>。住蘇格蘭或北愛但申請英格蘭威爾斯工作，亦可能用DBS。如果純個人目的冇招聘判斷，按居住地揀正確服務；僱主要求Basic，官方指按工作實際地點。</p><p>Standard及Enhanced就按招聘適合性決定所在地，而唔係淨睇申請人住邊。例如適用英格蘭威爾斯一般由已核實僱主、義工機構或註冊機構開始申請，亦可用umbrella body代辦。<a href=\"https://www.gov.uk/government/publications/where-to-apply-for-criminal-record-checks-in-the-uk-and-overseas/where-to-apply-for-your-criminal-record-check\">跨地區官方規則</a>。唔好向聲稱人人都符合Enhanced嘅賣家畀錢。網站肯收錢唔等於你有資格。要求公司確認類別、workforce、barred list資格、接受舊證書與否及身份資料保障。</p><h2>第三步：自僱人士2026新申請途徑</h2><p>2026年1月21日起，有報酬自僱人士或私人直接聘用嘅personal employee，可因合資格職務自行經註冊DBS umbrella body申請Enhanced或Enhanced連適用barred list。例如獨立兒童導師、私人護理員，實際工作合資格就可能適用。同公司簽服務合約，仍然可由公司按正常途徑開始；私人家長或客戶唔可以代佢開Enhanced申請。新例冇改變實際職務資格。<a href=\"https://www.gov.uk/government/news/self-employed-workers-and-personal-employees-can-now-apply-for-enhanced-dbs-checks\">DBS 1月公布</a>、<a href=\"https://www.gov.uk/guidance/dbs-checks-for-self-employed-people-and-personal-employees\">完整自僱申請流程</a>。</p><p>用<a href=\"https://www.gov.uk/find-dbs-umbrella-body\">官方umbrella body搜尋</a>，揀可處理自僱人士嘅機構，查資格判斷、身份核對、安全程序、總費用及時間。如果透過導師中介或者公司承接，先問佢會唔會代辦。自僱水喉師傅上門維修，唔會單憑客戶家中可能有兒童或成年人就有Enhanced或barred list資格；Basic可能合適。私人客戶可按<a href=\"https://www.gov.uk/guidance/private-individuals-employing-self-employed-workers-or-personal-employees\">私人聘用人士官方指南</a>得到對方同意睇適用證書，同時核對其他聘用安全措施。</p><h2>第四步：畀錢前算清總價</h2><p>英格蘭威爾斯DBS 2026年10月5日起官方費：</p><p>Basic £20（之前£21.50）；Standard £20（之前£21.50）；Enhanced，包括合資格barred list，£41（之前£49.50）；Update Service每年£15（之前£16）。</p><p>合資格義工Standard及Enhanced一般不收DBS費，但Basic義工仍然£20。註冊／代辦機構可能另收行政費，DBS不負責監管代辦費。<a href=\"https://www.gov.uk/government/news/dbs-reduces-fees-for-checks-and-update-service-from-5-october-2026\">官方調價</a>、<a href=\"https://www.gov.uk/government/publications/basic-dbs-checks-key-benefits-for-employers/guide-to-basic-dbs-checks\">類型收費</a>、<a href=\"https://www.gov.uk/government/publications/dbs-check-application-process-for-volunteers/disclosure-application-process-for-volunteers\">義工</a>。</p><p>要求書面總價，列出行政費、適用稅、額外身份核對費、邊個負責畀錢。公司可能支付或報銷，唔好自己假設。等緊Enhanced期間唔好買多份Basic，除非招聘方清楚解釋實際合規需要，Basic唔可以當Enhanced。</p><p>可以複製英文問公司：</p><blockquote><p>“Thank you for explaining the role. Could you confirm the legally appropriate DBS check type, workforce and whether a barred list is required? Who starts the application, which registered provider do you use, what is the full fee, and is any existing certificate or Update Service subscription acceptable?”</p></blockquote><p>意思係問實際類別與workforce、是否要barred list、邊個開始、註冊機構、總費用和舊證書是否接受。</p><h2>第五步：安全申請、追蹤及核對</h2><p>直接申請Basic，官方GOV.UK要求透過One Login證明身份，提供過去五年地址同日期，以及如有嘅護照、駕駛執照和National Insurance資料。官方話一般處理可需最多三日，再郵寄紙本，唔係保證三日收到。<a href=\"https://www.gov.uk/request-copy-criminal-record\">直接申請Basic</a>。Standard／Enhanced要按註冊機構提供最新身份核對程序，文件要求同驗證途徑有不同：<a href=\"https://www.gov.uk/government/publications/dbs-identity-checking-guidelines/id-checking-guidelines-for-standardenhanced-dbs-check-applications-from-22-april-2025\">官方Standard/Enhanced身份指引</a>。用已核實安全渠道交資料，唔好隨便將完整護照相畀陌生個人電話。姓名、地址歷史和日期要正確。</p><p>有申請編號，用<a href=\"https://www.gov.uk/guidance/track-a-dbs-application\">官方追蹤</a>，延誤唔好亂交重複申請。收到證書，核對姓名、級別、workforce和紀錄，有錯就跟註冊機構及官方爭議程序：<a href=\"https://www.gov.uk/guidance/dbs-check-requests-guidance-for-employers\">僱主指引</a>。正常僱主核查Standard／Enhanced，要核對真正紙本原件，唔係接受修改過嘅相；Basic另有安全網上安排。海外居住歷史未必有喺DBS，因為主要依英國資料來源：<a href=\"https://www.gov.uk/government/publications/where-to-apply-for-criminal-record-checks-in-the-uk-and-overseas/where-to-apply-for-your-criminal-record-check\">跨地區指引</a>。如果需要Right to Work或海外無犯罪紀錄，須另做。</p><h2>第六步：有需要用Update Service，但唔係人人適用</h2><p><a href=\"https://www.gov.uk/dbs-update-service\">官方DBS Update Service</a>只適用Standard及Enhanced。可申請時用form reference（DBS須28日內收到你的申請），或者由發出證書日起30日內登記。付費人士每年£15，合資格義工可免費登記，到期前續期。要核對新工作級別、workforce及如適用barred list、有有效訂閱、有合法理由和同意；僱主亦可要求新證書。需先核對原件及身份，機構合資格狀態查詢免費，但申請人付費訂閱唔免費。<a href=\"https://www.gov.uk/government/publications/dbs-update-service-guide-for-applicants/dbs-update-service-applicant-guide\">申請人Update Service指南</a>。</p><h2>虛構例子：Bristol私人音樂導師Eleanor</h2><p>Eleanor想經常獨立教兒童，唔經學校，家長問有冇Enhanced。佢向umbrella body確認實際工作資格，同時確認兒童barred list是否適用。確實合資格先按2026新路徑自己申請。假設代辦報價係官方DBS £41、行政費連VAT £18，總共£59；如再訂閱£15 Update Service，示例首年共£74。係計數示例唔係真實報價或者資格保證。佢按同意程序展示真正證書，提供推薦信及安排安全措施；家長唔可以代開私人Enhanced申請，證書亦唔代表其他安全措施可取消。若經正規學校工作，可能由機構代辦。</p><h2>常見錯誤</h2><p>亂買最高級；當DBS係工作權或專業牌照；沿用10月前收費；以為所有義工免費；只信Enhanced截圖；將英國紀錄當全球完整紀錄或適合性保證。</p><p>申請清單</p><ol><li>攞實際職責、指定級別、workforce。</li><li>核對地區、正確機構及途徑；自僱先核實資格及umbrella。</li><li>畀錢前確認總費用、邊個支付及安全身份核對。</li><li>留申請編號，跟官方追蹤。</li><li>核對真證書資料，如有錯跟正式機制。</li><li>Update Service注意期限、同意、工作類型變更要唔要再查。</li></ol><h2>實用英文</h2><p>DBS check＝刑事紀錄審查；unspent conviction＝仍未失效／未經法定復康期嘅定罪；filtering＝依法過濾資料；barred list＝禁止從事指定工作人士名單；umbrella body＝註冊代辦機構；workforce＝適用工作類別；regulated activity＝法定受規管活動；Update Service＝證書狀態更新服務。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/work-cards/prove-right-to-work-share-code/\">證明英國工作權：share code點交、僱主點查？</a></li><li><a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\">呢份工真係要牌照？</a></li><li><a href=\"/education/zh/topics/work-cards/sia-security-licence-apply/\">第一次申請SIA保安牌：由揀啱途徑開始</a></li></ul>",
+      "faqs": [
+        {
+          "q": "Enhanced可自己申請？",
+          "a": "由2026年1月21日起合資格有報酬自僱或私人直接聘用人士可經註冊umbrella body申請；舊有公司途徑仍然適用。DBS自僱指引。"
+        },
+        {
+          "q": "做義工一定免費？",
+          "a": "合資格Standard／Enhanced無DBS官費，Basic仍然£20；代辦可能另收費。義工規則。"
+        },
+        {
+          "q": "三年前證書用唔用得？",
+          "a": "冇統一正式有效期，但紀錄可能有變，僱主及個別行業可能需要重申；核對等級、workforce、發出日及如適用Update Service。"
+        },
+        {
+          "q": "DBS冇紀錄等於合法工作或一定適合？",
+          "a": "唔係，只係安全招聘一環；工作權及其他核查分開。官方僱主指引。"
+        },
+        {
+          "q": "全英國都用DBS？",
+          "a": "唔一定。按實際地區用英格蘭威爾斯DBS、Disclosure Scotland Level 1及自僱／私人助理PVG路線，或AccessNI。北愛公布Basic £16、Standard £16、Enhanced £32：NI現行費用；合資格自僱或私人員工可經AccessNI umbrella body。較詳細審查按適合性決定所在地，僱主要求Basic按工作地方，純個人Basic按居住地。跨地區規則。蘇格蘭、北愛唔自動適用DBS十月減費。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/prove-right-to-work-share-code/",
+          "label": "證明英國工作權：share code點交、僱主點查？"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "呢份工真係要牌照？"
+        },
+        {
+          "path": "topics/work-cards/sia-security-licence-apply/",
+          "label": "第一次申請SIA保安牌：由揀啱途徑開始"
+        }
+      ]
+    }
+  }
+}
