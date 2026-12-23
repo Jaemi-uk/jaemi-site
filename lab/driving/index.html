@@ -65,6 +65,14 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .tease{background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px;margin:30px 0}
 .tease b{font:800 22px "Baloo 2",sans-serif;display:block;margin-bottom:4px}
 .note{color:var(--mute);font-size:14px;margin:28px 0 40px}
+.say{margin:4px 0 0}.say p{margin:0 0 8px}.say .ln{display:flex;gap:8px;align-items:flex-start}.say .who{flex:none;font:800 12px/1 "Baloo 2",sans-serif;border-radius:99px;padding:5px 8px;margin-top:3px}
+.say .j .who{background:#C9D3EC;color:#16214A}.say .m .who{background:#FFE08A;color:#4a3400}.say .j p,.say .m p{background:var(--pan);border-radius:4px 14px 14px 14px;padding:8px 12px;margin:0}.say .ln{margin:0 0 8px}
+.hook{background:#E6F6F1;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-weight:700}.hook:before{content:"🧠 "}
+.trap{background:#FDECEE;border-radius:12px;padding:10px 14px;margin:10px 0 0}.trap:before{content:"⚠️ "}
+.endp{font-style:italic;margin:12px 0 0}
+.part{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:34px 0 0;padding:10px 0;border-bottom:3px solid var(--ink)}.part span{background:var(--red);color:#fff;font:800 14px "Baloo 2",sans-serif;border-radius:99px;padding:3px 12px}.part b{font:800 22px/1.2 "Baloo 2","Noto Sans HK",sans-serif}.part i{font-style:normal;color:var(--mute);font-size:14px}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pnav button{font:inherit;font-weight:700;font-size:14px;min-height:40px;border:2px solid var(--ink);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer}
+.hooks{background:#E6F6F1;border-radius:16px;padding:14px 18px}.hooks li{margin:6px 0;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .hero{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(20px,4vw,36px);margin:22px 0}
@@ -285,6 +293,11 @@ const C={
  back:['← 返課程','','← Course'],
  next:['下一集 →','','Next episode →'],
  recap:['上集回顧','','Previously'],
+ part:n=>[`第 ${n} 段`,'',`Part ${n}`],mins:n=>[`約 ${n} 分鐘`,'',`about ${n} min`],
+ who:{j:['Jamcat','','Jamcat'],m:['May 姐','','May']},
+ practise:['練習同小測','','Practice and quiz'],
+ hooksT:['今集口訣','','This episode in one line each'],
+ parts:(n,t)=>[`今集 ${n} 段 · 約 ${t} 分鐘`,'',`${n} parts · about ${t} min`],
  lockT:['呢集係付費內容','','This episode is part of the paid course'],
  lockP:['頭 2 集免費試睇。完整《Jamcat 學車記》包括所有集數、危險感知練習、英文關鍵字、模擬試同進度記錄。','','Episodes 1 and 2 are free. The full course includes every episode, hazard drills, key English words, mock tests and saved progress.'],
  buy:['購買全套（建議價 '+PRICE+'）','','Buy the full course (proposed price '+PRICE+')'],
@@ -366,9 +379,9 @@ const payCheck=async()=>{try{if(!window.JaemiPay)return;PAID=await JaemiPay.has(
  route()}catch(e){console.log('pay',e.code||e.message)}};
 /* ---------- views ---------- */
 const scene2=(s,i,e)=>`<section class="panel"><div class="art">${ART[s.art]()}<div class="bub ${s.bub[1]==='r'?'r':''}" style="${s.bub[1]==='r'?'right:4%':'left:4%'};top:5%">${esc(y_(s.bub[0]))}</div></div>
-<div class="cap"><div class="n">${['場景','','Scene'][LX()]} ${i+1}</div><p>${esc(y_(s.cap))}</p>
+<div class="cap"><div class="n">${['場景','','Scene'][LX()]} ${i+1}</div>${s.say?`<div class="say">${s.say.map(([w,t])=>w==='n'?`<p>${esc(y_(t))}</p>`:`<div class="ln ${w}"><span class="who">${esc(y_(C.who[w]))}</span><p>${esc(y_(t))}</p></div>`).join('')}</div>`:`<p>${esc(y_(s.cap))}</p>`}
 ${s.rule?s.rule.map(r=>`<div class="rule">${esc(y_(r))}${L==='en'?'':`<small>${esc(r[2])}</small>`}</div>`).join(''):''}
-${s.ask?`<p style="margin-top:10px"><b>${esc(y_(s.q))}</b></p><div class="choice">${s.o.map((o,k)=>{const a=asked[e+'-'+i];const c=a==null?'':k===s.a&&a===k?'good':k===a?'bad':'';return `<button class="o ${c}" data-ask="${e}-${i}" data-k="${k}">${esc(y_(o))}</button>`}).join('')}</div>${asked[e+'-'+i]!=null?`<div class="fb">${esc(y_(s.fb[asked[e+'-'+i]===s.a?0:1]))}</div>`:''}`:''}</div></section>`;
+${s.ask?`<p style="margin-top:10px"><b>${esc(y_(s.q))}</b></p><div class="choice">${s.o.map((o,k)=>{const a=asked[e+'-'+i];const c=a==null?'':k===s.a&&a===k?'good':k===a?'bad':'';return `<button class="o ${c}" data-ask="${e}-${i}" data-k="${k}">${esc(y_(o))}</button>`}).join('')}</div>${asked[e+'-'+i]!=null?`<div class="fb">${esc(y_(s.fb[asked[e+'-'+i]===s.a?0:1]))}</div>`:''}`:''}${s.hook&&(!s.ask||asked[e+'-'+i]!=null)?`<div class="hook">${esc(y_(s.hook))}</div>`:''}${s.trap&&(!s.ask||asked[e+'-'+i]!=null)?`<div class="trap">${esc(y_(s.trap))}</div>`:''}${s.end&&(!s.ask||asked[e+'-'+i]!=null)?`<p class="endp">${esc(y_(s.end))}</p>`:''}</div></section>`;
 const score=e=>{const q=EPS[e].quiz,a=answers[e]||{};return [Object.keys(a).length,Object.entries(a).filter(([i,k])=>q[i].a===k).length]};
 const home=()=>`<section class="hero"><div class="hw"><div><p class="kick">${esc(y_(C.heroK))}</p><h1 class="ht">${y_(C.heroT)}</h1><p class="hp">${esc(y_(C.heroP))}</p><a class="go big" href="#ep1">${esc(y_(C.start))}</a></div>
 <svg class="hcat" viewBox="0 0 32 32" aria-hidden="true">${CAT('happy','')}</svg></div>
@@ -380,15 +393,18 @@ const lock=i=>`<p><a class="lnk" href="#">${esc(y_(C.back))}</a></p><h1><small>$
 <div class="panel blur"><div class="art">${ART[EPS[i].sc[0].art]()}</div></div>
 <div class="lock"><svg viewBox="0 0 32 32" width="70" aria-hidden="true">${CAT('normal','')}</svg><h2>🔒 ${esc(y_(C.lockT))}</h2><p>${esc(y_(C.lockP))}</p>
 <button class="go big" id="buy">${esc(y_(C.buy))}</button><p class="small">${esc(y_(C.buyNote))}</p></div>`;
+const PARTS=(e,i)=>{let k=0;const tot=e.parts.reduce((a,p)=>a+p.min,0)+4,N=e.parts.length+1;
+ return `<div class="pnav">${[...e.parts.map(p=>p.t),C.practise].map((t,q)=>`<button data-pt="${q+1}">${esc(y_(C.part(q+1)))} · ${esc(y_(t))}</button>`).join('')}</div><p class="small">${esc(y_(C.parts(N,tot)))}</p>`+
+ e.parts.map((p,q)=>{const h=`<div class="part" id="pt${q+1}"><span>${esc(y_(C.part(q+1)))}</span><b>${esc(y_(p.t))}</b><i>${esc(y_(C.mins(p.min)))}</i></div>`+e.sc.slice(k,k+p.n).map((s,j)=>scene2(s,k+j,i)).join('');k+=p.n;return h}).join('')};
 const ep=i=>{const e=EPS[i],[n,s]=score(i);return `<p><a class="lnk" href="#">${esc(y_(C.back))}</a></p>
 <h1><small>${esc(y_(C.epN(i+1)))}${i<FREE?' · '+esc(y_(C.free)):''}</small>${esc(y_(e.title))}</h1>
 ${e.recap?`<div class="recap"><b>${esc(y_(C.recap))}</b> ${esc(y_(e.recap))}</div>`:''}<p class="lead">${esc(y_(e.lead))}</p>
-${e.sc.map((s,k)=>scene2(s,k,i)).join('')}
+${e.parts?PARTS(e,i):e.sc.map((s,k)=>scene2(s,k,i)).join('')}
 ${e.rc?`<h2>${esc(y_(RCUI.h))}</h2><p class="lead">${esc(y_(e.rc.t))}</p><p>${esc(y_(RCUI.p))}</p><div class="rc"><video id="rcv" src="${e.rc.v}" playsinline muted preload="metadata"></video><div class="ring" id="rcr" hidden></div><div class="rcb" id="rcb" hidden></div></div><div class="dbar rcbar"><button class="go" id="rcgo">${esc(y_(RCUI.go))}</button><span class="small">${esc(y_(RCUI.src))}</span></div>`:''}
-<h2>${esc(y_(UI.drillT))}</h2><p>${esc(y_(UI.drillP))}</p>
+${e.parts?`<div class="part" id="pt${e.parts.length+1}"><span>${esc(y_(C.part(e.parts.length+1)))}</span><b>${esc(y_(C.practise))}</b><i>${esc(y_(C.mins(4)))}</i></div>`:''}<h2>${esc(y_(UI.drillT))}</h2><p>${esc(y_(UI.drillP))}</p>
 <div class="drill"><div class="art" id="dart" role="button" tabindex="0" aria-label="${esc(y_(UI.drillT))}"><svg id="dsvg" viewBox="0 0 320 180"></svg></div><div class="dbar"><div class="flags" id="flags"></div><span id="dres" aria-live="polite"></span><button class="go" id="dgo">${esc(y_(UI.start))}</button></div></div>
 <p><a class="lnk" href="3d.html">${esc(y_(C.d3))} ↗</a></p>
-<h2>${esc(y_(UI.words))}</h2><p>${esc(y_(UI.wordsP))}</p>
+${e.parts?`<h2>${esc(y_(C.hooksT))}</h2><ul class="hooks">${e.sc.filter(x=>x.hook).map(x=>`<li>${esc(y_(x.hook))}</li>`).join('')}</ul>`:''}<h2>${esc(y_(UI.words))}</h2><p>${esc(y_(UI.wordsP))}</p>
 <div class="words">${e.words.map(w=>`<div><b>${esc(w[0])}</b>${L==='en'?'':`<span>${esc(w[1])}</span>`}</div>`).join('')}</div>
 <h2>${esc(y_(UI.quiz))}</h2>
 ${e.quiz.map((q,k)=>{const a=(answers[i]||{})[k];return `<div class="q"><h3>${k+1}. ${esc(y_(q.q))}</h3><div class="choice">${q.o.map((o,j)=>{const c=a==null?'':j===q.a?'good':j===a?'bad':'';return `<button class="o ${c}" data-q="${i}-${k}" data-k="${j}" ${a!=null?'disabled':''}>${esc(y_(o))}</button>`}).join('')}</div></div>`}).join('')}
@@ -417,6 +433,7 @@ const route=()=>{clearInterval(drillTimer);const m=location.hash.match(/^#ep(\d)
  const o=$('own');if(o)o.onclick=()=>{OWN=true;put('own',true);route()};
  const by=$('buy');if(by)by.onclick=async()=>{by.disabled=true;try{if(!window.JaemiPay)throw 0;await JaemiPay.buy('course_driving',{lang:L==='en'?'en':'zh'})}catch(e){by.disabled=false;by.nextElementSibling.textContent=y_(C.buyNote)}};
  const f=$('ownoff');if(f)f.onclick=()=>{OWN=false;put('own',false);route()};
+ document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{const t=$('pt'+b.dataset.pt);if(t)t.scrollIntoView({behavior:'smooth'})});
  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{asked[b.dataset.ask]=+b.dataset.k;keep()});
  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const [e,k]=b.dataset.q.split('-').map(Number);(answers[e]=answers[e]||{})[k]=+b.dataset.k;save();keep()});};
 const keep=()=>{const y=window.scrollY;route();window.scrollTo(0,y)};
