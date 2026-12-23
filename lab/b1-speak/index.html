@@ -326,13 +326,15 @@ let SAYGEN=0;
 /* One silent mark per examiner turn (Jamie 23 Dec 09:05/12:00). A late mark from an older turn is recorded but never touches the current screen. */
 function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGens||new Set();if(G.has(turn))return;G.add(turn);window.__silentLines=G.size;if(turn===(window.__exTurn||turn))document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}))}
 function playUrls(urls,cb,gen,onFail){let k=0,done=false;const bad=()=>{if(done)return;try{onFail&&onFail()}catch(e){}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);/* Late events from audio that was already given up (Jamie 23 Dec 14:57) never reach the current turn. */a.onplay=()=>{if(!done&&curAudio===a&&(gen===undefined||gen===SAYGEN))document.dispatchEvent(new CustomEvent('talk',{detail:true}))};a.onended=()=>{if(!done&&curAudio===a)nx()};a.onerror=bad;
+ const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);/* Late events from audio that was already given up (Jamie 23 Dec 14:57) never reach the current turn. *//* Every signal is checked against THIS clip and generation (Jamie 23 Dec 18:00): a late error or rejected play() from an older clip does nothing. */
+  const live=()=>!done&&curAudio===a&&(gen===undefined||gen===SAYGEN);const failA=()=>{if(live())bad()};
+  a.onplay=()=>{if(live())document.dispatchEvent(new CustomEvent('talk',{detail:true}))};a.onended=()=>{if(live())nx()};a.onerror=failA;
   /* Watchdog (Jamie 23 Dec 12:00): play() that never settles, or audio that stops moving with no error or end, is a failure. */
-  let last=Date.now(),t=-1,moved=false;const wd=setInterval(()=>{if(done||curAudio!==a||(gen!==undefined&&gen!==SAYGEN)){clearInterval(wd);return}
+  let last=Date.now(),t=-1,moved=false;const wd=setInterval(()=>{if(!live()){clearInterval(wd);return}
    if(a.currentTime!==t){t=a.currentTime;if(t>0)moved=true;last=Date.now();return}
-   if(Date.now()-last>(moved?(window.__STALL_MS||5000):(window.__START_MS||8000))){clearInterval(wd);try{a.pause()}catch(e){}if(curAudio===a)curAudio=null;bad()}},500);
+   if(Date.now()-last>(moved?(window.__STALL_MS||5000):(window.__START_MS||8000))){clearInterval(wd);try{a.pause()}catch(e){}bad();if(curAudio===a)curAudio=null}},500); /* the watchdog's own failure counts once */
   a.addEventListener('ended',()=>clearInterval(wd));a.addEventListener('error',()=>clearInterval(wd));
-  a.play().catch(bad)};nx()}
+  const pr=a.play();if(pr&&pr.catch)pr.catch(failA)};nx()}
 /* Mock: the examiner's own voice only. Recorded line, else live voice in the same voice, else the words on screen with no sound.
    Never the device voice: it is a different person and sounded like a second examiner. */
 function mockSay(txt,who,cb,useTTS,pc){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';const gen=++SAYGEN;
@@ -1356,11 +1358,11 @@ function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L
  <div class="card">${jam(ZH?`你已經試咗頭兩課。${what}同之後嘅課堂、Topic、題庫同 AI 模擬試，要<b>報名</b>先用得。`:`You've tried the first two lessons. <b>Enrol</b> to open the whole course: all 12 lessons, Topic practice, the question bank and AI mock exams.`)}
  <ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>12 課逐句練：考官問 → 你答 → 即刻評分</li><li>六大 Conversation 題目 + 你自己嘅 Topic</li><li>AI 考官模擬試，做完話你知合唔合格同點改善</li></ul>
  ${beta?`<p style="margin-top:12px"><b>${'Beta 期間免費'+(until?`，到 ${until}`:'')}</b> · 唔使俾卡</p>`:off&&off.price?`<div class="tiles" style="margin-top:12px">
- <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} ${ZH?'一次過':'one-off'}</b><span>${(ZH?off.offer_note_zh:off.offer_note)?`<b>${esc(ZH?off.offer_note_zh:off.offer_note)}</b><br>`:''}${ZH?'唔係月費，買咗永久擁有':'Not a subscription: yours for good'}</span></div>
+ <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} ${ZH?'一次過':'one-off'}</b><span>${(ZH?off.offer_note_zh:off.offer_note)?`<b>${esc(ZH?off.offer_note_zh:off.offer_note)}</b><br>`:''}${ZH?'一次過付款，唔係月費。課程仍然提供期間，你可以繼續使用。':'One-off payment. No subscription. Access for as long as we offer this course.'}</span></div>
  <div class="tile"><span class="e" aria-hidden="true">🔒</span><b>安全付款</b><span>Apple Pay、Google Pay 或者銀行卡，經 Stripe 處理</span></div>
- <div class="tile"><span class="e" aria-hidden="true">🎁</span><b>${ZH?'第 3–12 課 + 完整模擬試':'Lessons 3–12 + full mock exams'}</b><span>${ZH?'Topic 準備、題庫同 AI 考官模擬試，買咗永久擁有。':'Topic practice, the question bank and the AI examiner mock, yours to keep.'}</span></div></div>`:''}
+ <div class="tile"><span class="e" aria-hidden="true">🎁</span><b>${ZH?'第 3–12 課 + 完整模擬試':'Lessons 3–12 + full mock exams'}</b><span>${ZH?'Topic 準備、題庫同 AI 考官模擬試。':'Topic practice, the question bank and the AI examiner mock.'}</span></div></div>`:''}
  ${off&&off.test&&(off.test_note||off.test_note_zh)?`<div class="status" style="margin-top:12px">🧪 <b>${esc(ZH?(off.test_note_zh||off.test_note):(off.test_note||off.test_note_zh))}</b></div>`:''}
- ${off&&off.price&&!beta?`<p class="mute" style="font-size:14px;margin-top:10px"><a href="/education/course-terms/" target="_blank" rel="noopener">${ZH?'條款同退款':'Terms and refunds'} ↗</a></p>`:''}
+ ${off&&off.price&&!beta?`<p class="mute" style="font-size:14px;margin-top:10px"><a href="${ZH?'/education/zh/course-terms/':'/education/course-terms/'}" target="_blank" rel="noopener">${ZH?'條款同退款':'Terms and refunds'} ↗</a></p>`:''}
  <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':off&&off.price?`${esc(off.price)} 報名 ▶`:'報名 ▶'}</button></div></div>`;
  $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href});if(r&&r.entitled){ENR.has=true;await loadPaid();route()}}catch(e){}finally{if(b.isConnected)b.disabled=false}}}
 window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
