@@ -67,7 +67,7 @@ a{color:var(--mint)}
 .hero h2{font-size:28px;margin:4px 0}.hero .lead{font-size:18px;margin:6px 0 14px}
 .path{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:14px 0}.path>div{flex:1;max-width:150px;border-radius:16px;padding:12px 6px;background:#fff;border:1px solid #E3E8F2}.path .e{font-size:32px;display:block}.path b{font-size:15px}.path i{align-self:center;font-style:normal;color:#9AA6BF}
 .apbar{height:5px;background:#E3E8F2;border-radius:5px;overflow:hidden;margin:4px 0 10px}.apbar i{display:block;height:100%;width:0;background:#5BE49B;transition:width linear}
-.iaud{margin:12px 0 4px}.iaud details{margin-top:6px}.iaud summary{cursor:pointer;color:var(--blue);font-size:15px}.aprow{display:flex;justify-content:flex-end;margin-bottom:4px}.aprow button{padding:6px 14px;font-size:15px;min-height:36px}
+.iaud{margin:12px 0 4px}.hlisten{margin:8px 0 2px}.hlisten button{width:100%}.iaud details{margin-top:6px}.iaud summary{cursor:pointer;color:var(--blue);font-size:15px}.aprow{display:flex;justify-content:flex-end;margin-bottom:4px}.aprow button{padding:6px 14px;font-size:15px;min-height:36px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 4px}.chips span{background:#FFF6E0;border-radius:999px;padding:6px 12px;font-size:15px}
 
 .en{font:700 clamp(20px,4vw,26px)/1.35 var(--disp);margin:8px 0;color:var(--ink)}
@@ -502,6 +502,7 @@ function home(){VIEW='home';
  <div class="stats"><div><span>📚</span><b>${done}/${LESSONS.length}</b><small>${ZH?'課練好':'lessons done'}</small></div><div><span>📝</span><b>${P.topic&&P.topic.best>=70?'✓':P.topic?P.topic.best+'%':'—'}</b><small>Topic</small></div><div><span>🏆</span><b>${last?(last.verdict==='practice'?(ZH?'練習':'Practice'):last.grades||last.score+'%'):'—'}</b><small>${ZH?'模擬試':'Mock'}</small></div></div>
  ${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lessons</b> have questions you haven't said out loud yet. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
  <div class="row" data-stay>${cta}</div>
+ <div class="hlisten"><button class="sec" id="hintro" type="button" aria-pressed="false">🔊 ${ZH?'聽課程介紹（44 秒）':'Listen to the course introduction (43 s)'}</button></div>
  <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · <a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · <a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a></p></div>
  ${grp(ZH?'1 · 基本功：考官最常問嘅句式':'1 · Basics: the patterns examiners use most',LESSONS.filter(l=>l.id[0]==='l'))}
  ${grp(ZH?'2 · 六大 Conversation 題目':'2 · The six Conversation subjects',LESSONS.filter(l=>l.id[0]==='c'),`<a class="lt" href="#bank"><span class="li" aria-hidden="true">🎲</span><span class="lx"><span class="ln">${ZH?'隨時練':'Any time'}</span><b>${ZH?'題庫隨機練':'Random question practice'}</b><span class="ls">${ZH?`${bankN} 條考官問題 · 每次抽唔同`:`${bankN} examiner questions · different every time`}</span></span><span class="lst"></span></a>`)}
@@ -510,13 +511,15 @@ function home(){VIEW='home';
  <a class="lt" href="#mock"><span class="li" aria-hidden="true">🏆</span><span class="lx"><span class="ln">${ZH?'約 10 分鐘':'About 10 min'}</span><b>${ZH?'全真模擬試':'Full mock test'}</b><span class="ls">${ZH?'AI 考官 · 每次題目唔同 · 話你知合唔合格':'AI examiner · new questions every time · pass or not, and why'}</span></span><span class="lst">${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='near'?'y':'r'}">${last.verdict==='practice'?(ZH?'練習':'Practice'):last.grades||last.score+'%'}</span>`:''}</span></a>
  ${P.mocks.length?`<a class="lt" href="#history"><span class="li" aria-hidden="true">📈</span><span class="lx"><span class="ln">${ZH?`做過 ${P.mocks.length} 次`:`${P.mocks.length} taken`}</span><b>${ZH?'我嘅模擬試紀錄':'My mock results'}</b><span class="ls">${ZH?'每次成績同要改善嘅地方':'Every grade and what to improve'}</span></span><span class="lst"></span></a>`:''}
  </div></section>`;
+ {const hp=$('#hintro');if(hp){const lbl=()=>{const on=INTRO_AUD&&!INTRO_AUD.paused;hp.setAttribute('aria-pressed',on);hp.textContent=on?(ZH?'⏸ 暫停介紹':'⏸ Pause the introduction'):'🔊 '+(ZH?'聽課程介紹（44 秒）':'Listen to the course introduction (43 s)')};
+  hp.onclick=()=>{if(!INTRO_AUD){INTRO_AUD=new Audio('audio/intro/intro-'+(ZH?'zh':'en')+'.mp3')}INTRO_AUD.onended=INTRO_AUD.onpause=INTRO_AUD.onplay=()=>{if($('#hintro'))lbl()};if(INTRO_AUD.paused){try{speechSynthesis.cancel()}catch(e){}INTRO_AUD.play().catch(()=>{})}else INTRO_AUD.pause()}}}
  const hs=$('#hset');if(hs)hs.onclick=e=>{e.preventDefault();settingsSheet()};
 }
 
 /* ---------- intro ---------- */
 let AUTO=false,autoT=null;
 /* Spoken course introduction (Jaemi OK'd the samples 23 Dec): English = Tamsin, Cantonese = Chloe Chan (ElevenLabs). Never autoplays. */
-let INTRO_AUD=null;addEventListener('hashchange',()=>{if(INTRO_AUD&&location.hash.slice(1)!=='intro'){INTRO_AUD.pause();INTRO_AUD=null}});
+let INTRO_AUD=null;addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(INTRO_AUD&&h!=='intro'&&h!=='home'&&h!==''){INTRO_AUD.pause();INTRO_AUD=null}});
 const INTRO_TXT={en:"Preparing for the Trinity B1 speaking and listening test, but worried about being asked a question in English? Start with familiar situations. Learn what the question means, use a simple sentence pattern to give your own answer, then practise follow-up questions and a natural conversation. For example, ‘How long have you lived in the UK?’ You could answer, if true, ‘I've lived in the UK since March.’ No need to memorise a script. In twelve lessons, practise the six conversation subjects, prepare your own topic and try an AI mock examiner. If you need B2, check the difference between the levels; the B2 course is in development. Try lesson one first.",
  zh:"準備考 Trinity B1 英文口試，但一聽到考官問問題就緊張？唔使一開始就講好長嘅英文。我哋會由你熟悉嘅日常生活開始，教你聽懂問題、用簡單句式組織自己嘅答案，再慢慢練習追問同自然對話。例如考官問：How long have you lived in the UK? 你可以按自己嘅情況答：I've lived in the UK since March. 唔使死背答案。十二課入面，你會練六大對話題目、自己準備 Topic，同埋同 AI 考官做模擬練習。想考 B2？先了解兩個程度有咩分別，B2 課程籌備中。你可以先試第一課，睇吓我哋嘅學習方法啱唔啱你。"};
 function intro(){let i=0;VIEW='intro';AUTO=false;const stop=()=>{clearTimeout(autoT);autoT=null};const draw=()=>{stop();const c=INTRO[i];
