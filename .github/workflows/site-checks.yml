@@ -39,6 +39,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Driving mock keeps the right answer and reason after shuffling (first try and retry)
         run: node .github/scripts/check_mock_answers.cjs
+      - name: Driving paid episodes load safely (success, empty, malformed, 403, network, retry)
+        run: node .github/scripts/check_driving_loader.cjs
       - name: Every page must fit 360, 390, 820, 1366 and 1920 px screens
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
