@@ -155,3 +155,9 @@ test("tester reset: a reviewer with given access can make the account new to tes
   env._ledger.db.prepare("UPDATE orders SET test = 0 WHERE id = ?").run(s.id);
   assert.equal((await call("POST", "/v1/uat/fresh", { auth: t, json: { course: "b1" } })).body.error, "real_order");
 });
+
+test("/v1 says whether the test key really works (one read-only call)", async () => {
+  const env = makeEnv(UAT), call = caller(env);
+  const s = (await call("GET", "/v1")).body.setup;
+  assert.equal(s.stripe_test_key, true); assert.equal(s.stripe_test_key_works, true); assert.equal(s.stripe_test_mode, false);
+});
