@@ -1,0 +1,127 @@
+{
+ "id": "write-better-ai-prompts-before-after",
+ "category": "ai-and-tech",
+ "slug": "write-better-ai-prompts-before-after",
+ "intent": "Write a clearer AI prompt for an everyday task using a five-part template",
+ "jurisdiction": [
+  "Global"
+ ],
+ "goal": "Use a five-part prompt and check the AI answer before relying on it",
+ "modified": "2026-12-23",
+ "author": "Jaemi N.",
+ "sources": [
+  {
+   "id": "write-better-a-s1",
+   "title": "10032626 prompt engineering best practices for chatgpt",
+   "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+   "authority": "help.openai.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "write-better-a-s2",
+   "title": "Evaluate copilot output for clarity accuracy tone and coverage",
+   "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/evaluate-copilot-output-for-clarity-accuracy-tone-and-coverage",
+   "authority": "support.microsoft.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "write-better-a-s3",
+   "title": "Get started writing prompts in microsoft 365 copilot",
+   "url": "https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot",
+   "authority": "support.microsoft.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  }
+ ],
+ "claim_ids": [],
+ "locales": {
+  "en": {
+   "title": "How to write a good AI prompt: five steps",
+   "description": "Five steps to write better AI prompts for everyday tasks, including Council Tax letters, quotes and emails. Copy the templates and check the answers.",
+   "h1": "How to write a good AI prompt: five steps",
+   "lead": "A good AI prompt explains the task, the situation, the information to use, the result you need and how the result should be checked. You don't need special commands or fluent English. Most people can improve an answer in under two minutes by adding one missing detail rather than starting again. Start with a real job you need to do, such as understanding a confusing letter, comparing quotes or writing a polite reply. Keep sensitive details out and verify important facts yourself.",
+   "body_html": "<h2>Key facts</h2><ul><li>Prompts are instructions or questions; you can write them in everyday English or your preferred language.</li><li>Provide enough relevant context to avoid a generic answer, but not private information the assistant does not need.</li><li>Specify the output: a short email, a table of figures, a simple explanation, or numbered actions.</li><li>Treat the first answer as a draft. Follow up to improve it, as explained in <a href=\"https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt\">OpenAI's prompt guidance</a>.</li><li>Ask a chatbot to separate confirmed facts from unknowns. A confident answer is not proof. <a href=\"https://support.microsoft.com/en-us/microsoft-365-copilot/evaluate-copilot-output-for-clarity-accuracy-tone-and-coverage\">Microsoft's Copilot output evaluation guide</a> explains why you should review generated content before acting.</li></ul><h2>Who this guide is for</h2><p>Anyone who has tried ChatGPT, Gemini, Claude or Copilot and received vague or confusing replies. It also works if you are learning English, supporting a family member or changing career. The exact tools and available sources differ by assistant, account and settings; the method applies even if the tool cannot search the web or open files.</p><h2>Step 1: Write one sentence describing a successful outcome</h2><p>Start with what you want to have at the end, not what the tool is supposed to be. “You're an expert” is not a task. “Help me draft a polite email asking my broadband provider to rearrange a missed engineer appointment” is a task. If there are two jobs, do the first before starting the second, particularly when accuracy matters. For a complicated Council Tax letter, first ask for an explanation, then ask for a draft response after checking the original letter yourself.</p><h2>Step 2: Add the minimum necessary background</h2><p>Explain why the answer matters and what has already happened. For a broadband complaint, whether you want an apology, a new appointment or a refund changes the wording. You can give the invented example of a missed morning appointment without sharing your actual account number or address. Say what you already tried. If you need language support, tell the assistant to explain difficult terms in plain English or natural Cantonese. The assistant does not need a complete account history just to help you write a message.</p><h2>Step 3: Give the source or facts to use</h2><p>Paste a small, non-identifying excerpt, a fictional practice example or a public official link. If an answer depends on facts you supply, ask the assistant to use those and identify anything missing. If it cannot read a link, ask it to say so, rather than pretending it opened the page. This is especially useful for official notices: keep the original available and check what the issuer actually wrote. Do not ask a chatbot to decide immigration eligibility, confirm a debt or tell you to ignore a letter based only on a short extract.</p><h2>Step 4: Describe the format and audience</h2><p>What should the answer look like? For an email, specify tone and approximate length. For a quote comparison, ask for costs side by side and for assumptions. For a beginner learning English, ask for two short natural sentences and a pronunciation practice suggestion, rather than a grammar lecture. Microsoft's <a href=\"https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot\">prompt-writing guide</a> also discusses giving the goal, background, input source and desired response.</p><h2>Step 5: Build in a check before you act</h2><p>Ask for a short list of missing information and calculations. A tool's second review can catch an obvious gap, but it is not independent proof; compare it yourself with the original. Never send a generated email until you check its recipient and promises. If you are making a payment, approving a quotation or responding to an authority, verify details directly before taking action.</p><p>Copy this template:</p><p>&gt; TASK: [What I need to achieve].</p><p>&gt; BACKGROUND: [Who I am helping, why, what has already happened. Omit personal identifiers.]</p><p>&gt; INPUT: [Only the safe facts or public source needed].</p><p>&gt; OUTPUT: [Format, length, language, tone and audience].</p><p>&gt; CHECK: Use only the supplied facts unless you can verify an official source. Mark unknowns, show calculations, flag anything I must verify and ask at most two useful questions before proceeding if necessary.</p><h2>Real-life practice: fictional examples you can try now</h2><ol><li>Council Tax letter. Weak prompt: “What does this letter mean?” Better prompt:</li></ol><p>&gt; My fictional Council Tax letter says “please contact us by 14 February to discuss an outstanding balance”; no amount or account details are provided. Explain the phrase in simple English and Cantonese. Create a three-step action checklist and two questions for the council. Do not tell me I owe money, assume it is fraudulent or invent a payment date. Mark the deadline in bold and tell me what to confirm from the original.</p><p>A satisfactory answer distinguishes a deadline to contact the council from a payment due date, notes that the amount is unknown and recommends checking contact details independently. Read the actual letter yourself and use the council's official website; do not automatically call a number suggested by a chatbot.</p><ol><li>Rental quote. Weak prompt: “Is this flat cheaper?” Better:</li></ol><p>&gt; Two fictional rental options: A is £1,000 per month plus £120 estimated monthly utilities; B is £1,080 monthly with utilities included. Assume 12 months and no other charges. Calculate each monthly and annual cost, show the difference, list what isn't included and give three questions to ask each landlord. Do not claim either is legally suitable.</p><p>Your manual check: A = £1,120 monthly × 12 = £13,440; B = £1,080 monthly × 12 = £12,960. Difference = £480 annually. If A's utility estimate changes, so does the comparison. Ask whether all utilities really are included, whether usage limits apply, and what other fees or deposits exist.</p><ol><li>Learning English. Prompt:</li></ol><p>&gt; I want to practise telling a neighbour that I cannot attend a Saturday event. Give me a friendly, everyday British English reply of no more than two sentences. Explain one useful phrase in Cantonese, then ask me to write my own answer. Correct only errors that affect meaning or naturalness; don't invent the reason I cannot come.</p><p>A possible model sentence is “Thanks for inviting me! I’m sorry I can't make it this Saturday.” Now try your own response. Ask the assistant what changes sound more natural and why.</p><h2>Improve the answer without rewriting the prompt</h2><p>If the first response is too long, say “Keep the three key actions; remove background I already know.” If a table has an unexplained number, say “Show the calculation and identify its input.” If a fact seems suspicious, say “Which source supports that specific claim? If you cannot verify it, mark it unverified.” Keep the parts that are already correct. When changing topic altogether, start a fresh conversation so earlier constraints do not confuse the new task.</p><h2>Common mistakes</h2><ol><li>Asking a vague question with no purpose, context or desired format.</li><li>Copying the whole document, including identifiers, when one line is enough.</li><li>Using “best” without defining budget, timing, comparison criteria or audience.</li><li>Asking a chatbot to invent details to make an answer sound complete.</li><li>Assuming a long or confident answer is necessarily accurate.</li><li>Sending the first email draft unedited, especially with incorrect dates or refund demands.</li></ol><h2>Checklist before you rely on the answer</h2><ol><li>[ ] My task has one clear outcome.</li><li>[ ] Background and source are necessary and safe.</li><li>[ ] Requested format, tone and language are clear.</li><li>[ ] Unknown information is identified rather than guessed.</li><li>[ ] Dates, prices and figures match the original or independently verified sources.</li><li>[ ] I checked promises, recipients and attachments before taking action.</li></ol><h2>Useful English</h2><ul><li>“Use only the information I supplied.” (Restrict the answer to the provided facts.)</li><li>“Show your calculation.” (Explain how a figure was arrived at.)</li><li>“Flag any assumptions.” (List anything that has been taken for granted.)</li><li>“Please rewrite in plain English.” (Use straightforward language.)</li><li>“Do not make up missing details.” (Leave unknown information unresolved.)</li></ul><h2>Related guides</h2><ul><li><a href=\"/education/topics/ai-and-tech/write-customer-updates-with-chatgpt/\">Write a customer update with ChatGPT without overpromising</a></li><li><a href=\"/education/topics/ai-and-tech/spot-scams/\">Spot scam texts, emails and calls, including AI fakes</a></li><li><a href=\"/education/topics/ai-and-tech/ai-for-everyday-life/\">AI for everyday tasks: 10 prompts to try</a></li></ul><h2>Official sources</h2><p>Official pages opened and read 23 December 2026: <a href=\"https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt\">OpenAI prompt best practices</a>; <a href=\"https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot\">Microsoft prompt guide</a>; <a href=\"https://support.microsoft.com/en-us/microsoft-365-copilot/evaluate-copilot-output-for-clarity-accuracy-tone-and-coverage\">Microsoft accuracy and output evaluation</a>.</p><p>Try the five-step template with one low-risk task today; check every output fact yourself.</p>",
+   "faqs": [
+    {
+     "q": "Do I need to write long prompts?",
+     "a": "No. One well-defined task may be enough; add context when the result would otherwise be ambiguous."
+    },
+    {
+     "q": "Can I prompt in Cantonese?",
+     "a": "Yes, if your chosen assistant supports it. Ask for natural Hong Kong Traditional Chinese and keep essential official English terms so you can recognise them on forms."
+    },
+    {
+     "q": "Should I always request web sources?",
+     "a": "For current official rules, fees, eligibility and deadlines, verify the actual authoritative source. If the chatbot has no browsing capability, take its suggestions as leads for your own research."
+    },
+    {
+     "q": "Is the same prompt suitable for every chatbot?",
+     "a": "The principle is reusable, but features and data access vary. Tell each assistant what it may use; don't assume one has the same search or file-reading tools as another."
+    },
+    {
+     "q": "What if my answer keeps being wrong?",
+     "a": "Simplify the task, remove ambiguous instructions, provide a safe example with a known correct answer, and verify the result. If errors persist, stop relying on it for that task."
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/ai-and-tech/write-customer-updates-with-chatgpt/",
+     "label": "Write a customer update with ChatGPT without overpromising"
+    },
+    {
+     "path": "topics/ai-and-tech/spot-scams/",
+     "label": "Spot scam texts, emails and calls, including AI fakes"
+    },
+    {
+     "path": "topics/ai-and-tech/ai-for-everyday-life/",
+     "label": "AI for everyday tasks: 10 prompts to try"
+    }
+   ]
+  },
+  "zh": {
+   "title": "點寫好 AI Prompt？五格範本，即學即用",
+   "description": "用五格 Prompt 範本處理英國生活信件、租屋報價、電郵同學習，附實例、驗算同常見錯誤。學識叫 AI 交出可以驗證嘅答案。",
+   "h1": "點寫好 AI Prompt？五格範本，即學即用",
+   "lead": "好 Prompt（提示指令）有五格：目標、背景、資料、輸出同核對。唔使識寫程式，亦唔使英文好叻。先揀一件你真係要做嘅事，例如睇明一封信、比較兩份報價、寫封禮貌嘅電郵，跟住加返欠缺嘅資料。敏感資料唔需要提供；重要答案要自行同原文件核對。",
+   "body_html": "<h2>重要要點</h2><ul><li>用日常語言講清楚想做乜就得。</li><li>少量而有用嘅背景通常比一大堆資料好；唔好上載無關私隱。</li><li>指定格式：一封短信、價錢比較表、淺白解釋，或者逐步清單。</li><li>初稿未必最好，睇完再修正。可參考 <a href=\"https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt\">OpenAI 官方 Prompt 指引</a>。</li><li>請 AI 標示未確認事項，但唔可以將 AI 自我審查當成獨立證據；<a href=\"https://support.microsoft.com/en-us/microsoft-365-copilot/evaluate-copilot-output-for-clarity-accuracy-tone-and-coverage\">Microsoft 官方輸出核對指引</a>亦建議先核對再使用。</li></ul><h2>適合邊啲人？</h2><p>試過 ChatGPT、Gemini、Claude、Copilot，發現答得太籠統？又或者想學英文、幫家人處理生活事務、轉行？都可以用呢個方法。不同工具、帳戶同設定支援嘅功能有異，唔好預設每個助手都識上網或讀文件。</p><h2>第一步：寫一句清楚目標</h2><blockquote><p>「你係專家」唔係一個任務。「幫我寫封禮貌電郵畀寬頻公司，要求重新安排失約嘅工程師預約」先叫具體任務。如果一封 Council Tax 信你未明，就先請 AI 解釋，再自己核對原文，最後先叫佢擬回覆，唔好一次做晒三樣嘢。</p></blockquote><h2>第二步：加最少必要背景</h2><p>解釋點解要做、之前發生過乜。你想對方道歉、重約，定退款？語氣同內容自然唔同。例如工程師冇嚟，描述情況就夠，唔使分享戶口號碼或真實住址。曾試過聯絡客服可以交代；需要語言支援則指定淺白英文或香港廣東話。唔需要將成段戶口歷史俾 AI。</p><h2>第三步：提供資料來源</h2><p>只貼一段已去除可識別個人資料嘅文字、自作例題或公開官方連結。要求 AI 只按你提供嘅事實回答；欠資料就講明。如果助手開唔到網址，要佢承認，唔好扮睇過。涉及移民資格、正式債務或政府通知，自己保存原件同核實正式資料，唔好靠節錄就自行判定或放棄回覆。</p><h2>第四步：指定形式同讀者</h2><p>電郵要指定語氣、字數。報價比較要有各項收費同假設。英文初學者可以要求兩句生活化英文加解釋，而唔係一篇文法理論。<a href=\"https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot\">Microsoft 官方 Copilot Prompt 指引</a>亦有講到目標、背景、來源同你期待嘅回應。</p><h2>第五步：核對先採取行動</h2><p>要求列出未知事項同數字計法。AI 二次檢查可能搵到疏漏，但仍然要自己對原文件。寄信前檢查收件人同承諾內容；涉及付款、租約、政府回覆更要查清楚先做。</p><p>複製範本：</p><p>&gt; 目標：我想做到［具體目標］。</p><p>&gt; 背景：［點解要做、幫邊個、已經做過乜；唔含私隱］。</p><p>&gt; 資料：［必要、無敏感資料嘅事實或公開來源］。</p><p>&gt; 輸出：［格式、長度、語言、語氣、讀者］。</p><p>&gt; 核對：只用我提供嘅事實，除非有已核實官方來源。標記未知事項，列出計法同我要自行確認嘅事；有需要先問最多兩條關鍵問題。</p><h2>三個生活例題：即刻試</h2><ol><li>Council Tax（市政稅）信件。 唔好淨係問「封信點解？」試下：</li></ol><p>&gt; 一封虛構 Council Tax 信寫「please contact us by 14 February to discuss an outstanding balance」，並冇金額或戶口資料。請用簡單英文同廣東話解釋，畀三步行動清單同兩條問 council 嘅問題。唔好假設我欠款、係騙案或者要喺嗰日付款。將聯絡限期用粗體顯示，講明我要查原信邊啲資料。</p><p>答案應分清聯絡限期同付款限期，指出金額未知，提醒自行經 council 官方網站核實聯絡方法。唔好直接用 AI 建議嘅電話號碼。</p><ol><li>租屋報價。 試下：</li></ol><p>&gt; 虛構租屋 A 每月 £1,000，水電估計 £120；B 每月 £1,080 包水電。假設租 12 個月，沒有其他收費。列每月同全年成本、差價、未包括事項，同各三條問業主嘅問題。唔好就任何租約合規作結論。</p><p>自己驗算：A＝£1,120 × 12＝£13,440；B＝£1,080 × 12＝£12,960，相差 £480 一年。A 水電估算一變，差價就變。要問清包邊啲水電、有冇用量上限、另外有冇費用或按金。</p><ol><li>學生活英文。 試下：</li></ol><p>&gt; 練習同鄰居講我星期六出席唔到聚會。畀兩句自然英式英文，友善簡單；用廣東話解一個常用短語，再叫我自己答。只修正影響意思或自然度嘅錯誤，唔好捏造我不出席嘅原因。</p><p>示範：「Thanks for inviting me! I’m sorry I can't make it this Saturday.」即係「多謝邀請！唔好意思星期六我嚟唔到。」跟住自己再試一個版本，問 AI 點樣改自然啲同點解。</p><h2>點改善第一個答案？</h2><p>太長：「保留三個關鍵行動，刪走我已經知嘅背景。」數字唔明：「展示計法同原始數據。」可疑事實：「邊個來源支持呢項說法？核實唔到請標示未確認。」準確嘅部分就保留。如果係全新話題，開新對話避免之前要求影響新任務。</p><h2>常見錯誤</h2><ol><li>淨係講大概方向，冇實際目標同形式。</li><li>一小段已足夠，但將成份有私隱嘅文件上載。</li><li>問邊樣最好，但冇定預算、時間、對象同衡量準則。</li><li>叫 AI 補作未知資料。</li><li>答得長、自信就當啱。</li><li>未對日期、姓名同退款要求就寄初稿。</li></ol><h2>使用答案前清單</h2><ol><li>[ ] 目標清楚。</li><li>[ ] 背景、來源必要而安全。</li><li>[ ] 語言、語氣、格式指定好。</li><li>[ ] 未知事項冇被亂補。</li><li>[ ] 日期、價錢、數字同原文件或獨立官方來源吻合。</li><li>[ ] 行動前查收件人、附件、承諾。</li></ol><h2>實用英文</h2><ul><li>Use only the information I supplied.（只用我提供嘅資料。）</li><li>Show your calculation.（展示計法。）</li><li>Flag any assumptions.（標示假設。）</li><li>Please rewrite in plain English.（改用淺白英文。）</li><li>Do not make up missing details.（唔好作欠缺資料。）</li></ul><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/ai-and-tech/write-customer-updates-with-chatgpt/\">用 ChatGPT 寫客戶更新，唔好唔覺意承諾咗</a></li><li><a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）</a></li><li><a href=\"/education/zh/topics/ai-and-tech/ai-for-everyday-life/\">用 AI 處理日常：10 個即用提示</a></li></ul><h2>官方資料</h2><p>2026 年 12 月 23 日已打開及閱讀：<a href=\"https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt\">OpenAI Prompt 指引</a>、<a href=\"https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot\">Microsoft Prompt 入門</a>、<a href=\"https://support.microsoft.com/en-us/microsoft-365-copilot/evaluate-copilot-output-for-clarity-accuracy-tone-and-coverage\">Microsoft 答案質量核對</a>。</p><p>今日揀一件低風險小事，複製五格範本，完成後自己核對。</p>",
+   "faqs": [
+    {
+     "q": "Prompt 越長越好？",
+     "a": "唔係，簡單清楚已足夠時唔使加字；有歧義先補背景。"
+    },
+    {
+     "q": "可唔可以用廣東話？",
+     "a": "工具有支援就可以。要求香港繁體中文同自然廣東話，保留表格上會見到嘅官方英文名稱。"
+    },
+    {
+     "q": "每次都要 AI 搵網頁？",
+     "a": "現行規則、收費、資格同限期要查官方來源；冇瀏覽能力嘅助手只可以提供搜尋線索。"
+    },
+    {
+     "q": "同一句可唔可以用喺所有 AI？",
+     "a": "基本原則可以，但各工具可用資料同功能有異，要指定准用來源。"
+    },
+    {
+     "q": "一直答錯點算？",
+     "a": "簡化任務、刪含糊指令，畀自己知正確答案嘅假例題再驗證；仍然錯就唔好用佢做嗰類任務。"
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/ai-and-tech/write-customer-updates-with-chatgpt/",
+     "label": "用 ChatGPT 寫客戶更新，唔好唔覺意承諾咗"
+    },
+    {
+     "path": "topics/ai-and-tech/spot-scams/",
+     "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+    },
+    {
+     "path": "topics/ai-and-tech/ai-for-everyday-life/",
+     "label": "用 AI 處理日常：10 個即用提示"
+    }
+   ]
+  }
+ }
+}
