@@ -161,7 +161,9 @@ const testEnv = (env) => ({ ...env, STRIPE_SECRET_KEY: env.STRIPE_TEST_SECRET_KE
 const isTestId = (id) => /^cs_test_/.test(String(id || ""));
 // A UAT order (o.test) is refunded with the test key; a Checkout Session id tells confirm which key to use.
 const envForOrder = (env, o) => (o && (o.test === 1 || o.test === true || (o.test === undefined && isTestId(o.id))) && env.STRIPE_TEST_SECRET_KEY ? testEnv(env) : env);
-export const previewHash = (email) => sha256hex("jaemi-preview|" + String(email || "").toLowerCase().trim());
+// Gmail ignores dots and +tags, so kenny.kc@ and kennykc@ are the same inbox: hash the canonical form.
+const canonEmail = (e) => { const [u, d] = String(e || "").toLowerCase().trim().split("@"); return d === "gmail.com" || d === "googlemail.com" ? u.split("+")[0].replace(/\./g, "") + "@gmail.com" : String(e || "").toLowerCase().trim(); };
+export const previewHash = (email) => sha256hex("jaemi-preview|" + canonEmail(email));
 /* Private tester link (Jaemi 23 Dec 2026: test as a brand-new customer). The link carries a long random token; only
    its salted hash is in the repo (UAT_INVITE_SHA256). It works until UAT_INVITE_UNTIL, for at most UAT_INVITE_MAX
    accounts. A verified account that opens the course with it joins the test group (KV tester:<uid>, which ends on
@@ -174,19 +176,21 @@ function inviteValid(env, tok) {
   return String(env.UAT_INVITE_SHA256 || "").split(/[\s,;]+/).filter(Boolean).includes(inviteHash(tok));
 }
 async function inTestGroup(env, user, tok) {
-  if (!user && inviteValid(env, tok)) return true; // not signed in yet: show the test offer so they can sign up
-  if (!user || !user.email || !user.verified) return false;
-  const hs = String(env.PREVIEW_EMAIL_SHA256 || "").split(/[\s,;]+/).filter(Boolean);
-  if (hs.includes(previewHash(user.email))) return true;
-  if (await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: true })) return true;
+  if (!user) return inviteValid(env, tok); // not signed in yet: show the test offer so they can sign up
   if (env.JPAY && (await env.JPAY.get("tester:" + user.uid))) return true;
+  if (user.email && user.verified) {
+    const hs = String(env.PREVIEW_EMAIL_SHA256 || "").split(/[\s,;]+/).filter(Boolean);
+    if (hs.includes(previewHash(user.email))) return true;
+    if (await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: true })) return true;
+  }
+  // The private link is the gate here (test mode only), so an account whose email isn't confirmed yet can join too.
   if (!inviteValid(env, tok) || !env.JPAY) return false;
   const L = ledger(env), max = Math.min(100, Math.max(1, parseInt(env.UAT_INVITE_MAX || "20", 10) || 20));
   const end = Date.parse(env.UAT_INVITE_UNTIL + "T23:59:59Z"), ttl = Math.max(60, Math.ceil((end - Date.now()) / 1000));
   const c = await L.take({ key: "uat:invite:" + inviteHash(tok).slice(0, 16), limit: max, ttl_s: ttl + 86400 * 30 });
   if (!c.ok) return false;
-  await env.JPAY.put("tester:" + user.uid, JSON.stringify({ email: user.email, at: new Date().toISOString() }), { expirationTtl: ttl });
-  await L.log({ actor: "user:" + user.uid, type: "uat.tester.joined", target: user.email, data: { via: "tester link", n: c.n, max } });
+  await env.JPAY.put("tester:" + user.uid, JSON.stringify({ email: user.email || null, at: new Date().toISOString() }), { expirationTtl: ttl });
+  await L.log({ actor: "user:" + user.uid, type: "uat.tester.joined", target: user.email || user.uid, data: { via: "tester link", n: c.n, max } });
   return true;
 }
 // The offer as this person sees it: {o, st, uat, test}. null when the course has no offer at all.
