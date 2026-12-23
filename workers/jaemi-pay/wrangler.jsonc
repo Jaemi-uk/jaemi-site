@@ -27,14 +27,17 @@
     // itself (public repo). Turned on at that person's first verified sign-in; afterwards managed in admin > Look up.
     "REVIEWER_EMAIL_SHA256": "008dadeaea58b103f1734728e8d156a7a42af5edabe4b37bcae5709b1cdd50e0",
     "REVIEWER_COURSES": "driving",
+    // A mock must last at least this many seconds to count as complete (0 = off; the other rules still apply).
+    "MOCK_MIN_SECS": "0",
     // Azure Speech (examiner voice). The key is the secret AZURE_SPEECH_KEY.
     "AZURE_SPEECH_REGION": "uksouth",
     // Course terms page. Checkout shows the required consent tick only when this is set; one-off sales stay
     // paused until it is. Set it here (a deploy replaces variables set in the dashboard).
     "TERMS_URL": "https://jaemispace.com/education/course-terms/",
+    "TERMS_URL_ZH": "https://jaemispace.com/education/zh/course-terms/",
     // UAT on Stripe TEST mode (no real money): the test group (salted hashes below + anyone with the reviewer tick)
     // can buy these courses while they are closed to everyone else. Needs the secret STRIPE_TEST_SECRET_KEY (sk_test_).
-    "UAT_OFFERS": "{\"b1\": {\"product\": \"course_b1\", \"name\": \"B1 Speaking Course\", \"amount\": 1999, \"includes\": \"Lessons 3–12 and the full mock exams, yours to keep\", \"includes_zh\": \"第 3 至 12 堂同完整模擬考試，永久擁有\", \"start\": \"#l3\", \"start_label\": \"Start Lesson 3\", \"start_label_zh\": \"開始第 3 堂\"}}",
+    "UAT_OFFERS": "{\"b1\": {\"product\": \"course_b1\", \"name\": \"B1 Speaking Course\", \"amount\": 1999, \"image\": \"/assets/email/jamcat-wave.png\", \"includes\": \"Lessons 3–12 · 200+ exam questions · AI mock exams with marks\", \"includes_zh\": \"第 3 至 12 堂 · 200 多條考官問題 · AI 模擬考試連評分\", \"start\": \"#l3\", \"start_label\": \"Start Lesson 3\", \"start_label_zh\": \"開始第 3 堂\"}}",
     // Private tester link: only the salted hash of its token is here. Works until the date, for at most 20 accounts.
     "UAT_INVITE_SHA256": "2555c602383a23067ce1f6e7cd757b3c3af7a03eff41ef33e1ba9f39ab963d61",
     "UAT_INVITE_UNTIL": "2027-01-15",
