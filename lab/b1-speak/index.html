@@ -320,7 +320,7 @@ const TTS={off:false,cache:new Map()};
 function ttsBlob(txt,who,pc){const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache.has(k))return TTS.cache.get(k);
  const M=window.JaemiPay&&JaemiPay.mock;
  const p=M&&M.tts?M.tts(txt,who,PACE[pc||'normal'].r).then(b=>{if(!b||!b.size||!/audio/.test(b.type))throw new Error('noaudio');return URL.createObjectURL(b)}):Promise.reject(new Error('nopay'));
- p.catch(e=>{TTS.fails=(TTS.fails||0)+1;if(TTS.fails>=5||/limit|429|quota/i.test(String(e&&(e.code||e.message||e.status)||'')))TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
+ p.catch(e=>{TTS.why=String(e&&(e.code||e.message||e.status)||'');TTS.fails=(TTS.fails||0)+1;if(TTS.fails>=5||/limit|429|quota/i.test(String(e&&(e.code||e.message||e.status)||'')))TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
 /* One voice at a time (Jaemi 22 Dec heard two voices): every new line bumps SAYGEN, and audio from an older line that was still loading never starts. */
 let SAYGEN=0;
 function playUrls(urls,cb,gen){let k=0,done=false;const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
@@ -931,7 +931,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
     g.textContent='用簡單版考官開始 ▶';g.onclick=()=>mockRun();return}}
   mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次 AI 模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> AI mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'';
-  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>'+left+'：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'+(st.ai==='limited'?'<br>今日用緊<b>精簡版 AI 考官</b>：都識理解你，但追問會少啲。':'')+(st.tts===false?'<br>🔇 今日考官即場講嘅聲用晒（每人每日有限額）。錄好嘅句子照樣有聲，AI 即場講嘅句子就只會出字、冇聲。英國時間午夜（夏令時間凌晨 1 點）重置。':'')
+  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>'+left+'：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'+(st.ai==='limited'?'<br>今日用緊<b>精簡版 AI 考官</b>：都識理解你，但追問會少啲。':'')+(st.tts===false?'<br>🔇 今日考官即場講嘅聲用晒（每人每日有限額）。錄好嘅句子照樣有聲，AI 即場講嘅句子就只會出字、冇聲。英國時間午夜（夏令時間凌晨 1 點）重置。':'')+(st.tts!==false&&st.voice_chars_left!=null&&st.voice_chars_left<2500?'<br>🔇 今日考官即場講嘅聲就快用晒（每人每日有限額）。今次模擬試有啲問題可能只會出字、冇聲。想做完整有聲嘅模擬試，最好聽日再做。':'')
   :ok==='limit'?'⚠️ '+(LIMIT_MSG[st.why_not]||'AI 模擬試暫時用晒。')+' 你仍然可以用<b>簡單版考官</b>練習。'
   :ok==='signin'?`🤖 AI 考官要先登入 Jaemi Member。<a href="${esc(window.JaemiPay.signInURL())}">登入</a>（未登入只可以用簡單版考官）`
   :'🤖 AI 考官暫時未開（測試緊）。而家用簡單版考官，佢唔識理解你講咩。'});
@@ -978,10 +978,12 @@ function mockRun(){
  <div class="mkinfo"><div class="sub" id="sub"></div><div class="heard" id="out"></div><div class="mute cchint">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div></div>
  ${`<form class="typeans${REVIEWER?'':' hide'}" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div></div>`;
  document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);{const mk=$('#mk'),dk=document.getElementById('dock');if(mk)MOCKOBS.observe(mk,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});if(dk)MOCKOBS.observe(dk,{subtree:true,childList:true,characterData:true})}
- window.__typedN=0;const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)setTimeout(()=>{const m=$('#mic'),tg=$('#tgo');if(!m||!tg)return;const sync=()=>{tg.disabled=m.disabled;tg.textContent=m.disabled?(ZH?'等考官講完':'Wait for the examiner'):(ZH?'送出':'Send')};sync();new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['disabled']})},0);
+ window.__typedN=0;window.__silentLines=0;TTS.why='';const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)setTimeout(()=>{const m=$('#mic'),tg=$('#tgo');if(!m||!tg)return;const sync=()=>{tg.disabled=m.disabled;tg.textContent=m.disabled?(ZH?'等考官講完':'Wait for the examiner'):(ZH?'送出':'Send')};sync();new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['disabled']})},0);
  if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);window.__typedN=(window.__typedN||0)+1;heardAns(t,[],1)};
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
- const onSilent=()=>{const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd')}};document.addEventListener('mocksilent',onSilent);
+ const onSilent=()=>{const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd');
+  /* Never let a silent question look like a normal spoken exam (Jamie 23 Dec 07:35): say why, once, and save it with the result. */
+  if(!$('#vnote')){const lim=/limit|429|quota/i.test(TTS.why||'');el.insertAdjacentHTML('afterend',`<div id="vnote" class="mute" style="font-size:13px;margin:2px 0 6px">🔇 ${lim?(ZH?'今日考官嘅即場聲音限額用晒':'Today\'s examiner voice allowance is used up'):(ZH?'考官嘅聲音暫時用唔到':'The examiner\'s voice isn\'t working right now')}${ZH?'：有啲問題只會出字。由而家開始呢個係閱讀練習，唔係講嘅模擬試。':': some questions show as text only. From here this is reading practice, not a spoken exam.'}</div>`)}}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(window.CARTOON){vc.querySelector('.face').remove();CARTOON.start(vc,w)}else if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
  let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').classList.toggle('ccoff',!showCC)};
  /* No reminders to ask the examiner a question (Jaemi 23 Dec): a real Trinity examiner doesn't give them.
@@ -1010,7 +1012,8 @@ function mockRun(){
  let lastQ='',lastQId='',askId='',askPending=false,nudged='';const QA=[];const qSent=t=>{const m=String(t||'').match(/[^.?!]+\?/g);return m?m[m.length-1].trim():''};
  /* For a repeat request: the question sentence, with the sentence before it when the question alone says too little ("What can you tell me?"). */
  const qFull=t=>{const q=qSent(t);if(!q||q.split(/\s+/).length>=6)return q;const ss=String(t).match(/[^.?!]+[.?!]/g)||[];const k=ss.findIndex(x=>x.trim()===q);return k>0&&!/^(good|great|lovely|right|ok|i see|interesting|thank you|that|how|oh|wow|nice|really|fine)\b/i.test(ss[k-1].trim())?(ss[k-1].trim()+' '+q):q};
- const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;{const o=$('#out');if(o&&/^⌨️/.test(o.textContent))o.innerHTML=''}let fired=false,safety=0;
+ let introDraft=false;
+ const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;{const o=$('#out');if(o&&/^⌨️/.test(o.textContent))o.innerHTML=''}let fired=false,safety=0;
   /* Words show when the voice starts (Jamie 23 Dec), and the answer button opens only when the voice has really ended.
      The safety timer is re-armed while the examiner is talking, so slow audio never opens the mic early or cuts the line. */
   const reveal=()=>{const e=$('#sub');if(e&&e.textContent===txt)e.classList.remove('pending')};const arm=ms=>{clearTimeout(safety);safety=setTimeout(go,ms)};
@@ -1134,7 +1137,7 @@ function mockRun(){
   const gaps=[];if(early)gaps.push(ZH?'提早結束':'ended early');if(secs<MOCK_MIN_SECS)gaps.push(ZH?`只做咗 ${Math.round(secs/60)} 分鐘（要最少 9 分鐘）`:`only ${Math.round(secs/60)} minutes (at least 9 needed)`);if(ptsDone<needPts)gaps.push(ZH?`Topic 只答咗 ${ptsDone}/${needPts} 個重點`:`only ${ptsDone} of ${needPts} Topic points answered`);pair.forEach((s,k)=>{if(subN[k]<2)gaps.push(ZH?`「${s.t}」答得太少`:`too few answers on ${s.t}`)});
   const complete=!gaps.length,pairs=ansQA.map(x=>({id:x.id,part:x.part,sub:x.sub||'',q:x.q,a:x.a}));window.__mockQA={complete,gaps,pairs,ptsDone,subN};
   if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…':'The AI examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…')+'</div>';
-   const body={course:'b1',lang:ZH?'zh-HK':'en',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist,pairs,complete,incomplete_why:gaps.join('; '),secs,ended:early?'early':(why||'time'),typed:(window.__typedN||0)>0,point_ids:ptItems.map(x=>x.id),subject_ids:pair.map(p=>p.id)},c={F,fk,pair,secs,early,why,log,asked,reminds,complete,gaps};
+   const body={course:'b1',lang:ZH?'zh-HK':'en',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist,pairs,complete,incomplete_why:gaps.join('; '),secs,ended:early?'early':(why||'time'),typed:(window.__typedN||0)>0,silent_lines:window.__silentLines||0,point_ids:ptItems.map(x=>x.id),subject_ids:pair.map(p=>p.id)},c={F,fk,pair,secs,early,why,log,asked,reminds,complete,gaps};
    /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
    const mark=()=>{app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…':'The AI examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…')+'</div>';
     postRetry('/examiner/report',body,3).then(r=>{endPass();aiReport(r,c)}).catch(e=>{app.innerHTML=`<h1>評分暫時做唔到</h1><div class="card"><p>${esc(LIMIT_MSG[e&&e.code]||'AI 評分連線唔到。')}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
@@ -1217,6 +1220,10 @@ function stoppedScreen(c){P.mocks.push({at:Date.now(),score:0,verdict:'notyet',g
  <p>真試都係咁：答案要答到條問題。英文幾好，冇答到問題都唔會合格。</p>
  <p>下次請直接答考官問嘅嘢，講你自己真實嘅經驗。講到電影、新聞或者歷史都冇問題，只要係答緊條問題。</p>
  <div class="row"><button id="again">再做一次</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0)}
+/* Trinity GESE Grade 5 award from the two phase grades (order doesn't matter): AA/AB Distinction, AC/BB/BC Merit, AD/BD/CC/CD Pass, DD Fail.
+   "Ready to book" is OUR stricter target (Merit or Distinction, no D, voice heard), not Trinity's pass mark. Tests: education/b1/tests/grade.cjs */
+function awardOf(g1,g2){const kk=[g1,g2].sort().join('');return kk==='DD'?'Fail':/^A[AB]$/.test(kk)?'Distinction':/^(AC|BB|BC)$/.test(kk)?'Merit':'Pass'}
+function verdictOf(aw,k,typed,silent){return aw==='Fail'?'notyet':typed?'typed':(aw==='Distinction'||aw==='Merit')&&!String(k).includes('D')&&(silent||0)<3?'ready':'near'}
 function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.incomplete;
  /* Safety net on top of the AI marker: answers that didn't answer the question can't pass. */
  const BAD=/^(off_topic|nonsense|rude|violent|repeated|no_answer)$/;[['topic',1],['conversation',2]].forEach(([ph,n])=>{const a=(c.log||[]).filter(x=>x.part===n&&(x.ai||x.bad));const okN=a.filter(x=>!BAD.test(x.ai||x.bad||'')).length;if(okN<2&&r[ph].grade!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 呢部分答到問題嘅答案太少，所以係 D。';return}if(!a.length)return;const share=a.filter(x=>BAD.test(x.ai||x.bad||'')).length/a.length;
@@ -1224,20 +1231,21 @@ function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.inc
  /* No question to the examiner in a phase: that phase can't be A or B (Trinity asks for one per phase at Grade 5). */
  [['topic',1],['conversation',2]].forEach(([ph,n])=>{if(c.asked&&!c.asked[n]&&(r[ph].grade==='A'||r[ph].grade==='B')){r[ph].grade='C'}
   if(c.asked&&!c.asked[n])r[ph].why_zh=(r[ph].why_zh||'')+(ZH?` 呢部分你冇問考官問題${c.reminds?`（我哋提咗你 ${c.reminds} 次）`:''}，所以最多係 C。真試考官未必會提你，要自己記住問。`:` You didn't ask the examiner a question in this part${c.reminds?` (we reminded you ${c.reminds} time${c.reminds>1?'s':''})`:''}, so it can't be above C. The real examiner may not remind you.`)});
- {const kk=[r.topic.grade,r.conversation.grade].sort().join('');r.award=kk==='DD'?'Fail':/^A[AB]$/.test(kk)?'Distinction':/^(AC|BB|BC)$/.test(kk)?'Merit':'Pass'}
+ r.award=awardOf(r.topic.grade,r.conversation.grade);
  const k=r.topic.grade+r.conversation.grade;const aw=r.award;
  const TYPED=(window.__typedN||0)>0;if(TYPED)[r.topic,r.conversation].forEach(p=>{p.flags=(p.flags||[]).filter(f=>f!=='P')});
  /* Typed answers (testers, Jamie 23 Dec): speaking wasn't heard, so never "Ready to book" and no pronunciation point. */
- const verdict=aw==='Fail'?'notyet':TYPED?'typed':(aw==='Distinction'||aw==='Merit')&&!k.includes('D')?'ready':'near';
+ const SIL=window.__silentLines||0;const verdict=verdictOf(aw,k,TYPED,SIL);
+ if(TYPED){const noSpeech=t=>String(t||'').split(/(?<=[.!?。！？])\s*/).filter(x=>!/spoke|speak(ing)? clearly|pronunc|accent|fluen|hesitat|pause|講得清楚|發音|口音|流利|停頓|猶豫/i.test(x)).join(' ');[r.topic,r.conversation].forEach(p=>{p.why_zh=noSpeech(p.why_zh)});r.summary_zh=noSpeech(r.summary_zh)}
  const V={ready:['✅ 可以報考','var(--good)'],near:['🟡 就快得','var(--mid)'],notyet:['🔴 未得','var(--bad)'],typed:[ZH?'⌨️ 打字練習：只評內容':'⌨️ Typed practice: content grade only','var(--mid)']}[verdict];
  const sc={A:95,B:80,C:60,D:30};const score=Math.round((sc[r.topic.grade]+sc[r.conversation.grade])/2);
- P.mocks.push({at:Date.now(),score:FULL?score:null,verdict:FULL?verdict:'practice',grades:FULL?k:'',award:FULL?aw:'',fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:1,flags:[...new Set([...(r.topic.flags||[]),...(r.conversation.flags||[])])]});P.mocks=P.mocks.slice(-50);saveP();
- const twoReady=FULL&&P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
+ P.mocks.push({at:Date.now(),typed:TYPED,silent:SIL,score:FULL?score:null,verdict:FULL?verdict:'practice',grades:FULL?k:'',award:FULL?aw:'',fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:1,flags:[...new Set([...(r.topic.flags||[]),...(r.conversation.flags||[])])]});P.mocks=P.mocks.slice(-50);saveP();
+ const twoReady=FULL&&P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready'&&m.typed===false);
  const gc=g=>g==='A'||g==='B'?'var(--good)':g==='C'?'var(--mid)':'var(--bad)';
  const FL={CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'};
  const ph=(n,p)=>`<div class="card"><h2>${n}${FULL?`：<span style="color:${gc(p.grade)}">${p.grade}</span>`:''}</h2><p>${esc(p.why_zh)}</p>${p.flags.length?`<p class="mute">要改善：${p.flags.map(f=>FL[f]||f).join('、')}</p>`:''}</div>`;
  const lessonT=id=>{const l=LESSONS.find(x=>x.id===id);return id==='topic'?'準備你嘅 Topic':l?l.t:''};
- const top=FULL?`<div class="verdict" style="color:${V[1]}">${V[0]}</div><p style="margin:8px 0"><span class="score">${r.topic.grade} ${r.conversation.grade}</span> → 預計 <b>${AWARD_ZH[aw]}</b></p>${verdict==='typed'?`<p class="mute">${ZH?'呢個成績只係睇你打嘅內容。打字唔會測你講嘢、發音同流暢度，所以我哋唔會話你可以報考。想知自己準備好未，請用咪做一次講嘅模擬試。':'This grade is for the content of your typed answers only. Typing does not test your speaking, pronunciation or fluency, so we never say you are ready to book from a typed mock. To check readiness, do a spoken mock with your microphone.'}</p>`:verdict==='near'?`<p class="mute">${ZH?'要「可以報考」，兩部分都要 C 或以上，而且預計 Merit 或 Distinction。':'To show “Ready to book”, both parts need C or above and the predicted result must be Merit or Distinction.'}</p>`:''}`
+ const top=FULL?`<div class="verdict" style="color:${V[1]}">${V[0]}</div><p style="margin:8px 0"><span class="score">${r.topic.grade} ${r.conversation.grade}</span> → 預計 <b>${AWARD_ZH[aw]}</b></p>${verdict==='typed'?`<p class="mute">${ZH?'呢個成績只係睇你打嘅內容。打字唔會測你講嘢、發音同流暢度，所以我哋唔會話你可以報考。想知自己準備好未，請用咪做一次講嘅模擬試。':'This grade is for the content of your typed answers only. Typing does not test your speaking, pronunciation or fluency, so we never say you are ready to book from a typed mock. To check readiness, do a spoken mock with your microphone.'}</p>`:verdict==='near'?`<p class="mute">${ZH?'「可以報考」係我哋自己定嘅較高目標，唔係 Trinity 嘅合格線：兩部分都要 C 或以上、預計 Merit 或 Distinction，而且考官嘅聲音要正常播放。Trinity 嘅 Pass 已經係合格（例如 CC 或 CD）。':'“Ready to book” is our own higher target, not Trinity\'s pass mark: both parts C or above, a predicted Merit or Distinction, and the examiner\'s voice working. A Trinity Pass (for example CC or CD) is already a pass.'}${SIL>=3?(ZH?` 今次有 ${SIL} 條問題冇聲，所以未測到你聽唔聽得明。`:` This time ${SIL} questions had no sound, so your listening wasn\'t tested.`):''}</p>`:''}`
   :`<div class="verdict">📝 ${ZH?'練習回饋（唔係完整模擬試，冇成績）':'Practice feedback (not a full mock, no grade)'}</div><p>${ZH?'今次未做完一個完整考試（'+esc((c.gaps||[]).join('、'))+'），所以<b>唔俾 A–D、唔估成績，亦唔話你可唔可以報考</b>。下面係你講過嘅嘢嘅練習回饋。':'This was not a full exam ('+esc((c.gaps||[]).join('; '))+'), so there is <b>no A–D grade, no predicted result and no advice on booking</b>. Below is practice feedback on what you said.'}</p>`;
  app.innerHTML=`<h1>模擬試結果</h1>
  <div class="card">${top}<p>${esc(r.summary_zh)}</p>
@@ -1356,10 +1364,10 @@ function historyPage(){VIEW='history';
   :`<div class="fb">💾 <b>登入 Jaemi 會員，紀錄就會跟住你個帳戶</b><br><span class="mute">而家只係儲存喺呢部機。</span><div class="row"><a class="btn sec" href="/member/?next=${encodeURIComponent(location.href.split('#')[0]+'#history')}">登入 / 免費登記</a></div></div>`;
  const row=m=>{const v=V[m.verdict]||V.near,weak=(m.weak||[]).map(id=>`<a href="#${id}">${esc(lt(id))}</a>`).concat((m.flags||[]).map(f=>FL[f]?`<a href="#${FL[f]}">${esc(FLN[f]||f)}</a>`:'')).filter(Boolean);
   return `<div class="card"><p class="mute" style="margin:0 0 4px">${esc(dt(m.at))}${m.ai?' · AI 考官':''}</p>
-  <p style="margin:0"><span class="score">${esc(m.verdict==='practice'?'—':m.grades||m.score+'%')}</span> ${m.award?'→ <b>'+esc(AWARD_ZH[m.award]||m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span></p>
+  <p style="margin:0"><span class="score">${esc(m.verdict==='practice'?'—':m.grades||m.score+'%')}</span> ${m.award?'→ <b>'+esc(AWARD_ZH[m.award]||m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span>${m.ai&&m.typed===undefined&&m.verdict!=='practice'?` <span class="tag">${ZH?'舊紀錄：未知係打字定講':'Older result: typed or spoken not recorded'}</span>`:''}${m.silent>=3?` <span class="tag">🔇 ${ZH?m.silent+' 條問題冇聲':m.silent+' questions had no sound'}</span>`:''}</p>
   ${m.subs&&m.subs.length?`<p class="mute" style="font-size:15px;margin:6px 0 0">題目：Topic + ${m.subs.map(id=>esc(lt(id))).join(' + ')}</p>`:''}
   ${weak.length?`<p style="font-size:15px;margin:6px 0 0">要改善：${weak.join(' · ')}</p>`:''}</div>`};
- const two=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
+ const two=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready'&&m.typed===false);
  app.innerHTML=`<h1>我嘅模擬試紀錄</h1>
  <div class="card">${st}<p class="mute" style="font-size:15px;margin-bottom:0">我哋只記低成績、日期、題目同改善位，唔會錄低或者儲存你把聲。</p></div>
  ${ms.length?`<div class="card">${jam(two?'連續兩次「可以報考」！你已經準備好，可以去報名。':'目標：<b>連續兩次「可以報考」</b>先去報名最穩陣。')}</div>`+ms.map(row).join(''):`<div class="card">${jam('你未做過模擬試。練完課堂就嚟試吓！')}</div>`}
