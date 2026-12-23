@@ -59,6 +59,7 @@ export default {
   // Cron (wrangler.jsonc "triggers"): scheduled reports and the nightly check against Stripe.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runSchedules(env, deps, new Date(event.scheduledTime || Date.now())).catch((e) => console.error("schedules", e && e.stack || e)));
+    ctx.waitUntil(retryMail(env).catch((e) => console.error("mail", e && e.stack || e)));
   },
 };
 
@@ -379,7 +380,7 @@ function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: /^(sk|rk)_(test|live)_/.test(sk), stripe_key_kind: sk ? sk.split("_")[0] : null, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
     admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
-    stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
+    stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, thank_you_email: !!(env.RESEND_API_KEY && env.MAIL_FROM), report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
 
 /* ---------------- old KV records -> ledger (runs once, automatically) ---------------- */
@@ -517,7 +518,9 @@ async function checkout(env, user, b) {
   if (want && (f["discounts[0][promotion_code]"] || f["discounts[0][coupon]"])) f["metadata[code]"] = want;
   f["metadata[open_url]"] = (ret.split("?")[0].split("#")[0] + (b._start && /^#[\w-]{1,40}$/.test(b._start) ? b._start : "")).slice(0, 400);
   f["metadata[lang]"] = b.lang === "zh" ? "zh" : "en";
-  if (!sub && env.CONSENT_INVOICE !== "false") {
+  // Stripe's invoice email repeats the start-now confirmation. Once our own thank-you email is on (it carries the
+  // same words), the invoice is left off so the buyer gets one email, not two or three (CONSENT_INVOICE "true" keeps it).
+  if (!sub && env.CONSENT_INVOICE !== "false" && (!env.RESEND_API_KEY || env.CONSENT_INVOICE === "true")) {
     f["invoice_creation[enabled]"] = "true";
     f["invoice_creation[invoice_data][description]"] = c.confirm.slice(0, 1500);
     f["invoice_creation[invoice_data][footer]"] = c.footer.slice(0, 5000);
@@ -657,19 +660,34 @@ async function applySession(env, s, via = "stripe") {
     const sb = await stripe(env, "GET", "/subscriptions/" + subId);
     await syncSub(env, sb, { uid, courses, site, product: s.metadata && s.metadata.product, email: (s.customer_details && s.customer_details.email) || null });
   }
-  if (r && r.created && s.mode === "payment") await thankYou(env, s, via).catch((e) => ledger(env).log({ actor: via, type: "email.failed", target: s.id, data: { error: String(e && e.message || e).slice(0, 200) } }));
+  // Thank-you email: tried on every confirm/webhook until it has gone once (KV marks it), so a failed send is tried
+  // again by the next call and by the daily cron. Never holds up the course: at most 3 s here, errors swallowed.
+  if (s.mode === "payment") await Promise.race([thankYou(env, s, via).catch((e) => ledger(env).log({ actor: via, type: "email.failed", target: s.id, data: { error: String(e && e.message || e).slice(0, 200) } }).catch(() => {})), new Promise((ok) => setTimeout(ok, 3000))]);
   return r;
 }
 
 // The thank-you email, once per new one-off order (applySession only gets here when the order was just created).
 async function thankYou(env, s, via) {
   const md = s.metadata || {}, to = (s.customer_details && s.customer_details.email) || s.customer_email;
-  if (!to) return;
+  if (!to || !env.JPAY || !env.RESEND_API_KEY) return;
+  if (await env.JPAY.get("mailed:" + s.id)) return;
   const m = thankYouEmail({ name: md.name || md.courses || "your course", subtotal: s.amount_subtotal, discount: (s.total_details || {}).amount_discount || 0, total: s.amount_total,
     currency: s.currency, code: md.code || null, open_url: md.open_url || "https://jaemispace.com/education/", terms_url: env.TERMS_URL || "https://jaemispace.com/education/course-terms/",
-    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", order_id: s.id.slice(-10), date: new Date((s.created || Date.now() / 1000) * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), lang: md.lang });
+    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", confirm: md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date((s.created || Date.now() / 1000) * 1000)), lang: md.lang });
   const r = await sendEmail(env, to, m);
-  await ledger(env).log({ actor: via, type: r.sent ? "email.thank_you" : "email.skipped", target: s.id, data: { sent: r.sent, id: r.id || null, reason: r.reason || null } });
+  if (r.sent) { await env.JPAY.put("mailed:" + s.id, "1", { expirationTtl: 180 * 86400 }); await env.JPAY.delete("mailq:" + s.id); }
+  else await env.JPAY.put("mailq:" + s.id, JSON.stringify({ id: s.id, at: Date.now() }), { expirationTtl: 7 * 86400 });
+  await ledger(env).log({ actor: via, type: r.sent ? "email.thank_you" : "email.failed", target: s.id, data: { sent: r.sent, id: r.id || null, reason: r.reason || null } });
+}
+// Daily cron: send any thank-you email that failed before (Stripe session read again; the KV mark stops repeats).
+export async function retryMail(env) {
+  if (!env.JPAY || !env.RESEND_API_KEY) return 0;
+  let n = 0;
+  for (const k of (await env.JPAY.list({ prefix: "mailq:" })).keys) {
+    const id = k.name.slice(6);
+    try { const s = await stripe(envForOrder(env, { id }), "GET", "/checkout/sessions/" + id); if (paidStatus(s)) { await thankYou(env, s, "cron"); n++; } } catch (e) { console.error("mail retry", id, e && e.message); }
+  }
+  return n;
 }
 
 async function syncSub(env, sb, extra = {}) {

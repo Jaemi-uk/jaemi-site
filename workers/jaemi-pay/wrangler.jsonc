@@ -40,6 +40,7 @@
     "UAT_INVITE_MAX": "20",
     "PREVIEW_EMAIL_SHA256": "4ca68677431fd5759c7d498f6ebfa5e27ff3037dd600e1c961303bc4d881f66d",
     // Christmas and opening offer, applied at checkout by itself (draft end date, Jaemi 23 Dec 2026).
+    "MAIL_FROM": "Jaemi Space <hello@jaemispace.com>",
     "SALE": "{\"b1\": {\"amount_off\": 500, \"until\": \"2027-01-05\", \"label\": \"Christmas and opening offer\", \"label_zh\": \"聖誕及開張優惠\", \"code\": \"XMAS25\"}}",
     // Buyers give up the 14-day cancellation right at checkout (express request + acknowledgement), confirmed on the
     // emailed invoice (Stripe: 0.4% per sale, max $2). On top, Jaemi Space's own money-back promise (Jaemi 22 Dec):
