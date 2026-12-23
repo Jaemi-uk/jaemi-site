@@ -272,6 +272,10 @@ const C={
  practise:['練習同小測','','Practice and quiz'],
  hooksT:['今集口訣','','This episode\'s memory hooks'],
  parts:(n,t)=>[`今集 ${n} 段 · 約 ${t} 分鐘`,'',`${n} parts · about ${t} min`],
+ owned:['已解鎖','','Unlocked'],loadS:['載入中','','Loading'],failS:['載入唔到','','Couldn\'t load'],
+ loadT:['你已經買咗呢個課程，載入緊內容','','You own this course. Loading the episode'],loadP:['等一等，通常幾秒就得。','','Hold on, this usually takes a few seconds.'],
+ failT:['你已經買咗呢個課程，但呢集暫時載入唔到','','You own this course, but this episode couldn\'t load'],failP:['唔使再俾錢。請撳「再試」；如果仍然唔得，請用頁底「報告錯誤」話我哋知。','','You don\'t need to pay again. Press Retry; if it still fails, tell us with “Report an error” at the bottom of the page.'],
+ retry:['再試','','Retry'],chkErr:['暫時查唔到你嘅購買紀錄。如果你已經買咗，唔使再俾錢：','','We couldn\'t check your purchase just now. If you\'ve already bought it, don\'t pay again:'],
  lockT:['呢集係付費內容','','This episode is part of the paid course'],
  lockP:['頭 2 集免費試睇。完整《Jamcat 學車記》包括所有集數、危險感知練習、英文關鍵字、模擬試同進度記錄。','','Episodes 1 and 2 are free. The full course includes every episode, hazard drills, key English words, mock tests and saved progress.'],
  buy:['購買全套 · '+PRICE+'','','Buy the full course · '+PRICE+''],
@@ -404,12 +408,26 @@ if(L!=='en')L='zh-Hant';
 const LX=()=>L==='en'?2:0;
 const y_=a=>a[LX()];
 let OWN=false;const answers={};const asked={};
-let PAID=false;
+let PAID=false,PST='',CHKERR=false;const FAIL=new Set();
 const unlocked=i=>i<FREE||(PAID&&!EPS[i].paid);
-const payCheck=async()=>{try{if(!window.JaemiPay)return;PAID=await JaemiPay.has('driving');if(!PAID)return;
+const T3=x=>Array.isArray(x)&&x.length===3&&x.every(v=>typeof v==='string');
+/* validate a paid episode before it replaces the placeholder: shape first, then a trial render */
+const okEp=(d,i)=>{try{if(!d||typeof d!=='object'||Array.isArray(d)||!T3(d.title)||!T3(d.lead))return false;
+ if(!Array.isArray(d.sc)||d.sc.length<1||!d.sc.every(x=>x&&ART[x.art]&&Array.isArray(x.bub)&&(Array.isArray(x.say)||T3(x.cap))))return false;
+ if(!Array.isArray(d.quiz)||d.quiz.length<1||!d.quiz.every(q=>q&&T3(q.q)&&Array.isArray(q.o)&&q.o.length>1&&q.o.every(T3)&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length))return false;
+ if(!Array.isArray(d.words))return false;
+ if(d.parts!=null&&(!Array.isArray(d.parts)||d.parts.reduce((a,p)=>a+(+p.n||0),0)!==d.sc.length))return false;
+ const bak=EPS[i];EPS[i]=Object.assign({},d,{paid:false});try{ep(i)}finally{EPS[i]=bak}return true}catch(e){return false}};
+const payCheck=async()=>{if(PST==='loading')return;try{if(!window.JaemiPay)return;CHKERR=false;
+ try{PAID=await JaemiPay.has('driving')}catch(e){CHKERR=true;console.log('pay has',e.code||e.message);route();return}
+ if(!PAID){route();return}
+ PST='loading';route();
  let ALL={};try{ALL=await JaemiPay.content('driving','all.json')||{}}catch(e){console.log('pay all',e.code||e.message)}
- for(let i=FREE;i<EPS.length;i++){if(EPS[i].paid){try{const d=ALL['ep'+(i+1)]||await JaemiPay.content('driving','ep'+(i+1)+'.json');Object.keys(EPS[i]).forEach(k=>delete EPS[i][k]);Object.assign(EPS[i],d)}catch(e){console.log('pay ep'+(i+1),e.code||e.message)}}}
- route()}catch(e){console.log('pay',e.code||e.message)}};
+ if(!ALL||typeof ALL!=='object')ALL={};
+ for(let i=FREE;i<EPS.length;i++){if(!EPS[i].paid)continue;let d=ALL['ep'+(i+1)];
+  if(!okEp(d,i)){d=null;try{d=await JaemiPay.content('driving','ep'+(i+1)+'.json')}catch(e){console.log('pay ep'+(i+1),e.code||e.message)}}
+  if(okEp(d,i)){Object.keys(EPS[i]).forEach(k=>delete EPS[i][k]);Object.assign(EPS[i],d,{paid:false});FAIL.delete(i)}else FAIL.add(i)}
+ }catch(e){console.log('pay',e.code||e.message)}PST='done';route()};
 /* ---------- views ---------- */
 const scene1=(s,i,e)=>`<section class="panel"><div class="art">${ART[s.art]()}<div class="bub ${s.bub[1]==='r'?'r':''}" style="${s.bub[1]==='r'?'right:4%':'left:4%'};top:5%">${esc(y_(s.bub[0]))}</div></div>
 <div class="cap"><div class="n">${['場景','','Scene'][LX()]} ${i+1}</div>${s.say?`<div class="say">${s.say.map(([w,t])=>w==='n'?`<p>${esc(y_(t))}</p>`:`<div class="ln ${w}"><span class="who">${esc(y_(C.who[w]))}</span><p>${esc(y_(t))}</p></div>`).join('')}</div>`:`<p>${esc(y_(s.cap))}</p>`}
@@ -425,13 +443,15 @@ const score=e=>{const q=EPS[e].quiz,a=answers[e]||{};return [Object.keys(a).leng
 const home=()=>`<section class="hero"><div class="hw"><div><p class="kick">${esc(y_(C.heroK))}</p><h1 class="ht">${y_(C.heroT)}</h1><p class="hp">${esc(y_(C.heroP))}</p><a class="go big" href="#ep1">${esc(y_(C.start))}</a></div>
 <svg class="hcat" viewBox="0 0 32 32" aria-hidden="true">${CAT('happy','')}</svg></div>
 <div class="stats">${[0,2,4].map(i=>`<div><b>${esc(y_(C.stats[i]))}</b><span>${esc(y_(C.stats[i+1]))}</span></div>`).join('')}</div></section>
-<a class="mockc" href="mock.html"><b>${esc(y_(C.mockT))}</b><span>${esc(y_(C.mockP))}</span></a><h2>${esc(y_(C.eps))}</h2><div class="eps">${EPS.map((e,i)=>{const [n,s]=score(i);return `<a class="epc" href="#ep${i+1}"><div class="eart">${ART[e.sc[0].art]()}</div><div class="eb"><span class="tag ${i<FREE?'f':'p'}">${i<FREE?esc(y_(C.free)):'🔒 '+esc(y_(C.paid))}</span><small>${esc(y_(C.epN(i+1)))}</small><b>${esc(y_(e.title))}</b>${n?`<span class="prog">${esc(y_(C.done(s,e.quiz.length)))}</span>`:''}</div></a>`}).join('')}</div>
+<a class="mockc" href="mock.html"><b>${esc(y_(C.mockT))}</b><span>${esc(y_(C.mockP))}</span></a><h2>${esc(y_(C.eps))}</h2><div class="eps">${EPS.map((e,i)=>{const [n,s]=score(i);return `<a class="epc" href="#ep${i+1}"><div class="eart">${ART[e.sc[0].art]()}</div><div class="eb"><span class="tag ${i<FREE||unlocked(i)?'f':'p'}">${i<FREE?esc(y_(C.free)):unlocked(i)?'✓ '+esc(y_(C.owned)):PAID?(FAIL.has(i)?'⚠️ '+esc(y_(C.failS)):'⏳ '+esc(y_(C.loadS))):'🔒 '+esc(y_(C.paid))}</span><small>${esc(y_(C.epN(i+1)))}</small><b>${esc(y_(e.title))}</b>${n?`<span class="prog">${esc(y_(C.done(s,e.quiz.length)))}</span>`:''}</div></a>`}).join('')}</div>
 ${OWN?`<p class="ownbar">${esc(y_(C.ownOn))} <button class="lnk" id="ownoff">${esc(y_(C.ownOff))}</button></p>`:''}
 <p class="note">${esc(y_(C.sample))} · ${esc(y_(UI.note))}</p>`;
+const ownc=i=>`<p><a class="lnk" href="#">${esc(y_(C.back))}</a></p><h1><small>${esc(y_(C.epN(i+1)))}</small>${esc(y_(EPS[i].title))}</h1>
+<div class="lock" role="status"><h2>${PST==='loading'?'⏳ '+esc(y_(C.loadT)):'⚠️ '+esc(y_(C.failT))}</h2><p>${esc(y_(PST==='loading'?C.loadP:C.failP))}</p>${PST==='loading'?'':`<button class="go big" id="retry">${esc(y_(C.retry))}</button>`}</div>`;
 const lock=i=>`<p><a class="lnk" href="#">${esc(y_(C.back))}</a></p><h1><small>${esc(y_(C.epN(i+1)))}</small>${esc(y_(EPS[i].title))}</h1>
 <div class="panel blur"><div class="art">${ART[EPS[i].sc[0].art]()}</div></div>
 <div class="lock"><svg viewBox="0 0 32 32" width="70" aria-hidden="true">${CAT('normal','')}</svg><h2>🔒 ${esc(y_(C.lockT))}</h2><p>${esc(y_(C.lockP))}</p>
-<button class="go big" id="buy">${esc(y_(C.buy))}</button><p class="small" id="buynote"></p></div>`;
+<button class="go big" id="buy">${esc(y_(C.buy))}</button><p class="small" id="buynote"></p>${CHKERR?`<p class="small">${esc(y_(C.chkErr))} <button class="lnk" id="retry">${esc(y_(C.retry))}</button></p>`:''}</div>`;
 const PARTS=(e,i)=>{let k=0;const tot=e.parts.reduce((a,p)=>a+p.min,0)+4,N=e.parts.length+1;
  return `<div class="pnav">${[...e.parts.map(p=>p.t),C.practise].map((t,q)=>`<button data-pt="${q+1}">${esc(y_(C.part(q+1)))} · ${esc(y_(t))}</button>`).join('')}</div><p class="small">${esc(y_(C.parts(N,tot)))}</p>`+
  e.parts.map((p,q)=>{const h=`<div class="part" id="pt${q+1}"><span>${esc(y_(C.part(q+1)))}</span><b>${esc(y_(p.t))}</b><i>${esc(y_(C.mins(p.min)))}</i></div>`+e.sc.slice(k,k+p.n).map((s,j)=>scene2(s,k+j,i)).join('');k+=p.n;return h}).join('')};
@@ -450,7 +470,7 @@ ${(SRCL[i]||[]).length?`<h2>${esc(y_(['官方資料（英文）','官方资料�
 ${e.quiz.map((q,k)=>{const a=(answers[i]||{})[k];return `<div class="q"><h3>${k+1}. ${esc(y_(q.q))}</h3><div class="choice">${SHO('q'+i+'-'+k,q.o.length).map(j=>{const o=q.o[j];const c=a==null?'':j===q.a?'good':j===a?'bad':'';return `<button class="o ${c}" data-q="${i}-${k}" data-k="${j}" ${a!=null?'disabled':''}>${esc(y_(o))}</button>`}).join('')}</div>${a!=null&&q.e?`<div class="fb">💡 ${esc(y_(q.e))}</div>`:''}</div>`}).join('')}
 <p class="score">${n?esc(y_(UI.got(s,e.quiz.length))):''}</p>
 <div class="tease"><b>${esc(y_(UI.tease))}: ${esc(y_(e.tease))}</b>${esc(y_(e.teaseP))}</div>
-${i+1<EPS.length?`<p style="text-align:right"><a class="go big" href="#ep${i+2}">${esc(y_(C.next))}${i+1>=FREE&&!OWN?' 🔒':''}</a></p>`:''}
+${i+1<EPS.length?`<p style="text-align:right"><a class="go big" href="#ep${i+2}">${esc(y_(C.next))}${!unlocked(i+1)&&!PAID?' 🔒':''}</a></p>`:''}
 <p class="note">${esc(y_(UI.note))}</p>`};
 let cur=-1;
 /* ---------- progress (this browser: jcd_prog; members: Firestore members/{uid}/progress/driving) ---------- */
@@ -468,10 +488,11 @@ const route=()=>{clearInterval(drillTimer);const m=location.hash.match(/^#ep(\d+
  document.documentElement.lang=L==='en'?'en':'zh-Hant-HK';
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  $('brand').textContent=L==='en'?'Driving theory':'學車理論試';{const x=$('exitb');if(x){x.hidden=cur<0;$('exitt').textContent=L==='en'?'Exit':'離開';x.setAttribute('aria-label',L==='en'?'Exit to course home':'離開，返課程主頁')}}document.title=y_(C.brand)+(cur>=0?' · '+y_(C.epN(cur+1)):'');
- $('app').innerHTML=cur<0?home():unlocked(cur)?ep(cur):lock(cur);
+ $('app').innerHTML=cur<0?home():unlocked(cur)?ep(cur):PAID&&EPS[cur].paid?ownc(cur):lock(cur);
  if(cur>=0&&unlocked(cur)){idle();$('dgo').onclick=run;rcInit();if(!EPS[cur].paid)seen(cur)}
  const o=$('own');if(o)o.onclick=()=>{OWN=true;put('own',true);route()};
  const by=$('buy');if(by)by.onclick=async()=>{by.disabled=true;try{if(!window.JaemiPay)throw 0;await JaemiPay.buy('course_driving',{lang:L==='en'?'en':'zh'})}catch(e){by.disabled=false;$('buynote').textContent=y_(C.buyNote)}};
+ const rt=$('retry');if(rt)rt.onclick=()=>{FAIL.clear();payCheck()};
  const f=$('ownoff');if(f)f.onclick=()=>{OWN=false;put('own',false);route()};
  document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{const t=$('pt'+b.dataset.pt);if(t)t.scrollIntoView({behavior:'smooth'})});
  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{asked[b.dataset.ask]=+b.dataset.k;keep()});
