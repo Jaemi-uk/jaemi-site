@@ -141,6 +141,10 @@ export async function examinerTurn(env, user, b, paid) {
     "", "Conversation so far:", ...hist.map((h) => `${h.r === "e" ? "Examiner" : "Candidate"}: ${h.t}`),
     "", `Candidate just said: "${last || "(nothing)"}"`,
   ];
+  // The page decides the rhythm (Jaemi 23 Dec: a natural examiner, not a question list): after a planned question,
+  // one or two follow-ups on what the candidate actually said, then the next planned question.
+  if (b.follow === true) lines.push("", 'This turn: FOLLOW UP. Give a short reaction that fits what they just said (or none), then ask ONE short question about a specific thing they just mentioned, in "own", naming it ("What did you cook for the party?", "Why Brighton?"). Do not use line "planned" this turn, unless they asked you a question, asked for a repeat, or the answer was nonsense, off topic or rude.');
+  else if (b.follow === false) lines.push("", 'This turn: MOVE ON to the planned question (line "planned"), after a short reaction that fits what they said, unless they asked you a question or need a repeat.');
   const out = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].turn, paid, "turn", b._mk || null, TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
   return composeSay(out, b, hist);
 }
