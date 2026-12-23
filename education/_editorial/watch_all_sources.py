@@ -98,7 +98,12 @@ class MainText(HTMLParser):
 def text_of(raw):
     p = MainText(); p.feed(raw)
     s = re.sub(r'\s+', ' ', ' '.join(p.inmain if len(' '.join(p.inmain)) >= 200 else p.all)).strip()
-    if len(s) < 200: raise ValueError('no readable page text')
+    if len(s) < 200:
+        # Script-built pages often still carry their summary in meta tags or JSON-LD.
+        meta = ' '.join(re.findall(r'<meta[^>]+(?:name|property)="(?:description|og:description)"[^>]+content="([^"]*)"', raw))
+        ld = ' '.join(re.findall(r'"(?:description|articleBody|text)"\s*:\s*"([^"]{20,})"', raw))
+        s = re.sub(r'\s+', ' ', ' '.join([s, meta, ld])).strip()
+    if len(s) < 80: raise ValueError('no readable page text (page built by script)')
     return s
 
 
@@ -114,11 +119,29 @@ def facts(text):
     return sorted(out)
 
 
-def fetch(url):
-    req = Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; Jaemi-Education-Source-Watch/2.0; read-only)'})
-    with urlopen(req, timeout=30) as r:
-        if r.status != 200: raise ValueError('HTTP %d' % r.status)
-        return text_of(r.read().decode('utf-8', 'replace'))
+UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) '
+      'Chrome/131.0 Safari/537.36 Jaemi-Education-Source-Watch/2.1')
+
+
+def fetch(url, tries=2):
+    """Read a page like a browser would (cookies kept across redirects); one retry for timeouts and 5xx."""
+    from http.cookiejar import CookieJar
+    from urllib.request import build_opener, HTTPCookieProcessor
+    opener = build_opener(HTTPCookieProcessor(CookieJar()))
+    req = Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml,*/*;q=0.8',
+                                'Accept-Language': 'en-GB,en;q=0.9,zh-HK;q=0.8'})
+    for n in range(tries):
+        try:
+            with opener.open(req, timeout=45) as r:
+                if r.status != 200: raise ValueError('HTTP %d' % r.status)
+                raw = r.read()
+                if raw[:5] == b'%PDF-': raise ValueError('PDF, not read (recheck by hand)')
+                return text_of(raw.decode('utf-8', 'replace'))
+        except Exception as e:  # noqa: BLE001
+            code = getattr(e, 'code', 0) or 0
+            if n + 1 < tries and (code >= 500 or 'timed out' in str(e)):
+                time.sleep(5); continue
+            raise
 
 
 def _links(f):
