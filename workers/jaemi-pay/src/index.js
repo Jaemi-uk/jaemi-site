@@ -787,15 +787,31 @@ async function thankYou(env, s, via) {
   // confirm and the webhook can arrive together: only one may send (a claim in the ledger, which is atomic), and
   // Resend's Idempotency-Key makes a repeat within 24 hours a no-op even if the claim has expired.
   const L = ledger(env), claim = "mail:" + s.id;
+  // Never a welcome after a refund: the order must still be live in the ledger when we send (retries included).
+  const od = (await L.order({ id: s.id })).order;
+  if (od && od.status === "refunded") { await env.JPAY.delete("mailq:" + s.id); await L.log({ actor: via, type: "email.skipped", target: s.id, data: { reason: "refunded" } }); return; }
   if (!(await L.take({ key: claim, limit: 1, ttl_s: 600 })).ok) return;
+  // Queue the retry first, so a send that never finishes (network, timeout, the request ending) is tried again by
+  // the daily cron; a send that goes through clears it.
+  await env.JPAY.put("mailq:" + s.id, JSON.stringify({ id: s.id, at: Date.now() }), { expirationTtl: 7 * 86400 });
   const m = thankYouEmail({ name: md.name || md.courses || "your course", subtotal: s.amount_subtotal, discount: (s.total_details || {}).amount_discount || 0, total: s.amount_total,
     currency: s.currency, code: md.code || null, open_url: md.open_url || "https://jaemispace.com/education/", terms_url: (md.lang === "zh" && env.TERMS_URL_ZH) || env.TERMS_URL || "https://jaemispace.com/education/course-terms/",
-    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", confirm: md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date((s.created || Date.now() / 1000) * 1000)), lang: md.lang });
+    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", ...confirmExtras(env, md.lang === "zh"), confirm: md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date((s.created || Date.now() / 1000) * 1000)), lang: md.lang });
   const r = await sendEmail(env, to, m, "thank-you/" + s.id);
   if (!r.sent) await L.give({ key: claim }).catch(() => {}); // let a retry try again
   if (r.sent) { await env.JPAY.put("mailed:" + s.id, "1", { expirationTtl: 180 * 86400 }); await env.JPAY.delete("mailq:" + s.id); }
-  else await env.JPAY.put("mailq:" + s.id, JSON.stringify({ id: s.id, at: Date.now() }), { expirationTtl: 7 * 86400 });
   await ledger(env).log({ actor: via, type: r.sent ? "email.thank_you" : "email.failed", target: s.id, data: { sent: r.sent, id: r.id || null, reason: r.reason || null } });
+}
+// What the buyer keeps on record after paying (Jamie 23 Dec): terms version, the money-back promise and the
+// seller. Small print at the foot of the confirmation only, never in the buying path (Jaemi: don't push refunds).
+function confirmExtras(env, zh) {
+  const r = refundRules(env), ver = String(env.TERMS_VERSION || "").trim(), name = String(env.TRADER_NAME || "").trim(), addr = String(env.TRADER_ADDRESS || "").trim();
+  return {
+    promise: r.days ? (zh ? `我哋嘅 ${r.days} 日退款保證：買咗 ${r.days} 日內，如果開咗唔多過 ${r.lessons} 堂付費課堂而且未做過完整模擬考試，可以喺「訂單同付款」申請全數退款。`
+      : `Our ${r.days}-day money-back promise: within ${r.days} days of buying, if you have opened no more than ${r.lessons} paid lessons and not taken a full mock exam, you can ask for a full refund in Orders and payments.`) : null,
+    terms_version: ver ? (zh ? `課程條款版本：${ver}` : `Course terms version: ${ver}`) : null,
+    seller: name && addr ? (zh ? `賣家：${name}，以 Jaemi Space 名義經營，${addr}` : `Sold by ${name}, trading as Jaemi Space, ${addr}`) : null,
+  };
 }
 // Daily cron: send any thank-you email that failed before (Stripe session read again; the KV mark stops repeats).
 export async function retryMail(env) {
