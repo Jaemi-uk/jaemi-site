@@ -325,8 +325,8 @@ function ttsBlob(txt,who,pc){const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache
 let SAYGEN=0;
 /* One silent mark per examiner turn (Jamie 23 Dec 09:05/12:00). A late mark from an older turn is recorded but never touches the current screen. */
 function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGens||new Set();if(G.has(turn))return;G.add(turn);window.__silentLines=G.size;if(turn===(window.__exTurn||turn))document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}))}
-function playUrls(urls,cb,gen,onFail){let k=0,done=false;const bad=()=>{try{onFail&&onFail()}catch(e){}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=()=>{if(curAudio===a)nx()};a.onerror=bad;
+function playUrls(urls,cb,gen,onFail){let k=0,done=false;const bad=()=>{if(done)return;try{onFail&&onFail()}catch(e){}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
+ const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);/* Late events from audio that was already given up (Jamie 23 Dec 14:57) never reach the current turn. */a.onplay=()=>{if(!done&&curAudio===a&&(gen===undefined||gen===SAYGEN))document.dispatchEvent(new CustomEvent('talk',{detail:true}))};a.onended=()=>{if(!done&&curAudio===a)nx()};a.onerror=bad;
   /* Watchdog (Jamie 23 Dec 12:00): play() that never settles, or audio that stops moving with no error or end, is a failure. */
   let last=Date.now(),t=-1,moved=false;const wd=setInterval(()=>{if(done||curAudio!==a||(gen!==undefined&&gen!==SAYGEN)){clearInterval(wd);return}
    if(a.currentTime!==t){t=a.currentTime;if(t>0)moved=true;last=Date.now();return}
