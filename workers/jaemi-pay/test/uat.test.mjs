@@ -177,9 +177,9 @@ test("tester link: a brand-new account joins the test group with the private lin
   assert.equal((await call("GET", "/v1/offer/b1", { auth: t1 })).body.test, true);
   await pay(call, t1, Object.values(st.sessions).pop());
   assert.equal((await call("GET", "/v1/me", { auth: t1 })).body.courses.b1, true);
-  // Unverified email can't join; the limit of 2 accounts holds.
-  assert.equal((await call("POST", "/v1/enrol", { auth: await token("n0", "n0@example.com", { email_verified: false }), headers: H, json: { course: "b1", consent: "c2-2026-12" } })).status, 404);
-  assert.ok((await call("POST", "/v1/enrol", { auth: await token("n2", "new2@example.com"), headers: H, json: { course: "b1", return: RET, consent: "c2-2026-12" } })).body.checkout_url);
+  // An account whose email isn't confirmed yet can join with the link; the limit of 2 accounts then holds.
+  assert.ok((await call("POST", "/v1/enrol", { auth: await token("n0", "n0@example.com", { email_verified: false }), headers: H, json: { course: "b1", return: RET, consent: "c2-2026-12" } })).body.checkout_url);
+  assert.equal((await call("POST", "/v1/enrol", { auth: await token("n0b", "n0b@example.com", { email_verified: false }), json: { course: "b1", consent: "c2-2026-12" } })).status, 404);
   assert.equal((await call("POST", "/v1/enrol", { auth: await token("n3", "new3@example.com"), headers: H, json: { course: "b1", return: RET, consent: "c2-2026-12" } })).status, 404);
   // Expired link: no new testers.
   const env2 = makeEnv({ ...UAT, UAT_INVITE_SHA256: sha256hex("jaemi-tester|" + tok), UAT_INVITE_UNTIL: "2020-01-01" }), call2 = caller(env2);
@@ -189,4 +189,12 @@ test("tester link: a brand-new account joins the test group with the private lin
   assert.equal(c.status, 200, JSON.stringify(c.body)); assert.equal(c.body.access_removed, 1); assert.equal(c.body.testers_removed, 2);
   assert.equal((await call("GET", "/v1/me", { auth: t1 })).body.courses.b1, undefined);
   assert.notEqual((await call("GET", "/v1/offer/b1", { auth: t1 })).body.test, true);
+});
+
+test("owner hash ignores Gmail dots and +tags, but only for a confirmed email", async () => {
+  const env = makeEnv({ ...UAT, PREVIEW_EMAIL_SHA256: sha256hex("jaemi-preview|ownerx@gmail.com") }), call = caller(env);
+  await A(call, env)("PUT", "/v1/admin/offers", { offers: { b1: { mode: "closed", name: "B1" } } });
+  for (const e of ["owner.x@gmail.com", "OwnerX@gmail.com", "o.w.n.e.r.x+test@googlemail.com"]) assert.equal((await call("GET", "/v1/offer/b1", { auth: await token("g_" + e, e) })).body.test, true, e);
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: await token("g9", "ownerx@gmail.com", { email_verified: false }) })).body.mode, "closed");
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: await token("g8", "ownerx@example.com") })).body.mode, "closed");
 });
