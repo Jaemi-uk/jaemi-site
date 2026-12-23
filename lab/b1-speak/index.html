@@ -104,11 +104,12 @@ body.nodock #totop{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .bank{text-align:left}.bank .bg{margin-top:10px}.bank .bg .en{display:block;margin:2px 0 0}.chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:6px}.chip{min-height:40px;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-weight:600;display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}.chip small{font-weight:400;color:var(--mute);font-size:12px}.chip.on{border-color:var(--mint);background:var(--mintb)}
 .rules div{margin-top:8px}
 .sheet .card{max-height:calc(100dvh - 32px);overflow:auto}
-.mk{display:flex;flex-direction:column;gap:8px;height:calc(100dvh - var(--toph,58px) - var(--dockh,76px) - 14px);min-height:330px}
+.mk{display:flex;flex-direction:column;gap:8px;height:calc(var(--vvh,100dvh) - var(--toph,58px) - var(--dockh,76px) - 14px);min-height:220px}body.mocking{overflow:hidden;overscroll-behavior:none}
 .mkbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}.mkbar>.mute{flex:1 1 auto;font-size:14px;min-width:0}
 .mktools{display:flex;gap:6px;margin-left:auto}.mktools button{min-height:36px;padding:4px 12px;font-size:14px;border-radius:99px}
-.mk .vc{flex:1 1 0;min-height:110px;aspect-ratio:auto}.mk .vc .face{max-height:80%;width:auto;height:min(240px,70%)}
-.mkinfo{flex:0 1 auto;max-height:46%;overflow:auto}.mkinfo .sub{margin:2px 0}.mkinfo .heard{margin-top:4px}.mkinfo .status{margin:0 0 6px}.mkinfo .cchint{font-size:13px}
+.mk .vc{flex:1 1 0;min-height:64px;aspect-ratio:auto}.mk .vc .face{max-height:80%;width:auto;height:min(240px,70%)}
+/* No page scrolling in the mock (Jaemi 23 Dec): the question and the learner's words each keep the newest line in view inside their own box. */
+.mkinfo{flex:0 1 auto;min-height:0;max-height:72%;display:flex;flex-direction:column;overflow:hidden}.mkinfo .sub{margin:2px 0;flex:0 1 auto;min-height:1.4em;overflow:auto}.mkinfo .heard{margin-top:4px;flex:0 1 auto;min-height:1.6em;overflow:auto}.mkinfo .cchint{flex:none}.mk .typeans{flex:none}@media(max-height:760px){.mkinfo .cchint{display:none}}.mkinfo .status{margin:0 0 6px}.mkinfo .cchint{font-size:13px}
 .mk>.row{flex:none}
 body.mocking main{padding-top:8px;padding-bottom:0}body.mocking .jx-foot,body.mocking footer{display:none}
 body.fs .jx-top{display:none!important}
@@ -163,7 +164,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script src="examiner-art.js"></script>
 <script src="audio.js"></script>
 <script src="i18n.js"></script>
-<script src="/assets/jaemi-pay.js"></script>
+<script src="/assets/jaemi-pay.js?v=20261223b"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -376,12 +377,18 @@ const exName=w=>w==='m'?'Michael ':'Helen ';
 const FS_OK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
 function toggleFS(){const d=document.documentElement;try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}}catch(e){}}
-function fitMock(){const t=document.querySelector('.jx-top'),d=document.getElementById('dock');const st=document.documentElement.style;
+function fitMock(){const t=document.querySelector('.jx-top'),d=document.getElementById('dock');const st=document.documentElement.style;const vv=window.visualViewport;st.setProperty('--vvh',(vv?Math.round(vv.height):innerHeight)+'px');if(document.body.classList.contains('mocking')&&scrollY)scrollTo(0,0);
  st.setProperty('--toph',(t&&!document.body.classList.contains('fs')?t.offsetHeight:0)+'px');st.setProperty('--dockh',(d&&!d.classList.contains('off')?d.offsetHeight:0)+'px');
- const b=document.getElementById('mkfs');if(b)b.textContent=fsEl()?'✕ 全螢幕':'⛶ 全螢幕'}
-function unMock(){document.body.classList.remove('mocking','fs');if(fsEl())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+ const b=document.getElementById('mkfs'),on=fsEl()?'1':'0';if(b&&b.dataset.fs!==on){b.dataset.fs=on;b.textContent=on==='1'?'✕ 全螢幕':'⛶ 全螢幕';trNode(b)}}
+function unMock(){try{MOCKOBS.disconnect()}catch(e){}document.body.classList.remove('mocking','fs');if(fsEl())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
 ['fullscreenchange','webkitfullscreenchange'].forEach(e=>document.addEventListener(e,()=>{document.body.classList.toggle('fs',!!fsEl()&&document.body.classList.contains('mocking'));fitMock()}));
-addEventListener('resize',()=>document.body.classList.contains('mocking')&&fitMock());
+addEventListener('resize',()=>document.body.classList.contains('mocking')&&fitMock());if(window.visualViewport){visualViewport.addEventListener('resize',()=>document.body.classList.contains('mocking')&&fitMock())}
+/* Newest words always in view: the question and the learner's words scroll themselves to their last line, and the layout is refitted whenever the dock or the boxes change. */
+/* Lessons (Jaemi 23 Dec): after an answer, the learner's words and the feedback come into view by themselves, above the fixed buttons. */
+const LESSONOBS=new MutationObserver(recs=>{if(document.body.classList.contains('mocking'))return;const r=document.getElementById('res'),o=document.getElementById('out');const el=r&&r.textContent.trim()?r:o&&o.textContent.trim()?o:null;if(!el||!recs.some(x=>el.contains(x.target)||x.target===el))return;
+ const d=document.getElementById('dock'),dh=d&&d.offsetHeight||0,b=el.getBoundingClientRect(),room=innerHeight-dh-12;if(b.bottom>room){const by=Math.min(b.bottom-room,Math.max(0,b.top-70));if(by>0)scrollBy({top:by,behavior:'smooth'})}});
+addEventListener('DOMContentLoaded',()=>{const a=document.getElementById('app');if(a)LESSONOBS.observe(a,{subtree:true,childList:true,characterData:true})});
+const MOCKOBS=new MutationObserver(()=>{if(!document.body.classList.contains('mocking'))return;['sub','out'].forEach(id=>{const e=document.getElementById(id);if(e)e.scrollTop=e.scrollHeight});fitMock()});
 /* Settings any time (Jaemi 21 Dec): mic check + mic choice + teacher + language, in a sheet over the page so nobody loses their place. */
 /* Every question the mock can ask on this subject (the examiner pool, all recorded), each with how to start the answer.
    Jaemi 21 Dec: the lessons must cover everything the mock can ask. */
@@ -953,7 +960,7 @@ function mockRun(){
  <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm" title="Time left">10:00</span><span class="nm">${esc(name)} · AI examiner (fictional)</span></div>
  <div class="mkinfo"><div class="status hide" id="askchip"></div><div class="sub" id="sub"></div><div class="heard" id="out"></div><div class="mute cchint">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div></div>
  ${`<form class="typeans${REVIEWER?'':' hide'}" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div></div>`;
- document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);
+ document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);{const mk=$('#mk'),dk=document.getElementById('dock');if(mk)MOCKOBS.observe(mk,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});if(dk)MOCKOBS.observe(dk,{subtree:true,childList:true,characterData:true})}
  const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);heardAns(t,[],1)};
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
  const onSilent=()=>{const el=$('#sub');if(el){el.style.visibility='visible';el.classList.add('nosnd')}};document.addEventListener('mocksilent',onSilent);
@@ -1242,9 +1249,11 @@ function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L
  <div class="card">${jam(`你已經試咗頭兩課。${what}同之後嘅課堂、Topic、題庫同 AI 模擬試，要<b>報名</b>先用得。`)}
  <ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>12 課逐句練：考官問 → 你答 → 即刻評分</li><li>六大 Conversation 題目 + 你自己嘅 Topic</li><li>AI 考官模擬試，做完話你知合唔合格同點改善</li></ul>
  ${beta?`<p style="margin-top:12px"><b>${'Beta 期間免費'+(until?`，到 ${until}`:'')}</b> · 唔使俾卡</p>`:off&&off.price?`<div class="tiles" style="margin-top:12px">
- <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} 一次過</b><span>唔係月費，買咗永久擁有</span></div>
+ <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} ${ZH?'一次過':'one-off'}</b><span>${(ZH?off.offer_note_zh:off.offer_note)?`<b>${esc(ZH?off.offer_note_zh:off.offer_note)}</b><br>`:''}${ZH?'唔係月費，買咗永久擁有':'Not a subscription: yours for good'}</span></div>
  <div class="tile"><span class="e" aria-hidden="true">🔒</span><b>安全付款</b><span>Apple Pay、Google Pay 或者銀行卡，經 Stripe 處理</span></div>
  <div class="tile"><span class="e" aria-hidden="true">↩️</span><b>${ZH?'5 日退款承諾':'5-day money-back promise'}</b><span>${ZH?'買咗 5 日內，如果只開咗 2 課付費課堂或以下、又未做過完整模擬試，可以全數退款。':'Within 5 days of buying, if you have opened 2 paid lessons or fewer and not done a full mock, you get a full refund.'}</span></div></div>`:''}
+ ${off&&off.test&&(off.test_note||off.test_note_zh)?`<div class="status" style="margin-top:12px">🧪 <b>${esc(ZH?(off.test_note_zh||off.test_note):(off.test_note||off.test_note_zh))}</b></div>`:''}
+ ${off&&off.price&&!beta?`<p class="mute" style="font-size:14px;margin-top:10px"><a href="/education/course-terms/" target="_blank" rel="noopener">${ZH?'課程條款同退款政策':'Course terms and refund policy'} ↗</a></p>`:''}
  <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':off&&off.price?`${esc(off.price)} 報名 ▶`:'報名 ▶'}</button></div></div>`;
  $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;try{const r=await JaemiPay.enrol('b1',{lang:'zh',return:location.href});if(r&&r.entitled){ENR.has=true;await loadPaid();route()}}catch(e){}finally{if(b.isConnected)b.disabled=false}}}
 window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
