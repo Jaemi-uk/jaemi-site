@@ -80,8 +80,10 @@ export function stripeFetch(url, init = {}) {
     st.sessions[s.id] = s; return ok(s);
   }
   if (path === "/checkout/sessions") { const g = +u.searchParams.get("created[gte]"), l = +u.searchParams.get("created[lt]"); return ok({ has_more: false, data: Object.values(st.sessions).filter((s) => s.created >= g && s.created < l) }); }
+  if ((m = path.match(/^\/checkout\/sessions\/(cs_\w+)\/expire$/)) && st.failExpire) { st.failExpire--; return new Response(JSON.stringify({ error: { message: "boom" } }), { status: 500 }); }
   if ((m = path.match(/^\/checkout\/sessions\/(cs_\w+)\/expire$/))) { const x = st.sessions[m[1]]; if (x.status === "open") x.status = "expired"; return ok(x); }
   if (path.startsWith("/checkout/sessions/")) return ok(st.sessions[path.split("/").pop()]);
+  if ((m = path.match(/^\/payment_intents\/(\w+)$/))) return ok({ id: m[1], latest_charge: { id: "ch_" + m[1], receipt_url: "https://pay.stripe.com/receipts/" + m[1] } });
   if (path === "/refunds" && method === "POST") {
     const prev = st.refunds.find((r) => r.idem && r.idem === init.headers["idempotency-key"]); if (prev) return ok(prev);
     const s = Object.values(st.sessions).find((x) => x.payment_intent === f.payment_intent);
