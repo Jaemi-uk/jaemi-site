@@ -67,7 +67,7 @@ a{color:var(--mint)}
 .hero h2{font-size:28px;margin:4px 0}.hero .lead{font-size:18px;margin:6px 0 14px}
 .path{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:14px 0}.path>div{flex:1;max-width:150px;border-radius:16px;padding:12px 6px;background:#fff;border:1px solid #E3E8F2}.path .e{font-size:32px;display:block}.path b{font-size:15px}.path i{align-self:center;font-style:normal;color:#9AA6BF}
 .apbar{height:5px;background:#E3E8F2;border-radius:5px;overflow:hidden;margin:4px 0 10px}.apbar i{display:block;height:100%;width:0;background:#5BE49B;transition:width linear}
-.aprow{display:flex;justify-content:flex-end;margin-bottom:4px}.aprow button{padding:6px 14px;font-size:15px;min-height:36px}
+.iaud{margin:12px 0 4px}.iaud details{margin-top:6px}.iaud summary{cursor:pointer;color:var(--blue);font-size:15px}.aprow{display:flex;justify-content:flex-end;margin-bottom:4px}.aprow button{padding:6px 14px;font-size:15px;min-height:36px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 4px}.chips span{background:#FFF6E0;border-radius:999px;padding:6px 12px;font-size:15px}
 
 .en{font:700 clamp(20px,4vw,26px)/1.35 var(--disp);margin:8px 0;color:var(--ink)}
@@ -304,7 +304,8 @@ const exWho=()=>SET.ex;
 const other=w=>w; /* model answers in the same teacher's voice: one voice per course */
 let curAudio=null;
 /* Recorded lines: exact match, or a line built from recorded pieces ("Of course. " + question). Any unrecorded piece = device voice for the whole line, so one line never mixes two voices. */
-function audioPieces(txt,who){const A=window.AUDIO;if(!A)return null;if(A[who+':'+txt])return[A[who+':'+txt]];
+const fnvKey=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')+t.length.toString(16)};
+function audioPieces(txt,who){const A=window.AUDIO;if(!A)return null;if(A[who+':'+txt])return[A[who+':'+txt]];const HH=window.AUDIO_H;if(HH&&HH[who+':'+fnvKey(txt.trim())])return[HH[who+':'+fnvKey(txt.trim())]];
  const out=[];let r=txt.trim();while(r){let best='';for(const k in A){if(k.startsWith(who+':')){const t=k.slice(2);if(t.length>best.length&&r.startsWith(t))best=t}}if(!best)return null;out.push(A[who+':'+best]);r=r.slice(best.length).trim()}return out.length?out:null}
 /* Mock examiner voice, cheapest first: 1) a line we recorded once (Azure Ryan/Sonia, at the learner's chosen pace),
    2) live Azure TTS for lines the AI examiner makes up (server-capped inside the free tier), 3) the device's own GB voice.
@@ -514,13 +515,22 @@ function home(){VIEW='home';
 
 /* ---------- intro ---------- */
 let AUTO=false,autoT=null;
+/* Spoken course introduction (Jaemi OK'd the samples 23 Dec): English = Tamsin, Cantonese = Chloe Chan (ElevenLabs). Never autoplays. */
+let INTRO_AUD=null;addEventListener('hashchange',()=>{if(INTRO_AUD&&location.hash.slice(1)!=='intro'){INTRO_AUD.pause();INTRO_AUD=null}});
+const INTRO_TXT={en:"Preparing for the Trinity B1 speaking and listening test, but worried about being asked a question in English? Start with familiar situations. Learn what the question means, use a simple sentence pattern to give your own answer, then practise follow-up questions and a natural conversation. For example, ‘How long have you lived in the UK?’ You could answer, if true, ‘I've lived in the UK since March.’ No need to memorise a script. In twelve lessons, practise the six conversation subjects, prepare your own topic and try an AI mock examiner. If you need B2, check the difference between the levels; the B2 course is in development. Try lesson one first.",
+ zh:"準備考 Trinity B1 英文口試，但一聽到考官問問題就緊張？唔使一開始就講好長嘅英文。我哋會由你熟悉嘅日常生活開始，教你聽懂問題、用簡單句式組織自己嘅答案，再慢慢練習追問同自然對話。例如考官問：How long have you lived in the UK? 你可以按自己嘅情況答：I've lived in the UK since March. 唔使死背答案。十二課入面，你會練六大對話題目、自己準備 Topic，同埋同 AI 考官做模擬練習。想考 B2？先了解兩個程度有咩分別，B2 課程籌備中。你可以先試第一課，睇吓我哋嘅學習方法啱唔啱你。"};
 function intro(){let i=0;VIEW='intro';AUTO=false;const stop=()=>{clearTimeout(autoT);autoT=null};const draw=()=>{stop();const c=INTRO[i];
  app.innerHTML=`<div class="steps">${INTRO.map((x,n)=>`<i class="${n<i?'done':n===i?'on':''}"></i>`).join('')}</div>
  ${c.hero?`<div class="card hero"><div class="big">${CAT}</div><h2>${esc(c.t)}</h2><p class="lead">${c.b}</p>
  <div class="path"><div><span class="e" aria-hidden="true">📖</span><b>認識考試</b></div><i aria-hidden="true">›</i><div><span class="e" aria-hidden="true">🗣️</span><b>開口練習</b></div><i aria-hidden="true">›</i><div><span class="e" aria-hidden="true">🏆</span><b>做模擬試</b></div></div>
  <div class="chips"><span>🐢 慢慢嚟</span><span>💛 唔使驚</span><span>📱 隨時練</span></div>
+ <div class="iaud"><button class="sec" id="iplay" type="button" aria-pressed="false">🔊 ${ZH?'聽課程介紹（44 秒）':'Listen to the course introduction (43 s)'}</button>
+ <details><summary>${ZH?'睇文字':'Read the words'}</summary><p class="${ZH?'zh':'en'}" style="font-size:15px">${ZH?INTRO_TXT.zh:INTRO_TXT.en}</p></details></div>
  <div class="row"><button id="ap">▶ 自動播放</button><button class="sec" id="nx">自己逐頁睇</button></div></div>`:`<div class="card">${AUTO?'<div class="aprow"><button class="sec" id="ap">⏸ 暫停</button></div><div class="apbar"><i></i></div>':''}<div class="mute">認識考試 ${i}/${INTRO.length-1}</div><div class="ihead">${c.ic?`<span class="ic" aria-hidden="true">${c.ic}</span>`:''}<h2>${esc(c.t)}</h2></div><div>${c.b}</div>${c.tip?jam(c.tip):''}
  <div class="row">${i?'<button class="sec" id="pv">◀ 上一頁</button>':''}${i<INTRO.length-1?'<button id="nx">下一頁 ▶</button>':`<a class="btn" href="#mic">設定咪，開始練 ▶</a>`}</div></div>`}`;
+ const ip=$('#iplay');if(ip){const lbl=()=>{const on=INTRO_AUD&&!INTRO_AUD.paused;ip.setAttribute('aria-pressed',on);ip.textContent=on?(ZH?'⏸ 暫停介紹':'⏸ Pause the introduction'):(ZH?'🔊 聽課程介紹（44 秒）':'Listen to the course introduction (43 s)').replace(/^(?!🔊)/,'🔊 ')};lbl();
+  ip.onclick=()=>{if(!INTRO_AUD){INTRO_AUD=new Audio('audio/intro/intro-'+(ZH?'zh':'en')+'.mp3');INTRO_AUD.onended=INTRO_AUD.onpause=INTRO_AUD.onplay=()=>{const b=$('#iplay');if(b)lbl()}}
+   if(INTRO_AUD.paused){try{speechSynthesis.cancel()}catch(e){}INTRO_AUD.play().catch(()=>{})}else INTRO_AUD.pause()}}
  const p=$('#pv');if(p)p.onclick=()=>{i--;draw()};const n=$('#nx');if(n)n.onclick=()=>{if(c.hero)AUTO=false;i++;draw();scrollTo(0,0)};
  const a=$('#ap');if(a)a.onclick=()=>{if(c.hero){AUTO=true;i++;draw();scrollTo(0,0)}else{AUTO=false;draw()}};
  if(AUTO&&!c.hero&&i<INTRO.length-1){const card=app.querySelector('.card'),len=(card?card.innerText:'').length,ms=Math.min(25000,Math.max(8000,len*85));
