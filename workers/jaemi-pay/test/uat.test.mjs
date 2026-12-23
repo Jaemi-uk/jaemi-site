@@ -177,6 +177,9 @@ test("tester link: a brand-new account joins the test group with the private lin
   assert.equal((await call("GET", "/v1/offer/b1", { auth: t1 })).body.test, true);
   await pay(call, t1, Object.values(st.sessions).pop());
   assert.equal((await call("GET", "/v1/me", { auth: t1 })).body.courses.b1, true);
+  assert.deepEqual((await call("GET", "/v1/me", { auth: t1 })).body.flags, ["typed_answers"], "tester with B1 may type answers in the mock");
+  assert.equal((await call("GET", "/v1/me", { auth: t1 })).body.reviewer, false, "but is not a reviewer");
+  assert.deepEqual((await call("GET", "/v1/me", { auth: await token("x9", "x9@example.com") })).body.flags, [], "others: no typing");
   // An account whose email isn't confirmed yet can join with the link; the limit of 2 accounts then holds.
   assert.ok((await call("POST", "/v1/enrol", { auth: await token("n0", "n0@example.com", { email_verified: false }), headers: H, json: { course: "b1", return: RET, consent: "c2-2026-12" } })).body.checkout_url);
   assert.equal((await call("POST", "/v1/enrol", { auth: await token("n0b", "n0b@example.com", { email_verified: false }), json: { course: "b1", consent: "c2-2026-12" } })).status, 404);
@@ -188,6 +191,7 @@ test("tester link: a brand-new account joins the test group with the private lin
   const c = await call("POST", "/v1/admin/uat/clear", { auth: env.ADMIN_KEY });
   assert.equal(c.status, 200, JSON.stringify(c.body)); assert.equal(c.body.access_removed, 1); assert.equal(c.body.testers_removed, 2);
   assert.equal((await call("GET", "/v1/me", { auth: t1 })).body.courses.b1, undefined);
+  assert.deepEqual((await call("GET", "/v1/me", { auth: t1 })).body.flags, [], "typing ends with test access");
   assert.notEqual((await call("GET", "/v1/offer/b1", { auth: t1 })).body.test, true);
 });
 

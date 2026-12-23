@@ -481,7 +481,7 @@
     let r = null;
     for (let tries = 0; tries < 20; tries++) {
       try { r = await call("/confirm", { method: "POST", anon: true, body: { session: sid } }); } catch (e) { r = null; }
-      if (r && (r.paid || r.expired)) break;
+      if (r && (r.paid || r.expired || r.status)) break;
       if (tries === 6) n.textContent = T("Stripe 仲處理緊，請再等一陣。你嘅付款係安全嘅。", "Still waiting for Stripe. Your payment is safe, so please wait a moment.");
       await new Promise((ok) => setTimeout(ok, tries < 6 ? 600 : 1500));
     }
@@ -494,7 +494,8 @@
       return;
     }
     clean(); spin.remove();
-    if (r && r.expired) { h.textContent = T("付款未完成", "Payment not completed"); n.textContent = T("冇收到任何錢。你可以隨時再試。", "No money was taken. You can try again any time."); }
+    if (r && r.status && !r.paid) { h.textContent = T("呢張訂單已經退款", "This order was refunded"); n.textContent = T("佢唔會再開啟課程。你可以隨時喺課程頁再買。", "It no longer opens the course. You can buy the course again on its page at any time."); }
+    else if (r && r.expired) { h.textContent = T("付款未完成", "Payment not completed"); n.textContent = T("冇收到任何錢。你可以隨時再試。", "No money was taken. You can try again any time."); }
     else { h.textContent = T("你嘅付款係安全嘅", "Your payment is safe"); n.textContent = T("Stripe 仲未確認完。一確認，課程就會自動喺你個帳戶開啟，唔使再付款。", "Stripe is still confirming your payment. The course will appear in your account as soon as it does. There's no need to pay again."); }
     const x = el("button", "jpe-go", T("好", "OK")); x.addEventListener("click", () => F.close()); box.append(x);
     window.dispatchEvent(new CustomEvent("jaemipay", { detail: { justPaid: false, pending: !(r && r.expired) } }));
