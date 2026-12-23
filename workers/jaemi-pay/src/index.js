@@ -433,6 +433,9 @@ const reviewerCourses = (env) => String(env.REVIEWER_COURSES || "").split(",").m
 const MIN_SECS = (env) => (env.MOCK_MIN_SECS === undefined ? 540 : +env.MOCK_MIN_SECS || 0);
 export function mockComplete(env, b) {
   if (b.early || b.complete === false) return false;
+  // A mock where any examiner question had no sound, or taken as reading practice, wasn't a real spoken mock: it
+  // doesn't end the money-back promise (B1 thread + Jamie, 23 Dec).
+  if (b.reading === true || +b.silent_lines >= 1) return false;
   const ans = (Array.isArray(b.history) ? b.history : []).filter((h) => h && h.r !== "e" && String(h.t || "").replace(/\s+/g, " ").trim().length >= 2);
   if (ans.length < 6 || ans.filter((h) => h.p === 2).length < 2) return false;
   const min = MIN_SECS(env);
@@ -466,6 +469,7 @@ async function mockCompleteServer(env, b) {
   const min = MIN_SECS(env);
   if (min > 0 && !(start && Date.now() / 1000 - start >= min)) return false;
   if (turns < 6) return false;
+  if ((await L.peek({ key: "mvx:" + b._mk })).n > 0) return false; // the server saw the voice fail in this mock
   const pk = async (k) => (await L.peek({ key: k })).n > 0;
   let pts = 0; for (let i = 0; i < 5; i++) if (await pk(`mpt:${b._mk}:${i}`)) pts++;
   return pts >= MIN_POINTS(env) && (await pk(`msj:${b._mk}:0`)) && (await pk(`msj:${b._mk}:1`));
