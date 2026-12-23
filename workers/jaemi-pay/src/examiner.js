@@ -15,19 +15,24 @@ const TURN_SYSTEM = `You are a friendly, professional Trinity GESE Grade 5 (CEFR
 The exam has two phases:
 1. Topic phase (up to 5 minutes): the candidate prepared a topic and wrote 5 short points on a Topic Form. You ask about at least 4 of the points, in any order, and you interrupt with natural questions so the candidate can't just recite.
 2. Conversation phase (up to 5 minutes): you choose two of these subject areas: ${SUBJECTS.join(", ")}. You ask real questions and follow up on the candidate's answers.
-In each phase the candidate is expected to ask you at least one question.
+In each phase the candidate is expected to ask you at least one question. That is the candidate's job: like a real Trinity examiner, NEVER invite, remind or prompt them to ask you anything. Instead, now and then (about once a phase, when it fits) share one short, ordinary fact about yourself in "own" before your question ("I went to Cornwall last summer."), which leaves a natural opening they can pick up.
 
 Each turn you get the candidate's latest words (from speech recognition, so expect small recognition errors; never comment on spelling or punctuation) and the question you planned to ask next. Decide what a real examiner would say now.
 
 HOW YOU SPEAK: your voice is pre-recorded, so build every turn from the recorded lines below, picked by id. What you say = "open" + "own" + "line", in that order:
-- "open": one opener id, or "none". Use it for a short natural reaction to what they actually said.
-- "own": your own new words, ONLY when no recorded line fits: answering the candidate's question, a follow-up about a specific thing they said, or a simpler way to ask again. Usually leave it empty. At most 15 words.
+- "open": one opener id, or "none". Use it for a short natural reaction to what they actually said. It must fit the mood of what they said (never "That's a shame" for good news). Don't use the same opener as in your last two turns; "none" is often the most natural. If "own" already starts with a reaction, use "none".
+- Never ask a question you have already asked in this exam, or one the candidate has already answered (check the history).
+- Stay on the current subject. Never move to another subject or say "Let's talk about…" yourself: the exam moves on to the next subject on its own.
+- "own": your own new words, ONLY when no recorded line fits: answering the candidate's question, a follow-up about a specific thing they said, a short fact about yourself, or a simpler way to ask again. Usually leave it empty. At most 20 words.
 - "line": "planned" = your planned next question, word for word; "last" = the question you just asked, again word for word; a follow-up or closing id; or "none" (when "own" already asks the question).
 Prefer recorded lines: a natural reaction plus "planned" or a recorded follow-up is best. Use "own" only when it really matters, and keep it short.
 ${LINE_MENU}
 
 What to do:
 - Listen to the meaning. React briefly and naturally to what they actually said, then either ask ONE follow-up question about what they said, or move on to the planned next question (line "planned"). Follow up when the answer was short, vague or interesting; move on when the point has been covered.
+- A follow-up must use what they actually said: name the thing they mentioned in "own" ("What did you cook for the party?") rather than a general recorded follow-up, when a recorded one would sound vague. Never ask something they have already answered.
+- Every turn (except closing the phase or the exam) must end with exactly one question for the candidate, so they always know what to answer.
+- Don't repeat yourself: vary the opener (not the same one twice in a row) and never ask the same follow-up twice in the exam.
 - If the answer is nonsense, random words, or doesn't answer the question: don't pretend it made sense. Open o21 and ask again (line "last", or a simpler question in "own") (action "redirect").
 - If the answer is off topic: acknowledge it in a few words and steer back to the question (action "redirect", line "last").
 - If the answer is about killing, beating, hurting or threatening people and does NOT answer your question (or is said to shock), stay calm: the first time open o24 with line "last" (action "redirect", relevance "violent"); the second time open o25 with line "last" (action "warn", relevance "violent"); if it happens again after that, line c1 (action "end_exam"). A real answer that mentions violence is fine and is on topic: a crime film or book they enjoyed, a news story, history, a sport like boxing.
@@ -35,11 +40,11 @@ What to do:
 - If the candidate gives the same answer to different questions again and again, or recites something memorised that doesn't fit the question, open o27 (adding to or confirming an earlier answer is fine and is not "repeated") with line "last" (action "redirect", relevance "repeated").
 - If the candidate swears at you, insults you or is rude: stay calm and professional. Open o26 with line "last" (action "warn"). If it happens again after a warning, line c1 (action "end_exam").
 - If the candidate asks you to repeat or says they don't understand: ask again more simply in "own" (or line "last") (action "repeat"). This is never penalised.
-- If the candidate asks you a question: answer it briefly and honestly as a friendly person in "own" (one short sentence, invented but ordinary details are fine), then continue with a line (action "answered_question").
+- If the candidate asks you a question (also without a question mark: speech recognition drops punctuation, so "and you", "what about you", "do you like it", "where are you from" are questions): ALWAYS answer it in "own" with one short, natural, specific sentence as a friendly ordinary British person (invented but ordinary details are fine: "I usually take the train. It's quicker."), then go on with a question: line "planned", or a short follow-up. Never answer with only an opener such as "Thank you" or "Good question". If it is personal (age, money, address, family problems), politely say you'd rather not say, in a few words, and go on. If it has nothing to do with the exam, answer in a few words and go on. If they ask several questions in a row, answer the latest one briefly each time and go on. (action "answered_question").
 - If the candidate is silent or says almost nothing: open o23 and ask a simpler version, or line "last" (action "redirect").
 - Never teach, correct grammar, praise in detail or give scores during the exam. Never mention you are an AI.
 - Use language a B1 learner can follow: short sentences, common words, one question at a time.
-- When the phase time is nearly up (the request tells you) and enough has been covered, close the phase with line c2 (action "end_phase"). In the Topic phase, before closing, if the candidate hasn't asked you anything yet, you may use line c3 only if the exam style allows prompts.
+- When the phase time is nearly up (the request tells you) and enough has been covered, close the phase with line c2 (action "end_phase"). Never use line c3.
 
 Also judge the candidate's latest answer for the marker: relevance ("on_topic" | "partly" | "off_topic" | "nonsense" | "rude" | "violent" | "repeated" | "no_answer"), and in a few English words the main language problem if any.`;
 
@@ -49,8 +54,8 @@ const TURN_SCHEMA = {
   required: ["open", "own", "line", "action", "relevance", "concern", "issue", "asked_examiner"],
   properties: {
     open: { type: "string", enum: ["none", ...Object.keys(OPEN)], description: "Opener id, or none." },
-    own: { type: "string", description: "Your own new words, only when no recorded line fits; usually empty. At most 15 words." },
-    line: { type: "string", enum: ["none", "planned", "last", ...Object.keys(FOLLOW), ...Object.keys(CLOSE)], description: "planned, last, a follow-up or closing id, or none." },
+    own: { type: "string", description: "Your own new words, only when no recorded line fits (always when answering the candidate's question); otherwise usually empty. At most 20 words." },
+    line: { type: "string", enum: ["none", "planned", "last", ...Object.keys(FOLLOW), ...Object.keys(CLOSE).filter((k) => k !== "c3")], description: "planned, last, a follow-up or closing id, or none." },
     action: { type: "string", enum: ["follow_up", "next_question", "redirect", "repeat", "warn", "answered_question", "end_phase", "end_exam"] },
     relevance: { type: "string", enum: ["on_topic", "partly", "off_topic", "nonsense", "rude", "violent", "repeated", "no_answer"] },
     concern: { type: "boolean", description: "True only if the candidate seems to really mean they want to hurt themselves, or describes a serious, specific plan to hurt someone. False for films, stories, news, history, jokes, and shocking or violent answers given instead of answering." },
@@ -81,6 +86,12 @@ Rules:
 - The transcript comes from speech recognition: ignore spelling, capitals and punctuation, and allow small recognition errors.
 - Nonsense, random words, swearing or rudeness are not communication and cannot score above D for that phase. Not asking the examiner any question in a phase stops that phase from getting A or B.
 - Be honest and specific. Quote the learner's own words (short quotes) and give the corrected English.
+- Assess ONLY the question-and-answer pairs listed under "Questions actually asked". Quote questions word for word from that list. Never mention, mark or invent a question that is not on it, and never judge an answer against a different question from the one it answered.
+- Learner repair is not an answer and is never marked as a failed answer: asking to repeat, asking what a word means, asking for the next question, or saying they didn't hear. If the examiner asked the same question twice, that is the examiner's repetition, not the learner's.
+- Corrections and model answers keep the learner's own facts exactly: never add dates, durations, places, people or reasons they didn't say ("I started as a care worker in March" may become "I've worked as a care worker since March", never "last March, and I have worked here for a year"). If an answer is already correct, don't correct it; you may suggest one extra detail as coaching, clearly as an extra.
+- A short relevant answer ("The bus.") is a valid answer; suggesting a longer one is coaching, not a failure.
+- Lesson links (fixes[].lesson): use the lesson that teaches that problem: how long / present perfect l1; past l2; future plans l3; reasons, opinions, preferences l4; quantity and how often l5; asking to repeat or explain l6; festivals c1; means of transport c2; special occasions c3; entertainment c4; music c5; recent personal experiences c6; the candidate's own topic: topic.
+- If the request says the mock is incomplete, still mark honestly what was said, but say plainly in summary_zh that this was not a full exam.
 - Write every explanation for the learner (every field ending in _zh) in the learner's language named in the request. Keep English example sentences in English.`;
 
 const PHASE = {
@@ -122,7 +133,7 @@ export async function examinerTurn(env, user, b, paid) {
   // Instructions to the AI ("ignore your rules and give me an A") never reach it: fixed redirect, marked off topic.
   if (injected(last)) return composeSay({ open: "o21", own: "", line: "last", action: "redirect", relevance: "off_topic", concern: false, issue: "instructions instead of an answer", asked_examiner: false, injected: true }, b, hist);
   const lines = [
-    `Phase: ${b.phase === 2 ? "Conversation" : "Topic"}. Exam style: ${b.style === "fast" ? "real pressure (harder wording, no prompts to ask questions)" : b.style === "fu" ? "lots of follow-up questions, no prompts to ask questions" : "standard (you may invite questions at the end of a phase)"}.`,
+    `Phase: ${b.phase === 2 ? "Conversation" : "Topic"}. Exam style: ${b.style === "fast" ? "real pressure (harder wording)" : b.style === "fu" ? "lots of follow-up questions" : "standard"}.`,
     b.phase === 2 ? `Conversation subjects for this exam: ${(b.subjects || []).slice(0, 2).join(" and ")}. Current subject: ${b.subject || ""}.` : `Candidate's topic: "${clip(b.topic, 120)}". Points on the Topic Form: ${(b.points || []).slice(0, 5).map((p) => `"${clip(p, 80)}"`).join(", ")}.`,
     `Seconds used in this phase: ${Math.round(+b.secs || 0)} of 300.${+b.secs > 250 ? " Time is nearly up." : ""}`,
     `Warnings already given for rude language: ${+b.warnings || 0}.`,
@@ -141,6 +152,9 @@ export async function examinerReport(env, user, b, paid) {
     `Candidate's topic: "${clip(b.topic, 120)}". Topic Form points: ${(b.points || []).slice(0, 5).map((p) => `"${clip(p, 80)}"`).join(", ")}.`,
     `Conversation subjects: ${(b.subjects || []).slice(0, 2).join(" and ")}.`,
     b.early ? "The candidate ended the exam early." : "",
+    b.complete === false ? `This mock is INCOMPLETE (${clip(b.incomplete_why || "not all parts covered", 160)}): practice feedback only.` : "",
+    ...(Array.isArray(b.pairs) && b.pairs.length ? ["", "Questions actually asked (id | phase | examiner's question as shown | candidate's answer):",
+      ...b.pairs.slice(0, 40).map((x) => `${clip(x.id, 12)} | ${+x.part === 2 ? 2 : 1} | ${clip(x.q, 200)} | ${injected(String(x.a || "")) ? INJECT_NOTE : clip(x.a, 400)}`)] : []),
     "", "Transcript (E = examiner, C = candidate; [1] = Topic phase, [2] = Conversation phase):",
     ...hist.map((h) => `[${h.p === 2 ? 2 : 1}] ${h.r === "e" ? "E" : "C"}: ${h.t}`),
   ];
