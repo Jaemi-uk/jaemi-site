@@ -102,7 +102,7 @@ export function stripeFetch(url, init = {}) {
   if (path === "/coupons" && method === "POST") { const c = { ...f, id: f.id || id("co"), amount_off: f.amount_off ? +f.amount_off : undefined, metadata: { jaemi_courses: f["metadata[jaemi_courses]"] } }; st.coupons.push(c); return ok(c); }
   if ((m = path.match(/^\/coupons\/([\w-]+)$/))) { const c = st.coupons.find((x) => x.id === m[1]); return c ? ok(c) : new Response(JSON.stringify({ error: { code: "resource_missing", message: "No such coupon" } }), { status: 404 }); }
   if (path === "/promotion_codes" && method === "POST") { const p = { id: "promo_" + (++st.n), code: f.code, coupon: f.coupon, active: true, metadata: { jaemi_courses: f["metadata[jaemi_courses]"], jaemi_sites: f["metadata[jaemi_sites]"], note: f["metadata[note]"] || "" }, times_redeemed: 0, max_redemptions: f.max_redemptions ? +f.max_redemptions : null, expires_at: f.expires_at ? +f.expires_at : null }; st.promos.push(p); return ok(p); }
-  if (path === "/promotion_codes") { const code = u.searchParams.get("code"); return ok({ data: st.promos.filter((p) => !code || (p.code === code && p.active)).map((p) => ({ ...p, coupon: st.coupons.find((c) => c.id === p.coupon) })) }); }
+  if (path === "/promotion_codes") { const code = u.searchParams.get("code"); const act = u.searchParams.get("active"); return ok({ data: st.promos.filter((p) => (!code || p.code === code) && (act !== "true" || p.active)).map((p) => ({ ...p, coupon: st.coupons.find((c) => c.id === p.coupon) })) }); }
   if ((m = path.match(/^\/promotion_codes\/(promo_\w+)$/))) { const p = st.promos.find((x) => x.id === m[1]); p.active = f.active !== "false"; return ok(p); }
   return fail("unhandled", "unhandled " + method + " " + path);
 }
