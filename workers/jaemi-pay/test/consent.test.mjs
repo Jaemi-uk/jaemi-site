@@ -80,9 +80,20 @@ test("promise: a finished paid mock ends it; lessons recorded only for paid acce
   assert.equal((await call("POST", "/v1/usage", { auth: free, json: { course: "b1", lesson: "<x>" } })).status, 400);
   const t = await token("u4", "e@example.com"), s = await buy(call, t);
   assert.equal((await call("GET", "/v1/purchases", { auth: t })).body.purchases[0].refundable, true);
-  await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: [{ r: "c", p: 1, t: "Hello" }] } }); // one answer: never counted
-  assert.equal((await call("GET", "/v1/purchases", { auth: t })).body.purchases[0].refundable, true, "a one-answer mock does not end the promise");
-  const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: [1, 1, 1, 1, 2, 2].map((p) => ({ r: "c", p, t: "My answer" })) } });
+  const H6 = [1, 1, 1, 1, 2, 2].map((p) => ({ r: "c", p, t: "My answer" }));
+  const ok = async () => (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0].refundable;
+  await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: [{ r: "c", p: 1, t: "Hello" }] } });
+  assert.equal(await ok(), true, "a one-answer mock does not end the promise");
+  const st = await call("POST", "/v1/mock/start", { auth: t, json: { course: "b1" } }); assert.equal(st.status, 200, JSON.stringify(st.body));
+  const h = { "x-jaemi-mock-pass": st.body.mock_pass };
+  await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
+  assert.equal(await ok(), true, "six answers the page claims, but no turns on the server: not counted");
+  for (let i = 0; i < 6; i++) await call("POST", "/v1/examiner/turn", { auth: t, json: { course: "b1", said: "I have lived here for two years because I like it", phase: i < 4 ? 1 : 2, history: [{ r: "e", t: "Tell me about your topic." }] }, headers: h });
+  await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
+  assert.equal(await ok(), true, "under 9 minutes by the server clock: not counted");
+  const { mockKeyOf } = await import("../src/guard.js");
+  env._ledger.db.prepare("UPDATE counters SET n = n - 600 WHERE k = ?").run("mst:" + mockKeyOf(st.body.mock_pass)); // as if started 10 minutes ago
+  const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
   assert.equal(rep.status, 200, JSON.stringify(rep.body));
   const p = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
   assert.equal(p.refundable, false); assert.equal(p.used.mocks, 1); assert.match(p.refund_note, /1 full mock taken/);
@@ -106,4 +117,18 @@ test("the invoice can be switched off (CONSENT_INVOICE=false)", async () => {
   const { env, call } = await setup({ ...RULES, CONSENT_INVOICE: "false" });
   const co = await call("POST", "/v1/checkout", { auth: await token("u7", "h@example.com"), json: { product: "course_b1", return: RET } });
   assert.equal(st.sessions[co.body.id].f["invoice_creation[enabled]"], undefined);
+});
+
+test("orders and payments: the buyer sees price, code, total, status, a receipt and can ask for the money-back refund", async () => {
+  const { call } = await setup(RULES);
+  const t = await token("ord1", "ord@example.com"), s = await buy(call, t);
+  const p = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
+  assert.equal(p.id, s.id); assert.equal(p.ref, s.id.slice(-10)); assert.equal(p.status, "active"); assert.equal(p.refundable, true); assert.ok(p.price && p.amount && p.at);
+  const rc = await call("GET", "/v1/receipt?purchase=" + s.id, { auth: t });
+  assert.equal(rc.status, 200, JSON.stringify(rc.body)); assert.match(rc.body.url, /^https:\/\/pay\.stripe\.com\/receipts\//);
+  assert.equal((await call("GET", "/v1/receipt?purchase=" + s.id, { auth: await token("ord2", "other@example.com") })).status, 404, "only your own");
+  const rf = await call("POST", "/v1/refund", { auth: t, json: { purchase: s.id, reason: "testing" } });
+  assert.equal(rf.status, 200, JSON.stringify(rf.body));
+  const q = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
+  assert.notEqual(q.status, "active"); assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined, "access ends");
 });

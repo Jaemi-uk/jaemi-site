@@ -92,6 +92,7 @@
     signInURL,
     offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true, ifSignedIn: true }); },
     enrol(course, o = {}) { return sheet(course, o); },
+    orders(box) { return ordersInto(box); }, // account area only: "Orders and payments" (never in the buying path)
     mock: {
       status(course = "b1") { return call("/mock/status?course=" + encodeURIComponent(course)); },
       async start(course = "b1") {
@@ -142,6 +143,7 @@
 @media(min-width:640px){.jpe{border-radius:18px}}
 .jpe .jpe-once{color:#475569;font-size:13px;line-height:1.4;margin:-2px 2px 8px}.jpe .jpe-once b{color:#0f766e;font-weight:600}
 .jpe .jpe-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.jpe .jpe-sum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}.jpe .jpe-sum b{font-weight:600}
 .jpe .jpe-hd{display:flex;gap:12px;align-items:center;margin:0 0 12px}.jpe .jpe-ht{min-width:0}.jpe .jpe-hd h2{margin:0 0 4px;font-size:19px;line-height:1.25}
 .jpe .jpe-im{width:56px;height:60px;object-fit:contain;flex:0 0 56px;background:#ecfdf5;border-radius:14px;padding:4px}
 .jpe ul.jpe-inc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13.5px;color:#334155}
@@ -224,6 +226,51 @@
     veil.appendChild(box); document.body.appendChild(veil);
     return { box, close, leave: () => window.removeEventListener("popstate", onBack) };
   }
+  // ---------- account area: Orders and payments ----------
+  async function ordersInto(box) {
+    const T2 = (zh, en) => (ZH() ? zh : en), put = (...n) => { box.textContent = ""; box.append(...n); };
+    if (!document.getElementById("jpo-css")) { const st = el("style"); st.id = "jpo-css"; st.textContent = `.jpo{font:16px/1.5 inherit}.jpo .o{border:1.5px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:0 0 14px;background:#fff}
+.jpo .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.jpo .h b{font-size:17px;color:#0B1638}.jpo .tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#dcfce7;color:#166534}.jpo .tag.off{background:#f1f5f9;color:#475569}.jpo .tag.t{background:#fef3c7;color:#78350f;margin-left:6px}
+.jpo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0;font-size:14.5px}.jpo dt{color:#64748b}.jpo dd{margin:0;text-align:right}.jpo .tot{font-weight:700}
+.jpo .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.jpo button{min-height:44px;border-radius:10px;padding:0 14px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;border:1.5px solid #0f766e;background:#fff;color:#0f766e}
+.jpo .n{font-size:13.5px;color:#475569;margin:8px 0 0}.jpo .m{font-size:14px;margin-top:8px}.jpo .m.ok{color:#166534}.jpo .m.err{color:#991b1b}`; document.head.append(st); }
+    box.classList.add("jpo");
+    if (!(await idToken().catch(() => null))) { const a = el("a", "", T2("登入", "Sign in")); a.href = signInURL(); const p = el("p", "", T2("請先登入，睇你嘅訂單同付款。", "Sign in to see your orders and payments. ")); p.append(a); return put(p); }
+    put(el("p", "n", T2("載入緊…", "Loading…")));
+    let r; try { r = await call("/purchases"); } catch (e) { return put(el("p", "m err", e.message || T2("暫時連唔到，請再試。", "We can't connect right now. Please try again."))); }
+    if (!r.purchases.length) return put(el("p", "", T2("你仲未有任何訂單。", "You have no orders yet.")));
+    const st2 = { active: T2("已付款", "Paid"), refunded: T2("已退款", "Refunded"), partially_refunded: T2("部分退款", "Part refunded"), disputed: T2("有爭議", "Disputed") };
+    const list = r.purchases.slice().sort((a, b) => String(b.at).localeCompare(String(a.at))).map((p) => {
+      const o = el("div", "o"), h = el("div", "h"), name = el("b", "", p.name || p.courses.join(", ")), tg = el("span");
+      tg.append(el("span", "tag" + (p.status === "active" ? "" : " off"), st2[p.status] || p.status)); if (p.test) tg.append(el("span", "tag t", T2("測試，冇收錢", "Test, no money taken")));
+      h.append(name, tg);
+      const dl = el("dl"), row = (a, b, c) => { dl.append(el("dt", "", a), el("dd", c || "", b)); };
+      row(T2("日期", "Date"), day(p.at)); row(T2("課程價錢", "Price"), p.price);
+      if (p.discount) row(p.code ? T2("優惠碼 ", "Code ") + p.code : T2("折扣", "Discount"), p.discount);
+      row(T2("已付", "Paid"), p.amount, "tot"); if (p.refunded) row(T2("已退回", "Refunded"), p.refunded);
+      row(T2("訂單編號", "Order ref"), p.ref);
+      const acts = el("div", "row"), msg = el("div", "m"); msg.setAttribute("role", "status");
+      const rc = el("button", "", T2("睇收據", "View receipt")); rc.type = "button";
+      rc.addEventListener("click", async () => { rc.disabled = true; try { const x = await call("/receipt?purchase=" + encodeURIComponent(p.id)); window.open(x.url, "_blank", "noopener"); } catch (e) { msg.className = "m err"; msg.textContent = e.message; } rc.disabled = false; });
+      acts.append(rc);
+      o.append(h, dl, acts);
+      if (p.status === "active" && p.refundable) {
+        const rb = el("button", "", T2("申請退款", "Ask for a refund")); rb.type = "button"; acts.append(rb);
+        o.append(el("p", "n", T2(`Jaemi Space 5 日退款保證：${day(p.refund_until)} 之前，開咗唔多過 ${r.refund_rules.lessons} 堂付費課堂而且未做過完整模擬考試，就可以全數退款。退款後課程會停止開放。`,
+          `Our 5-day money-back promise: until ${day(p.refund_until)}, if you have opened no more than ${r.refund_rules.lessons} paid lessons and not taken a full mock exam, you can have a full refund. The course then closes on your account.`)));
+        rb.addEventListener("click", async () => {
+          if (rb.dataset.sure !== "1") { rb.dataset.sure = "1"; rb.textContent = T2("確認退款 " + p.amount, "Confirm refund of " + p.amount); return; }
+          rb.disabled = true; msg.className = "m"; msg.textContent = T2("處理緊…", "One moment…");
+          try { const x = await call("/refund", { method: "POST", body: { purchase: p.id } }); meCache = null; msg.className = "m ok"; msg.textContent = (x.requested && x.message) || T2("已退款。款項會喺 5 至 10 個工作天內退回你張卡。", "Refunded. The money goes back to your card in 5 to 10 working days."); setTimeout(() => ordersInto(box), 2500); }
+          catch (e) { rb.disabled = false; msg.className = "m err"; msg.textContent = e.message; }
+        });
+      } else if (p.status === "active" && p.refund_note) o.append(el("p", "n", p.refund_note));
+      o.append(el("p", "n", T2("如果課程有問題或者唔符合描述，你喺《2015 年消費者權利法》下嘅權利不受影響。", "If a course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected.")), msg);
+      return o;
+    });
+    put(...list);
+  }
+
   function stepsBar(at, signedIn) {
     const names = signedIn ? [T("購物車", "Basket"), T("付款", "Payment")] : [T("購物車", "Basket"), T("帳戶", "Account"), T("付款", "Payment")];
     const ol = el("ol", "jpe-st"); ol.setAttribute("aria-label", T("步驟", "Steps"));
@@ -303,12 +350,12 @@
           if (cur.code_error) cw.append(el("div", "jpe-ce", T(cur.code_error.message_zh || cur.code_error.message, cur.code_error.message)));
           body.append(cw);
           const amt = cur.total_amount;
-          main = el("button", "jpe-go", amt === 0 ? T("免費取得，即刻開始", "Get it free and start now") : T("付款 " + cur.total + "，即刻開始", "Pay " + cur.total + " and start now"));
-          main._code = () => { const typed = inp.value.trim().toUpperCase(); return typed && typed !== (cur.code || "") ? typed : null; };
+          main = el("button", "jpe-go", amt === 0 ? T("免費取得，即刻開始", "Get it free and start now") : inNow ? T("付款 " + cur.total + "，即刻開始", "Pay " + cur.total + " and start now") : T("繼續前往安全付款 · " + cur.total, "Continue to secure payment · " + cur.total));
+          main._code = () => { const typed = inp.value.trim().toUpperCase(); return typed !== (cur.code || "") ? typed : null; }; // "" = removed
         }
         main.addEventListener("click", async () => {
           if (main._busy) return; main._busy = true; main.disabled = true; setTimeout(() => { main._busy = false; if (main.isConnected) main.disabled = false; }, 15000);
-          if (main._code && main._code()) { await applyCode(main._code()); return; } // show the new total first; the buyer presses the new Pay button
+          if (main._code && main._code() !== null) { main._busy = false; await applyCode(main._code()); return; } // show the new total first; the buyer presses the new Pay button
           if (await signedIn()) { if (await owns()) return owned(); return pay(main); }
           showAccount();
         });
@@ -335,12 +382,14 @@
       // Not signed in: one step, log in or create a free account; then straight on to payment with the same cart.
       function showAccount() {
         body.textContent = ""; say("");
-        body.append(stepsBar(1, false), el("h2", "", T("登入，或者開個免費帳戶", "Sign in or create a free account")),
+        const sum = el("div", "jpe-sum");
+        if (cart) { sum.append(el("b", "", off.name || ""), el("span", "", (cart.code ? cart.code + " " + (cart.discount || "") + " · " : "") + T("總數 ", "Total ") + cart.total)); }
+        body.append(stepsBar(1, false), sum, el("h2", "", T("登入，或者開個免費帳戶", "Sign in or create a free account")),
           el("p", "jpe-n", T("課程會儲存喺你嘅 Jaemi 帳戶，任何裝置都用得到。", "Your course is saved in your Jaemi account, so you can use it on any device.")));
         const g = el("button", "jpe-go jpe-g", T("用 Google 繼續", "Continue with Google"));
         const mail = el("a", "jpe-e", T("用 email 登入或者開帳戶", "Use email instead"));
         const opt = el("input"); opt.type = "checkbox"; const l2 = el("label"); l2.append(opt, el("span", "", T("Email 新課程同消息畀我（可以隨時取消）", "Email me about new courses and news (unsubscribe at any time)")));
-        const keep = () => ({ course, at: Date.now(), consent: off.consent ? off.consent.version : undefined, code: cart ? cart.code || "" : undefined, lang: o.lang });
+        const keep = () => ({ course, at: Date.now(), consent: off.consent ? off.consent.version : undefined, code: cart ? cart.code || "" : undefined, lang: ZH() ? "zh" : "en" });
         mail.href = signInURL();
         mail.addEventListener("click", () => { try { localStorage.setItem(PEND, JSON.stringify(keep())); } catch (x) {} });
         g.addEventListener("click", async () => {
@@ -351,8 +400,8 @@
             hub(c.user, opt.checked); meCache = null;
             if (await owns()) return owned();
             off = await JaemiPay.offer(course).catch(() => off); if (off.cart && cart && cart.code !== off.cart.code) off = await call("/offer/" + encodeURIComponent(course) + "?code=" + encodeURIComponent(cart.code || ""), { anon: true, ifSignedIn: true }).catch(() => off);
-            cart = off.cart || cart;
-            await pay(g); // straight on: no second tap
+            cart = off.cart || cart; note = "";
+            await showCart(); // back to the basket, signed in: the buyer checks the total and presses Pay
           } catch (e) {
             g.disabled = false;
             if (!/popup-closed|cancelled-popup/.test(e.code || "")) say(/popup-blocked/.test(e.code || "") ? T("瀏覽器擋咗登入視窗，請容許彈出視窗再試，或者用 email。", "Your browser blocked the sign-in window. Allow pop-ups, or use email instead.") : T("登入唔到，請再試或者用 email。", "We couldn't sign you in. Please try again, or use email instead."));
@@ -367,7 +416,7 @@
         btn.disabled = true; say(off.mode === "paid" ? T("打開緊安全付款頁…", "Taking you to secure checkout…") : T("處理緊…", "One moment…"), true);
         try {
           const extra = off.mode === "paid" ? { ...(off.consent ? { consent: off.consent.version } : {}), ...(cart ? { code: cart.code || "" } : {}) } : {};
-          const r = await call("/enrol", { method: "POST", body: { course, return: o.return || location.href, lang: o.lang || (ZH() ? "zh" : "en"), ...extra } });
+          const r = await call("/enrol", { method: "POST", body: { course, return: o.return || location.href, lang: ZH() ? "zh" : "en", ...extra } });
           try { localStorage.removeItem(PEND); } catch (e) {}
           if (r.already) { meCache = null; return owned(); }
           if (r.checkout_url) {
