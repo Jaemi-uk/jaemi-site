@@ -1,0 +1,194 @@
+{
+  "id": "check-payslip-tax-code",
+  "category": "settling-in-the-uk",
+  "slug": "check-payslip-tax-code",
+  "intent": "Check a first UK payslip, PAYE tax code and emergency tax, and fix it with payroll and HMRC",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Compare payslip and HMRC records, understand emergency codes and follow up a correction or refund",
+  "modified": "2026-12-23",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "check-payslip--s1",
+      "title": "What your tax code means",
+      "url": "https://www.gov.uk/tax-codes/what-your-tax-code-means",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s2",
+      "title": "Income tax rates",
+      "url": "https://www.gov.uk/income-tax-rates",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s3",
+      "title": "Emergency tax codes",
+      "url": "https://www.gov.uk/tax-codes/emergency-tax-codes",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s4",
+      "title": "Check if the tax on your payslip is correct",
+      "url": "https://www.gov.uk/guidance/check-if-the-tax-on-your-payslip-is-correct",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s5",
+      "title": "P45",
+      "url": "https://www.gov.uk/paye-forms-p45-p60-p11d/p45",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s6",
+      "title": "Starter checklist for paye",
+      "url": "https://www.gov.uk/guidance/starter-checklist-for-paye",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s7",
+      "title": "Tell hmrc if you have a new job or more than one job",
+      "url": "https://www.gov.uk/guidance/tell-hmrc-if-you-have-a-new-job-or-more-than-one-job",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s8",
+      "title": "Check income tax current year",
+      "url": "https://www.gov.uk/check-income-tax-current-year",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s9",
+      "title": "How to update your tax code",
+      "url": "https://www.gov.uk/tax-codes/how-to-update-your-tax-code",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s10",
+      "title": "Estimate income tax",
+      "url": "https://www.gov.uk/estimate-income-tax",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-payslip--s11",
+      "title": "If youve paid too much or too little tax",
+      "url": "https://www.gov.uk/tax-codes/if-youve-paid-too-much-or-too-little-tax",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "First UK payslip: check your PAYE tax code",
+      "description": "Learn what emergency tax means, compare payroll with HMRC, correct your records and check your refund or next payslip.",
+      "h1": "First UK payslip: check your PAYE tax code",
+      "lead": "If your first payment is smaller than expected, check the Income Tax line and complete tax code against HMRC rather than assuming payroll made a mistake. Emergency tax has a specific meaning: a code ending W1, M1, X or NONCUM calculates tax for the current pay period without considering earlier pay in the tax year. A wrong code can cause too much or too little tax. Correct the information HMRC holds and check that payroll applies the replacement code.",
+      "body_html": "<h2>Key facts</h2><ul><li>PAYE stands for Pay As You Earn, the system your employer normally uses to deduct Income Tax. National Insurance, pension, student loan and other deductions are separate.</li><li>HMRC’s official guidance says 1257L is the usual code for many people with one job or pension. For 6 April 2026 to 5 April 2027, the standard Personal Allowance is £12,570. Some people have different entitlement. <a href=\"https://www.gov.uk/tax-codes/what-your-tax-code-means\">Tax-code meanings</a>; <a href=\"https://www.gov.uk/income-tax-rates\">current rates and Personal Allowance</a>.</li><li>An emergency tax code is not a fine. It typically occurs when a new employer lacks your prior pay/tax details; it can also arise with a new taxable benefit or State Pension. <a href=\"https://www.gov.uk/tax-codes/emergency-tax-codes\">HMRC emergency tax guidance</a>.</li><li>Tax codes with an S prefix use Scottish income-tax rates; a C prefix means Welsh rates. Do not use a calculation for England to judge a Scottish payslip. See the region links on <a href=\"https://www.gov.uk/tax-codes/what-your-tax-code-means\">GOV.UK tax-code meanings</a>.</li></ul><h2>Who is this for?</h2><p>UK employees receiving a first payslip, changing jobs, working multiple jobs or discovering an unexpected Income Tax deduction. This guide is a practical check, not a calculation of your final tax liability. People with self-employment, substantial overseas income, residence questions, tax-adjusted pension calculations or several income sources may need specialist advice.</p><h2>Step 1: Read the five essential fields</h2><p>Open your actual payslip, not a colleague's. Record pay frequency (weekly, fortnightly or monthly), pay date, gross earnings, Income Tax deduction and complete tax code, including spaces and suffixes. Record taxable pay when displayed; pension arrangements or other items can mean it differs from gross pay. Also save the tax-to-date and taxable-pay-to-date totals when shown. Compare net pay only after you know what the individual deductions are. For example, a £200 gap between gross and take-home pay could include pension, National Insurance and other deductions, so it is not necessarily £200 Income Tax. HMRC explains exactly what to check <a href=\"https://www.gov.uk/guidance/check-if-the-tax-on-your-payslip-is-correct\">here</a>.</p><p>Protect your records. Keep P45, payslips, notices and P60 securely; never post an unredacted payslip, National Insurance number, payroll ID, address or online tax-account information to public forums or unfamiliar services. When discussing a payroll issue, send only the information the verified payroll team needs via its normal channel.</p><h2>Step 2: Decode your tax code before drawing conclusions</h2><p>Multiplying the numbers on an ordinary tax code by ten broadly gives the available annual tax-free amount for that income; the letters describe your circumstances or applicable rates. This is not universal (K codes use a different calculation), and the numbers may reflect reductions or adjustments. Examples:</p><p>1257L: usual standard allowance code, subject to individual circumstances.</p><p>1257L M1: standard allowance code on a month-one/non-cumulative basis.</p><p>1257L W1: week-one/non-cumulative basis.</p><p>X or NONCUM suffix: emergency/non-cumulative indication.</p><p>BR: income from that particular job or pension is taxed at the basic rate, often a second job.</p><p>0T: no Personal Allowance available for that job, or insufficient information when starting a job.</p><p>S or C prefix: Scottish or Welsh Income Tax rates. Scotland and Wales have their own prefix and rate-specific codes.</p><p>BR or 0T on their own are not emergency tax codes using HMRC’s definition, although both can be wrong when employment records are incomplete. A colleague's tax code may not be right for you. If your code does not end W1, M1, X or NONCUM, it is not classified as emergency tax by HMRC. <a href=\"https://www.gov.uk/tax-codes/what-your-tax-code-means\">Code meanings and official decoding tool</a>; <a href=\"https://www.gov.uk/tax-codes/emergency-tax-codes\">emergency suffixes</a>.</p><h2>Step 3: Understand why emergency tax can look larger</h2><p>Ordinary cumulative PAYE considers taxable earnings and Income Tax over the tax year to that point. In an emergency calculation, payroll assesses your current earnings as though that amount recurs each week or month. Earlier unused allowance is not necessarily taken into account, and previous taxable earnings are not included in the same way. Depending on your situation, the deduction may be too high or too low.</p><p>The new employer normally tells HMRC about your job on the first payday. If you left another PAYE job, give the new employer your P45. It records the leaving date, tax code and tax/pay to date. If you did not receive one, ask the old employer. <a href=\"https://www.gov.uk/paye-forms-p45-p60-p11d/p45\">What to do with your P45</a>. Before your first pay, if you start without a P45, complete the official starter checklist truthfully and give it to your employer. Do not deliberately select a statement to obtain a preferred tax code; multiple jobs, taxable benefits and pension details can matter. If you have already received your first payday, HMRC specifically tells you not to submit this checklist to correct the code; use the online service instead. <a href=\"https://www.gov.uk/guidance/starter-checklist-for-paye\">Starter checklist</a>.</p><p>If you have not left your original job because you are starting a second job, you won't receive a P45 from that continuing employment. Your employer still needs accurate new-start information; HMRC can allocate your allowance based on your combined income. <a href=\"https://www.gov.uk/guidance/tell-hmrc-if-you-have-a-new-job-or-more-than-one-job\">HMRC new/multiple jobs guide</a>.</p><h2>Step 4: Compare your payslip with HMRC's own records</h2><p>Go directly to <a href=\"https://www.gov.uk/check-income-tax-current-year\">Check your Income Tax for the current year</a> or the official HMRC app. Sign in and complete identity verification if requested. Choose the current tax year and your exact employer. Review the displayed code, employment start/end dates, estimated taxable income for the full year, other jobs, pensions, company benefits and allowance. If a former job is still showing as active, or an expected job is missing, update the correct details through the service. Do not enter salary for a full twelve months as your estimated tax-year income unless that is actually your expectation for the entire current tax year.</p><p>If HMRC shows one code but your latest payslip uses another, first ask payroll whether it has received and applied HMRC's notice. HMRC may already have changed the code while payroll had prepared that month's pay. If the codes match but the circumstances shown in HMRC are wrong, use the same service to update missing/incorrect information. Check the code meaning as well as the numbers. If the code is right and the calculation looks wrong, contact payroll. <a href=\"https://www.gov.uk/tax-codes/how-to-update-your-tax-code\">HMRC wrong-tax-code steps</a>.</p><p>For a newly started job, HMRC says it can take up to 35 days from your start date to obtain details and update the emergency code; its new-job guide also says employment details can take six weeks after first payday to appear. These are different processes, not guaranteed refund dates. Check as soon as you can; after 35 days, use the correction service if still wrong, or contact HMRC if you cannot use it. <a href=\"https://www.gov.uk/tax-codes/emergency-tax-codes\">Emergency tax</a>; <a href=\"https://www.gov.uk/guidance/tell-hmrc-if-you-have-a-new-job-or-more-than-one-job\">new job records</a>.</p><h2>Step 5: Calculate an estimate, resolve and verify</h2><p>Use HMRC's <a href=\"https://www.gov.uk/estimate-income-tax\">current-year Income Tax estimator</a> for employees paid monthly; run it per job if you have several, with appropriate codes/frequency, pension/student loan assumptions and year. It is an estimate; weekly and unusual pay, bonuses, cumulative prior earnings and pension arrangements can change exact payroll results. Check actual taxable pay and Income Tax, not just take-home pay. For weekly calculations or discrepancies, ask payroll how it used the latest code and the relevant period/cumulative totals.</p><p>If HMRC needs to change your code, it says it will notify you and the employer within 15 working days. Once notified, monthly payroll should show the new code on the next or following payslip; weekly payroll should show on the third payslip (<a href=\"https://www.gov.uk/tax-codes/how-to-update-your-tax-code\">GOV.UK: updating your tax code</a>). This is different from the up-to-35-days wait for a first-job emergency code. If not, check with payroll. If HMRC has enough current-year details, overpayment can usually be returned through pay when the updated code is applied. If HMRC lacks details or the tax year has ended, it may reconcile later. If tax was underpaid, it may be collected rather than refunded. <a href=\"https://www.gov.uk/tax-codes/how-to-update-your-tax-code\">HMRC correction process</a>; <a href=\"https://www.gov.uk/tax-codes/if-youve-paid-too-much-or-too-little-tax\">over/underpayment guidance</a>.</p><p>Example email to payroll:</p><blockquote><p>“Hello, my payslip dated [date] uses tax code [complete code], but HMRC shows [complete code] for this employment. Could you confirm whether you received the most recent HMRC coding notice and which payroll date it will be applied to? Please let me know if anything is missing from my P45 or new-starter information. Thank you.”</p></blockquote><p>If a refund is expected, save the HMRC notice, note the date payroll received it, keep both comparison payslips and confirm any actual refund. Do not assume a refund from a third-party message; sign in through GOV.UK directly.</p><p>Named fictional example: Sam in Nottingham</p><p>Sam is a UK resident throughout the 2026–27 tax year, takes his first job on 1 December and expects four monthly payments of £2,000 from December through March, with no other taxable income or adjustments and standard Personal Allowance. A simplified M1 example allocates about £1,047.50 of allowance against £2,000 monthly taxable pay; the remaining £952.50 at the basic 20% rate produces approximately £190.50 Income Tax. His total illustrative tax-year pay is £8,000, below the standard £12,570 allowance, so ordinary end-of-year Income Tax on these simplified assumptions would be zero. That does not mean a guaranteed refund tomorrow; Sam checks HMRC, confirms the correct annual employment estimate and follows payroll until any replacement code/refund actually appears. Payroll rounding, NI, pension and individual facts may differ. Example uses <a href=\"https://www.gov.uk/income-tax-rates\">current PAYE allowance and England rates</a>, not a personal tax calculation.</p><h2>Common mistakes</h2><ul><li>Calling every BR or 0T code emergency tax.</li><li>Assuming 1257L must appear on every job.</li><li>Giving every employer the same allowance or guessing an annual estimate.</li><li>Using another person's code or submitting the checklist after first pay to force a change.</li><li>Comparing total deductions with Income Tax only; assuming HMRC issued the code means a refund arrived.</li></ul><h2>Checklist</h2><ol><li>Save the full code, taxable pay, pay period, Income Tax and cumulative totals.</li><li>If relevant, obtain P45 or complete the correct official pre-first-pay checklist.</li><li>Check actual HMRC employment, income/benefit estimates and code.</li><li>If codes differ, ask payroll to verify receipt/application.</li><li>Correct erroneous HMRC records and log the date; estimate only on matched assumptions.</li><li>Check next applicable payslip, actual refund or tax owing, and retain records.</li></ol><h2>Key English words</h2><p>Gross pay (扣款前總薪金); taxable pay (應課稅薪金); net pay (實收薪金); PAYE (出糧時扣入息稅制度); Personal Allowance (個人免稅額); emergency tax code (臨時非累計稅碼); non-cumulative (非累計); tax year (課稅年度); P45 (離職稅務表格); coding notice (稅碼通知); overpayment (多繳稅).</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/settling-in-the-uk/apply-national-insurance-number/\">Apply for your first National Insurance number</a></li><li><a href=\"/education/topics/settling-in-the-uk/uk-address-change-checklist/\">Moving home: your UK address-change checklist</a></li><li><a href=\"/education/topics/settling-in-the-uk/council-tax-when-you-move/\">Council Tax when you move home</a></li></ul>",
+      "faqs": [
+        {
+          "q": "Is 1257L M1 the same as 1257L?",
+          "a": "No. M1 indicates non-cumulative monthly treatment. HMRC emergency tax."
+        },
+        {
+          "q": "Is BR always wrong?",
+          "a": "No. It can be appropriate for a second employment/pension. Check all income and allowances with HMRC."
+        },
+        {
+          "q": "How quickly can I fix a new-job emergency code?",
+          "a": "HMRC says new employment details can take up to 35 days from starting to resolve emergency coding. If still wrong, update your records; if a code change is needed, HMRC will notify within 15 working days, followed by payroll processing. No refund-date guarantee."
+        },
+        {
+          "q": "Can my employer independently choose my preferred code?",
+          "a": "They must use relevant HMRC/payroll rules; clarify a mismatch with payroll, correct erroneous HMRC records through HMRC’s service."
+        },
+        {
+          "q": "Will I always receive cash back?",
+          "a": "No. Incorrect PAYE may cause underpayment as well as overpayment; the final figure depends on your total income and records. HMRC refunds/tax owed. Official source check: 23 December 2026. GOV.UK official current-year allowance/rates, HMRC tax codes and emergency suffixes, correction and overpayment, P45 and starter checklist, payslip checking, current-year estimate and new/multiple employment pages all individually opened. No HMRC account or personal details submitted; example is hypothetical."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/apply-national-insurance-number/",
+          "label": "Apply for your first National Insurance number"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax when you move home"
+        }
+      ]
+    },
+    "zh": {
+      "title": "第一張英國糧單：點查 PAYE 稅碼同臨時扣稅？",
+      "description": "第一張英國糧單人工少咗？分清 PAYE 入息稅同其他扣款，核對 HMRC 完整稅碼同臨時稅碼，跟進更正、退稅同下一張糧單。",
+      "h1": "第一張英國糧單：點查 PAYE 稅碼同臨時扣稅？",
+      "lead": "第一個月出糧少咗，唔一定係公司計錯。先分開糧單上入息稅及其他扣款，再同HMRC核對完整稅碼。臨時稅碼（emergency tax）係有專門意思：稅碼尾有W1、M1、X或NONCUM，主要按當期薪金計入息稅，未有按同一課稅年度以往所有收入累計。可能扣多或扣少。最重要係更正HMRC資料，再驗收下一期糧單。",
+      "body_html": "<h2>重點速覽</h2><ul><li>PAYE係Pay As You Earn，一般公司出糧代你扣入息稅嘅制度。National Insurance、退休金、學生貸款同其他扣款要分開。</li><li>HMRC官方話1257L係好多只得一份工或退休金人士常見稅碼。2026年4月6日至2027年4月5日，標準Personal Allowance係£12,570，個別人士可能唔同。<a href=\"https://www.gov.uk/tax-codes/what-your-tax-code-means\">稅碼意思</a>、<a href=\"https://www.gov.uk/income-tax-rates\">當年入息稅</a>。</li><li>臨時稅碼唔係罰款，轉工時新公司未有舊收入扣稅資料可能出現；新開始收應課稅公司福利或State Pension亦可能遇到。<a href=\"https://www.gov.uk/tax-codes/emergency-tax-codes\">HMRC臨時稅碼指南</a>。</li><li>S字頭代表蘇格蘭稅率，C字頭代表威爾斯稅率，唔好將英格蘭算法直接套用蘇格蘭糧單。<a href=\"https://www.gov.uk/tax-codes/what-your-tax-code-means\">官方稅碼意思</a>列有相關分區稅率資料。</li></ul><h2>適合邊個睇？</h2><p>英國打工族，尤其第一次出糧、轉工、同時幾份工或者突然發現入息稅扣款唔似預期。本文教你核對，唔係個人最終稅務計算。如果有自僱、海外收入、稅務居住地或複雜退休金、其他收入問題，可能需要專業意見。</p><h2>第一步：睇糧單五項資料</h2><p>拎自己實際糧單，記錄出糧頻率（每星期、兩星期或者每月）、日期、gross pay、Income Tax金額同完整tax code，包括空格及後綴。如果有taxable pay就一併記低，退休金等安排可能令應課稅薪金同總薪金不同。有當年累計tax paid及 taxable pay亦保留。Net pay要分開各種扣款先比較。例如總薪金同實收差£200，未必全數係入息稅，可能包括NI同退休金。<a href=\"https://www.gov.uk/guidance/check-if-the-tax-on-your-payslip-is-correct\">HMRC核對糧單指南</a></p><p>儲好P45、糧單、P60、HMRC通知。唔好將完整糧單、National Insurance number、地址、員工編號、登入資料上載去陌生平台或者公開討論區。有需要只用已核實公司payroll渠道，提供足夠處理問題嘅資料。</p><h2>第二步：認識完整稅碼</h2><p>普通稅碼所示數字大致乘10會反映嗰份收入可用年度免稅金額，字母表示個人情況同稅率；唔係所有稅碼都一樣，K字頭另有算法，而且可有免稅額調整。</p><p>1257L：一般標準免稅額常見稅碼。</p><p>1257L M1：相近嘅免稅額代碼，但按當月非累計計稅。</p><p>1257L W1：當星期非累計計稅。</p><p>X 或 NONCUM：代表臨時／非累計處理。</p><p>BR：嗰份工／退休金收入按基本稅率扣稅，常見多一份工。</p><p>0T：嗰份收入冇可用免稅額，或者新工資料未齊。</p><p>S、C字頭：分別蘇格蘭、威爾斯入息稅及相關代碼。</p><p>BR、0T單獨出現，唔係HMRC定義嘅emergency tax code，但新公司資料不足時有可能用錯。唔好照抄同事稅碼。尾冇W1、M1、X、NONCUM，就唔係HMRC定義嘅臨時稅碼。<a href=\"https://www.gov.uk/tax-codes/what-your-tax-code-means\">稅碼意思與官方解碼</a>、<a href=\"https://www.gov.uk/tax-codes/emergency-tax-codes\">臨時稅碼</a>。</p><h2>第三步：點解臨時扣稅有時多咗？</h2><p>普通累計PAYE會參考嗰個課稅年度到目前收入同已扣稅額；臨時計法就當你每星期或者每月都收當期同一金額，未有同樣計入之前未用免稅額同收入。因此可能扣多又可能扣少。</p><p>新公司第一次出糧會通知HMRC你開始咗新工。如已離開舊工，將P45交新公司，內有離職日、稅碼以及當年到離職日收入扣稅。未收到就問舊公司攞返。<a href=\"https://www.gov.uk/paye-forms-p45-p60-p11d/p45\">P45官方用法</a>。未第一次出糧、又冇P45，可以按真實情況填官方starter checklist畀新公司，唔好故意揀聲明換想要嘅稅碼。幾份工、福利、退休金資料都有影響。如果已經出咗第一期糧，HMRC明確叫你唔好再用呢份表更正，應該用網上服務。<a href=\"https://www.gov.uk/guidance/starter-checklist-for-paye\">Starter checklist</a>。</p><p>如果仲做緊舊工，另外搵多份工，舊工未離職當然唔會有P45，要提供正確入職資料，HMRC會按多份收入處理免稅額。<a href=\"https://www.gov.uk/guidance/tell-hmrc-if-you-have-a-new-job-or-more-than-one-job\">HMRC新工及多份工</a>。</p><h2>第四步：自己對HMRC嘅紀錄</h2><p>直接開<a href=\"https://www.gov.uk/check-income-tax-current-year\">Check your Income Tax for the current year</a>或官方HMRC app，登入按要求驗證身份，揀當前年度和自己嗰間公司。睇完整稅碼、入離職日期、全年預計應課稅收入、其他工作、退休金、公司福利及免稅額。如果舊工明明離職但仍顯示進行中，或者新工資料缺失，按實際更新。唔好明明12月先返工，就直接將十二個月人工當成當時完整稅年應收預計收入。</p><p>如果HMRC稅碼同糧單唔同，先問payroll收到及應用最新通知未，有時新稅碼已發出但公司出糧已處理。如果兩邊稅碼一樣但HMRC紀錄唔符合事實，先用官方服務更正。兩邊一樣、紀錄都正確，但計算唔似啱，就問payroll點計。<a href=\"https://www.gov.uk/tax-codes/how-to-update-your-tax-code\">HMRC稅碼錯誤更正指引</a>。</p><p>HMRC指新工作資料由開工日計可能需35日先可以處理臨時稅碼；另一份新工指引話第一次出糧後六星期內可見就業資料。係不同流程，唔係退款承諾。先核對，開始工作35日後仲錯就用更正服務；如果用唔到網上服務，再聯絡HMRC。<a href=\"https://www.gov.uk/tax-codes/emergency-tax-codes\">臨時稅碼</a>、<a href=\"https://www.gov.uk/guidance/tell-hmrc-if-you-have-a-new-job-or-more-than-one-job\">新工紀錄</a>。</p><h2>第五步：試算、跟進及驗收</h2><p>每月出糧員工可用<a href=\"https://www.gov.uk/estimate-income-tax\">HMRC當年入息稅試算</a>，多份工分別按每份嘅完整代碼、收入、退休金、學生貸款等情況估算。結果係估算，週薪、發花紅、過往累計收入、退休金等會影響實際出糧結果。唔好淨睇實收；如果每星期出糧或者有差異，就叫payroll提供當期及累計計算資訊。</p><p>如HMRC發現要改稅碼，官方話15個工作日內通知你和僱主。收到通知後，月薪通常下一期或再下一期糧單反映；週薪第三期反映。呢個同新工臨時稅碼最多35日嘅等候時間唔同。冇就向payroll核對。HMRC有齊當年資料，可以通常經出糧使用新稅碼時退返多扣嘅税；資料未齊或者已過稅年可能稍後結算。如果本來扣少咗，就可能要補稅而非退稅。<a href=\"https://www.gov.uk/tax-codes/how-to-update-your-tax-code\">更正流程</a>、<a href=\"https://www.gov.uk/tax-codes/if-youve-paid-too-much-or-too-little-tax\">多繳少繳處理</a>。</p><p>可複製英文訊息：</p><blockquote><p>“Hello, my payslip dated [date] uses tax code [complete code], but HMRC shows [complete code] for this employment. Could you confirm whether you received the most recent HMRC coding notice and which payroll date it will be applied to? Please let me know if anything is missing from my P45 or new-starter information. Thank you.”</p></blockquote><p>意思係畀日期、兩個完整稅碼，問最新通知收到未、邊期更新、有冇欠資料。保留新通知和前後糧單、等確實退款入數；唔好見陌生訊息話可以退稅就撳連結，直接經GOV.UK登入確認。</p><h2>虛構例子：Nottingham嘅Sam</h2><p>Sam整個2026–27稅年住英國，12月1日開始第一份工，12月至3月預計收四期每月£2,000，當年冇其他應課稅收入或調整、有標準免稅額。簡化M1例子：每月分到約£1,047.50免稅額，£2,000減去後即£952.50按20%基本稅率，入息稅約£190.50。假設全年只賺£8,000，少過標準免稅額£12,570，喺示例簡化假設之下全年普通入息稅應係零。但唔係代表明日必有退款。Sam核對HMRC全年預計收入，跟進公司最新稅碼及真正退款入數。糧單四捨五入、NI、退休金或個人情況可能不同，數字只作示範。<a href=\"https://www.gov.uk/income-tax-rates\">當年英格蘭稅率及免稅額</a>。</p><h2>常見錯誤</h2><p>將BR、0T一律叫臨時稅碼；要求每份工用同一免稅額；照抄同事代碼或者亂估全年收入；第一次出糧後再交starter checklist迫公司改；將總扣款當入息稅；未驗收就當退款收到。</p><h2>清單</h2><ol><li>保存完整稅碼、應課稅薪金、出糧期、入息稅和累計數。</li><li>如適用，攞P45或第一次出糧前正確填官方starter checklist。</li><li>核對HMRC各份工、收入福利估算及稅碼。</li><li>稅碼不同先問公司收到及應用最新通知未。</li><li>更正HMRC錯誤紀錄、留更新日期；同一基準先試算。</li><li>驗收適用嘅下一期糧單、退款或補稅，保留資料。</li></ol><h2>實用英文</h2><p>Gross pay＝扣款前總薪金；taxable pay＝應課稅薪金；net pay＝實收薪金；PAYE＝出糧扣入息稅制度；Personal Allowance＝個人免稅額；emergency tax code＝臨時非累計稅碼；non-cumulative＝非累計；tax year＝課稅年度；P45＝離職稅務表格；coding notice＝稅碼通知；overpayment＝多繳稅。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/settling-in-the-uk/apply-national-insurance-number/\">第一次申請National Insurance number：由查舊號碼到收信</a></li><li><a href=\"/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/\">英國搬屋改地址清單：先後次序同完成確認</a></li><li><a href=\"/education/zh/topics/settling-in-the-uk/council-tax-when-you-move/\">搬屋之後 Council Tax 點處理</a></li></ul>",
+      "faqs": [
+        {
+          "q": "1257L M1跟1257L一樣？",
+          "a": "唔一樣，M1係每月非累計處理。HMRC臨時代碼。"
+        },
+        {
+          "q": "BR一定錯？",
+          "a": "唔一定，第二份工或退休金可適用；核對整體收入和免稅額。"
+        },
+        {
+          "q": "轉工臨時稅碼幾耐先改？",
+          "a": "HMRC話由開工日計可要35日收集資料；仍錯就更正，有必要改稅碼會15個工作日內通知，之後公司出糧應用，唔係保證退款日。"
+        },
+        {
+          "q": "公司可唔可以自己揀我想要嘅稅碼？",
+          "a": "要按HMRC及payroll規則。不同就向公司核對，更正錯誤HMRC資料去官方服務。"
+        },
+        {
+          "q": "稅碼錯一定有錢退？",
+          "a": "唔係，亦可能扣少要補繳，睇全年總收入紀錄。多繳少繳。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/apply-national-insurance-number/",
+          "label": "第一次申請National Insurance number：由查舊號碼到收信"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "搬屋之後 Council Tax 點處理"
+        }
+      ]
+    }
+  }
+}

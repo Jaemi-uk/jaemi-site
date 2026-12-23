@@ -1,0 +1,226 @@
+{
+  "id": "check-driving-licence-share-code",
+  "category": "driving",
+  "slug": "check-driving-licence-share-code",
+  "intent": "View a GB driving licence record and create a DVLA check code for an employer or car hire",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Check entitlements and penalty points, create a single-use 21-day code only for a genuine request, NI via DVA",
+  "modified": "2026-12-23",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "check-driving--s1",
+      "title": "View driving licence",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s2",
+      "title": "Check driving information",
+      "url": "https://www.gov.uk/check-driving-information",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s3",
+      "title": "Driving nongb licence",
+      "url": "https://www.gov.uk/driving-nongb-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s4",
+      "title": "Driver vehicles account",
+      "url": "https://www.gov.uk/driver-vehicles-account",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s5",
+      "title": "Driving licence categories",
+      "url": "https://www.gov.uk/driving-licence-categories",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s6",
+      "title": "Penalty points endorsements",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s7",
+      "title": "How to check your endorsement details",
+      "url": "https://www.gov.uk/penalty-points-endorsements/how-to-check-your-endorsement-details",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s8",
+      "title": "Contact the dvla",
+      "url": "https://www.gov.uk/contact-the-dvla",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s9",
+      "title": "Change address driving licence",
+      "url": "https://www.gov.uk/change-address-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s10",
+      "title": "Driving licence changes",
+      "url": "https://www.gov.uk/government/news/driving-licence-changes",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s11",
+      "title": "View or share your ni driving licence information",
+      "url": "https://www.nidirect.gov.uk/services/view-or-share-your-ni-driving-licence-information",
+      "authority": "nidirect.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s12",
+      "title": "Linking your driving licence user guide",
+      "url": "https://www.nidirect.gov.uk/articles/linking-your-driving-licence-user-guide",
+      "authority": "nidirect.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s13",
+      "title": "Creating licence check code user guide",
+      "url": "https://www.nidirect.gov.uk/articles/creating-licence-check-code-user-guide",
+      "authority": "nidirect.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s14",
+      "title": "Check someones ni driving licence information",
+      "url": "https://www.nidirect.gov.uk/services/check-someones-ni-driving-licence-information",
+      "authority": "nidirect.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "check-driving--s15",
+      "title": "Prove right to work",
+      "url": "https://www.gov.uk/prove-right-to-work",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "DVLA check code: check and share your licence",
+      "description": "View your driving record, vehicle entitlements and penalty points; create a single-use 21-day DVLA check code for employers or car hire.",
+      "h1": "DVLA check code: check and share your licence",
+      "lead": "For a driving licence issued in England, Scotland or Wales, use GOV.UK's official view/share service to look at your driving record and produce a licence check code. It is valid for up to 21 days and can be used once. A verified car hire company or employer can check your record using this code and the final eight characters of your licence number. Northern Ireland licence holders need the separate DVA service; do not confuse the driving licence check code with an immigration right-to-work share code.",
+      "body_html": "<h2>Key facts</h2><ul><li>Great Britain (GB) = England, Scotland and Wales; Northern Ireland (NI) uses the Driver &amp; Vehicle Agency (DVA), not the GB DVLA checker.</li><li>You need your GB licence number, National Insurance number and the postcode recorded on the licence to view your driving record using the standard route. <a href=\"https://www.gov.uk/view-driving-licence\">GOV.UK view/share</a>.</li><li>A GB code is valid for 21 days and single-use. If another organisation needs a separate check or an earlier code has been used, create another. <a href=\"https://www.gov.uk/check-driving-information\">GOV.UK check service</a>.</li><li>The receiver needs your consent, the relevant licence-number characters and check code. Do not send your National Insurance number to someone simply because they need the code.</li><li>A digital record can show vehicle entitlements, restrictions and endorsements. Having a photocard alone does not prove you meet a particular hire company's or driving job's criteria.</li></ul><h2>Who is this for?</h2><p>Drivers hiring a vehicle, applying for a job where driving is part of the role, managing family travel arrangements, or checking their own penalty points after receiving a notice. If your licence was issued overseas, you cannot assume the GB system holds a record for it. Check the official <a href=\"https://www.gov.uk/driving-nongb-licence\">non-GB licence tool</a> and any vehicle provider requirements. This article is about checking and sharing driving records, not obtaining permission to drive or a guarantee that a particular company will accept you.</p><h2>Step 1: Confirm the correct licence authority and gather your details</h2><p>Start with the issuing authority, not your holiday destination or where your employer's office is. A GB licence holder follows DVLA; an NI licence holder follows DVA. If in doubt, look at the information on your licence and use the appropriate official service.</p><p>For a GB licence, have your driving licence, National Insurance (NI) number and the postcode on your licence to hand before opening GOV.UK. In this sentence, NI number means National Insurance number, which is different from the geographic abbreviation NI (Northern Ireland). Type these details only into the secure official service, not a commercial webpage, a chat assistant or an email supposedly sent by the checker. Use your own device or a trusted private session. The <a href=\"https://www.gov.uk/driver-vehicles-account\">Driver and vehicles account</a> is another official route for managing and viewing licence details and obtaining a code.</p><h2>Step 2: View your record before sharing it</h2><p>Choose the start option on <a href=\"https://www.gov.uk/view-driving-licence\">GOV.UK view or share</a>, provide the required details, and follow the live screen. Read the record for yourself before generating a code. Check the vehicle categories you hold and any restrictions or disqualification information. If you need to drive a particular van, lorry or other vehicle, make sure you know its specification; do not rely on the word ‘van’ as proof that your category covers it. <a href=\"https://www.gov.uk/driving-licence-categories\">GOV.UK vehicle categories</a> explains that category entitlements and restrictions matter.</p><p>If an endorsement seems unexpected, compare it with your notice or court documents and its dates. <a href=\"https://www.gov.uk/penalty-points-endorsements\">GOV.UK's endorsement guidance</a> states that endorsements can remain on the driving record for four or eleven years depending on the offence. Do not assume that a record should disappear simply because a certain counting period has passed. The <a href=\"https://www.gov.uk/penalty-points-endorsements/how-to-check-your-endorsement-details\">endorsement correction guidance</a> directs drivers to the convicting court if the endorsement shown is incorrect; contact <a href=\"https://www.gov.uk/contact-the-dvla\">DVLA via its official contact finder</a> for other licence-record or service issues. Do not pay someone who promises to erase a legitimate endorsement from the database.</p><p>Check especially the address after a move. The licence postcode may differ from your current home postcode until you update it. <a href=\"https://www.gov.uk/change-address-driving-licence\">Change your GB licence address on GOV.UK</a> explains that the standard address change is free and also identifies other vehicle records you may need to update. Do not enter guessed or fabricated details when authentication fails.</p><h2>Step 3: Create a code for a genuine request</h2><p>Ask the requester exactly what they require, who will check the record and when. A driving-job recruiter or car hire desk may need a licence check, but you should first verify the organisation and its official contact route. Ask: “Do you need a DVLA driving licence check code, and when will you use it?”</p><p>Follow the official view/share service to generate the new code. Note the displayed expiry. Avoid creating it too far in advance of the planned check: it is usable within 21 days, once only. For example, if a hire company will check on 15 January, create the code closer to pickup, after confirming their requirements, rather than on 23 December when the code might already have expired by pickup. If they check ahead of pickup and then need to check again, a new code will be required. DVLA's <a href=\"https://www.gov.uk/government/news/driving-licence-changes\">licence sharing guidance</a> also explains one-time use.</p><p>Give the verified requester only what they need for the licence check (the code and the final eight characters of the GB licence number). Don't include your National Insurance number, full record screenshot or passwords as routine check-code details. The requester may separately need to verify identity or see the actual licence for legitimate hiring/employment purposes; ask why and use an appropriate secure channel. Do not post the code to social media or a public work group. Although it expires, it permits someone you give it to to see information about your driving record.</p><h2>Step 4: What the recipient should do</h2><p>The car hire company or employer should use the separate <a href=\"https://www.gov.uk/check-driving-information\">GOV.UK check someone’s licence service</a>, not the driver's own view screen. They enter the driver-provided code and the last eight characters of the GB licence number. The resulting record helps verify what the person can drive and whether there are penalty points or disqualifications. The organisation must have the driver's permission. An older paper counterpart to a photocard is not the digital record; its legal status ended in 2015, but a qualifying original pre-31 March 2000 paper licence may still be valid. <a href=\"https://www.gov.uk/government/news/driving-licence-changes\">DVLA paper counterpart guidance</a>.</p><p>The recipient should confirm that the check has completed and whether they need any separate evidence required for the vehicle or job. Don't assume that a screenshot of the front of a card or a successful check satisfies insurance, right to work or all employer requirements. If the checker cannot use the online service, <a href=\"https://www.gov.uk/check-driving-information\">DVLA's checker guidance</a> gives official telephone and postal alternatives and any applicable charges.</p><h2>Step 5: Fix a failed code without guessing</h2><p>Ask which error appeared and whether the code has already been checked. Confirm the correct authority (GB/NI), characters of the licence number, and the code's expiry/usage status. Remove accidental spaces only, and re-enter the actual details as supplied. If expired or used, create and share a fresh code privately. If the driver cannot access the record, confirm the details on the licence and use the official DVLA help route if necessary. If the code still fails at collection, ask the company what alternatives it accepts rather than assuming a screenshot can replace the official check.</p><h2>Northern Ireland: DVA steps</h2><p>Go to <a href=\"https://www.nidirect.gov.uk/services/view-or-share-your-ni-driving-licence-information\">nidirect view/share NI driving licence</a>. You need a nidirect account and verified identity. <a href=\"https://www.nidirect.gov.uk/articles/linking-your-driving-licence-user-guide\">Linking a licence</a> explains how to sign in to the DVA licensing portal, select Licences, link the licence using your driver number, and resolve mismatches with your account details. Once linked, view your record and use the <a href=\"https://www.nidirect.gov.uk/articles/creating-licence-check-code-user-guide\">DVA check-code guide</a> to create and share your code. A receiver uses the <a href=\"https://www.nidirect.gov.uk/services/check-someones-ni-driving-licence-information\">NI check service</a>, with the eight-character NI licence number, not the last eight of a longer GB number. NI codes are also 21-day and single use. If this fails, contact DVA via nidirect, not the GB DVLA service.</p><h2>Real-life example (fictional): Daniel in Glasgow</h2><p>Daniel is due to start a van-driving job on 15 January. The recruiter asks for a driving record. He confirms the recruitment contact via the company's official website, asks the exact vehicle and what category is required, checks his own driving entitlement online, and generates one GB code on 12 January. He sends the verified recruiter only the checker details, not his National Insurance number. On 13 January the recruiter confirms the check has been completed. A second company asks him for a record later in the week, so Daniel creates a different code. If immigration right-to-work evidence is requested, he follows the separate <a href=\"https://www.gov.uk/prove-right-to-work\">GOV.UK right-to-work guide</a>, since a driving check code is not proof of immigration permission. This scenario does not imply eligibility for a specific van or job without checking its requirements.</p><h2>Common mistakes</h2><ul><li>Sending your NI number or full licence history instead of the minimum check-code details.</li><li>Issuing a code weeks before pickup; it might have expired.</li><li>Reusing an already-checked code for a second organisation.</li><li>Trying the GB service with a Northern Ireland licence.</li><li>Assuming a driving entitlement check replaces right-to-work checks or insurer requirements.</li></ul><h2>Your checklist</h2><ol><li>Confirmed issuing authority and correct official service.</li><li>Checked my own entitlement, restrictions and endorsements.</li><li>Verified the requester and purpose.</li><li>Created code close enough to the check date and recorded expiry.</li><li>Shared only required check details securely and asked for completion confirmation.</li><li>Created a new code if used/expired; know the correct official help route.</li></ol><h2>Key English words</h2><p>Driving licence: authority/document to drive; driving record: official licence and driving history details; check code: one-use verification code; entitlement: vehicle category you are allowed to drive; endorsement: motoring-offence record; penalty points: points added for an offence; disqualification: legal ban from driving; expiry: when something stops being valid; verified identity: identity checked by official service.</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/driving/exchange-foreign-driving-licence/\">Driving on a non-GB licence, and exchanging it</a></li><li><a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">Car insurance: named drivers, no-claims and excess</a></li><li><a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">Buying a first car: tax, insurance and the V5C</a></li></ul><h2>Official sources</h2><p>GB view/share <a href=\"https://www.gov.uk/view-driving-licence\">https://www.gov.uk/view-driving-licence</a> ; check other driver <a href=\"https://www.gov.uk/check-driving-information\">https://www.gov.uk/check-driving-information</a> ; driver &amp; vehicles account <a href=\"https://www.gov.uk/driver-vehicles-account\">https://www.gov.uk/driver-vehicles-account</a> ; DVLA check-code guidance <a href=\"https://www.gov.uk/government/news/driving-licence-changes\">https://www.gov.uk/government/news/driving-licence-changes</a> ; categories <a href=\"https://www.gov.uk/driving-licence-categories\">https://www.gov.uk/driving-licence-categories</a> ; endorsements <a href=\"https://www.gov.uk/penalty-points-endorsements\">https://www.gov.uk/penalty-points-endorsements</a> ; errors <a href=\"https://www.gov.uk/penalty-points-endorsements/how-to-check-your-endorsement-details\">https://www.gov.uk/penalty-points-endorsements/how-to-check-your-endorsement-details</a> ; address change <a href=\"https://www.gov.uk/change-address-driving-licence\">https://www.gov.uk/change-address-driving-licence</a> ; DVLA contact <a href=\"https://www.gov.uk/contact-the-dvla\">https://www.gov.uk/contact-the-dvla</a> ; NI view/share <a href=\"https://www.nidirect.gov.uk/services/view-or-share-your-ni-driving-licence-information\">https://www.nidirect.gov.uk/services/view-or-share-your-ni-driving-licence-information</a> ; NI link guide <a href=\"https://www.nidirect.gov.uk/articles/linking-your-driving-licence-user-guide\">https://www.nidirect.gov.uk/articles/linking-your-driving-licence-user-guide</a> ; NI create-code guide <a href=\"https://www.nidirect.gov.uk/articles/creating-licence-check-code-user-guide\">https://www.nidirect.gov.uk/articles/creating-licence-check-code-user-guide</a> ; NI checker <a href=\"https://www.nidirect.gov.uk/services/check-someones-ni-driving-licence-information\">https://www.nidirect.gov.uk/services/check-someones-ni-driving-licence-information</a> ; non-GB eligibility <a href=\"https://www.gov.uk/driving-nongb-licence\">https://www.gov.uk/driving-nongb-licence</a> ; right to work <a href=\"https://www.gov.uk/prove-right-to-work\">https://www.gov.uk/prove-right-to-work</a>.</p>",
+      "faqs": [
+        {
+          "q": "How long does a DVLA check code last?",
+          "a": "Up to 21 days and one use. Confirm the expiry displayed and create another if necessary."
+        },
+        {
+          "q": "Can my employer and car hire firm use the same code?",
+          "a": "No if it has already been checked. Get a different code for each check."
+        },
+        {
+          "q": "Do they need my National Insurance number?",
+          "a": "Not for the standard GB online licence-check step; the checker needs your code and the last eight licence-number characters. You need your NI number to view your own record through the standard route."
+        },
+        {
+          "q": "Does the code work for an NI or overseas licence?",
+          "a": "NI has its own DVA service. For overseas licences, use the applicable authority and check the provider's requirements."
+        },
+        {
+          "q": "Can I use my driving licence check code as a right-to-work share code?",
+          "a": "No. Immigration/employment eligibility uses a separate process; see GOV.UK proof of right to work."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "Driving on a non-GB licence, and exchanging it"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Buying a first car: tax, insurance and the V5C"
+        }
+      ]
+    },
+    "zh": {
+      "title": "查駕駛執照、扣分及 DVLA check code 攻略",
+      "description": "官方查駕駛執照車種資格同扣分紀錄，安全產生有效 21 日、只可用一次嘅 DVLA check code 畀租車公司或僱主。北愛另有 DVA 途徑。",
+      "h1": "查駕駛執照、扣分及 DVLA check code 攻略",
+      "lead": "如果你持有英格蘭、蘇格蘭或威爾斯簽發嘅駕駛執照，可以用 GOV.UK 官方查閱及分享駕駛紀錄服務，查自己可駕車種、扣分等資料，亦可以產生 check code 畀租車公司或僱主核對。個 code 有效期最長 21 日，只可以用一次。對方需要個 code 同你駕駛執照號碼最後八個字元。北愛爾蘭駕駛執照用另一個 DVA 官方服務；唔好將呢個駕駛核對碼同移民工作權 share code 混淆。",
+      "body_html": "<h2>重點速覽</h2><ul><li>Great Britain（GB，大不列顛）包括英格蘭、蘇格蘭同威爾斯；Northern Ireland（北愛爾蘭）嘅駕駛執照由 DVA 處理。</li><li>查自己 GB 紀錄，標準途徑需要駕駛執照號碼、National Insurance number（國民保險號碼）同執照上記錄嘅郵編。<a href=\"https://www.gov.uk/view-driving-licence\">GOV.UK 查閱或分享</a>。</li><li>GB check code 最長 21 日內有效，只可以用一次；如已使用或過期，要再產生新 code。<a href=\"https://www.gov.uk/check-driving-information\">GOV.UK 核對其他人紀錄</a>。</li><li>僱主或租車公司須獲本人同意先核對資料。純粹做網上 check code 核對，毋須交你嘅國民保險號碼畀對方。</li><li>實物駕駛執照、網上核對成功，都唔代表一定符合租車公司政策、保險或指定工作要求。</li></ul><h2>邊個啱睇？</h2><p>準備租車、申請需要駕駛嘅工作、安排家庭旅行，或者收到交通違規通知後想查返扣分紀錄嘅人士。如果你用海外駕駛執照，唔可以假設 GB DVLA 資料庫有你全部資料。先用 <a href=\"https://www.gov.uk/driving-nongb-licence\">GOV.UK 非 GB 駕駛執照資格檢查</a> 了解自己喺 GB 可否駕駛，再向相關機構確認要求。本文只係駕駛紀錄查閱同核對碼程序，唔等於批准你揸某款車或受聘。</p><h2>第一步：認清簽發機構，準備資料</h2><p>應該按你駕駛執照嘅簽發機構，而唔係按渡假地點或公司地址揀服務。GB 駕駛執照用 DVLA；北愛爾蘭用 DVA。如果唔肯定，就睇清楚駕駛執照上嘅資料，揀返相應官方服務。</p><p>GB 駕駛者先準備駕駛執照號碼、國民保險號碼同執照登記郵編。留意日常英文 NI number 即 National Insurance number，唔係 Northern Ireland（北愛爾蘭）嘅意思。用自己可信嘅手機或電腦開 GOV.UK 官方服務，先輸入呢啲資料。唔好隨便填入不明網站、AI 對話框、電郵或陌生人士傳嚟嘅連結。你亦可以用官方 <a href=\"https://www.gov.uk/driver-vehicles-account\">Driver and vehicles account</a> 檢視同管理部分駕駛資料及產生核對碼。</p><h2>第二步：分享之前，先自己睇清楚紀錄</h2><p>進入 <a href=\"https://www.gov.uk/view-driving-licence\">GOV.UK 官方查閱或分享服務</a>，揀開始服務，按畫面輸入需要嘅資料。首先自己睇返可駕車種類別、限制及扣分、停牌等資料。如果你要駕駛某款貨 Van、貨車或其他車輛，先問清楚實際車輛類別及規格；唔好聽到「Van」就斷定自己一定有牌揸。<a href=\"https://www.gov.uk/driving-licence-categories\">GOV.UK 駕駛執照類別指引</a> 有車種類別同相關限制說明。</p><p>如果覺得有一項違規紀錄好陌生，先睇返通知、法庭文件同日期。根據 <a href=\"https://www.gov.uk/penalty-points-endorsements\">GOV.UK 違規扣分指引</a>，GB 有違規紀錄可以留喺駕駛紀錄四年或十一年，視乎罪行而定；唔好將某段計分期完結理解成一定即刻刪除紀錄。如果法庭定罪嘅 endorsement 顯示有誤，<a href=\"https://www.gov.uk/penalty-points-endorsements/how-to-check-your-endorsement-details\">官方更正指引</a> 指示聯絡當時定罪嘅法庭；其他紀錄或服務問題，用 <a href=\"https://www.gov.uk/contact-the-dvla\">DVLA 官方聯絡資料</a>。唔好信聲稱俾錢可以洗走合法扣分紀錄嘅服務。</p><p>搬屋後特別要睇返執照嘅登記地址。如果未更新，執照郵編可能同而家屋企唔同。按 <a href=\"https://www.gov.uk/change-address-driving-licence\">GOV.UK 更改 GB 駕駛執照地址</a> 正常更改地址係免費，頁面亦提醒車輛登記文件及部分其他資料可能要分別更新。如果登入查詢失敗，唔好亂估或填假資料。</p><h2>第三步：真正有需要先產生 check code</h2><p>租車公司、駕駛工作招聘方或者僱主可能要求查核駕駛紀錄。先確認對方係邊間機構、用途及官方聯絡方式，問清楚幾時做核對。可用英文問：“Do you need a DVLA driving licence check code, and when will you use it?”（你哋需要 DVLA 駕駛執照核對碼嗎？幾時會用？）</p><p>用官方查閱及分享服務產生新 code，記低畫面上顯示嘅到期日。由於最長有效期 21 日而且單次使用，唔好太早攞。假設租車公司 1 月 15 日先核對，最好按對方要求喺臨近取車日產生，而唔係 12 月 23 日就攞，避免屆時過咗期。如果對方取車前已查過一次，到取車日再要查，就需要新 code。<a href=\"https://www.gov.uk/government/news/driving-licence-changes\">DVLA 官方紀錄分享指引</a> 有單次使用說明。</p><p>純粹進行 GB 網上執照核對，畀經確認嘅對方個 code 同駕駛執照號碼最後八個字元就得，唔需要順便交國民保險號碼、密碼或成份紀錄截圖。租車或入職身份核對有機會另需實物執照或其他文件，問清用途再用安全途徑提交。唔好將 code 放上社交媒體或公開工作群組：就算會過期，獲得有效 code 嘅人仍可能查到相關個人紀錄。</p><h2>第四步：對方應該點核對？</h2><p>租車公司或僱主要用獨立嘅 <a href=\"https://www.gov.uk/check-driving-information\">GOV.UK 核對他人駕駛執照資料服務</a>，唔係用你自己睇紀錄嘅登入頁。對方輸入你提供嘅 check code 同 GB 駕駛執照號碼最後八個字元，並須先獲駕駛者授權。結果可用嚟核對可駕車種、違規扣分或停牌等資料。2015 年起跟 photocard 附帶嘅 paper counterpart 已冇法律效力，但 2000 年 3 月 31 日之前簽發嘅原本合資格紙本執照仍可能有效；唔好將兩者混為一談。<a href=\"https://www.gov.uk/government/news/driving-licence-changes\">DVLA 紙本執照指引</a>。</p><p>請對方確認成功核對，以及有冇其他指定車輛、入職或租車要求。查核成功唔代表滿足所有保險、工作權或僱傭規定。如果對方無法用網上服務，<a href=\"https://www.gov.uk/check-driving-information\">GOV.UK 核對頁</a> 列明官方電話及郵寄等替代途徑同適用費用。</p><h2>第五步：Code 用唔到，點樣排查？</h2><p>先問對方畫面出現咩錯誤、之前有冇查過一次。逐項確認係 GB 定北愛執照、執照號碼嘅指定字元、code 嘅有效期同使用情況。睇清有冇誤加空格，重新輸入正確資料；過期或已用就產生新 code，再用安全途徑畀對方。如果係自己入唔到紀錄，核對執照上資料，再經正式 DVLA 支援處理。到租車櫃枱依然失敗，就問清楚租車公司接受咩替代證明，唔好當手機截圖必然可以代替正式核對。</p><h2>北愛爾蘭（DVA）：獨立步驟</h2><p>開 <a href=\"https://www.nidirect.gov.uk/services/view-or-share-your-ni-driving-licence-information\">nidirect 北愛駕駛紀錄查閱及分享</a>。需要 nidirect 帳戶同已核實身份。按 <a href=\"https://www.nidirect.gov.uk/articles/linking-your-driving-licence-user-guide\">DVA 連結執照指引</a>，登入 DVA portal，揀 Licences，再用駕駛者號碼將執照連結到帳戶；如果個人資料唔一致，按指引修正，唔好亂填。連結成功後，睇 <a href=\"https://www.nidirect.gov.uk/articles/creating-licence-check-code-user-guide\">DVA 產生 code 指引</a>，查紀錄同產生核對碼。對方要用 <a href=\"https://www.nidirect.gov.uk/services/check-someones-ni-driving-licence-information\">北愛核對他人駕駛資料服務</a>，輸入北愛駕駛執照八個字元號碼（唔係 GB 長號碼最尾八個字元）同 code。北愛 code 同樣最長 21 日有效、一次使用；有問題經 nidirect 聯絡 DVA，唔好打去 GB DVLA 查北愛紀錄。</p><h2>實際情境（虛構）：住 Glasgow 嘅 Daniel</h2><p>Daniel 準備 1 月 15 日做貨 Van 司機。招聘方要求查駕駛紀錄，佢先由公司官方網站核實聯絡資料，問清楚要揸咩車、需要咩駕駛類別，再查返自己執照紀錄。1 月 12 日產生核對碼，只交指定 code 同執照最後八個字元，冇將國民保險號碼交畀招聘方做執照核對。1 月 13 日收到確認已完成查核。另一間公司幾日後同樣要核對，Daniel 另外產生新 code。如果公司需要證明移民工作權，就按 <a href=\"https://www.gov.uk/prove-right-to-work\">GOV.UK 工作權證明指引</a> 另外處理，駕駛核對碼唔係移民工作權證明。人物只作示例，唔代表佢一定有資格揸任何一款 Van 或獲得某職位。</p><h2>常見錯誤</h2><ul><li>對方只需查駕駛紀錄，自己卻連國民保險號碼、完整駕駛紀錄都交出去。</li><li>取車前幾個星期攞 code，到了先發現過期。</li><li>已畀一間公司核對，仲用同一個 code 畀第二間。</li><li>用北愛爾蘭駕駛執照嘗試登入 GB 核對服務。</li><li>以為駕駛核對碼可取代移民工作權證明或保險核查。</li></ul><h2>你嘅核對清單</h2><ol><li>已確認駕駛執照簽發機構，使用正確官方服務。</li><li>自己睇過可駕車種、限制及違規紀錄。</li><li>核實要求紀錄公司嘅身份及用途。</li><li>臨近實際核對日先攞 code，記低到期日。</li><li>透過可信途徑傳送指定資料，確認對方有冇完成核對。</li><li>已使用或過期就攞新 code，知道應該搵邊個官方部門求助。</li></ol><h2>常用英文詞彙</h2><p>driving licence 駕駛執照；driving record 官方駕駛紀錄；check code 核對碼；entitlement 可駕車種資格；endorsement 違規記錄；penalty points 違規扣分；disqualification 停牌／禁止駕駛；expiry 到期；verified identity 已核實身份。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/driving/exchange-foreign-driving-licence/\">用外地車牌喺英國揸車同換牌</a></li><li><a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">汽車保險：主駕駛、附加司機同無索償點分</a></li><li><a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">第一次買二手車：過戶、車稅、保險點做</a></li></ul><h2>官方資料</h2><p>GB 查閱及分享 <a href=\"https://www.gov.uk/view-driving-licence\">https://www.gov.uk/view-driving-licence</a>；核對他人 <a href=\"https://www.gov.uk/check-driving-information\">https://www.gov.uk/check-driving-information</a>；帳戶 <a href=\"https://www.gov.uk/driver-vehicles-account\">https://www.gov.uk/driver-vehicles-account</a>；核對碼及紙本駕駛執照 <a href=\"https://www.gov.uk/government/news/driving-licence-changes\">https://www.gov.uk/government/news/driving-licence-changes</a>；類別 <a href=\"https://www.gov.uk/driving-licence-categories\">https://www.gov.uk/driving-licence-categories</a>；違規扣分 <a href=\"https://www.gov.uk/penalty-points-endorsements\">https://www.gov.uk/penalty-points-endorsements</a>；紀錄有誤 <a href=\"https://www.gov.uk/penalty-points-endorsements/how-to-check-your-endorsement-details\">https://www.gov.uk/penalty-points-endorsements/how-to-check-your-endorsement-details</a>；更改地址 <a href=\"https://www.gov.uk/change-address-driving-licence\">https://www.gov.uk/change-address-driving-licence</a>；DVLA 聯絡 <a href=\"https://www.gov.uk/contact-the-dvla\">https://www.gov.uk/contact-the-dvla</a>；北愛查閱及分享 <a href=\"https://www.nidirect.gov.uk/services/view-or-share-your-ni-driving-licence-information\">https://www.nidirect.gov.uk/services/view-or-share-your-ni-driving-licence-information</a>；連結北愛執照 <a href=\"https://www.nidirect.gov.uk/articles/linking-your-driving-licence-user-guide\">https://www.nidirect.gov.uk/articles/linking-your-driving-licence-user-guide</a>；產生北愛 code <a href=\"https://www.nidirect.gov.uk/articles/creating-licence-check-code-user-guide\">https://www.nidirect.gov.uk/articles/creating-licence-check-code-user-guide</a>；核對北愛執照 <a href=\"https://www.nidirect.gov.uk/services/check-someones-ni-driving-licence-information\">https://www.nidirect.gov.uk/services/check-someones-ni-driving-licence-information</a>；海外執照 <a href=\"https://www.gov.uk/driving-nongb-licence\">https://www.gov.uk/driving-nongb-licence</a>；工作權 <a href=\"https://www.gov.uk/prove-right-to-work\">https://www.gov.uk/prove-right-to-work</a>。</p>",
+      "faqs": [
+        {
+          "q": "DVLA check code 有效幾耐？",
+          "a": "最長 21 日，只可使用一次。確認畫面到期日，需要時再產生。"
+        },
+        {
+          "q": "僱主同租車公司可用同一個 code 嗎？",
+          "a": "一個 code 已用就唔可以再次查核。每次查核應有不同 code。"
+        },
+        {
+          "q": "對方要唔要知我嘅國民保險號碼？",
+          "a": "標準 GB 網上核對他人執照服務只需 code 同號碼最尾八個字元；你自己查紀錄嗰個標準服務則需要國民保險號碼。"
+        },
+        {
+          "q": "北愛爾蘭或海外車牌得唔得？",
+          "a": "北愛用另一套 DVA 服務；海外駕駛執照要向相應機構核對實際要求。"
+        },
+        {
+          "q": "可用駕駛核對碼證明移民工作權嗎？",
+          "a": "唔可以。要行另一套程序，詳見 GOV.UK 工作權證明。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "用外地車牌喺英國揸車同換牌"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "第一次買二手車：過戶、車稅、保險點做"
+        }
+      ]
+    }
+  }
+}
