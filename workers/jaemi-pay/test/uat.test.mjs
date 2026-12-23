@@ -296,6 +296,23 @@ test("thank-you email: sent once after paying, with course, code, amounts, the w
     assert.match(m.subject, /^\[TEST\] Thank you! You're enrolled in B1 Speaking Course/); assert.deepEqual(m.to, ["owner@example.com"]);
     for (const x of ["£19.99", "XMAS25", "−£5.00", "£14.99", "https://jaemispace.com/lab/b1-speak/#l3", "course-terms", "no money was taken"]) assert.ok(m.html.includes(x), x);
     assert.equal(env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'email.thank_you'").get().n, 1);
+    assert.equal(s.f["invoice_creation[enabled]"], undefined, "our email is on, so no Stripe invoice email as well");
+    assert.match(m.html, /14-day right to cancel ends once it starts/); assert.doesNotMatch(m.html, /money-back|5-day/);
     assert.equal(env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'order.consent' AND target = ?").get(s.id).n, 1);
+  } finally { globalThis.fetch = prev; }
+});
+
+test("thank-you email: a failed send is tried again on the next confirm, never blocks the course", async () => {
+  let fail = true; const sent = [], prev = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { if (String(url).startsWith("https://api.resend.com/")) { if (fail) return new Response(JSON.stringify({ message: "rate limited" }), { status: 429 }); sent.push(1); return new Response(JSON.stringify({ id: "em_2" }), { status: 200 }); } return prev(url, init); };
+  try {
+    const env = makeEnv({ ...UAT, RESEND_API_KEY: "re_x", MAIL_FROM: "x <a@b.c>" }), call = caller(env), t = await token("em2", "owner@example.com");
+    const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+    const s = st.sessions[r.body.session]; s.customer_details = { email: "owner@example.com" };
+    const me = await pay(call, t, s); assert.equal(me.courses.b1, true);
+    assert.ok(await env.JPAY.get("mailq:" + s.id)); assert.equal(sent.length, 0);
+    fail = false; await call("POST", "/v1/confirm", { json: { session: s.id } });
+    assert.equal(sent.length, 1); assert.equal(await env.JPAY.get("mailq:" + s.id), null);
+    await call("POST", "/v1/confirm", { json: { session: s.id } }); assert.equal(sent.length, 1);
   } finally { globalThis.fetch = prev; }
 });
