@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practical guides and online courses | Jaemi Education</title>
+<meta name="description" content="Practical guides and online courses for AI, work skills, education and everyday life. Check each guide’s country and route, or start a course free.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Practical guides and online courses | Jaemi Education">
+<meta property="og:description" content="Practical guides and online courses for AI, work skills, education and everyday life. Check each guide’s country and route, or start a course free.">
+<meta property="og:url" content="https://jaemispace.com/education/">
+<meta property="og:image" content="https://jaemispace.com/education/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0F17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+
+<style>
+:root{--top:#0B0F17;--panel:#121A28;--tline:#25324A;--tink:#EEF3FA;--edu:#5BE49B;
+--navy:#0F2240;--ink:#0B1A4A;--muted:#44517A;--faint:#5E6A8C;--line:#D3DBF0;--soft:#F4F7FF;--soft2:#EAF0FF;--mint:#0B8F79;--mintb:#E8F8F4;--lilac:#6B4FD8;
+--disp:"Poppins","Arial Black",system-ui,sans-serif;--body:"Inter",ui-sans-serif,system-ui,-apple-system,"PingFang HK","Noto Sans HK",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+[data-l=en]{display:none}body.en [data-l=zh]{display:none}body.en [data-l=en]{display:revert}body.en .stat b[data-l=en]{display:block}
+:focus-visible{outline:3px solid #3D7BFF;outline-offset:2px}
+.top{position:sticky;top:0;z-index:30;background:var(--top);border-bottom:1px solid var(--tline);color:var(--tink)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--tink);flex:none}
+.logo svg{width:34px;height:34px;flex:none}
+.wm{display:flex;align-items:baseline;line-height:1;white-space:nowrap;font:800 1.12rem var(--disp);letter-spacing:-.02em}
+.wm b{font:inherit;color:var(--tink)}.wm i{font:inherit;font-style:normal;color:var(--edu);margin-left:.3em}
+.beta{font:800 10px var(--body);letter-spacing:.08em;color:#0B0F17;background:var(--edu);border-radius:6px;padding:2px 6px;flex:none;align-self:center}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}.gnav{margin-left:18px}.gnav a{color:var(--tink);text-decoration:none;font:600 14px var(--body);padding:10px 12px;border-radius:999px;display:inline-block}.gnav a:hover{background:var(--panel)}@media(max-width:760px){.gnav{display:none}}.gsec{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 6px}.gsec a{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-decoration:none;background:#fff}.gsec a:hover{border-color:#5BE49B}.gsec .e{font-size:26px;line-height:1}.gsec b{display:block;color:var(--navy);line-height:1.3}.gsec small{display:block;color:var(--faint);font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}.gall{display:inline-block;font-weight:700;color:#0B8F79;margin:4px 0 0}
+.tb{font:600 14px var(--body);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap;border:1px solid var(--tline);background:var(--panel);color:var(--tink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.tb.p{background:var(--edu);border-color:var(--edu);color:#0B0F17;font-weight:800}
+.betabar{background:#EAFBF1;color:#145C3A;font-size:14px;border-bottom:1px solid #C7EED8}
+.betabar .wrap{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.betabar button{font:700 14px var(--body);color:#145C3A;background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:32px}
+.hero{background:linear-gradient(160deg,#0F1A33 0%,#15275A 60%,#1B3270 100%);color:#fff;position:relative;overflow:hidden}
+.slides{position:relative;min-height:370px}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease}
+.slide.on{opacity:1;visibility:visible;position:relative}
+.slide .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;padding-top:40px;padding-bottom:70px}
+.kick{display:inline-block;font:700 13px var(--body);letter-spacing:.04em;color:#0B0F17;background:var(--edu);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.hero h1,.hero .h1{font:800 clamp(28px,5.2vw,48px)/1.12 var(--disp);margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}.nw{white-space:nowrap}
+.hero p{color:#CFDAF0;font-size:17px;margin:0 0 22px;max-width:560px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--edu);color:#0B0F17;font-weight:800;font-size:18px;text-decoration:none;border-radius:16px;padding:15px 22px;box-shadow:0 8px 24px rgba(91,228,155,.28);border:0;cursor:pointer;font-family:inherit;min-height:52px}
+.cta.alt{background:#fff;color:var(--navy);box-shadow:none}
+.ghost{color:#CFDAF0;margin-left:14px;font-weight:600;font-size:15px}
+.art{justify-self:center;position:relative}
+.art svg{width:clamp(120px,24vw,220px);height:auto;filter:drop-shadow(0 12px 30px rgba(0,0,0,.35))}
+.bubble{position:absolute;right:-10px;top:-10px;background:#fff;color:var(--navy);font:800 14px var(--body);border-radius:14px 14px 14px 4px;padding:8px 12px;max-width:180px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.mnemo{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:18px;font-size:15px;color:#E7EEFB;max-width:310px}
+.mnemo b{display:block;font:800 24px var(--disp);color:#fff;letter-spacing:.06em;margin:6px 0}
+.ctrl{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:center;gap:8px}
+.ctrl>button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;min-width:44px;min-height:44px;font:700 16px var(--body);cursor:pointer}
+.dots{display:flex;gap:2px}
+.dots button{min-width:30px;min-height:44px;background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots button[aria-current=true]::before{background:var(--edu);width:24px;border-radius:6px}
+.strip{background:var(--soft);border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:16px;padding-bottom:16px}
+.stat b{display:block;font:800 22px var(--disp);color:var(--navy)}.stat span{color:var(--muted);font-size:14px}
+h2{font:800 clamp(22px,3.6vw,30px)/1.25 var(--disp);margin:48px 0 6px;color:var(--navy)}
+.lead{color:var(--muted);margin:0 0 18px;max-width:680px}
+.course{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;border:2px solid var(--mint);border-radius:22px;padding:22px;text-decoration:none;background:#fff;box-shadow:0 6px 22px rgba(11,26,74,.08)}
+.course:hover{background:var(--mintb)}
+.course .t{font:800 23px var(--disp);color:var(--navy)}
+.course .d{color:var(--muted)}
+.pill{display:inline-block;font:800 12px var(--body);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle;background:var(--mintb);color:var(--mint)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{font-size:13px;font-weight:700;background:var(--soft2);border-radius:999px;padding:3px 10px}
+.go{background:var(--mint);color:#fff;font-weight:800;border-radius:14px;padding:13px 20px;white-space:nowrap;text-align:center}
+.next{margin-top:16px;border:2px dashed #B9C4E0;border-radius:20px;padding:18px;background:var(--soft)}
+.next b{font-size:17px}
+.votes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.votes button{font:700 14px var(--body);border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+.votes button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.vmsg{margin:10px 0 0;color:var(--mint);font-weight:700;min-height:1.6em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--soft);border-radius:20px;padding:20px}
+.step .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
+.step b{display:block;font-size:18px;margin:8px 0 2px}.step p{margin:0;color:var(--muted);font-size:15px}
+.sample{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:2px solid var(--line);border-radius:20px;padding:20px;background:#fff}
+.card .lab{font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--lilac)}
+.card p{margin:8px 0 0}.card .en{color:var(--muted);font-size:15px}
+.key{display:inline-block;background:#FFF4D6;color:#6A4A00;border-radius:6px;padding:0 6px;font-weight:700}
+.member{margin-top:48px;background:linear-gradient(135deg,#0F2240,#1C3A78);color:#fff;border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.member h2{color:#fff;margin:0 0 6px}.member ul{margin:6px 0 0;padding-left:20px;color:#DCE6F7}
+.member .acts{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+details{border:2px solid var(--line);border-radius:16px;padding:0 18px;margin-bottom:10px;background:#fff}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--muted)}
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.eco a{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;background:#fff}
+.eco a:hover{border-color:var(--mint);box-shadow:0 4px 14px rgba(11,26,74,.08)}
+.eco .ic{font-size:26px;line-height:1}.eco b{display:block;font-size:16px}.eco span{font-size:14px;color:var(--muted)}
+dialog{border:0;border-radius:22px;padding:0;max-width:440px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(11,15,23,.6)}
+.dlg{padding:24px}.dlg h3{font:800 22px var(--disp);margin:0 0 6px;color:var(--navy)}
+.dlg label{display:block;font-weight:700;margin:12px 0 4px}
+.dlg input[type=text],.dlg input[type=email],.dlg textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+.dlg .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:14px}
+.dlg .ck input{width:22px;height:22px;flex:none;margin-top:2px}
+.dlg .row{display:flex;gap:10px;margin-top:16px}.dlg .row button{flex:1}
+.btn2{font:700 15px var(--body);border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn2.p{background:var(--navy);color:#fff;border-color:var(--navy)}
+.note{font-size:13px;color:var(--faint);margin-top:10px}
+@media(max-width:820px){.slide .wrap{grid-template-columns:1fr;padding-bottom:80px}.art{display:none}.strip .wrap{grid-template-columns:1fr 1fr}.steps,.sample,.eco{grid-template-columns:1fr}.course,.member{grid-template-columns:1fr}.cta{width:100%;justify-content:center}.ghost{display:block;margin:14px 0 0;text-align:center}.slides{min-height:440px}}
+@media(max-width:560px){.tb.si{padding:7px 10px}.logo svg{width:30px;height:30px}.wm{font-size:.98rem}.top .wrap{gap:6px}.tb{padding:8px 11px}}
+@media(max-width:420px){.wm{font-size:.86rem}.logo{gap:5px}.logo svg{width:26px;height:26px}.beta{font-size:.55rem;padding:1px 4px;margin-left:4px}.tools{gap:4px}.tb{padding:7px 9px;font-size:.8rem}.top .wrap{padding-left:10px;padding-right:10px}}
+@media(max-width:359px){.tb.lg{display:none}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+
+
+.bigcat{width:100%;height:auto;overflow:visible;--eye:#5BE49B}
+.bigcat .eye{fill:var(--eye)}.bigcat .mouth,.bigcat .pulse,.bigcat .eye-happy{stroke:var(--eye)}.bigcat .eye-happy{opacity:0}
+.bigcat .hud{stroke:var(--eye);opacity:.5}.bigcat .orbit-sat,.bigcat .tail-tip,.bigcat .ear-in{fill:var(--eye)}.bigcat .ear-in{opacity:.6}
+.bigcat .whiskers{stroke:var(--eye);opacity:.7}.bigcat .collar{stroke:var(--eye)}.bigcat .bell{fill:#FFD27A}.bigcat .pad{fill:#FF8FB1}.bigcat .sparks{stroke:#B9A4FF;opacity:.8}
+.bigcat .eye-shine circle{fill:#fff}.bigcat .eye-shine circle:last-child{opacity:.75}.bigcat .scan{fill:var(--eye);opacity:.35}
+.bigcat .body-float{animation:jf 5.5s ease-in-out infinite}.bigcat .orbit{transform-origin:210px 180px;animation:jspin 40s linear infinite}.bigcat .orbit-sat{transform-origin:210px 180px;animation:jspin 14s linear infinite}
+.bigcat .pulse{stroke-dasharray:90;animation:jbeat 2.4s linear infinite}.bigcat .arm{transform-origin:248px 254px;animation:jbeck 5s ease-in-out infinite}.bigcat .tail{transform-origin:262px 320px;animation:jswish 3.6s ease-in-out infinite}
+.bigcat .scan{animation:jscan 3.2s ease-in-out infinite}
+@keyframes jf{50%{transform:translateY(-9px)}}@keyframes jspin{to{transform:rotate(360deg)}}@keyframes jbeat{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
+@keyframes jbeck{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(4deg)}}@keyframes jswish{50%{transform:rotate(-7deg)}}@keyframes jscan{50%{transform:translateY(86px)}}
+.stage{position:relative;width:clamp(200px,30vw,340px);justify-self:center}
+.fl{position:absolute;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);font-size:28px;animation:jf 4.5s ease-in-out infinite;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.fl.a{left:-8%;top:8%}.fl.b{right:-6%;top:2%;animation-delay:-1.5s}.fl.c{left:-2%;bottom:14%;animation-delay:-3s}.fl.d{right:-4%;bottom:20%;animation-delay:-2.2s}
+.bubble{right:auto;left:50%;top:-18px;transform:translateX(-10%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 40%,rgba(91,228,155,.18),transparent 40%),radial-gradient(circle at 10% 90%,rgba(107,79,216,.25),transparent 45%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:46px 46px;opacity:.12;pointer-events:none}
+.slides,.ctrl{z-index:1}
+.mcard{width:min(320px,100%);aspect-ratio:1.6;border-radius:22px;background:linear-gradient(135deg,#0B0F17,#1B2E5E 60%,#0B8F79);border:1.5px solid rgba(255,255,255,.25);padding:20px;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-4deg)}
+.mcard .row1{display:flex;align-items:center;gap:8px;font:800 16px var(--disp)}.mcard .row1 svg{width:30px;height:30px}
+.mcard .ul{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.mcard .ul i{height:10px;border-radius:4px;background:#5BE49B}.mcard .ul i.o{background:rgba(255,255,255,.85)}
+.mcard small{opacity:.8;font-size:12px}
+.mnemo{position:relative}.crowns{display:flex;gap:6px;margin-top:10px;font-size:22px}
+.stat{display:flex;gap:10px;align-items:center}.stat .si{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0B8F79,#5BE49B)}
+.stat:nth-child(2) .si{background:linear-gradient(135deg,#3D7BFF,#00E5FF)}.stat:nth-child(3) .si{background:linear-gradient(135deg,#6B4FD8,#B9A4FF)}.stat:nth-child(4) .si{background:linear-gradient(135deg,#E8590C,#FFB547)}
+.si svg,.gi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mission{margin-top:44px;border-radius:26px;background:linear-gradient(135deg,#F2FBF6,#EEF3FF);border:2px solid #DDE7F7;padding:clamp(20px,4vw,34px);display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:center}
+.mission .k{font:800 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.mission h2{margin:6px 0 8px}.mission p{margin:0;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;text-align:center}
+.flow .nd{background:#fff;border:2px solid #DDE7F7;border-radius:20px;padding:12px 6px;box-shadow:0 6px 16px rgba(11,26,74,.06)}
+.flow .nd svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.flow .nd b{display:block;font-size:14px;color:var(--navy)}.flow .nd span{font-size:12px;color:var(--faint)}
+.flow .ar{font:800 22px var(--disp);color:#9FB0D6}
+.course{grid-template-columns:auto 1fr auto}
+.cthumb{width:112px;height:112px;border-radius:20px;background:linear-gradient(160deg,#0F1A33,#1B3270);display:grid;place-items:center;position:relative;overflow:hidden}
+.cthumb svg{width:84px;height:84px}
+.next{border-style:solid;border-color:#DDE7F7;background:linear-gradient(135deg,#FFF8EC,#F4F0FF)}
+.votes button{display:inline-flex;align-items:center;gap:7px}.votes .e{font-size:18px}
+.other{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}.other.show{display:flex}
+.other input{flex:1;min-width:200px;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+.other button{font:800 15px var(--body);background:var(--navy);color:#fff;border:0;border-radius:12px;padding:0 18px;min-height:46px;cursor:pointer}
+.steps{position:relative}
+.step{background:#fff;border:2px solid #DDE7F7;text-align:center;padding:24px 18px;position:relative}
+.step .gi{width:76px;height:76px;margin:0 auto 10px;border-radius:24px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0B8F79,#5BE49B);box-shadow:0 10px 22px rgba(11,143,121,.25);transform:rotate(-4deg)}
+.step:nth-child(2) .gi{background:linear-gradient(135deg,#6B4FD8,#B9A4FF);box-shadow:0 10px 22px rgba(107,79,216,.25);transform:rotate(4deg)}
+.step:nth-child(3) .gi{background:linear-gradient(135deg,#3D7BFF,#00E5FF);box-shadow:0 10px 22px rgba(61,123,255,.25)}
+.step .gi svg{width:38px;height:38px}
+.step .n{position:absolute;top:14px;left:14px;width:30px;height:30px;font-size:14px}
+.eco{gap:16px}
+.eco a{flex-direction:column;padding:0;overflow:hidden;gap:0;transition:transform .15s,box-shadow .15s}
+.eco a:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,26,74,.12)}
+.rot{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#0B0F17}.rot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}.rot img.on{opacity:1}
+.eco .tx{padding:14px 16px 16px}.eco .tag{display:inline-block;margin-top:8px;font:800 12px var(--body);color:#fff;background:#E5484D;border-radius:999px;padding:2px 10px}
+.eco .tag.w{background:#0B0F17;color:#FFD400}
+@media(max-width:820px){.art{display:block}.slide .wrap{gap:4px;padding-top:24px}.stage{width:200px;order:-1}.fl{width:44px;height:44px;font-size:21px;border-radius:14px}.bubble{display:none}
+.mcard{width:220px;padding:14px;order:-1;justify-self:center;margin-bottom:6px}.mnemo{order:-1;padding:12px;font-size:13px}.mnemo b{font-size:19px}.slide .art{order:-1;justify-self:center}
+.slides{min-height:560px}.mission{grid-template-columns:1fr}.course{grid-template-columns:1fr}.cthumb{width:100%;height:120px}}
+@media(max-width:420px){.flow .nd svg{width:46px;height:46px}.flow .nd b{font-size:12.5px}.flow .nd>span{display:none}.flow .ar{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.bigcat *,.fl{animation:none!important}}
+
+.ft{margin-top:60px;background:#0B0F17;color:#9AA8BE;font-size:14px;padding:34px 0 0;border-top:0}
+.ft .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px}
+.ft p{margin:12px 0 0;line-height:1.65}.ft a,.ft button{color:#C9D4E6;text-decoration:none;display:inline-block;padding:5px 0;font:inherit;background:none;border:0;cursor:pointer;min-height:32px}
+.ft a:hover,.ft button:hover{color:#5BE49B}.ft p a{text-decoration:underline;padding:0}
+.ft h4{color:#EEF3FA;font:800 15px var(--disp);margin:4px 0 8px}.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ft .logo{padding:0;display:flex}.ft .yt{display:inline-flex;align-items:center;background:#FF2D2D;color:#fff;font:700 14px var(--disp);padding:10px 16px;border-radius:999px;margin-top:14px;min-height:44px}
+.ft .fend{display:block;border-top:1px solid #25324A;margin-top:28px;padding-top:16px;padding-bottom:28px;font-size:13px;color:#7D8AA3}
+.rep{font-weight:700;color:#145C3A;padding:6px 0}
+@media(max-width:820px){.ft .wrap{grid-template-columns:1fr 1fr}.ft .wrap>div:first-child{grid-column:1/-1}}
+
+html:not([data-auth=in]) [data-acct=member]{display:none!important}html[data-auth=in] [data-acct=guest]{display:none!important}
+
+/* Education main navigation: expose the school helper at small widths too. */
+.top .gnav{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0;margin-left:12px}
+.top .gnav a,.top .gnav .nav-current{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;max-width:100%;font:600 13px var(--body);line-height:1.35;text-decoration:none;overflow-wrap:anywhere}
+.top .gnav .school-helper-link{color:#8DF1B8;border:1px solid #43556D;border-radius:999px}
+.top .gnav .nav-current{color:#BDE9CF;border:1px solid #43556D;border-radius:999px}
+.top .gnav a:focus-visible{outline:3px solid #FFD400;outline-offset:3px}
+@media(max-width:1060px){.top .wrap{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}.top .gnav{order:3;flex:1 0 100%;margin-left:0;display:flex;justify-content:flex-start;gap:4px}.top .tools{margin-left:auto}.top .gnav a,.top .gnav .nav-current{font-size:13px;padding:8px}.top main [id],main [id]{scroll-margin-top:140px}}
+@media(max-width:430px){.top .wrap{gap:4px}.top .beta{display:none}.top .tools{gap:3px}.top .tools .tb{font-size:12px;padding:7px}.top .gnav{column-gap:3px}.top .gnav a,.top .gnav .nav-current{font-size:12.5px;padding:8px 7px}}
+@media(max-width:359px){.top .gnav a,.top .gnav .nav-current{padding-left:4px;padding-right:4px}}
+
+/* Shared editorial navigation and task references. */
+.reader-return{text-align:center;padding:12px}.reader-return a{display:inline-flex;align-items:center;min-height:44px;color:inherit}.related-step,.payment-card,.editorial-history{margin:24px 0;padding:18px;border:1px solid #cbd8df;border-radius:14px}.related-step a,.payment-card a{overflow-wrap:anywhere}.editorial-history p{font-size:14px}
+.lpic{display:block;width:min(100%,400px);height:auto;border-radius:22px;box-shadow:0 20px 40px rgba(0,0,0,.35)}.course+.course{margin-top:14px}.lthumb{width:156px;height:117px}.lthumb img{width:100%;height:100%;object-fit:cover}.chips .lfree{background:var(--mintb);color:#0A6B5B}.lnote{display:block;margin-top:8px;color:var(--faint);font-size:12.5px}@media(max-width:820px){.lpic{width:min(100%,250px);margin-bottom:8px}.lthumb{width:100%;height:auto;aspect-ratio:4/3}}</style>
+<script>window.jtrack=function(e,p){try{if(localStorage.getItem("jrg-consent")==="yes"){(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}}catch(x){}};</script>
+</head>
+<body>
+<style>.uatb{background:#FFD400;color:#111;font:700 14px/1.3 Inter,system-ui,sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;justify-content:center}.uatb a{color:#111;padding:9px 11px;border-radius:999px;text-decoration:none}.uatb a:hover{background:#ffe768}.uatb a[aria-current]{background:#111;color:#FFD400}.uatb b{margin-right:6px}</style><nav class="uatb" aria-label="Test preview"><b>Test preview, not public</b><a href="/lab/launch/">Homepage</a><a href="/lab/launch/education/" aria-current=page>Education</a><a href="/lab/launch/education/zh/">Education 中文</a><a href="/lab/launch/guide-driving/">Driving guide</a><a href="/lab/launch/guide-b1/">English guide 中文</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="jc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#3D7BFF"/></linearGradient></defs><symbol id="jamcat" viewBox="0 0 64 64"><path d="M11 24 13 4 27 15Z" fill="url(#jc-g)"/><path d="M53 24 51 4 37 15Z" fill="url(#jc-g)"/><path d="M15.5 17 16.5 9 22.5 14Z" fill="#0B0F17" opacity=".35"/><path d="M48.5 17 47.5 9 41.5 14Z" fill="#0B0F17" opacity=".35"/><rect x="7" y="13" width="50" height="45" rx="17" fill="url(#jc-g)"/><rect x="14" y="26" width="36" height="17" rx="8.5" fill="#0B0F17"/><circle cx="24.5" cy="34.5" r="4.2" fill="#FFD400"/><circle cx="39.5" cy="34.5" r="4.2" fill="#FFD400"/><circle cx="25.8" cy="33.2" r="1.3" fill="#fff"/><circle cx="40.8" cy="33.2" r="1.3" fill="#fff"/><path d="M28.5 48.5q3.5 2.6 7 0" stroke="#0B0F17" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 45h7M8 50h6M56 45h-7M56 50h-6" stroke="#0B0F17" stroke-width="2" stroke-linecap="round" opacity=".55"/></symbol></svg>
+
+<header class="top" id="top"><div class="wrap">
+<a class="logo" href="/lab/launch/education/" aria-label="Jaemi Education"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm"><b>Jaemi</b><i>Education</i></span></a>
+<span class="beta" title="Beta">BETA</span>
+<nav class="gnav" aria-label="Main"><a href="/education/topics/"><span data-l="zh">🧭 知識庫</span><span data-l="en">🧭 Knowledge hub</span></a><a class="school-helper-link" data-school-helper-nav="link" href="/education/topics/school-and-family/grammar-school-finder/" target="_blank" rel="noopener noreferrer">UK Grammar School Helper</a></nav>
+<div class="tools">
+<a class="tb lg" id="lg" href="/lab/launch/education/zh/" hreflang="zh-HK" lang="zh-HK">繁體·香港</a>
+<a data-acct="guest" class="tb si" href="/member/?next=https%3A%2F%2Fjaemispace.com%2Feducation%2Flife-in-the-uk%2F#login"><span data-l="zh">登入</span><span data-l="en">Sign in</span></a>
+<a data-acct="guest" class="tb p" href="/member/?next=https%3A%2F%2Fjaemispace.com%2Feducation%2Flife-in-the-uk%2F"><span data-l="zh">免費加入</span><span data-l="en">Join free</span></a>
+<span id="acct" data-no-guest="1"></span>
+</div></div></header>
+<div class="betabar"><div class="wrap"><span><b>Beta</b> · <span data-l="zh">呢個係試用版，內容同功能仲會不斷改善。</span><span data-l="en">This is a beta version. We are still improving the content and features.</span></span><a class="rep" href="mailto:hello@jaemispace.com?subject=Error%20report%3A%20Jaemi%20Education&amp;body=Page%3A%20https%3A%2F%2Fjaemispace.com%2Feducation%2F%0A%0AWhat%20is%20wrong%3A%0A" rel="nofollow"><span data-l="zh">見到錯？話我哋知</span><span data-l="en">Spotted a mistake? Tell us</span></a></div></div>
+
+<main>
+<section class="hero" aria-roledescription="carousel" aria-label="Highlights">
+<div class="slides" id="slides">
+ <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 / 4"><div class="wrap"><div>
+  <span class="kick"><span data-l="zh">知識 · 技能 · 新方向</span><span data-l="en">Knowledge · Skills · Your next step</span></span>
+  <h1><span data-l="zh">學識新技能，<br>搵到你嘅下一步。</span><span data-l="en">Learn new skills.<br>Find your next step.</span></h1>
+  <p><span data-l="zh">由 AI、工作技能到升學同生活指南，幫你將學到嘅嘢用得出。先睇知識庫，或者揀一個課程，免費開始。</span><span data-l="en">Practical guides and online courses for learning new skills, exploring education and handling everyday tasks. Browse the knowledge hub or start a course free.</span></p>
+  <a class="cta" href="#course"><span data-l="zh">睇有咩課程</span><span data-l="en">Explore courses</span><span aria-hidden="true">→</span></a><a class="ghost" href="#guides"><span data-l="zh">睇知識庫</span><span data-l="en">Browse the knowledge hub</span></a>
+ </div><div class="art"><div class="mcard" aria-hidden="true"><div class="row1"><svg><use href="#jamcat"/></svg>Jaemi Education</div><div><small><span data-l="zh">知識庫 · 網上課程</span><span data-l="en">Guides · Online courses</span></small><div class="ul"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><small>jaemispace.com</small></div></div></div></div>
+
+ <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4" aria-hidden="true"><div class="wrap"><div>
+  <span class="kick"><span data-l="zh">新課程 · B1 英語口試</span><span data-l="en">New course · B1 English speaking</span></span>
+  <p class="h1"><span data-l="zh">開口練，準備好考 B1</span><span data-l="en">Speak up. Get ready for B1.</span></p>
+  <p><span data-l="zh">聽考官問，開口答，即刻知道邊度可以講得更好。12 課跟 Trinity GESE Grade 5，最後同 AI 考官做模擬試。</span><span data-l="en">Hear the question, answer out loud and see straight away what to improve. 12 lessons for Trinity GESE Grade 5, then a mock test with an AI examiner.</span></p>
+  <a class="cta" href="/lab/b1-speak/" tabindex="-1"><span data-l="zh">免費試第 1 課</span><span data-l="en">Try lesson 1 free</span><span aria-hidden="true">→</span></a>
+ </div><div class="art"><img class="lpic" src="/assets/home-img/course-b1.webp" alt="B1 speaking practice: an examiner&#x27;s question, a spoken answer and a tick" width="960" height="720" loading="lazy" decoding="async"></div></div></div>
+
+ <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 4" aria-hidden="true"><div class="wrap"><div>
+  <span class="kick"><span data-l="zh">新課程 · 駕駛理論試</span><span data-l="en">New course · Driving theory test</span></span>
+  <p class="h1"><span data-l="zh">跟 Jamcat 學識睇路</span><span data-l="en">Learn the road with Jamcat</span></p>
+  <p><span data-l="zh">Jamcat 犯錯，你學識。12 集漫畫故事，跟大不列顛私家車理論試編排，仲有危險感知練習同小測。</span><span data-l="en">Jamcat makes the mistakes so you don&#x27;t have to. 12 picture-story episodes for the car theory test in Great Britain, with hazard practice and quizzes.</span></p>
+  <a class="cta" href="/lab/driving/" tabindex="-1"><span data-l="zh">免費睇第 1 集</span><span data-l="en">Try episode 1 free</span><span aria-hidden="true">→</span></a>
+ </div><div class="art"><img class="lpic" src="/assets/home-img/course-driving.webp" alt="Jamcat the robot cat stopping its red car at a zebra crossing" width="960" height="720" loading="lazy" decoding="async"></div></div></div>
+
+ <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4" aria-hidden="true"><div class="wrap"><div>
+  <span class="kick"><span data-l="zh">課程 · Life in the UK 入籍試</span><span data-l="en">Course · Life in the UK test</span></span>
+  <p class="h1"><span data-l="zh"><span class="nw">Life in the UK</span><br>聽故仔就記得</span><span data-l="en"><span class="nw">Life in the UK,</span><br>told as a story.</span></p>
+  <p><span data-l="zh">Jamcat 用 10 個連住嘅故仔，講晒考試要識嘅歷史、傳統同法律。每日一堂，10 日完成。全部免費：頭 2 堂即刻睇，之後免費登記就上晒。</span><span data-l="en">Jamcat tells ten linked stories covering the history, traditions and laws you need for the test. One lesson a day, finished in ten days. It’s all free: start lessons 1 and 2 now, then sign up free for the rest.</span></p>
+  <a class="cta" href="/education/life-in-the-uk/" tabindex="-1"><span data-l="zh">免費開始第 1 堂</span><span data-l="en">Start lesson 1 free</span><span aria-hidden="true">→</span></a>
+ </div><div class="art stage"><svg class="bigcat" viewBox="0 0 420 380" role="img" aria-label="Jamcat, the Jaemi robot cat">
+<defs>
+<linearGradient id="jm-metal" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F6F8FF"/>
+<stop offset=".55" stop-color="#C3CEE6"/>
+<stop offset="1" stop-color="#7787AC"/>
+</linearGradient>
+<radialGradient id="jm-glow" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="currentColor" stop-opacity=".35"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g class="hud" fill="none" stroke-width="2">
+<path d="M44 70V44h26M376 70V44h-26M44 300v26h26M376 300v26h-26"/>
+</g>
+<circle class="orbit" cx="210" cy="180" r="148" fill="none" stroke="#2A3768" stroke-dasharray="3 11"/>
+<circle class="orbit-sat" cx="210" cy="32" r="5"/>
+<ellipse cx="210" cy="350" rx="120" ry="13" fill="#101A3E"/>
+<g class="body-float">
+<circle class="face-glow" cx="210" cy="150" r="125" fill="url(#jm-glow)"/>
+<g class="tail">
+<path d="M262 320C320 326 344 290 334 250C328 226 346 210 358 220" fill="none" stroke="#B4C2DE" stroke-width="16" stroke-linecap="round"/>
+<circle class="tail-tip" cx="358" cy="220" r="9"/>
+</g>
+<path d="M150 336C140 268 168 222 210 222S280 268 270 336Z" fill="url(#jm-metal)"/>
+<rect x="192" y="262" width="48" height="34" rx="14" fill="#071028"/>
+<path class="pulse" d="M197 280h7l5-8 7 16 6-10h12" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="174" cy="337" rx="24" ry="11" fill="url(#jm-metal)"/>
+<ellipse cx="246" cy="337" rx="24" ry="11" fill="url(#jm-metal)"/>
+<path d="M172 254q-6 40 0 72" stroke="#C3CEE6" stroke-width="22" stroke-linecap="round" fill="none"/>
+<ellipse cx="172" cy="330" rx="16" ry="11" fill="url(#jm-metal)"/>
+<!-- ears glow in the colour of the space you're in -->
+<path d="M126 132L136 44Q140 34 149 41L208 94Z" fill="url(#jm-metal)"/>
+<path class="ear-in" d="M143 112L149 62 188 96Z"/>
+<path d="M294 132L284 44Q280 34 271 41L212 94Z" fill="url(#jm-metal)"/>
+<path class="ear-in" d="M277 112L271 62 232 96Z"/>
+<rect x="110" y="78" width="200" height="144" rx="68" fill="url(#jm-metal)"/>
+<rect class="visor" x="133" y="102" width="154" height="96" rx="44" fill="#071028"/>
+<rect class="scan" x="142" y="106" width="136" height="3" rx="1.5"/>
+<g class="eyes">
+<g class="eye-l"><ellipse class="eye eye-open" cx="178" cy="146" rx="21" ry="26"/><g class="eye-shine"><circle cx="186" cy="136" r="7"/><circle cx="171" cy="155" r="3"/></g><path class="eye-happy" d="M158 152q20-24 40 0" fill="none" stroke-width="7" stroke-linecap="round"/></g>
+<g class="eye-r"><ellipse class="eye eye-open" cx="242" cy="146" rx="21" ry="26"/><g class="eye-shine"><circle cx="250" cy="136" r="7"/><circle cx="235" cy="155" r="3"/></g><path class="eye-happy" d="M222 152q20-24 40 0" fill="none" stroke-width="7" stroke-linecap="round"/></g>
+</g>
+<path d="M205 175h10l-5 6z" fill="#FF8FB1" stroke="#FF8FB1" stroke-width="2" stroke-linejoin="round"/>
+<path class="mouth" d="M199 186q5.5 5 11 0q5.5 5 11 0" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="whiskers" stroke-width="3" stroke-linecap="round"><path d="M128 160L88 152M128 172L90 179M292 160L332 152M292 172L330 179"/></g>
+<ellipse cx="150" cy="209" rx="10" ry="5" fill="#B9A4FF" opacity=".4"/>
+<ellipse cx="270" cy="209" rx="10" ry="5" fill="#B9A4FF" opacity=".4"/>
+<path class="collar" d="M166 228Q210 246 254 228" fill="none" stroke-width="7" stroke-linecap="round"/>
+<circle class="bell" cx="210" cy="242" r="8"/>
+<!-- raised paw, like a lucky cat -->
+<g class="arm">
+<path d="M248 254Q300 250 318 200" fill="none" stroke="#C3CEE6" stroke-width="22" stroke-linecap="round"/>
+<ellipse cx="322" cy="182" rx="22" ry="21" fill="url(#jm-metal)"/>
+<ellipse class="pad" cx="322" cy="188" rx="8" ry="6"/>
+<circle class="pad" cx="311" cy="174" r="3.6"/><circle class="pad" cx="322" cy="170" r="3.6"/><circle class="pad" cx="333" cy="174" r="3.6"/>
+</g>
+</g>
+<g class="sparks" stroke-width="2" stroke-linecap="round">
+<path d="M74 112v18M65 121h18"/>
+<path d="M70 262v14M63 269h14"/>
+</g>
+</svg><span class="fl a" aria-hidden="true">👑</span><span class="fl b" aria-hidden="true">🏰</span><span class="fl c" aria-hidden="true">☕</span><span class="fl d" aria-hidden="true">📜</span><div class="bubble"><span data-l="zh">我係 Jamcat，講故仔俾你聽！</span><span data-l="en">I'm Jamcat. Story time!</span></div></div></div></div>
+
+
+</div>
+<div class="ctrl">
+ <button type="button" id="prev" aria-label="Previous slide">‹</button>
+ <div class="dots" id="dots"></div>
+ <button type="button" id="pause" aria-label="Pause rotation">❚❚</button>
+ <button type="button" id="next" aria-label="Next slide">›</button>
+</div>
+</section>
+
+
+
+<div class="wrap">
+
+
+<h2 id="course"><span data-l="zh">課程</span><span data-l="en">Courses</span></h2>
+<p class="lead"><span data-l="zh">揀一個啱你目標嘅課程，按自己節奏開始。每個課程會列明內容、堂數同適用對象。</span><span data-l="en">Choose a course for your goal and learn at your own pace. Each course lists its content, length and who it is for.</span></p>
+<a class="course" href="/lab/b1-speak/"><div class="cthumb lthumb"><img src="/assets/home-img/course-b1.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div><div>
+ <div class="t"><span data-l="zh">B1 英語口試</span><span data-l="en">B1 English speaking</span><span class="pill"><span data-l="zh">新課程</span><span data-l="en">New course</span></span></div>
+ <div class="d"><span data-l="zh">跟 Trinity GESE Grade 5 編排嘅 12 課口試練習。開口答，即刻有評語，再同 AI 考官做模擬試。</span><span data-l="en">12 short speaking lessons for Trinity GESE Grade 5. Answer out loud, get feedback straight away, then take a mock test with an AI examiner.</span></div>
+ <div class="chips"><span class="lfree" data-l="zh">第 1、2 課免費</span><span class="lfree" data-l="en">Lessons 1 and 2 free</span><span data-l="zh">一次過付款，唔係月費</span><span data-l="en">One-off payment, no subscription</span></div>
+ <small class="lnote"><span data-l="zh">獨立編寫嘅學習材料，同 Trinity College London 冇關係。</span><span data-l="en">Independent study material, not affiliated with Trinity College London.</span></small>
+</div><div class="go"><span data-l="zh">免費試 →</span><span data-l="en">Try free →</span></div></a>
+<a class="course" href="/lab/driving/"><div class="cthumb lthumb"><img src="/assets/home-img/course-driving.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div><div>
+ <div class="t"><span data-l="zh">駕駛理論試</span><span data-l="en">Driving theory test</span><span class="pill"><span data-l="zh">新課程</span><span data-l="en">New course</span></span></div>
+ <div class="d"><span data-l="zh">12 集漫畫故事，準備大不列顛私家車理論試，有危險感知練習、小測同計時模擬試。</span><span data-l="en">12 picture-story episodes for the car theory test in Great Britain, with hazard spotting, quizzes and a timed mock test.</span></div>
+ <div class="chips"><span class="lfree" data-l="zh">第 1、2 集免費</span><span class="lfree" data-l="en">Episodes 1 and 2 free</span><span data-l="zh">一次過付款，唔係月費</span><span data-l="en">One-off payment, no subscription</span></div>
+ <small class="lnote"><span data-l="zh">獨立編寫嘅學習材料，同 DVSA 冇關係。</span><span data-l="en">Independent study material, not affiliated with DVSA.</span></small>
+</div><div class="go"><span data-l="zh">免費試 →</span><span data-l="en">Try free →</span></div></a>
+<a class="course" href="/education/life-in-the-uk/"><div class="cthumb"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l6 12H26z" fill="#FFD27A"/><rect x="24" y="15" width="16" height="44" rx="2" fill="#C3CEE6"/><circle cx="32" cy="25" r="6" fill="#0B0F17" stroke="#FFD27A" stroke-width="2"/><path d="M32 22v3l2 1" stroke="#5BE49B" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M27 35h10M27 41h10M27 47h10M27 53h10" stroke="#7787AC" stroke-width="2"/><rect x="18" y="57" width="28" height="4" rx="2" fill="#7787AC"/><circle cx="12" cy="14" r="1.4" fill="#fff"/><circle cx="52" cy="10" r="1.2" fill="#fff"/><circle cx="54" cy="30" r="1" fill="#fff"/></svg></div><div>
+ <div class="t">Life in the UK Test<span class="pill"><span data-l="zh">全部免費</span><span data-l="en">All free</span></span></div>
+ <div class="d"><span data-l="zh">準備 Life in the UK 考試用嘅 10 堂故事課，每堂有小測同溫習。先試頭兩堂，免費登記後可以上埋其餘課堂。</span><span data-l="en">Ten story lessons to help you prepare for the Life in the UK test, with quizzes and review. Try the first two lessons, then register free for the rest.</span></div>
+ <div class="chips"><span data-l="zh">每日一堂，10 日完成</span><span data-l="en">One lesson a day for 10 days</span><span data-l="zh">建議每日約 35 分鐘</span><span data-l="en">Suggested pace: about 35 min a day</span><span data-l="zh">廣東話 + 英文錄音</span><span data-l="en">Narrated audio</span></div>
+</div><div class="go"><span data-l="zh">開始 →</span><span data-l="en">Start →</span></div></a>
+
+<a class="gall" href="#next-course"><span data-l="zh">投票揀下一個課程 →</span><span data-l="en">Vote for the next course →</span></a>
+
+<h2 id="guides"><span data-l="zh">知識庫</span><span data-l="en">Knowledge hub</span></h2>
+<p class="lead"><span data-l="zh">AI、工作技能、升學同生活，逐步講解。涉及收生、考試或資格要求嘅指南，請按適用地區同路線閱讀。全部免費，唔使登記。</span><span data-l="en">Step-by-step guides to AI, work skills, education and everyday tasks. Check the stated country and route for admissions, tests and qualifications. Free to read, no sign-up.</span></p>
+<div class="gsec"><a href="/education/topics/settling-in-the-uk/life-in-the-uk-test/"><span class="e" aria-hidden="true"><svg class="ukf" viewBox="0 0 60 30" width="1.3em" height="0.65em" aria-hidden="true" focusable="false" style="vertical-align:-0.05em;border-radius:2px"><clipPath id="ukc1"><path d="M0,0v30h60v-30z"/></clipPath><clipPath id="ukt1"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><g clip-path="url(#ukc1)"><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukt1)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg></span><span><small><span data-l="zh">英國安居</span><span data-l="en">Settling in the UK</span></small><b><span data-l="zh">Life in the UK 考試全攻略</span><span data-l="en">The Life in the UK test</span></b></span></a><a href="/lab/launch/guide-driving/"><span class="e" aria-hidden="true">🚗</span><span><small><span data-l="zh">駕駛</span><span data-l="en">Driving</span></small><b><span data-l="zh">駕駛理論試全攻略</span><span data-l="en">The driving theory test</span></b></span></a><a href="/education/topics/work-cards/cscs-card-hse-test/"><span class="e" aria-hidden="true">👷</span><span><small><span data-l="zh">工作證</span><span data-l="en">Work cards</span></small><b><span data-l="zh">CSCS 地盤卡同 HS&amp;E 考試</span><span data-l="en">CSCS card and HS&amp;E test</span></b></span></a><a href="/education/topics/english-tests/english-for-settlement/"><span class="e" aria-hidden="true">🗣️</span><span><small><span data-l="zh">英文考試</span><span data-l="en">English tests</span></small><b><span data-l="zh">永居點樣證明英文</span><span data-l="en">Proving your English for settlement</span></b></span></a><a href="/education/topics/ai-and-tech/ai-for-everyday-life/"><span class="e" aria-hidden="true">🤖</span><span><small><span data-l="zh">AI 同科技</span><span data-l="en">AI and tech</span></small><b><span data-l="zh">用 AI 處理日常：10 個即用提示</span><span data-l="en">AI for everyday tasks: 10 prompts to try</span></b></span></a><a href="/education/topics/school-and-family/11-plus-explained/"><span class="e" aria-hidden="true">🎒</span><span><small><span data-l="zh">升學同家庭</span><span data-l="en">School and family</span></small><b><span data-l="zh">11+ 入學試：家長必讀</span><span data-l="en">The 11+ explained for parents</span></b></span></a></div>
+<a class="gall" href="/education/topics/"><span data-l="zh">去知識庫睇晒全部 →</span><span data-l="en">Explore the knowledge hub →</span></a>
+
+
+<section class="mission" aria-labelledby="ms"><div>
+ <div class="k"><span data-l="zh">我哋嘅宗旨</span><span data-l="en">Our mission</span></div>
+ <h2 id="ms"><span data-l="zh">將複雜嘅嘢，<br>講得清楚，用得着。</span><span data-l="en">Make knowledge clear<br>and useful.</span></h2>
+ <p><span data-l="zh">將資料拆成清楚步驟，配埋例子、工具同可信來源，幫你由睇得明去到做得到。學習可以為升學、工作，亦可以純粹想識多啲。</span><span data-l="en">We turn information into clear steps, examples and useful tools, backed by reliable sources. Learn for education, work or the pleasure of understanding more.</span></p>
+ </div>
+ <div class="flow" aria-hidden="true">
+  <div class="nd"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 34c6-18 22-22 26-10s-14 16-10 4 22-14 26 2-16 18-22 8 8-20 18-10" fill="none" stroke="#9AA8BE" stroke-width="3" stroke-linecap="round"/><path d="M14 46c10 6 26 6 38-2" fill="none" stroke="#C9D3EC" stroke-width="3" stroke-linecap="round"/></svg><b><span data-l="zh">搵資料</span><span data-l="en">Find information</span></b><span data-l="zh">先查可信來源</span><span data-l="en">Check reliable sources</span></div><span class="ar">→</span>
+  <div class="nd"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jamcat"/></svg><b><span data-l="zh">逐步學</span><span data-l="en">Learn step by step</span></b><span data-l="zh">例子、工具、練習</span><span data-l="en">Examples, tools and practice</span></div><span class="ar">→</span>
+  <div class="nd"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="27" r="20" fill="#FFE58A" opacity=".55"/><path d="M32 10a15 15 0 0 0-9 27c2 1.6 3 3.4 3 6h12c0-2.6 1-4.4 3-6a15 15 0 0 0-9-27z" fill="#FFD400" stroke="#C99700" stroke-width="2"/><rect x="25" y="45" width="14" height="5" rx="2" fill="#9AA8BE"/><rect x="27" y="51" width="10" height="4" rx="2" fill="#9AA8BE"/><path d="M26 27l4 4 8-8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span data-l="zh">用得出</span><span data-l="en">Put it into practice</span></b><span data-l="zh">知道下一步點行</span><span data-l="en">Know your next step</span></div>
+ </div>
+</section>
+
+<h2><span data-l="zh">Life in the UK 課程點樣學</span><span data-l="en">How the Life in the UK course works</span></h2>
+<div class="steps">
+ <div class="step"><span class="n">1</span><div class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg></div><b><span data-l="zh">聽故事</span><span data-l="en">Listen to the story</span></b><p><span data-l="zh">Jamcat 用廣東話講，英文原文就喺下面。</span><span data-l="en">Jamcat tells it, with the English text right there.</span></p></div>
+ <div class="step"><span class="n">2</span><div class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/><path d="M12 7v3M10.5 8.5h3"/></svg></div><b><span data-l="zh">記口訣</span><span data-l="en">Lock in the hooks</span></b><p><span data-l="zh">幾句口訣加考試英文關鍵字。</span><span data-l="en">A few memory hooks and the exam key words.</span></p></div>
+ <div class="step"><span class="n">3</span><div class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></div><b><span data-l="zh">做小測、再溫習</span><span data-l="en">Quiz, then review</span></b><p><span data-l="zh">答錯帶你返故事嗰段，第 1、3、7 日再溫。</span><span data-l="en">Wrong answers take you back to the story, then return on day 1, 3 and 7.</span></p></div>
+</div>
+
+
+<div class="next" id="next-course">
+ <b><span data-l="zh">下一個課程，你話事</span><span data-l="en">You choose our next course</span></b>
+ <div style="color:var(--muted)"><span data-l="zh">揀你最想要嘅一個，我哋優先做。加入會員，做好即刻通知你。</span><span data-l="en">Pick the one you want most and we'll build it first. Members hear the moment it's ready.</span></div>
+ <div class="votes" id="votes">
+  <button type="button" aria-pressed="false" data-v="english-b2"><span class="e" aria-hidden="true">🗣️</span><span data-l="zh">英文 B2 考試</span><span data-l="en">English B2 test</span></button>
+  <button type="button" aria-pressed="false" data-v="11plus"><span class="e" aria-hidden="true">🎒</span><span data-l="zh">11+ 入學試</span><span data-l="en">11+ exam</span></button>
+  <button type="button" aria-pressed="false" data-v="cscs"><span class="e" aria-hidden="true">👷</span><span data-l="zh">地盤 CSCS 卡</span><span data-l="en">CSCS card test</span></button>
+  <button type="button" aria-pressed="false" data-v="other" aria-controls="oth" aria-expanded="false"><span class="e" aria-hidden="true">✏️</span><span data-l="zh">其他，我自己寫</span><span data-l="en">Something else</span></button>
+ </div>
+ <form class="other" id="oth"><label for="oi" class="sr" style="position:absolute;left:-9999px"><span data-l="zh">你想學乜嘢課程？</span><span data-l="en">Which course would you like?</span></label><input id="oi" maxlength="120" autocomplete="off" placeholder="e.g. AAT accounting, food hygiene, IELTS…" data-ph-zh="例如：會計 AAT、食物衛生、IELTS…" data-ph-en="e.g. AAT accounting, food hygiene, IELTS…"><button type="submit"><span data-l="zh">提交</span><span data-l="en">Send</span></button></form>
+ <p class="vmsg" id="vmsg" aria-live="polite"></p>
+</div>
+
+<section class="member" aria-labelledby="mh"><div>
+ <h2 id="mh"><span data-l="zh">免費加入 Jaemi 會員</span><span data-l="en">Join Jaemi for free</span></h2>
+ <ul>
+  <li><span data-l="zh">解鎖 Life in the UK 免費課程其餘課堂</span><span data-l="en">Unlock the rest of the free Life in the UK course</span></li>
+  <li><span data-l="zh">記住進度，手機同電腦都接得上</span><span data-l="en">Keep your progress on phone and computer</span></li>
+  <li><span data-l="zh">一個帳戶，Jaemi Space 全部網站通用</span><span data-l="en">One account across every Jaemi Space site</span></li>
+ </ul></div>
+ <div class="acts"><a data-acct="guest" class="cta" href="/member/?next=https%3A%2F%2Fjaemispace.com%2Feducation%2Flife-in-the-uk%2F"><span data-l="zh">免費加入</span><span data-l="en">Join free</span></a><a data-acct="member" class="cta" href="/education/life-in-the-uk/"><span data-l="zh">✓ 你已經係會員：繼續上堂</span><span data-l="en">✓ You're a member: continue learning</span><span aria-hidden="true">→</span></a><a data-acct="guest" class="tb" href="/member/?next=https%3A%2F%2Fjaemispace.com%2Feducation%2Flife-in-the-uk%2F#login"><span data-l="zh">已經係會員？登入</span><span data-l="en">Already a member? Sign in</span></a></div>
+</section>
+
+<h2 id="faq"><span data-l="zh">常見問題</span><span data-l="en">Questions</span></h2>
+<details><summary><span data-l="zh">收唔收錢？</span><span data-l="en">Does it cost anything?</span></summary><p><span data-l="zh">每個課程都可以免費開始。Life in the UK 課程全部免費，登記免費 Jaemi 帳戶就可以上晒。新課程頭兩課（集）免費，其餘係一次過付款，唔係月費。</span><span data-l="en">You can start every course free. The Life in the UK course is free all the way through with a free Jaemi account. In our newer courses, the first two parts are free and the rest is a one-off payment, not a subscription.</span></p></details>
+<details><summary><span data-l="zh">課程點樣上？</span><span data-l="en">How do the courses work?</span></summary><p><span data-l="zh">各課程安排會喺課程頁列明。有啲用故事同小測，有啲要你開口練。手機、平板同電腦都用得。</span><span data-l="en">Each course explains its format on its own page. Some are taught as stories with quizzes, others by speaking out loud. They work on phone, tablet and computer.</span></p></details>
+<details><summary><span data-l="zh">有冇英文版？</span><span data-l="en">Is it in English too?</span></summary><p><span data-l="zh">有。每頁都有中文同英文版本，考試要用嘅英文關鍵字全部列出。</span><span data-l="en">Yes. Every page is in English and Traditional Chinese, and the English key words you need for the exam are always shown.</span></p></details>
+<details><summary><span data-l="zh">係咪官方課程？</span><span data-l="en">Is this official?</span></summary><p><span data-l="zh">唔係。Jaemi Education 係學習材料，同英國政府或者考試機構冇關係，內容根據官方資料編寫，唔係移民或者法律意見。</span><span data-l="en">No. Jaemi Education is study material based on official sources. It is not affiliated with the UK Government or any exam body, and it is not immigration or legal advice.</span></p></details>
+<details><summary><span data-l="zh">讀完保證合格？</span><span data-l="en">Will I definitely pass?</span></summary><p><span data-l="zh">冇課程可以保證合格。我哋用故事同記憶法幫你記住要考嘅內容，再用小測同溫習鞏固。</span><span data-l="en">No course can promise a pass. We help you remember what the exam covers through stories and memory hooks, then lock it in with quizzes and reviews.</span></p></details>
+<details><summary><span data-l="zh">Jaemi 會員有咩用？</span><span data-l="en">What does a Jaemi membership give me?</span></summary><p><span data-l="zh">一個免費帳戶，所有 Jaemi 網站通用：可以上埋免費 Life in the UK 課程其餘課堂，換機都記得你讀到邊。</span><span data-l="en">One free account for every Jaemi site. It opens the rest of the free Life in the UK course and remembers where you are, on any device.</span></p></details>
+<details><summary><span data-l="zh">下一個課程係咩？</span><span data-l="en">What course is next?</span></summary><p><span data-l="zh">由你揀。喺上面「下一個課程」投票話我哋知你想讀咩。</span><span data-l="en">You decide. Vote above and tell us which course you want next.</span></p></details>
+<details><summary><span data-l="zh">點解叫 Beta？</span><span data-l="en">Why “beta”?</span></summary><p><span data-l="zh">Jaemi Education 而家係試用版，內容同功能仲會不斷改善。見到錯，請用「報錯」話我哋知。</span><span data-l="en">Jaemi Education is in beta, so content and features are still improving. If you spot a mistake, please tell us with “Report an error”.</span></p></details>
+<h2><span data-l="zh">Jaemi Space 仲有…</span><span data-l="en">More from Jaemi Space</span></h2>
+<div class="eco">
+ <a href="https://www.youtube.com/@MinoAINews" target="_blank" rel="noopener"><span class="rot"><img src="/education/img/mino-1.jpg" alt="Mino AI News: robot gifts under $200" width="640" height="360" loading="lazy" decoding="async" class=on><img src="/education/img/mino-2.jpg" alt="Mino AI News: China's robot bodies, America's chips" width="640" height="360" loading="lazy" decoding="async"><img src="/education/img/mino-3.jpg" alt="Mino AI News: humanoid robots by 2030" width="640" height="360" loading="lazy" decoding="async"><img src="/education/img/mino-4.jpg" alt="Mino AI News: Starship caught from orbit" width="640" height="360" loading="lazy" decoding="async"></span><div class="tx"><b>Mino AI News</b><span data-l="zh">每日 AI 新聞，教你用 AI</span><span data-l="en">Everyday AI news and how to use it</span><br><span class="tag">▶ YouTube</span></div></a>
+ <a href="https://jaemispace.com/robots/" target="_blank" rel="noopener"><span class="rot"><img src="/education/img/robot-1.jpg" alt="1X NEO home humanoid robot" width="640" height="360" loading="lazy" decoding="async" class=on><img src="/education/img/robot-2.jpg" alt="Unitree Go2 robot dog" width="640" height="360" loading="lazy" decoding="async"><img src="/education/img/robot-3.jpg" alt="Eilik desk companion robot" width="640" height="360" loading="lazy" decoding="async"></span><div class="tx"><b>Jaemi Robot Guide</b><span data-l="zh">家用機械人比較同最平價錢</span><span data-l="en">Home robots compared, best prices</span><br><span class="tag w">jaemispace.com/robots</span></div></a>
+ <a href="https://www.youtube.com/@JamiesJazzRooms" target="_blank" rel="noopener"><span class="rot"><img src="/education/img/jazz-1.jpg" alt="Jamie's Jazz Rooms: Christmas Jazz by the Fire" width="640" height="360" loading="lazy" decoding="async" class=on><img src="/education/img/jazz-2.jpg" alt="Jamie's Jazz Rooms: Tokyo Jazz Bar" width="640" height="360" loading="lazy" decoding="async"><img src="/education/img/jazz-3.jpg" alt="Jamie's Jazz Rooms: Rainy Day Jazz" width="640" height="360" loading="lazy" decoding="async"></span><div class="tx"><b>Jamie's Jazz Rooms</b><span data-l="zh">溫書時聽嘅爵士樂</span><span data-l="en">Jazz to study to</span><br><span class="tag">▶ YouTube</span></div></a>
+</div>
+</div>
+</main>
+
+<footer class="ft"><div class="wrap">
+ <div>
+  <a class="logo" href="#top"><svg aria-hidden="true"><use href="#jamcat"/></svg><span class="wm"><b>Jaemi</b><i>Education</i></span><span class="beta">BETA</span></a>
+  <p><span data-l="zh">Jaemi Education 係 Jaemi Space（jaemispace.com）嘅學習區，由 Jaemi 製作，導遊係 Jaemi 嘅機械貓 Jamcat。而家係 Beta 試用版：只係學習材料，唔係移民或法律意見，同英國政府冇關係。見到錯？</span><span data-l="en">Jaemi Education is the learning section of Jaemi Space (jaemispace.com), made by Jaemi. Your guide is Jamcat, Jaemi's robot cat. This is a beta version: study material only, not immigration or legal advice, and not affiliated with the UK Government. Spotted a mistake?</span> <a href="mailto:hello@jaemispace.com?subject=Error%20report%3A%20Jaemi%20Education&amp;body=Page%3A%20https%3A%2F%2Fjaemispace.com%2Feducation%2F%0A%0AWhat%20is%20wrong%3A%0A" rel="nofollow"><span data-l="zh">報錯</span><span data-l="en">Report an error</span></a>.</p>
+  <a class="yt" href="https://www.youtube.com/@MinoAINews?sub_confirmation=1" target="_blank" rel="noopener"><span data-l="zh">▶ 訂閱 Mino AI</span><span data-l="en">▶ Subscribe to Mino AI</span></a>
+ </div>
+ <div><h4><span data-l="zh">課程</span><span data-l="en">Courses</span></h4><ul>
+  <li><a href="/education/topics/">Knowledge hub</a></li>
+  <li><a href="/lab/b1-speak/"><span data-l="zh">B1 英語口試</span><span data-l="en">B1 English speaking</span></a></li>
+  <li><a href="/lab/driving/"><span data-l="zh">駕駛理論試</span><span data-l="en">Driving theory test</span></a></li>
+  <li><a href="/education/life-in-the-uk/">Life in the UK<span data-l="zh">備試課程</span><span data-l="en"> test course</span></a></li>
+  <li><a href="#next-course"><span data-l="zh">下一個課程投票</span><span data-l="en">Vote for the next course</span></a></li>
+  <li data-acct="guest"><a href="/member/?next=https%3A%2F%2Fjaemispace.com%2Feducation%2Flife-in-the-uk%2F"><span data-l="zh">免費加入</span><span data-l="en">Join free</span></a></li>
+  <li data-acct="guest"><a href="/member/?next=https%3A%2F%2Fjaemispace.com%2Feducation%2Flife-in-the-uk%2F#login"><span data-l="zh">登入</span><span data-l="en">Sign in</span></a></li>
+  <li><a href="#faq"><span data-l="zh">常見問題</span><span data-l="en">Questions</span></a></li>
+ </ul></div>
+ <div><h4>Jaemi Space</h4><ul>
+  <li><a href="https://www.youtube.com/@MinoAINews" target="_blank" rel="noopener">YouTube @MinoAINews</a></li>
+  <li><a href="https://jaemispace.com/robots/" target="_blank" rel="noopener">Jaemi Robot Guide</a></li>
+  <li><a href="https://www.youtube.com/@JamiesJazzRooms" target="_blank" rel="noopener">Jamie's Jazz Rooms</a></li>
+  <li><a href="https://www.tiktok.com/@minoainews" target="_blank" rel="noopener">TikTok @minoainews</a></li>
+  <li><a href="https://www.instagram.com/mino.ai.news/" target="_blank" rel="noopener">Instagram @mino.ai.news</a></li>
+ </ul></div>
+</div>
+<div class="wrap fend">© 2026 Jaemi Space. All rights reserved. <span data-l="zh">Jamcat 係原創角色。</span><span data-l="en">Jamcat is an original character.</span></div>
+<p class="reader-return"><a href="https://jaemispace.com/" target="_blank" rel="noopener noreferrer">Jaemi Space home</a></p></footer>
+
+
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function st(l){document.body.classList.toggle("en",l==="en");document.documentElement.lang=l==="en"?"en-GB":"zh-Hant-HK";try{localStorage.setItem("jse_lang",l)}catch(e){}document.querySelectorAll("[data-ph-en]").forEach(e=>e.placeholder=e.dataset[l==="en"?"phEn":"phZh"]);document.querySelectorAll("[data-alt-en]").forEach(e=>e.alt=e.dataset[l==="en"?"altEn":"altZh"])}
+let L="en";st(L);
+
+const S=$$(".slide"),D=$("#dots");let i=0,timer=null,paused=(window.matchMedia||(()=>({matches:false})))("(prefers-reduced-motion: reduce)").matches,hover=false;
+S.forEach((_,k)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Slide "+(k+1));b.onclick=()=>{show(k);restart()};D.appendChild(b)});
+function show(k){i=(k+S.length)%S.length;S.forEach((s,n)=>{const on=n===i;s.classList.toggle("on",on);s.setAttribute("aria-hidden",on?"false":"true");s.querySelectorAll("a,button").forEach(e=>on?e.removeAttribute("tabindex"):e.setAttribute("tabindex","-1"))});[...D.children].forEach((b,n)=>b.setAttribute("aria-current",n===i?"true":"false"))}
+function restart(){clearInterval(timer);if(!paused)timer=setInterval(()=>{if(!hover)show(i+1)},6000)}
+$("#prev").onclick=()=>{show(i-1);restart()};$("#next").onclick=()=>{show(i+1);restart()};
+const pb=$("#pause");function pl(){pb.textContent=paused?"▶":"❚❚";pb.setAttribute("aria-label",paused?"Start rotation":"Pause rotation")}
+pb.onclick=()=>{paused=!paused;pl();restart()};pl();
+const hero=$(".hero");hero.addEventListener("mouseenter",()=>hover=true);hero.addEventListener("mouseleave",()=>hover=false);hero.addEventListener("focusin",()=>hover=true);hero.addEventListener("focusout",()=>hover=false);
+let x0=null;hero.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});hero.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){show(i+(dx<0?1:-1));restart()}x0=null});
+show(0);restart();
+const VM={zh:"多謝！加入免費會員，課程做好就第一時間通知你。",en:"Thanks! Join free and we'll tell you the moment it's ready."};
+
+const VOTE_FORM="bd9aabce-4e47-49e4-b1fb-5f827e81288e";function sendVote(v){if(!VOTE_FORM)return;try{fetch("https://api.hsforms.com/submissions/v3/integration/submit/248125260/"+VOTE_FORM,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:[{name:"message",value:String(v).slice(0,200)}],context:{pageUri:location.href.slice(0,500),pageName:"Jaemi Education course vote"}})}).catch(()=>{})}catch(e){}}
+const OT=$("#oth"),VB=$$("#votes button");OT.onsubmit=e=>{e.preventDefault();const v=$("#oi").value.trim();if(!v){$("#oi").focus();return}try{localStorage.setItem("jse_vote","other:"+v)}catch(x){}sendVote("other: "+v);OT.classList.remove("show");$("#vmsg").textContent=document.body.classList.contains("en")?VM.en:VM.zh};
+VB.forEach(b=>b.onclick=()=>{const isO=b.dataset.v==="other";OT.classList.toggle("show",isO);VB.forEach(x=>x.setAttribute("aria-expanded",x===b&&isO?"true":"false"));if(isO){VB.forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));$("#vmsg").textContent="";$("#oi").focus();return}$$("#votes button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));try{localStorage.setItem("jse_vote",b.dataset.v)}catch(e){}sendVote(b.dataset.v);$("#vmsg").textContent=document.body.classList.contains("en")?VM.en:VM.zh});
+(function(){const R=$$(".rot");if(!R.length)return;const red=(window.matchMedia||(()=>({matches:false})))("(prefers-reduced-motion: reduce)").matches;if(red)return;let k=0;setInterval(()=>{R.forEach((r,n)=>{const im=[...r.children],c=im.findIndex(x=>x.classList.contains("on"));if((k+n)%3!==0)return;im[c].classList.remove("on");im[(c+1)%im.length].classList.add("on")});k++},1500)})();
+$$("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+})();
+</script>
+<script>window.JFB={"apiKey": "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", "authDomain": "jaemi-member.firebaseapp.com", "projectId": "jaemi-member", "storageBucket": "jaemi-member.firebasestorage.app", "messagingSenderId": "159629659551", "appId": "1:159629659551:web:37e4a38a59b7e61cfb41aa"};window.JACCT={"lang": "en", "member": "/member/", "courses": "/education/", "privacy": "/member/privacy/", "ga": "GTM-N6MBKRFN"};</script><script type="module" src="/member/account.js?v=20261219-return"></script>
+</body>
+</html>

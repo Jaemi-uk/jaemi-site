@@ -6,13 +6,19 @@ robots.txt and llms.txt. Never touches /robots/ (the Robot Guide builds itself).
 
 Run from the repo root:  python3 _home/build_home.py
 Then always:             python3 _home/qa_home.py
+New courses are promoted from _home/launches.json (only courses marked live appear here;
+the unlisted preview of the rest is made by _home/build_launch_preview.py).
 """
 import hashlib, html, json, os, re, sys
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.join(ROOT, "_home")
-D = json.load(open(os.path.join(HERE, "home.json"), encoding="utf-8"))
+sys.dont_write_bytecode = True
+sys.path.insert(0, HERE)
+import launches
+LAUNCHED = launches.live_ids()
+D = launches.home_data(json.load(open(os.path.join(HERE, "home.json"), encoding="utf-8")), LAUNCHED)
 S = D["site"]
 ORIGIN = S["origin"]
 NOW = datetime.now(timezone.utc)
@@ -170,7 +176,8 @@ def member_slot():
 def jamcat_widget():
     J = D["jamcat"]
     chips = "".join(f'<button type="button" class="jc-chip" data-ask="{e(c)}">{e(c)}</button>' for c in J["chips"])
-    return f"""<div class="jc" id="jc">
+    extra = f' data-extra="{e(json.dumps(J["extra"], ensure_ascii=False))}"' if J.get("extra") else ""
+    return f"""<div class="jc" id="jc"{extra}>
   <p class="jc-bubble" id="jc-bubble" hidden>{e(J['hello'])}</p>
   <section class="jc-chat" id="jc-chat" aria-labelledby="jc-title" hidden data-intro="{e(J['intro'])}">
     <div class="jc-head"><svg class="jc-face" aria-hidden="true" focusable="false"><use href="#jamcat"/></svg><div><h2 id="jc-title">Jamcat</h2><p>Robot guide · basic mode</p></div><button class="jc-x" id="jc-x" type="button" aria-label="Close chat">×</button></div>
@@ -184,6 +191,7 @@ def jamcat_widget():
 
 def footer():
     co = D["company"]
+    courses = "".join(f'<li><a href="{e(c["href"])}">{e(c["label"])}</a></li>' for c in D.get("footer_courses", []))
     ch = "".join(f'<li><a href="{e(c["href"])}" target="_blank" rel="noopener">{e(c["name"])}</a></li>' for c in D["channels"])
     legal = f'{e(co["legal_name"])}, registered in England and Wales, company number {e(co["number"])}. Registered office: {e(co["office"])}.' if co.get("number") else ""
     return f"""<footer class="foot">
@@ -198,7 +206,7 @@ def footer():
       <li><a href="/contact/?topic=Brand%20or%20shop#message">Work with us</a></li><li><a href="/contact/">Contact</a></li></ul></div>
     <div><h2 class="foot-h">Explore</h2><ul>
       <li><a href="/robots/">Jaemi Robot Guide</a></li><li><a href="/robots/academy/">Robot Academy</a></li>
-      <li><a href="/education/">Jaemi Education</a></li><li><a href="/#tv">Jaemi TV</a></li></ul></div>
+      <li><a href="/education/">Jaemi Education</a></li>{courses}<li><a href="/#tv">Jaemi TV</a></li></ul></div>
     <div><h2 class="foot-h">Legal</h2><ul>
       <li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of use</a></li>
       <li><a href="/about/#how-we-make-money">Affiliate disclosure</a></li><li><a href="/about/#company-information">Company information</a></li></ul></div>
@@ -239,7 +247,7 @@ def slides():
             if not hidden: first_live[0] = False
             if it.get("photos"):
                 art = '<div class="stack n' + str(len(it["photos"])) + '">' + "".join(
-                    f'<figure class="snap"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}"{lazy} decoding="async"></figure>' for ph in it["photos"]) + '</div>'
+                    f'<figure class="snap{" wide" if ph.get("wide") else ""}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}"{lazy} decoding="async"></figure>' for ph in it["photos"]) + '</div>'
             elif it.get("video"):
                 art = (f'<button class="slide-film" type="button" data-play-yt="{e(it["video"])}" data-title="{e(it["title"])}" aria-label="Play {e(it["title"])} here"><img src="{e(it.get("thumb") or ("https://i.ytimg.com/vi/" + it["video"] + "/hqdefault.jpg"))}" alt="{e(it["title"])}, a film on Jaemi TV" width="960" height="539"{lazy} decoding="async">'
                        '<span class="feat-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg></span></button>')
@@ -281,7 +289,7 @@ def universe():
         if ph.get("yt"):
             photo = f'<div class="pcard-photo pcard-film"><img src="https://i.ytimg.com/vi/{e(ph["yt"])}/hqdefault.jpg" alt="{e(ph["alt"])}" width="480" height="360" loading="lazy" decoding="async"></div>'
         elif ph:
-            photo = f'<div class="pcard-photo"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async"></div>'
+            photo = f'<div class="pcard-photo{" cover" if ph.get("cover") else ""}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async"></div>'
         else:
             photo = ""
         pop = ""
@@ -387,7 +395,7 @@ def home():
   </div>
   <div class="ticker" aria-hidden="true"><div class="ticker-in">{ticker}{ticker}</div></div>
 </section>
-
+{launches.new_section(LAUNCHED, icon)}
 <section class="sec space-sec" id="spaces" aria-labelledby="spaces-h">
   <div class="wrap">
     <span class="kicker">The Jaemi universe</span>

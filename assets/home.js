@@ -268,6 +268,8 @@
       [/thank|cheers|謝|多謝|唔該/i, ["Any time. Purr-beep. 💜", []]],
       [/^(hi|hello|hey|yo|hiya|morning|你好|哈囉)/i, ["Hi! Ask me about robots, learning, Jaemi TV or how to reach us.", []]]
     ];
+    // answers for newly launched courses come with the page (_home/launches.json) and are tried first
+    try { brain = JSON.parse(jc.getAttribute("data-extra") || "[]").map(function (x) { return [new RegExp(x[0], "i"), x[1]]; }).concat(brain); } catch (x) {}
     var say = function (who, text, links) {
       var m = document.createElement("div"); m.className = "jm jm-" + who;
       var p = document.createElement("p"); p.textContent = text; m.appendChild(p);
