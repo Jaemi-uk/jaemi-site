@@ -261,9 +261,11 @@
       const help = el("details", "help"), in2 = el("div", "in");
       help.append(el("summary", "", T2("關於呢張訂單嘅幫助", "Help with this order")), in2);
       if (p.status === "active" && p.refundable) {
-        in2.append(el("p", "n", T2(`Jaemi Space 5 日退款保證：${day(p.refund_until)} 之前，開咗唔多過 ${r.refund_rules.lessons} 堂付費課堂而且未做過完整模擬考試，就可以全數退款。退款後課程會停止開放。`,
+        const free = r.refund_rules.lessons === null && r.refund_rules.mocks === null;
+        if (free) in2.append(el("p", "n", T2(`你可以喺 ${day(p.refund_until)} 之前取消，全數退款。退款後課程會停止開放。`, `You can cancel until ${day(p.refund_until)} for a full refund. The course then closes on your account.`)));
+        else in2.append(el("p", "n", T2(`Jaemi Space 5 日退款保證：${day(p.refund_until)} 之前，開咗唔多過 ${r.refund_rules.lessons} 堂付費課堂而且未做過完整模擬考試，就可以全數退款。退款後課程會停止開放。`,
           `Our 5-day money-back promise: until ${day(p.refund_until)}, if you have opened no more than ${r.refund_rules.lessons} paid lessons and not taken a full mock exam, you can have a full refund. The course then closes on your account.`)));
-        const rb = el("button", "", T2("申請退款", "Ask for a refund")); rb.type = "button"; in2.append(rb);
+        const rb = el("button", "", free ? T2("取消並退款", "Cancel and get a refund") : T2("申請退款", "Ask for a refund")); rb.type = "button"; in2.append(rb);
         rb.addEventListener("click", async () => {
           if (rb.dataset.sure !== "1") { rb.dataset.sure = "1"; rb.textContent = T2("確認退款 " + p.amount, "Confirm refund of " + p.amount); return; }
           rb.disabled = true; msg.className = "m"; msg.textContent = T2("處理緊…", "One moment…");
@@ -347,7 +349,7 @@
           body.append(tb);
           const once = el("p", "jpe-once");
           if (cur.code && cur.code === cur.default_code && off.offer_note) once.append(el("b", "", T(off.offer_note_zh || off.offer_note, off.offer_note) + T("。", ". ")));
-          once.append(T("一次過付款，冇月費，課程永久保留。", "One-off payment, no subscription.")); body.append(once);
+          once.append(T("一次過付款，唔係月費。課程仍然提供期間，你可以繼續使用。", "One-off payment. No subscription. Access for as long as we offer this course.")); body.append(once);
           // The code box: the current offer is filled in; the buyer can clear it and type a gift or promo code.
           const cw = el("div", "jpe-cw"), lab = el("label", "jpe-cl"), inp = el("input", "jpe-ki"), ap = el("button", "jpe-ap", T("使用", "Apply"));
           lab.textContent = T("禮物碼或優惠碼", "Gift or promo code"); inp.id = "jpe-code"; lab.htmlFor = "jpe-code"; lab.className = "jpe-cl jpe-sr"; inp.placeholder = T("禮物碼或優惠碼", "Gift or promo code");
@@ -369,6 +371,9 @@
         });
         const bar = el("div", "jpe-pay"); bar.append(main);
         if (off.consent && off.mode === "paid") bar.append(linkify(T(off.consent.text_zh || off.consent.text, off.consent.text), el("p", "jpe-fine")));
+        // Who sells, before paying (Jamie 23 Dec): the business name here, the full seller details on the terms page.
+        if (off.mode === "paid") { const sl = el("p", "jpe-fine"), sa = el("a", "", T("賣家資料", "Seller details")); sa.href = (ZH() ? "/education/zh/course-terms/" : "/education/course-terms/") + (off.seller_preview ? "?uat=1" : "") + "#seller"; sa.target = "_blank"; sa.rel = "noopener";
+          const sn = off.seller || "Jaemi Space"; sl.append(T("賣家：" + sn + " · ", "Sold by " + sn + " · "), sa); bar.append(sl); }
         body.append(bar);
         body.append(msg);
         if (inNow) { const A = await auth(); body.append(el("p", "jpe-s", T("已登入：", "Signed in as ") + ((A.currentUser && A.currentUser.email) || ""))); }
@@ -453,7 +458,7 @@
     const go = el("button", "jpe-go", w.start_label ? T(w.start_label_zh || w.start_label, w.start_label) : T("開始", "Start"));
     go.addEventListener("click", () => { F.close({ entitled: true, redirect: !!w.start }); if (w.start) location.hash = w.start; });
     box.append(el("div", "jpe-ok", "✓"), el("h2", "jpe-c2", T("報名成功！", "You're in!")),
-      el("p", "jpe-n jpe-c2", T("付款成功。歡迎加入 " + (w.name || "") + "，課程永久屬於你。", "Payment successful. Welcome to " + (w.name || "the course") + ". It's yours to keep.")));
+      el("p", "jpe-n jpe-c2", T("付款成功。歡迎加入 " + (w.name || "") + "。課程仍然提供期間，你可以繼續使用。", "Payment successful. Welcome to " + (w.name || "the course") + ". You have access for as long as we offer it.")));
     if (w.test) box.append(el("p", "jpe-s", T("測試購買：冇收到任何錢。", "Test purchase: no money was taken.")));
     box.append(go); const x = el("button", "jpe-later", T("關閉", "Close")); x.type = "button"; x.addEventListener("click", () => F.close()); box.append(x);
     go.focus();

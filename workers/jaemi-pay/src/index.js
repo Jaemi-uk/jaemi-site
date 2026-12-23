@@ -77,6 +77,8 @@ async function route(req, env, url, ctx) {
   // Back from Stripe: confirm by the session id alone, so the page needn't wait for sign-in to load (Jaemi waited
   // 15–20 s). The id is Stripe's unguessable one; the answer holds no personal details; access goes to the account
   // that paid (client_reference_id), never to the caller.
+  // Who sells: for the small print at the foot of the course terms (the name is kept out of the public repo).
+  if (p === "/v1/seller" && m === "GET") return json(await seller(env, url.searchParams.get("lane") === "test"));
   if (p === "/v1/confirm" && m === "POST" && !req.headers.get("authorization")) return json(await confirm(env, null, await body(req)));
   const user = await requireUser(req, env);
   if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
@@ -245,6 +247,7 @@ async function offer(env, course, user = null, tok = null, codeQ = undefined) {
   if (st.mode === "paid" && v.uat && Number.isInteger(v.uat.amount)) amount = v.uat.amount;
   else if (st.mode === "paid" && o.product) { try { const c = await catalog(env, false); const row = c.products.find((x) => x.product === o.product); if (row) { price = row.price; amount = Number.isInteger(row.amount) ? row.amount : null; currency = row.currency || currency; } } catch { price = null; } }
   const out = { course, name: o.name || course, ...st, product: st.mode === "paid" ? o.product || null : null, price };
+  if (st.mode === "paid") { const sel = await seller(env, !!v.test); out.seller = sel.short; out.seller_preview = sel.preview; }
   if (st.mode === "paid") {
     if (amount != null) out.price = price = fmtMoney(amount, currency);
     const sale = amount != null ? saleFor(env, course) : null;
@@ -559,25 +562,28 @@ async function checkout(env, user, b) {
   if (sub) { f["subscription_data[metadata][uid]"] = user.uid; f["subscription_data[metadata][courses]"] = courses.join(","); f["subscription_data[metadata][product]"] = b.product; f["subscription_data[metadata][site]"] = site; }
   else f.customer_creation = "always";
   if (user.email) f.customer_email = user.email;
-  // UK Consumer Contracts Regulations 2013 reg. 37: before paying, the buyer expressly asks for access now and
-  // acknowledges the statutory 14-day cancellation right ends once access starts (one required tick), and the
-  // order confirmation repeats both on a durable medium (the emailed paid invoice, see consentConfirmation).
+  // UK Consumer Contracts Regulations 2013: by default (cancel mode) the buyer keeps the 14-day right to cancel and
+  // is told so before paying and in the confirmation. With usage limits set, the older start-now wording is used.
   const days = refundDays(env), c = consentText(env, b.lang, days);
   if (!sub && !env.TERMS_URL) throw err(503, "terms_needed", "Sales are paused until the course terms are published.");
   // Real sales wait until the confirmation email has been set up and seen arriving (Jamie 23 Dec): MAIL_VERIFIED
   // is set to the date of that check. Test-mode (sandbox) checkouts and free enrolments are not affected.
   if (!sub && !env.__stripeTest && env.SALES_NEED_EMAIL === "true" && !(env.RESEND_API_KEY && env.MAIL_FROM && String(env.MAIL_VERIFIED || "").trim()))
     throw err(503, "email_needed", b.lang === "zh" ? "暫時未開始發售。" : "Sales haven't started yet.");
+  // Real sales also wait until the company is registered and its details are in (admin Setup > Seller): the law asks
+  // for the seller's name, number and registered office on the terms and receipts.
+  if (!sub && !env.__stripeTest && env.SALES_NEED_SELLER === "true" && !(await seller(env)).ready)
+    throw err(503, "seller_needed", b.lang === "zh" ? "暫時未開始發售。" : "Sales haven't started yet.");
   if (env.TERMS_URL && b.consent !== undefined) {
     // Ticked on our own enrol sheet just before this (the sheet shows the same words); Stripe repeats them by the Pay button.
     // c3: no tick box (Jaemi 23 Dec). Pressing "Pay and start now" with the line shown right under it is the request.
     if (!CONSENT_OK.includes(b.consent)) throw err(400, "consent_needed", b.lang === "zh" ? "請重新載入頁面再試。" : "Please refresh the page and try again.");
     f["custom_text[submit][message]"] = c.line.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1: $2").slice(0, 1200);
-    f["metadata[consent]"] = b.consent + (days ? "-promise" + days : "-noncancel") + (b.consent === CONSENT_VERSION ? "-line" : "-sheet");
+    f["metadata[consent]"] = b.consent + (cancelMode(env) ? "-cancel" + days : days ? "-promise" + days : "-noncancel") + (b.consent === CONSENT_VERSION ? "-line" : "-sheet");
   } else if (env.TERMS_URL) {
     f["consent_collection[terms_of_service]"] = "required";
     f["custom_text[terms_of_service_acceptance][message]"] = c.tick;
-    f["metadata[consent]"] = CONSENT_VERSION + (days ? "-promise" + days : "-noncancel");
+    f["metadata[consent]"] = CONSENT_VERSION + (cancelMode(env) ? "-cancel" + days : days ? "-promise" + days : "-noncancel");
   }
   // A gift or promo code typed on our sheet, else the running offer (applied by itself). Stripe takes one or the other.
   // The code shown in the cart on our sheet (the offer's code unless the buyer removed it or typed another), else
@@ -600,6 +606,10 @@ async function checkout(env, user, b) {
   if (want && (f["discounts[0][promotion_code]"] || f["discounts[0][coupon]"])) f["metadata[code]"] = want;
   f["metadata[open_url]"] = (ret.split("?")[0].split("#")[0] + (b._start && /^#[\w-]{1,40}$/.test(b._start) ? b._start : "")).slice(0, 400);
   f["metadata[lang]"] = b.lang === "zh" ? "zh" : "en";
+  // What the buyer bought under, kept with the order (Jamie 23 Dec): the terms version and the seller as shown now, so
+  // a later email retry or a changed setting never rewrites them.
+  { const tv = String(env.TERMS_VERSION || "").trim(), sel = await seller(env, !!env.__stripeTest), ln = b.lang === "zh" ? sel.line_zh : sel.line;
+    if (tv) f["metadata[terms_version]"] = tv.slice(0, 100); if (ln) f["metadata[seller]"] = ln.slice(0, 480); }
   // Stripe's invoice email repeats the start-now confirmation. Once our own thank-you email is on (it carries the
   // same words), the invoice is left off so the buyer gets one email, not two or three (CONSENT_INVOICE "true" keeps it).
   if (!sub && env.CONSENT_INVOICE !== "false" && (!env.RESEND_API_KEY || env.CONSENT_INVOICE === "true")) {
@@ -808,7 +818,7 @@ async function thankYou(env, s, via) {
   await env.JPAY.put("mailq:" + s.id, JSON.stringify({ id: s.id, at: Date.now() }), { expirationTtl: 7 * 86400 });
   const m = thankYouEmail({ name: md.name || md.courses || "your course", subtotal: s.amount_subtotal, discount: (s.total_details || {}).amount_discount || 0, total: s.amount_total,
     currency: s.currency, code: md.code || null, open_url: md.open_url || "https://jaemispace.com/education/", terms_url: (md.lang === "zh" && env.TERMS_URL_ZH) || env.TERMS_URL || "https://jaemispace.com/education/course-terms/",
-    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", ...confirmExtras(env, md.lang === "zh"), confirm: md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date((s.created || Date.now() / 1000) * 1000)), lang: md.lang });
+    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", ...confirmExtras(env, md.lang === "zh", await seller(env, md.test === "true"), md), confirm: cancelMode(env) ? null : md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date((s.created || Date.now() / 1000) * 1000)), lang: md.lang });
   const r = await sendEmail(env, to, m, "thank-you/" + s.id);
   if (!r.sent) await L.give({ key: claim }).catch(() => {}); // let a retry try again
   if (r.sent) { await env.JPAY.put("mailed:" + s.id, "1", { expirationTtl: 180 * 86400 }); await env.JPAY.delete("mailq:" + s.id); }
@@ -816,13 +826,37 @@ async function thankYou(env, s, via) {
 }
 // What the buyer keeps on record after paying (Jamie 23 Dec): terms version, the money-back promise and the
 // seller. Small print at the foot of the confirmation only, never in the buying path (Jaemi: don't push refunds).
-function confirmExtras(env, zh) {
-  const r = refundRules(env), ver = String(env.TERMS_VERSION || "").trim(), name = String(env.TRADER_NAME || "").trim(), addr = String(env.TRADER_ADDRESS || "").trim();
+// The seller as buyers see it (Jaemi 23 Dec: company name only, never a personal name). The company is set in admin
+// Setup > Seller (name, number, registered office) with one switch, "registered", ticked once Companies House has
+// registered it. Test lane (sandbox orders, testers' basket, terms preview): the company with blanks marked "to come".
+// Live, before the switch: only "Jaemi Space", and real sales stay closed (ready = false).
+export async function seller(env, test = false) {
+  const st = (await ledger(env).getSetting({ k: "seller" })) || {};
+  const company = String(st.company || env.SELLER_COMPANY || "").trim(), number = String(st.number || "").trim(), office = String(st.office || "").trim();
+  const postal = String(env.TRADER_ADDRESS || "").trim(), email = String(env.SUPPORT_EMAIL || "").trim() || null;
+  const ready = !!(st.registered === true && company && number && office);
+  const show = !!company && (ready || test), tbc = ["to come", "稍後補上"];
+  const short = show ? company : "Jaemi Space";
+  const line = !postal ? null : show
+    ? `Sold by ${company}, a company registered in England and Wales, company number ${number || tbc[0]}. Registered office: ${office || tbc[0]}. Postal address: ${postal}.`
+    : `Sold by Jaemi Space. Postal address: ${postal}.`;
+  const line_zh = !postal ? null : show
+    ? `賣家：${company}，於英格蘭及威爾斯註冊的公司，公司編號：${number || tbc[1]}。註冊辦事處：${office || tbc[1]}。郵寄地址：${postal}。`
+    : `賣家：Jaemi Space。郵寄地址：${postal}。`;
+  return { company: show ? company : null, number: show ? number || null : null, office: show ? office || null : null, registered: ready, preview: show && !ready,
+    short, postal: postal || null, email, line, line_zh, ready };
+}
+function confirmExtras(env, zh, sel, md = {}) {
+  // Orders keep the terms version and seller from the time of purchase (metadata); older orders fall back to now.
+  const r = refundRules(env), ver = String(md.terms_version || env.TERMS_VERSION || "").trim();
   return {
-    promise: r.days ? (zh ? `我哋嘅 ${r.days} 日退款保證：買咗 ${r.days} 日內，如果開咗唔多過 ${r.lessons} 堂付費課堂而且未做過完整模擬考試，可以喺「訂單同付款」申請全數退款。`
+    promise: cancelMode(env) ? (zh ? `買咗 ${r.days} 日內，可以喺「訂單同付款」取消，全數退款。` : `You can cancel within ${r.days} days of buying for a full refund in Orders and payments.`)
+      : r.days ? (zh ? `我哋嘅 ${r.days} 日退款保證：買咗 ${r.days} 日內，如果開咗唔多過 ${r.lessons} 堂付費課堂而且未做過完整模擬考試，可以喺「訂單同付款」申請全數退款。`
       : `Our ${r.days}-day money-back promise: within ${r.days} days of buying, if you have opened no more than ${r.lessons} paid lessons and not taken a full mock exam, you can ask for a full refund in Orders and payments.`) : null,
     terms_version: ver ? (zh ? `課程條款版本：${ver}` : `Course terms version: ${ver}`) : null,
-    seller: name && addr ? (zh ? `賣家：${name}，以 Jaemi Space 名義經營，${addr}` : `Sold by ${name}, trading as Jaemi Space, ${addr}`) : null,
+    seller: md.seller || (sel ? (zh ? sel.line_zh : sel.line) : null),
+    closing: zh ? "如果我哋日後決定停止提供呢個課程，會喺課程關閉前最少 3 個月用電郵通知你，並提供合理退款。"
+      : "If we ever decide to stop offering this course, we will email you at least 3 months before it closes and offer a fair refund.",
   };
 }
 // Daily cron: send any thank-you email that failed before (Stripe session read again; the KV mark stops repeats).
@@ -895,12 +929,27 @@ export async function verifyStripeSig(raw, header, secret, now = Date.now()) {
 // acknowledges the statutory 14-day cancellation right ends once it starts (CCR 2013 reg. 36/37), confirmed on the
 // emailed invoice. 0 days = no promise. Rights over a faulty course (CRA 2015) are never affected.
 const refundDays = (env) => { const v = String(env.REFUND_DAYS ?? "").trim(); const n = v === "" ? 5 : parseInt(v, 10); return n > 0 ? n : 0; };
-const refundRules = (env) => ({ days: refundDays(env), lessons: Math.max(0, parseInt(env.REFUND_MAX_LESSONS ?? "2", 10) || 0), mocks: Math.max(0, parseInt(env.REFUND_MAX_MOCKS ?? "0", 10) || 0) });
-const CONSENT_VERSION = "c3-2026-12", CONSENT_OK = ["c3-2026-12", "c2-2026-12"]; // c2 = old ticked sheet still open in a tab
+// "any" = no usage limit. With no limits the refund window is simply the buyer's 14-day right to cancel (Jaemi 23 Dec
+// 20:52: no "you lose your right to cancel" line at checkout, so the statutory right stays and costs the buyer nothing).
+const lim = (v, d) => { const s = String(v ?? d).trim().toLowerCase(); return s === "any" ? null : Math.max(0, parseInt(s, 10) || 0); };
+const refundRules = (env) => ({ days: refundDays(env), lessons: lim(env.REFUND_MAX_LESSONS, "2"), mocks: lim(env.REFUND_MAX_MOCKS, "0") });
+const cancelMode = (env) => { const r = refundRules(env); return r.days > 0 && r.lessons === null && r.mocks === null; };
+const CONSENT_VERSION = "c4-2026-12", CONSENT_OK = ["c4-2026-12", "c3-2026-12", "c2-2026-12"]; // older sheets may still be open in a tab
 // The exact words the buyer ticks, and the confirmation they get afterwards.
 function consentText(env, lang, days = refundDays(env)) {
   const zh = lang === "zh", t = (zh && env.TERMS_URL_ZH) || env.TERMS_URL || "https://jaemispace.com/education/course-terms/";
   const r = refundRules(env);
+  if (cancelMode(env)) {
+    // The buyer keeps the 14-day right to cancel (CCR 2013): it is shown before paying, and nothing is waived.
+    const d = days || 14;
+    const tick = zh ? `我同意[條款](${t})。買咗 ${d} 日內可以取消，全數退款。` : `I agree to the [Terms](${t}). I can cancel within ${d} days of buying for a full refund.`;
+    // Jaemi 23 Dec: no refund wording in the buying path, only a small link. The cancellation right is in the terms
+    // (linked here, before paying) and on the emailed confirmation (durable medium, CCR reg. 16).
+    const line = zh ? `付款即表示你同意[條款及退款](${t})。` : `By paying, you agree to our [Terms and refunds](${t}).`;
+    const confirm = `Your order confirmation. Your course started when your payment went through. You can cancel within ${d} days of purchase for a full refund: use Orders and payments in your Jaemi account, or email us.`;
+    const footer = `Terms: ${t}. You can cancel within ${d} days of purchase for a full refund. If the course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected. 買咗 ${d} 日內可以取消，全數退款。如果課程有問題，你嘅法定權利不受影響。`;
+    return { tick, line, confirm, footer };
+  }
   const lessonsEn = r.lessons === 1 ? "1 paid lesson" : `${r.lessons} paid lessons`;
   const mocksEn = r.mocks ? `no more than ${r.mocks} full mock exam${r.mocks > 1 ? "s" : ""}` : "no full mock exam";
   const promiseEn = days ? ` Jaemi Space's own ${days}-day money-back promise still applies if I have opened no more than ${lessonsEn} and taken ${mocksEn}.` : "";
@@ -927,6 +976,7 @@ async function refundCheck(env, o) {
   }
   const no = (code, message) => ({ ok: false, code, message, until, used });
   if (!r.days) return no("no_self_refund", "Refunds aren't available for courses once access has started. If something doesn't work or isn't as described, please contact us and we'll put it right.");
+  if (cancelMode(env)) return Date.now() > Date.parse(until) ? no("too_late", `The ${r.days}-day cancellation period has passed. If something doesn't work or isn't as described, please contact us and we'll put it right.`) : { ok: true, until, used };
   if (Date.now() > Date.parse(until)) return no("too_late", `The money-back promise lasts ${r.days} days after purchase, and that time has passed. If something doesn't work or isn't as described, please contact us and we'll put it right.`);
   if (used.lessons > r.lessons || used.mocks > r.mocks) return no("used", `The money-back promise covers purchases where no more than ${r.lessons} paid lessons have been opened and ${r.mocks ? "no more than " + r.mocks + " full mock exams" : "no full mock exam has been"} taken. This purchase has ${used.lessons} paid lesson${used.lessons === 1 ? "" : "s"} opened and ${used.mocks} full mock${used.mocks === 1 ? "" : "s"} taken. If something doesn't work or isn't as described, please contact us and we'll put it right.`);
   return { ok: true, until, used };
@@ -1119,7 +1169,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
   /* paid lesson files */
   if (p === "content" && m === "GET") { need(who, "read"); const l = await env.JPAY.list({ prefix: "c:" + (q.course || "") }); return json({ files: l.keys.map((k) => ({ path: k.name.slice(2), ...(k.metadata || {}) })) }); }
   if ((x = p.match(/^content\/([^/]+)\/(.+)$/))) {
-    need(who, "content");
+    need(who, m === "GET" ? "read" : "content");
     const [course, file] = [x[1], decodeURIComponent(x[2])];
     if (!COURSE_RE.test(course) || !FILE_RE.test(file) || file.includes("..")) throw err(400, "bad_path", "Bad file name.");
     const k = "c:" + course + "/" + file;
@@ -1132,6 +1182,22 @@ async function adminRoute(req, env, url, p, m, who, L) {
       await env.JPAY.put(k, buf, { metadata: { type, at: new Date().toISOString(), bytes: buf.byteLength, sha256: sum.slice(0, 16), by: who.name } });
       await L.log({ ...act, type: "content.uploaded", target: course + "/" + file, data: { bytes: buf.byteLength, sha256: sum } });
       return json({ ok: true, stored: course + "/" + file, bytes: buf.byteLength, sha256: sum });
+    }
+    // Read-only check of a stored file (Jamie 23 Dec): name, size, full SHA-256, when and by whom, and for JSON its
+    // version and how many lessons/episodes it holds. Never returns the content itself.
+    if (m === "GET") {
+      const g = await env.JPAY.getWithMetadata(k, { type: "arrayBuffer" });
+      if (!g || !g.value) throw err(404, "no_file", "No file with that name.");
+      const buf = g.value, md = g.metadata || {}, out = { path: course + "/" + file, bytes: buf.byteLength, sha256: hex(await crypto.subtle.digest("SHA-256", buf)), type: md.type || null, uploaded_at: md.at || null, by: md.by || null };
+      if (/json/.test(out.type || "") || /\.json$/i.test(file)) {
+        try {
+          const j = JSON.parse(new TextDecoder().decode(buf)), top = Array.isArray(j) ? null : j;
+          out.valid_json = true; out.version = top ? (top.version ?? top.v ?? top.updated ?? top.updated_at ?? null) : null;
+          const list = Array.isArray(j) ? j : ["lessons", "episodes", "eps", "items"].map((n) => top[n]).find(Array.isArray);
+          out.items = list ? list.length : null; out.top_keys = top ? Object.keys(top).slice(0, 20) : null;
+        } catch { out.valid_json = false; }
+      }
+      return json(out);
     }
     if (m === "DELETE") { await env.JPAY.delete(k); await L.log({ ...act, type: "content.deleted", target: course + "/" + file, data: {} }); return json({ ok: true }); }
   }
@@ -1264,6 +1330,13 @@ async function adminRoute(req, env, url, p, m, who, L) {
       const v = b.tts_voices || {}, nv = {};
       for (const k of ["m", "f"]) if (v[k]) { if (!VOICE_RE.test(v[k])) throw err(400, "bad_voice", `tts_voices.${k}: an Azure voice name like en-GB-RyanNeural.`); nv[k] = v[k]; }
       out.tts_voices = await L.setSetting({ k: "tts_voices", v: nv, ...act });
+    }
+    if (b.seller !== undefined) {
+      const v = b.seller || {}, t = (x, n) => String(x || "").trim().slice(0, n);
+      const next = { company: t(v.company, 120), number: t(v.number, 12).toUpperCase(), office: t(v.office, 200), registered: v.registered === true };
+      if (/[<>@\n]/.test(next.company + next.office) || (next.number && !/^[A-Z0-9]{8}$/.test(next.number))) throw err(400, "bad_seller", "Company number: 8 letters or digits, as on the certificate. Names and address: plain text.");
+      if (next.registered && !(next.company && next.number && next.office)) throw err(400, "seller_incomplete", "Fill in the company name, number and registered office before ticking registered.");
+      out.seller = await L.setSetting({ k: "seller", v: next, ...act });
     }
     if (b.alert_email_to !== undefined) { if (b.alert_email_to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.alert_email_to)) throw err(400, "bad_email", "Bad email."); out.alert_email_to = await L.setSetting({ k: "alert_email_to", v: String(b.alert_email_to || ""), ...act }); }
     return json(out);
