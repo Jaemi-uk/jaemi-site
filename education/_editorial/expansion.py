@@ -232,7 +232,7 @@ def update_hub(page,path,topics,claims,baseline,plan):
    tool_card='<a class="ac expansion-card" href="'+base+'topics/school-and-family/grammar-school-finder/" target="_blank" rel="noopener noreferrer"><div class="ab"><em>'+html.escape(read(DATA/'plan.json')['categories']['school-and-family'][1 if zh else 0])+'</em><b>'+html.escape(t)+'</b><span>'+html.escape(d)+'</span><i>'+('打開工具 →'if zh else'Open the tool →')+'</i></div></a>'
    page=append_div(page,lambda a:a.get('id')=='sra',tool_card)
    match=re.search(r'\bI=(\[.*?\])(?=,cs=)',page,re.S);index=json.loads(match[1])
-   index.append({'t':t,'q':(t+' '+d+' grammar school finder helper 11 plus 11+ eleven plus 文法學校 文法中學 選拔中學 升中 school-and-family').lower(),'tool':'grammar-school-finder'})
+   index.append({'t':t,'q':(t+' '+d+' grammar school finder helper grammar school helper grammar school finder 英國文法學校助手 文法學校助手 文法學校搜尋 文法學校搜尋器 11 plus 11+ eleven plus 文法學校 文法中學 選拔中學 升中 school-and-family').lower(),'tool':'grammar-school-finder'})
    page=page[:match.start(1)]+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+page[match.end(1):]
  else:
   if newcards:page=append_div(page,lambda a:a.get('class')=='grid3',newcards)
