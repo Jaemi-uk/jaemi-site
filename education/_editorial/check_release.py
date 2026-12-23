@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];EDU=ROOT/'education'
 subprocess.run([sys.executable,str(HERE/'qa_fundamentals.py'),str(EDU)],check=True)
 urls=re.findall(r'<loc>(.*?)</loc>',(EDU/'sitemap.xml').read_text());urls=[u for u in urls if u.startswith('https://jaemispace.com/education/')];from expansion import frozen_registry
 baseline,plan=frozen_registry();expected_urls=set(baseline['indexable_urls'])|{u for a in plan['articles']for u in a['urls']}
-assert len(expected_urls)==214 and len(urls)==214 and len(set(urls))==214 and set(urls)==expected_urls,'Exact baseline108 plus explicit106 coverage required'
+assert len(expected_urls)==262 and len(urls)==262 and len(set(urls))==262 and set(urls)==expected_urls,'Exact baseline108 plus explicit106 coverage required'
 plain=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',s))).strip();articles=0;faq_count=0;script_count=0
 for url in urls:
  path=url.replace('https://jaemispace.com/','')+'index.html';p=ROOT/path;page=p.read_text()
@@ -39,7 +39,7 @@ for url in urls:
   internal=re.findall(r'<a[^>]+href="((?:https://jaemispace.com)?/education/[^"]+)"[^>]+target="_blank"',body)
   assert internal,'No contextual internal teaching link '+path
   assert any('/zh/'in u for u in internal)if'/zh/'in path else any('/zh/'not in u for u in internal),'No same-language teaching link '+path
-assert articles==192,'86originalarticlepages+78newlocalearticlepages mustremain'
+assert articles==240,'86originalarticlepages+78newlocalearticlepages mustremain'
 subprocess.run([sys.executable,str(HERE/'check_expansion.py')],check=True)
 subprocess.run([sys.executable,str(HERE/'check_article_identity.py')],check=True)
 for path in ['education/index.html','education/zh/index.html']:
@@ -80,3 +80,11 @@ for u,lm in re.findall(r'<loc>(https://jaemispace\.com/[^<]*)</loc><lastmod>([^<
  assert not declared or declared=={lm},'Sitemap lastmod '+lm+' differs from page date '+str(sorted(declared))+': '+u
  date_rows+=bool(declared)
 print(f'RELEASE GATES OK: {len(urls)} indexable URLs, {articles} compact guide update dates, {faq_count} visible/schema FAQ answers, {script_count} inline scripts, 3 API claims, member navigation syntax and {date_rows} sitemap/page dates in agreement')
+# Dated examples must expire: once a listed date passes, the release gate fails until the text is removed or updated.
+import datetime
+today=datetime.date.today();expiring=json.loads((HERE/'expiring-examples.json').read_text())
+for e in expiring:
+ page=(ROOT/e['path']).read_text()
+ if today>=datetime.date.fromisoformat(e['expires_on']):assert e['contains']not in page,'Expired dated example still live: '+e['path']+' ('+e['why']+')'
+ else:assert e['contains']in page,'Expiry register entry no longer matches the page: '+e['path']
+print('DATED EXAMPLES OK:',len(expiring),'registered; next expiry',min(e['expires_on']for e in expiring))

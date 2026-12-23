@@ -1,0 +1,210 @@
+{
+ "id": "mot-renewal-failed-expired",
+ "category": "driving",
+ "slug": "mot-renewal-failed-expired",
+ "intent": "Renew an MOT on time and deal with a failed or expired MOT",
+ "jurisdiction": [
+  "England",
+  "Wales",
+  "Scotland",
+  "Northern Ireland"
+ ],
+ "goal": "Find the due date, keep the renewal date and handle a fail or retest correctly",
+ "modified": "2026-12-23",
+ "author": "Jaemi N.",
+ "sources": [
+  {
+   "id": "mot-renewal-fa-s1",
+   "title": "Getting an mot",
+   "url": "https://www.gov.uk/getting-an-mot",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s2",
+   "title": "How mot scheme works",
+   "url": "https://www.nidirect.gov.uk/articles/how-mot-scheme-works",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s3",
+   "title": "Mot test fees",
+   "url": "https://www.gov.uk/getting-an-mot/mot-test-fees",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s4",
+   "title": "After the test",
+   "url": "https://www.gov.uk/getting-an-mot/after-the-test",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s5",
+   "title": "Retests",
+   "url": "https://www.gov.uk/getting-an-mot/retests",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s6",
+   "title": "Vehicle test fees",
+   "url": "https://www.nidirect.gov.uk/articles/vehicle-test-fees",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s7",
+   "title": "After mot vehicle test",
+   "url": "https://www.nidirect.gov.uk/articles/after-mot-vehicle-test",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s8",
+   "title": "Check mot status",
+   "url": "https://www.gov.uk/check-mot-status",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s9",
+   "title": "Get stop view mot reminder",
+   "url": "https://www.gov.uk/get-stop-view-mot-reminder",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s10",
+   "title": "Booking an mot",
+   "url": "https://www.gov.uk/getting-an-mot/booking-an-mot",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s11",
+   "title": "Check vehicle safe",
+   "url": "https://www.gov.uk/check-vehicle-safe",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s12",
+   "title": "Guide booking your mot vehicle test",
+   "url": "https://www.nidirect.gov.uk/articles/guide-booking-your-mot-vehicle-test",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "mot-renewal-fa-s13",
+   "title": "Problems with your test result",
+   "url": "https://www.gov.uk/getting-an-mot/problems-with-your-test-result",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  }
+ ],
+ "claim_ids": [],
+ "locales": {
+  "en": {
+   "title": "MOT renewal, expiry and failure: what to do",
+   "description": "Find your MOT deadline, book at the right time, understand failure categories, and choose the correct retest and recovery route in GB or Northern Ireland.",
+   "h1": "MOT renewal, expiry and failure: what to do",
+   "lead": "Check the actual MOT expiry date from your car's registration number before choosing a test date. In Great Britain (England, Scotland and Wales), an ordinary car generally has its first MOT by its third registration anniversary, then yearly. You can usually book the next test within one calendar month minus one day of the current expiry date without moving your renewal date. If the MOT expires, the vehicle cannot normally be driven or parked on a public road. If your car fails, the failure category and roadworthiness matter; an old valid MOT does not allow you to drive an unsafe vehicle.",
+   "body_html": "<p>Northern Ireland has different testing arrangements: private cars are normally first tested when four years old, and there is a separate retest and exemption system. Use <a href=\"https://www.gov.uk/getting-an-mot\">GOV.UK's MOT guide</a> for Great Britain and <a href=\"https://www.nidirect.gov.uk/articles/how-mot-scheme-works\">NI MOT scheme guidance</a> for Northern Ireland.</p><h2>Key facts</h2><ul><li>GB ordinary class 4 car maximum standard MOT test fee: £54.85, with no VAT on the test fee. The garage may charge separately for servicing, repairs or eligible retests. <a href=\"https://www.gov.uk/getting-an-mot/mot-test-fees\">Official maximum fees</a>.</li><li>GB driving without a valid MOT can attract a fine of up to £1,000; driving a vehicle that failed with a dangerous fault can mean up to £2,500, possible driving ban and three penalty points. <a href=\"https://www.gov.uk/getting-an-mot\">Expiry rules</a> and <a href=\"https://www.gov.uk/getting-an-mot/after-the-test\">failure rules</a>.</li><li>GB failed-car retest: same centre, leave for repair and retest within ten working days = free partial retest; take away and return within ten working days = partial retest may cost money. The next working day rule can mean free retest for specified items only. <a href=\"https://www.gov.uk/getting-an-mot/retests\">Official retest rules</a>.</li><li>NI ordinary Class IV car: DVA lists £38 full test, £29.50 retest. A retest application should be within 21 days, with the retest completed within 60 days of the original test. <a href=\"https://www.nidirect.gov.uk/articles/vehicle-test-fees\">NI fees</a> and <a href=\"https://www.nidirect.gov.uk/articles/after-mot-vehicle-test\">NI failure guidance</a>.</li></ul><h2>Who should use this guide?</h2><p>A car owner who is renewing their MOT, preparing for a first MOT, discovering an expired MOT or collecting their vehicle after a test. The MOT is a statutory inspection focused on road safety and environmental standards at the time of testing; it is not a complete vehicle service, maintenance warranty or guarantee that no fault will emerge later. If you have a taxi, a van, motorhome, historic or modified vehicle, check the official class and exemption guidance instead of applying private car figures mechanically. <a href=\"https://www.gov.uk/getting-an-mot/mot-test-fees\">GB test fee classes</a>, <a href=\"https://www.nidirect.gov.uk/articles/how-mot-scheme-works\">NI vehicle class rules</a>.</p><h2>Step 1. Check and calendar the actual date</h2><p>Visit <a href=\"https://www.gov.uk/check-mot-status\">GOV.UK MOT status</a>. Enter the registration number exactly as on your number plate. Record the expiry date, whether a valid certificate exists and what date you checked it. In NI, account for any officially recorded Temporary Exemption Certificate (TEC); do not assume you qualify because your car is a particular age.</p><p>Use <a href=\"https://www.gov.uk/get-stop-view-mot-reminder\">the official GB MOT reminder service</a> if appropriate (free alerts by text or email). NI residents cannot use that service; NI sends renewal reminders by post seven weeks before expiry. Keep your own calendar reminders regardless: choose an early planning date and leave enough time for a repair and retest.</p><h2>Step 2. Book without accidentally losing your anniversary (GB)</h2><p>For an existing MOT expiring on 15 May in an ordinary year, the earliest date to preserve that anniversary for the next cycle is 16 April. Passing on 20 April keeps the renewal date the following 15 May. Passing earlier, on 14 April, moves the next expiry to 13 April of the following year. This is the exception set out in <a href=\"https://www.gov.uk/getting-an-mot\">GOV.UK renewal guidance</a>; if the last test was in NI and your next is in GB, the next renewal date is based on the GB test rather than this usual early-renewal allowance.</p><p>Use an approved <a href=\"https://www.gov.uk/getting-an-mot/booking-an-mot\">GB MOT test centre</a>. The authorised sign has three white triangles on blue. Ask about the MOT-only fee, whether a repair booking is separate, what happens after a failure and whether they offer collection or recovery. Set the booking date sufficiently before expiry, not the final day if avoidable. Keep the registration, date and booking confirmation.</p><p>Before the test, do simple checks while safely parked: lights, wipers and washers, mirrors, number plates, tyre condition and warning lights. A serious warning, possible braking fault or dangerous tyre is a reason to seek qualified advice before driving, not something to mask to get a pass. <a href=\"https://www.gov.uk/check-vehicle-safe\">GOV.UK vehicle safety checks</a>.</p><h2>Step 3. If the MOT has already expired (GB)</h2><p>An expired MOT means you cannot normally use or park the car on the public road. Move or keep a vehicle off public roads lawfully; arrange professional recovery if necessary. GOV.UK allows limited exceptions when driving to or from repairs, or to a pre-booked MOT. That does not permit a routine school run, supermarket or commute. The car must be roadworthy and appropriately insured; if you are uncertain about the legality or safety, arrange recovery. <a href=\"https://www.gov.uk/getting-an-mot\">Official expiry guidance</a> and <a href=\"https://www.gov.uk/getting-an-mot/retests\">roadworthiness on repair journeys</a>.</p><p>If the vehicle tax is due to expire while the MOT has lapsed, the official guidance is to register the car off the road (SORN), obtain a new MOT and tax it before normal use. If your circumstances involve SORN or tax, ask about the specific permitted test journey before moving the car; do not confuse the MOT exception with an unrestricted right to use the road. <a href=\"https://www.gov.uk/getting-an-mot\">Official MOT expiry steps</a>.</p><h2>Step 4. If the test fails: don't assume you can drive away (GB)</h2><p>Check the refusal certificate or online test record. The distinctions are:</p><ol><li>Minor or advisory: a pass may still be issued; ask about necessary maintenance and recheck timing.</li><li>Major: fails the MOT; obtain an explanation and fix the defect. You can only take the car away for ordinary driving if the previous MOT is valid, no dangerous defects were recorded, and it remains roadworthy.</li><li>Dangerous: do not drive until properly repaired, even if your previous MOT date has not passed. Discuss repair at the centre or transport by recovery.</li></ol><p>If there is any doubt about roadworthiness, do not drive. Ask the tester to describe the exact failed item and whether it can be repaired there safely. Get the job broken into urgent repairs, test fee/retest fee and further recommendations. A government MOT failure is recorded; a verbal statement from the garage is not a substitute for reading that record. <a href=\"https://www.gov.uk/getting-an-mot/after-the-test\">Official MOT results and failure conditions</a>.</p><h2>Step 5. Choose the right retest (GB)</h2><p>Speak to the test centre before taking the car away or authorising a repair:</p><ol><li>Leave the vehicle at the same centre to be repaired and retested within 10 working days: no fee for that partial retest.</li><li>Remove it and return to the same centre before the end of the next working day: free partial retest only if the failed items are on the statutory list (for example, specified lamps excluding headlamp aim, wipers/washers, number plates, and certain wheel/tyre issues). Other failures may not qualify.</li><li>Remove it and return within 10 working days: partial retest; a charge may apply.</li><li>Outside these arrangements: full test and full test fee again.</li></ol><p>See the full <a href=\"https://www.gov.uk/getting-an-mot/retests\">GOV.UK retest list and conditions</a>. Ask the garage for the last available eligible calendar date in writing, taking holidays into account. These charging rules do not grant permission to drive an unsafe vehicle. After a pass, check your official MOT record and make sure the new expiry is recorded.</p><h2>Step 6. Northern Ireland uses a separate route</h2><p>Use <a href=\"https://www.nidirect.gov.uk/articles/guide-booking-your-mot-vehicle-test\">nidirect DVA booking guidance</a>, not GB garage booking or GB retest rules. Check the actual current expiry date. At the review date there is a TEC scheme applying to certain private cars with specified registration periods and a currently valid NI certificate; consult the dates and exclusions in the booking guide and confirm eligibility through the MOT record. The certificate extension is applied automatically for qualifying cars, not a blanket extension for every vehicle.</p><p>If no appointment is available before expiry, book the earliest available appointment. NI's published PSNI non-penalisation arrangements require a roadworthy safe vehicle with no SORN, appropriate insurance and evidence of the booking. This is a specific NI enforcement arrangement, not a valid MOT for other jurisdictions or permission to use a car that failed a test. Check your insurer and the <a href=\"https://www.nidirect.gov.uk/articles/guide-booking-your-mot-vehicle-test\">current rules</a> before driving; if conditions are not met, arrange alternatives rather than presuming an exception. For a failed NI MOT, the car is treated as not roadworthy even if the earlier certificate still has time left. Repair and organise safe transport/retest before road use. DVA requires a retest application within 21 days and completion within 60 days. <a href=\"https://www.nidirect.gov.uk/articles/after-mot-vehicle-test\">NI post-test guidance</a>.</p><h2>Worked example (fictional)</h2><p>Sarah owns a private car in Leeds. Her certificate expires on 15 May. She books for 22 April inside the permitted renewal period to leave time for repairs. The tester reports a major fault with a light and a dangerous tyre defect. She does not drive away despite the older certificate being valid. She asks for an itemised repair quote and the eligible retest date. The centre keeps the car, repairs and retests it within ten working days, then records a pass with a free partial retest. Sarah checks the official updated expiry rather than assuming the garage invoice is the certificate.</p><h2>Common mistakes</h2><ol><li>Confusing the expiry date with the anniversary of the previous garage visit.</li><li>Driving to work on an expired MOT because an appointment is booked for next week.</li><li>Driving home with a dangerous defect because there is still time on the previous certificate.</li><li>Assuming every failed test is entitled to a free retest.</li><li>Applying GB retest dates and fees to Northern Ireland.</li><li>Treating a pass as an excuse to ignore advisories.</li></ol><h2>Save this MOT action sheet</h2><p>Registration: ______. UK nation/vehicle class: ______. Current online expiry: ______. Earliest date preserving GB anniversary (if eligible): ______. Appointment date / centre / reference: ______. Test result and failure items: ______. Roadworthy? advice from tester: ______. Recovery or repairs arranged: ______. Retest type, price, deadline: ______. Confirmed pass/new expiry: ______. Next reminder: ______.</p><h2>Useful English</h2><blockquote><p>“Please tell me which failures are dangerous and whether the car can be safely transported.”</p></blockquote><blockquote><p>“Can you confirm the last date for a partial retest and its cost in writing?”</p></blockquote><blockquote><p>“I need the written failure record and an itemised repair quote.”</p></blockquote><p>Advisory = monitor or consider fixing; dangerous defect = unsafe problem; retest = another inspection after repair; recovery = safe transport of the vehicle; expiry = last date of validity.</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/driving/read-a-used-car-mot-history/\">Read a used car’s MOT history before you pay</a></li><li><a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">Buying a first car: tax, insurance and the V5C</a></li><li><a href=\"/education/topics/driving/exchange-foreign-driving-licence/\">Driving on a non-GB licence, and exchanging it</a></li></ul><p>Next step: learn to <a href=\"/education/topics/driving/read-a-used-car-mot-history/\">read a used car's MOT history</a> or <a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">prepare the tax, insurance and V5C when buying your first car</a>.</p><h2>Official sources</h2><ul><li><a href=\"https://www.gov.uk/check-mot-status\">GOV.UK MOT status</a>, <a href=\"https://www.gov.uk/getting-an-mot\">renewal dates/expiry</a>, <a href=\"https://www.gov.uk/getting-an-mot/booking-an-mot\">booking</a>, <a href=\"https://www.gov.uk/getting-an-mot/mot-test-fees\">fees</a>, <a href=\"https://www.gov.uk/get-stop-view-mot-reminder\">reminders</a>.</li><li><a href=\"https://www.gov.uk/getting-an-mot/after-the-test\">GOV.UK test results</a>, <a href=\"https://www.gov.uk/getting-an-mot/retests\">retests</a>, <a href=\"https://www.gov.uk/getting-an-mot/problems-with-your-test-result\">appeals</a>, <a href=\"https://www.gov.uk/check-vehicle-safe\">roadworthiness</a>.</li><li><a href=\"https://www.nidirect.gov.uk/articles/how-mot-scheme-works\">NI MOT scheme</a>, <a href=\"https://www.nidirect.gov.uk/articles/guide-booking-your-mot-vehicle-test\">booking/TEC/PSNI arrangements</a>, <a href=\"https://www.nidirect.gov.uk/articles/vehicle-test-fees\">fees</a>, <a href=\"https://www.nidirect.gov.uk/articles/after-mot-vehicle-test\">failure/retest/appeals</a>.</li></ul>",
+   "faqs": [
+    {
+     "q": "How early can I renew without losing my anniversary?",
+     "a": "In GB the usual limit is one calendar month minus a day; use the official expiry date and check NI-to-GB exception."
+    },
+    {
+     "q": "Can I still drive without a valid MOT if I have an appointment?",
+     "a": "The GB exception is limited to specified journeys, including a pre-arranged MOT; normal public-road use is not allowed and roadworthiness is still mandatory."
+    },
+    {
+     "q": "Do garages charge more than £54.85 for an MOT?",
+     "a": "For a GB ordinary class 4 car £54.85 is the official maximum test fee, not a total price for additional repairs or servicing. NI has a different schedule."
+    },
+    {
+     "q": "What if I disagree with a failure?",
+     "a": "In GB discuss with the centre before repairs, then check DVSA appeal guidance: failed-test appeals are due within 14 working days. In NI use DVA appeal rules, including the separate 14-day process after leaving the centre. Do not keep driving an unsafe car during an appeal."
+    },
+    {
+     "q": "Is a Northern Ireland appointment or old certificate enough after a failed test?",
+     "a": "No. NI treats a failed vehicle as not roadworthy; arrange repairs and safe retest. Don't use an appointment backlog exception to justify driving it."
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/driving/read-a-used-car-mot-history/",
+     "label": "Read a used car’s MOT history before you pay"
+    },
+    {
+     "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+     "label": "Buying a first car: tax, insurance and the V5C"
+    },
+    {
+     "path": "topics/driving/exchange-foreign-driving-licence/",
+     "label": "Driving on a non-GB licence, and exchanging it"
+    }
+   ]
+  },
+  "zh": {
+   "title": "MOT 幾時驗車？過期、肥佬同重驗點處理",
+   "description": "查 MOT 到期、保留原續期日期、GB 或北愛爾蘭肥佬後可否行駛、重驗期限及費用，一次過掌握。附驗車預約同重驗清單。",
+   "h1": "MOT 幾時驗車？過期、肥佬同重驗點處理",
+   "lead": "首先用車牌號碼喺政府網站確認自己架車 MOT 到期日，唔好淨係靠記憶或者舊年車房收據。喺大不列顛 GB（英格蘭、蘇格蘭、威爾斯），一般私家車要喺首次登記第三周年前或當日完成首次 MOT，其後通常每年驗一次。續期如喺指定窗口（一個曆月減一日）內驗車合格，一般可以保留原來嘅續期日。如果 MOT 過期，原則上唔可以喺公路揸車或泊車；肥佬後更加要睇係咩缺陷，唔好當上一張尚未到期嘅證書就等於可以揸。",
+   "body_html": "<p>北愛爾蘭 NI 有獨立程序，普通私家車一般四年先首次驗車，其後有其驗車、豁免及重驗制度。GB 查 <a href=\"https://www.gov.uk/getting-an-mot\">GOV.UK MOT 指引</a>；北愛查 <a href=\"https://www.nidirect.gov.uk/articles/how-mot-scheme-works\">nidirect MOT 制度</a>。</p><h2>重要數字</h2><ul><li>GB 一般 Class 4 私家車 MOT 正常檢驗收費上限為 £54.85，驗車費免 VAT。維修、保養或部分重驗收費另計。<a href=\"https://www.gov.uk/getting-an-mot/mot-test-fees\">GB 官方費用表</a>。</li><li>GB 無有效 MOT 駕車，最高可罰 £1,000。如將有 dangerous（危險）缺陷而肥佬嘅車輛開出公路，最高可罰 £2,500，可能停牌及扣 3 分。<a href=\"https://www.gov.uk/getting-an-mot\">MOT 過期規則</a> 同 <a href=\"https://www.gov.uk/getting-an-mot/after-the-test\">驗車肥佬</a>。</li><li>GB 同一驗車中心留車維修並於 10 個工作天內完成重驗，合資格部分重驗免費；拎走架車整好再返去，10 個工作天之內可能有部分重驗費。如翌個工作天返去，只限指定項目可能免費。<a href=\"https://www.gov.uk/getting-an-mot/retests\">GB 重驗規則</a>。</li><li>北愛 DVA 普通 Class IV 私家車驗車費現列 £38，重驗 £29.50；一般係第一次驗車後 21 日內申請重驗，並在原驗車起 60 日內完成。<a href=\"https://www.nidirect.gov.uk/articles/vehicle-test-fees\">北愛費用</a> 同 <a href=\"https://www.nidirect.gov.uk/articles/after-mot-vehicle-test\">北愛肥佬及重驗</a>。</li></ul><h2>邊啲人適用？</h2><p>準備續 MOT、第一次驗車、發現驗車證過期，或者今日啱啱收到肥佬通知嘅車主。MOT 係檢驗車輛當時是否滿足指定道路安全及環保標準，唔係整車保養檢查、維修保證或者包你未來唔會壞。的士、小型貨車、露營車、古董或改裝車可能有不同驗車時間或豁免條件，先查相應車輛分類，唔好硬套一般私家車數字。見 <a href=\"https://www.gov.uk/getting-an-mot/mot-test-fees\">GB 車輛分類及費用表</a> 及 <a href=\"https://www.nidirect.gov.uk/articles/how-mot-scheme-works\">北愛車種規則</a>。</p><h2>第 1 步：先查實際到期日</h2><p>打開 <a href=\"https://www.gov.uk/check-mot-status\">GOV.UK 查 MOT 狀態</a>，按車牌輸入登記號碼，記低有冇有效證書、實際到期日同查閱日期。北愛私家車可能有臨時豁免證書（Temporary Exemption Certificate，TEC），必須查實際紀錄，而唔係自己估合資格。</p><p>喺 GB 可登記 <a href=\"https://www.gov.uk/get-stop-view-mot-reminder\">官方免費驗車提示</a>，用 SMS 或電郵提示續 MOT。北愛唔適用此服務；北愛安排係到期前七星期郵寄提示。就算有政府通知，自己都最好加個早啲嘅手機提示，預留維修同再驗時間。</p><h2>第 2 步：GB 點樣保留續期日</h2><p>例子：MOT 5 月 15 日到期。如符合一般續期規則，4 月 16 日就係最早可以喺合格後保留原 5 月 15 日續期日嘅日期。如果 4 月 20 日驗合格，下次續期日仍係下一年 5 月 15 日。如果早到 4 月 14 日就驗合格，下次到期會變成翌年 4 月 13 日。呢個係 <a href=\"https://www.gov.uk/getting-an-mot\">政府續期指引</a> 解釋嘅算法。另有一個重要例外：如果上次 MOT 喺北愛、下次喺 GB 做，就會按 GB 驗車日期重新計續期日。</p><p>到政府認可 <a href=\"https://www.gov.uk/getting-an-mot/booking-an-mot\">MOT 驗車中心</a>，認住藍底白色三角標誌。預約時問驗車淨價、服務／維修係咪另一筆錢、肥佬有咩安排，必要時問取車或拖車。唔好等到過期前一日先預約，留時間整好再驗。保存車牌、日期、時間和預約確認。</p><p>出門前安全泊好架車，試車燈、水撥、水泵噴玻璃水、睇車牌倒後鏡、輪胎狀況及警告燈。如果有嚴重警報、懷疑煞車或輪胎危險，先搵專業人士確認，唔好掩飾故障博合格。見 <a href=\"https://www.gov.uk/check-vehicle-safe\">官方車輛基本安全檢查</a>。</p><h2>第 3 步：發現 MOT 過期（GB）</h2><p>MOT 過期原則上唔可以喺公路駕駛或泊車。妥善將架車停放喺合法非公路位置，有需要安排道路救援。英國政府列出有限嘅合法例外：前往或離開指定維修地點、前往預先預約嘅 MOT 等。但唔代表可以順路返工、買餸或者送仔女返學。架車仍然需要安全適合上路及有合適保險；唔肯定就拖車。詳細見 <a href=\"https://www.gov.uk/getting-an-mot\">MOT 過期指引</a> 同 <a href=\"https://www.gov.uk/getting-an-mot/retests\">前往維修及重驗條件</a>。</p><p>如果車稅快過期，但已冇有效 MOT，政府指引係辦 SORN（法定非道路使用申報）、重新通過 MOT，再繳車稅先恢復日常使用。假如涉及 SORN 或者車稅，移動架車之前確認有關指定驗車行程嘅合法安排，唔好當 MOT 嘅例外等於可以隨意上路。<a href=\"https://www.gov.uk/getting-an-mot\">GOV.UK 過期解決步驟</a>。</p><h2>第 4 步：驗車肥佬，先判斷可唔可以揸走（GB）</h2><p>睇官方驗車記錄或者拒發驗車證書：</p><ul><li>Minor（輕微）或者 advisory（建議留意）：可能仍能合格，問車房幾時需要整同再檢查。</li><li>Major（重大缺陷）：肥佬。要問清楚維修。一般日常揸走架車必須同時符合：舊 MOT 仍有效、無 dangerous 缺陷、架車仍適合安全合法上路。</li><li>Dangerous（危險缺陷）：未整好之前唔好揸，就算舊證書仲有效都一樣。考慮留車維修或者安排拖車。</li></ul><p>只要懷疑架車有危險，就唔應該揸走。要求驗車師傅清楚講係咩部件有事、可唔可以安全留低整。索取分項維修報價，將必要維修、驗車／重驗費同其他保養建議分開。肥佬結果會記錄喺官方資料庫，唔好只聽車房口頭講解就算。見 <a href=\"https://www.gov.uk/getting-an-mot/after-the-test\">GOV.UK 驗車結果及危險缺陷</a>。</p><h2>第 5 步：GB 重驗方式同收費</h2><p>決定拎車走之前，先同原驗車中心問清楚：</p><ul><li>留喺同一中心做維修，而且 10 個工作天之內完成部分重驗：重驗免費。</li><li>拎車走整好，再返原中心，翌個工作天結束之前返到：只限官方清單內嘅合資格項目可免費部分重驗，例如指定車燈（不包括頭燈照射角度）、玻璃水及水撥、車牌同部分輪胎或輪圈問題。</li><li>拎車走整好，10 個工作天之內返原中心：只需部分重驗，但可收部分重驗費。</li><li>其他情況：需要重新做全套測試及支付全額驗車費。</li></ul><p>見 <a href=\"https://www.gov.uk/getting-an-mot/retests\">政府 GB 原驗車中心重驗指引及合資格項目</a>。叫中心考慮周末及假期，寫清楚重驗最遲日期同收費。重驗免費或者收費優惠都唔代表可以揸有故障嘅車。重新合格後用官方紀錄核對新到期日。</p><h2>第 6 步：北愛爾蘭有獨立制度</h2><p>用 <a href=\"https://www.nidirect.gov.uk/articles/guide-booking-your-mot-vehicle-test\">nidirect DVA 預約指引</a>，唔好套用 GB 車房預約及重驗安排。檢查實際到期日。截至查閱日期，北愛部分符合指定首次登記時段、仍有有效北愛 MOT 嘅私家車有 TEC 延期安排。詳情見上述官方頁面嘅日期同排除條件，並喺官方 MOT 紀錄確認，符合條件會自動加延期；唔係所有車都自動延期。</p><p>如果約唔到原 MOT 到期前嘅位，要預約最早有嘅時間。現時北愛警方 PSNI 公布嘅不予處罰安排，要求架車有安全合法行駛條件、冇 SORN、有適當保險，亦要有預約證明。呢個只係北愛特定執法安排，唔等於你架車喺其他地方有有效 MOT，更唔係肥佬後有得照揸。先同保險公司確認，查 <a href=\"https://www.nidirect.gov.uk/articles/guide-booking-your-mot-vehicle-test\">北愛最新到期及預約規則</a>，唔符合條件便安排其他交通。</p><p>北愛驗車肥佬，就算舊 MOT 未到期，架車亦會被視為不適合上路，應先安排安全維修同運送重驗，唔好再揸。第一次驗車後 21 日內申請重驗，並於 60 日內完成。見 <a href=\"https://www.nidirect.gov.uk/articles/after-mot-vehicle-test\">北愛 DVA 驗車後指引</a>。</p><h2>實際例子（虛構）</h2><p>Sarah 住 Leeds，架私家車 MOT 5 月 15 日到期，於 4 月 22 日預約，符合保留續期日嘅一般窗口，亦預留維修時間。師傅發現一個車燈 major 故障同一條危險車胎。佢冇以舊 MOT 仲有效做理由照揸走，而係叫車房提供分項維修價及最遲重驗日期，留車維修。中心喺 10 個工作天內完成重驗合格，合資格部分重驗免費。佢再上官網查新 MOT 有效期，而唔係只靠維修收據。</p><h2>最常見錯處</h2><ol><li>當日期係上年去車房嘅周年，冇查官方到期日。</li><li>因為約咗下星期驗車，就喺 MOT 過期情況照常返工。</li><li>明知有危險缺陷，見舊 MOT 未到期就開返屋企。</li><li>以為所有重驗一律免費。</li><li>用 GB 重驗日期及費用套落北愛架車。</li><li>車合格後唔再理 advisory 項目。</li></ol><h2>MOT 行動清單（可以直接複製）</h2><p>車牌號碼：______。地區及車輛類別：______。官方證書到期：______。如適用，保持 GB 續期日最早日期：______。驗車中心、預約編號及時間：______。結果、各肥佬項目：______。是否適合合法安全行駛及驗車師傅意見：______。維修或拖車：______。重驗類別、費用、最遲日期：______。重新合格及新到期日：______。下次日曆提示：______。</p><h2>車房英文句子</h2><blockquote><p>“Please tell me which failures are dangerous and whether the car can be safely transported.”（請話我知邊啲係危險缺陷，架車應點樣安全運走。）</p></blockquote><blockquote><p>“Can you confirm the last date for a partial retest and its cost in writing?”（可否書面確認部分重驗最遲日期及費用？）</p></blockquote><blockquote><p>“I need the written failure record and an itemised repair quote.”（我需要書面肥佬紀錄同分項維修報價。）</p></blockquote><p>Advisory = 建議留意及維修；dangerous defect = 危險缺陷；retest = 重驗；recovery = 道路救援運送；expiry = 有效期終結。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/driving/read-a-used-car-mot-history/\">買二手車前，點樣睇 MOT 紀錄</a></li><li><a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">第一次買二手車：過戶、車稅、保險點做</a></li><li><a href=\"/education/zh/topics/driving/exchange-foreign-driving-licence/\">用外地車牌喺英國揸車同換牌</a></li></ul><p>下一步：可以學 <a href=\"/education/zh/topics/driving/read-a-used-car-mot-history/\">點睇二手車 MOT 歷史</a> 同埋 <a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">買第一架車時嘅車稅、保險及 V5C</a>。</p><h2>官方資料</h2><ul><li><a href=\"https://www.gov.uk/check-mot-status\">GOV.UK MOT 狀態</a>、<a href=\"https://www.gov.uk/getting-an-mot\">續期及過期</a>、<a href=\"https://www.gov.uk/getting-an-mot/booking-an-mot\">預約</a>、<a href=\"https://www.gov.uk/getting-an-mot/mot-test-fees\">費用</a>、<a href=\"https://www.gov.uk/get-stop-view-mot-reminder\">提示</a>。</li><li><a href=\"https://www.gov.uk/getting-an-mot/after-the-test\">驗車結果</a>、<a href=\"https://www.gov.uk/getting-an-mot/retests\">重驗</a>、<a href=\"https://www.gov.uk/getting-an-mot/problems-with-your-test-result\">上訴</a>、<a href=\"https://www.gov.uk/check-vehicle-safe\">車輛安全</a>。</li><li><a href=\"https://www.nidirect.gov.uk/articles/how-mot-scheme-works\">北愛 MOT 制度</a>、<a href=\"https://www.nidirect.gov.uk/articles/guide-booking-your-mot-vehicle-test\">北愛預約、TEC 及 PSNI 安排</a>、<a href=\"https://www.nidirect.gov.uk/articles/vehicle-test-fees\">北愛費用</a>、<a href=\"https://www.nidirect.gov.uk/articles/after-mot-vehicle-test\">北愛肥佬、重驗及上訴</a>。</li></ul>",
+   "faqs": [
+    {
+     "q": "GB 提早幾多驗唔會失去原到期日？",
+     "a": "一般喺到期前一個曆月減一日內，並驗合格。上次喺北愛、今次喺 GB 係另一規則。"
+    },
+    {
+     "q": "冇有效 MOT 但有預約係咪可以繼續揸？",
+     "a": "GB 只可考慮指定例外行程，例如預約驗車，唔可以照常上路，仲要符合道路安全及保險要求。"
+    },
+    {
+     "q": "£54.85 係咪所有費用？",
+     "a": "GB 一般 Class 4 私家車正常檢驗費上限係呢個數，額外維修保養可以另計。北愛另外有費用表。"
+    },
+    {
+     "q": "唔認同肥佬報告，點辦？",
+     "a": "GB 維修前先問驗車中心，再按 DVSA 上訴指引，須於肥佬後 14 個工作天內申請；北愛按 DVA 上訴規則，離開中心後另有 14 日期限。唔好喺上訴時照揸有危險故障嘅車。"
+    },
+    {
+     "q": "北愛有預約或者舊證書仲有效，肥佬後可唔可以揸？",
+     "a": "唔可以當成有權照常使用；北愛肥佬車被視為不適宜上路，要先處理修理同安全重驗。"
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/driving/read-a-used-car-mot-history/",
+     "label": "買二手車前，點樣睇 MOT 紀錄"
+    },
+    {
+     "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+     "label": "第一次買二手車：過戶、車稅、保險點做"
+    },
+    {
+     "path": "topics/driving/exchange-foreign-driving-licence/",
+     "label": "用外地車牌喺英國揸車同換牌"
+    }
+   ]
+  }
+ }
+}

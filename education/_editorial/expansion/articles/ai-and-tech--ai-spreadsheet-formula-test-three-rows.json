@@ -1,0 +1,135 @@
+{
+ "id": "ai-spreadsheet-formula-test-three-rows",
+ "category": "ai-and-tech",
+ "slug": "ai-spreadsheet-formula-test-three-rows",
+ "intent": "Test an AI-written spreadsheet formula on three rows before using it",
+ "jurisdiction": [
+  "Global"
+ ],
+ "goal": "Check an AI formula against a hand-worked answer before applying it to real data",
+ "modified": "2026-12-23",
+ "author": "Jaemi N.",
+ "sources": [
+  {
+   "id": "ai-spreadsheet-s1",
+   "title": "3093583",
+   "url": "https://support.google.com/docs/answer/3093583?hl=en",
+   "authority": "support.google.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "ai-spreadsheet-s2",
+   "title": "Sumif function",
+   "url": "https://support.microsoft.com/en-gb/excel/functions/sumif-function",
+   "authority": "support.microsoft.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "ai-spreadsheet-s3",
+   "title": "3094140",
+   "url": "https://support.google.com/docs/answer/3094140?hl=en",
+   "authority": "support.google.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "ai-spreadsheet-s4",
+   "title": "Trim function",
+   "url": "https://support.microsoft.com/en-us/excel/functions/trim-function",
+   "authority": "support.microsoft.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  }
+ ],
+ "claim_ids": [],
+ "locales": {
+  "en": {
+   "title": "Test an AI spreadsheet formula on just three rows",
+   "description": "Get AI to help with Excel and Google Sheets formulas, then test three sample rows and check the result manually. Includes SUMIF and common errors.",
+   "h1": "Test an AI spreadsheet formula on just three rows",
+   "lead": "AI can help you write a spreadsheet formula, but a formula that looks convincing might calculate the wrong rows or silently exclude a number. Before using it on your real household budget, build a tiny fictional sheet with three data rows and an answer you know. Ask the AI to explain the formula. Check the result with a calculator, change one row at a time and test what should happen. Apply it to a copy of the real sheet only after the tests work.",
+   "body_html": "<h2>Key facts</h2><ul><li>Excel and Google Sheets have a function called SUMIF for adding values that meet one condition: see <a href=\"https://support.google.com/docs/answer/3093583?hl=en\">Google's function documentation</a> and <a href=\"https://support.microsoft.com/en-gb/excel/functions/sumif-function\">Microsoft's Excel function guide</a>.</li><li>The condition range and amount range should cover corresponding rows. A shifted range can return a believable but wrong number.</li><li>Formatting a cell as currency does not guarantee that an imported value is actually numeric. Check the cell contents.</li><li>A blank amount might mean unknown, not zero. A negative amount may represent a refund, not an error.</li><li>Don't upload a household budget containing your account details to ask for a general formula. Invent three rows instead.</li></ul><h2>Who this guide is for</h2><p>People using spreadsheets for everyday life: tracking bills they have paid, monitoring club fees, planning a family trip or comparing supermarket spending. It is suitable for beginners; you do not need to learn programming or share a real financial spreadsheet. Our formula is for a single condition. If your task involves invoice reconciliation, complex tax or a substantial budget, additional checks are necessary.</p><h2>Step 1: Say the result you want in ordinary language</h2><p>Example: “I want to know the total of bills marked Paid.” Decide which cases count before asking for a formula. Should a refund be deducted? Should Pending be excluded? If the label is “Part paid,” will it count? For now, our rule is simple: sum amounts on rows whose status is Paid, with refunds as negative figures. Blank amounts remain unresolved rather than being assumed to be known zero balances.</p><h2>Step 2: Build your own miniature test sheet</h2><p>Open a blank workbook in your spreadsheet application. Add the following made-up data:</p><table><thead><tr><th>Cell row</th><th>A: Status</th><th>B: Amount</th></tr></thead><tbody><tr><td>1</td><td>Status</td><td>Amount</td></tr><tr><td>2</td><td>Paid</td><td>40</td></tr><tr><td>3</td><td>Pending</td><td>25</td></tr><tr><td>4</td><td>Paid</td><td>10</td></tr></tbody></table><p>For this example, all values are pounds and numeric. Don't type the £ sign into the raw amount field: you can choose a currency display format separately. Write down the expected answer before asking AI: £40 + £10 = £50, not £75.</p><h2>Step 3: Ask AI to write and explain the formula</h2><p>Copy and paste:</p><p>&gt; I use [Excel / Google Sheets]. My test sheet has A1=Status, B1=Amount; A2=Paid B2=40, A3=Pending B3=25, A4=Paid B4=10. Add amounts only on rows where status is Paid. Expected £50. Amounts are numeric; negative figures may be refunds. Give one formula, explain each input and tell me what happens if a status has extra spaces or an amount is blank. Use these exact cell ranges, don't modify my original data, and don't invent any other columns.</p><p>Check one possible answer against <a href=\"https://support.microsoft.com/en-gb/excel/functions/sumif-function\">official Excel SUMIF syntax</a> or <a href=\"https://support.google.com/docs/answer/3093583?hl=en\">Google Sheets SUMIF syntax</a>:</p><p>=SUMIF(A2:A4,\"Paid\",B2:B4)</p><p>A2:A4 tells the sheet which labels to check, \"Paid\" states the condition, B2:B4 identifies the matching amounts to add. Put the formula in D2 so it does not overwrite A or B. If you receive an elaborate formula involving hidden sheets or unknown columns, do not use it.</p><p>If your app uses a different list separator or language setting, its formula syntax may differ. Ask for the same formula in the app's actual locale and check the official reference.</p><h2>Step 4: Run one change at a time</h2><p>The initial output should be 50. If it is 75, the formula likely summed everything instead of filtering. If it is 10 or 40, inspect range alignment and status values. If there is an error, check the quotation marks, commas or application settings.</p><p>Now try these tests one at a time, returning to the original numbers after each test.</p><table><thead><tr><th>Test in original 3-row sheet</th><th>Expected</th><th>What it checks</th></tr></thead><tbody><tr><td>Change A3 to Paid</td><td>£75</td><td>Pending was correctly excluded before</td></tr><tr><td>Change B4 from 10 to -10</td><td>£30</td><td>Negative refund is accounted for</td></tr><tr><td>Change A4 to Pending</td><td>£40</td><td>Matching status drives inclusion</td></tr><tr><td>Delete B4, leaving A4 Paid</td><td>£40 subtotal; missing amount flagged separately</td><td>Total alone cannot tell you whether data is complete</td></tr></tbody></table><p>The last result is a subtotal of known numbers, not proof the full financial total is £40. Make a visible note “Paid item: amount missing.” Do not label the final bill total as settled.</p><h2>Step 5: Make consistent labels and values</h2><p>A label copied from another source might contain a space before or after it. For imported data, add a helper column C with C1 as Clean status and C2 as =TRIM(A2), then fill C3 and C4. Use:</p><p>=SUMIF(C2:C4,\"Paid\",B2:B4)</p><p>Use this only if you want to ignore ordinary extra spaces. Both <a href=\"https://support.google.com/docs/answer/3094140?hl=en\">Google Sheets TRIM</a> and <a href=\"https://support.microsoft.com/en-us/excel/functions/trim-function\">Excel TRIM</a> explain that ordinary spaces can be removed, but non-breaking spaces are not automatically handled. Some Google Sheets entry methods trim spaces automatically. Try a fictional imported value if necessary, and verify what the sheet actually contains.</p><p>The simple SUMIF formula is not a case-sensitive text-match solution. If Paid and paid must mean different things, specify that new business rule explicitly and ask for a suitable formula, then retest it with a known correct answer.</p><p>If an imported amount is text rather than numeric or contains an error, investigate and convert only a copy after confirming the intended currency format. Never silently change unknown amounts to zero. Mixed currencies should be kept separate unless you intentionally convert with a verified exchange rate/date.</p><h2>Step 6: Apply the formula gradually to the real file</h2><p>First make a private backup. Paste the tested formula into a separate total cell in a working copy, adjust both ranges together, and manually calculate a sample of the real rows without sending them to AI. If you add more data later, check the formula includes the newest row. Inspect any blanks, duplicates and unexpected labels.</p><p>For example, if you later add row 5 “Paid, 30”, the original fixed ranges A2:A4 and B2:B4 do not include it. Extend both to row 5; the correct fictional total is now £80. If you insert a new row elsewhere, check the recalculated ranges rather than assuming the spreadsheet has handled it the way you intended.</p><h2>Practice scenario: family trip budget</h2><p>Suppose the £40 row is a paid train ticket, £25 pending is a meal estimate and £10 paid is parking. The paid total is £50, and the meal estimate should not count as paid expenditure. If you want to track *all planned* spending, £75 is relevant — but that is a separate question. Create a different cell for all planned costs rather than changing the Paid definition halfway through. The two totals help you understand what has actually left your account versus what you expect to spend.</p><h2>Common mistakes</h2><ol><li>Selecting the wrong range or allowing condition and amount rows to drift apart.</li><li>Assuming every displayed £ amount is a numeric cell.</li><li>Changing original records without preserving a backup.</li><li>Treating blank amounts as confirmed zero or excluding refunds blindly.</li><li>Forgetting newly added rows.</li><li>Giving AI a real budget sheet when a three-row example suffices.</li></ol><h2>Checklist</h2><ol><li>[ ] Expected test answer known before asking AI.</li><li>[ ] Formula inputs and destination cell understood.</li><li>[ ] Starting £50 and at least three changed-row tests checked manually.</li><li>[ ] Unknown amounts, negative values and unexpected labels handled deliberately.</li><li>[ ] Real file backed up; matching ranges, currency and newly added rows checked.</li><li>[ ] No private identifiers shared with the assistant.</li></ol><h2>Useful English</h2><ul><li>Formula: instruction that performs a calculation in a cell.</li><li>Range: a group of spreadsheet cells, such as A2:A4.</li><li>Criterion: the single condition to match.</li><li>Refund: money returned, represented here by a negative amount.</li><li>Numeric value: a value stored as a number, not text.</li><li>“Show me the expected result for these three rows.” — a useful verification prompt.</li></ul><h2>Related guides</h2><ul><li><a href=\"/education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">Find out why your spreadsheet total does not match, with ChatGPT</a></li><li><a href=\"/education/topics/ai-and-tech/spot-scams/\">Spot scam texts, emails and calls, including AI fakes</a></li><li><a href=\"/education/topics/ai-and-tech/ai-for-everyday-life/\">AI for everyday tasks: 10 prompts to try</a></li></ul><h2>Official sources</h2><p>Opened/read on 23 Dec 2026: <a href=\"https://support.google.com/docs/answer/3093583?hl=en\">Google Sheets SUMIF</a>, <a href=\"https://support.microsoft.com/en-gb/excel/functions/sumif-function\">Microsoft Excel SUMIF</a>, <a href=\"https://support.google.com/docs/answer/3094140?hl=en\">Google Sheets TRIM</a> and <a href=\"https://support.microsoft.com/en-us/excel/functions/trim-function\">Microsoft Excel TRIM</a>.</p><p>Create the three-row sheet now, calculate the answer yourself, then ask AI for the formula. No real household data needed.</p>",
+   "faqs": [
+    {
+     "q": "Can I just paste the formula from AI?",
+     "a": "Use a blank test workbook first and check it against the formula's official documentation. Do not paste unknown formulas into sensitive files."
+    },
+    {
+     "q": "What if my answer is £75 instead of £50?",
+     "a": "You may be adding all amounts, including Pending. Check the condition and references."
+    },
+    {
+     "q": "Why does a label not match Paid?",
+     "a": "It might be differently written, contain extra characters, or have been imported with hidden spaces. Use a helper column and test the original and cleaned labels."
+    },
+    {
+     "q": "Why do I have to check blank values?",
+     "a": "A partial sum may still look plausible. A missing amount is not proof that the bill was zero."
+    },
+    {
+     "q": "Does this work with complicated accounting?",
+     "a": "It checks one simple rule and builds confidence in your method. It does not prove every possible case is covered. More complex financial work requires more tests and independent review."
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+     "label": "Find out why your spreadsheet total does not match, with ChatGPT"
+    },
+    {
+     "path": "topics/ai-and-tech/spot-scams/",
+     "label": "Spot scam texts, emails and calls, including AI fakes"
+    },
+    {
+     "path": "topics/ai-and-tech/ai-for-everyday-life/",
+     "label": "AI for everyday tasks: 10 prompts to try"
+    }
+   ]
+  },
+  "zh": {
+   "title": "用 AI 寫試算表公式：先用三行實測",
+   "description": "AI 幫你寫 Excel、Google Sheets 公式後點驗算？用三行假數據試 SUMIF，附空白、退款、錯誤範圍處理方法。",
+   "h1": "用 AI 寫試算表公式：先用三行實測",
+   "lead": "AI 可以幫你寫 Excel、Google Sheets 公式，但公式睇落合理唔等於計啱；可能計錯行或漏咗金額。先開個空白測試檔，自己整三行假數據同已知答案，叫 AI 解釋公式，驗算，再逐個改一行測試。結果啱先用喺真檔副本。",
+   "body_html": "<h2>重要要點</h2><ul><li>Excel 同 Google Sheets 嘅 SUMIF 係按一個條件加總：見 <a href=\"https://support.google.com/docs/answer/3093583?hl=en\">Google 官方函數指引</a>同 <a href=\"https://support.microsoft.com/en-gb/excel/functions/sumif-function\">Microsoft 官方 SUMIF</a>。</li><li>條件範圍同金額範圍要逐行對應，錯一行都可能計出似啱嘅數。</li><li>格式顯示 £ 唔代表匯入內容一定係數字。</li><li>空白可能係未知，唔係零；負數可能係退款。</li><li>唔需要上載真家庭開支同戶口資料，三行假數據已經足夠。</li></ul><h2>適合邊啲人？</h2><p>想記錄已繳水電單、興趣班費用、家庭旅行或超市消費嘅人；初學者都做到，唔需要寫程式。例子只係測單一條件，唔等於審核複雜財務、報稅或對數。</p><h2>第一步：用日常語言講清楚想計乜</h2><blockquote><p>「計總共畀咗幾多帳單錢。」先定清楚退款需唔需要扣除、未付款 Pending 要唔要計、部分付款 Part paid 點定義。例題只加標示 Paid 嘅數值、退款用負數；空白係未知，唔當已確認零。</p></blockquote><h2>第二步：自己開三行測試資料</h2><p>開一份新試算表，輸入：</p><table><thead><tr><th>行</th><th>A：Status（狀態）</th><th>B：Amount（金額）</th></tr></thead><tbody><tr><td>1</td><td>Status</td><td>Amount</td></tr><tr><td>2</td><td>Paid</td><td>40</td></tr><tr><td>3</td><td>Pending</td><td>25</td></tr><tr><td>4</td><td>Paid</td><td>10</td></tr></tbody></table><p>例題係英鎊數字，先唔好將 £ 符號當文字一齊輸入，可另選貨幣格式顯示。未問 AI 前自己計：£40 + £10＝£50，並非 £75。</p><h2>第三步：叫 AI 寫同解釋公式</h2><p>複製 Prompt：</p><p>&gt; 我用［Excel／Google Sheets］。A1=Status，B1=Amount；A2=Paid B2=40，A3=Pending B3=25，A4=Paid B4=10。淨係加 Paid 嘅金額，預計 £50。金額係數字，負數可能係退款。請畀一條公式，解釋每個參數，講埋標籤有多餘空格或金額空白點處理。用呢個範圍，唔好改原數據或作其他欄。</p><p>對照 <a href=\"https://support.microsoft.com/en-gb/excel/functions/sumif-function\">Excel 官方 SUMIF</a>或 <a href=\"https://support.google.com/docs/answer/3093583?hl=en\">Google Sheets SUMIF</a>：</p><p>=SUMIF(A2:A4,\"Paid\",B2:B4)</p><p>A2:A4 係要查嘅狀態，\"Paid\" 係條件，B2:B4 係同一行要加嘅金額。放公式喺 D2 唔會覆蓋 A、B 欄。如果 AI 畀你一堆唔識嘅工作表同欄位，唔好照用。地區及語言設定有機會影響參數分隔符號；問 AI 畀你實際地區格式，再對官方說明。</p><h2>第四步：每次只改一項測試</h2><p>初始應該係 50。如果出 75，可能冇揀 Paid；得 10 或 40 就查範圍、標籤。錯誤訊息則先查看引號、逗號同設定。</p><p>每次測完以下情況先回復初始資料：</p><table><thead><tr><th>修改</th><th>預期</th><th>測試目的</th></tr></thead><tbody><tr><td>A3 改 Paid</td><td>£75</td><td>確認本來排除 Pending</td></tr><tr><td>B4 由 10 改 -10</td><td>£30</td><td>有冇扣退款</td></tr><tr><td>A4 改 Pending</td><td>£40</td><td>有冇按狀態加</td></tr><tr><td>刪 B4、A4 保持 Paid</td><td>已知小計 £40；另標示金額未知</td><td>總數唔會證明數據齊</td></tr></tbody></table><p>最後只係已知數字小計，唔可以斷定真總額 £40。另加可見備註「Paid 有項金額空白」。</p><h2>第五步：統一標籤同數值</h2><p>從其他檔案匯入嘅標籤可能左右多咗空格。新增 C 欄，C1=Clean status，C2 輸入 =TRIM(A2)，向下填 C3、C4。再計：</p><p>=SUMIF(C2:C4,\"Paid\",B2:B4)</p><p>只適用於你想忽略普通多餘空格嘅情況；<a href=\"https://support.google.com/docs/answer/3094140?hl=en\">Google TRIM</a>同 <a href=\"https://support.microsoft.com/en-us/excel/functions/trim-function\">Excel TRIM</a>都提醒普通空格同 non-breaking space（不換行空格）處理有異，後者唔會自動移除。Google Sheets 部分輸入方式本身會處理多餘空格，可用假匯入例子測實際資料。</p><p>SUMIF 流程唔係用嚟區分大細寫。如果 Paid 同 paid 要視為唔同，清楚交代新規則、要合適公式兼重新驗算。如果金額其實係文字或者有錯誤，查清格式、用副本轉換，唔好將未知默默變成零。不同貨幣分開計；有需要換算先選已核實匯率同日期。</p><h2>第六步：逐步用落真檔</h2><p>先備份私人原檔，用已測公式喺工作副本獨立儲存格計，兩個範圍一齊調整。手動抽查真資料幾行，唔使上載畀 AI。之後新增資料要查範圍，睇有冇空白、重複、奇怪標籤。</p><p>例：第 5 行新增 Paid、30，原本 A2:A4、B2:B4 唔包括；兩邊延至第 5 行，假例子新總數應該 £80。插新行亦要睇公式實際有冇相應更新。</p><h2>生活例題：家庭旅行預算</h2><p>£40 係已付火車飛、£25 係未付預計餐費、£10 係已付泊車費。已付款 £50，但預算所有預計開支係 £75。兩個唔同概念，開兩個獨立小計，唔好中途改 Paid 定義。咁就可以分清已經畀咗嘅錢同預期開支。</p><h2>常見錯誤</h2><ol><li>條件、金額範圍對唔齊。</li><li>將顯示 £ 嘅文字當數字。</li><li>冇備份就改原始紀錄。</li><li>空白當確認零，或者盲目排除負數退款。</li><li>新增行未納入總數。</li><li>本來三行假數已夠，卻上載真實預算。</li></ol><h2>清單</h2><ol><li>[ ] 問 AI 前知道測試答案。</li><li>[ ] 公式參數同放邊格清楚。</li><li>[ ] 初始 £50 同至少三個改行測試已手動核對。</li><li>[ ] 空白、退款、奇怪標籤有處理方式。</li><li>[ ] 真檔已備份、同一貨幣同範圍核對，新增行未漏。</li><li>[ ] 冇分享身份資料。</li></ol><h2>實用英文</h2><ul><li>Formula：計算公式。</li><li>Range：儲存格範圍，例如 A2:A4。</li><li>Criterion：一個條件。</li><li>Refund：退款，呢度用負數。</li><li>Numeric value：數字而非文字。</li><li>Show me the expected result for these three rows.：展示三行預期結果。</li></ul><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">用 ChatGPT 搵出試算表總數對唔到嘅原因</a></li><li><a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）</a></li><li><a href=\"/education/zh/topics/ai-and-tech/ai-for-everyday-life/\">用 AI 處理日常：10 個即用提示</a></li></ul><h2>官方資料</h2><p>2026 年 12 月 23 日已打開及閱讀：<a href=\"https://support.google.com/docs/answer/3093583?hl=en\">Google SUMIF</a>、<a href=\"https://support.microsoft.com/en-gb/excel/functions/sumif-function\">Excel SUMIF</a>、<a href=\"https://support.google.com/docs/answer/3094140?hl=en\">Google TRIM</a>、<a href=\"https://support.microsoft.com/en-us/excel/functions/trim-function\">Excel TRIM</a>。</p><p>即刻做三行測試表，先人手計答案，再問 AI 公式，毋須提供真家庭資料。</p>",
+   "faqs": [
+    {
+     "q": "可唔可以即刻貼 AI 公式？",
+     "a": "先喺空白檔測，再對官方說明，唔好貼不明公式入敏感檔。"
+    },
+    {
+     "q": "點解出 £75 而唔係 £50？",
+     "a": "可能加晒所有金額，查 Pending 有冇排除、範圍啱唔啱。"
+    },
+    {
+     "q": "點解標籤 Paid 對唔到？",
+     "a": "可能寫法唔同、夾咗其他字或空格。用輔助欄測原始同已清理標籤。"
+    },
+    {
+     "q": "空白有乜咁重要？",
+     "a": "小計睇落可能合理，但欠金額唔等於零。"
+    },
+    {
+     "q": "複雜會計都用呢個？",
+     "a": "只係學單一條件嘅驗算方法，複雜財務需要更多測試同獨立覆核。"
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+     "label": "用 ChatGPT 搵出試算表總數對唔到嘅原因"
+    },
+    {
+     "path": "topics/ai-and-tech/spot-scams/",
+     "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+    },
+    {
+     "path": "topics/ai-and-tech/ai-for-everyday-life/",
+     "label": "用 AI 處理日常：10 個即用提示"
+    }
+   ]
+  }
+ }
+}

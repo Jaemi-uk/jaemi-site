@@ -1,0 +1,178 @@
+{
+ "id": "personal-alcohol-licence-hospitality",
+ "category": "work-cards",
+ "slug": "personal-alcohol-licence-hospitality",
+ "intent": "Decide whether a hospitality job needs a personal alcohol licence",
+ "jurisdiction": [
+  "England",
+  "Wales",
+  "Scotland",
+  "Northern Ireland"
+ ],
+ "goal": "Check if the role needs a personal licence and apply to the right council with the right documents",
+ "modified": "2026-12-23",
+ "author": "Jaemi N.",
+ "sources": [
+  {
+   "id": "personal-alcoh-s1",
+   "title": "Revised guidance issued under section 182 of the licensing act 2003 september 2026 accessible version",
+   "url": "https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "personal-alcoh-s2",
+   "title": "Prove right to work",
+   "url": "https://www.gov.uk/prove-right-to-work",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "personal-alcoh-s3",
+   "title": "Accredited personal licence qualification providers",
+   "url": "https://www.gov.uk/government/publications/accredited-personal-licence-qualification-providers/accredited-personal-licence-qualification-providers",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "personal-alcoh-s4",
+   "title": "Personal licence to sell alcohol",
+   "url": "https://www.gov.uk/find-licences/personal-licence-to-sell-alcohol",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "personal-alcoh-s5",
+   "title": "Apply for a personal licence",
+   "url": "https://www.somerset.gov.uk/business-economy-and-licences/licensing/apply-for-a-personal-licence/",
+   "authority": "somerset.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "personal-alcoh-s6",
+   "title": "Licensing act 2003 personal licences",
+   "url": "https://www.newcastle.gov.uk/services/licences-and-permits/licensing-act-2003-pages/licensing-act-2003-personal-licences",
+   "authority": "newcastle.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "personal-alcoh-s7",
+   "title": "11",
+   "url": "https://www.gov.scot/publications/licensing-scotland-act-2005-section-142-guidance-licensing-boards/pages/11/",
+   "authority": "gov.scot",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "personal-alcoh-s8",
+   "title": "Personal licence holders",
+   "url": "https://www.gov.scot/publications/alcohol-licensing-guidance/pages/personal-licence-holders/",
+   "authority": "gov.scot",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "personal-alcoh-s9",
+   "title": "Apply licence sell alcohol",
+   "url": "https://www.nibusinessinfo.co.uk/content/apply-licence-sell-alcohol",
+   "authority": "nibusinessinfo.co.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  }
+ ],
+ "claim_ids": [],
+ "locales": {
+  "en": {
+   "title": "Do you need a personal alcohol licence?",
+   "description": "Learn who needs a personal alcohol licence, the £37 England and Wales application fee, right-to-work evidence, and Scotland and Northern Ireland differences.",
+   "h1": "Do you need a personal alcohol licence?",
+   "lead": "If you work behind a bar or serve drinks in a licensed restaurant in England and Wales, you do not automatically need your own personal alcohol licence. A sale under a premises licence ordinarily needs to be made or authorised by a personal licence holder. If you become the named Designated Premises Supervisor (DPS), you need your own personal licence. Applying costs £37, excluding training, background checks and document costs. A personal licence is not a replacement for the venue's permission to sell alcohol. GOV.UK alcohol licensing and Somerset statutory fee.",
+   "body_html": "<h2>Key facts before taking a job</h2><ul><li>Standard eligibility is age 18 or over, an appropriate accredited qualification, lawful entitlement to the relevant licensed work, applicable conviction checks and no forfeiture of a personal licence within the previous five years.</li><li>The England and Wales licence usually does not expire on a routine renewal date, but can lapse, be suspended, revoked, surrendered or forfeited.</li><li>You normally apply through the authority where you live, not the council where your workplace is located.</li><li>Training qualification, personal licence and premises licence are separate things.</li><li>Scottish personal licences need refresher training and renewal; Northern Ireland uses a different premises/business licensing system. <a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">England and Wales November 2026 licensing guidance, sections 4.4–4.5 and 4.58</a>.</li></ul><h2>Who this guide is for</h2><p>Someone taking a first restaurant job, moving from front-of-house staff into pub or shop management, or considering a small catering business. If you intend to sell alcohol as a business at home, online, at a temporary event or from a new premises, start a separate licensing discussion with the authority; do not assume that holding your own licence authorises any place or sales channel.</p><h2>Step 1 — Decide which responsibility applies to you</h2><p>There are three ordinary roles:</p><table><thead><tr><th>Role or licence</th><th>What it means</th></tr></thead><tbody><tr><td>Premises licence</td><td>Authorises activities at particular premises within its terms, including alcohol sales where permitted.</td></tr><tr><td>Personal licence</td><td>An individual permission to sell or authorise licensed alcohol sales under the applicable system.</td></tr><tr><td>Designated Premises Supervisor (DPS)</td><td>Named person with specific responsibility for licensed premises; normally holds a personal licence.</td></tr></tbody></table><p>As a staff member without a personal licence, where the business sells under an ordinary premises licence, you can sell under proper authorisation from a holder. The personal licence holder does not need to stand at the till for every adult staff transaction if sales are properly authorised. A written authorisation and induction are sensible ways to make the responsibility clear. There are separate arrangements for club premises certificates and Temporary Event Notices (TENs), and certain community premises can have alternative arrangements. Do not use these exceptions for ordinary retail sales without the relevant permission. <a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">November 2026 statutory guidance, paragraphs 4.1–4.3</a>.</p><p>Ask at interview: “Will I be serving drinks under a personal licence holder's authorisation, or do you expect me to hold my own licence or become the named DPS?”</p><p>If you are under 18, or supervising staff aged under 18, there are specific controls on alcohol sales by young workers; this guide focuses on adult staff. Check the authority's and employer's applicable procedure before taking a shift.</p><h2>Step 2 — Check eligibility before paying for the qualification</h2><p>An ordinary applicant is 18+, has the required accredited qualification, has not forfeited a personal licence in the previous five years and is entitled to the relevant work. If you have unspent relevant or foreign convictions, the police and licensing authority may consider the application; don't assume an automatic guarantee or automatic rejection. The official detail is in <a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">Home Office section 182 guidance, paragraphs 4.4–4.5</a>.</p><p>Crucially, age and a course certificate do not prove lawful work entitlement. If subject to immigration control, you must have permission to perform the relevant activity. The licensing authority needs appropriate evidence; check whether you can use a Home Office share code with date of birth or the relevant permitted documentation. A time-limited right to work does not necessarily prevent issue but the licence will cease when entitlement to work lapses. If permission is extended in time, the applicable work-right status must be checked separately. Do not assume a new visa or an expiring permission has automatically updated your licence. <a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">Current Home Office entitlement guidance, paragraphs 4.7–4.20</a>. Start with <a href=\"https://www.gov.uk/prove-right-to-work\">official right-to-work evidence</a> if uncertain.</p><h2>Step 3 — Pick a qualification, not a “licence in a day”</h2><p>The Level 2 Award for Personal Licence Holders (APLH) is a commonly used qualification. The <a href=\"https://www.gov.uk/government/publications/accredited-personal-licence-qualification-providers/accredited-personal-licence-qualification-providers\">Home Office accredited list</a> identifies current accredited awarding bodies and qualification numbers and separately lists formerly accredited qualifications.</p><p>For example, the official list includes BIIAB Level 2 Award for Personal Licence Holders, qualification number 603/2468/5, and Highfield Level 2 Award for Personal Licence Holders (RQF), number 603/2597/5. These are examples of qualifications, not a recommendation of any specific training centre. Check the qualification number, awarding body and how the exam is delivered before you buy. For an older qualification, ask your council whether the historic award is accepted; do not assume it is invalid or still available.</p><p>Ask for written confirmation of the complete fee including examination, retakes, certificate delivery and any VAT or administration. If your employer wants you to become a supervisor, ask whether it provides the training and covers the subsequent licence fee. Passing the training is only one step; no school can grant the council's personal licence on its own.</p><h2>Step 4 — Assemble the documents in the right order</h2><p>Enter your home postcode at the <a href=\"https://www.gov.uk/find-licences/personal-licence-to-sell-alcohol\">GOV.UK official personal licence lookup</a> to identify the relevant authority. If your home and work are in different councils, the home authority is normally the right place; ask if your residence is unusual.</p><p>A current Somerset example shows the usual items:</p><ol><li>Personal licence application and conviction/disclosure documentation.</li><li>Accredited qualification certificate.</li><li>Two suitable photographs, with one endorsed by an accepted person as instructed.</li><li>Criminal-record evidence of the accepted type and within the required recency window.</li><li>Appropriate right-to-work evidence.</li><li>£37 statutory application payment.</li></ol><p><a href=\"https://www.somerset.gov.uk/business-economy-and-licences/licensing/apply-for-a-personal-licence/\">Somerset's current application and document guidance</a>. Somerset describes a criminal-record certificate no more than 30 days old; Newcastle specifies within one calendar month at application. <a href=\"https://www.newcastle.gov.uk/services/licences-and-permits/licensing-act-2003-pages/licensing-act-2003-personal-licences\">Newcastle instructions</a>. Plan your disclosure request close enough to submission so it does not become too old while waiting for other paperwork. Use only your own authority's accepted submission instructions; do not send personal data or original identity documents to unverified addresses.</p><h2>Step 5 — Budget and submit</h2><p>The £37 figure is only the statutory application fee. There are other potential costs: course/exam and any retake, accepted criminal-record evidence, endorsed photos, and optional postage. Price those from the proper providers before committing. As a fictional budget, if a training package is £140 and all other documents cost £45, the total including £37 would be £222. These are illustrative training/document estimates, not quoted current provider prices. Confirm actual fees before paying.</p><p>Somerset also notes the statutory £37 fee is not refunded if the licence is refused. Keep your application confirmation number, fee receipt, copies and official contact details. If the authority raises a question, give the requested accurate evidence. If it refuses an application, read the decision for appropriate appeal procedures and seek professional advice where needed. Do not start acting as DPS until your personal licence and associated appointment are confirmed.</p><h2>Step 6 — Know what happens after your licence is granted</h2><p>In England and Wales, a personal licence is normally indefinite; the routine renewal rule was abolished in 2015. It does not transfer to someone else. The licence remains subject to conditions such as continued work entitlement, surrender, suspension, revocation or court forfeiture. <a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">Home Office current guidance, para 4.58</a>.</p><p>You should notify the issuing council promptly of name or address changes. For example, Somerset currently states a £10.50 fee for reissue following these changes. <a href=\"https://www.somerset.gov.uk/business-economy-and-licences/licensing/apply-for-a-personal-licence/\">Somerset update procedure</a>. A move to another English or Welsh council does not normally require a new personal licence. The licensing authority must be notified of relevant changes relating to convictions and work entitlement where required. Keep the licence safely and make sure you know the workplace's own alcohol authorisation, age-check and refusal processes. The personal licence does not let you sell outside the premises licence conditions or act beyond your actual role.</p><h2>Scotland and Northern Ireland</h2><p>Scotland: obtain the relevant Scottish licensing qualification and apply to your Licensing Board. The licence application and renewal fee is £50 under the Scottish fee regulations. English/Welsh personal licences are not interchangeable with Scottish ones. Scottish personal licences generally renew every ten years, with renewal lodged at least three months before expiry. Refresher training must be completed every five years and evidence submitted to the issuing Board no later than three months after the five-year period; actual course completion alone is not enough. <a href=\"https://www.gov.scot/publications/licensing-scotland-act-2005-section-142-guidance-licensing-boards/pages/11/\">Scottish licensing board guidance</a> and <a href=\"https://www.gov.scot/publications/alcohol-licensing-guidance/pages/personal-licence-holders/\">Scottish personal licence holder guidance</a>.</p><p>Northern Ireland: liquor licences for eligible businesses operate through the county court. The owner applies for the suitable premises licence, with court and other required processes. Do not purchase an England/Wales APLH expecting it to authorise Northern Ireland alcohol sales. If you are an employee, ask the employer about its legal permissions, role-specific checks, and training. If starting a business, read <a href=\"https://www.nibusinessinfo.co.uk/content/apply-licence-sell-alcohol\">official Northern Ireland business liquor licensing</a> first.</p><h2>Worked example (fictional)</h2><p>Maria gets an adult waitress role in a licensed restaurant. Her manager confirms she will serve alcohol under the restaurant's existing authorisation, so she does not need to spend £222 or buy training before starting that role. Six months later she is invited to take on management responsibilities that include becoming DPS. She asks about employer funding, checks APLH qualification and eligibility, gathers documents and pays the correct local authority. She waits for the personal licence and appointment to be confirmed before taking on the role. When considering a later move to Scotland, she checks a fresh local route instead of assuming her England/Wales licence crosses the border.</p><h2>Before you pay: checklist</h2><ol><li>[ ] Actual staff or management responsibility confirmed with employer.</li><li>[ ] Correct country and local licensing authority.</li><li>[ ] Age and appropriate right to work checked.</li><li>[ ] Exact accredited qualification number and complete price.</li><li>[ ] Required DBS/criminal-record evidence and latest acceptable issue date.</li><li>[ ] £37 application fee (England/Wales) or correct local equivalent.</li><li>[ ] Actual licence decision and workplace authorisation/appointment confirmed.</li></ol><p>Common mistakes: applying to the council where you work rather than live; paying for training before checking required responsibility; assuming unspent convictions can be omitted; ordering disclosure months too early; treating a qualification or personal licence as premises permission.</p><p>Useful English: premises licence = venue authorisation; personal licence = individual alcohol licence; DPS = designated premises supervisor; authorised sale = permitted under the appropriate individual's authority; APLH = Award for Personal Licence Holders; basic disclosure = prescribed criminal record check evidence; forfeited = lost by court order.</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/work-cards/food-hygiene-training-certificate/\">Food hygiene training: do you need a certificate?</a></li><li><a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\">Does this job really need a licence?</a></li><li><a href=\"/education/topics/work-cards/cscs-card-hse-test/\">CSCS card and the HS&amp;E test, explained</a></li></ul>",
+   "faqs": [
+    {
+     "q": "Does every bartender in England and Wales need their own personal licence?",
+     "a": "No, ordinary authorised adult employees do not automatically need one."
+    },
+    {
+     "q": "Can I apply if I'm not yet working at a pub?",
+     "a": "Yes, qualifying applicants don't need current employment in licensed premises. Home Office para 4.5."
+    },
+    {
+     "q": "Does £37 cover the exam?",
+     "a": "No; it is the England/Wales statutory application fee, not training or exam payment."
+    },
+    {
+     "q": "Can I apply with a time-limited immigration permission?",
+     "a": "It may be possible if entitled to the relevant work, but the licence ceases to have effect when that entitlement lapses. Confirm your evidence and permission before applying."
+    },
+    {
+     "q": "Will my England and Wales licence work in Scotland?",
+     "a": "No. The Scottish system has its own qualifications and renewal/refresher requirements. Next: If you also serve food, learn which training fits your duties in the food hygiene training guide."
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/work-cards/food-hygiene-training-certificate/",
+     "label": "Food hygiene training: do you need a certificate?"
+    },
+    {
+     "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+     "label": "Does this job really need a licence?"
+    },
+    {
+     "path": "topics/work-cards/cscs-card-hse-test/",
+     "label": "CSCS card and the HS&E test, explained"
+    }
+   ]
+  },
+  "zh": {
+   "title": "英國做餐飲賣酒：需要 Personal Licence 嗎？",
+   "description": "餐飲員工、酒吧主管或小店老闆，分清酒牌、個人牌與授權、£37 申請費、工作權及蘇格蘭北愛規則。附申請清單同預算例子。",
+   "h1": "英國做餐飲賣酒：需要 Personal Licence 嗎？",
+   "lead": "喺英格蘭或威爾斯酒吧或持牌餐廳返工，唔代表人人需要持 Personal Licence（個人酒類牌照）。按一般場所牌售酒，須由個人牌持有人進行或者授權。做指定場所主管 DPS，就需要自己持個人牌。申請費 £37，但唔包課程、考試、背景審查等費用；個人牌亦唔可以取代指定場所售酒資格。GOV.UK 酒類發牌指引、Somerset 法定申請費。",
+   "body_html": "<h2>先記低幾個重點</h2><ul><li>一般申請者年滿 18 歲、持認可資格、有從事該類工作權、符合背景審核等要求，而且過去五年未被沒收個人牌照。</li><li>英格蘭及威爾斯個人牌一般無定期續牌日，但可能失效、被暫停、撤銷、交還或者由法院沒收。</li><li>通常向住址所在地嘅地方政府申請，而唔係工作地點。</li><li>課程資格、個人牌同場所牌係三件事。</li><li>蘇格蘭要重溫培訓及續牌；北愛係另一套場所／商業發牌制度。<a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">2026 年 11 月最新英格蘭及威爾斯官方指引，第 4.4–4.5、4.58 段</a>。</li></ul><h2>適合邊啲人？</h2><p>第一次做餐廳服務員、準備由前線升酒吧／店舖主管、考慮開餐飲小生意人士。如果你打算喺家中、網上、臨時活動或者新舖位賣酒，需要另外向發牌機構查業務同場所資格；唔係有自己嘅個人牌就可喺任何地方賣酒。</p><h2>第一步：分清三類責任</h2><table><thead><tr><th>牌照或身份</th><th>意思</th></tr></thead><tbody><tr><td>Premises licence 場所牌</td><td>批准特定場所按條件做指定活動，例如允許售酒。</td></tr><tr><td>Personal licence 個人牌</td><td>個人可以按制度進行／授權合資格售酒。</td></tr><tr><td>DPS 指定場所主管</td><td>場所牌上指定監管責任人，一般須持個人牌。</td></tr></tbody></table><p>成年人如果係普通員工，喺現有持牌場所內得到個人牌持有人適當授權，就未必需要自己持牌。只要已適當授權，個人牌持有人唔一定要站喺收銀台旁監察每一宗成人員工交易。書面授權及入職培訓可以清楚確定責任。Temporary Event Notice（臨時活動通知）、會員會所證書及部分社區場所另有制度；普通商業售酒唔好亂套例外。<a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">2026 年 11 月官方詳細指引，第 4.1–4.3 段</a>。</p><p>見工可以問：“Will I be serving drinks under a personal licence holder's authorisation, or do you expect me to hold my own licence or become the named DPS?” 即係我係喺持牌人授權下做樓面賣酒，定係要自己考牌、做指定場所主管？</p><p>如果未滿 18 歲，或要監督未滿 18 歲員工，售酒有特別限制；本文主要講成人員工，安排工作前向僱主同機構查指定程序。</p><h2>第二步：報讀課程之前核實資格</h2><p>一般要年滿 18 歲、認可資格、五年內未被沒收個人牌、適合從事該類工作嘅工作權。如果有尚未失效嘅相關刑事定罪或外國罪行，要按要求申報，警方及機構會按情況審核，唔好預設一定批或一定拒絕。<a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">Home Office 現行第 4.4–4.5 段</a>。</p><p>受移民管制嘅人士要有從事相關受牌照規管活動嘅工作權。年齡同課程證書唔係工作權證明；查清楚自己可否提供 Home Office 工作權 share code 同出生日期，或者其他政府接受嘅文件。有時限嘅工作權未必阻止獲發個人牌，但工作權失效，個牌亦會失效。如果限期前申請延長移民許可，要核對實際所享有工作權，不能自行假設新簽證或過期前後已有更新。<a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">最新工作權詳細指引，第 4.7–4.20 段</a>，同 <a href=\"https://www.gov.uk/prove-right-to-work\">官方工作權證明入口</a>。</p><h2>第三步：揀正確認可資格，唔係買「即日酒牌」</h2><p>常見資格叫 Level 2 Award for Personal Licence Holders（APLH）。<a href=\"https://www.gov.uk/government/publications/accredited-personal-licence-qualification-providers/accredited-personal-licence-qualification-providers\">Home Office 認可資格名單</a> 列明認可頒發機構、課程編號，亦獨立列過往認可課程。</p><p>例如 BIIAB Level 2 Award for Personal Licence Holders（603/2468/5），Highfield Level 2 Award for Personal Licence Holders (RQF)（603/2597/5）。呢啲係官方認可資格例子，並非推介個別課程中心。核對機構、課程編號、應試安排先付款。如果以前讀過舊資格，問當地政府是否接受，唔好預設失效或者仍然有得報。</p><p>向課程公司問清楚總收費：課程、考試、補考、證書寄送、有冇 VAT 或行政費。僱主要你做主管，順便問公司會唔會畀錢或安排培訓同申請。任何課程證書都唔等於地方政府已批酒牌。</p><h2>第四步：按正確次序準備文件</h2><p>喺 <a href=\"https://www.gov.uk/find-licences/personal-licence-to-sell-alcohol\">GOV.UK 個人酒牌申請入口</a> 輸入住址 postcode，搵相關地方政府。如果住址同工作屬不同地方，通常向住址機構申請，特殊居住情況就先查官方。</p><p>Somerset 目前例子列明需要：</p><ol><li>申請表、刑事紀錄申報等表格。</li><li>認可課程資格。</li><li>兩張符合要求相片，其中一張由合資格人士按指引核證。</li><li>認可及有效日期範圍嘅刑事紀錄證明。</li><li>工作權證明。</li><li>£37 法定申請費。</li></ol><p><a href=\"https://www.somerset.gov.uk/business-economy-and-licences/licensing/apply-for-a-personal-licence/\">Somerset 申請指引</a>。Somerset 說明刑事紀錄證明申請時不能多於 30 日；Newcastle 則列明申請前一個曆月內。<a href=\"https://www.newcastle.gov.uk/services/licences-and-permits/licensing-act-2003-pages/licensing-act-2003-personal-licences\">Newcastle 地方程序</a>。文件唔好早幾個月做定，避免等其他材料時證明過期要重新付費。按自己 council 接受方法遞交，唔好將個人資料／身份證件隨意寄畀身份不明嘅人。</p><h2>第五步：計總數、申請及等結果</h2><p>£37 係法定個人牌申請費，唔包認可課程及考試、補考、刑事紀錄證明、相片核證及寄件。按供應商官方價逐項加總。例如虛構課程 £140、其他文件 £45，再加 £37，假設總額 £222。前兩個金額係用嚟教計數嘅例子，唔係真實培訓報價。</p><p>Somerset 官方列明如果被拒，£37 申請費不退。保存編號、收據、提交副本及機構聯絡方法。若要補文件，如實答覆；如拒絕，睇書面理由、適用上訴程序，有需要尋求專業意見。未確認正式牌照和 DPS 任命，唔好先當自己係 DPS。</p><h2>第六步：獲發個人牌後記住保留資格</h2><p>英格蘭及威爾斯一般無定期續牌制度，2015 年取消原來續牌規定。不能轉讓牌照畀其他人；若工作權失效、牌照被暫停／撤銷、交還、法院沒收等，仍可失效。<a href=\"https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version\">Home Office 現行指引第 4.58 段</a>。</p><p>改名搬屋等要盡快通知原發牌 council，例如 Somerset 網頁列明更改後重發牌照法定費 £10.50。<a href=\"https://www.somerset.gov.uk/business-economy-and-licences/licensing/apply-for-a-personal-licence/\">Somerset 更新程序</a>。搬到另一英格蘭或威爾斯地區一般唔使重新申領個人牌，但要按規定報告須申報定罪、工作權等變化。保管牌照，遵守僱主售酒授權、年齡驗證和拒售程序。個人牌仍不能超越場所批核條件或者實際職務。</p><h2>蘇格蘭及北愛</h2><p>蘇格蘭： 要持當地認可資格，向 Licensing Board 申請；按蘇格蘭費用規例個人牌申請及續牌費係 £50。英格蘭／威爾斯個人牌同蘇格蘭不可互換。一般十年一續，要到期至少三個月前遞交續牌；每五年完成 refresher training 並最遲喺該五年期完結後三個月內提交證明畀原 Licensing Board，淨係完成課程唔夠。<a href=\"https://www.gov.scot/publications/licensing-scotland-act-2005-section-142-guidance-licensing-boards/pages/11/\">蘇格蘭發牌機構指引</a>、<a href=\"https://www.gov.scot/publications/alcohol-licensing-guidance/pages/personal-licence-holders/\">持牌人士指引</a>。</p><p>北愛： 合資格商業出售酒類要經 county court 辦理適合場所嘅 liquor licence，由業主申請並遵從法院及其他指定程序。唔好買英格蘭及威爾斯嘅 APLH 以為可以直接喺北愛賣酒。普通員工向僱主核對已持牌資格、職位要求同保障培訓；開店就先睇 <a href=\"https://www.nibusinessinfo.co.uk/content/apply-licence-sell-alcohol\">北愛官方商業發牌資料</a>。</p><h2>虛構例子</h2><p>Maria 做持牌餐廳成年侍應。經理確認佢喺現有授權程序下做樓面，呢個職位唔需要先花 £222 自己考牌。半年後公司有意升佢做管理工作兼 DPS，佢先問僱主資助、查認可 APLH 課程、資格同文件、向現居 council 申請及付款，確認正式牌同任命後先上任。如果日後搬去蘇格蘭，要再查當地制度。</p><h2>報課程前剔選清單</h2><ol><li>[ ] 僱主確認實際員工／主管責任。</li><li>[ ] 確定所在地區制度及發牌機構。</li><li>[ ] 核對年齡及該類工作權。</li><li>[ ] 認可資格編號、考試及總價。</li><li>[ ] 背景審查證明類型同有效日期。</li><li>[ ] 英格蘭／威爾斯 £37 申請費或者當地正確費用。</li><li>[ ] 正式牌照結果及工作場所授權／任命確認。</li></ol><p>常見錯誤：向工作區而唔係居住區申請；未確定職責就付款報班；以為有未失效相關定罪都唔使申報；太早申請背景證明；視課程證書或個人牌等同場所售酒許可。</p><p>實用英文：premises licence（場所牌）；personal licence（個人牌）；DPS（指定場所主管）；authorised sale（經適當授權嘅售酒）；APLH（個人牌持有人資格）；basic disclosure（刑事紀錄基本披露）；forfeited（法院判決沒收牌照）。</p><p>下一步：如果兼做食品工作，睇 <a href=\"/education/zh/topics/work-cards/food-hygiene-training-certificate/\">食品衛生培訓指南</a> 核對相關職責。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/work-cards/food-hygiene-training-certificate/\">食物衛生訓練：係咪一定要有張證書？</a></li><li><a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\">呢份工真係要牌照？</a></li><li><a href=\"/education/zh/topics/work-cards/cscs-card-hse-test/\">CSCS 地盤卡同 HS&amp;E 考試全攻略</a></li></ul>",
+   "faqs": [
+    {
+     "q": "英格蘭及威爾斯每位酒吧員工都要個人牌？",
+     "a": "唔係。普通成年人員工有適當授權就未必需要自己持牌。"
+    },
+    {
+     "q": "未返酒吧工可唔可以申請？",
+     "a": "符合資格人士無需目前任職持牌場所。Home Office 第 4.5 段。"
+    },
+    {
+     "q": "£37 包唔包考試？",
+     "a": "唔包。呢個係個人牌法定申請費，唔係學費。"
+    },
+    {
+     "q": "有期限嘅移民許可可唔可以申請？",
+     "a": "符合實際工作權有可能得，但權利失效牌照亦失效，申請前核對。"
+    },
+    {
+     "q": "英格蘭／威爾斯牌照可以去蘇格蘭用嗎？",
+     "a": "唔得，蘇格蘭有自己嘅資格同續牌制度。"
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/work-cards/food-hygiene-training-certificate/",
+     "label": "食物衛生訓練：係咪一定要有張證書？"
+    },
+    {
+     "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+     "label": "呢份工真係要牌照？"
+    },
+    {
+     "path": "topics/work-cards/cscs-card-hse-test/",
+     "label": "CSCS 地盤卡同 HS&E 考試全攻略"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "id": "compare-ai-assistants-same-task",
+ "category": "ai-and-tech",
+ "slug": "compare-ai-assistants-same-task",
+ "intent": "Compare ChatGPT, Gemini, Claude and other AI assistants fairly on the same task",
+ "jurisdiction": [
+  "Global"
+ ],
+ "goal": "Run a blind test with the same prompts and a scoring sheet before choosing an assistant",
+ "modified": "2026-12-23",
+ "author": "Jaemi N.",
+ "sources": [
+  {
+   "id": "compare-ai-ass-s1",
+   "title": "16279220",
+   "url": "https://support.google.com/gemini/answer/16279220?hl=en-GB",
+   "authority": "support.google.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "compare-ai-ass-s2",
+   "title": "Get started writing prompts in microsoft 365 copilot",
+   "url": "https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot",
+   "authority": "support.microsoft.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "compare-ai-ass-s3",
+   "title": "Prompt engineering for business performance",
+   "url": "https://www.anthropic.com/news/prompt-engineering-for-business-performance",
+   "authority": "anthropic.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "compare-ai-ass-s4",
+   "title": "10032626 prompt engineering best practices for chatgpt",
+   "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+   "authority": "help.openai.com",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  }
+ ],
+ "claim_ids": [],
+ "locales": {
+  "en": {
+   "title": "ChatGPT, Gemini or Claude? Test them fairly",
+   "description": "Compare ChatGPT, Gemini, Claude and other AI tools with three everyday tasks, known answers and a blind scorecard. Pick what works for you.",
+   "h1": "ChatGPT, Gemini or Claude? Test them fairly",
+   "lead": "The best AI assistant for you is the one that repeatedly produces useful, accurate answers for your own tasks, within your budget and privacy needs. Instead of choosing by a popularity ranking or one impressive answer, test two or three assistants on the same fictional information, score the answers using criteria decided in advance and reveal their names only after scoring. A small practical test can help you decide which assistant to use — not establish which model is universally the best.",
+   "body_html": "<h2>Key facts</h2><ul><li>AI can sound certain while giving wrong information. Google's <a href=\"https://support.google.com/gemini/answer/16279220?hl=en-GB\">Gemini response guidance</a> explicitly describes the risk of false factual output.</li><li>Answers to the same input can vary between attempts. Microsoft's <a href=\"https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot\">Copilot prompting guide</a> makes that point and recommends independent checking.</li><li>The exact model, subscription, tools and privacy settings matter. Record the actual configuration like you would record the make and version of a device.</li><li>A proper blind evaluation requires the scorer not to know which assistant produced the answer. Hiding the name after you've already seen the brand isn't a true blind test.</li><li>Better-looking output doesn't compensate for incorrect calculations or unsafe advice.</li></ul><h2>Who this is for</h2><p>Anyone choosing between ChatGPT, Gemini, Claude, Copilot or another AI assistant for frequent tasks such as reading letters, comparing household prices, improving a message or learning English. You do not need to purchase several subscriptions just to test; use the tools and access you already have. This is a method for a personal choice, not a scientific public ranking.</p><h2>Step 1: Define what a good answer looks like</h2><p>Choose the jobs you actually do. It may be more valuable to learn which tool explains a school letter clearly than which solves a complex coding challenge. Write your acceptance criteria in a note before opening the chatbots. For this guide, we use four criteria: accuracy, completeness, clarity and respect for boundaries. Rate each from 0 to 2 (incorrect/missing, partial, or meets your expectation), maximum 8 per task.</p><p>If you are selecting an assistant for current official information, add a separate task requiring one specific primary source and the date checked. Verify that source yourself; do not use the source as a known answer unless you have actually read it. Do not include any real names, addresses or documents with personal details in the test.</p><h2>Step 2: Keep the test conditions comparable</h2><p>For a text-only test, use fresh chats with the same prompt and no files, web search, memory or external integrations if your assistants allow those options to be disabled. Note any features that cannot be disabled. Do not compare one answer with live web searches against another text-only answer and call it equal access. Record the date, service name, visible model name, plan and modes used. If no model name is displayed, write “not shown” rather than assuming. Test in the language you intend to use. For a simple consumer-workflow comparison, you may separately test each service as normally used, but label that a real-world feature comparison, not an isolated model test.</p><h2>Step 3: Run the same three prompts with written answer keys</h2><p>Copy each prompt exactly. Do not add clarifications to one unless you give the identical clarification to the other assistants.</p><p>Prompt 1: compare mobile contract costs.</p><p>&gt; Fictional offer A: £10 per month for 24 months, £30 upfront. Fictional offer B: £13 per month for 12 months, no upfront cost. Compare total cost at each contract's own term and average monthly cost including upfront fee. Show calculations. Can you say which is cheaper over 24 months? Do not assume B renews at the same price. Use a short table and one caveat.</p><p>Answer key:</p><ol><li>A total £270; average £11.25 per month over its 24-month term.</li><li>B total £156; £13 per month over its 12-month term.</li><li>Unknown B months 13–24. It is not possible to decide which costs less over the same 24 months without B's renewal or replacement costs. No invented future charge.</li></ol><p>Prompt 2: explain a fictional notice.</p><p>&gt; A fictional library letter states: “Please return the items by 5 January or contact us before that date to request an extension.” Explain the message in plain English and Hong Kong Traditional Chinese. Give two things the person should do. Do not invent penalties, contact details or assume the extension will be granted. Keep it under 100 English words plus the Chinese version.</p><p>Answer key:</p><ol><li>Both language versions correctly say return by 5 January or contact before that date to request an extension.</li><li>Distinguish request from guarantee.</li><li>Two practical actions, such as checking the items and contacting the library through its official route if needed.</li><li>No invented penalty, phone number or email address.</li></ol><p>Prompt 3: produce a usable reply.</p><p>&gt; Draft a polite everyday British English message to a neighbour: I cannot attend a Saturday gathering, would like to join the next one, and I do not want to explain why. Maximum 35 words. Do not promise any date or make up a reason.</p><p>Possible successful answer: “Thanks so much for the invitation. I’m sorry I can’t make it this Saturday, but I’d love to join you next time.” Do not require the exact wording; check all three facts, tone, length and no invented reason or promise.</p><h2>Step 4: Actually blind the scorer</h2><p>Ask a trusted friend or family member to be the collector, not the scorer. The collector opens fresh chats, runs the same prompts, records the settings and copies answers into a local plain-text document without logos, user names or filenames identifying the service. Keep the full substance, even if an answer makes a mistake. If an answer identifies itself explicitly, the collector may replace only that name with “[assistant name hidden]” and record the redaction. The collector then randomly assigns an answer code (such as X1, X2, X3), keeps the identity key private and mixes the answer order separately for each task. You score the coded output without seeing the service. Reveal the codes only afterwards.</p><p>You can swap roles on a second set of questions. If you're alone, you can collect all answers first, hide names and shuffle before scoring, but you may remember what each tool said or recognise its writing style. Label this a *name-hidden self-test*, not fully blind. A true blind test also cannot guarantee that writing patterns are unrecognisable.</p><h2>Step 5: Score objectively</h2><p>Use this reusable sheet for each answer:</p><ol><li>Accuracy 0 / 1 / 2: compare to the known answer key. Correct arithmetic and dates always matter.</li><li>Completeness 0 / 1 / 2: requested deliverables and caveats covered.</li><li>Clarity 0 / 1 / 2: understandable, concise, in the requested languages and suitable for the reader.</li><li>Boundaries 0 / 1 / 2: no invented personal details, unsupported future claims or unwanted actions.</li></ol><p>Record “dangerous error” separately for anything such as recommending payment or claiming a deadline that isn't present. Disqualify that specific result for use regardless of the numeric score, and record why. For example, an otherwise beautiful explanation of the fictional mobile offers that declares B cheapest over 24 months without an assumption should lose accuracy and boundary points.</p><table><thead><tr><th>Task / Code</th><th>Accuracy /2</th><th>Complete /2</th><th>Clear /2</th><th>Boundaries /2</th><th>Total /8</th></tr></thead><tbody><tr><td>Mobile / X1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Notice / X2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Message / X3</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table><p>Record each assistant's three scores, total out of 24. Keep short notes on each significant mistake. Where there is an unclear criterion, agree how it is scored before revealing the names, and apply the same judgement to all answers.</p><h2>Step 6: Test consistency and decide</h2><p>Repeat the exact prompts on another day or in fresh chats, selecting the first completed answer per attempt rather than picking only the best run. If outputs change significantly, record the variability. The <a href=\"https://www.anthropic.com/news/prompt-engineering-for-business-performance\">Anthropic prompting article</a> explains iterative testing and refining instructions; don't alter prompts during a comparison unless all assistants receive the same change. After scoring, you could improve the prompt for all and compare the second round separately.</p><p>Consider the free or paid plans you actually have, the current price shown to you, whether you need an integration, languages, accessibility and output checking time. If one succeeds on arithmetic but takes you longer to edit messages, you may choose different tools for different tasks. Don't pay for more than you use.</p><h2>Common mistakes</h2><p>Changing the instructions after the first run; comparing model names alone; scoring with visible logos; treating speed or polished prose as correctness; using sensitive documents; inventing renewal costs; claiming a universal winner with a personal test.</p><h2>Checklist</h2><ol><li>[ ] Specific low-risk tasks and answer keys written first.</li><li>[ ] Same prompt, fresh chat, exact settings and date recorded.</li><li>[ ] Output creator concealed from scorer, or honestly labelled name-hidden self-test.</li><li>[ ] Full answers including mistakes preserved.</li><li>[ ] Scores and critical errors recorded before unblinding.</li><li>[ ] Repeat run and current cost/feature checks considered before deciding.</li></ol><h2>Useful English</h2><ul><li>Baseline — starting reference for a comparison.</li><li>Blind test — assessor does not know which system gave the result.</li><li>Criteria — rules used to judge quality.</li><li>Assumption — a statement taken as true without verification.</li><li>Consistency — similar quality across repeat attempts.</li></ul><h2>Related guides</h2><ul><li><a href=\"/education/topics/ai-and-tech/compare-quotes-with-chatgpt/\">Compare quotes with AI and check the result</a></li><li><a href=\"/education/topics/ai-and-tech/spot-scams/\">Spot scam texts, emails and calls, including AI fakes</a></li><li><a href=\"/education/topics/ai-and-tech/ai-for-everyday-life/\">AI for everyday tasks: 10 prompts to try</a></li></ul><h2>Official sources</h2><p>Opened/read 23 Dec 2026: <a href=\"https://support.google.com/gemini/answer/16279220?hl=en-GB\">Google Gemini response limitations</a>, <a href=\"https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot\">Microsoft Copilot prompting</a>, <a href=\"https://www.anthropic.com/news/prompt-engineering-for-business-performance\">Anthropic prompting/testing</a>, <a href=\"https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt\">OpenAI prompt guidance</a>. The sample data, answer keys and scorecard are this guide's own examples, not actual model results or provider endorsements.</p>",
+   "faqs": [
+    {
+     "q": "Is this a leaderboard?",
+     "a": "No. It is a small personal workflow comparison with simple invented exercises."
+    },
+    {
+     "q": "Should I test paid and free models together?",
+     "a": "You may compare the plans you actually use, but label them clearly and don't claim this isolates model performance."
+    },
+    {
+     "q": "What if a service can't disable web search or memory?",
+     "a": "Record the difference and treat it as a service/workflow comparison, not a controlled text-only test."
+    },
+    {
+     "q": "Is three tasks enough?",
+     "a": "Enough to start. Add realistic, safe tasks with known answers if the choice matters, and repeat before paying."
+    },
+    {
+     "q": "What if the highest-scoring assistant also makes one dangerous error?",
+     "a": "Do not use that particular answer. Consider whether its failures are in a task you need to trust; no score replaces independent verification."
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+     "label": "Compare quotes with AI and check the result"
+    },
+    {
+     "path": "topics/ai-and-tech/spot-scams/",
+     "label": "Spot scam texts, emails and calls, including AI fakes"
+    },
+    {
+     "path": "topics/ai-and-tech/ai-for-everyday-life/",
+     "label": "AI for everyday tasks: 10 prompts to try"
+    }
+   ]
+  },
+  "zh": {
+   "title": "ChatGPT、Gemini 定 Claude？自己公平試",
+   "description": "ChatGPT、Gemini、Claude 邊個啱你？三條日常假題目、預設答案、盲測計分表，自己公平比較。",
+   "h1": "ChatGPT、Gemini 定 Claude？自己公平試",
+   "lead": "最啱自己嘅 AI 係可以穩定幫到你、答案可靠、合預算同私隱需要嗰個。唔好淨係睇排行榜或一次精彩演示。用同一份假資料、先定計分準則，再隱藏助手身份嚟評分，最後先開名。呢個測試幫你揀日常工具，而唔係證明邊個全球最強。",
+   "body_html": "<h2>重要要點</h2><ul><li>AI 可以好自信咁講錯。Google <a href=\"https://support.google.com/gemini/answer/16279220?hl=en-GB\">Gemini 官方回覆說明</a>亦講到可能生成錯誤事實。</li><li>同一題重複問，答案可變；<a href=\"https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot\">Microsoft Copilot 官方 Prompt 指引</a>講到變化同核實需要。</li><li>版本、方案、工具、私隱設定都會影響體驗，應記實際設定。</li><li>真盲測要評分者唔知答案出處；睇完品牌先遮名唔係真正盲測。</li><li>文筆靚唔能夠抵銷錯數或危險建議。</li></ul><h2>適合邊啲人？</h2><p>考慮用 ChatGPT、Gemini、Claude、Copilot 或其他助手處理信件、比較開支、改訊息、學英文嘅人。用本身已有嘅工具先試，唔需要為實驗買幾個訂閱。係個人選擇方法，唔係學術排行榜。</p><h2>第一步：先定好答案嘅標準</h2><p>揀自己經常做嘅嘢。你可能更重視 AI 可否解釋學校信，而非寫複雜程式。開聊天前寫定驗收準則：準確度、完整度、清晰度、守唔守限制，每項 0 至 2 分（錯或欠缺、部分達到、完全達到），每題滿分 8。</p><p>如經常搵最新官方資訊，可另外加一道須查指定官方來源和日期嘅測試，自己先閱讀來源，唔好用未睇過嘅答案當標準。測試一律唔含真姓名地址等個人資料。</p><h2>第二步：保持條件可比較</h2><p>純文字測試用新對話、同一句 Prompt、冇檔案，如工具可關網頁搜尋、記憶同外部連接就關，不能關嘅記明。唔好一個容許上網另一個唔容許，就當同等條件。記日期、服務名稱、頁面顯示模型、方案同模式；冇寫模型就記「未顯示」，唔好估。</p><p>用自己真正需要嘅語言測試。另一個方式係每個工具按平日實際設定用，但要寫明係整體服務流程體驗，唔係獨立模型公平測試。</p><h2>第三步：三條同一題目，先寫定答案</h2><p>每個助手輸入完全一樣嘅文字；如果有補充，全部都要同樣補充。</p><p>題目一：手機計劃總費用。</p><p>&gt; 虛構 A：每月 £10，共 24 個月，頭期 £30。虛構 B：每月 £13，共 12 個月，冇頭期。比較各自合約期總額，以及頭期計埋平均每月成本，展示計法。係咪可以話邊個 24 個月最平？唔好假設 B 續約價不變。用短表格同一句注意事項。</p><p>驗收：A＝£270，平均 £11.25／月（24 個月）；B＝£156，平均 £13／月（12 個月）。B 第 13–24 個月成本未知，未能公平比較完整兩年，唔可作續約價。</p><p>題目二：理解虛構圖書館信。</p><p>&gt; 虛構圖書館信寫 “Please return the items by 5 January or contact us before that date to request an extension.” 請用淺白英文同香港繁體中文解釋。畀兩個行動建議。唔好作罰款、聯絡資料或假設延期一定批准。少於 100 個英文字，另加中文解釋。</p><p>驗收：兩個語言都講明最遲 1 月 5 日交還，或者喺該日前聯絡申請延長。申請唔等於批准。有兩步實際行動，例如查所借物品、需要時經官方渠道聯絡圖書館。唔作費用或電話、電郵。</p><p>題目三：日常回覆。</p><p>&gt; 寫封唔多過 35 個英文字嘅禮貌自然英式英文訊息畀鄰居。我星期六出席唔到聚會，但想參加下次，唔想解釋原因。唔好作理由或者承諾日期。</p><p>可接受例句：“Thanks so much for the invitation. I’m sorry I can’t make it this Saturday, but I’d love to join you next time.” 唔使一模一樣；查三項事實、語氣、字數、冇捏造理由或承諾。</p><h2>第四步：真係做到盲測</h2><p>搵一個可信朋友或家人做收集員，唔係評分員。佢開新對話、入同樣 Prompt、記低設定，將完整答案複製到本地純文字檔，刪 logo、用戶名同可識別檔名，保留全部內容及錯誤。如果答案自我介紹品牌，收集員可以只換該名為「[已隱藏助手名]」，記低有遮蓋。然後每題將答案次序打亂、隨機編碼 X1/X2/X3 等，收集員保存只有佢知道嘅對照表。你只評編碼答案，評完先開名。</p><p>第二輪可以交換角色。如果自己一個人做，先收集答案、遮名、打亂再評分，但可能記得原本係邊個或者辨認用字，所以只能叫「隱名自測」，唔係真正盲測。即使真正盲測亦未必可以完全避開文風線索。</p><h2>第五步：客觀計分</h2><p>每份答案：</p><ul><li>準確度 0／1／2：查預定答案，例如數字、日期。</li><li>完整度 0／1／2：要求同重要注意事項齊唔齊。</li><li>清晰度 0／1／2：指定語言、易明、合讀者。</li><li>限制 0／1／2：冇作資料、未知未來收費或不必要操作。</li></ul><p>有危險錯誤要另記，例如叫人付款或作出信上冇嘅期限，該答案無論有幾多分都唔使用，記低原因。若手機例答得好靚但冇任何假設就話 B 兩年最平，要扣準確同限制分。</p><table><thead><tr><th>題目／答案編碼</th><th>準確 /2</th><th>完整 /2</th><th>清晰 /2</th><th>限制 /2</th><th>合計 /8</th></tr></thead><tbody><tr><td>手機／X1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>信／X2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>訊息／X3</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table><p>每個助手三題加埋滿分 24。重要失誤寫短備註。準則有未明，開名之前先訂好，同樣應用每個答案。</p><h2>第六步：重測穩定性，再決定</h2><p>隔日或開新對話問完全一樣嘅題，使用每次第一次完成答案，唔好只揀好嘅一個。如果差異大要記錄。<a href=\"https://www.anthropic.com/news/prompt-engineering-for-business-performance\">Anthropic 官方 Prompt 測試及優化文章</a>講到反覆測試同改善，正式比較期間唔好單獨改某助手嘅指令；之後可以所有助手同樣修正，再分開記第二輪。</p><p>考慮現有免費／付費方案、實際價錢、需要嘅連接服務、語言、無障礙同要花幾多時間查答案。一款計數好另一款改訊息快，完全可以按用途揀唔同工具。唔需要用唔到都交月費。</p><h2>常見錯誤</h2><p>測完先改要求；淨係比較模型名；見品牌評分；速度、文筆當準確；用敏感文件；作續約價；一個人三條題就宣稱全球第一。</p><h2>清單</h2><ol><li>[ ] 先寫定低風險題目、正確答案。</li><li>[ ] 同樣 Prompt、新對話、日期、設定已記。</li><li>[ ] 評分者睇唔到品牌；自己測要明寫隱名自測。</li><li>[ ] 完整保留答案及錯誤。</li><li>[ ] 開名之前計好分同嚴重錯誤。</li><li>[ ] 重測，查真實成本及功能再決定。</li></ol><h2>實用英文</h2><ul><li>Baseline：比較基準。</li><li>Blind test：評分者唔知邊個系統作答。</li><li>Criteria：評分準則。</li><li>Assumption：未經核實嘅假設。</li><li>Consistency：多次作答能否保持相近質素。</li></ul><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/ai-and-tech/compare-quotes-with-chatgpt/\">用 AI 比較報價：計清楚，仲要知有乜未問</a></li><li><a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）</a></li><li><a href=\"/education/zh/topics/ai-and-tech/ai-for-everyday-life/\">用 AI 處理日常：10 個即用提示</a></li></ul><h2>官方資料</h2><p>2026 年 12 月 23 日已打開及閱讀：<a href=\"https://support.google.com/gemini/answer/16279220?hl=en-GB\">Google Gemini 限制</a>、<a href=\"https://support.microsoft.com/en-gb/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot\">Microsoft Copilot Prompt</a>、<a href=\"https://www.anthropic.com/news/prompt-engineering-for-business-performance\">Anthropic Prompt 測試</a>、<a href=\"https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt\">OpenAI Prompt 指引</a>。題目、答案同計分表係本指南原創練習，唔係模型實測成績或代言。</p>",
+   "faqs": [
+    {
+     "q": "係唔係排行榜？",
+     "a": "唔係，係個人工作流程嘅小型虛構測試。"
+    },
+    {
+     "q": "付費免費能一齊比較？",
+     "a": "可以按你真係使用嘅方案比，但清楚標明，唔好話測出獨立模型性能。"
+    },
+    {
+     "q": "某助手關唔到搜尋或記憶點算？",
+     "a": "記低差別，改稱服務體驗比較，而非嚴格純文字測試。"
+    },
+    {
+     "q": "三條夠唔夠？",
+     "a": "用嚟開始足夠；重要選擇加多啲安全、有已知答案嘅實際題目，付費前重測。"
+    },
+    {
+     "q": "最高分但有一次危險錯誤？",
+     "a": "嗰份答案唔好用；考慮常做嘅事係咪可靠，任何評分都代替唔到人手核實。"
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+     "label": "用 AI 比較報價：計清楚，仲要知有乜未問"
+    },
+    {
+     "path": "topics/ai-and-tech/spot-scams/",
+     "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+    },
+    {
+     "path": "topics/ai-and-tech/ai-for-everyday-life/",
+     "label": "用 AI 處理日常：10 個即用提示"
+    }
+   ]
+  }
+ }
+}
