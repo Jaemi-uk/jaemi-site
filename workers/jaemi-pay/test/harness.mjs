@@ -75,11 +75,12 @@ export function stripeFetch(url, init = {}) {
     if (!price || !price.active) return fail("resource_missing", "No such price or the price is archived.");
     const s = { id: "cs_test_" + (++st.n) + "abcdefghijk", object: "checkout.session", created: Math.floor(Date.now() / 1000), livemode: false, mode: f.mode, payment_intent: f.mode === "subscription" ? null : "pi_" + st.n,
       amount_subtotal: price.unit_amount, amount_total: price.unit_amount - disc(f, price.unit_amount), total_details: { amount_discount: disc(f, price.unit_amount), amount_tax: 0 }, currency: price.currency, customer: "cus_" + st.n, url: "https://checkout.stripe.com/pay/x",
-      client_reference_id: f.client_reference_id, customer_email: f.customer_email, metadata: { uid: f["metadata[uid]"], courses: f["metadata[courses]"], product: f["metadata[product]"], site: f["metadata[site]"], ...(f["metadata[test]"] ? { test: f["metadata[test]"] } : {}), ...(f["metadata[consent]"] ? { consent: f["metadata[consent]"] } : {}) }, status: "open", payment_status: "unpaid", f };
+      client_reference_id: f.client_reference_id, customer_email: f.customer_email, metadata: { uid: f["metadata[uid]"], courses: f["metadata[courses]"], product: f["metadata[product]"], site: f["metadata[site]"], ...(f["metadata[test]"] ? { test: f["metadata[test]"] } : {}), ...(f["metadata[consent]"] ? { consent: f["metadata[consent]"] } : {}), ...Object.fromEntries(["name", "code", "open_url", "lang"].filter((k) => f["metadata[" + k + "]"]).map((k) => [k, f["metadata[" + k + "]"]])) }, status: "open", payment_status: "unpaid", f };
     if (f.mode === "subscription") { const sid = "sub_" + st.n; s.subscription = sid; st.subs[sid] = { id: sid, status: "active", current_period_end: Math.floor(Date.now() / 1000) + 30 * 86400, cancel_at_period_end: false, metadata: { uid: f["subscription_data[metadata][uid]"], courses: f["subscription_data[metadata][courses]"], product: f["subscription_data[metadata][product]"], site: f["subscription_data[metadata][site]"] } }; }
     st.sessions[s.id] = s; return ok(s);
   }
   if (path === "/checkout/sessions") { const g = +u.searchParams.get("created[gte]"), l = +u.searchParams.get("created[lt]"); return ok({ has_more: false, data: Object.values(st.sessions).filter((s) => s.created >= g && s.created < l) }); }
+  if ((m = path.match(/^\/checkout\/sessions\/(cs_\w+)\/expire$/))) { const x = st.sessions[m[1]]; if (x.status === "open") x.status = "expired"; return ok(x); }
   if (path.startsWith("/checkout/sessions/")) return ok(st.sessions[path.split("/").pop()]);
   if (path === "/refunds" && method === "POST") {
     const prev = st.refunds.find((r) => r.idem && r.idem === init.headers["idempotency-key"]); if (prev) return ok(prev);
