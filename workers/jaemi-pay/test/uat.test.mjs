@@ -263,3 +263,39 @@ test("admin chooses the filled-in code: switch promotions, switch off, ended cod
   await adm("PUT", "/v1/admin/offers", { offers: { b1: { mode: "paid", product: "course_b1", name: "B1" } } });
   assert.equal((await call("GET", "/v1/offer/b1", { auth: t })).body.cart.code, null);
 });
+
+test("never twice: double click reuses the payment page, a new code closes the old one, paid meanwhile opens the course; confirm needs no sign-in", async () => {
+  const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", code: "XMAS25" } }) }), call = caller(env), t = await token("dd1", "owner@example.com");
+  const go = (code) => call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12", code } });
+  const [a, b] = await Promise.all([go("XMAS25"), go("XMAS25")]); assert.ok(a.body.session, JSON.stringify(a.body));
+  const c = await go("XMAS25");
+  assert.equal(a.body.session, c.body.session); assert.equal(c.body.checkout_url, a.body.checkout_url); void b;
+  const d = await go(""); // code removed: a new page, the old one can't be paid any more
+  assert.notEqual(d.body.session, a.body.session); assert.equal(st.sessions[a.body.session].status, "expired");
+  // paid in another tab meanwhile: no new payment page, the course opens
+  Object.assign(st.sessions[d.body.session], { status: "complete", payment_status: "paid" });
+  const e = await go("");
+  assert.equal(e.body.already, true); assert.equal(e.body.checkout_url, undefined);
+  // the return page confirms by the session id alone (no sign-in wait), with no personal details
+  const pub = await call("POST", "/v1/confirm", { json: { session: d.body.session } });
+  assert.equal(pub.status, 200); assert.deepEqual([pub.body.paid, pub.body.courses.b1, pub.body.test], [true, true, true]); assert.equal(pub.body.email, undefined);
+  assert.equal((await call("POST", "/v1/confirm", { json: { session: "bad" } })).status, 400);
+});
+
+test("thank-you email: sent once after paying, with course, code, amounts, the way in and the terms; TEST in the subject", async () => {
+  const sent = [], prev = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { if (String(url).startsWith("https://api.resend.com/")) { sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: "em_1" }), { status: 200 }); } return prev(url, init); };
+  try {
+    const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", code: "XMAS25" } }), UAT_OFFERS: JSON.stringify({ b1: { product: "course_b1", name: "B1 Speaking Course", amount: 1999, start: "#l3" } }), RESEND_API_KEY: "re_x", MAIL_FROM: "Jaemi Space <hello@jaemispace.com>", TERMS_URL: "https://jaemispace.com/education/course-terms/" });
+    const call = caller(env), t = await token("em1", "owner@example.com");
+    const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?x=1#home", consent: "c3-2026-12", code: "XMAS25" } });
+    const s = st.sessions[r.body.session]; s.customer_details = { email: "owner@example.com" };
+    await pay(call, t, s); await pay(call, t, s); // twice: one email
+    assert.equal(sent.length, 1);
+    const m = sent[0];
+    assert.match(m.subject, /^\[TEST\] Thank you! You're enrolled in B1 Speaking Course/); assert.deepEqual(m.to, ["owner@example.com"]);
+    for (const x of ["£19.99", "XMAS25", "−£5.00", "£14.99", "https://jaemispace.com/lab/b1-speak/#l3", "course-terms", "no money was taken"]) assert.ok(m.html.includes(x), x);
+    assert.equal(env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'email.thank_you'").get().n, 1);
+    assert.equal(env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'order.consent' AND target = ?").get(s.id).n, 1);
+  } finally { globalThis.fetch = prev; }
+});
