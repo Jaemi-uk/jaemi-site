@@ -39,7 +39,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="Guides to recheck (daily source watch)"
-          n=$(python3 -c "import json;r=json.load(open('source-watch-report.json'));print(len(r['flags'])+len(r['failed']))")
+          n=$(python3 -c "import json;r=json.load(open('source-watch-report.json'));print(len(r['flags'])+len(r['failed'])+len(r.get('manual',[])))")
           num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
           if [ "$n" -gt 0 ]; then
             if [ -n "$num" ]; then gh issue edit "$num" --body-file source-watch-report.md; else gh issue create --title "$title" --body-file source-watch-report.md; fi
