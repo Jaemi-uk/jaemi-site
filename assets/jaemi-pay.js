@@ -140,7 +140,12 @@
 @media(min-width:640px){.jpe-veil{align-items:center}}
 .jpe{background:#fff;color:#0f172a;width:100%;max-width:440px;border-radius:18px 18px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans HK",sans-serif;box-shadow:0 -8px 40px rgba(0,0,0,.18);max-height:92vh;overflow:auto;position:relative}
 @media(min-width:640px){.jpe{border-radius:18px}}
-.jpe .jpe-once{color:#475569;font-size:13.5px;margin:-6px 2px 12px}
+.jpe .jpe-once{color:#475569;font-size:13px;line-height:1.4;margin:-2px 2px 8px}.jpe .jpe-once b{color:#0f766e;font-weight:600}
+.jpe .jpe-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.jpe .jpe-hd{display:flex;gap:12px;align-items:center;margin:0 0 12px}.jpe .jpe-ht{min-width:0}.jpe .jpe-hd h2{margin:0 0 4px;font-size:19px;line-height:1.25}
+.jpe .jpe-im{width:56px;height:60px;object-fit:contain;flex:0 0 56px;background:#ecfdf5;border-radius:14px;padding:4px}
+.jpe ul.jpe-inc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13.5px;color:#334155}
+.jpe ul.jpe-inc li{white-space:nowrap}.jpe ul.jpe-inc li::before{content:"✓ ";color:#0f766e;font-weight:700}
 @media(max-width:639px){.jpe .jpe-pay{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:#fff;margin:0 -20px;padding:4px 20px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 14px rgba(15,23,42,.06);z-index:1}}
 .jpe h2{font-size:20px;margin:0 0 4px}.jpe .jpe-p{font-size:22px;font-weight:700;margin:10px 0 2px}.jpe .jpe-n{color:#475569;font-size:14px;margin:0 0 14px}
 .jpe button.jpe-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:17px;font-weight:600;line-height:1.2;font-family:inherit;cursor:pointer;margin-top:8px}
@@ -148,17 +153,17 @@
 .jpe label{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0;color:#334155;cursor:pointer}.jpe label input{width:20px;height:20px;margin:0;flex:none}
 .jpe .jpe-later{display:block;margin:14px auto 0;min-height:44px;padding:0 18px;border:0;background:none;color:#64748b;font:15px/1 inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
 .jpe .jpe-e{display:block;text-align:center;margin:14px 0 2px;color:#0f766e;font-weight:600;text-decoration:underline;font-size:15px}
-.jpe .jpe-t{background:#fef3c7;color:#78350f;border:1.5px solid #f59e0b;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin:10px 0}
+.jpe .jpe-t{background:#fef3c7;color:#78350f;border:1.5px solid #f59e0b;border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:600;line-height:1.35;margin:8px 0}
 .jpe .jpe-o{color:#0f766e;font-size:14px;font-weight:600;margin:0 0 6px}.jpe label.jpe-c{background:#f1f5f9;border-radius:10px;padding:10px 12px;margin:10px 0}.jpe label.jpe-c a{color:#0f766e}
 .jpe .jpe-k{display:inline-block;margin:4px 0;background:none;border:0;padding:6px 0;color:#0f766e;text-decoration:underline;font:14px/1.3 inherit;font-family:inherit;cursor:pointer}.jpe input.jpe-ki{width:100%;box-sizing:border-box;min-height:44px;border:1.5px solid #cbd5e1;border-radius:10px;padding:0 12px;font:16px inherit;font-family:inherit;text-transform:uppercase}
 .jpe .jpe-m{min-height:1.4em;font-size:14px;margin-top:10px;color:#b91c1c}.jpe .jpe-m.ok{color:#0f766e}.jpe .jpe-s{font-size:13px;color:#64748b;margin-top:12px;text-align:center}
-.jpe ol.jpe-st{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 14px;font-size:12px;font-weight:600;color:#94a3b8;counter-reset:s}
+.jpe ol.jpe-st{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 12px;font-size:12px;font-weight:600;color:#94a3b8;counter-reset:s}
 .jpe ol.jpe-st li{flex:1;border-top:3px solid #e2e8f0;padding-top:6px;counter-increment:s}.jpe ol.jpe-st li::before{content:counter(s) ". "}
 .jpe ol.jpe-st li.on{color:#0f766e;border-color:#0f766e}.jpe ol.jpe-st li.done{color:#475569;border-color:#5eead4}
 .jpe .jpe-inc{color:#334155;font-size:15px;margin:2px 0 12px}
 .jpe .jpe-note{background:#ecfdf5;color:#065f46;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0 12px}
 .jpe .jpe-cart{border:1.5px solid #e2e8f0;border-radius:12px;padding:4px 14px;margin:6px 0 8px}
-.jpe .jpe-r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;font-size:15px;border-bottom:1px solid #f1f5f9}.jpe .jpe-r:last-child{border-bottom:0}
+.jpe .jpe-r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;font-size:15px;border-bottom:1px solid #f1f5f9}.jpe .jpe-r:last-child{border-bottom:0}
 .jpe .jpe-a{white-space:nowrap;font-variant-numeric:tabular-nums}.jpe .jpe-d .jpe-a{color:#0f766e;font-weight:600}
 .jpe .jpe-tot{font-weight:700;font-size:18px}.jpe .jpe-x{background:none;border:0;padding:4px 2px;color:#64748b;text-decoration:underline;font-size:13px;font-family:inherit;cursor:pointer;min-height:28px}
 .jpe .jpe-cw{margin:10px 0 6px}.jpe label.jpe-cl{display:block;font-size:13px;font-weight:600;color:#475569;margin:0 0 4px}
@@ -261,8 +266,12 @@
         const inNow = await signedIn();
         if (off.mode === "closed") { body.append(el("h2", "", off.name || ""), el("p", "jpe-n", T("暫時未開放報名。", "This course isn't open for enrolment yet.")), msg); return; }
         if (off.mode === "paid") body.append(stepsBar(0, inNow));
-        body.append(el("h2", "", off.name || ""));
-        if (off.includes) body.append(el("p", "jpe-n jpe-inc", T(off.includes_zh || off.includes, off.includes)));
+        // Course head: picture, name and what the course has (short, from the offer; " · " separates the points).
+        const hd = el("div", "jpe-hd"), ht = el("div", "jpe-ht");
+        if (off.image && /^https:\/\/jaemispace\.com\//.test(off.image)) { const im = el("img", "jpe-im"); im.src = off.image; im.alt = ""; im.width = 56; im.height = 60; hd.append(im); }
+        ht.append(el("h2", "", off.name || ""));
+        if (off.includes) { const ul = el("ul", "jpe-inc"); T(off.includes_zh || off.includes, off.includes).split(" · ").forEach((x) => ul.append(el("li", "", x))); ht.append(ul); }
+        hd.append(ht); body.append(hd);
         if (off.test) body.append(el("div", "jpe-t", T(off.test_note_zh || "測試：唔會真係收錢。", off.test_note || "TEST: no money is taken.")));
         if (note) body.append(el("div", "jpe-note", note));
         let main;
@@ -279,12 +288,14 @@
             rm.addEventListener("click", () => applyCode(""));
             row([el("span", "", T("優惠碼 ", "Promo code ")), el("b", "", cur.code), " ", rm], cur.discount || "", "jpe-d");
           }
-          row(T("今日總數", "Total"), cur.total, "jpe-tot");
-          body.append(tb, el("p", "jpe-once", T("一次過付款，冇月費，課程永久保留。", "One-off payment. No subscription. Yours to keep.")));
-          if (cur.code && cur.code === cur.default_code && off.offer_note) body.append(el("p", "jpe-o", T(off.offer_note_zh || off.offer_note, off.offer_note)));
+          row(T("總數", "Total"), cur.total, "jpe-tot");
+          body.append(tb);
+          const once = el("p", "jpe-once");
+          if (cur.code && cur.code === cur.default_code && off.offer_note) once.append(el("b", "", T(off.offer_note_zh || off.offer_note, off.offer_note) + T("。", ". ")));
+          once.append(T("一次過付款，冇月費，課程永久保留。", "One-off payment, no subscription.")); body.append(once);
           // The code box: the current offer is filled in; the buyer can clear it and type a gift or promo code.
           const cw = el("div", "jpe-cw"), lab = el("label", "jpe-cl"), inp = el("input", "jpe-ki"), ap = el("button", "jpe-ap", T("使用", "Apply"));
-          lab.textContent = T("禮物碼或優惠碼", "Gift or promo code"); inp.id = "jpe-code"; lab.htmlFor = "jpe-code";
+          lab.textContent = T("禮物碼或優惠碼", "Gift or promo code"); inp.id = "jpe-code"; lab.htmlFor = "jpe-code"; lab.className = "jpe-cl jpe-sr"; inp.placeholder = T("禮物碼或優惠碼", "Gift or promo code");
           inp.value = cur.code || ""; inp.autocomplete = "off"; inp.autocapitalize = "characters"; inp.spellcheck = false; ap.type = "button";
           ap.addEventListener("click", () => applyCode(inp.value));
           inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyCode(inp.value); } });
