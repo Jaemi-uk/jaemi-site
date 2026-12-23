@@ -1314,7 +1314,7 @@ function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L
  const off=ENR.offer,beta=off&&off.mode==='free_beta',until=beta&&off.beta_until?new Date(off.beta_until).toLocaleDateString('zh-HK',{day:'numeric',month:'long',year:'numeric'}):'';
  if(ENR.has&&!ENR.loaded){app.innerHTML=`<div class="card">${jam('載入緊你嘅課堂…')}</div>`;loadPaid().then(ok=>{if(ok)route();else app.innerHTML=`<div class="card">${jam('課堂暫時載入唔到，請過一陣再試。')}<div class="row"><button id="rt">再試 ▶</button><a class="btn sec" href="#home">返課程</a></div></div>`,$('#rt')&&($('#rt').onclick=route)});return}
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>報名繼續學</h1>
- <div class="card">${jam(`你已經試咗頭兩課。${what}同之後嘅課堂、Topic、題庫同 AI 模擬試，要<b>報名</b>先用得。`)}
+ <div class="card">${jam(ZH?`你已經試咗頭兩課。${what}同之後嘅課堂、Topic、題庫同 AI 模擬試，要<b>報名</b>先用得。`:`You've tried the first two lessons. <b>Enrol</b> to open the whole course: all 12 lessons, Topic practice, the question bank and AI mock exams.`)}
  <ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>12 課逐句練：考官問 → 你答 → 即刻評分</li><li>六大 Conversation 題目 + 你自己嘅 Topic</li><li>AI 考官模擬試，做完話你知合唔合格同點改善</li></ul>
  ${beta?`<p style="margin-top:12px"><b>${'Beta 期間免費'+(until?`，到 ${until}`:'')}</b> · 唔使俾卡</p>`:off&&off.price?`<div class="tiles" style="margin-top:12px">
  <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} ${ZH?'一次過':'one-off'}</b><span>${(ZH?off.offer_note_zh:off.offer_note)?`<b>${esc(ZH?off.offer_note_zh:off.offer_note)}</b><br>`:''}${ZH?'唔係月費，買咗永久擁有':'Not a subscription: yours for good'}</span></div>
