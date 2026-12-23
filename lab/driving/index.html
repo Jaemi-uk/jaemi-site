@@ -67,6 +67,10 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .note{color:var(--mute);font-size:14px;margin:28px 0 40px}
 .say{margin:4px 0 0}.say p{margin:0 0 8px}.say .ln{display:flex;gap:8px;align-items:flex-start}.say .who{flex:none;font:800 12px/1 "Baloo 2",sans-serif;border-radius:99px;padding:5px 8px;margin-top:3px}
 .say .j .who{background:#C9D3EC;color:#16214A}.say .m .who{background:#FFE08A;color:#4a3400}.say .j p,.say .m p{background:var(--pan);border-radius:4px 14px 14px 14px;padding:8px 12px;margin:0}.say .ln{margin:0 0 8px}
+.say .nar{font-size:17px;line-height:1.65}.say .who{white-space:nowrap}
+.askb{border-top:2px dashed var(--line);margin-top:12px;padding-top:6px}
+.key{border:2.5px solid var(--ink);border-radius:14px;margin:14px 0 0;overflow:hidden}.key .kh{background:var(--ink);color:#fff;font-weight:800;padding:7px 14px}.key p{margin:0;padding:10px 14px;border-top:1px solid var(--line)}.key .kh+p{border-top:0}
+.key .kr{font-weight:700}.key .kr small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}.key b{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}.key .kk{background:#E6F6F1;font-weight:700}.key .kt{background:#FDECEE}
 .hook{background:#E6F6F1;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-weight:700}.hook:before{content:"🧠 "}
 .trap{background:#FDECEE;border-radius:12px;padding:10px 14px;margin:10px 0 0}.trap:before{content:"⚠️ "}
 .endp{font-style:italic;margin:12px 0 0}
@@ -294,7 +298,7 @@ const C={
  next:['下一集 →','','Next episode →'],
  recap:['上集回顧','','Previously'],
  part:n=>[`第 ${n} 段`,'',`Part ${n}`],mins:n=>[`約 ${n} 分鐘`,'',`about ${n} min`],
- who:{j:['Jamcat','','Jamcat'],m:['May 姐','','May']},
+ who:{j:['Jamcat','','Jamcat'],m:['May 姐','','May']},keyT:['考試要記','','Exam point'],hookT:['口訣','','Memory hook'],trapT:['小心中伏','','Exam trap'],
  practise:['練習同小測','','Practice and quiz'],
  hooksT:['今集口訣','','This episode in one line each'],
  parts:(n,t)=>[`今集 ${n} 段 · 約 ${t} 分鐘`,'',`${n} parts · about ${t} min`],
@@ -378,10 +382,16 @@ const payCheck=async()=>{try{if(!window.JaemiPay)return;PAID=await JaemiPay.has(
  for(let i=FREE;i<EPS.length;i++){if(EPS[i].paid){try{const d=ALL['ep'+(i+1)]||await JaemiPay.content('driving','ep'+(i+1)+'.json');Object.keys(EPS[i]).forEach(k=>delete EPS[i][k]);Object.assign(EPS[i],d)}catch(e){console.log('pay ep'+(i+1),e.code||e.message)}}}
  route()}catch(e){console.log('pay',e.code||e.message)}};
 /* ---------- views ---------- */
-const scene2=(s,i,e)=>`<section class="panel"><div class="art">${ART[s.art]()}<div class="bub ${s.bub[1]==='r'?'r':''}" style="${s.bub[1]==='r'?'right:4%':'left:4%'};top:5%">${esc(y_(s.bub[0]))}</div></div>
+const scene1=(s,i,e)=>`<section class="panel"><div class="art">${ART[s.art]()}<div class="bub ${s.bub[1]==='r'?'r':''}" style="${s.bub[1]==='r'?'right:4%':'left:4%'};top:5%">${esc(y_(s.bub[0]))}</div></div>
 <div class="cap"><div class="n">${['場景','','Scene'][LX()]} ${i+1}</div>${s.say?`<div class="say">${s.say.map(([w,t])=>w==='n'?`<p>${esc(y_(t))}</p>`:`<div class="ln ${w}"><span class="who">${esc(y_(C.who[w]))}</span><p>${esc(y_(t))}</p></div>`).join('')}</div>`:`<p>${esc(y_(s.cap))}</p>`}
 ${s.rule?s.rule.map(r=>`<div class="rule">${esc(y_(r))}${L==='en'?'':`<small>${esc(r[2])}</small>`}</div>`).join(''):''}
 ${s.ask?`<p style="margin-top:10px"><b>${esc(y_(s.q))}</b></p><div class="choice">${s.o.map((o,k)=>{const a=asked[e+'-'+i];const c=a==null?'':k===s.a&&a===k?'good':k===a?'bad':'';return `<button class="o ${c}" data-ask="${e}-${i}" data-k="${k}">${esc(y_(o))}</button>`}).join('')}</div>${asked[e+'-'+i]!=null?`<div class="fb">${esc(y_(s.fb[asked[e+'-'+i]===s.a?0:1]))}</div>`:''}`:''}${s.hook&&(!s.ask||asked[e+'-'+i]!=null)?`<div class="hook">${esc(y_(s.hook))}</div>`:''}${s.trap&&(!s.ask||asked[e+'-'+i]!=null)?`<div class="trap">${esc(y_(s.trap))}</div>`:''}${s.end&&(!s.ask||asked[e+'-'+i]!=null)?`<p class="endp">${esc(y_(s.end))}</p>`:''}</div></section>`;
+const KEY=s=>`<div class="key"><div class="kh">📌 ${esc(y_(C.keyT))}</div>${(s.rule||[]).map(r=>`<p class="kr">${esc(y_(r))}${L==='en'?'':`<small>${esc(r[2])}</small>`}</p>`).join('')}${s.hook?`<p class="kk"><b>🧠 ${esc(y_(C.hookT))}</b>${esc(y_(s.hook))}</p>`:''}${s.trap?`<p class="kt"><b>⚠️ ${esc(y_(C.trapT))}</b>${esc(y_(s.trap))}</p>`:''}</div>`;
+const scene2=(s,i,e)=>{if(!s.say)return scene1(s,i,e);const id=e+'-'+i,a=asked[id],done=!s.ask||a!=null;
+return `<section class="panel"><div class="art">${ART[s.art]()}<div class="bub ${s.bub[1]==='r'?'r':''}" style="${s.bub[1]==='r'?'right:4%':'left:4%'};top:5%">${esc(y_(s.bub[0]))}</div></div>
+<div class="cap"><div class="n">${['場景','','Scene'][LX()]} ${i+1}</div><div class="say">${s.say.map(([w,t])=>w==='n'?`<p class="nar">${esc(y_(t))}</p>`:`<div class="ln ${w}"><span class="who">${w==='j'?'🐱':'👩'} ${esc(y_(C.who[w]))}</span><p>${esc(y_(t))}</p></div>`).join('')}</div>
+${s.ask?`<div class="askb"><p><b>👉 ${esc(y_(s.q))}</b></p><div class="choice">${s.o.map((o,k)=>{const c=a==null?'':k===s.a&&a===k?'good':k===a?'bad':'';return `<button class="o ${c}" data-ask="${id}" data-k="${k}">${esc(y_(o))}</button>`}).join('')}</div>${a!=null?`<div class="fb">${esc(y_(s.fb[a===s.a?0:1]))}</div>`:''}</div>`:''}
+${done&&(s.rule||s.hook||s.trap)?KEY(s):''}${done&&s.end?`<p class="endp">${esc(y_(s.end))}</p>`:''}</div></section>`};
 const score=e=>{const q=EPS[e].quiz,a=answers[e]||{};return [Object.keys(a).length,Object.entries(a).filter(([i,k])=>q[i].a===k).length]};
 const home=()=>`<section class="hero"><div class="hw"><div><p class="kick">${esc(y_(C.heroK))}</p><h1 class="ht">${y_(C.heroT)}</h1><p class="hp">${esc(y_(C.heroP))}</p><a class="go big" href="#ep1">${esc(y_(C.start))}</a></div>
 <svg class="hcat" viewBox="0 0 32 32" aria-hidden="true">${CAT('happy','')}</svg></div>
