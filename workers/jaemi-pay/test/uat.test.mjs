@@ -179,6 +179,10 @@ test("tester link: a brand-new account joins the test group with the private lin
   assert.equal((await call("GET", "/v1/me", { auth: t1 })).body.courses.b1, true);
   assert.deepEqual((await call("GET", "/v1/me", { auth: t1 })).body.flags, ["typed_answers"], "tester with B1 may type answers in the mock");
   assert.equal((await call("GET", "/v1/me", { auth: t1 })).body.reviewer, false, "but is not a reviewer");
+  { const pu = (await call("GET", "/v1/purchases", { auth: t1 })).body.purchases[0]; assert.equal(pu.test, true);
+    const rf = await call("POST", "/v1/refund", { auth: t1, json: { purchase: pu.id } });
+    assert.equal(rf.status, 200, JSON.stringify(rf.body)); assert.equal(rf.body.test, true); assert.match(rf.body.message, /test order, so no real money was taken/);
+    await pay(call, t1, (await call("POST", "/v1/enrol", { auth: t1, json: { course: "b1", return: RET, consent: "c2-2026-12" } }), Object.values(st.sessions).pop())); }
   assert.deepEqual((await call("GET", "/v1/me", { auth: await token("x9", "x9@example.com") })).body.flags, [], "others: no typing");
   // An account whose email isn't confirmed yet can join with the link; the limit of 2 accounts then holds.
   assert.ok((await call("POST", "/v1/enrol", { auth: await token("n0", "n0@example.com", { email_verified: false }), headers: H, json: { course: "b1", return: RET, consent: "c2-2026-12" } })).body.checkout_url);

@@ -97,7 +97,7 @@ async function route(req, env, url, ctx) {
     try {
       await spendGuard(env, user, kind, paid);
       b._mk = mockKey(req);
-      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b); return json(out); }
+      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b, out); return json(out); }
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       await mockMeasured(env, user, b._mk, paid);
@@ -441,11 +441,20 @@ export function mockComplete(env, b) {
 // What the server saw in a mock, per mock pass: every examiner turn (mt), and which Topic Form points (mpt:<i>) and
 // Conversation subjects (msj:<i>) got a real answer (3 or more words). The page says which point a Topic turn is
 // about (b.point, 0-4); the subject must be one of the two chosen for this mock.
-const realAnswer = (t) => (String(t || "").match(/[\p{L}\p{N}']+/gu) || []).length >= 3;
-async function coverTurn(env, b) {
+// A real answer is judged by meaning, not length (Jamie 23 Dec): "By bus" and "No, I haven't" count; a request to
+// repeat, or something off the point, does not. The examiner AI already judges each answer (relevance); when it
+// couldn't (simple examiner), any answer that isn't a request to repeat counts.
+const CLARIFY = /^\s*(sorry|pardon|excuse me|(can|could) you (please )?(repeat|say (it|that) again)|repeat( please| again)?|what( do you mean| does .{1,30} mean)?|i don'?t understand|again please)\b[^a-z]*$/i;
+const realAnswer = (t, out) => {
+  const said = String(t || "").trim();
+  if (!(said.match(/[\p{L}\p{N}]+/gu) || []).length || CLARIFY.test(said)) return false;
+  const rel = out && out.relevance;
+  return rel ? (rel === "on_topic" || rel === "partly") && !out.injected : true;
+};
+async function coverTurn(env, b, out) {
   const L = ledger(env), mk = b._mk, o = { limit: 1, ttl_s: 86400 };
   await L.take({ key: "mt:" + mk, limit: 1e9, ttl_s: 86400 });
-  if (!realAnswer(b.said)) return;
+  if (!realAnswer(b.said, out)) return;
   if (b.phase === 2) { const i = (Array.isArray(b.subjects) ? b.subjects.slice(0, 2) : []).indexOf(b.subject); if (i >= 0) await L.take({ key: `msj:${mk}:${i}`, ...o }); }
   else { const i = +b.point, n = Array.isArray(b.points) ? b.points.length : 0; if (Number.isInteger(i) && i >= 0 && i < Math.min(n, 5)) await L.take({ key: `mpt:${mk}:${i}`, ...o }); }
 }
@@ -607,9 +616,19 @@ async function checkout(env, user, b) {
     if (!ps) throw busy();
     // A paid old page means "you already have it" only while its order still gives access. Once that order is
     // fully refunded, it is history: forget it and make a fresh page (Jamie, 23 Dec: buy again after refund).
+    // Paid, not refunded, but the course was taken off the account (by us): don't sell it twice and don't say
+    // "you have it". Ask them to get in touch; every record stays.
+    const removed = (x) => err(409, "access_removed", b.lang === "zh"
+      ? `呢個課程已經喺你嘅帳戶移除咗，但係訂單仍然有效。請聯絡我們，報上訂單編號 ${x.id.slice(-10)}，我哋會幫你處理。你冇被再收費。`
+      : `This course was removed from your account, but your order is still in place. Please contact us and quote order ref ${x.id.slice(-10)}, and we'll sort it out. You haven't been charged again.`);
     const live = async (x) => { const o = (await L.order({ id: x.id })).order; return !o || o.status !== "refunded"; };
     if (paidStatus(ps)) {
-      if (await live(ps)) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
+      if (await live(ps)) {
+        await applySession(env, ps, "user:" + user.uid);
+        const acc2 = await L.access({ uid: user.uid, email: user.email });
+        if (!courses.every((c) => acc2.all || acc2.courses[c])) throw removed(ps);
+        return { already: true, courses };
+      }
       ps = { status: "ended" };
     }
     if (ps.status === "open") {
@@ -617,12 +636,15 @@ async function checkout(env, user, b) {
       const ex = await stripe(env, "POST", "/checkout/sessions/" + ps.id + "/expire", {}).catch(() => null);
       if (!ex || ex.status !== "expired") { // read it again: it may have been paid, or closed after all
         ps = await stripe(env, "GET", "/checkout/sessions/" + ps.id).catch(() => null);
-        if (ps && paidStatus(ps) && (await live(ps))) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
+        if (ps && paidStatus(ps) && (await live(ps))) { await applySession(env, ps, "user:" + user.uid); const a3 = await L.access({ uid: user.uid, email: user.email }); if (!courses.every((c) => a3.all || a3.courses[c])) throw removed(ps); return { already: true, courses }; }
         if (!ps || (ps.status !== "expired" && !paidStatus(ps))) throw busy();
       }
     }
   }
-  const idem = "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000) + (f["discounts[0][promotion_code]"] ? "_p" + f["discounts[0][promotion_code]"] : f["discounts[0][coupon]"] ? "_s" : "") + (env.__stripeTest ? "_t" : "");
+  // One key per attempt (a counter in the ledger), never a time window: a repeat of an old key could bring back an
+  // old, finished Stripe page (Jamie 23 Dec). The lock above already stops double taps.
+  const gen = (await L.take({ key: "cogen:" + user.uid + ":" + b.product, limit: 1e12, ttl_s: 400 * 86400 })).n;
+  const idem = "co_" + user.uid + "_" + b.product + "_" + gen + (env.__stripeTest ? "_t" : "");
   let s;
   try { s = await stripe(env, "POST", "/checkout/sessions", f, { idem }); }
   catch (e) {
@@ -930,7 +952,7 @@ async function selfRefund(env, user, b) {
   if (env.AUTO_REFUND === "false") { await L.log({ actor: "user:" + user.uid, type: "refund.requested", target: o.id, data: { reason, ...chk.used } }); return { requested: true, message: "Thanks. We'll process your refund within 5 working days." }; }
   const rf = o.pi && o.total > 0 ? await stripe(envForOrder(env, o), "POST", "/refunds", { payment_intent: o.pi, reason: "requested_by_customer", "metadata[why]": reason, "metadata[by]": "learner" }, { idem: "self_" + o.id }) : null;
   await L.refund({ order_id: o.id, amount: o.total, refund_id: rf && rf.id, reason: "learner: " + reason, actor: "user:" + user.uid, remove_access: "yes" });
-  return { refunded: true, amount: fmtMoney(o.total, o.currency), message: "Refund sent. It usually reaches your card in 5–10 days." };
+  return { refunded: true, test: !!o.test, amount: fmtMoney(o.total, o.currency), message: o.test ? "Refunded. This was a test order, so no real money was taken." : "Refund sent. It usually reaches your card in 5–10 days." };
 }
 
 // Paid lesson opened (the course page calls this when a learner with paid access opens a paid lesson).
