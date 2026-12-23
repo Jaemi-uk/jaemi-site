@@ -5,7 +5,7 @@ import re,json,html,hashlib,datetime
 from urllib.parse import urlencode,urlsplit
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];DATA=HERE/'expansion'
 BASELINE_SHA='c4b956e29c1c2dfee7c59f9e68da1d466ed38213b3233ce1e4e97cd7dc7086ec'
-PLAN_SHA='7bf51658aea87a2a7d7882d504532ad30116912f865423e7d299928eb1165a96'
+PLAN_SHA='5321f4ca4d7c862347abfed4977ad8bb604de0d87fc27f76ea00ddcb9860eaba'
 ORIGIN='https://jaemispace.com/'
 def read(p):return json.loads(p.read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -18,8 +18,12 @@ def frozen_registry():
  original=dict(plan,expected_topics=32,expected_new_urls=64,expected_total_urls=172,expected_article_pages=150,articles=plan['articles'][:32])
  assert sha((json.dumps(original,ensure_ascii=False,indent=2)+'\n').encode())=='b60a235cea0bed719c9119c67b1f73876d8fd75b04f97984cde26844b21b296f','Original32-topic plan changed'
  additions=[('english-tests','b1-vs-b2-english')]+[('career-change',x)for x in ['warehouse-job-entry-uk','start-marketing-career','uk-salary-cities-living-costs','overseas-doctor-register-uk','overseas-solicitor-england-wales','overseas-accountant-work-uk']]
- assert [(a['category'],a['slug'])for a in plan['articles'][32:]]==additions,'Seven authorised new paths changed'
- assert (plan['expected_topics'],plan['expected_new_urls'],plan['expected_total_urls'],plan['expected_article_pages'])==(39,78,186,164)
+ # 23 Dec: Jamie's evening pack v1.2, four bilingual topics (Claude-checked; Jaemi review before merge).
+ additions+=[('driving','private-driving-practice-with-family'),('work-cards','npors-construction-plant-operator-card'),('career-change','become-bus-driver-training'),('ai-and-tech','compare-mobile-plans-ai-switch')]
+ # 23 Dec: Jamie's v2.0 + v2.1 packs, ten bilingual topics (Claude-checked; Jaemi review before merge).
+ additions+=[('settling-in-the-uk','check-tenancy-deposit-return'),('settling-in-the-uk','energy-bill-moving-home'),('settling-in-the-uk','find-nhs-dentist-england'),('driving','check-driving-licence-share-code'),('english-tests','trinity-b1-topic-form-five-points'),('settling-in-the-uk','check-payslip-tax-code'),('work-cards','dbs-check-job-basic-standard-enhanced'),('driving','clean-air-zone-check-before-driving'),('school-and-family','school-attendance-term-time-leave'),('school-and-family','understand-school-performance-ofsted-data')]
+ assert [(a['category'],a['slug'])for a in plan['articles'][32:]]==additions,'Authorised new paths changed'
+ assert (plan['expected_topics'],plan['expected_new_urls'],plan['expected_total_urls'],plan['expected_article_pages'])==(53,106,214,192)
  return baseline,plan
 def topic_path(a,lang):return 'education/'+('zh/'if lang=='zh'else'')+'topics/'+a['category']+'/'+a['slug']+'/index.html'
 def url_for(path):return ORIGIN+path.removesuffix('index.html')
@@ -200,7 +204,7 @@ def group_career_cards(page,lang):
  inner=page[d.inner:d.end];cards={}
  for m in re.finditer(r'<a\b[^>]*class="ac [^"]*".*?</a>',inner,re.S):
   href=re.search(r'href="([^"]+)"',m[0])[1];slug=href.rstrip('/').split('/')[-1];assert slug not in cards;cards[slug]=m[0]
- ordered=[x for g in groups for x in g['slugs']];assert len(ordered)==16 and len(set(ordered))==16 and set(ordered)==set(cards),'Career grouping must cover exact16 real articles'
+ ordered=[x for g in groups for x in g['slugs']];assert len(ordered)==17 and len(set(ordered))==17 and set(ordered)==set(cards),'Career grouping must cover exact17 real articles'
  content='<section data-expansion-list="true" data-career-groups="true"><nav aria-label="'+('揀你想做嘅事'if lang=='zh'else'Choose your task')+'">'+ ' · '.join('<a href="#career-'+g['id']+'">'+html.escape(g['title'][lang])+'</a>'for g in groups)+'</nav>'
  for g in groups:content+='<section data-career-group="'+g['id']+'"><h2 id="career-'+g['id']+'">'+html.escape(g['title'][lang])+'</h2><div class="grid3">'+''.join(cards[x]for x in g['slugs'])+'</div></section>'
  content+='</section>';page=page[:d.start]+content+page[d.end+len('</div>'):]
@@ -260,11 +264,11 @@ def update_hub(page,path,topics,claims,baseline,plan):
 
 def validate_corpus(topics,plan,claims):
  expected={(a['category'],a['slug'])for a in plan['articles']};actual={(a['category'],a['slug'])for a in topics}
- assert len(topics)==39 and actual==expected,'Expansion requires exactly the39planned original topics; no placeholders'
- assert len({a['id']for a in topics})==39,'Duplicate article ID'
- assert len({a['intent'].strip().casefold()for a in topics})==39,'Duplicate intent label (human semantic review is separate)'
+ assert len(topics)==53 and actual==expected,'Expansion requires exactly the53planned original topics; no placeholders'
+ assert len({a['id']for a in topics})==53,'Duplicate article ID'
+ assert len({a['intent'].strip().casefold()for a in topics})==53,'Duplicate intent label (human semantic review is separate)'
  for lang in ['en','zh']:
-  assert len({plain(a['locales'][lang]['body_html']).strip()for a in topics})==39,'Duplicated article body'
+  assert len({plain(a['locales'][lang]['body_html']).strip()for a in topics})==53,'Duplicated article body'
  for a in topics:validate_topic(a,plan,claims)
 
 def build_expansion():
@@ -283,7 +287,7 @@ def build_expansion():
    path=prefix+tail+'index.html';page=update_hub((ROOT/path).read_text(),path,topics,claims,baseline,plan);staged[path]=page;metadata[path]={'dateModified':modified,'kind':'hub'}
  # Exact baseline set plus explicit new URL set. No deleting or recertifying old108.
  sm=ROOT/'education/sitemap.xml';current=sm.read_text();entries=re.findall(r'<url>(.*?)</url>',current,re.S);old={re.search('<loc>(.*?)</loc>',e)[1]:e for e in entries};assert set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])<=set(old),'Existing sitemap URL removed'
- new_urls={u for p in plan['articles']for u in p['urls']};assert len(new_urls)==78 and not new_urls&set(baseline['indexable_urls'])
+ new_urls={u for p in plan['articles']for u in p['urls']};assert len(new_urls)==106 and not new_urls&set(baseline['indexable_urls'])
  for path,info in metadata.items():
   u=url_for(path)
   if info['kind']=='article':

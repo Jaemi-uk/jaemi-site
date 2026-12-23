@@ -4,19 +4,33 @@
   "pages": [
     {
       "path": "education/llms.txt",
-      "sha256": "5e7f838a004a0f61c2fe95ef5b999e04c7b8f4950f00bbee82579ba043af5954",
+      "sha256": "7b63ccee42341336ead7f9eff02d3865dcf82661d1fa0af2d6194647ebaa9e8b",
       "kind": "llms"
     },
     {
       "path": "education/sitemap.xml",
-      "sha256": "4459082dcf18dce78d3d0e426d2892fad4cc8d6bd2e7e783eaec0bdb43fd607a",
+      "sha256": "8ace4b0f8ab2b5ee3a421406e3f7369dc5efbef6daeb896db8fe0b475ae8fdcc",
       "kind": "sitemap"
     },
     {
+      "path": "education/topics/ai-and-tech/compare-mobile-plans-ai-switch/index.html",
+      "sha256": "de27925637e884258bb63ff1ab72c385c8b14be6187a5837bf814a3adfce0360",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "compare-mobile-plans-ai-switch"
+    },
+    {
       "path": "education/topics/ai-and-tech/index.html",
-      "sha256": "152c5d70cb444c5be73c9784ad93d9780b460f00962fc68a416e91b9f229f3b7",
-      "dateModified": "2026-12-20",
+      "sha256": "918ed1e83f64b6a33431efdf1f1561cd41a28722f30d1cf3a9ed7780593861a5",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/career-change/become-bus-driver-training/index.html",
+      "sha256": "2e7b73c6652e78f3c3594afcc424e9a3791df54a4535cb1137f9961f7e55873b",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "become-bus-driver-training"
     },
     {
       "path": "education/topics/career-change/compare-job-offers-pay-hours/index.html",
@@ -34,8 +48,8 @@
     },
     {
       "path": "education/topics/career-change/index.html",
-      "sha256": "22785d7d69e95e1c7397daf6c88be908fb5b0abc5424647045d2e3922c5b3a27",
-      "dateModified": "2026-12-20",
+      "sha256": "4aa53768895c8ac6cd4c48c7c8da483ec7a476394cfd8817608774605c2fddc9",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -144,6 +158,20 @@
       "topic_id": "change-driving-test-booking"
     },
     {
+      "path": "education/topics/driving/check-driving-licence-share-code/index.html",
+      "sha256": "54ae4f41994a94159040915d38f6334386af05cb4b2ca196ba4abe02fde4bedd",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "check-driving-licence-share-code"
+    },
+    {
+      "path": "education/topics/driving/clean-air-zone-check-before-driving/index.html",
+      "sha256": "6fb0e650c9978fe9fc2c0843732f89170f4d72978a1e1cce126e568aad89c471",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "clean-air-zone-check-before-driving"
+    },
+    {
       "path": "education/topics/driving/driving-test-day-checklist/index.html",
       "sha256": "a25571ba11679ce0f04a03e7149f7b21d831e99edce79e1347a4f46d0a19cae3",
       "dateModified": "2026-12-19",
@@ -159,9 +187,16 @@
     },
     {
       "path": "education/topics/driving/index.html",
-      "sha256": "b5eb38831ebf4b4ac620de69e69201c9dd05c71592c37cd8613192929a553efe",
-      "dateModified": "2026-12-20",
+      "sha256": "7b44a5e80a864580cc17b6a3ef4b5437b00ac31ae23973e850b41149243f19c7",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/driving/private-driving-practice-with-family/index.html",
+      "sha256": "79a745840f65495ddfcf35549adffca5c067a85763623a654b304766cdba0d84",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "private-driving-practice-with-family"
     },
     {
       "path": "education/topics/english-tests/b1-vs-b2-english/index.html",
@@ -221,14 +256,21 @@
     },
     {
       "path": "education/topics/english-tests/index.html",
-      "sha256": "da9c54bc9c88ecaec67d61acb41209b8eee51b9d2195d3dd48d809f1f7669bf3",
-      "dateModified": "2026-12-20",
+      "sha256": "8af62be3cf8ead7db29c1a69650d03f8543d423f0a54b29fff3f9648ead55d07",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
+      "path": "education/topics/english-tests/trinity-b1-topic-form-five-points/index.html",
+      "sha256": "c7c4292fabe4cba0b03a975312c74661b042c4de7ffaa7deab08356c6e9d984c",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "trinity-b1-topic-form-five-points"
+    },
+    {
       "path": "education/topics/index.html",
-      "sha256": "6b1be4278ccfc5cb4df87306baea1bdf0ae84cf7a15a72f4a20e4b0ea4efacb9",
-      "dateModified": "2026-12-20",
+      "sha256": "fc0b604f92a191eebeaf853aeffc405f6cd0905b04b8460dfbc8478bdbf7fb6e",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -240,9 +282,23 @@
     },
     {
       "path": "education/topics/school-and-family/index.html",
-      "sha256": "00c09b852f23646ad9c9ae48038e98f6c275cdc02ed646b8e6d26675fe5bbf62",
-      "dateModified": "2026-12-20",
+      "sha256": "a3a60532dcea182d7c2300f5e77816d2a865a05192ba801e8f565dafa0651b81",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/school-and-family/school-attendance-term-time-leave/index.html",
+      "sha256": "6de5e921899bd68d84009c273e0df3fd49e344525544bc08cd930b3d74677152",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "school-attendance-term-time-leave"
+    },
+    {
+      "path": "education/topics/school-and-family/understand-school-performance-ofsted-data/index.html",
+      "sha256": "aea4ca8c96cf8947fd559458869218963a95a10890578fac2e81e9fc63b2bbc8",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "understand-school-performance-ofsted-data"
     },
     {
       "path": "education/topics/school-and-family/university-college-apprenticeship-choose-route/index.html",
@@ -259,9 +315,37 @@
       "topic_id": "apply_national_insurance_number"
     },
     {
+      "path": "education/topics/settling-in-the-uk/check-payslip-tax-code/index.html",
+      "sha256": "14d0f1def4ce9af60c0de20d2f2b872770f7057522375f65f978c54bdc019673",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "check-payslip-tax-code"
+    },
+    {
+      "path": "education/topics/settling-in-the-uk/check-tenancy-deposit-return/index.html",
+      "sha256": "e9cb1bb6d3df5a62eb3d698f3682c06fe23735007f1772e484c82a91c49bb041",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "check-tenancy-deposit-return"
+    },
+    {
+      "path": "education/topics/settling-in-the-uk/energy-bill-moving-home/index.html",
+      "sha256": "e20a771a8f9f7da4c66a06225038fd63a31cb6083cca320e875402dfee427678",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "energy-bill-moving-home"
+    },
+    {
+      "path": "education/topics/settling-in-the-uk/find-nhs-dentist-england/index.html",
+      "sha256": "abf4079cdde07244b4ff74199b4544c2772ad7bc49c4baa2c47a5b8dee7d6468",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "find-nhs-dentist-england"
+    },
+    {
       "path": "education/topics/settling-in-the-uk/index.html",
-      "sha256": "af78ab4fe76fb9419f47f8899bf1a6beae5bb2a4d3d5556d341909b14807707b",
-      "dateModified": "2026-12-20",
+      "sha256": "eacaba1b83efa1e62c40545e72e2b7b112dad1f043778d17e8205509b84587ac",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -286,6 +370,13 @@
       "topic_id": "cscs-card-renew-replace"
     },
     {
+      "path": "education/topics/work-cards/dbs-check-job-basic-standard-enhanced/index.html",
+      "sha256": "c6aae431a9796930fae39b021af0dbc67ba9a2ebf0b0e7cb16f5054a6cf40e95",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "dbs-check-job-basic-standard-enhanced"
+    },
+    {
       "path": "education/topics/work-cards/first-aid-at-work-training/index.html",
       "sha256": "d2e84c1b3316d50b68807c172a50bcff85316ab0c5bf076113aa248ccaab9143",
       "dateModified": "2026-12-20",
@@ -301,9 +392,16 @@
     },
     {
       "path": "education/topics/work-cards/index.html",
-      "sha256": "67bf95f4a3cf038f0e80ed4817e762e956f852172d629a14a69e80e88eb262d9",
-      "dateModified": "2026-12-20",
+      "sha256": "c95d4bac894a5d382106dd2e9e2cc6bdd3d01546ab91328728287e64e80648b7",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/work-cards/npors-construction-plant-operator-card/index.html",
+      "sha256": "0f2c1a7ebe8528991c38aad6ff35afd204f4104700faff7eb78515a36222d8dd",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "npors-construction-plant-operator-card"
     },
     {
       "path": "education/topics/work-cards/overseas-qualification-comparison-uk-enic/index.html",
@@ -335,14 +433,28 @@
     },
     {
       "path": "education/zh/llms.txt",
-      "sha256": "4a885abcfee091b2d93c3ece54e579837e603bdfe6b75ce5905b070e6695f653",
+      "sha256": "b9b8b7a22a52695a1d409efcb126e7be7eda1758b33a165367f1a0bd5711df05",
       "kind": "llms"
     },
     {
+      "path": "education/zh/topics/ai-and-tech/compare-mobile-plans-ai-switch/index.html",
+      "sha256": "ab16fbfde4d677b3357dede1642a94cea3f6494d8921e8b8555f31cff266f8b7",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "compare-mobile-plans-ai-switch"
+    },
+    {
       "path": "education/zh/topics/ai-and-tech/index.html",
-      "sha256": "81f08fb6f3fa0be1513644026bcc2b0b93468c10519c393194830755e67cf39a",
-      "dateModified": "2026-12-20",
+      "sha256": "0e4defbee5a16b7c5b33860a92f540953d1aa333251a30ec16cb393e9af7a95d",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/career-change/become-bus-driver-training/index.html",
+      "sha256": "7a7707e0586e4df15172848e72a08ab037e83262323b70a38742f08ee3ca8108",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "become-bus-driver-training"
     },
     {
       "path": "education/zh/topics/career-change/compare-job-offers-pay-hours/index.html",
@@ -360,8 +472,8 @@
     },
     {
       "path": "education/zh/topics/career-change/index.html",
-      "sha256": "e0a04cf0b1712a2b89c84e817c16de89eb8bb84e7b6bdf5f29ccb63f4468aea0",
-      "dateModified": "2026-12-20",
+      "sha256": "3d9c6321083653df1f055cccc22a6eb1fc9d4b588fc346c7fcf485a6deae1459",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -470,6 +582,20 @@
       "topic_id": "change-driving-test-booking"
     },
     {
+      "path": "education/zh/topics/driving/check-driving-licence-share-code/index.html",
+      "sha256": "3fbb4f226e42d514a029accac6406473024f4df4ceae733dd1214b010efb4b55",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "check-driving-licence-share-code"
+    },
+    {
+      "path": "education/zh/topics/driving/clean-air-zone-check-before-driving/index.html",
+      "sha256": "e1fee6e0189b5d91052b69e8ea437cd3a049c74b388b3f4c6b0879cfcb78b77d",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "clean-air-zone-check-before-driving"
+    },
+    {
       "path": "education/zh/topics/driving/driving-test-day-checklist/index.html",
       "sha256": "1bf4994caeec4c09c127810cda7599d9169f2a0128921c651895bd649bbe0eeb",
       "dateModified": "2026-12-19",
@@ -485,9 +611,16 @@
     },
     {
       "path": "education/zh/topics/driving/index.html",
-      "sha256": "c01c32f1a41b4c3bf759be52740c6da60566d4afa86cb0e2ae16f82eb8e8eb0b",
-      "dateModified": "2026-12-20",
+      "sha256": "8ef26183c314ea27b37d85e33570c517c3d7b9966ad3a0ab846f5029dadd442f",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/driving/private-driving-practice-with-family/index.html",
+      "sha256": "7e73b735b58129fe19e89d56dd4cc9d605bee5076cd056530aee4b836cece9ca",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "private-driving-practice-with-family"
     },
     {
       "path": "education/zh/topics/english-tests/b1-vs-b2-english/index.html",
@@ -547,14 +680,21 @@
     },
     {
       "path": "education/zh/topics/english-tests/index.html",
-      "sha256": "3af1dda5afa3d1360ef954f9fda039aea9f36eba2ca2c210df2881dd0b59ec8a",
-      "dateModified": "2026-12-20",
+      "sha256": "848492324ccb10f44c42caf9877918684f32b5bc6f245d41951cbb73e129981f",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
+      "path": "education/zh/topics/english-tests/trinity-b1-topic-form-five-points/index.html",
+      "sha256": "220aafa2f0846cd46a752dfae364af1d025beec67b563a3033a82b18cabce557",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "trinity-b1-topic-form-five-points"
+    },
+    {
       "path": "education/zh/topics/index.html",
-      "sha256": "43f37f1f8ec7817b2d09e9ea7977af7af9d31cc1f06251c053440bd670228a30",
-      "dateModified": "2026-12-20",
+      "sha256": "149a8fa61d6216c6d2a19bd63280e6401e320f59bd08f1d9c6d65a88761046ae",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -566,9 +706,23 @@
     },
     {
       "path": "education/zh/topics/school-and-family/index.html",
-      "sha256": "c6f3631969f7a18ec61cf55c1d6af9fce807d5b9f3e9a8ade3936c4016e61eef",
-      "dateModified": "2026-12-20",
+      "sha256": "323b8e44d9ff985d7a7c5e7279e4e3f8b36c097527f438ac558adad9b7594106",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/school-attendance-term-time-leave/index.html",
+      "sha256": "26d4ec1d2939bb69b02dc640656ec1c7a98cba14a17e2c38675f629ec681b216",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "school-attendance-term-time-leave"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/understand-school-performance-ofsted-data/index.html",
+      "sha256": "c1377fdce522fc755f7b1d0ebb4b3166e59e02c3f1bb5a24be4ec46163e29a8b",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "understand-school-performance-ofsted-data"
     },
     {
       "path": "education/zh/topics/school-and-family/university-college-apprenticeship-choose-route/index.html",
@@ -585,9 +739,37 @@
       "topic_id": "apply_national_insurance_number"
     },
     {
+      "path": "education/zh/topics/settling-in-the-uk/check-payslip-tax-code/index.html",
+      "sha256": "6528f009a4cdd7dc2d76e02d3a9ce8457ec3f4eb0c25ac59600b2a59cf0aae00",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "check-payslip-tax-code"
+    },
+    {
+      "path": "education/zh/topics/settling-in-the-uk/check-tenancy-deposit-return/index.html",
+      "sha256": "47b7841329811b5b8463103c48ef8208e089fd0564811c130c9a750102061069",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "check-tenancy-deposit-return"
+    },
+    {
+      "path": "education/zh/topics/settling-in-the-uk/energy-bill-moving-home/index.html",
+      "sha256": "55472df34031be17d47d068a939585b22279ef6d03ed93c086e4c5902506b1f3",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "energy-bill-moving-home"
+    },
+    {
+      "path": "education/zh/topics/settling-in-the-uk/find-nhs-dentist-england/index.html",
+      "sha256": "668210d46bc2ce04839e8708a66c0d1f3a4d5146482934ca0a4aad6b29962161",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "find-nhs-dentist-england"
+    },
+    {
       "path": "education/zh/topics/settling-in-the-uk/index.html",
-      "sha256": "c043d4156029bd03b43ca538a3414d9dda5c23ddc68a79149f5a2afec2737445",
-      "dateModified": "2026-12-20",
+      "sha256": "24b275bfbd198b6472b472d0ec61488d4f3584bcf391bcb14929f7ea8c3b2a8c",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -612,6 +794,13 @@
       "topic_id": "cscs-card-renew-replace"
     },
     {
+      "path": "education/zh/topics/work-cards/dbs-check-job-basic-standard-enhanced/index.html",
+      "sha256": "bb81b3fc972a55b00e38cad765714dda79105477f2afbf4ef7545c5e6de63504",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "dbs-check-job-basic-standard-enhanced"
+    },
+    {
       "path": "education/zh/topics/work-cards/first-aid-at-work-training/index.html",
       "sha256": "b5bc0574c772d75417b7062a88ac9032f7840f065fa304a5bc9da2f93e3054cb",
       "dateModified": "2026-12-20",
@@ -627,9 +816,16 @@
     },
     {
       "path": "education/zh/topics/work-cards/index.html",
-      "sha256": "8a917dc8a851bc6aea2278a6ee55e0c54a7c7a9b5d050f404b6979826d29a489",
-      "dateModified": "2026-12-20",
+      "sha256": "3a613a71cbb8bce0e3650365814e420493e2695f9ca6e10756437b950f22ee9b",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/work-cards/npors-construction-plant-operator-card/index.html",
+      "sha256": "fb9032cf20b131fa8d0ea1675e47761ce7a03a7c982fc4b07c5ca887df35beb0",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "npors-construction-plant-operator-card"
     },
     {
       "path": "education/zh/topics/work-cards/overseas-qualification-comparison-uk-enic/index.html",

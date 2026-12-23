@@ -1,0 +1,146 @@
+{
+  "id": "compare-mobile-plans-ai-switch",
+  "category": "ai-and-tech",
+  "slug": "compare-mobile-plans-ai-switch",
+  "intent": "Use AI safely to compare full-term mobile plan costs and switch provider with PAC/STAC and eSIM checks",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Calculate full-term SIM cost with a safe prompt, verify coverage and terms, and switch without losing the number",
+  "modified": "2026-12-23",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "compare-mobi-s1",
+      "title": "Mobile coverage checker",
+      "url": "https://www.ofcom.org.uk/mobile-coverage-checker",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-23",
+      "locator": "Read 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "compare-mobi-s2",
+      "title": "Switching mobile phone provider",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/switching-provider/switching-mobile-phone-provider",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-23",
+      "locator": "Read 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "compare-mobi-s3",
+      "title": "Choosing the right mobile package",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/saving-money/choosing-the-right-mobile-package",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-23",
+      "locator": "Read 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "compare-mobi-s4",
+      "title": "Using your mobile abroad",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/saving-money/using-your-mobile-abroad?language=en",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-23",
+      "locator": "Read 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "compare-mobi-s5",
+      "title": "Telecoms price rises what are your rights",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/saving-money/telecoms-price-rises-what-are-your-rights",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-23",
+      "locator": "Read 23 Dec 2026 for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Is that £8 SIM deal really cheaper?",
+      "description": "Use a safe AI prompt to compare full-term SIM costs, roaming and coverage. Learn UK PAC/STAC switching and check an eSIM before deleting the old profile.",
+      "h1": "Is the £8 SIM deal really cheaper than your current plan?",
+      "lead": "AI is useful for turning a complicated mobile tariff into a decision table, but it cannot reliably determine your live local signal or the provider's current terms from memory. First gather the public deal details and your real current usage, keeping personal information off the AI chat.",
+      "body_html": "<h2>Key facts</h2><ul><li>Compare full commitment cost, scheduled increases and exit fees; headline monthly price is not the whole bill.</li><li>Check live coverage yourself and carrier-specific roaming/eSIM terms; AI cannot verify them from memory.</li><li>UK number transfer uses PAC; STAC means ending service without taking the old number. Do not share credentials/codes with AI.</li></ul><h2>Step by step</h2><ol start=\"1\"><li>Find your current average data usage in the carrier app or phone settings, whether you need international roaming, and contract end date. In the UK, Ofcom explains that texting INFO to 85075 is a way to check contract status. Multi-number plans may require contact through your provider. Review device finance separately.</li><li>Compare two actual tariffs. Record data allowance, network, initial fee, each scheduled price rise, term and cancellation costs. Get the underlying network for a virtual provider; use Ofcom’s live Map Your Mobile for your postcode, but interpret it as an estimate, not guaranteed indoor reception.</li><li>Copy this prompt, replacing placeholders only:</li></ol><blockquote><p>“I want to compare these two UK SIM offers without assuming any information not provided. My typical monthly usage is [XX GB], I need [number of calls/data/hotspot/roaming destinations], and I want to keep my existing number. Deal A: [monthly price by period, one-off fees, contract length, data allowance, roaming limits]. Deal B: [same fields]. Calculate each full-term cost showing arithmetic, identify uncertainties and exit fees separately, explain any constraint each deal fails, and give five questions to ask the provider. Do not invent prices, coverage or an answer for missing data.”</p></blockquote><ol start=\"4\"><li>Check the maths. Example only: £8/month for months 1–6, then £10 for months 7–12 plus £10 setup = £48 + £60 + £10 = £118. A £9.50 flat plan for 12 months costs £114. The cheaper headline is not the cheaper total. A 12-month commitment differs from a rolling deal; do not compare on price alone. Add any confirmed roaming fees and exit charge to the relevant scenario.</li><li>Switch only after verification. To keep your number, request PAC (UK text PAC to 65075); a STAC (75075) is for ending the old service without keeping its number. Keep the code private. Give the chosen code to your new provider using its official app/site before its 30-day validity ends. Ofcom says the new provider must complete the switch within one working day, subject to the setup process; do not assume number transfer activates every device&#x27;s eSIM automatically.</li><li>Activation checklist: have your new SIM/eSIM activation instructions from the provider, a dependable internet connection and a way to contact support. Follow the maker/carrier’s instructions; if using eSIM, ensure your phone supports it. Before deleting the old profile or assuming the switch is done, test outgoing/incoming calls, SMS, mobile data without Wi-Fi, correct number and any required roaming settings. If it fails or you lack activation details, ask the new provider to verify provisioning and the transfer. Do not post QR codes, PACs, account passwords or one-time codes to an AI chat.</li></ol><p>Outside the UK: use the same arithmetic and requirements checklist but check local portability rules, roaming, taxes and the actual carrier procedure. UK text shortcodes are not international instructions.</p><h2>Named example — fictional: Mei, Birmingham</h2><ul><li>Mei uses 12 GB per month and wants to keep her number. Her two fictional tariffs above cost £118 versus £114 over 12 months. She verifies coverage, roaming and exit fee rather than choosing the £8 headline.</li><li>She keeps the previous eSIM profile until calls, texts and mobile data on the new service are working.</li></ul><h2>Common mistakes</h2><ul><li>Ignoring scheduled price rises and one-off activation fees.</li><li>Trusting model-generated coverage or roaming claims rather than official terms.</li><li>Using STAC when intending to keep the number; cancelling old service manually before porting is arranged.</li><li>Deleting the old eSIM prematurely or pasting QR/PAC/authentication codes into AI.</li></ul><h2>Switch checklist</h2><ul><li>Record typical usage, plan end, device financing and coverage at important locations.</li><li>Get actual written terms, calculate total cost and compare with your requirements.</li><li>Use the correct switching process and keep codes private; follow provider instructions.</li><li>Verify incoming/outgoing calls, SMS, mobile data and transferred number before deleting old profile; contact provider if incomplete.</li></ul><h2>Related guides</h2><ul><li><a href=\"/education/topics/ai-and-tech/compare-quotes-with-chatgpt/\">Compare any quotes with ChatGPT</a></li><li><a href=\"/education/topics/ai-and-tech/spot-scams/\">Spot scams before you pay</a></li><li><a href=\"/education/topics/ai-and-tech/ai-for-everyday-life/\">AI for everyday life</a></li></ul><h2>Official sources</h2><ul><li><a href=\"https://www.ofcom.org.uk/mobile-coverage-checker\">Ofcom: Mobile coverage checker</a></li><li><a href=\"https://www.ofcom.org.uk/phones-and-broadband/switching-provider/switching-mobile-phone-provider\">Ofcom: Switching mobile phone provider</a></li><li><a href=\"https://www.ofcom.org.uk/phones-and-broadband/saving-money/choosing-the-right-mobile-package\">Ofcom: Choosing the right mobile package</a></li><li><a href=\"https://www.ofcom.org.uk/phones-and-broadband/saving-money/using-your-mobile-abroad?language=en\">Ofcom: Using your mobile abroad</a></li><li><a href=\"https://www.ofcom.org.uk/phones-and-broadband/saving-money/telecoms-price-rises-what-are-your-rights\">Ofcom: Telecoms price rises what are your rights</a></li></ul>",
+      "faqs": [
+        {
+          "q": "Can AI find the cheapest real SIM?",
+          "a": "Use it to compare verified terms; live prices and coverage need independent checks."
+        },
+        {
+          "q": "Which code keeps my phone number?",
+          "a": "In the UK, PAC (text PAC to 65075 for a single eligible number); multi-number accounts may need direct provider contact."
+        },
+        {
+          "q": "What if I do not keep my number?",
+          "a": "Request STAC using the provider’s authorised route; UK text STAC to 75075 where eligible."
+        },
+        {
+          "q": "Can I delete my old eSIM immediately?",
+          "a": "No: first confirm the new service and transferred number work, following carrier instructions."
+        },
+        {
+          "q": "Is a cheap first-month deal always best?",
+          "a": "No: include scheduled rises, setup charges, exit costs and coverage/roaming needs."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "Compare any quotes with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scams before you pay"
+        },
+        {
+          "path": "topics/ai-and-tech/ai-for-everyday-life/",
+          "label": "AI for everyday life"
+        }
+      ]
+    },
+    "zh": {
+      "title": "£8 手機月費真係平？用 AI 計清楚",
+      "description": "用 AI 比較手機月費、合約加價、漫遊同訊號；教你保留號碼轉台（PAC／STAC），以及 eSIM 轉台前後核對清單。",
+      "h1": "£8 手機月費真係平？教你用 AI 計清楚、轉台唔甩漏",
+      "lead": "AI 可以幫你將長篇手機合約整理成比較表，但唔應靠 AI 記憶估最新月費或者屋企訊號。先收集兩份真實公開報價，再加自己用量，唔好上載敏感帳戶資料。",
+      "body_html": "<h2>重點速覽</h2><ul><li>比較整段合約成本、預定加價及離約費，唔好只睇標價月費。</li><li>自己核實訊號覆蓋、漫遊、eSIM 條款；AI 唔可以單靠記憶查實際情況。</li><li>英國保留號碼用 PAC；不保留號碼而終止舊服務用 STAC；唔好將認證碼交畀 AI。</li></ul><h2>一步一步做</h2><ol start=\"1\"><li>查看營辦商 App 或手機設定，記低平均每月用量、漫遊目的地、合約到期日。英國可發 INFO 到 85075 查合約狀態；家庭多號碼計劃可能要直接聯絡供應商。手機分期付款另計。</li><li>記錄兩份報價嘅實際月費、一筆過費用、各階段預定加價、承諾期、離約費、數據及漫遊限制。虛擬營辦商背後用邊個網絡？用 Ofcom Map Your Mobile（上面官方工具）按郵區查覆蓋同表現；預測結果唔代表屋企每個角落一定有訊號。</li></ol><p>可直接複製 AI 指令：</p><blockquote><p>「幫我比較以下兩份英國 SIM 報價，唔好假設任何未提供嘅資料。我每月用約 [XX GB]、需要 [通話、數據、熱點、漫遊目的地]，並希望保留原有號碼。A：[各段月費、一次性費用、合約期、數據及漫遊限制]。B：[相同資料]。請逐步計算整個比較期嘅總成本，將不明資料同離約費分開列，講清楚邊份報價未能滿足要求，最後列五條要我向營辦商查清楚嘅問題。唔准自行作價格或訊號資料。」</p></blockquote><ol start=\"3\"><li>自行核對 AI 計數。假設前六個月 £8、後六個月 £10、開通費 £10，即 £48 + £60 + £10 = £118。另一方案每月 £9.50、同樣比較 12 個月，即 £114。後者標價高但總價低。例子純屬示範；未計漫遊等其他已核實費用。唔同承諾期亦影響彈性，唔好只計錢。</li><li>確認後先轉台。英國保留原號碼可發 PAC 到 65075；唔保留原號碼而終止舊服務，係 STAC（75075）。唔好公開呢啲碼，要喺 30 日有效期內經新營辦商正式渠道提供。Ofcom 指新營辦商須完成轉台於一個工作天內，但唔代表每部手機嘅 eSIM 自動完成安裝。</li><li>轉台驗收。準備新營辦商嘅 SIM/eSIM 安裝資料、穩定網絡同聯絡支援方法；確認手機支援。按營辦商及手機品牌指引進行。未完成時唔好亂刪舊 eSIM。測試打入打出、SMS、熄 Wi-Fi 後流動數據、號碼及需要嘅漫遊設定。若未收到啟用資料或測試失敗，請新營辦商確認 eSIM provisioning 同號碼轉移進度。唔好將 PAC、eSIM QR code、密碼或一次性認證碼交畀 AI。</li></ol><p>英國以外：可以採用相同報價計算方法，但轉台指令、漫遊規則、本地稅費以所在地及供應商正式程序為準；英國 SMS 短碼唔係海外通用。</p><h2>情境示例（虛構）：Birmingham 嘅 Mei</h2><ul><li>每月用 12 GB，想保留號碼。用上述兩份假設報價計出 £118 同 £114，再核實訊號、漫遊同離約費，唔會見 £8 就揀。</li><li>新服務打入打出、SMS、流動數據及號碼都正常先按營辦商指引處理舊 eSIM。</li></ul><h2>常見錯誤</h2><ul><li>忽略預定加價、開通費、手機分期及離約費。</li><li>信 AI 作出嘅覆蓋或漫遊資料，冇核對官方條款。</li><li>想保留舊號碼但用 STAC，或者未安排轉號就先自行終止舊服務。</li><li>太早刪除舊 eSIM，或者將 QR code、PAC 或一次性認證碼畀 AI。</li></ul><h2>轉台前後清單</h2><ul><li>記錄平日用量、合約期限、手機分期及重要地點嘅訊號需要。</li><li>攞實際書面條款，計全期總成本同需要。</li><li>選正確轉台程序，認證碼保密，按營辦商指引。</li><li>確認打入打出、SMS、流動數據、轉移後號碼，先處理舊 eSIM；有問題聯絡營辦商。</li></ul><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/ai-and-tech/compare-quotes-with-chatgpt/\">用 ChatGPT 比較報價</a></li><li><a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">畀錢前識破騙局</a></li><li><a href=\"/education/zh/topics/ai-and-tech/ai-for-everyday-life/\">日常生活用 AI</a></li></ul><h2>官方資料</h2><ul><li><a href=\"https://www.ofcom.org.uk/mobile-coverage-checker\">Ofcom: Mobile coverage checker</a></li><li><a href=\"https://www.ofcom.org.uk/phones-and-broadband/switching-provider/switching-mobile-phone-provider\">Ofcom: Switching mobile phone provider</a></li><li><a href=\"https://www.ofcom.org.uk/phones-and-broadband/saving-money/choosing-the-right-mobile-package\">Ofcom: Choosing the right mobile package</a></li><li><a href=\"https://www.ofcom.org.uk/phones-and-broadband/saving-money/using-your-mobile-abroad?language=en\">Ofcom: Using your mobile abroad</a></li><li><a href=\"https://www.ofcom.org.uk/phones-and-broadband/saving-money/telecoms-price-rises-what-are-your-rights\">Ofcom: Telecoms price rises what are your rights</a></li></ul>",
+      "faqs": [
+        {
+          "q": "AI 可唔可以直接搵最平 SIM？",
+          "a": "可以幫你比較已核實條款，但實時價格同訊號要自行查證。"
+        },
+        {
+          "q": "保留電話號碼用咩碼？",
+          "a": "英國單一合資格號碼用 PAC，可發 PAC 到 65075；多號碼計劃可能要直接聯絡營辦商。"
+        },
+        {
+          "q": "唔要舊號碼點做？",
+          "a": "用營辦商正式 STAC 程序；合資格英國用戶可發 STAC 到 75075。"
+        },
+        {
+          "q": "可以即刻刪舊 eSIM？",
+          "a": "唔好。先確認新服務、轉移號碼同基本功能正常，再按供應商指引處理。"
+        },
+        {
+          "q": "第一個月最平就一定最抵？",
+          "a": "唔一定，要計預定加價、開通費、離約費，以及訊號同漫遊需要。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "用 ChatGPT 比較報價"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "畀錢前識破騙局"
+        },
+        {
+          "path": "topics/ai-and-tech/ai-for-everyday-life/",
+          "label": "日常生活用 AI"
+        }
+      ]
+    }
+  }
+}
