@@ -207,7 +207,7 @@ async function seeOffer(env, course, user, offs, tok) {
   return o ? { o, st: offerFor(o, user), uat: null, test: false, cart_code: o.cart_code } : null;
 }
 /* Christmas and opening offer (Jaemi 23 Dec 2026): SALE = {"b1": {"amount_off": 500, "until": "2027-01-05",
-   "label": "Christmas and opening offer", "label_zh": "聖誕及開張優惠"}}. Applied at checkout by itself, no code to
+   "label": "Christmas launch offer", "label_zh": "聖誕及開張優惠"}}. Applied at checkout by itself, no code to
    type. CMA: the normal price has not been charged before, so pages say what the price will be AFTER the offer
    and never show a crossed-out or "was" price. */
 function saleFor(env, course, now = Date.now()) {
@@ -232,7 +232,7 @@ async function offer(env, course, user = null, tok = null, codeQ = undefined) {
     if (sale && amount > sale.amount_off) {
       const after = fmtMoney(amount, currency);
       Object.assign(out, { price: fmtMoney(amount - sale.amount_off, currency), price_after: after, offer_until: sale.until,
-        offer_note: `${sale.label || "Offer price"} until ${longDay(sale.until)}, then ${after}`,
+        offer_note: `${sale.label || "Offer price"}: ends ${longDay(sale.until)}, then ${after}`,
         offer_note_zh: `${sale.label_zh || "優惠價"}，至${longDay(sale.until, true)}，之後${after}` });
     }
     // Shopping-cart lines (Jaemi 23 Dec): course price, the code applied and its discount, total. One code at a time.
@@ -573,7 +573,7 @@ async function uatFresh(env, user, b) {
 // The offer as a Stripe coupon (one per course, amount and end date), made the first time it is needed.
 async function saleCoupon(env, course, sale, currency) {
   const id = ["jaemi_sale", course.replace(/[^a-z0-9]/g, ""), sale.amount_off, sale.until.replace(/-/g, "")].join("_");
-  try { await stripe(env, "GET", "/coupons/" + id); return id; } catch (e) { if (e.code !== "stripe_resource_missing") throw e; }
+  try { const c = await stripe(env, "GET", "/coupons/" + id); const nm = String(sale.label || "Offer").slice(0, 40); if (c && c.name !== nm) await stripe(env, "POST", "/coupons/" + id, { name: nm }).catch(() => {}); return id; } catch (e) { if (e.code !== "stripe_resource_missing") throw e; }
   await stripe(env, "POST", "/coupons", { id, amount_off: String(sale.amount_off), currency: currency || "gbp", duration: "once", redeem_by: String(Math.floor(sale.end / 1000)), name: String(sale.label || "Offer").slice(0, 40), "metadata[jaemi_courses]": course, "metadata[jaemi_sale]": "true" }, { idem: "sale_" + id });
   return id;
 }
@@ -612,7 +612,7 @@ async function promoLookup(env, code, courses, amount, currency) {
     const any = all.filter((p) => p.code === code);
     if (live.length) return no("wrong_course", "That code is for a different course.", "呢個代碼係用喺其他課程嘅。");
     if (any.some((p) => p.max_redemptions && p.times_redeemed >= p.max_redemptions)) return no("used_up", "That code has already been used.", "呢個代碼已經用過咗。");
-    if (any.length) return no("ended", "That code has ended.", "呢個代碼已經過期。");
+    if (any.length) return no("ended", "That code has expired.", "呢個代碼已經過期。");
     return no("unknown", "We don't recognise that code. Check the spelling and try again.", "搵唔到呢個代碼，請檢查串法再試。");
   }
   const cp = pc.coupon || {};
@@ -767,7 +767,7 @@ function consentText(env, lang, days = refundDays(env)) {
   // One small line under the Pay button (Jaemi 23 Dec: no tick box, no refund block in the window). The words that
   // matter for CCR reg. 37 are both here: the request to start now, and that the 14-day right then ends.
   const line = zh ? `撳付款，即係你要求即刻開始，並明白開始之後 14 日取消權就會完結。[條款及退款](${t})`
-                  : `By paying, you ask to start now and accept that the 14-day right to cancel then ends. [Terms and refunds](${t})`;
+                  : `By paying, you ask for access to start now and accept that you then lose your 14-day right to cancel. [Terms and refunds](${t})`;
   return { tick, line, confirm, footer };
 }
 
