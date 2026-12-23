@@ -88,11 +88,21 @@ test("promise: a finished paid mock ends it; lessons recorded only for paid acce
   const h = { "x-jaemi-mock-pass": st.body.mock_pass };
   await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
   assert.equal(await ok(), true, "six answers the page claims, but no turns on the server: not counted");
-  for (let i = 0; i < 6; i++) await call("POST", "/v1/examiner/turn", { auth: t, json: { course: "b1", said: "I have lived here for two years because I like it", phase: i < 4 ? 1 : 2, history: [{ r: "e", t: "Tell me about your topic." }] }, headers: h });
+  const PTS = ["My job", "My family", "My town", "My hobby"], SUBJ = ["Festivals", "Shopping"];
+  const turn = (phase, x) => call("POST", "/v1/examiner/turn", { auth: t, json: { course: "b1", said: "I have lived here for two years because I like it", phase, points: PTS, subjects: SUBJ, ...x, history: [{ r: "e", t: "Tell me about your topic." }] }, headers: h });
+  // Jamie 23 Dec: repeated Topic points and one Conversation subject must not count.
+  for (let i = 0; i < 4; i++) await turn(1, { point: 0 });
+  for (let i = 0; i < 2; i++) await turn(2, { subject: "Festivals" });
   await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
   assert.equal(await ok(), true, "under 9 minutes by the server clock: not counted");
   const { mockKeyOf } = await import("../src/guard.js");
   env._ledger.db.prepare("UPDATE counters SET n = n - 600 WHERE k = ?").run("mst:" + mockKeyOf(st.body.mock_pass)); // as if started 10 minutes ago
+  await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
+  assert.equal(await ok(), true, "one point repeated and one subject: not counted");
+  await turn(1, { point: 1, said: "Yes" }); await turn(1, { point: 2 }); await turn(1, { point: 3 }); await turn(2, { subject: "Shopping", said: "ok" });
+  await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
+  assert.equal(await ok(), true, "point 2 and the second subject only got one- or two-word answers: not counted");
+  await turn(1, { point: 1 }); await turn(2, { subject: "Shopping" });
   const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
   assert.equal(rep.status, 200, JSON.stringify(rep.body));
   const p = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
@@ -131,4 +141,37 @@ test("orders and payments: the buyer sees price, code, total, status, a receipt 
   assert.equal(rf.status, 200, JSON.stringify(rf.body));
   const q = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
   assert.notEqual(q.status, "active"); assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined, "access ends");
+});
+
+test("buy again after a refund: refunded order gives no access (checkout, old return link), a fresh page is made, both orders stay in the history", async () => {
+  const { call } = await setup(RULES);
+  const t = await token("rb1", "rebuy@example.com"), s1 = await buy(call, t);
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, true);
+  assert.equal((await call("POST", "/v1/refund", { auth: t, json: { purchase: s1.id } })).status, 200);
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined, "locked after refund");
+  // the old return link opens nothing now
+  const old = await call("POST", "/v1/confirm", { auth: t, json: { session: s1.id } });
+  assert.equal(old.body.paid, false); assert.equal(old.body.refunded, true);
+  assert.equal((await call("POST", "/v1/confirm", { json: { session: s1.id } })).body.paid, false, "signed out too");
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined, "still locked");
+  // buy again: never "You already have this course"; a new Stripe page
+  const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: RET } });
+  assert.equal(co.status, 200, JSON.stringify(co.body)); assert.ok(!co.body.already, "not 'already'"); assert.ok(co.body.id && co.body.id !== s1.id, "fresh page");
+  const s2 = await buy(call, t);
+  assert.equal(s2.id, co.body.id, "the same fresh page is reused, not a third");
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, true, "open again");
+  const ps = (await call("GET", "/v1/purchases", { auth: t })).body.purchases;
+  assert.equal(ps.length, 2); assert.deepEqual(ps.map((p) => p.status).sort(), ["active", "refunded"]);
+});
+
+test("orders and payments: an older order that kept only Stripe's coupon id still shows the code the buyer saw", async () => {
+  const { call } = await setup(RULES);
+  const t = await token("oc1", "oc@example.com");
+  const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: RET } });
+  const s = st.sessions[co.body.id];
+  Object.assign(s, { status: "complete", payment_status: "paid", amount_subtotal: 1999, amount_total: 1499, total_details: { amount_discount: 500 }, discounts: [{ coupon: "jaemi_sale_b1_500_20270105" }], metadata: { ...s.metadata, code: "", consent: s.f["metadata[consent]"] } });
+  assert.equal((await call("POST", "/v1/confirm", { auth: t, json: { session: s.id } })).status, 200);
+  s.metadata.code = "XMAS25"; // what an order made before 23 Dec has on its Stripe page
+  const p = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
+  assert.equal(p.code, "XMAS25"); assert.equal(p.discount, "−£5.00");
 });
