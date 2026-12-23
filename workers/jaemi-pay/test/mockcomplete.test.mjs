@@ -5,6 +5,9 @@ const h = (n1, n2) => [...Array(n1)].map(() => ({ r: "c", p: 1, t: "I like it" }
 test("complete mock: 6+ answers, 2+ in Conversation, not quit, not marked incomplete, 9 minutes by default", () => {
   assert.equal(mockComplete({}, { history: h(4, 2) }), false, "9 minutes by default");
   assert.equal(mockComplete({}, { history: h(4, 2), secs: 560 }), true);
+  assert.equal(mockComplete({}, { history: h(4, 2), secs: 560, reading: true }), false, "reading practice is not a spoken mock");
+  assert.equal(mockComplete({}, { history: h(4, 2), secs: 560, silent_lines: 1 }), false, "a silent examiner question: not a full mock");
+  assert.equal(mockComplete({}, { history: h(4, 2), secs: 560, silent_lines: 0, reading: false }), true);
   assert.equal(mockComplete({}, { history: h(1, 0) }), false, "one answer is not a mock");
   assert.equal(mockComplete({}, { history: h(6, 1) }), false, "needs the Conversation phase");
   assert.equal(mockComplete({}, { history: h(4, 2), early: true }), false, "quit");
