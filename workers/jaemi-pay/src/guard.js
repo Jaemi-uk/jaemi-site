@@ -122,6 +122,7 @@ export async function startMock(env, req, user, b, paid) {
   await L.take({ key: `pass:${user.uid}:${sha256hex(pass)}`, limit: 1, ttl_s: ttl });
   // Remember what was counted (start day, and whether the IP counter was used) so a failed start can be given back.
   await L.take({ key: "ms:" + mockKeyOf(pass), amount: (Date.parse(d + "T00:00:00Z") / 86400000) * 10 + (useIp ? 1 : 0), limit: 1e12, ttl_s: ttl });
+  await L.take({ key: "mst:" + mockKeyOf(pass), amount: Math.floor(Date.now() / 1000), limit: 1e12, ttl_s: ttl }); // server start time (complete-mock check)
   const left = await mockAllowance(env, req, user, paid, cfg);
   return { mock_pass: pass, expires_at: new Date(Date.now() + ttl * 1000).toISOString(), mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
 }

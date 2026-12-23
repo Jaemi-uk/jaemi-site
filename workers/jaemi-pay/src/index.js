@@ -85,6 +85,7 @@ async function route(req, env, url, ctx) {
   if (p === "/v1/uat/fresh" && m === "POST") return json(await uatFresh(env, user, await body(req)));
   if (p === "/v1/confirm" && m === "POST") return json(await confirm(env, user, await body(req)));
   if (p === "/v1/purchases" && m === "GET") return json(await purchases(env, user));
+  if (p === "/v1/receipt" && m === "GET") return json(await receipt(env, user, url.searchParams.get("purchase")));
   if (p === "/v1/refund" && m === "POST") return json(await selfRefund(env, user, await body(req)));
   if (p === "/v1/usage" && m === "POST") return json(await recordUsage(env, user, await body(req)));
   if (p === "/v1/portal" && m === "POST") return json(await portal(env, user, await body(req)));
@@ -101,7 +102,7 @@ async function route(req, env, url, ctx) {
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       await mockMeasured(env, user, b._mk, paid);
       // Only a complete mock counts against the money-back promise (agreed with the B1 thread, 23 Dec 2026).
-      if (paid && mockComplete(env, b)) await ledger(env).useRecord({ uid: user.uid, course, kind: "mock", item: b._mk || new Date().toISOString() }).catch((e) => console.error("usage", e.message));
+      if (paid && (await mockCompleteServer(env, b))) await ledger(env).useRecord({ uid: user.uid, course, kind: "mock", item: b._mk || new Date().toISOString() }).catch((e) => console.error("usage", e.message));
       return json(rep);
     } catch (e) {
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
@@ -221,6 +222,21 @@ function saleFor(env, course, now = Date.now()) {
 }
 const longDay = (d, zh) => zh ? d.slice(0, 4) + "年" + (+d.slice(5, 7)) + "月" + (+d.slice(8, 10)) + "日" : new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
+// Test codes in the Stripe SANDBOX only (never live), made once, so testers can try every kind of code:
+// FRIEND10 (10% off B1), TESTUSED (10% off, one use: works once, then "already used"), TESTENDED (switched off:
+// "ended"), TESTOTHER (driving only: "for a different course").
+async function uatCodes(env) {
+  if (!env.JPAY || !env.STRIPE_TEST_SECRET_KEY || (await env.JPAY.get("uat:codes:v1"))) return;
+  const T = testEnv(env), made = [];
+  const mk = async (b) => { try { const r = await adminPromo(T, { percent_off: 10, note: "uat-fixture", ...b }); made.push(r.code); return r; } catch (e) { made.push(b.code + ":" + (e.code || "error")); return null; } };
+  await mk({ code: "FRIEND10", courses: ["b1"], label: "Friend 10%" });
+  await mk({ code: "TESTUSED", courses: ["b1"], max_redemptions: 1, label: "Test one use" });
+  const ended = await mk({ code: "TESTENDED", courses: ["b1"], label: "Test ended" });
+  if (ended) await stripe(T, "POST", "/promotion_codes/" + ended.id, { active: "false" }).catch(() => {});
+  await mk({ code: "TESTOTHER", courses: ["driving"], label: "Test driving only" });
+  await env.JPAY.put("uat:codes:v1", JSON.stringify({ at: new Date().toISOString(), made }));
+}
+
 async function offer(env, course, user = null, tok = null, codeQ = undefined) {
   const v = await seeOffer(env, course, user, null, tok);
   if (!v) throw err(404, "no_offer", "This course is not open yet.");
@@ -246,6 +262,7 @@ async function offer(env, course, user = null, tok = null, codeQ = undefined) {
       let disc = 0, code = null, code_error = null;
       if (want && sc && want === sc) { disc = sale.amount_off; code = sc; }
       else if (want) {
+        if (v.test) await uatCodes(env);
         const r = await promoLookup(v.test ? testEnv(env) : env, want, [course], amount, currency);
         if (r.ok) { disc = r.discount; code = want; } else code_error = { code: want, error: r.error, message: r.message, message_zh: r.message_zh };
       }
@@ -384,7 +401,7 @@ function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: /^(sk|rk)_(test|live)_/.test(sk), stripe_key_kind: sk ? sk.split("_")[0] : null, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
     admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
-    stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, thank_you_email: !!(env.RESEND_API_KEY && env.MAIL_FROM), report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
+    stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), stripe_test_webhook: !!env.STRIPE_TEST_WEBHOOK_SECRET, uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, thank_you_email: !!(env.RESEND_API_KEY && env.MAIL_FROM), report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
 
 /* ---------------- old KV records -> ledger (runs once, automatically) ---------------- */
@@ -410,13 +427,24 @@ async function migrateLegacy(env, actor = "system") {
 // lessons without a grant. Not B1: Jamie tests buying B1, so B1 stays a normal grant that /uat/fresh can remove.
 const reviewerCourses = (env) => String(env.REVIEWER_COURSES || "").split(",").map((x) => x.trim()).filter((x) => COURSE_RE.test(x));
 // A complete mock: the learner didn't quit (early), the page didn't mark it incomplete, at least 6 answers with at least
-// 2 in the Conversation phase, and, when MOCK_MIN_SECS is set (default 0 = off), at least that many seconds long.
+// 2 in the Conversation phase, and at least MOCK_MIN_SECS long (default 540 = 9 minutes; 0 = off).
+// mockComplete checks what the page sent; mockCompleteServer adds what only the server knows: the time since
+// POST /v1/mock/start and the number of examiner turns it answered for this mock pass. Anything else = practice only.
+const MIN_SECS = (env) => (env.MOCK_MIN_SECS === undefined ? 540 : +env.MOCK_MIN_SECS || 0);
 export function mockComplete(env, b) {
   if (b.early || b.complete === false) return false;
   const ans = (Array.isArray(b.history) ? b.history : []).filter((h) => h && h.r !== "e" && String(h.t || "").replace(/\s+/g, " ").trim().length >= 2);
   if (ans.length < 6 || ans.filter((h) => h.p === 2).length < 2) return false;
-  const min = +(env.MOCK_MIN_SECS || 0);
+  const min = MIN_SECS(env);
   return !(min > 0 && !(+b.secs >= min));
+}
+async function mockCompleteServer(env, b) {
+  if (!mockComplete(env, b)) return false;
+  if (!b._mk) return false; // no mock pass: the server can't vouch for it
+  const L = ledger(env), start = (await L.peek({ key: "mst:" + b._mk })).n, turns = (await L.peek({ key: "mt:" + b._mk })).n;
+  const min = MIN_SECS(env);
+  if (min > 0 && !(start && Date.now() / 1000 - start >= min)) return false;
+  return turns >= 6;
 }
 async function me(env, user) {
   await migrateLegacy(env);
@@ -494,6 +522,7 @@ async function checkout(env, user, b) {
     success_url: ret + sep + "paid={CHECKOUT_SESSION_ID}",
     cancel_url: ret,
     locale: b.lang === "zh" ? "zh-HK" : "en-GB",
+    "adaptive_pricing[enabled]": "false", // always pounds: UK prices, no surprise currency or conversion fee (Jamie, 23 Dec)
   };
   if (sub) { f["subscription_data[metadata][uid]"] = user.uid; f["subscription_data[metadata][courses]"] = courses.join(","); f["subscription_data[metadata][product]"] = b.product; f["subscription_data[metadata][site]"] = site; }
   else f.customer_creation = "always";
@@ -547,13 +576,25 @@ async function checkout(env, user, b) {
   // page that was paid meanwhile opens the course instead. A changed code closes the old page first, so it can't
   // be paid as well.
   const sig = [price.id, f["discounts[0][promotion_code]"] || f["discounts[0][coupon]"] || "-", env.__stripeTest ? "t" : "l"].join(":"), okey = "co:" + user.uid + ":" + b.product;
+  // One payable Stripe page per buyer and course, never two. A short lock stops two taps or tabs racing; the old page
+  // must be confirmed closed (or paid) before a new one is made, else we stop and ask the buyer to try again.
+  const L = ledger(env), lock = "colock:" + user.uid + ":" + b.product;
+  if (!(await L.take({ key: lock, limit: 1, ttl_s: 20 })).ok) throw err(409, "checkout_busy", b.lang === "zh" ? "正在打開付款頁，請等幾秒再試。" : "Your payment page is already opening. Please wait a few seconds and try again.");
+  try {
   const prev = env.JPAY ? parseJSON(await env.JPAY.get(okey), null) : null;
   if (prev && prev.id) {
-    const ps = await stripe(env, "GET", "/checkout/sessions/" + prev.id).catch(() => null);
-    if (ps && paidStatus(ps)) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
-    if (ps && ps.status === "open") {
+    const busy = () => err(503, "checkout_check_failed", b.lang === "zh" ? "暫時未能確認你之前嘅付款頁，請等一陣再試。你冇被收費。" : "We couldn't check your earlier payment page just now. Please try again in a moment. You haven't been charged.");
+    let ps = await stripe(env, "GET", "/checkout/sessions/" + prev.id).catch((e) => (e.status === 404 ? { status: "expired" } : null));
+    if (!ps) throw busy();
+    if (paidStatus(ps)) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
+    if (ps.status === "open") {
       if (prev.sig === sig && ps.url) return { url: ps.url, id: ps.id, reused: true };
-      await stripe(env, "POST", "/checkout/sessions/" + ps.id + "/expire", {}).catch(() => null);
+      const ex = await stripe(env, "POST", "/checkout/sessions/" + ps.id + "/expire", {}).catch(() => null);
+      if (!ex || ex.status !== "expired") { // read it again: it may have been paid, or closed after all
+        ps = await stripe(env, "GET", "/checkout/sessions/" + ps.id).catch(() => null);
+        if (ps && paidStatus(ps)) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
+        if (!ps || ps.status !== "expired") throw busy();
+      }
     }
   }
   const idem = "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000) + (f["discounts[0][promotion_code]"] ? "_p" + f["discounts[0][promotion_code]"] : f["discounts[0][coupon]"] ? "_s" : "") + (env.__stripeTest ? "_t" : "");
@@ -568,6 +609,7 @@ async function checkout(env, user, b) {
   }
   if (env.JPAY) await env.JPAY.put(okey, JSON.stringify({ id: s.id, sig }), { expirationTtl: 86400 });
   return { url: s.url, id: s.id };
+  } finally { await L.give({ key: lock }).catch(() => {}); }
 }
 
 // UAT only: a tester (test group) can make their own account "new" for a course, so a test purchase shows the
@@ -665,7 +707,7 @@ async function applySession(env, s, via = "stripe") {
   const r = await ledger(env).recordOrder({
     id: s.id, uid, courses, via, site, product: s.metadata && s.metadata.product, email: (s.customer_details && s.customer_details.email) || s.customer_email || null,
     customer: typeof s.customer === "string" ? s.customer : s.customer && s.customer.id, mode: s.mode, currency: s.currency,
-    subtotal: s.amount_subtotal, discount: td.amount_discount, tax: td.amount_tax, total: s.amount_total, promo: typeof promo === "string" ? promo : promo && promo.id,
+    subtotal: s.amount_subtotal, discount: td.amount_discount, tax: td.amount_tax, total: s.amount_total, promo: (s.metadata && /^[A-Z0-9_-]{3,40}$/.test(s.metadata.code || "") && s.metadata.code) || (typeof promo === "string" ? promo : promo && promo.id),
     pi: typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent && s.payment_intent.id,
     sub: typeof s.subscription === "string" ? s.subscription : s.subscription && s.subscription.id, livemode: s.livemode, test: !!(s.metadata && s.metadata.test === "true"),
     created: s.created ? new Date(s.created * 1000).toISOString() : undefined,
@@ -688,10 +730,15 @@ async function thankYou(env, s, via) {
   const md = s.metadata || {}, to = (s.customer_details && s.customer_details.email) || s.customer_email;
   if (!to || !env.JPAY || !env.RESEND_API_KEY) return;
   if (await env.JPAY.get("mailed:" + s.id)) return;
+  // confirm and the webhook can arrive together: only one may send (a claim in the ledger, which is atomic), and
+  // Resend's Idempotency-Key makes a repeat within 24 hours a no-op even if the claim has expired.
+  const L = ledger(env), claim = "mail:" + s.id;
+  if (!(await L.take({ key: claim, limit: 1, ttl_s: 600 })).ok) return;
   const m = thankYouEmail({ name: md.name || md.courses || "your course", subtotal: s.amount_subtotal, discount: (s.total_details || {}).amount_discount || 0, total: s.amount_total,
     currency: s.currency, code: md.code || null, open_url: md.open_url || "https://jaemispace.com/education/", terms_url: (md.lang === "zh" && env.TERMS_URL_ZH) || env.TERMS_URL || "https://jaemispace.com/education/course-terms/",
     help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", confirm: md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date((s.created || Date.now() / 1000) * 1000)), lang: md.lang });
-  const r = await sendEmail(env, to, m);
+  const r = await sendEmail(env, to, m, "thank-you/" + s.id);
+  if (!r.sent) await L.give({ key: claim }).catch(() => {}); // let a retry try again
   if (r.sent) { await env.JPAY.put("mailed:" + s.id, "1", { expirationTtl: 180 * 86400 }); await env.JPAY.delete("mailq:" + s.id); }
   else await env.JPAY.put("mailq:" + s.id, JSON.stringify({ id: s.id, at: Date.now() }), { expirationTtl: 7 * 86400 });
   await ledger(env).log({ actor: via, type: r.sent ? "email.thank_you" : "email.failed", target: s.id, data: { sent: r.sent, id: r.id || null, reason: r.reason || null } });
@@ -715,8 +762,12 @@ async function syncSub(env, sb, extra = {}) {
 }
 
 async function webhook(req, env) {
-  const raw = await req.text();
-  const ok = await verifyStripeSig(raw, req.headers.get("stripe-signature") || "", String(env.STRIPE_WEBHOOK_SECRET || "").trim());
+  const raw = await req.text(), sig = req.headers.get("stripe-signature") || "";
+  let ok = await verifyStripeSig(raw, sig, String(env.STRIPE_WEBHOOK_SECRET || "").trim());
+  // Sandbox (UAT) events are signed with the sandbox endpoint's own secret, STRIPE_TEST_WEBHOOK_SECRET.
+  if (!ok && env.STRIPE_TEST_WEBHOOK_SECRET && (await verifyStripeSig(raw, sig, String(env.STRIPE_TEST_WEBHOOK_SECRET).trim()))) {
+    const ev0 = parseJSON(raw, {}); if (ev0.livemode === false) { env = testEnv(env); ok = true; }
+  }
   if (!ok) return json({ error: "bad_signature" }, 400);
   const ev = JSON.parse(raw), L = ledger(env), o = ev.data && ev.data.object;
   if (!ev.id || !ev.type) return json({ error: "bad_event" }, 400);
@@ -802,14 +853,28 @@ async function refundCheck(env, o) {
 async function purchases(env, user) {
   const c = await ledger(env).customer({ uid: user.uid });
   const r = refundRules(env), out = [];
+  const offs = c.orders.length ? await offers(env).catch(() => ({})) : {}, nm = (k) => (offs[k] && offs[k].name) || (uatOffers(env)[k] && uatOffers(env)[k].name) || k;
   for (const o of c.orders) {
     const one = o.status === "paid" && !o.sub && !o.dispute;
     const chk = one && r.days ? await refundCheck(env, o) : null;
-    out.push({ id: o.id, product: o.product, courses: splitCourses(o.courses), amount: fmtMoney(o.total, o.currency), at: o.created,
+    out.push({ id: o.id, ref: o.id.slice(-10), product: o.product, courses: splitCourses(o.courses), name: splitCourses(o.courses).map(nm).join(", "), amount: fmtMoney(o.total, o.currency), at: o.created,
+      price: fmtMoney(o.subtotal, o.currency), discount: o.discount ? "−" + fmtMoney(o.discount, o.currency) : null, code: o.promo && !/^(promo_|co_|jaemi_)/.test(o.promo) ? o.promo : null, test: !!o.test,
+      refunded: o.refunded ? fmtMoney(o.refunded, o.currency) : null,
       status: o.status === "paid" ? "active" : o.status, subscription: o.sub || null,
       refundable: !!(chk && chk.ok), refund_until: chk ? chk.until : null, refund_note: chk && !chk.ok ? chk.message : null, used: chk ? chk.used : undefined });
   }
   return { refund_days: r.days, refund_rules: r, purchases: out };
+}
+
+// GET /v1/receipt?purchase=cs_... -> {url}: Stripe's own receipt page for the learner's own order.
+async function receipt(env, user, id) {
+  const x = /^cs_[A-Za-z0-9_]{10,200}$/.test(String(id || "")) ? await ledger(env).order({ id }) : { order: null };
+  const o = x.order;
+  if (!o || o.uid !== user.uid || !o.pi) throw err(404, "not_found", "No receipt for this purchase.");
+  const pi = await stripe(envForOrder(env, o), "GET", "/payment_intents/" + o.pi + "?expand[]=latest_charge");
+  const ch = pi && pi.latest_charge;
+  if (!ch || !ch.receipt_url) throw err(404, "no_receipt", "The receipt isn't ready yet. Please try again in a minute.");
+  return { url: ch.receipt_url };
 }
 
 // Learner's own refund under the money-back promise: refund to the card, access removed.

@@ -27,8 +27,9 @@
     // itself (public repo). Turned on at that person's first verified sign-in; afterwards managed in admin > Look up.
     "REVIEWER_EMAIL_SHA256": "008dadeaea58b103f1734728e8d156a7a42af5edabe4b37bcae5709b1cdd50e0",
     "REVIEWER_COURSES": "driving",
-    // A mock must last at least this many seconds to count as complete (0 = off; the other rules still apply).
-    "MOCK_MIN_SECS": "0",
+    // A mock must last at least this many seconds (server clock, from mock start) to count as complete. 540 = 9 minutes
+    // (Jamie, 23 Dec). 0 = off; the other rules still apply.
+    "MOCK_MIN_SECS": "540",
     // Azure Speech (examiner voice). The key is the secret AZURE_SPEECH_KEY.
     "AZURE_SPEECH_REGION": "uksouth",
     // Course terms page. Checkout shows the required consent tick only when this is set; one-off sales stay

@@ -216,3 +216,13 @@ test("checkout asks for UK digital-content consent when a Terms page is set", as
   assert.match(f["custom_text[terms_of_service_acceptance][message]"], /14 日/);
   delete env.TERMS_URL;
 });
+
+test("webhook: sandbox events signed with the sandbox secret are accepted (test mode only); a live event with that secret is not", async () => {
+  const e2 = makeEnv({ STRIPE_TEST_WEBHOOK_SECRET: "whsec_sandbox", STRIPE_TEST_SECRET_KEY: "sk_test_y" }), c2 = caller(e2);
+  const signed = async (obj, secret) => { const raw = JSON.stringify(obj), ts = Math.floor(Date.now() / 1000);
+    const key = await crypto.subtle.importKey("raw", enc(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    return { raw, headers: { "stripe-signature": `t=${ts},v1=${Buffer.from(await crypto.subtle.sign("HMAC", key, enc(ts + "." + raw))).toString("hex")}` } }; };
+  const ev = { id: "evt_sb1", type: "charge.dispute.closed", livemode: false, data: { object: { id: "dp_x", status: "won" } } };
+  assert.equal((await c2("POST", "/v1/webhook", await signed(ev, "whsec_sandbox"))).status, 200);
+  assert.equal((await c2("POST", "/v1/webhook", await signed({ ...ev, id: "evt_sb2", livemode: true }, "whsec_sandbox"))).status, 400);
+});
