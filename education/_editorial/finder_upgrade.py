@@ -49,7 +49,16 @@ def upgrade(page,zh):
  embedded_areas={k:v for k,v in areas.items()if k!='districts'};embedded_areas['districts']=[{k:v for k,v in x.items()if k in ['district','latitude','longitude','included_centroids']}for x in areas['districts']]
  profiles=[json.loads(f.read_text())for f in sorted((HERE/'school-profiles').glob('*.json'))]
  js=(HERE/'finder-helper.js.template').read_text().replace('__SCHOOL_PROFILES_JSON__',json.dumps(profiles,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__PROFILE_HELPER__',(HERE/'finder-royal-latin.js.template').read_text()).replace('__ORIGIN_HELPER__',(HERE/'finder-origin.js.template').read_text()).replace('__ORIGIN_CONTRACT_JSON__',json.dumps(json.loads((HERE/'finder-origin-contract.json').read_text()),ensure_ascii=False,separators=(',',':'))).replace('__PURPOSE_CARDS_JSON__',json.dumps(json.loads((HERE/'finder-purpose-cards.json').read_text())['cards'],ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__DIRECTORY_JSON__',json.dumps(embedded_directory,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__AREA_JSON__',json.dumps(embedded_areas,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
- page=page.replace('</body>','<script>\n'+js+'\n</script>\n</body>')
+ # Speed: the ~470 KB directory helper (identical for EN and HK) is one shared, versioned,
+ # long-cacheable file instead of being inlined twice. Same code and data; it runs at the
+ # same point (end of body). The page's static HTML explanation and official links stay inline.
+ asset_dir=ROOT/'education/assets';asset_dir.mkdir(parents=True,exist_ok=True)
+ name='grammar-finder-helper.'+hashlib.sha256(js.encode()).hexdigest()[:12]+'.js'
+ for stale in asset_dir.glob('grammar-finder-helper.*.js'):
+  if stale.name!=name:stale.unlink()
+ (asset_dir/name).write_text(js+'\n')
+ page=page.replace('</body>','<script src="/education/assets/'+name+'"></script>\n</body>')
+ page=page.replace('</head>','<link rel="preload" href="/education/assets/'+name+'" as="script">\n</head>',1)
  nav='<nav class="gjump" aria-label="'+('本頁內容'if zh else'On this page')+'"><a href="#finderHelper">'+('搵學校'if zh else'Find schools')+'</a><a href="#checkedExamples">'+('已核對收生例子'if zh else'Checked admissions examples')+'</a><a href="#planningSheets">'+('準備工作紙'if zh else'Planning worksheets')+'</a></nav>'
  page,n=re.subn(r'<nav class="gjump".*?</nav>',nav,page,count=1,flags=re.S);assert n==1
  # Keep the existing one-H1 and date marker, with useful new purpose.

@@ -8,67 +8,67 @@ window.INTRO = [
  {
   "hero": true,
   "t": "Hi！我係 Jamcat 👋",
-  "b": "我會陪你一步一步，開口講英文，講到有信心為止。"
+  "b": "我會陪你一步一步準備 B1 英文口試：聽懂問題，用自己嘅說話答，越講越有信心。"
  },
  {
   "ic": "🎤",
   "t": "呢個係咩試",
-  "b": "<p><b>Trinity GESE Grade 5</b> 係英國簽證用嘅 <b>B1 英文聽講</b>考試。</p><div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🗣️</span><b>只考聽同講</b><span>冇讀寫，冇筆試</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⏱️</span><b>大約 10 分鐘</b><span>好快就考完</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">👤</span><b>一位考官</b><span>一對一，用英文傾計</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎥</span><b>視像進行</b><span>喺考試中心經視像考</span></div></div>",
-  "tip": "唔使驚！考官好友善，佢想你講多啲，唔係想捉你錯處。"
+  "b": "<p><b>Trinity GESE Grade 5</b> 係英國簽證用嘅 <b>B1 英文聽講</b>考試。</p><div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🗣️</span><b>只考聽同講</b><span>冇讀寫，冇筆試</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⏱️</span><b>大約 10 分鐘</b><span>Topic + Conversation 兩部分</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">👤</span><b>一位考官</b><span>一對一，用英文傾計</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎥</span><b>視像進行</b><span>喺認可考試中心經視像考</span></div></div>",
+  "tip": "考官受過專業訓練。佢主要睇你聽唔聽得明、講唔講得出自己嘅意思。"
  },
  {
   "ic": "⚖️",
   "t": "B1 同 B2 分別",
   "b": "<div class=\"vs\"><div class=\"b1\"><b>🌱 B1 · Grade 5</b><br>講日常生活：你份工、你屋企、你做過咩、打算做咩。</div><div class=\"b2\"><b>🌳 B2 · Grade 7</b><br>高一級：要講意見、比較好壞、提建議，同埋主動帶住對話走。</div></div>",
-  "tip": "呢個課程教 B1。B2 課程之後推出。"
+  "tip": "呢個課程教 B1。B2 課程仲籌備緊，現時未有得報。"
  },
  {
   "ic": "🗂️",
   "t": "B1 同 B2 點考",
-  "b": "<table class=\"t\"><tr><th></th><th>B1 · Grade 5</th><th>B2 · Grade 7</th></tr><tr><td>時間</td><td>約 10 分鐘</td><td>約 15 分鐘</td></tr><tr><td>Part 1</td><td>Topic ≤5 分鐘</td><td>Topic ≤5 分鐘</td></tr><tr><td>Part 2</td><td>Conversation ≤5 分鐘</td><td>Interactive ≤4 分鐘</td></tr><tr><td>Part 3</td><td>—</td><td>Conversation ≤5 分鐘</td></tr></table>",
+  "b": "<div class=\"vs\"><div class=\"b1\"><b>🌱 B1 · Grade 5</b><br>約 10 分鐘，兩部分：<br>1. Topic ≤5 分鐘<br>2. Conversation ≤5 分鐘</div><div class=\"b2\"><b>🌳 B2 · Grade 7</b><br>約 15 分鐘，三部分：<br>1. Topic ≤5 分鐘<br>2. Interactive ≤4 分鐘 — 由你主導：你問考官、帶住對話<br>3. Conversation ≤5 分鐘</div></div>",
   "tip": "B1 只有兩部分，好易記：<b>Topic + Conversation</b>。"
  },
  {
   "ic": "🧭",
   "t": "你要考 B1 定 B2？",
-  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">📌</span><b>而家</b><span>好多簽證同定居（ILR）申請要 B1 聽講。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">📅</span><b>2027 年 3 月 26 日起</b><span>大部分定居申請（例如工作簽證、伴侶、10 年居留）要 B2；有啲路線例外，例如 BN(O) 暫時仍然係 B1。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✅</span><b>報名前睇清楚</b><span>每條簽證路線要求唔同，要喺 GOV.UK 睇你嗰條路線嘅最新要求。</span></div></div><div class=\"row\"><a class=\"btn sec ext\" href=\"https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt\" target=\"_blank\" rel=\"noopener\">🏛️ 睇 GOV.UK 官方要求 ↗</a></div>",
+  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">📌</span><b>睇你嘅簽證路線</b><span>每條路線要求唔同，唔係人人都要考。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">📅</span><b>例子</b><span>Skilled Worker 定居申請：2027 年 3 月 26 日起適用嘅申請要 B2。BN(O) 定居：現時要 B1（豁免者除外）。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✅</span><b>報名前睇清楚</b><span>喺 GOV.UK 睇你嗰條路線嘅最新要求。</span></div></div><div class=\"row\"><a class=\"btn sec ext\" href=\"https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker\" target=\"_blank\" rel=\"noopener\">🏛️ Skilled Worker 規則 ↗</a><a class=\"btn sec ext\" href=\"https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-hong-kong-british-national-overseas\" target=\"_blank\" rel=\"noopener\">🏛️ BN(O) 規則 ↗</a><a class=\"btn sec ext\" href=\"https://www.gov.uk/english-language/approved-english-language-qualifications\" target=\"_blank\" rel=\"noopener\">🏛️ 認可英文考試 ↗</a></div>",
   "tip": "唔肯定就睇 GOV.UK 或者問你嘅移民顧問，千祈唔好估。"
  },
  {
   "ic": "📅",
   "t": "考試日流程",
-  "b": "<ol class=\"tl\"><li><span class=\"e\" aria-hidden=\"true\">💻</span><div><b>網上報名</b><br><span class=\"mute\">費用以 Trinity 報名網頁為準（現時大約 £150–£160）</span></div></li><li><span class=\"e\" aria-hidden=\"true\">📝</span><div><b>準備 Topic Form</b><br><span class=\"mute\">寫 5 個短點，考試要帶</span></div></li><li><span class=\"e\" aria-hidden=\"true\">🎥</span><div><b>同考官傾 10 分鐘</b><br><span class=\"mute\">經視像同真人考官一對一</span></div></li><li><span class=\"e\" aria-hidden=\"true\">📬</span><div><b>收結果</b><br><span class=\"mute\">翌日早上 9 點前收初步結果，4–7 日後收證書；用嚟申請簽證，成績要喺兩年之內</span></div></li></ol><div class=\"row\"><a class=\"btn ext\" href=\"https://www.trinitycollege.com/qualifications/SELT/GESE-B1-landing\" target=\"_blank\" rel=\"noopener\">📅 去 Trinity 官網報名 ↗</a></div>",
-  "tip": "考試日記得帶<b>Trinity 接受嘅正本身份證明</b>（例如護照；UK eVisa 會喺網上核對）同 <b>Topic Form</b>！"
+  "b": "<ol class=\"tl\"><li><span class=\"e\" aria-hidden=\"true\">💻</span><div><b>網上報名</b><br><span class=\"mute\">費用以 Trinity 報名網頁顯示為準</span></div></li><li><span class=\"e\" aria-hidden=\"true\">📝</span><div><b>準備 Topic Form</b><br><span class=\"mute\">寫 5 個短點，考試要帶</span></div></li><li><span class=\"e\" aria-hidden=\"true\">🎥</span><div><b>同考官傾大約 10 分鐘</b><br><span class=\"mute\">經視像同真人考官一對一</span></div></li><li><span class=\"e\" aria-hidden=\"true\">📬</span><div><b>收結果</b><br><span class=\"mute\">翌日收初步結果，4–7 日後收證書。成績用幾耐，以 GOV.UK 對你路線嘅規定為準。</span></div></li></ol><div class=\"row\"><a class=\"btn  ext\" href=\"https://www.trinitycollege.com/qualifications/SELT/GESE-B1-landing\" target=\"_blank\" rel=\"noopener\">📅 去 Trinity 官網報名 ↗</a></div>",
+  "tip": "考試日記得帶<b>報名時用嘅同一份正本身份證明</b>同 <b>Topic Form</b>！"
  },
  {
   "ic": "💬",
   "t": "Part 1 · Topic",
-  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⭐</span><b>自己揀題目</b><span>例如你份工、義工或者學緊嘅技能</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✏️</span><b>寫 5 個短點</b><span>寫喺 Topic Form</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">❓</span><b>考官最少問 4 點</b><span>次序唔一定</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚫</span><b>唔好背稿</b><span>考官會打斷你問新嘢</span></div></div>",
-  "tip": "揀你真係鍾意講嘅嘢，講起嚟自然啲。"
+  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⭐</span><b>自己揀一個熟悉嘅題目</b><span>例如 My work as a baker、Growing vegetables in my garden</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✏️</span><b>寫 5 個短點</b><span>寫喺 Topic Form</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">❓</span><b>考官通常問最少 4 點</b><span>次序唔一定</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚫</span><b>唔好揀呢啲</b><span>唔好揀六個 Conversation 題目；Trinity 亦建議唔好揀家庭。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🗣️</span><b>唔好背稿</b><span>考官會打斷你問新嘢</span></div></div>",
+  "tip": "揀你真係識、真係鍾意講嘅嘢，講起嚟自然啲。"
  },
  {
   "ic": "🎲",
   "t": "Part 2 · Conversation",
   "b": "<p>考官喺 6 個題目揀 2 個同你傾，事前唔會話你知：</p><div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎉</span><b>Festivals</b><span>節日</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚌</span><b>Means of transport</b><span>交通</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎂</span><b>Special occasions</b><span>特別日子</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎬</span><b>Entertainment</b><span>娛樂</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🎵</span><b>Music</b><span>音樂</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🧳</span><b>Recent personal experiences</b><span>最近經歷</span></div></div>",
-  "tip": "六個題目，我哋每個都有一課，唔會俾你冇準備。"
+  "tip": "六個題目我哋每個都有一課練習。課程入面嘅問題係我哋自己寫嘅練習例子，唔係官方題庫，考試唔一定問到。"
  },
  {
   "ic": "🎯",
-  "t": "一定要做嘅兩件事",
-  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🙋</span><b>每個部分都問考官一條問題</b><span>唔問會失分</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🔁</span><b>聽唔明可以叫考官講多次</b><span>Sorry, could you say that again, please? 唔會扣分</span></div></div>",
-  "tip": "問考官問題係<b>加分位</b>，唔係考你難題。"
+  "t": "一定要做嘅事",
+  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🙋</span><b>每個部分最少問考官一條相關問題</b><span>例如 Do you like cooking too?</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🔁</span><b>聽唔明，可以禮貌咁叫考官講多次</b><span>Sorry, could you say that again, please?</span></div></div>",
+  "tip": "叫考官講多次係有用嘅溝通技巧，但唔當你自己問咗問題。兩樣都要識。"
  },
  {
   "ic": "🔍",
   "t": "考官睇咩",
-  "b": "<p>唔係逐個字扣分，亦唔使英國口音。考官睇你：</p><div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✅</span><b>有冇答到問題</b></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🤝</span><b>傾唔傾得落去</b></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🔊</span><b>講唔講得清楚</b></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🧩</span><b>有冇用 Grade 5 文法</b><span>過去式、I've done、將來式、because、I prefer / I'd rather、數量詞</span></div></div>",
-  "tip": "唔使英國口音，講得清楚就得。"
+  "b": "<p>唔係逐個字扣分，亦唔使英國口音。考官睇你：</p><div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✅</span><b>有冇答到問題</b></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🤝</span><b>傾唔傾得落去</b></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🔊</span><b>講唔講得清楚</b></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🧩</span><b>有冇用 Grade 5 語言</b><span>過去式、I've done、將來式、because、I prefer / I'd rather、數量詞</span></div></div>",
+  "tip": "我哋嘅練習分只係幫你練習，唔等於正式成績，亦唔可以代替真人聽你嘅發音。"
  },
  {
   "ic": "🚀",
   "t": "點樣用呢個課程",
-  "b": "<p>每課都係 <b>考官問 → 你答</b>：</p><ol class=\"tl\"><li><span class=\"e\" aria-hidden=\"true\">👂</span><div><b>考官會問乜、點答</b><br><span class=\"mute\">你開口答</span></div></li><li><span class=\"e\" aria-hidden=\"true\">🙋</span><div><b>你問考官</b></div></li><li><span class=\"e\" aria-hidden=\"true\">⭐</span><div><b>考官問，你自己答</b><br><span class=\"mute\">即刻評分 + 一個改善位</span></div></li></ol><div class=\"row\"><a class=\"btn ext\" href=\"https://www.trinitycollege.com/qualifications/SELT/GESE-B1-landing\" target=\"_blank\" rel=\"noopener\">📅 去 Trinity 官網報名 ↗</a></div>",
-  "tip": "<b>一定要開口講</b>，淨係聽唔練係學唔識㗎！我陪你練到識為止。"
+  "b": "<ol class=\"tl\"><li><span class=\"e\" aria-hidden=\"true\">📖</span><div><b>明白問題嘅意思</b></div></li><li><span class=\"e\" aria-hidden=\"true\">👂</span><div><b>聽一個短例子</b></div></li><li><span class=\"e\" aria-hidden=\"true\">🧱</span><div><b>用句式砌一句真係屬於你嘅答案</b></div></li><li><span class=\"e\" aria-hidden=\"true\">🎤</span><div><b>開口講，即刻有回饋</b></div></li><li><span class=\"e\" aria-hidden=\"true\">🔄</span><div><b>答一條冇預過嘅追問</b></div></li><li><span class=\"e\" aria-hidden=\"true\">🙋</span><div><b>問考官一條相關問題</b></div></li></ol><div class=\"row\"><a class=\"btn\" href=\"#l1\">▶ 免費試第一課</a><a class=\"btn sec ext\" href=\"https://www.trinitycollege.com/qualifications/SELT/GESE-B1-landing\" target=\"_blank\" rel=\"noopener\">📅 Trinity 官網報名 ↗</a></div>",
+  "tip": "<b>一定要開口講</b>，淨係聽唔練係學唔識㗎！"
  }
 ];
 
@@ -851,39 +851,400 @@ window.LESSONS = [
    "good": "用咗過去式（went / visited…）",
    "fix": "講過去要用過去式：<b>go → went, have → had, visit → visited</b>。"
   },
+  "teach": {
+   "h": "今課學：講過去發生咗嘅事",
+   "h_en": "This lesson: talk about things that happened",
+   "b": "考官問 <b>What did you…?</b> 或者 <b>When did you…?</b>，即係問已經發生咗嘅事。答嗰陣動詞要轉做<b>過去式</b>，唔好再講 did。",
+   "b_en": "When the examiner asks <b>What did you…?</b> or <b>When did you…?</b>, it is about the past. In your answer, change the verb to the <b>past tense</b>. Don't say did again.",
+   "ex": [
+    {
+     "en": "I visited my friend.",
+     "zh": "我去探咗我朋友。"
+    },
+    {
+     "en": "I went to the park.",
+     "zh": "我去咗公園。"
+    },
+    {
+     "en": "I had rice for dinner.",
+     "zh": "我晚餐食咗飯。"
+    }
+   ],
+   "rules": [
+    {
+     "k": "-ed",
+     "v": "大部分動詞加 -ed：visit → visited、cook → cooked、stay → stayed",
+     "v_en": "Most verbs add -ed: visit → visited, cook → cooked, stay → stayed"
+    },
+    {
+     "k": "went / had / came",
+     "v": "常用嘅特別變法：go → went、have → had、come → came、see → saw、eat → ate",
+     "v_en": "Common special ones: go → went, have → had, come → came, see → saw, eat → ate"
+    }
+   ]
+  },
   "qa": [
    {
     "who": "f",
     "q": "What did you do last weekend?",
-    "tip": "What did you…? 問過去。答案一定要用<b>過去式</b>，唔好再講 did。",
+    "qzh": "你上個週末做咗啲咩？",
+    "tip": "What did you do…? 問過去。答案用<b>過去式</b>：visited、went、stayed。",
+    "tip_en": "What did you do…? is about the past. Answer with the <b>past tense</b>: visited, went, stayed.",
+    "pat": "Last weekend I ___.",
+    "patzh": "Last weekend I 後面放一個過去式動詞，講你做咗咩。",
+    "patzh_en": "After Last weekend I, put a past tense verb to say what you did.",
+    "slots": [
+     {
+      "k": "did",
+      "t": "Last weekend I ___.",
+      "zh": "做咗咩",
+      "en": "what you did",
+      "w": [
+       [
+        "visited my friend",
+        "去探朋友"
+       ],
+       [
+        "went shopping",
+        "去咗買嘢"
+       ],
+       [
+        "stayed at home",
+        "留咗喺屋企"
+       ],
+       [
+        "cleaned the house",
+        "執屋"
+       ],
+       [
+        "watched a film",
+        "睇咗套戲"
+       ],
+       [
+        "worked",
+        "返咗工"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "Last weekend I stayed at home.",
+      "zh": "上個週末我留咗喺屋企。"
+     },
+     {
+      "lv": 1,
+      "en": "I went shopping with my family.",
+      "zh": "我同屋企人去咗買嘢。"
+     },
+     {
+      "lv": 2,
+      "en": "Last weekend I visited my friend in Leeds. We had lunch together.",
+      "zh": "上個週末我去咗列斯探朋友。我哋一齊食咗午餐。"
+     },
+     {
+      "lv": 3,
+      "en": "I worked on Saturday, but on Sunday I relaxed and watched a film with my kids.",
+      "zh": "星期六我返咗工，不過星期日我休息咗，同我啲仔女睇咗套戲。"
+     }
+    ],
     "ans": "Last weekend I {visited my friend} in {Leeds}.",
     "zh": "visit → visited"
    },
    {
     "who": "m",
     "q": "Where did you go on your last holiday?",
-    "tip": "go 嘅過去式係 <b>went</b>。",
+    "qzh": "你上次放假去咗邊度？",
+    "tip": "go 嘅過去式係 <b>went</b>。講地方，再講幾時同做咗咩。",
+    "tip_en": "The past of go is <b>went</b>. Say the place, then when, and what you did.",
+    "pat": "I went to ___ last ___.",
+    "patzh": "I went to + 地方，再加 last summer / last year。",
+    "patzh_en": "I went to + place, then add last summer or last year.",
+    "slots": [
+     {
+      "k": "place",
+      "t": "I went to ___ last summer.",
+      "zh": "地方",
+      "en": "place",
+      "w": [
+       [
+        "Spain",
+        "西班牙"
+       ],
+       [
+        "Wales",
+        "威爾斯"
+       ],
+       [
+        "the seaside",
+        "海邊"
+       ],
+       [
+        "my home country",
+        "我自己嘅國家"
+       ],
+       [
+        "Paris",
+        "巴黎"
+       ]
+      ]
+     },
+     {
+      "k": "when",
+      "t": "I went to Spain ___.",
+      "zh": "幾時",
+      "en": "when",
+      "w": [
+       [
+        "last summer",
+        "舊年夏天"
+       ],
+       [
+        "last year",
+        "舊年"
+       ],
+       [
+        "in August",
+        "八月"
+       ],
+       [
+        "at Easter",
+        "復活節"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I went to Spain last summer.",
+      "zh": "我舊年夏天去咗西班牙。"
+     },
+     {
+      "lv": 1,
+      "en": "I went to the seaside in August.",
+      "zh": "我八月去咗海邊。"
+     },
+     {
+      "lv": 2,
+      "en": "I went to Wales last year. We stayed there for a week.",
+      "zh": "我舊年去咗威爾斯。我哋喺度住咗一個星期。"
+     },
+     {
+      "lv": 3,
+      "en": "I went back to my home country last summer, because I wanted to see my parents.",
+      "zh": "我舊年夏天返咗自己國家，因為我想見我爸媽。"
+     },
+     {
+      "lv": 2,
+      "en": "I haven't had a holiday for a long time, but last summer I went to the beach for a day.",
+      "zh": "我好耐冇放假去旅行，不過舊年夏天去咗海邊玩一日。",
+      "honest": true
+     }
+    ],
     "ans": "I went to {Spain} last {summer}. We stayed there for a week.",
     "zh": "go → went, stay → stayed"
    },
    {
     "who": "f",
     "q": "When did you come to the UK?",
-    "tip": "come 嘅過去式係 <b>came</b>。",
+    "qzh": "你幾時嚟英國㗎？",
+    "tip": "come 嘅過去式係 <b>came</b>。用 <b>in + 年份</b>。",
+    "tip_en": "The past of come is <b>came</b>. Use <b>in + year</b>.",
+    "pat": "I came to the UK in ___.",
+    "patzh": "I came to the UK，再講年份或者月份。",
+    "patzh_en": "Say I came to the UK, then the year or month.",
+    "slots": [
+     {
+      "k": "when",
+      "t": "I came to the UK in ___.",
+      "zh": "年份",
+      "en": "year",
+      "w": [
+       [
+        "2019",
+        "2019 年"
+       ],
+       [
+        "2021",
+        "2021 年"
+       ],
+       [
+        "2023",
+        "2023 年"
+       ],
+       [
+        "March 2022",
+        "2022 年三月"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I came to the UK in 2021.",
+      "zh": "我 2021 年嚟英國。"
+     },
+     {
+      "lv": 1,
+      "en": "I came here two years ago.",
+      "zh": "我兩年前嚟呢度。"
+     },
+     {
+      "lv": 2,
+      "en": "I came to the UK in March 2022, with my husband and my son.",
+      "zh": "我 2022 年三月同老公同仔一齊嚟英國。"
+     },
+     {
+      "lv": 3,
+      "en": "I came to the UK in 2019 to study, and then I decided to stay.",
+      "zh": "我 2019 年嚟英國讀書，之後決定留低。"
+     },
+     {
+      "lv": 2,
+      "en": "I haven't moved yet. I'm going to come next year with my family.",
+      "zh": "我仲未搬過嚟，我打算明年同屋企人一齊嚟。",
+      "honest": true
+     }
+    ],
     "ans": "I came to the UK in {2021}.",
     "zh": "come → came"
    },
    {
     "who": "m",
     "q": "What were you doing at this time yesterday?",
-    "tip": "What were you doing…? 問你<b>嗰陣做緊咩</b>。用 <b>I was + 動詞-ing</b>。一時諗唔到，用過去式答都得：I worked all day.",
+    "qzh": "尋日呢個時間你做緊咩？",
+    "tip": "What were you doing…? 問<b>嗰陣做緊咩</b>。用 <b>I was + 動詞-ing</b>。",
+    "tip_en": "What were you doing…? asks what you were in the middle of. Use <b>I was + verb-ing</b>.",
+    "pat": "At this time yesterday I was ___.",
+    "patzh": "I was 後面放一個 -ing 動詞。",
+    "patzh_en": "After I was, put a verb with -ing.",
+    "slots": [
+     {
+      "k": "doing",
+      "t": "At this time yesterday I was ___.",
+      "zh": "做緊咩",
+      "en": "what you were doing",
+      "w": [
+       [
+        "working",
+        "返緊工"
+       ],
+       [
+        "cooking dinner",
+        "煮緊晚飯"
+       ],
+       [
+        "shopping",
+        "買緊嘢"
+       ],
+       [
+        "studying English",
+        "讀緊英文"
+       ],
+       [
+        "watching TV",
+        "睇緊電視"
+       ],
+       [
+        "driving home",
+        "揸緊車返屋企"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I was working.",
+      "zh": "我返緊工。"
+     },
+     {
+      "lv": 1,
+      "en": "At this time yesterday I was cooking dinner.",
+      "zh": "尋日呢個時間我煮緊晚飯。"
+     },
+     {
+      "lv": 2,
+      "en": "I was studying English at home. I had a lesson online.",
+      "zh": "我喺屋企讀緊英文，我上緊網上堂。"
+     },
+     {
+      "lv": 3,
+      "en": "At this time yesterday I was driving home from work, and the traffic was terrible.",
+      "zh": "尋日呢個時間我揸緊車放工返屋企，塞車塞到好犀利。"
+     }
+    ],
     "ans": "At this time yesterday I was {working} at {the hospital}.",
     "zh": "I was + -ing（嗰陣做緊）"
    },
    {
     "who": "m",
     "q": "What did you have for dinner yesterday?",
-    "tip": "have 嘅過去式係 <b>had</b>。",
+    "qzh": "你尋日晚餐食咗咩？",
+    "tip": "have 嘅過去式係 <b>had</b>。可以加埋邊個煮、喺邊度食。",
+    "tip_en": "The past of have is <b>had</b>. You can add who cooked it or where you ate.",
+    "pat": "I had ___ for dinner.",
+    "patzh": "I had + 食物，再加多一句。",
+    "patzh_en": "I had + food, then add one more sentence.",
+    "slots": [
+     {
+      "k": "food",
+      "t": "I had ___ for dinner.",
+      "zh": "食物",
+      "en": "food",
+      "w": [
+       [
+        "rice and chicken",
+        "雞同飯"
+       ],
+       [
+        "pasta",
+        "意粉"
+       ],
+       [
+        "fish and chips",
+        "炸魚薯條"
+       ],
+       [
+        "a salad",
+        "沙律"
+       ],
+       [
+        "noodle soup",
+        "湯麵"
+       ],
+       [
+        "a curry",
+        "咖喱"
+       ]
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "lv": 1,
+      "en": "I had pasta.",
+      "zh": "我食咗意粉。"
+     },
+     {
+      "lv": 1,
+      "en": "I had rice and chicken for dinner.",
+      "zh": "我晚餐食咗雞同飯。"
+     },
+     {
+      "lv": 2,
+      "en": "I had a curry. My wife cooked it.",
+      "zh": "我食咗咖喱，係我老婆煮嘅。"
+     },
+     {
+      "lv": 3,
+      "en": "I had fish and chips with my friends, because we were too tired to cook.",
+      "zh": "我同朋友食咗炸魚薯條，因為我哋太攰唔想煮。"
+     }
+    ],
     "ans": "I had {rice and chicken}. My {wife} cooked it.",
     "zh": "have → had, cook → cooked"
    }
@@ -893,13 +1254,47 @@ window.LESSONS = [
     "zh": "問考官上個週末做咗咩。",
     "ans": "What did you do last weekend?",
     "who": "f",
-    "reply": "I went for a long walk by the sea. It was cold but lovely."
+    "reply": "I went for a long walk by the sea. It was cold but lovely.",
+    "pat": "What did you do + time?",
+    "patzh": "問過去：What did you do，再加時間。",
+    "patzh_en": "To ask about the past: What did you do, then a time.",
+    "alts": [
+     {
+      "en": "What did you do last weekend?",
+      "zh": "你上個週末做咗咩？"
+     },
+     {
+      "en": "Did you do anything nice last weekend?",
+      "zh": "你上個週末有冇做啲開心嘢？"
+     },
+     {
+      "en": "How was your weekend?",
+      "zh": "你個週末過得點？"
+     }
+    ]
    },
    {
     "zh": "問考官上次去咗邊度旅行。",
     "ans": "Where did you go on your last holiday?",
     "who": "m",
-    "reply": "I went to Portugal in October. The food was wonderful."
+    "reply": "I went to Portugal in October. The food was wonderful.",
+    "pat": "Where did you go + …?",
+    "patzh": "問去咗邊：Where did you go，再加 on your last holiday。",
+    "patzh_en": "To ask where: Where did you go, then on your last holiday.",
+    "alts": [
+     {
+      "en": "Where did you go on your last holiday?",
+      "zh": "你上次放假去咗邊？"
+     },
+     {
+      "en": "Did you go anywhere nice last year?",
+      "zh": "你舊年有冇去啲好地方？"
+     },
+     {
+      "en": "Where did you go last summer?",
+      "zh": "你舊年夏天去咗邊？"
+     }
+    ]
    }
   ],
   "own": [
@@ -907,19 +1302,154 @@ window.LESSONS = [
     "who": "f",
     "q": "Tell me about a good day you had recently.",
     "zh": "講吓最近過得開心嘅一日。",
-    "model": "Last Sunday was a good day. We went to the park and had a picnic because the weather was sunny."
+    "model": "Last Sunday was a good day. We went to the park and had a picnic because the weather was sunny.",
+    "pat": "Last ___ was a good day. I ___ because ___.",
+    "patzh": "講係邊日，做咗咩（過去式），再用 because 講點解開心。",
+    "patzh_en": "Say which day, what you did (past tense), then why it was good, with because.",
+    "words": {
+     "t": "Last Sunday was a good day. I ___.",
+     "w": [
+      [
+       "went to the park",
+       "去咗公園"
+      ],
+      [
+       "met my friends",
+       "見咗朋友"
+      ],
+      [
+       "cooked a big lunch",
+       "煮咗一大餐午餐"
+      ],
+      [
+       "went to the beach",
+       "去咗海灘"
+      ],
+      [
+       "had a day off",
+       "放咗一日假"
+      ]
+     ]
+    },
+    "samples": [
+     {
+      "lv": 1,
+      "en": "Last Sunday was a good day. I met my friends.",
+      "zh": "上個星期日好開心，我見咗朋友。"
+     },
+     {
+      "lv": 2,
+      "en": "Last Saturday was a good day. I went to the beach with my children.",
+      "zh": "上個星期六好開心，我同仔女去咗海灘。"
+     },
+     {
+      "lv": 3,
+      "en": "Last Sunday was a good day. We went to the park and had a picnic because the weather was sunny.",
+      "zh": "上個星期日好開心。我哋去咗公園野餐，因為天氣好好。"
+     }
+    ]
    },
    {
     "who": "m",
     "q": "What did you do on your last birthday?",
     "zh": "你上次生日做咗咩？",
-    "model": "On my last birthday I went out for dinner with my family. My son gave me a lovely card."
+    "model": "On my last birthday I went out for dinner with my family. My son gave me a lovely card.",
+    "pat": "On my last birthday I ___.",
+    "patzh": "On my last birthday I + 過去式，再講多一句。",
+    "patzh_en": "On my last birthday I + past tense, then one more sentence.",
+    "words": {
+     "t": "On my last birthday I ___.",
+     "w": [
+      [
+       "went out for dinner",
+       "出去食飯"
+      ],
+      [
+       "had a party",
+       "搞咗個派對"
+      ],
+      [
+       "stayed at home",
+       "留喺屋企"
+      ],
+      [
+       "worked all day",
+       "成日返工"
+      ],
+      [
+       "got a cake",
+       "收到個蛋糕"
+      ]
+     ]
+    },
+    "samples": [
+     {
+      "lv": 1,
+      "en": "On my last birthday I had a party.",
+      "zh": "我上次生日搞咗個派對。"
+     },
+     {
+      "lv": 2,
+      "en": "On my last birthday I worked all day, but my friends gave me a cake.",
+      "zh": "我上次生日成日返工，不過朋友俾咗個蛋糕我。"
+     },
+     {
+      "lv": 3,
+      "en": "On my last birthday I went out for dinner with my family. My son gave me a lovely card.",
+      "zh": "我上次生日同屋企人出去食飯。我個仔俾咗張好靚嘅卡我。"
+     }
+    ]
    },
    {
     "who": "f",
     "q": "Tell me about your first week in the UK.",
     "zh": "講吓你嚟英國第一個星期。",
-    "model": "My first week was difficult because it rained every day. But I found a nice flat and I met my neighbours."
+    "model": "My first week was difficult because it rained every day. But I found a nice flat and I met my neighbours.",
+    "pat": "My first week was ___ because ___.",
+    "patzh": "講第一個星期點（easy / difficult / exciting），再用 because 同過去式講發生咩事。",
+    "patzh_en": "Say how your first week was (easy, difficult, exciting), then what happened, with because and the past tense.",
+    "words": {
+     "t": "My first week was ___.",
+     "w": [
+      [
+       "difficult",
+       "好難"
+      ],
+      [
+       "exciting",
+       "好興奮"
+      ],
+      [
+       "very busy",
+       "好忙"
+      ],
+      [
+       "a bit lonely",
+       "有啲孤單"
+      ],
+      [
+       "cold",
+       "好凍"
+      ]
+     ]
+    },
+    "samples": [
+     {
+      "lv": 1,
+      "en": "My first week was very busy.",
+      "zh": "我第一個星期好忙。"
+     },
+     {
+      "lv": 2,
+      "en": "My first week was exciting because everything was new.",
+      "zh": "我第一個星期好興奮，因為樣樣都好新鮮。"
+     },
+     {
+      "lv": 3,
+      "en": "My first week was difficult because it rained every day. But I found a nice flat and I met my neighbours.",
+      "zh": "我第一個星期好難過，因為日日落雨。不過我搵到間好屋，又識咗啲鄰居。"
+     }
+    ]
    }
   ]
  },
