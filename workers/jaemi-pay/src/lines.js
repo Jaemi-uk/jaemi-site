@@ -60,7 +60,8 @@ export function composeSay(out, b, hist) {
   let line = lineId === "planned" ? String(b.next || "").trim() : lineId === "last" ? lastQuestion(hist, b.next) : FOLLOW[lineId] || CLOSE[lineId] || "";
   let asked = lineId === "planned" && line ? "planned" : lineId === "last" ? "last" : FOLLOW[lineId] ? "follow" : "";
   // Every turn that doesn't close the phase or exam ends with a question, so the candidate is never left waiting.
-  if (!ending && !/\?\s*$/.test([own, line].filter(Boolean).join(" "))) {
+  // A planned Topic prompt can be a statement ("Tell me about your job."): that is a clear move too.
+  if (!ending && !(asked === "planned" && line) && !/\?\s*$/.test([own, line].filter(Boolean).join(" "))) {
     if (b.next) { line = String(b.next).trim(); asked = "planned"; }
     else if (!line) { line = lastQuestion(hist, "") || FOLLOW.f32; asked = line === FOLLOW.f32 ? "follow" : "last"; }
   }
