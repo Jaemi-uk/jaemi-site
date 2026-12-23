@@ -987,8 +987,8 @@ function mockRun(){
  const concernStop=()=>{if(finished)return;finished=true;window.__mockLeave=null;cleanup();endPass();supportScreen()};
  const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&MOCK_STATUS.tts!==false&&window.MOCK_TTS!==false,PC=pace();let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
  /* What the learner really saw: the last examiner line with a question, and the id of the plan item it belongs to. */
- let lastQ='',lastQId='',askId='';const QA=[];const qSent=t=>{const m=String(t||'').match(/[^.?!]+\?/g);return m?m[m.length-1].trim():''};
- const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&/\?/.test(txt)){lastQ=txt;lastQId=askId||(cur&&cur.id)||''}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;let fired=false,safety=0;
+ let lastQ='',lastQId='',askId='',askPending=false;const QA=[];const qSent=t=>{const m=String(t||'').match(/[^.?!]+\?/g);return m?m[m.length-1].trim():''};
+ const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;let fired=false,safety=0;
   /* Words show when the voice starts (Jamie 23 Dec), and the answer button opens only when the voice has really ended.
      The safety timer is re-armed while the examiner is talking, so slow audio never opens the mic early or cuts the line. */
   const reveal=()=>{const e=$('#sub');if(e&&e.textContent===txt)e.classList.remove('pending')};const arm=ms=>{clearTimeout(safety);safety=setTimeout(go,ms)};
@@ -1006,7 +1006,7 @@ function mockRun(){
   if(cur.part===2&&cur.sub&&pair[1]&&cur.sub===pair[0].id&&phaseT0&&Date.now()-phaseT0>=(T_ALL-T_P1)/2*1000){const k=plan.findIndex((x,n)=>n>i&&x.intro&&plan[n+1]&&plan[n+1].sub===pair[1].id);if(k>0){i=k;step();return}}
   const openMic=en=>{if(en)mic.disabled=false;mic.textContent='🎤 回答';mic.onclick=()=>listen(mic,out,heardAns,'🎤 回答')};
   if(cur.aiAsked){openMic(true);return}
-  askId=cur.id||'';examinerSays(cur.q);openMic();
+  askId=cur.id||'';askPending=true;examinerSays(cur.q);openMic();
  };
  /* ---- AI examiner: reacts to what the learner really said ---- */
  const switchDue=()=>cur&&cur.part===2&&pair[1]&&cur.sub===pair[0].id&&Date.now()-phaseT0>=(T_ALL-T_P1)/2*1000;
@@ -1035,8 +1035,8 @@ function mockRun(){
    if(r.action==='end_phase'&&!phaseNearEnd(part))r.action='next_question';
    if(r.asked==='planned'&&j>=0&&r.action!=='end_phase'&&r.action!=='end_exam')r.action='next_question';
    /* Every turn ends with a question or a clear move: add the next question, or ask the last one again. */
-   if(r.action!=='end_phase'&&r.action!=='end_exam'&&!/\?\s*$/.test(r.say||'')){const nq=j>=0?plan[j].q:'';if(nq&&r.action==='next_question')r.say=(r.say?r.say+' ':'')+nq;else if(r.action!=='next_question'||j>=0){const lq=qSent(lastQ);if(lq)r.say=(r.say?r.say+' ':'')+lq}}
-   askId=r.action==='next_question'&&j>=0?plan[j].id||'':r.asked==='last'?lastQId:(cur.id||'')+'.f';
+   if(r.action!=='end_phase'&&r.action!=='end_exam'&&!/\?\s*$/.test(r.say||'')){const nq=j>=0?plan[j].q:'';if(nq&&String(r.say||'').includes(nq)){}else if(nq&&r.action==='next_question')r.say=(r.say?r.say+' ':'')+nq;else if(r.action!=='next_question'||j>=0){const lq=qSent(lastQ);if(lq)r.say=(r.say?r.say+' ':'')+lq}}
+   askId=r.action==='next_question'&&j>=0?plan[j].id||'':r.asked==='last'?lastQId:(cur.id||'')+'.f';askPending=r.action!=='end_phase'&&r.action!=='end_exam';
    const a=r.action;
    if(a==='warn')warnings++;
    if(a==='end_exam'){examinerSays(r.say,()=>done(false,'ended'));return}
@@ -1200,7 +1200,7 @@ function aiReport(r,c){const FULL=c.complete!==false;
  ${r.corrections.length?`<div class="card"><h2>你講錯咗咩、點講先啱</h2>${r.corrections.map(x=>`<div class="fb"><span class="mute">你講：</span>${esc(x.said)}<br><span class="mute">應該：</span><b>${esc(x.better)}</b><br>${esc(x.why_zh)}</div>`).join('')}</div>`:''}
  ${r.fixes.length?`<div class="card"><h2>最重要改善位（跟次序練）</h2>${r.fixes.map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${esc(f.title_zh)}</b><br>${esc(f.how_zh)}<br>${lessonT(f.lesson)?`<a href="#${f.lesson}">去練：${esc(lessonT(f.lesson))} →</a>`:''}</div>`).join('')}</div>`:''}
  ${r.model_answers.length?`<div class="card"><h2>高分答案示範</h2>${r.model_answers.map(m=>`<p><span class="mute">Q: ${esc(m.question)}</span><br><b>${esc(m.answer)}</b></p>`).join('')}</div>`:''}
- <div class="card"><h2>真試點計分</h2><p>Topic 同 Conversation 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。我哋要你做完<b>完整</b>模擬試、攞到 Merit 或以上、冇 D，先叫「可以報考」。</p></div>
+ <div class="card"><h2>${ZH?'真試點計分':'How the real exam is marked'}</h2><p>${ZH?'Topic 同 Conversation 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。我哋要你做完<b>完整</b>模擬試、攞到 Merit 或以上、冇 D，先叫「可以報考」。':'Topic and Conversation each get one grade, A–D. <b>You only fail if both parts are D</b>: AA/AB = Distinction, AC/BB/BC = Merit, AD/BD/CC/CD = Pass, DD = Fail. We only say "ready to book" after a <b>full</b> mock with Merit or better and no D.'}</p></div>
  <div class="card">${jam(twoReady?'連續兩次「可以報考」！你已經準備好，可以去報名。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>先去報名最穩陣。我會陪你練到識為止！')}
  <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#history">我嘅模擬試紀錄</a><a class="btn sec" href="#home">返課程</a></div></div>`;
  $('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0)}
