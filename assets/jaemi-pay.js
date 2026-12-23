@@ -22,6 +22,10 @@
   const FB = window.JFB || { apiKey: "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", authDomain: "jaemi-member.firebaseapp.com", projectId: "jaemi-member", appId: "1:159629659551:web:37e4a38a59b7e61cfb41aa" };
   const G = "https://www.gstatic.com/firebasejs/10.12.2/";
   let authP = null, meCache = null;
+  // Private tester link (?tester=…): remembered on this device and sent with each call; taken out of the address bar.
+  const TKEY = "jpay_tester";
+  try { const q = new URLSearchParams(location.search), tk = q.get("tester"); if (tk && /^[A-Za-z0-9_-]{20,100}$/.test(tk)) { localStorage.setItem(TKEY, tk); q.delete("tester"); history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } } catch (e) {}
+  const testerTok = () => { try { return localStorage.getItem(TKEY) || ""; } catch (e) { return ""; } };
   const MOCK = { pass: null, until: 0 };
 
   function auth() {
@@ -39,6 +43,7 @@
     const t = opt.anon ? (opt.ifSignedIn ? await idToken().catch(() => null) : null) : await idToken();
     if (!opt.anon && !t) throw Object.assign(new Error("Please sign in to Jaemi Member."), { code: "sign_in", status: 401 });
     const h = { ...(opt.headers || {}) }; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
+    if (testerTok() && /^\/(offer|enrol)/.test(path)) h["x-jaemi-tester"] = testerTok();
     if (MOCK.pass && /^\/(examiner|mock\/(tts|simli|cancel))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
     const r = await fetch(API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
     if (opt.raw && r.ok) return r;
