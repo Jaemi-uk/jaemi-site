@@ -449,7 +449,7 @@ function listen(btn,out,done,label){
  const r=new SR();r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=true;if(SRLOCAL)try{r.processLocally=true}catch(e){}
  let finalText='',alts=[],live='',stopped=false,conf=[];
  /* Timings (ms from the tap) so we can see where any delay comes from: window.__srTimes */
- const T0=performance.now(),TM={local:!!SRLOCAL};window.__srTimes=TM;const mark=k=>{if(TM[k]==null)TM[k]=Math.round(performance.now()-T0)};
+ window.__srOn=true;window.__lastAct=Date.now();const T0=performance.now(),TM={local:!!SRLOCAL};window.__srTimes=TM;const mark=k=>{if(TM[k]==null)TM[k]=Math.round(performance.now()-T0)};
  let prep=true;btn.classList.add('on');btn.textContent='… 準備緊';btn.disabled=true;if(out)out.textContent='';const ready=()=>{if(!prep)return;prep=false;btn.disabled=false;btn.textContent='■ 講完撳我'};
  r.onstart=()=>mark('start');
  r.onaudiostart=()=>{mark('audio');ready();if(out&&!live)out.textContent='🎙️ 可以講啦…'};
@@ -461,7 +461,7 @@ function listen(btn,out,done,label){
  r.onresult=e=>{mark('first');TM.last=Math.round(performance.now()-T0);let f='',t='';alts=[];conf=[];for(const res of e.results){t+=res[0].transcript+' ';if(res.isFinal){f+=res[0].transcript+' ';if(res[0].confidence)conf.push(res[0].confidence);alts.push(...[...res].slice(1).map(a=>a.transcript))}}finalText=f.trim();live=t.trim();if(out)out.textContent='我聽到：'+live};
  r.onerror=e=>{if(out)out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?(window.__micHelp?'聽唔到聲。靠近部機再講；或者撳下面「⚙️ 檢查咪」睇吓音量 bar 有冇郁。':'聽唔到聲。返去「設定咪」睇吓音量 bar 有冇郁，靠近部機再講。'):e.error==='audio-capture'?(window.__micHelp?'搵唔到咪。撳下面「⚙️ 檢查咪」揀過個咪。':'搵唔到咪，返去「設定咪」揀過個咪。'):'出咗少少問題（'+e.error+'），再試一次。';
   if(out&&window.__micHelp&&/no-speech|audio-capture|not-allowed/.test(e.error)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}};
- r.onend=()=>{mark('end');if(prep){prep=false;btn.disabled=false}
+ r.onend=()=>{window.__srOn=false;mark('end');if(prep){prep=false;btn.disabled=false}
   /* Keep the longer of the final text and what was on screen: when the learner taps "done" quickly, the last words may still be interim. */
   const said=(live.trim().length>finalText.trim().length+2?live:finalText||live).trim();
   if(rec){const R=rec;rec=null;R.onstop=()=>{if(!chunks.length||!said)return;if(window.__take)URL.revokeObjectURL(window.__take);window.__take=URL.createObjectURL(new Blob(chunks,{type:R.mimeType||'audio/webm'}));
@@ -973,7 +973,7 @@ function mockRun(){
  <div class="mkinfo"><div class="sub" id="sub"></div><div class="heard" id="out"></div><div class="mute cchint">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div></div>
  ${`<form class="typeans${REVIEWER?'':' hide'}" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div></div>`;
  document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);{const mk=$('#mk'),dk=document.getElementById('dock');if(mk)MOCKOBS.observe(mk,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});if(dk)MOCKOBS.observe(dk,{subtree:true,childList:true,characterData:true})}
- const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);heardAns(t,[],1)};
+ window.__typedN=0;const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);window.__typedN=(window.__typedN||0)+1;heardAns(t,[],1)};
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
  const onSilent=()=>{const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd')}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(window.CARTOON){vc.querySelector('.face').remove();CARTOON.start(vc,w)}else if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
@@ -989,7 +989,9 @@ function mockRun(){
  if($('#mkfs'))$('#mkfs').onclick=toggleFS;
  timer=setInterval(()=>{const el=$('#tm');if(!el){clearInterval(timer);return}const s=Math.max(0,left());el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');el.classList.toggle('low',s<=60);
   /* Past time: never cut the examiner off mid-sentence; wait for the line to end (up to 60 s over). */
-  if(!finished&&(left()<=-60||(left()<=-25&&!(vc&&vc.classList.contains('talk'))))){clearInterval(timer);done(false,'time')}},500);
+  if(!finished&&(left()<=-60||(left()<=-25&&!(vc&&vc.classList.contains('talk'))))){clearInterval(timer);done(false,'time')}
+  /* Long silence (Jamie 23 Dec, a 131 s gap): after 30 s with the mic ready and nothing said, the examiner repeats the question once, as a real examiner would. */
+  if(!finished&&left()>20&&cur&&!cur.intro&&!cur.end&&!busy&&!mic.disabled&&!window.__srOn&&!(vc&&vc.classList.contains('talk'))&&window.__lastAct&&Date.now()-window.__lastAct>30000&&nudged!==i+'|'+lastQ){nudged=i+'|'+lastQ;const q=qFull(lastQ)||cur.q;if(q){window.__lastAct=Date.now();examinerSays('Take your time. '+q,null,true)}}},500);
  const mic=$('#mic'),out=$('#out');
  let cur=null,retried=false,busy=false,finished=false;
  let strikes=0;const isRepeat=t=>{const w=new Set(norm(t));if(w.size<4)return false;return log.some(a=>{if(!a.t)return false;const v=new Set(norm(a.t));let c=0;w.forEach(x=>v.has(x)&&c++);return c/Math.max(w.size,v.size)>=.8})};
@@ -999,7 +1001,7 @@ function mockRun(){
  const concernStop=()=>{if(finished)return;finished=true;window.__mockLeave=null;cleanup();endPass();supportScreen()};
  const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&MOCK_STATUS.tts!==false&&window.MOCK_TTS!==false,PC=pace();let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
  /* What the learner really saw: the last examiner line with a question, and the id of the plan item it belongs to. */
- let lastQ='',lastQId='',askId='',askPending=false;const QA=[];const qSent=t=>{const m=String(t||'').match(/[^.?!]+\?/g);return m?m[m.length-1].trim():''};
+ let lastQ='',lastQId='',askId='',askPending=false,nudged='';const QA=[];const qSent=t=>{const m=String(t||'').match(/[^.?!]+\?/g);return m?m[m.length-1].trim():''};
  /* For a repeat request: the question sentence, with the sentence before it when the question alone says too little ("What can you tell me?"). */
  const qFull=t=>{const q=qSent(t);if(!q||q.split(/\s+/).length>=6)return q;const ss=String(t).match(/[^.?!]+[.?!]/g)||[];const k=ss.findIndex(x=>x.trim()===q);return k>0&&!/^(good|great|lovely|right|ok|i see|interesting|thank you|that|how|oh|wow|nice|really|fine)\b/i.test(ss[k-1].trim())?(ss[k-1].trim()+' '+q):q};
  const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;let fired=false,safety=0;
@@ -1007,7 +1009,7 @@ function mockRun(){
      The safety timer is re-armed while the examiner is talking, so slow audio never opens the mic early or cuts the line. */
   const reveal=()=>{const e=$('#sub');if(e&&e.textContent===txt)e.classList.remove('pending')};const arm=ms=>{clearTimeout(safety);safety=setTimeout(go,ms)};
   const onT=e=>{if(fired)return;if(e.detail){reveal();arm(20000+txt.length*120)}};document.addEventListener('talk',onT);document.addEventListener('mocksilent',reveal,{once:true});setTimeout(reveal,2500);
-  const go=()=>{if(fired)return;fired=true;clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
+  const go=()=>{if(fired)return;fired=true;window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});if(cur.note)out.innerHTML=ZH?'🪪 練習嚟㗎：<b>唔好</b>攞真身份證出嚟，揮下手就得。':'🪪 Practice only: <b>don\'t</b> show a real ID. Just wave at the screen.';return}
@@ -1049,7 +1051,8 @@ function mockRun(){
   const need=(fk==='fu'||norm(t).length>=12)?2:1;
   const follow=!phaseNearEnd(part)&&!(part===2&&switchDue())&&norm(t).length>=4?fcount<need:false;
   out.textContent='我聽到：'+t+'　…考官諗緊';
-  postRetry('/examiner/turn',{course:'b1',phase:part,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t}).then(r=>{
+  const ptIx=(()=>{if(part!==1)return undefined;for(let j=i;j>=0;j--){if(plan[j]&&plan[j].part===1&&plan[j].pt){const k=T.pts.indexOf(plan[j].pt);return k>=0?k:undefined}}return undefined})();
+  postRetry('/examiner/turn',{course:'b1',phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t}).then(r=>{
    aiFails=0;if(r.concern){concernStop();return}log.push({part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub,ai:r.relevance,issue:r.issue});
    /* Asking to repeat is not the learner's own question (Jamie 22 Dec). */
    if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
@@ -1123,9 +1126,9 @@ function mockRun(){
   const ansQA=QA.filter(x=>x.kind==='answer'&&x.id&&x.id!=='w'),ptItems=plan.filter(x=>x.pt),ptsDone=ptItems.filter(x=>ansQA.some(p=>p.id===x.id||p.id.startsWith(x.id+'.'))).length,needPts=Math.min(4,ptItems.length);
   const subN=pair.map(s=>ansQA.filter(p=>p.sub===s.id&&p.part===2).length);
   const gaps=[];if(early)gaps.push(ZH?'提早結束':'ended early');if(secs<MOCK_MIN_SECS)gaps.push(ZH?`只做咗 ${Math.round(secs/60)} 分鐘（要最少 9 分鐘）`:`only ${Math.round(secs/60)} minutes (at least 9 needed)`);if(ptsDone<needPts)gaps.push(ZH?`Topic 只答咗 ${ptsDone}/${needPts} 個重點`:`only ${ptsDone} of ${needPts} Topic points answered`);pair.forEach((s,k)=>{if(subN[k]<2)gaps.push(ZH?`「${s.t}」答得太少`:`too few answers on ${s.t}`)});
-  const complete=!gaps.length,pairs=ansQA.map(x=>({id:x.id,part:x.part,q:x.q,a:x.a}));window.__mockQA={complete,gaps,pairs,ptsDone,subN};
+  const complete=!gaps.length,pairs=ansQA.map(x=>({id:x.id,part:x.part,sub:x.sub||'',q:x.q,a:x.a}));window.__mockQA={complete,gaps,pairs,ptsDone,subN};
   if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…':'The AI examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…')+'</div>';
-   const body={course:'b1',lang:ZH?'zh-HK':'en',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist,pairs,complete,incomplete_why:gaps.join('; '),secs},c={F,fk,pair,secs,early,why,log,asked,reminds,complete,gaps};
+   const body={course:'b1',lang:ZH?'zh-HK':'en',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist,pairs,complete,incomplete_why:gaps.join('; '),secs,ended:early?'early':(why||'time'),typed:(window.__typedN||0)>0,point_ids:ptItems.map(x=>x.id),subject_ids:pair.map(p=>p.id)},c={F,fk,pair,secs,early,why,log,asked,reminds,complete,gaps};
    /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
    const mark=()=>{app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…':'The AI examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…')+'</div>';
     postRetry('/examiner/report',body,3).then(r=>{endPass();aiReport(r,c)}).catch(e=>{app.innerHTML=`<h1>評分暫時做唔到</h1><div class="card"><p>${esc(LIMIT_MSG[e&&e.code]||'AI 評分連線唔到。')}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
@@ -1208,7 +1211,7 @@ function stoppedScreen(c){P.mocks.push({at:Date.now(),score:0,verdict:'notyet',g
  <p>真試都係咁：答案要答到條問題。英文幾好，冇答到問題都唔會合格。</p>
  <p>下次請直接答考官問嘅嘢，講你自己真實嘅經驗。講到電影、新聞或者歷史都冇問題，只要係答緊條問題。</p>
  <div class="row"><button id="again">再做一次</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0)}
-function aiReport(r,c){const FULL=c.complete!==false;
+function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.incomplete;
  /* Safety net on top of the AI marker: answers that didn't answer the question can't pass. */
  const BAD=/^(off_topic|nonsense|rude|violent|repeated|no_answer)$/;[['topic',1],['conversation',2]].forEach(([ph,n])=>{const a=(c.log||[]).filter(x=>x.part===n&&(x.ai||x.bad));const okN=a.filter(x=>!BAD.test(x.ai||x.bad||'')).length;if(okN<2&&r[ph].grade!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 呢部分答到問題嘅答案太少，所以係 D。';return}if(!a.length)return;const share=a.filter(x=>BAD.test(x.ai||x.bad||'')).length/a.length;
   const g=r[ph].grade;if(share>=.5&&g!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 好多答案都冇答到考官嘅問題，所以呢部分係 D。'}else if(share>=1/3&&(g==='A'||g==='B')){r[ph].grade='C';r[ph].why_zh=(r[ph].why_zh||'')+' 有幾個答案冇答到問題，所以最多係 C。'}});
@@ -1217,7 +1220,9 @@ function aiReport(r,c){const FULL=c.complete!==false;
   if(c.asked&&!c.asked[n])r[ph].why_zh=(r[ph].why_zh||'')+(ZH?` 呢部分你冇問考官問題${c.reminds?`（我哋提咗你 ${c.reminds} 次）`:''}，所以最多係 C。真試考官未必會提你，要自己記住問。`:` You didn't ask the examiner a question in this part${c.reminds?` (we reminded you ${c.reminds} time${c.reminds>1?'s':''})`:''}, so it can't be above C. The real examiner may not remind you.`)});
  {const kk=[r.topic.grade,r.conversation.grade].sort().join('');r.award=kk==='DD'?'Fail':/^A[AB]$/.test(kk)?'Distinction':/^(AC|BB|BC)$/.test(kk)?'Merit':'Pass'}
  const k=r.topic.grade+r.conversation.grade;const aw=r.award;
- const verdict=aw==='Fail'?'notyet':(aw==='Distinction'||aw==='Merit')&&!k.includes('D')?'ready':'near';
+ const TYPED=(window.__typedN||0)>0;if(TYPED)[r.topic,r.conversation].forEach(p=>{p.flags=(p.flags||[]).filter(f=>f!=='P')});
+ /* Typed answers (testers, Jamie 23 Dec): speaking wasn't heard, so never "Ready to book" and no pronunciation point. */
+ const verdict=aw==='Fail'?'notyet':(aw==='Distinction'||aw==='Merit')&&!k.includes('D')&&!TYPED?'ready':'near';
  const V={ready:['✅ 可以報考','var(--good)'],near:['🟡 就快得','var(--mid)'],notyet:['🔴 未得','var(--bad)']}[verdict];
  const sc={A:95,B:80,C:60,D:30};const score=Math.round((sc[r.topic.grade]+sc[r.conversation.grade])/2);
  P.mocks.push({at:Date.now(),score:FULL?score:null,verdict:FULL?verdict:'practice',grades:FULL?k:'',award:FULL?aw:'',fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:1,flags:[...new Set([...(r.topic.flags||[]),...(r.conversation.flags||[])])]});P.mocks=P.mocks.slice(-50);saveP();
@@ -1303,7 +1308,7 @@ const ENR={has:false,loaded:false,checked:false,offer:null};
 const PAID_IDS=new Set(LESSONS.filter(l=>l.locked).map(l=>l.id));const usedSent=new Set();
 const noteUsage=id=>{if(!PAID_IDS.has(id)||usedSent.has(id)||!ENR.has||!window.JaemiPay)return;usedSent.add(id);try{JaemiPay.post('/usage',{course:'b1',lesson:id}).catch(()=>{})}catch(e){}};
 /* Reviewer accounts (Jamie, Jaemi 22 Dec) may type answers in the mock instead of speaking: same AI examiner and marking. Never shown to learners. */
-let REVIEWER=false;const reviewerCheck=fresh=>{try{if(!(window.JaemiPay&&JaemiPay.me))return Promise.resolve(false);return JaemiPay.me(fresh).then(m=>{REVIEWER=!!(m&&(m.reviewer||(m.flags||[]).includes('reviewer')));try{const wl=(m&&m.waiting_for_email_confirm)||[];let wb=document.getElementById('emailwait');if(wl.length){if(!wb){wb=document.createElement('div');wb.id='emailwait';wb.className='status';wb.setAttribute('role','status');wb.style.margin='8px 12px';(document.querySelector('main')||document.body).prepend(wb)}wb.textContent=ZH?'請先確認你嘅電郵（去收件箱撳確認連結，記得睇埋垃圾郵件），之後重新登入，你嘅課程同審閱權限先會開通。':'Please confirm your email first (open the link in your inbox, and check spam), then sign in again to unlock your access.'}else if(wb)wb.remove()}catch(e){}const tf=document.getElementById('tform');if(tf){tf.classList.toggle('hide',!REVIEWER);try{fitMock()}catch(e){}}
+let REVIEWER=false;const reviewerCheck=fresh=>{try{if(!(window.JaemiPay&&JaemiPay.me))return Promise.resolve(false);return JaemiPay.me(fresh).then(m=>{REVIEWER=!!(m&&(m.reviewer||(m.flags||[]).includes('reviewer')||(m.flags||[]).includes('typed_answers')));try{const wl=(m&&m.waiting_for_email_confirm)||[];let wb=document.getElementById('emailwait');if(wl.length){if(!wb){wb=document.createElement('div');wb.id='emailwait';wb.className='status';wb.setAttribute('role','status');wb.style.margin='8px 12px';(document.querySelector('main')||document.body).prepend(wb)}wb.textContent=ZH?'請先確認你嘅電郵（去收件箱撳確認連結，記得睇埋垃圾郵件），之後重新登入，你嘅課程同審閱權限先會開通。':'Please confirm your email first (open the link in your inbox, and check spam), then sign in again to unlock your access.'}else if(wb)wb.remove()}catch(e){}const tf=document.getElementById('tform');if(tf){tf.classList.toggle('hide',!REVIEWER);try{fitMock()}catch(e){}}
  if(REVIEWER&&document.querySelector('.mkintro')&&!document.getElementById('revst')&&!document.getElementById('mk')&&!(document.getElementById('go')||{}).disabled)mockIntro();return REVIEWER}).catch(()=>REVIEWER)}catch(e){return Promise.resolve(REVIEWER)}};
 /* Sign-in loads after the page, so check again once it has (Jamie's typing box was missing because the first check ran signed out). */
 reviewerCheck();addEventListener('jaemipay',()=>reviewerCheck(true));setTimeout(()=>reviewerCheck(true),2500);setTimeout(()=>reviewerCheck(true),8000);
