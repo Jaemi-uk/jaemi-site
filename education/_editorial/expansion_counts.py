@@ -12,6 +12,9 @@ def replace_number(text,old,new):
  return text
 
 def update_counts(page,path):
+ return strip_counts(_update_counts(page,path))
+
+def _update_counts(page,path):
  baseline,plan=frozen_registry();counts=expected_counts()
  def anchor(m):
   attrs,body=m[1],m[2];href=re.search(r'\bhref="([^"]+)"',attrs);classes=re.search(r'\bclass="([^"]+)"',attrs)
@@ -38,4 +41,14 @@ def update_counts(page,path):
       if k in x:x[k]=replace_number(x[k],old,new)
    return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False)+'</script>'
   page=re.sub(r'<script type="application/ld\+json">(.*?)</script>',schema,page,flags=re.S)
+ return page
+
+def strip_counts(page):
+ """Jaemi 23 Dec: never tell visitors how many guides we have, and no hub-wide update date by the search bar."""
+ page=re.sub(r'<small>\d+\s*guides →</small>','<small>Read the guides →</small>',page)
+ page=re.sub(r'<small>\d+\s*篇\s*→</small>','<small>睇指南 →</small>',page)
+ page=re.sub(r'<div class="um"><span>\d+ (?:guides · \d+ topics · free to read|篇指南 · \d+ 個專題 · 免費閱讀)</span><span class="ok"[^>]*>[^<]*</span></div>','',page)
+ page=re.sub(r'(<div class="um">)<span>\d+\s*(?:guides|篇)</span>',r'\1',page)
+ page=re.sub(r'\b\d+ free guides\b','Free guides',page)
+ page=re.sub(r'\d+\s*篇免費指南','免費指南',page)
  return page
