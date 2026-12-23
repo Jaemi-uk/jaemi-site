@@ -140,6 +140,8 @@
 @media(min-width:640px){.jpe-veil{align-items:center}}
 .jpe{background:#fff;color:#0f172a;width:100%;max-width:440px;border-radius:18px 18px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans HK",sans-serif;box-shadow:0 -8px 40px rgba(0,0,0,.18);max-height:92vh;overflow:auto;position:relative}
 @media(min-width:640px){.jpe{border-radius:18px}}
+.jpe .jpe-once{color:#475569;font-size:13.5px;margin:-6px 2px 12px}
+@media(max-width:639px){.jpe .jpe-pay{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:#fff;margin:0 -20px;padding:4px 20px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 14px rgba(15,23,42,.06);z-index:1}}
 .jpe h2{font-size:20px;margin:0 0 4px}.jpe .jpe-p{font-size:22px;font-weight:700;margin:10px 0 2px}.jpe .jpe-n{color:#475569;font-size:14px;margin:0 0 14px}
 .jpe button.jpe-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:17px;font-weight:600;line-height:1.2;font-family:inherit;cursor:pointer;margin-top:8px}
 .jpe button.jpe-g{background:#fff;color:#0f172a;border:1.5px solid #cbd5e1}.jpe button:disabled{opacity:.6;cursor:wait}
@@ -278,7 +280,7 @@
             row([el("span", "", T("優惠碼 ", "Code ")), el("b", "", cur.code), " ", rm], cur.discount || "", "jpe-d");
           }
           row(T("今日總數", "Total today"), cur.total, "jpe-tot");
-          body.append(tb);
+          body.append(tb, el("p", "jpe-once", T("一次過付款，冇月費，課程永久保留。", "One-off payment. No subscription. Yours to keep.")));
           if (cur.code && cur.code === cur.default_code && off.offer_note) body.append(el("p", "jpe-o", T(off.offer_note_zh || off.offer_note, off.offer_note)));
           // The code box: the current offer is filled in; the buyer can clear it and type a gift or promo code.
           const cw = el("div", "jpe-cw"), lab = el("label", "jpe-cl"), inp = el("input", "jpe-ki"), ap = el("button", "jpe-ap", T("使用", "Apply"));
@@ -295,12 +297,13 @@
         }
         main.addEventListener("click", async () => {
           if (main._busy) return; main._busy = true; main.disabled = true; setTimeout(() => { main._busy = false; if (main.isConnected) main.disabled = false; }, 15000);
-          if (main._code && main._code()) { const ok = await applyCode(main._code()); if (!ok) return; }
+          if (main._code && main._code()) { await applyCode(main._code()); return; } // show the new total first; the buyer presses the new Pay button
           if (await signedIn()) { if (await owns()) return owned(); return pay(main); }
           showAccount();
         });
-        body.append(main);
-        if (off.consent && off.mode === "paid") body.append(linkify(T(off.consent.text_zh || off.consent.text, off.consent.text), el("p", "jpe-fine")));
+        const bar = el("div", "jpe-pay"); bar.append(main);
+        if (off.consent && off.mode === "paid") bar.append(linkify(T(off.consent.text_zh || off.consent.text, off.consent.text), el("p", "jpe-fine")));
+        body.append(bar);
         body.append(msg);
         if (inNow) { const A = await auth(); body.append(el("p", "jpe-s", T("已登入：", "Signed in as ") + ((A.currentUser && A.currentUser.email) || ""))); }
         else body.append(el("p", "jpe-s", T("安全付款由 Stripe 處理。", "Secure checkout by Stripe.")));
@@ -437,6 +440,11 @@
     let p = null; try { p = JSON.parse(localStorage.getItem(PEND) || "null"); } catch (e) {}
     if (!p || !p.course || Date.now() - p.at > 86400000) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reopenCart); else reopenCart(); return; }
     if (!(await idToken())) return;
+    if (p.consent !== undefined) { // paid: show the cart again, signed in now, same code
+      try { localStorage.removeItem(PEND); } catch (e) {}
+      await new Promise((ok) => (document.body ? ok() : document.addEventListener("DOMContentLoaded", ok)));
+      return JaemiPay.enrol(p.course, { lang: p.lang, code: p.code });
+    }
     try {
       const r = await call("/enrol", { method: "POST", body: { course: p.course, return: location.href, ...(p.consent !== undefined ? { consent: p.consent } : {}), ...(p.code !== undefined ? { code: p.code } : {}), ...(p.lang ? { lang: p.lang } : {}) } });
       try { localStorage.removeItem(PEND); } catch (e) {}

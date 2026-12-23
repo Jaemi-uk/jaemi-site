@@ -1,3 +1,4 @@
+import { cacheGet, cachePut } from "./edgecache.js";
 // Examiner voice and face for the B1 mock exam.
 //
 // POST /v1/mock/tts {text, voice: "m"|"f", rate: "-10%"|"0"|"+10%"}  -> audio/mpeg (Azure Speech, en-GB neural voices)
@@ -47,7 +48,7 @@ export async function mockTts(env, user, b, paid) {
   const set = (await ledger(env).getSetting({ k: "tts_voices" })) || {};
   const voice = set[v] || (v === "f" ? env.TTS_VOICE_F : env.TTS_VOICE_M) || VOICES[v];
   const key = "tts:" + sha256hex("azure|" + voice + "|" + rate + "|" + text);
-  const hit = await env.JPAY.get(key, "arrayBuffer");
+  const hit = await cacheGet(env, key, "arrayBuffer");
   if (hit) return audio(hit, "hit");
   if (!env.AZURE_SPEECH_KEY) throw fail(503, "tts_not_configured", "Examiner voice is not switched on yet.");
   const inner = rate ? `<prosody rate="${rate}">${xml(text)}</prosody>` : xml(text);
@@ -74,7 +75,7 @@ export async function mockTts(env, user, b, paid) {
   const buf = r.ok ? await r.arrayBuffer() : null;
   await L.aiLog({ tier: "mock", kind: "tts", provider: "azure-speech", model: voice, ok: !!(buf && buf.byteLength), tok_in: billed, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
   if (!buf || !buf.byteLength) { console.error("tts", r.status, String(await (r.text ? r.text() : "")).slice(0, 300)); throw fail(502, "tts_error", "The examiner voice is busy. The examiner will use your device voice instead."); }
-  await env.JPAY.put(key, buf, { metadata: { voice, rate, chars: n, at: new Date().toISOString() } });
+  await cachePut(env, key, buf, 30 * 86400, "audio/mpeg");
   return audio(buf, "miss");
 }
 
