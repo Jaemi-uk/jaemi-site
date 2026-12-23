@@ -111,7 +111,16 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
   modified=True
  if path.endswith('life-in-the-uk/index.html'):
   old='$("#lang").onclick=()=>{stopA();'
-  warning='$("#lang").onclick=()=>{const answered=document.querySelector("#sc2");const count=answered&&answered.textContent.match(/\\d+/);if(count&&Number(count[0])>0&&!confirm(EN?"Switching language will reset your current quiz answers. Continue?":"轉語言會重設今次未完成小測嘅答案，繼續嗎？"))return;stopA();'
+  # An in-page sheet, not window.confirm: some browsers and in-app webviews suppress native dialogs,
+  # which left the language menu showing the new language while the page stayed put.
+  warning=('function langAsk(){const m=document.createElement("div");m.className="modal lgask";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");'
+   'm.innerHTML=`<div class="card"><p style="margin:0 0 8px"><b>${EN?"Switch to Chinese (Hong Kong)?":"轉做 English？ Switch to English?"}</b></p>'
+   '<p style="margin:0 0 14px">${EN?"Your unfinished quiz answers on this page will be cleared. You will stay on the same lesson.":"今次未完成小測嘅答案會清除，你會留喺同一堂。"}</p>'
+   '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="lgy">${EN?"Switch language":"轉語言 · Switch"}</button><button class="btn s" id="lgn">${EN?"Stay here":"留喺度 · Stay"}</button></div></div>`;'
+   'document.body.appendChild(m);const keep=()=>{const b=$("#lang");b.textContent=b.textContent};'
+   'm.querySelector("#lgn").onclick=()=>{m.remove();keep()};m.onclick=e=>{if(e.target===m){m.remove();keep()}};'
+   'm.querySelector("#lgy").onclick=()=>{m.remove();window.LGOK=1;$("#lang").click()};m.querySelector("#lgy").focus()}'
+   '$("#lang").onclick=()=>{const answered=document.querySelector("#sc2");const count=answered&&answered.textContent.match(/\\d+/);if(count&&Number(count[0])>0&&!window.LGOK){langAsk();return}window.LGOK=0;stopA();')
   assert old in page,path
   page=page.replace(old,warning,1);modified=True
  if guide:
