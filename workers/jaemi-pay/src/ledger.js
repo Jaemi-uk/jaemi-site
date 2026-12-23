@@ -67,6 +67,8 @@ export class Ledger {
     this.sql.exec(SCHEMA);
     // Added 23 Dec 2026: test-mode (UAT) orders, kept out of every money figure.
     if (!this.sql.exec("PRAGMA table_info(orders)").toArray().some((c) => c.name === "test")) this.sql.exec("ALTER TABLE orders ADD COLUMN test INTEGER NOT NULL DEFAULT 0");
+    // Added 23 Dec 2026 (Jamie): the refund policy in force at purchase, e.g. "cancel:14" or "promise:5:2:0".
+    if (!this.sql.exec("PRAGMA table_info(orders)").toArray().some((c) => c.name === "policy")) this.sql.exec("ALTER TABLE orders ADD COLUMN policy TEXT");
   }
 
   async fetch(req) {
@@ -265,9 +267,9 @@ export class Ledger {
     if (!/^cs_/.test(o.id || "")) throw bad("bad_order", "Order id must be a Checkout Session id.");
     const courses = asList(o.courses); if (!o.uid || !courses.length) throw bad("bad_order", "Order needs uid and courses.");
     const t = this.t();
-    const n = this.run(`INSERT OR IGNORE INTO orders (id, site, uid, email, customer, product, courses, mode, currency, subtotal, discount, tax, total, promo, pi, sub, status, livemode, test, created, updated)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.id, o.site || "education", o.uid, o.email ? String(o.email).toLowerCase() : null, o.customer || null, o.product || null, courses.join(","), o.mode || "payment",
-      (o.currency || "gbp").toLowerCase(), o.subtotal | 0, o.discount | 0, o.tax | 0, o.total | 0, o.promo || null, o.pi || null, o.sub || null, "paid", o.livemode ? 1 : 0, o.test ? 1 : 0, o.created || t, t);
+    const n = this.run(`INSERT OR IGNORE INTO orders (id, site, uid, email, customer, product, courses, mode, currency, subtotal, discount, tax, total, promo, pi, sub, status, livemode, test, policy, created, updated)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.id, o.site || "education", o.uid, o.email ? String(o.email).toLowerCase() : null, o.customer || null, o.product || null, courses.join(","), o.mode || "payment",
+      (o.currency || "gbp").toLowerCase(), o.subtotal | 0, o.discount | 0, o.tax | 0, o.total | 0, o.promo || null, o.pi || null, o.sub || null, "paid", o.livemode ? 1 : 0, o.test ? 1 : 0, /^(cancel|promise|none)[:\w]{0,30}$/.test(o.policy || "") ? o.policy : null, o.created || t, t);
     if (!n) return { created: false, order: this.order({ id: o.id }).order };
     const exp = o.sub ? null : null; // subscriptions get their own rows (sub:<id>) with an end date
     if (!o.sub) this._grantRows(o.uid, o.email, courses, "order:" + o.id, exp, o.product, o.via || "stripe");

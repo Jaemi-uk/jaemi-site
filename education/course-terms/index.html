@@ -82,7 +82,7 @@ p,li{color:var(--ink)}
 (function(){var b=document.getElementById("totop");addEventListener("scroll",function(){b.classList.toggle("show",scrollY>400)},{passive:true});b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})})})();
 </script>
 <script>
-(function(){var el=document.getElementById("seller");fetch("https://api.jaemispace.com/v1/seller"+(/[?&]uat=1/.test(location.search)?"?lane=test":"")).then(function(r){return r.ok?r.json():null}).then(function(d){var t=d&&(d.line);if(t){el.firstChild.textContent=t+(d.preview?" (Preview for testing: company registration in progress.)":"")+(" Email: ")}}).catch(function(){})})();
+(function(){var el=document.getElementById("seller");fetch("https://api.jaemispace.com/v1/seller"+(/[?&]uat=1/.test(location.search)?"?lane=test":"")).then(function(r){return r.ok?r.json():null}).then(function(d){var t=d&&(d.line);if(t){el.firstChild.textContent=t+(" Email: ")}}).catch(function(){})})();
 </script>
 </body>
 </html>

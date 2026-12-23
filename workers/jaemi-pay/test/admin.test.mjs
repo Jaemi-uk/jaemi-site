@@ -304,6 +304,19 @@ test("paid content upload: bad JSON refused, good file stored with a checksum an
   assert.deepEqual([chk.path, chk.bytes, chk.sha256, chk.version, chk.items, chk.valid_json], ["b1/lessons.json", Buffer.byteLength(body), createHash("sha256").update(body).digest("hex"), "2026-12-23b", 3, true]);
   assert.equal(JSON.stringify(chk).includes('"n":3'), false, "content never returned");
   assert.equal((await A("GET", "/v1/admin/content/b1/missing.json")).status, 404);
+  // real shapes (Jamie 23 Dec 21:03): B1 keeps lessons as an object keyed by id, driving keeps ep3...ep12 at the top
+  const ten = (p) => Array.from({ length: 10 }, (_, i) => p + (i + 3));
+  const b1 = JSON.stringify({ version: "b1-2026-12-23", lessons: Object.fromEntries(ten("l").reverse().map((k) => [k, { secret: "PAID-" + k }])) });
+  await call("PUT", "/v1/admin/content/b1/lessons.json", { auth: ADMIN, raw: b1, headers: { "content-type": "application/json" } });
+  const cb = (await A("GET", "/v1/admin/content/b1/lessons.json")).body;
+  assert.equal(cb.sha256, createHash("sha256").update(b1).digest("hex")); assert.equal(cb.version, "b1-2026-12-23");
+  assert.equal(cb.items, 10); assert.deepEqual(cb.item_ids, ten("l"));
+  const dv = JSON.stringify({ version: "drv-2026-12-23", ...Object.fromEntries(ten("ep").map((k) => [k, { secret: "PAID-" + k }])) });
+  await call("PUT", "/v1/admin/content/driving/all.json", { auth: ADMIN, raw: dv, headers: { "content-type": "application/json" } });
+  const cd = (await A("GET", "/v1/admin/content/driving/all.json")).body;
+  assert.equal(cd.sha256, createHash("sha256").update(dv).digest("hex")); assert.equal(cd.version, "drv-2026-12-23");
+  assert.equal(cd.items, 10); assert.deepEqual(cd.item_ids, ten("ep"));
+  assert.equal(JSON.stringify([cb, cd]).includes("PAID-"), false, "paid content never returned");
 });
 
 test("promo codes can be limited to one site; price changes keep the product name pages use", async () => {

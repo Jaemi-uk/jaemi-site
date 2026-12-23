@@ -233,3 +233,37 @@ test("cancel mode (14 days, any use): no waiver words anywhere, full refund afte
   const late = await call("POST", "/v1/refund", { auth: t2, json: { purchase: s2.id } });
   assert.equal(late.status, 403); assert.equal(late.body.error, "too_late"); assert.match(late.body.message, /14-day cancellation period has passed/);
 });
+
+// Jamie 23 Dec 21:03: refunds, the email and reused payment pages follow the policy in force when the order was placed.
+test("policy at purchase: a change of settings never changes old orders; a stale payment page isn't reused", async () => {
+  const PROMISE = { REFUND_DAYS: "5", REFUND_MAX_LESSONS: "2", REFUND_MAX_MOCKS: "0", TERMS_URL: TERMS };
+  const { env, call } = await setup(PROMISE), L = env._ledger;
+  const ta = await token("p1", "p1@example.com"), sa = await buy(call, ta);
+  assert.equal(sa.f["metadata[refund]"], "promise:5:2:0");
+  assert.equal(L.db.prepare("SELECT policy FROM orders WHERE id = ?").get(sa.id).policy, "promise:5:2:0");
+  // switch to the 14-day cancel policy
+  Object.assign(env, { REFUND_DAYS: "14", REFUND_MAX_LESSONS: "any", REFUND_MAX_MOCKS: "any" });
+  const tb = await token("p2", "p2@example.com"), sb = await buy(call, tb);
+  assert.equal(sb.f["metadata[refund]"], "cancel:14");
+  for (const t of [ta, tb]) for (const l of ["l3", "l4", "l5"]) await call("POST", "/v1/usage", { auth: t, json: { course: "b1", lesson: l } });
+  // the old order keeps the 5-day promise with its lesson limit, the new one the 14-day right
+  assert.equal((await call("POST", "/v1/refund", { auth: ta, json: { purchase: sa.id } })).body.error, "used");
+  const pa = (await call("GET", "/v1/purchases", { auth: ta })).body.purchases[0];
+  assert.equal(pa.refund_rules.lessons, 2);
+  // back to the promise: the cancel-policy order still refunds after heavy use, and 14 days still count
+  Object.assign(env, { REFUND_DAYS: "5", REFUND_MAX_LESSONS: "2", REFUND_MAX_MOCKS: "0" });
+  L.db.prepare("UPDATE orders SET created = ? WHERE id = ?").run(new Date(Date.now() - 13.9 * 864e5).toISOString(), sb.id);
+  assert.equal((await call("POST", "/v1/refund", { auth: tb, json: { purchase: sb.id } })).status, 200);
+  // a payment page opened under one policy isn't handed back after the policy changes
+  const tc = await token("p3", "p3@example.com");
+  const c1 = await call("POST", "/v1/checkout", { auth: tc, json: { product: "course_b1", consent: "c4-2026-12", return: RET } });
+  const c2 = await call("POST", "/v1/checkout", { auth: tc, json: { product: "course_b1", consent: "c4-2026-12", return: RET } });
+  assert.equal(c2.body.id, c1.body.id, "same policy: reused");
+  Object.assign(env, { REFUND_DAYS: "14", REFUND_MAX_LESSONS: "any", REFUND_MAX_MOCKS: "any" });
+  const c3 = await call("POST", "/v1/checkout", { auth: tc, json: { product: "course_b1", consent: "c4-2026-12", return: RET } });
+  assert.notEqual(c3.body.id, c1.body.id, "policy changed: a fresh page");
+  assert.equal(st.sessions[c3.body.id].f["custom_text[submit][message]"], `By paying, you agree to our Terms and refunds: ${TERMS}.`);
+  // an old c3 sheet still open in a tab is accepted and gets today's policy and wording
+  const c4 = await call("POST", "/v1/checkout", { auth: await token("p4", "p4@example.com"), json: { product: "course_b1", consent: "c3-2026-12", return: RET } });
+  assert.equal(c4.status, 200); assert.match(st.sessions[c4.body.id].f["metadata[consent]"], /^c3-2026-12-cancel14-sheet$/);
+});

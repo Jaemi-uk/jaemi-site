@@ -319,9 +319,9 @@ test("thank-you email: sent once after paying, with course, code, amounts, the w
     assert.match(m.html, /access for as long as we offer this course/); assert.match(m.text, /at least 3 months before it closes/);
     assert.doesNotMatch(m.html, /yours to keep|no time limit|forever/);
     // the order keeps the terms version and seller from the time of purchase
-    assert.equal(s.f["metadata[terms_version]"], "23 December 2026"); assert.match(s.f["metadata[seller]"], /^Sold by Jaemi Space Ltd, a company registered/);
+    assert.equal(s.f["metadata[terms_version]"], "23 December 2026"); assert.match(s.f["metadata[seller]"], /^TEST: proposed seller Jaemi Space Ltd, a company not yet registered/); assert.doesNotMatch(s.f["metadata[seller]"], /registered in England/);
     // Seller (Jaemi 23 Dec): the company only, never a personal name. A test order shows the company with blanks marked.
-    assert.match(m.text, /Sold by Jaemi Space Ltd, a company registered in England and Wales, company number to come\. Registered office: to come\. Postal address: 5 High Street, Bristol BS9 3BY\./); assert.doesNotMatch(m.text, /trading as/);
+    assert.match(m.text, /TEST: proposed seller Jaemi Space Ltd, a company not yet registered \(company number and registered office to come\)\. Postal address: 5 High Street, Bristol BS9 3BY\./); assert.doesNotMatch(m.text, /registered in England/); assert.doesNotMatch(m.text, /trading as/);
     assert.ok(m.html.includes("mailto:enquiry@jaemispace.com"));
     assert.equal(env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'order.consent' AND target = ?").get(s.id).n, 1);
   } finally { globalThis.fetch = prev; }
@@ -428,7 +428,7 @@ test("live sales wait for a checked confirmation email (SALES_NEED_EMAIL); sandb
   let pub = (await call("GET", "/v1/seller")).body;
   assert.deepEqual([pub.company, pub.ready, pub.line], [null, false, "Sold by Jaemi Space. Postal address: 5 High Street, Bristol BS9 3BY."], "public site: no company shown before registration");
   const pre = (await call("GET", "/v1/seller?lane=test")).body;
-  assert.equal(pre.preview, true); assert.match(pre.line, /Jaemi Space Ltd.*company number to come\. Registered office: to come/);
+  assert.equal(pre.preview, true); assert.match(pre.line, /^TEST: proposed seller Jaemi Space Ltd, a company not yet registered/); assert.doesNotMatch(pre.line + pre.line_zh, /registered in England|於英格蘭及威爾斯註冊/);
   const A = (j) => call("PUT", "/v1/admin/features", { auth: live.ADMIN_KEY, json: { seller: j } });
   assert.equal((await A({ company: "Jaemi Space Ltd", registered: true })).status, 400, "registered needs number and office");
   assert.equal((await A({ company: "Jaemi Space Ltd", number: "12", office: "x" })).status, 400, "company number is 8 characters");
