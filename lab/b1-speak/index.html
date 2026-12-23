@@ -802,7 +802,7 @@ function lesson(L){
 }
 
 /* ---------- Topic ---------- */
-const TQ=["Tell me about {p}.","You've written '{o}' on your form. Can you tell me more about that?","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you explain {p} to me?"];
+const TQ=["Tell me about {p}.","You've written '{o}' on your form. Can you tell me more about that?","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you tell me about {p}?"];
 TQ.push(...(window.TQ_MORE||[]));
 const JOBQ=[["What do you do?","你做咩工作？","I work as a {job} at {a care home}. / I'm a {job}."],["What does a normal day look like for you?","你平時一日點過？","I usually start at {eight}. First I {…}, then I {…}."],["How long have you worked there?","你喺度做咗幾耐？","I've worked there for {three years}. / since {2022}."],["What do you like most about your job?","你最鍾意份工邊樣？","What I like most is {…} because {…}."],["What's the hardest part of your job?","份工最難係咩？","The hardest part is {…}, so I {…}."],["What would you like to do in the future?","你將來想做咩？","I'm going to {…}. / I hope to {…} because {…}."]];
 const TOPICQ={
@@ -952,6 +952,8 @@ function mockRun(){
   {part:1,say:`Thank you. And I have your topic form here. Let's start with your topic.`,intro:true}];
  const tset=Object.values(TOPICQ).find(x=>x.re.test(T.topic+' '+T.pts.join(' '))),tq=tset?shuffle(tset.q.map(x=>x[0])):[];
  /* Every Topic Form point is asked, each with its own id, so the code (not the AI) knows what has been covered. */
+ /* The Topic opens with the learner's own topic, then the points (coordinator review 23 Dec). */
+ plan.push({part:1,q:`Your topic is '${T.topic}'. Can you tell me a little about it?`,id:'t0'});
  tp.forEach((p,k)=>plan.push({part:1,q:pick(TQ).replace('{p}',lc(p)).replace('{o}',p),id:'t'+(k+1),pt:p}));
  plan.push({part:1,end:true,prompt:F.prompt});
  plan.push({part:2,say:`Thank you. Now let's talk about something different. First, ${pair[0].t.toLowerCase()}.`,intro:true});
@@ -1037,8 +1039,12 @@ function mockRun(){
   /* Part still has time but no planned question is left: add some first, so the AI always has a next question. */
   if(j<0&&!phaseNearEnd(part)&&!(part===2&&switchDue())){const at=plan.findIndex((x,n)=>n>i&&(x.part!==part||x.end||x.intro));const k=refill(part,at<0?plan.length:at);if(k>=0)j=k}
   const sub=part===2&&cur.sub?(LESSONS.find(l=>l.id===cur.sub)||{}).t:'';
+  /* A natural examiner (Jaemi, 23 Dec): after each planned question, one or two follow-ups on what the learner actually said
+     (two after a long answer or in the follow-up style), then the next planned question. Not near the end of a part or subject. */
+  const need=(fk==='fu'||norm(t).length>=12)?2:1;
+  const follow=!phaseNearEnd(part)&&!(part===2&&switchDue())&&norm(t).length>=4?fcount<need:false;
   out.textContent='我聽到：'+t+'　…考官諗緊';
-  postRetry('/examiner/turn',{course:'b1',phase:part,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',history:hist.slice(0,-1),said:t}).then(r=>{
+  postRetry('/examiner/turn',{course:'b1',phase:part,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t}).then(r=>{
    aiFails=0;if(r.concern){concernStop();return}log.push({part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub,ai:r.relevance,issue:r.issue});
    /* Asking to repeat is not the learner's own question (Jamie 22 Dec). */
    if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
