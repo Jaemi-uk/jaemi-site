@@ -56,10 +56,12 @@ export async function mockTts(env, user, b, paid) {
   // Azure bills the text and any SSML markup inside <voice> (the speak and voice tags are free): count that against the monthly cap.
   const L = ledger(env), n = text.length, billed = inner.length;
   const me = user ? await L.take({ key: `tts:${user.uid}:${today()}`, amount: n, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
-  if (!me.ok) throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead.");
+  // A voice that failed during a mock is remembered for that mock (mvx): it then can't end the money-back promise.
+  const silent = async () => { if (b._mk) await L.take({ key: "mvx:" + b._mk, limit: 1, ttl_s: 86400 }).catch(() => {}); };
+  if (!me.ok) { await silent(); throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead."); }
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
   const all = await L.take({ key: `tts:all:${month()}`, amount: billed, limit: cap, ttl_s: 40 * 86400 });
-  if (!all.ok) throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will use your device voice instead.");
+  if (!all.ok) { await silent(); throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will use your device voice instead."); }
   if (b._mk) await L.take({ key: "mv:" + b._mk, amount: billed, limit: 1e12, ttl_s: 86400 }); // voice characters for this mock
   await usageAlert(env, "Azure Speech (examiner voice)", "tts", all.n - billed, all.n, cap, "characters");
   const region = String(env.AZURE_SPEECH_REGION || "uksouth").trim();
@@ -74,7 +76,7 @@ export async function mockTts(env, user, b, paid) {
   } catch (e) { r = { ok: false, status: 0, text: async () => String(e.message) }; }
   const buf = r.ok ? await r.arrayBuffer() : null;
   await L.aiLog({ tier: "mock", kind: "tts", provider: "azure-speech", model: voice, ok: !!(buf && buf.byteLength), tok_in: billed, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
-  if (!buf || !buf.byteLength) { console.error("tts", r.status, String(await (r.text ? r.text() : "")).slice(0, 300)); throw fail(502, "tts_error", "The examiner voice is busy. The examiner will use your device voice instead."); }
+  if (!buf || !buf.byteLength) { await silent(); console.error("tts", r.status, String(await (r.text ? r.text() : "")).slice(0, 300)); throw fail(502, "tts_error", "The examiner voice is busy. The examiner will use your device voice instead."); }
   await cachePut(env, key, buf, 30 * 86400, "audio/mpeg");
   return audio(buf, "miss");
 }
