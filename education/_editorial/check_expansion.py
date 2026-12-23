@@ -101,7 +101,7 @@ for lang in ['en','zh']:
 
 # Global search result cards and its literal data index must remain aligned and complete.
 for lang in ['en','zh']:
- p=ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/index.html');s=p.read_text();m=re.search(r'\bI=(\[.*?\])(?=,cs=)',s,re.S);assert m;records=json.loads(m[1]);assert len(records)==82,'Search index must contain all82articleintents'
+ p=ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/index.html');s=p.read_text();m=re.search(r'\bI=(\[.*?\])(?=,cs=)',s,re.S);assert m;records=json.loads(m[1]);assert len(records)==83 and sum(r.get('tool')=='grammar-school-finder' for r in records)==1,'Search index must contain all82articleintents plus the Grammar School Finder tool'
  assert all(any(a['slug'].replace('-',' ')in r['q']for r in records)for a in topics)
  assert ('82 篇指南 · 7 個專題 · 免費閱讀'if lang=='zh'else'82 guides · 7 topics · free to read')in plain(s),'Visible global hub count is stale'
 print('EXPANSION GATES OK: exact108+78=186URLs;164articlepages/82intents;7categories>=10;author/claim/locale/schema/2hubinlinks+3bodyoutlinks/search/llms')
