@@ -1,0 +1,232 @@
+{
+  "id": "clean-air-zone-check-before-driving",
+  "category": "driving",
+  "slug": "clean-air-zone-check-before-driving",
+  "intent": "Check whether you must pay a Clean Air Zone, London ULEZ or Congestion Charge and the payment deadline",
+  "jurisdiction": [
+    "England",
+    "Scotland"
+  ],
+  "goal": "Check the vehicle and zone on official sites and pay within the correct deadline",
+  "modified": "2026-12-23",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "clean-air-zone-s1",
+      "title": "Driving in a clean air zone",
+      "url": "https://www.gov.uk/guidance/driving-in-a-clean-air-zone",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s2",
+      "title": "Ulez payments",
+      "url": "https://tfl.gov.uk/modes/driving/ultra-low-emission-zone/ulez-payments",
+      "authority": "tfl.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s3",
+      "title": "Paying the congestion charge",
+      "url": "https://tfl.gov.uk/modes/driving/congestion-charge/paying-the-congestion-charge",
+      "authority": "tfl.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s4",
+      "title": "Low emission zones",
+      "url": "https://www.mygov.scot/low-emission-zones",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s5",
+      "title": "Clean_air_zone_caz_guidelines_for_consideration_of_reps",
+      "url": "https://www.birmingham.gov.uk/download/downloads/id/19721/clean_air_zone_caz_guidelines_for_consideration_of_reps.pdf#page=4",
+      "authority": "birmingham.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s6",
+      "title": "How to pay the daily caz charge",
+      "url": "https://www.bradford.gov.uk/clean-air-zone/payments-and-charges/how-to-pay-the-daily-caz-charge/",
+      "authority": "bradford.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s7",
+      "title": "Pay the bristol clean air zone daily charge",
+      "url": "https://www.bristol.gov.uk/residents/streets-travel/bristols-caz/pay-the-bristol-clean-air-zone-daily-charge",
+      "authority": "bristol.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s8",
+      "title": "Clean air zone penalty charge notices",
+      "url": "https://www.portsmouth.gov.uk/services/parking-roads-and-travel/parking/parking-fines-and-penalty-charge-notices/clean-air-zone-penalty-charge-notices",
+      "authority": "portsmouth.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s9",
+      "title": "Clean air zone charges and how pay",
+      "url": "https://www.sheffield.gov.uk/clean-air-zone-sheffield/charges-and-refunds/clean-air-zone-charges-and-how-pay",
+      "authority": "sheffield.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s10",
+      "title": "Breathe cleanair.com",
+      "url": "https://www.breathe-cleanair.com/",
+      "authority": "breathe-cleanair.com",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s11",
+      "title": "Clean air zones",
+      "url": "https://www.gov.uk/clean-air-zones",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s12",
+      "title": "Ultra low emission zone",
+      "url": "https://tfl.gov.uk/modes/driving/ultra-low-emission-zone",
+      "authority": "tfl.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s13",
+      "title": "Congestion charge",
+      "url": "https://tfl.gov.uk/modes/driving/congestion-charge",
+      "authority": "tfl.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s14",
+      "title": "Congestion charge zone",
+      "url": "https://tfl.gov.uk/modes/driving/congestion-charge/congestion-charge-zone",
+      "authority": "tfl.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s15",
+      "title": "Low emission zone",
+      "url": "https://tfl.gov.uk/modes/driving/low-emission-zone",
+      "authority": "tfl.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "clean-air-zone-s16",
+      "title": "Pay to drive in london",
+      "url": "https://tfl.gov.uk/modes/driving/pay-to-drive-in-london",
+      "authority": "tfl.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Clean Air Zones and ULEZ: when to pay",
+      "description": "Check your number plate, city and route on official sites. Know the CAZ, London ULEZ and Congestion Charge deadlines, and Scotland's different rules.",
+      "h1": "Clean Air Zones and ULEZ: when to pay",
+      "lead": "A satnav warning saying “restricted zone” does not prove you owe money. Match four facts: your exact vehicle registration and category, the particular scheme, the roads actually driven, and the date and time. Use GOV.UK Clean Air Zones for participating English cities, TfL for London, and mygov.scot for Scotland. These are different schemes; there is no single payment deadline or price for all of Great Britain.",
+      "body_html": "<h2>Key facts</h2><ul><li>English charging CAZs: pay by 11:59pm on the sixth day after driving in the zone; payment can be made up to six days before travel. <a href=\"https://www.gov.uk/guidance/driving-in-a-clean-air-zone\">GOV.UK CAZ guidance</a>.</li><li>London ULEZ: where liable, £12.50 per applicable day for covered vehicle categories. Pay no later than midnight on the third day following travel. <a href=\"https://tfl.gov.uk/modes/driving/ultra-low-emission-zone/ulez-payments\">TfL ULEZ payments</a>.</li><li>London Congestion Charge: different scheme, £18 paid in advance/on the day, or £21 by midnight of the third day after travel, before applicable discounts. <a href=\"https://tfl.gov.uk/modes/driving/congestion-charge/paying-the-congestion-charge\">TfL Congestion Charge payments</a>.</li><li>Scotland LEZs restrict non-compliant non-exempt vehicles; you cannot buy daily entry to avoid a fine. <a href=\"https://www.mygov.scot/low-emission-zones\">Scottish Government</a>.</li><li>A compliant car is not necessarily exempt from congestion charges, tunnels, parking, tolls or commercial-vehicle permits.</li></ul><h2>Who is this for?</h2><p>Private motorists visiting another city, family members planning a trip, delivery and small-business drivers, and anyone worried after a navigation warning. This guide helps you verify whether a charge applies. It does not identify your personal liability from a route name, car make, engine age or postcode alone.</p><h2>Step 1: Identify the particular zone and vehicle</h2><p>Before departure, note the registration exactly as on the vehicle, its intended road-use category (private car, taxi, van, HGV, etc.) and the destination. A commercial-looking vehicle, motorhome or SUV can belong to a different recorded category than expected. The registration checker is a better starting point than guessing from its model or registration year. If the result appears wrong, contact the official authority with relevant vehicle documentation before relying on an exemption. Do not enter personal data into an unofficial search ad.</p><p>Check the official boundary, including roads you may use for a diversion, and the travel date. A postcode may locate the destination but not cover the route you drove through. A warning sign may be placed before the boundary to give motorists time to choose another route. Record actual road names or journey history after parking safely; do not use a phone at the wheel.</p><h2>Step 2: Choose the correct English Clean Air Zone</h2><p>The <a href=\"https://www.gov.uk/guidance/driving-in-a-clean-air-zone\">national GOV.UK guidance</a> lists seven charging cities/areas and their vehicle classes. Class A covers buses, coaches, taxis and private hire vehicles. Class B adds HGVs; C adds vans and minibuses; D also includes cars, with local discretion for motorcycles. Local rules can be different for taxis and private hire vehicles, so always confirm the individual registration and zone.</p><table><thead><tr><th>City / class</th><th>What a private motorist or van driver needs to know</th></tr></thead><tbody><tr><td>Bath (C)</td><td>Ordinary private cars are outside the Class C charging categories, but a non-compliant van can be liable. Use the Bath row of <a href=\"https://www.gov.uk/guidance/driving-in-a-clean-air-zone\">national official guidance</a>, then check local boundary and exemptions on the authority link.</td></tr><tr><td>Birmingham (D)</td><td>A private car can be liable. The <a href=\"https://www.birmingham.gov.uk/download/downloads/id/19721/clean_air_zone_caz_guidelines_for_consideration_of_reps.pdf#page=4\">council guidance</a> describes the central area inside the A4540 Middleway and the payment deadline. Check current local map via the national guidance.</td></tr><tr><td>Bradford (C)</td><td>Check vans, commercial classes and exemptions; private cars are not generally a charged class. <a href=\"https://www.bradford.gov.uk/clean-air-zone/payments-and-charges/how-to-pay-the-daily-caz-charge/\">Bradford payments</a>.</td></tr><tr><td>Bristol (D)</td><td>A non-compliant private car can be charged. <a href=\"https://www.bristol.gov.uk/residents/streets-travel/bristols-caz/pay-the-bristol-clean-air-zone-daily-charge\">Bristol payments and map access</a>.</td></tr><tr><td>Portsmouth (B)</td><td>Check taxis, private hire, buses, coaches and HGVs. <a href=\"https://www.portsmouth.gov.uk/services/parking-roads-and-travel/parking/parking-fines-and-penalty-charge-notices/clean-air-zone-penalty-charge-notices\">Portsmouth council charge and map information</a>.</td></tr><tr><td>Sheffield (C)</td><td>Do not assume a campervan or SUV is classified as a private car. <a href=\"https://www.sheffield.gov.uk/clean-air-zone-sheffield/charges-and-refunds/clean-air-zone-charges-and-how-pay\">Sheffield local vehicle and payment guide</a>.</td></tr><tr><td>Newcastle and Gateshead (C)</td><td>Private cars are not affected; check relevant non-compliant commercial vehicles and the bridge routes. <a href=\"https://www.breathe-cleanair.com/\">Local scheme and map</a>.</td></tr></tbody></table><p>Go to <a href=\"https://www.gov.uk/clean-air-zones\">GOV.UK check/pay</a>, enter the precise registration and select each city you will drive through. Read the specific result; it is checking charge status, not proving that you have entered a zone. Exemption requirements vary and may need registration. For a non-UK vehicle, contact the relevant authority before travel if the national checker cannot identify it.</p><h2>Step 3: Understand London's separate charges</h2><ul><li><a href=\"https://tfl.gov.uk/modes/driving/ultra-low-emission-zone\">ULEZ</a>: operates throughout London boroughs, not on the M25 itself, 24 hours a day except 25 December. For non-compliant, non-exempt covered cars, motorcycles, vans/specialist vehicles up to 3.5 tonnes and minibuses up to 5 tonnes, the daily charge is £12.50. Pay by midnight on the third day after the journey.</li><li><a href=\"https://tfl.gov.uk/modes/driving/congestion-charge\">Congestion Charge</a>: applies only within its designated area at the charging times. Standard £18 in advance/on travel day or £21 by midnight of the third day after. Times are weekdays 07:00–18:00 and weekends/bank holidays 12:00–18:00; no charge from Christmas Day through the New Year's Day bank holiday inclusive. Check the live date and <a href=\"https://tfl.gov.uk/modes/driving/congestion-charge/congestion-charge-zone\">TfL postcode/boundary map</a>. Electric cars are not automatically free: TfL's current Cleaner Vehicle Discount needs an active Auto Pay arrangement for eligible vehicles.</li><li><a href=\"https://tfl.gov.uk/modes/driving/low-emission-zone\">London LEZ</a> concerns larger vehicle categories and has different charges. The <a href=\"https://tfl.gov.uk/modes/driving/pay-to-drive-in-london\">TfL payment portal</a> accepts LEZ payment for up to the previous three days. Check if a vehicle over 12 tonnes gross vehicle weight additionally requires an HGV safety permit. Blackwall and Silvertown tunnel charges are also separate.</li></ul><p>Use the vehicle checker linked by TfL, then compare each applicable scheme with the actual roads and time. TfL may calculate more than one charge. If a ULEZ-compliant car drives in central London during Congestion Charge hours, it may still owe the latter. Non-UK registered vehicles should check TfL registration requirements before travel.</p><h2>Step 4: Scotland works differently</h2><p>Aberdeen, Dundee, Edinburgh and Glasgow have Scottish Low Emission Zones. The <a href=\"https://www.mygov.scot/low-emission-zones\">Scottish Government LEZ guide</a> links both the vehicle checker and each city council's map. If your vehicle is non-compliant and not exempt, entering a restricted LEZ can result in a penalty; you cannot prepay a daily entry fee to avoid it. The correct approach is to identify a compliant or exempt vehicle, use an appropriate transport alternative, or stay outside restricted roads. If the checker cannot confirm exemption, verify it with the authority rather than assuming. For travel in Wales or Northern Ireland, check the specific local authority and any current tolls or restrictions instead of applying an English CAZ or Scottish LEZ rule by default.</p><h2>Step 5: Pay the right authority and save proof</h2><p>Use the national GOV.UK CAZ portal or TfL official portal, not a commercial intermediary. Select the correct registration, city/scheme and travel date. English CAZs count calendar days from midnight to midnight; driving across midnight can require another day's charge, and each city may require its own payment. For London ULEZ a new charging day also begins at midnight. Read and save the confirmation (scheme, vehicle, date, amount and reference). A bank debit alone is not enough to identify which date and vehicle were paid.</p><p>Example dates: if you drive on Monday 7 December 2026, a payable English CAZ fee is due by 11:59pm Sunday 13 December. A payable London ULEZ fee is due by midnight Thursday 10 December. A qualifying standard Congestion Charge would be £18 paid by the end of 7 December, or £21 if paid after that and by the end of 10 December. These dates demonstrate the deadline calculation and do not assume you personally entered any zone.</p><p>Already driven? Reconstruct your actual trip when safely parked, compare the authority map against it and use the checker immediately. Do not wait for a text or letter. If the payment deadline passed or a PCN has arrived, confirm the genuine issuing authority, reference and appeal/payment deadlines directly on its official site. Do not pay the normal daily charge as if it automatically settles a PCN. Never follow an unsolicited payment text.</p><h2>Real-life example (fictional): Hannah, Derby</h2><p>Hannah drives to Birmingham to meet a friend. Her navigation app warns about the Clean Air Zone. On returning home, she checks what roads she actually used and compares them with the official boundary, then enters her registration in the government checker. Her hypothetical car meets the Birmingham emissions requirement; no CAZ charge arises on that basis. The next week she borrows a van for Sheffield, so she checks the van separately rather than recycling the car result. For a central London visit, she checks ULEZ and Congestion Charge independently. The examples are conditional; no live vehicle has been assessed.</p><h2>Common mistakes</h2><ul><li>Treating a navigation alert as a bill or proof of entry.</li><li>Assuming all diesel or petrol vehicles have the same charge.</li><li>Applying England's six-day deadline to London’s three-day deadline.</li><li>Paying one zone or date and assuming it covers another.</li><li>Paying through a third-party text or assuming a normal daily payment settles a penalty.</li><li>Trying to buy daily entry to a Scottish LEZ.</li></ul><h2>Checklist</h2><ol><li>Exact registration, category and scheme confirmed.</li><li>Official route/boundary and actual time checked.</li><li>Exemptions or compliance confirmed rather than assumed.</li><li>Every liable city/scheme and charging day identified.</li><li>Payment deadline written in calendar and receipt saved.</li><li>PCN, if received, handled via the real authority.</li></ol><h2>Useful English</h2><p>Clean Air Zone (CAZ): charging area based on emissions; compliant vehicle: one meeting the required standards; exemption: permission not to pay or enter despite standard rules; vehicle registration mark: number plate; charging day: applicable calendar day; Penalty Charge Notice (PCN): official penalty notice; representation: formal challenge to the authority.</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">Buying a first car: tax, insurance and the V5C</a></li><li><a href=\"/education/topics/driving/read-a-used-car-mot-history/\">Read a used car’s MOT history before you pay</a></li><li><a href=\"/education/topics/driving/check-driving-licence-share-code/\">DVLA check code: check and share your licence</a></li></ul><h2>Official sources</h2><p>GOV.UK <a href=\"https://www.gov.uk/clean-air-zones\">https://www.gov.uk/clean-air-zones</a> and <a href=\"https://www.gov.uk/guidance/driving-in-a-clean-air-zone\">https://www.gov.uk/guidance/driving-in-a-clean-air-zone</a> ; TfL ULEZ <a href=\"https://tfl.gov.uk/modes/driving/ultra-low-emission-zone\">https://tfl.gov.uk/modes/driving/ultra-low-emission-zone</a> and <a href=\"https://tfl.gov.uk/modes/driving/ultra-low-emission-zone/ulez-payments\">https://tfl.gov.uk/modes/driving/ultra-low-emission-zone/ulez-payments</a> ; congestion <a href=\"https://tfl.gov.uk/modes/driving/congestion-charge\">https://tfl.gov.uk/modes/driving/congestion-charge</a> and <a href=\"https://tfl.gov.uk/modes/driving/congestion-charge/paying-the-congestion-charge\">https://tfl.gov.uk/modes/driving/congestion-charge/paying-the-congestion-charge</a> ; maps <a href=\"https://tfl.gov.uk/modes/driving/congestion-charge/congestion-charge-zone\">https://tfl.gov.uk/modes/driving/congestion-charge/congestion-charge-zone</a> ; London payment <a href=\"https://tfl.gov.uk/modes/driving/pay-to-drive-in-london\">https://tfl.gov.uk/modes/driving/pay-to-drive-in-london</a> ; Scotland <a href=\"https://www.mygov.scot/low-emission-zones\">https://www.mygov.scot/low-emission-zones</a> ; local links in Step 2.</p><p>Editorial verification: Bath local webpage returned a tool access error; its Class C and national deadline are established by the opened GOV.UK guidance. TfL registration checker requires JavaScript; no actual vehicle checked.</p>",
+      "faqs": [
+        {
+          "q": "My satnav said restricted zone; do I owe money?",
+          "a": "Not automatically. Verify actual roads, time, vehicle and scheme."
+        },
+        {
+          "q": "How long do I have to pay English CAZ?",
+          "a": "By 11:59pm on the sixth day following travel; see the national guidance."
+        },
+        {
+          "q": "Does ULEZ compliance mean central London driving is free?",
+          "a": "No; check Congestion Charge and other charges separately."
+        },
+        {
+          "q": "Can I pay a Scottish LEZ daily fee?",
+          "a": "No. Non-compliant non-exempt vehicles should not enter; check the Scottish rules."
+        },
+        {
+          "q": "Do I pay twice if I cross midnight?",
+          "a": "For consecutive applicable CAZ or ULEZ charging days, you may owe two daily charges; review travel dates and scheme exceptions."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Buying a first car: tax, insurance and the V5C"
+        },
+        {
+          "path": "topics/driving/read-a-used-car-mot-history/",
+          "label": "Read a used car’s MOT history before you pay"
+        },
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "DVLA check code: check and share your licence"
+        }
+      ]
+    },
+    "zh": {
+      "title": "入城揸車要交錢？CAZ、ULEZ 付款限期",
+      "description": "入城揸車要唔要交錢？用車牌查官方收費，分清英格蘭 CAZ、倫敦 ULEZ 同 Congestion Charge 嘅付款限期，以及蘇格蘭 LEZ 規則。",
+      "h1": "入城揸車要交錢？CAZ、ULEZ 付款限期",
+      "lead": "導航彈出 restricted zone，唔代表一定欠錢。要核對四樣嘢：正確車牌同車種類別、收費計劃、實際有冇行入相關道路，以及日期同時間。英格蘭有收費 CAZ 嘅城市用 GOV.UK 官方服務，倫敦用 TfL 官方服務，蘇格蘭用 mygov.scot。唔係全英國同一個付款限期或價錢。",
+      "body_html": "<h2>重點速覽</h2><ul><li>英格蘭收費 CAZ：最遲於駛入收費區後第六日晚上 11:59 前付款；可提前六日付款。<a href=\"https://www.gov.uk/guidance/driving-in-a-clean-air-zone\">GOV.UK CAZ 指引</a>。</li><li>倫敦 ULEZ：不符合排放要求、冇豁免嘅適用車輛，每個收費日 £12.50，最遲行程後第三日午夜前付款。<a href=\"https://tfl.gov.uk/modes/driving/ultra-low-emission-zone/ulez-payments\">TfL ULEZ 付款</a>。</li><li>倫敦 Congestion Charge（交通擠塞費）係另一套制度，標準同日或預先付款 £18，行程後第三日午夜前付款係 £21（未計適用折扣）。<a href=\"https://tfl.gov.uk/modes/driving/congestion-charge/paying-the-congestion-charge\">TfL 付款指引</a>。</li><li>蘇格蘭 LEZ 限制非合規而又冇豁免車輛，唔可以畀日費買入區資格避罰。<a href=\"https://www.mygov.scot/low-emission-zones\">蘇格蘭政府</a>。</li><li>車輛符合排放要求，唔代表亦免擠塞費、隧道費、泊車費、道路收費或商用車許可要求。</li></ul><h2>邊個啱睇？</h2><p>計劃跨城市旅行嘅私家車司機、安排家庭出遊、送貨或小生意司機，以及行程中見到導航提示後想了解是否要付款嘅人。本文教你查實情況，而唔係只憑某個地名、車款、車齡或一個郵編斷定你個人是否欠費。</p><h2>第一步：先認清收費區同自己車種</h2><p>出發前記低正確車牌、車輛實際類別（普通私家車、的士、貨 Van、HGV 等）同目的地。外形似私家車嘅 SUV、露營車或商用車，登記類別可能同你估嘅唔同。用車牌查比單靠車款、車齡可靠。如果官方結果似乎同車輛文件唔吻合，向相關官方支援查詢，唔好自行假設已獲豁免。亦唔好喺來歷不明嘅廣告頁面輸入個人資料。</p><p>核對正式邊界地圖，包括可能因封路行嘅繞道路線，以及實際出發日子。目的地郵編只代表一個地點，唔代表途經道路。警告路牌有時會喺收費區之前提示，方便司機揀其他路，見到提示未必代表已入區。行程之後停好車先記低實際道路及導航歷史，唔好邊揸車邊用手機。</p><h2>第二步：揀正確英格蘭 Clean Air Zone</h2><p><a href=\"https://www.gov.uk/guidance/driving-in-a-clean-air-zone\">GOV.UK 全國官方指引</a> 列出七個有收費嘅城市／地區及車種分類。Class A 涵蓋巴士、旅遊巴、的士及私人出租車；Class B 加重型貨車；C 再加貨 Van、minibus；D 包括私家車，地方當局可以選擇是否包括電單車。各區的士及私人出租車標準亦可有差別，要查實自己車牌同指定城市。</p><table><thead><tr><th>城市／類別</th><th>私家車及貨 Van 司機留意</th></tr></thead><tbody><tr><td>Bath（C）</td><td>一般私家車唔屬 Class C 收費類別，但不合規貨 Van 可能要付費。先查 <a href=\"https://www.gov.uk/guidance/driving-in-a-clean-air-zone\">GOV.UK Bath 分類及官方地方連結</a>，再核對當地邊界同豁免。</td></tr><tr><td>Birmingham（D）</td><td>私家車亦可以收費。<a href=\"https://www.birmingham.gov.uk/download/downloads/id/19721/clean_air_zone_caz_guidelines_for_consideration_of_reps.pdf#page=4\">市議會指引</a> 列明 A4540 Middleway 內嘅中央地區及付款限期，另用官方最新地圖查實行車路線。</td></tr><tr><td>Bradford（C）</td><td>留意貨 Van、商用車及豁免；一般私家車唔屬收費類別。<a href=\"https://www.bradford.gov.uk/clean-air-zone/payments-and-charges/how-to-pay-the-daily-caz-charge/\">Bradford 付款指引</a>。</td></tr><tr><td>Bristol（D）</td><td>不符合要求嘅私家車亦可能收費。<a href=\"https://www.bristol.gov.uk/residents/streets-travel/bristols-caz/pay-the-bristol-clean-air-zone-daily-charge\">Bristol 付款同邊界地圖入口</a>。</td></tr><tr><td>Portsmouth（B）</td><td>的士、私人出租車、巴士、旅遊巴及 HGV 要核對。<a href=\"https://www.portsmouth.gov.uk/services/parking-roads-and-travel/parking/parking-fines-and-penalty-charge-notices/clean-air-zone-penalty-charge-notices\">Portsmouth 收費同地圖資料</a>。</td></tr><tr><td>Sheffield（C）</td><td>唔好當所有露營車或 SUV 都係普通私家車。<a href=\"https://www.sheffield.gov.uk/clean-air-zone-sheffield/charges-and-refunds/clean-air-zone-charges-and-how-pay\">Sheffield 車種及付款指南</a>。</td></tr><tr><td>Newcastle and Gateshead（C）</td><td>普通私家車不受影響，留意不合規商用車及跨河橋路段。<a href=\"https://www.breathe-cleanair.com/\">當地官方計劃及地圖</a>。</td></tr></tbody></table><p>進入 <a href=\"https://www.gov.uk/clean-air-zones\">GOV.UK 車牌核對及付款</a>，輸入正確車牌，分開查你會經過嘅每個城市。結果係收費資格查詢，唔係證明你曾經入區。地方豁免或折扣可能需要登記，唔好自行假設。如果海外車輛未能用官方工具查，出發前向對應機構查清楚。</p><h2>第三步：倫敦幾種收費各有不同</h2><ul><li><a href=\"https://tfl.gov.uk/modes/driving/ultra-low-emission-zone\">ULEZ</a>：涵蓋倫敦各區，M25 本身不包括在內；除 12 月 25 日外，每日 24 小時。不符合排放要求而無豁免嘅適用私家車、電單車、3.5 噸或以下 Van／特種車、5 噸或以下 minibus，每日 £12.50，最遲喺行程後第三日午夜前畀。</li><li><a href=\"https://tfl.gov.uk/modes/driving/congestion-charge\">Congestion Charge</a>：指定範圍同收費時段先適用。標準價預付或同日 £18，之後至第三日午夜前 £21。平日 07:00–18:00，星期六日及銀行假期 12:00–18:00；由聖誕日至元旦銀行假期（包括當日）不收費。用 <a href=\"https://tfl.gov.uk/modes/driving/congestion-charge/congestion-charge-zone\">TfL 郵編及地圖</a> 確認當日範圍同時間。電動車唔係自動免擠塞費；現行合資格電動車折扣要求有效 Auto Pay 安排。</li><li><a href=\"https://tfl.gov.uk/modes/driving/low-emission-zone\">London LEZ</a> 主要關乎較大型車輛，收費唔同。<a href=\"https://tfl.gov.uk/modes/driving/pay-to-drive-in-london\">TfL 官方付款頁</a> 提供此前三日嘅 LEZ 付款。超過 12 噸 gross vehicle weight 嘅貨車亦要查 HGV safety permit 要求。Blackwall 同 Silvertown 隧道費又係獨立收費。</li></ul><p>用 TfL 連出去嘅車牌檢查，再睇實際行車路線同時間，逐個計劃核對；可以同時有多於一項費用。例如符合 ULEZ 嘅私家車，收費時段揸入中央 Congestion Charge 區仍可能要畀擠塞費。海外車牌駛入倫敦前，亦要查 TfL 車輛登記規定。</p><h2>第四步：蘇格蘭 LEZ 唔係畀錢就可以入</h2><p>Aberdeen、Dundee、Edinburgh、Glasgow 有蘇格蘭低排放區。<a href=\"https://www.mygov.scot/low-emission-zones\">蘇格蘭政府官方指引</a> 有車牌檢查器及四個市議會邊界地圖連結。不合規又冇豁免嘅車入相關區域，可以收到罰單，唔可以用預付日費避罰。應該改用合規或獲豁免車輛、其他交通工具，或預先安排唔經限制路段嘅安全路線。如果工具未查到豁免身份，應向相關機構確認。去威爾斯或北愛爾蘭，就另查當地市議會道路限制及收費，唔好套用英格蘭或蘇格蘭制度。</p><h2>第五步：準時畀錢，保存官方付款紀錄</h2><p>用 GOV.UK 或 TfL 官方付款入口，唔好透過陌生中介。選正確車牌、城市／計劃、使用日期再付款。英格蘭 CAZ 以午夜至午夜計一日，跨午夜有機會要再付下一日費用；經過多個有收費城市亦可能要分開付款。倫敦 ULEZ 收費日同樣由午夜開始。保存官方確認紀錄：計劃、車牌、使用日期、金額、參考編號。銀行扣數本身未必證明你交啱車牌或日子。</p><p>實際日期示例：2026 年 12 月 7 日星期一行程，如果需交英格蘭 CAZ，最遲 12 月 13 日星期日晚上 11:59；如果係要交倫敦 ULEZ，最遲 12 月 10 日星期四午夜之前。如果當日要交倫敦標準 Congestion Charge，7 日或預付 £18，之後至 10 日午夜之前係 £21。以上只係限期計算示例，唔代表你實際有需要交費。</p><p>已經揸咗入城？安全停車後先重組實際路線，按官方邊界地圖及車牌檢查即時核實，唔好等短訊通知。已過付款限期，或收到 Penalty Charge Notice (PCN)，就經官方網站核實發出機構、編號、付款或提出異議期限。唔好當再畀一次普通日費就等於清咗罰單；更加唔好撳陌生短訊付款連結。</p><h2>實際情境（虛構）：住 Derby 嘅 Hannah</h2><p>Hannah 去 Birmingham 見朋友，導航彈出 CAZ 提示。返到屋企，佢對返實際路線同官方邊界，再用車牌檢查器核對 Birmingham。假設佢架車符合當地排放要求，就唔會因為呢項要求而欠 CAZ。下星期借貨 Van 去 Sheffield，佢重新查 Van，唔係直接套用之前架私家車結果。再去中央倫敦時，分開查 ULEZ 同 Congestion Charge。呢個只係虛構示例，並冇實測真人車牌。</p><h2>常見錯誤</h2><ul><li>導航提示區域就當係帳單或實際入區證明。</li><li>以為所有柴油或汽油車都一樣收費。</li><li>用英格蘭六日付款限期套落倫敦三日限期。</li><li>交咗一個城市或一日費用，當包埋其他城市或日期。</li><li>撳陌生付款連結，或者以為普通日費一定抵銷罰單。</li><li>以為蘇格蘭 LEZ 可以買日票入去。</li></ul><h2>核對清單</h2><ol><li>查清車牌、類別同正確收費計劃。</li><li>核對官方邊界、實際路線及時間。</li><li>核實合規或豁免，而唔係靠估。</li><li>分開確認每個城市、計劃及收費日。</li><li>記低付款限期，保存確認。</li><li>收到罰單只經真正收費機構處理。</li></ol><h2>常用英文</h2><p>Clean Air Zone (CAZ) 清潔空氣區；compliant vehicle 符合排放要求車輛；exemption 豁免；vehicle registration mark 車牌號碼；charging day 收費日；Penalty Charge Notice (PCN) 罰款通知；representation 正式向當局提出異議。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">第一次買二手車：過戶、車稅、保險點做</a></li><li><a href=\"/education/zh/topics/driving/read-a-used-car-mot-history/\">買二手車前，點樣睇 MOT 紀錄</a></li><li><a href=\"/education/zh/topics/driving/check-driving-licence-share-code/\">查駕駛執照、扣分及 DVLA check code 攻略</a></li></ul><h2>官方資料</h2><p>GOV.UK <a href=\"https://www.gov.uk/clean-air-zones\">https://www.gov.uk/clean-air-zones</a> 及 <a href=\"https://www.gov.uk/guidance/driving-in-a-clean-air-zone\">https://www.gov.uk/guidance/driving-in-a-clean-air-zone</a>；TfL ULEZ <a href=\"https://tfl.gov.uk/modes/driving/ultra-low-emission-zone\">https://tfl.gov.uk/modes/driving/ultra-low-emission-zone</a> 及 <a href=\"https://tfl.gov.uk/modes/driving/ultra-low-emission-zone/ulez-payments\">https://tfl.gov.uk/modes/driving/ultra-low-emission-zone/ulez-payments</a>；擠塞費 <a href=\"https://tfl.gov.uk/modes/driving/congestion-charge\">https://tfl.gov.uk/modes/driving/congestion-charge</a> 及 <a href=\"https://tfl.gov.uk/modes/driving/congestion-charge/paying-the-congestion-charge\">https://tfl.gov.uk/modes/driving/congestion-charge/paying-the-congestion-charge</a>；倫敦地圖 <a href=\"https://tfl.gov.uk/modes/driving/congestion-charge/congestion-charge-zone\">https://tfl.gov.uk/modes/driving/congestion-charge/congestion-charge-zone</a>；倫敦付款 <a href=\"https://tfl.gov.uk/modes/driving/pay-to-drive-in-london\">https://tfl.gov.uk/modes/driving/pay-to-drive-in-london</a>；蘇格蘭 <a href=\"https://www.mygov.scot/low-emission-zones\">https://www.mygov.scot/low-emission-zones</a>；地方官方連結見第二步。</p><p>編輯覆核註：Bath 地方網頁開啟失敗，但已由 GOV.UK 全國清單原文核實 Class C 及全國付款期限。TfL 車牌工具需要 JavaScript，並未輸入任何實際車牌。</p>",
+      "faqs": [
+        {
+          "q": "導航話有 restricted zone，要交錢嗎？",
+          "a": "未必。睇實際路線、時間、車種及計劃。"
+        },
+        {
+          "q": "英格蘭 CAZ 最遲幾時畀？",
+          "a": "行程後第六日晚上 11:59，按官方指引確認。"
+        },
+        {
+          "q": "符合 ULEZ 就可以免費入中央倫敦？",
+          "a": "唔係；擠塞費及其他收費要另查。"
+        },
+        {
+          "q": "蘇格蘭 LEZ 可唔可以畀日費入？",
+          "a": "唔可以。冇豁免而不合規車輛唔應入區。"
+        },
+        {
+          "q": "跨午夜係咪收兩次錢？",
+          "a": "如果係兩個適用 CAZ 或 ULEZ 收費日，可以要付兩日費用；核對日期同例外。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "第一次買二手車：過戶、車稅、保險點做"
+        },
+        {
+          "path": "topics/driving/read-a-used-car-mot-history/",
+          "label": "買二手車前，點樣睇 MOT 紀錄"
+        },
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "查駕駛執照、扣分及 DVLA check code 攻略"
+        }
+      ]
+    }
+  }
+}

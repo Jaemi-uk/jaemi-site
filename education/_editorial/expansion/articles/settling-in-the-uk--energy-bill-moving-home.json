@@ -1,0 +1,210 @@
+{
+  "id": "energy-bill-moving-home",
+  "category": "settling-in-the-uk",
+  "slug": "energy-bill-moving-home",
+  "intent": "Set up gas and electricity accounts when moving home and avoid paying the previous occupier's debt",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Find the current supplier, record opening meter readings, check the first bill and escalate problems",
+  "modified": "2026-12-23",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "energy-bill-mo-s1",
+      "title": "Moving home dealing with your energy supply",
+      "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/",
+      "authority": "citizensadvice.org.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s2",
+      "title": "Energy price cap and standing charges explained",
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained",
+      "authority": "ofgem.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s3",
+      "title": "Switch your home energy supplier",
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier",
+      "authority": "ofgem.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s4",
+      "title": "Complain about your energy supplier or network operator",
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/complain-about-your-energy-supplier-or-network-operator",
+      "authority": "ofgem.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s5",
+      "title": "Findmysupplier.energy",
+      "url": "https://www.findmysupplier.energy/",
+      "authority": "findmysupplier.energy",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s6",
+      "title": "Find my network operator",
+      "url": "https://www.energynetworks.org/customers/find-my-network-operator",
+      "authority": "energynetworks.org",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s7",
+      "title": "Powercut105.com",
+      "url": "https://www.powercut105.com/",
+      "authority": "powercut105.com",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s8",
+      "title": "Check if youre responsible for paying an energy bill",
+      "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/",
+      "authority": "citizensadvice.org.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s9",
+      "title": "How to read your energy meter",
+      "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/your-energy-meter/how-to-read-your-energy-meter/",
+      "authority": "citizensadvice.org.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s10",
+      "title": "Get help your prepayment meter",
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/get-help-your-prepayment-meter",
+      "authority": "ofgem.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s11",
+      "title": "Check if youre responsible for paying an energy bill",
+      "url": "https://www.citizensadvice.org.uk/scotland/consumer/energy/energy-supply/problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/",
+      "authority": "citizensadvice.org.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s12",
+      "title": "Energy price cap unit rates and standing charges",
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges",
+      "authority": "ofgem.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    },
+    {
+      "id": "energy-bill-mo-s13",
+      "title": "How your electricity or gas bill calculated",
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/how-your-electricity-or-gas-bill-calculated",
+      "authority": "ofgem.gov.uk",
+      "checked_on": "2026-12-23",
+      "locator": "Opened 23 Dec 2026 for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Moving home: set up gas and electricity",
+      "description": "Find your energy suppliers, capture opening readings, set up your own account, check first bills and compare tariffs.",
+      "h1": "Moving home: set up gas and electricity",
+      "lead": "When you take responsibility for a new home, identify its existing energy suppliers and take opening meter readings before choosing a tariff. Open an account in your name from the correct date and check your first bill against your evidence. A previous resident’s energy use does not automatically become your debt. If your rent includes bills or the home uses communal heating, contact the person responsible before opening an unnecessary account.",
+      "body_html": "<h2>Key facts</h2><ul><li>In England, Scotland and Wales, the company already supplying the new address is your starting point. If you use energy before negotiating a new deal, its default tariff may apply under a deemed contract. <a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/\">Citizens Advice moving-home guidance</a>.</li><li>A network operator maintains local wires or pipes; it is not necessarily the company that bills you. Gas and electricity can have different suppliers.</li><li>Ofgem’s price cap protects eligible default/standard variable tariffs through unit rates and standing charges, not a maximum bill for each household. Fixed deals, heat networks and heating oil are different. <a href=\"https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained\">Ofgem price-cap guide</a>.</li></ul><h2>Who is this for?</h2><p>Renters, home buyers, students renting privately and households changing address for the first time. This guide concerns ordinary domestic electricity and gas accounts in Great Britain, not business premises, heating oil, LPG or communal heating. Northern Ireland has a separate regulator and markets. If you rent a room with bills included or share an energy account, first establish who is liable rather than creating a duplicate account.</p><h2>Step 1: Prepare for your handover</h2><p>Ask the landlord, estate agent or seller who supplies electricity and gas, whether you have a smart or prepayment meter, where the meters are and when responsibility begins. Ask whether any heating and bills are included in rent. If leaving another property, notify your current suppliers, record final readings on the moving day and provide a forwarding address. Retain your account closure reference and final bill; do not just cancel your Direct Debit before checking the remaining balance.</p><p>Renting? Where you pay the energy company directly, you can generally choose your tariff or supplier. Check the tenancy for notification, default supplier and return-to-original-supplier clauses. If your landlord pays the company, deal with the landlord first. If the building has a heat network, you cannot normally select an alternative supplier for that network's heat, although your own ordinary electricity account could be separate. <a href=\"https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier\">Ofgem switching and renting</a>.</p><h2>Step 2: Find the current suppliers without guessing</h2><p>If a recent bill is available, read the supplier name. Do not rely on a logo on an old meter, or a leaflet addressed to a previous resident. If supplier identity is unknown, use routes currently listed by <a href=\"https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/complain-about-your-energy-supplier-or-network-operator\">Ofgem complaint/contact guidance</a> under “Who to contact”.</p><p>Gas: use <a href=\"https://www.findmysupplier.energy/\">Find My Supplier</a>, the Meter Point Administration Service recommended by Ofgem. Use your new address to locate your gas supplier and Meter Point Reference Number (MPRN) when returned. An electricity-only home does not need a gas account. The physical meter's serial number is not necessarily the registered supply-point reference.</p><p>Electricity: follow the <a href=\"https://www.energynetworks.org/customers/find-my-network-operator\">Energy Networks Association network-operator finder</a> listed on that Ofgem page. Find the area's electricity network operator, then use its supplier finder or contact it for the electricity supplier and Meter Point Administration Number (MPAN). Citizens Advice also recommends <a href=\"https://www.powercut105.com/\">Power Cut 105’s network operator lookup</a> followed by the operator's own supplier finder: <a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/\">electricity meter section of the billing guide</a>. If a lookup fails or several flats have meters in one cabinet, ask the operator or supplier to verify the supply point and serial number for your exact flat. Do not guess using a neighbour's address. These are lookup routes, not a purchase or a switch. This guide does not claim to have tested an interactive form with a household postcode.</p><h2>Step 3: Capture evidence on key day</h2><p>Record your contractual responsibility start date, key handover, and both meter readings. Take a photo showing the meter serial number and another clear image of the reading, including units. Gas meter readings typically record volume that your supplier converts to billable kWh; do not interpret the display as kWh automatically. Where your meter has separate day/night registers, record both and the labels. Even if you have a smart meter, retain your own evidence and confirm whether the meter communicates with the supplier. A portable in-home display is not the physical meter. <a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/your-energy-meter/how-to-read-your-energy-meter/\">Citizens Advice meter reading guidance</a>.</p><p>For prepayment, contact the current supplier before loading money onto an old key or card if possible, since previous account debt could be deducted. Request that the earlier debt is removed and that you get your own account and key/card or smart-meter instructions. If you already had to top up to keep heating working, retain receipts and proof of your arrival and discuss recovery with the supplier. Contact the supplier urgently if you risk losing essential energy. <a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/\">Citizens Advice moving-home prepayment section</a> and <a href=\"https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/get-help-your-prepayment-meter\">Ofgem prepayment support</a>.</p><h2>Step 4: Open your account with the existing supplier</h2><p>Use independently verified contact details, not an unsolicited text or an unknown payment QR code. Give your name, correct address, responsibility date, contact details and opening readings. Request your own account number, current tariff name, unit rates, standing charges, payment options and the expected first bill date. Ask for written confirmation. If fuels have different suppliers, contact both. Sometimes the contractual responsibility starts before your belongings arrive; check the actual responsibility date rather than automatically using the physical moving day.</p><p>Switching to a different company is the second step: you still need to settle the initial supply period at the old company. Ofgem says suppliers in Great Britain must switch electricity/gas within five working days, with £40 automatic compensation for qualifying delays. You can cancel a switch within 14 days; fixed deals can have exit fees. <a href=\"https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier\">Ofgem switching guidance</a>. Check the exact changeover date and keep the initial supplier’s final bill and the new supplier’s confirmation.</p><h2>Step 5: Check your first bill and compare the right figures</h2><p>Check name, exact flat/address, MPAN/MPRN, meter serial where shown, start date, readings (actual or estimated), tariff dates/rates, standing charges, taxes and credits. If the bill includes an earlier resident's period, tell the company your correct responsibility date, send proof of tenancy or purchase when requested through the official channel, and request a bill correction. <a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/\">Citizens Advice responsibility guidance</a> and <a href=\"https://www.citizensadvice.org.uk/scotland/consumer/energy/energy-supply/problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/\">Scottish version</a>.</p><p>Compare costs using the same annual electricity and gas consumption and same time period. Annual estimated cost = annual kWh × unit rate in pounds + 365 × daily standing charge in pounds, adjusted for verified one-off fees/eligible discounts with tax handled consistently. Multi-rate tariffs require separate calculations for each rate. A Direct Debit is a payment arrangement, not necessarily the actual energy cost. A fixed tariff generally fixes rates, not an unlimited-use total bill. For eligible default tariffs, consult the <a href=\"https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges\">regional price-cap tables</a> for your payment method and dates, not a social-media headline. <a href=\"https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/how-your-electricity-or-gas-bill-calculated\">Ofgem how bills are calculated</a>.</p><h2>Named example (fictional): Leila in Birmingham</h2><p>Leila gets the keys and becomes responsible for the house on 4 December. Her opening electricity reading is 12,480 kWh. Thirty days later it is 12,630 kWh, so she used 150 kWh. Assume a fictional unchanged tariff of 27p/kWh and 55p per day, including applicable tax for illustration. That is £40.50 for energy plus £16.50 standing charges = £57, before credits/adjustments. Supplier A estimates a £45 monthly Direct Debit based on low annual consumption; supplier B estimates £60 based on higher usage. She compares both using identical annual kWh instead of choosing by the instalment alone. Her first bill records a reading of 12,300 and starts before 4 December, so she submits the dated photo and proof of the correct responsibility date, requests a revised bill and continues saving the sum she legitimately expects to owe. These are fictional prices, not live rates or offers.</p><h2>What if the supplier does not fix the bill?</h2><p>Write: “My responsibility for [address] began on [date]. My opening reading for [meter/register] was [reading]. The bill uses [incorrect date/reading]. Please confirm the correct supply point, issue a revised statement and provide a complaint reference. I attach the relevant dated evidence.” Keep the response and contact dates. <a href=\"https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/complain-about-your-energy-supplier-or-network-operator\">Ofgem complaints guidance</a> explains that unresolved complaints can go to the independent Energy Ombudsman after eight weeks, or earlier on a deadlock letter. Ofgem itself does not adjudicate individual disputes. Its guide links to Citizens Advice in England/Wales and Energyadvice.scot in Scotland.</p><h2>Common mistakes</h2><p>Waiting weeks to open an account; estimating without photographing the meter; mistaking a meter manufacturer for the supplier; using an old prepayment account with debt; comparing instalments instead of tariff rates; simply ignoring a wrong bill; assuming Ofgem sets a maximum monthly bill.</p><h2>Checklist</h2><ol><li>Confirm responsibility date, each fuel, who pays and meter type.</li><li>Find actual gas supplier/MPRN and electricity supplier/MPAN for the exact flat.</li><li>Save dated opening readings, meter serial numbers and both registers if applicable.</li><li>Open an account; request written tariff and start date.</li><li>Check the first bill and any final bill before changing payments.</li><li>Compare total costs on identical annual consumption; retain switch/complaint references.</li></ol><h2>Key English words</h2><p>Supplier (能源供應商); network operator (電網／煤氣網絡營運商); opening reading (起始錶數); standing charge (每日固定費); unit rate (每度單價); estimated reading (估計錶數); deemed contract (未另行議定而適用嘅供應合約); exit fee (提前離約費); prepayment meter (預繳錶); deadlock letter (確認投訴無法解決嘅書面通知).</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/settling-in-the-uk/uk-address-change-checklist/\">Moving home: your UK address-change checklist</a></li><li><a href=\"/education/topics/settling-in-the-uk/council-tax-when-you-move/\">Council Tax when you move home</a></li><li><a href=\"/education/topics/settling-in-the-uk/check-tenancy-deposit-return/\">Get your rental deposit back in England</a></li></ul>",
+      "faqs": [
+        {
+          "q": "Can I switch before moving in?",
+          "a": "Wait until you become responsible for the new home. First identify the existing suppliers. Ofgem switching."
+        },
+        {
+          "q": "Do I owe a previous tenant's bill?",
+          "a": "Not for energy before your responsibility began; request a correction with date, evidence and readings. Citizens Advice."
+        },
+        {
+          "q": "Does a smart meter need an opening reading?",
+          "a": "Keep your own reading even if the meter usually sends readings automatically, and confirm communication with the company."
+        },
+        {
+          "q": "Does a fixed Direct Debit cap the bill?",
+          "a": "No. It's a payment schedule; actual costs depend on usage and tariff. The eligible default tariff cap does not cap the whole bill. Ofgem."
+        },
+        {
+          "q": "What about Northern Ireland?",
+          "a": "Its regulator and supplier market are separate. Utility Regulator comparing energy deals links the Consumer Council's tariff tables, price comparison tools and supplier contacts. Multiple electricity providers compete; the regulator identifies competing gas suppliers in Greater Belfast only. Verify the exact property, fuel, meter and contract, particularly for heating oil. Do not apply GB Ofgem switching/price-cap rules to NI. Source register: Opened 23 Dec 2026: Ofgem switching, complaints, prepayment, regional price-cap tables, price cap and how bills are calculated; Northern Ireland Utility Regulator comparing energy deals; Citizens Advice moving-home, meter, billing England and Scotland. ENA and gas lookup routes verified from Ofgem’s own guidance. ENA direct page unavailable in research browser; Find My Supplier opens but its interactive content did not return readable text. No personal postcode submitted and no live price quoted."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax when you move home"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-tenancy-deposit-return/",
+          "label": "Get your rental deposit back in England"
+        }
+      ]
+    },
+    "zh": {
+      "title": "搬屋點開煤氣電力戶口？唔好幫上一手住客交費",
+      "description": "搬屋點開煤氣電力戶口？搵原本能源公司、記低入伙錶數、核對首張賬單，避免承擔上一手住客欠款，再比較收費計劃。",
+      "h1": "搬屋點開煤氣電力戶口？唔好幫上一手住客交費",
+      "lead": "由你開始負責新居嗰日起，先搵出現有電同煤氣供應商，再影低起始錶數，開自己名嘅戶口。首張賬單要同證據核對，唔好見低月供就急住轉台。上一手住客未交嘅費用唔會單純因為你搬入同一地址就變成你嘅欠款。租金已包能源或者大廈中央供暖網絡要先問負責人，以免重複開戶。",
+      "body_html": "<h2>重點速覽</h2><ul><li>喺英格蘭、蘇格蘭同威爾斯（Great Britain / GB），先聯絡原本供應新地址嘅能源公司。如果未另行選擇計劃就用電或煤氣，可能先按現有公司嘅預設計劃收費。<a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/\">Citizens Advice搬屋能源指南</a>。</li><li>電網營運商（network operator）負責電線或者管道，未必係向你收費嘅公司；電同煤氣可以係不同供應商。</li><li>Ofgem價格上限規管適用預設浮動計劃嘅每度電／煤氣及固定費，唔係全年或每月總賬單封頂。固定收費計劃、中央供暖網絡及取暖油制度唔同。<a href=\"https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained\">Ofgem價格上限解釋</a>。</li></ul><h2>適合邊個睇？</h2><p>租樓、買樓、留學生、家庭搬屋嘅人。本文適用於一般GB住宅電力及煤氣戶口，公司戶口、LPG、取暖油或中央供暖另有安排。租房已包水電、合租只由一個人交費，要先確認合約誰負責。北愛爾蘭制度唔同，見最後常見問題。</p><h2>第一步：搬屋之前問清楚</h2><p>向業主、代理或者賣家問電同煤氣由邊間供應、錶喺咩位置、智能定預繳錶、邊日開始由你負責。租金包能源嗎？搬出舊屋要通知舊供應商、當日留最後錶數、提供可收到最終賬單嘅地址、保留截戶紀錄。唔好未核對餘額就直接取消Direct Debit。</p><p>如果你直接交費，一般可以揀供應商同計劃，但睇租約有冇通知業主、預設公司或者退租時轉返原供應商嘅條款。由業主交費就先同業主安排。中央供暖通常不能自行揀其他供暖公司，不過普通電力戶口未必相同。<a href=\"https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier\">Ofgem租屋及能源轉換</a>。</p><h2>第二步：點搵現時供應商？唔好靠估</h2><p>有近期賬單就睇供應商名，唔好見錶面印某品牌當佢係供應商。如果唔知，跟<a href=\"https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/complain-about-your-energy-supplier-or-network-operator\">Ofgem官方聯絡指引</a>入面Who to contact嘅路徑。</p><p>煤氣：用<a href=\"https://www.findmysupplier.energy/\">Find My Supplier</a>，Ofgem列出嘅煤氣登記渠道。按新居地址查現有供應商及MPRN（煤氣供應點登記號碼，視工具返回資料），同實體錶編號唔同。只用電嘅屋唔好無端端開煤氣戶口。</p><p>電力：由Ofgem頁入<a href=\"https://www.energynetworks.org/customers/find-my-network-operator\">Energy Networks Association地區電網查詢</a>，搵返地方電網營運商，再用佢自己網站嘅Find my supplier或者直接問現有供應商及MPAN（電力供應點登記號碼）。Citizens Advice亦列出<a href=\"https://www.powercut105.com/\">Power Cut 105地區電網查詢</a>路徑，再去營運商網站：<a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/\">電錶與賬單核對指引</a>。如果工具冇結果、大廈共用錶房，唔好用隔籬地址估；叫營運商按確實單位、供應點及錶號確認。以上路徑唔係落單轉公司，本文冇代住戶提交地址試查結果。</p><h2>第三步：一攞匙即影相</h2><p>記低開始負責能源日、交匙日、當日煤氣錶及電錶讀數。一張影實體錶編號，一張影清楚讀數和單位。煤氣錶常以體積顯示，賬單再換算kWh，唔好將錶面數字一概當度數。日夜兩個register要分開記清。智能錶自己留底，問供應商有冇正常傳送；屋內細部用量顯示器未必係實體錶。<a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/your-energy-meter/how-to-read-your-energy-meter/\">Citizens Advice點讀錶</a>。</p><p>預繳錶要盡量先問原公司，再用新卡、鎖匙或智能錶戶口入錢，因為上一手預繳設定可能扣部分錢還舊債。請公司清走舊戶口債及提供自己設定；如已要入錢維持供暖，保存收據和開始負責日期嘅證據，再問公司退回不合理扣款。如果面對供暖或電力即將中斷，即刻聯絡供應商。<a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/\">Citizens Advice搬屋預繳錶指南</a>同<a href=\"https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/get-help-your-prepayment-meter\">Ofgem預繳錶支援</a>。</p><h2>第四步：同現有公司開自己名戶口</h2><p>用已核實嘅公司官網或聯絡電話，唔好掃陌生SMS付款QR code。提供姓名、正確地址、開始負責日期、聯絡方式和起始錶數。要求新戶口號碼、計劃名、每度單價、每日固定費、付款方法、首張賬單日期及書面確認。電煤不同公司就各做一次。可能由租約開始、交樓或合約責任日開始計費，唔一定係搬完私人物品嗰日。</p><p>轉另一間係下一步：仍要結算原公司正確使用期。按GB Ofgem指引，須在五個工作日內完成轉換，符合條件延誤可獲自動£40賠償；轉換可在14日內取消，固定收費合約可能有提前離約費。<a href=\"https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/switch-your-home-energy-supplier\">Ofgem轉能源供應商</a>。保存兩間公司開始／終止日期確認和最終賬單。</p><h2>第五步：驗收首張賬單，再比較收費</h2><p>核對姓名、門牌及單位、MPAN、MPRN、錶號（如賬單列出）、開始日期、實際或估算讀數、計劃及適用時間、單價、固定費、稅和餘款。如果賬期早過你應負責日，提供日期證據及讀數，要求重出單；供應商如需租約或買樓證明，用官方渠道提供適量資料。<a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/\">Citizens Advice責任核對</a>或<a href=\"https://www.citizensadvice.org.uk/scotland/consumer/energy/energy-supply/problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/\">蘇格蘭版</a>。</p><p>用同一年度用量比較：全年估計能源費＝全年kWh × 每度單價（英鎊）＋365 × 每日固定費（英鎊）；加已核實一次性費用減合資格優惠，稅項同一基準。不同時段價格就各自計。Direct Debit只係每月付款安排，唔等於實際成本；固定計劃通常固定費率唔係任用都相同總價。用<a href=\"https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges\">Ofgem各地區當期價格上限表</a>核對地區、付款方式、期間，唔好淨睇社交媒體話全英國能源費封頂。<a href=\"https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/how-your-electricity-or-gas-bill-calculated\">Ofgem賬單計算原理</a>。</p><h2>虛構例子：Birmingham嘅Leila</h2><p>Leila 12月4日攞匙開始負責新居。電錶當日12,480 kWh，30日後12,630，相減就用150度。假設呢30日內單價27p、每日固定55p（示例已包含適用稅）：£40.50能源費＋£16.50固定費＝£57，未計其他已核實調整或回贈。A公司估Direct Debit每月£45，但用量估低咗；B估£60但以較高用量計。比較時佢用相同實際年度用量，唔淨睇月供。首張賬單用12,300度做起始數，計費早過12月4日，佢提供相片和責任日證據要求更正，同時預留自己真正應繳嘅錢。數字純示範，不是即時報價。</p><h2>唔改賬單點算？</h2><p>英文訊息：「My responsibility for [address] began on [date]. My opening reading for [meter/register] was [reading]. The bill uses [incorrect date/reading]. Please confirm the correct supply point, issue a revised statement and provide a complaint reference. I attach the relevant dated evidence.」意思係交代責任日、正確錶數、錯誤，要求核對供應點、更正賬單、提供投訴編號。保留回覆和日期。八星期仍未解決或者收到deadlock letter，可以聯絡獨立Energy Ombudsman；Ofgem本身唔裁決個別爭議。<a href=\"https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/complain-about-your-energy-supplier-or-network-operator\">Ofgem正式投訴指引</a>另列英格蘭、威爾斯Citizens Advice同蘇格蘭Energyadvice.scot。</p><h2>常見錯誤</h2><p>搬咗幾星期先開戶、唔影錶數、當錶牌子係供應商、用上手預繳卡盲目入錢、淨比較每月扣數、錯單完全唔理、當價格上限係月費上限。</p><h2>清單</h2><ol><li>確認負責日、電同煤氣供應、由誰付款及錶種類。</li><li>查實際煤氣供應商MPRN同電力供應商MPAN，確實單位。</li><li>日期錶相、錶號和日夜register（如適用）。</li><li>開戶，攞書面生效日及計劃資料。</li><li>核對首張及最後賬單再更改付款。</li><li>同一年度預計用量比較費用，保留轉換及投訴編號。</li></ol><h2>實用英文</h2><p>Supplier＝能源供應商；network operator＝電網／煤氣網絡營運商；opening reading＝起始錶數；standing charge＝每日固定費；unit rate＝每度單價；estimated reading＝估計錶數；deemed contract＝未另行議定而適用嘅供應合約；exit fee＝提前離約費；prepayment meter＝預繳錶；deadlock letter＝確認投訴無法解決嘅書面通知。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/\">英國搬屋改地址清單：先後次序同完成確認</a></li><li><a href=\"/education/zh/topics/settling-in-the-uk/council-tax-when-you-move/\">搬屋之後 Council Tax 點處理</a></li><li><a href=\"/education/zh/topics/settling-in-the-uk/check-tenancy-deposit-return/\">英格蘭租屋按金點攞返？由入住到退租實用指南</a></li></ul>",
+      "faqs": [
+        {
+          "q": "未入伙可唔可以轉公司？",
+          "a": "等正式開始負責新居先，搵現有供應商。Ofgem搬屋。"
+        },
+        {
+          "q": "上手欠費使唔使幫佢畀？",
+          "a": "你開始負責前嘅用量唔需要由你支付，提交日期證據同錶數要求更正。Citizens Advice。"
+        },
+        {
+          "q": "智能錶仲要影相？",
+          "a": "要，自己留起始數同確認自動傳送正常。"
+        },
+        {
+          "q": "固定Direct Debit代表賬單封頂？",
+          "a": "唔係。只係付款安排；實際費用受用量、單價同固定費影響，價格上限亦唔係總賬單封頂。Ofgem。"
+        },
+        {
+          "q": "北愛呢？",
+          "a": "另有監管及供應市場，用Utility Regulator能源比較指南入面Consumer Council工具同供應商資料。電力多間競爭；監管機構列出大Belfast煤氣區可選不同供應商。核對住所供應、合約及錶種，取暖油另查，勿將GB Ofgem五個工作日或價格上限規則直接套用北愛。 官方資料查閱：2026年12月23日。主要事實旁已直連Ofgem及北愛監管機構；操作步驟有Citizens Advice英格蘭與蘇格蘭頁補充。互動查詢工具未代住戶提交實際地址，ENA直接頁研究瀏覽未能開出內容，未聲稱已實測工具，未引用即時公司報價。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "搬屋之後 Council Tax 點處理"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-tenancy-deposit-return/",
+          "label": "英格蘭租屋按金點攞返？由入住到退租實用指南"
+        }
+      ]
+    }
+  }
+}
