@@ -267,7 +267,7 @@
         rb.addEventListener("click", async () => {
           if (rb.dataset.sure !== "1") { rb.dataset.sure = "1"; rb.textContent = T2("確認退款 " + p.amount, "Confirm refund of " + p.amount); return; }
           rb.disabled = true; msg.className = "m"; msg.textContent = T2("處理緊…", "One moment…");
-          try { const x = await call("/refund", { method: "POST", body: { purchase: p.id } }); meCache = null; msg.className = "m ok"; msg.textContent = (x.requested && x.message) || T2("已退款。款項會喺 5 至 10 個工作天內退回你張卡。", "Refunded. The money goes back to your card in 5 to 10 working days."); setTimeout(() => ordersInto(box), 2500); }
+          try { const x = await call("/refund", { method: "POST", body: { purchase: p.id } }); meCache = null; msg.className = "m ok"; msg.textContent = (x.requested && x.message) || (x.test || p.test ? T2("已退款。呢張係測試訂單，冇收過任何真錢。", "Refunded. This was a test order, so no real money was taken.") : T2("已退款。款項會喺 5 至 10 個工作天內退回你張卡。", "Refunded. The money goes back to your card in 5 to 10 working days.")); setTimeout(() => ordersInto(box), 2500); }
           catch (e) { rb.disabled = false; msg.className = "m err"; msg.textContent = e.message; }
         });
       } else if (p.status === "active" && p.refund_note) in2.append(el("p", "n", p.refund_note));
