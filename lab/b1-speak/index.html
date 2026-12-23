@@ -525,11 +525,13 @@ function tourSlides(){const Z=ZH,L1=LESSONS[0];return [
  `<div class="tsl"><h2>${Z?'例如':'For example'}</h2><div class="tchat"><p class="ex">🧑‍🏫 How long have you lived in the UK?</p><p class="me">🙋 I've lived in the UK since March.</p></div><p class="lead">${Z?'按你自己嘅情況答，唔使死背答案。':'Answer for your own life. No need to memorise a script.'}</p></div>`,
  `<div class="tsl"><h2>${Z?'十二課':'Twelve lessons'}</h2><div class="tsteps"><div><span>🗣️</span><b>${Z?'六大對話題目':'The six conversation subjects'}</b></div><div><span>📝</span><b>${Z?'準備你自己嘅 Topic':'Prepare your own topic'}</b></div><div><span>🤖</span><b>${Z?'AI 考官模擬試':'AI mock examiner'}</b></div></div></div>`,
  `<div class="tsl"><h2>${Z?'先試第一課':'Try lesson one first'}</h2><p class="lead">${Z?'想考 B2？先了解兩個程度有咩分別。B2 課程籌備中。':'Need B2? Check the difference between the levels. The B2 course is in development.'}</p><a class="btn big" id="tgo" href="#${L1?L1.id:'home'}">▶ ${Z?'開始第一課':'Start lesson 1'}</a></div>`]}
-let TOUR_AUD=null;addEventListener('hashchange',()=>{if(TOUR_AUD&&location.hash.slice(1)!=='tour'){TOUR_AUD.pause();TOUR_AUD=null}});
+let TOUR_AUD=null;const TOUR_BLOB={};addEventListener('hashchange',()=>{if(TOUR_AUD&&location.hash.slice(1)!=='tour'){TOUR_AUD.pause();TOUR_AUD=null}});
 function tour(){VIEW='tour';LS('introSeen',1);if(location.hash!=='#tour')history.replaceState(null,'','#tour');const D=TOUR[ZH?'zh':'en'],SL=tourSlides(),N=SL.length;
  let st={};try{st=JSON.parse(sessionStorage.getItem('jb1_tour')||'{}')}catch(e){}
  let i=Math.min(N-1,+st.i||0),muted=LS('tourMute')===1,started=!!st.started,raf=0;
- if(TOUR_AUD){TOUR_AUD.pause()}const A=TOUR_AUD=new Audio('audio/intro/intro-'+(ZH?'zh':'en')+'.mp3');A.preload='auto';window.__tour={a:A,at:D.at};
+ if(TOUR_AUD){TOUR_AUD.pause()}const A=TOUR_AUD=new Audio();A.preload='auto';const SRC='audio/intro/intro-'+(ZH?'zh':'en')+'.mp3';
+ /* The recording is loaded whole (about 0.5 MB) so back/next can jump to any slide even where the server can't send parts of a file. */
+ const ready=(TOUR_BLOB[SRC]||(TOUR_BLOB[SRC]=fetch(SRC).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>SRC))).then(u=>{A.src=u;A.dataset.src=SRC;return new Promise(res=>{if(A.readyState>=1)res();else{A.onloadedmetadata=()=>res();setTimeout(res,4000)}})});window.__tour={a:A,at:D.at};
  const save=()=>{try{sessionStorage.setItem('jb1_tour',JSON.stringify({i,started}))}catch(e){}};
  app.innerHTML=`<div class="tour card"><div class="steps">${SL.map((x,n)=>`<i data-n="${n}"></i>`).join('')}</div>
  <div class="tstage" id="tst" aria-live="polite"></div><p class="tcap" id="tcap"></p>
@@ -543,9 +545,9 @@ function tour(){VIEW='tour';LS('introSeen',1);if(location.hash!=='#tour')history
   const end=i===N-1&&A.paused&&(A.ended||A.currentTime>=D.at[N-1]);if(end&&started)pp.textContent=ZH?'↺ 再聽一次':'↺ Play again';pp.classList.toggle('sec',!!(end&&started));
   mu.textContent=muted?'🔇':'🔊';mu.title=mu.ariaLabel=muted?(ZH?'冇聲：自己逐頁睇。撳一下開返聲':'Sound off: go at your own pace. Tap to turn sound on'):(ZH?'有聲。撳一下熄聲，自己逐頁睇':'Sound on. Tap to turn it off and go at your own pace');mu.setAttribute('aria-pressed',muted);pp.classList.toggle('hide',muted);cap.classList.toggle('hide',muted||!started)};
  const tick=()=>{cancelAnimationFrame(raf);if(A.paused||VIEW!=='tour')return;const t=A.currentTime,k=slideAt(t);if(k!==i)show(k);cap.textContent=capAt(t);raf=requestAnimationFrame(tick)};
- const play=from=>{if(muted)return;started=true;if(from!==undefined){try{A.currentTime=from}catch(e){}}try{speechSynthesis.cancel()}catch(e){}A.play().then(()=>{label();tick()}).catch(()=>label())};
+ const play=from=>{if(muted)return;started=true;ready.then(()=>{if(from!==undefined){try{A.currentTime=from}catch(e){}}try{speechSynthesis.cancel()}catch(e){}return A.play()}).then(()=>{label();tick()}).catch(()=>label())};
  A.onplay=()=>{label();tick()};A.onpause=()=>{label();cancelAnimationFrame(raf)};A.onended=()=>{show(N-1);cap.textContent='';label();const g=$('#tgo');if(g)g.focus()};
- const go=k=>{k=Math.max(0,Math.min(N-1,k));show(k);if(!muted&&started)play(D.at[k]+0.01);else{try{A.currentTime=D.at[k]+0.01}catch(e){}cap.textContent=capAt(D.at[k]+0.01)}};
+ const go=k=>{k=Math.max(0,Math.min(N-1,k));show(k);if(!muted&&started)play(D.at[k]+0.01);else{ready.then(()=>{try{A.currentTime=D.at[k]+0.01}catch(e){}});cap.textContent=capAt(D.at[k]+0.01)}};
  pp.onclick=()=>{if(A.paused&&i===N-1&&(A.ended||A.currentTime>=D.at[N-1])){go(0);if(muted)return;play(0.01);return}if(A.paused){const s=D.at[i],e=i<N-1?D.at[i+1]:D.dur;play(A.currentTime>=s-0.1&&A.currentTime<e?undefined:s+0.01)}else A.pause()};
  $('#tpv').onclick=()=>go(i-1);$('#tnx').onclick=()=>go(i+1);
  mu.onclick=()=>{muted=!muted;LS('tourMute',muted?1:0);if(muted)A.pause();else{started=true;play(D.at[i]+0.01)}label()};
