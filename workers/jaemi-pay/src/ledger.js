@@ -65,6 +65,8 @@ export class Ledger {
     this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
     this.now = () => Date.now();
     this.sql.exec(SCHEMA);
+    // Added 23 Dec 2026: test-mode (UAT) orders, kept out of every money figure.
+    if (!this.sql.exec("PRAGMA table_info(orders)").toArray().some((c) => c.name === "test")) this.sql.exec("ALTER TABLE orders ADD COLUMN test INTEGER NOT NULL DEFAULT 0");
   }
 
   async fetch(req) {
@@ -234,6 +236,9 @@ export class Ledger {
   }
 
   // Admin revoke: removes every active source of these courses (orders, grants, subscriptions).
+  // Has this member paid real money (not a test order) for this course and not been fully refunded?
+  liveOrderFor(a) { return !!this.one("SELECT 1 x FROM orders WHERE uid = ? AND test = 0 AND status != 'refunded' AND (',' || courses || ',') LIKE ?", String(a.uid || ""), "%," + String(a.course || "") + ",%"); }
+
   revoke(a) {
     const courses = asList(a.courses); if (!courses.length) throw bad("bad_courses", "courses: e.g. [\"b1\"].");
     const email = a.email ? String(a.email).toLowerCase().trim() : null;
@@ -254,9 +259,9 @@ export class Ledger {
     if (!/^cs_/.test(o.id || "")) throw bad("bad_order", "Order id must be a Checkout Session id.");
     const courses = asList(o.courses); if (!o.uid || !courses.length) throw bad("bad_order", "Order needs uid and courses.");
     const t = this.t();
-    const n = this.run(`INSERT OR IGNORE INTO orders (id, site, uid, email, customer, product, courses, mode, currency, subtotal, discount, tax, total, promo, pi, sub, status, livemode, created, updated)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.id, o.site || "education", o.uid, o.email ? String(o.email).toLowerCase() : null, o.customer || null, o.product || null, courses.join(","), o.mode || "payment",
-      (o.currency || "gbp").toLowerCase(), o.subtotal | 0, o.discount | 0, o.tax | 0, o.total | 0, o.promo || null, o.pi || null, o.sub || null, "paid", o.livemode ? 1 : 0, o.created || t, t);
+    const n = this.run(`INSERT OR IGNORE INTO orders (id, site, uid, email, customer, product, courses, mode, currency, subtotal, discount, tax, total, promo, pi, sub, status, livemode, test, created, updated)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.id, o.site || "education", o.uid, o.email ? String(o.email).toLowerCase() : null, o.customer || null, o.product || null, courses.join(","), o.mode || "payment",
+      (o.currency || "gbp").toLowerCase(), o.subtotal | 0, o.discount | 0, o.tax | 0, o.total | 0, o.promo || null, o.pi || null, o.sub || null, "paid", o.livemode ? 1 : 0, o.test ? 1 : 0, o.created || t, t);
     if (!n) return { created: false, order: this.order({ id: o.id }).order };
     const exp = o.sub ? null : null; // subscriptions get their own rows (sub:<id>) with an end date
     if (!o.sub) this._grantRows(o.uid, o.email, courses, "order:" + o.id, exp, o.product, o.via || "stripe");
@@ -525,21 +530,21 @@ export class Ledger {
     const from = a.from, to = a.to, site = a.site && a.site !== "*" ? a.site : null;
     const sw = site ? " AND site = ?" : "", sb = site ? [site] : [];
     const sales = this.all(`SELECT currency, COUNT(*) orders, SUM(subtotal) gross, SUM(discount) discounts, SUM(tax) tax, SUM(total) collected, SUM(CASE WHEN total = 0 THEN 1 ELSE 0 END) free_orders
-      FROM orders WHERE created >= ? AND created < ?${sw} GROUP BY currency`, from, to, ...sb);
+      FROM orders WHERE created >= ? AND created < ?${sw} AND test = 0 GROUP BY currency`, from, to, ...sb);
     const refunds = this.all(`SELECT r.currency, COUNT(*) n, SUM(r.amount) amount FROM refunds r JOIN orders o ON o.id = r.order_id
       WHERE r.created >= ? AND r.created < ? AND r.status != 'failed'${site ? " AND o.site = ?" : ""} GROUP BY r.currency`, from, to, ...sb);
     const cur = {};
     for (const s of sales) cur[s.currency] = { ...s, refunds: 0, refund_count: 0 };
     for (const r of refunds) { cur[r.currency] = cur[r.currency] || { currency: r.currency, orders: 0, gross: 0, discounts: 0, tax: 0, collected: 0, free_orders: 0 }; cur[r.currency].refunds = r.amount; cur[r.currency].refund_count = r.n; }
     for (const c of Object.values(cur)) c.net = c.collected - c.refunds;
-    const q = (sel, grp) => this.all(`SELECT ${sel}, currency, COUNT(*) orders, SUM(total) collected, SUM(discount) discounts, SUM(refunded) refunded FROM orders WHERE created >= ? AND created < ?${sw} GROUP BY ${grp}, currency ORDER BY collected DESC`, from, to, ...sb);
+    const q = (sel, grp) => this.all(`SELECT ${sel}, currency, COUNT(*) orders, SUM(total) collected, SUM(discount) discounts, SUM(refunded) refunded FROM orders WHERE created >= ? AND created < ?${sw} AND test = 0 GROUP BY ${grp}, currency ORDER BY collected DESC`, from, to, ...sb);
     return {
       from, to, site: site || "*",
       totals: Object.values(cur),
       by_product: q("product", "product"),
       by_site: q("site", "site"),
       by_promo: q("COALESCE(promo, '(none)') promo", "promo"),
-      by_day: this.all(`SELECT substr(created,1,10) day, currency, COUNT(*) orders, SUM(total) collected FROM orders WHERE created >= ? AND created < ?${sw} GROUP BY day, currency ORDER BY day`, from, to, ...sb),
+      by_day: this.all(`SELECT substr(created,1,10) day, currency, COUNT(*) orders, SUM(total) collected FROM orders WHERE created >= ? AND created < ?${sw} AND test = 0 GROUP BY day, currency ORDER BY day`, from, to, ...sb),
       refunds_list: this.all(`SELECT r.*, o.email, o.product FROM refunds r JOIN orders o ON o.id = r.order_id WHERE r.created >= ? AND r.created < ?${site ? " AND o.site = ?" : ""} ORDER BY r.created`, from, to, ...sb),
       disputes_opened: this.one("SELECT COUNT(*) n, COALESCE(SUM(amount),0) amount FROM disputes WHERE created >= ? AND created < ?", from, to),
       open_disputes: this.all("SELECT * FROM disputes WHERE status NOT IN ('won','lost','warning_closed') ORDER BY due_by"),
@@ -550,7 +555,7 @@ export class Ledger {
     };
   }
 
-  ordersBetween(a) { return this.all("SELECT * FROM orders WHERE created >= ? AND created < ? ORDER BY created", a.from, a.to); }
+  ordersBetween(a) { return this.all("SELECT * FROM orders WHERE created >= ? AND created < ? AND test = 0 ORDER BY created", a.from, a.to); }
   refundsFor(a) { return this.all("SELECT * FROM refunds WHERE order_id = ?", a.order_id); }
 
   saveReport(a) {
@@ -566,7 +571,7 @@ export class Ledger {
   /* ---------- overview for the admin home page ---------- */
   overview() {
     const now = this.now(), d30 = iso(now - 30 * 864e5), d7 = iso(now - 7 * 864e5), today = this.t().slice(0, 10);
-    const money = (from) => this.all("SELECT currency, COUNT(*) orders, COALESCE(SUM(total),0) collected, COALESCE(SUM(refunded),0) refunded FROM orders WHERE created >= ? GROUP BY currency", from);
+    const money = (from) => this.all("SELECT currency, COUNT(*) orders, COALESCE(SUM(total),0) collected, COALESCE(SUM(refunded),0) refunded FROM orders WHERE created >= ? AND test = 0 GROUP BY currency", from);
     return {
       today: money(today), last7: money(d7), last30: money(d30),
       members: this.one("SELECT COUNT(*) n FROM members").n,
@@ -577,7 +582,7 @@ export class Ledger {
       past_due_subs: this.one("SELECT COUNT(*) n FROM subs WHERE status = 'past_due'").n,
       pending_grants: this.one("SELECT COUNT(*) n FROM ents WHERE uid IS NULL AND revoked IS NULL").n,
       last_reconcile: this.reportGet({ id: (this.one("SELECT id FROM reports WHERE kind = 'reconcile' ORDER BY id DESC LIMIT 1") || {}).id || 0 }),
-      by_day: this.all("SELECT substr(created,1,10) day, currency, COUNT(*) orders, SUM(total) collected FROM orders WHERE created >= ? GROUP BY day, currency ORDER BY day", d30),
+      by_day: this.all("SELECT substr(created,1,10) day, currency, COUNT(*) orders, SUM(total) collected FROM orders WHERE created >= ? AND test = 0 GROUP BY day, currency ORDER BY day", d30),
       recent: this.all("SELECT seq, at, actor, type, target, data FROM events ORDER BY seq DESC LIMIT 15").map((r) => ({ ...r, data: P(r.data, {}) })),
       chain: { events: this.one("SELECT COUNT(*) n FROM events").n },
     };
