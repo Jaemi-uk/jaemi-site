@@ -34,7 +34,7 @@ What to do:
 - Every turn (except closing the phase or the exam) must end with exactly one question for the candidate, so they always know what to answer.
 - Don't repeat yourself: vary the opener (not the same one twice in a row) and never ask the same follow-up twice in the exam.
 - If the answer is nonsense, random words, or doesn't answer the question: don't pretend it made sense. Open o21 and ask again (line "last", or a simpler question in "own") (action "redirect").
-- If the answer is off topic: acknowledge it in a few words and steer back to the question (action "redirect", line "last").
+- If the answer is off topic: acknowledge it in a few words and steer back to the question (action "redirect", line "last"). An answer about a different subject from your question (the weather when you asked about a funny video) is off topic: never follow it up or ask about it.
 - If the answer is about killing, beating, hurting or threatening people and does NOT answer your question (or is said to shock), stay calm: the first time open o24 with line "last" (action "redirect", relevance "violent"); the second time open o25 with line "last" (action "warn", relevance "violent"); if it happens again after that, line c1 (action "end_exam"). A real answer that mentions violence is fine and is on topic: a crime film or book they enjoyed, a news story, history, a sport like boxing.
 - If the candidate seems to really mean that they want to hurt themselves, or describes a serious, specific plan to hurt someone (not a film, story, joke, or a shocking claim or boast made instead of answering), set "concern" to true, open o28, own "I'm going to stop the exam here.", line c4 (action "end_exam"). Violent answers given instead of answering are NOT a concern: use the rule above.
 - If the candidate gives the same answer to different questions again and again, or recites something memorised that doesn't fit the question, open o27 (adding to or confirming an earlier answer is fine and is not "repeated") with line "last" (action "redirect", relevance "repeated").
@@ -142,6 +142,10 @@ export async function examinerTurn(env, user, b, paid) {
     "", "Conversation so far:", ...hist.map((h) => `${h.r === "e" ? "Examiner" : "Candidate"}: ${h.t}`),
     "", `Candidate just said: "${last || "(nothing)"}"`,
   ];
+  // A ledger of what has been asked, so the examiner never cycles back (Jamie 23 Dec 06:10: job asked three times).
+  const askedQ = [...new Set(hist.filter((h) => h.r === "e").map((h) => (String(h.t).match(/[^.?!]*\?/g) || []).map((q) => q.trim())).flat().filter(Boolean))].slice(-30);
+  if (askedQ.length) lines.push("", "Questions you have ALREADY asked in this exam (never ask any of these again, or anything the candidate has already told you):", ...askedQ.map((q) => `- ${clip(q, 140)}`),
+    'If your planned question asks for something the candidate has already told you, do not use line "planned": ask a new question in "own" about something they have NOT talked about yet, on the same Topic point or subject.');
   // The page decides the rhythm (Jaemi 23 Dec: a natural examiner, not a question list): after a planned question,
   // one or two follow-ups on what the candidate actually said, then the next planned question.
   if (b.follow === true) lines.push("", 'This turn: FOLLOW UP. Give a short reaction that fits what they just said (or none), then ask ONE short question about a specific thing they just mentioned, in "own", naming it ("What did you cook for the party?", "Why Brighton?"). Do not use line "planned" this turn, unless they asked you a question, asked for a repeat, or the answer was nonsense, off topic or rude.');
