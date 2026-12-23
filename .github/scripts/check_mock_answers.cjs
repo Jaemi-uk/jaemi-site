@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const fs=require('fs');
 const url=process.argv[2]||'file://'+require('path').resolve('lab/driving/mock.html');
 (async()=>{
-let src=url.startsWith('file:')?fs.readFileSync(url.slice(7),'utf8'):await (await fetch(url)).text();
+let src=url.startsWith('file:')?fs.readFileSync(url.slice(7),'utf8'):await (await fetch(url,{headers:{'user-agent':'Mozilla/5.0 (X11; Linux x86_64) Chrome/130'}})).text();
 const i=src.indexOf('const BANK=')+11,j=src.indexOf('];',i)+1;const BANK=JSON.parse(src.slice(i,j));
 const byId=Object.fromEntries(BANK.map(q=>[q.id,q]));let fail=0;const bad=m=>{fail++;console.log('FAIL',m)};
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
