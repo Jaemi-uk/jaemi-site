@@ -1034,7 +1034,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
     return json({ sites: await L.setSetting({ k: "sites", v: sites, ...act }) });
   }
   /* course offers: free beta / paid / closed */
-  if (p === "offers" && m === "GET") { need(who, "read"); const o = await offers(env); return json({ offers: o, state: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, offerState(v)])), ...(await L.enrolments({})) }); }
+  if (p === "offers" && m === "GET") { need(who, "read"); const o = await offers(env); return json({ offers: o, state: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, offerState(v)])), sales: Object.fromEntries(Object.keys(parseJSON(env.SALE, {})).map((c) => { const x = saleFor(env, c); return [c, x ? { code: saleCode(x), label: x.label || null, until: x.until } : null]; }).filter((e) => e[1] && e[1].code)), ...(await L.enrolments({})) }); }
   if (p === "offers" && m === "PUT") {
     need(who, "sell"); const b = await body(req), cur = await offers(env), next = { ...cur };
     for (const [k, v] of Object.entries(b.offers || {})) {
