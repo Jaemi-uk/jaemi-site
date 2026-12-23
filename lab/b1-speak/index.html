@@ -67,7 +67,7 @@ a{color:var(--mint)}
 .hero h2{font-size:28px;margin:4px 0}.hero .lead{font-size:18px;margin:6px 0 14px}
 .path{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:14px 0}.path>div{flex:1;max-width:150px;border-radius:16px;padding:12px 6px;background:#fff;border:1px solid #E3E8F2}.path .e{font-size:32px;display:block}.path b{font-size:15px}.path i{align-self:center;font-style:normal;color:#9AA6BF}
 .apbar{height:5px;background:#E3E8F2;border-radius:5px;overflow:hidden;margin:4px 0 10px}.apbar i{display:block;height:100%;width:0;background:#5BE49B;transition:width linear}
-.iaud{margin:12px 0 4px}.hlisten{margin:8px 0 2px}.hlisten button{width:100%}.iaud details{margin-top:6px}.iaud summary{cursor:pointer;color:var(--blue);font-size:15px}.aprow{display:flex;justify-content:flex-end;margin-bottom:4px}.aprow button{padding:6px 14px;font-size:15px;min-height:36px}
+.iaud{margin:12px 0 4px}.hlisten{margin:8px 0 2px}.hlisten .btn{width:100%;text-align:center}.tour .tstage{min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center}.tsl{width:100%;animation:tin .35s ease}.tsl h2{font-size:26px;margin:8px 0 12px}.tsl .big svg{width:120px;height:auto}.tsteps{display:grid;gap:10px;max-width:520px;margin:0 auto}.tsteps div{display:flex;align-items:center;gap:12px;border:1px solid var(--line,#dfe5ee);border-radius:14px;padding:12px 14px;text-align:left}.tsteps span{font-size:28px}.tchat{max-width:520px;margin:0 auto 10px;text-align:left}.tchat p{border-radius:16px;padding:12px 14px;margin:8px 0;font-size:18px}.tchat .ex{background:#eef3fb}.tchat .me{background:#e6f6ee;margin-left:28px}.tcap{min-height:3.2em;text-align:center;font-size:16px;color:var(--mute,#5b6b80);margin:10px 0}.tbar{display:flex;gap:8px;justify-content:center;flex-wrap:nowrap;align-items:stretch}.tbar #tpp{flex:1 1 auto;min-width:0;max-width:340px}.tbar .sec{min-width:52px;flex:0 0 auto;padding-left:12px;padding-right:12px}.tskip{text-align:center;margin-top:12px}.tsl .btn.big{display:inline-block;margin-top:14px}@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.iaud details{margin-top:6px}.iaud summary{cursor:pointer;color:var(--blue);font-size:15px}.aprow{display:flex;justify-content:flex-end;margin-bottom:4px}.aprow button{padding:6px 14px;font-size:15px;min-height:36px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 4px}.chips span{background:#FFF6E0;border-radius:999px;padding:6px 12px;font-size:15px}
 
 .en{font:700 clamp(20px,4vw,26px)/1.35 var(--disp);margin:8px 0;color:var(--ink)}
@@ -502,7 +502,7 @@ function home(){VIEW='home';
  <div class="stats"><div><span>📚</span><b>${done}/${LESSONS.length}</b><small>${ZH?'課練好':'lessons done'}</small></div><div><span>📝</span><b>${P.topic&&P.topic.best>=70?'✓':P.topic?P.topic.best+'%':'—'}</b><small>Topic</small></div><div><span>🏆</span><b>${last?(last.verdict==='practice'?(ZH?'練習':'Practice'):last.grades||last.score+'%'):'—'}</b><small>${ZH?'模擬試':'Mock'}</small></div></div>
  ${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lessons</b> have questions you haven't said out loud yet. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
  <div class="row" data-stay>${cta}</div>
- <div class="hlisten"><button class="sec" id="hintro" type="button" aria-pressed="false">🔊 ${ZH?'聽課程介紹（44 秒）':'Listen to the course introduction (43 s)'}</button></div>
+ <div class="hlisten"><a class="btn sec" id="hintro" href="#tour">▶ ${ZH?'課程介紹（44 秒）':'Course introduction (43 s)'}</a></div>
  <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · <a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · <a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a></p></div>
  ${grp(ZH?'1 · 基本功：考官最常問嘅句式':'1 · Basics: the patterns examiners use most',LESSONS.filter(l=>l.id[0]==='l'))}
  ${grp(ZH?'2 · 六大 Conversation 題目':'2 · The six Conversation subjects',LESSONS.filter(l=>l.id[0]==='c'),`<a class="lt" href="#bank"><span class="li" aria-hidden="true">🎲</span><span class="lx"><span class="ln">${ZH?'隨時練':'Any time'}</span><b>${ZH?'題庫隨機練':'Random question practice'}</b><span class="ls">${ZH?`${bankN} 條考官問題 · 每次抽唔同`:`${bankN} examiner questions · different every time`}</span></span><span class="lst"></span></a>`)}
@@ -511,11 +511,45 @@ function home(){VIEW='home';
  <a class="lt" href="#mock"><span class="li" aria-hidden="true">🏆</span><span class="lx"><span class="ln">${ZH?'約 10 分鐘':'About 10 min'}</span><b>${ZH?'全真模擬試':'Full mock test'}</b><span class="ls">${ZH?'AI 考官 · 每次題目唔同 · 話你知合唔合格':'AI examiner · new questions every time · pass or not, and why'}</span></span><span class="lst">${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='near'?'y':'r'}">${last.verdict==='practice'?(ZH?'練習':'Practice'):last.grades||last.score+'%'}</span>`:''}</span></a>
  ${P.mocks.length?`<a class="lt" href="#history"><span class="li" aria-hidden="true">📈</span><span class="lx"><span class="ln">${ZH?`做過 ${P.mocks.length} 次`:`${P.mocks.length} taken`}</span><b>${ZH?'我嘅模擬試紀錄':'My mock results'}</b><span class="ls">${ZH?'每次成績同要改善嘅地方':'Every grade and what to improve'}</span></span><span class="lst"></span></a>`:''}
  </div></section>`;
- {const hp=$('#hintro');if(hp){const lbl=()=>{const on=INTRO_AUD&&!INTRO_AUD.paused;hp.setAttribute('aria-pressed',on);hp.textContent=on?(ZH?'⏸ 暫停介紹':'⏸ Pause the introduction'):'🔊 '+(ZH?'聽課程介紹（44 秒）':'Listen to the course introduction (43 s)')};
-  hp.onclick=()=>{if(!INTRO_AUD){INTRO_AUD=new Audio('audio/intro/intro-'+(ZH?'zh':'en')+'.mp3')}INTRO_AUD.onended=INTRO_AUD.onpause=INTRO_AUD.onplay=()=>{if($('#hintro'))lbl()};if(INTRO_AUD.paused){try{speechSynthesis.cancel()}catch(e){}INTRO_AUD.play().catch(()=>{})}else INTRO_AUD.pause()}}}
  const hs=$('#hset');if(hs)hs.onclick=e=>{e.preventDefault();settingsSheet()};
 }
 
+/* ---------- course introduction player (Jaemi 23 Dec): one Play runs it; slides move with the voice ----------
+   Slide and caption times come from the pauses in the two recordings (ffmpeg silencedetect). Sound off = learner moves on by hand.
+   With sound on, back/next play that slide's part, so what is heard and what is shown always match. */
+const TOUR={en:{dur:42.6,cap:[[0,"Preparing for the Trinity B1 speaking and listening test, but worried about being asked a question in English?"],[6.2,"Start with familiar situations."],[8.8,"Learn what the question means,"],[10.7,"use a simple sentence pattern to give your own answer,"],[13.9,"then practise follow-up questions and a natural conversation."],[17.5,"For example, ‘How long have you lived in the UK?’"],[20.9,"You could answer, if true, ‘I've lived in the UK since March.’"],[25.5,"No need to memorise a script."],[27.7,"In twelve lessons, practise the six conversation subjects, prepare your own topic and try an AI mock examiner."],[35.1,"If you need B2, check the difference between the levels; the B2 course is in development."],[40.8,"Try lesson one first."]],at:[0,6.2,17.5,27.7,35.1]},
+ zh:{dur:44.2,cap:[[0,"準備考 Trinity B1 英文口試，但一聽到考官問問題就緊張？"],[4.95,"唔使一開始就講好長嘅英文。"],[7.9,"我哋會由你熟悉嘅日常生活開始，教你聽懂問題、用簡單句式組織自己嘅答案，再慢慢練習追問同自然對話。"],[17.85,"例如考官問：How long have you lived in the UK?"],[21.6,"你可以按自己嘅情況答：I've lived in the UK since March."],[26.05,"唔使死背答案。"],[27.6,"十二課入面，你會練六大對話題目、自己準備 Topic，同埋同 AI 考官做模擬練習。"],[34.5,"想考 B2？先了解兩個程度有咩分別，B2 課程籌備中。"],[39.9,"你可以先試第一課，睇吓我哋嘅學習方法啱唔啱你。"]],at:[0,4.95,17.85,27.6,34.5]}};
+function tourSlides(){const Z=ZH,L1=LESSONS[0];return [
+ `<div class="tsl t0"><div class="big">${CAT}</div><h2>${Z?'擔心 B1 英文口試？':'Worried about the B1 speaking test?'}</h2><p class="lead">Trinity GESE Grade 5 · ${Z?'英文口試':'speaking and listening'}</p></div>`,
+ `<div class="tsl"><h2>${Z?'由日常生活開始':'Start with everyday life'}</h2><div class="tsteps"><div><span>👂</span><b>${Z?'聽懂問題':'Understand the question'}</b></div><div><span>🧩</span><b>${Z?'用簡單句式答':'Answer with a simple pattern'}</b></div><div><span>💬</span><b>${Z?'練追問同對話':'Practise follow-ups and conversation'}</b></div></div></div>`,
+ `<div class="tsl"><h2>${Z?'例如':'For example'}</h2><div class="tchat"><p class="ex">🧑‍🏫 How long have you lived in the UK?</p><p class="me">🙋 I've lived in the UK since March.</p></div><p class="lead">${Z?'按你自己嘅情況答，唔使死背答案。':'Answer for your own life. No need to memorise a script.'}</p></div>`,
+ `<div class="tsl"><h2>${Z?'十二課':'Twelve lessons'}</h2><div class="tsteps"><div><span>🗣️</span><b>${Z?'六大對話題目':'The six conversation subjects'}</b></div><div><span>📝</span><b>${Z?'準備你自己嘅 Topic':'Prepare your own topic'}</b></div><div><span>🤖</span><b>${Z?'AI 考官模擬試':'AI mock examiner'}</b></div></div></div>`,
+ `<div class="tsl"><h2>${Z?'先試第一課':'Try lesson one first'}</h2><p class="lead">${Z?'想考 B2？先了解兩個程度有咩分別。B2 課程籌備中。':'Need B2? Check the difference between the levels. The B2 course is in development.'}</p><a class="btn big" id="tgo" href="#${L1?L1.id:'home'}">▶ ${Z?'開始第一課':'Start lesson 1'}</a></div>`]}
+let TOUR_AUD=null;addEventListener('hashchange',()=>{if(TOUR_AUD&&location.hash.slice(1)!=='tour'){TOUR_AUD.pause();TOUR_AUD=null}});
+function tour(){VIEW='tour';LS('introSeen',1);if(location.hash!=='#tour')history.replaceState(null,'','#tour');const D=TOUR[ZH?'zh':'en'],SL=tourSlides(),N=SL.length;
+ let st={};try{st=JSON.parse(sessionStorage.getItem('jb1_tour')||'{}')}catch(e){}
+ let i=Math.min(N-1,+st.i||0),muted=LS('tourMute')===1,started=!!st.started,raf=0;
+ if(TOUR_AUD){TOUR_AUD.pause()}const A=TOUR_AUD=new Audio('audio/intro/intro-'+(ZH?'zh':'en')+'.mp3');A.preload='auto';window.__tour={a:A,at:D.at};
+ const save=()=>{try{sessionStorage.setItem('jb1_tour',JSON.stringify({i,started}))}catch(e){}};
+ app.innerHTML=`<div class="tour card"><div class="steps">${SL.map((x,n)=>`<i data-n="${n}"></i>`).join('')}</div>
+ <div class="tstage" id="tst" aria-live="polite"></div><p class="tcap" id="tcap"></p>
+ <div class="tbar" data-stay><button class="sec" id="tpv" type="button" aria-label="${ZH?'上一頁':'Back'}">◀</button><button id="tpp" type="button"></button><button class="sec" id="tnx" type="button" aria-label="${ZH?'下一頁':'Next'}">▶</button><button class="sec" id="tmu" type="button"></button></div>
+ <p class="mute tskip"><a href="#home">${ZH?'跳過介紹':'Skip the introduction'}</a> · <a href="#intro">📖 ${ZH?'B1 考咩？（詳細）':'What is B1? (details)'}</a></p></div>`;
+ const st$=$('#tst'),cap=$('#tcap'),pp=$('#tpp'),mu=$('#tmu');
+ const slideAt=t=>{let k=0;D.at.forEach((s,n)=>{if(t>=s-0.05)k=n});return k};
+ const capAt=t=>{let c='';D.cap.forEach(([s,x])=>{if(t>=s-0.05)c=x});return c};
+ const show=k=>{i=k;st$.innerHTML=SL[k];app.querySelectorAll('.tour .steps i').forEach((el,n)=>el.className=n<k?'done':n===k?'on':'');$('#tpv').disabled=k===0;$('#tnx').disabled=k===N-1;save()};
+ const label=()=>{const on=!A.paused;pp.textContent=on?(ZH?'⏸ 暫停':'⏸ Pause'):!started?(ZH?'▶ 播放（'+Math.round(D.dur)+' 秒）':'▶ Play ('+Math.round(D.dur)+' s)'):(ZH?'▶ 繼續':'▶ Play');
+  const end=i===N-1&&A.paused&&(A.ended||A.currentTime>=D.at[N-1]);if(end&&started)pp.textContent=ZH?'↺ 再聽一次':'↺ Play again';pp.classList.toggle('sec',!!(end&&started));
+  mu.textContent=muted?'🔇':'🔊';mu.title=mu.ariaLabel=muted?(ZH?'冇聲：自己逐頁睇。撳一下開返聲':'Sound off: go at your own pace. Tap to turn sound on'):(ZH?'有聲。撳一下熄聲，自己逐頁睇':'Sound on. Tap to turn it off and go at your own pace');mu.setAttribute('aria-pressed',muted);pp.classList.toggle('hide',muted);cap.classList.toggle('hide',muted||!started)};
+ const tick=()=>{cancelAnimationFrame(raf);if(A.paused||VIEW!=='tour')return;const t=A.currentTime,k=slideAt(t);if(k!==i)show(k);cap.textContent=capAt(t);raf=requestAnimationFrame(tick)};
+ const play=from=>{if(muted)return;started=true;if(from!==undefined){try{A.currentTime=from}catch(e){}}try{speechSynthesis.cancel()}catch(e){}A.play().then(()=>{label();tick()}).catch(()=>label())};
+ A.onplay=()=>{label();tick()};A.onpause=()=>{label();cancelAnimationFrame(raf)};A.onended=()=>{show(N-1);cap.textContent='';label();const g=$('#tgo');if(g)g.focus()};
+ const go=k=>{k=Math.max(0,Math.min(N-1,k));show(k);if(!muted&&started)play(D.at[k]+0.01);else{try{A.currentTime=D.at[k]+0.01}catch(e){}cap.textContent=capAt(D.at[k]+0.01)}};
+ pp.onclick=()=>{if(A.paused&&i===N-1&&(A.ended||A.currentTime>=D.at[N-1])){go(0);if(muted)return;play(0.01);return}if(A.paused){const s=D.at[i],e=i<N-1?D.at[i+1]:D.dur;play(A.currentTime>=s-0.1&&A.currentTime<e?undefined:s+0.01)}else A.pause()};
+ $('#tpv').onclick=()=>go(i-1);$('#tnx').onclick=()=>go(i+1);
+ mu.onclick=()=>{muted=!muted;LS('tourMute',muted?1:0);if(muted)A.pause();else{started=true;play(D.at[i]+0.01)}label()};
+ show(i);label();if(started&&!muted)play(D.at[i]+0.01)}
 /* ---------- intro ---------- */
 let AUTO=false,autoT=null;
 /* Spoken course introduction (Jaemi OK'd the samples 23 Dec): English = Tamsin, Cantonese = Chloe Chan (ElevenLabs). Never autoplays. */
@@ -527,13 +561,8 @@ function intro(){let i=0;VIEW='intro';AUTO=false;const stop=()=>{clearTimeout(au
  ${c.hero?`<div class="card hero"><div class="big">${CAT}</div><h2>${esc(c.t)}</h2><p class="lead">${c.b}</p>
  <div class="path"><div><span class="e" aria-hidden="true">📖</span><b>認識考試</b></div><i aria-hidden="true">›</i><div><span class="e" aria-hidden="true">🗣️</span><b>開口練習</b></div><i aria-hidden="true">›</i><div><span class="e" aria-hidden="true">🏆</span><b>做模擬試</b></div></div>
  <div class="chips"><span>🐢 慢慢嚟</span><span>💛 唔使驚</span><span>📱 隨時練</span></div>
- <div class="iaud"><button class="sec" id="iplay" type="button" aria-pressed="false">🔊 ${ZH?'聽課程介紹（44 秒）':'Listen to the course introduction (43 s)'}</button>
- <details><summary>${ZH?'睇文字':'Read the words'}</summary><p class="${ZH?'zh':'en'}" style="font-size:15px">${ZH?INTRO_TXT.zh:INTRO_TXT.en}</p></details></div>
- <div class="row"><button id="ap">▶ 自動播放</button><button class="sec" id="nx">自己逐頁睇</button></div></div>`:`<div class="card">${AUTO?'<div class="aprow"><button class="sec" id="ap">⏸ 暫停</button></div><div class="apbar"><i></i></div>':''}<div class="mute">認識考試 ${i}/${INTRO.length-1}</div><div class="ihead">${c.ic?`<span class="ic" aria-hidden="true">${c.ic}</span>`:''}<h2>${esc(c.t)}</h2></div><div>${c.b}</div>${c.tip?jam(c.tip):''}
+<div class="row"><button id="nx">${ZH?'睇詳細 ▶':'Read the details ▶'}</button><a class="btn sec" href="#tour">▶ ${ZH?'聽課程介紹':'Play the introduction'}</a></div></div>`:`<div class="card">${AUTO?'<div class="aprow"><button class="sec" id="ap">⏸ 暫停</button></div><div class="apbar"><i></i></div>':''}<div class="mute">認識考試 ${i}/${INTRO.length-1}</div><div class="ihead">${c.ic?`<span class="ic" aria-hidden="true">${c.ic}</span>`:''}<h2>${esc(c.t)}</h2></div><div>${c.b}</div>${c.tip?jam(c.tip):''}
  <div class="row">${i?'<button class="sec" id="pv">◀ 上一頁</button>':''}${i<INTRO.length-1?'<button id="nx">下一頁 ▶</button>':`<a class="btn" href="#mic">設定咪，開始練 ▶</a>`}</div></div>`}`;
- const ip=$('#iplay');if(ip){const lbl=()=>{const on=INTRO_AUD&&!INTRO_AUD.paused;ip.setAttribute('aria-pressed',on);ip.textContent=on?(ZH?'⏸ 暫停介紹':'⏸ Pause the introduction'):(ZH?'🔊 聽課程介紹（44 秒）':'Listen to the course introduction (43 s)').replace(/^(?!🔊)/,'🔊 ')};lbl();
-  ip.onclick=()=>{if(!INTRO_AUD){INTRO_AUD=new Audio('audio/intro/intro-'+(ZH?'zh':'en')+'.mp3');INTRO_AUD.onended=INTRO_AUD.onpause=INTRO_AUD.onplay=()=>{const b=$('#iplay');if(b)lbl()}}
-   if(INTRO_AUD.paused){try{speechSynthesis.cancel()}catch(e){}INTRO_AUD.play().catch(()=>{})}else INTRO_AUD.pause()}}
  const p=$('#pv');if(p)p.onclick=()=>{i--;draw()};const n=$('#nx');if(n)n.onclick=()=>{if(c.hero)AUTO=false;i++;draw();scrollTo(0,0)};
  const a=$('#ap');if(a)a.onclick=()=>{if(c.hero){AUTO=true;i++;draw();scrollTo(0,0)}else{AUTO=false;draw()}};
  if(AUTO&&!c.hero&&i<INTRO.length-1){const card=app.querySelector('.card'),len=(card?card.innerText:'').length,ms=Math.min(25000,Math.max(8000,len*85));
@@ -1220,8 +1249,8 @@ window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e
 function route(){VIEW='';{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam('檢查緊你嘅報名…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
  const L=LESSONS.find(l=>l.id===h);
- if(L)return lesson(L);if(h==='intro')return intro();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();if(h==='history')return historyPage();if(h==='bank')return bankPage();if(h.startsWith('bank-'))return bankPage(h.slice(5));
- if(h==='home'&&!LS('introSeen')&&!Object.keys(P.lessons).length&&location.hash!=='#home')return intro();
+ if(L)return lesson(L);if(h==='intro')return intro();if(h==='tour')return tour();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();if(h==='history')return historyPage();if(h==='bank')return bankPage();if(h.startsWith('bank-'))return bankPage(h.slice(5));
+ if(h==='home'&&!LS('introSeen')&&!Object.keys(P.lessons).length&&location.hash!=='#home')return tour();
  home()}
 /* Mock history: grades, award, subjects and what to fix. Saved in this browser and, for signed-in members, in their Jaemi account. Never voice, never answer text. */
 function historyPage(){VIEW='history';
