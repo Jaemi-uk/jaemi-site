@@ -232,7 +232,8 @@
     if (!document.getElementById("jpo-css")) { const st = el("style"); st.id = "jpo-css"; st.textContent = `.jpo{font:16px/1.5 inherit}.jpo .o{border:1.5px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:0 0 14px;background:#fff}
 .jpo .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.jpo .h b{font-size:17px;color:#0B1638}.jpo .tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#dcfce7;color:#166534}.jpo .tag.off{background:#f1f5f9;color:#475569}.jpo .tag.t{background:#fef3c7;color:#78350f;margin-left:6px}
 .jpo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0;font-size:14.5px}.jpo dt{color:#64748b}.jpo dd{margin:0;text-align:right}.jpo .tot{font-weight:700}
-.jpo .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.jpo button{min-height:44px;border-radius:10px;padding:0 14px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;border:1.5px solid #0f766e;background:#fff;color:#0f766e}
+.jpo .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;align-items:center}.jpo button,.jpo a.go{min-height:44px;border-radius:10px;padding:0 16px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;border:1.5px solid #0f766e;background:#fff;color:#0f766e;display:inline-flex;align-items:center;text-decoration:none}.jpo a.go{background:#0f766e;color:#fff}
+.jpo .help{margin-top:10px}.jpo .help>summary{cursor:pointer;font-size:14px;color:#475569;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center;list-style:none}.jpo .help>summary::-webkit-details-marker{display:none}.jpo .help[open]>summary{color:#0B1638}.jpo .help .in{border-top:1px solid #e2e8f0;margin-top:6px;padding-top:4px}.jpo .help button{border-color:#94a3b8;color:#334155;margin-top:10px}.jpo .help a{color:#0f766e}
 .jpo .n{font-size:13.5px;color:#475569;margin:8px 0 0}.jpo .m{font-size:14px;margin-top:8px}.jpo .m.ok{color:#166534}.jpo .m.err{color:#991b1b}`; document.head.append(st); }
     box.classList.add("jpo");
     if (!(await idToken().catch(() => null))) { const a = el("a", "", T2("登入", "Sign in")); a.href = signInURL(); const p = el("p", "", T2("請先登入，睇你嘅訂單同付款。", "Sign in to see your orders and payments. ")); p.append(a); return put(p); }
@@ -250,22 +251,29 @@
       row(T2("已付", "Paid"), p.amount, "tot"); if (p.refunded) row(T2("已退回", "Refunded"), p.refunded);
       row(T2("訂單編號", "Order ref"), p.ref);
       const acts = el("div", "row"), msg = el("div", "m"); msg.setAttribute("role", "status");
+      const home = { b1: "/lab/b1-speak/", driving: "/lab/driving/" }[p.courses[0]];
+      if (p.status === "active" && home) { const go = el("a", "go", T2("開始上堂", "Start your course")); go.href = home; acts.append(go); }
       const rc = el("button", "", T2("睇收據", "View receipt")); rc.type = "button";
       rc.addEventListener("click", async () => { rc.disabled = true; try { const x = await call("/receipt?purchase=" + encodeURIComponent(p.id)); window.open(x.url, "_blank", "noopener"); } catch (e) { msg.className = "m err"; msg.textContent = e.message; } rc.disabled = false; });
       acts.append(rc);
       o.append(h, dl, acts);
+      // Refunds stay honest and easy to find, but quiet: a plain "Help with this order" link (Jaemi 23 Dec: like Amazon, don't push refunds).
+      const help = el("details", "help"), in2 = el("div", "in");
+      help.append(el("summary", "", T2("關於呢張訂單嘅幫助", "Help with this order")), in2);
       if (p.status === "active" && p.refundable) {
-        const rb = el("button", "", T2("申請退款", "Ask for a refund")); rb.type = "button"; acts.append(rb);
-        o.append(el("p", "n", T2(`Jaemi Space 5 日退款保證：${day(p.refund_until)} 之前，開咗唔多過 ${r.refund_rules.lessons} 堂付費課堂而且未做過完整模擬考試，就可以全數退款。退款後課程會停止開放。`,
+        in2.append(el("p", "n", T2(`Jaemi Space 5 日退款保證：${day(p.refund_until)} 之前，開咗唔多過 ${r.refund_rules.lessons} 堂付費課堂而且未做過完整模擬考試，就可以全數退款。退款後課程會停止開放。`,
           `Our 5-day money-back promise: until ${day(p.refund_until)}, if you have opened no more than ${r.refund_rules.lessons} paid lessons and not taken a full mock exam, you can have a full refund. The course then closes on your account.`)));
+        const rb = el("button", "", T2("申請退款", "Ask for a refund")); rb.type = "button"; in2.append(rb);
         rb.addEventListener("click", async () => {
           if (rb.dataset.sure !== "1") { rb.dataset.sure = "1"; rb.textContent = T2("確認退款 " + p.amount, "Confirm refund of " + p.amount); return; }
           rb.disabled = true; msg.className = "m"; msg.textContent = T2("處理緊…", "One moment…");
           try { const x = await call("/refund", { method: "POST", body: { purchase: p.id } }); meCache = null; msg.className = "m ok"; msg.textContent = (x.requested && x.message) || T2("已退款。款項會喺 5 至 10 個工作天內退回你張卡。", "Refunded. The money goes back to your card in 5 to 10 working days."); setTimeout(() => ordersInto(box), 2500); }
           catch (e) { rb.disabled = false; msg.className = "m err"; msg.textContent = e.message; }
         });
-      } else if (p.status === "active" && p.refund_note) o.append(el("p", "n", p.refund_note));
-      o.append(el("p", "n", T2("如果課程有問題或者唔符合描述，你喺《2015 年消費者權利法》下嘅權利不受影響。", "If a course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected.")), msg);
+      } else if (p.status === "active" && p.refund_note) in2.append(el("p", "n", p.refund_note));
+      in2.append(el("p", "n", T2("如果課程有問題或者唔符合描述，你喺《2015 年消費者權利法》下嘅權利不受影響。完整條款見", "If a course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected. Full details are in the ")));
+      const tl = el("a", "", T2("課程條款", "course terms")); tl.href = ZH() ? "/education/zh/course-terms/" : "/education/course-terms/"; in2.lastChild.append(tl, ZH() ? "。" : ".");
+      o.append(help, msg);
       return o;
     });
     put(...list);
