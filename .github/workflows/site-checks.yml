@@ -19,6 +19,8 @@ jobs:
         run: python3 .github/scripts/check_site_links.py .
       - name: Course pages share one header, footer and branding (education/COURSE-STANDARD.md)
         run: python3 .github/scripts/check_course_shell.py
+      - name: Public course pages must have readable text without JavaScript (AI crawlers)
+        run: python3 .github/scripts/check_course_text.py .
   screens:
     # Jaemi's standing rule: every page must work on phone, iPad, laptop and desktop.
     # Pull requests check the pages they change (plus key hubs); pushes to main check every page.
