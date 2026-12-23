@@ -299,7 +299,7 @@ test("thank-you email: sent once after paying, with course, code, amounts, the w
   const sent = [], prev = globalThis.fetch;
   globalThis.fetch = async (url, init) => { if (String(url).startsWith("https://api.resend.com/")) { sent.push({ ...JSON.parse(init.body), _key: init.headers["idempotency-key"] }); return new Response(JSON.stringify({ id: "em_1" }), { status: 200 }); } return prev(url, init); };
   try {
-    const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", code: "XMAS25" } }), UAT_OFFERS: JSON.stringify({ b1: { product: "course_b1", name: "B1 Speaking Course", amount: 1999, start: "#l3" } }), RESEND_API_KEY: "re_x", MAIL_FROM: "Jaemi Space <hello@jaemispace.com>", TERMS_URL: "https://jaemispace.com/education/course-terms/" });
+    const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", code: "XMAS25" } }), UAT_OFFERS: JSON.stringify({ b1: { product: "course_b1", name: "B1 Speaking Course", amount: 1999, start: "#l3" } }), TERMS_VERSION: "23 December 2026", RESEND_API_KEY: "re_x", MAIL_FROM: "Jaemi Space <hello@jaemispace.com>", TERMS_URL: "https://jaemispace.com/education/course-terms/" });
     const call = caller(env), t = await token("em1", "owner@example.com");
     const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?x=1#home", consent: "c3-2026-12", code: "XMAS25" } });
     const s = st.sessions[r.body.session]; s.customer_details = { email: "owner@example.com" };
@@ -311,7 +311,11 @@ test("thank-you email: sent once after paying, with course, code, amounts, the w
     for (const x of ["£19.99", "XMAS25", "−£5.00", "£14.99", "https://jaemispace.com/lab/b1-speak/#l3", "course-terms", "no money was taken"]) assert.ok(m.html.includes(x), x);
     assert.equal(env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'email.thank_you'").get().n, 1);
     assert.equal(s.f["invoice_creation[enabled]"], undefined, "our email is on, so no Stripe invoice email as well");
-    assert.match(m.html, /14-day right to cancel ends once it starts/); assert.doesNotMatch(m.html, /money-back|5-day/);
+    assert.match(m.html, /14-day right to cancel ends once it starts/);
+    // Kept on record after paying, as quiet small print at the foot only (Jamie + Jaemi 23 Dec): the promise and the terms version.
+    assert.match(m.html, /<span style="color:#94A3B8">Our 5-day money-back promise: within 5 days of buying/); assert.match(m.text, /Course terms version: 23 December 2026/);
+    assert.ok(m.html.indexOf("money-back") > m.html.indexOf("Start your course"), "only below everything else");
+    assert.match(m.html, /no time limit and no monthly fee/); assert.doesNotMatch(m.html, /yours to keep/);
     assert.equal(env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'order.consent' AND target = ?").get(s.id).n, 1);
   } finally { globalThis.fetch = prev; }
 });
@@ -329,4 +333,55 @@ test("thank-you email: a failed send is tried again on the next confirm, never b
     assert.equal(sent.length, 1); assert.equal(await env.JPAY.get("mailq:" + s.id), null);
     await call("POST", "/v1/confirm", { json: { session: s.id } }); assert.equal(sent.length, 1);
   } finally { globalThis.fetch = prev; }
+});
+
+test("thank-you email: network error and timeout queue a retry; the daily retry sends it once; a refund before the retry means no welcome", async () => {
+  const { retryMail } = await import("../src/index.js");
+  let mode = "throw"; const sent = [], prev = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (!String(url).startsWith("https://api.resend.com/")) return prev(url, init);
+    if (mode === "throw") throw new TypeError("fetch failed");
+    if (mode === "hang") return new Promise((_, no) => init.signal.addEventListener("abort", () => no(new DOMException("aborted", "AbortError"))));
+    sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: "em_" + sent.length }), { status: 200 });
+  };
+  try {
+    const env = makeEnv({ ...UAT, RESEND_API_KEY: "re_x", MAIL_FROM: "x <a@b.c>", MAIL_TIMEOUT_MS: "50" }), call = caller(env);
+    const buy1 = async (uid) => { const t = await token(uid, "owner@example.com"); const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+      const s = st.sessions[r.body.session]; s.customer_details = { email: uid + "@example.com" }; const me = await pay(call, t, s); return { t, s, me }; };
+    const ev = (type, id) => env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = ? AND target = ?").get(type, id).n;
+    // 1) network error: the course opens, the email is queued for retry
+    const a = await buy1("nw1"); assert.equal(a.me.courses.b1, true); assert.ok(await env.JPAY.get("mailq:" + a.s.id)); assert.equal(ev("email.failed", a.s.id), 1);
+    // 2) timeout (Resend never answers): same, and the course still opens
+    mode = "hang"; const b = await buy1("nw2"); assert.equal(b.me.courses.b1, true); assert.ok(await env.JPAY.get("mailq:" + b.s.id));
+    // 3) b is refunded before the retry
+    assert.equal((await call("POST", "/v1/refund", { auth: b.t, json: { purchase: b.s.id } })).status, 200);
+    // the daily retry: a gets exactly one email; b gets none (no welcome after a refund) and leaves the queue
+    mode = "ok"; await retryMail(env); await retryMail(env);
+    assert.equal(sent.length, 1); assert.deepEqual(sent[0].to, ["nw1@example.com"]);
+    assert.equal(await env.JPAY.get("mailq:" + a.s.id), null); assert.equal(await env.JPAY.get("mailq:" + b.s.id), null);
+    assert.equal(ev("email.skipped", b.s.id), 1); assert.equal(ev("email.thank_you", b.s.id), 0);
+    // and a later confirm of a's old page sends nothing more
+    await call("POST", "/v1/confirm", { json: { session: a.s.id } }); assert.equal(sent.length, 1);
+  } finally { globalThis.fetch = prev; }
+});
+
+test("sandbox webhook alone fulfils a test order (no return page); the same event again, or a second event for the same order, gives one order and one grant", async () => {
+  const env = makeEnv({ ...UAT, STRIPE_TEST_WEBHOOK_SECRET: "whsec_sandbox" }), call = caller(env), t = await token("wh1", "owner@example.com");
+  const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+  const s = st.sessions[r.body.session]; Object.assign(s, { status: "complete", payment_status: "paid", amount_total: 1499, livemode: false });
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined, "nothing before Stripe tells us");
+  const sign = async (obj) => { const raw = JSON.stringify(obj), ts = Math.floor(Date.now() / 1000);
+    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("whsec_sandbox"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    return { raw, headers: { "stripe-signature": `t=${ts},v1=${Buffer.from(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(ts + "." + raw))).toString("hex")}` } }; };
+  const ev = { id: "evt_wh_1", type: "checkout.session.completed", livemode: false, data: { object: s } };
+  for (let i = 0; i < 3; i++) assert.equal((await call("POST", "/v1/webhook", await sign(ev))).status, 200); // Stripe retries the same event
+  assert.equal((await call("POST", "/v1/webhook", await sign({ ...ev, id: "evt_wh_2", type: "checkout.session.async_payment_succeeded" }))).status, 200);
+  const db = env._ledger.db;
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM orders WHERE uid = 'wh1'").get().n, 1, "one order");
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM ents WHERE uid = 'wh1' AND source = ?").get("order:" + s.id).n, 1, "one grant");
+  assert.equal(db.prepare("SELECT test FROM orders WHERE id = ?").get(s.id).test, 1, "marked test");
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, true, "open, without the return page");
+  // a forged event (wrong secret) does nothing
+  const bad = await sign({ ...ev, id: "evt_wh_3" }); bad.headers["stripe-signature"] = bad.headers["stripe-signature"].replace(/v1=./, "v1=0");
+  assert.equal((await call("POST", "/v1/webhook", bad)).status, 400);
 });
