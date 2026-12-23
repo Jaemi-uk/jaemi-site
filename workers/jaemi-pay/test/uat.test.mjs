@@ -161,3 +161,32 @@ test("/v1 says whether the test key really works (one read-only call)", async ()
   const s = (await call("GET", "/v1")).body.setup;
   assert.equal(s.stripe_test_key, true); assert.equal(s.stripe_test_key_works, true); assert.equal(s.stripe_test_mode, false);
 });
+
+test("tester link: a brand-new account joins the test group with the private link; limited in number and time; admin can clear all test access", async () => {
+  const tok = "tok_" + "x".repeat(30);
+  const env = makeEnv({ ...UAT, UAT_INVITE_SHA256: sha256hex("jaemi-tester|" + tok), UAT_INVITE_UNTIL: "2099-01-01", UAT_INVITE_MAX: "2" }), call = caller(env);
+  const H = { "x-jaemi-tester": tok };
+  // Not signed in: the test offer shows, so they can sign up from the sheet. Without the link: closed / no offer.
+  assert.equal((await call("GET", "/v1/offer/b1", { headers: H })).body.test, true);
+  assert.notEqual((await call("GET", "/v1/offer/b1")).body.test, true);
+  assert.equal((await call("GET", "/v1/offer/b1", { headers: { "x-jaemi-tester": "wrong_" + "y".repeat(30) } })).status, 404);
+  // A new verified account buys on test mode with the link, and stays a tester afterwards without it.
+  const t1 = await token("n1", "new1@example.com");
+  const e = await call("POST", "/v1/enrol", { auth: t1, headers: H, json: { course: "b1", return: RET, consent: "c2-2026-12" } });
+  assert.ok(e.body.checkout_url, JSON.stringify(e.body));
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: t1 })).body.test, true);
+  await pay(call, t1, Object.values(st.sessions).pop());
+  assert.equal((await call("GET", "/v1/me", { auth: t1 })).body.courses.b1, true);
+  // Unverified email can't join; the limit of 2 accounts holds.
+  assert.equal((await call("POST", "/v1/enrol", { auth: await token("n0", "n0@example.com", { email_verified: false }), headers: H, json: { course: "b1", consent: "c2-2026-12" } })).status, 404);
+  assert.ok((await call("POST", "/v1/enrol", { auth: await token("n2", "new2@example.com"), headers: H, json: { course: "b1", return: RET, consent: "c2-2026-12" } })).body.checkout_url);
+  assert.equal((await call("POST", "/v1/enrol", { auth: await token("n3", "new3@example.com"), headers: H, json: { course: "b1", return: RET, consent: "c2-2026-12" } })).status, 404);
+  // Expired link: no new testers.
+  const env2 = makeEnv({ ...UAT, UAT_INVITE_SHA256: sha256hex("jaemi-tester|" + tok), UAT_INVITE_UNTIL: "2020-01-01" }), call2 = caller(env2);
+  assert.notEqual((await call2("GET", "/v1/offer/b1", { headers: H })).body.test, true);
+  // Before launch: one press clears all test access.
+  const c = await call("POST", "/v1/admin/uat/clear", { auth: env.ADMIN_KEY });
+  assert.equal(c.status, 200, JSON.stringify(c.body)); assert.equal(c.body.access_removed, 1); assert.equal(c.body.testers_removed, 2);
+  assert.equal((await call("GET", "/v1/me", { auth: t1 })).body.courses.b1, undefined);
+  assert.notEqual((await call("GET", "/v1/offer/b1", { auth: t1 })).body.test, true);
+});

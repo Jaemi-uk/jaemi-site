@@ -70,7 +70,7 @@ async function route(req, env, url, ctx) {
   if (p.startsWith("/v1/admin/")) return admin(req, env, url, p.slice(10), m);
 
   const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
-  if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null));
+  if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null, req.headers.get("x-jaemi-tester")));
   if (p === "/v1/voice" && m === "GET") { botCheck(req); return lessonVoice(env, url); }
   const user = await requireUser(req, env);
   if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
@@ -162,16 +162,37 @@ const isTestId = (id) => /^cs_test_/.test(String(id || ""));
 // A UAT order (o.test) is refunded with the test key; a Checkout Session id tells confirm which key to use.
 const envForOrder = (env, o) => (o && (o.test === 1 || o.test === true || (o.test === undefined && isTestId(o.id))) && env.STRIPE_TEST_SECRET_KEY ? testEnv(env) : env);
 export const previewHash = (email) => sha256hex("jaemi-preview|" + String(email || "").toLowerCase().trim());
-async function inTestGroup(env, user) {
+/* Private tester link (Jaemi 23 Dec 2026: test as a brand-new customer). The link carries a long random token; only
+   its salted hash is in the repo (UAT_INVITE_SHA256). It works until UAT_INVITE_UNTIL, for at most UAT_INVITE_MAX
+   accounts. A verified account that opens the course with it joins the test group (KV tester:<uid>, which ends on
+   the same date). Turn it off by removing the hash; POST /v1/admin/uat/clear removes testers and test-order access. */
+const inviteHash = (tok) => sha256hex("jaemi-tester|" + String(tok || ""));
+function inviteValid(env, tok) {
+  if (!tok || String(tok).length < 20 || String(tok).length > 100) return false;
+  const until = String(env.UAT_INVITE_UNTIL || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || Date.now() > Date.parse(until + "T23:59:59Z")) return false;
+  return String(env.UAT_INVITE_SHA256 || "").split(/[\s,;]+/).filter(Boolean).includes(inviteHash(tok));
+}
+async function inTestGroup(env, user, tok) {
+  if (!user && inviteValid(env, tok)) return true; // not signed in yet: show the test offer so they can sign up
   if (!user || !user.email || !user.verified) return false;
   const hs = String(env.PREVIEW_EMAIL_SHA256 || "").split(/[\s,;]+/).filter(Boolean);
   if (hs.includes(previewHash(user.email))) return true;
-  return !!(await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: true }));
+  if (await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: true })) return true;
+  if (env.JPAY && (await env.JPAY.get("tester:" + user.uid))) return true;
+  if (!inviteValid(env, tok) || !env.JPAY) return false;
+  const L = ledger(env), max = Math.min(100, Math.max(1, parseInt(env.UAT_INVITE_MAX || "20", 10) || 20));
+  const end = Date.parse(env.UAT_INVITE_UNTIL + "T23:59:59Z"), ttl = Math.max(60, Math.ceil((end - Date.now()) / 1000));
+  const c = await L.take({ key: "uat:invite:" + inviteHash(tok).slice(0, 16), limit: max, ttl_s: ttl + 86400 * 30 });
+  if (!c.ok) return false;
+  await env.JPAY.put("tester:" + user.uid, JSON.stringify({ email: user.email, at: new Date().toISOString() }), { expirationTtl: ttl });
+  await L.log({ actor: "user:" + user.uid, type: "uat.tester.joined", target: user.email, data: { via: "tester link", n: c.n, max } });
+  return true;
 }
 // The offer as this person sees it: {o, st, uat, test}. null when the course has no offer at all.
-async function seeOffer(env, course, user, offs) {
+async function seeOffer(env, course, user, offs, tok) {
   const o = (offs || (await offers(env)))[course], u = uatOffers(env)[course];
-  if (u && env.STRIPE_TEST_SECRET_KEY && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user)))
+  if (u && env.STRIPE_TEST_SECRET_KEY && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user, tok)))
     return { o: { mode: "paid", product: u.product || "course_" + course.replace(/-/g, "_"), name: (o && o.name) || u.name || course }, st: { mode: "paid", beta_until: null, preview: true }, uat: u, test: true };
   return o ? { o, st: offerFor(o, user), uat: null, test: false } : null;
 }
@@ -187,8 +208,8 @@ function saleFor(env, course, now = Date.now()) {
 }
 const longDay = (d, zh) => zh ? d.slice(0, 4) + "年" + (+d.slice(5, 7)) + "月" + (+d.slice(8, 10)) + "日" : new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-async function offer(env, course, user = null) {
-  const v = await seeOffer(env, course, user);
+async function offer(env, course, user = null, tok = null) {
+  const v = await seeOffer(env, course, user, null, tok);
   if (!v) throw err(404, "no_offer", "This course is not open yet.");
   const { o, st } = v;
   let price = null, amount = null, currency = "gbp";
@@ -214,7 +235,7 @@ async function offer(env, course, user = null) {
 async function enrol(env, req, user, b) {
   const course = String(b.course || "").toLowerCase();
   if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
-  const v = await seeOffer(env, course, user);
+  const v = await seeOffer(env, course, user, null, req.headers.get("x-jaemi-tester"));
   if (!v) throw err(404, "no_offer", "This course is not open yet.");
   const { o, st } = v, L = ledger(env);
   if (await L.has({ uid: user.uid, course, paid_only: true })) return { ok: true, entitled: true, mode: "paid", already: true };
@@ -486,7 +507,7 @@ async function checkout(env, user, b) {
 async function uatFresh(env, user, b) {
   const course = String(b.course || "").toLowerCase();
   if (!uatOffers(env)[course] || !env.STRIPE_TEST_SECRET_KEY) throw err(404, "no_uat", "There is no test purchase for this course.");
-  if (!(await inTestGroup(env, user))) throw err(403, "not_tester", "Only testers can do this.");
+  if (!(await inTestGroup(env, user, null))) throw err(403, "not_tester", "Only testers can do this.");
   const L = ledger(env);
   if (await L.liveOrderFor({ uid: user.uid, course })) throw err(409, "real_order", "This account bought the course for real, so it can't be reset.");
   const r = await L.revoke({ uid: user.uid, courses: [course], note: "UAT: tester reset their own access to test buying", actor: "user:" + user.uid });
@@ -767,6 +788,11 @@ async function adminRoute(req, env, url, p, m, who, L) {
   if (p === "members" && m === "GET") { need(who, "read"); return json(await L.members(q)); }
   if (p === "grant" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.grant({ uid: b.uid, email: b.email, courses: b.courses, expires: b.expires || b.expires_at, note: b.note, reviewer: typeof b.reviewer === "boolean" ? b.reviewer : undefined, ...act })); }
   if (p === "reviewer" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.setReviewer({ uid: b.uid, email: b.email, on: !!b.on, ...act })); }
+  if (p === "uat/clear" && m === "POST") { // before launch: end all test access (test-order courses + tester-link members)
+    need(who, "access"); const r = await L.clearTestAccess({ ...act }); let n = 0;
+    if (env.JPAY) { const l = await env.JPAY.list({ prefix: "tester:" }); await Promise.all(l.keys.map((k) => env.JPAY.delete(k.name))); n = l.keys.length; }
+    return json({ ok: true, access_removed: r.removed, testers_removed: n });
+  }
   if (p === "revoke" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.revoke({ uid: b.uid, email: b.email, courses: b.courses, note: b.note, ...act })); }
 
   /* products (courses, bundles, passes, subscriptions, any item on any site) */
@@ -1177,7 +1203,7 @@ function safeReturn(env, r) {
 function corsHeaders(req, env) {
   const o = req.headers.get("origin") || "";
   const allowed = (env.ALLOWED_ORIGINS || DEF_ORIGINS).split(",").map((x) => x.trim());
-  const h = { "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,idempotency-key,x-jaemi-mock-pass", "access-control-expose-headers": "content-disposition", "access-control-max-age": "86400", vary: "Origin" };
+  const h = { "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,idempotency-key,x-jaemi-mock-pass,x-jaemi-tester", "access-control-expose-headers": "content-disposition", "access-control-max-age": "86400", vary: "Origin" };
   if (allowed.includes(o)) h["access-control-allow-origin"] = o;
   return h;
 }
