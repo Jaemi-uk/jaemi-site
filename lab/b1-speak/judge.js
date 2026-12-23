@@ -36,7 +36,7 @@
       when: /\b(live|lived|living)\b/,
       topic: / (live|lived|living|here|there|uk|britain|england|scotland|wales|ireland|country|town|city|village|area|moved|came|arrived|born|settled|stayed|london|manchester|birmingham|leeds|glasgow|bristol|liverpool|edinburgh|cardiff|belfast) /,
       verbs: / (have|has) (lived|been living|been here|been in|been there|stayed|resided|settled) /,
-      alt: / (never|not) (lived|live|been) | born (here|in) | (all|whole) my life | (do not|never) live | just (arrived|moved|came) | (lived|been) here (all|since i was) /,
+      alt: / (never|not) (lived|live|been) | not (moved|come|arrived|lived here) (here )?yet | not yet | born (here|in) | (all|whole) my life | (do not|never) live | just (arrived|moved|came) | (lived|been) here (all|since i was) /,
     },
     job: {
       when: /\b(job|work|working)\b/,
@@ -326,7 +326,7 @@
     if (qFut && pv(s) && !futHit(s) && !/ (when|after) i /.test(s)) return "off";
     // the question names a subject (food, music, transport…) and a longer answer never mentions it
     const LOOSE = new Set(["free", "week", "arrive"]), firm = p.fams.filter(f => !LOOSE.has(f));
-    const exempt = (wh === "where" && / (went|go|going|been|travelled|flew|drove|visited|stayed) (to|in|at) [a-z]+ /.test(s)) || (wh === "when" && TYPE.when.test(s) && n <= 8) || (wh === "why" && TYPE.why.test(s) && n <= 12 && !foreign(s, p)) || (wh === "qty" && TYPE.qty.test(s) && n <= 10) || (wh === "opinion" && TYPE.opinion.test(s) && n <= 12 && !foreign(s, p)) || (neg && n <= 12);
+    const exempt = (wh === "opinion" && n <= 8 && / (it|they) /.test(s) && !foreign(s, p)) || (wh === "where" && / (went|go|going|been|travelled|flew|drove|visited|stayed) (to|in|at) [a-z]+ /.test(s)) || (wh === "when" && TYPE.when.test(s) && n <= 8) || (wh === "why" && TYPE.why.test(s) && n <= 12 && !foreign(s, p)) || (wh === "qty" && TYPE.qty.test(s) && n <= 10) || (wh === "opinion" && TYPE.opinion.test(s) && n <= 12 && !foreign(s, p)) || (neg && n <= 12);
     if (firm.length && !firm.some(f => FAMS[f].test(s) && (!WEAKFAM.has(f) || strongHit(FAMS[f], s))) && !p.qwords.some(w => !WEAK.has(w) && content(s).includes(w)) && n > 4 && !exempt) return "off";
     // a question about the past answered with a future time ("I cooked dinner next weekend"), and the other way round (Jamie 23 Dec)
     const FUTT = / (next (week|weekend|month|year|summer|winter|spring|autumn|time|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|tomorrow|tonight|in the future|later this (week|month|year)|soon) /;
@@ -340,7 +340,7 @@
       if (n <= 3 && / (bus|train|car|bike|bicycle|tube|underground|tram|taxi|coach|metro|walking|foot|cycling|driving|scooter) /.test(s)) return "ok";
       return n <= 1 ? "unsure" : "off";
     }
-    const other = OTHER.test(s) && !OTHER.test(p.q) && !famHit(s, p);
+    const other = OTHER.test(s) && !OTHER.test(p.q) && (!famHit(s, p) || / (last weekend|yesterday|this week|today|this morning|this weekend|next weekend|tomorrow) /.test(p.q));
     if ((wh === "past" || wh === "future") && other) return n <= 3 ? "unsure" : "off";
     if (wh === "past" && / (yesterday|today|this morning) /.test(p.q) && / (last (week|month|year|summer)|years? ago|when i was) /.test(s)) return "unsure";
     if (wh === "past" && / what have you (done|been doing) | has anything | you have (done|tried|started|learned|learnt) /.test(p.q) && / (i|we) (have|has) (just |also |been |already )?[a-z]+ /.test(s)) return "ok";
@@ -357,6 +357,7 @@
     if (wh === "where") { if (fam || / (went|go|going|been|travelled|flew|drove|visited|stayed) (to|in|at) [a-z]+ /.test(s)) return "ok"; if (/ (abroad|nowhere|home|stayed) /.test(s)) return "ok"; return n <= 3 ? "unsure" : "off"; }
     if (wh === "qty") { if (NEGANS.test(s) || / (never|not any|none|zero|have not|do not have|did not) /.test(s)) return "ok"; if (TYPE.qty.test(s)) return fam || n <= 6 ? "ok" : "unsure"; if (fam) return n <= 3 ? "unsure" : "qty"; return n <= 3 ? "unsure" : "off"; }
     if (wh === "why" && WHY.test(s) && (fam || n <= 14)) return "ok";
+    if (wh === "opinion" && n <= 12 && (/ (it|they|the buses|the trains|buses|trains) (can|saves?|helps?|costs?|takes?|comes?|runs?|works?) /.test(s) || / i (can |do not |really )?(rely on|like|love|hate|enjoy|prefer|recommend|use) (it|them|the bus|the buses|buses|the train|trains|the tube|public transport) /.test(s))) return "ok";
     if (wh === "opinion" && / (it is|they are|it was) (quite |very |really |not )?(good|bad|great|ok|okay|fine|expensive|cheap|useful|important|better|worse|easy|hard|nice) /.test(s)) return "ok";
     const ty = TYPE[wh] || null, tHit = ty ? ty.test(s) : false;
     if (tHit && fam) return "ok";
@@ -427,9 +428,18 @@
   const perfect = t => /\b(since|for)\b/i.test(t) ? String(t).replace(/^(\s*)(I|We)( also| still)? (live|lives|work|works|study|know|am|'m|stay|have|play|teach|drive|use)\b(?! been)(?! [a-z]+(ed|en|wn|ght|ne|un)\b)(?! (had|got|lived|known|been|done|made|met|taught|kept|left|spent|worked)\b)/i, (m, sp, who, adv, vb) => sp + (who.toLowerCase() === "we" ? "We've" : "I've") + (adv || "") + " " + PERF[vb.toLowerCase()]).replace(/^(\s*)I'm\b/, "$1I've been") : t;
   function coach(it, said, v) {
     const s = N(said), n = words(s).length;
+    // "Yes, twice." / "Yes, with my wife." to "Have you ever been…?": keep their fact in a full answer
+    const qn = it && it.q ? N(it.q) : "";
+    if (/^ (have|has) you (ever )?been /.test(qn) && /^ (yes|yeah)/.test(s)) {
+      const t = s.match(/ (once|twice|(?:two|three|four|five|six|seven|eight|nine|ten|many|several|a few|\d+) times) /), w = s.match(/ (with (?:my|our|a|some|the) [a-z]+(?: [a-z]+)?) ?$/);
+      if (t || w) return { text: "Yes, I have." + (t ? " I've been there " + t[1] + "." : "") + (w ? " I went " + w[1] + "." : ""), own: true, example: false };
+    }
     if (n >= 3 && /\b(since|for)\b/i.test(said) && perfect(said) !== said && (v === "ok" || v === "unsure")) return { text: tidy(perfect(said)), own: true, example: false, fixed: true };
     // they already said a full sentence of their own: keep their facts, tidy it
     if (n >= 4 && /^ (i|yes i|no i|yes it|no it|yes we|no we|we|my|it|yes|no) /.test(s) && (v === "ok" || v === "unsure")) return { text: tidy(said), own: true, example: false };
+    // an honest "I'm retired" / "I haven't moved yet" / "I was born here": keep it, there is no blank to fill (Jamie 23 Dec 06:10)
+    const tp = it && it.q ? (spec(it.q).P[0] || {}).topic : null;
+    if (tp && TOPICS[tp] && TOPICS[tp].alt && TOPICS[tp].alt.test(s) && !/ born | (all|whole) my life /.test(s) && !/\b(since|for)\b/i.test(said)) return { text: tidy(said), own: true, example: false };
     const b = it && it.build;
     if (!b) {
       const neg = NEGANS.test(s);
@@ -439,15 +449,15 @@
     const st = {}, lo = s;
     (it.slots || []).forEach(g => (g.w || []).forEach(x => { const w = N(x[0]); if (lo.includes(w)) st[g.to || g.k] = (g.pre || "") + x[0]; }));
     if (/\{time\}/.test(b.t) && !st.time) {
-      const m = lo.match(new RegExp(" (for|since) ((?:about |almost |nearly |over |more than )?(?:(?:" + NUMW + ") (?:" + UNIT + ")|(?:last|this) [a-z]+|(?:19|20)\\d\\d|(?:" + MONTH + ")|a long time|i was [a-z ]+?))(?= |$)")) ||
-        lo.match(new RegExp(" ((?:about |almost |nearly |over )?(?:" + NUMW + ") (?:" + UNIT + "))( ago)? "));
+      const m = lo.match(new RegExp(" (for|since) ((?:about |almost |nearly |over |more than )?(?:(?:" + NUMW + ") and a half (?:" + UNIT + ")|(?:" + NUMW + ") (?:" + UNIT + ")|(?:last|this) [a-z]+|(?:19|20)\\d\\d|(?:" + MONTH + ")|a long time|i was [a-z ]+?))(?= |$)")) ||
+        lo.match(new RegExp(" ((?:about |almost |nearly |over )?(?:" + NUMW + ")(?: and a half)? (?:" + UNIT + "))( ago)? "));
       if (m) st.time = m[2] && /^(for|since)$/.test(m[1]) ? m[1] + " " + m[2] : m[2] === " ago" ? "since " + m[1] + " ago" : "for " + m[1];
       else if (/ (all|whole) my life /.test(lo)) st.time = "all my life";
       else if (/ born /.test(lo) && !/ since (my|our|his|her|the) /.test(lo)) st.time = "since I was born";
       else { const m2 = lo.match(/ since ((?:my|our|his|her|the|i|we|he|she|they|it|last|before|after)\b[a-z' ]*?) ?$/); if (m2) st.time = "since " + m2[1].replace(/\bi\b/g, "I"); }
     }
     if (/\{job\}/.test(b.t) && !st.job) {
-      const m = lo.match(/ (?:worked as|work as|been|i am|i was) (a|an) ([a-z]+(?: [a-z]+)?) /);
+      const m = lo.match(/ (?:worked as|work as|been|i am|i was) (a|an) ([a-z]+(?: [a-z]+)?) /) || lo.match(/^ ()(a|an) ([a-z]+) /) && [null, lo.match(/^ (a|an) /)[1], lo.match(/^ (?:a|an) ([a-z]+) /)[1]];
       if (m && !/ (for|since)$/.test(m[2])) st.job = (/ worked as | work as /.test(lo) ? "worked as " : "been ") + m[1] + " " + m[2].replace(/ (for|since)$/, "");
     }
     if (/\{place\}/.test(b.t) && !st.place) { const m = said && String(said).match(/\bin ([A-Z][a-z]+(?: [A-Z][a-z]+)?)/); if (m) st.place = "in " + m[1]; }
