@@ -164,7 +164,9 @@
 .jpe .jpe-ap{flex:none;min-height:44px;padding:0 16px;border:1.5px solid #0f766e;border-radius:10px;background:#fff;color:#0f766e;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
 .jpe .jpe-ce{color:#b91c1c;font-size:14px;margin-top:6px}
 .jpe .jpe-fine{color:#64748b;font-size:12.5px;line-height:1.4;margin:8px 2px 0;text-align:center}.jpe .jpe-fine a{color:#475569}
-.jpe .jpe-ok{width:56px;height:56px;border-radius:50%;background:#ccfbf1;color:#0f766e;font-size:30px;line-height:56px;font-weight:700;text-align:center;margin:4px auto 10px}.jpe .jpe-c2{text-align:center}`;
+.jpe .jpe-ok{width:56px;height:56px;border-radius:50%;background:#ccfbf1;color:#0f766e;font-size:30px;line-height:56px;font-weight:700;text-align:center;margin:4px auto 10px}.jpe .jpe-c2{text-align:center}
+.jpe .jpe-spin{width:44px;height:44px;margin:6px auto 12px;border-radius:50%;border:4px solid #ccfbf1;border-top-color:#0f766e;animation:jpe-spin .8s linear infinite}
+@keyframes jpe-spin{to{transform:rotate(360deg)}}`;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
   const PEND = "jpay_enrol";
@@ -292,6 +294,7 @@
           main._code = () => { const typed = inp.value.trim().toUpperCase(); return typed && typed !== (cur.code || "") ? typed : null; };
         }
         main.addEventListener("click", async () => {
+          if (main._busy) return; main._busy = true; main.disabled = true; setTimeout(() => { main._busy = false; if (main.isConnected) main.disabled = false; }, 15000);
           if (main._code && main._code()) { const ok = await applyCode(main._code()); if (!ok) return; }
           if (await signedIn()) { if (await owns()) return owned(); return pay(main); }
           showAccount();
@@ -354,14 +357,14 @@
           try { localStorage.removeItem(PEND); } catch (e) {}
           if (r.already) { meCache = null; return owned(); }
           if (r.checkout_url) {
-            try { sessionStorage.setItem(OPEN, JSON.stringify({ course, at: Date.now(), code: cart ? cart.code || "" : undefined, name: off.name, start: off.start, start_label: off.start_label, start_label_zh: off.start_label_zh, test: !!off.test, lang: o.lang })); } catch (e) {}
+            try { sessionStorage.setItem(OPEN, JSON.stringify({ course, at: Date.now(), sid: r.session, code: cart ? cart.code || "" : undefined, name: off.name, start: off.start, start_label: off.start_label, start_label_zh: off.start_label_zh, test: !!off.test, lang: o.lang })); } catch (e) {}
             F.leave(); location.href = r.checkout_url; return;
           }
           meCache = null; const m = await JaemiPay.me(true);
           window.dispatchEvent(new CustomEvent("jaemipay", { detail: { ...m, enrolled: course } }));
           say(T("報名咗！", "You're in!"), true); setTimeout(() => F.close({ entitled: true, mode: r.mode, until: r.until || null }), 700);
         } catch (e) {
-          btn.disabled = false;
+          btn.disabled = false; btn._busy = false;
           if (e.code === "bad_code") { await showCart(); return say(e.message); }
           say(e.code === "verify_email" ? T("請先喺 email 撳確認連結，然後再試。", "Please confirm your email (check your inbox), then try again.") : e.message || T("出咗少少問題，請再試。", "Something went wrong. Please try again."));
         }
@@ -373,67 +376,71 @@
     });
   }
   // After paying: a warm welcome with one button into the course.
-  function welcome(w) {
+  async function welcome(w) {
+    if (!w.name && w.course) { const o2 = await JaemiPay.offer(w.course).catch(() => null); if (o2) Object.assign(w, { name: o2.name, start: o2.start, start_label: o2.start_label, start_label_zh: o2.start_label_zh }); }
     const F = frame(w.name || "", () => {}), box = F.box;
     const go = el("button", "jpe-go", w.start_label ? T(w.start_label_zh || w.start_label, w.start_label) : T("開始", "Start"));
     go.addEventListener("click", () => { F.close({ entitled: true, redirect: !!w.start }); if (w.start) location.hash = w.start; });
     box.append(el("div", "jpe-ok", "✓"), el("h2", "jpe-c2", T("報名成功！", "You're in!")),
-      el("p", "jpe-n jpe-c2", T("歡迎加入 " + (w.name || "") + "。課程永久屬於你，收據已經寄去你個 email。", "Welcome to " + (w.name || "the course") + ". It's yours to keep, and your receipt is on its way to your email.")));
+      el("p", "jpe-n jpe-c2", T("付款成功。歡迎加入 " + (w.name || "") + "，課程永久屬於你。", "Payment successful. Welcome to " + (w.name || "the course") + ", it's yours to keep.")));
     if (w.test) box.append(el("p", "jpe-s", T("測試購買：冇收到任何錢。", "Test purchase: no money was taken.")));
     box.append(go); const x = el("button", "jpe-later", T("關閉", "Close")); x.type = "button"; x.addEventListener("click", () => F.close()); box.append(x);
     go.focus();
   }
   // Back from Stripe without paying (Back button, cancelled, or the page was closed): the same cart, nothing lost.
-  function reopenCart() {
+  async function reopenCart() {
     let p = null; try { p = JSON.parse(sessionStorage.getItem(OPEN) || "null"); sessionStorage.removeItem(OPEN); } catch (e) {}
     if (!p || !p.course || Date.now() - p.at > 2 * 3600e3) return;
     document.querySelectorAll(".jpe-veil").forEach((v) => v.remove());
+    if (p.sid) { const r = await call("/confirm", { method: "POST", anon: true, body: { session: p.sid } }).catch(() => null); if (r && r.paid) { try { sessionStorage.setItem(OPEN, JSON.stringify(p)); } catch (e) {} return settle(p.sid, p); } }
     JaemiPay.enrol(p.course, { code: p.code, lang: p.lang, note: T("冇收到任何錢。你嘅購物車保持原樣，準備好就可以繼續。", "No payment was taken. Your cart is just as you left it, ready when you are.") });
   }
   window.addEventListener("pageshow", (e) => { if (e.persisted && !new URLSearchParams(location.search).get("paid")) reopenCart(); });
   window.JaemiPay = JaemiPay;
 
-  // Back from Stripe: confirm the purchase, tidy the address bar, tell the page.
+  // Back from Stripe: a clear waiting screen at once, confirm by the session id (no wait for sign-in), then the welcome.
+  // The ?paid= stays in the address until it's settled, so a refresh carries on instead of losing the payment.
+  async function settle(sid, w) {
+    const go = () => new Promise((ok) => (document.body ? ok() : document.addEventListener("DOMContentLoaded", ok)));
+    await go();
+    const F = frame(T("確認付款", "Confirming your payment"), () => {}), box = F.box;
+    const spin = el("div", "jpe-spin"), h = el("h2", "jpe-c2", T("確認緊你嘅付款…", "Confirming your payment…")), n = el("p", "jpe-n jpe-c2", T("幾秒就得。請唔好重新載入、撳返回或者再付款。", "This takes a few seconds. Please don't refresh, press Back or pay again."));
+    box.append(spin, h, n);
+    const clean = () => { try { const u = new URL(location.href); u.searchParams.delete("paid"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {} };
+    let r = null;
+    for (let tries = 0; tries < 20; tries++) {
+      try { r = await call("/confirm", { method: "POST", anon: true, body: { session: sid } }); } catch (e) { r = null; }
+      if (r && (r.paid || r.expired)) break;
+      if (tries === 6) n.textContent = T("Stripe 仲處理緊，請再等一陣。你嘅付款係安全嘅。", "Stripe is still finishing. Your payment is safe, so please wait a moment.");
+      await new Promise((ok) => setTimeout(ok, tries < 6 ? 600 : 1500));
+    }
+    try { sessionStorage.removeItem(OPEN); } catch (e) {}
+    if (r && r.paid) {
+      clean(); meCache = null; F.leave(); box.closest(".jpe-veil").remove();
+      const course = (w && w.course) || Object.keys(r.courses || {})[0];
+      window.dispatchEvent(new CustomEvent("jaemipay", { detail: { justPaid: true, enrolled: course, courses: r.courses || {} } }));
+      welcome({ ...(w || {}), course, test: r.test });
+      return;
+    }
+    clean(); spin.remove();
+    if (r && r.expired) { h.textContent = T("付款未完成", "The payment wasn't finished"); n.textContent = T("冇收到任何錢。你可以隨時再試。", "No money was taken. You can try again any time."); }
+    else { h.textContent = T("你嘅付款係安全嘅", "Your payment is safe"); n.textContent = T("Stripe 仲未確認完。一確認，課程就會自動喺你個帳戶開啟，唔使再付款。", "Stripe hasn't finished confirming it yet. As soon as it does, the course opens in your account by itself. You don't need to pay again."); }
+    const x = el("button", "jpe-go", T("好", "OK")); x.addEventListener("click", () => F.close()); box.append(x);
+    window.dispatchEvent(new CustomEvent("jaemipay", { detail: { justPaid: false, pending: !(r && r.expired) } }));
+  }
   const sid = new URLSearchParams(location.search).get("paid");
-  if (sid && /^cs_/.test(sid)) {
-    const bar = banner();
-    bar.say(T("確認緊你嘅付款…", "Confirming your payment…"));
-    JaemiPay.ready = (async () => {
-      const u = new URL(location.href); u.searchParams.delete("paid"); history.replaceState(null, "", u.pathname + u.search + u.hash);
-      try {
-        // We ask Stripe directly (no waiting for the webhook). Card and wallet payments are paid at once;
-        // a slower method can still be "processing", so ask again a few times before giving up.
-        let r, tries = 0;
-        for (;;) {
-          r = await call("/confirm", { method: "POST", body: { session: sid } });
-          if (r.paid || ++tries >= 8) break;
-          bar.say(T("Stripe 仲處理緊付款，請等等…", "Stripe is still processing the payment…"));
-          await new Promise((ok) => setTimeout(ok, 1500));
-        }
-        if (r.paid) {
-          // /confirm already returns the account, so no second request is needed.
-          const { paid, ...m } = r; meCache = { signedIn: true, ...m };
-          let w = null; try { w = JSON.parse(sessionStorage.getItem(OPEN) || "null"); sessionStorage.removeItem(OPEN); } catch (e) {}
-          window.dispatchEvent(new CustomEvent("jaemipay", { detail: { ...meCache, justPaid: true, ...(w && w.course ? { enrolled: w.course } : {}) } }));
-          if (w && w.course) { bar.done(0); welcome(w); } else { bar.say(T("付款完成，課程已經解鎖！", "Payment done. Your course is unlocked!"), "ok"); bar.done(3500); }
-        } else {
-          bar.say(T("付款仲處理緊。完成後課程會自動解鎖。", "Your payment is still processing. The course unlocks by itself when it's done."), "err"); bar.done(9000);
-          window.dispatchEvent(new CustomEvent("jaemipay", { detail: { justPaid: false, pending: true } }));
-        }
-      } catch (e) {
-        bar.say(T("暫時確認唔到付款。請重新載入頁面；如果已經扣款，課程會自動解鎖。", "Couldn't confirm the payment yet. Please reload the page; if you were charged, the course unlocks by itself."), "err"); bar.done(10000);
-        window.dispatchEvent(new CustomEvent("jaemipay", { detail: { error: e.code || "error" } }));
-      }
-    })();
+  if (sid && /^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) {
+    let w = null; try { w = JSON.parse(sessionStorage.getItem(OPEN) || "null"); } catch (e) {}
+    JaemiPay.ready = settle(sid, w);
   } else JaemiPay.ready = (async () => {
     // Back from the Jaemi Member page after "Use email": finish the enrol without another tap.
     let p = null; try { p = JSON.parse(localStorage.getItem(PEND) || "null"); } catch (e) {}
     if (!p || !p.course || Date.now() - p.at > 86400000) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reopenCart); else reopenCart(); return; }
     if (!(await idToken())) return;
     try {
-      const r = await call("/enrol", { method: "POST", body: { course: p.course, return: location.href, ...(p.consent !== undefined ? { consent: p.consent } : {}), ...(p.code ? { code: p.code } : {}), ...(p.lang ? { lang: p.lang } : {}) } });
+      const r = await call("/enrol", { method: "POST", body: { course: p.course, return: location.href, ...(p.consent !== undefined ? { consent: p.consent } : {}), ...(p.code !== undefined ? { code: p.code } : {}), ...(p.lang ? { lang: p.lang } : {}) } });
       try { localStorage.removeItem(PEND); } catch (e) {}
-      if (r.checkout_url) { location.href = r.checkout_url; return; }
+      if (r.checkout_url) { try { sessionStorage.setItem(OPEN, JSON.stringify({ course: p.course, at: Date.now(), code: p.code, sid: r.session, lang: p.lang })); } catch (e) {} location.href = r.checkout_url; return; }
       meCache = null; window.dispatchEvent(new CustomEvent("jaemipay", { detail: { ...(await JaemiPay.me(true)), enrolled: p.course } }));
     } catch (e) {
       if (e.code !== "verify_email") try { localStorage.removeItem(PEND); } catch (x) {}

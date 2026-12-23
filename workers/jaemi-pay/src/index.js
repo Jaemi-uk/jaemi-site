@@ -1,3 +1,4 @@
+import { thankYouEmail, sendEmail } from "./email.js";
 // Jaemi Pay API: one payment, access and admin system for every Jaemi site (Education, Robot Guide, Shop, later ones).
 //
 // - Sign-in: the one Jaemi Member account (Firebase project jaemi-member). Every learner call except
@@ -72,6 +73,10 @@ async function route(req, env, url, ctx) {
   const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
   if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null, req.headers.get("x-jaemi-tester"), url.searchParams.has("code") ? url.searchParams.get("code") : undefined));
   if (p === "/v1/voice" && m === "GET") { botCheck(req); return lessonVoice(env, url); }
+  // Back from Stripe: confirm by the session id alone, so the page needn't wait for sign-in to load (Jaemi waited
+  // 15–20 s). The id is Stripe's unguessable one; the answer holds no personal details; access goes to the account
+  // that paid (client_reference_id), never to the caller.
+  if (p === "/v1/confirm" && m === "POST" && !req.headers.get("authorization")) return json(await confirm(env, null, await body(req)));
   const user = await requireUser(req, env);
   if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
   if (p === "/v1/me" && m === "GET") return json(await me(env, user));
@@ -269,9 +274,9 @@ async function enrol(env, req, user, b) {
     return { ok: true, entitled: true, mode: "free_beta", until: r.until, already: r.already };
   }
   if (!o.product) throw err(503, "no_product", "This course can't be bought yet.");
-  const r = await checkout(v.test ? testEnv(env) : env, user, { product: o.product, return: b.return, lang: b.lang, consent: b.consent, code: b.code, _course: course, _uat: v.uat });
+  const r = await checkout(v.test ? testEnv(env) : env, user, { product: o.product, return: b.return, lang: b.lang, consent: b.consent, code: b.code, _course: course, _uat: v.uat, _start: o.start, _name: o.name });
   if (r.already) return { ok: true, entitled: true, mode: "paid", already: true };
-  return { ok: true, entitled: false, mode: "paid", checkout_url: r.url };
+  return { ok: true, entitled: false, mode: "paid", checkout_url: r.url, session: r.id };
 }
 
 const SIMPLE_CODES = ["free_ai_used_up", "ai_off", "ai_not_configured", "ai_cap_reached", "daily_limit"];
@@ -507,11 +512,29 @@ async function checkout(env, user, b) {
     delete f.allow_promotion_codes; f["discounts[0][promotion_code]"] = r.pc.id;
   } else if (!sub && sale && !sc && price.unit_amount > sale.amount_off) { delete f.allow_promotion_codes; f["discounts[0][coupon]"] = await saleCoupon(env, courses[0], sale, price.currency); }
   if (env.__stripeTest) f["metadata[test]"] = "true";
+  // For the thank-you email: what was bought, the code shown in the cart, and where to start.
+  f["metadata[name]"] = String(b._name || (price.product && price.product.name) || b.product).slice(0, 200);
+  if (want && (f["discounts[0][promotion_code]"] || f["discounts[0][coupon]"])) f["metadata[code]"] = want;
+  f["metadata[open_url]"] = (ret.split("?")[0].split("#")[0] + (b._start && /^#[\w-]{1,40}$/.test(b._start) ? b._start : "")).slice(0, 400);
+  f["metadata[lang]"] = b.lang === "zh" ? "zh" : "en";
   if (!sub && env.CONSENT_INVOICE !== "false") {
     f["invoice_creation[enabled]"] = "true";
     f["invoice_creation[invoice_data][description]"] = c.confirm.slice(0, 1500);
     f["invoice_creation[invoice_data][footer]"] = c.footer.slice(0, 5000);
     f["invoice_creation[invoice_data][metadata][consent]"] = CONSENT_VERSION;
+  }
+  // One open payment page per buyer and product: a double click, a second tab or Back + Pay again reuses it, and a
+  // page that was paid meanwhile opens the course instead. A changed code closes the old page first, so it can't
+  // be paid as well.
+  const sig = [price.id, f["discounts[0][promotion_code]"] || f["discounts[0][coupon]"] || "-", env.__stripeTest ? "t" : "l"].join(":"), okey = "co:" + user.uid + ":" + b.product;
+  const prev = env.JPAY ? parseJSON(await env.JPAY.get(okey), null) : null;
+  if (prev && prev.id) {
+    const ps = await stripe(env, "GET", "/checkout/sessions/" + prev.id).catch(() => null);
+    if (ps && paidStatus(ps)) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
+    if (ps && ps.status === "open") {
+      if (prev.sig === sig && ps.url) return { url: ps.url, id: ps.id, reused: true };
+      await stripe(env, "POST", "/checkout/sessions/" + ps.id + "/expire", {}).catch(() => null);
+    }
   }
   const idem = "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000) + (f["discounts[0][promotion_code]"] ? "_p" + f["discounts[0][promotion_code]"] : f["discounts[0][coupon]"] ? "_s" : "") + (env.__stripeTest ? "_t" : "");
   let s;
@@ -523,6 +546,7 @@ async function checkout(env, user, b) {
     f["line_items[0][price]"] = price.id;
     s = await stripe(env, "POST", "/checkout/sessions", f, { idem: idem + "_r" });
   }
+  if (env.JPAY) await env.JPAY.put(okey, JSON.stringify({ id: s.id, sig }), { expirationTtl: 86400 });
   return { url: s.url, id: s.id };
 }
 
@@ -601,9 +625,10 @@ async function confirm(env, user, b) {
   if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(id)) throw err(400, "bad_session", "Bad session id.");
   env = envForOrder(env, { id });
   const s = await stripe(env, "GET", "/checkout/sessions/" + id);
-  if (s.client_reference_id !== user.uid) throw err(403, "not_yours", "This payment belongs to another account.");
-  if (!paidStatus(s)) return { paid: false, status: s.payment_status };
-  await applySession(env, s, "user:" + user.uid);
+  if (user && s.client_reference_id !== user.uid) throw err(403, "not_yours", "This payment belongs to another account.");
+  if (!paidStatus(s)) return { paid: false, status: s.payment_status, expired: s.status === "expired" };
+  await applySession(env, s, user ? "user:" + user.uid : "return");
+  if (!user) return { paid: true, courses: Object.fromEntries(splitCourses(s.metadata && s.metadata.courses).map((c) => [c, true])), test: !!(s.metadata && s.metadata.test === "true"), total: s.amount_total, currency: s.currency };
   return { paid: true, ...(await me(env, user)) };
 }
 
@@ -625,14 +650,26 @@ async function applySession(env, s, via = "stripe") {
     sub: typeof s.subscription === "string" ? s.subscription : s.subscription && s.subscription.id, livemode: s.livemode, test: !!(s.metadata && s.metadata.test === "true"),
     created: s.created ? new Date(s.created * 1000).toISOString() : undefined,
   });
-  const sheetTick = /-sheet$/.test((s.metadata && s.metadata.consent) || "");
-  if (r && r.created && ((s.consent && s.consent.terms_of_service) || sheetTick)) await ledger(env).log({ actor: via, type: "order.consent", target: s.id, data: { terms_of_service: (s.consent && s.consent.terms_of_service) || "ticked on the enrol sheet", version: (s.metadata && s.metadata.consent) || null, invoice: s.invoice || null, test: (s.metadata && s.metadata.test === "true") || undefined } });
+  const sheetTick = /-(sheet|line)$/.test((s.metadata && s.metadata.consent) || "");
+  if (r && r.created && ((s.consent && s.consent.terms_of_service) || sheetTick)) await ledger(env).log({ actor: via, type: "order.consent", target: s.id, data: { terms_of_service: (s.consent && s.consent.terms_of_service) || (/-line$/.test(s.metadata.consent) ? "pressed Pay with the start-now line shown under it" : "ticked on the enrol sheet"), version: (s.metadata && s.metadata.consent) || null, invoice: s.invoice || null, test: (s.metadata && s.metadata.test === "true") || undefined } });
   if (s.subscription) {
     const subId = typeof s.subscription === "string" ? s.subscription : s.subscription.id;
     const sb = await stripe(env, "GET", "/subscriptions/" + subId);
     await syncSub(env, sb, { uid, courses, site, product: s.metadata && s.metadata.product, email: (s.customer_details && s.customer_details.email) || null });
   }
+  if (r && r.created && s.mode === "payment") await thankYou(env, s, via).catch((e) => ledger(env).log({ actor: via, type: "email.failed", target: s.id, data: { error: String(e && e.message || e).slice(0, 200) } }));
   return r;
+}
+
+// The thank-you email, once per new one-off order (applySession only gets here when the order was just created).
+async function thankYou(env, s, via) {
+  const md = s.metadata || {}, to = (s.customer_details && s.customer_details.email) || s.customer_email;
+  if (!to) return;
+  const m = thankYouEmail({ name: md.name || md.courses || "your course", subtotal: s.amount_subtotal, discount: (s.total_details || {}).amount_discount || 0, total: s.amount_total,
+    currency: s.currency, code: md.code || null, open_url: md.open_url || "https://jaemispace.com/education/", terms_url: env.TERMS_URL || "https://jaemispace.com/education/course-terms/",
+    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", order_id: s.id.slice(-10), date: new Date((s.created || Date.now() / 1000) * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), lang: md.lang });
+  const r = await sendEmail(env, to, m);
+  await ledger(env).log({ actor: via, type: r.sent ? "email.thank_you" : "email.skipped", target: s.id, data: { sent: r.sent, id: r.id || null, reason: r.reason || null } });
 }
 
 async function syncSub(env, sb, extra = {}) {
