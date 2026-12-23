@@ -956,7 +956,9 @@ function mockRun(){
  plan.push({part:1,end:true,prompt:F.prompt});
  plan.push({part:2,say:`Thank you. Now let's talk about something different. First, ${pair[0].t.toLowerCase()}.`,intro:true});
  pair.forEach((s,si)=>{const pool=freshPick(subjectPool(s.id),5,{hard:fk==='fast'&&si===1});if(si===1)plan.push({part:2,say:`Now let's talk about ${s.t.toLowerCase()}.`,intro:true});pool.forEach((x,k)=>plan.push({part:2,q:x.q,plain:x.plain||undefined,sub:s.id,id:s.id+'-'+(k+1)}))});
- hards.forEach((h,k)=>{const pos=plan.findIndex((x,i)=>i>plan.length/2&&x.q);const at=pos>0?pos:plan.length-1;plan.splice(at,0,{part:2,q:h[0],plain:h[1],sub:plan[at].sub,id:'h'+(k+1)})});
+ /* A harder-worded question stays inside its own subject (stand-in run 23 Dec: a festival question came up during transport). */
+ hards.forEach((h,k)=>{const s=pair.find(p=>/festival/i.test(h[0])?/festival/i.test(p.t):/get about|travel/i.test(h[0])?/transport/i.test(p.t):false);if(!s)return;
+  const ix=plan.map((x,n)=>x.sub===s.id&&x.q?n:-1).filter(n=>n>=0);if(ix.length<2)return;const at=ix[1];plan.splice(at,0,{part:2,q:h[0],plain:h[1],sub:s.id,id:'h'+(k+1)})});
  plan.push({part:2,end:true,prompt:F.prompt});
  const log=[],asked={1:false,2:false};let i=0,t0=Date.now(),timer=0;
  app.innerHTML=`<div class="mk" id="mk"><div class="mkbar"><span class="mute"><span>模擬試 · ${F.n}</span> · <span id="part"></span></span><span class="mktools">${FS_OK?'<button class="sec" id="mkfs" type="button">⛶ 全螢幕</button>':''}<button class="sec" id="mkset" type="button">⚙️ 咪</button><button class="sec" id="quit" type="button">結束模擬試</button></span></div>
@@ -973,6 +975,8 @@ function mockRun(){
     Asking at least one question per part is taught in the lessons, on the start screen and in the report. */
  const reminds=0;
  /* Part 2 is split in half between the two subjects, from the time actually left when it starts. */
+ /* A complete mock needs at least 9 active minutes (Jamie 23 Dec); the server checks the same with MOCK_MIN_SECS. */
+ const MOCK_MIN_SECS=window.__mockMinSecs!=null?window.__mockMinSecs:540;
  let p2Len=300;let pausedAt=0;const T_ALL=600,T_P1=300,left=()=>T_ALL-Math.floor(((pausedAt||Date.now())-t0)/1000),left0=()=>left()<=20;
  const mset=()=>{if(pausedAt)return;pausedAt=Date.now();settingsSheet({mock:true,onClose:()=>{t0+=Date.now()-pausedAt;phaseT0+=Date.now()-pausedAt;pausedAt=0}})};window.__micHelp=mset;$('#mkset').onclick=mset;
  if($('#mkfs'))$('#mkfs').onclick=toggleFS;
@@ -989,6 +993,8 @@ function mockRun(){
  const hist=[],AI=AI_STATE==='on',USE_TTS=AI&&MOCK_STATUS.tts!==false&&window.MOCK_TTS!==false,PC=pace();let warnings=0,fcount=0,phaseT0=Date.now(),aiFails=0;
  /* What the learner really saw: the last examiner line with a question, and the id of the plan item it belongs to. */
  let lastQ='',lastQId='',askId='',askPending=false;const QA=[];const qSent=t=>{const m=String(t||'').match(/[^.?!]+\?/g);return m?m[m.length-1].trim():''};
+ /* For a repeat request: the question sentence, with the sentence before it when the question alone says too little ("What can you tell me?"). */
+ const qFull=t=>{const q=qSent(t);if(!q||q.split(/\s+/).length>=6)return q;const ss=String(t).match(/[^.?!]+[.?!]/g)||[];const k=ss.findIndex(x=>x.trim()===q);return k>0&&!/^(good|great|lovely|right|ok|i see|interesting|thank you|that|how|oh|wow|nice|really|fine)\b/i.test(ss[k-1].trim())?(ss[k-1].trim()+' '+q):q};
  const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;let fired=false,safety=0;
   /* Words show when the voice starts (Jamie 23 Dec), and the answer button opens only when the voice has really ended.
      The safety timer is re-armed while the examiner is talking, so slow audio never opens the mic early or cuts the line. */
@@ -1004,7 +1010,7 @@ function mockRun(){
   if(cur.end){if(cur.part===2&&left()>30){const k=refill(2,i);if(k>=0){step();return}}i++;step();return}
   if(cur.part===2&&!cur.t0Set){cur.t0Set=1;if(!plan.slice(0,i).some(x=>x.part===2&&x.q)){phaseT0=Date.now();p2Len=Math.max(0,left())}}
   /* Both Conversation subjects get time (Jamie 22 Dec): after half of Part 2, move on to the second subject. */
-  if(cur.part===2&&cur.sub&&pair[1]&&cur.sub===pair[0].id&&phaseT0&&Date.now()-phaseT0>=Math.max(60,p2Len)/2*1000){const k=plan.findIndex((x,n)=>n>i&&x.intro&&plan[n+1]&&plan[n+1].sub===pair[1].id);if(k>0){i=k;step();return}}
+  if(cur.part===2&&!cur.aiAsked&&cur.sub&&pair[1]&&cur.sub===pair[0].id&&phaseT0&&Date.now()-phaseT0>=Math.max(60,p2Len)/2*1000){const k=plan.findIndex((x,n)=>n>i&&x.intro&&plan[n+1]&&plan[n+1].sub===pair[1].id);if(k>0){i=k;step();return}}
   const openMic=en=>{if(en)mic.disabled=false;mic.textContent='🎤 回答';mic.onclick=()=>listen(mic,out,heardAns,'🎤 回答')};
   if(cur.aiAsked){openMic(true);return}
   askId=cur.id||'';askPending=true;examinerSays(cur.q);openMic();
@@ -1012,12 +1018,19 @@ function mockRun(){
  /* ---- AI examiner: reacts to what the learner really said ---- */
  const switchDue=()=>cur&&cur.part===2&&pair[1]&&cur.sub===pair[0].id&&Date.now()-phaseT0>=Math.max(60,p2Len)/2*1000;
  /* Next planned question in this part; stops at a subject change so the examiner says "Now let's talk about…" first. */
- const nextQIdx=()=>{const sw=switchDue();if(cur.part===1&&Date.now()-t0>=T_P1*1000)return -1;for(let j=i+1;j<plan.length;j++){const x=plan[j];if(x.part!==cur.part||x.intro)return -1;if(sw&&x.sub===pair[0].id)continue;if(x.q)return j}return -1};
+ const nextQIdx=()=>{const sw=switchDue();if(cur.part===1&&Date.now()-t0>=T_P1*1000)return -1;for(let j=i+1;j<plan.length;j++){const x=plan[j];if(x.part!==cur.part||x.intro)return -1;if(sw&&x.sub===pair[0].id)continue;if(x.q&&!x.pt&&seenQ(x.q)){x.skip=1;continue}if(x.q)return j}return -1};
  /* Fresh questions when the plan runs out while the part still has time. Inserted at index at; returns at, or -1. */
- let extraN=0;const TFALL=["Why did you choose this topic?","What do you enjoy most about it?","How has it changed for you over time?","What would you like to do next with it?"];
+ let ovN=0;let extraN=0;const TFALL=["Why did you choose this topic?","What do you enjoy most about it?","How has it changed for you over time?","What would you like to do next with it?","Can you tell me about a time when it went really well?","What advice would you give someone who wants to start?","Who else is involved in it?","How do you feel about it now?"];
+ /* Never ask what was already asked or already covered (stand-in run 23 Dec: "How long have you worked there?" came twice,
+    and "a normal day" came back after the learner had talked about it). Compares content words with every examiner line so far and the Topic points. */
+ const QSTOP=new Set('what when where which while would could should have your about there their them they this that with from like does tell more much many been some into just very really think make made back other than then also only well'.split(' '));
+ const cw=t=>String(t||'').toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!QSTOP.has(w));
+ const seenQ=q=>{const w=[...new Set(cw(q))];if(!w.length)return false;const need=Math.min(2,w.length);
+  const prev=hist.filter(h=>h.r==='e'&&/\?/.test(h.t)).map(h=>h.t).concat(T.pts||[]);
+  return prev.some(t=>{const v=new Set(cw(t));let c=0;w.forEach(x=>v.has(x)&&c++);return c>=need})};
  const refill=(part,at)=>{let items=[];
-  if(part===1){items=[...tq,...TFALL].filter(q=>!plan.some(x=>x.q===q)).slice(0,2).map(q=>({part:1,q,id:'tx'+(++extraN)}))}
-  else{const sid=cur&&cur.sub===pair[0].id&&!switchDue()?pair[0].id:(pair[1]||pair[0]).id;items=freshPick(subjectPool(sid),3).filter(x=>!plan.some(y=>y.q===x.q)).slice(0,2).map(x=>({part:2,q:x.q,plain:x.plain||undefined,sub:sid,id:sid+'-x'+(++extraN)}))}
+  if(part===1){items=[...tq,...TFALL].filter(q=>!plan.some(x=>x.q===q)&&!seenQ(q)).slice(0,2).map(q=>({part:1,q,id:'tx'+(++extraN)}))}
+  else{const sid=cur&&cur.sub===pair[0].id&&!switchDue()?pair[0].id:(pair[1]||pair[0]).id;items=freshPick(subjectPool(sid),6).filter(x=>!plan.some(y=>y.q===x.q)&&!seenQ(x.q)).slice(0,2).map(x=>({part:2,q:x.q,plain:x.plain||undefined,sub:sid,id:sid+'-x'+(++extraN)}))}
   if(!items.length)return -1;plan.splice(at,0,...items);return at};
  const phaseNearEnd=part=>part===1?Date.now()-t0>=T_P1*1000-30000:left()<=30;
  const aiTurn=(t,conf)=>{const part=cur.part;let j=nextQIdx();hist.push({r:'c',p:part,t});
@@ -1032,13 +1045,13 @@ function mockRun(){
    let conduct=false;if(/^(rude|violent|repeated)$/.test(r.relevance||'')&&log.filter(x=>/^(rude|violent|repeated)$/.test(x.ai||'')).length>=3){conduct=true;r.action='end_exam';r.say="I'm going to stop the exam here, because the answers haven't been suitable for the exam. Thank you."}
    /* The code, not the AI, decides when a part or the exam ends (Jamie 23 Dec: it ended by itself at 4:51).
       end_exam only for conduct; end_phase only when the part's time is nearly up. Otherwise go on to the next question. */
-   /* Part 1 may close early once every Topic point has been asked and answered and 2.5 minutes have passed. */
+   /* Part 1 may close early once every Topic point has been asked and answered and 4 minutes have passed. */
    const ptsAll=()=>{const ans=QA.filter(x=>x.kind==='answer');return plan.filter(x=>x.pt).every(x=>ans.some(p=>p.id===x.id||p.id.startsWith(x.id+'.')))};
-   const closeOK=part===1?phaseNearEnd(1)||(ptsAll()&&Date.now()-t0>=150000):phaseNearEnd(2);
+   const closeOK=part===1?phaseNearEnd(1)||(ptsAll()&&Date.now()-t0>=240000):phaseNearEnd(2);
    if((r.action==='end_exam'&&!conduct)||(r.action==='end_phase'&&!closeOK)){
     /* Overruled close: drop its closing words and go on with the next question, never "That's the end of this part" + a question. */
     if(j<0&&!(part===2&&switchDue())){const at=plan.findIndex((x,n)=>n>i&&(x.part!==part||x.end||x.intro));const k=refill(part,at<0?plan.length:at);if(k>=0)j=k}
-    r.action='next_question';r.say=j>=0?'Thank you. '+plan[j].q:'Thank you.'}
+    r.action='next_question';const ov=['','Right. ','OK. ',''][(++ovN)%4];r.say=j>=0?ov+plan[j].q:'Thank you.'}
    if(r.asked==='planned'&&j>=0&&r.action!=='end_phase'&&r.action!=='end_exam')r.action='next_question';
    /* Every turn ends with a question or a clear move: add the next question, or ask the last one again. */
    if(r.action!=='end_phase'&&r.action!=='end_exam'&&!/\?\s*$/.test(r.say||'')){const nq=j>=0?plan[j].q:'';if(nq&&String(r.say||'').includes(nq)){}else if(nq&&r.action==='next_question')r.say=(r.say?r.say+' ':'')+nq;else if(r.action!=='next_question'||j>=0){const lq=qSent(lastQ);if(lq)r.say=(r.say?r.say+' ':'')+lq}}
@@ -1046,7 +1059,10 @@ function mockRun(){
    const a=r.action;
    if(a==='warn')warnings++;
    if(a==='end_exam'){examinerSays(r.say,()=>done(false,'ended'));return}
-   if(a==='end_phase'){const k=plan.findIndex((x,n)=>n>i&&x.part!==part);examinerSays(r.say,()=>{i=k<0?plan.length:k;step()});return}
+   if(a==='end_phase'){const k=plan.findIndex((x,n)=>n>i&&x.part!==part);
+    /* The last part closes the whole test, never "the end of this part" (stand-in run 23 Dec). */
+    if(part===2){r.say=String(r.say||'').replace(/\s*That's the end of this part\.?/i,'').trim();if(!/end of the test/i.test(r.say))r.say=(r.say?r.say+' ':'')+"That's the end of the test."}
+    examinerSays(r.say,()=>{i=k<0?plan.length:k;step()});return}
    /* Time is up: no new question after 0:00, go straight to the closing line (Jamie 22 Dec). */
    if(left()<=0){examinerSays("Thank you. That's the end of the test.",()=>done(false,'time'));return}
    fcount=a==='next_question'?0:fcount+1;
@@ -1069,7 +1085,7 @@ function mockRun(){
   const nW=norm(t).length,repair=RE.rescue.test(S(t))&&nW<=10;
   QA.push({id:lastQId||cur.id||'',part:cur.part,sub:cur.sub||'',q:lastQ||cur.q,a:t,kind:repair?'repair':'answer'});
   /* "Sorry, could you say that again?" gets the same question again, word for word, on every path (Jamie 23 Dec). */
-  if(repair&&!AI_OFF){const lq=qSent(lastQ)||qSent(cur.q);if(lq){hist.push({r:'c',p:cur.part,t});log.push({part:cur.part,rescue:true,hard:!!cur.plain});examinerSays('Of course. '+lq,()=>{busy=false;mic.disabled=false},true);return}}
+  if(repair&&!AI_OFF){const lq=qFull(lastQ)||qFull(cur.q);if(lq){hist.push({r:'c',p:cur.part,t});log.push({part:cur.part,rescue:true,hard:!!cur.plain});examinerSays('Of course. '+lq,()=>{busy=false;mic.disabled=false},true);return}}
   if(!AI_OFF&&!cur.end){aiTurn(t,conf);return}
   const n=norm(t).length;
   const bad=SWEAR.test(t)?'rude':VIOL.test(t)&&!VCTX.test(t)?'violent':isRepeat(t)?'repeated':null;
@@ -1095,10 +1111,10 @@ function mockRun(){
      Anything less is practice only: no grade, no award, never "ready to book" (Jamie 23 Dec). */
   const ansQA=QA.filter(x=>x.kind==='answer'&&x.id&&x.id!=='w'),ptItems=plan.filter(x=>x.pt),ptsDone=ptItems.filter(x=>ansQA.some(p=>p.id===x.id||p.id.startsWith(x.id+'.'))).length,needPts=Math.min(4,ptItems.length);
   const subN=pair.map(s=>ansQA.filter(p=>p.sub===s.id&&p.part===2).length);
-  const gaps=[];if(early)gaps.push(ZH?'提早結束':'ended early');if(ptsDone<needPts)gaps.push(ZH?`Topic 只答咗 ${ptsDone}/${needPts} 個重點`:`only ${ptsDone} of ${needPts} Topic points answered`);pair.forEach((s,k)=>{if(subN[k]<2)gaps.push(ZH?`「${s.t}」答得太少`:`too few answers on ${s.t}`)});
+  const gaps=[];if(early)gaps.push(ZH?'提早結束':'ended early');if(secs<MOCK_MIN_SECS)gaps.push(ZH?`只做咗 ${Math.round(secs/60)} 分鐘（要最少 9 分鐘）`:`only ${Math.round(secs/60)} minutes (at least 9 needed)`);if(ptsDone<needPts)gaps.push(ZH?`Topic 只答咗 ${ptsDone}/${needPts} 個重點`:`only ${ptsDone} of ${needPts} Topic points answered`);pair.forEach((s,k)=>{if(subN[k]<2)gaps.push(ZH?`「${s.t}」答得太少`:`too few answers on ${s.t}`)});
   const complete=!gaps.length,pairs=ansQA.map(x=>({id:x.id,part:x.part,q:x.q,a:x.a}));window.__mockQA={complete,gaps,pairs,ptsDone,subN};
   if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…':'The AI examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…')+'</div>';
-   const body={course:'b1',lang:ZH?'zh-HK':'en',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist,pairs,complete,incomplete_why:gaps.join('; ')},c={F,fk,pair,secs,early,why,log,asked,reminds,complete,gaps};
+   const body={course:'b1',lang:ZH?'zh-HK':'en',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist,pairs,complete,incomplete_why:gaps.join('; '),secs},c={F,fk,pair,secs,early,why,log,asked,reminds,complete,gaps};
    /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
    const mark=()=>{app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…':'The AI examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…')+'</div>';
     postRetry('/examiner/report',body,3).then(r=>{endPass();aiReport(r,c)}).catch(e=>{app.innerHTML=`<h1>評分暫時做唔到</h1><div class="card"><p>${esc(LIMIT_MSG[e&&e.code]||'AI 評分連線唔到。')}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
@@ -1299,7 +1315,7 @@ function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L
  ${off&&off.test&&(off.test_note||off.test_note_zh)?`<div class="status" style="margin-top:12px">🧪 <b>${esc(ZH?(off.test_note_zh||off.test_note):(off.test_note||off.test_note_zh))}</b></div>`:''}
  ${off&&off.price&&!beta?`<p class="mute" style="font-size:14px;margin-top:10px"><a href="/education/course-terms/" target="_blank" rel="noopener">${ZH?'條款同退款':'Terms and refunds'} ↗</a></p>`:''}
  <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':off&&off.price?`${esc(off.price)} 報名 ▶`:'報名 ▶'}</button></div></div>`;
- $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;try{const r=await JaemiPay.enrol('b1',{lang:'zh',return:location.href});if(r&&r.entitled){ENR.has=true;await loadPaid();route()}}catch(e){}finally{if(b.isConnected)b.disabled=false}}}
+ $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href});if(r&&r.entitled){ENR.has=true;await loadPaid();route()}}catch(e){}finally{if(b.isConnected)b.disabled=false}}}
 window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
 function route(){VIEW='';{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam('檢查緊你嘅報名…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}

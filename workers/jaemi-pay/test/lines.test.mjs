@@ -30,3 +30,13 @@ test("the reminder line to ask the examiner a question is never used", () => {
   assert.ok(!/anything you'd like to ask/i.test(r.say), r.say);
 });
 test("all recorded lines are short single phrases", () => { for (const t of ALL_LINES) assert.ok(t.length <= 90, t); });
+
+test("no double reaction when own already reacts", () => {
+  const r = composeSay({ open: "o1", own: "Ha, that's nice.", line: "planned", action: "next_question" }, { next: "What does he like most?" }, []);
+  assert.equal(r.say, "Ha, that's nice. What does he like most?");
+});
+
+test("no doubled 'Thank you.' before a closing line", () => {
+  const r = composeSay({ open: "o4", own: "", line: "c2", action: "end_phase" }, { next: "" }, []);
+  assert.ok(!/Thank you\. Thank you\./.test(r.say), r.say);
+});

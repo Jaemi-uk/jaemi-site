@@ -54,6 +54,8 @@ export function composeSay(out, b, hist) {
   // Never the same opener twice in a row.
   if (open && lastEx.startsWith(open)) open = "";
   const own = String(out.own || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 25).join(" ");
+  // Two reactions in a row sound robotic ("Lovely. Ha, that's nice."): when "own" already opens with one, drop the opener.
+  if (open && /^(ha\b|oh\b|ah\b|wow\b|lovely|great|nice|good|right|ok\b|okay|i see|interesting|that's|that sounds|how nice|thank you|of course|sure\b|no problem|anyway)/i.test(own)) open = "";
   let lineId = out.line === "c3" ? "planned" : out.line;
   // A recorded follow-up already asked in this exam is replaced by the planned question (no repeats).
   if (FOLLOW[lineId] && exLines.some((t) => t.includes(FOLLOW[lineId])) && b.next) lineId = "planned";
@@ -68,6 +70,8 @@ export function composeSay(out, b, hist) {
   if (!asked && /\?\s*$/.test(own)) asked = "own";
   // Answering the candidate's question with only an opener ("Thank you.") is not an answer.
   if (out.action === "answered_question" && !own) open = OPEN.o32;
+  // "Thank you. Thank you. That's the end of the test.": the opener is dropped when the line already starts with it.
+  if (open && !own && line && line.toLowerCase().startsWith(open.toLowerCase().replace(/[.!]$/, ""))) open = "";
   const parts = [open, own, line].filter(Boolean);
   let say = parts.join(" ") || (ending ? OPEN.o4 : "Could you tell me a bit more?");
   // The same whole turn twice in a row sounds broken: drop the opener, or ask the planned question instead.
