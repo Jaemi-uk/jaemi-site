@@ -446,7 +446,7 @@ ${e.parts?`<div class="part" id="pt${e.parts.length+1}"><span>${esc(y_(C.part(e.
 ${e.parts?`<h2>${esc(y_(C.hooksT))}</h2><ul class="hooks">${e.sc.filter(x=>x.hook).map(x=>`<li>${esc(y_(x.hook))}</li>`).join('')}</ul>`:''}<h2>${esc(y_(UI.words))}</h2><p>${esc(y_(UI.wordsP))}</p>
 <div class="words">${e.words.map(w=>`<div><b>${esc(w[0])}</b>${L==='en'?'':`<span>${esc(w[1])}</span>`}</div>`).join('')}</div>
 ${(SRCL[i]||[]).length?`<h2>${esc(y_(['官方資料（英文）','官方资料（英文）','Official sources']))}</h2><ul class="srcl">${SRCL[i].map(x=>`<li><a href="${x[1]}" rel="noopener">${esc(x[0])} ↗</a></li>`).join('')}</ul>`:''}
-<h2>${esc(y_(UI.quiz))}</h2>
+<h2>${esc(y_(UI.quiz).replace('6',e.quiz.length))}</h2>
 ${e.quiz.map((q,k)=>{const a=(answers[i]||{})[k];return `<div class="q"><h3>${k+1}. ${esc(y_(q.q))}</h3><div class="choice">${SHO('q'+i+'-'+k,q.o.length).map(j=>{const o=q.o[j];const c=a==null?'':j===q.a?'good':j===a?'bad':'';return `<button class="o ${c}" data-q="${i}-${k}" data-k="${j}" ${a!=null?'disabled':''}>${esc(y_(o))}</button>`}).join('')}</div>${a!=null&&q.e?`<div class="fb">💡 ${esc(y_(q.e))}</div>`:''}</div>`}).join('')}
 <p class="score">${n?esc(y_(UI.got(s,e.quiz.length))):''}</p>
 <div class="tease"><b>${esc(y_(UI.tease))}: ${esc(y_(e.tease))}</b>${esc(y_(e.teaseP))}</div>
