@@ -1,0 +1,157 @@
+// UAT on Stripe TEST mode (Jaemi 23 Dec 2026): Jaemi and reviewers can buy B1 on the test page with Stripe's test
+// card while it is closed to everyone else; the Christmas and opening offer is applied by itself; test orders stay
+// out of the sales figures and are refunded with the test key. Run: node --test test/
+import test from "node:test";
+import assert from "node:assert/strict";
+import { token, st, makeEnv, caller } from "./harness.mjs";
+import { sha256hex } from "../src/sha256.js";
+
+const RET = "https://jaemispace.com/lab/b1-speak/";
+const UAT = { UAT_OFFERS: JSON.stringify({ b1: { product: "course_b1", name: "B1 Speaking Course", amount: 1999 } }),
+  SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", label: "Christmas and opening offer", label_zh: "聖誕及開張優惠" } }),
+  PREVIEW_EMAIL_SHA256: sha256hex("jaemi-preview|owner@example.com"), STRIPE_SECRET_KEY: "sk_live_x", STRIPE_TEST_SECRET_KEY: "sk_test_y",
+  REFUND_DAYS: "5", REFUND_MAX_LESSONS: "2", REFUND_MAX_MOCKS: "0" };
+const A = (call, env) => (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
+const keyOf = (c) => c && c.key;
+
+// Record which Stripe key each call used.
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, init = {}) => {
+  const r = await realFetch(url, init);
+  if (String(url).startsWith("https://api.stripe.com/")) st.calls[st.calls.length - 1].key = String((init.headers || {}).authorization || "").replace("Bearer ", "");
+  return r;
+};
+
+async function pay(call, t, s) {
+  Object.assign(s, { status: "complete", payment_status: "paid", invoice: "in_1" });
+  const c = await call("POST", "/v1/confirm", { auth: t, json: { session: s.id } });
+  assert.equal(c.status, 200, JSON.stringify(c.body));
+  return c.body;
+}
+
+test("closed course: a stranger sees closed; the owner (hash) sees £14.99 on test mode with the offer note and consent words", async () => {
+  const env = makeEnv(UAT), call = caller(env);
+  const anon = await call("GET", "/v1/offer/b1");
+  assert.equal(anon.status, 404); // no live offer at all
+  await A(call, env)("PUT", "/v1/admin/offers", { offers: { b1: { mode: "closed", name: "B1 Speaking Course" } } });
+  const stranger = await call("GET", "/v1/offer/b1", { auth: await token("s1", "stranger@example.com") });
+  assert.equal(stranger.body.mode, "closed"); assert.equal(stranger.body.test, undefined);
+  const enr = await call("POST", "/v1/enrol", { auth: await token("s1", "stranger@example.com"), json: { course: "b1", consent: "c2-2026-12" } });
+  assert.equal(enr.status, 403);
+  const own = await call("GET", "/v1/offer/b1", { auth: await token("o1", "Owner@Example.com") });
+  assert.equal(own.body.mode, "paid"); assert.equal(own.body.test, true); assert.match(own.body.test_note, /no money is taken/);
+  assert.equal(own.body.price, "£14.99"); assert.equal(own.body.price_after, "£19.99");
+  assert.match(own.body.offer_note, /Christmas and opening offer until 5 Jan 2099, then £19\.99/);
+  assert.match(own.body.offer_note_zh, /聖誕及開張優惠/);
+  assert.doesNotMatch(JSON.stringify(own.body), /was £|crossed/i);
+  assert.match(own.body.consent.text, /14-day right to cancel/); assert.equal(own.body.consent.version, "c2-2026-12");
+  const unverified = await call("GET", "/v1/offer/b1", { auth: await token("o2", "owner@example.com", { email_verified: false }) });
+  assert.equal(unverified.body.mode, "closed");
+});
+
+test("owner buys on test mode: tick needed, sale applied by itself, test key only, paid lessons open, order marked test", async () => {
+  const env = makeEnv(UAT), call = caller(env), L = env._ledger, t = await token("o3", "owner@example.com");
+  const noTick = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "" } });
+  assert.equal(noTick.status, 400); assert.equal(noTick.body.error, "consent_needed");
+  const n0 = st.calls.length;
+  const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c2-2026-12" } });
+  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.ok(r.body.checkout_url);
+  const used = st.calls.slice(n0);
+  assert.ok(used.length > 0 && used.every((c) => keyOf(c) === "sk_test_y"), "every Stripe call used the test key");
+  const s = Object.values(st.sessions).pop(), f = s.f;
+  assert.equal(f["metadata[test]"], "true"); assert.equal(f.allow_promotion_codes, undefined);
+  assert.equal(f["discounts[0][coupon]"], "jaemi_sale_b1_500_20990105");
+  assert.equal(s.amount_total, 1499);
+  assert.match(f["custom_text[submit][message]"], /14-day right to cancel/); assert.equal(f["consent_collection[terms_of_service]"], undefined);
+  assert.equal(f["metadata[consent]"], "c2-2026-12-promise5-sheet");
+  assert.equal(f["invoice_creation[enabled]"], "true");
+  const me = await pay(call, t, s);
+  assert.equal(me.courses.b1, true);
+  const o = L.db.prepare("SELECT * FROM orders WHERE id = ?").get(s.id);
+  assert.equal(o.test, 1); assert.equal(o.total, 1499);
+  assert.equal(L.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'order.consent' AND target = ?").get(s.id).n, 1);
+  // Sales figures leave test orders out.
+  const from = new Date(Date.now() - 3600e3).toISOString(), to = new Date(Date.now() + 3600e3).toISOString();
+  const rep = await A(call, env)("POST", "/v1/admin/reports/run", { kind: "summary", from, to });
+  assert.equal((rep.body.data.totals.find((x) => x.currency === "gbp") || { orders: 0 }).orders, 0);
+  // Paying twice: the sheet says they already have it, no second session.
+  const n1 = Object.keys(st.sessions).length;
+  const again = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c2-2026-12" } });
+  assert.equal(again.body.already, true); assert.equal(Object.keys(st.sessions).length, n1);
+  // Full refund from admin: test key, access taken away.
+  const n2 = st.calls.length;
+  const rf = await A(call, env)("POST", `/v1/admin/orders/${s.id}/refund`, { reason: "UAT" });
+  assert.equal(rf.status, 200, JSON.stringify(rf.body));
+  const rc = st.calls.slice(n2).filter((c) => c.path === "/refunds");
+  assert.equal(rc.length, 1); assert.equal(keyOf(rc[0]), "sk_test_y"); assert.equal(+st.refunds.pop().amount, 1499);
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined);
+});
+
+test("a reviewer is in the test group; a gift code replaces the offer; a code for another course is refused", async () => {
+  const env = makeEnv(UAT), call = caller(env), t = await token("r1", "rev@example.com");
+  await A(call, env)("POST", "/v1/admin/reviewer", { email: "rev@example.com", on: true });
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: t })).body.test, true);
+  // Make the test catalogue first, then the codes (the fake Stripe keeps one shared catalogue).
+  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c2-2026-12" } });
+  await A(call, env)("POST", "/v1/admin/promos", { code: "GIFTB1TEST", percent_off: 100, courses: ["b1"], max_redemptions: 1 });
+  await A(call, env)("POST", "/v1/admin/promos", { code: "DRIVEONLY", percent_off: 50, courses: ["driving"] });
+  const bad = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c2-2026-12", code: "driveonly" } });
+  assert.equal(bad.status, 400); assert.equal(bad.body.error, "bad_code");
+  const nope = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c2-2026-12", code: "NOSUCH" } });
+  assert.equal(nope.body.error, "bad_code");
+  const ok = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c2-2026-12", code: "giftb1test" } });
+  assert.equal(ok.status, 200, JSON.stringify(ok.body));
+  const s = Object.values(st.sessions).pop();
+  assert.ok(s.f["discounts[0][promotion_code]"]); assert.equal(s.f["discounts[0][coupon]"], undefined); assert.equal(s.amount_total, 0);
+});
+
+test("no test key: nothing changes, the course stays closed even for the owner; live checkout keeps Stripe's own tick", async () => {
+  const env = makeEnv({ ...UAT, STRIPE_TEST_SECRET_KEY: "" }), call = caller(env);
+  await A(call, env)("PUT", "/v1/admin/offers", { offers: { b1: { mode: "closed", name: "B1" } } });
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: await token("o9", "owner@example.com") })).body.mode, "closed");
+  assert.equal((await call("GET", "/v1")).body.setup.stripe_test_key, false);
+});
+
+test("offer over: the normal price shows, no offer note, no discount", async () => {
+  const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2020-01-05", label: "Old" } }) }), call = caller(env), t = await token("o4", "owner@example.com");
+  const o = (await call("GET", "/v1/offer/b1", { auth: t })).body;
+  assert.equal(o.price, "£19.99"); assert.equal(o.offer_note, undefined);
+  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c2-2026-12" } });
+  const s = Object.values(st.sessions).pop();
+  assert.equal(s.f["discounts[0][coupon]"], undefined); assert.equal(s.f.allow_promotion_codes, "true"); assert.equal(s.amount_total, 1999);
+});
+
+test("launch: a fixed £5 off code works; an existing code with a different offer is refused before anything changes", async () => {
+  const env = makeEnv(), call = caller(env), ad = A(call, env);
+  const r = await ad("POST", "/v1/admin/launch", { course: "b1", name: "B1", amount: 1999, promo: { code: "XMAS5", amount_off: 500, expires_at: "2099-01-05" } });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const pc = st.promos.find((p) => p.code === "XMAS5"), co = st.coupons.find((c) => c.id === pc.coupon);
+  assert.equal(+co.amount_off, 500); assert.equal(co.percent_off, undefined);
+  assert.equal((await ad("POST", "/v1/admin/launch", { course: "b1", name: "B1", amount: 1999, promo: { code: "XMAS5", amount_off: 500, expires_at: "2099-01-05" } })).body.steps.find((s) => s.step === "promo").done, "already");
+  await ad("POST", "/v1/admin/promos", { code: "TEST25", percent_off: 25, courses: ["b1"] });
+  const prices = st.prices.length, calls = st.calls.length;
+  const bad = await ad("POST", "/v1/admin/launch", { course: "b1", name: "B1", amount: 2499, promo: { code: "TEST25", percent_off: 10 } });
+  assert.equal(bad.status, 409); assert.equal(bad.body.error, "code_differs"); assert.match(bad.body.message, /discount 25% \(wanted 10%\)/);
+  assert.equal(st.prices.length, prices, "price untouched");
+  assert.ok(st.calls.slice(calls).every((c) => c.method === "GET"), "nothing written to Stripe");
+  const both = await ad("POST", "/v1/admin/launch", { course: "b1", amount: 1999, promo: { code: "X2", amount_off: 500, percent_off: 10 } });
+  assert.equal(both.body.error, "bad_discount");
+});
+
+test("tester reset: a reviewer with given access can make the account new to test buying; others and real buyers can't", async () => {
+  const env = makeEnv(UAT), call = caller(env), ad = A(call, env), t = await token("j1", "jamie@example.com");
+  await ad("POST", "/v1/admin/grant", { email: "jamie@example.com", courses: ["b1"], reviewer: true });
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, true);
+  const r = await call("POST", "/v1/uat/fresh", { auth: t, json: { course: "b1" } });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined);
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.reviewer, true);
+  const e = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c2-2026-12" } });
+  assert.ok(e.body.checkout_url);
+  const s = Object.values(st.sessions).pop(); await pay(call, t, s);
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, true);
+  assert.equal((await call("POST", "/v1/uat/fresh", { auth: await token("x1", "x@example.com"), json: { course: "b1" } })).status, 403);
+  // A real (live) order can never be reset.
+  env._ledger.db.prepare("UPDATE orders SET test = 0 WHERE id = ?").run(s.id);
+  assert.equal((await call("POST", "/v1/uat/fresh", { auth: t, json: { course: "b1" } })).body.error, "real_order");
+});

@@ -141,6 +141,9 @@
 .jpe label{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0;color:#334155;cursor:pointer}.jpe label input{width:20px;height:20px;margin:0;flex:none}
 .jpe .jpe-later{display:block;margin:14px auto 0;min-height:44px;padding:0 18px;border:0;background:none;color:#64748b;font:15px/1 inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
 .jpe .jpe-e{display:block;text-align:center;margin:14px 0 2px;color:#0f766e;font-weight:600;text-decoration:underline;font-size:15px}
+.jpe .jpe-t{background:#fef3c7;color:#78350f;border:1.5px solid #f59e0b;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin:10px 0}
+.jpe .jpe-o{color:#0f766e;font-size:14px;font-weight:600;margin:0 0 6px}.jpe label.jpe-c{background:#f1f5f9;border-radius:10px;padding:10px 12px;margin:10px 0}.jpe label.jpe-c a{color:#0f766e}
+.jpe .jpe-k{display:inline-block;margin:4px 0;background:none;border:0;padding:6px 0;color:#0f766e;text-decoration:underline;font:14px/1.3 inherit;font-family:inherit;cursor:pointer}.jpe input.jpe-ki{width:100%;box-sizing:border-box;min-height:44px;border:1.5px solid #cbd5e1;border-radius:10px;padding:0 12px;font:16px inherit;font-family:inherit;text-transform:uppercase}
 .jpe .jpe-m{min-height:1.4em;font-size:14px;margin-top:10px;color:#b91c1c}.jpe .jpe-m.ok{color:#0f766e}.jpe .jpe-s{font-size:13px;color:#64748b;margin-top:12px;text-align:center}`;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -170,7 +173,11 @@
     if (!document.getElementById("jpe-css")) { const st = el("style"); st.id = "jpe-css"; st.textContent = CSS; document.head.appendChild(st); }
     const [off] = await Promise.all([JaemiPay.offer(course), JaemiPay.me()]); // both at once: the sheet opens sooner
     if (off.mode === "paid") preconnect(); // warm up the road to Stripe while the learner reads the sheet
-    if (await JaemiPay.has(course) && !(off.mode === "paid" && (await JaemiPay.me()).beta && (await JaemiPay.me()).beta[course])) return { entitled: true, already: true, mode: off.mode };
+    if (await JaemiPay.has(course) && !(off.mode === "paid" && (await JaemiPay.me()).beta && (await JaemiPay.me()).beta[course])) {
+      // Testers on Stripe test mode can make their account "new" again, to see a test purchase open the course.
+      if (!off.test || !window.confirm(T("測試帳戶：你已經有呢個課程。要唔要移除呢個帳戶嘅課程，再試一次測試付款？（唔會收錢）", "Test account: you already have this course. Remove it from this account so you can test buying it again? (No money is taken.)"))) return { entitled: true, already: true, mode: off.mode };
+      await call("/uat/fresh", { method: "POST", body: { course } }); meCache = null;
+    }
     return new Promise((resolve) => {
       const veil = el("div", "jpe-veil"), box = el("div", "jpe"), prev = document.activeElement;
       box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", off.name);
@@ -183,15 +190,34 @@
       try { history.pushState({ jpe: 1 }, ""); } catch (e) {}
       const onBack = () => close(null, true); window.addEventListener("popstate", onBack);
       if (off.mode === "free_beta") { box.append(el("div", "jpe-p", T("今日 £0（測試期免費）", "£0 today (free beta)")), el("p", "jpe-n", T("免費至 " + day(off.beta_until) + "。唔使信用卡。", "Free until " + day(off.beta_until) + ". No card needed."))); }
-      else if (off.mode === "paid") { box.append(el("div", "jpe-p", off.price || ""), el("p", "jpe-n", T("一次過付款，安全付款由 Stripe 處理（可用 Apple Pay / Google Pay）。", "One-off payment. Secure checkout by Stripe (Apple Pay / Google Pay)."))); }
+      let tick = null, code = null;
+      if (off.mode === "paid") {
+        if (off.test) box.append(el("div", "jpe-t", T(off.test_note_zh || "測試：唔會真係收錢。", off.test_note || "TEST: no money is taken.")));
+        box.append(el("div", "jpe-p", off.price || ""));
+        if (off.offer_note) box.append(el("p", "jpe-o", T(off.offer_note_zh || off.offer_note, off.offer_note)));
+        box.append(el("p", "jpe-n", T("一次過付款，永久擁有。安全付款由 Stripe 處理（可用 Apple Pay / Google Pay）。", "One-off payment, yours to keep. Secure checkout by Stripe (Apple Pay / Google Pay).")));
+        if (off.consent) {
+          // The buyer's express request + acknowledgement (UK CCR 2013 reg. 37), ticked here before paying.
+          tick = el("input"); tick.type = "checkbox";
+          const words = T(off.consent.text_zh || off.consent.text, off.consent.text), span = el("span"), lab = el("label", "jpe-c");
+          let last = 0; words.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (m0, txt, url, at) => { span.append(words.slice(last, at)); const a = el("a", "", txt); a.href = url; a.target = "_blank"; a.rel = "noopener"; span.append(a); last = at + m0.length; return m0; });
+          span.append(words.slice(last)); lab.append(tick, span); box.append(lab);
+        }
+        const kb = el("button", "jpe-k", T("有禮物碼或優惠碼？", "Have a gift or promo code?")); kb.type = "button";
+        kb.addEventListener("click", () => { code = el("input", "jpe-ki"); code.placeholder = T("輸入代碼", "Type the code"); code.autocomplete = "off"; code.setAttribute("aria-label", T("代碼", "Code")); kb.replaceWith(code); code.focus(); });
+        box.append(kb);
+      }
       else { box.append(el("p", "jpe-n", T("暫時未開放報名。", "Enrolment is closed right now."))); }
       const msg = el("div", "jpe-m"); msg.setAttribute("role", "status");
       const say = (t, ok) => { msg.textContent = t; msg.className = "jpe-m" + (ok ? " ok" : ""); };
       const goLabel = off.mode === "free_beta" ? T("免費報名", "Enrol free") : T("付款並開始", "Pay and start");
+      const extra = () => (off.mode === "paid" ? { ...(tick ? { consent: tick.checked ? off.consent.version : "" } : {}), ...(code && code.value.trim() ? { code: code.value.trim() } : {}) } : {});
+      const tickOk = () => { if (!tick || tick.checked) return true; say(T("請先剔選上面同意嗰格。", "Please tick the box above first.")); tick.focus(); return false; };
       async function proceed(btn) {
+        if (!tickOk()) { btn.disabled = false; return; }
         btn.disabled = true; say(off.mode === "paid" ? T("打開緊安全付款頁…", "Opening secure payment…") : T("處理緊…", "One moment…"), true);
         try {
-          const r = await call("/enrol", { method: "POST", body: { course, return: o.return || location.href, lang: o.lang || (ZH() ? "zh" : "en") } });
+          const r = await call("/enrol", { method: "POST", body: { course, return: o.return || location.href, lang: o.lang || (ZH() ? "zh" : "en"), ...extra() } });
           try { localStorage.removeItem(PEND); } catch (e) {}
           if (r.checkout_url) { window.removeEventListener("popstate", onBack); location.href = r.checkout_url; return; }
           meCache = null; const m = await JaemiPay.me(true);
@@ -214,8 +240,9 @@
         const g = el("button", "jpe-go jpe-g", T("用 Google 繼續", "Continue with Google"));
         const mail = el("a", "jpe-e", T("用 email 登記或登入", "Use email instead"));
         mail.href = signInURL();
-        mail.addEventListener("click", (e) => { if (!age.checked) { e.preventDefault(); say(T("請先剔 18 歲或家長嗰格。", "Please tick the 18+ or parent box first.")); age.focus(); return; } try { localStorage.setItem(PEND, JSON.stringify({ course, at: Date.now() })); } catch (x) {} });
+        mail.addEventListener("click", (e) => { if (!tickOk()) { e.preventDefault(); return; } if (!age.checked) { e.preventDefault(); say(T("請先剔 18 歲或家長嗰格。", "Please tick the 18+ or parent box first.")); age.focus(); return; } try { localStorage.setItem(PEND, JSON.stringify({ course, at: Date.now(), ...extra(), lang: o.lang })); } catch (x) {} });
         g.addEventListener("click", async () => {
+          if (!tickOk()) return;
           if (!age.checked) { say(T("請先剔 18 歲或家長嗰格。", "Please tick the 18+ or parent box first.")); age.focus(); return; }
           g.disabled = true;
           try {
@@ -273,10 +300,13 @@
     if (!p || !p.course || Date.now() - p.at > 86400000) return;
     if (!(await idToken())) return;
     try {
-      const r = await call("/enrol", { method: "POST", body: { course: p.course, return: location.href } });
+      const r = await call("/enrol", { method: "POST", body: { course: p.course, return: location.href, ...(p.consent !== undefined ? { consent: p.consent } : {}), ...(p.code ? { code: p.code } : {}), ...(p.lang ? { lang: p.lang } : {}) } });
       try { localStorage.removeItem(PEND); } catch (e) {}
       if (r.checkout_url) { location.href = r.checkout_url; return; }
       meCache = null; window.dispatchEvent(new CustomEvent("jaemipay", { detail: { ...(await JaemiPay.me(true)), enrolled: p.course } }));
-    } catch (e) { if (e.code !== "verify_email") try { localStorage.removeItem(PEND); } catch (x) {} }
+    } catch (e) {
+      if (e.code !== "verify_email") try { localStorage.removeItem(PEND); } catch (x) {}
+      if (e.code === "consent_needed" || e.code === "bad_code") JaemiPay.enrol(p.course, { lang: p.lang }); // show the sheet again to fix it
+    }
   })();
 })();

@@ -317,7 +317,7 @@
       $("#oList").innerHTML = `<p class="note">${r.total} sale${r.total === 1 ? "" : "s"}${r.total > 200 ? ", newest 200 shown" : ""}</p>` + table([
         { h: "When", f: (o) => esc(dt(o.created)) }, { h: "Who", f: (o) => esc(o.email || o.uid) }, { h: "What", f: (o) => esc(prodName(o.product)) },
         { h: "Paid", num: 1, f: (o) => esc(money(o.total, o.currency)) + (o.discount ? `<br><span class="note">−${esc(money(o.discount, o.currency))} code</span>` : "") },
-        { h: "Refunded", num: 1, f: (o) => o.refunded ? esc(money(o.refunded, o.currency)) : "" }, { h: "Status", f: (o) => statusPill(o.status) + (o.dispute ? " " + statusPill("dispute " + o.dispute) : "") }], r.orders, true);
+        { h: "Refunded", num: 1, f: (o) => o.refunded ? esc(money(o.refunded, o.currency)) : "" }, { h: "Status", f: (o) => statusPill(o.status) + (o.dispute ? " " + statusPill("dispute " + o.dispute) : "") + (o.test ? ' <span class="pill" style="background:#fde68a;color:#78350f">TEST, no money</span>' : "") }], r.orders, true);
       bindRows(r.orders, (o) => openOrder(o.id));
     };
     $("#oF").onsubmit = busy($("#oF button"), load);
@@ -333,7 +333,7 @@
 
   async function openOrder(id) {
     const x = await call("GET", "/admin/orders/" + encodeURIComponent(id)), o = x.order, left = o.total - o.refunded;
-    drawer(`<h2>${esc(prodName(o.product))} · ${statusPill(o.status)}</h2>
+    drawer(`<h2>${esc(prodName(o.product))} · ${statusPill(o.status)}${o.test ? ' <span class="pill" style="background:#fde68a;color:#78350f">TEST, no money</span>' : ""}</h2>
       <div class="card"><div class="row">
         <div><span class="note">Who</span><br><a href="#customers/${encodeURIComponent(o.email || o.uid)}">${esc(o.email || o.uid)}</a></div>
         <div><span class="note">Paid</span><br><b>${esc(money(o.total, o.currency))}</b>${o.discount ? `<br><span class="note">price ${esc(money(o.subtotal, o.currency))}, code −${esc(money(o.discount, o.currency))}</span>` : ""}</div>
@@ -388,7 +388,7 @@
         <h3>Can open now</h3>${acc.length ? acc.map(([k, v]) => `<div class="access"><b>${esc(courseName(k))}</b> <span class="note">${esc(srcName(v.source))}${v.expires ? " · until " + esc(day(v.expires)) : " · for good"}</span> ${can("access") ? `<button class="ghost small" data-rv="${esc(k)}">Take away</button>` : ""}</div>`).join("") : `<p class="note">Nothing yet.</p>`}
         <div class="access"><b>Reviewer</b> ${rv ? statusPill("on") + ` <span class="note">can type answers instead of speaking</span>` : statusPill("off")} ${can("access") ? `<button class="ghost small" id="revT">${rv ? "Turn off" : "Turn on"}</button>` : ""}</div>
         ${can("access") ? `<div class="btns"><button class="ghost small" id="cGive">🎁 Give more access</button></div>` : ""}
-        <h3>Sales</h3>${table([{ h: "When", f: (o) => esc(dt(o.created)) }, { h: "What", f: (o) => esc(prodName(o.product)) }, { h: "Paid", num: 1, f: (o) => esc(money(o.total, o.currency)) }, { h: "Status", f: (o) => statusPill(o.status) }], c.orders, true)}
+        <h3>Sales</h3>${table([{ h: "When", f: (o) => esc(dt(o.created)) }, { h: "What", f: (o) => esc(prodName(o.product)) }, { h: "Paid", num: 1, f: (o) => esc(money(o.total, o.currency)) }, { h: "Status", f: (o) => statusPill(o.status) + (o.test ? ' <span class="pill" style="background:#fde68a;color:#78350f">TEST, no money</span>' : "") }], c.orders, true)}
         <h3>What they've used</h3>${(c.usage || []).length ? table([{ h: "When", f: (u) => esc(dt(u.at)) }, { h: "Course", f: (u) => esc(courseName(u.course)) }, { h: "What", f: (u) => u.kind === "mock" ? "Full mock exam" : "Paid lesson " + esc(u.item) }], c.usage) : `<p class="note">No paid lessons opened or full mocks finished yet.</p>`}
         <details><summary>All access records and history</summary>
           ${table([{ h: "Course", f: (e) => esc(courseName(e.course)) }, { h: "How", f: (e) => esc(srcName(e.source)) }, { h: "Given", f: (e) => esc(day(e.granted)) }, { h: "Ends", f: (e) => esc(e.expires ? day(e.expires) : "never") }, { h: "State", f: (e) => e.revoked ? statusPill("taken away") : e.suspended ? statusPill("on hold") : e.uid ? statusPill("active") : statusPill("waiting for sign-up") }, { h: "Note", k: "note" }], c.ents)}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Course terms (draft) | Jaemi Space Education</title>
+<style>
+:root{--navy:#0B1638;--mint:#5BE49B;--ink:#1e293b;--muted:#475569;--line:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans HK",sans-serif;color:var(--ink);background:#fff}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:30px;line-height:1.2;color:var(--navy);margin:8px 0 6px}
+h2{font-size:20px;color:var(--navy);margin:30px 0 8px}
+p,li{color:var(--ink)}
+.draft{background:#fef3c7;border:1.5px solid #f59e0b;color:#78350f;border-radius:12px;padding:12px 14px;font-weight:600;margin:14px 0}
+.todo{background:#fee2e2;color:#991b1b;border-radius:6px;padding:1px 6px;font-weight:600}
+.zh{background:#f1f5f9;border-radius:12px;padding:12px 16px;margin-top:10px}
+.small{color:var(--muted);font-size:14px}
+#totop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:48px;height:48px;border-radius:999px;background:var(--navy);color:#fff;border:2px solid var(--mint);font-size:22px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(11,22,56,.35);display:none;padding:0}
+#totop.show{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<header><a href="/education/">Jaemi Space Education</a></header>
+<main>
+<h1>Course terms</h1>
+<p class="small">For paid online courses, starting with the B1 Speaking Course. Draft, 23 December 2026.</p>
+<div class="draft">DRAFT for testing. These terms are not final yet. The trader's name and postal address are still to come, and no real sales happen until they are added.</div>
+
+<h2>1. Who we are</h2>
+<p>Jaemi Space ("we", "us") sells online courses at jaemispace.com.</p>
+<p>Trader: <span class="todo">full name: to come</span>, trading as Jaemi Space. Postal address: <span class="todo">to come</span>. Contact: <span class="todo">support email: to come</span>.</p>
+
+<h2>2. What you buy</h2>
+<p>A paid course is digital content: online lessons, practice and mock exams on jaemispace.com, used with your Jaemi Member account. The course page says what it includes and the price you pay. Prices are in pounds sterling. We are not VAT registered, so no VAT is added.</p>
+<p>A one-off purchase gives you access for as long as the course is offered, with no monthly fee. A course bought with a gift or promo code works the same way.</p>
+
+<h2>3. Paying</h2>
+<p>Payments are handled by Stripe. We never see your full card number. After paying you get an email with your invoice, which also confirms what you agreed to in section 4.</p>
+
+<h2>4. Starting straight away and your 14-day right to cancel</h2>
+<p>By law you can usually cancel an online purchase within 14 days. With digital content you can ask for access to start straight away. Before paying, you tick a box to ask for this, and to say you understand that you lose the 14-day right to cancel once access starts (Consumer Contracts Regulations 2013). Access starts as soon as your payment goes through.</p>
+
+<h2>5. Our 5-day money-back promise</h2>
+<p>On top of the law, we offer our own promise. Within 5 days of buying, you can ask for a full refund if you have opened no more than 2 paid lessons and have not taken a full mock exam. If you get a refund, your access to that course ends. This promise does not apply after 5 days, or once you have used more than this.</p>
+
+<h2>6. If something is wrong</h2>
+<p>If the course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected, whatever sections 4 and 5 say. Contact us and we will fix it, or give you a full or part refund.</p>
+
+<h2>7. Fair use</h2>
+<p>Your account is for you only. Please don't share it, copy the course, or use scripts or bots. AI practice features have daily and monthly limits, shown in the course, so that they stay fair and affordable for everyone. We may suspend an account that is misused.</p>
+
+<h2>8. Changes</h2>
+<p>We may improve a course over time. We won't take away the main things you paid for. If a course has to close, we will tell you and offer a fair refund.</p>
+
+<h2>9. Law</h2>
+<p>These terms are governed by the law of England and Wales. You can also bring a claim in the courts of the UK nation where you live.</p>
+
+<div class="zh">
+<h2 lang="zh-HK">中文摘要</h2>
+<p lang="zh-HK">付款前你會剔選一格，要求即刻開始使用課程，並確認一開始使用就會失去法定嘅 14 日取消權。另外我哋有自己嘅 5 日退款保證：買咗 5 日內、開咗唔多過 2 堂付費課堂，而且未做過完整模擬考試，可以申請全數退款，退款後課程會停止開放。如果課程有問題或者唔符合描述，你喺《2015 年消費者權利法》下嘅權利不受影響。以英文版本為準。</p>
+</div>
+</main>
+<button id="totop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+(function(){var b=document.getElementById("totop");addEventListener("scroll",function(){b.classList.toggle("show",scrollY>400)},{passive:true});b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})})})();
+</script>
+</body>
+</html>
