@@ -239,6 +239,12 @@ export class Ledger {
   // Has this member paid real money (not a test order) for this course and not been fully refunded?
   liveOrderFor(a) { return !!this.one("SELECT 1 x FROM orders WHERE uid = ? AND test = 0 AND status != 'refunded' AND (',' || courses || ',') LIKE ?", String(a.uid || ""), "%," + String(a.course || "") + ",%"); }
 
+  clearTestAccess(a) {
+    const n = this.run("UPDATE ents SET revoked = ?, note = COALESCE(note,'') || ' | revoked: test access cleared' WHERE revoked IS NULL AND source IN (SELECT 'order:' || id FROM orders WHERE test = 1)", this.t());
+    this._log(a.actor, "uat.cleared", "test access", { rows: n }, { ip: a.ip });
+    return { ok: true, removed: n };
+  }
+
   revoke(a) {
     const courses = asList(a.courses); if (!courses.length) throw bad("bad_courses", "courses: e.g. [\"b1\"].");
     const email = a.email ? String(a.email).toLowerCase().trim() : null;
