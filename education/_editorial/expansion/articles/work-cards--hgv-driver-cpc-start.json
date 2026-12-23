@@ -1,0 +1,225 @@
+{
+ "id": "hgv-driver-cpc-start",
+ "category": "work-cards",
+ "slug": "hgv-driver-cpc-start",
+ "intent": "Start the route to an HGV lorry licence and Driver CPC qualification",
+ "jurisdiction": [
+  "England",
+  "Wales",
+  "Scotland"
+ ],
+ "goal": "Choose the lorry category, get provisional entitlement, pass the four CPC parts and plan renewal",
+ "modified": "2026-12-23",
+ "author": "Jaemi N.",
+ "sources": [
+  {
+   "id": "hgv-driver-cpc-s1",
+   "title": "Fees",
+   "url": "https://www.gov.uk/become-lorry-bus-driver/fees",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s2",
+   "title": "How much training you need to do",
+   "url": "https://www.gov.uk/driver-cpc-training/how-much-training-you-need-to-do",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s3",
+   "title": "Driving licence categories",
+   "url": "https://www.gov.uk/driving-licence-categories",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s4",
+   "title": "Getting qualified",
+   "url": "https://www.gov.uk/become-lorry-bus-driver/getting-qualified",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s5",
+   "title": "Applying for a bus or lorry provisional entitlement",
+   "url": "https://www.gov.uk/become-lorry-bus-driver/applying-for-a-bus-or-lorry-provisional-entitlement",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s6",
+   "title": "Overview",
+   "url": "https://www.gov.uk/training-hgv/overview",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s7",
+   "title": "After youve qualified",
+   "url": "https://www.gov.uk/become-lorry-bus-driver/after-youve-qualified",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s8",
+   "title": "When to take training",
+   "url": "https://www.gov.uk/driver-cpc-training/when-to-take-training",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s9",
+   "title": "Check your driver cpc periodic training hours",
+   "url": "https://www.gov.uk/check-your-driver-cpc-periodic-training-hours",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s10",
+   "title": "Finding training courses",
+   "url": "https://www.gov.uk/driver-cpc-training/finding-training-courses",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s11",
+   "title": "Getting your driver cpc card",
+   "url": "https://www.gov.uk/driver-cpc-training/getting-your-driver-cpc-card",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s12",
+   "title": "Requalifying",
+   "url": "https://www.gov.uk/become-lorry-bus-driver/requalifying",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s13",
+   "title": "Driver cpc exemptions examples",
+   "url": "https://www.gov.uk/guidance/driver-cpc-exemptions-examples",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s14",
+   "title": "Cpc new professional lorry bus and coach drivers",
+   "url": "https://www.nidirect.gov.uk/articles/cpc-new-professional-lorry-bus-and-coach-drivers",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "hgv-driver-cpc-s15",
+   "title": "International and national driver cpc",
+   "url": "https://www.nidirect.gov.uk/articles/international-and-national-driver-cpc",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  }
+ ],
+ "claim_ids": [],
+ "locales": {
+  "en": {
+   "title": "Become an HGV driver: licence and Driver CPC",
+   "description": "Find the right lorry licence, apply for medical and provisional entitlement, budget for tests and keep Driver CPC valid in Great Britain and Northern Ireland.",
+   "h1": "Become an HGV driver: licence and Driver CPC",
+   "lead": "For normal paid lorry driving, you need the correct vocational driving licence and the professional Driver Certificate of Professional Competence (Driver CPC). A first-time professional driver in Great Britain normally needs a full car licence, provisional lorry entitlement, a medical report and the Driver CPC qualifying tests. After qualifying, complete 35 hours of approved training every five years. These are two independent requirements: a valid lorry licence does not automatically give you permission to drive professionally. GOV.UK qualification route.",
+   "body_html": "<h2>Key facts at a glance</h2><ul><li>Licence category depends on permitted vehicle and trailer weight, not its appearance or the job title.</li><li>The GB provisional application is free; the medical examination and training are separate costs.</li><li>GB weekday test fees alone add up to £270 if you pass every component first time. That is not the price of a full training course. <a href=\"https://www.gov.uk/become-lorry-bus-driver/fees\">DVSA fee schedule</a>.</li><li>International CPC training covers professional driving in the UK and Europe. National CPC is limited to domestic UK work.</li><li>The normal renewal is 35 hours per five-year cycle; verify your record before the card deadline. <a href=\"https://www.gov.uk/driver-cpc-training/how-much-training-you-need-to-do\">Training requirements</a>.</li></ul><h2>Who this is for</h2><p>Warehouse, van and delivery staff wanting to move into lorry work; career changers comparing funding and self-funded training; and experienced drivers who want to return after a break. The example process is for England, Scotland and Wales. Northern Ireland uses the DVA and has its own test and application information, explained below. An overseas vocational licence or immigration status may require separate checks.</p><h2>Step 1 — Start with the job, not the course</h2><p>Find three genuine vacancies in your commuting area. Note the licence category, whether they want experienced drivers, working pattern (night shifts, weekends, away overnight), employer training opportunities and whether you need to tow a trailer.</p><p>The GB <a href=\"https://www.gov.uk/driving-licence-categories\">official category guide</a> distinguishes:</p><ol><li>C1: vehicles from 3.5 to 7.5 tonnes maximum authorised mass (MAM), with a trailer up to 750 kg.</li><li>C1E: C1 vehicle with a heavier trailer, combined authorised maximum 12 tonnes.</li><li>C: vehicles above 3.5 tonnes with a trailer up to 750 kg.</li><li>CE (C+E): category C vehicle with a trailer above 750 kg.</li></ol><p>C is the common rigid-lorry qualification; CE is relevant for articulated work. Do not assume a C1 certificate matches an articulated supermarket delivery vacancy. Check the category and any restrictions on your actual licence, not simply the date you passed your car test.</p><h2>Step 2 — Check your medical and apply</h2><p>The usual professional entry requirements are a full car licence and the official age/qualification conditions. GOV.UK describes the usual age as over 18, with exceptions; check the age and category details before paying a provider. <a href=\"https://www.gov.uk/become-lorry-bus-driver/getting-qualified\">Getting qualified</a>.</p><p>For GB, use the <a href=\"https://www.gov.uk/become-lorry-bus-driver/applying-for-a-bus-or-lorry-provisional-entitlement\">provisional entitlement instructions</a>. Get D2 (application) and D4 (doctor's report) forms at an appropriate Post Office. Ask your GP or a driver medical provider to complete D4; an optician may need to complete the eyesight section. The clinician may charge. Do not hide a medical issue from the examiner. If holding a paper licence, check the additional ID and photo requirements. Submit to DVLA using the address given on its instructions and keep a copy of your application.</p><p>DVLA's usual stated time is within three weeks after receipt, possibly longer if it needs to check health or personal details. Treat that as a planning estimate; do not book expensive non-refundable practical sessions on that assumption.</p><h2>Step 3 — Compare a full package</h2><p>The standard GB initial route is split into the following assessments; theory itself has two separately priced components.</p><table><thead><tr><th>Component</th><th>Published weekday test fee</th></tr></thead><tbody><tr><td>Part 1: multiple choice</td><td>£26</td></tr><tr><td>Part 1: hazard perception</td><td>£11</td></tr><tr><td>Part 2: case studies</td><td>£23</td></tr><tr><td>Part 3a: off-road exercises</td><td>£40</td></tr><tr><td>Part 3b: on-road driving</td><td>£115</td></tr><tr><td>Part 4: practical demonstration</td><td>£55</td></tr><tr><td>Total, all first-time passes</td><td>£270</td></tr></tbody></table><p><a href=\"https://www.gov.uk/become-lorry-bus-driver/fees\">Official GB fee table</a> checked 23 December 2026. Part 3b rises to £141 at evenings/weekends/bank holidays and Part 4 to £63, taking the corresponding total to £304. Medical costs, lessons, training vehicle hire, retests and travel are not included. Review current fees when booking and ask what happens if a test or course is rescheduled.</p><p>Before committing, ask for this written quote:</p><blockquote><p>“I'm applying for category CE for paid work. Please confirm the full course price, the tests included, whether the lorry is provided at each practical test, the cost of a failed-test retake and extra driving hours, your earliest training and test dates, and what I pay if DVLA medical clearance takes longer.”</p></blockquote><p>Check whether an employer will pay or contribute, rather than assuming any public funding or job guarantee. Compare <a href=\"https://www.gov.uk/training-hgv/overview\">official guidance on HGV training options</a> before signing finance or a repayment clause.</p><h2>Step 4 — Check what you can do before accepting shifts</h2><p>After passing the applicable initial qualifying assessments, make sure the vocational entitlement has actually been added to your licence. The Driver Qualification Card (DQC) evidences your professional qualification. Normally it is sent to your registered driving-licence address. GOV.UK allows driving while waiting for the card after passing the tests; for requalification through training, the provider must have recorded it. Once received, carry it when driving professionally. <a href=\"https://www.gov.uk/become-lorry-bus-driver/after-youve-qualified\">After you qualify</a>. Ask the transport manager about digital tachograph card, drivers' hours, vehicle checks, induction and the exact employer's restrictions. These are not replaced by CPC.</p><h2>Step 5 — Choose a renewal that fits the work</h2><p>Every five years complete 35 hours of approved periodic training before your DQC deadline. If your card lists two deadlines, use the earlier one. <a href=\"https://www.gov.uk/driver-cpc-training/when-to-take-training\">Training deadline</a>. UK-only work can use all National courses or a mixture; driving professionally in Europe requires 35 International hours. National-only cards are marked domestic UK only. You can choose to exclude National hours from your total on the <a href=\"https://www.gov.uk/check-your-driver-cpc-periodic-training-hours\">official training-hours service</a> before renewal. Once International hours have counted towards a National card, they cannot be reused towards an International card. <a href=\"https://www.gov.uk/driver-cpc-training/how-much-training-you-need-to-do\">International/National rules</a>.</p><p>Choose <a href=\"https://www.gov.uk/driver-cpc-training/finding-training-courses\">approved course providers and format</a>: International courses are at least seven hours, National at least three hours 30 minutes. A maximum of 12 hours of e-learning counts towards all 35. Don't repeat identical modules without good reason; hours can be cancelled. Provider fees vary. After training, check the online record. Providers must enter training within five working days. If your card doesn't arrive within 20 days of its due arrival, contact DVSA. <a href=\"https://www.gov.uk/driver-cpc-training/getting-your-driver-cpc-card\">DQC guidance</a>.</p><h2>Step 6 — Returning drivers and narrow exemptions</h2><p>Don't apply from scratch if you qualified previously. The <a href=\"https://www.gov.uk/become-lorry-bus-driver/requalifying\">returning-driver route</a> depends on when you gained the licence and whether you previously held CPC. For HGV entitlement before 10 September 2009, routes differ according to whether you previously held CPC. For later entitlement you normally need periodic training. GB guidance describes a Return to Driving course for CPC expired less than two years: eligible drivers complete seven hours and may resume UK work after recorded training, followed by 28 more hours within 12 months. If your card has not expired or expired fewer than 60 days ago, GOV.UK says the seven hours are recorded as International training; check your exact eligibility and record before accepting a shift. European work still requires 35 International hours. Do not drive on an expired qualification unless your requalification has actually taken effect.</p><p>Exceptions depend on the journey, not a broad job label. A private move carrying your own possessions may qualify. Driving with tools you use at work may qualify when driving is not your main activity (under 30% of rolling monthly working time). Specific solo empty-vehicle journeys within a 62-mile radius and some pre-booked official vehicle-test trips qualify under conditions. Simply delivering materials for other people, even occasionally, is not automatically exempt. <a href=\"https://www.gov.uk/guidance/driver-cpc-exemptions-examples\">DVSA exemption examples</a>. For an uncertain job, give the authority the vehicle category, journey purpose, cargo/passengers and estimated work hours; ask for guidance before driving.</p><h3>Northern Ireland</h3><p>Start with <a href=\"https://www.nidirect.gov.uk/articles/cpc-new-professional-lorry-bus-and-coach-drivers\">nidirect initial CPC route</a>. NI describes four initial CPC parts rather than GB's separately listed 3a/3b. NI also requires 35 training hours per five years and has National and International routes. Its <a href=\"https://www.nidirect.gov.uk/articles/international-and-national-driver-cpc\">returning-driver information</a> specifies expiry more than 60 days ago but less than two years for the seven-hour return-to-driving route. Do not assume GB's recent-expiry description applies: check with DVA about your dates. NI–Republic of Ireland cross-border commercial work requires International CPC, not UK-only National CPC.</p><h2>Worked example (fictional)</h2><p>Nadia is a full-time warehouse worker looking at a CE job in six months. She records category CE on her target vacancy, asks whether the depot pays towards training, compares two itemised providers and secures confirmed provisional entitlement before scheduling practical training. Once she qualifies, she stores the DQC deadline in her calendar. She works domestically for now but hopes to drive to France, so she chooses International periodic training instead of counting National courses towards renewal. A possible plan is five distinct approved seven-hour courses spread across five years, rather than all 35 in the last week. The dates are planning suggestions, not legal extensions.</p><h2>Common mistakes</h2><ol><li>Buying a C1 package because it is cheap when vacancies require CE.</li><li>Treating a provisional permit or course completion email as professional entitlement.</li><li>Paying for a package without an itemised price or retake policy.</li><li>Assuming all online CPC hours qualify.</li><li>Accepting cross-border jobs using UK-only National CPC or expired cards.</li></ol><h2>Before-you-start checklist</h2><ol><li>[ ] Three suitable vacancies and exact licence category.</li><li>[ ] Medical/provisional eligibility checked with official authority.</li><li>[ ] Written quotes, test dates, transport and retake budget.</li><li>[ ] Employer funding/repayment terms confirmed if applicable.</li><li>[ ] Final licence entitlement, DQC and tachograph requirements verified.</li><li>[ ] Renewal deadline and remaining CPC hours entered into calendar.</li></ol><p>Useful English: provisional entitlement = permission to learn in that category; rigid lorry = single-body lorry; articulated lorry = tractor and trailer; DQC = evidence of Driver CPC; periodic training = ongoing qualification training; tachograph = driver activity recording equipment.</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\">Does this job really need a licence?</a></li><li><a href=\"/education/topics/work-cards/cscs-card-hse-test/\">CSCS card and the HS&amp;E test, explained</a></li><li><a href=\"/education/topics/work-cards/prove-right-to-work-share-code/\">Prove your right to work: give the employer the right evidence</a></li></ul>",
+   "faqs": [
+    {
+     "q": "Is Driver CPC the same as a category C licence?",
+     "a": "No. One concerns professional qualification; the other concerns the type of vehicle you may drive."
+    },
+    {
+     "q": "Do I renew CPC by passing the car theory test again?",
+     "a": "No. Normal ongoing qualification is 35 approved hours in each five-year cycle. Renewal."
+    },
+    {
+     "q": "Can UK-only CPC be used for paid European journeys?",
+     "a": "Not National CPC. Complete the International requirements first."
+    },
+    {
+     "q": "Must I pay all £270 before training?",
+     "a": "No universal package payment arrangement. £270 is the sum of currently published GB weekday individual test charges; compare your provider's quote."
+    },
+    {
+     "q": "Does a CPC exemption apply if I only drive once weekly?",
+     "a": "Not automatically. Confirm your journey and work activity against the official exemptions. Next: check the requirements for your exact target job using Jaemi's licence checklist and confirm eligibility with the relevant licensing authority."
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+     "label": "Does this job really need a licence?"
+    },
+    {
+     "path": "topics/work-cards/cscs-card-hse-test/",
+     "label": "CSCS card and the HS&E test, explained"
+    },
+    {
+     "path": "topics/work-cards/prove-right-to-work-share-code/",
+     "label": "Prove your right to work: give the employer the right evidence"
+    }
+   ]
+  },
+  "zh": {
+   "title": "英國貨車司機入行：HGV 車牌與 Driver CPC",
+   "description": "由揀 C／CE 車牌、體檢及考試費用，到 Driver CPC 每五年進修及重返行業，逐步了解英國貨車司機入行。",
+   "h1": "英國貨車司機入行：HGV 車牌與 Driver CPC",
+   "lead": "想以揸貨車為職業，一般要有正確嘅商用車類別駕駛資格，以及 Driver CPC（司機專業能力證明）。GB 新入行人士一般需要正式私家車牌、臨時貨車駕駛資格、體檢及指定考試；合資格後，每五年要完成 35 小時認可進修。正式貨車牌同 Driver CPC 係兩件事，有車牌未必可以出車做專業有償工作。政府入行指南。",
+   "body_html": "<h2>重點一覽</h2><ul><li>揀車牌要按車輛及拖架嘅核准重量，唔係淨睇招聘寫「貨車司機」。</li><li>GB 臨時牌申請免費，但體檢、訓練、考試有其他成本。</li><li>假設全部考試一次過合格，GB 平日官方考試費合計 £270，未計駕駛課程及其他支出。<a href=\"https://www.gov.uk/become-lorry-bus-driver/fees\">官方費用表</a>。</li><li>國際版 International CPC 可供英國及歐洲專業駕駛；National CPC 只適用英國境內工作。</li><li>一般每五年完成 35 小時進修，唔好等最後一星期先報班。<a href=\"https://www.gov.uk/driver-cpc-training/how-much-training-you-need-to-do\">進修規則</a>。</li></ul><h2>適合邊類人士？</h2><p>倉務、送貨 Van 仔司機想升級貨車牌；轉行人士想比較僱主資助同自費；以前做過司機而家想重返行業。本文主要講 GB，北愛用 DVA 另有考試及申請程序。外國車牌轉換同在英國工作權係另外嘅核查，唔可以單靠報讀貨車牌判定。</p><h2>第一步：先揀目標工作，再決定考邊個類別</h2><p>喺自己可以返到工嘅地區搵三個真實職位，寫低各個要求：牌照類別、要幾多經驗、輪班／夜班、會否過夜、需唔需要拖貨架及公司有冇培訓。</p><p>按 <a href=\"https://www.gov.uk/driving-licence-categories\">GB 官方車牌類別</a>：</p><ul><li>C1：最大核准重量介乎 3.5 至 7.5 噸，拖架最多 750 公斤。</li><li>C1E：C1 貨車連較重拖架，合計最大核准重量最多 12 噸。</li><li>C：3.5 噸以上貨車，拖架最多 750 公斤。</li><li>CE／C+E：C 類貨車連超過 750 公斤嘅拖架。</li></ul><p>一般一體式大型貨車可能要求 C，掛接貨櫃車就要睇 CE。唔好見課程廣告寫住「lorry licence」就畀錢，要對照職位、自己車牌類別同限制代碼。</p><h2>第二步：體檢同臨時資格</h2><p>通常需有正式私家車牌，符合官方年齡條件及專業資格；GOV.UK 說明一般為超過 18 歲，但有例外，報班前睇清楚目標車種類別同年齡。<a href=\"https://www.gov.uk/become-lorry-bus-driver/getting-qualified\">官方要求</a>。</p><p>GB <a href=\"https://www.gov.uk/become-lorry-bus-driver/applying-for-a-bus-or-lorry-provisional-entitlement\">臨時資格申請</a> 要填 D2 同 D4 表格。可到有 DVLA 服務嘅郵局攞表。D2 係申請，D4 要醫生填體檢資料；視力部分可能需要驗眼師。醫生、驗眼師或專門司機體檢公司可以收費。健康疑問要如實申報，唔好瞞住。</p><p>按官方指引將表格同車牌寄 DVLA，冇申請費；持舊紙牌人士要核對額外相片同身份文件。保留副本及寄件紀錄。DVLA 網頁寫收到文件後通常三星期內收到車牌，健康或個人資料需要核查時可以更耐；未確認資格前，唔好急住交不可退款嘅訓練費。</p><h2>第三步：計真正入行成本</h2><table><thead><tr><th>GB 官方考試（平日）</th><th>費用</th></tr></thead><tbody><tr><td>Part 1 選擇題</td><td>£26</td></tr><tr><td>Part 1 危險感知</td><td>£11</td></tr><tr><td>Part 2 個案題</td><td>£23</td></tr><tr><td>Part 3a 離開公路嘅操作考核</td><td>£40</td></tr><tr><td>Part 3b 公路駕駛考核</td><td>£115</td></tr><tr><td>Part 4 實務示範</td><td>£55</td></tr><tr><td>全部一次合格</td><td>£270</td></tr></tbody></table><p><a href=\"https://www.gov.uk/become-lorry-bus-driver/fees\">官方費用表</a>（23 Dec 2026）。夜間、週末同銀行假日 Part 3b 係 £141，Part 4 係 £63，相應總額 £304。以上只有考試費，並唔包體檢、學車、考車用車、補考、交通；實際學校報價會唔同。</p><p>向培訓公司索取書面報價，例：</p><blockquote><p>“I'm applying for category CE for paid work. Please confirm the full course price, the tests included, whether the lorry is provided at each practical test, the cost of a failed-test retake and extra driving hours, your earliest training and test dates, and what I pay if DVLA medical clearance takes longer.”</p></blockquote><p>即係問清楚 CE 專業工作課程嘅總價、包咗邊幾個試、考試有冇車、肥佬補考及加鐘、確實考期，以及 DVLA 體檢審核延長時收費。向目標僱主問清楚有冇資助同離職賠償條款，唔好聽到有課程就當有免費資助或保證就業。先睇 <a href=\"https://www.gov.uk/training-hgv/overview\">政府貨車培訓選項</a>。</p><h2>第四步：合格後，未落場先查四樣嘢</h2><p>確認職業車牌類別確實加入正式紀錄、Driver CPC 進修／初次考試資格有效、收到 DQC（Driver Qualification Card）後專業工作時要帶住。官方容許部分已通過考試正在等待卡到達人士駕駛；用進修重獲資格而等卡，就要確保培訓機構已正式提交紀錄。<a href=\"https://www.gov.uk/become-lorry-bus-driver/after-youve-qualified\">合資格後指引</a>。卡會寄去駕駛執照登記地址，先更新地址。另問運輸經理 digital tachograph card、司機工時、車輛出車前檢查及公司入職訓練，唔係有 CPC 就省略呢啲。</p><h2>第五步：每五年 35 小時，揀岩續證路線</h2><p>到 DQC 截止日前完成 35 小時認可進修。如果同一張卡有兩個截止日（貨車及巴士）以最早嗰個為準。<a href=\"https://www.gov.uk/driver-cpc-training/when-to-take-training\">期限</a>。</p><ul><li>只在 UK 專業揸車：35 小時 National 或 National 加 International 混合課程。</li><li>UK 兼歐洲專業揸車：要 35 小時 International 課程；混合跨國／國內課程申領 National 卡就唔可以做歐洲專業工作。</li><li>可用 <a href=\"https://www.gov.uk/check-your-driver-cpc-periodic-training-hours\">進修紀錄網頁</a> 選擇唔計 National 課程入總時數。International 時數已經用作 National 卡後，唔可以再重用嚟攞 International 卡。<a href=\"https://www.gov.uk/driver-cpc-training/how-much-training-you-need-to-do\">兩款 CPC 詳情</a>。</li></ul><p>搵 <a href=\"https://www.gov.uk/driver-cpc-training/finding-training-courses\">認可課程</a>。International 每班最少 7 小時，National 最少 3.5 小時，總共 35 小時入面最多 12 小時 e-learning。唔好無合理理由重複相同課程，DVSA 可以取消時數。供應商自己定價，問清楚先報。課程後五個工作天內供應商要紀錄時數；用官方服務對數，如果卡應到日期後 20 日仍未收到，聯絡 DVSA。<a href=\"https://www.gov.uk/driver-cpc-training/getting-your-driver-cpc-card\">卡片指引</a>。</p><h2>第六步：以前有牌，以及豁免情況</h2><p>返行頭先睇 <a href=\"https://www.gov.uk/become-lorry-bus-driver/requalifying\">返職資格</a>，2009 年 9 月 10 日前領取貨車牌人士，攞過 CPC 同未攞過嘅方法唔同。之後領取貨車牌一般需補足進修。GB 政府指引列明 CPC 過期少於兩年，可按資格參加七小時 Return to Driving 課程；符合條件及紀錄成功後先可復工，再於 12 個月內完成另外 28 小時。對於未過期或過期少於 60 日，政府說明七小時會記入 International 進修時數；向 DVSA 確認自己狀況及牌照紀錄先接更。要去歐洲依然要完成全部 35 小時 International。</p><p>CPC 豁免按實際行程決定：例如純私人搬屋、自用工作工具材料運送而駕駛低於滾動每月工時 30%、或符合 62 英里範圍等全部要求嘅空車單人行程，以及指定正式預約驗車行程等。偶然幫公司送貨畀其他人唔等於豁免。請按 <a href=\"https://www.gov.uk/guidance/driver-cpc-exemptions-examples\">政府詳細豁免例子</a> 核對車輛用途、貨物或乘客、工時及每次行程；不確定就問主管部門，唔好試揸一轉先。</p><h3>北愛爾蘭</h3><p>由 <a href=\"https://www.nidirect.gov.uk/articles/cpc-new-professional-lorry-bus-and-coach-drivers\">nidirect 新司機 CPC</a> 開始，官方列四部分初次考核，唔好照搬 GB 3a／3b 分開嘅考試安排；每五年亦要 35 小時進修。北愛 <a href=\"https://www.nidirect.gov.uk/articles/international-and-national-driver-cpc\">Return to Driving 指引</a> 列明過期多於 60 日而少於兩年先適用七小時復工路線。GB 官網描述有別，按自己卡片日期向 DVA 確認。北愛去愛爾蘭共和國係跨境路線，唔可以只持 National CPC 做專業駕駛。</p><h2>虛構例子</h2><p>倉務員 Nadia 希望半年後入行揸掛櫃車。先核對招聘 CE 要求，問公司資助及培訓條款，再比較兩間公司逐項報價，確認臨時資格有效後安排實操。合格後將 DQC 截止日加落行事曆。現時只喺 UK 揸車，但將來想去法國，所以計劃五年分開五個不同主題、每個七小時嘅認可 International 課程，而唔係最後一週谷晒 35 小時。呢個係個人規劃例子，唔係法定延期。</p><h2>常見錯誤</h2><ol><li>買咗平嘅 C1 課程，但招聘要 CE。</li><li>誤當臨時資格或課程合格電郵就可以接有償駕駛工作。</li><li>報價冇逐項列考試、補考、考試用車。</li><li>以為所有網上培訓都計入 CPC 時數。</li><li>拿住 National CPC 或過期專業資格就接跨境工作。</li></ol><h2>入行前剔選清單</h2><ol><li>[ ] 目標三個職位同車牌類別。</li><li>[ ] 體檢及臨時資格已核對。</li><li>[ ] 書面總報價、考試日期、交通同補考預算。</li><li>[ ] 如有資助，確認離職等附帶條款。</li><li>[ ] 正式駕駛資格、DQC、tachograph 要求已確認。</li><li>[ ] 設定續證提醒，定期核查尚欠 CPC 時數。</li></ol><p>實用英文：provisional entitlement（臨時學車資格）；rigid lorry（一體式貨車）；articulated lorry（掛接車）；DQC（專業資格卡）；periodic training（定期進修）；tachograph（司機活動記錄設備）。</p><p>下一步：用 <a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\">Jaemi 工作牌照核對指南</a> 同官方申請機構確認目標工作資格。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\">呢份工真係要牌照？</a></li><li><a href=\"/education/zh/topics/work-cards/cscs-card-hse-test/\">CSCS 地盤卡同 HS&amp;E 考試全攻略</a></li><li><a href=\"/education/zh/topics/work-cards/prove-right-to-work-share-code/\">證明英國工作權：share code點交、僱主點查？</a></li></ul>",
+   "faqs": [
+    {
+     "q": "C 車牌同 Driver CPC 係咪一樣？",
+     "a": "唔係；C 係車種資格，CPC 係專業駕駛資格。"
+    },
+    {
+     "q": "每五年要重考私家車理論試？",
+     "a": "唔係；一般完成每五年 35 小時認可進修。續證指引。"
+    },
+    {
+     "q": "National CPC 可以接歐洲路線？",
+     "a": "唔得，要先符合 International 要求。"
+    },
+    {
+     "q": "未報班要一次交晒 £270？",
+     "a": "£270 係目前 GB 各項平日官方考試費嘅合計；培訓公司付款方式不同，問清楚逐項書面報價。"
+    },
+    {
+     "q": "每星期只揸一次就豁免？",
+     "a": "唔一定。按 官方豁免例子 核對用途、工時及實際行程。"
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+     "label": "呢份工真係要牌照？"
+    },
+    {
+     "path": "topics/work-cards/cscs-card-hse-test/",
+     "label": "CSCS 地盤卡同 HS&E 考試全攻略"
+    },
+    {
+     "path": "topics/work-cards/prove-right-to-work-share-code/",
+     "label": "證明英國工作權：share code點交、僱主點查？"
+    }
+   ]
+  }
+ }
+}

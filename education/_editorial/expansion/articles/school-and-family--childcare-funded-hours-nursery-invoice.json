@@ -1,0 +1,202 @@
+{
+ "id": "childcare-funded-hours-nursery-invoice",
+ "category": "school-and-family",
+ "slug": "childcare-funded-hours-nursery-invoice",
+ "intent": "Check funded childcare eligibility, code deadlines and the nursery invoice in England",
+ "jurisdiction": [
+  "England",
+  "Scotland",
+  "Wales",
+  "Northern Ireland"
+ ],
+ "goal": "Apply on time, keep the code valid and check that funded hours and paid extras are itemised",
+ "modified": "2026-12-23",
+ "author": "Jaemi N.",
+ "sources": [
+  {
+   "id": "childcare-fund-s1",
+   "title": "When to apply",
+   "url": "https://www.gov.uk/free-childcare-if-working/when-to-apply",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s2",
+   "title": "Check youre eligible",
+   "url": "https://www.gov.uk/free-childcare-if-working/check-youre-eligible",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s3",
+   "title": "Free childcare and education for 3 to 4 year olds",
+   "url": "https://www.gov.uk/help-with-childcare-costs/free-childcare-and-education-for-3-to-4-year-olds",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s4",
+   "title": "Early learning for 2 year olds for families with no recourse to public funds assessing eligibility",
+   "url": "https://www.gov.uk/government/publications/early-years-entitlements-for-foster-children-and-nrpf-families/early-learning-for-2-year-olds-for-families-with-no-recourse-to-public-funds-assessing-eligibility",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s5",
+   "title": "Apply for free childcare if youre working",
+   "url": "https://www.gov.uk/free-childcare-if-working/apply-for-free-childcare-if-youre-working",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s6",
+   "title": "After applying",
+   "url": "https://www.gov.uk/free-childcare-if-working/after-applying",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s7",
+   "title": "Early education and childcare valid from 1 april 2026",
+   "url": "https://www.gov.uk/government/publications/early-education-and-childcare--2/early-education-and-childcare-valid-from-1-april-2026",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s8",
+   "title": "Early learning and childcare",
+   "url": "https://www.gov.scot/policies/early-education-and-care/early-learning-and-childcare/",
+   "authority": "gov.scot",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s9",
+   "title": "Get 30 hours childcare 3 and 4 year olds",
+   "url": "https://www.gov.wales/get-30-hours-childcare-3-and-4-year-olds",
+   "authority": "gov.wales",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s10",
+   "title": "Eligibility",
+   "url": "https://www.gov.wales/get-30-hours-childcare-3-and-4-year-olds/eligibility",
+   "authority": "gov.wales",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s11",
+   "title": "Expansion government funded childcare advice parents",
+   "url": "https://www.gov.wales/expansion-government-funded-childcare-advice-parents",
+   "authority": "gov.wales",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "childcare-fund-s12",
+   "title": "Applying funded pre school place 202728",
+   "url": "https://www.education-ni.gov.uk/articles/applying-funded-pre-school-place-202728",
+   "authority": "education-ni.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  }
+ ],
+ "claim_ids": [],
+ "locales": {
+  "en": {
+   "title": "Funded childcare: codes, deadlines and costs",
+   "description": "Check England's childcare eligibility, funding code deadlines, nursery charges and the alternatives in Scotland, Wales and Northern Ireland.",
+   "h1": "Funded childcare: codes, deadlines and costs",
+   "lead": "In England there are three different early-years funding routes: a working-parent offer from the term after age nine months, a separate offer for eligible two-year-olds, and the universal offer for all three- and four-year-olds. Pick the route first, then the nursery, then match the hours to your work timetable. A funding code is not a nursery reservation. Nor does a funded place necessarily mean the whole bill is zero.",
+   "body_html": "<p>Starting nursery in January? If your child already meets the age requirement, your working-parent code must be valid by 31 December before that term, and the provider should verify it. The exact start date depends on the setting. <a href=\"https://www.gov.uk/free-childcare-if-working/when-to-apply\">Official deadlines</a></p><h2>Key facts at a glance</h2><table><thead><tr><th>Your situation in England</th><th>What to check</th></tr></thead><tbody><tr><td>Your child is nine months to four years old; you and any partner meet the working-parent rules</td><td>30 hours a week for 38 weeks, normally beginning the following funding term</td></tr><tr><td>Your child is two and your family receives qualifying help, your child has a qualifying need, or an eligible applicable NRPF route</td><td>Separate 15-hour early learning offer; ask council</td></tr><tr><td>Your child is three or four</td><td>Universal 15 hours a week for 38 weeks from the following term, irrespective of parental employment</td></tr><tr><td>You need holiday coverage</td><td>Ask whether a provider stretches annual funding over more weeks</td></tr></tbody></table><p>Use the exact <a href=\"https://www.gov.uk/free-childcare-if-working/check-youre-eligible\">working-parent eligibility rules</a> and <a href=\"https://www.gov.uk/help-with-childcare-costs/free-childcare-and-education-for-3-to-4-year-olds\">universal three- and four-year-old route</a>. Do not add 30 and 15 together: for qualifying children the 30-hour total includes the universal or relevant early-learning entitlement where applicable.</p><h2>1. Check whether your family qualifies</h2><p>Have your child's date of birth and main residence, the work status of both parents where relevant, and a forecast of each parent's earnings. The working-parent route normally requires the equivalent of sixteen hours at the applicable minimum wage, averaged over the next three months. It does not require exactly sixteen scheduled hours. The GOV.UK page on 23 December lists these before-tax quarterly minimums: age 21+ £2,643.68; age 18–20 £2,256.80; under 18 or apprentice £1,664. Neither parent's expected adjusted net income can exceed £100,000 in the current tax year; it is an individual limit, not a household total. The official <a href=\"https://www.gov.uk/free-childcare-if-working/check-youre-eligible\">earnings rules</a> also cover fluctuations, new self-employment, some family leave and exceptions where a working parent's partner is unable to work. Use current rates when applying; do not budget solely on yesterday's payslip.</p><h2>2. Check immigration status without assuming</h2><p>For the working-parent application, both parents where applicable must have a National Insurance number. The applying parent also needs British or Irish citizenship, settled or pre-settled status (or an application awaiting decision), or permission to access public funds. Check your eVisa's actual conditions and <a href=\"https://www.gov.uk/free-childcare-if-working/check-youre-eligible\">official eligibility</a>; a right to work on a visa alone does not establish access to this offer. If one partner meets the status rules and the other does not, discuss who should apply, with both parents' work/income still assessed as applicable. Do not choose whichever person has the lower income.</p><p>If the single parent or both parents have no recourse to public funds (NRPF), the council may have a separate route for a two-year-old. Current annual household net-income limits are £26,500 outside London with one child, £30,600 outside London with two or more, £34,500 inside London with one, £38,600 inside London with two or more; joint capital must not exceed £16,000. Some asylum-support routes have distinct evidence requirements. Ask the council's early years team, not the working-parent portal, for the appropriate evidence and form. <a href=\"https://www.gov.uk/government/publications/early-years-entitlements-for-foster-children-and-nrpf-families/early-learning-for-2-year-olds-for-families-with-no-recourse-to-public-funds-assessing-eligibility\">DfE NRPF eligibility guidance</a></p><p>The universal 15 hours for three- and four-year-olds is not a working-parent test. If immigration conditions are complex or your application is refused, obtain qualified advice rather than guessing.</p><h2>3. Put the deadlines into your calendar</h2><p>You can apply for working-parent childcare from week 23 after birth. For the age condition, use the date on which the child turns nine months:</p><table><thead><tr><th>Turns nine months</th><th>Earliest funding term</th><th>Application deadline and valid-code date</th></tr></thead><tbody><tr><td>1 September–31 December</td><td>1 January</td><td>31 December</td></tr><tr><td>1 January–31 March</td><td>1 April</td><td>31 March</td></tr><tr><td>1 April–31 August</td><td>1 September</td><td>31 August</td></tr></tbody></table><p>Returning from qualifying family leave or starting a job also has its own timing table. For example, a January start or return may fall within the autumn-to-January eligibility window; a February return is generally assessed for April. Both conditions need to be met. Check the <a href=\"https://www.gov.uk/free-childcare-if-working/when-to-apply\">dates for new jobs and family leave</a>, not just the child-age table. Apply early. School terms and a provider's own registration cut-off may differ from the national funding start.</p><h2>4. Apply and confirm the nursery place</h2><p>Keep each parent's NI number, self-employment UTR where issued, job start dates, and UK birth-certificate reference if available to hand. <a href=\"https://www.gov.uk/free-childcare-if-working/apply-for-free-childcare-if-youre-working\">Apply and create a childcare account on GOV.UK</a>. HMRC may need further proof, e.g. for a company director without regular PAYE records.</p><p>If the decision is positive, you will find an 11-digit code in your account. Send it to the selected participating nursery with your NI number and your child's birth date via its secure process. Decisions may be immediate or take around 10 days for additional checks and occasionally longer. If still waiting after 10 days, follow <a href=\"https://www.gov.uk/free-childcare-if-working/after-applying\">HMRC's help instructions</a>.</p><p>A code must be valid on the applicable national cut-off and checked by the provider or council. Confirm your actual booked start date in writing. In the account, reconfirm eligibility every three months, even before your child starts if more than three months pass. If your code lapses or you cease qualifying, contact the provider and HMRC promptly. A grace period can apply for existing places, but a child should not normally start a new place, or move to a new nursery, during that grace period. One exception: if your code was valid on the term deadline and then lapses before the nursery term starts, the child can still take up the place. The official example is a code valid on 31 March that falls out of eligibility on 4 April, for a term starting on 11 April. Ask for your precise grace-period end date, not an assumed extra term.</p><h2>5. Compare a nursery quote with your real needs</h2><p>A full 30-hour entitlement is 1,140 annual hours, not 30 hours every week of the year. Illustrative only: if the same 1,140 hours are stretched evenly over 48 weeks, the average is 23.75 funded hours per week. A family requiring 40 hours each of those weeks would need an additional 16.25 hours weekly on a simple equal-spread model. If the nursery charges £8 per additional hour (fictional), the estimated extra-hours cost is £130/week before any separately agreed extras. Exact session billing may be different.</p><p>Once you receive quotes, compare the same weeks and actual drop-off/pick-up sessions. Ask about school holidays, closure days, child illness and fees when you are away. England's <a href=\"https://www.gov.uk/government/publications/early-education-and-childcare--2/early-education-and-childcare-valid-from-1-april-2026\">2026 early-years statutory guidance, A1.32–A1.41 and A2.12</a> distinguishes funded hours, optional extras and private additional hours. Extras such as meals or nappies must be voluntary for funded places and parents should be able to opt out; top-up charges simply to cover a shortfall in the provider's funding rate are not permitted. A nursery must not make buying extra paid hours, services or consumables a condition of giving you the free place (A1.36). Invoices should split free hours, paid extra hours, food, consumables and activities (A1.42), and before the place starts the provider should agree a written parent declaration listing your free hours, weekly pattern and any optional charges you accept (A1.43). Ask for a transparent, itemised statement and how to decline an optional item. If the provider cannot explain it, contact the council's early years team. Verify details before committing to a contract.</p><p>Copy this message to a nursery:</p><p>&gt; Hello, we are looking for a funded place from [month] for our child aged [age]. We need [days, times, weeks/year]. Do you have a confirmed vacancy accepting our funding route? Please show funded and chargeable hours separately, your term-time or stretched pattern, the hourly rate for extra hours, and any voluntary extras and alternatives. Can you verify our funding code before the national deadline and confirm the actual start date in writing? Please also send your notice and deposit terms.</p><h2>Fictional example: January start</h2><p>Alex and Sam's child turns nine months on 19 November 2026. Both work, their income and status fit the official test, and they need four ten-hour days, January onwards. They apply before the December 31 deadline, reserve a nursery accepting the code and check it is valid. Nursery A offers term-time hours; Nursery B offers a stretched pattern. They request the complete calendar and same-hour quotes before choosing, then set a reconfirmation reminder. They do not tell their employer childcare is secured until the nursery confirms their place and start.</p><h2>Elsewhere in the UK</h2><p>Do not use England's code calendar for these schemes:</p><ul><li>Scotland: <a href=\"https://www.gov.scot/policies/early-education-and-care/early-learning-and-childcare/\">funded early learning and childcare</a> offers 1,140 annual funded hours for all children aged three or four and eligible two-year-olds. Check the council's start date and available providers.</li><li>Wales: <a href=\"https://www.gov.wales/get-30-hours-childcare-3-and-4-year-olds\">Childcare Offer</a> combines nursery education with childcare for eligible three- and four-year-olds for up to 48 weeks; separate nursery education application. Check <a href=\"https://www.gov.wales/get-30-hours-childcare-3-and-4-year-olds/eligibility\">eligibility</a> and <a href=\"https://www.gov.wales/expansion-government-funded-childcare-advice-parents\">planned expansion</a> rather than assuming it is already universal.</li><li>Northern Ireland: funded pre-school education is not the same as funded childcare. For 2027/28, the <a href=\"https://www.education-ni.gov.uk/articles/applying-funded-pre-school-place-202728\">Department of Education admissions guide</a> sets out dates and age bands, and points to Family Support NI for childcare provision.</li></ul><h2>Common mistakes and checklist</h2><ol><li>[ ] Identified the scheme and eligibility, including family status and income.</li><li>[ ] Entered the term cut-off and account reconfirmation date.</li><li>[ ] Verified the nursery is registered, accepts my scheme and has my actual sessions.</li><li>[ ] Compared the complete calendar and all charges, not an advertised weekly rate.</li><li>[ ] Got a confirmed start date, code verification and itemised contract.</li><li>[ ] Saved the code and invoices privately; inspected the first statement.</li><li>[ ] If something goes wrong, know the HMRC and council contact routes.</li></ol><h2>Key English</h2><ul><li>Eligibility code: reference confirming funding eligibility.</li><li>Reconfirm: check and update your details again.</li><li>Stretched funding: fewer hours over more weeks.</li><li>Funded place: a slot at an eligible setting.</li><li>Itemised invoice: each individual charge shown separately.</li><li>Voluntary extras: optional items or services.</li></ul><h2>Related guides</h2><ul><li><a href=\"/education/topics/school-and-family/compare-schools-visit-scorecard/\">Compare two schools with a simple scorecard</a></li><li><a href=\"/education/topics/school-and-family/apply-for-school-place-mid-year/\">Moving mid-year: how to apply for a school place</a></li><li><a href=\"/education/topics/school-and-family/11-plus-explained/\">The 11+ explained for parents</a></li></ul>",
+   "faqs": [
+    {
+     "q": "Can I get 45 hours?",
+     "a": "No; the qualifying working-parent 30-hour total includes the applicable universal/early learning hours as above."
+    },
+    {
+     "q": "Is my code enough to guarantee a slot?",
+     "a": "No. Verify the provider has capacity for your actual days and age group."
+    },
+    {
+     "q": "I have NRPF; should I stop searching?",
+     "a": "No. Check the separate two-year-old route and three-/four-year-old universal entitlement first."
+    },
+    {
+     "q": "Can I use my hours throughout summer?",
+     "a": "Possibly. Compare providers offering stretched hours; calculate the whole year's total and check holidays."
+    },
+    {
+     "q": "What if I miss the reconfirmation?",
+     "a": "Sign in and contact HMRC and your provider immediately; ask about existing entitlement and grace-period dates before committing to any new sessions."
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/school-and-family/compare-schools-visit-scorecard/",
+     "label": "Compare two schools with a simple scorecard"
+    },
+    {
+     "path": "topics/school-and-family/apply-for-school-place-mid-year/",
+     "label": "Moving mid-year: how to apply for a school place"
+    },
+    {
+     "path": "topics/school-and-family/11-plus-explained/",
+     "label": "The 11+ explained for parents"
+    }
+   ]
+  },
+  "zh": {
+   "title": "英格蘭資助托兒：申請資格、限期同 nursery 收費",
+   "description": "由年齡、收入及移民身份查資助，計好每星期照顧時數，核對 Nursery 賬單；附其他英國地區官方申請方法。",
+   "h1": "英格蘭資助托兒：申請資格、限期同 nursery 收費",
+   "lead": "英格蘭有三條唔同嘅幼兒資助路線：符合工作家長資格嘅小朋友，由滿九個月後合適學期開始申請資助；合資格兩歲小朋友有另一個免費早期學習計劃；三至四歲小朋友就有普及資助。先查自己用邊條路線，再搵有位嘅 nursery，最後對清楚實際照顧時數同費用。有政府批出嘅 code 唔等於園方已留位，「免費照顧時數」亦唔代表整張賬單一定零收費。",
+   "body_html": "<p>如果想一月開始返 nursery，小朋友已合乎年齡條件，工作家長資助 code 需要喺之前嗰個 12 月 31 日有效，請園方確認實際開學日期及核實 code。見<a href=\"https://www.gov.uk/free-childcare-if-working/when-to-apply\">英格蘭官方申請日期</a>。</p><h2>資助有幾多：先睇自己屬於邊一組</h2><table><thead><tr><th>英格蘭家庭情況</th><th>須查嘅資助</th></tr></thead><tbody><tr><td>九個月至四歲、家長及適用伴侶符合工作家長條件</td><td>一般每年 38 星期、每星期 30 小時，下一個合資格學期開始</td></tr><tr><td>兩歲、家庭領合資格支援、子女有合資格需要或適用 NRPF 條件</td><td>另一項兩歲免費早期學習資助 15 小時，問 council</td></tr><tr><td>三至四歲</td><td>普及資助 15 小時，每年 38 星期，下一個合資格學期開始，唔要求家長有工返</td></tr><tr><td>暑假都要有人照顧</td><td>問園方可否全年攤分資助時數</td></tr></tbody></table><p>詳見<a href=\"https://www.gov.uk/free-childcare-if-working/check-youre-eligible\">工作家長資格</a>及<a href=\"https://www.gov.uk/help-with-childcare-costs/free-childcare-and-education-for-3-to-4-year-olds\">三四歲普及資助</a>。合資格家庭嘅 30 小時已包含適用嘅普及或早期學習時數，唔係 30 加 15 等於 45 小時。</p><h2>1. 睇年齡、工作同收入</h2><p>先準備小朋友出生日期、平日住址、家長及伴侶（如適用）嘅工作情況，同兩人未來收入預算。工作家長一般需要預期收入等同適用最低工資每星期 16 小時，而唔係一定要返足 16 小時更。2026 年 12 月 23 日官方頁面列出以下三個月稅前收入門檻：21 歲或以上 £2,643.68；18–20 歲 £2,256.80；18 歲以下或學徒 £1,664。兩位家長中任何一人本稅年預期 adjusted net income 超過 £100,000 都唔符合資格，呢個係每人門檻，唔係兩人加埋。自僱初創、收入不固定、家庭假期或因照顧責任／健康未能工作等有各自條件，請跟<a href=\"https://www.gov.uk/free-childcare-if-working/check-youre-eligible\">政府完整入息規則</a>，唔好只睇上個月糧單。最低工資日後會變，申請前再核實。</p><h2>2. 移民身份：有工作權唔代表有資助</h2><p>工作家長申請，雙方（如適用）都需有 National Insurance number。申請嗰位仲須符合其中一項：英國或愛爾蘭公民、settled/pre-settled status（或已申請正等候決定），或者有領取公共福利嘅權利。睇 eVisa 上嘅實際條件及<a href=\"https://www.gov.uk/free-childcare-if-working/check-youre-eligible\">政府資格頁</a>。如果其中一人符合身份要求，而另一位唔符合，可以先問邊位申請，但伴侶嘅收入同工作條件仍然適用，唔好只揀收入低嗰位就當過關。</p><p>單親家長或雙親均有 No Recourse to Public Funds（NRPF，不能領取公共福利）限制，亦唔代表完全冇幼兒資助。兩歲小朋友另有一條由 council 核實嘅路線。家庭淨年收入門檻為倫敦以外一名子女 £26,500、兩名或以上 £30,600；倫敦一名 £34,500、兩名或以上 £38,600；家庭合共有關資產不得超過 £16,000。某些庇護支援類別另有專門證明要求。詳見<a href=\"https://www.gov.uk/government/publications/early-years-entitlements-for-foster-children-and-nrpf-families/early-learning-for-2-year-olds-for-families-with-no-recourse-to-public-funds-assessing-eligibility\">教育部 NRPF 兩歲資助核實指引</a>。應向 council 嘅 early years team 問適用表格，而唔係直接當工作家長申請。</p><p>三至四歲普及 15 小時並非工作家長資助，故唔好混為一談。身份情況複雜、被拒或唔肯定時，尋求合資格意見，勿憑網上個案推斷自己必定符合。</p><h2>3. 計好日期，先至唔會錯過一個學期</h2><p>小朋友 23 星期大即可申請工作家長資助。以滿九個月嘅日期為準：</p><table><thead><tr><th>滿九個月日期</th><th>最早資助開始</th><th>申請限期及 code 要有效日期</th></tr></thead><tbody><tr><td>9 月 1 日至 12 月 31 日</td><td>1 月 1 日</td><td>12 月 31 日</td></tr><tr><td>1 月 1 日至 3 月 31 日</td><td>4 月 1 日</td><td>3 月 31 日</td></tr><tr><td>4 月 1 日至 8 月 31 日</td><td>9 月 1 日</td><td>8 月 31 日</td></tr></tbody></table><p>新工開始或指定家庭假期之後復工另有時間表。譬如一月復工可能符合一月開始資助嘅時間範圍；二月返工一般要睇四月。兩項條件都要符合；請直接查<a href=\"https://www.gov.uk/free-childcare-if-working/when-to-apply\">政府新工及復工時間表</a>。唔好到最後一日先申請。園方可能早啲要收 code，而真正返學日期亦唔一定係月頭。</p><h2>4. 申請、交 code、確認留位</h2><p>準備家長 NI number、自僱有 UTR 嘅話準備 UTR、開始工作日期，以及如有嘅英國出生證書參考編號。去<a href=\"https://www.gov.uk/free-childcare-if-working/apply-for-free-childcare-if-youre-working\">政府申請服務開 childcare account</a>。稅局 HMRC 可能要求補資料，例如有限公司董事冇定期 PAYE 紀錄。</p><p>成功會喺 account 見到 11 位數字 code。經安全渠道將 code、你嘅 NI number 和小朋友出生日期交畀參與計劃嘅 nursery。一般即時有結果；額外審查可約十天，亦可能更長，等超過十天未有消息可跟<a href=\"https://www.gov.uk/free-childcare-if-working/after-applying\">政府指示聯絡 HMRC</a>。</p><p>限期當日 code 要有效，園方或者 council 核實先可以正式使用。確認書面開學日期。每三個月登入重新核實資料；未返學但隔咗三個月都要做。如果資格到期，問園方及 HMRC 確實 grace period 到幾時。已有資助位或有短暫延續期，但通常唔可以喺 grace period 新開位或轉園。例外：如果 code 喺學期限期當日有效，之後喺園方開學前先失效，小朋友仍然可以開始用個位。官方例子：code 喺 3 月 31 日有效，4 月 4 日失去資格，園方 4 月 11 日開學。唔好自行當仲有多一個學期。</p><h2>5. 用一張表睇清實際每月支出</h2><p>假設全年 1,140 小時資助平均攤分 48 星期，即每週 23.75 小時。如每星期要 40 小時，按呢個簡單模型每週需額外 16.25 小時；假設額外照顧 £8／小時（只係例子，並非市價），每週約 £130，另外再計雙方同意嘅額外項目。實際園方收費可能按半日、全日或其他時段計。</p><p>比較兩間報價時，要對齊同一星期數、實際返學日子及時間，問清假期、園方休息日、病假及家長請假點計。英格蘭<a href=\"https://www.gov.uk/government/publications/early-education-and-childcare--2/early-education-and-childcare-valid-from-1-april-2026\">2026 年幼兒資助法定指引 A1.32–A1.41、A2.12</a> 分清資助時數、自願額外服務及家長另購時數。膳食或尿片等附加服務須為自願，家長應有選擇唔要嘅方法。園方唔可以純粹因政府撥款低過正常收費而加收 top-up，亦唔可以要你額外買收費時數、服務或用品，先至畀你資助學位（A1.36）。賬單應分開列明資助時數、自費額外時數、膳食、用品同活動（A1.42）；開始入園前，園方應該同你簽一份家長聲明，寫清楚資助時數、每星期時間表同你同意付費嘅自選項目（A1.43）。要求逐項列明費用及替代安排；講唔清楚就問 council early years team，未確認合約條款前唔好急住落訂。</p><p>可複製以下英文向園方查詢：</p><p>&gt; Hello, we are looking for a funded place from [month] for our child aged [age]. We need [days, times, weeks/year]. Do you have a confirmed vacancy accepting our funding route? Please show funded and chargeable hours separately, your term-time or stretched pattern, the hourly rate for extra hours, and any voluntary extras and alternatives. Can you verify our funding code before the national deadline and confirm the actual start date in writing? Please also send your notice and deposit terms.</p><p>意思係問：有冇實際資助學額、指定照顧時間，分別幾多資助／收費時數、附加費可否拒絕，code 何時驗證、何時可以開始，及按金與退園通知條款。</p><h2>情境例子：一月開學</h2><p>Alex 同 Sam 嘅小朋友 2026 年 11 月 19 日滿九個月，兩位家長都有工作及符合官方入息、身份條件，需要每星期四日、每日十小時照顧。他們 12 月 31 日前申請、搵接受 code 嘅園方確認 code 有效及保留時間。Nursery A 只提供學期時數，B 可以全年攤分。他們先拎兩間實際時間表同完整費用，再揀合適方案，並設定三個月重核資料提示。未收到園方書面確認前，唔會當小朋友已經有位而同公司確認復工時間。</p><h2>唔係英格蘭？其他地區用自己嘅規則</h2><ul><li>蘇格蘭：<a href=\"https://www.gov.scot/policies/early-education-and-care/early-learning-and-childcare/\">政府 ELC 資助</a> 每年 1,140 小時給三至四歲及合資格兩歲小朋友，問 council 開始日期和參與園方。</li><li>威爾斯：<a href=\"https://www.gov.wales/get-30-hours-childcare-3-and-4-year-olds\">Childcare Offer</a> 結合合資格三四歲小朋友幼兒教育與照顧，每年最多 48 星期，幼兒教育要另外申請。睇<a href=\"https://www.gov.wales/get-30-hours-childcare-3-and-4-year-olds/eligibility\">資格</a>及<a href=\"https://www.gov.wales/expansion-government-funded-childcare-advice-parents\">擴展計劃</a>，唔好當未來計劃已經實施。</li><li>北愛爾蘭：資助學前教育及資助托兒並非同一樣。見<a href=\"https://www.education-ni.gov.uk/articles/applying-funded-pre-school-place-202728\">2027/28 教育部申請指引</a>查截數日期、年齡範圍，同按頁面到 Family Support NI 搵托兒資料。</li></ul><h2>家長行動清單</h2><ol><li>[ ] 選定資助路線，核實家庭收入、工作及身份資料。</li><li>[ ] 記低申請限期及三個月核實日期。</li><li>[ ] 園方已註冊、接受資助、實際仲有合適時段。</li><li>[ ] 用全年時數比較報價，唔係只比較每星期廣告價。</li><li>[ ] 取得書面開學日、code 核實、逐項收費及合約條款。</li><li>[ ] 私下保存 code 同賬單，核對首張單。</li><li>[ ] 發現問題，識搵 HMRC 同 council。</li></ol><h2>英文實用詞</h2><p>Eligibility code 資助資格編號；Reconfirm 重新確認；Stretched funding 攤分全年資助時數；Funded place 資助學額；Itemised invoice 逐項賬單；Voluntary extras 自願額外服務。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/school-and-family/compare-schools-visit-scorecard/\">用一張表比較兩間學校</a></li><li><a href=\"/education/zh/topics/school-and-family/apply-for-school-place-mid-year/\">學年中途搬屋：點樣申請學位</a></li><li><a href=\"/education/zh/topics/school-and-family/11-plus-explained/\">11+ 入學試：家長必讀</a></li></ul>",
+   "faqs": [
+    {
+     "q": "可以攞 45 小時嗎？",
+     "a": "唔可以將兩個計劃當 30 加 15；合資格工作家長 30 小時已包括相關普及或早期學習資助。"
+    },
+    {
+     "q": "收到 code 就一定有位？",
+     "a": "唔一定，須睇園方年齡組別、日子同時間有冇實際空位。"
+    },
+    {
+     "q": "有 NRPF 係咪可以放棄？",
+     "a": "唔好，先查兩歲獨立路線及三四歲普及資助。"
+    },
+    {
+     "q": "暑假都仲有得用？",
+     "a": "睇有冇園方提供全年攤分，將全年總資助時數及假期照顧需要一併計算。"
+    },
+    {
+     "q": "唔記得重新確認點算？",
+     "a": "盡快登入並聯絡 HMRC、園方，問確實資助同 grace period 日期，未清楚前唔好新增收費時段。"
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/school-and-family/compare-schools-visit-scorecard/",
+     "label": "用一張表比較兩間學校"
+    },
+    {
+     "path": "topics/school-and-family/apply-for-school-place-mid-year/",
+     "label": "學年中途搬屋：點樣申請學位"
+    },
+    {
+     "path": "topics/school-and-family/11-plus-explained/",
+     "label": "11+ 入學試：家長必讀"
+    }
+   ]
+  }
+ }
+}

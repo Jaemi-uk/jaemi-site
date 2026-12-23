@@ -1,0 +1,178 @@
+{
+ "id": "taxi-private-hire-driver-licence",
+ "category": "work-cards",
+ "slug": "taxi-private-hire-driver-licence",
+ "intent": "Choose and apply for a taxi or private hire driver licence",
+ "jurisdiction": [
+  "England",
+  "Wales",
+  "Scotland",
+  "Northern Ireland"
+ ],
+ "goal": "Pick taxi or private hire, find the right licensing authority and budget the fees and tests",
+ "modified": "2026-12-23",
+ "author": "Jaemi N.",
+ "sources": [
+  {
+   "id": "taxi-private-h-s1",
+   "title": "Taxi driver licence",
+   "url": "https://www.gov.uk/taxi-driver-licence",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "taxi-private-h-s2",
+   "title": "Taxi licensing driver application guidance",
+   "url": "https://www.newcastle.gov.uk/services/licences-and-permits/taxi-and-private-hire/taxi-licensing-driver-application-guidance",
+   "authority": "newcastle.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "taxi-private-h-s3",
+   "title": "Taxi and private hire driver policy",
+   "url": "https://content.tfl.gov.uk/taxi-and-private-hire-driver-policy.pdf",
+   "authority": "content.tfl.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "taxi-private-h-s4",
+   "title": "05 26 taxi and private hire licence fees",
+   "url": "https://content.tfl.gov.uk/05-26-taxi-and-private-hire-licence-fees.pdf",
+   "authority": "content.tfl.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "taxi-private-h-s5",
+   "title": "Complete a tax check for a taxi private hire or scrap metal licence",
+   "url": "https://www.gov.uk/guidance/complete-a-tax-check-for-a-taxi-private-hire-or-scrap-metal-licence",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "taxi-private-h-s6",
+   "title": "Private hire minicab licence scotland",
+   "url": "https://www.gov.uk/find-licences/private-hire-minicab-licence-scotland",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "taxi-private-h-s7",
+   "title": "10",
+   "url": "https://www.gov.scot/publications/taxi-private-hire-car-licensing-best-practice-licensing-authorities-taxi-private-hire-car-operators-3rd-edition/pages/10/",
+   "authority": "gov.scot",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "taxi-private-h-s8",
+   "title": "Apply or renew taxi driver licence",
+   "url": "https://www.nidirect.gov.uk/services/apply-or-renew-taxi-driver-licence",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "taxi-private-h-s9",
+   "title": "Assessing application taxi driver licence",
+   "url": "https://www.nidirect.gov.uk/articles/assessing-application-taxi-driver-licence",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  }
+ ],
+ "claim_ids": [],
+ "locales": {
+  "en": {
+   "title": "Taxi or private hire: which driver licence?",
+   "description": "Check taxi and private hire eligibility, local licensing rules, London fees and application steps before buying a car or paying for training.",
+   "h1": "Taxi or private hire: which driver licence?",
+   "lead": "A normal car licence alone is not permission to carry paying passengers. In England and Wales, taxis (also called hackney carriages) can accept customers at taxi ranks or be hailed on the street; private hire vehicles (PHVs) can only carry customers who have booked in advance. An app booking is still private hire, not a way around licensing. You must obtain the appropriate driver's licence; the vehicle and, for private hire, operator licences matter too. Start with the GOV.UK taxi-driver licence guide.",
+   "body_html": "<h2>Key facts to know before spending money</h2><ul><li>Check the authority where you intend to work, not simply your home postcode. London uses Transport for London (TfL); outside London, England and Wales use the relevant council.</li><li>In England and Wales, the typical driving-licence requirement is at least 12 months with a qualifying full licence, but local age and licence-history conditions differ.</li><li>London private hire requires age 21 or over and three years on a qualifying licence. London black-cab eligibility is a different route.</li><li>A driver's licence usually lasts three years in England and Wales, but can be shorter in particular circumstances. <a href=\"https://www.gov.uk/taxi-driver-licence\">Official overview</a>.</li><li>Don't accept a paid booking until your appropriate permissions and insurance are in place.</li></ul><h2>Who this is for</h2><p>Someone considering an app-based minicab job, employed taxi work, renting a licensed car or running their own vehicle; a mover with a foreign or exchanged driving licence; and an existing driver considering another area. Do not use a fee or eligibility example below as a replacement for the current local criteria.</p><h2>Step 1 — Choose the work and confirm the three licences</h2><p>For an ordinary England/Wales private hire booking, GOV.UK specifies that the licensed driver, vehicle and operator must be under the same licensing authority. When renting a car, require evidence of its actual vehicle licence and insurance; when driving your own vehicle, apply for the relevant vehicle licence. Arranging your own PHV bookings may require your own operator licence, rather than working through a licensed operator. <a href=\"https://www.gov.uk/taxi-driver-licence\">Licence and operator information</a>.</p><p>Taxis may perform different work from private hire vehicles. Some councils issue combined driver licences; other authorities require separate applications. Ask about where journeys can originate, cross-boundary work and booking arrangements. Do not assume every pickup outside a licensed area is illegal, or that any badge permits any booking: confirm the actual driver/vehicle/operator arrangement and licence conditions.</p><h2>Step 2 — Find the authority and check your age and licence history</h2><p>Use the council lookup in the <a href=\"https://www.gov.uk/taxi-driver-licence\">England and Wales official taxi/PHV guide</a>, or check TfL for London. Use official regulator pages rather than a training school's advertisement.</p><table><thead><tr><th>Area and route</th><th>Published minimum age or driving history</th></tr></thead><tbody><tr><td>Newcastle-upon-Tyne taxi/PHV application</td><td>Over 18 and full DVLA licence at least 12 months. <a href=\"https://www.newcastle.gov.uk/services/licences-and-permits/taxi-and-private-hire/taxi-licensing-driver-application-guidance\">Council criteria</a></td></tr><tr><td>London private hire</td><td>21 or over; full GB, NI, EU or EEA car licence held for at least three years. <a href=\"https://content.tfl.gov.uk/taxi-and-private-hire-driver-policy.pdf\">TfL policy V6, sections 2.2, 3.3, footnote 2</a></td></tr><tr><td>London taxi (All London)</td><td>Applications from age 18; cannot receive licence before 21. Full current accepted licence required; TfL distinguishes this from the PHV three-year rule. <a href=\"https://content.tfl.gov.uk/taxi-and-private-hire-driver-policy.pdf\">TfL V6, sections 2.1 and 3.3</a></td></tr></tbody></table><p>London PHV applicants whose designated-country licence was exchanged for a qualifying UK/EU/EEA licence must hold that new licence for at least three years; TfL's policy expressly excludes prior designated-country licence time. Don't assume ordinary legal driving in Britain automatically counts towards professional PHV licensing. If you exchanged a Hong Kong or another overseas licence, give the licensing authority your precise country and dates before paying for assessments.</p><h2>Step 3 — Prepare evidence and tests in the correct order</h2><p>Authorities assess suitability and medical fitness, including the right to work in the relevant job. You may need an enhanced disclosure, a medical, an assessment of local geography, driving, safeguarding or other requirements. <a href=\"https://www.gov.uk/taxi-driver-licence\">National eligibility guide</a>.</p><p>For example, Newcastle requires a Group 2 medical and can accept the medical report after the application, under its specified procedure. <a href=\"https://www.newcastle.gov.uk/services/licences-and-permits/taxi-and-private-hire/taxi-licensing-driver-application-guidance\">Newcastle application guidance</a>. TfL's PHV new applicants need its English speaking/listening, safety/equality/regulatory understanding (SERU) and topographical skills assessments. London taxi applicants follow the Knowledge of London and SERU process. Do not assume a settlement B1 certificate replaces TfL's separate requirements. <a href=\"https://content.tfl.gov.uk/taxi-and-private-hire-driver-policy.pdf\">TfL full current policy, sections 3.1 and 3.9–3.11</a>.</p><p>Create an evidence folder for ID, driving licence, required address history, right-to-work evidence and local examination results. Ask the council about the exact enhanced DBS route and any overseas certificates of good conduct. Use its instructions rather than paying for a random online criminal-record check. Have your medical form completed by the permitted clinician, meeting the specified standard. Check any previous convictions and penalty points honestly with the authority before spending money; the final decision is theirs. Provide personal data only via verified application channels.</p><h2>Step 4 — Budget all licensing and operating costs</h2><p>Use the current official fee schedule. London provides a useful example of how much assessments and licence charges can differ from the cost advertised by a driving school.</p><table><thead><tr><th>London PHV driver fee (current Notice 05/26 rates)</th><th>Cost</th></tr></thead><tbody><tr><td>Application</td><td>£138</td></tr><tr><td>Licence grant</td><td>£205</td></tr><tr><td>First topographical assessment</td><td>£40</td></tr><tr><td>First English speaking/listening assessment</td><td>£40</td></tr><tr><td>First SERU assessment</td><td>£40</td></tr><tr><td>Listed items, if each required and passed first time</td><td>£463</td></tr></tbody></table><p>Assessment changes took effect 9 March 2026; application and grant fee changes 1 June 2026. Each listed PHV resit is £30. For London taxi drivers the same notice lists £138 application, £205 grant, £225 Knowledge written assessment, £425 Knowledge appearance, £40 first SERU attempt (£30 resit). These are published fee items, not a guarantee of final total. <a href=\"https://content.tfl.gov.uk/05-26-taxi-and-private-hire-licence-fees.pdf\">TfL official notice 05/26</a>.</p><p>Budget separately for enhanced disclosure and its administration, medical, any preparation or retakes, vehicle licensing (where applicable), licensed-car hire/finance, passenger transport insurance, fuel/charging, servicing, tyres, parking, platform commission and unpaid time. Don't purchase a car until the authority and intended operator confirm the exact vehicle meets their current criteria.</p><p>A simple break-even template before committing to work:</p><p>Monthly takings £___ – operator commission/fees £___ – licensed vehicle cost £___ – insurance £___ – energy £___ – maintenance/other overheads £___ = £___ before applicable tax and National Insurance. Divide by all hours worked, including waiting and unpaid repositioning, to see whether the work meets your target. No income is guaranteed.</p><h2>Step 5 — Apply, check the decision and plan renewal</h2><p>Follow the order stated by your authority. Save application ID and payment receipt, keep control of your own account, and use the official tracking service. If refused, read the written reasons, provide requested evidence and ask about the appropriate review/appeal route. <a href=\"https://www.gov.uk/taxi-driver-licence\">England and Wales official guidance</a> identifies a magistrates' court appeal for a final decision; seek professional advice if needed.</p><p>In England and Wales renew before expiry. HMRC also requires a tax check for renewals, the same licence type already held with another authority, or one that expired less than one year ago. First-time applicants for that type or those whose previous same-type licence expired a year or more ago confirm their tax responsibilities instead. The licensing tax-check code is nine characters and lasts 120 days. <a href=\"https://www.gov.uk/guidance/complete-a-tax-check-for-a-taxi-private-hire-or-scrap-metal-licence\">HMRC tax-check instructions</a>. For all jurisdictions, ensure the licence has not expired and check local renewal provisions before working.</p><h2>Step 6 — Scotland and Northern Ireland</h2><p>Scotland: start with <a href=\"https://www.gov.uk/find-licences/private-hire-minicab-licence-scotland\">your local council</a>. Scottish driver licensing guidance explains the immediately preceding 12 months' driving experience requirement and local assessments, medical decisions and conditions; <a href=\"https://www.gov.scot/publications/taxi-private-hire-car-licensing-best-practice-licensing-authorities-taxi-private-hire-car-operators-3rd-edition/pages/10/\">Scottish Government guidance, Chapter 8</a>. A local driver licence normally lasts up to three years; individual councils decide conditions. Check Police Scotland/background procedure and any current renewal rules. Don't treat an England/Wales fee or licence as a Scottish permit.</p><p>Northern Ireland: DVA requires a full category B licence continuously for at least three years. New drivers must pass taxi-specific theory and practical assessments before application and an enhanced AccessNI disclosure, amongst other checks. The current <a href=\"https://www.nidirect.gov.uk/services/apply-or-renew-taxi-driver-licence\">official NI application page</a> shows £140 first application, £105 renewal, and recommends applying at least 16 weeks ahead of your intended start. It isn't a guaranteed processing deadline. Renewals need 35 hours' approved taxi periodic training, with at least 3.5 of disability awareness, as described in <a href=\"https://www.nidirect.gov.uk/articles/assessing-application-taxi-driver-licence\">DVA assessment guidance</a>. This is taxi-specific training; do not confuse it with HGV CPC.</p><h2>Worked example (fictional)</h2><p>Twenty-two-year-old Daniel has held his full DVLA licence for 18 months. He likes the idea of driving an app-based vehicle at weekends. Newcastle's published age/history thresholds appear met, but London's PHV three-year licence requirement would not yet be met. He checks his permitted work type, obtains his local council's application list and asks a licensed operator about vehicle hire, commissions and real shift requirements. He avoids financing a nearly-new car before seeing both the official rules and his budget. If he later moves to London, he will start the separate TfL process rather than treating his local badge as automatic permission.</p><h2>Ask these questions before committing</h2><blockquote><p>“I'm considering pre-booked private hire work. Does my current licence and driving history satisfy your rules? Which medical, DBS and assessments are required, what is the total fee, and which vehicle and operator licence must be matched?”</p></blockquote><h2>Checklist and mistakes</h2><ol><li>[ ] Taxi rank or advance-booking route selected; authority confirmed.</li><li>[ ] Driving-licence history, age and work permission checked.</li><li>[ ] Medical, approved disclosure and test sequence confirmed.</li><li>[ ] Driver, vehicle and operator arrangement checked before buying a car.</li><li>[ ] Total costs including resits and downtime budgeted.</li><li>[ ] Licence issued, correct conditions and insurance checked before shifts.</li></ol><p>Common errors: assuming the cheapest council can authorise every journey; paying for a purported fast-track badge or training that guarantees acceptance; using a personal-use-only insurance policy; leaving tax or renewal until after expiry.</p><p>Useful English: hackney carriage = street/rank taxi; private hire vehicle (PHV) = pre-booked vehicle; fit and proper = suitability/character test; SERU = safety, equality and regulatory understanding; operator = licensed business arranging bookings.</p><h2>Related guides</h2><ul><li><a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\">Does this job really need a licence?</a></li><li><a href=\"/education/topics/work-cards/cscs-card-hse-test/\">CSCS card and the HS&amp;E test, explained</a></li><li><a href=\"/education/topics/work-cards/prove-right-to-work-share-code/\">Prove your right to work: give the employer the right evidence</a></li></ul>",
+   "faqs": [
+    {
+     "q": "Can I register on an app with only my car licence?",
+     "a": "No, you need relevant paid passenger licence arrangements."
+    },
+    {
+     "q": "Can a PHV collect someone who hails it on the street?",
+     "a": "In England and Wales, no; it must be booked in advance."
+    },
+    {
+     "q": "Will my driving-licence exchange count?",
+     "a": "Ask the intended authority. TfL's strict PHV three-year rule excludes pre-exchange designated-country licence time."
+    },
+    {
+     "q": "Is a driver badge enough if I rent a car?",
+     "a": "No, confirm vehicle licence and PHV operator alignment, insurance and local conditions."
+    },
+    {
+     "q": "Do tax checks apply everywhere in the UK?",
+     "a": "HMRC rules cover relevant renewals and same-type licensing situations across the UK; confirm your particular application on the official tax-check page. Next: Check the licence requirements for your desired job, then contact the authority through its published route."
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+     "label": "Does this job really need a licence?"
+    },
+    {
+     "path": "topics/work-cards/cscs-card-hse-test/",
+     "label": "CSCS card and the HS&E test, explained"
+    },
+    {
+     "path": "topics/work-cards/prove-right-to-work-share-code/",
+     "label": "Prove your right to work: give the employer the right evidence"
+    }
+   ]
+  },
+  "zh": {
+   "title": "英國的士或 Private Hire：應該申請邊種司機牌？",
+   "description": "揀的士定預約網約車、查各地司機牌車牌營運商要求、倫敦費用、申請步驟，買車前先了解成本。附倫敦 TfL 官方收費表。",
+   "h1": "英國的士或 Private Hire：應該申請邊種司機牌？",
+   "lead": "一般私家車牌唔可以直接接客收錢。英格蘭及威爾斯嘅 taxi（hackney carriage，即可喺街截／的士站接客嘅的士）與 PHV（private hire vehicle，即預約接客嘅車）制度唔同。PHV 要預先落單，即使 App 接單都一樣要合法牌照。司機牌、車輛牌及 PHV 營運商牌係唔同資格。政府的士／PHV 司機牌指南。",
+   "body_html": "<h2>先記住幾個重點</h2><ul><li>確定實際想喺邊度營運，而唔係單憑自己住邊。</li><li>英格蘭及威爾斯一般要持指定正式車牌最少 12 個月，年齡及持牌年資實際要求各地不同。</li><li>倫敦 PHV 要年滿 21 歲及符合三年正式車牌要求；倫敦街的士有另一套要求。</li><li>一般司機牌有效期三年，但特定情況可以較短。<a href=\"https://www.gov.uk/taxi-driver-licence\">官方總覽</a>。</li><li>未攞齊做嗰類生意所需嘅牌同保障之前，唔好接有償客。</li></ul><h2>邊啲人適合睇？</h2><p>想做網約車、街的士、租車接單或用自己架車營運；持外國或換領車牌想入行；或已經有司機牌想去另一區做嘅人士。以下各地例子唔係全英國統一規定。</p><h2>第一步：揀工作類型及所需三種牌照</h2><p>按 <a href=\"https://www.gov.uk/taxi-driver-licence\">英格蘭及威爾斯政府指引</a>，PHV 司機、車同營運商要由同一發牌機構發牌。即使租車，都應要求確認車輛牌、乘客商業保險以及營運商牌照；用自己架車就要申請對應車輛牌。如果自行安排 PHV 客人落單，可能要申請營運商牌，唔係淨靠司機牌。</p><p>街的士同 PHV 可做嘅工作、申請方式有分別。有啲地方有合併司機牌，有啲分開。跨區接客情況要問清楚實際司機／車／營運商安排，以及牌照條件。唔好一概話所有跨區接客都犯法，亦唔好以為攞咗任何一區嘅牌就隨意喺其他地區接單。</p><h2>第二步：搵適合嘅發牌機構，核對年齡同車牌年資</h2><p>用 <a href=\"https://www.gov.uk/taxi-driver-licence\">GOV.UK 官方入口</a> 連去當地 council，倫敦由 Transport for London（TfL）負責。唔好淨信培訓公司廣告。</p><table><thead><tr><th>地區例子</th><th>官方現行列明要求</th></tr></thead><tbody><tr><td>Newcastle 的士／PHV 申請</td><td>超過 18 歲，而且正式 DVLA 車牌最少 12 個月。<a href=\"https://www.newcastle.gov.uk/services/licences-and-permits/taxi-and-private-hire/taxi-licensing-driver-application-guidance\">地方政府</a></td></tr><tr><td>London PHV</td><td>最少 21 歲，持正式 GB、北愛、EU 或 EEA 私家車牌滿 3 年。<a href=\"https://content.tfl.gov.uk/taxi-and-private-hire-driver-policy.pdf\">TfL V6 2.2、3.3 及註腳2</a></td></tr><tr><td>London 街的士（全倫敦）</td><td>18 歲可申請，但未到 21 歲不可獲發牌；需有效指定車牌，TfL 說明唔同於 PHV 三年規定。<a href=\"https://content.tfl.gov.uk/taxi-and-private-hire-driver-policy.pdf\">TfL V6 2.1、3.3</a></td></tr></tbody></table><p>有換牌尤其要留意：按 TfL PHV 規則，如果用指定國家或地區（例如香港）舊牌換領符合要求的新牌，必須持新嘅 UK／EU／EEA 車牌至少三年；換領前舊牌年資唔計。正常私家車在英國合法駕駛，同符合專業司機牌門檻係兩回事。未畀錢之前，向發牌機構如實交代原牌國家同日期。</p><h2>第三步：準備文件，跟指定次序申請測試</h2><p>一般要證明適合做司機（fit and proper）、健康及該類工作嘅工作權；可能需要 Enhanced DBS、體檢、地方路線知識、駕駛測試、保障乘客安全等。<a href=\"https://www.gov.uk/taxi-driver-licence\">政府要求</a>。</p><p>Newcastle 要按 Group 2 標準做體檢，按指定程序可以申請後交報告。<a href=\"https://www.newcastle.gov.uk/services/licences-and-permits/taxi-and-private-hire/taxi-licensing-driver-application-guidance\">地方指引</a>。倫敦 PHV 新申請就有英語聽講、安全平等法規理解（SERU）、地圖地理技能（topographical skills）考核；倫敦街的士另有 Knowledge of London 加 SERU。唔好假設一般 B1 入籍簽證考試證書取代 TfL 考核。<a href=\"https://content.tfl.gov.uk/taxi-and-private-hire-driver-policy.pdf\">TfL 政策第 3.1 及 3.9–3.11 節</a>。</p><p>整好自己嘅文件夾：身份、車牌、所需地址紀錄、工作權同各考試結果。查清楚 Enhanced DBS 應由邊個渠道處理，曾喺外國住要唔要良好行為證明。按指定醫生及認可程序做體檢。以前有告票、定罪等要真實申報，唔肯定可唔可以申請就先問機構，最終由機構決定。個人資料只交官方指定渠道。</p><h2>第四步：預算不能只睇申請費</h2><p>以倫敦 PHV 新申請官方費用做例（2026 年 3 月 9 日及 6 月 1 日生效）：</p><table><thead><tr><th>費用</th><th>金額</th></tr></thead><tbody><tr><td>申請行政費</td><td>£138</td></tr><tr><td>發牌費</td><td>£205</td></tr><tr><td>首次地理技能評估</td><td>£40</td></tr><tr><td>首次英語聽講評估</td><td>£40</td></tr><tr><td>首次 SERU 評估</td><td>£40</td></tr><tr><td>需要以上項目且一次成功合計</td><td>£463</td></tr></tbody></table><p>上述 PHV 三項考試每次補考 £30。倫敦街的士同一公告列 £138 申請、£205 發牌、Knowledge 筆試 £225、Knowledge appearance £425、SERU 首次 £40（補考 £30）。以上係單項費用，唔係保證整套最終價。<a href=\"https://content.tfl.gov.uk/05-26-taxi-and-private-hire-licence-fees.pdf\">TfL 官方 05/26 費用公告</a>。</p><p>另外預留 DBS 及行政、體檢、練習同補考、車輛牌照、租車或供車、商業載客保險、入油／充電、保養、輪胎、停車費、平台抽佣等。未有書面確認車款、年齡、排放及營運商條件之前，唔好因一個優惠就買車。</p><p>自己計每月大約收入值唔值得做：</p><p>收車資 £___ – 營運商／平台費 £___ – 持牌車成本 £___ – 保險 £___ – 能源 £___ – 保養及其他雜費 £___ = 扣稅及 NI 前 £___。再除以實際用咗嘅總工時（計埋等單同空車時間），睇下是否符合自己目標，唔好預設一定賺到。</p><h2>第五步：正式申請、跟結果、續期</h2><p>跟官方順序入表，留好申請編號及收據，保管自己帳戶。收到補文件要求要按時處理；若拒絕，睇清楚書面理由及適用覆核／上訴程序。英格蘭及威爾斯 <a href=\"https://www.gov.uk/taxi-driver-licence\">官方指引</a> 說明最終決定可以向 Magistrates' Court 上訴，有需要攞專業意見。</p><p>英格蘭及威爾斯要到期前續牌。續牌、已有另一機構同類牌、或者同類牌過期少於一年，通常要完成 HMRC tax check；第一次申請該類、或者之前同類牌過期滿一年或以上，就按指引確認稅務責任。Tax check code 有九個字元，有效 120 日。<a href=\"https://www.gov.uk/guidance/complete-a-tax-check-for-a-taxi-private-hire-or-scrap-metal-licence\">HMRC 官方指引</a>。</p><p>各地續牌期間可否繼續工作要查清楚當地條件，未確認前唔好假設交咗表就可以做。</p><h2>第六步：蘇格蘭及北愛</h2><p>蘇格蘭：由 <a href=\"https://www.gov.uk/find-licences/private-hire-minicab-licence-scotland\">當地 council</a> 指引開始。蘇格蘭政府指引列明申請前緊接 12 個月持牌要求，體檢及測試由當地機構按制度決定。<a href=\"https://www.gov.scot/publications/taxi-private-hire-car-licensing-best-practice-licensing-authorities-taxi-private-hire-car-operators-3rd-edition/pages/10/\">蘇格蘭政府第 8 章司機指引</a>。司機牌通常最多三年，按當地 Police Scotland 背景核查、續期及營運條款。</p><p>北愛：DVA 要連續持有正式 B 私家車牌最少三年。首次申請人士要先通過的士專用理論及駕駛試，並辦 Enhanced AccessNI 等要求。<a href=\"https://www.nidirect.gov.uk/services/apply-or-renew-taxi-driver-licence\">北愛申請及費用</a> 列第一次申請 £140、續牌 £105，建議開始工作前至少 16 星期入表，但唔係保證審批時限。續牌要完成 35 小時認可的士進修，當中至少 3.5 小時係殘疾人士意識訓練。<a href=\"https://www.nidirect.gov.uk/articles/assessing-application-taxi-driver-licence\">DVA 審批指引</a>。唔好將呢個同 HGV Driver CPC 進修混為一談。</p><h2>虛構例子</h2><p>Daniel 22 歲，持正式 DVLA 牌 18 個月，打算週末做 App 接單司機。Newcastle 所列年齡同年資門檻表面符合，但倫敦 PHV 三年要求就未夠。佢先核對當地申請、適合工作類型，問營運商租持牌車、抽佣同實際更份安排。確定條件同成本前唔買新車。如果將來搬去倫敦，需要按 TfL 另辦適合牌照，唔當原有地方牌自動得。</p><p>實際可問：</p><blockquote><p>“I'm considering pre-booked private hire work. Does my current licence and driving history satisfy your rules? Which medical, DBS and assessments are required, what is the total fee, and which vehicle and operator licence must be matched?”</p></blockquote><p>即係：想做預約接客；我嘅車牌同駕駛年資符唔符合？體檢、背景審查、考試、總收費同車輛、營運商牌安排點？</p><h2>入行前剔選清單</h2><ol><li>[ ] 確定街的士／預約車，搵正確發牌機構。</li><li>[ ] 車牌年資、年齡同工作權已核對。</li><li>[ ] 體檢、背景審查、考試及次序已確認。</li><li>[ ] 買車之前已確認司機、車、營運商安排。</li><li>[ ] 預算補考、等單、租車及營運費。</li><li>[ ] 正式牌照發出、條件及保險核對後先接更。</li></ol><p>常見錯誤：覺得最平嘅地方牌可以走遍全英；信「快速發牌／保證合格」廣告；用私人用途保險接客；到期後先做續期同 tax check。</p><p>實用英文：hackney carriage（街截／的士站的士）；PHV（預約車）；fit and proper（適合持牌嘅人士）；SERU（安全、平等及法規理解）；operator（持牌安排預約生意嘅營運商）。</p><p>下一步：先 <a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\">查目標工作牌照要求</a>，再經官方渠道聯絡實際發牌機構。</p><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\">呢份工真係要牌照？</a></li><li><a href=\"/education/zh/topics/work-cards/cscs-card-hse-test/\">CSCS 地盤卡同 HS&amp;E 考試全攻略</a></li><li><a href=\"/education/zh/topics/work-cards/prove-right-to-work-share-code/\">證明英國工作權：share code點交、僱主點查？</a></li></ul>",
+   "faqs": [
+    {
+     "q": "淨得私家車牌可以直接 App 接客？",
+     "a": "唔可以，要有相應載客牌照安排。"
+    },
+    {
+     "q": "PHV 可以喺路邊接揮手叫車嘅人？",
+     "a": "英格蘭及威爾斯唔得，要事先預約。"
+    },
+    {
+     "q": "原來外國車牌換新牌，舊年資計唔計？",
+     "a": "向機構確認，TfL PHV 三年規則明確不包括指定地區舊牌換領前嘅年資。"
+    },
+    {
+     "q": "租車有司機牌就可以？",
+     "a": "唔夠；車輛牌、PHV 營運商配對、保險及條件都要核對。"
+    },
+    {
+     "q": "Tax check 全英國都適用？",
+     "a": "HMRC 制度適用全英國指定續牌、同類牌等情況，按 官方稅務查核指引 核對個別申請。"
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+     "label": "呢份工真係要牌照？"
+    },
+    {
+     "path": "topics/work-cards/cscs-card-hse-test/",
+     "label": "CSCS 地盤卡同 HS&E 考試全攻略"
+    },
+    {
+     "path": "topics/work-cards/prove-right-to-work-share-code/",
+     "label": "證明英國工作權：share code點交、僱主點查？"
+    }
+   ]
+  }
+ }
+}
