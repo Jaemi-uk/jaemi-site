@@ -26,6 +26,7 @@
     // Reviewers switched on once by config (Jaemi approved, 22 Dec): sha256("jaemi-reviewer|" + email), never the email
     // itself (public repo). Turned on at that person's first verified sign-in; afterwards managed in admin > Look up.
     "REVIEWER_EMAIL_SHA256": "008dadeaea58b103f1734728e8d156a7a42af5edabe4b37bcae5709b1cdd50e0",
+    "REVIEWER_COURSES": "driving",
     // Azure Speech (examiner voice). The key is the secret AZURE_SPEECH_KEY.
     "AZURE_SPEECH_REGION": "uksouth",
     // Course terms page. Checkout shows the required consent tick only when this is set; one-off sales stay

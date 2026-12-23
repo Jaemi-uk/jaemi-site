@@ -477,3 +477,16 @@ test("config reviewer (by hash): switched on at first verified sign-in, once; Tu
     assert.equal((await call("GET", "/v1/me", { auth: await token("other9", "other9@example.com") })).body.reviewer, false);
   } finally { delete env.REVIEWER_EMAIL_SHA256; }
 });
+
+test("reviewer courses: a reviewer opens driving's paid files with no grant; B1 still needs a grant; others refused", async () => {
+  env.REVIEWER_COURSES = "driving";
+  try {
+    await A("PUT", "/v1/admin/content/driving/ep3.json", "{\"ok\":1}");
+    await A("POST", "/v1/admin/grant", { email: "rc.rev@example.com", courses: ["b2"], reviewer: true });
+    const t = await token("rcrev", "rc.rev@example.com");
+    const m = (await call("GET", "/v1/me", { auth: t })).body;
+    assert.equal(m.reviewer, true); assert.equal(m.courses.driving, true); assert.equal(m.courses.b1, undefined);
+    assert.equal((await call("GET", "/v1/content/driving/ep3.json", { auth: t })).status, 200);
+    assert.equal((await call("GET", "/v1/content/driving/ep3.json", { auth: await token("rcno", "rc.no@example.com") })).status, 402);
+  } finally { delete env.REVIEWER_COURSES; }
+});
