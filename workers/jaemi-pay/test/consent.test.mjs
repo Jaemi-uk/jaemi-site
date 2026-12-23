@@ -44,7 +44,7 @@ test("checkout tick: start now, lose the 14 days, the 5-day promise and its cond
   assert.match(f["invoice_creation[invoice_data][description]"], /acknowledged that you lose your 14-day right.*within 5 days of purchase if you have opened no more than 2 paid lessons and taken no full mock exam/);
   assert.match(f["invoice_creation[invoice_data][footer]"], /Consumer Rights Act 2015/);
   assert.match(f["invoice_creation[invoice_data][footer]"], /5 日退款保證/);
-  assert.equal(f["metadata[consent]"], "c2-2026-12-promise5");
+  assert.equal(f["metadata[consent]"], "c3-2026-12-promise5");
   const ev = L.db.prepare("SELECT * FROM events WHERE type = 'order.consent'").all();
   assert.equal(ev.length, 1); assert.match(ev[0].data, /accepted/); assert.match(ev[0].data, /promise5/);
   // zh tick is a real translation with the same conditions
@@ -96,7 +96,7 @@ test("promise: after 5 days it has ended; 0 days = no promise and no promise wor
   const { call: call0 } = await setup({ ...RULES, REFUND_DAYS: "0" });
   const t0 = await token("u6", "g@example.com"), s0 = await buy(call0, t0);
   assert.ok(!/money-back/.test(s0.f["custom_text[terms_of_service_acceptance][message]"]));
-  assert.equal(s0.f["metadata[consent]"], "c2-2026-12-noncancel");
+  assert.equal(s0.f["metadata[consent]"], "c3-2026-12-noncancel");
   assert.equal((await call0("POST", "/v1/refund", { auth: t0, json: { purchase: s0.id } })).body.error, "no_self_refund");
 });
 

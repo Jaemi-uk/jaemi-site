@@ -44,7 +44,7 @@ test("closed course: a stranger sees closed; the owner (hash) sees £14.99 on te
   assert.match(own.body.offer_note, /Christmas and opening offer until 5 Jan 2099, then £19\.99/);
   assert.match(own.body.offer_note_zh, /聖誕及開張優惠/);
   assert.doesNotMatch(JSON.stringify(own.body), /was £|crossed/i);
-  assert.match(own.body.consent.text, /14-day right to cancel/); assert.equal(own.body.consent.version, "c2-2026-12");
+  assert.match(own.body.consent.text, /14-day right to cancel/); assert.equal(own.body.consent.version, "c3-2026-12");
   const unverified = await call("GET", "/v1/offer/b1", { auth: await token("o2", "owner@example.com", { email_verified: false }) });
   assert.equal(unverified.body.mode, "closed");
 });
@@ -197,4 +197,69 @@ test("owner hash ignores Gmail dots and +tags, but only for a confirmed email", 
   for (const e of ["owner.x@gmail.com", "OwnerX@gmail.com", "o.w.n.e.r.x+test@googlemail.com"]) assert.equal((await call("GET", "/v1/offer/b1", { auth: await token("g_" + e, e) })).body.test, true, e);
   assert.equal((await call("GET", "/v1/offer/b1", { auth: await token("g9", "ownerx@gmail.com", { email_verified: false }) })).body.mode, "closed");
   assert.equal((await call("GET", "/v1/offer/b1", { auth: await token("g8", "ownerx@example.com") })).body.mode, "closed");
+});
+
+test("cart: price, XMAS25 filled in, −£5, total; remove it, type another, wrong codes say why; Stripe gets the same code", async () => {
+  const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", label: "Christmas and opening offer", code: "XMAS25" } }) }), call = caller(env), t = await token("c1", "owner@example.com");
+  const o = (await call("GET", "/v1/offer/b1", { auth: t })).body;
+  assert.deepEqual([o.cart.price, o.cart.code, o.cart.discount, o.cart.total, o.cart.default_code], ["£19.99", "XMAS25", "−£5.00", "£14.99", "XMAS25"]);
+  assert.match(o.consent.text, /By paying, you ask to start now and accept that the 14-day right to cancel then ends/); assert.doesNotMatch(o.consent.text, /money-back|5-day/);
+  const none = (await call("GET", "/v1/offer/b1?code=", { auth: t })).body.cart;
+  assert.deepEqual([none.code, none.discount, none.total], [null, null, "£19.99"]);
+  // a test-mode code made in the sandbox (e.g. a friend's 10% code)
+  st.coupons.push({ id: "co_f10", percent_off: 10, metadata: {} }); st.promos.push({ id: "promo_f10", code: "FRIEND10", coupon: "co_f10", active: true, metadata: { jaemi_courses: "b1" }, times_redeemed: 0 });
+  const fr = (await call("GET", "/v1/offer/b1?code=friend10", { auth: t })).body.cart;
+  assert.deepEqual([fr.code, fr.discount, fr.total], ["FRIEND10", "−£2.00", "£17.99"]);
+  st.promos.push({ id: "promo_used", code: "USEDUP", coupon: "co_f10", active: true, metadata: {}, times_redeemed: 1, max_redemptions: 1 });
+  st.promos.push({ id: "promo_drv", code: "DRIVE5", coupon: "co_f10", active: true, metadata: { jaemi_courses: "driving" }, times_redeemed: 0 });
+  st.promos.push({ id: "promo_old", code: "OLDXMAS", coupon: "co_f10", active: false, metadata: {}, times_redeemed: 0 });
+  for (const [c, e] of [["NOSUCH", "unknown"], ["USEDUP", "used_up"], ["DRIVE5", "wrong_course"], ["OLDXMAS", "ended"], ["x", "bad_code"]]) {
+    const r = (await call("GET", "/v1/offer/b1?code=" + c, { auth: t })).body.cart;
+    assert.equal(r.code_error.error, e, c); assert.equal(r.total, "£19.99"); assert.ok(r.code_error.message && r.code_error.message_zh);
+  }
+  // checkout: the filled-in code goes to Stripe as a promotion code (so its page and the receipt name XMAS25)
+  const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12", code: "XMAS25" } });
+  assert.ok(r.body.checkout_url, JSON.stringify(r.body));
+  let s = Object.values(st.sessions).pop();
+  const pc = st.promos.find((p) => p.id === s.f["discounts[0][promotion_code]"]);
+  assert.equal(pc.code, "XMAS25"); assert.equal(s.amount_total, 1499); assert.equal(s.f.allow_promotion_codes, undefined);
+  assert.equal(s.f["metadata[consent]"], "c3-2026-12-promise5-line"); assert.match(s.f["custom_text[submit][message]"], /14-day right to cancel then ends\. Terms and refunds: https/);
+  // a second checkout reuses the same Stripe code, not a new one
+  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?2", consent: "c3-2026-12", code: "xmas25" } });
+  assert.equal(st.promos.filter((p) => p.code === "XMAS25").length, 1);
+  // removed: full price; another code: its discount; a wrong code is refused with the reason
+  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?3", consent: "c3-2026-12", code: "" } });
+  s = Object.values(st.sessions).pop(); assert.equal(s.amount_total, 1999); assert.equal(s.f.allow_promotion_codes, undefined);
+  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?4", consent: "c3-2026-12", code: "FRIEND10" } });
+  s = Object.values(st.sessions).pop(); assert.equal(s.amount_total, 1799);
+  const bad = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?5", consent: "c3-2026-12", code: "USEDUP" } });
+  assert.equal(bad.status, 400); assert.equal(bad.body.message, "That code has already been used.");
+});
+
+test("admin chooses the filled-in code: switch promotions, switch off, ended code not filled in, gift codes refused", async () => {
+  const env = makeEnv({ STRIPE_SECRET_KEY: "sk_live_x" }), call = caller(env), adm = A(call, env), t = await token("c2", "buyer2@example.com");
+  assert.equal((await adm("POST", "/v1/admin/launch", { course: "b1", name: "B1", amount: 1999, promo: { code: "XMAS25", amount_off: 500, expires_at: "2099-01-05" }, gift: true })).status, 200);
+  let c = (await call("GET", "/v1/offer/b1", { auth: t })).body.cart;
+  assert.deepEqual([c.code, c.total], ["XMAS25", "£14.99"]);
+  assert.equal((await adm("POST", "/v1/admin/promos", { code: "NEWYEAR10", percent_off: 10, courses: ["b1"], expires_at: "2099-02-01" })).status, 201);
+  const sw = await adm("PUT", "/v1/admin/cart-code", { course: "b1", code: "newyear10" });
+  assert.equal(sw.status, 200, JSON.stringify(sw.body));
+  c = (await call("GET", "/v1/offer/b1", { auth: t })).body.cart;
+  assert.deepEqual([c.code, c.total], ["NEWYEAR10", "£17.99"]);
+  // a private gift code can never be the filled-in one
+  const gift = st.promos.find((p) => /gift/.test((p.metadata && p.metadata.note) || ""));
+  assert.ok(gift); assert.equal((await adm("PUT", "/v1/admin/cart-code", { course: "b1", code: gift.code })).body.error, "private_code");
+  // the chosen code ends: the cart shows the normal price and an empty box
+  st.promos.find((p) => p.code === "NEWYEAR10").expires_at = Math.floor(Date.now() / 1000) - 60;
+  c = (await call("GET", "/v1/offer/b1", { auth: t })).body.cart;
+  assert.deepEqual([c.code, c.total, c.default_code], [null, "£19.99", null]);
+  // switched off
+  await adm("PUT", "/v1/admin/cart-code", { course: "b1", code: "XMAS25" });
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: t })).body.cart.code, "XMAS25");
+  await adm("PUT", "/v1/admin/cart-code", { course: "b1", code: "" });
+  c = (await call("GET", "/v1/offer/b1", { auth: t })).body.cart;
+  assert.deepEqual([c.code, c.total], [null, "£19.99"]);
+  // editing the course offer keeps the choice
+  await adm("PUT", "/v1/admin/offers", { offers: { b1: { mode: "paid", product: "course_b1", name: "B1" } } });
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: t })).body.cart.code, null);
 });

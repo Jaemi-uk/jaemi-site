@@ -54,9 +54,11 @@ test("a used gift code is replaced by a new one on the next press", async () => 
   assert.equal(st.promos.filter((p) => p.metadata.note === "launch:b1:gift").length, 2);
 });
 
-test("a buyer at £19.99 gets B1 for good", async () => {
+test("a buyer gets B1 for good; the launch code is filled in by itself, and removing it means £19.99", async () => {
   const t = await token("u_buy", "buyer@example.com");
-  const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: "https://jaemispace.com/lab/b1-speak/" } });
+  const auto = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: "https://jaemispace.com/lab/b1-speak/" } });
+  assert.equal(st.sessions[auto.body.id].amount_total, 1499);
+  const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", code: "", return: "https://jaemispace.com/lab/b1-speak/?x" } });
   assert.equal(co.status, 200, JSON.stringify(co.body));
   const s = st.sessions[co.body.id]; assert.equal(s.amount_total, 1999);
   Object.assign(s, { status: "complete", payment_status: "paid" });
