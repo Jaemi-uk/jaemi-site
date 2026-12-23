@@ -323,13 +323,21 @@ function ttsBlob(txt,who,pc){const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache
  p.catch(e=>{TTS.why=String(e&&(e.code||e.message||e.status)||'');TTS.fails=(TTS.fails||0)+1;if(TTS.fails>=5||/limit|429|quota/i.test(String(e&&(e.code||e.message||e.status)||'')))TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
 /* One voice at a time (Jaemi 22 Dec heard two voices): every new line bumps SAYGEN, and audio from an older line that was still loading never starts. */
 let SAYGEN=0;
+/* One silent mark per examiner turn (Jamie 23 Dec 09:05/12:00). A late mark from an older turn is recorded but never touches the current screen. */
+function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGens||new Set();if(G.has(turn))return;G.add(turn);window.__silentLines=G.size;if(turn===(window.__exTurn||turn))document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}))}
 function playUrls(urls,cb,gen,onFail){let k=0,done=false;const bad=()=>{try{onFail&&onFail()}catch(e){}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=()=>{if(curAudio===a)nx()};a.onerror=bad;a.play().catch(bad)};nx()}
+ const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);a.onplay=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true}));a.onended=()=>{if(curAudio===a)nx()};a.onerror=bad;
+  /* Watchdog (Jamie 23 Dec 12:00): play() that never settles, or audio that stops moving with no error or end, is a failure. */
+  let last=Date.now(),t=-1,moved=false;const wd=setInterval(()=>{if(done||curAudio!==a||(gen!==undefined&&gen!==SAYGEN)){clearInterval(wd);return}
+   if(a.currentTime!==t){t=a.currentTime;if(t>0)moved=true;last=Date.now();return}
+   if(Date.now()-last>(moved?(window.__STALL_MS||5000):(window.__START_MS||8000))){clearInterval(wd);try{a.pause()}catch(e){}if(curAudio===a)curAudio=null;bad()}},500);
+  a.addEventListener('ended',()=>clearInterval(wd));a.addEventListener('error',()=>clearInterval(wd));
+  a.play().catch(bad)};nx()}
 /* Mock: the examiner's own voice only. Recorded line, else live voice in the same voice, else the words on screen with no sound.
    Never the device voice: it is a different person and sounded like a second examiner. */
 function mockSay(txt,who,cb,useTTS,pc){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';const gen=++SAYGEN;
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
- const turn=window.__exTurn||('g'+gen);const mark=()=>{const G=window.__silentGens=window.__silentGens||new Set();if(G.has(turn))return;G.add(turn);window.__silentLines=G.size;document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}))};
+ const turn=window.__exTurn||('g'+gen);const mark=()=>markTurnSilent(turn,txt);
  const silent=()=>{if(gen!==SAYGEN)return;mark();setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},1200+txt.length*55)};
  const rec=recorded(txt,who,pc);if(rec){playUrls(rec,cb,gen,mark);return}
  /* Split into sentences: recorded sentences play from the recording, only the new ones use live voice (same voice), so a line like
@@ -1023,9 +1031,11 @@ function mockRun(){
  const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;{const o=$('#out');if(o&&/^⌨️/.test(o.textContent))o.innerHTML=''}let fired=false,safety=0;
   /* Words show when the voice starts (Jamie 23 Dec), and the answer button opens only when the voice has really ended.
      The safety timer is re-armed while the examiner is talking, so slow audio never opens the mic early or cuts the line. */
-  const reveal=()=>{const e=$('#sub');if(e&&e.textContent===txt)e.classList.remove('pending')};const arm=ms=>{clearTimeout(safety);safety=setTimeout(go,ms)};
+  const myTurn=window.__exTurn;const reveal=()=>{const e=$('#sub');if(e&&e.textContent===txt)e.classList.remove('pending')};
+  /* The safety timer firing means the voice never finished: that turn counts as silent, and its audio is stopped so nothing late plays over the next turn. */
+  const timedOut=()=>{if(fired||myTurn!==window.__exTurn)return;markTurnSilent(myTurn,txt);SAYGEN++;if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}document.dispatchEvent(new CustomEvent('talk',{detail:false}));go()};const arm=ms=>{clearTimeout(safety);safety=setTimeout(timedOut,ms)};
   const onT=e=>{if(fired)return;if(e.detail){reveal();arm(20000+txt.length*120)}};document.addEventListener('talk',onT);document.addEventListener('mocksilent',reveal,{once:true});setTimeout(reveal,2500);
-  const go=()=>{if(fired)return;fired=true;window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
+  const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});if(cur.note)out.innerHTML=ZH?'🪪 練習嚟㗎：<b>唔好</b>攞真身份證出嚟，揮下手就得。':'🪪 Practice only: <b>don\'t</b> show a real ID. Just wave at the screen.';return}
