@@ -80,7 +80,9 @@ test("promise: a finished paid mock ends it; lessons recorded only for paid acce
   assert.equal((await call("POST", "/v1/usage", { auth: free, json: { course: "b1", lesson: "<x>" } })).status, 400);
   const t = await token("u4", "e@example.com"), s = await buy(call, t);
   assert.equal((await call("GET", "/v1/purchases", { auth: t })).body.purchases[0].refundable, true);
-  const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", transcript: [{ q: "Hi", a: "Hello" }] } });
+  await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: [{ r: "c", p: 1, t: "Hello" }] } }); // one answer: never counted
+  assert.equal((await call("GET", "/v1/purchases", { auth: t })).body.purchases[0].refundable, true, "a one-answer mock does not end the promise");
+  const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: [1, 1, 1, 1, 2, 2].map((p) => ({ r: "c", p, t: "My answer" })) } });
   assert.equal(rep.status, 200, JSON.stringify(rep.body));
   const p = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
   assert.equal(p.refundable, false); assert.equal(p.used.mocks, 1); assert.match(p.refund_note, /1 full mock taken/);

@@ -100,7 +100,8 @@ async function route(req, env, url, ctx) {
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       await mockMeasured(env, user, b._mk, paid);
-      if (paid) await ledger(env).useRecord({ uid: user.uid, course, kind: "mock", item: b._mk || new Date().toISOString() }).catch((e) => console.error("usage", e.message));
+      // Only a complete mock counts against the money-back promise (agreed with the B1 thread, 23 Dec 2026).
+      if (paid && mockComplete(env, b)) await ledger(env).useRecord({ uid: user.uid, course, kind: "mock", item: b._mk || new Date().toISOString() }).catch((e) => console.error("usage", e.message));
       return json(rep);
     } catch (e) {
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
@@ -203,8 +204,10 @@ async function inTestGroup(env, user, tok) {
 async function seeOffer(env, course, user, offs, tok) {
   const o = (offs || (await offers(env)))[course], u = uatOffers(env)[course];
   if (u && env.STRIPE_TEST_SECRET_KEY && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user, tok)))
-    return { o: { mode: "paid", product: u.product || "course_" + course.replace(/-/g, "_"), name: (o && o.name) || u.name || course, includes: (o && o.includes) || u.includes, includes_zh: (o && o.includes_zh) || u.includes_zh, start: (o && o.start) || u.start, start_label: (o && o.start_label) || u.start_label, start_label_zh: (o && o.start_label_zh) || u.start_label_zh }, st: { mode: "paid", beta_until: null, preview: true }, uat: u, test: true, cart_code: o && o.cart_code };
-  return o ? { o, st: offerFor(o, user), uat: null, test: false, cart_code: o.cart_code } : null;
+    return { o: { mode: "paid", product: u.product || "course_" + course.replace(/-/g, "_"), name: (o && o.name) || u.name || course, includes: (o && o.includes) || u.includes, includes_zh: (o && o.includes_zh) || u.includes_zh, image: (o && o.image) || u.image, start: (o && o.start) || u.start, start_label: (o && o.start_label) || u.start_label, start_label_zh: (o && o.start_label_zh) || u.start_label_zh }, st: { mode: "paid", beta_until: null, preview: true }, uat: u, test: true, cart_code: o && o.cart_code };
+  // The basket's picture, benefits and start button come from UAT_OFFERS too once the course is on sale, unless the offer sets its own.
+  const show = u ? Object.fromEntries(["includes", "includes_zh", "image", "start", "start_label", "start_label_zh"].filter((k) => u[k]).map((k) => [k, u[k]])) : {};
+  return o ? { o: { ...show, ...o }, st: offerFor(o, user), uat: null, test: false, cart_code: o.cart_code } : null;
 }
 /* Christmas and opening offer (Jaemi 23 Dec 2026): SALE = {"b1": {"amount_off": 500, "until": "2027-01-05",
    "label": "Christmas launch offer", "label_zh": "聖誕及開張優惠"}}. Applied at checkout by itself, no code to
@@ -250,11 +253,12 @@ async function offer(env, course, user = null, tok = null, codeQ = undefined) {
         total: fmtMoney(amount - disc, currency), total_amount: amount - disc, currency, ...(code_error ? { code_error } : {}), default_code: dflt || null };
       if (codeQ !== undefined) out.price = out.cart.total;
       if (o.includes) Object.assign(out, { includes: o.includes, includes_zh: o.includes_zh || o.includes });
+      if (o.image && /^(\/assets\/|\/education\/|\/lab\/)[\w\/.-]{1,120}\.(png|jpe?g|webp|svg)$/.test(o.image)) out.image = "https://jaemispace.com" + o.image;
       if (o.start && /^#[\w-]{1,40}$/.test(o.start)) Object.assign(out, { start: o.start, start_label: o.start_label || "Start", start_label_zh: o.start_label_zh || o.start_label || "開始" });
     }
     const c = consentText(env, "en"), cz = consentText(env, "zh");
     out.consent = { version: CONSENT_VERSION, text: c.line, text_zh: cz.line, terms_url: env.TERMS_URL || null };
-    if (v.test) Object.assign(out, { test: true, test_note: "TEST: no money is taken. Pay with Stripe's test card 4242 4242 4242 4242, any future date, any 3 digits.", test_note_zh: "測試：唔會真係收錢。用 Stripe 測試卡 4242 4242 4242 4242，任何未來日期，任何 3 位數字。" });
+    if (v.test) Object.assign(out, { test: true, test_note: "Test mode: no money is taken. Card 4242 4242 4242 4242, any future date, any 3 digits.", test_note_zh: "測試模式：唔會真係收錢。測試卡 4242 4242 4242 4242，任何未來日期，任何 3 位數字。" });
   }
   // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
   return out;
@@ -405,6 +409,15 @@ async function migrateLegacy(env, actor = "system") {
 // Reviewers (the reviewer tick, or the hashed address in REVIEWER_EMAIL_SHA256) can open these courses' paid
 // lessons without a grant. Not B1: Jamie tests buying B1, so B1 stays a normal grant that /uat/fresh can remove.
 const reviewerCourses = (env) => String(env.REVIEWER_COURSES || "").split(",").map((x) => x.trim()).filter((x) => COURSE_RE.test(x));
+// A complete mock: the learner didn't quit (early), the page didn't mark it incomplete, at least 6 answers with at least
+// 2 in the Conversation phase, and, when MOCK_MIN_SECS is set (default 0 = off), at least that many seconds long.
+export function mockComplete(env, b) {
+  if (b.early || b.complete === false) return false;
+  const ans = (Array.isArray(b.history) ? b.history : []).filter((h) => h && h.r !== "e" && String(h.t || "").replace(/\s+/g, " ").trim().length >= 2);
+  if (ans.length < 6 || ans.filter((h) => h.p === 2).length < 2) return false;
+  const min = +(env.MOCK_MIN_SECS || 0);
+  return !(min > 0 && !(+b.secs >= min));
+}
 async function me(env, user) {
   await migrateLegacy(env);
   const a = await ledger(env).seen({ uid: user.uid, email: user.email, verified: user.verified });
@@ -676,7 +689,7 @@ async function thankYou(env, s, via) {
   if (!to || !env.JPAY || !env.RESEND_API_KEY) return;
   if (await env.JPAY.get("mailed:" + s.id)) return;
   const m = thankYouEmail({ name: md.name || md.courses || "your course", subtotal: s.amount_subtotal, discount: (s.total_details || {}).amount_discount || 0, total: s.amount_total,
-    currency: s.currency, code: md.code || null, open_url: md.open_url || "https://jaemispace.com/education/", terms_url: env.TERMS_URL || "https://jaemispace.com/education/course-terms/",
+    currency: s.currency, code: md.code || null, open_url: md.open_url || "https://jaemispace.com/education/", terms_url: (md.lang === "zh" && env.TERMS_URL_ZH) || env.TERMS_URL || "https://jaemispace.com/education/course-terms/",
     help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", confirm: md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date((s.created || Date.now() / 1000) * 1000)), lang: md.lang });
   const r = await sendEmail(env, to, m);
   if (r.sent) { await env.JPAY.put("mailed:" + s.id, "1", { expirationTtl: 180 * 86400 }); await env.JPAY.delete("mailq:" + s.id); }
@@ -753,8 +766,8 @@ const refundRules = (env) => ({ days: refundDays(env), lessons: Math.max(0, pars
 const CONSENT_VERSION = "c3-2026-12", CONSENT_OK = ["c3-2026-12", "c2-2026-12"]; // c2 = old ticked sheet still open in a tab
 // The exact words the buyer ticks, and the confirmation they get afterwards.
 function consentText(env, lang, days = refundDays(env)) {
-  const t = env.TERMS_URL || "https://jaemispace.com/education/course-terms/";
-  const r = refundRules(env), zh = lang === "zh";
+  const zh = lang === "zh", t = (zh && env.TERMS_URL_ZH) || env.TERMS_URL || "https://jaemispace.com/education/course-terms/";
+  const r = refundRules(env);
   const lessonsEn = r.lessons === 1 ? "1 paid lesson" : `${r.lessons} paid lessons`;
   const mocksEn = r.mocks ? `no more than ${r.mocks} full mock exam${r.mocks > 1 ? "s" : ""}` : "no full mock exam";
   const promiseEn = days ? ` Jaemi Space's own ${days}-day money-back promise still applies if I have opened no more than ${lessonsEn} and taken ${mocksEn}.` : "";
