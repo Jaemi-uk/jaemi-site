@@ -27,7 +27,22 @@
     // itself (public repo). Turned on at that person's first verified sign-in; afterwards managed in admin > Look up.
     "REVIEWER_EMAIL_SHA256": "008dadeaea58b103f1734728e8d156a7a42af5edabe4b37bcae5709b1cdd50e0",
     // Azure Speech (examiner voice). The key is the secret AZURE_SPEECH_KEY.
-    "AZURE_SPEECH_REGION": "uksouth"
+    "AZURE_SPEECH_REGION": "uksouth",
+    // Course terms page. Checkout shows the required consent tick only when this is set; one-off sales stay
+    // paused until it is. Set it here (a deploy replaces variables set in the dashboard).
+    "TERMS_URL": "https://jaemispace.com/education/course-terms/",
+    // UAT on Stripe TEST mode (no real money): the test group (salted hashes below + anyone with the reviewer tick)
+    // can buy these courses while they are closed to everyone else. Needs the secret STRIPE_TEST_SECRET_KEY (sk_test_).
+    "UAT_OFFERS": "{\"b1\": {\"product\": \"course_b1\", \"name\": \"B1 Speaking Course\", \"amount\": 1999}}",
+    "PREVIEW_EMAIL_SHA256": "a9123b020ce5fa2fc1e4c08905d404a91a1ac7c42943ca65aef9b917df2559f1",
+    // Christmas and opening offer, applied at checkout by itself (draft end date, Jaemi 23 Dec 2026).
+    "SALE": "{\"b1\": {\"amount_off\": 500, \"until\": \"2027-01-05\", \"label\": \"Christmas and opening offer\", \"label_zh\": \"聖誕及開張優惠\"}}",
+    // Buyers give up the 14-day cancellation right at checkout (express request + acknowledgement), confirmed on the
+    // emailed invoice (Stripe: 0.4% per sale, max $2). On top, Jaemi Space's own money-back promise (Jaemi 22 Dec):
+    // REFUND_DAYS days, only if no more than REFUND_MAX_LESSONS paid lessons opened and REFUND_MAX_MOCKS full mocks taken.
+    "REFUND_DAYS": "5",
+    "REFUND_MAX_LESSONS": "2",
+    "REFUND_MAX_MOCKS": "0"
   }
   // Secrets (Jaemi adds them in Cloudflare): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, ANTHROPIC_API_KEY.
   // Optional: OPENAI_API_KEY, GEMINI_API_KEY, MISTRAL_API_KEY, GROQ_API_KEY, DEEPSEEK_API_KEY, XAI_API_KEY, OPENROUTER_API_KEY,
