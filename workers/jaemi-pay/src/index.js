@@ -97,7 +97,7 @@ async function route(req, env, url, ctx) {
     try {
       await spendGuard(env, user, kind, paid);
       b._mk = mockKey(req);
-      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await ledger(env).take({ key: "mt:" + b._mk, limit: 1e9, ttl_s: 86400 }); return json(out); }
+      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b); return json(out); }
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       await mockMeasured(env, user, b._mk, paid);
@@ -438,13 +438,28 @@ export function mockComplete(env, b) {
   const min = MIN_SECS(env);
   return !(min > 0 && !(+b.secs >= min));
 }
+// What the server saw in a mock, per mock pass: every examiner turn (mt), and which Topic Form points (mpt:<i>) and
+// Conversation subjects (msj:<i>) got a real answer (3 or more words). The page says which point a Topic turn is
+// about (b.point, 0-4); the subject must be one of the two chosen for this mock.
+const realAnswer = (t) => (String(t || "").match(/[\p{L}\p{N}']+/gu) || []).length >= 3;
+async function coverTurn(env, b) {
+  const L = ledger(env), mk = b._mk, o = { limit: 1, ttl_s: 86400 };
+  await L.take({ key: "mt:" + mk, limit: 1e9, ttl_s: 86400 });
+  if (!realAnswer(b.said)) return;
+  if (b.phase === 2) { const i = (Array.isArray(b.subjects) ? b.subjects.slice(0, 2) : []).indexOf(b.subject); if (i >= 0) await L.take({ key: `msj:${mk}:${i}`, ...o }); }
+  else { const i = +b.point, n = Array.isArray(b.points) ? b.points.length : 0; if (Number.isInteger(i) && i >= 0 && i < Math.min(n, 5)) await L.take({ key: `mpt:${mk}:${i}`, ...o }); }
+}
+const MIN_POINTS = (env) => { const n = parseInt(env.MOCK_MIN_POINTS ?? "4", 10); return Number.isFinite(n) && n >= 0 ? Math.min(n, 5) : 4; };
 async function mockCompleteServer(env, b) {
   if (!mockComplete(env, b)) return false;
   if (!b._mk) return false; // no mock pass: the server can't vouch for it
   const L = ledger(env), start = (await L.peek({ key: "mst:" + b._mk })).n, turns = (await L.peek({ key: "mt:" + b._mk })).n;
   const min = MIN_SECS(env);
   if (min > 0 && !(start && Date.now() / 1000 - start >= min)) return false;
-  return turns >= 6;
+  if (turns < 6) return false;
+  const pk = async (k) => (await L.peek({ key: k })).n > 0;
+  let pts = 0; for (let i = 0; i < 5; i++) if (await pk(`mpt:${b._mk}:${i}`)) pts++;
+  return pts >= MIN_POINTS(env) && (await pk(`msj:${b._mk}:0`)) && (await pk(`msj:${b._mk}:1`));
 }
 async function me(env, user) {
   await migrateLegacy(env);
@@ -455,7 +470,11 @@ async function me(env, user) {
   }
   const reviewer = await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified });
   if (reviewer) for (const c of reviewerCourses(env)) if (!a.courses[c] && !a.all) a.courses[c] = { source: "reviewer", expires: null };
-  return { uid: user.uid, email: user.email || null, verified: !!user.verified, reviewer, flags: reviewer ? ["reviewer"] : [], waiting_for_email_confirm: a.waiting || [], courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
+  // Testers who joined by the private link and have B1 may type answers in the mock on the test page (Jamie can't
+  // reach the reviewer sign-in). Ends with the link (UAT_INVITE_UNTIL). Opens no content, changes no cap.
+  const flags = reviewer ? ["reviewer"] : [], until = String(env.UAT_INVITE_UNTIL || "");
+  if (!reviewer && (a.all || a.courses.b1) && /^\d{4}-\d{2}-\d{2}$/.test(until) && Date.now() <= Date.parse(until + "T23:59:59Z") && env.JPAY && (await env.JPAY.get("tester:" + user.uid))) flags.push("typed_answers");
+  return { uid: user.uid, email: user.email || null, verified: !!user.verified, reviewer, flags, waiting_for_email_confirm: a.waiting || [], courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
     access: a.courses, beta: Object.fromEntries(Object.entries(a.courses).filter(([, v]) => String(v.source).startsWith("beta:")).map(([k, v]) => [k, v.expires])) };
 }
 
@@ -586,14 +605,20 @@ async function checkout(env, user, b) {
     const busy = () => err(503, "checkout_check_failed", b.lang === "zh" ? "暫時未能確認你之前嘅付款頁，請等一陣再試。你冇被收費。" : "We couldn't check your earlier payment page just now. Please try again in a moment. You haven't been charged.");
     let ps = await stripe(env, "GET", "/checkout/sessions/" + prev.id).catch((e) => (e.status === 404 ? { status: "expired" } : null));
     if (!ps) throw busy();
-    if (paidStatus(ps)) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
+    // A paid old page means "you already have it" only while its order still gives access. Once that order is
+    // fully refunded, it is history: forget it and make a fresh page (Jamie, 23 Dec: buy again after refund).
+    const live = async (x) => { const o = (await L.order({ id: x.id })).order; return !o || o.status !== "refunded"; };
+    if (paidStatus(ps)) {
+      if (await live(ps)) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
+      ps = { status: "ended" };
+    }
     if (ps.status === "open") {
       if (prev.sig === sig && ps.url) return { url: ps.url, id: ps.id, reused: true };
       const ex = await stripe(env, "POST", "/checkout/sessions/" + ps.id + "/expire", {}).catch(() => null);
       if (!ex || ex.status !== "expired") { // read it again: it may have been paid, or closed after all
         ps = await stripe(env, "GET", "/checkout/sessions/" + ps.id).catch(() => null);
-        if (ps && paidStatus(ps)) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
-        if (!ps || ps.status !== "expired") throw busy();
+        if (ps && paidStatus(ps) && (await live(ps))) { await applySession(env, ps, "user:" + user.uid); return { already: true, courses }; }
+        if (!ps || (ps.status !== "expired" && !paidStatus(ps))) throw busy();
       }
     }
   }
@@ -690,6 +715,9 @@ async function confirm(env, user, b) {
   if (user && s.client_reference_id !== user.uid) throw err(403, "not_yours", "This payment belongs to another account.");
   if (!paidStatus(s)) return { paid: false, status: s.payment_status, expired: s.status === "expired" };
   await applySession(env, s, user ? "user:" + user.uid : "return");
+  // An old return link for an order that was later refunded opens nothing: the order is history only.
+  const od = (await ledger(env).order({ id })).order;
+  if (od && od.status === "refunded") return { paid: false, refunded: true, status: "refunded" };
   if (!user) return { paid: true, courses: Object.fromEntries(splitCourses(s.metadata && s.metadata.courses).map((c) => [c, true])), test: !!(s.metadata && s.metadata.test === "true"), total: s.amount_total, currency: s.currency };
   return { paid: true, ...(await me(env, user)) };
 }
@@ -854,11 +882,22 @@ async function purchases(env, user) {
   const c = await ledger(env).customer({ uid: user.uid });
   const r = refundRules(env), out = [];
   const offs = c.orders.length ? await offers(env).catch(() => ({})) : {}, nm = (k) => (offs[k] && offs[k].name) || (uatOffers(env)[k] && uatOffers(env)[k].name) || k;
+  // The code the buyer saw (e.g. XMAS25). Orders recorded before 23 Dec kept only Stripe's id: read the code from the
+  // order's Stripe page once and remember it.
+  const codeOf = async (o) => {
+    if (!o.promo || !/^(promo_|co_|jaemi_)/.test(o.promo)) return o.promo || null;
+    const k = "ocode:" + o.id, hit = env.JPAY ? await env.JPAY.get(k) : null;
+    if (hit !== null) return hit || null;
+    const sx = await stripe(envForOrder(env, o), "GET", "/checkout/sessions/" + o.id).catch(() => null);
+    const code = sx && sx.metadata && /^[A-Z0-9_-]{3,40}$/.test(sx.metadata.code || "") ? sx.metadata.code : "";
+    if (sx && env.JPAY) await env.JPAY.put(k, code, { expirationTtl: 365 * 86400 });
+    return code || null;
+  };
   for (const o of c.orders) {
     const one = o.status === "paid" && !o.sub && !o.dispute;
     const chk = one && r.days ? await refundCheck(env, o) : null;
     out.push({ id: o.id, ref: o.id.slice(-10), product: o.product, courses: splitCourses(o.courses), name: splitCourses(o.courses).map(nm).join(", "), amount: fmtMoney(o.total, o.currency), at: o.created,
-      price: fmtMoney(o.subtotal, o.currency), discount: o.discount ? "−" + fmtMoney(o.discount, o.currency) : null, code: o.promo && !/^(promo_|co_|jaemi_)/.test(o.promo) ? o.promo : null, test: !!o.test,
+      price: fmtMoney(o.subtotal, o.currency), discount: o.discount ? "−" + fmtMoney(o.discount, o.currency) : null, code: o.discount ? await codeOf(o) : null, test: !!o.test,
       refunded: o.refunded ? fmtMoney(o.refunded, o.currency) : null,
       status: o.status === "paid" ? "active" : o.status, subscription: o.sub || null,
       refundable: !!(chk && chk.ok), refund_until: chk ? chk.until : null, refund_note: chk && !chk.ok ? chk.message : null, used: chk ? chk.used : undefined });
