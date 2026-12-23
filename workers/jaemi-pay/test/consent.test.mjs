@@ -106,6 +106,14 @@ test("promise: a finished paid mock ends it; lessons recorded only for paid acce
   assert.equal(await ok(), true, "point 2 was only a request to repeat and the second subject was off the point: not counted");
   // Short, true answers count: "By bus." and "No, I haven't."
   await turn(1, { point: 1, said: "By bus." }); await turn(2, { subject: "Shopping", said: "No, I haven't." });
+  // The server saw the examiner voice fail in this mock: not a full spoken mock.
+  const mk = mockKeyOf(st.body.mock_pass), exp = new Date(Date.now() + 3600e3).toISOString();
+  env._ledger.db.prepare("INSERT INTO counters (k, n, exp) VALUES (?, 1, ?)").run("mvx:" + mk, exp);
+  await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
+  assert.equal(await ok(), true, "voice failed during the mock (server): not counted");
+  env._ledger.db.prepare("DELETE FROM counters WHERE k = ?").run("mvx:" + mk);
+  await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600, reading: true }, headers: h });
+  assert.equal(await ok(), true, "reading practice (page): not counted");
   const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
   assert.equal(rep.status, 200, JSON.stringify(rep.body));
   const p = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
