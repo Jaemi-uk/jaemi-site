@@ -64,7 +64,7 @@ export default {
 async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "") || "/";
   const m = req.method;
-  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay", setup: setupFlags(env) });
+  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay", setup: { ...setupFlags(env), ...(await testKeyCheck(env)) } });
   if (p === "/v1/catalog" && m === "GET") return json(await catalog(env, url.searchParams.get("fresh") === "1", url.searchParams.get("site")));
   if (p === "/v1/webhook" && m === "POST") return webhook(req, env);
   if (p.startsWith("/v1/admin/")) return admin(req, env, url, p.slice(10), m);
@@ -314,6 +314,18 @@ async function apiHub(env, L) {
       [["Send warnings to", media.alert_email_to || "not set"]], ["REPORT_WEBHOOK_URL or the REPORT_EMAIL binding"]),
     g("admin", "Admin API", f.admin_key_long_enough, "Everything on this page, with roles and a tamper-proof audit log.", ["/admin/* (owner key or staff keys)"], [["Staff keys", (await L.staffList({})).staff.filter((s) => !s.revoked).length]], ["ADMIN_KEY"]),
   ] };
+}
+
+// Does the Stripe test key really work, and is it a sandbox key? One read-only call, remembered for 10 minutes.
+async function testKeyCheck(env) {
+  if (!env.STRIPE_TEST_SECRET_KEY || !env.JPAY) return {};
+  const ck = "cache:testkey", hit = await env.JPAY.get(ck, "json");
+  if (hit) return hit;
+  let out;
+  try { const b = await stripe(testEnv(env), "GET", "/balance"); out = { stripe_test_key_works: b.livemode === false }; }
+  catch (e) { out = { stripe_test_key_works: false, stripe_test_key_error: e.code || "error" }; }
+  await env.JPAY.put(ck, JSON.stringify(out), { expirationTtl: 600 });
+  return out;
 }
 
 function setupFlags(env) {
