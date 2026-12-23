@@ -6,10 +6,14 @@ PAGE = '<html><body><nav>menu £1</nav><main><p>' + 'Words about the rules. ' * 
 
 class WatchAllSources(unittest.TestCase):
     def setUp(self):
-        self.g = {'education/topics/a/b/index.html': {'updated': '2026-12-23', 'sources': ['https://www.gov.uk/x'], 'excluded': ['https://www.indeed.com/j']}}
+        self.g = {'education/topics/a/b/index.html': {'updated': '2026-12-23', 'sources': ['https://www.gov.uk/x'], 'excluded': ['https://www.indeed.com/j'],
+                                                     'locales': {'https://www.gov.uk/x': ['en', 'zh']}}}
         self.v = {}
         w.guides = lambda: self.g
         self.page = PAGE.format('The fee is £5.50 and you have 15 working days. Last updated 3 May 2026.')
+
+    def verify(self, fp, covers=(('education/topics/a/b/index.html', 'en'), ('education/topics/a/b/index.html', 'zh'))):
+        self.v.setdefault('https://www.gov.uk/x', []).append({'fingerprint': fp, 'covers': set(covers), 'verified_on': '2026-12-31'})
 
     def go(self, state, day):
         return w.run(state, datetime.date.fromisoformat(day), fetcher=lambda u: w.text_of(self.page), pause=0, verified=self.v)
@@ -26,7 +30,7 @@ class WatchAllSources(unittest.TestCase):
         r, st = self.go(st, '2026-12-27'); self.assertEqual(r['flags'][0]['since'], '2026-12-26', 'flag stays until guide rechecked')
         self.g['education/topics/a/b/index.html']['updated'] = '2026-12-27'
         r, st = self.go(st, '2026-12-28'); self.assertEqual(len(r['flags']), 1, 'a newer guide date alone must not clear a source warning')
-        self.v['https://www.gov.uk/x'] = '2026-12-28'
+        self.verify(r['flags'][0]['fingerprint'])
         r, st = self.go(st, '2026-12-29'); self.assertEqual(r['flags'], [])
         self.assertEqual(st['sources']['https://www.gov.uk/x']['facts'], ['15 working days', '£6'])
 
@@ -36,9 +40,45 @@ class WatchAllSources(unittest.TestCase):
         self.page = PAGE.format('You must be aged 21 or over. The change applies from 1 April 2027.')
         r, st = self.go(st, '2026-12-25'); f = r['flags'][0]
         self.assertIn('age: aged 21', f['added']); self.assertIn('rule: you must be aged 21 or over.', f['added'])
-        self.v['https://www.gov.uk/x'] = '2026-12-25'; r, st = self.go(st, '2026-12-26'); self.assertEqual(r['flags'], [])
+        self.verify(f['fingerprint']); r, st = self.go(st, '2026-12-26'); self.assertEqual(r['flags'], [])
         self.page = PAGE.format('You must be aged 21 or over. The change applies from 26 March 2027.')
         r, st = self.go(st, '2026-12-27'); self.assertIn('date: 26 march 2027', r['flags'][0]['added'])
+
+    def test_verified_version_does_not_accept_a_later_change(self):
+        # Jamie 23 Dec: baseline £10 -> pending £20 -> £20 verified -> page now £30 must alert again
+        self.page = PAGE.format('The fee is £10.'); r, st = self.go({}, '2026-12-24')
+        self.page = PAGE.format('The fee is £20.'); r, st = self.go(st, '2026-12-25'); self.verify(r['flags'][0]['fingerprint'])
+        self.page = PAGE.format('The fee is £30.'); r, st = self.go(st, '2026-12-26')
+        self.assertEqual(len(r['flags']), 1, 'a check of £20 must not accept £30')
+        self.assertEqual((r['flags'][0]['added'], r['flags'][0]['removed']), (['£30'], ['£10']))
+        self.assertEqual(st['sources']['https://www.gov.uk/x']['facts'], ['£10'], 'baseline must stay at the last verified content')
+        # and while £20 is pending, a jump to £30 before anyone checks is not cleared by a £20 check either
+        self.v.clear()
+        self.page = PAGE.format('The fee is £10.'); r, st = self.go({}, '2026-12-24')
+        self.page = PAGE.format('The fee is £20.'); r, st = self.go(st, '2026-12-25'); fp20 = r['flags'][0]['fingerprint']
+        self.page = PAGE.format('The fee is £30.'); r, st = self.go(st, '2026-12-26'); self.assertEqual(r['flags'][0]['since'], '2026-12-26')
+        self.verify(fp20); r, st = self.go(st, '2026-12-27'); self.assertEqual(len(r['flags']), 1)
+
+    def test_one_check_cannot_clear_guides_or_languages_it_did_not_cover(self):
+        # Jamie 23 Dec: a shared source must be checked for every guide and locale that uses it
+        h = 'education/topics/c/d/index.html'
+        self.g[h] = {'updated': '2026-12-23', 'sources': ['https://www.gov.uk/x'], 'excluded': [], 'locales': {'https://www.gov.uk/x': ['en']}}
+        r, st = self.go({}, '2026-12-24')
+        self.page = PAGE.format('The fee is £6.'); r, st = self.go(st, '2026-12-25'); fp = r['flags'][0]['fingerprint']
+        self.assertEqual(r['flags'][0]['needs'], ['education/topics/a/b/index.html [en]', 'education/topics/a/b/index.html [zh]', h + ' [en]'])
+        self.verify(fp, [('education/topics/a/b/index.html', 'en'), ('education/topics/a/b/index.html', 'zh')])
+        r, st = self.go(st, '2026-12-26'); self.assertEqual(len(r['flags']), 1, 'the second guide was not checked')
+        self.v.clear(); self.verify(fp, [('education/topics/a/b/index.html', 'en'), (h, 'en')])
+        r, st = self.go(st, '2026-12-27'); self.assertEqual(len(r['flags']), 1, 'the Chinese page was not checked')
+        self.verify(fp, [('education/topics/a/b/index.html', 'en'), ('education/topics/a/b/index.html', 'zh'), (h, 'en')])
+        r, st = self.go(st, '2026-12-28'); self.assertEqual(r['flags'], [])
+
+    def test_chinese_source_is_manual_and_keeps_run_incomplete(self):
+        self.page = PAGE.format('申請費用為新臺幣一千元，須年滿十八歲。' * 30)
+        r, st = self.go({}, '2026-12-24')
+        self.assertEqual(r['manual'][0]['source'], 'https://www.gov.uk/x'); self.assertFalse(r['complete'])
+        self.assertIn('Manual check needed', w.markdown(r)); self.assertNotIn('No guides need a recheck today', w.markdown(r))
+        self.assertEqual(r['baselined'], 1)
 
     def test_incomplete_run_is_reported_and_old_state_rebaselined(self):
         r, st = self.go({'sources': {'https://www.gov.uk/x': {'facts': ['£1']}}}, '2026-12-24')
