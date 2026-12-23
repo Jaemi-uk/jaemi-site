@@ -70,7 +70,7 @@ async function route(req, env, url, ctx) {
   if (p.startsWith("/v1/admin/")) return admin(req, env, url, p.slice(10), m);
 
   const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
-  if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null, req.headers.get("x-jaemi-tester")));
+  if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null, req.headers.get("x-jaemi-tester"), url.searchParams.has("code") ? url.searchParams.get("code") : undefined));
   if (p === "/v1/voice" && m === "GET") { botCheck(req); return lessonVoice(env, url); }
   const user = await requireUser(req, env);
   if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
@@ -197,8 +197,8 @@ async function inTestGroup(env, user, tok) {
 async function seeOffer(env, course, user, offs, tok) {
   const o = (offs || (await offers(env)))[course], u = uatOffers(env)[course];
   if (u && env.STRIPE_TEST_SECRET_KEY && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user, tok)))
-    return { o: { mode: "paid", product: u.product || "course_" + course.replace(/-/g, "_"), name: (o && o.name) || u.name || course }, st: { mode: "paid", beta_until: null, preview: true }, uat: u, test: true };
-  return o ? { o, st: offerFor(o, user), uat: null, test: false } : null;
+    return { o: { mode: "paid", product: u.product || "course_" + course.replace(/-/g, "_"), name: (o && o.name) || u.name || course, includes: (o && o.includes) || u.includes, includes_zh: (o && o.includes_zh) || u.includes_zh, start: (o && o.start) || u.start, start_label: (o && o.start_label) || u.start_label, start_label_zh: (o && o.start_label_zh) || u.start_label_zh }, st: { mode: "paid", beta_until: null, preview: true }, uat: u, test: true, cart_code: o && o.cart_code };
+  return o ? { o, st: offerFor(o, user), uat: null, test: false, cart_code: o.cart_code } : null;
 }
 /* Christmas and opening offer (Jaemi 23 Dec 2026): SALE = {"b1": {"amount_off": 500, "until": "2027-01-05",
    "label": "Christmas and opening offer", "label_zh": "聖誕及開張優惠"}}. Applied at checkout by itself, no code to
@@ -212,7 +212,7 @@ function saleFor(env, course, now = Date.now()) {
 }
 const longDay = (d, zh) => zh ? d.slice(0, 4) + "年" + (+d.slice(5, 7)) + "月" + (+d.slice(8, 10)) + "日" : new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-async function offer(env, course, user = null, tok = null) {
+async function offer(env, course, user = null, tok = null, codeQ = undefined) {
   const v = await seeOffer(env, course, user, null, tok);
   if (!v) throw err(404, "no_offer", "This course is not open yet.");
   const { o, st } = v;
@@ -229,8 +229,25 @@ async function offer(env, course, user = null, tok = null) {
         offer_note: `${sale.label || "Offer price"} until ${longDay(sale.until)}, then ${after}`,
         offer_note_zh: `${sale.label_zh || "優惠價"}，至${longDay(sale.until, true)}，之後${after}` });
     }
+    // Shopping-cart lines (Jaemi 23 Dec): course price, the code applied and its discount, total. One code at a time.
+    if (amount != null) {
+      const sc = sale && amount > sale.amount_off ? saleCode(sale) : null;
+      const dflt = await cartDefault(v.test ? testEnv(env) : env, course, v.cart_code, sc, amount, currency);
+      const want = codeQ === undefined ? dflt : String(codeQ || "").trim().toUpperCase();
+      let disc = 0, code = null, code_error = null;
+      if (want && sc && want === sc) { disc = sale.amount_off; code = sc; }
+      else if (want) {
+        const r = await promoLookup(v.test ? testEnv(env) : env, want, [course], amount, currency);
+        if (r.ok) { disc = r.discount; code = want; } else code_error = { code: want, error: r.error, message: r.message, message_zh: r.message_zh };
+      }
+      out.cart = { price: fmtMoney(amount, currency), price_amount: amount, code, discount: disc ? "−" + fmtMoney(disc, currency) : null, discount_amount: disc,
+        total: fmtMoney(amount - disc, currency), total_amount: amount - disc, currency, ...(code_error ? { code_error } : {}), default_code: dflt || null };
+      if (codeQ !== undefined) out.price = out.cart.total;
+      if (o.includes) Object.assign(out, { includes: o.includes, includes_zh: o.includes_zh || o.includes });
+      if (o.start && /^#[\w-]{1,40}$/.test(o.start)) Object.assign(out, { start: o.start, start_label: o.start_label || "Start", start_label_zh: o.start_label_zh || o.start_label || "開始" });
+    }
     const c = consentText(env, "en"), cz = consentText(env, "zh");
-    out.consent = { version: CONSENT_VERSION, text: c.tick, text_zh: cz.tick, terms_url: env.TERMS_URL || null };
+    out.consent = { version: CONSENT_VERSION, text: c.line, text_zh: cz.line, terms_url: env.TERMS_URL || null };
     if (v.test) Object.assign(out, { test: true, test_note: "TEST: no money is taken. Pay with Stripe's test card 4242 4242 4242 4242, any future date, any 3 digits.", test_note_zh: "測試：唔會真係收錢。用 Stripe 測試卡 4242 4242 4242 4242，任何未來日期，任何 3 位數字。" });
   }
   // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
@@ -465,26 +482,30 @@ async function checkout(env, user, b) {
   if (!sub && !env.TERMS_URL) throw err(503, "terms_needed", "Sales are paused until the course terms are published.");
   if (env.TERMS_URL && b.consent !== undefined) {
     // Ticked on our own enrol sheet just before this (the sheet shows the same words); Stripe repeats them by the Pay button.
-    if (b.consent !== CONSENT_VERSION) throw err(400, "consent_needed", b.lang === "zh" ? "請先剔選同意嗰格。" : "Please tick the box first.");
-    f["custom_text[submit][message]"] = c.tick.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)").slice(0, 1200);
-    f["metadata[consent]"] = CONSENT_VERSION + (days ? "-promise" + days : "-noncancel") + "-sheet";
+    // c3: no tick box (Jaemi 23 Dec). Pressing "Pay and start now" with the line shown right under it is the request.
+    if (!CONSENT_OK.includes(b.consent)) throw err(400, "consent_needed", b.lang === "zh" ? "請重新載入頁面再試。" : "Please refresh the page and try again.");
+    f["custom_text[submit][message]"] = c.line.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1: $2").slice(0, 1200);
+    f["metadata[consent]"] = b.consent + (days ? "-promise" + days : "-noncancel") + (b.consent === CONSENT_VERSION ? "-line" : "-sheet");
   } else if (env.TERMS_URL) {
     f["consent_collection[terms_of_service]"] = "required";
     f["custom_text[terms_of_service_acceptance][message]"] = c.tick;
     f["metadata[consent]"] = CONSENT_VERSION + (days ? "-promise" + days : "-noncancel");
   }
   // A gift or promo code typed on our sheet, else the running offer (applied by itself). Stripe takes one or the other.
-  if (!sub && b.code) {
-    const code = String(b.code).trim().toUpperCase();
-    if (!/^[A-Z0-9_-]{3,40}$/.test(code)) throw err(400, "bad_code", "That code doesn't look right.");
-    const pc = (await stripe(env, "GET", "/promotion_codes?active=true&code=" + encodeURIComponent(code) + "&expand[]=data.coupon")).data[0];
-    const covers = pc && ((pc.metadata && pc.metadata.jaemi_courses) || (pc.coupon && pc.coupon.metadata && pc.coupon.metadata.jaemi_courses) || "*");
-    if (!pc || !(covers === "*" || courses.every((x) => splitCourses(covers).includes(x)))) throw err(400, "bad_code", b.lang === "zh" ? "呢個優惠碼用唔到喺呢個課程。" : "That code isn't valid for this course.");
-    delete f.allow_promotion_codes; f["discounts[0][promotion_code]"] = pc.id;
-  } else if (!sub && courses.length === 1) {
-    const sale = saleFor(env, courses[0]);
-    if (sale && price.unit_amount > sale.amount_off) { delete f.allow_promotion_codes; f["discounts[0][coupon]"] = await saleCoupon(env, courses[0], sale, price.currency); }
-  }
+  // The code shown in the cart on our sheet (the offer's code unless the buyer removed it or typed another), else
+  // the running offer by itself. b.code "" = removed: full price. Stripe takes one discount; its page shows the same lines.
+  const sale = !sub && courses.length === 1 ? saleFor(env, courses[0]) : null;
+  const sc = sale && price.unit_amount > sale.amount_off ? saleCode(sale) : null;
+  const want = b.code === undefined ? (sub || courses.length !== 1 ? null : await cartDefault(env, courses[0], (offs[courses[0]] || {}).cart_code, sc, price.unit_amount, price.currency)) : String(b.code || "").trim().toUpperCase();
+  if (!sub && b.code !== undefined) delete f.allow_promotion_codes;
+  if (!sub && want && sc && want === sc) {
+    delete f.allow_promotion_codes; const cp = await saleCoupon(env, courses[0], sale, price.currency), pid = await salePromo(env, courses[0], sale, cp);
+    if (pid) f["discounts[0][promotion_code]"] = pid; else f["discounts[0][coupon]"] = cp;
+  } else if (!sub && want) {
+    const r = await promoLookup(env, want, courses, price.unit_amount, price.currency);
+    if (!r.ok) throw err(400, "bad_code", b.lang === "zh" ? r.message_zh : r.message);
+    delete f.allow_promotion_codes; f["discounts[0][promotion_code]"] = r.pc.id;
+  } else if (!sub && sale && !sc && price.unit_amount > sale.amount_off) { delete f.allow_promotion_codes; f["discounts[0][coupon]"] = await saleCoupon(env, courses[0], sale, price.currency); }
   if (env.__stripeTest) f["metadata[test]"] = "true";
   if (!sub && env.CONSENT_INVOICE !== "false") {
     f["invoice_creation[enabled]"] = "true";
@@ -524,6 +545,48 @@ async function saleCoupon(env, course, sale, currency) {
   try { await stripe(env, "GET", "/coupons/" + id); return id; } catch (e) { if (e.code !== "stripe_resource_missing") throw e; }
   await stripe(env, "POST", "/coupons", { id, amount_off: String(sale.amount_off), currency: currency || "gbp", duration: "once", redeem_by: String(Math.floor(sale.end / 1000)), name: String(sale.label || "Offer").slice(0, 40), "metadata[jaemi_courses]": course, "metadata[jaemi_sale]": "true" }, { idem: "sale_" + id });
   return id;
+}
+// The offer's code (SALE "code", e.g. XMAS25), shown in the cart and on Stripe's page.
+const saleCode = (sale) => (sale && /^[A-Z0-9_-]{3,40}$/.test(String(sale.code || "").toUpperCase()) ? String(sale.code).toUpperCase() : null);
+// A promotion code for the offer's coupon, so Stripe's page and the receipt show the code by name. If an active
+// code of that name already exists (e.g. made by admin Launch) and covers the course, that one is used.
+async function salePromo(env, course, sale, couponId) {
+  const code = saleCode(sale); if (!code) return null;
+  const have = (await stripe(env, "GET", "/promotion_codes?active=true&code=" + encodeURIComponent(code) + "&expand[]=data.coupon")).data || [];
+  const fit = have.find((p) => { const cv = (p.metadata && p.metadata.jaemi_courses) || (p.coupon && p.coupon.metadata && p.coupon.metadata.jaemi_courses) || "*"; return cv === "*" || splitCourses(cv).includes(course); });
+  if (fit) return fit.id;
+  if (have.length) return null; // the name is taken by a code for something else: fall back to the plain coupon
+  const p = await stripe(env, "POST", "/promotion_codes", { coupon: couponId, code, expires_at: String(Math.floor(sale.end / 1000)), "metadata[jaemi_courses]": course, "metadata[jaemi_sale]": "true" }, { idem: "salepc_" + couponId });
+  return p.id;
+}
+// The code filled in by itself in the cart: the one admin chose for the course (offers[course].cart_code; "" = none),
+// else the running SALE's code. A chosen code that has ended or been used up is simply not filled in.
+async function cartDefault(env, course, cartCode, sc, amount, currency) {
+  if (cartCode === undefined || cartCode === null) return sc;
+  const c = String(cartCode).trim().toUpperCase();
+  if (!c) return null;
+  if (c === sc) return sc;
+  try { return (await promoLookup(env, c, [course], amount, currency)).ok ? c : null; } catch { return null; }
+}
+// Look up a code a buyer typed, and say why when it can't be used. -> {ok, pc, discount} | {ok:false, error, message, message_zh}
+async function promoLookup(env, code, courses, amount, currency) {
+  const no = (error, message, message_zh) => ({ ok: false, error, message, message_zh });
+  if (!/^[A-Z0-9_-]{3,40}$/.test(code)) return no("bad_code", "That code doesn't look right. Check the letters and numbers.", "呢個代碼好似唔啱，請檢查下字母同數字。");
+  const all = (await stripe(env, "GET", "/promotion_codes?code=" + encodeURIComponent(code) + "&expand[]=data.coupon&limit=10")).data || [];
+  const now = Date.now() / 1000;
+  const live = all.filter((p) => p.active && p.code === code && !(p.expires_at && p.expires_at < now) && !(p.max_redemptions && p.times_redeemed >= p.max_redemptions) && !(p.coupon && p.coupon.valid === false));
+  const covers = (p) => { const cv = (p.metadata && p.metadata.jaemi_courses) || (p.coupon && p.coupon.metadata && p.coupon.metadata.jaemi_courses) || "*"; return cv === "*" || courses.every((x) => splitCourses(cv).includes(x)); };
+  const pc = live.find(covers);
+  if (!pc) {
+    const any = all.filter((p) => p.code === code);
+    if (live.length) return no("wrong_course", "That code is for a different course.", "呢個代碼係用喺其他課程嘅。");
+    if (any.some((p) => p.max_redemptions && p.times_redeemed >= p.max_redemptions)) return no("used_up", "That code has already been used.", "呢個代碼已經用過咗。");
+    if (any.length) return no("ended", "That code has ended.", "呢個代碼已經過期。");
+    return no("unknown", "We don't recognise that code. Check the spelling and try again.", "搵唔到呢個代碼，請檢查串法再試。");
+  }
+  const cp = pc.coupon || {};
+  let d = cp.percent_off ? Math.round((amount * cp.percent_off) / 100) : cp.amount_off && (!cp.currency || cp.currency === currency) ? cp.amount_off : 0;
+  return { ok: true, pc, discount: Math.min(amount, d) };
 }
 // UAT only (test mode): make sure the test account sells the course at the planned price.
 async function uatPrice(env, course, key, u) {
@@ -628,7 +691,7 @@ export async function verifyStripeSig(raw, header, secret, now = Date.now()) {
 // emailed invoice. 0 days = no promise. Rights over a faulty course (CRA 2015) are never affected.
 const refundDays = (env) => { const v = String(env.REFUND_DAYS ?? "").trim(); const n = v === "" ? 5 : parseInt(v, 10); return n > 0 ? n : 0; };
 const refundRules = (env) => ({ days: refundDays(env), lessons: Math.max(0, parseInt(env.REFUND_MAX_LESSONS ?? "2", 10) || 0), mocks: Math.max(0, parseInt(env.REFUND_MAX_MOCKS ?? "0", 10) || 0) });
-const CONSENT_VERSION = "c2-2026-12";
+const CONSENT_VERSION = "c3-2026-12", CONSENT_OK = ["c3-2026-12", "c2-2026-12"]; // c2 = old ticked sheet still open in a tab
 // The exact words the buyer ticks, and the confirmation they get afterwards.
 function consentText(env, lang, days = refundDays(env)) {
   const t = env.TERMS_URL || "https://jaemispace.com/education/course-terms/";
@@ -642,7 +705,11 @@ function consentText(env, lang, days = refundDays(env)) {
   const confirm = "Your order confirmation. Before paying you asked for access to start straight away and acknowledged that you lose your 14-day right to cancel once access starts. Access started when your payment went through."
     + (days ? ` Our own money-back promise: you can ask for a full refund within ${days} days of purchase if you have opened no more than ${lessonsEn} and taken ${mocksEn}.` : "");
   const footer = `Terms: ${t}. If the course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected: contact us for a repair, replacement or refund. 你喺付款前要求即刻開始使用課程，並確認一開始使用就會失去 14 日取消權。${days ? `${days} 日退款保證：${days} 日內、開咗唔多過 ${r.lessons} 堂付費課堂${r.mocks ? "" : "而且未做過完整模擬考試"}，可以申請全數退款。` : ""}如果課程有問題，你嘅法定權利不受影響。`;
-  return { tick, confirm, footer };
+  // One small line under the Pay button (Jaemi 23 Dec: no tick box, no refund block in the window). The words that
+  // matter for CCR reg. 37 are both here: the request to start now, and that the 14-day right then ends.
+  const line = zh ? `撳付款，即係你要求即刻開始，並明白開始之後 14 日取消權就會完結。[條款及退款](${t})`
+                  : `By paying, you ask to start now and accept that the 14-day right to cancel then ends. [Terms and refunds](${t})`;
+  return { tick, line, confirm, footer };
 }
 
 // Can this one-off order still use the money-back promise? -> {ok, code, message, until, used}
@@ -924,9 +991,28 @@ async function adminRoute(req, env, url, p, m, who, L) {
       if (v.mode === "paid" && !v.product) throw err(400, "bad_product", k + ": a paid course needs its product (lookup key).");
       const pv = (Array.isArray(v.preview) ? v.preview : String(v.preview || "").split(/[\s,;]+/)).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
       if (pv.some((e) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) || pv.length > 20) throw err(400, "bad_preview", k + ": preview is up to 20 member emails.");
-      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80), ...(pv.length ? { preview: pv } : {}) };
+      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80), ...(pv.length ? { preview: pv } : {}), ...(cur[k] && cur[k].cart_code != null ? { cart_code: cur[k].cart_code } : {}) };
     }
     return json({ offers: await L.setSetting({ k: "offers", v: next, ...act }) });
+  }
+
+  // The code filled in by itself in a course's cart. {course, code}: a public promo code; "" = none; null = back to the
+  // running offer (SALE). Private gift codes (100% off, one use, or made as a gift) are refused: they're never shown.
+  if (p === "cart-code" && m === "PUT") {
+    need(who, "sell"); const b = await body(req), course = String(b.course || "").toLowerCase(), cur = await offers(env);
+    if (!COURSE_RE.test(course) || !cur[course]) throw err(400, "bad_course", "Set up the course offer first (Courses and more > Course offers).");
+    let code = b.code === null ? null : String(b.code || "").trim().toUpperCase();
+    if (code) {
+      const r = await promoLookup(env, code, [course], 10000, "gbp");
+      if (!r.ok) throw err(400, "bad_code", r.message);
+      const pc = r.pc, cp = pc.coupon || {}, note = (pc.metadata && pc.metadata.note) || "";
+      if (/gift/i.test(note) || (cp.percent_off === 100 && pc.max_redemptions === 1)) throw err(400, "private_code", "That's a private gift code, so it can't be filled in for everyone.");
+    }
+    const next = { ...cur, [course]: { ...cur[course] } };
+    if (code === null) delete next[course].cart_code; else next[course].cart_code = code;
+    await L.setSetting({ k: "offers", v: next, ...act });
+    await L.log({ ...act, type: "cart_code.set", target: course, data: { code } });
+    return json({ ok: true, course, cart_code: code, message: code ? code + " is now filled in at checkout for " + (cur[course].name || course) + "." : code === "" ? "No code is filled in at checkout now." : "Back to the running offer's code." });
   }
 
   /* one button: sell a course (product + price, paid offer, public promo code, private single-use gift code) */
@@ -1109,8 +1195,11 @@ async function launchCourse(env, L, b, act) {
   const pv = (Array.isArray(b.preview) ? b.preview : String(b.preview || "").split(/[\s,;]+/)).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
   if (pv.some((e) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) || pv.length > 20) throw err(400, "bad_preview", "Private preview: up to 20 member emails.");
   const cur = await offers(env), want = { mode: "paid", until: null, product: key, name: String(b.name || (cur[course] && cur[course].name) || "").slice(0, 80), ...(pv.length ? { preview: pv } : {}) };
+  // The launch's public code is filled in by itself in the cart (admin can change or switch it off: PUT /admin/cart-code).
+  const keepCC = promoPlan ? promoPlan.code : cur[course] && cur[course].cart_code;
+  if (keepCC !== undefined && keepCC !== null) want.cart_code = keepCC;
   const label = "paid, " + key + (pv.length ? ", private preview for " + pv.length + (pv.length > 1 ? " people" : " person") : ", open to everyone");
-  const same = cur[course] && cur[course].mode === "paid" && cur[course].product === key && previewList(cur[course]).join() === pv.join();
+  const same = cur[course] && cur[course].mode === "paid" && cur[course].product === key && previewList(cur[course]).join() === pv.join() && (cur[course].cart_code ?? null) === (want.cart_code ?? null);
   if (same) steps.push({ step: "offer", done: "already", detail: label });
   else { await L.setSetting({ k: "offers", v: { ...cur, [course]: want }, ...act }); steps.push({ step: "offer", done: "set", detail: label }); }
   // 3. public promo code (checked before anything changed, above)
