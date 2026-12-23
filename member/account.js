@@ -68,6 +68,7 @@ function member(u, A, Au) {
     <div class="ac-hd"><b>${esc(name)}</b><small>${esc(u.email || "")}</small><br>${ok ? `<span class="ac-ok">✓ ${T("已登入 Jaemi 會員", "Signed in to Jaemi")}</span>` : `<span class="ac-warn">${T("未開通：請撳 email 入面條連結", "Not activated: click the link in your email")}</span>`}</div>
     ${ok ? "" : `<a class="ac-it" role="menuitem" href="${esc(memberURL(""))}">📬 ${T("開通帳戶", "Activate my account")}</a>`}
     <a class="ac-it" role="menuitem" href="${ZH ? "/member/zh/courses/" : "/member/courses/"}">📚 ${T("我嘅課程同進度", "My courses and progress")}</a>
+    <a class="ac-it" role="menuitem" href="${ZH ? "/member/zh/orders/" : "/member/orders/"}">🧾 ${T("訂單同付款", "Orders and payments")}</a>
     <a class="ac-it" role="menuitem" href="${esc(C.courses || "/education/")}">🎓 ${T("所有課程", "All courses")}</a>
     <a class="ac-it" role="menuitem" href="${ZH ? "/member/zh/" : "/member/"}">👤 ${T("我嘅帳戶", "My account")}</a>
     <button class="ac-it ac-out" role="menuitem" type="button">↩ ${T("登出", "Log out")}</button>
