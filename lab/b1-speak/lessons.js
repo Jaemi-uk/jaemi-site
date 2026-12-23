@@ -212,6 +212,12 @@ window.LESSONS = [
       "lv": 3,
       "en": "I've lived here for eight months, so everything is still quite new to me.",
       "zh": "我喺度住咗八個月，所以所有嘢對我嚟講都仲幾新。"
+     },
+     {
+      "lv": 1,
+      "en": "I was born here, so I've lived here all my life.",
+      "zh": "我喺度出世，所以一直都住喺度。",
+      "honest": true
      }
     ],
     "ans": "I've lived in the UK for {three} years.",
@@ -569,8 +575,8 @@ window.LESSONS = [
       "zh": "你喺度住咗幾耐？"
      },
      {
-      "en": "How long have you lived in this town?",
-      "zh": "你喺呢個鎮住咗幾耐？"
+      "en": "How many years have you lived here?",
+      "zh": "你喺度住咗幾多年？"
      },
      {
       "en": "Have you lived here for a long time?",
@@ -592,12 +598,12 @@ window.LESSONS = [
       "zh": "你有冇去過蘇格蘭？"
      },
      {
-      "en": "Have you been to Scotland?",
-      "zh": "你去過蘇格蘭未？"
+      "en": "Have you ever visited Scotland?",
+      "zh": "你有冇遊覽過蘇格蘭？"
      },
      {
-      "en": "Have you ever visited Scotland?",
-      "zh": "你有冇去過蘇格蘭玩？"
+      "en": "Have you been to Scotland before?",
+      "zh": "你以前去過蘇格蘭未？"
      }
     ]
    }
@@ -1261,15 +1267,15 @@ window.LESSONS = [
     "alts": [
      {
       "en": "What did you do last weekend?",
-      "zh": "你上個週末做咗咩？"
+      "zh": "你上個週末做咗啲咩？"
+     },
+     {
+      "en": "How did you spend last weekend?",
+      "zh": "你上個週末點樣過？"
      },
      {
       "en": "Did you do anything nice last weekend?",
       "zh": "你上個週末有冇做啲開心嘢？"
-     },
-     {
-      "en": "How was your weekend?",
-      "zh": "你個週末過得點？"
      }
     ]
    },
@@ -1284,15 +1290,15 @@ window.LESSONS = [
     "alts": [
      {
       "en": "Where did you go on your last holiday?",
-      "zh": "你上次放假去咗邊？"
+      "zh": "你上次去旅行去咗邊？"
      },
      {
-      "en": "Did you go anywhere nice last year?",
-      "zh": "你舊年有冇去啲好地方？"
+      "en": "Where did you spend your last holiday?",
+      "zh": "你上次放假喺邊度過？"
      },
      {
-      "en": "Where did you go last summer?",
-      "zh": "你舊年夏天去咗邊？"
+      "en": "Where did you go the last time you went on holiday?",
+      "zh": "你上一次去旅行，去咗邊？"
      }
     ]
    }
