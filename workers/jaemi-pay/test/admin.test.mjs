@@ -297,6 +297,13 @@ test("paid content upload: bad JSON refused, good file stored with a checksum an
   const files = (await A("GET", "/v1/admin/content?course=driving")).body.files;
   assert.equal(files[0].path, "driving/ep3.json"); assert.equal(files[0].bytes, 8);
   assert.equal((await A("GET", "/v1/admin/audit?type=content.uploaded")).body.events[0].target, "driving/ep3.json");
+  // read-only check (Jamie 23 Dec): size, full SHA-256, version and how many lessons, never the content
+  const body = JSON.stringify({ version: "2026-12-23b", lessons: [{ n: 3 }, { n: 4 }, { n: 5 }] });
+  await call("PUT", "/v1/admin/content/b1/lessons.json", { auth: ADMIN, raw: body, headers: { "content-type": "application/json" } });
+  const chk = (await A("GET", "/v1/admin/content/b1/lessons.json")).body;
+  assert.deepEqual([chk.path, chk.bytes, chk.sha256, chk.version, chk.items, chk.valid_json], ["b1/lessons.json", Buffer.byteLength(body), createHash("sha256").update(body).digest("hex"), "2026-12-23b", 3, true]);
+  assert.equal(JSON.stringify(chk).includes('"n":3'), false, "content never returned");
+  assert.equal((await A("GET", "/v1/admin/content/b1/missing.json")).status, 404);
 });
 
 test("promo codes can be limited to one site; price changes keep the product name pages use", async () => {

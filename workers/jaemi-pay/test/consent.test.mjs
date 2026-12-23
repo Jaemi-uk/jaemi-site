@@ -44,7 +44,7 @@ test("checkout tick: start now, lose the 14 days, the 5-day promise and its cond
   assert.match(f["invoice_creation[invoice_data][description]"], /acknowledged that you lose your 14-day right.*within 5 days of purchase if you have opened no more than 2 paid lessons and taken no full mock exam/);
   assert.match(f["invoice_creation[invoice_data][footer]"], /Consumer Rights Act 2015/);
   assert.match(f["invoice_creation[invoice_data][footer]"], /5 日退款保證/);
-  assert.equal(f["metadata[consent]"], "c3-2026-12-promise5");
+  assert.equal(f["metadata[consent]"], "c4-2026-12-promise5");
   const ev = L.db.prepare("SELECT * FROM events WHERE type = 'order.consent'").all();
   assert.equal(ev.length, 1); assert.match(ev[0].data, /accepted/); assert.match(ev[0].data, /promise5/);
   // zh tick is a real translation with the same conditions
@@ -131,7 +131,7 @@ test("promise: after 5 days it has ended; 0 days = no promise and no promise wor
   const { call: call0 } = await setup({ ...RULES, REFUND_DAYS: "0" });
   const t0 = await token("u6", "g@example.com"), s0 = await buy(call0, t0);
   assert.ok(!/money-back/.test(s0.f["custom_text[terms_of_service_acceptance][message]"]));
-  assert.equal(s0.f["metadata[consent]"], "c3-2026-12-noncancel");
+  assert.equal(s0.f["metadata[consent]"], "c4-2026-12-noncancel");
   assert.equal((await call0("POST", "/v1/refund", { auth: t0, json: { purchase: s0.id } })).body.error, "no_self_refund");
 });
 
@@ -207,4 +207,29 @@ test("refund of a test order says no real money was taken; each checkout attempt
   const keys = st.calls.filter((c) => c.method === "POST" && c.path === "/checkout/sessions").map((c) => c.idem);
   assert.equal(new Set(keys).size, keys.length, "no Stripe key used twice");
   assert.ok(keys.every((k) => !/_\d{8,}_/.test(k) && /^co_.+_\d+(_t)?$/.test(k)), "attempt counter, not a time window: " + keys.slice(-2));
+});
+
+// Jaemi 23 Dec 20:52: no "you lose your right to cancel" line. Buyers keep the 14-day right to cancel, whatever they used.
+test("cancel mode (14 days, any use): no waiver words anywhere, full refund after heavy use, ends after 14 days", async () => {
+  const CANCEL = { REFUND_DAYS: "14", REFUND_MAX_LESSONS: "any", REFUND_MAX_MOCKS: "any", TERMS_URL: TERMS };
+  const { env, call } = await setup(CANCEL), L = env._ledger;
+  const t = await token("c1", "c1@example.com"), s = await buy(call, t), f = s.f;
+  const all = [f["custom_text[terms_of_service_acceptance][message]"], f["invoice_creation[invoice_data][description]"], f["invoice_creation[invoice_data][footer]"]].join(" ");
+  assert.doesNotMatch(all, /lose|waive|失去|start straight away, and I understand/i);
+  assert.match(all, /cancel within 14 days of buying for a full refund/); assert.match(all, /14 日內可以取消，全數退款/);
+  assert.equal(f["metadata[consent]"], "c4-2026-12-cancel14");
+  const sheet = await call("POST", "/v1/checkout", { auth: await token("c3", "c3@example.com"), json: { product: "course_b1", consent: "c4-2026-12", return: RET } });
+  const under = st.sessions[sheet.body.id].f["custom_text[submit][message]"];
+  assert.equal(under, `By paying, you agree to our Terms and refunds: ${TERMS}.`);
+  const off = await call("GET", "/v1/offer/b1", { auth: t });
+  if (off.body.consent) { assert.doesNotMatch(off.body.consent.text + off.body.consent.text_zh, /lose|失去/); assert.match(off.body.consent.text, /^By paying, you agree to our \[Terms and refunds\]/); assert.doesNotMatch(off.body.consent.text, /refund\b(?!s\])/); }
+  for (const l of ["l3", "l4", "l5", "l6", "l7"]) await call("POST", "/v1/usage", { auth: t, json: { course: "b1", lesson: l } });
+  const p = await call("GET", "/v1/purchases", { auth: t });
+  assert.equal(p.body.refund_rules.lessons, null); assert.equal(p.body.refund_rules.mocks, null);
+  const rf = await call("POST", "/v1/refund", { auth: t, json: { purchase: s.id } });
+  assert.equal(rf.status, 200, JSON.stringify(rf.body));
+  const t2 = await token("c2", "c2@example.com"), s2 = await buy(call, t2);
+  L.db.prepare("UPDATE orders SET created = ? WHERE id = ?").run(new Date(Date.now() - 14.1 * 864e5).toISOString(), s2.id);
+  const late = await call("POST", "/v1/refund", { auth: t2, json: { purchase: s2.id } });
+  assert.equal(late.status, 403); assert.equal(late.body.error, "too_late"); assert.match(late.body.message, /14-day cancellation period has passed/);
 });

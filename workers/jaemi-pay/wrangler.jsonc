@@ -38,6 +38,13 @@
     "TERMS_URL_ZH": "https://jaemispace.com/education/zh/course-terms/",
     // Shown in the confirmation email so the buyer keeps which terms they bought under. Change with the terms.
     "TERMS_VERSION": "23 December 2026",
+    // Seller details in the confirmation email (Jaemi 23 Dec: "Jaemi Space", enquiry@ inbox, Duport business address).
+    // Seller = the company only, never a personal name (Jaemi 23 Dec). Number + registered office + "registered" are
+    // set in admin Setup > Seller once Companies House registers it; real (live) sales stay closed until then.
+    "SELLER_COMPANY": "Jaemi Space Ltd",
+    "SALES_NEED_SELLER": "true",
+    "SUPPORT_EMAIL": "enquiry@jaemispace.com",
+    "TRADER_ADDRESS": "The Bristol Office, 2nd Floor, 5 High Street, Westbury-on-Trym, Bristol BS9 3BY",
     // No real (live) sale until the confirmation email works: set MAIL_VERIFIED to the date a test email arrived.
     "SALES_NEED_EMAIL": "true",
     "MAIL_VERIFIED": "",
@@ -55,9 +62,10 @@
     // Buyers give up the 14-day cancellation right at checkout (express request + acknowledgement), confirmed on the
     // emailed invoice (Stripe: 0.4% per sale, max $2). On top, Jaemi Space's own money-back promise (Jaemi 22 Dec):
     // REFUND_DAYS days, only if no more than REFUND_MAX_LESSONS paid lessons opened and REFUND_MAX_MOCKS full mocks taken.
-    "REFUND_DAYS": "5",
-    "REFUND_MAX_LESSONS": "2",
-    "REFUND_MAX_MOCKS": "0"
+    // Jaemi 23 Dec 20:52: no waiver line at checkout, so buyers keep the 14-day right to cancel: 14 days, limits "any".
+    "REFUND_DAYS": "14",
+    "REFUND_MAX_LESSONS": "any",
+    "REFUND_MAX_MOCKS": "any"
   }
   // Secrets (Jaemi adds them in Cloudflare): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, ANTHROPIC_API_KEY.
   // Optional: OPENAI_API_KEY, GEMINI_API_KEY, MISTRAL_API_KEY, GROQ_API_KEY, DEEPSEEK_API_KEY, XAI_API_KEY, OPENROUTER_API_KEY,

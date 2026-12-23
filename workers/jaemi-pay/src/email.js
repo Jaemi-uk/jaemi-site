@@ -6,14 +6,14 @@ const money = (n, cur) => new Intl.NumberFormat("en-GB", { style: "currency", cu
 
 // o: {name, subtotal, discount, total, currency, code, open_url, terms_url, help, reply (a reply-to inbox is set),
 //     test, confirm (the start-now confirmation, small print), promise (the money-back promise, small print, after
-//     purchase only), terms_version, seller (trader name and address once set), order_id, date, lang}. Works for any course.
+//     purchase only), closing (3-month notice), terms_version, seller (as at purchase), order_id, date, lang}. Works for any course.
 // Built for email clients: tables, inline styles, a bulletproof button (Outlook), alt text when pictures are
 // blocked, and fixed light colours (color-scheme light) so dark mode doesn't turn it unreadable.
 const NAVY = "#0A1230", INK = "#0B1A4A", MUTED = "#5E6A8C", LINE = "#DCE3F2", MINT = "#5BE49B", SOFT = "#F4F7FD";
 export function thankYouEmail(o) {
   const zh = o.lang === "zh", C = (n) => money(n, o.currency), FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans HK','PingFang HK',Arial,sans-serif";
-  const L = zh ? { subj: `多謝你！你已經報讀 ${o.name}`, pre: `付款成功，${o.name} 已經喺你個帳戶開咗。`, hi: "多謝你，歡迎加入！", lead: `你已經成功報讀 <b>${esc(o.name)}</b>。課程已經喺你嘅 Jaemi 帳戶開咗，冇時間限制，唔使月費。`, sum: "訂單摘要", course: "課程", code: "優惠碼", total: "已付總數", date: "日期", order: "訂單編號", open: "開始上堂", how: "用買課程嗰個 Jaemi 帳戶登入，手機、平板、電腦都用得到。", tip: "小貼士：每日學少少，好過一次過學好多。", help: "需要幫手？", reply: "直接回覆呢封 email 就得。", terms: "條款及退款", test: "測試購買：冇收到任何錢。", bye: "祝你考試順利！", team: "Jamcat 同 Jaemi Space 團隊", cat: "Jamcat 揮手" }
-              : { subj: `Thank you! You're enrolled in ${o.name}`, pre: `Payment successful. ${o.name} is now open in your account.`, hi: "Thank you, and welcome!", lead: `You're now enrolled in <b>${esc(o.name)}</b>. It's open in your Jaemi account, with no time limit and no monthly fee.`, sum: "Order summary", course: "Course", code: "Code", total: "Total paid", date: "Date", order: "Order", open: "Start your course", how: "Sign in with the same Jaemi account you used to buy it, on your phone, tablet or computer.", tip: "Tip: a little every day beats a lot once a week.", help: "Need help?", reply: "Just reply to this email.", terms: "Terms and refunds", test: "Test purchase: no money was taken.", bye: "Good luck with your exam!", team: "Jamcat and the Jaemi Space team", cat: "Jamcat waving" };
+  const L = zh ? { subj: `多謝你！你已經報讀 ${o.name}`, pre: `付款成功，${o.name} 已經喺你個帳戶開咗。`, hi: "多謝你，歡迎加入！", lead: `你已經成功報讀 <b>${esc(o.name)}</b>。課程已經喺你嘅 Jaemi 帳戶開咗。一次過付款，唔係月費；課程仍然提供期間，你可以繼續使用。`, sum: "訂單摘要", course: "課程", code: "優惠碼", total: "已付總數", date: "日期", order: "訂單編號", open: "開始上堂", how: "用買課程嗰個 Jaemi 帳戶登入，手機、平板、電腦都用得到。", tip: "小貼士：每日學少少，好過一次過學好多。", help: "需要幫手？", reply: "直接回覆呢封 email 就得。", terms: "條款及退款", test: "測試購買：冇收到任何錢。", bye: "祝你考試順利！", team: "Jamcat 同 Jaemi Space 團隊", cat: "Jamcat 揮手" }
+              : { subj: `Thank you! You're enrolled in ${o.name}`, pre: `Payment successful. ${o.name} is now open in your account.`, hi: "Thank you, and welcome!", lead: `You're now enrolled in <b>${esc(o.name)}</b>. It's open in your Jaemi account. One-off payment, no subscription: you have access for as long as we offer this course.`, sum: "Order summary", course: "Course", code: "Code", total: "Total paid", date: "Date", order: "Order", open: "Start your course", how: "Sign in with the same Jaemi account you used to buy it, on your phone, tablet or computer.", tip: "Tip: a little every day beats a lot once a week.", help: "Need help?", reply: "Just reply to this email.", terms: "Terms and refunds", test: "Test purchase: no money was taken.", bye: "Good luck with your exam!", team: "Jamcat and the Jaemi Space team", cat: "Jamcat waving" };
   const subject = (o.test ? "[TEST] " : "") + L.subj;
   const row = (a, b, opt = {}) => `<tr><td style="padding:12px 0;border-bottom:1px solid ${LINE};font-size:15px;color:${opt.strong ? INK : MUTED};${opt.strong ? "font-weight:700;font-size:17px;" : ""}">${a}</td><td align="right" style="padding:12px 0;border-bottom:1px solid ${LINE};font-size:15px;color:${opt.green ? "#0F7A4F" : INK};font-weight:${opt.strong || opt.green ? 700 : 400};${opt.strong ? "font-size:17px;" : ""}white-space:nowrap">${b}</td></tr>`;
   const rows = [row(L.course + `<br><span style="color:${INK};font-weight:600">${esc(o.name)}</span>`, esc(C(o.subtotal)))];
@@ -53,11 +53,12 @@ export function thankYouEmail(o) {
   ${help ? help + "<br>" : ""}<a href="${esc(o.terms_url)}" style="color:${MUTED}">${L.terms}</a> · Jaemi Space · jaemispace.com
   ${o.confirm ? `<br><span style="color:#94A3B8">${esc(o.confirm)}</span>` : ""}
   ${o.promise ? `<br><span style="color:#94A3B8">${esc(o.promise)}</span>` : ""}
+  ${o.closing ? `<br><span style="color:#94A3B8">${esc(o.closing)}</span>` : ""}
   ${o.terms_version ? `<br><span style="color:#94A3B8">${esc(o.terms_version)}</span>` : ""}
   ${o.seller ? `<br><span style="color:#94A3B8">${esc(o.seller)}</span>` : ""}
 </td></tr>
 </table></td></tr></table></body></html>`;
-  const text = [o.test ? L.test : "", L.hi, L.lead.replace(/<[^>]+>/g, ""), "", `${L.course}: ${o.name} ${C(o.subtotal)}`, o.discount ? `${L.code} ${o.code || ""}: −${C(o.discount)}` : "", `${L.total}: ${C(o.total)}`, `${L.date}: ${o.date} · ${L.order}: ${o.order_id}`, "", `${L.open}: ${o.open_url}`, L.how, "", L.tip, "", `${L.bye}`, L.team, "", help.replace(/<[^>]+>/g, ""), `${L.terms}: ${o.terms_url}`, o.confirm || "", o.promise || "", o.terms_version || "", o.seller || ""].filter(Boolean).join("\n");
+  const text = [o.test ? L.test : "", L.hi, L.lead.replace(/<[^>]+>/g, ""), "", `${L.course}: ${o.name} ${C(o.subtotal)}`, o.discount ? `${L.code} ${o.code || ""}: −${C(o.discount)}` : "", `${L.total}: ${C(o.total)}`, `${L.date}: ${o.date} · ${L.order}: ${o.order_id}`, "", `${L.open}: ${o.open_url}`, L.how, "", L.tip, "", `${L.bye}`, L.team, "", help.replace(/<[^>]+>/g, ""), `${L.terms}: ${o.terms_url}`, o.confirm || "", o.promise || "", o.closing || "", o.terms_version || "", o.seller || ""].filter(Boolean).join("\n");
   return { subject, html, text };
 }
 

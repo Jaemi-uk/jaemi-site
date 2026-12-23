@@ -44,7 +44,7 @@ test("closed course: a stranger sees closed; the owner (hash) sees £14.99 on te
   assert.match(own.body.offer_note, /Christmas and opening offer: ends 5 Jan 2099, then £19\.99/);
   assert.match(own.body.offer_note_zh, /聖誕及開張優惠/);
   assert.doesNotMatch(JSON.stringify(own.body), /was £|crossed/i);
-  assert.match(own.body.consent.text, /14-day right to cancel/); assert.equal(own.body.consent.version, "c3-2026-12");
+  assert.match(own.body.consent.text, /14-day right to cancel/); assert.equal(own.body.consent.version, "c4-2026-12");
   const unverified = await call("GET", "/v1/offer/b1", { auth: await token("o2", "owner@example.com", { email_verified: false }) });
   assert.equal(unverified.body.mode, "closed");
 });
@@ -226,21 +226,21 @@ test("cart: price, XMAS25 filled in, −£5, total; remove it, type another, wro
     assert.equal(r.code_error.error, e, c); assert.equal(r.total, "£19.99"); assert.ok(r.code_error.message && r.code_error.message_zh);
   }
   // checkout: the filled-in code goes to Stripe as a promotion code (so its page and the receipt name XMAS25)
-  const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12", code: "XMAS25" } });
+  const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c4-2026-12", code: "XMAS25" } });
   assert.ok(r.body.checkout_url, JSON.stringify(r.body));
   let s = Object.values(st.sessions).pop();
   const pc = st.promos.find((p) => p.id === s.f["discounts[0][promotion_code]"]);
   assert.equal(pc.code, "XMAS25"); assert.equal(s.amount_total, 1499); assert.equal(s.f.allow_promotion_codes, undefined);
-  assert.equal(s.f["metadata[consent]"], "c3-2026-12-promise5-line"); assert.match(s.f["custom_text[submit][message]"], /you then lose your 14-day right to cancel\. Terms and refunds: https/);
+  assert.equal(s.f["metadata[consent]"], "c4-2026-12-promise5-line"); assert.match(s.f["custom_text[submit][message]"], /you then lose your 14-day right to cancel\. Terms and refunds: https/);
   // a second checkout reuses the same Stripe code, not a new one
-  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?2", consent: "c3-2026-12", code: "xmas25" } });
+  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?2", consent: "c4-2026-12", code: "xmas25" } });
   assert.equal(st.promos.filter((p) => p.code === "XMAS25").length, 1);
   // removed: full price; another code: its discount; a wrong code is refused with the reason
-  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?3", consent: "c3-2026-12", code: "" } });
+  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?3", consent: "c4-2026-12", code: "" } });
   s = Object.values(st.sessions).pop(); assert.equal(s.amount_total, 1999); assert.equal(s.f.allow_promotion_codes, undefined);
-  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?4", consent: "c3-2026-12", code: "FRIEND10" } });
+  await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?4", consent: "c4-2026-12", code: "FRIEND10" } });
   s = Object.values(st.sessions).pop(); assert.equal(s.amount_total, 1799);
-  const bad = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?5", consent: "c3-2026-12", code: "USEDUP" } });
+  const bad = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?5", consent: "c4-2026-12", code: "USEDUP" } });
   assert.equal(bad.status, 400); assert.equal(bad.body.message, "That code has already been used.");
 });
 
@@ -274,7 +274,7 @@ test("admin chooses the filled-in code: switch promotions, switch off, ended cod
 
 test("never twice: double click reuses the payment page, a new code closes the old one, paid meanwhile opens the course; confirm needs no sign-in", async () => {
   const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", code: "XMAS25" } }) }), call = caller(env), t = await token("dd1", "owner@example.com");
-  const go = (code) => call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12", code } });
+  const go = (code) => call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c4-2026-12", code } });
   const [a, b] = await Promise.all([go("XMAS25"), go("XMAS25")]); assert.ok(a.body.session, JSON.stringify(a.body));
   const c = await go("XMAS25");
   assert.equal(a.body.session, c.body.session); assert.equal(c.body.checkout_url, a.body.checkout_url); void b;
@@ -299,9 +299,9 @@ test("thank-you email: sent once after paying, with course, code, amounts, the w
   const sent = [], prev = globalThis.fetch;
   globalThis.fetch = async (url, init) => { if (String(url).startsWith("https://api.resend.com/")) { sent.push({ ...JSON.parse(init.body), _key: init.headers["idempotency-key"] }); return new Response(JSON.stringify({ id: "em_1" }), { status: 200 }); } return prev(url, init); };
   try {
-    const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", code: "XMAS25" } }), UAT_OFFERS: JSON.stringify({ b1: { product: "course_b1", name: "B1 Speaking Course", amount: 1999, start: "#l3" } }), TERMS_VERSION: "23 December 2026", RESEND_API_KEY: "re_x", MAIL_FROM: "Jaemi Space <hello@jaemispace.com>", TERMS_URL: "https://jaemispace.com/education/course-terms/" });
+    const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", code: "XMAS25" } }), UAT_OFFERS: JSON.stringify({ b1: { product: "course_b1", name: "B1 Speaking Course", amount: 1999, start: "#l3" } }), TERMS_VERSION: "23 December 2026", RESEND_API_KEY: "re_x", MAIL_FROM: "Jaemi Space <hello@jaemispace.com>", TERMS_URL: "https://jaemispace.com/education/course-terms/", SUPPORT_EMAIL: "enquiry@jaemispace.com", TRADER_ADDRESS: "5 High Street, Bristol BS9 3BY", SELLER_COMPANY: "Jaemi Space Ltd" });
     const call = caller(env), t = await token("em1", "owner@example.com");
-    const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?x=1#home", consent: "c3-2026-12", code: "XMAS25" } });
+    const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?x=1#home", consent: "c4-2026-12", code: "XMAS25" } });
     const s = st.sessions[r.body.session]; s.customer_details = { email: "owner@example.com" };
     await Promise.all([pay(call, t, s), pay(call, t, s)]); await pay(call, t, s); // at the same time, and again: one email
     assert.equal(sent.length, 1);
@@ -315,7 +315,14 @@ test("thank-you email: sent once after paying, with course, code, amounts, the w
     // Kept on record after paying, as quiet small print at the foot only (Jamie + Jaemi 23 Dec): the promise and the terms version.
     assert.match(m.html, /<span style="color:#94A3B8">Our 5-day money-back promise: within 5 days of buying/); assert.match(m.text, /Course terms version: 23 December 2026/);
     assert.ok(m.html.indexOf("money-back") > m.html.indexOf("Start your course"), "only below everything else");
-    assert.match(m.html, /no time limit and no monthly fee/); assert.doesNotMatch(m.html, /yours to keep/);
+    // one truthful access promise (Jamie 23 Dec): as long as the course is offered, 3 months' notice; never "forever"
+    assert.match(m.html, /access for as long as we offer this course/); assert.match(m.text, /at least 3 months before it closes/);
+    assert.doesNotMatch(m.html, /yours to keep|no time limit|forever/);
+    // the order keeps the terms version and seller from the time of purchase
+    assert.equal(s.f["metadata[terms_version]"], "23 December 2026"); assert.match(s.f["metadata[seller]"], /^Sold by Jaemi Space Ltd, a company registered/);
+    // Seller (Jaemi 23 Dec): the company only, never a personal name. A test order shows the company with blanks marked.
+    assert.match(m.text, /Sold by Jaemi Space Ltd, a company registered in England and Wales, company number to come\. Registered office: to come\. Postal address: 5 High Street, Bristol BS9 3BY\./); assert.doesNotMatch(m.text, /trading as/);
+    assert.ok(m.html.includes("mailto:enquiry@jaemispace.com"));
     assert.equal(env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'order.consent' AND target = ?").get(s.id).n, 1);
   } finally { globalThis.fetch = prev; }
 });
@@ -325,7 +332,7 @@ test("thank-you email: a failed send is tried again on the next confirm, never b
   globalThis.fetch = async (url, init) => { if (String(url).startsWith("https://api.resend.com/")) { if (fail) return new Response(JSON.stringify({ message: "rate limited" }), { status: 429 }); sent.push(1); return new Response(JSON.stringify({ id: "em_2" }), { status: 200 }); } return prev(url, init); };
   try {
     const env = makeEnv({ ...UAT, RESEND_API_KEY: "re_x", MAIL_FROM: "x <a@b.c>" }), call = caller(env), t = await token("em2", "owner@example.com");
-    const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+    const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c4-2026-12" } });
     const s = st.sessions[r.body.session]; s.customer_details = { email: "owner@example.com" };
     const me = await pay(call, t, s); assert.equal(me.courses.b1, true);
     assert.ok(await env.JPAY.get("mailq:" + s.id)); assert.equal(sent.length, 0);
@@ -346,7 +353,7 @@ test("thank-you email: network error and timeout queue a retry; the daily retry 
   };
   try {
     const env = makeEnv({ ...UAT, RESEND_API_KEY: "re_x", MAIL_FROM: "x <a@b.c>", MAIL_TIMEOUT_MS: "50" }), call = caller(env);
-    const buy1 = async (uid) => { const t = await token(uid, "owner@example.com"); const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+    const buy1 = async (uid) => { const t = await token(uid, "owner@example.com"); const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c4-2026-12" } });
       const s = st.sessions[r.body.session]; s.customer_details = { email: uid + "@example.com" }; const me = await pay(call, t, s); return { t, s, me }; };
     const ev = (type, id) => env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = ? AND target = ?").get(type, id).n;
     // 1) network error: the course opens, the email is queued for retry
@@ -367,7 +374,7 @@ test("thank-you email: network error and timeout queue a retry; the daily retry 
 
 test("sandbox webhook alone fulfils a test order (no return page); the same event again, or a second event for the same order, gives one order and one grant", async () => {
   const env = makeEnv({ ...UAT, STRIPE_TEST_WEBHOOK_SECRET: "whsec_sandbox" }), call = caller(env), t = await token("wh1", "owner@example.com");
-  const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+  const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c4-2026-12" } });
   const s = st.sessions[r.body.session]; Object.assign(s, { status: "complete", payment_status: "paid", amount_total: 1499, livemode: false });
   assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined, "nothing before Stripe tells us");
   const sign = async (obj) => { const raw = JSON.stringify(obj), ts = Math.floor(Date.now() / 1000);
@@ -382,7 +389,7 @@ test("sandbox webhook alone fulfils a test order (no return page); the same even
   assert.equal(db.prepare("SELECT test FROM orders WHERE id = ?").get(s.id).test, 1, "marked test");
   assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, true, "open, without the return page");
   // a forged event (wrong secret) does nothing
-  const bad = await sign({ ...ev, id: "evt_wh_3" }); bad.headers["stripe-signature"] = bad.headers["stripe-signature"].replace(/v1=./, "v1=0");
+  const bad = await sign({ ...ev, id: "evt_wh_3" }); bad.headers["stripe-signature"] = bad.headers["stripe-signature"].replace(/v1=(.)/, (_, c) => "v1=" + (c === "0" ? "1" : "0")); // always a different digit
   assert.equal((await call("POST", "/v1/webhook", bad)).status, 400);
 });
 
@@ -392,7 +399,7 @@ test("thank-you email: no welcome if the course was taken away or the payment di
   globalThis.fetch = async (url, init) => { if (!String(url).startsWith("https://api.resend.com/")) return prev(url, init); if (!up) throw new TypeError("fetch failed"); sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: "em" }), { status: 200 }); };
   try {
     const env = makeEnv({ ...UAT, RESEND_API_KEY: "re_x", MAIL_FROM: "x <a@b.c>" }), call = caller(env);
-    const buy1 = async (uid) => { const t = await token(uid, "owner@example.com"); const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+    const buy1 = async (uid) => { const t = await token(uid, "owner@example.com"); const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c4-2026-12" } });
       const s = st.sessions[r.body.session]; s.customer_details = { email: uid + "@example.com" }; await pay(call, t, s); return s; };
     const a = await buy1("rk1"), b = await buy1("dp1"), c = await buy1("ok1");
     assert.ok((await call("POST", "/v1/admin/revoke", { auth: env.ADMIN_KEY, json: { uid: "rk1", courses: ["b1"], note: "test" } })).status < 300);
@@ -415,9 +422,25 @@ test("live sales wait for a checked confirmation email (SALES_NEED_EMAIL); sandb
   assert.equal((await co(call)).body.error, "email_needed", "set up but not yet seen arriving");
   live.MAIL_VERIFIED = "2026-12-24";
   assert.equal((await co(call)).status, 200, "on sale once checked");
+  // and, when set, until the company is registered and its details are in (Jaemi 23 Dec: company name only)
+  live.SALES_NEED_SELLER = "true"; live.TRADER_ADDRESS = "5 High Street, Bristol BS9 3BY"; live.SELLER_COMPANY = "Jaemi Space Ltd";
+  assert.equal((await co(call)).body.error, "seller_needed");
+  let pub = (await call("GET", "/v1/seller")).body;
+  assert.deepEqual([pub.company, pub.ready, pub.line], [null, false, "Sold by Jaemi Space. Postal address: 5 High Street, Bristol BS9 3BY."], "public site: no company shown before registration");
+  const pre = (await call("GET", "/v1/seller?lane=test")).body;
+  assert.equal(pre.preview, true); assert.match(pre.line, /Jaemi Space Ltd.*company number to come\. Registered office: to come/);
+  const A = (j) => call("PUT", "/v1/admin/features", { auth: live.ADMIN_KEY, json: { seller: j } });
+  assert.equal((await A({ company: "Jaemi Space Ltd", registered: true })).status, 400, "registered needs number and office");
+  assert.equal((await A({ company: "Jaemi Space Ltd", number: "12", office: "x" })).status, 400, "company number is 8 characters");
+  assert.equal((await A({ company: "Jaemi Space Ltd", number: "12345678", office: "1 Test Street, Bristol BS1 1AA" })).status, 200);
+  assert.equal((await co(call)).body.error, "seller_needed", "still closed until ticked registered");
+  assert.equal((await A({ company: "Jaemi Space Ltd", number: "12345678", office: "1 Test Street, Bristol BS1 1AA", registered: true })).status, 200);
+  pub = (await call("GET", "/v1/seller")).body;
+  assert.equal(pub.line, "Sold by Jaemi Space Ltd, a company registered in England and Wales, company number 12345678. Registered office: 1 Test Street, Bristol BS1 1AA. Postal address: 5 High Street, Bristol BS9 3BY.");
+  assert.equal((await co(call)).status, 200, "on sale once the company is registered");
   assert.equal((await caller(live)("GET", "/v1")).body.setup.thank_you_email_verified, true);
   // sandbox (UAT) buying still works without email
-  const uat = makeEnv({ ...UAT, SALES_NEED_EMAIL: "true" }), cu = caller(uat), tu = await token("ls2", "owner@example.com");
-  const e = await cu("POST", "/v1/enrol", { auth: tu, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+  const uat = makeEnv({ ...UAT, SALES_NEED_EMAIL: "true", SALES_NEED_SELLER: "true" }), cu = caller(uat), tu = await token("ls2", "owner@example.com");
+  const e = await cu("POST", "/v1/enrol", { auth: tu, json: { course: "b1", return: RET, consent: "c4-2026-12" } });
   assert.ok(e.body.checkout_url, JSON.stringify(e.body));
 });
