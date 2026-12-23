@@ -41,7 +41,7 @@ test("closed course: a stranger sees closed; the owner (hash) sees £14.99 on te
   const own = await call("GET", "/v1/offer/b1", { auth: await token("o1", "Owner@Example.com") });
   assert.equal(own.body.mode, "paid"); assert.equal(own.body.test, true); assert.match(own.body.test_note, /no money is taken/);
   assert.equal(own.body.price, "£14.99"); assert.equal(own.body.price_after, "£19.99");
-  assert.match(own.body.offer_note, /Christmas and opening offer until 5 Jan 2099, then £19\.99/);
+  assert.match(own.body.offer_note, /Christmas and opening offer: ends 5 Jan 2099, then £19\.99/);
   assert.match(own.body.offer_note_zh, /聖誕及開張優惠/);
   assert.doesNotMatch(JSON.stringify(own.body), /was £|crossed/i);
   assert.match(own.body.consent.text, /14-day right to cancel/); assert.equal(own.body.consent.version, "c3-2026-12");
@@ -203,7 +203,7 @@ test("cart: price, XMAS25 filled in, −£5, total; remove it, type another, wro
   const env = makeEnv({ ...UAT, SALE: JSON.stringify({ b1: { amount_off: 500, until: "2099-01-05", label: "Christmas and opening offer", code: "XMAS25" } }) }), call = caller(env), t = await token("c1", "owner@example.com");
   const o = (await call("GET", "/v1/offer/b1", { auth: t })).body;
   assert.deepEqual([o.cart.price, o.cart.code, o.cart.discount, o.cart.total, o.cart.default_code], ["£19.99", "XMAS25", "−£5.00", "£14.99", "XMAS25"]);
-  assert.match(o.consent.text, /By paying, you ask to start now and accept that the 14-day right to cancel then ends/); assert.doesNotMatch(o.consent.text, /money-back|5-day/);
+  assert.match(o.consent.text, /By paying, you ask for access to start now and accept that you then lose your 14-day right to cancel/); assert.doesNotMatch(o.consent.text, /money-back|5-day/);
   const none = (await call("GET", "/v1/offer/b1?code=", { auth: t })).body.cart;
   assert.deepEqual([none.code, none.discount, none.total], [null, null, "£19.99"]);
   // a test-mode code made in the sandbox (e.g. a friend's 10% code)
@@ -223,7 +223,7 @@ test("cart: price, XMAS25 filled in, −£5, total; remove it, type another, wro
   let s = Object.values(st.sessions).pop();
   const pc = st.promos.find((p) => p.id === s.f["discounts[0][promotion_code]"]);
   assert.equal(pc.code, "XMAS25"); assert.equal(s.amount_total, 1499); assert.equal(s.f.allow_promotion_codes, undefined);
-  assert.equal(s.f["metadata[consent]"], "c3-2026-12-promise5-line"); assert.match(s.f["custom_text[submit][message]"], /14-day right to cancel then ends\. Terms and refunds: https/);
+  assert.equal(s.f["metadata[consent]"], "c3-2026-12-promise5-line"); assert.match(s.f["custom_text[submit][message]"], /you then lose your 14-day right to cancel\. Terms and refunds: https/);
   // a second checkout reuses the same Stripe code, not a new one
   await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET + "?2", consent: "c3-2026-12", code: "xmas25" } });
   assert.equal(st.promos.filter((p) => p.code === "XMAS25").length, 1);
