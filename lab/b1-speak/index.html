@@ -444,6 +444,11 @@ function settingsSheet(o={}){document.querySelectorAll('.sheet.set').forEach(x=>
 }
 let micStream=null,micId=LS('mic')||'';
 async function openMic(id){if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},echoCancellation:true,noiseSuppression:true,autoGainControl:true}:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return micStream}
+/* Lesson practice: private testers and reviewers can type instead of speaking (Jamie 23 Dec 06:10). Normal learners never see it. */
+function micBind(btn,out,done,label){if(!btn)return;btn.onclick=()=>listen(btn,out,done,label);
+ const add=()=>{if(!REVIEWER||!out||!out.isConnected)return;{const o=document.getElementById('ltf');if(o)o.remove()}out.insertAdjacentHTML('afterend',`<form id="ltf" class="typeans" data-stay style="margin-top:8px"><input id="ltin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Test mode: type your answer in English'}" aria-label="Typed answer"><button type="submit">${ZH?'送出':'Send'}</button></form>`);
+  const f=document.getElementById('ltf');f.onsubmit=e=>{e.preventDefault();const i=document.getElementById('ltin'),t=i.value.trim();if(!t)return;i.value='';done(t,[],0)}};
+ if(REVIEWER)add();else reviewerCheck(false).then(r=>{if(r)add()})}
 function listen(btn,out,done,label){
  if(!SR)return;try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
  const r=new SR();r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=true;if(SRLOCAL)try{r.processLocally=true}catch(e){}
@@ -612,7 +617,7 @@ function micPage(){
  const opened=async st=>{$('#pick').classList.remove('hide');$('#open').classList.add('hide');meter(st);await fill()};
  $('#open').onclick=async()=>{try{await opened(await openMic(micId))}catch(e){try{micId='';await opened(await openMic(''))}catch(x){app.querySelector('.card').insertAdjacentHTML('beforeend','<div class="status">開唔到咪。請喺瀏覽器網址列允許「麥克風」，或者喺電腦設定揀啱個咪，再重新整理呢頁。</div>')}}};
  $('#dev').onchange=async e=>{micId=e.target.value;LS('mic',micId);try{meter(await openMic(micId))}catch(x){}};
- $('#mic').onclick=()=>listen($('#mic'),$('#out'),t=>{LS('micok',1);const nx=LESSONS.find(l=>lessonBest(l.id)===null)||LESSONS[0];$('#out').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！如果我聽錯晒，揀過第二個咪再試。</div><div class="row"><a class="btn" href="#'+nx.id+'">開始練習 ▶</a></div>'});
+ micBind($('#mic'),$('#out'),t=>{LS('micok',1);const nx=LESSONS.find(l=>lessonBest(l.id)===null)||LESSONS[0];$('#out').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！如果我聽錯晒，揀過第二個咪再試。</div><div class="row"><a class="btn" href="#'+nx.id+'">開始練習 ▶</a></div>'});
 }
 
 /* ---------- lesson ---------- */
@@ -685,7 +690,7 @@ function lesson(L){
   $('#play').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t},it.build);
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
-  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
+  micBind($('#mic'),$('#out'),(t,alts,conf)=>{
    const tg=[target,...it.choices.map(c=>c.en)],said=[t,...alts];let best=null;
    for(const a of tg)for(const x of said){const r=diff(a,x);if(!best||r.score>best.score)best=r}
    /* Meaning first (judge.js): similarity to our example never passes an answer about something else; an answer we
@@ -722,7 +727,7 @@ function lesson(L){
   $('#play').onclick=()=>say(it.q,w);$('#playa').onclick=()=>say(it.ans,other(w));bindSkip();
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
-  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
+  micBind($('#mic'),$('#out'),(t,alts,conf)=>{
    const best=[t,...alts].map(x=>diff(it.ans,x)).sort((a,b)=>b.score-a.score)[0];if(SWEAR.test(t))best.score=0;
    const J=judgeBest(it.q,[t,...alts],{ex:jEx(it)}),jok=(J.v==='ok'||J.v==='unsure')&&!SWEAR.test(t);if(!jok)best.score=Math.min(best.score,60);else best.score=Math.max(best.score,J.v==='unsure'?70:75);
    J.onAi=r=>{results[k]=r==='ok'?Math.max(results[k]||0,75):Math.min(results[k]||0,60)};
@@ -752,7 +757,7 @@ function lesson(L){
    say(it.reply,w);$('#play').onclick=()=>say(it.reply,w);const a=$('#again');if(a)a.onclick=()=>{autoMic=true;ask()};const nb=$('#nx');if(nb)nb.onclick=()=>{if(said)clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);result(null,false)};return}
-  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts)=>{let best=[t,...alts].flatMap(x=>[it.ans,...(it.alts||[]).map(a=>a.en)].map(a=>diff(a,x).score)).sort((a,b)=>b-a)[0];if(![t,...alts].some(isQ))best=Math.min(best,60);if(SWEAR.test(t))best=0;result(best,true)},'🎤 再問一次');
+  micBind($('#mic'),$('#out'),(t,alts)=>{let best=[t,...alts].flatMap(x=>[it.ans,...(it.alts||[]).map(a=>a.en)].map(a=>diff(a,x).score)).sort((a,b)=>b-a)[0];if(![t,...alts].some(isQ))best=Math.min(best,60);if(SWEAR.test(t))best=0;result(best,true)},'🎤 再問一次');
  }
  function own(){const it=L.own[idx],w=exWho(it.who),k='o'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
@@ -766,7 +771,7 @@ function lesson(L){
   const model=`<div class="fb"><span class="mute">${ZH?'詳細答案例子：':'A more detailed example:'}</span><br><b>${esc(it.model)}</b> <button class="sec" id="pm" style="min-height:36px;margin-top:6px">🔊</button></div>`;
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);$('#res').innerHTML=model+'<div class="row"><button id="nx">下一題 ▶</button></div>';$('#pm').onclick=()=>say(it.model,other(w));$('#nx').onclick=next};return}
-  $('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,alts,conf)=>{
+  micBind($('#mic'),$('#out'),(t,alts,conf)=>{
    const s=S(t);
    /* Meaning first (judge.js). Saying our example is fine because the example answers the question; length and
       "because" are only tips, never a reason to pass an answer about something else. */
@@ -872,14 +877,14 @@ function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let
   <div class="card"><div class="mute">${exName(w)}問（第 ${p.i+1} 點）：</div><p class="en">“${esc(q)}”</p>
   <div class="row"><button class="sec" id="play">🔊 再聽</button>${canMic()?'<button class="mic" id="mic">🎤 回答</button>':''}<button class="sec" id="nx">下一點 ▶</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
   setTimeout(()=>say(q,w),300);$('#play').onclick=()=>say(q,w);$('#nx').onclick=()=>{i++;i<pts.length?draw():askPart()};
-  if(canMic())$('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length;
+  if(canMic())micBind($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length;
    const checks=[{ok:n>=20,good:'講得夠長',fix:'每點講 2–3 句：<b>係咩 → 點解 → 一個例子</b>。'},{ok:RE.reason.test(s),good:'有原因',fix:'加 <b>because…</b> 講原因。'},{ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s),good:'用到過去 / 完成 / 將來式',fix:'加一句過去經歷（<b>Last year I…</b>）或者計劃（<b>Next year I\'m going to…</b>）。'},{ok:conf===0||conf>=.55,good:'講得清楚',fix:'講慢啲、每個字尾講清楚。'}];
    const {pass,first,okList}=gate(t,[q,T.topic,...T.pts,VOCAB.life],checks);sc[i]=Math.max(sc[i]||0,pass*25);
    $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢點講得好完整。'}</div>${!asked?`<div class="fb" style="margin-top:10px">🙋 <b>練埋反問考官：</b>答完可以咁問返佢 → <b>And what about you? ${esc(q)}</b></div>`:''}`;
    if(Math.random()<.5){const f=pick(RE.past.test(s)&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);setTimeout(()=>{$('#res').insertAdjacentHTML('beforeend',`<div class="mute" style="margin-top:10px">考官追問：</div><p class="en" style="font-size:20px">“${f}”</p><p class="zh">真試考官會咁追問。再撳 🎤 答多一兩句。</p>`);say(f,w)},600)}},'🎤 再答');};
  const askPart=()=>{app.innerHTML=`<h1>${esc(T.topic)}</h1><div class="card">${jam('Topic 部分完之前，<b>你要問考官最少一條問題</b>。例如：<b>Do you like your job?</b> / <b>Have you ever been to …?</b>')}
   <div class="row">${canMic()?'<button class="mic" id="mic">🎤 問考官</button>':''}<button class="sec" id="done">完成</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
-  $('#done').onclick=fin;if(canMic())$('#mic').onclick=()=>listen($('#mic'),$('#out'),t=>{asked=isQ(t);const r=askAnswer(t);$('#res').innerHTML=asked?`<div class="fb good">✅ 問得好！</div><p class="en" style="font-size:19px">“${r}”</p>`:'<div class="fb bad">聽落唔似問題。英文問題要倒轉：<b>Do you…? / Have you…? / What do you…?</b> 再試一次。</div>';if(asked)say(r,w)},'🎤 再問')};
+  $('#done').onclick=fin;if(canMic())micBind($('#mic'),$('#out'),t=>{asked=isQ(t);const r=askAnswer(t);$('#res').innerHTML=asked?`<div class="fb good">✅ 問得好！</div><p class="en" style="font-size:19px">“${r}”</p>`:'<div class="fb bad">聽落唔似問題。英文問題要倒轉：<b>Do you…? / Have you…? / What do you…?</b> 再試一次。</div>';if(asked)say(r,w)},'🎤 再問')};
  const fin=()=>{const v=sc.filter(x=>typeof x==='number');let avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0;if(!asked)avg=Math.max(0,avg-15);
   P.topic={best:Math.max(P.topic?P.topic.best:0,avg),at:Date.now()};saveP();
   app.innerHTML=`<h1>Topic 練完</h1><div class="card"><p>今次：<span class="score">${avg}%</span></p>${!asked?jam('記住要問考官問題，今次扣咗分。'):''}${jam('每次練考官都會問唔同嘅點、用唔同講法。練到每點都講到 2–3 句同一個例子，就可以做模擬試。')}
@@ -973,7 +978,8 @@ function mockRun(){
  <div class="mkinfo"><div class="sub" id="sub"></div><div class="heard" id="out"></div><div class="mute cchint">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div></div>
  ${`<form class="typeans${REVIEWER?'':' hide'}" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div></div>`;
  document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);{const mk=$('#mk'),dk=document.getElementById('dock');if(mk)MOCKOBS.observe(mk,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});if(dk)MOCKOBS.observe(dk,{subtree:true,childList:true,characterData:true})}
- window.__typedN=0;const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);window.__typedN=(window.__typedN||0)+1;heardAns(t,[],1)};
+ window.__typedN=0;const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)setTimeout(()=>{const m=$('#mic'),tg=$('#tgo');if(!m||!tg)return;const sync=()=>{tg.disabled=m.disabled;tg.textContent=m.disabled?(ZH?'等考官講完':'Wait for the examiner'):(ZH?'送出':'Send')};sync();new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['disabled']})},0);
+ if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);window.__typedN=(window.__typedN||0)+1;heardAns(t,[],1)};
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
  const onSilent=()=>{const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd')}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(window.CARTOON){vc.querySelector('.face').remove();CARTOON.start(vc,w)}else if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
@@ -1004,7 +1010,7 @@ function mockRun(){
  let lastQ='',lastQId='',askId='',askPending=false,nudged='';const QA=[];const qSent=t=>{const m=String(t||'').match(/[^.?!]+\?/g);return m?m[m.length-1].trim():''};
  /* For a repeat request: the question sentence, with the sentence before it when the question alone says too little ("What can you tell me?"). */
  const qFull=t=>{const q=qSent(t);if(!q||q.split(/\s+/).length>=6)return q;const ss=String(t).match(/[^.?!]+[.?!]/g)||[];const k=ss.findIndex(x=>x.trim()===q);return k>0&&!/^(good|great|lovely|right|ok|i see|interesting|thank you|that|how|oh|wow|nice|really|fine)\b/i.test(ss[k-1].trim())?(ss[k-1].trim()+' '+q):q};
- const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;let fired=false,safety=0;
+ const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;{const o=$('#out');if(o&&/^⌨️/.test(o.textContent))o.innerHTML=''}let fired=false,safety=0;
   /* Words show when the voice starts (Jamie 23 Dec), and the answer button opens only when the voice has really ended.
      The safety timer is re-armed while the examiner is talking, so slow audio never opens the mic early or cuts the line. */
   const reveal=()=>{const e=$('#sub');if(e&&e.textContent===txt)e.classList.remove('pending')};const arm=ms=>{clearTimeout(safety);safety=setTimeout(go,ms)};
@@ -1222,8 +1228,8 @@ function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.inc
  const k=r.topic.grade+r.conversation.grade;const aw=r.award;
  const TYPED=(window.__typedN||0)>0;if(TYPED)[r.topic,r.conversation].forEach(p=>{p.flags=(p.flags||[]).filter(f=>f!=='P')});
  /* Typed answers (testers, Jamie 23 Dec): speaking wasn't heard, so never "Ready to book" and no pronunciation point. */
- const verdict=aw==='Fail'?'notyet':(aw==='Distinction'||aw==='Merit')&&!k.includes('D')&&!TYPED?'ready':'near';
- const V={ready:['✅ 可以報考','var(--good)'],near:['🟡 就快得','var(--mid)'],notyet:['🔴 未得','var(--bad)']}[verdict];
+ const verdict=aw==='Fail'?'notyet':TYPED?'typed':(aw==='Distinction'||aw==='Merit')&&!k.includes('D')?'ready':'near';
+ const V={ready:['✅ 可以報考','var(--good)'],near:['🟡 就快得','var(--mid)'],notyet:['🔴 未得','var(--bad)'],typed:[ZH?'⌨️ 打字練習：只評內容':'⌨️ Typed practice: content grade only','var(--mid)']}[verdict];
  const sc={A:95,B:80,C:60,D:30};const score=Math.round((sc[r.topic.grade]+sc[r.conversation.grade])/2);
  P.mocks.push({at:Date.now(),score:FULL?score:null,verdict:FULL?verdict:'practice',grades:FULL?k:'',award:FULL?aw:'',fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:1,flags:[...new Set([...(r.topic.flags||[]),...(r.conversation.flags||[])])]});P.mocks=P.mocks.slice(-50);saveP();
  const twoReady=FULL&&P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready');
@@ -1231,7 +1237,7 @@ function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.inc
  const FL={CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'};
  const ph=(n,p)=>`<div class="card"><h2>${n}${FULL?`：<span style="color:${gc(p.grade)}">${p.grade}</span>`:''}</h2><p>${esc(p.why_zh)}</p>${p.flags.length?`<p class="mute">要改善：${p.flags.map(f=>FL[f]||f).join('、')}</p>`:''}</div>`;
  const lessonT=id=>{const l=LESSONS.find(x=>x.id===id);return id==='topic'?'準備你嘅 Topic':l?l.t:''};
- const top=FULL?`<div class="verdict" style="color:${V[1]}">${V[0]}</div><p style="margin:8px 0"><span class="score">${r.topic.grade} ${r.conversation.grade}</span> → 預計 <b>${AWARD_ZH[aw]}</b></p>`
+ const top=FULL?`<div class="verdict" style="color:${V[1]}">${V[0]}</div><p style="margin:8px 0"><span class="score">${r.topic.grade} ${r.conversation.grade}</span> → 預計 <b>${AWARD_ZH[aw]}</b></p>${verdict==='typed'?`<p class="mute">${ZH?'呢個成績只係睇你打嘅內容。打字唔會測你講嘢、發音同流暢度，所以我哋唔會話你可以報考。想知自己準備好未，請用咪做一次講嘅模擬試。':'This grade is for the content of your typed answers only. Typing does not test your speaking, pronunciation or fluency, so we never say you are ready to book from a typed mock. To check readiness, do a spoken mock with your microphone.'}</p>`:verdict==='near'?`<p class="mute">${ZH?'要「可以報考」，兩部分都要 C 或以上，而且預計 Merit 或 Distinction。':'To show “Ready to book”, both parts need C or above and the predicted result must be Merit or Distinction.'}</p>`:''}`
   :`<div class="verdict">📝 ${ZH?'練習回饋（唔係完整模擬試，冇成績）':'Practice feedback (not a full mock, no grade)'}</div><p>${ZH?'今次未做完一個完整考試（'+esc((c.gaps||[]).join('、'))+'），所以<b>唔俾 A–D、唔估成績，亦唔話你可唔可以報考</b>。下面係你講過嘅嘢嘅練習回饋。':'This was not a full exam ('+esc((c.gaps||[]).join('; '))+'), so there is <b>no A–D grade, no predicted result and no advice on booking</b>. Below is practice feedback on what you said.'}</p>`;
  app.innerHTML=`<h1>模擬試結果</h1>
  <div class="card">${top}<p>${esc(r.summary_zh)}</p>
@@ -1259,7 +1265,7 @@ function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
   <div class="card"><div class="mute">${exName(w)}問 ${i+1}/${qs.length}：</div><p class="en">“${esc(x.q)}”</p>${LANG==='zh'?(x.zh?`<details><summary class="mute">睇中文意思</summary><p class="zh">${esc(x.zh)}</p></details>`:''):(x.plain?`<details><summary class="mute">In simpler words</summary><p class="en">${esc(x.plain)}</p></details>`:'')}
   <div class="row"><button class="sec" id="play">🔊 再聽</button>${canMic()?'<button class="mic" id="mic">🎤 回答</button>':''}<button class="sec" id="nx">下一題 ▶</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
   setTimeout(()=>say(x.q,w),300);$('#play').onclick=()=>say(x.q,w);$('#nx').onclick=()=>{i++;draw()};
-  if(canMic())$('#mic').onclick=()=>listen($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length,q=x.q.toLowerCase();
+  if(canMic())micBind($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length,q=x.q.toLowerCase();
    const FAMOF={c1:['festival'],c2:['transport'],c3:['occasion'],c4:['film','free'],c5:['music'],c6:['week']};
    const J=judgeBest(x.q,[t,...(a||[])],{fams:FAMOF[x.sub.id]}),bad=SWEAR.test(t),answered=(J.v==='ok'||J.v==='unsure')&&!bad;
    const tips=[{ok:RE.reason.test(s),good:ZH?'有原因（because / so）':'Gave a reason (because / so)',fix:ZH?'可以加一句原因：<b>…because…</b>':'You could add a reason: <b>…because…</b>'},
@@ -1341,10 +1347,10 @@ function route(){VIEW='';{const x=document.getElementById('exitb'),hh=(location.
  home()}
 /* Mock history: grades, award, subjects and what to fix. Saved in this browser and, for signed-in members, in their Jaemi account. Never voice, never answer text. */
 function historyPage(){VIEW='history';
- const V={ready:['✅ 可以報考','g'],near:['🟡 就快得','y'],notyet:['🔴 未得','r'],practice:['📝 練習（簡單版考官，冇評分）','y']};
+ const V={ready:['✅ 可以報考','g'],near:['🟡 就快得','y'],notyet:['🔴 未得','r'],practice:['📝 練習（簡單版考官，冇評分）','y'],typed:[ZH?'⌨️ 打字練習：只評內容':'⌨️ Typed: content only','y']};
  const FL={CS:'l6',G:'l2',L:'l4',P:'l6'},FLN={CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'};
  const lt=id=>{const l=LESSONS.find(x=>x.id===id);return l?l.t:id};
- const loc=LANG==='zh'?'zh-HK':'en-GB',dt=t=>new Date(t).toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})+' · '+new Date(t).toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
+ const loc=LANG==='zh'?'zh-HK':'en-GB',dt=t=>new Date(t).toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'})+' · '+new Date(t).toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})+(LANG==='zh'?' 英國時間':' UK time');
  const ms=[...P.mocks].reverse();
  const st=SYNC.user?(SYNC.ok===false?'<p class="mute">⚠️ 暫時未能同步到你嘅 Jaemi 帳戶，紀錄仍然儲存喺呢部機。</p>':'<div class="fb good">✓ 已登入：紀錄會儲存喺你嘅 Jaemi 會員帳戶，換機都睇到。</div>')
   :`<div class="fb">💾 <b>登入 Jaemi 會員，紀錄就會跟住你個帳戶</b><br><span class="mute">而家只係儲存喺呢部機。</span><div class="row"><a class="btn sec" href="/member/?next=${encodeURIComponent(location.href.split('#')[0]+'#history')}">登入 / 免費登記</a></div></div>`;
