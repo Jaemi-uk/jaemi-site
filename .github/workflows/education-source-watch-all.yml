@@ -12,7 +12,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,12 +39,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="Guides to recheck (daily source watch)"
-          n=$(python3 -c "import json;print(len(json.load(open('source-watch-report.json'))['flags']))")
+          n=$(python3 -c "import json;r=json.load(open('source-watch-report.json'));print(len(r['flags'])+len(r['failed']))")
           num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
           if [ "$n" -gt 0 ]; then
             if [ -n "$num" ]; then gh issue edit "$num" --body-file source-watch-report.md; else gh issue create --title "$title" --body-file source-watch-report.md; fi
           elif [ -n "$num" ]; then
-            gh issue comment "$num" --body "No guides need a recheck today. Closing."; gh issue close "$num"
+            gh issue comment "$num" --body "All sources were read and no guides need a recheck today. Closing."; gh issue close "$num"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
