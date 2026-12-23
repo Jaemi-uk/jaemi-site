@@ -97,6 +97,7 @@ export function stripeFetch(url, init = {}) {
     if (method === "DELETE") s.status = "canceled";
     return ok(s);
   }
+  if (path === "/balance") return ok({ object: "balance", livemode: false });
   if (path === "/billing_portal/sessions") return ok({ url: "https://billing.stripe.com/p/session/x", f });
   if (path === "/coupons" && method === "POST") { const c = { ...f, id: f.id || id("co"), amount_off: f.amount_off ? +f.amount_off : undefined, metadata: { jaemi_courses: f["metadata[jaemi_courses]"] } }; st.coupons.push(c); return ok(c); }
   if ((m = path.match(/^\/coupons\/([\w-]+)$/))) { const c = st.coupons.find((x) => x.id === m[1]); return c ? ok(c) : new Response(JSON.stringify({ error: { code: "resource_missing", message: "No such coupon" } }), { status: 404 }); }
