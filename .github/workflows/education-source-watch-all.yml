@@ -1,0 +1,56 @@
+name: Knowledge Hub source watch (all guides)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 6 * * *'
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: education-source-watch-all
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore previous source state
+        uses: actions/cache/restore@v4
+        with:
+          path: source-watch-state.json
+          key: source-watch-state-${{ github.run_id }}
+          restore-keys: source-watch-state-
+      - name: Check every guide's official sources (read-only; never edits a guide or date)
+        run: |
+          python3 education/_editorial/watch_all_sources.py --state source-watch-state.json --report source-watch-report.json --markdown source-watch-report.md
+          cat source-watch-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save source state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: source-watch-state.json
+          key: source-watch-state-${{ github.run_id }}
+      - name: Keep one "Guides to recheck" issue up to date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Guides to recheck (daily source watch)"
+          n=$(python3 -c "import json;print(len(json.load(open('source-watch-report.json'))['flags']))")
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$n" -gt 0 ]; then
+            if [ -n "$num" ]; then gh issue edit "$num" --body-file source-watch-report.md; else gh issue create --title "$title" --body-file source-watch-report.md; fi
+          elif [ -n "$num" ]; then
+            gh issue comment "$num" --body "No guides need a recheck today. Closing."; gh issue close "$num"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-watch-report
+          path: |
+            source-watch-report.json
+            source-watch-report.md
+          retention-days: 14
