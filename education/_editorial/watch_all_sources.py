@@ -8,9 +8,11 @@ It never edits a guide, a fact or a date. It only lists guides that need a human
   * unreachable    - a linked official page failed for UNREACHABLE_DAYS runs in a row.
 Ordinary wording, layout or "last updated" date changes on a source page are ignored, so small
 edits do not raise alarms. A facts_changed flag stays until someone records a verification in
-source-verifications.json that names the exact fingerprint of the source content now on the page
-AND lists every guide and language (en/zh) that links to it. If the page changes again, the
-fingerprint no longer matches and a new alert is raised. A newer guide date never clears a flag.
+source-verifications.json that names the exact extracted-fact fingerprint now shown for that page
+(a hash of the money, %, time-limit, date, age and eligibility/law sentences extracted from it,
+not of every word) AND lists every guide and language (en/zh) that links to it. If those extracted
+facts change again, the fingerprint no longer matches and a new alert is raised. Wording changes
+outside the extracted facts are not caught. A newer guide date never clears a flag.
 A first reading (or re-baseline) only records what the page says; it is not proof the guide is right.
 Sources whose text is mostly Chinese are listed as "manual check" because the figure/date/age
 extraction is English-oriented; they keep the run marked incomplete.
@@ -257,7 +259,7 @@ def run(state, today, fetcher=fetch, pause=0.5, verified=None, save=None):
 def markdown(report):
     lines = ['Daily read-only check of the source pages linked from every Knowledge Hub guide, English and Chinese (%s: %d guides, %d sources watched, %d read OK, %d could not be read, %d links not watched by design).' %
              (report['checked_on'], report['guides'], report['sources'], report.get('checked_ok', 0), len(report.get('failed', [])), len(report.get('excluded', []))), '',
-             'Nothing here changes a guide. Recheck each guide below in every language listed, fix it if needed, then add a record to education/_editorial/source-verifications.json with the source, the exact fingerprint shown, every guide and language you checked (covers), verified_on, by and note. The flag clears only when the fingerprint matches what is on the page and every listed guide/language is covered.', '']
+             'Nothing here changes a guide. Recheck each guide below in every language listed, fix it if needed, then add a record to education/_editorial/source-verifications.json with the source, the exact extracted-fact fingerprint shown, every guide and language you checked (covers), verified_on, by and note. The flag clears only when that fingerprint matches the facts now extracted from the page (other wording changes are not tracked) and every listed guide/language is covered.', '']
     if report.get('baselined'):
         lines += ['%d sources were read for the first time (or re-baselined) today: that records what each page says now; it is not a check that the guides agree with it.' % report['baselined'], '']
     if report.get('manual'):
@@ -271,7 +273,7 @@ def markdown(report):
     for f in report['flags']:
         gs = ', '.join('/' + p.removesuffix('index.html') for p in f['guides'])
         if f['kind'] == 'facts_changed':
-            lines.append('- **Source figures changed** since %s: %s\n  - Guides: %s\n  - Fingerprint to verify: `%s`; check: %s\n  - New on page: %s\n  - Gone from page: %s' %
+            lines.append('- **Source figures changed** since %s: %s\n  - Guides: %s\n  - Extracted-fact fingerprint to verify: `%s`; check: %s\n  - New on page: %s\n  - Gone from page: %s' %
                          (f['since'], f['source'], gs, f.get('fingerprint', ''), '; '.join(f.get('needs', [])), ', '.join(f['added']) or '-', ', '.join(f['removed']) or '-'))
         elif f['kind'] == 'overdue':
             lines.append('- **Not rechecked for over %d days** (%s): %s' % (REVIEW_DAYS, f['detail'], gs))

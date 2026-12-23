@@ -1,5 +1,5 @@
 {
- "about": "A source-watch flag clears only when a record here has the exact fingerprint shown in the alert (the content now on the source page) and covers every guide and language (en/zh) that links to that source. Record what was checked and whether the guide changed.",
+ "about": "A source-watch flag clears only when a record here has the exact extracted-fact fingerprint shown in the alert (a hash of the money, %, time-limit, date, age and eligibility/law sentences extracted from the source page, not of its full text) and covers every guide and language (en/zh) that links to that source. Record what was checked and whether the guide changed.",
  "verifications": [
   {
    "source": "https://www.gov.uk/government/publications/early-years-entitlements-for-foster-children-and-nrpf-families/early-learning-for-2-year-olds-for-families-with-no-recourse-to-public-funds-assessing-eligibility",
@@ -15,7 +15,7 @@
    ],
    "verified_on": "2026-12-23",
    "by": "Clara (Jamie's 10:26 review)",
-   "note": "Manual check before fingerprints existed: section 95/98 asylum support, no income or capital check; section 4, no further assessment. Guide corrected EN+zh (PR 133). Has no fingerprint, so it clears nothing automatically."
+   "note": "Manual check before extracted-fact fingerprints existed: section 95/98 asylum support, no income or capital check; section 4, no further assessment. Guide corrected EN+zh (PR 133). Has no fingerprint, so it clears nothing automatically."
   }
  ]
 }
