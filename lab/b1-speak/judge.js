@@ -267,8 +267,8 @@
     if (n <= 4 && YN0.test(s)) return "ok"; // "Yes, I have." "Yes, many times."
     if (POSSESS.test(s) && !topicHit) return "off"; // "Yes, I have two children."
     if (topicHit || verbHit) return "ok";
-    if (/^ (yes|yeah|yep|of course|sure|definitely) /.test(s) && (pastHit(s.replace(/^ (yes|yeah|yep)( (i|we) (have|did|do))? /, " ")) || / (i|we) (have|has) (just |also |already )?[a-z]+(ed|en|t|wn|ne) /.test(s) || / (i|we) (drive|go|use|do|play|watch|listen|eat|cook|visit|celebrate) /.test(s))) return "ok";
-    if (/ (favourite|who is|which) /.test(sp.q) && /^(yes|yeah)[,.!]? +[A-Z][a-z]+/i.test(String(said || "").trim()) && /^[^,.!]*[,.!]? +[A-Z]/.test(String(said || "").trim())) return "ok"; // "Yes, Adele."
+    if (/^ (have|has|did) /.test(sp.q) && !/ think /.test(sp.q) && (!sp.fams.length || topicHit || / anything (new|interesting|exciting|happened)|has anything /.test(sp.q) || !/ (i|we) (have|has) (just |also |already )?([a-z]{2,}(ed|en|wn|ne|ght|t)|had|made|got|met|been) /.test(s.replace(/^ (yes|yeah|yep) /, " "))) && /^ (yes|yeah|yep|of course|sure|definitely) /.test(s) && (pastHit(s.replace(/^ (yes|yeah|yep)( (i|we) (have|did|do))? /, " ")) || / (i|we) (have|has) (just |also |already )?[a-z]+(ed|en|t|wn|ne) /.test(s) || / (i|we) (drive|go|use|do|play|watch|listen|eat|cook|visit|celebrate) /.test(s))) return "ok";
+    if (/ favourite /.test(sp.q) && /^(yes|yeah)[,.!]? +[A-Z][a-z]+/i.test(String(said || "").trim()) && /^[^,.!]*[,.!]? +[A-Z]/.test(String(said || "").trim())) return "ok"; // "Yes, Adele."
     if (/^ (yes|yeah|yep|of course|sure|definitely) /.test(s)) return "unsure";
     return n <= 3 ? "unsure" : "off";
   }
@@ -292,6 +292,7 @@
   const PAST = / (went|was|were|had|did|saw|made|got|came|took|bought|ate|met|stayed|watched|played|visited|cooked|cleaned|worked|studied|rested|slept|relaxed|tried|celebrated|finished|started|moved|arrived|helped|called|spent|found|lost|broke|fixed|learned|learnt|wrote|drove|walked|travelled|enjoyed|danced|sang|listened|left|gave|told|felt|became|began|ran|swam|sat|stood|heard|thought|said|paid|sold|won|chose|flew|fell|kept|brought|caught|taught|wore|[a-z]{3,}ed) |did not|nothing special|nothing much|not much/;
   const FUT = / (going to|gonna|will|shall|plan|plans|planning|hope to|hoping to|want to|would like to|might|tomorrow|next (week|weekend|month|year|summer|winter|time)|i am [a-z]+ing|we are [a-z]+ing|no plans|not sure yet) /;
   const PASTV = new RegExp(PAST.source.replace("|did not|nothing special|nothing much|not much", "|did not"));
+  const OTHER = / (christmas|birthday|diwali|eid|new year|wedding|bonfire|in my country|from my country|to the uk|for (\d+|a|two|three|four|five|ten|many) years) /;
   const pastHit = s => PAST.test(s.replace(/ (have|has|will|would|going to|to) [a-z]+ /g, " ").replace(/ had (been|[a-z]+ed) /g, " was "));
   const futHit = s => FUT.test(s);
   // the answer is clearly about one of the other exam subjects
@@ -339,9 +340,12 @@
       if (n <= 3 && / (bus|train|car|bike|bicycle|tube|underground|tram|taxi|coach|metro|walking|foot|cycling|driving|scooter) /.test(s)) return "ok";
       return n <= 1 ? "unsure" : "off";
     }
-    if (wh === "past" && / what have you (done|been doing) | has anything /.test(p.q) && / (i|we) (have|has) (just |also |been |already )?[a-z]+ /.test(s)) return "ok";
-    if (wh === "past") { if (pastHit(s)) return fam || n <= 8 || / what (did|were) you (do|doing) | how did you (celebrate|spend) /.test(p.q) ? "ok" : "unsure"; if (fam) return "unsure"; return n <= 4 ? "unsure" : "off"; }
-    if (wh === "future") { if (futHit(s) || / (not sure|nothing|do not know|rest|relax|celebrate) /.test(s)) return fam || n <= 8 || / what (are you going to|will you|do you plan to|would you like to) do /.test(p.q) ? "ok" : "unsure"; if (fam) return "unsure"; return n <= 4 ? "unsure" : "off"; }
+    const other = OTHER.test(s) && !OTHER.test(p.q) && !famHit(s, p);
+    if ((wh === "past" || wh === "future") && other) return n <= 3 ? "unsure" : "off";
+    if (wh === "past" && / (yesterday|today|this morning) /.test(p.q) && / (last (week|month|year|summer)|years? ago|when i was) /.test(s)) return "unsure";
+    if (wh === "past" && / what have you (done|been doing) | has anything | you have (done|tried|started|learned|learnt) /.test(p.q) && / (i|we) (have|has) (just |also |been |already )?[a-z]+ /.test(s)) return "ok";
+    if (wh === "past") { if (pastHit(s)) return fam || n <= 8 && (!p.fams.length || / what (did|were) you (do|doing) | how did you (celebrate|spend) /.test(p.q)) || / what (did|were) you (do|doing) | how did you (celebrate|spend) /.test(p.q) && pastHit(s.split(" ").slice(0, 8).join(" ") + " ") && !/ because /.test(s.split(" ").slice(0, 8).join(" ") + " ") ? "ok" : "unsure"; if (fam) return "unsure"; return n <= 4 ? "unsure" : "off"; }
+    if (wh === "future") { if (futHit(s) || / (not sure|nothing|do not know|rest|relax|celebrate) /.test(s)) return fam || n <= 8 || / what (are you going to|will you|do you plan to|would you like to) do /.test(p.q) && futHit(s) ? "ok" : "unsure"; if (fam) return "unsure"; return n <= 4 ? "unsure" : "off"; }
     if (wh === "when" && / (when did you last|last time) /.test(p.q)) {
       if (PASTT.test(s) || / (this morning|this week|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in (january|february|march|april|may|june|july|august|september|october|november|december)|at the weekend|recently|a (few|couple of) (days|weeks)|never) /.test(s)) return "ok";
       if (/ (every|usually|always|often|sometimes|normally|each) /.test(s)) return "when";
@@ -353,7 +357,7 @@
     if (wh === "where") { if (fam || / (went|go|going|been|travelled|flew|drove|visited|stayed) (to|in|at) [a-z]+ /.test(s)) return "ok"; if (/ (abroad|nowhere|home|stayed) /.test(s)) return "ok"; return n <= 3 ? "unsure" : "off"; }
     if (wh === "qty") { if (NEGANS.test(s) || / (never|not any|none|zero|have not|do not have|did not) /.test(s)) return "ok"; if (TYPE.qty.test(s)) return fam || n <= 6 ? "ok" : "unsure"; if (fam) return n <= 3 ? "unsure" : "qty"; return n <= 3 ? "unsure" : "off"; }
     if (wh === "why" && WHY.test(s) && (fam || n <= 14)) return "ok";
-    if (wh === "opinion" && / i think (it is|they are|that|so|it was|it will) | (it is|they are) (quite |very |really |not )?(good|bad|great|ok|okay|fine|expensive|cheap|useful|important|better|worse|easy|hard|nice) /.test(s)) return "ok";
+    if (wh === "opinion" && / (it is|they are|it was) (quite |very |really |not )?(good|bad|great|ok|okay|fine|expensive|cheap|useful|important|better|worse|easy|hard|nice) /.test(s)) return "ok";
     const ty = TYPE[wh] || null, tHit = ty ? ty.test(s) : false;
     if (tHit && fam) return "ok";
     if (neg && fam) return "ok"; // an honest "I don't have any hobbies"
@@ -392,7 +396,7 @@
     const RESC = / (sorry|pardon|repeat|say that again|say it again|more slowly|speak slowly|didn't catch|did not catch|what does [a-z ]+ mean|what do you mean|what is [a-z ]+|could you explain|do you mean) /;
     const rescue = o.ex && o.ex.length && o.ex.filter(e => RESC.test(N(e))).length >= Math.ceil(o.ex.length / 2);
     if (rescue && RESC.test(s)) return { v: "ok", missing: [], missingQ: [], sp };
-    if (!rescue && RESC.test(s) && !/ (because|i usually|i think it|i prefer|i have|yes|no|we get|we are) /.test(s.replace(/^.*?(mean|again|slowly)/, " ")) && !pastHit(s.replace(/^.*?(mean|again|slowly)( [a-z]+){0,6}? (?=i |we )/, " ").replace(/^ (?!i |we ).*$/, " "))) return { v: "clarify", missing: [], missingQ: [], sp };
+    if (!rescue && RESC.test(s) && !/ (because|i usually|i think it|i prefer|i have|yes i|no i|we get on|we usually) /.test(s.replace(/^.*?(mean|again|slowly)/, " ")) && !pastHit(s.replace(/^.*?(mean|again|slowly)( [a-z]+){0,6}? (?=i |we )/, " ").replace(/^ (?!i |we ).*$/, " "))) return { v: "clarify", missing: [], missingQ: [], sp };
     if (/ (do not know|not sure|no idea|hard to say) /.test(s) && n <= 8) return / (think|will|going to|plans|would) /.test(sp.q) ? { v: "ok", missing: [], missingQ: [], sp } : { v: "clarify", missing: [], missingQ: [], sp };
     if (contra(said, sp)) return { v: "contra", missing: [], sp };
     const res = sp.P.map((p, i) => {
