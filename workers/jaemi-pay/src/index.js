@@ -76,9 +76,11 @@ async function route(req, env, url, ctx) {
   if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
   if (p === "/v1/me" && m === "GET") return json(await me(env, user));
   if (p === "/v1/checkout" && m === "POST") return json(await checkout(env, user, await body(req)));
+  if (p === "/v1/uat/fresh" && m === "POST") return json(await uatFresh(env, user, await body(req)));
   if (p === "/v1/confirm" && m === "POST") return json(await confirm(env, user, await body(req)));
   if (p === "/v1/purchases" && m === "GET") return json(await purchases(env, user));
   if (p === "/v1/refund" && m === "POST") return json(await selfRefund(env, user, await body(req)));
+  if (p === "/v1/usage" && m === "POST") return json(await recordUsage(env, user, await body(req)));
   if (p === "/v1/portal" && m === "POST") return json(await portal(env, user, await body(req)));
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
     const kind = p.endsWith("report") ? "report" : "turn";
@@ -92,6 +94,7 @@ async function route(req, env, url, ctx) {
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       await mockMeasured(env, user, b._mk, paid);
+      if (paid) await ledger(env).useRecord({ uid: user.uid, course, kind: "mock", item: b._mk || new Date().toISOString() }).catch((e) => console.error("usage", e.message));
       return json(rep);
     } catch (e) {
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
@@ -147,21 +150,73 @@ function offerFor(o, user) {
   if (st.mode !== "closed" && previewList(o).length && !inPreview(o, user)) return { mode: "closed", beta_until: null };
   return { ...st, preview: previewList(o).length ? true : undefined };
 }
+/* UAT (Jaemi 23 Dec 2026): before a course is on sale, the people in its test group can buy it on Stripe TEST
+   mode, so no real money moves. UAT_OFFERS = {"b1": {"product": "course_b1", "name": "...", "amount": 1999}}.
+   Test group = verified members whose salted email hash is in PREVIEW_EMAIL_SHA256, plus anyone with the
+   reviewer tick. Everyone else still sees the course as closed. Needs the secret STRIPE_TEST_SECRET_KEY
+   (a sandbox sk_test_ key); without it nothing changes. Test orders have cs_test_ ids and stay out of sales figures. */
+const parseJSON = (v, d) => { if (v && typeof v === "object") return v; try { return v ? JSON.parse(v) : d; } catch { return d; } };
+const uatOffers = (env) => parseJSON(env.UAT_OFFERS, {});
+const testEnv = (env) => ({ ...env, STRIPE_SECRET_KEY: env.STRIPE_TEST_SECRET_KEY, STRIPE_WEBHOOK_SECRET: env.STRIPE_TEST_WEBHOOK_SECRET || "", __stripeTest: true });
+const isTestId = (id) => /^cs_test_/.test(String(id || ""));
+// A UAT order (o.test) is refunded with the test key; a Checkout Session id tells confirm which key to use.
+const envForOrder = (env, o) => (o && (o.test === 1 || o.test === true || (o.test === undefined && isTestId(o.id))) && env.STRIPE_TEST_SECRET_KEY ? testEnv(env) : env);
+export const previewHash = (email) => sha256hex("jaemi-preview|" + String(email || "").toLowerCase().trim());
+async function inTestGroup(env, user) {
+  if (!user || !user.email || !user.verified) return false;
+  const hs = String(env.PREVIEW_EMAIL_SHA256 || "").split(/[\s,;]+/).filter(Boolean);
+  if (hs.includes(previewHash(user.email))) return true;
+  return !!(await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: true }));
+}
+// The offer as this person sees it: {o, st, uat, test}. null when the course has no offer at all.
+async function seeOffer(env, course, user, offs) {
+  const o = (offs || (await offers(env)))[course], u = uatOffers(env)[course];
+  if (u && env.STRIPE_TEST_SECRET_KEY && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user)))
+    return { o: { mode: "paid", product: u.product || "course_" + course.replace(/-/g, "_"), name: (o && o.name) || u.name || course }, st: { mode: "paid", beta_until: null, preview: true }, uat: u, test: true };
+  return o ? { o, st: offerFor(o, user), uat: null, test: false } : null;
+}
+/* Christmas and opening offer (Jaemi 23 Dec 2026): SALE = {"b1": {"amount_off": 500, "until": "2027-01-05",
+   "label": "Christmas and opening offer", "label_zh": "聖誕及開張優惠"}}. Applied at checkout by itself, no code to
+   type. CMA: the normal price has not been charged before, so pages say what the price will be AFTER the offer
+   and never show a crossed-out or "was" price. */
+function saleFor(env, course, now = Date.now()) {
+  const v = parseJSON(env.SALE, {})[course];
+  if (!v || !Number.isInteger(v.amount_off) || v.amount_off <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(v.until || "")) return null;
+  const end = Date.parse(v.until + "T23:59:59Z");
+  return end > now ? { ...v, end } : null;
+}
+const longDay = (d, zh) => zh ? d.slice(0, 4) + "年" + (+d.slice(5, 7)) + "月" + (+d.slice(8, 10)) + "日" : new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
 async function offer(env, course, user = null) {
-  const o = (await offers(env))[course];
-  if (!o) throw err(404, "no_offer", "This course is not open yet.");
-  const st = offerFor(o, user);
-  let price = null;
-  if (st.mode === "paid" && o.product) { try { const c = await catalog(env, false); const row = c.products.find((x) => x.product === o.product); price = row ? row.price : null; } catch { price = null; } }
+  const v = await seeOffer(env, course, user);
+  if (!v) throw err(404, "no_offer", "This course is not open yet.");
+  const { o, st } = v;
+  let price = null, amount = null, currency = "gbp";
+  if (st.mode === "paid" && v.uat && Number.isInteger(v.uat.amount)) amount = v.uat.amount;
+  else if (st.mode === "paid" && o.product) { try { const c = await catalog(env, false); const row = c.products.find((x) => x.product === o.product); if (row) { price = row.price; amount = Number.isInteger(row.amount) ? row.amount : null; currency = row.currency || currency; } } catch { price = null; } }
+  const out = { course, name: o.name || course, ...st, product: st.mode === "paid" ? o.product || null : null, price };
+  if (st.mode === "paid") {
+    if (amount != null) out.price = price = fmtMoney(amount, currency);
+    const sale = amount != null ? saleFor(env, course) : null;
+    if (sale && amount > sale.amount_off) {
+      const after = fmtMoney(amount, currency);
+      Object.assign(out, { price: fmtMoney(amount - sale.amount_off, currency), price_after: after, offer_until: sale.until,
+        offer_note: `${sale.label || "Offer price"} until ${longDay(sale.until)}, then ${after}`,
+        offer_note_zh: `${sale.label_zh || "優惠價"}，至${longDay(sale.until, true)}，之後${after}` });
+    }
+    const c = consentText(env, "en"), cz = consentText(env, "zh");
+    out.consent = { version: CONSENT_VERSION, text: c.tick, text_zh: cz.tick, terms_url: env.TERMS_URL || null };
+    if (v.test) Object.assign(out, { test: true, test_note: "TEST: no money is taken. Pay with Stripe's test card 4242 4242 4242 4242, any future date, any 3 digits.", test_note_zh: "測試：唔會真係收錢。用 Stripe 測試卡 4242 4242 4242 4242，任何未來日期，任何 3 位數字。" });
+  }
   // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
-  return { course, name: o.name || course, ...st, product: st.mode === "paid" ? o.product || null : null, price };
+  return out;
 }
 async function enrol(env, req, user, b) {
   const course = String(b.course || "").toLowerCase();
   if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
-  const o = (await offers(env))[course];
-  if (!o) throw err(404, "no_offer", "This course is not open yet.");
-  const L = ledger(env), st = offerFor(o, user);
+  const v = await seeOffer(env, course, user);
+  if (!v) throw err(404, "no_offer", "This course is not open yet.");
+  const { o, st } = v, L = ledger(env);
   if (await L.has({ uid: user.uid, course, paid_only: true })) return { ok: true, entitled: true, mode: "paid", already: true };
   if (st.mode === "closed") throw err(403, "closed", "Enrolment for this course is closed right now.");
   if (st.mode === "free_beta") {
@@ -172,7 +227,7 @@ async function enrol(env, req, user, b) {
     return { ok: true, entitled: true, mode: "free_beta", until: r.until, already: r.already };
   }
   if (!o.product) throw err(503, "no_product", "This course can't be bought yet.");
-  const r = await checkout(env, user, { product: o.product, return: b.return, lang: b.lang });
+  const r = await checkout(v.test ? testEnv(env) : env, user, { product: o.product, return: b.return, lang: b.lang, consent: b.consent, code: b.code, _course: course, _uat: v.uat });
   if (r.already) return { ok: true, entitled: true, mode: "paid", already: true };
   return { ok: true, entitled: false, mode: "paid", checkout_url: r.url };
 }
@@ -265,7 +320,7 @@ function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: /^(sk|rk)_(test|live)_/.test(sk), stripe_key_kind: sk ? sk.split("_")[0] : null, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
     admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
-    report_webhook: !!env.REPORT_WEBHOOK_URL, report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
+    stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
 
 /* ---------------- old KV records -> ledger (runs once, automatically) ---------------- */
@@ -331,7 +386,7 @@ async function catalog(env, fresh, site) {
 // admin product changes clear it, and checkout asks Stripe afresh if the kept price was refused.
 async function priceFor(env, lookupKey, fresh) {
   if (!/^[a-z0-9_]{2,60}$/.test(lookupKey || "")) throw err(400, "bad_product", "Unknown product.");
-  const ck = "cache:price:" + lookupKey;
+  const ck = "cache:price:" + (env.__stripeTest ? "test:" : "") + lookupKey;
   if (!fresh) { const hit = await env.JPAY.get(ck, "json"); if (hit) return { ...hit, _cached: true }; }
   const r = await stripe(env, "GET", "/prices?active=true&expand[]=data.product&lookup_keys[]=" + encodeURIComponent(lookupKey));
   const p = r.data[0];
@@ -344,10 +399,11 @@ const forgetPrices = async (env) => { const l = await env.JPAY.list({ prefix: "c
 
 async function checkout(env, user, b) {
   // Three independent look-ups at once (price, offers, what the learner already has) to keep "Pay and start" quick.
-  let [price, offs, acc] = await Promise.all([priceFor(env, b.product), offers(env), ledger(env).access({ uid: user.uid, paid_only: true })]); // a free-beta learner can still buy
+  if (b._uat && !env.__stripeTest) throw err(500, "uat_not_test", "Test purchases must use Stripe test mode.");
+  let [price, offs, acc] = await Promise.all([b._uat ? uatPrice(env, b._course, b.product, b._uat) : priceFor(env, b.product), offers(env), ledger(env).access({ uid: user.uid, paid_only: true })]); // a free-beta learner can still buy
   const courses = splitCourses(price.product.metadata.jaemi_courses);
   const site = price.product.metadata.jaemi_site || "education";
-  for (const c of courses) { const o = offs[c]; if (o && offerFor(o, user).mode === "closed") throw err(403, "closed", "This course can't be bought right now."); }
+  if (!b._uat) for (const c of courses) { const o = offs[c]; if (o && offerFor(o, user).mode === "closed") throw err(403, "closed", "This course can't be bought right now."); }
   if (courses.every((c) => acc.all || acc.courses[c])) return { already: true, courses };
   const ret = safeReturn(env, b.return);
   const sep = ret.includes("?") ? "&" : "?";
@@ -365,15 +421,41 @@ async function checkout(env, user, b) {
   if (sub) { f["subscription_data[metadata][uid]"] = user.uid; f["subscription_data[metadata][courses]"] = courses.join(","); f["subscription_data[metadata][product]"] = b.product; f["subscription_data[metadata][site]"] = site; }
   else f.customer_creation = "always";
   if (user.email) f.customer_email = user.email;
-  // UK Consumer Contracts Regulations 2013 reg. 37: the buyer asks for access now and acknowledges the
-  // statutory 14-day cancellation right ends once they start; our own money-back promise still applies.
-  if (env.TERMS_URL) {
+  // UK Consumer Contracts Regulations 2013 reg. 37: before paying, the buyer expressly asks for access now and
+  // acknowledges the statutory 14-day cancellation right ends once access starts (one required tick), and the
+  // order confirmation repeats both on a durable medium (the emailed paid invoice, see consentConfirmation).
+  const days = refundDays(env), c = consentText(env, b.lang, days);
+  if (!sub && !env.TERMS_URL) throw err(503, "terms_needed", "Sales are paused until the course terms are published.");
+  if (env.TERMS_URL && b.consent !== undefined) {
+    // Ticked on our own enrol sheet just before this (the sheet shows the same words); Stripe repeats them by the Pay button.
+    if (b.consent !== CONSENT_VERSION) throw err(400, "consent_needed", b.lang === "zh" ? "請先剔選同意嗰格。" : "Please tick the box first.");
+    f["custom_text[submit][message]"] = c.tick.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)").slice(0, 1200);
+    f["metadata[consent]"] = CONSENT_VERSION + (days ? "-promise" + days : "-noncancel") + "-sheet";
+  } else if (env.TERMS_URL) {
     f["consent_collection[terms_of_service]"] = "required";
-    f["custom_text[terms_of_service_acceptance][message]"] = b.lang === "zh"
-      ? `我同意[條款](${env.TERMS_URL})，想即刻開始上堂。我明白開始之後，法定 14 日取消權會結束；不過 Jaemi 嘅 ${refundDays(env)} 日退款保證仍然有效。`
-      : `I agree to the [Terms](${env.TERMS_URL}) and want access straight away. I understand the legal 14-day cancellation right ends once I start, but Jaemi's ${refundDays(env)}-day money-back promise still applies.`;
+    f["custom_text[terms_of_service_acceptance][message]"] = c.tick;
+    f["metadata[consent]"] = CONSENT_VERSION + (days ? "-promise" + days : "-noncancel");
   }
-  const idem = "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000);
+  // A gift or promo code typed on our sheet, else the running offer (applied by itself). Stripe takes one or the other.
+  if (!sub && b.code) {
+    const code = String(b.code).trim().toUpperCase();
+    if (!/^[A-Z0-9_-]{3,40}$/.test(code)) throw err(400, "bad_code", "That code doesn't look right.");
+    const pc = (await stripe(env, "GET", "/promotion_codes?active=true&code=" + encodeURIComponent(code) + "&expand[]=data.coupon")).data[0];
+    const covers = pc && ((pc.metadata && pc.metadata.jaemi_courses) || (pc.coupon && pc.coupon.metadata && pc.coupon.metadata.jaemi_courses) || "*");
+    if (!pc || !(covers === "*" || courses.every((x) => splitCourses(covers).includes(x)))) throw err(400, "bad_code", b.lang === "zh" ? "呢個優惠碼用唔到喺呢個課程。" : "That code isn't valid for this course.");
+    delete f.allow_promotion_codes; f["discounts[0][promotion_code]"] = pc.id;
+  } else if (!sub && courses.length === 1) {
+    const sale = saleFor(env, courses[0]);
+    if (sale && price.unit_amount > sale.amount_off) { delete f.allow_promotion_codes; f["discounts[0][coupon]"] = await saleCoupon(env, courses[0], sale, price.currency); }
+  }
+  if (env.__stripeTest) f["metadata[test]"] = "true";
+  if (!sub && env.CONSENT_INVOICE !== "false") {
+    f["invoice_creation[enabled]"] = "true";
+    f["invoice_creation[invoice_data][description]"] = c.confirm.slice(0, 1500);
+    f["invoice_creation[invoice_data][footer]"] = c.footer.slice(0, 5000);
+    f["invoice_creation[invoice_data][metadata][consent]"] = CONSENT_VERSION;
+  }
+  const idem = "co_" + user.uid + "_" + b.product + "_" + Math.floor(Date.now() / 30000) + (f["discounts[0][promotion_code]"] ? "_p" + f["discounts[0][promotion_code]"] : f["discounts[0][coupon]"] ? "_s" : "") + (env.__stripeTest ? "_t" : "");
   let s;
   try { s = await stripe(env, "POST", "/checkout/sessions", f, { idem }); }
   catch (e) {
@@ -386,10 +468,38 @@ async function checkout(env, user, b) {
   return { url: s.url, id: s.id };
 }
 
+// UAT only: a tester (test group) can make their own account "new" for a course, so a test purchase shows the
+// course opening. Removes their own access to that course (gifts, reviewer grants, test orders). Refused if they
+// ever paid real money for it, and for anyone outside the test group. Logged in the audit log.
+async function uatFresh(env, user, b) {
+  const course = String(b.course || "").toLowerCase();
+  if (!uatOffers(env)[course] || !env.STRIPE_TEST_SECRET_KEY) throw err(404, "no_uat", "There is no test purchase for this course.");
+  if (!(await inTestGroup(env, user))) throw err(403, "not_tester", "Only testers can do this.");
+  const L = ledger(env);
+  if (await L.liveOrderFor({ uid: user.uid, course })) throw err(409, "real_order", "This account bought the course for real, so it can't be reset.");
+  const r = await L.revoke({ uid: user.uid, courses: [course], note: "UAT: tester reset their own access to test buying", actor: "user:" + user.uid });
+  return { ok: true, course, removed: r.removed, message: "Done. This account no longer has " + course + ", so you can test buying it." };
+}
+
+// The offer as a Stripe coupon (one per course, amount and end date), made the first time it is needed.
+async function saleCoupon(env, course, sale, currency) {
+  const id = ["jaemi_sale", course.replace(/[^a-z0-9]/g, ""), sale.amount_off, sale.until.replace(/-/g, "")].join("_");
+  try { await stripe(env, "GET", "/coupons/" + id); return id; } catch (e) { if (e.code !== "stripe_resource_missing") throw e; }
+  await stripe(env, "POST", "/coupons", { id, amount_off: String(sale.amount_off), currency: currency || "gbp", duration: "once", redeem_by: String(Math.floor(sale.end / 1000)), name: String(sale.label || "Offer").slice(0, 40), "metadata[jaemi_courses]": course, "metadata[jaemi_sale]": "true" }, { idem: "sale_" + id });
+  return id;
+}
+// UAT only (test mode): make sure the test account sells the course at the planned price.
+async function uatPrice(env, course, key, u) {
+  try { const p = await priceFor(env, key, true); if (p.unit_amount === u.amount && !p.recurring) return p; await adminProductEdit(env, key, { amount: u.amount }); }
+  catch (e) { if (e.code !== "bad_product") throw e; await adminProduct(env, { lookup_key: key, name: u.name || key, courses: [course], amount: u.amount, site: "education", replace: true, idem: "uat" + u.amount }); }
+  return priceFor(env, key, true);
+}
+
 // Called by the page after Stripe sends the learner back, so access never waits for the webhook.
 async function confirm(env, user, b) {
   const id = String(b.session || "");
   if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(id)) throw err(400, "bad_session", "Bad session id.");
+  env = envForOrder(env, { id });
   const s = await stripe(env, "GET", "/checkout/sessions/" + id);
   if (s.client_reference_id !== user.uid) throw err(403, "not_yours", "This payment belongs to another account.");
   if (!paidStatus(s)) return { paid: false, status: s.payment_status };
@@ -412,9 +522,11 @@ async function applySession(env, s, via = "stripe") {
     customer: typeof s.customer === "string" ? s.customer : s.customer && s.customer.id, mode: s.mode, currency: s.currency,
     subtotal: s.amount_subtotal, discount: td.amount_discount, tax: td.amount_tax, total: s.amount_total, promo: typeof promo === "string" ? promo : promo && promo.id,
     pi: typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent && s.payment_intent.id,
-    sub: typeof s.subscription === "string" ? s.subscription : s.subscription && s.subscription.id, livemode: s.livemode,
+    sub: typeof s.subscription === "string" ? s.subscription : s.subscription && s.subscription.id, livemode: s.livemode, test: !!(s.metadata && s.metadata.test === "true"),
     created: s.created ? new Date(s.created * 1000).toISOString() : undefined,
   });
+  const sheetTick = /-sheet$/.test((s.metadata && s.metadata.consent) || "");
+  if (r && r.created && ((s.consent && s.consent.terms_of_service) || sheetTick)) await ledger(env).log({ actor: via, type: "order.consent", target: s.id, data: { terms_of_service: (s.consent && s.consent.terms_of_service) || "ticked on the enrol sheet", version: (s.metadata && s.metadata.consent) || null, invoice: s.invoice || null, test: (s.metadata && s.metadata.test === "true") || undefined } });
   if (s.subscription) {
     const subId = typeof s.subscription === "string" ? s.subscription : s.subscription.id;
     const sb = await stripe(env, "GET", "/subscriptions/" + subId);
@@ -472,16 +584,59 @@ export async function verifyStripeSig(raw, header, secret, now = Date.now()) {
 
 /* ---------------- learner's purchases, refunds, subscription portal ---------------- */
 
-const refundDays = (env) => +(env.REFUND_DAYS || 14);
+// Jaemi Space's own money-back promise (Jaemi 22 Dec 2026): REFUND_DAYS days after purchase, and only while the buyer
+// has opened no more than REFUND_MAX_LESSONS paid lessons and finished no full mock exam (REFUND_MAX_MOCKS).
+// It is voluntary and sits on top of the law: at checkout the buyer asks for access to start straight away and
+// acknowledges the statutory 14-day cancellation right ends once it starts (CCR 2013 reg. 36/37), confirmed on the
+// emailed invoice. 0 days = no promise. Rights over a faulty course (CRA 2015) are never affected.
+const refundDays = (env) => { const v = String(env.REFUND_DAYS ?? "").trim(); const n = v === "" ? 5 : parseInt(v, 10); return n > 0 ? n : 0; };
+const refundRules = (env) => ({ days: refundDays(env), lessons: Math.max(0, parseInt(env.REFUND_MAX_LESSONS ?? "2", 10) || 0), mocks: Math.max(0, parseInt(env.REFUND_MAX_MOCKS ?? "0", 10) || 0) });
+const CONSENT_VERSION = "c2-2026-12";
+// The exact words the buyer ticks, and the confirmation they get afterwards.
+function consentText(env, lang, days = refundDays(env)) {
+  const t = env.TERMS_URL || "https://jaemispace.com/education/course-terms/";
+  const r = refundRules(env), zh = lang === "zh";
+  const lessonsEn = r.lessons === 1 ? "1 paid lesson" : `${r.lessons} paid lessons`;
+  const mocksEn = r.mocks ? `no more than ${r.mocks} full mock exam${r.mocks > 1 ? "s" : ""}` : "no full mock exam";
+  const promiseEn = days ? ` Jaemi Space's own ${days}-day money-back promise still applies if I have opened no more than ${lessonsEn} and taken ${mocksEn}.` : "";
+  const promiseZh = days ? `不過 Jaemi Space 自己嘅 ${days} 日退款保證仍然有效，條件係我開咗唔多過 ${r.lessons} 堂付費課堂，${r.mocks ? `模擬考試唔多過 ${r.mocks} 次` : "而且未做過完整模擬考試"}。` : "";
+  const tick = zh ? `我同意[條款](${t})。我要求即刻開始使用課程，並明白一開始使用，我就會失去法定嘅 14 日取消權。${promiseZh}`
+                  : `I agree to the [Terms](${t}). I ask for access to the course to start straight away, and I understand that I lose my legal 14-day right to cancel once access starts.${promiseEn}`;
+  const confirm = "Your order confirmation. Before paying you asked for access to start straight away and acknowledged that you lose your 14-day right to cancel once access starts. Access started when your payment went through."
+    + (days ? ` Our own money-back promise: you can ask for a full refund within ${days} days of purchase if you have opened no more than ${lessonsEn} and taken ${mocksEn}.` : "");
+  const footer = `Terms: ${t}. If the course is faulty or not as described, your rights under the Consumer Rights Act 2015 are not affected: contact us for a repair, replacement or refund. 你喺付款前要求即刻開始使用課程，並確認一開始使用就會失去 14 日取消權。${days ? `${days} 日退款保證：${days} 日內、開咗唔多過 ${r.lessons} 堂付費課堂${r.mocks ? "" : "而且未做過完整模擬考試"}，可以申請全數退款。` : ""}如果課程有問題，你嘅法定權利不受影響。`;
+  return { tick, confirm, footer };
+}
+
+// Can this one-off order still use the money-back promise? -> {ok, code, message, until, used}
+async function refundCheck(env, o) {
+  const r = refundRules(env), until = new Date(Date.parse(o.created) + r.days * 864e5).toISOString();
+  const used = { lessons: 0, mocks: 0 };
+  if (o.uid) for (const c of splitCourses(o.courses)) {
+    const u = await ledger(env).usage({ uid: o.uid, course: c === "*" ? undefined : c, since: o.created });
+    used.lessons += u.lessons; used.mocks += u.mocks;
+  }
+  const no = (code, message) => ({ ok: false, code, message, until, used });
+  if (!r.days) return no("no_self_refund", "Refunds aren't available for courses once access has started. If something doesn't work or isn't as described, please contact us and we'll put it right.");
+  if (Date.now() > Date.parse(until)) return no("too_late", `The money-back promise lasts ${r.days} days after purchase, and that time has passed. If something doesn't work or isn't as described, please contact us and we'll put it right.`);
+  if (used.lessons > r.lessons || used.mocks > r.mocks) return no("used", `The money-back promise covers purchases where no more than ${r.lessons} paid lessons have been opened and ${r.mocks ? "no more than " + r.mocks + " full mock exams" : "no full mock exam has been"} taken. This purchase has ${used.lessons} paid lesson${used.lessons === 1 ? "" : "s"} opened and ${used.mocks} full mock${used.mocks === 1 ? "" : "s"} taken. If something doesn't work or isn't as described, please contact us and we'll put it right.`);
+  return { ok: true, until, used };
+}
 
 async function purchases(env, user) {
   const c = await ledger(env).customer({ uid: user.uid });
-  const days = refundDays(env), now = Date.now();
-  return { refund_days: days, purchases: c.orders.map((r) => ({ id: r.id, product: r.product, courses: splitCourses(r.courses), amount: fmtMoney(r.total, r.currency), at: r.created,
-    status: r.status === "paid" ? "active" : r.status, subscription: r.sub || null, refundable: r.status === "paid" && !r.sub && !r.dispute && now - Date.parse(r.created) < days * 864e5 })) };
+  const r = refundRules(env), out = [];
+  for (const o of c.orders) {
+    const one = o.status === "paid" && !o.sub && !o.dispute;
+    const chk = one && r.days ? await refundCheck(env, o) : null;
+    out.push({ id: o.id, product: o.product, courses: splitCourses(o.courses), amount: fmtMoney(o.total, o.currency), at: o.created,
+      status: o.status === "paid" ? "active" : o.status, subscription: o.sub || null,
+      refundable: !!(chk && chk.ok), refund_until: chk ? chk.until : null, refund_note: chk && !chk.ok ? chk.message : null, used: chk ? chk.used : undefined });
+  }
+  return { refund_days: r.days, refund_rules: r, purchases: out };
 }
 
-// Learner's own refund within the money-back period: refund to the card, access removed.
+// Learner's own refund under the money-back promise: refund to the card, access removed.
 async function selfRefund(env, user, b) {
   const id = String(b.purchase || ""), L = ledger(env);
   const x = /^cs_/.test(id) ? await L.order({ id }) : { order: null };
@@ -489,12 +644,22 @@ async function selfRefund(env, user, b) {
   if (!o || o.uid !== user.uid) throw err(404, "not_found", "No such purchase.");
   if (o.status !== "paid") throw err(409, "already_" + o.status, "This purchase was already " + o.status.replace("_", " ") + ".");
   if (o.sub) throw err(409, "subscription", "This is a subscription: cancel it from Manage subscription.");
-  if (Date.now() - Date.parse(o.created) > refundDays(env) * 864e5) throw err(403, "too_late", `Refunds are available for ${refundDays(env)} days after purchase. Please contact us.`);
+  const chk = await refundCheck(env, o);
+  if (!chk.ok) { if (chk.code === "used") await L.log({ actor: "user:" + user.uid, type: "refund.refused", target: o.id, data: { reason: "used", ...chk.used } }); throw err(403, chk.code, chk.message); }
   const reason = String(b.reason || "").slice(0, 400);
-  if (env.AUTO_REFUND === "false") { await L.log({ actor: "user:" + user.uid, type: "refund.requested", target: o.id, data: { reason } }); return { requested: true, message: "Thanks. We'll process your refund within 5 working days." }; }
-  const rf = o.pi && o.total > 0 ? await stripe(env, "POST", "/refunds", { payment_intent: o.pi, reason: "requested_by_customer", "metadata[why]": reason, "metadata[by]": "learner" }, { idem: "self_" + o.id }) : null;
+  if (env.AUTO_REFUND === "false") { await L.log({ actor: "user:" + user.uid, type: "refund.requested", target: o.id, data: { reason, ...chk.used } }); return { requested: true, message: "Thanks. We'll process your refund within 5 working days." }; }
+  const rf = o.pi && o.total > 0 ? await stripe(envForOrder(env, o), "POST", "/refunds", { payment_intent: o.pi, reason: "requested_by_customer", "metadata[why]": reason, "metadata[by]": "learner" }, { idem: "self_" + o.id }) : null;
   await L.refund({ order_id: o.id, amount: o.total, refund_id: rf && rf.id, reason: "learner: " + reason, actor: "user:" + user.uid, remove_access: "yes" });
   return { refunded: true, amount: fmtMoney(o.total, o.currency), message: "Refund sent. It usually reaches your card in 5–10 days." };
+}
+
+// Paid lesson opened (the course page calls this when a learner with paid access opens a paid lesson).
+async function recordUsage(env, user, b) {
+  const course = String(b.course || ""), lesson = String(b.lesson || "");
+  if (!COURSE_RE.test(course) || !/^[a-z0-9][a-z0-9_-]{0,39}$/i.test(lesson)) throw err(400, "bad_request", "course and lesson are needed.");
+  if (!(await ledger(env).has({ uid: user.uid, course, paid_only: true }))) return { recorded: false };
+  const r = await ledger(env).useRecord({ uid: user.uid, course, kind: "lesson", item: lesson });
+  return { recorded: true, first_time: r.added };
 }
 
 // Stripe's customer portal: learners manage or cancel their own subscriptions and update their card.
@@ -567,7 +732,9 @@ async function adminRoute(req, env, url, p, m, who, L) {
 
   /* orders, refunds */
   if (p === "orders" && m === "GET") { need(who, "read"); x = await L.orders(q); return q.format === "csv" ? csv(x.orders, "orders") : json(x); }
-  if ((x = p.match(/^orders\/(cs_[A-Za-z0-9_]+)$/)) && m === "GET") { need(who, "read"); const o = await L.order({ id: x[1] }); if (!o.order) throw err(404, "not_found", "No such order."); return json(o); }
+  if ((x = p.match(/^orders\/(cs_[A-Za-z0-9_]+)$/)) && m === "GET") { need(who, "read"); const o = await L.order({ id: x[1] }); if (!o.order) throw err(404, "not_found", "No such order.");
+    if (o.order.status === "paid" && !o.order.sub) { const c = await refundCheck(env, o.order); o.promise = { ok: c.ok, until: c.until, used: c.used, why: c.ok ? null : c.code }; }
+    return json(o); }
   if ((x = p.match(/^orders\/(cs_[A-Za-z0-9_]+)\/refund$/)) && m === "POST") { need(who, "refund"); return json(await adminRefund(env, L, x[1], await body(req), who)); }
   if (p === "refund" && m === "POST") { // older admin page: {purchase, amount?}
     need(who, "refund"); const b = await body(req);
@@ -696,7 +863,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
   if ((x = p.match(/^staff\/(stf_[a-f0-9]{10})$/)) && m === "DELETE") { need(who, "staff"); return json(await L.staffRevoke({ id: x[1], ...act })); }
 
   /* sites and general settings */
-  if (p === "settings" && m === "GET") { need(who, "read"); const s = await L.settingsAll(); return json({ sites: s.sites || DEFAULT_SITES, refund_days: refundDays(env), auto_refund: env.AUTO_REFUND !== "false", settings: s }); }
+  if (p === "settings" && m === "GET") { need(who, "read"); const s = await L.settingsAll(); return json({ sites: s.sites || DEFAULT_SITES, refund_days: refundDays(env), refund_rules: refundRules(env), auto_refund: env.AUTO_REFUND !== "false", settings: s }); }
   if (p === "sites" && m === "PUT") {
     need(who, "settings"); const b = await body(req);
     const sites = Object.fromEntries(Object.entries(b.sites || {}).slice(0, 30).map(([id, v]) => { if (!SITE_RE.test(id)) throw err(400, "bad_site", "Site ids: lower case letters, digits, -."); return [id, { name: String((v && v.name) || id).slice(0, 60), url: String((v && v.url) || "").slice(0, 200) }]; }));
@@ -777,7 +944,7 @@ async function adminRefund(env, L, orderId, b, who) {
   if (amount > 0) {
     if (!o.pi) throw err(409, "no_payment", "This order has no card payment to refund.");
     const n = x.refunds.length + 1;
-    rf = await stripe(env, "POST", "/refunds", { payment_intent: o.pi, amount: String(amount), reason: ["duplicate", "fraudulent", "requested_by_customer"].includes(b.stripe_reason) ? b.stripe_reason : "requested_by_customer", "metadata[by]": who.actor, "metadata[note]": String(b.reason || "").slice(0, 400) }, { idem: `adm_${o.id}_${n}_${amount}` });
+    rf = await stripe(envForOrder(env, o), "POST", "/refunds", { payment_intent: o.pi, amount: String(amount), reason: ["duplicate", "fraudulent", "requested_by_customer"].includes(b.stripe_reason) ? b.stripe_reason : "requested_by_customer", "metadata[by]": who.actor, "metadata[note]": String(b.reason || "").slice(0, 400) }, { idem: `adm_${o.id}_${n}_${amount}` });
   }
   const r = await L.refund({ order_id: o.id, amount, refund_id: rf && rf.id, status: rf ? rf.status : "succeeded", reason: String(b.reason || "admin").slice(0, 400), actor: who.actor, ip: who.ip, remove_access: amount === 0 ? (policy === "auto" ? "yes" : policy) : policy });
   return { ...r, refunded_now: amount };
@@ -872,6 +1039,21 @@ async function launchCourse(env, L, b, act) {
   const key = b.product || "course_" + course.replace(/-/g, "_");
   if (!/^[a-z0-9_]{2,60}$/.test(key)) throw err(400, "bad_product", "product is a lookup key like course_b1.");
   const steps = [], live = !String(env.STRIPE_SECRET_KEY || "").includes("_test_");
+  const promos = (await adminPromoList(env)).promos.filter((x) => x.active);
+  let promoPlan = null;
+  if (b.promo && b.promo.code) {
+    const code = String(b.promo.code).toUpperCase(), have = promos.find((x) => x.code === code);
+    const pct = Number(b.promo.percent_off) || 0, off = Number.isInteger(b.promo.amount_off) ? b.promo.amount_off : 0;
+    if (!((pct > 0 && pct <= 100 && !off) || (off > 0 && off < b.amount && !pct))) throw err(400, "bad_discount", "Give percent_off (1–100) or amount_off in pence (e.g. 500 for £5 off), not both.");
+    const wantDisc = pct ? pct + "%" : fmtMoney(off, "gbp"), wantEnd = b.promo.expires_at ? String(b.promo.expires_at).slice(0, 10) : null;
+    if (have) {
+      // An existing code is only reused when it is exactly the same offer; anything else needs a new code name.
+      const covers = have.covers === "*" || splitCourses(have.covers).includes(course);
+      const diff = [have.discount !== wantDisc && `discount ${have.discount} (wanted ${wantDisc})`, !covers && `covers ${have.covers}`, (have.expires_at ? have.expires_at.slice(0, 10) : null) !== wantEnd && `ends ${have.expires_at ? have.expires_at.slice(0, 10) : "never"} (wanted ${wantEnd || "never"})`, have.max && `limited to ${have.max} uses`, have.first_time_only && "first-time buyers only"].filter(Boolean);
+      if (diff.length) throw err(409, "code_differs", `${code} already exists with a different offer: ${diff.join(", ")}. Nothing was changed. Use another code name, or switch the old code off first.`);
+    }
+    promoPlan = { code, have, pct, off };
+  }
   // 1. product + price
   const ex = await stripe(env, "GET", "/prices?active=true&lookup_keys[]=" + encodeURIComponent(key));
   if (!ex.data.length) {
@@ -889,13 +1071,13 @@ async function launchCourse(env, L, b, act) {
   const same = cur[course] && cur[course].mode === "paid" && cur[course].product === key && previewList(cur[course]).join() === pv.join();
   if (same) steps.push({ step: "offer", done: "already", detail: label });
   else { await L.setSetting({ k: "offers", v: { ...cur, [course]: want }, ...act }); steps.push({ step: "offer", done: "set", detail: label }); }
-  const promos = (await adminPromoList(env)).promos.filter((x) => x.active);
-  // 3. public promo code
-  if (b.promo && b.promo.code) {
-    const code = String(b.promo.code).toUpperCase(), have = promos.find((x) => x.code === code);
-    if (have) steps.push({ step: "promo", done: "already", detail: code + " " + have.discount + (have.expires_at ? ", ends " + have.expires_at.slice(0, 10) : "") });
-    else {
-      const r = await adminPromo(env, { code, percent_off: b.promo.percent_off, courses: [course], expires_at: b.promo.expires_at, note: "launch:" + course + ":public", label: b.promo.label || (b.promo.percent_off + "% off") });
+  // 3. public promo code (checked before anything changed, above)
+  if (promoPlan) {
+    const { code, have, pct, off } = promoPlan;
+    if (have) {
+      steps.push({ step: "promo", done: "already", detail: code + " " + have.discount + (have.expires_at ? ", ends " + have.expires_at.slice(0, 10) : "") });
+    } else {
+      const r = await adminPromo(env, { code, ...(pct ? { percent_off: pct } : { amount_off: off }), courses: [course], expires_at: b.promo.expires_at, note: "launch:" + course + ":public", label: b.promo.label || (pct ? pct + "% off" : fmtMoney(off, "gbp") + " off") });
       steps.push({ step: "promo", done: "created", detail: r.code + " " + r.discount + (r.expires_at ? ", ends " + r.expires_at.slice(0, 10) : "") }); await L.log({ ...act, type: "promo.created", target: r.code, data: r });
     }
   }
