@@ -119,8 +119,8 @@ def facts(text):
     return sorted(out)
 
 
-UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) '
-      'Chrome/131.0 Safari/537.36 Jaemi-Education-Source-Watch/2.1')
+# A browser-looking user agent made more sites refuse or stall (run 2: 137 unread vs 112), so stay an honest robot.
+UA = 'Mozilla/5.0 (compatible; Jaemi-Education-Source-Watch/2.1; read-only)'
 
 
 def fetch(url, tries=2):
@@ -132,7 +132,7 @@ def fetch(url, tries=2):
                                 'Accept-Language': 'en-GB,en;q=0.9,zh-HK;q=0.8'})
     for n in range(tries):
         try:
-            with opener.open(req, timeout=45) as r:
+            with opener.open(req, timeout=30) as r:
                 if r.status != 200: raise ValueError('HTTP %d' % r.status)
                 raw = r.read()
                 if raw[:5] == b'%PDF-': raise ValueError('PDF, not read (recheck by hand)')
@@ -232,7 +232,7 @@ def markdown(report):
              'Nothing here changes a guide. Recheck each guide below, fix it if needed, then add a line to education/_editorial/source-verifications.json (source, verified_on, by, note); the flag clears only then.', '']
     if report.get('failed'):
         lines += ['**Incomplete run:** %d sources could not be read today, so changes on them are unknown (not "no change"):' % len(report['failed'])]
-        lines += ['- %s (%s)' % (f['source'], f['detail']) for f in report['failed'][:40]] + ['']
+        lines += ['- %s (%s)' % (f['source'], f['detail']) for f in report['failed']] + ['']
     if not report['flags']:
         return '\n'.join(lines + ['No guides need a recheck today.' if not report.get('failed') else 'No changes found on the sources that were read.'])
     for f in report['flags']:
