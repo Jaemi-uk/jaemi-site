@@ -3,7 +3,7 @@
 // 5-day money-back promise if no more than 2 paid lessons were opened and no full mock was taken. Run: node --test test/
 import test from "node:test";
 import assert from "node:assert/strict";
-import { token, st, makeEnv, caller } from "./harness.mjs";
+import { token, st, makeEnv, caller, aiReplies } from "./harness.mjs";
 
 const TERMS = "https://jaemispace.com/education/course-terms/";
 const RULES = { REFUND_DAYS: "5", REFUND_MAX_LESSONS: "2", REFUND_MAX_MOCKS: "0", TERMS_URL: TERMS };
@@ -89,7 +89,8 @@ test("promise: a finished paid mock ends it; lessons recorded only for paid acce
   await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
   assert.equal(await ok(), true, "six answers the page claims, but no turns on the server: not counted");
   const PTS = ["My job", "My family", "My town", "My hobby"], SUBJ = ["Festivals", "Shopping"];
-  const turn = (phase, x) => call("POST", "/v1/examiner/turn", { auth: t, json: { course: "b1", said: "I have lived here for two years because I like it", phase, points: PTS, subjects: SUBJ, ...x, history: [{ r: "e", t: "Tell me about your topic." }] }, headers: h });
+  const rel0 = aiReplies.turn.relevance; aiReplies.turn.relevance = "on_topic";
+  const turn = async (phase, x) => { if (x.rel) aiReplies.turn.relevance = x.rel; const r = await call("POST", "/v1/examiner/turn", { auth: t, json: { course: "b1", said: "I have lived here for two years because I like it", phase, points: PTS, subjects: SUBJ, ...x, history: [{ r: "e", t: "Tell me about your topic." }] }, headers: h }); aiReplies.turn.relevance = "on_topic"; return r; };
   // Jamie 23 Dec: repeated Topic points and one Conversation subject must not count.
   for (let i = 0; i < 4; i++) await turn(1, { point: 0 });
   for (let i = 0; i < 2; i++) await turn(2, { subject: "Festivals" });
@@ -99,15 +100,18 @@ test("promise: a finished paid mock ends it; lessons recorded only for paid acce
   env._ledger.db.prepare("UPDATE counters SET n = n - 600 WHERE k = ?").run("mst:" + mockKeyOf(st.body.mock_pass)); // as if started 10 minutes ago
   await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
   assert.equal(await ok(), true, "one point repeated and one subject: not counted");
-  await turn(1, { point: 1, said: "Yes" }); await turn(1, { point: 2 }); await turn(1, { point: 3 }); await turn(2, { subject: "Shopping", said: "ok" });
+  // Judged by meaning, not length (Jamie 23 Dec): a request to repeat and an off-the-point answer don't count.
+  await turn(1, { point: 1, said: "Sorry, can you repeat that please?" }); await turn(1, { point: 2 }); await turn(1, { point: 3 }); await turn(2, { subject: "Shopping", said: "I like big red elephants", rel: "off_topic" });
   await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
-  assert.equal(await ok(), true, "point 2 and the second subject only got one- or two-word answers: not counted");
-  await turn(1, { point: 1 }); await turn(2, { subject: "Shopping" });
+  assert.equal(await ok(), true, "point 2 was only a request to repeat and the second subject was off the point: not counted");
+  // Short, true answers count: "By bus." and "No, I haven't."
+  await turn(1, { point: 1, said: "By bus." }); await turn(2, { subject: "Shopping", said: "No, I haven't." });
   const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: H6, secs: 600 }, headers: h });
   assert.equal(rep.status, 200, JSON.stringify(rep.body));
   const p = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
   assert.equal(p.refundable, false); assert.equal(p.used.mocks, 1); assert.match(p.refund_note, /1 full mock taken/);
   assert.equal((await call("POST", "/v1/refund", { auth: t, json: { purchase: s.id } })).body.error, "used");
+  aiReplies.turn.relevance = rel0;
 });
 
 test("promise: after 5 days it has ended; 0 days = no promise and no promise wording", async () => {
@@ -174,4 +178,25 @@ test("orders and payments: an older order that kept only Stripe's coupon id stil
   s.metadata.code = "XMAS25"; // what an order made before 23 Dec has on its Stripe page
   const p = (await call("GET", "/v1/purchases", { auth: t })).body.purchases[0];
   assert.equal(p.code, "XMAS25"); assert.equal(p.discount, "−£5.00");
+});
+
+test("paid order but the course was taken off the account: Pay says to contact us (with the order ref), never 'you have it'; records kept", async () => {
+  const { env, call } = await setup(RULES);
+  const t = await token("rv1", "rv@example.com"), s = await buy(call, t);
+  const rv = await call("POST", "/v1/admin/revoke", { auth: env.ADMIN_KEY, json: { uid: "rv1", courses: ["b1"], note: "test" } });
+  assert.ok(rv.status < 300, JSON.stringify(rv.body));
+  assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined);
+  const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: RET } });
+  assert.equal(co.status, 409); assert.equal(co.body.error, "access_removed"); assert.match(co.body.message, new RegExp(s.id.slice(-10)));
+  assert.equal((await call("GET", "/v1/purchases", { auth: t })).body.purchases.length, 1, "order kept");
+});
+
+test("refund of a test order says no real money was taken; each checkout attempt has its own Stripe key", async () => {
+  const { call } = await setup({ ...RULES, STRIPE_TEST_SECRET_KEY: "sk_test_y" });
+  const t = await token("tr1", "tr@example.com"), s = await buy(call, t);
+  const rf = await call("POST", "/v1/refund", { auth: t, json: { purchase: s.id } });
+  assert.equal(rf.status, 200); assert.equal(rf.body.test, false); assert.match(rf.body.message, /5–10 days/); // a real order; the test-order wording is checked in uat.test.mjs
+  const keys = st.calls.filter((c) => c.method === "POST" && c.path === "/checkout/sessions").map((c) => c.idem);
+  assert.equal(new Set(keys).size, keys.length, "no Stripe key used twice");
+  assert.ok(keys.every((k) => !/_\d{8,}_/.test(k) && /^co_.+_\d+(_t)?$/.test(k)), "attempt counter, not a time window: " + keys.slice(-2));
 });
