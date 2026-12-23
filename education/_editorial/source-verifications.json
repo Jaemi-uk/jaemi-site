@@ -1,6 +1,21 @@
 {
- "about": "A source-watch flag clears only when a source here has verified_on on or after the day the change was seen. Add one line per recheck: what was checked and whether the guide changed.",
+ "about": "A source-watch flag clears only when a record here has the exact fingerprint shown in the alert (the content now on the source page) and covers every guide and language (en/zh) that links to that source. Record what was checked and whether the guide changed.",
  "verifications": [
-  {"source": "https://www.gov.uk/government/publications/early-years-entitlements-for-foster-children-and-nrpf-families/early-learning-for-2-year-olds-for-families-with-no-recourse-to-public-funds-assessing-eligibility", "verified_on": "2026-12-23", "by": "Clara (Jamie's 10:26 review)", "note": "Section 95/98 asylum support: no income or capital check; section 4: no further assessment. Childcare guide corrected in EN and zh."}
+  {
+   "source": "https://www.gov.uk/government/publications/early-years-entitlements-for-foster-children-and-nrpf-families/early-learning-for-2-year-olds-for-families-with-no-recourse-to-public-funds-assessing-eligibility",
+   "fingerprint": "",
+   "covers": [
+    {
+     "guide": "education/topics/school-and-family/childcare-funded-hours-nursery-invoice/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-23",
+   "by": "Clara (Jamie's 10:26 review)",
+   "note": "Manual check before fingerprints existed: section 95/98 asylum support, no income or capital check; section 4, no further assessment. Guide corrected EN+zh (PR 133). Has no fingerprint, so it clears nothing automatically."
+  }
  ]
 }

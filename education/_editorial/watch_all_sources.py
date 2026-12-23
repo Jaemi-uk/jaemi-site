@@ -7,9 +7,13 @@ It never edits a guide, a fact or a date. It only lists guides that need a human
   * overdue        - the guide's own "Updated" date is older than REVIEW_DAYS;
   * unreachable    - a linked official page failed for UNREACHABLE_DAYS runs in a row.
 Ordinary wording, layout or "last updated" date changes on a source page are ignored, so small
-edits do not raise alarms. A facts_changed flag stays until someone records a verification for
-that source in source-verifications.json dated on or after the day the change was seen (a newer
-guide date alone does not clear it); then the new source state becomes the baseline.
+edits do not raise alarms. A facts_changed flag stays until someone records a verification in
+source-verifications.json that names the exact fingerprint of the source content now on the page
+AND lists every guide and language (en/zh) that links to it. If the page changes again, the
+fingerprint no longer matches and a new alert is raised. A newer guide date never clears a flag.
+A first reading (or re-baseline) only records what the page says; it is not proof the guide is right.
+Sources whose text is mostly Chinese are listed as "manual check" because the figure/date/age
+extraction is English-oriented; they keep the run marked incomplete.
 Sources = every external link in the English AND Chinese article bodies, minus the excluded
 kinds below (job adverts, app/tool links, our own site); the report lists checked, failed and
 excluded counts, and a run with failures says it is incomplete.
@@ -165,17 +169,37 @@ def guides():
             links |= zlinks or set()
             if zdate and date: date = min(date, zdate)
         path = str(Path(f).relative_to(ROOT))
+        _, en_links = _links(f)
+        loc = {u: (['en'] if u in en_links else []) + (['zh'] if zh.exists() and u in (zlinks or set()) else []) for u in links}
         out[path] = {'updated': date, 'sources': sorted(u for u in links if not excluded(u)),
-                     'excluded': sorted(u for u in links if excluded(u))}
+                     'excluded': sorted(u for u in links if excluded(u)),
+                     'locales': {u: l for u, l in loc.items() if not excluded(u)}}
     return out
 
 
+def fingerprint(fs):
+    import hashlib
+    return hashlib.sha256('\n'.join(sorted(fs)).encode()).hexdigest()[:16]
+
+
 def verifications():
+    """source -> list of {fingerprint, covers: {(guide, locale)}, verified_on}."""
     p = HERE / 'source-verifications.json'
     v = {}
     for r in (json.loads(p.read_text()).get('verifications', []) if p.exists() else []):
-        v[r['source']] = max(v.get(r['source'], ''), r['verified_on'])
+        covers = {(c['guide'], l) for c in r.get('covers', []) for l in c.get('locales', [])}
+        v.setdefault(r['source'], []).append({'fingerprint': r.get('fingerprint', ''), 'covers': covers,
+                                              'verified_on': r.get('verified_on', '')})
     return v
+
+
+def is_verified(records, fp, needed):
+    return any(r['fingerprint'] == fp and needed <= r['covers'] for r in records or [])
+
+
+def mostly_chinese(text):
+    cjk = len(re.findall(r'[\u3400-\u9fff\uf900-\ufaff]', text))
+    return cjk > 0.3 * max(1, len(re.sub(r'\s', '', text)))
 
 
 STATE_VERSION = 2
@@ -188,33 +212,37 @@ def run(state, today, fetcher=fetch, pause=0.5, verified=None, save=None):
     excl = sorted({u for v in g.values() for u in v.get('excluded', [])})
     # A state from the money/%/duration-only version is re-baselined once (no false alarms on upgrade).
     old = state.get('sources', {}) if state.get('version') == STATE_VERSION else {}
-    new = {u: r for u, r in old.items() if u in src}; flags = []; failed = []; ok = 0
+    new = {u: r for u, r in old.items() if u in src}; flags = []; failed = []; ok = 0; manual = []; baselined = 0
     for i, (u, paths) in enumerate(sorted(src.items())):
         prev = old.get(u, {})
         row = dict(prev)
+        needed = {(p, l) for p in paths for l in (g[p].get('locales', {}).get(u) or ['en'])}
         try:
-            cur = facts(fetcher(u)); row['fail_runs'] = 0; row.pop('last_error', None); ok += 1
+            text = fetcher(u); cur = facts(text); row['fail_runs'] = 0; row.pop('last_error', None); ok += 1
+            if mostly_chinese(text):
+                manual.append({'source': u, 'guides': paths, 'detail': 'Chinese-language page: figures, dates and ages need a manual check'})
         except Exception as e:  # noqa: BLE001 - any fetch problem is reported, never fatal
             row['fail_runs'] = prev.get('fail_runs', 0) + 1; row['last_error'] = str(e)[:120]; new[u] = row
             failed.append({'source': u, 'detail': row['last_error']})
             if row['fail_runs'] >= UNREACHABLE_DAYS:
                 flags.append({'kind': 'unreachable', 'source': u, 'guides': paths, 'detail': row['last_error']})
             continue
+        fp = fingerprint(cur)
         if 'facts' not in prev:
-            row.update(facts=cur, seen_on=today.isoformat()); row.pop('changed_on', None)
-        elif cur != prev['facts'] or prev.get('changed_on'):
-            changed_on = prev.get('changed_on') or today.isoformat()
-            rechecked = prev.get('changed_on') and verified.get(u, '') >= changed_on
-            if rechecked:
-                row.update(facts=cur, seen_on=today.isoformat()); row.pop('changed_on', None); row.pop('pending', None)
+            row.update(facts=cur, fingerprint=fp, seen_on=today.isoformat()); row.pop('changed_on', None); baselined += 1
+        elif cur != prev['facts']:
+            if is_verified(verified.get(u), fp, needed):
+                row.update(facts=cur, fingerprint=fp, seen_on=today.isoformat()); row.pop('changed_on', None); row.pop('pending', None)
             else:
-                row['changed_on'] = changed_on; row['pending'] = cur
+                # a new content version restarts the clock; an unchanged pending version keeps its first-seen day
+                changed_on = prev.get('changed_on') if prev.get('pending_fingerprint') == fp else today.isoformat()
+                row.update(changed_on=changed_on, pending=cur, pending_fingerprint=fp)
                 added = sorted(set(cur) - set(prev['facts'])); removed = sorted(set(prev['facts']) - set(cur))
-                if added or removed:
-                    flags.append({'kind': 'facts_changed', 'source': u, 'guides': paths, 'since': changed_on,
-                                  'added': added[:12], 'removed': removed[:12]})
-                else:
-                    row.pop('changed_on', None); row.pop('pending', None)
+                flags.append({'kind': 'facts_changed', 'source': u, 'guides': paths, 'since': changed_on,
+                              'fingerprint': fp, 'needs': sorted('%s [%s]' % (p, l) for p, l in needed),
+                              'added': added[:12], 'removed': removed[:12]})
+        else:
+            row.pop('changed_on', None); row.pop('pending', None); row.pop('pending_fingerprint', None); row['fingerprint'] = fp
         new[u] = row
         if save and i % 50 == 49: save({'version': STATE_VERSION, 'sources': new})
         if pause: time.sleep(pause)
@@ -222,24 +250,29 @@ def run(state, today, fetcher=fetch, pause=0.5, verified=None, save=None):
         if v['updated'] and (today - datetime.date.fromisoformat(v['updated'])).days > REVIEW_DAYS:
             flags.append({'kind': 'overdue', 'guides': [path], 'detail': 'Updated %s' % v['updated']})
     report = {'checked_on': today.isoformat(), 'guides': len(g), 'sources': len(src), 'checked_ok': ok, 'failed': failed,
-              'excluded': excl, 'complete': not failed, 'flags': flags}
+              'excluded': excl, 'manual': manual, 'baselined': baselined, 'complete': not failed and not manual, 'flags': flags}
     return report, {'version': STATE_VERSION, 'sources': new}
 
 
 def markdown(report):
     lines = ['Daily read-only check of the source pages linked from every Knowledge Hub guide, English and Chinese (%s: %d guides, %d sources watched, %d read OK, %d could not be read, %d links not watched by design).' %
              (report['checked_on'], report['guides'], report['sources'], report.get('checked_ok', 0), len(report.get('failed', [])), len(report.get('excluded', []))), '',
-             'Nothing here changes a guide. Recheck each guide below, fix it if needed, then add a line to education/_editorial/source-verifications.json (source, verified_on, by, note); the flag clears only then.', '']
+             'Nothing here changes a guide. Recheck each guide below in every language listed, fix it if needed, then add a record to education/_editorial/source-verifications.json with the source, the exact fingerprint shown, every guide and language you checked (covers), verified_on, by and note. The flag clears only when the fingerprint matches what is on the page and every listed guide/language is covered.', '']
+    if report.get('baselined'):
+        lines += ['%d sources were read for the first time (or re-baselined) today: that records what each page says now; it is not a check that the guides agree with it.' % report['baselined'], '']
+    if report.get('manual'):
+        lines += ['**Manual check needed:** %d Chinese-language sources cannot be judged by the automatic extraction, so coverage is incomplete until someone checks them by hand:' % len(report['manual'])]
+        lines += ['- %s' % m['source'] for m in report['manual']] + ['']
     if report.get('failed'):
         lines += ['**Incomplete run:** %d sources could not be read today, so changes on them are unknown (not "no change"):' % len(report['failed'])]
         lines += ['- %s (%s)' % (f['source'], f['detail']) for f in report['failed']] + ['']
     if not report['flags']:
-        return '\n'.join(lines + ['No guides need a recheck today.' if not report.get('failed') else 'No changes found on the sources that were read.'])
+        return '\n'.join(lines + ['No guides need a recheck today.' if report.get('complete', not report.get('failed')) else 'No changes found on the sources that were read; coverage is still incomplete (see above).'])
     for f in report['flags']:
         gs = ', '.join('/' + p.removesuffix('index.html') for p in f['guides'])
         if f['kind'] == 'facts_changed':
-            lines.append('- **Source figures changed** since %s: %s\n  - Guides: %s\n  - New on page: %s\n  - Gone from page: %s' %
-                         (f['since'], f['source'], gs, ', '.join(f['added']) or '-', ', '.join(f['removed']) or '-'))
+            lines.append('- **Source figures changed** since %s: %s\n  - Guides: %s\n  - Fingerprint to verify: `%s`; check: %s\n  - New on page: %s\n  - Gone from page: %s' %
+                         (f['since'], f['source'], gs, f.get('fingerprint', ''), '; '.join(f.get('needs', [])), ', '.join(f['added']) or '-', ', '.join(f['removed']) or '-'))
         elif f['kind'] == 'overdue':
             lines.append('- **Not rechecked for over %d days** (%s): %s' % (REVIEW_DAYS, f['detail'], gs))
         else:
