@@ -1,0 +1,210 @@
+{
+ "id": "winter-car-safety-checklist",
+ "category": "driving",
+ "slug": "winter-car-safety-checklist",
+ "intent": "Check a car is safe to drive on a frosty or icy winter morning",
+ "jurisdiction": [
+  "England",
+  "Wales",
+  "Scotland",
+  "Northern Ireland"
+ ],
+ "goal": "Decide whether to travel, then check tyres, lights, visibility and kit before a winter drive",
+ "modified": "2026-12-23",
+ "author": "Jaemi N.",
+ "sources": [
+  {
+   "id": "winter-car-saf-s1",
+   "title": "Check vehicle safe",
+   "url": "https://www.gov.uk/check-vehicle-safe",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s2",
+   "title": "Vehicle maintenance safety and security",
+   "url": "https://www.nidirect.gov.uk/articles/vehicle-maintenance-safety-and-security",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s3",
+   "title": "Annex 6 vehicle maintenance safety and security",
+   "url": "https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s4",
+   "title": "Driving in adverse weather conditions 226 to 237",
+   "url": "https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s5",
+   "title": "Driving adverse weather conditions 226 237",
+   "url": "https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s6",
+   "title": "Warnings",
+   "url": "https://weather.metoffice.gov.uk/guides/warnings",
+   "authority": "weather.metoffice.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s7",
+   "title": "Trip",
+   "url": "https://nationalhighways.co.uk/safety/driving-advice/trip/",
+   "authority": "nationalhighways.co.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s8",
+   "title": "Drive safely in winter weather",
+   "url": "https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/drive-safely-in-winter-weather",
+   "authority": "weather.metoffice.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s9",
+   "title": "Car show me tell me vehicle safety questions",
+   "url": "https://www.gov.uk/government/publications/car-show-me-tell-me-vehicle-safety-questions/car-show-me-tell-me-vehicle-safety-questions",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s10",
+   "title": "Breakdowns and incidents 274 to 287",
+   "url": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+   "authority": "GOV.UK",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s11",
+   "title": "Breakdowns and incidents 274 287",
+   "url": "https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287",
+   "authority": "nidirect.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s12",
+   "title": "Travelling in storms rain and wind",
+   "url": "https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/travelling-in-storms-rain-and-wind",
+   "authority": "weather.metoffice.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  },
+  {
+   "id": "winter-car-saf-s13",
+   "title": "Stay safe in ice",
+   "url": "https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/stay-safe-in-ice",
+   "authority": "weather.metoffice.gov.uk",
+   "checked_on": "2026-12-23",
+   "locator": "Opened 23 Dec 2026 for this guide"
+  }
+ ],
+ "claim_ids": [],
+ "locales": {
+  "en": {
+   "title": "Winter car checks: a safer 10-minute routine",
+   "description": "Check tyres, lights, visibility and forecasts before winter driving; use a practical checklist to decide when to delay the journey.",
+   "h1": "Winter car checks: a safer 10-minute routine",
+   "lead": "Before a frosty morning drive, check whether the journey ought to happen at all. If it is safe and necessary, look at all four tyres, clear every window, confirm the lights and brakes work and check washers and wipers. Pack basics in case a short drive becomes a long wait. Ten minutes is a useful way to remember the routine, not a deadline: if the windscreen is still frozen or you find a fault, take longer or postpone the journey.",
+   "body_html": "<p>An existing MOT pass is not permission to ignore new faults. Drivers remain responsible for keeping their car safe every day. Read <a href=\"https://www.gov.uk/check-vehicle-safe\">GOV.UK's vehicle safety checks</a> in Great Britain and <a href=\"https://www.nidirect.gov.uk/articles/vehicle-maintenance-safety-and-security\">Northern Ireland's maintenance guidance</a>.</p><h2>Key facts at a glance</h2><ul><li>For ordinary cars, the minimum tread is 1.6 mm across the central three quarters around the entire circumference in GB and NI. This is a legal floor, not a guarantee of winter grip. Check <a href=\"https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security\">GB Highway Code Annex 6</a> and <a href=\"https://www.nidirect.gov.uk/articles/vehicle-maintenance-safety-and-security\">NI maintenance rules</a>.</li><li>Measure tyre pressures cold using your manufacturer's figures for the load. Do not copy a friend's car settings.</li><li>In rain, stopping distances can at least double; in icy or snowy conditions they may be ten times those on a dry road. See <a href=\"https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237\">GB winter driving rules 227–231</a> and <a href=\"https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237\">NI weather driving rules</a>.</li><li>Ice or snow forecast? Avoid driving in those conditions except for an essential journey. A cleared car does not make an unsafe route safe.</li><li>Cars in dangerous condition must not be driven; in GB the stated maximum fine is £2,500, with possible disqualification and three penalty points. <a href=\"https://www.gov.uk/check-vehicle-safe\">Official roadworthiness guidance</a>.</li></ul><h2>Who should use this checklist?</h2><p>Anyone making everyday journeys in a privately owned or hired car: a school run, shift work, a family visit or a newly qualified driver's first winter. Petrol, diesel, hybrid and electric cars all need sound tyres, brakes, visibility and lights. Different vehicles have different fluid, starting and charging arrangements: use the actual model's manual. Owners of commercial vehicles need their own vehicle-specific maintenance procedures.</p><h2>Step 1. Decide today whether to drive tomorrow (two minutes)</h2><p>Open the <a href=\"https://weather.metoffice.gov.uk/guides/warnings\">Met Office warning guide</a> and inspect the forecast and warnings for your start point, destination and places between. Read the warning description as well as its colour. Yellow can still mean dangerous conditions for your particular road; amber means reconsider plans; red means avoid travel where possible and follow official local advice. Think about road closures, route exposure and whether you can safely return later. If your journey is optional and the roads are icy, put it off.</p><p>Check the actual route's traffic information, not just a city-centre forecast. <a href=\"https://nationalhighways.co.uk/safety/driving-advice/trip/\">National Highways' winter advice</a> is particularly useful for England's major roads; Scotland's official traffic tools are linked in <a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/drive-safely-in-winter-weather\">the Met Office winter guide</a>. For other nations use the official service for the route and check local authority or road operator notices. A navigation shortcut through a steep, untreated road is not necessarily a safer way around a closure. Save the warning page and let someone know your revised arrival time if necessary.</p><h2>Step 2. Tyres: inspect, measure, then decide (three minutes or longer)</h2><p>On stable, level ground, park with the engine off and parking brake secured. Look around every tyre, including the accessible sidewalls: cuts, bulges, exposed material, cracks or unusual wear merit professional attention. Do not crawl under the car or move it while someone is next to a wheel.</p><p>Use a proper tread gauge in several grooves and at several points. If part of the tread isn't accessible, ask a garage for a full check. Do not confuse a deep outer groove or tread wear marker with a proper measurement of the regulated area. Read the <a href=\"https://www.gov.uk/check-vehicle-safe\">GB legal dimensions</a> and the <a href=\"https://www.nidirect.gov.uk/articles/vehicle-maintenance-safety-and-security\">NI requirements</a>.</p><p>Use a gauge when the tyres are cold. Find the manufacturer table in your handbook, on a door frame or wherever your model specifies. Follow the figures for your load; front and rear values can differ. Refit caps and don't rely on a warning lamp as your only check. <a href=\"https://www.gov.uk/government/publications/car-show-me-tell-me-vehicle-safety-questions/car-show-me-tell-me-vehicle-safety-questions\">DVSA's car safety questions</a> give a clear explanation of manual checks. Obtain a tyre professional's advice about worn or damaged tyres before driving.</p><h2>Step 3. Visibility and lighting (three minutes or longer)</h2><p>Start with the scraper and appropriate automotive de-icer. Clear all windows and mirrors, not a small viewing hole in front of the driver. Remove snow from the roof if it could slide or blow off toward others. Make sure lights and number plates can be seen. Use the demister and wait until the windows remain clear. <a href=\"https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237\">GB rule 229</a> and <a href=\"https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237\">NI rule 229</a> explain the requirements.</p><p>With the vehicle stationary, test your washers and wipers. Use a winter-appropriate automotive screenwash according to its dilution instructions. If a wiper is stuck with ice, free it safely before operating it; if streaking remains, have it checked. Keep de-icer separate from engine coolant and screenwash. Ask someone to help verify the brake lamps, and check headlamps, rear lamps and indicators. The <a href=\"https://www.gov.uk/government/publications/car-show-me-tell-me-vehicle-safety-questions/car-show-me-tell-me-vehicle-safety-questions\">DVSA safety-check guide</a> explains how to test lights and brakes.</p><h2>Step 4. Car readiness and emergency kit (two minutes or longer)</h2><p>Check fuel or battery charge for a diversion and heating; an EV can have lower range in cold weather. Follow your vehicle manual for oil, coolant, brake fluid and battery checks; don't open a hot cooling system or attempt an unfamiliar repair. A serious warning light, a tyre defect, weak braking or abnormal steering is a reason to stop and seek professional help. <a href=\"https://nationalhighways.co.uk/safety/driving-advice/trip/\">National Highways' T.R.I.P. routine</a> and <a href=\"https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security\">GB Annex 6</a> cover the underlying checks.</p><p>Pack warm clothes and boots, blanket, torch, food, water, essential medication, charging cable, scraper and shovel. Store a breakdown number and know how to give your road, direction and location. A kit is for safe use away from moving traffic, not an invitation to carry out a roadside repair. For a GB motorway, <a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">Highway Code rule 277</a> explains what to do if you cannot reach a safe stopping place; in NI consult <a href=\"https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287\">the local breakdown rules</a>.</p><h2>Step 5. Adapt your driving if conditions remain safe</h2><p>Leave much more space, reduce speed and make changes smoothly. Slow down before bends rather than suddenly braking through them. Use headlights when visibility is seriously reduced (typically about 100 metres or less); fog lights can be used then, but switch them off once visibility improves. See <a href=\"https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237\">GB rules 226 and 236</a> and <a href=\"https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237\">NI weather rules</a>.</p><p>Do not attempt to cross a flooded road or follow another vehicle through flood water: find a lawful safe alternative, stop or turn back where safe. Hidden obstacles and moving water cannot be assessed reliably from the driver's seat. <a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/travelling-in-storms-rain-and-wind\">Met Office advice</a>.</p><h2>Worked example (fictional)</h2><p>Priya plans to leave at 7:30 for a shift. At 7:10 her route forecast shows ice; her tyres measure 3.5 mm at accessible points, but one has a bulge and the windscreen is frozen. Her decision is not to drive, even though she owns a valid MOT. She messages her manager, arranges alternative travel if safe and asks a garage whether recovery is needed. She records the tyre's position and symptoms without attempting a repair. The result is a realistic plan, not a race to restore her original departure time.</p><h2>Common mistakes</h2><ol><li>Defrosting only the front window or brushing off just the windscreen.</li><li>Reading a warm tyre's pressure and using someone else's recommended value.</li><li>Thinking gritted roads, four-wheel drive or a valid MOT eliminate the risk of ice.</li><li>Following a larger vehicle through flood water because it appears successful.</li><li>Trying to keep to the planned arrival time after conditions change.</li></ol><h2>Copy and save: your departure record</h2><p>Date/time: ______. Journey essential? ______. Weather warning and route: ______. Return check: ______. Tyre condition / lowest measured tread / cold pressures: ______. Windows/mirrors/lights/plates: ______. Washers/wipers/brakes: ______. Fuel/charge: ______. Breakdown kit and contact: ______. Unresolved problem: ______. Decision (drive / delay / alternative travel / professional check): ______.</p><h2>Useful English</h2><ul><li>“Could you check this tyre? I found a bulge on the sidewall.”</li><li>“The brakes feel unusual. Is a recovery vehicle needed?”</li><li>“There's an ice warning on my route; I need to delay my departure.”</li><li>Tread depth = depth of grooves in the tyre; demister = clears condensation; screenwash = windscreen cleaning fluid; recovery vehicle = vehicle that transports a disabled car; roadworthy = safe/legal condition.</li></ul><h2>Related guides</h2><ul><li><a href=\"/education/topics/driving/read-a-used-car-mot-history/\">Read a used car’s MOT history before you pay</a></li><li><a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">Buying a first car: tax, insurance and the V5C</a></li><li><a href=\"/education/topics/driving/exchange-foreign-driving-licence/\">Driving on a non-GB licence, and exchanging it</a></li></ul><p>Next step: if buying a used car, read <a href=\"/education/topics/driving/read-a-used-car-mot-history/\">how to understand its MOT history</a> and plan any outstanding maintenance.</p><h2>Official sources</h2><ul><li><a href=\"https://www.gov.uk/check-vehicle-safe\">GOV.UK vehicle safety</a> and <a href=\"https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security\">GB Annex 6</a>: safety, tyre figures and pressure.</li><li><a href=\"https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237\">GB Rules 226–237</a> and <a href=\"https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237\">NI Rules 226–237</a>: winter journeys, visibility, separation and fog lights.</li><li><a href=\"https://www.nidirect.gov.uk/articles/vehicle-maintenance-safety-and-security\">NI vehicle maintenance</a> and <a href=\"https://nationalhighways.co.uk/safety/driving-advice/trip/\">National Highways T.R.I.P.</a>: vehicle setup and winter preparation.</li><li><a href=\"https://www.gov.uk/government/publications/car-show-me-tell-me-vehicle-safety-questions/car-show-me-tell-me-vehicle-safety-questions\">DVSA safety questions</a>: functional checks.</li><li><a href=\"https://weather.metoffice.gov.uk/guides/warnings\">Met Office warning guide</a>, <a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/drive-safely-in-winter-weather\">winter travel</a>, <a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/stay-safe-in-ice\">ice advice</a> and <a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/travelling-in-storms-rain-and-wind\">storms and flood water</a>: warning meaning, route planning, ice and floods.</li><li><a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">GB breakdown rules</a> and <a href=\"https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287\">NI breakdown rules</a>: safe stopping and calling help.</li></ul>",
+   "faqs": [
+    {
+     "q": "Can I skip tyre checks because the car passed its MOT last month?",
+     "a": "No; faults can arise after the test."
+    },
+    {
+     "q": "Are 1.6 mm tyres a good target for driving on snow?",
+     "a": "No. This is the legal minimum for ordinary cars, not a safety assurance. Ask a tyre professional about your vehicle and winter needs."
+    },
+    {
+     "q": "The warning is yellow. Can I drive as usual?",
+     "a": "Read the actual forecast and expected impacts; icy or snowy journeys should be avoided unless essential."
+    },
+    {
+     "q": "Can I clear only my driver's side?",
+     "a": "No. Clear all windows of snow and ice and clear the mirrors, lights and plates before setting off."
+    },
+    {
+     "q": "What do I do if I find a bulge, serious warning light or poor brakes?",
+     "a": "Do not assume the car is safe. Seek qualified advice and recovery if required; do not drive merely to keep an appointment."
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/driving/read-a-used-car-mot-history/",
+     "label": "Read a used car’s MOT history before you pay"
+    },
+    {
+     "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+     "label": "Buying a first car: tax, insurance and the V5C"
+    },
+    {
+     "path": "topics/driving/exchange-foreign-driving-licence/",
+     "label": "Driving on a non-GB licence, and exchanging it"
+    }
+   ]
+  },
+  "zh": {
+   "title": "冬天出車前 10 分鐘自查：車胎、車燈、視野",
+   "description": "用簡單步驟檢查胎紋、胎壓、車燈、水撥、玻璃水及天氣，判斷幾時唔應該出車。附出車前記錄表、常見錯誤同常用英文。",
+   "h1": "冬天出車前 10 分鐘自查：車胎、車燈、視野",
+   "lead": "英國冬天朝早玻璃結冰，唔好第一時間諗點樣快啲鏟走啲霜。先判斷今程係咪一定要去、路面係咪安全。確定適合出發後，再睇四條車胎、清潔所有車窗及倒後鏡、檢查車燈同煞車，試水撥同玻璃水，帶定應急物資。10 分鐘係方便記住嘅自查流程，唔係限時任務。如果車窗仲有冰或者發現故障，就要預多啲時間，甚至取消行程。",
+   "body_html": "<p>有有效 MOT 驗車證書，唔等於架車所有新出現嘅問題都安全。車主每次揸車都有責任確保可安全合法行駛。大不列顛（英格蘭、蘇格蘭、威爾斯）睇 <a href=\"https://www.gov.uk/check-vehicle-safe\">GOV.UK 車輛安全檢查</a>，北愛爾蘭睇 <a href=\"https://www.nidirect.gov.uk/articles/vehicle-maintenance-safety-and-security\">nidirect 車輛保養規則</a>。</p><h2>幾個一定要知嘅數字</h2><ul><li>一般私家車胎紋法定最低深度：中央四分三胎面範圍，全個圓周都至少要有 1.6 mm。適用 GB 同北愛爾蘭。呢個係法定底線，唔代表行冰雪路面夠安全。見 <a href=\"https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security\">GB 公路守則附錄 6</a> 同 <a href=\"https://www.nidirect.gov.uk/articles/vehicle-maintenance-safety-and-security\">北愛車胎規則</a>。</li><li>胎壓要喺輪胎冷卻時測量，按車廠針對車內乘客及行李重量嘅指引調整，唔好抄朋友個數。</li><li>雨天停車距離可至少增加一倍；冰雪路面更可能係乾地十倍。見 <a href=\"https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237\">GB 公路守則 227–231</a> 同 <a href=\"https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237\">北愛惡劣天氣守則</a>。</li><li>結冰或者落雪嘅情況，除非行程確實必要，應避免揸車。車窗清得幾乾淨，亦唔會令危險道路變安全。</li><li>在 GB 駕駛危險狀況車輛可被罰最高 £2,500、停牌及扣 3 分。<a href=\"https://www.gov.uk/check-vehicle-safe\">官方車輛安全規則</a>。</li></ul><h2>邊啲人最適合睇？</h2><p>每日接送小朋友、返早更、探親或者啱啱考到牌嘅新手，都可以照呢張清單做。如果駕駛租返嚟嘅車，一樣要檢查。汽油、柴油、混能同電動車都要有安全嘅輪胎、煞車、車燈同清晰視野；燃料、液體同充電方式就要跟返自己型號嘅車主手冊。商業車隊應另外跟車種專屬維修及檢查要求。</p><h2>第 1 步：今晚先睇聽朝使唔使揸車（約 2 分鐘）</h2><p>喺 <a href=\"https://weather.metoffice.gov.uk/guides/warnings\">Met Office 天氣警告指引</a> 查出發點、目的地同途中經過嘅路段。唔好淨係睇天氣警告嘅顏色：黃色都可能對你呢條路造成嚴重影響；琥珀色警告要考慮改變行程；紅色應盡量避免出行，跟政府及救援部門嘅指示。如果聽朝有冰而行程唔重要，改期先係最好安排。</p><p>再用官方交通資訊查封路同延誤。英格蘭主要道路可睇 <a href=\"https://nationalhighways.co.uk/safety/driving-advice/trip/\">National Highways 冬季指引</a>；蘇格蘭官方交通工具見 <a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/drive-safely-in-winter-weather\">Met Office 冬季路況指引</a>。其他地區應查當地官方交通及道路營運消息。導航叫你走陡斜小路未必更安全；可以通知家人或者同事會遲到，亦要 check 回程天氣。</p><h2>第 2 步：四條車胎，逐條睇、逐條度（約 3 分鐘或更長）</h2><p>搵平坦穩固位置泊好，熄車及拉好手掣。檢查每條胎睇到嘅部分，包括胎側有冇裂口、鼓起、磨損唔平均或者露出內層物料。唔好鑽入車底，亦唔好喺有人貼住車輪時移動架車。</p><p>用胎紋深度尺（tread depth gauge）度多條坑紋同幾個位置，唔好淨係度到一條坑夠深就以為得。如果某啲位置你睇唔到，安排車房檢查全條胎。詳細法定要求見 <a href=\"https://www.gov.uk/check-vehicle-safe\">GB 車輛安全規則</a> 和 <a href=\"https://www.nidirect.gov.uk/articles/vehicle-maintenance-safety-and-security\">北愛輪胎要求</a>。</p><p>胎壓要跟車主手冊或車廠指定位置嘅表格，前後車胎同載滿人時嘅建議胎壓可以唔同。喺冷胎時用胎壓錶量度，蓋好氣嘴；電子胎壓警示唔可以代替親自檢查。想學埋英國路試嘅 check 法，可睇 <a href=\"https://www.gov.uk/government/publications/car-show-me-tell-me-vehicle-safety-questions/car-show-me-tell-me-vehicle-safety-questions\">DVSA 車輛安全示範題</a>。一見有鼓起、破損等疑點，應先搵專業人士判斷需唔需要拖車或換胎。</p><h2>第 3 步：玻璃、倒後鏡、水撥、車燈（約 3 分鐘或更長）</h2><p>用合適嘅汽車除冰劑同刮冰器，清走全部車窗視線範圍嘅雪同冰，唔係淨係開個小窿俾司機望出去。清潔倒後鏡、車燈同車牌；亦清走可能滑落或者吹落其他車輛路線嘅車頂積雪。開除霧功能，等到窗戶持續清晰先出發。詳細見 <a href=\"https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237\">GB 公路守則 229</a> 同 <a href=\"https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237\">北愛守則 229</a>。</p><p>泊定架車試玻璃水及水撥，用適合低溫嘅汽車玻璃水，按產品標示稀釋。如果水撥被冰黐實，先安全解除結冰再試，清完仍留大片水痕就安排檢查。汽車玻璃水、除冰劑同引擎冷卻液係不同用品，唔好混淆。可以叫屋企人企喺安全位置幫手睇煞車燈，另外檢查頭燈、尾燈及方向燈。<a href=\"https://www.gov.uk/government/publications/car-show-me-tell-me-vehicle-safety-questions/car-show-me-tell-me-vehicle-safety-questions\">DVSA 安全示範題</a> 有詳細解釋點做。</p><h2>第 4 步：確認架車狀態同應急物資（約 2 分鐘或更長）</h2><p>確認汽油或剩餘電量夠應付塞車及改道；電動車喺低溫時續航可能減少。按車主手冊檢查機油、冷卻液、煞車油同電池，唔好打開熱嘅冷卻系統。如果煞車唔妥、軚盤反應異常、嚴重警告燈亮起或者輪胎有危險，唔好硬住頭皮揸。參考 <a href=\"https://nationalhighways.co.uk/safety/driving-advice/trip/\">National Highways T.R.I.P. 出門檢查</a> 同 <a href=\"https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security\">GB 公路守則附錄 6</a>。</p><p>袋入保暖衣物、靴、毛氈、電筒、飲用水、食物、個人所需藥物、充電線、刮冰器同鏟。預先存低道路救援電話。如果車壞，講得到公路編號、行車方向同位置會有幫助。物資係供安全位置應急，唔係俾你企喺車流旁邊整車。GB 高速公路故障應跟 <a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">公路守則第 277 條</a> 指示；北愛爾蘭另有 <a href=\"https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287\">當地故障及事故守則</a>。</p><h2>第 5 步：安全出發之後都要因應路況</h2><p>放慢車速、留更大跟車距離，加速、轉軚同煞車避免急劇。入彎前先安全減速，唔好彎中突然踩煞車。能見度大幅降低（一般不足約 100 米）時必須開頭燈，可適當開霧燈，但視野改善後要關霧燈。見 <a href=\"https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237\">GB 第 226 及 236 條</a> 同 <a href=\"https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237\">北愛惡劣天氣守則</a>。</p><p>遇到水浸道路，唔好試涉水或者跟人哋架車過。搵安全合法替代路線，必要時安全停車或掉頭。水流同水底坑洞從車內未必睇得出。<a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/travelling-in-storms-rain-and-wind\">Met Office 暴雨及水浸指引</a>。</p><h2>實際例子（虛構）</h2><p>Priya 返早更，原本 7:30 出發。7:10 查到路線有結冰，胎紋可以量度嘅部分大概 3.5 mm，但其中一條胎有鼓起，同埋擋風玻璃仍然結冰。雖然 MOT 未過期，佢決定唔揸。佢通知上司有機會遲到，查有冇安全嘅替代交通，聯絡車房確認是否要拖車，先記錄輪胎位置同看到嘅問題。做得啱嘅地方係將安全放喺準時返工之前。</p><h2>最常見嘅錯處</h2><ol><li>只刮前窗司機面前一小塊，或者冇清車頂積雪。</li><li>胎行駛後先度胎壓，或者唔睇車廠指示。</li><li>以為撒咗鹽、四輪驅動或者 MOT 合格，道路就冇風險。</li><li>睇住前面架高車成功過水，就跟住行。</li><li>明知車況或者路況變差，仍然趕時間。</li></ol><h2>自查紀錄表（可以複製去手機備忘）</h2><p>日期／時間：______。是否必要出行：______。路線、天氣警告、回程情況：______。輪胎狀態、最低胎紋、冷胎胎壓：______。全部車窗／倒後鏡／燈／車牌：______。玻璃水、水撥、煞車：______。燃油／電量：______。應急用品及救援電話：______。未解決嘅問題：______。最終決定（揸車／延後／其他交通／專業檢查）：______。</p><h2>英文實用生字同句子</h2><ul><li>Tread depth：胎紋深度；sidewall：胎側；demister：除霧功能；screenwash：玻璃水；recovery vehicle：道路救援拖車；roadworthy：合符安全行駛條件。</li><li>“Could you check this tyre? I found a bulge on the sidewall.”（可否檢查呢條輪胎？我發現胎側鼓起。）</li><li>“The brakes feel unusual. Is a recovery vehicle needed?”（煞車感覺有異常，需唔需要安排拖車？）</li><li>“There's an ice warning on my route; I need to delay my departure.”（行車路線有結冰警告，我需要遲啲出發。）</li></ul><h2>相關指南</h2><ul><li><a href=\"/education/zh/topics/driving/read-a-used-car-mot-history/\">買二手車前，點樣睇 MOT 紀錄</a></li><li><a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">第一次買二手車：過戶、車稅、保險點做</a></li><li><a href=\"/education/zh/topics/driving/exchange-foreign-driving-licence/\">用外地車牌喺英國揸車同換牌</a></li></ul><p>下一步：如果打算買二手車，可以了解 <a href=\"/education/zh/topics/driving/read-a-used-car-mot-history/\">點樣睇二手車 MOT 歷史</a>，再安排未完成嘅保養。</p><h2>官方資料</h2><ul><li><a href=\"https://www.gov.uk/check-vehicle-safe\">GOV.UK 車輛安全</a>、<a href=\"https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security\">GB 公路守則附錄 6</a>、<a href=\"https://www.nidirect.gov.uk/articles/vehicle-maintenance-safety-and-security\">北愛保養規則</a>：輪胎、警告燈、保養。</li><li><a href=\"https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237\">GB 公路守則 226–237</a>、<a href=\"https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237\">北愛惡劣天氣守則</a>：視野、雨雪、霧燈。</li><li><a href=\"https://nationalhighways.co.uk/safety/driving-advice/trip/\">National Highways T.R.I.P.</a>、<a href=\"https://www.gov.uk/government/publications/car-show-me-tell-me-vehicle-safety-questions/car-show-me-tell-me-vehicle-safety-questions\">DVSA 安全示範題</a>：車輛檢查、應急準備。</li><li><a href=\"https://weather.metoffice.gov.uk/guides/warnings\">Met Office 警告指引</a>、<a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/drive-safely-in-winter-weather\">冬季出行</a>、<a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/stay-safe-in-ice\">冰雪指引</a>、<a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/travelling-in-storms-rain-and-wind\">暴雨與水浸</a>：判斷路況。</li><li><a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">GB 故障及事故守則</a>、<a href=\"https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287\">北愛故障及事故守則</a>：故障應變。</li></ul>",
+   "faqs": [
+    {
+     "q": "MOT 上個月先驗完，我係咪唔使 check 車胎？",
+     "a": "唔得；合格後一樣有可能出現新故障。"
+    },
+    {
+     "q": "胎紋 1.6 mm 係咪適合雪路？",
+     "a": "呢個係一般私家車法定底線，唔係雪地抓地能力保證。向輪胎專業人士了解適合自己架車嘅選擇。"
+    },
+    {
+     "q": "黃色結冰警告係咪即係可以照常揸？",
+     "a": "唔係；睇埋警告詳情及路況，除非必要，避免結冰或落雪時出行。"
+    },
+    {
+     "q": "只清司機面前玻璃得唔得？",
+     "a": "唔得；所有車窗、倒後鏡要有視野，車燈同車牌亦要清潔。"
+    },
+    {
+     "q": "發現胎鼓起、嚴重警告燈或者煞車有事，點算？",
+     "a": "唔好當冇事。先問專業人士，必要時安排拖車，唔應為咗趕時間硬揸。"
+    }
+   ],
+   "related": [
+    {
+     "path": "topics/driving/read-a-used-car-mot-history/",
+     "label": "買二手車前，點樣睇 MOT 紀錄"
+    },
+    {
+     "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+     "label": "第一次買二手車：過戶、車稅、保險點做"
+    },
+    {
+     "path": "topics/driving/exchange-foreign-driving-licence/",
+     "label": "用外地車牌喺英國揸車同換牌"
+    }
+   ]
+  }
+ }
+}

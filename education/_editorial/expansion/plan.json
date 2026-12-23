@@ -29,10 +29,10 @@
       "轉行同職涯"
     ]
   },
-  "expected_topics": 53,
-  "expected_new_urls": 106,
-  "expected_total_urls": 214,
-  "expected_article_pages": 192,
+  "expected_topics": 77,
+  "expected_new_urls": 154,
+  "expected_total_urls": 262,
+  "expected_article_pages": 240,
   "minimum_unique_intents_per_category": 10,
   "articles": [
     {
@@ -457,6 +457,198 @@
       "urls": [
         "https://jaemispace.com/education/topics/school-and-family/understand-school-performance-ofsted-data/",
         "https://jaemispace.com/education/zh/topics/school-and-family/understand-school-performance-ofsted-data/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "winter-car-safety-checklist",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/winter-car-safety-checklist/",
+        "https://jaemispace.com/education/zh/topics/driving/winter-car-safety-checklist/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "hgv-driver-cpc-start",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/hgv-driver-cpc-start/",
+        "https://jaemispace.com/education/zh/topics/work-cards/hgv-driver-cpc-start/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-academic-writing-task-one-overview",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-academic-writing-task-one-overview/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-academic-writing-task-one-overview/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "write-better-ai-prompts-before-after",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/write-better-ai-prompts-before-after/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/write-better-ai-prompts-before-after/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "childcare-funded-hours-nursery-invoice",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/childcare-funded-hours-nursery-invoice/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/childcare-funded-hours-nursery-invoice/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "taxi-private-hire-driver-licence",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/taxi-private-hire-driver-licence/",
+        "https://jaemispace.com/education/zh/topics/work-cards/taxi-private-hire-driver-licence/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-general-writing-task-one-letters",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-general-writing-task-one-letters/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-general-writing-task-one-letters/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "redact-personal-data-before-uploading-ai",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "school-send-support-first-meeting",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/school-send-support-first-meeting/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/school-send-support-first-meeting/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "care-worker-first-job-checklist",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/care-worker-first-job-checklist/",
+        "https://jaemispace.com/education/zh/topics/career-change/care-worker-first-job-checklist/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "driving-abroad-idp-checklist",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/driving-abroad-idp-checklist/",
+        "https://jaemispace.com/education/zh/topics/driving/driving-abroad-idp-checklist/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "asbestos-awareness-training-limits",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/asbestos-awareness-training-limits/",
+        "https://jaemispace.com/education/zh/topics/work-cards/asbestos-awareness-training-limits/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-listening-word-limit-spelling",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-listening-word-limit-spelling/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-listening-word-limit-spelling/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "ai-spreadsheet-formula-test-three-rows",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "skills-bootcamp-free-course-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/skills-bootcamp-free-course-check/",
+        "https://jaemispace.com/education/zh/topics/career-change/skills-bootcamp-free-course-check/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "mot-renewal-failed-expired",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/mot-renewal-failed-expired/",
+        "https://jaemispace.com/education/zh/topics/driving/mot-renewal-failed-expired/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-speaking-part-three-reason-example",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-speaking-part-three-reason-example/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-speaking-part-three-reason-example/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "password-manager-passkey-first-setup",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/password-manager-passkey-first-setup/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "free-school-meals-eligibility-england",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/free-school-meals-eligibility-england/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/free-school-meals-eligibility-england/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "return-to-work-after-career-break",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/return-to-work-after-career-break/",
+        "https://jaemispace.com/education/zh/topics/career-change/return-to-work-after-career-break/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "personal-alcohol-licence-hospitality",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/personal-alcohol-licence-hospitality/",
+        "https://jaemispace.com/education/zh/topics/work-cards/personal-alcohol-licence-hospitality/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "compare-ai-assistants-same-task",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/compare-ai-assistants-same-task/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/compare-ai-assistants-same-task/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "teaching-assistant-first-job",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/teaching-assistant-first-job/",
+        "https://jaemispace.com/education/zh/topics/career-change/teaching-assistant-first-job/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "entry-level-it-support-portfolio",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/entry-level-it-support-portfolio/",
+        "https://jaemispace.com/education/zh/topics/career-change/entry-level-it-support-portfolio/"
       ]
     }
   ]

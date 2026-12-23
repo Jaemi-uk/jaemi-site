@@ -4,13 +4,27 @@
   "pages": [
     {
       "path": "education/llms.txt",
-      "sha256": "7b63ccee42341336ead7f9eff02d3865dcf82661d1fa0af2d6194647ebaa9e8b",
+      "sha256": "583aa3dac9376ad0c4d1479051c2ddb8d0e0f63fee56b02c027fd5176522f42c",
       "kind": "llms"
     },
     {
       "path": "education/sitemap.xml",
-      "sha256": "8ace4b0f8ab2b5ee3a421406e3f7369dc5efbef6daeb896db8fe0b475ae8fdcc",
+      "sha256": "e5a57733d2c02f35022c8ff6277f03bc0823ea7125539a90abd481ab8559c1a8",
       "kind": "sitemap"
+    },
+    {
+      "path": "education/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/index.html",
+      "sha256": "efa2996b3d93bb3f96a7834ec4c3081ff20dfa0ab3aee094e1e57f11496e9daf",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ai-spreadsheet-formula-test-three-rows"
+    },
+    {
+      "path": "education/topics/ai-and-tech/compare-ai-assistants-same-task/index.html",
+      "sha256": "c15026e02b6fe2922cf4b99c9766190250b58a9749bb27094e1df38954704e9e",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "compare-ai-assistants-same-task"
     },
     {
       "path": "education/topics/ai-and-tech/compare-mobile-plans-ai-switch/index.html",
@@ -21,9 +35,30 @@
     },
     {
       "path": "education/topics/ai-and-tech/index.html",
-      "sha256": "91ecc4c6d3b4267118dd04c0364901cca197e01bf48b1aad26e8d95549127359",
+      "sha256": "b18eb2732e521226bb85a9235f56ea85c541ea646ac4535cda1e4698b3228359",
       "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/ai-and-tech/password-manager-passkey-first-setup/index.html",
+      "sha256": "84f3faca206919f80a5e90605c39e9aa2b3b74d2b5e3fcb5c05f0c3ff46e943e",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "password-manager-passkey-first-setup"
+    },
+    {
+      "path": "education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/index.html",
+      "sha256": "d0ebbe251409fee5a028dc2b82683c6f58cc083e9d1a3604d30a3a9af6484821",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "redact-personal-data-before-uploading-ai"
+    },
+    {
+      "path": "education/topics/ai-and-tech/write-better-ai-prompts-before-after/index.html",
+      "sha256": "16a010dddbdcbb4cf4d83bf78db5a98ef10b80cfa843cfcc7be7708739160e36",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "write-better-ai-prompts-before-after"
     },
     {
       "path": "education/topics/career-change/become-bus-driver-training/index.html",
@@ -33,11 +68,25 @@
       "topic_id": "become-bus-driver-training"
     },
     {
+      "path": "education/topics/career-change/care-worker-first-job-checklist/index.html",
+      "sha256": "e115b93f438f16efc3246fa28140db54a927ba81de8c4016d554ef60f7794fd7",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "care-worker-first-job-checklist"
+    },
+    {
       "path": "education/topics/career-change/compare-job-offers-pay-hours/index.html",
       "sha256": "2800409509645b84647f93b6deb736feb4c13be27e98a9d87d5d534941173e18",
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "career.compare-job-offers-pay-hours"
+    },
+    {
+      "path": "education/topics/career-change/entry-level-it-support-portfolio/index.html",
+      "sha256": "6af778082d6c3802c7b4189371dd0bd094b1e99e32a45e28459a763aa75c28a8",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "entry-level-it-support-portfolio"
     },
     {
       "path": "education/topics/career-change/find-jobs-official-portals/index.html",
@@ -48,7 +97,7 @@
     },
     {
       "path": "education/topics/career-change/index.html",
-      "sha256": "67b600f7a59524f558da9ccb9b30e8beca00a104ea62ec1db0c1e83aab848b73",
+      "sha256": "70421765530a8401e275d5e4596c31f207127f662d47a3855a6856a43514f315",
       "dateModified": "2026-12-23",
       "kind": "hub"
     },
@@ -88,6 +137,20 @@
       "topic_id": "career.recognise-job-offer-scams"
     },
     {
+      "path": "education/topics/career-change/return-to-work-after-career-break/index.html",
+      "sha256": "5c2319fd8ff48677ab2f3683f7266a7a91ef544eae9b5de0dc52b338874bdab2",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "return-to-work-after-career-break"
+    },
+    {
+      "path": "education/topics/career-change/skills-bootcamp-free-course-check/index.html",
+      "sha256": "b56bd1a157432cd6e0a613e6cd671384d2852bca54536e1d975ae20e530df32c",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "skills-bootcamp-free-course-check"
+    },
+    {
       "path": "education/topics/career-change/start-marketing-career/index.html",
       "sha256": "acecdff1c6999bd20a9d8eae4135704d39fc2c9a73b66be2253bd10992a725ff",
       "dateModified": "2026-12-20",
@@ -102,6 +165,13 @@
       "topic_id": "career.tailor-cv-to-job-description"
     },
     {
+      "path": "education/topics/career-change/teaching-assistant-first-job/index.html",
+      "sha256": "b04ba58eb7ba4f033f0b27ccd0536b44b5637b4a38cd45fa91ef628cf307e365",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "teaching-assistant-first-job"
+    },
+    {
       "path": "education/topics/career-change/uk-salary-cities-living-costs/index.html",
       "sha256": "3f19f3cfb8d0e57fe3b1611e53902d973311bd43b4b2f1777fbc0d215b8c683a",
       "dateModified": "2026-12-20",
@@ -110,8 +180,8 @@
     },
     {
       "path": "education/topics/career-change/warehouse-job-entry-uk/index.html",
-      "sha256": "20c73a2e9efe474473aaa8db3d3d6e2e15675c264a904916289bb2d8ab60b62d",
-      "dateModified": "2026-12-20",
+      "sha256": "8b7a1966a5a04123a4fc90246a9a91e27221529c441e882acc8849adb747f1ba",
+      "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "warehouse-job-entry-uk"
     },
@@ -152,8 +222,8 @@
     },
     {
       "path": "education/topics/driving/change-driving-test-booking/index.html",
-      "sha256": "11028832b358fecc5985aa3a9ef36a078df7b937fff222334e082f535e3d4753",
-      "dateModified": "2026-12-19",
+      "sha256": "d361b8ed71461fedf44b2bb6054d8270c69d3b2f23cd46cf962b87638c4304e0",
+      "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "change-driving-test-booking"
     },
@@ -172,6 +242,13 @@
       "topic_id": "clean-air-zone-check-before-driving"
     },
     {
+      "path": "education/topics/driving/driving-abroad-idp-checklist/index.html",
+      "sha256": "0fbcdc06c470544ec921cb4a9be79e21c8365bf8a701f8104846659629bf00f3",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "driving-abroad-idp-checklist"
+    },
+    {
       "path": "education/topics/driving/driving-test-day-checklist/index.html",
       "sha256": "a25571ba11679ce0f04a03e7149f7b21d831e99edce79e1347a4f46d0a19cae3",
       "dateModified": "2026-12-19",
@@ -187,9 +264,16 @@
     },
     {
       "path": "education/topics/driving/index.html",
-      "sha256": "fb7dfca1aa0b9fe3db4fe99e44bdbc4e47813e118019267bc20798a405f670df",
+      "sha256": "d62f5bfbbba9ff9a47ce59fc4e33586380537260b404c0ee0b17f42dde36ae8f",
       "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/driving/mot-renewal-failed-expired/index.html",
+      "sha256": "c365e3020ee096b15698c176ad17017e82e4de9cafb9aa9f93860f6994d45049",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "mot-renewal-failed-expired"
     },
     {
       "path": "education/topics/driving/private-driving-practice-with-family/index.html",
@@ -197,6 +281,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "private-driving-practice-with-family"
+    },
+    {
+      "path": "education/topics/driving/winter-car-safety-checklist/index.html",
+      "sha256": "8fe8c3dc16ed20da14f5a00ffabbec740b934858e775d8d3719779b136280ccf",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "winter-car-safety-checklist"
     },
     {
       "path": "education/topics/english-tests/b1-vs-b2-english/index.html",
@@ -241,6 +332,27 @@
       "topic_id": "english-ielts-academic-vs-general-training"
     },
     {
+      "path": "education/topics/english-tests/ielts-academic-writing-task-one-overview/index.html",
+      "sha256": "3b0aa85a17139e80995293805e4bb6a12606b394f66daaa70b4b6cd767841e2d",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ielts-academic-writing-task-one-overview"
+    },
+    {
+      "path": "education/topics/english-tests/ielts-general-writing-task-one-letters/index.html",
+      "sha256": "5c76ea7495092aa85f05212f04565e528a7272d1dcf8ba273f0ebd7c86687256",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ielts-general-writing-task-one-letters"
+    },
+    {
+      "path": "education/topics/english-tests/ielts-listening-word-limit-spelling/index.html",
+      "sha256": "a3889267216363fdf3fbe737afa7708efe0a6da7a26cc957f48578c18bc04490",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ielts-listening-word-limit-spelling"
+    },
+    {
       "path": "education/topics/english-tests/ielts-one-skill-retake/index.html",
       "sha256": "a8c1915eca0119dc71610060f8998725dcfe5a38f9427d1e1c0ccebd74fcf009",
       "dateModified": "2026-12-19",
@@ -255,8 +367,15 @@
       "topic_id": "english-ielts-results-and-retake"
     },
     {
+      "path": "education/topics/english-tests/ielts-speaking-part-three-reason-example/index.html",
+      "sha256": "762a62fadcd4b48651d06257d677f6f45c60f6e4e413638a12ce5d9cf0c6c77d",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ielts-speaking-part-three-reason-example"
+    },
+    {
       "path": "education/topics/english-tests/index.html",
-      "sha256": "644f785c4ea45ae5efbaa905aad2318b6cdeeaaa94f12caf2af139a30e591048",
+      "sha256": "54a4aab1a4632870367f930e1c5df614f69588d9a264973a984e93e3ea50d1de",
       "dateModified": "2026-12-23",
       "kind": "hub"
     },
@@ -269,9 +388,23 @@
     },
     {
       "path": "education/topics/index.html",
-      "sha256": "de7b7ab68f7b14fd65cc01537b17551927f78e718b5716eae865545aaef22c49",
+      "sha256": "ba6d58dfe14e05959166ef61be51e994c0abf6742b250717a9d4a2bf24cf598b",
       "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/school-and-family/childcare-funded-hours-nursery-invoice/index.html",
+      "sha256": "f4654e8ac3c4f4422139a223cba9d5fd6366cfd9b3a4e14a50dfc9e25d74671e",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "childcare-funded-hours-nursery-invoice"
+    },
+    {
+      "path": "education/topics/school-and-family/free-school-meals-eligibility-england/index.html",
+      "sha256": "90887a7d3429525bdadf96beac6337daf469da21d78f2dafd411891fd7a88820",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "free-school-meals-eligibility-england"
     },
     {
       "path": "education/topics/school-and-family/grammar-school-commute-transport-check/index.html",
@@ -282,7 +415,7 @@
     },
     {
       "path": "education/topics/school-and-family/index.html",
-      "sha256": "8e2edf450d450260e12e28fb558cb07c761afee280efe218e472efe4612a871c",
+      "sha256": "0a7d4acbb1fc4e7ce9aca2e951188462060daf50cff5749be1eb094c56925286",
       "dateModified": "2026-12-23",
       "kind": "hub"
     },
@@ -292,6 +425,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "school-attendance-term-time-leave"
+    },
+    {
+      "path": "education/topics/school-and-family/school-send-support-first-meeting/index.html",
+      "sha256": "0b52324f11d226ee201b70bf67aa21911388e48323f45981e622860d80eb65fe",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "school-send-support-first-meeting"
     },
     {
       "path": "education/topics/school-and-family/understand-school-performance-ofsted-data/index.html",
@@ -363,6 +503,13 @@
       "topic_id": "uk_address_change_checklist"
     },
     {
+      "path": "education/topics/work-cards/asbestos-awareness-training-limits/index.html",
+      "sha256": "c639bd3086a752e1f31aaefca2fb37b8a627b088124b3d5764ec3501f68702d2",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "asbestos-awareness-training-limits"
+    },
+    {
       "path": "education/topics/work-cards/cscs-card-renew-replace/index.html",
       "sha256": "d79b9cee8a076769acbcbbf9c0d093aba150569561f0ab1bdcd0201657efb3a0",
       "dateModified": "2026-12-19",
@@ -391,8 +538,15 @@
       "topic_id": "food-hygiene-training-certificate"
     },
     {
+      "path": "education/topics/work-cards/hgv-driver-cpc-start/index.html",
+      "sha256": "e6cba0dffd3958290cc3afbf07b34b805f8d78c8c66d45ea548810f882ac22a8",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "hgv-driver-cpc-start"
+    },
+    {
       "path": "education/topics/work-cards/index.html",
-      "sha256": "4438a58f86e08f060cdf85bb0692b53dfe181fcbf988adf826bcce49232abbd4",
+      "sha256": "957efb261ba00b975b9af8fc8e482863a9fcbae18bb8930124260eeece7ead65",
       "dateModified": "2026-12-23",
       "kind": "hub"
     },
@@ -409,6 +563,13 @@
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "overseas-qualification-comparison-uk-enic"
+    },
+    {
+      "path": "education/topics/work-cards/personal-alcohol-licence-hospitality/index.html",
+      "sha256": "411d54fe202413b3af9770d0a1b7d3e79c69931cd31b4bb36eb0b749e38a6127",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "personal-alcohol-licence-hospitality"
     },
     {
       "path": "education/topics/work-cards/prove-right-to-work-share-code/index.html",
@@ -432,9 +593,30 @@
       "topic_id": "sia-security-licence-apply"
     },
     {
+      "path": "education/topics/work-cards/taxi-private-hire-driver-licence/index.html",
+      "sha256": "3eb5884ab334eed24bc98e608526dc1f807710547b8aef6169d096a9a0c5495c",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "taxi-private-hire-driver-licence"
+    },
+    {
       "path": "education/zh/llms.txt",
-      "sha256": "b9b8b7a22a52695a1d409efcb126e7be7eda1758b33a165367f1a0bd5711df05",
+      "sha256": "99679e35193882a4818f41a8234b9b02828e6a3078aca9dee7f13e95ee27f9d1",
       "kind": "llms"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/index.html",
+      "sha256": "d6ab6f185c19538b66da93fa683e185a0f18339ca6e823e3237f53652896d450",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ai-spreadsheet-formula-test-three-rows"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/compare-ai-assistants-same-task/index.html",
+      "sha256": "6c1caae47e09001fd7a760d91a398482cb460de3e3739ce73e54a5896355cd52",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "compare-ai-assistants-same-task"
     },
     {
       "path": "education/zh/topics/ai-and-tech/compare-mobile-plans-ai-switch/index.html",
@@ -445,9 +627,30 @@
     },
     {
       "path": "education/zh/topics/ai-and-tech/index.html",
-      "sha256": "ebeb28481b5a0d403c701c46ebe5bc81120d7949cddcee8a8cb0767ca75724f4",
+      "sha256": "df8fdd3a298c904c7d63ca5a247b0284204628e04f12f18bfda263ac35f49d0c",
       "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/index.html",
+      "sha256": "d13835ad24ba16599cf4e0546c9a11979b3cb239bbbbf66839a6b4f1eeb1d7ef",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "password-manager-passkey-first-setup"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/index.html",
+      "sha256": "327fb84985f3c8151366d32778cafbd69418beb96a8155971bb9db57f6abd94f",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "redact-personal-data-before-uploading-ai"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/write-better-ai-prompts-before-after/index.html",
+      "sha256": "aa791c73c16de90f25b172e81dd9b5d5c6e63afafb31e7886441673a998684b9",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "write-better-ai-prompts-before-after"
     },
     {
       "path": "education/zh/topics/career-change/become-bus-driver-training/index.html",
@@ -457,11 +660,25 @@
       "topic_id": "become-bus-driver-training"
     },
     {
+      "path": "education/zh/topics/career-change/care-worker-first-job-checklist/index.html",
+      "sha256": "1b3215957d0954fdfba5a1f903d421ffa5c3e00f53c38a649b280be95a4808d2",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "care-worker-first-job-checklist"
+    },
+    {
       "path": "education/zh/topics/career-change/compare-job-offers-pay-hours/index.html",
       "sha256": "1e3df5c32f071d1fb79bab97f57f8ccbee35a74fa11a4d38bd955bfe7095259f",
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "career.compare-job-offers-pay-hours"
+    },
+    {
+      "path": "education/zh/topics/career-change/entry-level-it-support-portfolio/index.html",
+      "sha256": "b6ce2405ba198acdefa91f722b8e7dd6bfb4320b070dc2668fa0cd6ef6434a5e",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "entry-level-it-support-portfolio"
     },
     {
       "path": "education/zh/topics/career-change/find-jobs-official-portals/index.html",
@@ -472,7 +689,7 @@
     },
     {
       "path": "education/zh/topics/career-change/index.html",
-      "sha256": "2e882748b1344785dcd2067e04baf433107916a4657b60a7666d00f46065ed4d",
+      "sha256": "9640601cff9a6fe4b4a2faf670bba85d83948e5db7d1f6f1c803d4f05a557bb3",
       "dateModified": "2026-12-23",
       "kind": "hub"
     },
@@ -512,6 +729,20 @@
       "topic_id": "career.recognise-job-offer-scams"
     },
     {
+      "path": "education/zh/topics/career-change/return-to-work-after-career-break/index.html",
+      "sha256": "654fd38650b8b133b5fbd22a3992224ba8b2a28476b90d100a04e94349e863b3",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "return-to-work-after-career-break"
+    },
+    {
+      "path": "education/zh/topics/career-change/skills-bootcamp-free-course-check/index.html",
+      "sha256": "c4cb97f5554d03b2e7b9fbae2c77e9887b81fb5b8faf181c90c0eb2682be24ea",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "skills-bootcamp-free-course-check"
+    },
+    {
       "path": "education/zh/topics/career-change/start-marketing-career/index.html",
       "sha256": "f99ebcee92b5e1783f5021a0d0a476b6f3d0911c69a4004b7e971e882d100364",
       "dateModified": "2026-12-20",
@@ -526,6 +757,13 @@
       "topic_id": "career.tailor-cv-to-job-description"
     },
     {
+      "path": "education/zh/topics/career-change/teaching-assistant-first-job/index.html",
+      "sha256": "88c9e39a814a0809633f625fc6d635853ac0b3c606856f0d7a26dcca3a71681b",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "teaching-assistant-first-job"
+    },
+    {
       "path": "education/zh/topics/career-change/uk-salary-cities-living-costs/index.html",
       "sha256": "42be82e967b7829bceb67dec5ed998ae2c7de584423490c4f330e413eb80249a",
       "dateModified": "2026-12-20",
@@ -534,8 +772,8 @@
     },
     {
       "path": "education/zh/topics/career-change/warehouse-job-entry-uk/index.html",
-      "sha256": "838979c7b828a746acd606014142c13f51a3c37e734f6cb3eda503047475ba0b",
-      "dateModified": "2026-12-20",
+      "sha256": "da8a7c36a1ee4e04e0a2f27324aa858b46b3c874e34d3bc1a8d3b16dd6bb1e11",
+      "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "warehouse-job-entry-uk"
     },
@@ -576,8 +814,8 @@
     },
     {
       "path": "education/zh/topics/driving/change-driving-test-booking/index.html",
-      "sha256": "6d792bdd74664b87910d878310b16a50bad5f7dad11fb4f0758475fccfa7ecf3",
-      "dateModified": "2026-12-19",
+      "sha256": "ce7549e01059d50737cfc099f302aa551ba856e171b1c8581e61cce448005e66",
+      "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "change-driving-test-booking"
     },
@@ -596,6 +834,13 @@
       "topic_id": "clean-air-zone-check-before-driving"
     },
     {
+      "path": "education/zh/topics/driving/driving-abroad-idp-checklist/index.html",
+      "sha256": "5c369cf4c551f286996731e066c41b4befb5e49a9bbbb5a0a0f1ac6e82d17c58",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "driving-abroad-idp-checklist"
+    },
+    {
       "path": "education/zh/topics/driving/driving-test-day-checklist/index.html",
       "sha256": "1bf4994caeec4c09c127810cda7599d9169f2a0128921c651895bd649bbe0eeb",
       "dateModified": "2026-12-19",
@@ -611,9 +856,16 @@
     },
     {
       "path": "education/zh/topics/driving/index.html",
-      "sha256": "43dd81aad711fafd38ea1ec943d730ddca2602e9a5c737cc93729d07a8a50c73",
+      "sha256": "3b40e06272c8909c2371a394e696fe72009b99a54de0193821e75388f2c5590e",
       "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/driving/mot-renewal-failed-expired/index.html",
+      "sha256": "94a01aea7657b9481891f4b6b95182cbdf3b840d7ed723bc22f7dab71c20e800",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "mot-renewal-failed-expired"
     },
     {
       "path": "education/zh/topics/driving/private-driving-practice-with-family/index.html",
@@ -621,6 +873,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "private-driving-practice-with-family"
+    },
+    {
+      "path": "education/zh/topics/driving/winter-car-safety-checklist/index.html",
+      "sha256": "aa2e11855d7921486cf1601547ef197c0660038b64fe78a5e10bbd657a65e0c9",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "winter-car-safety-checklist"
     },
     {
       "path": "education/zh/topics/english-tests/b1-vs-b2-english/index.html",
@@ -665,6 +924,27 @@
       "topic_id": "english-ielts-academic-vs-general-training"
     },
     {
+      "path": "education/zh/topics/english-tests/ielts-academic-writing-task-one-overview/index.html",
+      "sha256": "1f71352f1901d269d9f3715ba743a1c8961405a2389d15b7a07e76fca008eeff",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ielts-academic-writing-task-one-overview"
+    },
+    {
+      "path": "education/zh/topics/english-tests/ielts-general-writing-task-one-letters/index.html",
+      "sha256": "2bc1463ef3e06b52acae7becd2fb7bbb307373fbb97428f834eab0fcc62d890f",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ielts-general-writing-task-one-letters"
+    },
+    {
+      "path": "education/zh/topics/english-tests/ielts-listening-word-limit-spelling/index.html",
+      "sha256": "99ec51e804a324b90f4f95ee4b5f8e1323cc6e42169e752023eca98f9167682f",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ielts-listening-word-limit-spelling"
+    },
+    {
       "path": "education/zh/topics/english-tests/ielts-one-skill-retake/index.html",
       "sha256": "b9b14b4486b1f3e2e2e79ab5a4b1fe0bc424cb1101a0c885ffafe944b56eaada",
       "dateModified": "2026-12-19",
@@ -679,8 +959,15 @@
       "topic_id": "english-ielts-results-and-retake"
     },
     {
+      "path": "education/zh/topics/english-tests/ielts-speaking-part-three-reason-example/index.html",
+      "sha256": "23b9e23cec0b561f140d31099ac39c5504584510d5f41e0cf83b8f75130048c8",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "ielts-speaking-part-three-reason-example"
+    },
+    {
       "path": "education/zh/topics/english-tests/index.html",
-      "sha256": "6d5d55baa9870fec1e10b960297f888a85acc3f5213d5db96f5ae8440b55289e",
+      "sha256": "c6d8348f4c963f64dbe9be978fb82f9504739a67f3948691e169e46a9c598eca",
       "dateModified": "2026-12-23",
       "kind": "hub"
     },
@@ -693,9 +980,23 @@
     },
     {
       "path": "education/zh/topics/index.html",
-      "sha256": "7cb4d749e5790174f52e6f89d3b7ed386ee9fd1d3c3ed2f2e6c2f7f723de904a",
+      "sha256": "c78262644f75bdd613b294824e7e5a5f49753a1e3c66002f5d8c4264e6fa6207",
       "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/childcare-funded-hours-nursery-invoice/index.html",
+      "sha256": "b7f97ede41b89cd1c51fd74aafe79b92cb48c13cb2474938b01fc956706d0a76",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "childcare-funded-hours-nursery-invoice"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/free-school-meals-eligibility-england/index.html",
+      "sha256": "3b77c0a5af32ee7b6d89fdb031688d3c33f09ec0a96d4f05e5de4699968705ad",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "free-school-meals-eligibility-england"
     },
     {
       "path": "education/zh/topics/school-and-family/grammar-school-commute-transport-check/index.html",
@@ -706,7 +1007,7 @@
     },
     {
       "path": "education/zh/topics/school-and-family/index.html",
-      "sha256": "99cd4081b2dcb0f0e021f06abde7498b904b91a338e1c895f33451eca40c78c6",
+      "sha256": "99d45e308e8b521df78ddf71dc5b1c06b9daeead737627896e19b12179b4411c",
       "dateModified": "2026-12-23",
       "kind": "hub"
     },
@@ -716,6 +1017,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "school-attendance-term-time-leave"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/school-send-support-first-meeting/index.html",
+      "sha256": "3b2198b180d28085307f5a22e2ba2c3cec52bd3a6f971d5c7754c6e0add0a19f",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "school-send-support-first-meeting"
     },
     {
       "path": "education/zh/topics/school-and-family/understand-school-performance-ofsted-data/index.html",
@@ -787,6 +1095,13 @@
       "topic_id": "uk_address_change_checklist"
     },
     {
+      "path": "education/zh/topics/work-cards/asbestos-awareness-training-limits/index.html",
+      "sha256": "c03fd2e373ba3c69b5089993436329d4cfebd95177314b02b78dba4ffa0dcd2e",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "asbestos-awareness-training-limits"
+    },
+    {
       "path": "education/zh/topics/work-cards/cscs-card-renew-replace/index.html",
       "sha256": "e057d67a7a7383bd7737f81062df34a17d08f9e277b4a4822f3444c8ae5c5c29",
       "dateModified": "2026-12-19",
@@ -815,8 +1130,15 @@
       "topic_id": "food-hygiene-training-certificate"
     },
     {
+      "path": "education/zh/topics/work-cards/hgv-driver-cpc-start/index.html",
+      "sha256": "2959e488201728b1e189ab5c6096f4bbaf5f082ca66579300d556c5474a89207",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "hgv-driver-cpc-start"
+    },
+    {
       "path": "education/zh/topics/work-cards/index.html",
-      "sha256": "a3be3a2819a0ad3196de096c674d97c485ca9b5d52dfb3e174ca1eccb14da8c6",
+      "sha256": "776244018f159e5978dc017c27b25bee3a40c49a45544c0d8435332f8e3d9f04",
       "dateModified": "2026-12-23",
       "kind": "hub"
     },
@@ -833,6 +1155,13 @@
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "overseas-qualification-comparison-uk-enic"
+    },
+    {
+      "path": "education/zh/topics/work-cards/personal-alcohol-licence-hospitality/index.html",
+      "sha256": "6a8ec509c596ed442444f626a4e4108dc0e4de58d1e863fc954add26c5867066",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "personal-alcohol-licence-hospitality"
     },
     {
       "path": "education/zh/topics/work-cards/prove-right-to-work-share-code/index.html",
@@ -854,6 +1183,13 @@
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "sia-security-licence-apply"
+    },
+    {
+      "path": "education/zh/topics/work-cards/taxi-private-hire-driver-licence/index.html",
+      "sha256": "62a462549f8648c1b2b69cf242c639f0646d9383b245553fdd259bf817596a97",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "taxi-private-hire-driver-licence"
     }
   ]
 }

@@ -5,7 +5,7 @@ import re,json,html,hashlib,datetime
 from urllib.parse import urlencode,urlsplit
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];DATA=HERE/'expansion'
 BASELINE_SHA='c4b956e29c1c2dfee7c59f9e68da1d466ed38213b3233ce1e4e97cd7dc7086ec'
-PLAN_SHA='5321f4ca4d7c862347abfed4977ad8bb604de0d87fc27f76ea00ddcb9860eaba'
+PLAN_SHA='2a30ca29020a218c5865a01e5f5872f5c1b4f93bcd045ae734588963333cd3e1'
 ORIGIN='https://jaemispace.com/'
 def read(p):return json.loads(p.read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -22,8 +22,9 @@ def frozen_registry():
  additions+=[('driving','private-driving-practice-with-family'),('work-cards','npors-construction-plant-operator-card'),('career-change','become-bus-driver-training'),('ai-and-tech','compare-mobile-plans-ai-switch')]
  # 23 Dec: Jamie's v2.0 + v2.1 packs, ten bilingual topics (Claude-checked; Jaemi review before merge).
  additions+=[('settling-in-the-uk','check-tenancy-deposit-return'),('settling-in-the-uk','energy-bill-moving-home'),('settling-in-the-uk','find-nhs-dentist-england'),('driving','check-driving-licence-share-code'),('english-tests','trinity-b1-topic-form-five-points'),('settling-in-the-uk','check-payslip-tax-code'),('work-cards','dbs-check-job-basic-standard-enhanced'),('driving','clean-air-zone-check-before-driving'),('school-and-family','school-attendance-term-time-leave'),('school-and-family','understand-school-performance-ofsted-data')]
+ additions+=[('driving','winter-car-safety-checklist'),('work-cards','hgv-driver-cpc-start'),('english-tests','ielts-academic-writing-task-one-overview'),('ai-and-tech','write-better-ai-prompts-before-after'),('school-and-family','childcare-funded-hours-nursery-invoice'),('work-cards','taxi-private-hire-driver-licence'),('english-tests','ielts-general-writing-task-one-letters'),('ai-and-tech','redact-personal-data-before-uploading-ai'),('school-and-family','school-send-support-first-meeting'),('career-change','care-worker-first-job-checklist'),('driving','driving-abroad-idp-checklist'),('work-cards','asbestos-awareness-training-limits'),('english-tests','ielts-listening-word-limit-spelling'),('ai-and-tech','ai-spreadsheet-formula-test-three-rows'),('career-change','skills-bootcamp-free-course-check'),('driving','mot-renewal-failed-expired'),('english-tests','ielts-speaking-part-three-reason-example'),('ai-and-tech','password-manager-passkey-first-setup'),('school-and-family','free-school-meals-eligibility-england'),('career-change','return-to-work-after-career-break'),('work-cards','personal-alcohol-licence-hospitality'),('ai-and-tech','compare-ai-assistants-same-task'),('career-change','teaching-assistant-first-job'),('career-change','entry-level-it-support-portfolio')]
  assert [(a['category'],a['slug'])for a in plan['articles'][32:]]==additions,'Authorised new paths changed'
- assert (plan['expected_topics'],plan['expected_new_urls'],plan['expected_total_urls'],plan['expected_article_pages'])==(53,106,214,192)
+ assert (plan['expected_topics'],plan['expected_new_urls'],plan['expected_total_urls'],plan['expected_article_pages'])==(77,154,262,240)
  return baseline,plan
 def topic_path(a,lang):return 'education/'+('zh/'if lang=='zh'else'')+'topics/'+a['category']+'/'+a['slug']+'/index.html'
 def url_for(path):return ORIGIN+path.removesuffix('index.html')
@@ -204,7 +205,7 @@ def group_career_cards(page,lang):
  inner=page[d.inner:d.end];cards={}
  for m in re.finditer(r'<a\b[^>]*class="ac [^"]*".*?</a>',inner,re.S):
   href=re.search(r'href="([^"]+)"',m[0])[1];slug=href.rstrip('/').split('/')[-1];assert slug not in cards;cards[slug]=m[0]
- ordered=[x for g in groups for x in g['slugs']];assert len(ordered)==17 and len(set(ordered))==17 and set(ordered)==set(cards),'Career grouping must cover exact17 real articles'
+ ordered=[x for g in groups for x in g['slugs']];assert len(ordered)==22 and len(set(ordered))==22 and set(ordered)==set(cards),'Career grouping must cover exact22 real articles'
  content='<section data-expansion-list="true" data-career-groups="true"><nav aria-label="'+('揀你想做嘅事'if lang=='zh'else'Choose your task')+'">'+ ' · '.join('<a href="#career-'+g['id']+'">'+html.escape(g['title'][lang])+'</a>'for g in groups)+'</nav>'
  for g in groups:content+='<section data-career-group="'+g['id']+'"><h2 id="career-'+g['id']+'">'+html.escape(g['title'][lang])+'</h2><div class="grid3">'+''.join(cards[x]for x in g['slugs'])+'</div></section>'
  content+='</section>';page=page[:d.start]+content+page[d.end+len('</div>'):]
@@ -264,11 +265,11 @@ def update_hub(page,path,topics,claims,baseline,plan):
 
 def validate_corpus(topics,plan,claims):
  expected={(a['category'],a['slug'])for a in plan['articles']};actual={(a['category'],a['slug'])for a in topics}
- assert len(topics)==53 and actual==expected,'Expansion requires exactly the53planned original topics; no placeholders'
- assert len({a['id']for a in topics})==53,'Duplicate article ID'
- assert len({a['intent'].strip().casefold()for a in topics})==53,'Duplicate intent label (human semantic review is separate)'
+ assert len(topics)==77 and actual==expected,'Expansion requires exactly the53planned original topics; no placeholders'
+ assert len({a['id']for a in topics})==77,'Duplicate article ID'
+ assert len({a['intent'].strip().casefold()for a in topics})==77,'Duplicate intent label (human semantic review is separate)'
  for lang in ['en','zh']:
-  assert len({plain(a['locales'][lang]['body_html']).strip()for a in topics})==53,'Duplicated article body'
+  assert len({plain(a['locales'][lang]['body_html']).strip()for a in topics})==77,'Duplicated article body'
  for a in topics:validate_topic(a,plan,claims)
 
 def build_expansion():
@@ -287,7 +288,7 @@ def build_expansion():
    path=prefix+tail+'index.html';page=update_hub((ROOT/path).read_text(),path,topics,claims,baseline,plan);staged[path]=page;metadata[path]={'dateModified':modified,'kind':'hub'}
  # Exact baseline set plus explicit new URL set. No deleting or recertifying old108.
  sm=ROOT/'education/sitemap.xml';current=sm.read_text();entries=re.findall(r'<url>(.*?)</url>',current,re.S);old={re.search('<loc>(.*?)</loc>',e)[1]:e for e in entries};assert set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])<=set(old),'Existing sitemap URL removed'
- new_urls={u for p in plan['articles']for u in p['urls']};assert len(new_urls)==106 and not new_urls&set(baseline['indexable_urls'])
+ new_urls={u for p in plan['articles']for u in p['urls']};assert len(new_urls)==154 and not new_urls&set(baseline['indexable_urls'])
  for path,info in metadata.items():
   u=url_for(path)
   if info['kind']=='article':
