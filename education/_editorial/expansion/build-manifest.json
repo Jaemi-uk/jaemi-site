@@ -4,19 +4,33 @@
   "pages": [
     {
       "path": "education/llms.txt",
-      "sha256": "5e7f838a004a0f61c2fe95ef5b999e04c7b8f4950f00bbee82579ba043af5954",
+      "sha256": "e4ab7b840e8d5340930037cbbfe6f7d37c41d118240b7a474a1a003fefd87dab",
       "kind": "llms"
     },
     {
       "path": "education/sitemap.xml",
-      "sha256": "4459082dcf18dce78d3d0e426d2892fad4cc8d6bd2e7e783eaec0bdb43fd607a",
+      "sha256": "a38b80d63c0ada5b2c566a924c0022115831a0b7c8abdb67d2cdeaf8170d5ea5",
       "kind": "sitemap"
     },
     {
+      "path": "education/topics/ai-and-tech/compare-mobile-plans-ai-switch/index.html",
+      "sha256": "1e7b92bac9a145872a56c06b7cd614a36f1d692f8c7933f0eb0ffd181254edd0",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "compare-mobile-plans-ai-switch"
+    },
+    {
       "path": "education/topics/ai-and-tech/index.html",
-      "sha256": "520f830f095f9665e52d58c964002c9796276f1bcb8ba6b660adceb87e0643eb",
-      "dateModified": "2026-12-20",
+      "sha256": "48de19e085cdf72b90a2f8b6fd8779fbfd600842bc2f7de79fb5b42a574fccde",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/career-change/become-bus-driver-training/index.html",
+      "sha256": "c63009695893c89ffdc74cb7063e8aed713f85310286ccdcc7763117106ab06c",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "become-bus-driver-training"
     },
     {
       "path": "education/topics/career-change/compare-job-offers-pay-hours/index.html",
@@ -34,8 +48,8 @@
     },
     {
       "path": "education/topics/career-change/index.html",
-      "sha256": "c04621bd2151c1b1e2e67e3b81555af83f68e339994c10ada717be66c4a4b457",
-      "dateModified": "2026-12-20",
+      "sha256": "e8fdd9d3670ab642075ce929f56e7af42c2288f36b9705f6abda72887b9f1466",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -159,9 +173,16 @@
     },
     {
       "path": "education/topics/driving/index.html",
-      "sha256": "99a81a4f8148048a93459efc8fb3e18582d77a5e9bd8593fba3806efe0881eb7",
-      "dateModified": "2026-12-20",
+      "sha256": "035747cd189d172209627bb1128fee503b336b0836a25753ae9b0e5f7268bdb6",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/driving/private-driving-practice-with-family/index.html",
+      "sha256": "71653c962d9b399bf4fa68b25bcb465440b9c66490fd1c1a0123ed648bd90c85",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "private-driving-practice-with-family"
     },
     {
       "path": "education/topics/english-tests/b1-vs-b2-english/index.html",
@@ -221,14 +242,14 @@
     },
     {
       "path": "education/topics/english-tests/index.html",
-      "sha256": "e7235b9a4b6aa4c2cdae5d38ebce6465916b98a12c2f148d73c303145c08af96",
-      "dateModified": "2026-12-20",
+      "sha256": "134551d6e8cebb7c3bc685d827a9e8a2a3d8379f88d09dd9833356653563848e",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
       "path": "education/topics/index.html",
-      "sha256": "c77f94d794d8c54f959a1cd628d2674327474edd5ea408b84fb95d8b96f5d106",
-      "dateModified": "2026-12-20",
+      "sha256": "639236e5b60d3e949f5698d24e7be5fc67c243015c442a0cd18d418f7b73515e",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -240,8 +261,8 @@
     },
     {
       "path": "education/topics/school-and-family/index.html",
-      "sha256": "2a713da7abd94ed3d1a64202b25bb48f3be2bd986fc2ed258c1faa499eb94619",
-      "dateModified": "2026-12-20",
+      "sha256": "29b858273c7eaa3bb82db698518ab7154112b4c47c7f185aae3b93ea1867441f",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -260,8 +281,8 @@
     },
     {
       "path": "education/topics/settling-in-the-uk/index.html",
-      "sha256": "c8cf28a305cd7db7d702e58070c5aeb89e5ce4413015d92671e4e19b5b47c208",
-      "dateModified": "2026-12-20",
+      "sha256": "6ddf1a44f4138a9c963722411bb4951d039cbcdecaf97db40bdb5bde67ee1480",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -301,9 +322,16 @@
     },
     {
       "path": "education/topics/work-cards/index.html",
-      "sha256": "43dfa4fa8d08f9a07b07c7f61fc53ef7124baf43bc727035edadcbcbc2a8f13f",
-      "dateModified": "2026-12-20",
+      "sha256": "015506c097280d643bf751a2bf6f81885bc692f17df0d1a6c0ce3f5007d55089",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/work-cards/npors-construction-plant-operator-card/index.html",
+      "sha256": "da110524fc16a1b2183accbcaca3c3b50d6d22a9d4bb8c9f1e6b9441ce5fcf6e",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "npors-construction-plant-operator-card"
     },
     {
       "path": "education/topics/work-cards/overseas-qualification-comparison-uk-enic/index.html",
@@ -335,14 +363,28 @@
     },
     {
       "path": "education/zh/llms.txt",
-      "sha256": "4a885abcfee091b2d93c3ece54e579837e603bdfe6b75ce5905b070e6695f653",
+      "sha256": "72d8e89ed861f68cd5ff83964e56874abada07660d51796bcec0a488e21aef8f",
       "kind": "llms"
     },
     {
+      "path": "education/zh/topics/ai-and-tech/compare-mobile-plans-ai-switch/index.html",
+      "sha256": "c5966fe58cd270dd74b2852352c094be9d55b7061d106ef72689f964e13d55ef",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "compare-mobile-plans-ai-switch"
+    },
+    {
       "path": "education/zh/topics/ai-and-tech/index.html",
-      "sha256": "d13940a3631268b9939914f5986906a7a72ee03d4bb75f3517cbe4322a3af969",
-      "dateModified": "2026-12-20",
+      "sha256": "35a632b2b69962ed7a05bda839a733be1cde677e418361d7f56ad3e4fe57aa61",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/career-change/become-bus-driver-training/index.html",
+      "sha256": "3c86ed4b326a73d37bab0afdff10306b6f8c95ae88eb01f9ffd22b399e551c1f",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "become-bus-driver-training"
     },
     {
       "path": "education/zh/topics/career-change/compare-job-offers-pay-hours/index.html",
@@ -360,8 +402,8 @@
     },
     {
       "path": "education/zh/topics/career-change/index.html",
-      "sha256": "a5c679dd2e4592b6316574e4b5e204887fb50f342a0083dbca8a74897103dd09",
-      "dateModified": "2026-12-20",
+      "sha256": "90861901faf9aa01cb00e78d88fe6af6d365ca0a40477b190142b6f6a718447a",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -485,9 +527,16 @@
     },
     {
       "path": "education/zh/topics/driving/index.html",
-      "sha256": "94cdee4d9457ec8c2689477042ab6ad82f11ac3367384f746c012fa47949334e",
-      "dateModified": "2026-12-20",
+      "sha256": "4e507b5e063d5ad3f48919498449bed23be554606551bffe6276831accf35707",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/driving/private-driving-practice-with-family/index.html",
+      "sha256": "a7921c7591861fe30b7116be779f91782a490a8ea7657c22123c69443cbdb941",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "private-driving-practice-with-family"
     },
     {
       "path": "education/zh/topics/english-tests/b1-vs-b2-english/index.html",
@@ -547,14 +596,14 @@
     },
     {
       "path": "education/zh/topics/english-tests/index.html",
-      "sha256": "5fca3ed36897b46ae90f0c2fdd48596df850aedb0f45a2004b45fde511f549eb",
-      "dateModified": "2026-12-20",
+      "sha256": "f7ff5eb9d252b2b29e830782b23b7fa0e4e73bd090fc3570b06af5f473849f18",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
       "path": "education/zh/topics/index.html",
-      "sha256": "529ff39ebc2590807b9a650161e1418d79073e012da41764c7003d1049243537",
-      "dateModified": "2026-12-20",
+      "sha256": "57085bb059d9a34a5e79187397a4746b511316755ff3f348334164679bce29a9",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -566,8 +615,8 @@
     },
     {
       "path": "education/zh/topics/school-and-family/index.html",
-      "sha256": "9f351c5bd6e2e9aab4f2cbc295c62f7f93ca33f12be87a63aac0174e93bc3c53",
-      "dateModified": "2026-12-20",
+      "sha256": "eeac2e41b48e1c73b3435418800f764525b10bcdc59cc50fb072a99f0f529463",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -586,8 +635,8 @@
     },
     {
       "path": "education/zh/topics/settling-in-the-uk/index.html",
-      "sha256": "fdabf47309a4e6e0ab5bb28a916f3c01cc4c5bcb42b3952649ced4a60e917815",
-      "dateModified": "2026-12-20",
+      "sha256": "940c539ae3a0bb51111eca7162fb537b8694d2e4cdc6ea961ec772aa9e9b1b58",
+      "dateModified": "2026-12-23",
       "kind": "hub"
     },
     {
@@ -627,9 +676,16 @@
     },
     {
       "path": "education/zh/topics/work-cards/index.html",
-      "sha256": "f4d5482ea1ead2f603db4a7f72ae9dba28d033939fe72c0f0b60c3e16086156b",
-      "dateModified": "2026-12-20",
+      "sha256": "d8c4b1bfa14261b1a54391c5dc0046acce6f5dfecead472dff52049f8ff05c56",
+      "dateModified": "2026-12-23",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/work-cards/npors-construction-plant-operator-card/index.html",
+      "sha256": "1148f2f8b0a3a704935470cc946a040a219914e93e2a1b8ed9cc5364f9bfa35c",
+      "dateModified": "2026-12-23",
+      "kind": "article",
+      "topic_id": "npors-construction-plant-operator-card"
     },
     {
       "path": "education/zh/topics/work-cards/overseas-qualification-comparison-uk-enic/index.html",
