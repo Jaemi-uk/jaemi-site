@@ -57,6 +57,7 @@ export function stripeFetch(url, init = {}) {
   st.calls.push({ method, path, f, idem: init.headers && init.headers["idempotency-key"] });
   const ok = (j) => new Response(JSON.stringify(j), { status: 200 });
   const fail = (code, message) => new Response(JSON.stringify({ error: { code, message } }), { status: 400 });
+  const disc = (f, amt) => { const c = f["discounts[0][coupon]"] ? st.coupons.find((x) => x.id === f["discounts[0][coupon]"]) : f["discounts[0][promotion_code]"] ? st.coupons.find((x) => x.id === (st.promos.find((p) => p.id === f["discounts[0][promotion_code]"]) || {}).coupon) : null; return !c ? 0 : c.amount_off ? +c.amount_off : Math.round(amt * (+c.percent_off) / 100); };
   const withProd = (p) => ({ ...p, product: st.products.find((x) => x.id === p.product) });
   let m;
   if (path === "/products" && method === "POST") { const p = { id: id("prod"), name: f.name, active: true, metadata: { jaemi_courses: f["metadata[jaemi_courses]"], jaemi_site: f["metadata[jaemi_site]"] } }; st.products.push(p); return ok(p); }
@@ -73,12 +74,13 @@ export function stripeFetch(url, init = {}) {
     const price = st.prices.find((p) => p.id === f["line_items[0][price]"]);
     if (!price || !price.active) return fail("resource_missing", "No such price or the price is archived.");
     const s = { id: "cs_test_" + (++st.n) + "abcdefghijk", object: "checkout.session", created: Math.floor(Date.now() / 1000), livemode: false, mode: f.mode, payment_intent: f.mode === "subscription" ? null : "pi_" + st.n,
-      amount_subtotal: price.unit_amount, amount_total: price.unit_amount, total_details: { amount_discount: 0, amount_tax: 0 }, currency: price.currency, customer: "cus_" + st.n, url: "https://checkout.stripe.com/pay/x",
-      client_reference_id: f.client_reference_id, customer_email: f.customer_email, metadata: { uid: f["metadata[uid]"], courses: f["metadata[courses]"], product: f["metadata[product]"], site: f["metadata[site]"] }, status: "open", payment_status: "unpaid", f };
+      amount_subtotal: price.unit_amount, amount_total: price.unit_amount - disc(f, price.unit_amount), total_details: { amount_discount: disc(f, price.unit_amount), amount_tax: 0 }, currency: price.currency, customer: "cus_" + st.n, url: "https://checkout.stripe.com/pay/x",
+      client_reference_id: f.client_reference_id, customer_email: f.customer_email, metadata: { uid: f["metadata[uid]"], courses: f["metadata[courses]"], product: f["metadata[product]"], site: f["metadata[site]"], ...(f["metadata[test]"] ? { test: f["metadata[test]"] } : {}), ...(f["metadata[consent]"] ? { consent: f["metadata[consent]"] } : {}), ...Object.fromEntries(["name", "code", "open_url", "lang"].filter((k) => f["metadata[" + k + "]"]).map((k) => [k, f["metadata[" + k + "]"]])) }, status: "open", payment_status: "unpaid", f };
     if (f.mode === "subscription") { const sid = "sub_" + st.n; s.subscription = sid; st.subs[sid] = { id: sid, status: "active", current_period_end: Math.floor(Date.now() / 1000) + 30 * 86400, cancel_at_period_end: false, metadata: { uid: f["subscription_data[metadata][uid]"], courses: f["subscription_data[metadata][courses]"], product: f["subscription_data[metadata][product]"], site: f["subscription_data[metadata][site]"] } }; }
     st.sessions[s.id] = s; return ok(s);
   }
   if (path === "/checkout/sessions") { const g = +u.searchParams.get("created[gte]"), l = +u.searchParams.get("created[lt]"); return ok({ has_more: false, data: Object.values(st.sessions).filter((s) => s.created >= g && s.created < l) }); }
+  if ((m = path.match(/^\/checkout\/sessions\/(cs_\w+)\/expire$/))) { const x = st.sessions[m[1]]; if (x.status === "open") x.status = "expired"; return ok(x); }
   if (path.startsWith("/checkout/sessions/")) return ok(st.sessions[path.split("/").pop()]);
   if (path === "/refunds" && method === "POST") {
     const prev = st.refunds.find((r) => r.idem && r.idem === init.headers["idempotency-key"]); if (prev) return ok(prev);
@@ -96,10 +98,12 @@ export function stripeFetch(url, init = {}) {
     if (method === "DELETE") s.status = "canceled";
     return ok(s);
   }
+  if (path === "/balance") return ok({ object: "balance", livemode: false });
   if (path === "/billing_portal/sessions") return ok({ url: "https://billing.stripe.com/p/session/x", f });
-  if (path === "/coupons") { const c = { id: id("co"), ...f }; st.coupons.push(c); return ok(c); }
+  if (path === "/coupons" && method === "POST") { const c = { ...f, id: f.id || id("co"), amount_off: f.amount_off ? +f.amount_off : undefined, metadata: { jaemi_courses: f["metadata[jaemi_courses]"] } }; st.coupons.push(c); return ok(c); }
+  if ((m = path.match(/^\/coupons\/([\w-]+)$/))) { const c = st.coupons.find((x) => x.id === m[1]); return c ? ok(c) : new Response(JSON.stringify({ error: { code: "resource_missing", message: "No such coupon" } }), { status: 404 }); }
   if (path === "/promotion_codes" && method === "POST") { const p = { id: "promo_" + (++st.n), code: f.code, coupon: f.coupon, active: true, metadata: { jaemi_courses: f["metadata[jaemi_courses]"], jaemi_sites: f["metadata[jaemi_sites]"], note: f["metadata[note]"] || "" }, times_redeemed: 0, max_redemptions: f.max_redemptions ? +f.max_redemptions : null, expires_at: f.expires_at ? +f.expires_at : null }; st.promos.push(p); return ok(p); }
-  if (path === "/promotion_codes") return ok({ data: st.promos.map((p) => ({ ...p, coupon: st.coupons.find((c) => c.id === p.coupon) })) });
+  if (path === "/promotion_codes") { const code = u.searchParams.get("code"); const act = u.searchParams.get("active"); return ok({ data: st.promos.filter((p) => (!code || p.code === code) && (act !== "true" || p.active)).map((p) => ({ ...p, coupon: st.coupons.find((c) => c.id === p.coupon) })) }); }
   if ((m = path.match(/^\/promotion_codes\/(promo_\w+)$/))) { const p = st.promos.find((x) => x.id === m[1]); p.active = f.active !== "false"; return ok(p); }
   return fail("unhandled", "unhandled " + method + " " + path);
 }
@@ -134,7 +138,7 @@ globalThis.fetch = async (url, init) => {
 };
 
 export function makeEnv(extra = {}) {
-  const env = { JPAY: kv(), STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", ADMIN_KEY: "admin-key-for-tests-0123456789", FIREBASE_PROJECT: PROJECT, ANTHROPIC_API_KEY: "sk-ant-test", TURNS_PER_DAY_FREE: "3",
+  const env = { JPAY: kv(), STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", ADMIN_KEY: "admin-key-for-tests-0123456789", FIREBASE_PROJECT: PROJECT, ANTHROPIC_API_KEY: "sk-ant-test", TURNS_PER_DAY_FREE: "3", TERMS_URL: "https://jaemispace.com/education/course-terms/",
     AI: { calls: [], async run(model, input) { this.calls.push({ model, input }); const isReport = !!input.response_format.json_schema.properties.topic; return { response: isReport ? { topic: { grade: "C", why_zh: "a", flags: [] }, conversation: { grade: "C", why_zh: "b", flags: [] }, summary_zh: "s", corrections: [], fixes: [], model_answers: [] } : { say: "Free AI here.", action: "follow_up", relevance: "on_topic", issue: "", asked_examiner: false } }; } },
     ...extra };
   const L = fakeLedger(env); env.LEDGER = L.ns; env._ledger = L;
