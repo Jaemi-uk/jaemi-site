@@ -1,3 +1,4 @@
+import { cacheGet, cachePut } from "./edgecache.js";
 // Lesson helper: POST /v1/lesson/help {course, lesson, ask, lang} -> {en, zh, pattern, tip} or {refuse: true}.
 // A learner types what they want to say (any language, max 200 characters) and gets it back as a short B1 spoken
 // English answer, a translation in their language, the sentence pattern and one tip.
@@ -53,7 +54,7 @@ export async function lessonHelp(env, req, user, b, paid) {
   const lang = typeof b.lang === "string" && /^[a-z]{2}(-[A-Z]{2})?$/.test(b.lang) ? b.lang : "zh-HK";
   const key = "help:" + sha256hex([course, lesson, lang, norm(ask)].join("|"));
   if (injected(ask)) return { refuse: true }; // never sent to the AI, never counted
-  const hit = await env.JPAY.get(key, "json");
+  const hit = await cacheGet(env, key, "json");
   if (hit) return { ...hit, cached: true };
 
   const lim = helpLimits(env);
@@ -76,7 +77,7 @@ export async function lessonHelp(env, req, user, b, paid) {
   const r = out && out.refuse === true ? { refuse: true }
     : { en: clip(out && out.en, 300), zh: clip(out && out.zh, 300), pattern: clip(out && out.pattern, 120), tip: clip(out && out.tip, 200) };
   if (!r.refuse && !r.en) throw fail(503, "help_unavailable", "The helper isn't available just now. Please use the hints in the lesson.");
-  await env.JPAY.put(key, JSON.stringify(r), { expirationTtl: 90 * 86400 });
+  await cachePut(env, key, r, 30 * 86400);
   return r;
 }
 
@@ -113,7 +114,7 @@ export async function lessonCheck(env, req, user, b, paid) {
   const lang = typeof b.lang === "string" && /^[a-z]{2}(-[A-Z]{2})?$/.test(b.lang) ? b.lang : "en";
   const key = "check:" + sha256hex([course, lang, norm(q), norm(said)].join("|"));
   if (injected(said)) return { verdict: "off", missing: "", note: "", injected: true }; // an instruction is not an answer
-  const hit = await env.JPAY.get(key, "json");
+  const hit = await cacheGet(env, key, "json");
   if (hit) return { ...hit, cached: true };
 
   const lim = helpLimits(env), cl = checkLimits(env);
@@ -136,6 +137,6 @@ export async function lessonCheck(env, req, user, b, paid) {
   const v = out && ["ok", "part", "off"].includes(out.verdict) ? out.verdict : null;
   if (!v) throw fail(503, "check_unavailable", "The answer check isn't available just now.");
   const r = { verdict: v, missing: v === "part" ? clip(out.missing, 80) : "", note: v === "ok" ? "" : clip(out.note, 160) };
-  await env.JPAY.put(key, JSON.stringify(r), { expirationTtl: 90 * 86400 });
+  await cachePut(env, key, r, 30 * 86400);
   return r;
 }

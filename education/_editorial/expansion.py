@@ -222,6 +222,16 @@ def update_hub(page,path,topics,claims,baseline,plan):
   match=re.search(r'\bI=(\[.*?\])(?=,cs=)',page,re.S);assert match,'Expected global search index missing'
   index=json.loads(match[1]);index +=[{'t':render(a['locales'][lang]['h1'],lang,claims),'q':plain(render(' '.join([a['locales'][lang]['h1'],a['locales'][lang]['lead'],a['category'].replace('-',' '),a['slug'].replace('-',' '),a['goal']]),lang,claims)).lower()}for a in additions]
   page=page[:match.start(1)]+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+page[match.end(1):]
+  # Grammar School Finder is a tool, not an article: give the hub search its own card + record (23 Dec, Jamie: search could not find it).
+  if not any(r.get('tool')=='grammar-school-finder' for r in index):
+   base='/education/'+('zh/'if zh else'')
+   t='文法學校搜尋器及入學助手'if zh else'Grammar School Finder & Helper'
+   d=('查英格蘭同北愛爾蘭 Grammar 學校名冊，比較大約距離，睇收生例子同時間表。'if zh else'Search grammar schools in England and Northern Ireland, compare approximate distance, and check admissions examples and timelines.')
+   tool_card='<a class="ac expansion-card" href="'+base+'topics/school-and-family/grammar-school-finder/" target="_blank" rel="noopener noreferrer"><div class="ab"><em>'+html.escape(read(DATA/'plan.json')['categories']['school-and-family'][1 if zh else 0])+'</em><b>'+html.escape(t)+'</b><span>'+html.escape(d)+'</span><i>'+('打開工具 →'if zh else'Open the tool →')+'</i></div></a>'
+   page=append_div(page,lambda a:a.get('id')=='sra',tool_card)
+   match=re.search(r'\bI=(\[.*?\])(?=,cs=)',page,re.S);index=json.loads(match[1])
+   index.append({'t':t,'q':(t+' '+d+' grammar school finder helper 11 plus 11+ eleven plus 文法學校 文法中學 選拔中學 升中 school-and-family').lower(),'tool':'grammar-school-finder'})
+   page=page[:match.start(1)]+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+page[match.end(1):]
  else:
   if newcards:page=append_div(page,lambda a:a.get('class')=='grid3',newcards)
   assert '<div class="grid3">'in page,'Expected category guide grid missing'

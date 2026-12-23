@@ -39,6 +39,13 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
  account_version='20261220-current-return'if'/topics/'in path else'20261219-return'
  page=re.sub(r'/member/account\.js\?v=[a-zA-Z0-9_-]+','/member/account.js?v='+account_version,page)
  for correction in json.loads((HERE/'content-overrides.json').read_text()):page=page.replace(correction['old'],correction['new'])
+ # Driving guides promote driving practice, not the Life in the UK course (Jamie 23 Dec). The driving course is not public yet.
+ dm=re.match(r'education/(zh/)?topics/driving/([^/]+)/index\.html$',path)
+ if dm:
+  to='theory-test'if dm[2]=='hazard-perception'else'hazard-perception'
+  base='/education/'+('zh/'if zh else'')+'topics/driving/'+to+'/'
+  label={('theory-test',False):('Free guide','The UK driving theory test, explained →'),('hazard-perception',False):('Free practice','Hazard perception: understand and practise →'),('theory-test',True):('免費指南','英國駕駛理論試全攻略 →'),('hazard-perception',True):('免費練習','危險感知：睇明發展，再練判斷 →')}[(to,zh)]
+  page=re.sub(r'<a class="crs" href="/education/(?:zh/)?life-in-the-uk/">.*?</a>','<a class="crs" href="'+base+'"><span aria-hidden="true">🚗</span><b>'+label[0]+'</b>'+label[1]+'</a>',page,count=1,flags=re.S)
  if path in ('education/index.html','education/zh/index.html'):
   # Platform first; course-specific facts stay with their named course.
   page=re.sub(r'<h1>.*?</h1>','<h1><span data-l="zh">學識新技能，<br>搵到你嘅下一步。</span><span data-l="en">Learn new skills.<br>Find your next step.</span></h1>',page,count=1,flags=re.S)
