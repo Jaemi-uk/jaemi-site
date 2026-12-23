@@ -32,7 +32,8 @@ export const CLOSE = {
 };
 export const ALL_LINES = [...Object.values(OPEN), ...Object.values(FOLLOW), ...Object.values(CLOSE)];
 const list = (o) => Object.entries(o).map(([k, v]) => `${k} "${v}"`).join("; ");
-export const LINE_MENU = `Openers (open): ${list(OPEN)}.\nFollow-up questions (line): ${list(FOLLOW)}.\nClosing lines (line): ${list(CLOSE)}.`;
+const CLOSE_MENU = Object.fromEntries(Object.entries(CLOSE).filter(([k]) => k !== "c3")); // examiners don't invite questions (Trinity G5 guide)
+export const LINE_MENU = `Openers (open): ${list(OPEN)}.\nFollow-up questions (line): ${list(FOLLOW)}.\nClosing lines (line): ${list(CLOSE_MENU)}.`;
 
 // The last question the examiner asked (its last sentence ending in "?"), to ask it again word for word.
 export function lastQuestion(hist, fallback) {
@@ -46,10 +47,30 @@ export function lastQuestion(hist, fallback) {
 // Builds what the examiner says from the AI's choices: opener + own words + line. Old-style answers with "say" pass through.
 export function composeSay(out, b, hist) {
   if (!out || typeof out !== "object" || !("line" in out || "open" in out)) return out;
+  const ending = out.action === "end_phase" || out.action === "end_exam";
+  const exLines = hist.filter((h) => h.r === "e").map((h) => String(h.t));
+  const lastEx = exLines[exLines.length - 1] || "";
+  let open = OPEN[out.open] || "";
+  // Never the same opener twice in a row.
+  if (open && lastEx.startsWith(open)) open = "";
   const own = String(out.own || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 25).join(" ");
-  const line = out.line === "planned" ? String(b.next || "").trim() : out.line === "last" ? lastQuestion(hist, b.next) : FOLLOW[out.line] || CLOSE[out.line] || "";
-  const parts = [OPEN[out.open] || "", own, line].filter(Boolean);
-  const say = parts.join(" ") || "Could you tell me a bit more?";
-  const { open, own: _o, line: _l, ...rest } = out;
-  return { ...rest, say };
+  let lineId = out.line === "c3" ? "planned" : out.line;
+  // A recorded follow-up already asked in this exam is replaced by the planned question (no repeats).
+  if (FOLLOW[lineId] && exLines.some((t) => t.includes(FOLLOW[lineId])) && b.next) lineId = "planned";
+  let line = lineId === "planned" ? String(b.next || "").trim() : lineId === "last" ? lastQuestion(hist, b.next) : FOLLOW[lineId] || CLOSE[lineId] || "";
+  let asked = lineId === "planned" && line ? "planned" : lineId === "last" ? "last" : FOLLOW[lineId] ? "follow" : "";
+  // Every turn that doesn't close the phase or exam ends with a question, so the candidate is never left waiting.
+  if (!ending && !/\?\s*$/.test([own, line].filter(Boolean).join(" "))) {
+    if (b.next) { line = String(b.next).trim(); asked = "planned"; }
+    else if (!line) { line = lastQuestion(hist, "") || FOLLOW.f32; asked = line === FOLLOW.f32 ? "follow" : "last"; }
+  }
+  if (!asked && /\?\s*$/.test(own)) asked = "own";
+  // Answering the candidate's question with only an opener ("Thank you.") is not an answer.
+  if (out.action === "answered_question" && !own) open = OPEN.o32;
+  const parts = [open, own, line].filter(Boolean);
+  let say = parts.join(" ") || (ending ? OPEN.o4 : "Could you tell me a bit more?");
+  // The same whole turn twice in a row sounds broken: drop the opener, or ask the planned question instead.
+  if (say === lastEx && !ending) say = (b.next && !lastEx.includes(String(b.next).trim()) ? String(b.next).trim() : [own, line].filter(Boolean).join(" ")) || say;
+  const { open: _p, own: _o, line: _l, ...rest } = out;
+  return { ...rest, say, asked };
 }
