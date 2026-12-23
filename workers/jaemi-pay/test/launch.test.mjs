@@ -108,3 +108,12 @@ test("private preview: only listed members can see and buy; everyone else sees i
   assert.match(open.body.steps.find((x) => x.step === "offer").detail, /open to everyone/);
   assert.equal((await c3("GET", "/v1/offer/b1")).body.mode, "paid");
 });
+
+test("launch refuses to reuse a code that covers more than the course, or ends at another time the same day", async () => {
+  await A("POST", "/v1/admin/promos", { code: "ALLSITE9", percent_off: 25, expires_at: "2099-03-01" });
+  const r1 = await A("POST", "/v1/admin/launch", { ...B1, promo: { code: "ALLSITE9", percent_off: 25, expires_at: "2099-03-01" } });
+  assert.equal(r1.status, 409); assert.match(r1.body.message, /covers every course/);
+  await A("POST", "/v1/admin/promos", { code: "B1NOON", percent_off: 25, courses: ["b1"], expires_at: "2099-03-01T12:00:00Z" });
+  const r2 = await A("POST", "/v1/admin/launch", { ...B1, promo: { code: "B1NOON", percent_off: 25, expires_at: "2099-03-01T23:59:00Z" } });
+  assert.equal(r2.status, 409); assert.match(r2.body.message, /ends/);
+});

@@ -402,6 +402,9 @@ async function migrateLegacy(env, actor = "system") {
 
 /* ---------------- people and access ---------------- */
 
+// Reviewers (the reviewer tick, or the hashed address in REVIEWER_EMAIL_SHA256) can open these courses' paid
+// lessons without a grant. Not B1: Jamie tests buying B1, so B1 stays a normal grant that /uat/fresh can remove.
+const reviewerCourses = (env) => String(env.REVIEWER_COURSES || "").split(",").map((x) => x.trim()).filter((x) => COURSE_RE.test(x));
 async function me(env, user) {
   await migrateLegacy(env);
   const a = await ledger(env).seen({ uid: user.uid, email: user.email, verified: user.verified });
@@ -410,13 +413,14 @@ async function me(env, user) {
     if (String(env.REVIEWER_EMAIL_SHA256).split(",").map((x) => x.trim()).includes(h)) await ledger(env).seedReviewer({ uid: user.uid, email: user.email, hash: h.slice(0, 16) });
   }
   const reviewer = await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified });
+  if (reviewer) for (const c of reviewerCourses(env)) if (!a.courses[c] && !a.all) a.courses[c] = { source: "reviewer", expires: null };
   return { uid: user.uid, email: user.email || null, verified: !!user.verified, reviewer, flags: reviewer ? ["reviewer"] : [], waiting_for_email_confirm: a.waiting || [], courses: Object.fromEntries(Object.keys(a.courses).map((k) => [k, true])), all: a.all,
     access: a.courses, beta: Object.fromEntries(Object.entries(a.courses).filter(([, v]) => String(v.source).startsWith("beta:")).map(([k, v]) => [k, v.expires])) };
 }
 
 async function content(env, user, course, file) {
   if (!COURSE_RE.test(course) || !FILE_RE.test(file) || file.includes("..")) throw err(400, "bad_path", "Bad file name.");
-  if (!(await ledger(env).has({ uid: user.uid, course }))) return json({ error: "not_purchased", course, message: "This lesson is part of the paid course." }, 402);
+  if (!(await ledger(env).has({ uid: user.uid, course })) && !(reviewerCourses(env).includes(course) && (await ledger(env).isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified })))) return json({ error: "not_purchased", course, message: "This lesson is part of the paid course." }, 402);
   const v = await env.JPAY.getWithMetadata("c:" + course + "/" + file, "arrayBuffer");
   if (!v.value) throw err(404, "not_found", "No such lesson file.");
   return new Response(v.value, { headers: { "content-type": (v.metadata && v.metadata.type) || typeFor(file), "cache-control": "private, no-store" } });
@@ -1231,8 +1235,10 @@ async function launchCourse(env, L, b, act) {
     const wantDisc = pct ? pct + "%" : fmtMoney(off, "gbp"), wantEnd = b.promo.expires_at ? String(b.promo.expires_at).slice(0, 10) : null;
     if (have) {
       // An existing code is only reused when it is exactly the same offer; anything else needs a new code name.
-      const covers = have.covers === "*" || splitCourses(have.covers).includes(course);
-      const diff = [have.discount !== wantDisc && `discount ${have.discount} (wanted ${wantDisc})`, !covers && `covers ${have.covers}`, (have.expires_at ? have.expires_at.slice(0, 10) : null) !== wantEnd && `ends ${have.expires_at ? have.expires_at.slice(0, 10) : "never"} (wanted ${wantEnd || "never"})`, have.max && `limited to ${have.max} uses`, have.first_time_only && "first-time buyers only"].filter(Boolean);
+      // Exactly this one course (a site-wide or several-course code is a different offer), and the same end time to the second.
+      const hc = have.covers === "*" ? ["*"] : splitCourses(have.covers), covers = hc.length === 1 && hc[0] === course && (!have.sites || have.sites === "*");
+      const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(String(b.promo.expires_at || "")), endT = (x) => (x ? (dateOnly ? String(x).slice(0, 10) : Math.floor(Date.parse(x) / 1000)) : null);
+      const diff = [have.discount !== wantDisc && `discount ${have.discount} (wanted ${wantDisc})`, !covers && `covers ${have.covers === "*" ? "every course" : have.covers} (wanted only ${course})`, endT(have.expires_at) !== endT(b.promo.expires_at) && `ends ${have.expires_at ? have.expires_at.slice(0, 10) : "never"} (wanted ${wantEnd || "never"})`, have.max && `limited to ${have.max} uses`, have.first_time_only && "first-time buyers only"].filter(Boolean);
       if (diff.length) throw err(409, "code_differs", `${code} already exists with a different offer: ${diff.join(", ")}. Nothing was changed. Use another code name, or switch the old code off first.`);
     }
     promoPlan = { code, have, pct, off };
