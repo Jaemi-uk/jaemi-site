@@ -382,6 +382,28 @@ function unMock(){document.body.classList.remove('mocking','fs');if(fsEl())try{(
 ['fullscreenchange','webkitfullscreenchange'].forEach(e=>document.addEventListener(e,()=>{document.body.classList.toggle('fs',!!fsEl()&&document.body.classList.contains('mocking'));fitMock()}));
 addEventListener('resize',()=>document.body.classList.contains('mocking')&&fitMock());
 /* Settings any time (Jaemi 21 Dec): mic check + mic choice + teacher + language, in a sheet over the page so nobody loses their place. */
+/* Every question the mock can ask on this subject (the examiner pool, all recorded), each with how to start the answer.
+   Jaemi 21 Dec: the lessons must cover everything the mock can ask. */
+const QHOW=[
+ [/^(have|has) you (ever|been|tried|had|seen|got|taught|made|organised|given|worked|watched|travelled|used|heard|cooked)|how long have|\bsince\b|\byet\b|you've ever|you've been/i,'l1','Yes, I have. I … last year. / No, I haven\'t, but I\'d like to.','用現在完成式：Yes, I have / No, I haven\'t，再講一件真事。','Present perfect: Yes, I have / No, I haven\'t, then one true detail.'],
+ [/\b(did|was|were)\b|\blast\b|yesterday|when you were|\bago\b|this year\?/i,'l2','Last … I went / I watched / I had …','講過去：用過去式（went / had / watched），講幾時、同邊個、覺得點。','Past: use the past tense (went / had / watched); say when, who with, how it was.'],
+ [/\bwill\b|going to|\bnext\b|future|would you like/i,'l3','I\'m going to … / I think I\'ll … / I\'d like to …','講將來：I\'m going to… 或者 I think I\'ll…，加一個原因。','Future: I\'m going to… or I think I\'ll…, plus a reason.'],
+ [/prefer|rather|\bor\b.*\?|which is|better|\bthink\b|reckon|your take|\bwhy\b|a good idea|too expensive/i,'l4','I prefer … because … / I think … because …','講意見同喜好：I prefer… / I think…，一定要加 because。','Opinion or preference: I prefer… / I think…, always add because.'],
+ [/how (much|many|often|long does)|a lot of/i,'l5','Quite often, about twice a week. / Not very much.','講數量同次數：a lot of / a few / about twice a week。','Quantity and how often: a lot of / a few / about twice a week.'],
+];
+function qHow(q){for(const [re,l,start,zh,en] of QHOW)if(re.test(q))return {l,start,zh,en};if(/^(is|are|do|does|can|could|was)\b/i.test(q))return {l:'l4',start:'Yes, it is, because … / No, not really, because …',zh:'是非題：先答 Yes / No，再一定要加 because 同一個例子，唔好淨係答一個字。',en:'Yes/no question: answer Yes or No, then always add because and an example. Never just one word.'};return {l:null,start:'I usually … because …',zh:'用現在式講你平時點：I usually…，再加 because 同一個例子。',en:'Present simple for what you usually do: I usually…, then because and an example.'}}
+function bankSheet(cid){const pool=(window.POOL||{})[cid]||[];if(!pool.length)return;document.querySelectorAll('.sheet.bank').forEach(x=>x.remove());
+ const sh=document.createElement('div');sh.className='sheet bank';const w=SET.ex||'m';
+ sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Exam questions"><h3 style="margin-top:0">📋 ${ZH?`考官可能問嘅 ${pool.length} 條問題`:`All ${pool.length} questions the examiner may ask`}</h3>
+ <p class="${ZH?'zh':'en'}" style="font-size:14px">${ZH?'真試同模擬試都喺呢度揀題。撳 🔊 聽考官點問，再用提示試下大聲答。':'The mock picks from these. Tap 🔊 to hear the question, then try answering out loud with the hint.'}</p>
+ ${pool.map((it,n)=>{const h=qHow(it[2]||it[0]);const L=h.l&&LESSONS.find(x=>x.id===h.l);return `<div class="bq" style="border-top:1px solid var(--line);padding:10px 0">
+  <div style="display:flex;gap:8px;align-items:flex-start"><button class="sec" data-q="${n}" aria-label="Play" style="flex:none;padding:6px 10px">🔊</button><div><p style="margin:0;font-size:17px;font-weight:700;line-height:1.35">${esc(it[0])}</p>
+  ${it[2]?`<p class="mute" style="margin:2px 0 0;font-size:14px">${ZH?'簡單講法：':'Simpler: '}${esc(it[2])}</p>`:''}${ZH&&it[1]?`<p class="zh" style="margin:2px 0 0">${esc(it[1])}</p>`:''}
+  <p class="${ZH?'zh':'en'}" style="margin:4px 0 0;font-size:14px">💡 ${esc(ZH?h.zh:h.en)}<br><span style="font-size:15px;color:var(--blue);font-weight:600" lang="en">${esc(h.start)}</span>${L?` · <a href="#${L.id}">${ZH?'溫習':'Review'}：${esc(L.t)}</a>`:''}</p></div></div></div>`}).join('')}
+ <div class="row" data-stay style="margin-top:12px"><button id="bclose">✓ ${ZH?'返去':'Back'}</button></div></div>`;
+ document.body.appendChild(sh);const end=()=>{sh.remove();removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')end()};addEventListener('keydown',k);
+ sh.onclick=e=>{if(e.target===sh||e.target.closest('a'))return end();const b=e.target.closest('[data-q]');if(b)say(pool[+b.dataset.q][0],w)};sh.querySelector('#bclose').onclick=end}
+window.__bankSheet=bankSheet;window.__qHow=qHow;
 function settingsSheet(o={}){document.querySelectorAll('.sheet.set').forEach(x=>x.remove());const sh=document.createElement('div');sh.className='sheet set';
  const ua=navigator.userAgent,isSaf=/Safari\//.test(ua)&&!/Chrome\//.test(ua);
  sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Settings"><h3 style="margin-top:0">⚙️ 咪同設定</h3>
@@ -542,13 +564,13 @@ function lesson(L){
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
-  <div class="steps">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div><div class="howrow"><button class="sec lback" type="button" ${atStart()?'disabled':''}>‹ 上一題</button><button class="sec lset" type="button">⚙️ 咪同設定</button><button class="sec howsay" type="button">🙋 點用英文講？</button></div>`;
+  <div class="steps">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div><div class="howrow"><button class="sec lback" type="button" ${atStart()?'disabled':''}>‹ 上一題</button><button class="sec lset" type="button">⚙️ 咪同設定</button><button class="sec howsay" type="button">🙋 點用英文講？</button>${(window.POOL||{})[L.id]?`<button class="sec qbank" type="button">📋 ${ZH?'全部考試問題':'All exam questions'}</button>`:''}</div>`;
  /* "How do I say this in English?" helper (Jaemi 21 Dec): signed-in learners, server-capped (Jaemi Pay /lesson/help, Haiku, cached).
     On any limit or error it falls back to this lesson's own patterns. */
  window.__micHelp=()=>settingsSheet();
  const atStart=()=>queue?true:(stage===1&&idx===0&&(!L.teach||!taught));
  function back(){if(atStart())return;if(stage===1&&idx===0){taught=false;skipTeach=false;show();return}if(idx>0)idx--;else{stage--;idx=items[stage].length-1}autoMic=false;show()}
- app.onclick=e=>{if(e.target.closest('.howsay'))helpSheet();else if(e.target.closest('.lset'))settingsSheet();else if(e.target.closest('.lback'))back()};
+ app.onclick=e=>{if(e.target.closest('.qbank'))bankSheet(L.id);else if(e.target.closest('.howsay'))helpSheet();else if(e.target.closest('.lset'))settingsSheet();else if(e.target.closest('.lback'))back()};
  function helpSheet(){const sh=document.createElement('div');sh.className='sheet';
   const pats=[...new Set([...L.qa,...(L.own||[])].map(x=>x.pat).filter(Boolean))];
   const fallback=msg=>`<div class="fb">${msg}</div>${pats.length?`<div class="mute" style="margin-top:8px">今課嘅句式：</div>${pats.map(x=>`<p class="en pat">${esc(x)}</p>`).join('')}`:''}`;
@@ -715,6 +737,7 @@ function lesson(L){
   app.innerHTML=head().replace(/class="(on|)"/g,'class="done"')+`<div class="card"><h2>做完：${esc(L.t)}</h2>
   ${avg!==null?`<p>今次平均分：<span class="score">${avg}%</span> ${avg>=70?'<span class="tag g">過關</span>':'<span class="tag y">再練多次</span>'}</p>`:''}
   ${skipped.length?jam(`你今日有 <b>${skipped.length} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>唔練習係學唔識㗎</b>，考試嗰陣會講唔出。方便嘅時候返嚟講埋佢，好快咋！`)+(canMic()?`<div class="row"><button id="redo">而家講埋未練嗰 ${skipped.length} 題 ▶</button></div>`:''):avg!==null&&avg<70?jam('未夠 70% 唔緊要，再練一次一定好啲。我會陪你練到識為止！'):jam('好叻！今日全部都開口講咗。聽日再講多次，會記得更牢。')}
+  ${(window.POOL||{})[L.id]?`<div class="row" data-stay><button class="sec qbank" type="button">📋 ${ZH?`溫埋考官可能問嘅 ${window.POOL[L.id].length} 條問題`:`Practise all ${window.POOL[L.id].length} questions the examiner may ask`}</button></div>`:''}
   <div class="row">${nx?`<a class="btn" href="#${nx.id}">下一課：${esc(nx.t)} ▶</a>`:'<a class="btn" href="#topic">下一步：準備 Topic ▶</a>'}<button class="sec" id="again">由頭再練</button><a class="btn sec" href="#home">返課程</a></div></div>`;
   const r=$('#redo');if(r)r.onclick=()=>{quiet=false;queue=[...skipped];skipped=[];next()};
   $('#again').onclick=()=>lesson(L);scrollTo(0,0);
@@ -878,7 +901,7 @@ function mockRun(){
  tp.forEach((p,k)=>plan.push({part:1,q:k%2===1&&tq.length?tq.pop():pick(TQ).replace('{p}',lc(p)).replace('{o}',p)}));
  plan.push({part:1,end:true,prompt:F.prompt});
  plan.push({part:2,say:`Thank you. Now let's talk about something different. First, ${pair[0].t.toLowerCase()}.`,intro:true});
- pair.forEach((s,si)=>{const pool=freshPick(subjectPool(s.id),3,{hard:fk==='fast'&&si===1});if(si===1)plan.push({part:2,say:`Now let's talk about ${s.t.toLowerCase()}.`,intro:true});pool.forEach(x=>plan.push({part:2,q:x.q,plain:x.plain||undefined,sub:s.id}))});
+ pair.forEach((s,si)=>{const pool=freshPick(subjectPool(s.id),5,{hard:fk==='fast'&&si===1});if(si===1)plan.push({part:2,say:`Now let's talk about ${s.t.toLowerCase()}.`,intro:true});pool.forEach(x=>plan.push({part:2,q:x.q,plain:x.plain||undefined,sub:s.id}))});
  hards.forEach(h=>{const pos=plan.findIndex((x,i)=>i>plan.length/2&&x.q);plan.splice(pos>0?pos:plan.length-1,0,{part:2,q:h[0],plain:h[1]})});
  plan.push({part:2,end:true,prompt:F.prompt});
  const log=[],asked={1:false,2:false};let i=0,t0=Date.now(),timer=0;
@@ -920,12 +943,16 @@ function mockRun(){
    if(at!==undefined&&nAns>=at&&(cur.part===2||remindPart[1]<1||reminds<2)){reminds++;remindPart[cur.part]++;plan.splice(i,0,{part:cur.part,q:"Is there anything you'd like to ask me?",remind:reminds});cur=plan[i]}}
   hint(!!cur.remind);
   if(cur.part===2&&!cur.t0Set){cur.t0Set=1;if(!plan.slice(0,i).some(x=>x.part===2&&x.q))phaseT0=Date.now()}
+  /* Both Conversation subjects get time (Jamie 22 Dec): after half of Part 2, move on to the second subject. */
+  if(cur.part===2&&cur.sub&&pair[1]&&cur.sub===pair[0].id&&phaseT0&&Date.now()-phaseT0>=(T_ALL-T_P1)/2*1000){const k=plan.findIndex((x,n)=>n>i&&x.intro&&plan[n+1]&&plan[n+1].sub===pair[1].id);if(k>0){i=k;step();return}}
   const openMic=en=>{if(en)mic.disabled=false;mic.textContent='🎤 回答';mic.onclick=()=>listen(mic,out,heardAns,'🎤 回答')};
   if(cur.aiAsked){openMic(true);return}
   examinerSays(cur.q);openMic();
  };
  /* ---- AI examiner: reacts to what the learner really said ---- */
- const nextQIdx=()=>{for(let j=i+1;j<plan.length;j++){if(plan[j].part!==cur.part)return -1;if(plan[j].q)return j}return -1};
+ const switchDue=()=>cur&&cur.part===2&&pair[1]&&cur.sub===pair[0].id&&Date.now()-phaseT0>=(T_ALL-T_P1)/2*1000;
+ /* Next planned question in this part; stops at a subject change so the examiner says "Now let's talk about…" first. */
+ const nextQIdx=()=>{const sw=switchDue();if(cur.part===1&&Date.now()-t0>=T_P1*1000)return -1;for(let j=i+1;j<plan.length;j++){const x=plan[j];if(x.part!==cur.part||x.intro)return -1;if(sw&&x.sub===pair[0].id)continue;if(x.q)return j}return -1};
  const aiTurn=(t,conf)=>{const part=cur.part,j=nextQIdx();hist.push({r:'c',p:part,t});
   const sub=part===2&&cur.sub?(LESSONS.find(l=>l.id===cur.sub)||{}).t:'';
   out.textContent='我聽到：'+t+'　…考官諗緊';
@@ -938,11 +965,11 @@ function mockRun(){
    if(a==='warn')warnings++;
    if(a==='end_exam'){examinerSays(r.say,()=>done(false,'ended'));return}
    if(a==='end_phase'){const k=plan.findIndex((x,n)=>n>i&&x.part!==part);examinerSays(r.say,()=>{i=k<0?plan.length:k;step()});return}
-   fcount=a==='next_question'?0:fcount+1;
-   if(a==='next_question'||(fcount>=3&&a!=='warn')){fcount=0;if(j<0){examinerSays(r.say,()=>{i=plan.findIndex((x,n)=>n>i&&x.end);if(i<0)i=plan.length;step()});return}
-    i=j;cur=plan[i];cur.aiAsked=true;examinerSays(r.say,()=>{busy=false;step()});return}
    /* Time is up: no new question after 0:00, go straight to the closing line (Jamie 22 Dec). */
    if(left()<=0){examinerSays("Thank you. That's the end of the test.",()=>done(false,'time'));return}
+   fcount=a==='next_question'?0:fcount+1;
+   if(a==='next_question'||(fcount>=3&&a!=='warn')){fcount=0;if(j<0){examinerSays(r.say,()=>{i=plan.findIndex((x,n)=>n>i&&(x.end||(x.intro&&x.part===part)));if(i<0)i=plan.length;step()});return}
+    i=j;cur=plan[i];cur.aiAsked=true;examinerSays(r.say,()=>{busy=false;step()});return}
    cur.q=r.say;examinerSays(r.say,()=>{busy=false;mic.disabled=false});
   }).catch(e=>{const c=e&&e.code||'';
    /* The AI declined to answer: almost always an unsuitable answer, so it goes through the same warning rule. */
