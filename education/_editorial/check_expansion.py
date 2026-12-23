@@ -103,5 +103,5 @@ for lang in ['en','zh']:
 for lang in ['en','zh']:
  p=ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/index.html');s=p.read_text();m=re.search(r'\bI=(\[.*?\])(?=,cs=)',s,re.S);assert m;records=json.loads(m[1]);assert len(records)==97 and sum(r.get('tool')=='grammar-school-finder' for r in records)==1,'Search index must contain all96articleintents plus the Grammar School Finder tool'
  assert all(any(a['slug'].replace('-',' ')in r['q']for r in records)for a in topics)
- assert ('96 篇指南 · 7 個專題 · 免費閱讀'if lang=='zh'else'96 guides · 7 topics · free to read')in plain(s),'Visible global hub count is stale'
+ assert not re.search(r'\d+\s*(?:free )?guides|\d+\s*篇',plain(re.sub(r'<(script|style)\b.*?</\1>','',s,flags=re.S))) and 'data-last-updated=' not in s,'Hub must not show a guide count or a hub-wide update date'
 print('EXPANSION GATES OK: exact108+106=214URLs;192articlepages/96intents;7categories>=10;author/claim/locale/schema/2hubinlinks+3bodyoutlinks/search/llms')
