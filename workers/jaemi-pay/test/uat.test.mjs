@@ -385,3 +385,39 @@ test("sandbox webhook alone fulfils a test order (no return page); the same even
   const bad = await sign({ ...ev, id: "evt_wh_3" }); bad.headers["stripe-signature"] = bad.headers["stripe-signature"].replace(/v1=./, "v1=0");
   assert.equal((await call("POST", "/v1/webhook", bad)).status, 400);
 });
+
+test("thank-you email: no welcome if the course was taken away or the payment disputed before the retry", async () => {
+  const { retryMail } = await import("../src/index.js");
+  let up = false; const sent = [], prev = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { if (!String(url).startsWith("https://api.resend.com/")) return prev(url, init); if (!up) throw new TypeError("fetch failed"); sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: "em" }), { status: 200 }); };
+  try {
+    const env = makeEnv({ ...UAT, RESEND_API_KEY: "re_x", MAIL_FROM: "x <a@b.c>" }), call = caller(env);
+    const buy1 = async (uid) => { const t = await token(uid, "owner@example.com"); const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+      const s = st.sessions[r.body.session]; s.customer_details = { email: uid + "@example.com" }; await pay(call, t, s); return s; };
+    const a = await buy1("rk1"), b = await buy1("dp1"), c = await buy1("ok1");
+    assert.ok((await call("POST", "/v1/admin/revoke", { auth: env.ADMIN_KEY, json: { uid: "rk1", courses: ["b1"], note: "test" } })).status < 300);
+    env._ledger.db.prepare("UPDATE orders SET dispute = 'dp_1' WHERE id = ?").run(b.id);
+    up = true; await retryMail(env);
+    assert.deepEqual(sent.map((m) => m.to[0]), ["ok1@example.com"], "only the one who can open the course");
+    const why = (id) => JSON.parse(env._ledger.db.prepare("SELECT data FROM events WHERE type = 'email.skipped' AND target = ?").get(id).data).reason;
+    assert.equal(why(a.id), "no_access"); assert.equal(why(b.id), "disputed");
+    assert.equal(await env.JPAY.get("mailq:" + a.id), null); assert.equal(await env.JPAY.get("mailq:" + b.id), null);
+  } finally { globalThis.fetch = prev; }
+});
+
+test("live sales wait for a checked confirmation email (SALES_NEED_EMAIL); sandbox tests and free enrolments are not affected", async () => {
+  const live = makeEnv({ TERMS_URL: "https://jaemispace.com/education/course-terms/", SALES_NEED_EMAIL: "true" }), call = caller(live);
+  await call("POST", "/v1/admin/products", { auth: live.ADMIN_KEY, json: { lookup_key: "course_b1", name: "B1", courses: ["b1"], amount: 1999 } });
+  const t = await token("ls1", "ls@example.com");
+  const co = (c) => c("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: RET } });
+  const r1 = await co(call); assert.equal(r1.status, 503); assert.equal(r1.body.error, "email_needed");
+  live.RESEND_API_KEY = "re_x"; live.MAIL_FROM = "x <a@b.c>";
+  assert.equal((await co(call)).body.error, "email_needed", "set up but not yet seen arriving");
+  live.MAIL_VERIFIED = "2026-12-24";
+  assert.equal((await co(call)).status, 200, "on sale once checked");
+  assert.equal((await caller(live)("GET", "/v1")).body.setup.thank_you_email_verified, true);
+  // sandbox (UAT) buying still works without email
+  const uat = makeEnv({ ...UAT, SALES_NEED_EMAIL: "true" }), cu = caller(uat), tu = await token("ls2", "owner@example.com");
+  const e = await cu("POST", "/v1/enrol", { auth: tu, json: { course: "b1", return: RET, consent: "c3-2026-12" } });
+  assert.ok(e.body.checkout_url, JSON.stringify(e.body));
+});

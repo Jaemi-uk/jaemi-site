@@ -401,7 +401,7 @@ function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: /^(sk|rk)_(test|live)_/.test(sk), stripe_key_kind: sk ? sk.split("_")[0] : null, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
     admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
-    stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), stripe_test_webhook: !!env.STRIPE_TEST_WEBHOOK_SECRET, uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, thank_you_email: !!(env.RESEND_API_KEY && env.MAIL_FROM), report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
+    stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), stripe_test_webhook: !!env.STRIPE_TEST_WEBHOOK_SECRET, uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, thank_you_email: !!(env.RESEND_API_KEY && env.MAIL_FROM), thank_you_email_verified: !!String(env.MAIL_VERIFIED || "").trim(), live_sales_need_email: env.SALES_NEED_EMAIL === "true", report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
 
 /* ---------------- old KV records -> ledger (runs once, automatically) ---------------- */
@@ -564,6 +564,10 @@ async function checkout(env, user, b) {
   // order confirmation repeats both on a durable medium (the emailed paid invoice, see consentConfirmation).
   const days = refundDays(env), c = consentText(env, b.lang, days);
   if (!sub && !env.TERMS_URL) throw err(503, "terms_needed", "Sales are paused until the course terms are published.");
+  // Real sales wait until the confirmation email has been set up and seen arriving (Jamie 23 Dec): MAIL_VERIFIED
+  // is set to the date of that check. Test-mode (sandbox) checkouts and free enrolments are not affected.
+  if (!sub && !env.__stripeTest && env.SALES_NEED_EMAIL === "true" && !(env.RESEND_API_KEY && env.MAIL_FROM && String(env.MAIL_VERIFIED || "").trim()))
+    throw err(503, "email_needed", b.lang === "zh" ? "暫時未開始發售。" : "Sales haven't started yet.");
   if (env.TERMS_URL && b.consent !== undefined) {
     // Ticked on our own enrol sheet just before this (the sheet shows the same words); Stripe repeats them by the Pay button.
     // c3: no tick box (Jaemi 23 Dec). Pressing "Pay and start now" with the line shown right under it is the request.
@@ -782,14 +786,22 @@ async function applySession(env, s, via = "stripe") {
 // The thank-you email, once per new one-off order (applySession only gets here when the order was just created).
 async function thankYou(env, s, via) {
   const md = s.metadata || {}, to = (s.customer_details && s.customer_details.email) || s.customer_email;
-  if (!to || !env.JPAY || !env.RESEND_API_KEY) return;
+  if (!to || !env.JPAY) return;
+  // No email service yet: a real order's welcome waits in the queue (sent by the daily retry once it is set up);
+  // test orders are not queued, so old sandbox orders don't email anyone later.
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM) { if (md.test !== "true") await env.JPAY.put("mailq:" + s.id, JSON.stringify({ id: s.id, at: Date.now() }), { expirationTtl: 7 * 86400 }); return; }
   if (await env.JPAY.get("mailed:" + s.id)) return;
   // confirm and the webhook can arrive together: only one may send (a claim in the ledger, which is atomic), and
   // Resend's Idempotency-Key makes a repeat within 24 hours a no-op even if the claim has expired.
   const L = ledger(env), claim = "mail:" + s.id;
   // Never a welcome after a refund: the order must still be live in the ledger when we send (retries included).
   const od = (await L.order({ id: s.id })).order;
-  if (od && od.status === "refunded") { await env.JPAY.delete("mailq:" + s.id); await L.log({ actor: via, type: "email.skipped", target: s.id, data: { reason: "refunded" } }); return; }
+  // Nor to someone who can't open the course: refunded, disputed, or the access was taken away before we sent.
+  let why = null;
+  if (od && od.status === "refunded") why = "refunded";
+  else if (od && (od.dispute || od.status === "disputed")) why = "disputed";
+  else if (od) { const acc = await L.access({ uid: od.uid }); if (!splitCourses(od.courses).every((c) => acc.all || acc.courses[c])) why = "no_access"; }
+  if (why) { await env.JPAY.delete("mailq:" + s.id); await L.log({ actor: via, type: "email.skipped", target: s.id, data: { reason: why } }); return; }
   if (!(await L.take({ key: claim, limit: 1, ttl_s: 600 })).ok) return;
   // Queue the retry first, so a send that never finishes (network, timeout, the request ending) is tried again by
   // the daily cron; a send that goes through clears it.
