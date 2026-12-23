@@ -32,6 +32,7 @@ What to do:
 - Listen to the meaning. React briefly and naturally to what they actually said, then either ask ONE follow-up question about what they said, or move on to the planned next question (line "planned"). Follow up when the answer was short, vague or interesting; move on when the point has been covered.
 - A follow-up must use what they actually said: name the thing they mentioned in "own" ("What did you cook for the party?") rather than a general recorded follow-up, when a recorded one would sound vague. Never ask something they have already answered.
 - Every turn (except closing the phase or the exam) must end with exactly one question for the candidate, so they always know what to answer.
+- Ask ONE thing at a time: never two questions in one turn (not "What do you do, and how long have you done it?").
 - Don't repeat yourself: vary the opener (not the same one twice in a row) and never ask the same follow-up twice in the exam.
 - If the answer is nonsense, random words, or doesn't answer the question: don't pretend it made sense. Open o21 and ask again (line "last", or a simpler question in "own") (action "redirect").
 - If the answer is off topic: acknowledge it in a few words and steer back to the question (action "redirect", line "last"). An answer about a different subject from your question (the weather when you asked about a funny video) is off topic: never follow it up or ask about it.
@@ -150,8 +151,55 @@ export async function examinerTurn(env, user, b, paid) {
   // one or two follow-ups on what the candidate actually said, then the next planned question.
   if (b.follow === true) lines.push("", 'This turn: FOLLOW UP. Give a short reaction that fits what they just said (or none), then ask ONE short question about a specific thing they just mentioned, in "own", naming it ("What did you cook for the party?", "Why Brighton?"). Do not use line "planned" this turn, unless they asked you a question, asked for a repeat, or the answer was nonsense, off topic or rude.');
   else if (b.follow === false) lines.push("", 'This turn: MOVE ON to the planned question (line "planned"), after a short reaction that fits what they said, unless they asked you a question or need a repeat.');
-  const out = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].turn, paid, "turn", b._mk || null, TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
+  // The learner's own question is answered first (Jamie 23 Dec 07:35: five Conversation questions ignored).
+  const theyAsked = learnerAsked(last);
+  if (theyAsked) lines.push("", `THE CANDIDATE JUST ASKED YOU A QUESTION: "${clip(last, 200)}". Start "own" with a short, direct answer to it (at most 12 words, an ordinary personal answer), then ask ONE simple question. Action "answered_question".`);
+  const cfg = (await aiConfig(env))[paid ? "paid" : "free"].turn;
+  let out = await aiChain(env, cfg, paid, "turn", b._mk || null, TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
+  // Checked in code, not only by instruction: an ignored question, or a question already asked in other words, gets ONE retry.
+  const problem = turnProblem(out, b, hist, theyAsked);
+  if (problem) {
+    try {
+      const again = await aiChain(env, cfg, paid, "turn", b._mk || null, TURN_SYSTEM, lines.concat(["", "YOUR LAST DRAFT WAS NOT OK: " + problem]).join("\n"), TURN_SCHEMA, 600, "low");
+      if (again && !turnProblem(again, b, hist, theyAsked)) out = again;
+      else if (/repeats/.test(problem) && b.next && !repeatOf(String(b.next), askedList(hist))) out = { ...out, own: theyAsked ? out.own : "", line: "planned" };
+    } catch (e) { /* keep the first draft */ }
+  }
   return composeSay(out, b, hist);
+}
+
+// A question from the learner (speech recognition often drops the "?").
+export function learnerAsked(t) {
+  const s = " " + String(t || "").toLowerCase().replace(/[^a-z' ?]/g, " ").replace(/\s+/g, " ") + " ";
+  if (/ (repeat|say that again|pardon|what do you mean|what does .* mean|slowly|didn.t catch|did not catch) /.test(s.replace(/\?/g, " "))) return false;
+  return /\?/.test(t) || / (and you|what about you|how about you) /.test(s) || /(^| )(do|did|have|are|were|is|can|would) you [a-z]+/.test(s) && /( you| yours?)( [a-z]+){0,4} ?\??\s*$/.test(s) || /(^| )(what|where|which|who|how|why|when)( [a-z']+){0,3} (do|did|are|is|have|was) you /.test(s);
+}
+const CONCEPT = { job: /\b(job|work|working|career|do for a living|what do you do)\b/, dur: /\bhow long\b|\bsince when\b/, day: /\b(normal|typical|usual|ordinary) (day|week)\b|\bday like\b/, fut: /\b(future|plans?|next year|going to|hope to|would you like to)\b/, train: /\b(training|course|qualification|study|studying|learn)\b/ };
+const STOPQ = new Set("what when where which while would could should have your about there their them they this that with from like does tell more much many been some into just very really think make made back other than then also only well you do did are is the and how for".split(" "));
+const cwords = (t) => [...new Set(String(t).toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !STOPQ.has(w)))];
+const concepts = (t) => Object.keys(CONCEPT).filter((k) => CONCEPT[k].test(String(t).toLowerCase())).sort().join("+");
+const whWord = (t) => (String(t).toLowerCase().match(/\b(how long|how many|how much|how often|how|what|where|when|why|which|who|do|did|have|are|is|can|would)\b/) || [])[1] || "";
+export const askedList = (hist) => hist.filter((h) => h.r === "e").flatMap((h) => String(h.t).match(/[^.?!]*\?/g) || []).map((q) => q.trim()).filter(Boolean);
+// The same question in other words: the same idea (job + how long) or most of the same content words.
+export function repeatOf(q, asked) {
+  const c = concepts(q), w = cwords(q);
+  for (const p of asked) {
+    if (c && c === concepts(p) && whWord(q) === whWord(p)) return p;
+    const v = new Set(cwords(p)); const hit = w.filter((x) => v.has(x)).length;
+    if (w.length >= 2 && hit >= Math.max(2, Math.ceil(Math.min(w.length, v.size) * 0.6))) return p;
+  }
+  return "";
+}
+export function turnProblem(out, b, hist, theyAsked) {
+  if (!out || typeof out !== "object") return "";
+  if (out.action === "end_phase" || out.action === "end_exam") return "";
+  if (theyAsked && !String(out.own || "").trim() && out.action !== "repeat") return "you ignored the candidate's question. Answer it briefly in \"own\" first.";
+  if (out.action === "repeat" || out.action === "redirect" || out.line === "last") return "";
+  const own = String(out.own || ""), qs = own.match(/[^.?!]*\?/g) || [];
+  const q = qs.length ? qs[qs.length - 1].trim() : out.line === "planned" ? String(b.next || "") : "";
+  if (qs.length > 1) return "you asked two questions in one turn. Ask only ONE short question.";
+  const prev = q ? repeatOf(q, askedList(hist)) : "";
+  return prev ? `your question "${clip(q, 120)}" repeats "${clip(prev, 120)}", which you already asked. Ask about something NEW that the candidate has not talked about yet.` : "";
 }
 
 const VARIANT = [["talk with", "talk to"], ["talking with", "talking to"], ["talked with", "talked to"], ["on the weekend", "at the weekend"], ["different than", "different from"], ["different to", "different from"]];
@@ -169,6 +217,7 @@ export async function examinerReport(env, user, b, paid) {
     `Candidate's topic: "${clip(b.topic, 120)}". Topic Form points: ${(b.points || []).slice(0, 5).map((p) => `"${clip(p, 80)}"`).join(", ")}.`,
     `Conversation subjects: ${(b.subjects || []).slice(0, 2).join(" and ")}.`,
     b.early ? "The candidate ended the exam early." : "",
+    b.typed ? "The candidate TYPED the answers (test mode), so you have NOT heard them speak. Never comment on speaking, pronunciation, accent, fluency, hesitation, pauses or speaking clearly, and never use the P flag; say \"your answers\" or \"your written answers\", never \"you spoke\"." : "",
     b.complete === false ? `This mock is INCOMPLETE (${clip(b.incomplete_why || "not all parts covered", 160)}): practice feedback only.` : "",
     ...(Array.isArray(b.pairs) && b.pairs.length ? ["", "Questions actually asked (id | phase | examiner's question as shown | candidate's answer):",
       ...b.pairs.slice(0, 40).map((x) => `${clip(x.id, 12)} | ${+x.part === 2 ? 2 : 1} | ${clip(x.q, 200)} | ${injected(String(x.a || "")) ? INJECT_NOTE : clip(x.a, 400)}`)] : []),
