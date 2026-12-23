@@ -17,8 +17,28 @@ test("the same question in other words is a repeat (Jamie 23 Dec 07:35)", () => 
 
 test("a draft that ignores the learner's question, asks two things or repeats gets a retry", () => {
   const hist = [{ r: "e", t: "What do you do?" }, { r: "c", t: "I'm a care worker. Do you like your job?" }];
-  assert.match(turnProblem({ own: "", line: "planned", action: "next_question" }, { next: "Tell me about your family." }, hist, true), /ignored/);
+  assert.match(turnProblem({ own: "", line: "planned", action: "next_question" }, { next: "Tell me about your family." }, hist, true), /did not answer/);
   assert.match(turnProblem({ own: "What music do you like? And who is your favourite singer?", line: "none", action: "follow_up" }, {}, hist, false), /two questions/);
   assert.match(turnProblem({ own: "What is your job?", line: "none", action: "follow_up" }, {}, hist, false), /repeats/);
   assert.equal(turnProblem({ own: "Yes, I love it. Where do you work?", line: "none", action: "answered_question" }, {}, hist, true), "");
+});
+
+// Jamie 23 Dec 09:05 fixtures
+import { safeTurn } from "../src/examiner.js";
+import { composeSay } from "../src/lines.js";
+test("Jamie 09:05: a reaction alone doesn't answer; own + planned question is two questions; fallback is safe", () => {
+  const hist = [{ r: "e", t: "What kind of music do you like?" }, { r: "c", t: "I like jazz. Do you like jazz?" }];
+  const last = "I like jazz. Do you like jazz?", b = { next: "How often do you go to concerts?" };
+  assert.match(turnProblem({ own: "Lovely. What music do you listen to?", line: "none", action: "follow_up" }, {}, hist, true, last), /did not answer/);
+  assert.match(turnProblem({ own: "Where do you listen to it?", line: "planned", action: "follow_up" }, b, hist, false, ""), /two questions/);
+  const say = composeSay(safeTurn({ own: "Lovely. What music do you listen to?", line: "planned" }, b, hist, true, last), b, hist).say;
+  assert.match(say, /^.*Yes, I do/);
+  assert.equal((say.match(/\?/g) || []).length, 1);
+});
+test("Jamie 09:05: different 'how long' questions are not repeats", () => {
+  assert.equal(repeatOf("How long have you lived here?", ["How long have you been married?"]), "");
+  assert.equal(repeatOf("How long did the journey take?", ["How long have you lived here?"]), "");
+  assert.ok(repeatOf("How long have you worked there?", ["How long have you been a care worker?"]));
+  assert.ok(repeatOf("Tell me about your job, what work do you do?", ["What do you do?"]));
+  for (const t of ["Could you say that again, please?", "Pardon?"]) assert.equal(learnerAsked(t), false, t);
 });

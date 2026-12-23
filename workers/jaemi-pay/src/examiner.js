@@ -157,15 +157,43 @@ export async function examinerTurn(env, user, b, paid) {
   const cfg = (await aiConfig(env))[paid ? "paid" : "free"].turn;
   let out = await aiChain(env, cfg, paid, "turn", b._mk || null, TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
   // Checked in code, not only by instruction: an ignored question, or a question already asked in other words, gets ONE retry.
-  const problem = turnProblem(out, b, hist, theyAsked);
+  // The FINAL composed line is checked (Jamie 09:05: "own" + planned line could make two questions).
+  const problem = turnProblem(out, b, hist, theyAsked, last);
   if (problem) {
-    try {
-      const again = await aiChain(env, cfg, paid, "turn", b._mk || null, TURN_SYSTEM, lines.concat(["", "YOUR LAST DRAFT WAS NOT OK: " + problem]).join("\n"), TURN_SCHEMA, 600, "low");
-      if (again && !turnProblem(again, b, hist, theyAsked)) out = again;
-      else if (/repeats/.test(problem) && b.next && !repeatOf(String(b.next), askedList(hist))) out = { ...out, own: theyAsked ? out.own : "", line: "planned" };
-    } catch (e) { /* keep the first draft */ }
+    let again = null;
+    try { again = await aiChain(env, cfg, paid, "turn", b._mk || null, TURN_SYSTEM, lines.concat(["", "YOUR LAST DRAFT WAS NOT OK: " + problem]).join("\n"), TURN_SCHEMA, 600, "low"); } catch (e) { /* use the safe fallback */ }
+    out = again && !turnProblem(again, b, hist, theyAsked, last) ? again : safeTurn(again || out, b, hist, theyAsked, last);
   }
   return composeSay(out, b, hist);
+}
+
+// A rejected draft is never used as it is: keep only its reaction, answer the learner's question briefly, then ONE question
+// that hasn't been asked (the planned one, else a general recorded follow-up).
+export function safeTurn(out, b, hist, theyAsked, last) {
+  out = out && typeof out === "object" ? out : {};
+  if (out.action === "end_phase" || out.action === "end_exam") return out;
+  const own = String(out.own || "");
+  const reaction = own.split(/(?<=[.!])\s+/).filter((x) => !/\?/.test(x)).join(" ").trim();
+  const asked = askedList(hist);
+  let ownNew = theyAsked ? (answersQuestion(reaction, last) ? reaction : quickAnswer(last)) : reaction;
+  // Keep the draft's own question only if it is the one problem-free question.
+  const q = (own.match(/[^.?!]*\?/g) || []).map((x) => x.trim());
+  const planOk = b.next && !repeatOf(String(b.next), asked);
+  if (q.length && !repeatOf(q[0], asked) && !planOk) return { ...out, own: (ownNew + " " + q[0]).trim(), line: "none", action: theyAsked ? "answered_question" : out.action };
+  return { ...out, own: ownNew, line: planOk ? "planned" : "f32", action: theyAsked ? "answered_question" : out.action };
+}
+// A short, neutral examiner answer, by the kind of question (only used when the AI failed twice).
+export function quickAnswer(t) {
+  const s = String(t || "").toLowerCase();
+  const m = s.match(/\b(do|did|are|have|can|would|is|were) you\b/);
+  if (m && !/\b(what|where|which|who|how|why|when)\b/.test(s.slice(0, s.indexOf(m[0])))) return { do: "Yes, I do, actually.", did: "Yes, I did.", are: "Yes, I am.", have: "Yes, I have.", can: "Yes, I can.", would: "Yes, I think I would.", is: "Yes, I think so.", were: "Yes, I was." }[m[1]];
+  if (/\b(and you|what about you|how about you)\b/.test(s)) return "I'm much the same, actually.";
+  return "Good question. For me, it really depends.";
+}
+// Does the non-question part of "own" answer the learner? It needs a personal answer word ("I", "my", "yes", "no"...).
+export function answersQuestion(own, last) {
+  const plain = String(own || "").split(/(?<=[.!?])\s+/).filter((x) => !/\?/.test(x)).join(" ");
+  return /\b(i|i'm|i've|i'd|i'll|my|me|mine|yes|yeah|no|not really|personally|for me|we|our)\b/i.test(plain);
 }
 
 // A question from the learner (speech recognition often drops the "?").
@@ -174,9 +202,9 @@ export function learnerAsked(t) {
   if (/ (repeat|say that again|pardon|what do you mean|what does .* mean|slowly|didn.t catch|did not catch) /.test(s.replace(/\?/g, " "))) return false;
   return /\?/.test(t) || / (and you|what about you|how about you) /.test(s) || /(^| )(do|did|have|are|were|is|can|would) you [a-z]+/.test(s) && /( you| yours?)( [a-z]+){0,4} ?\??\s*$/.test(s) || /(^| )(what|where|which|who|how|why|when)( [a-z']+){0,3} (do|did|are|is|have|was) you /.test(s);
 }
-const CONCEPT = { job: /\b(job|work|working|career|do for a living|what do you do)\b/, dur: /\bhow long\b|\bsince when\b/, day: /\b(normal|typical|usual|ordinary) (day|week)\b|\bday like\b/, fut: /\b(future|plans?|next year|going to|hope to|would you like to)\b/, train: /\b(training|course|qualification|study|studying|learn)\b/ };
-const STOPQ = new Set("what when where which while would could should have your about there their them they this that with from like does tell more much many been some into just very really think make made back other than then also only well you do did are is the and how for".split(" "));
-const cwords = (t) => [...new Set(String(t).toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !STOPQ.has(w)))];
+const CONCEPT = { job: /\b(job|work|works|worked|working|worker|career|do for a living|what do you do)\b/, dur: /\bhow long\b|\bsince when\b/, day: /\b(normal|typical|usual|ordinary) (day|week)\b|\bday like\b/, fut: /\b(future|plans?|next year|going to|hope to|would you like to)\b/, train: /\b(training|course|qualification|study|studying|learn)\b/ };
+const STOPQ = new Set("what when where which while would could should have your about there their them they this that with from like does tell more much many been some into just very really think make made back other than then also only well you do did are is the and how for was can any all get got has had her his its our now why who not yes long here usually often ever".split(" "));
+const cwords = (t) => [...new Set(String(t).toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOPQ.has(w)))];
 const concepts = (t) => Object.keys(CONCEPT).filter((k) => CONCEPT[k].test(String(t).toLowerCase())).sort().join("+");
 const whWord = (t) => (String(t).toLowerCase().match(/\b(how long|how many|how much|how often|how|what|where|when|why|which|who|do|did|have|are|is|can|would)\b/) || [])[1] || "";
 export const askedList = (hist) => hist.filter((h) => h.r === "e").flatMap((h) => String(h.t).match(/[^.?!]*\?/g) || []).map((q) => q.trim()).filter(Boolean);
@@ -184,20 +212,22 @@ export const askedList = (hist) => hist.filter((h) => h.r === "e").flatMap((h) =
 export function repeatOf(q, asked) {
   const c = concepts(q), w = cwords(q);
   for (const p of asked) {
-    if (c && c === concepts(p) && whWord(q) === whWord(p)) return p;
     const v = new Set(cwords(p)); const hit = w.filter((x) => v.has(x)).length;
+    // Same idea: "how long + job" twice. One general idea alone ("how long") also needs a shared word: "lived here" is not "married".
+    if (c && c === concepts(p) && whWord(q) === whWord(p) && (c.includes("+") || hit >= 1 || !v.size || !w.length)) return p;
     if (w.length >= 2 && hit >= Math.max(2, Math.ceil(Math.min(w.length, v.size) * 0.6))) return p;
   }
   return "";
 }
-export function turnProblem(out, b, hist, theyAsked) {
+export function turnProblem(out, b, hist, theyAsked, last) {
   if (!out || typeof out !== "object") return "";
   if (out.action === "end_phase" || out.action === "end_exam") return "";
-  if (theyAsked && !String(out.own || "").trim() && out.action !== "repeat") return "you ignored the candidate's question. Answer it briefly in \"own\" first.";
+  if (theyAsked && out.action !== "repeat" && !answersQuestion(out.own, last)) return "you did not answer the candidate's question. Start \"own\" with a short personal answer to it (\"Yes, I do. I like ...\").";
   if (out.action === "repeat" || out.action === "redirect" || out.line === "last") return "";
-  const own = String(out.own || ""), qs = own.match(/[^.?!]*\?/g) || [];
-  const q = qs.length ? qs[qs.length - 1].trim() : out.line === "planned" ? String(b.next || "") : "";
-  if (qs.length > 1) return "you asked two questions in one turn. Ask only ONE short question.";
+  // The line the learner will actually hear.
+  const say = String((composeSay(out, b, hist) || {}).say || ""), qs = say.match(/[^.?!]*\?/g) || [];
+  if (qs.length > 1) return "your turn has two questions. Ask only ONE short question (in \"own\" OR line \"planned\", not both).";
+  const q = qs.length ? qs[0].trim() : out.line === "planned" ? String(b.next || "") : "";
   const prev = q ? repeatOf(q, askedList(hist)) : "";
   return prev ? `your question "${clip(q, 120)}" repeats "${clip(prev, 120)}", which you already asked. Ask about something NEW that the candidate has not talked about yet.` : "";
 }
