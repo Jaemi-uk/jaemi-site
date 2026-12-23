@@ -1,9 +1,9 @@
-"""Exact baseline86 + explicit78 Article identity and four membership-return links."""
+"""Exact baseline86 + explicit86 Article identity and four membership-return links."""
 import re,json,html
 from urllib.parse import urlsplit,parse_qs
 from expansion import ROOT,frozen_registry
 baseline,plan=frozen_registry();urls=[a['url']for a in baseline['articles']]+[u for a in plan['articles']for u in a['urls']]
-assert len(urls)==164 and len(set(urls))==164
+assert len(urls)==172 and len(set(urls))==172
 for url in urls:
  p=ROOT/(url.removeprefix('https://jaemispace.com/')+'index.html');s=p.read_text();zh='/zh/'in url;graph=[]
  for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
@@ -18,4 +18,4 @@ for url in urls:
   href=html.unescape(re.search(r'href="([^"]+)"',attrs)[1]);u=urlsplit(href);assert u.path==('/member/zh/'if zh else'/member/')and parse_qs(u.query)=={'next':[url],'return':[url]},p
   assert u.fragment in {'','login'};found.append(u.fragment)
  assert len(found)==4 and found.count('login')==2,p
-print('ARTICLE IDENTITY PASS: all164 Person/visible-author/publisher +656 generic current-article membership links')
+print('ARTICLE IDENTITY PASS: all172 Person/visible-author/publisher +688 generic current-article membership links')

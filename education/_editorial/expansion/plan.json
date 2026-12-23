@@ -29,10 +29,10 @@
       "轉行同職涯"
     ]
   },
-  "expected_topics": 39,
-  "expected_new_urls": 78,
-  "expected_total_urls": 186,
-  "expected_article_pages": 164,
+  "expected_topics": 43,
+  "expected_new_urls": 86,
+  "expected_total_urls": 194,
+  "expected_article_pages": 172,
   "minimum_unique_intents_per_category": 10,
   "articles": [
     {
@@ -345,6 +345,38 @@
       "urls": [
         "https://jaemispace.com/education/topics/career-change/overseas-accountant-work-uk/",
         "https://jaemispace.com/education/zh/topics/career-change/overseas-accountant-work-uk/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "private-driving-practice-with-family",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/private-driving-practice-with-family/",
+        "https://jaemispace.com/education/zh/topics/driving/private-driving-practice-with-family/"
+      ]
+    },
+    {
+      "category": "work-cards",
+      "slug": "npors-construction-plant-operator-card",
+      "urls": [
+        "https://jaemispace.com/education/topics/work-cards/npors-construction-plant-operator-card/",
+        "https://jaemispace.com/education/zh/topics/work-cards/npors-construction-plant-operator-card/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "become-bus-driver-training",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/become-bus-driver-training/",
+        "https://jaemispace.com/education/zh/topics/career-change/become-bus-driver-training/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "compare-mobile-plans-ai-switch",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/compare-mobile-plans-ai-switch/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/compare-mobile-plans-ai-switch/"
       ]
     }
   ]
