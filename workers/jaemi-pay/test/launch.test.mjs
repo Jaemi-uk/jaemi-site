@@ -98,7 +98,7 @@ test("private preview: only listed members can see and buy; everyone else sees i
   assert.equal(of.mode, "paid"); assert.equal(of.preview, true);
   const en = await c3("POST", "/v1/enrol", { auth: me, json: { course: "b1", return: ret } });
   assert.equal(en.status, 200, JSON.stringify(en.body)); assert.ok(en.body.checkout_url);
-  const s = Object.values(st.sessions).at(-1); assert.equal(s.f.allow_promotion_codes, "true");
+  const s = Object.values(st.sessions).at(-1); assert.equal(s.f.allow_promotion_codes, undefined);
   // with the gift code the total is £0; confirm grants B1 for good
   Object.assign(s, { amount_total: 0, status: "complete", payment_status: "no_payment_required" });
   assert.equal((await c3("POST", "/v1/confirm", { auth: me, json: { session: s.id } })).status, 200);

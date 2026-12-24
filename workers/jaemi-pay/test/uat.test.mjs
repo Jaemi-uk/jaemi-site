@@ -119,7 +119,7 @@ test("offer over: the normal price shows, no offer note, no discount", async () 
   assert.equal(o.price, "£19.99"); assert.equal(o.offer_note, undefined);
   await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c2-2026-12" } });
   const s = Object.values(st.sessions).pop();
-  assert.equal(s.f["discounts[0][coupon]"], undefined); assert.equal(s.f.allow_promotion_codes, "true"); assert.equal(s.amount_total, 1999);
+  assert.equal(s.f["discounts[0][coupon]"], undefined); assert.equal(s.f.allow_promotion_codes, undefined); assert.equal(s.amount_total, 1999);
 });
 
 test("launch: a fixed £5 off code works; an existing code with a different offer is refused before anything changes", async () => {

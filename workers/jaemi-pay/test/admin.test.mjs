@@ -323,7 +323,7 @@ test("promo codes can be limited to one site; price changes keep the product nam
   const p = await A("POST", "/v1/admin/promos", { code: "ROBOT50", percent_off: 50, sites: ["robots"] });
   assert.equal(p.status, 201);
   const robotProd = st.products.find((x) => x.metadata.jaemi_site === "robots").id;
-  assert.deepEqual(Object.entries(st.coupons.at(-1)).filter(([k]) => k.startsWith("applies_to")).map(([, v]) => v), [robotProd]);
+  assert.ok(robotProd); assert.equal(st.coupons.at(-1)["metadata[jaemi_sites]"], "robots");
   const sub = await A("POST", "/v1/admin/promos", { code: "SUB3", percent_off: 20, duration: "repeating", duration_in_months: 3 });
   assert.equal(sub.body.duration, "repeating");
   assert.equal((await A("POST", "/v1/admin/promos", { code: "OLD", percent_off: 5, expires_at: "2020-01-01" })).status, 400);

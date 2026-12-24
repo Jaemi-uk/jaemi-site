@@ -40,7 +40,7 @@ test("buy B1: checkout, paid content locked until paid, confirm unlocks", async 
   const co = await call("POST", "/v1/checkout", { auth: t, json: { product: "course_b1", return: "https://jaemispace.com/lab/b1-speak/#home" } });
   assert.equal(co.status, 200, JSON.stringify(co.body));
   const s = st.sessions[co.body.id];
-  assert.equal(s.f.allow_promotion_codes, "true");
+  assert.equal(s.f.allow_promotion_codes, undefined, "codes only in our basket, never typed on Stripe's page");
   assert.equal(s.f.success_url, "https://jaemispace.com/lab/b1-speak/?paid={CHECKOUT_SESSION_ID}");
   assert.equal((await call("POST", "/v1/confirm", { auth: t, json: { session: s.id } })).body.paid, false);
   Object.assign(s, { status: "complete", payment_status: "paid" });
@@ -82,12 +82,12 @@ test("promo codes: one course, several courses, whole site", async () => {
   assert.equal(one.status, 201, JSON.stringify(one.body)); assert.equal(one.body.code, "B1LAUNCH");
   const c1 = st.coupons.at(-1);
   const b1prod = st.products.find((p) => p.metadata.jaemi_courses === "b1").id;
-  assert.deepEqual(Object.entries(c1).filter(([k]) => k.startsWith("applies_to")).map(([, v]) => v), [b1prod]);
+  assert.equal(c1["metadata[jaemi_courses]"] || c1.metadata.jaemi_courses, "b1"); assert.equal(Object.keys(c1).filter((k) => k.startsWith("applies_to")).length, 0, "limited by our basket, not by Stripe product"); assert.ok(b1prod);
 
   const two = await call("POST", "/v1/admin/promos", { auth: ADMIN, json: { code: "LANG10", amount_off: 500, courses: ["b1", "b2"] } });
   assert.equal(two.status, 201);
   const c2 = st.coupons.at(-1);
-  assert.equal(Object.keys(c2).filter((k) => k.startsWith("applies_to")).length, 2, "B1 course + B1/B2 bundle, not the whole-site pass");
+  assert.equal(c2["metadata[jaemi_courses]"] || c2.metadata.jaemi_courses, "b1,b2");
 
   const all = await call("POST", "/v1/admin/promos", { auth: ADMIN, json: { code: "FAMILY-AMY", percent_off: 100, courses: ["*"], max_redemptions: 1 } });
   assert.equal(all.status, 201); assert.equal(all.body.covers, "everything"); assert.equal(all.body.max_redemptions, 1);

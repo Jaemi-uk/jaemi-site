@@ -67,3 +67,17 @@ test("a code limited to certain products keeps the saved product (so the code st
   assert.equal(f.locale, "zh-HK"); assert.ok(f["line_items[0][price]"], "saved price kept for a product-limited code");
   assert.ok(f["discounts[0][promotion_code]"]); assert.deepEqual(english(f["custom_text[submit][message]"]), []);
 });
+
+test("a code made in admin for B1 keeps the Chinese name on Stripe; a code for another site is refused in the basket", async () => {
+  const env = makeEnv(BASE), call = caller(env), t = await token("adm_zh", "owner@example.com");
+  const live = (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
+  const mk = await live("POST", "/v1/admin/promos", { code: "FAMB1", percent_off: 50, courses: ["b1"] }); assert.equal(mk.status, 201, JSON.stringify(mk.body));
+  st.coupons.push({ id: "co_robot", percent_off: 50, valid: true, metadata: { jaemi_courses: "*", jaemi_sites: "robots" } });
+  st.promos.push({ id: "promo_robot1", code: "ROBOTONLY", coupon: st.coupons.at(-1), active: true, metadata: { jaemi_courses: "*", jaemi_sites: "robots" } });
+  const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", return: RET, consent: "c4-2026-12", lang: "zh", code: "FAMB1" } });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const f = st.calls.filter((x) => x.path === "/checkout/sessions").pop().f;
+  assert.equal(f["line_items[0][price_data][product_data][name]"], "英國 B1 英語口試"); assert.ok(f["discounts[0][promotion_code]"]); assert.equal(f.allow_promotion_codes, undefined);
+  const bad = await call("POST", "/v1/enrol", { auth: await token("adm_zh2", "owner@example.com"), json: { course: "b1", return: RET, consent: "c4-2026-12", lang: "zh", code: "ROBOTONLY" } });
+  assert.notEqual(bad.status, 200); assert.match(JSON.stringify(bad.body), /其他課程|different course/);
+});

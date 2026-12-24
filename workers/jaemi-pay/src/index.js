@@ -563,7 +563,6 @@ async function checkout(env, user, b) {
   const f = {
     mode: sub ? "subscription" : "payment",
     "line_items[0][price]": price.id, "line_items[0][quantity]": "1",
-    allow_promotion_codes: "true",
     client_reference_id: user.uid,
     "metadata[uid]": user.uid, "metadata[product]": b.product, "metadata[courses]": courses.join(","), "metadata[site]": site,
     success_url: ret + sep + "paid={CHECKOUT_SESSION_ID}",
@@ -608,15 +607,14 @@ async function checkout(env, user, b) {
   const sale = !sub && courses.length === 1 ? saleFor(env, courses[0]) : null;
   const sc = sale && price.unit_amount > sale.amount_off ? saleCode(sale) : null;
   const want = b.code === undefined ? (sub || courses.length !== 1 ? null : await cartDefault(env, courses[0], (offs[courses[0]] || {}).cart_code, sc, price.unit_amount, price.currency)) : String(b.code || "").trim().toUpperCase();
-  if (!sub && b.code !== undefined) delete f.allow_promotion_codes;
   if (!sub && want && sc && want === sc) {
-    delete f.allow_promotion_codes; const cp = await saleCoupon(env, courses[0], sale, price.currency), pid = await salePromo(env, courses[0], sale, cp);
+    const cp = await saleCoupon(env, courses[0], sale, price.currency), pid = await salePromo(env, courses[0], sale, cp);
     if (pid) f["discounts[0][promotion_code]"] = pid; else f["discounts[0][coupon]"] = cp;
   } else if (!sub && want) {
-    const r = await promoLookup(env, want, courses, price.unit_amount, price.currency);
+    const r = await promoLookup(env, want, courses, price.unit_amount, price.currency, site);
     if (!r.ok) throw err(400, "bad_code", b.lang === "zh" ? r.message_zh : r.message);
-    delete f.allow_promotion_codes; f["discounts[0][promotion_code]"] = r.pc.id;
-  } else if (!sub && sale && !sc && price.unit_amount > sale.amount_off) { delete f.allow_promotion_codes; f["discounts[0][coupon]"] = await saleCoupon(env, courses[0], sale, price.currency); }
+    f["discounts[0][promotion_code]"] = r.pc.id;
+  } else if (!sub && sale && !sc && price.unit_amount > sale.amount_off) f["discounts[0][coupon]"] = await saleCoupon(env, courses[0], sale, price.currency);
   if (env.__stripeTest) f["metadata[test]"] = "true";
   // For the thank-you email: what was bought, the code shown in the cart, and where to start.
   f["metadata[name]"] = String(b._name || (price.product && price.product.name) || b.product).slice(0, 200);
@@ -681,7 +679,7 @@ async function checkout(env, user, b) {
   // One language from the basket to the receipt (Jaemi 24 Dec). Stripe translates its own page by `locale`, but it shows
   // the product's saved name, which has one language. A buyer in another supported language gets the course name in
   // that language on the same price, unless the discount only fits certain products (it then needs the saved product).
-  if (!sub && b.lang === "zh" && lab && lab.zh && !f.allow_promotion_codes && (await discountFitsAny(env, f))) localLine(f, price, lab.zh, courses, b.product);
+  if (!sub && b.lang === "zh" && lab && lab.zh && (await discountFitsAny(env, f))) localLine(f, price, lab.zh, courses, b.product);
   const gen = (await L.take({ key: "cogen:" + user.uid + ":" + b.product, limit: 1e12, ttl_s: 400 * 86400 })).n;
   const idem = "co_" + user.uid + "_" + b.product + "_" + gen + (env.__stripeTest ? "_t" : "");
   let s;
@@ -762,13 +760,14 @@ async function cartDefault(env, course, cartCode, sc, amount, currency) {
   try { return (await promoLookup(env, c, [course], amount, currency)).ok ? c : null; } catch { return null; }
 }
 // Look up a code a buyer typed, and say why when it can't be used. -> {ok, pc, discount} | {ok:false, error, message, message_zh}
-async function promoLookup(env, code, courses, amount, currency) {
+async function promoLookup(env, code, courses, amount, currency, site = "education") {
   const no = (error, message, message_zh) => ({ ok: false, error, message, message_zh });
   if (!/^[A-Z0-9_-]{3,40}$/.test(code)) return no("bad_code", "That code doesn't look right. Check the letters and numbers.", "呢個代碼好似唔啱，請檢查下字母同數字。");
   const all = (await stripe(env, "GET", "/promotion_codes?code=" + encodeURIComponent(code) + "&expand[]=data.coupon&limit=10")).data || [];
   const now = Date.now() / 1000;
   const live = all.filter((p) => p.active && p.code === code && !(p.expires_at && p.expires_at < now) && !(p.max_redemptions && p.times_redeemed >= p.max_redemptions) && !(p.coupon && p.coupon.valid === false));
-  const covers = (p) => { const cv = (p.metadata && p.metadata.jaemi_courses) || (p.coupon && p.coupon.metadata && p.coupon.metadata.jaemi_courses) || "*"; return cv === "*" || courses.every((x) => splitCourses(cv).includes(x)); };
+  const covers = (p) => { const cv = (p.metadata && p.metadata.jaemi_courses) || (p.coupon && p.coupon.metadata && p.coupon.metadata.jaemi_courses) || "*"; const sv = (p.metadata && p.metadata.jaemi_sites) || (p.coupon && p.coupon.metadata && p.coupon.metadata.jaemi_sites) || "*";
+    return (cv === "*" || courses.every((x) => splitCourses(cv).includes(x))) && (sv === "*" || sv.split(",").map((x) => x.trim()).includes(site)); };
   const pc = live.find(covers);
   if (!pc) {
     const any = all.filter((p) => p.code === code);
@@ -874,7 +873,7 @@ async function thankYou(env, s, via) {
   await env.JPAY.put("mailq:" + s.id, JSON.stringify({ id: s.id, at: Date.now() }), { expirationTtl: 7 * 86400 });
   const m = thankYouEmail({ name: md.name || md.courses || "your course", subtotal: s.amount_subtotal, discount: (s.total_details || {}).amount_discount || 0, total: s.amount_total,
     currency: s.currency, code: md.code || null, open_url: md.open_url || "https://jaemispace.com/education/", terms_url: (md.lang === "zh" && env.TERMS_URL_ZH) || env.TERMS_URL || "https://jaemispace.com/education/course-terms/",
-    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", ...confirmExtras(env, md.lang === "zh", await seller(env, md.test === "true"), md, od && od.created ? Date.parse(od.created) : null), confirm: isCancel(rulesOf(env, md.refund)) ? null : md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date(od && od.created ? Date.parse(od.created) : (s.created || Date.now() / 1000) * 1000)), lang: md.lang });
+    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", ...confirmExtras(env, md.lang === "zh", await seller(env, md.test === "true"), md, od && od.created ? Date.parse(od.created) : null), confirm: isCancel(rulesOf(env, md.refund)) ? null : md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ukDate(od && od.created ? Date.parse(od.created) : (s.created || Date.now() / 1000) * 1000, md.lang === "zh") /* UK calendar day in both languages, as the deadline (Jamie 24 Dec) */, lang: md.lang });
   const r = await sendEmail(env, to, m, "thank-you/" + s.id);
   if (!r.sent) await L.give({ key: claim }).catch(() => {}); // let a retry try again
   if (r.sent) { await env.JPAY.put("mailed:" + s.id, "1", { expirationTtl: 180 * 86400 }); await env.JPAY.delete("mailq:" + s.id); }
@@ -1558,7 +1557,9 @@ async function adminPromo(env, b) {
       return courseOk && (!sites.length || sites.includes(ps));
     }).map((p) => p.id);
     if (!ids.length) throw err(400, "no_products", "No product matches these courses/sites yet. Create the product first.");
-    ids.forEach((id, i) => (cf["applies_to[products][" + i + "]"] = id));
+    // Course and site are checked by our own basket (promoLookup), the only place a code can be entered: Stripe's page
+    // has no code box. So the coupon isn't tied to Stripe products, and a Chinese buyer's line can carry the Chinese
+    // course name (Jaemi 24 Dec: one language all the way).
   }
   if (b.expires_at) { const t = Math.floor(Date.parse(b.expires_at) / 1000); if (!t || t * 1000 < Date.now()) throw err(400, "bad_date", "expires_at must be a future date like 2027-01-31."); cf.redeem_by = String(t); }
   const coupon = await stripe(env, "POST", "/coupons", cf);
