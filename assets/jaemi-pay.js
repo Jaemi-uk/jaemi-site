@@ -409,7 +409,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
         g.addEventListener("click", async () => {
           g.disabled = true;
           try {
-            const A = await auth(), Au = await import(G + "firebase-auth.js"), pr = new Au.GoogleAuthProvider(); pr.setCustomParameters({ prompt: "select_account" });
+            const A = await auth(), Au = await import(G + "firebase-auth.js"), pr = new Au.GoogleAuthProvider(); pr.setCustomParameters({ prompt: "select_account", hl: ZH() ? "zh-HK" : "en-GB" }); try { A.languageCode = ZH() ? "zh-HK" : "en-GB"; } catch (e) {} // Google's window in the buyer's language
             const c = await Au.signInWithPopup(A, pr);
             hub(c.user, opt.checked); meCache = null;
             if (await owns()) return owned();

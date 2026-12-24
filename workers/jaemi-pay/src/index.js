@@ -678,6 +678,10 @@ async function checkout(env, user, b) {
   }
   // One key per attempt (a counter in the ledger), never a time window: a repeat of an old key could bring back an
   // old, finished Stripe page (Jamie 23 Dec). The lock above already stops double taps.
+  // One language from the basket to the receipt (Jaemi 24 Dec). Stripe translates its own page by `locale`, but it shows
+  // the product's saved name, which has one language. A buyer in another supported language gets the course name in
+  // that language on the same price, unless the discount only fits certain products (it then needs the saved product).
+  if (!sub && b.lang === "zh" && lab && lab.zh && !f.allow_promotion_codes && (await discountFitsAny(env, f))) localLine(f, price, lab.zh, courses, b.product);
   const gen = (await L.take({ key: "cogen:" + user.uid + ":" + b.product, limit: 1e12, ttl_s: 400 * 86400 })).n;
   const idem = "co_" + user.uid + "_" + b.product + "_" + gen + (env.__stripeTest ? "_t" : "");
   let s;
@@ -686,12 +690,33 @@ async function checkout(env, user, b) {
     if (!price._cached || !(e.status >= 400 && e.status < 500)) throw e;
     // The kept price was changed in Stripe meanwhile: ask Stripe afresh and try once more.
     price = await priceFor(env, b.product, true);
-    f["line_items[0][price]"] = price.id;
+    if (f["line_items[0][price_data][currency]"]) { f["line_items[0][price_data][currency]"] = price.currency; f["line_items[0][price_data][unit_amount]"] = String(price.unit_amount); }
+    else f["line_items[0][price]"] = price.id;
     s = await stripe(env, "POST", "/checkout/sessions", f, { idem: idem + "_r" });
   }
   if (env.JPAY) await env.JPAY.put(okey, JSON.stringify({ id: s.id, sig }), { expirationTtl: 86400 });
   return { url: s.url, id: s.id };
   } finally { await L.give({ key: lock }).catch(() => {}); }
+}
+
+// Same amount and currency as the saved price, with the course name in the buyer's language.
+function localLine(f, price, name, courses, product) {
+  delete f["line_items[0][price]"];
+  f["line_items[0][price_data][currency]"] = price.currency; f["line_items[0][price_data][unit_amount]"] = String(price.unit_amount);
+  f["line_items[0][price_data][product_data][name]"] = String(name).slice(0, 250);
+  const img = price.product && Array.isArray(price.product.images) && price.product.images[0]; if (img) f["line_items[0][price_data][product_data][images][0]"] = img;
+  f["line_items[0][price_data][product_data][metadata][jaemi_courses]"] = courses.join(","); f["line_items[0][price_data][product_data][metadata][jaemi_product]"] = product;
+}
+// True when the session's discount (if any) isn't limited to certain products. Any doubt: false (keep the saved price).
+async function discountFitsAny(env, f) {
+  try {
+    let c;
+    if (f["discounts[0][coupon]"]) c = await stripe(env, "GET", "/coupons/" + f["discounts[0][coupon]"] + "?expand[]=applies_to");
+    else if (f["discounts[0][promotion_code]"]) c = (await stripe(env, "GET", "/promotion_codes/" + f["discounts[0][promotion_code]"] + "?expand[]=coupon.applies_to")).coupon;
+    else return true;
+    if (!c || typeof c !== "object") return false;
+    const a = c.applies_to; return !(a && Array.isArray(a.products) && a.products.length) && !Object.keys(c).some((k) => k.startsWith("applies_to["));
+  } catch (e) { return false; }
 }
 
 // UAT only: a tester (test group) can make their own account "new" for a course, so a test purchase shows the

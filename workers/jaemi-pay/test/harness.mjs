@@ -71,7 +71,7 @@ export function stripeFetch(url, init = {}) {
   if ((m = path.match(/^\/prices\/(price_\w+)$/)) && method === "POST") { const p = st.prices.find((x) => x.id === m[1]); p.active = f.active !== "false"; return ok(p); }
   if (path === "/prices") { const lk = u.searchParams.getAll("lookup_keys[]"), act = u.searchParams.get("active"); return ok({ data: st.prices.filter((p) => (!lk.length || lk.includes(p.lookup_key)) && (act !== "true" || p.active)).map(withProd) }); }
   if (path === "/checkout/sessions" && method === "POST") {
-    const price = st.prices.find((p) => p.id === f["line_items[0][price]"]);
+    const price = f["line_items[0][price_data][currency]"] ? { active: true, currency: f["line_items[0][price_data][currency]"], unit_amount: +f["line_items[0][price_data][unit_amount]"] } : st.prices.find((p) => p.id === f["line_items[0][price]"]);
     if (!price || !price.active) return fail("resource_missing", "No such price or the price is archived.");
     const s = { id: "cs_test_" + (++st.n) + "abcdefghijk", object: "checkout.session", created: Math.floor(Date.now() / 1000), livemode: false, mode: f.mode, payment_intent: f.mode === "subscription" ? null : "pi_" + st.n,
       amount_subtotal: price.unit_amount, amount_total: price.unit_amount - disc(f, price.unit_amount), total_details: { amount_discount: disc(f, price.unit_amount), amount_tax: 0 }, currency: price.currency, customer: "cus_" + st.n, url: "https://checkout.stripe.com/pay/x",
@@ -106,6 +106,7 @@ export function stripeFetch(url, init = {}) {
   if ((m = path.match(/^\/coupons\/([\w-]+)$/))) { const c = st.coupons.find((x) => x.id === m[1]); return c ? ok(c) : new Response(JSON.stringify({ error: { code: "resource_missing", message: "No such coupon" } }), { status: 404 }); }
   if (path === "/promotion_codes" && method === "POST") { const p = { id: "promo_" + (++st.n), code: f.code, coupon: f.coupon, active: true, metadata: { jaemi_courses: f["metadata[jaemi_courses]"], jaemi_sites: f["metadata[jaemi_sites]"], note: f["metadata[note]"] || "" }, times_redeemed: 0, max_redemptions: f.max_redemptions ? +f.max_redemptions : null, expires_at: f.expires_at ? +f.expires_at : null }; st.promos.push(p); return ok(p); }
   if (path === "/promotion_codes") { const code = u.searchParams.get("code"); const act = u.searchParams.get("active"); return ok({ data: st.promos.filter((p) => (!code || p.code === code) && (act !== "true" || p.active)).map((p) => ({ ...p, coupon: st.coupons.find((c) => c.id === p.coupon) })) }); }
+  if ((m = path.match(/^\/promotion_codes\/(promo_\w+)$/)) && method === "GET") { const p = st.promos.find((x) => x.id === m[1]); return p ? ok({ ...p, coupon: st.coupons.find((c) => c.id === p.coupon) || p.coupon }) : fail("resource_missing", "No such promotion code"); }
   if ((m = path.match(/^\/promotion_codes\/(promo_\w+)$/))) { const p = st.promos.find((x) => x.id === m[1]); p.active = f.active !== "false"; return ok(p); }
   return fail("unhandled", "unhandled " + method + " " + path);
 }
