@@ -48,6 +48,10 @@ export function lastQuestion(hist, fallback) {
 // No sentence twice in one turn (Jaemi 24 Dec: "Sorry, I didn't quite follow that. Sorry, I didn't quite follow that."):
 // an exact repeat is dropped, and of two near-repeats that start the same way ("Thank you. Thank you for that.") the longer one stays.
 // Questions are only dropped when exactly the same. The page runs the same check on every line it shows and speaks.
+// Jaemi 24 Dec + Jamie 04:02: drop only a sentence that is truly the same (same words AND same kind: question or not),
+// and a bare set phrase ("Thank you.", "Sorry.", "Right.") when the next statement starts with it ("Thank you for that.").
+// Different sentences that share their first words ("I live in London. I live with my family.") are always kept.
+export const SET_PHRASES = ["thank you", "thanks", "thank you very much", "sorry", "ok", "okay", "right", "all right", "alright", "i see", "great", "good", "lovely", "fine", "fair enough", "oh", "ah", "mm", "yes", "no"];
 export function dedupeSay(t) {
   const parts = String(t || "").match(/[^.?!]+[.?!]+["')]*|[^.?!]+$/g) || [];
   const n = (x) => x.toLowerCase().replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim();
@@ -55,16 +59,14 @@ export function dedupeSay(t) {
   for (const raw of parts) {
     const p = raw.trim(), a = n(p);
     if (!a) continue;
-    const q = /\?/.test(p), w = a.split(" ");
+    const q = /\?/.test(p);
     let skip = false;
     for (let i = 0; i < kept.length; i++) {
-      const b = n(kept[i]), v = b.split(" ");
-      if (a === b) { skip = true; break; }
-      if (q || /\?/.test(kept[i])) continue;
-      if (w.slice(0, 2).join(" ") === v.slice(0, 2).join(" ") && Math.min(w.length, v.length) <= 4) {
-        if (w.length > v.length) kept[i] = p;
-        skip = true; break;
-      }
+      const b = n(kept[i]), qb = /\?/.test(kept[i]);
+      if (a === b && q === qb) { skip = true; break; }
+      if (q || qb) continue;
+      if (SET_PHRASES.includes(b) && a !== b && a.startsWith(b + " ")) { kept[i] = p; skip = true; break; }
+      if (SET_PHRASES.includes(a) && b.startsWith(a + " ")) { skip = true; break; }
     }
     if (!skip) kept.push(p);
   }
