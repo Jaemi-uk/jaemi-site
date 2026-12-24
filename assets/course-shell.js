@@ -14,8 +14,8 @@
   /* One list of courses. live:false = UAT/lab course: only listed on /lab/ pages, never on public pages. */
   var COURSES = [
     { id: "lituk", en: "Life in the UK test", zh: "Life in the UK 入籍試", short: { en: "Life in the UK", zh: "Life in the UK" }, url: { en: "/education/life-in-the-uk/", zh: "/education/zh/life-in-the-uk/" }, live: true },
-    { id: "b1", en: "B1 English speaking", zh: "B1 英語口試", short: { en: "B1 Speaking", zh: "B1 口試" }, url: { en: "/lab/b1-speak/", zh: "/lab/b1-speak/" }, live: false },
-    { id: "driving", en: "Driving theory test", zh: "駕駛理論試", short: { en: "Driving theory", zh: "學車理論試" }, url: { en: "/lab/driving/", zh: "/lab/driving/" }, live: false }
+    { id: "b1", en: "UK B1 English speaking test", zh: "英國 B1 英語口試", short: { en: "UK B1 Speaking", zh: "英國 B1 口試" }, url: { en: "/lab/b1-speak/", zh: "/lab/b1-speak/" }, live: false },
+    { id: "driving", en: "UK driving theory test", zh: "英國駕駛理論試", short: { en: "UK Driving theory", zh: "英國駕駛理論" }, url: { en: "/lab/driving/", zh: "/lab/driving/" }, live: false }
   ];
   var header = D.querySelector("header.jx-top");
   var cid = (header && header.getAttribute("data-course")) || "";

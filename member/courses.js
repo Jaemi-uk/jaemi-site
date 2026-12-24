@@ -52,7 +52,7 @@
     },
     {
       id: "b1", live: false, icon: "🗣️",
-      name: T("B1 英語口試", "B1 English speaking"),
+      name: T("英國 B1 英語口試", "UK B1 English speaking test"),
       blurb: T("Trinity GESE Grade 5：考試介紹、12 課開口練習、模擬試。", "Trinity GESE Grade 5: the exam explained, 12 speaking lessons and mock tests."),
       home: "/lab/b1-speak/",
       local: () => ls("jb1_prog"),
@@ -91,7 +91,7 @@
     },
     {
       id: "driving", live: false, icon: "🚗",
-      name: T("駕駛理論試", "Driving theory test"),
+      name: T("英國駕駛理論試", "UK driving theory test"),
       blurb: T("Jamcat 學車記：故事、危險感知練習同模擬試。", "Jamcat learns to drive: story episodes, hazard drills and a mock test."),
       home: "/lab/driving/",
       local: () => ls("jcd_prog"),

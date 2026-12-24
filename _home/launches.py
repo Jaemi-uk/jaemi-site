@@ -210,7 +210,7 @@ def education_page(h, lang, ids):
            ".gsec{grid-template-columns:repeat(3,1fr)}"
            "details.vote{border:0;padding:0;margin:14px 0 0;background:none}.vote>summary{display:inline-flex;align-items:center;min-height:44px;padding:0;color:#0B8F79;font-weight:700;list-style:none}"
            ".vote>summary::-webkit-details-marker{display:none}.vote .next{margin-top:6px}"
-           "@media(min-width:821px){.course{min-height:226px}}@media(min-width:1100px){.course{min-height:200px}}"
+           "@media(min-width:821px){.course{min-height:252px}}@media(min-width:1100px){.course{min-height:200px}}"
            "@media(max-width:900px){.gsec{grid-template-columns:repeat(2,1fr)}}"
            "@media(max-width:820px){.lpic{width:min(100%,250px);margin-bottom:8px}.course .lthumb{width:100%;height:auto;aspect-ratio:4/3}.course .lthumb svg{width:46%;height:auto}}"
            "@media(max-width:560px){.gsec{grid-template-columns:1fr}}")
@@ -225,6 +225,8 @@ def education_page(h, lang, ids):
     h, _ = cut(h, "work-cards/cscs-card-hse-test")
     h, _ = cut(h, "school-and-family/11-plus-explained")
     h, ai = cut(h, "ai-and-tech/ai-for-everyday-life")
+    h = swap(h, two("駕駛理論試全攻略", "The driving theory test"), two("英國駕駛理論試全攻略", "The UK driving theory test"))
+    h = swap(h, two("永居點樣證明英文", "Proving your English for settlement"), two("英國永居點樣證明英文", "Proving your English for UK settlement"))
     h = swap(h, '<div class="gsec">', '<div class="gsec">' + ai
              + hub_card("ai-and-tech/use-chatgpt-as-a-tutor", "📚", ("學習方法", "Study skills"), ("用 ChatGPT 做導師", "Use ChatGPT as a tutor"))
              + hub_card("ai-and-tech/practise-job-interview-with-chatgpt", "💼", ("搵工", "Job search"), ("用 ChatGPT 練習面試", "Practise a job interview with ChatGPT")))
@@ -259,7 +261,7 @@ def education_page(h, lang, ids):
         h = h[:i0] + h[i1:]
     if "b1" in ids:
         h = swap(h, 'data-v="english"', 'data-v="english-b2"')
-        h = swap(h, two("英文 B1／B2 考試", "English B1/B2 test"), two("英文 B2 考試", "English B2 test"))
+        h = swap(h, two("英文 B1／B2 考試", "English B1/B2 test"), two("英國 B2 英文考試", "UK B2 English test"))
     # answers that stop being true once a paid course opens (page and its FAQ data)
     answers = (
         ("Our current courses are free. The first lessons of each course need no sign-up, and a free Jaemi membership unlocks courses.",
