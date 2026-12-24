@@ -177,7 +177,8 @@
 .jpe .jpe-spin{width:44px;height:44px;margin:6px auto 12px;border-radius:50%;border:4px solid #ccfbf1;border-top-color:#0f766e;animation:jpe-spin .8s linear infinite}
 @keyframes jpe-spin{to{transform:rotate(360deg)}}`;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London" }); // UK dates, same as the email
+  const NM = (o) => (o && ((ZH() && o.name_zh) || o.name)) || "";
+const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London" }); // UK dates, same as the email
   const PEND = "jpay_enrol";
   function preconnect() {
     for (const h of ["https://checkout.stripe.com", "https://js.stripe.com", "https://m.stripe.network"]) {
@@ -242,7 +243,7 @@
     if (!r.purchases.length) return put(el("p", "", T2("你仲未有任何訂單。", "You have no orders yet.")));
     const st2 = { active: T2("已付款", "Paid"), refunded: T2("已退款", "Refunded"), partially_refunded: T2("部分退款", "Part refunded"), disputed: T2("有爭議", "Disputed") };
     const list = r.purchases.slice().sort((a, b) => String(b.at).localeCompare(String(a.at))).map((p) => {
-      const o = el("div", "o"), h = el("div", "h"), name = el("b", "", p.name || p.courses.join(", ")), tg = el("span");
+      const o = el("div", "o"), h = el("div", "h"), name = el("b", "", (ZH() && p.name_zh) || p.name || p.courses.join(", ")), tg = el("span");
       tg.append(el("span", "tag" + (p.status === "active" ? "" : " off"), st2[p.status] || p.status)); if (p.test) tg.append(el("span", "tag t", T2("測試，冇收錢", "Test, no money taken")));
       h.append(name, tg);
       const dl = el("dl"), row = (a, b, c) => { dl.append(el("dt", "", a), el("dd", c || "", b)); };
@@ -295,7 +296,7 @@
     if (off.mode === "paid") preconnect(); // warm up the road to Stripe while the learner reads the cart
     const owns = async () => { const m = await JaemiPay.me(); return !!(m.all || m.courses[course]) && !(off.mode === "paid" && m.beta && m.beta[course]); };
     return new Promise((resolve) => {
-      const F = frame(off.name || course, resolve), box = F.box, body = el("div"), later = el("button", "jpe-later", T("遲啲先", "Not now"));
+      const F = frame(NM(off) || course, resolve), box = F.box, body = el("div"), later = el("button", "jpe-later", T("遲啲先", "Not now"));
       later.type = "button"; later.addEventListener("click", () => F.close());
       box.append(body, later);
       const msg = el("div", "jpe-m"); msg.setAttribute("role", "status");
@@ -309,7 +310,7 @@
         body.textContent = ""; say("");
         const go = el("button", "jpe-go", off.start_label ? T(off.start_label_zh || off.start_label, off.start_label) : T("開始", "Open the course"));
         go.addEventListener("click", start);
-        body.append(el("h2", "", T("你已經有呢個課程", "You already have this course")), el("p", "jpe-n", T((off.name || "") + " 已經喺你個帳戶入面，隨時可以開始。", (off.name || "It") + " is in your account, ready when you are.")), go, msg);
+        body.append(el("h2", "", T("你已經有呢個課程", "You already have this course")), el("p", "jpe-n", T((NM(off) || "") + " 已經喺你個帳戶入面，隨時可以開始。", (NM(off) || "It") + " is in your account, ready when you are.")), go, msg);
         if (off.test) {
           const again = el("button", "jpe-k", T("只限測試：喺呢個帳戶移除課程，再試一次購買", "Test only: remove it from this account and buy again")); again.type = "button";
           again.addEventListener("click", async () => { again.disabled = true; try { await call("/uat/fresh", { method: "POST", body: { course } }); meCache = null; off = await JaemiPay.offer(course); cart = off.cart; note = ""; showCart(); } catch (e) { say(e.message); again.disabled = false; } });
@@ -321,12 +322,12 @@
       async function showCart() {
         body.textContent = ""; say("");
         const inNow = await signedIn();
-        if (off.mode === "closed") { body.append(el("h2", "", off.name || ""), el("p", "jpe-n", T("暫時未開放報名。", "This course isn't open for enrolment yet.")), msg); return; }
+        if (off.mode === "closed") { body.append(el("h2", "", NM(off) || ""), el("p", "jpe-n", T("暫時未開放報名。", "This course isn't open for enrolment yet.")), msg); return; }
         if (off.mode === "paid") body.append(stepsBar(0, inNow));
         // Course head: picture, name and what the course has (short, from the offer; " · " separates the points).
         const hd = el("div", "jpe-hd"), ht = el("div", "jpe-ht");
         if (off.image && /^https:\/\/jaemispace\.com\//.test(off.image)) { const im = el("img", "jpe-im"); im.src = off.image; im.alt = ""; im.width = 56; im.height = 60; hd.append(im); }
-        ht.append(el("h2", "", off.name || ""));
+        ht.append(el("h2", "", NM(off) || ""));
         if (off.includes) { const ul = el("ul", "jpe-inc"); T(off.includes_zh || off.includes, off.includes).split(" · ").forEach((x) => ul.append(el("li", "", x))); ht.append(ul); }
         hd.append(ht); body.append(hd);
         if (off.test) body.append(el("div", "jpe-t", T(off.test_note_zh || "測試：唔會真係收錢。", off.test_note || "TEST: no money is taken.")));
@@ -373,7 +374,7 @@
         if (off.consent && off.mode === "paid") bar.append(linkify(T(off.consent.text_zh || off.consent.text, off.consent.text), el("p", "jpe-fine")));
         // Who sells, before paying (Jamie 23 Dec): the business name here, the full seller details on the terms page.
         if (off.mode === "paid") { const sl = el("p", "jpe-fine"), sa = el("a", "", T("賣家資料", "Seller details")); sa.href = (ZH() ? "/education/zh/course-terms/" : "/education/course-terms/") + (off.seller_preview ? "?uat=1" : "") + "#seller"; sa.target = "_blank"; sa.rel = "noopener";
-          const sn = off.seller || "Jaemi Space"; sl.append(T("賣家：" + sn + " · ", "Sold by " + sn + " · "), sa); bar.append(sl); }
+          const sn = (ZH() && off.seller_zh) || off.seller || "Jaemi Space"; sl.append(T("賣家：" + sn + " · ", "Sold by " + sn + " · "), sa); bar.append(sl); }
         body.append(bar);
         body.append(msg);
         if (inNow) { const A = await auth(); body.append(el("p", "jpe-s", T("已登入：", "Signed in as ") + ((A.currentUser && A.currentUser.email) || ""))); }
@@ -396,7 +397,7 @@
       function showAccount() {
         body.textContent = ""; say("");
         const sum = el("div", "jpe-sum");
-        if (cart) { sum.append(el("b", "", off.name || ""), el("span", "", (cart.code ? cart.code + " " + (cart.discount || "") + " · " : "") + T("總數 ", "Total ") + cart.total)); }
+        if (cart) { sum.append(el("b", "", NM(off) || ""), el("span", "", (cart.code ? cart.code + " " + (cart.discount || "") + " · " : "") + T("總數 ", "Total ") + cart.total)); }
         body.append(stepsBar(1, false), sum, el("h2", "", T("登入，或者開個免費帳戶", "Sign in or create a free account")),
           el("p", "jpe-n", T("課程會儲存喺你嘅 Jaemi 帳戶，任何裝置都用得到。", "Your course is saved in your Jaemi account, so you can use it on any device.")));
         const g = el("button", "jpe-go jpe-g", T("用 Google 繼續", "Continue with Google"));
@@ -433,7 +434,7 @@
           try { localStorage.removeItem(PEND); } catch (e) {}
           if (r.already) { meCache = null; return owned(); }
           if (r.checkout_url) {
-            try { sessionStorage.setItem(OPEN, JSON.stringify({ course, at: Date.now(), sid: r.session, code: cart ? cart.code || "" : undefined, name: off.name, start: off.start, start_label: off.start_label, start_label_zh: off.start_label_zh, test: !!off.test, lang: o.lang })); } catch (e) {}
+            try { sessionStorage.setItem(OPEN, JSON.stringify({ course, at: Date.now(), sid: r.session, code: cart ? cart.code || "" : undefined, name: NM(off), start: off.start, start_label: off.start_label, start_label_zh: off.start_label_zh, test: !!off.test, lang: o.lang })); } catch (e) {}
             F.leave(); location.href = r.checkout_url; return;
           }
           meCache = null; const m = await JaemiPay.me(true);

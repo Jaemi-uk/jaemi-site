@@ -29,6 +29,15 @@ const STRIPE = "https://api.stripe.com/v1";
 const JWKS = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const DEF_ORIGINS = "https://jaemispace.com,https://www.jaemispace.com,https://jaemi.uk,https://www.jaemi.uk";
 const COURSE_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
+// Names buyers see (Jaemi 24 Dec: say "UK" so visitors abroad know which test it is). Older names saved in an offer
+// are shown with the new name; any other name set in admin is kept as typed.
+const COURSE_LABEL = { b1: { en: "UK B1 English speaking test", zh: "英國 B1 英語口試" }, driving: { en: "UK driving theory test", zh: "英國駕駛理論試" } };
+const OLD_NAMES = /^(B1 Speaking Course|B1 speaking( course)?|Driving theory( test| course)?)$/i;
+function nameFor(course, name, zh = false) {
+  const L = COURSE_LABEL[course];
+  if (L && (!name || OLD_NAMES.test(String(name).trim()) || name === L.en)) return zh ? L.zh : L.en;
+  return name || course;
+}
 const FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._\/-]{0,199}$/;
 const SITE_RE = /^[a-z0-9][a-z0-9-]{0,29}$/;
 
@@ -143,7 +152,7 @@ async function route(req, env, url, ctx) {
 
 /* ---------------- enrol: one flow for free (beta) and paid courses ----------------
    Setting "offers" (admin > Products > Course offers): {b1: {mode: "free_beta"|"paid"|"closed", until: "2027-01-31",
-   product: "course_b1", name: "B1 speaking"}}. free_beta: signed-in member gets the course until the beta ends, no
+   product: "course_b1", name: "UK B1 English speaking test"}}. free_beta: signed-in member gets the course until the beta ends, no
    payment, no card. paid (or the beta is over): the same call returns a Stripe Checkout address. */
 async function offers(env) { return (await ledger(env).getSetting({ k: "offers" })) || {}; }
 function offerState(o, now = Date.now()) {
@@ -246,8 +255,8 @@ async function offer(env, course, user = null, tok = null, codeQ = undefined) {
   let price = null, amount = null, currency = "gbp";
   if (st.mode === "paid" && v.uat && Number.isInteger(v.uat.amount)) amount = v.uat.amount;
   else if (st.mode === "paid" && o.product) { try { const c = await catalog(env, false); const row = c.products.find((x) => x.product === o.product); if (row) { price = row.price; amount = Number.isInteger(row.amount) ? row.amount : null; currency = row.currency || currency; } } catch { price = null; } }
-  const out = { course, name: o.name || course, ...st, product: st.mode === "paid" ? o.product || null : null, price };
-  if (st.mode === "paid") { const sel = await seller(env, !!v.test); out.seller = sel.short; out.seller_preview = sel.preview; }
+  const out = { course, name: nameFor(course, o.name), name_zh: nameFor(course, o.name, true), ...st, product: st.mode === "paid" ? o.product || null : null, price };
+  if (st.mode === "paid") { const sel = await seller(env, !!v.test); out.seller = sel.short; out.seller_zh = sel.short_zh; out.seller_preview = sel.preview; }
   if (st.mode === "paid") {
     if (amount != null) out.price = price = fmtMoney(amount, currency);
     const sale = amount != null ? saleFor(env, course) : null;
@@ -299,7 +308,7 @@ async function enrol(env, req, user, b) {
     return { ok: true, entitled: true, mode: "free_beta", until: r.until, already: r.already };
   }
   if (!o.product) throw err(503, "no_product", "This course can't be bought yet.");
-  const r = await checkout(v.test ? testEnv(env) : env, user, { product: o.product, return: b.return, lang: b.lang, consent: b.consent, code: b.code, _course: course, _uat: v.uat, _start: o.start, _name: o.name });
+  const r = await checkout(v.test ? testEnv(env) : env, user, { product: o.product, return: b.return, lang: b.lang, consent: b.consent, code: b.code, _course: course, _uat: v.uat, _start: o.start, _name: nameFor(course, o.name, b.lang === "zh") });
   if (r.already) return { ok: true, entitled: true, mode: "paid", already: true };
   return { ok: true, entitled: false, mode: "paid", checkout_url: r.url, session: r.id };
 }
@@ -590,6 +599,9 @@ async function checkout(env, user, b) {
   // A gift or promo code typed on our sheet, else the running offer (applied by itself). Stripe takes one or the other.
   // The code shown in the cart on our sheet (the offer's code unless the buyer removed it or typed another), else
   // the running offer by itself. b.code "" = removed: full price. Stripe takes one discount; its page shows the same lines.
+  // Test lane: Stripe's own page shows its product name, so keep the sandbox product on the current course name.
+  const lab = courses.length === 1 && COURSE_LABEL[courses[0]], pp = price.product;
+  if (env.__stripeTest && lab && pp && typeof pp === "object" && pp.id && pp.name !== lab.en) await stripe(env, "POST", "/products/" + pp.id, { name: lab.en }).catch(() => {});
   const sale = !sub && courses.length === 1 ? saleFor(env, courses[0]) : null;
   const sc = sale && price.unit_amount > sale.amount_off ? saleCode(sale) : null;
   const want = b.code === undefined ? (sub || courses.length !== 1 ? null : await cartDefault(env, courses[0], (offs[courses[0]] || {}).cart_code, sc, price.unit_amount, price.currency)) : String(b.code || "").trim().toUpperCase();
@@ -853,6 +865,7 @@ export async function seller(env, test = false) {
   const ready = !!(st.registered === true && company && number && office);
   const show = !!company && (ready || test);
   const short = ready ? company : show ? company + " (proposed, not yet registered)" : "Jaemi Space";
+  const short_zh = ready ? company : show ? company + "（擬成立，尚未註冊）" : "Jaemi Space";
   // Before Companies House registers it, the test lane says plainly that the company is proposed (Jamie 23 Dec 21:03):
   // never "a company registered in England and Wales" until the Registered tick is saved with number and office.
   const line = !postal ? null : ready
@@ -864,7 +877,7 @@ export async function seller(env, test = false) {
     : show ? `測試：擬定賣家 ${company}，公司尚未註冊（公司編號及註冊辦事處稍後補上）。郵寄地址：${postal}。`
     : `賣家：Jaemi Space。郵寄地址：${postal}。`;
   return { company: show ? company : null, number: show ? number || null : null, office: show ? office || null : null, registered: ready, preview: show && !ready,
-    short, postal: postal || null, email, line, line_zh, ready };
+    short, short_zh, postal: postal || null, email, line, line_zh, ready };
 }
 function confirmExtras(env, zh, sel, md = {}, paid = null) {
   // Orders keep the terms version and seller from the time of purchase (metadata); older orders fall back to now.
@@ -1031,7 +1044,7 @@ async function refundCheck(env, o) {
 async function purchases(env, user) {
   const c = await ledger(env).customer({ uid: user.uid });
   const r = refundRules(env), out = [];
-  const offs = c.orders.length ? await offers(env).catch(() => ({})) : {}, nm = (k) => (offs[k] && offs[k].name) || (uatOffers(env)[k] && uatOffers(env)[k].name) || k;
+  const offs = c.orders.length ? await offers(env).catch(() => ({})) : {}, nm = (k, zh = false) => nameFor(k, (offs[k] && offs[k].name) || (uatOffers(env)[k] && uatOffers(env)[k].name), zh);
   // The code the buyer saw (e.g. XMAS25). Orders recorded before 23 Dec kept only Stripe's id: read the code from the
   // order's Stripe page once and remember it.
   const codeOf = async (o) => {
@@ -1046,7 +1059,7 @@ async function purchases(env, user) {
   for (const o of c.orders) {
     const one = o.status === "paid" && !o.sub && !o.dispute;
     const orr = rulesOf(env, o.policy), chk = one && orr.days ? await refundCheck(env, o) : null;
-    out.push({ id: o.id, ref: o.id.slice(-10), product: o.product, courses: splitCourses(o.courses), name: splitCourses(o.courses).map(nm).join(", "), amount: fmtMoney(o.total, o.currency), at: o.created,
+    out.push({ id: o.id, ref: o.id.slice(-10), product: o.product, courses: splitCourses(o.courses), name: splitCourses(o.courses).map((k) => nm(k)).join(", "), name_zh: splitCourses(o.courses).map((k) => nm(k, true)).join("、"), amount: fmtMoney(o.total, o.currency), at: o.created,
       price: fmtMoney(o.subtotal, o.currency), discount: o.discount ? "−" + fmtMoney(o.discount, o.currency) : null, code: o.discount ? await codeOf(o) : null, test: !!o.test,
       refunded: o.refunded ? fmtMoney(o.refunded, o.currency) : null,
       status: o.status === "paid" ? "active" : o.status, subscription: o.sub || null,

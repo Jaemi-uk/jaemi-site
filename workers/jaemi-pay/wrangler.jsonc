@@ -50,7 +50,7 @@
     "MAIL_VERIFIED": "",
     // UAT on Stripe TEST mode (no real money): the test group (salted hashes below + anyone with the reviewer tick)
     // can buy these courses while they are closed to everyone else. Needs the secret STRIPE_TEST_SECRET_KEY (sk_test_).
-    "UAT_OFFERS": "{\"b1\": {\"product\": \"course_b1\", \"name\": \"B1 Speaking Course\", \"amount\": 1999, \"image\": \"/assets/email/jamcat-wave.png\", \"includes\": \"Lessons 3–12 · 200+ exam questions · AI mock exams with marks\", \"includes_zh\": \"第 3 至 12 堂 · 200 多條考官問題 · AI 模擬考試連評分\", \"start\": \"#l3\", \"start_label\": \"Start Lesson 3\", \"start_label_zh\": \"開始第 3 堂\"}}",
+    "UAT_OFFERS": "{\"b1\": {\"product\": \"course_b1\", \"name\": \"UK B1 English speaking test\", \"name_zh\": \"英國 B1 英語口試\", \"amount\": 1999, \"image\": \"/assets/email/jamcat-wave.png\", \"includes\": \"Lessons 3–12 · 200+ exam questions · AI mock exams with marks\", \"includes_zh\": \"第 3 至 12 堂 · 200 多條考官問題 · AI 模擬考試連評分\", \"start\": \"#l3\", \"start_label\": \"Start Lesson 3\", \"start_label_zh\": \"開始第 3 堂\"}}",
     // Private tester link: only the salted hash of its token is here. Works until the date, for at most 20 accounts.
     "UAT_INVITE_SHA256": "2555c602383a23067ce1f6e7cd757b3c3af7a03eff41ef33e1ba9f39ab963d61",
     "UAT_INVITE_UNTIL": "2027-01-15",

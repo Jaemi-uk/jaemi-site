@@ -40,6 +40,7 @@ test("closed course: a stranger sees closed; the owner (hash) sees £14.99 on te
   assert.equal(enr.status, 403);
   const own = await call("GET", "/v1/offer/b1", { auth: await token("o1", "Owner@Example.com") });
   assert.equal(own.body.mode, "paid"); assert.equal(own.body.test, true); assert.match(own.body.test_note, /no money is taken/);
+  assert.equal(own.body.name, "UK B1 English speaking test"); assert.equal(own.body.name_zh, "英國 B1 英語口試"); // Jaemi 24 Dec: "UK" in front, old saved names shown with the new one
   assert.equal(own.body.price, "£14.99"); assert.equal(own.body.price_after, "£19.99");
   assert.match(own.body.offer_note, /Christmas and opening offer: ends 5 Jan 2099, then £19\.99/);
   assert.match(own.body.offer_note_zh, /聖誕及開張優惠/);
@@ -307,7 +308,7 @@ test("thank-you email: sent once after paying, with course, code, amounts, the w
     assert.equal(sent.length, 1);
     const m = sent[0];
     assert.match(m._key, /^thank-you\/cs_test_/, "Resend idempotency key per order");
-    assert.match(m.subject, /^\[TEST\] Thank you! You're enrolled in B1 Speaking Course/); assert.deepEqual(m.to, ["owner@example.com"]);
+    assert.match(m.subject, /^\[TEST\] Thank you! You're enrolled in UK B1 English speaking test/); assert.deepEqual(m.to, ["owner@example.com"]);
     for (const x of ["£19.99", "XMAS25", "−£5.00", "£14.99", "https://jaemispace.com/lab/b1-speak/#l3", "course-terms", "no money was taken"]) assert.ok(m.html.includes(x), x);
     assert.equal(env._ledger.db.prepare("SELECT COUNT(*) n FROM events WHERE type = 'email.thank_you'").get().n, 1);
     assert.equal(s.f["invoice_creation[enabled]"], undefined, "our email is on, so no Stripe invoice email as well");

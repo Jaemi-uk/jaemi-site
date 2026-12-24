@@ -172,7 +172,7 @@
   function pence(v) { const s = String(v || "").replace(/[£,\s]/g, ""); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; const [a, b = ""] = s.split("."); return parseInt(a, 10) * 100 + parseInt((b + "00").slice(0, 2), 10); }
   const can = (p) => ME && ME.can.includes(p);
   const idem = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
-  const COURSE_NAMES = { b1: "B1 speaking", b2: "B2 speaking", driving: "Driving theory", lituk: "Life in the UK", "*": "Everything" };
+  const COURSE_NAMES = { b1: "UK B1 English speaking test", b2: "UK B2 English speaking test", driving: "UK driving theory test", lituk: "Life in the UK", "*": "Everything" };
   const courseName = (c) => COURSE_NAMES[c] || c;
   const prodName = (p) => { const x = String(p || ""); let m;
     if ((m = x.match(/^course_(.+)$/))) return courseName(m[1]);
@@ -441,7 +441,7 @@
     view(`<h1>Courses for sale</h1><p class="sub">Put a course on sale, see what each course's Enrol button does, and change prices.</p>
       ${can("sell") && can("access") ? `<form class="card" id="lnF"><h2>Launch a course for sale</h2><p class="note">One press: makes the product and price in Stripe, sets the Enrol button to paid, makes the public promo code and a private gift code. Pressing it again only fixes what is missing.</p><div class="row">
         <div><label>Course id</label><input name="course" value="b1" required pattern="[a-z0-9-]{1,40}"></div>
-        <div><label>Name buyers see</label><input name="name" value="B1 Speaking Course" required maxlength="80"></div>
+        <div><label>Name buyers see</label><input name="name" value="UK B1 English speaking test" required maxlength="80"></div>
         <div><label>Price (£)</label><input name="price" value="19.99" required inputmode="decimal"></div></div><div class="row">
         <div><label>Public promo code</label><input name="code" value="XMAS25" pattern="[A-Za-z0-9_-]{3,40}"></div>
         <div><label>% off</label><input name="pct" value="25" inputmode="numeric"></div>
@@ -452,7 +452,7 @@
       <div class="card" id="ofCard">Loading…</div>
       <div class="card"><h2>Products and prices</h2><div id="pList">Loading…</div></div>
       ${can("sell") ? `<details class="card"><summary style="font-weight:650;color:var(--navy);margin:0">Make another product (bundle, pass or subscription)</summary><form id="pF"><div class="row">
-        <div><label>Name buyers see</label><input name="name" required maxlength="80" placeholder="B1 Speaking Course"></div>
+        <div><label>Name buyers see</label><input name="name" required maxlength="80" placeholder="UK B1 English speaking test"></div>
         <div><label>Short id pages use</label><input name="lk" required pattern="[a-z0-9_]{2,60}" placeholder="course_b1"></div>
         <div><label>Site</label>${siteSelect("site")}</div>
         <div><label>Price (£)</label><input name="price" required inputmode="decimal" placeholder="19.99"></div>
