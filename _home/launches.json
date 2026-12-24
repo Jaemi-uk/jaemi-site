@@ -28,9 +28,10 @@
      "AI mock tests"
     ],
     "cta": "Try free",
-    "short": "12 speaking lessons for Trinity GESE Grade 5, a B1 test used for UK settlement and citizenship, with an AI examiner.",
+    "short": "Practise out loud for Trinity GESE Grade 5, a B1 test used for UK settlement and citizenship.",
     "guide": "Practise the questions examiners ask, out loud, with instant feedback.",
-    "note": "Independent study material, not affiliated with Trinity College London."
+    "note": "Independent study material, not affiliated with Trinity College London.",
+    "tab": "UK B1 speaking"
    },
    "zh": {
     "name": "英國 B1 英語口試",
@@ -44,7 +45,7 @@
      "AI 考官模擬試"
     ],
     "cta": "免費試",
-    "short": "12 課口試練習，跟 Trinity GESE Grade 5 編排。呢個 B1 試可以用嚟申請英國永居同入籍，仲有 AI 考官陪你練。",
+    "short": "開口練習 Trinity GESE Grade 5。呢個 B1 試可以用嚟申請英國永居同入籍。",
     "guide": "開口練考官會問嘅問題，講完即刻有評語。",
     "note": "獨立編寫嘅學習材料，同 Trinity College London 冇關係。"
    }
@@ -72,9 +73,10 @@
      "A timed mock theory test"
     ],
     "cta": "Try free",
-    "short": "12 picture-story episodes for the car theory test in Great Britain, with hazard spotting, quizzes and a timed mock test.",
+    "short": "Get ready for the car theory test in Great Britain. Jamcat makes the mistakes so you don't have to.",
     "guide": "Learn the rules through picture stories, then try a timed mock theory test.",
-    "note": "Independent study material, not affiliated with DVSA."
+    "note": "Independent study material, not affiliated with DVSA.",
+    "tab": "UK driving"
    },
    "zh": {
     "name": "英國駕駛理論試",
@@ -88,7 +90,7 @@
      "計時模擬理論試"
     ],
     "cta": "免費試",
-    "short": "12 集漫畫故事，準備大不列顛私家車理論試，有危險感知練習、小測同計時模擬試。",
+    "short": "準備大不列顛私家車理論試。Jamcat 幫你犯晒啲錯，你就唔使再犯。",
     "guide": "睇漫畫故事學識規則，再試計時模擬理論試。",
     "note": "獨立編寫嘅學習材料，同 DVSA 冇關係。"
    }
@@ -117,7 +119,7 @@
   "new": "Make the future fun, for everyone."
  },
  "robots": {
-  "_read_me": "The robot in the New at Jaemi Space row, chosen by the visitor's country, so everyone sees a robot sold where they live. 'market' = price comes from the Robot Guide's daily shop check and the card opens our own page. 'href' = a shop in that country; its typed price shows for 7 days after 'checked', then only the link stays. Any other country sees 'other', with no price. Checked 24 Dec 2026: Narwal's EU store does not deliver to Italy, France, Germany or Ireland, so never use it for all of Europe.",
+  "_read_me": "The robot in the homepage panel, between the two courses, chosen by the visitor's country, so everyone sees a robot sold where they live. 'market' = price comes from the Robot Guide's daily shop check and the card opens our own page. 'href' = a shop in that country; its typed price shows for 7 days after 'checked', then only the link stays. Any other country sees 'other', with no price. Checked 24 Dec 2026: Narwal's EU store does not deliver to Italy, France, Germany or Ireland, so never use it for all of Europe.",
   "names": {
    "UK": "UK",
    "US": "US",
@@ -144,11 +146,8 @@
     "w": 600,
     "h": 600,
     "img_alt": "Loona robot pet with a screen face and wheels",
-    "points": [
-     "Follows you and plays games",
-     "Answers to your voice",
-     "Goes back to its dock to charge"
-    ]
+    "title": "Meet Loona, a robot pet",
+    "text": "It follows you, plays games and answers to your voice, then takes itself back to its dock to charge."
    },
    "narwal-freo-20": {
     "name": "Narwal Freo 20",
@@ -157,11 +156,8 @@
     "w": 600,
     "h": 600,
     "img_alt": "Narwal Freo 20 robot vacuum and mop with its base station",
-    "points": [
-     "Vacuums and mops in one go",
-     "Rinses its mop while it cleans",
-     "Tangle-free brushes for pet hair"
-    ]
+    "title": "Narwal Freo 20",
+    "text": "A robot vacuum and mop that rinses its mop while it cleans, with tangle-free brushes for pet hair."
    }
   },
   "picks": {
@@ -252,6 +248,7 @@
   },
   "other": {
    "robot": "loona"
-  }
+  },
+  "tab": "Robot pick"
  }
 }

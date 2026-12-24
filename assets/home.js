@@ -15,7 +15,7 @@
   });
 
   // 1a. the visitor's own country, from the device's time zone (nothing is sent anywhere). The market chosen in the Robot
-  // Guide wins. Links made for another market step aside, and the robot card shows one sold where the visitor lives.
+  // Guide wins. Links made for another market step aside, and the robot in the panel is one sold where the visitor lives.
   var COUNTRY = (function () {
     if (window.JAEMI_VIEW) return window.JAEMI_VIEW;
     var tz = "", saved = "", C = { Rome: "IT", Vatican: "IT", San_Marino: "IT", Paris: "FR", Berlin: "DE", Busingen: "DE", Madrid: "ES", Canary: "ES", Ceuta: "ES", Amsterdam: "NL", Brussels: "BE",
@@ -46,16 +46,15 @@
   var spot = document.getElementById("robot-pick");
   if (spot) (function () {
     var R = JSON.parse(spot.getAttribute("data-robots")), pick = R.picks[COUNTRY] || R.other, r = R.items[pick.robot], $ = function (s) { return spot.querySelector(s); };
-    var a = $("a"), img = $("img"), go = $(".newcard-go"), DAY = 864e5;
+    var a = $(".slide-links a"), img = $("img"), DAY = 864e5;
     if (img.getAttribute("src") !== r.img) { img.src = r.img; img.alt = r.img_alt; }
-    $("h3").textContent = r.name;
-    if (R.names[COUNTRY]) $(".newcard-tag").textContent = "Robot pick · " + R.names[COUNTRY];
-    spot.querySelectorAll("ul li").forEach(function (li, n) { li.lastChild.textContent = r.points[n]; });
+    $(".slide-title").textContent = r.title; $(".slide-body > p").textContent = r.text;
+    if (R.names[COUNTRY]) $(".slide-kicker").textContent = "Robot pick · " + R.names[COUNTRY];
     a.href = pick.href || r.url;
-    if (pick.href) { a.target = "_blank"; a.rel = "nofollow noopener"; go.firstChild.textContent = "See it at " + pick.shop; }
+    if (pick.href) { a.target = "_blank"; a.rel = "nofollow noopener"; a.textContent = "See it at " + pick.shop; }
     var price = function (text, shop, day, keep) {
       if (!(now - Date.parse(day) < keep * DAY)) return;   // an old check never shows as today's price
-      var p = $(".newcard-price"); p.textContent = "";
+      var p = $(".slide-price"); p.textContent = "";
       var b = document.createElement("b"); b.textContent = text; p.appendChild(b);
       p.appendChild(document.createTextNode(" at " + shop + " · checked " + new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })));
       p.hidden = false;
@@ -111,14 +110,15 @@
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var userPaused = calm, hold = false, timer = null;
     var current = function () { var l = track.scrollLeft, w = track.clientWidth || 1; return Math.round(l / w); };
-    var go = function (i) {
+    var go = function (i, how) {
       var s = slides(); if (!s.length) return;
       i = (i + s.length) % s.length;
-      track.scrollTo({ left: s[i].offsetLeft - track.offsetLeft, behavior: calm ? "auto" : "smooth" });
+      track.scrollTo({ left: s[i].offsetLeft - track.offsetLeft, behavior: how || (calm ? "auto" : "smooth") });
     };
     var paint = function () {
       var s = slides(), c = current();
       dotsBox.innerHTML = s.map(function (_, i) { return '<i class="' + (i === c ? "on" : "") + '"></i>'; }).join("");
+      document.querySelectorAll("[data-go]").forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === c)); });
     };
     var tick = function () { if (!userPaused && !hold && !document.hidden) go(current() + 1); };
     var syncPause = function () {
@@ -134,6 +134,8 @@
       if (k === "next") go(current() + 1);
       if (k === "pause") { userPaused = !userPaused; syncPause(); }
     });
+    // named buttons: go straight to that promotion and stop turning, so it stays while it is read
+    document.querySelectorAll("[data-go]").forEach(function (b, i) { b.addEventListener("click", function () { userPaused = true; syncPause(); go(i, "instant"); }); });
     track.addEventListener("keydown", function (ev) {
       if (ev.key === "ArrowRight") { ev.preventDefault(); go(current() + 1); }
       if (ev.key === "ArrowLeft") { ev.preventDefault(); go(current() - 1); }

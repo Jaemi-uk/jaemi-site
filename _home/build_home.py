@@ -218,7 +218,7 @@ def footer():
     <div>
       <p>© {NOW.year} Jaemi Space. {e(D.get('footer_copy', 'All rights reserved.'))}</p>
       {f"<p>{legal}</p>" if legal else ""}
-      <p>Some shop links are affiliate links: if you buy, we may earn a small commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. {e(S['meaning'])} Jamcat is an original character. All other trademarks belong to their owners.</p>
+      <p>Some shop links are affiliate links: if you buy, we may earn a small commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. {'' if LAUNCHED else e(S['meaning']) + ' '}Jamcat is an original character. All other trademarks belong to their owners.</p>
     </div>
     <button class="totop" type="button" data-top>↑ Top</button>
   </div>
@@ -248,7 +248,7 @@ def slides():
                                   links=s_["links"], art=f.get("art"), photos=f.get("photos"), accent=f["accent"]))
         else:
             items.append(dict(from_=f["from"], until=f["until"], kicker=f["kicker"], title=f["title"], text=f["text"],
-                              links=[f["link"]], art=f.get("art"), photos=f.get("photos"),
+                              links=[f["link"]], art=f.get("art"), photos=f.get("photos"), attrs=f.get("attrs", ""), after=f.get("after", ""),
                               video=f.get("video"), thumb=f.get("thumb"), accent=f["accent"]))
         for it in items:
             hidden = "" if live_now({"from": it["from_"], "until": it["until"]}) else " hidden"
@@ -267,11 +267,34 @@ def slides():
                  if it.get("video") and "youtube.com" in l["href"] else
                  f'<a class="btn {"btn-primary" if i == 0 else "btn-ghost"}" href="{e(l["href"])}"{region(label_market(l["label"]))}>{e(l["label"])}</a>')
                 for i, l in enumerate(it["links"]))
-            out.append(f"""<article class="slide" role="group" aria-roledescription="slide" style="--accent:var(--{e(it['accent'])})" data-show-from="{e(it['from_'])}" data-show-until="{e(it['until'])}"{hidden}>
-          <div class="slide-body"><span class="slide-kicker">{e(it['kicker'])}</span><h2 class="slide-title">{e(it['title'])}</h2><p>{e(it['text'])}</p><p class="slide-links">{links}</p></div>
+            out.append(f"""<article class="slide" role="group" aria-roledescription="slide" style="--accent:var(--{e(it['accent'])})" data-show-from="{e(it['from_'])}" data-show-until="{e(it['until'])}"{hidden}{it.get('attrs', '')}>
+          <div class="slide-body"><span class="slide-kicker">{e(it['kicker'])}</span><h2 class="slide-title">{e(it['title'])}</h2><p>{e(it['text'])}</p>{it.get('after', '')}<p class="slide-links">{links}</p></div>
           <div class="slide-art">{art}</div>
         </article>""")
     return "\n".join(out)
+
+
+def tabs():
+    """One named button for each promotion, so none of them has to be waited for (from the first course launch on)."""
+    names = [f["tab"] for f in D["featured"] if f.get("tab")]
+    return "" if not names else '<div class="feat-tabs" role="group" aria-label="Choose what to see">' + "".join(
+        f'<button type="button" data-go="{n}" aria-pressed="{"true" if n == 0 else "false"}">{e(t)}</button>' for n, t in enumerate(names)) + "</div>"
+
+
+def promo_panel():
+    """The promotions and their buttons. With named buttons (from the first course launch on) the buttons come first, so a
+    phone visitor sees every choice before the tall slide; without them the dots and arrows stay underneath."""
+    track = f'''      <div class="feat-track" tabindex="0" aria-label="What's on now, scroll sideways">{slides()}</div>'''
+    names = tabs()
+    ctl = {k: f'<button class="fbtn" type="button" data-feat="{k}" aria-label="{label}"{extra}>{sign}</button>' for k, label, extra, sign in (
+        ("prev", "Previous", "", "‹"), ("pause", "Pause rotation", ' aria-pressed="false"', "❚❚"), ("next", "Next", "", "›"))}
+    if names:
+        return f'''      <div class="feat-bar">{names}<div class="feat-dots" aria-hidden="true"></div>
+        <div class="feat-ctl">{ctl["pause"]}</div></div>
+''' + track
+    return track + f'''
+      <div class="feat-bar"><div class="feat-dots" aria-hidden="true"></div>
+        <div class="feat-ctl">{ctl["prev"]}{ctl["pause"]}{ctl["next"]}</div></div>'''
 
 
 def stars(n, w, h, seed):
@@ -394,9 +417,7 @@ def home():
       <p class="lead">{e(H['lead'])}</p>
     </div>
     <div class="hero-promo" aria-roledescription="carousel" aria-label="What's on now">
-      <div class="feat-track" tabindex="0" aria-label="What's on now, scroll sideways">{slides()}</div>
-      <div class="feat-bar"><div class="feat-dots" aria-hidden="true"></div>
-        <div class="feat-ctl"><button class="fbtn" type="button" data-feat="prev" aria-label="Previous">‹</button><button class="fbtn" type="button" data-feat="pause" aria-label="Pause rotation" aria-pressed="false">❚❚</button><button class="fbtn" type="button" data-feat="next" aria-label="Next">›</button></div></div>
+{promo_panel()}
     </div>
     <div class="hero-copy">
       <p class="hero-btns"><a class="btn btn-primary" href="{e(H['cta_primary']['href'])}">{e(H['cta_primary']['label'])}{icon('arrow', 'ic ic-sm')}</a> <a class="btn btn-ghost" href="{e(H['cta_secondary']['href'])}">{icon('play', 'ic ic-sm')}{e(H['cta_secondary']['label'])}</a></p>
@@ -404,7 +425,7 @@ def home():
   </div>
   <div class="ticker" aria-hidden="true"><div class="ticker-in">{ticker}{ticker}</div></div>
 </section>
-{launches.new_section(LAUNCHED, icon)}
+
 <section class="sec space-sec" id="spaces" aria-labelledby="spaces-h">
   <div class="wrap">
     <span class="kicker">The Jaemi universe</span>
@@ -419,7 +440,7 @@ def home():
     <span class="kicker kicker-dark">{e(M['kicker'])}</span>
     <h2 id="mission-h" class="mission-h">{e(M['statement'])}</h2>
     <p class="mission-p">{e(M['text'])}</p>
-    <ul class="vals">{values}</ul>
+    <ul class="vals{" v3" if len(M["values"]) == 3 else ""}">{values}</ul>
   </div>
 </section>
 
