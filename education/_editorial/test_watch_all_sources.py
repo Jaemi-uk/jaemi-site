@@ -88,6 +88,56 @@ class WatchAllSources(unittest.TestCase):
         self.assertFalse(r['complete']); self.assertEqual(r['failed'][0]['source'], 'https://www.gov.uk/x')
         self.assertIn('Incomplete run', w.markdown(r)); self.assertNotIn('No guides need a recheck today', w.markdown(r))
 
+    def test_relative_updated_stamps_are_furniture(self):
+        self.page = PAGE.format('The fee is £5.50. Updated: 11 hours ago. Overview text.')
+        r, st = self.go({}, '2026-12-24')
+        self.page = PAGE.format('The fee is £5.50. Updated: 12 hours ago. Overview text.')
+        r, st = self.go(st, '2026-12-25'); self.assertEqual(r['flags'], [], '"N hours ago" must not alarm')
+        self.assertEqual(st['sources']['https://www.gov.uk/x']['facts'], ['£5.50'])
+
+    def test_robot_blocked_site_is_listed_for_a_hand_check_not_as_broken(self):
+        import urllib.error
+        self.g['education/topics/a/b/index.html']['sources'] = ['https://consumer.ftc.gov/articles/job-scams']
+        self.g['education/topics/a/b/index.html']['locales'] = {'https://consumer.ftc.gov/articles/job-scams': ['en']}
+        bad = lambda u: (_ for _ in ()).throw(urllib.error.HTTPError(u, 404, 'Not Found', {}, None))
+        for d in ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27']:
+            r, st = w.run({}, datetime.date.fromisoformat(d), fetcher=bad, pause=0, verified={})
+        self.assertEqual((r['failed'], r['flags'], r['complete']), ([], [], False))
+        self.assertEqual(r['blocked'][0]['source'], 'https://consumer.ftc.gov/articles/job-scams')
+        self.assertIn('Check by hand', w.markdown(r))
+
+    def test_stalled_host_is_skipped_after_repeated_timeouts_and_grouped(self):
+        us = ['https://takeielts.britishcouncil.org/p%d' % i for i in range(6)]
+        self.g['education/topics/a/b/index.html']['sources'] = us
+        self.g['education/topics/a/b/index.html']['locales'] = {u: ['en'] for u in us}
+        calls = []
+        def slow(u):
+            calls.append(u); raise TimeoutError('The read operation timed out')
+        r, st = w.run({}, datetime.date.fromisoformat('2026-12-24'), fetcher=slow, pause=0, verified={})
+        self.assertEqual(len(calls), w.HOST_TIMEOUT_LIMIT); self.assertEqual(len(r['failed']), 6)
+        md = w.markdown(r)
+        self.assertIn('takeielts.britishcouncil.org: 3 (skipped after repeated timeouts)', md)
+        self.assertIn('takeielts.britishcouncil.org: 3 (timed out)', md)
+        self.assertEqual(w.timeout_for(us[0]), 75); self.assertEqual(w.timeout_for('https://www.gov.uk/x'), 30)
+
+    def test_pdf_is_read_as_text(self):
+        import io
+        try:
+            from pypdf import PdfWriter
+        except ImportError:
+            self.skipTest('pypdf not installed')
+        from pypdf.generic import NameObject, DecodedStreamObject, DictionaryObject, ArrayObject
+        wr = PdfWriter(); pg = wr.add_blank_page(612, 792)
+        font = DictionaryObject({NameObject('/Type'): NameObject('/Font'), NameObject('/Subtype'): NameObject('/Type1'), NameObject('/BaseFont'): NameObject('/Helvetica')})
+        pg[NameObject('/Resources')] = DictionaryObject({NameObject('/Font'): DictionaryObject({NameObject('/F1'): wr._add_object(font)})})
+        cs = DecodedStreamObject(); cs.set_data(b'BT /F1 12 Tf 50 700 Td (The licence fee is GBP 5.50 and you must apply within 15 working days of the date on your letter.) Tj ET')
+        pg[NameObject('/Contents')] = wr._add_object(cs)
+        b = io.BytesIO(); wr.write(b)
+        self.assertIn('15 working days', w.facts(w.pdf_text(b.getvalue())))
+
+    def test_job_board_host_is_excluded(self):
+        self.assertTrue(w.excluded('https://myjobscotland.gov.uk/'))
+
     def test_revert_clears_and_overdue_and_unreachable(self):
         r, st = self.go({}, '2026-12-24')
         self.page = PAGE.format('The fee is £6 and you have 15 working days.'); r, st = self.go(st, '2026-12-25'); self.assertTrue(r['flags'])

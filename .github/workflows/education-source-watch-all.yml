@@ -12,12 +12,14 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: PDF reader for linked PDFs
+        run: python3 -m pip install --quiet 'pypdf==6.17.0'
       - name: Restore previous source state
         uses: actions/cache/restore@v4
         with:
@@ -39,7 +41,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="Guides to recheck (daily source watch)"
-          n=$(python3 -c "import json;r=json.load(open('source-watch-report.json'));print(len(r['flags'])+len(r['failed'])+len(r.get('manual',[])))")
+          n=$(python3 -c "import json;r=json.load(open('source-watch-report.json'));print(len(r['flags'])+len(r['failed'])+len(r.get('manual',[]))+len(r.get('blocked',[])))")
           num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
           if [ "$n" -gt 0 ]; then
             if [ -n "$num" ]; then gh issue edit "$num" --body-file source-watch-report.md; else gh issue create --title "$title" --body-file source-watch-report.md; fi

@@ -53,7 +53,20 @@ EXCLUDED_HOSTS = {
     'culinaryagents.com', 'jobs.ac.uk', 'career-advice.jobs.ac.uk', 'careers.lidl.co.uk', 'roberthalf.com', 'help.glassdoor.com',
     'glassdoor.com', 'careers.dhl.com', 'dice.com', 'gemini.google.com', 'chatgpt.com', 'myaccount.google.com', 'sheets.google.com',
     'docs.google.com', 'youtube.com', 'seltbooking.trinitycollege.co.uk', 'ieltsregistration.britishcouncil.org', 'mynmc.nmc-uk.org',
+    'myjobscotland.gov.uk',  # live job listings: salaries change with every advert
 }
+# Sites that answer automated readers with 403/404/405 although the page opens in a browser (checked by hand 23 Dec 2026).
+# They are still tried every day; when refused they are listed as "check by hand", not as broken links.
+ROBOT_BLOCKED = {
+    'consumer.ftc.gov': 'FTC answers robots with 404; the page is live in a browser',
+    'digital.nhs.uk': 'NHS England Digital refuses automated readers', 'gp-registration.nhs.uk': 'NHS GP registration refuses automated readers',
+    'ico.org.uk': 'ICO refuses automated readers for its PDFs', 'npors.com': 'NPORS refuses automated readers',
+    'privaterenters.camden.gov.uk': 'Camden refuses automated readers', 'tfl.gov.uk': 'TfL refuses automated readers',
+}
+# Slow hosts get longer to answer; every other host keeps the 30 s limit.
+SLOW_HOSTS = {'learnenglish.britishcouncil.org': 75, 'takeielts.britishcouncil.org': 75, 'britishcouncil.org': 75}
+# After this many timeouts on one host in a run, its remaining pages are skipped, so one stalled site cannot use up the run.
+HOST_TIMEOUT_LIMIT = 3
 FACT = re.compile(r'£\s?\d[\d,]*(?:\.\d+)?|\b\d+(?:\.\d+)?\s?%|\b\d+(?:\.\d+)?\s?(?:working days?|calendar days?|days?|weeks?|months?|years?|hours?|minutes?|mm)\b', re.I)
 MONTHS = r'(?:January|February|March|April|May|June|July|August|September|October|November|December)'
 DATE = re.compile(r'\b(?:\d{1,2} )?' + MONTHS + r' \d{4}\b|\b\d{1,2} ' + MONTHS + r'\b', re.I)
@@ -61,6 +74,8 @@ AGE = re.compile(r'\baged? (?:\d+|under \d+|over \d+)\b|\b\d+ (?:or|and) (?:over
 RULE_WORDS = re.compile(r'eligib|no longer|will change|changes? to the|new rules?|comes? into (?:force|effect)|from \d{1,2} ' + MONTHS + r'|must be (?:aged )?\d+|you (?:must|cannot|can no longer)', re.I)
 # "Last updated 3 May 2026" / "Published 1 June 2026" is page furniture, not a rule change.
 STAMP = re.compile(r'\b(?:last updated|updated on|updated|published|last reviewed|page last reviewed|next review due|reviewed)\s*:?\s*(?:\d{1,2} )?' + MONTHS + r'(?: \d{4})?', re.I)
+# "Updated: 11 hours ago" (help centres) is also furniture: it changes every hour.
+AGO = re.compile(r'\b(?:(?:last )?updated\s*:?\s*)?(?:\d+|an?|one)\s+(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\s+ago\b', re.I)
 
 
 def host_of(url):
@@ -74,6 +89,17 @@ def _in(host, hosts):
 def excluded(url):
     h = host_of(url)
     return h in EXCLUDED_HOSTS or (not official(url) and _in(h, EXCLUDED_HOSTS))
+
+
+def timeout_for(url):
+    h = host_of(url)
+    return next((t for k, t in SLOW_HOSTS.items() if _in(h, {k})), 30)
+
+
+def robot_blocked(url, err):
+    h = host_of(url); code = getattr(err, 'code', 0) or 0
+    note = next((n for k, n in ROBOT_BLOCKED.items() if _in(h, {k})), None)
+    return note if note and code in (401, 403, 404, 405, 429) else None
 
 
 def official(url):
@@ -114,7 +140,7 @@ def text_of(raw):
 
 
 def facts(text):
-    text = STAMP.sub(' ', text)
+    text = AGO.sub(' ', STAMP.sub(' ', text))
     norm = lambda x: re.sub(r'\s+', ' ', x.lower()).replace(', ', ',').strip()
     out = {norm(m.group(0)) for m in FACT.finditer(text)}
     out |= {'date: ' + norm(m.group(0)) for m in DATE.finditer(text)}
@@ -129,8 +155,24 @@ def facts(text):
 UA = 'Mozilla/5.0 (compatible; Jaemi-Education-Source-Watch/2.1; read-only)'
 
 
+def pdf_text(raw):
+    """Text of a PDF (needs pypdf, installed by the workflow); without it the PDF is listed for a check by hand."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        raise ValueError('PDF, not read (recheck by hand)')
+    import io
+    try:
+        pages = PdfReader(io.BytesIO(raw)).pages
+        s = re.sub(r'\s+', ' ', ' '.join((pg.extract_text() or '') for pg in list(pages)[:400])).strip()
+    except Exception as e:  # noqa: BLE001
+        raise ValueError('PDF could not be read (%s)' % type(e).__name__)
+    if len(s) < 80: raise ValueError('PDF has no text layer (recheck by hand)')
+    return s
+
+
 def fetch(url, tries=2):
-    """Read a page like a browser would (cookies kept across redirects); one retry for timeouts and 5xx."""
+    """Read a page with cookies kept across redirects; one retry for timeouts and 5xx; PDFs are read as text."""
     from http.cookiejar import CookieJar
     from urllib.request import build_opener, HTTPCookieProcessor
     opener = build_opener(HTTPCookieProcessor(CookieJar()))
@@ -138,10 +180,10 @@ def fetch(url, tries=2):
                                 'Accept-Language': 'en-GB,en;q=0.9,zh-HK;q=0.8'})
     for n in range(tries):
         try:
-            with opener.open(req, timeout=30) as r:
+            with opener.open(req, timeout=timeout_for(url)) as r:
                 if r.status != 200: raise ValueError('HTTP %d' % r.status)
                 raw = r.read()
-                if raw[:5] == b'%PDF-': raise ValueError('PDF, not read (recheck by hand)')
+                if raw[:5] == b'%PDF-': return pdf_text(raw)
                 return text_of(raw.decode('utf-8', 'replace'))
         except Exception as e:  # noqa: BLE001
             code = getattr(e, 'code', 0) or 0
@@ -214,16 +256,22 @@ def run(state, today, fetcher=fetch, pause=0.5, verified=None, save=None):
     excl = sorted({u for v in g.values() for u in v.get('excluded', [])})
     # A state from the money/%/duration-only version is re-baselined once (no false alarms on upgrade).
     old = state.get('sources', {}) if state.get('version') == STATE_VERSION else {}
-    new = {u: r for u, r in old.items() if u in src}; flags = []; failed = []; ok = 0; manual = []; baselined = 0
+    new = {u: r for u, r in old.items() if u in src}; flags = []; failed = []; ok = 0; manual = []; baselined = 0; blocked = []; host_timeouts = {}
     for i, (u, paths) in enumerate(sorted(src.items())):
         prev = old.get(u, {})
         row = dict(prev)
         needed = {(p, l) for p in paths for l in (g[p].get('locales', {}).get(u) or ['en'])}
+        if host_timeouts.get(host_of(u), 0) >= HOST_TIMEOUT_LIMIT:
+            failed.append({'source': u, 'detail': 'skipped: %s timed out %d times in this run' % (host_of(u), HOST_TIMEOUT_LIMIT)}); continue
         try:
             text = fetcher(u); cur = facts(text); row['fail_runs'] = 0; row.pop('last_error', None); ok += 1
             if mostly_chinese(text):
                 manual.append({'source': u, 'guides': paths, 'detail': 'Chinese-language page: figures, dates and ages need a manual check'})
         except Exception as e:  # noqa: BLE001 - any fetch problem is reported, never fatal
+            note = robot_blocked(u, e)
+            if note:
+                blocked.append({'source': u, 'guides': paths, 'detail': note}); continue
+            if 'timed out' in str(e): host_timeouts[host_of(u)] = host_timeouts.get(host_of(u), 0) + 1
             row['fail_runs'] = prev.get('fail_runs', 0) + 1; row['last_error'] = str(e)[:120]; new[u] = row
             failed.append({'source': u, 'detail': row['last_error']})
             if row['fail_runs'] >= UNREACHABLE_DAYS:
@@ -252,22 +300,43 @@ def run(state, today, fetcher=fetch, pause=0.5, verified=None, save=None):
         if v['updated'] and (today - datetime.date.fromisoformat(v['updated'])).days > REVIEW_DAYS:
             flags.append({'kind': 'overdue', 'guides': [path], 'detail': 'Updated %s' % v['updated']})
     report = {'checked_on': today.isoformat(), 'guides': len(g), 'sources': len(src), 'checked_ok': ok, 'failed': failed,
-              'excluded': excl, 'manual': manual, 'baselined': baselined, 'complete': not failed and not manual, 'flags': flags}
+              'excluded': excl, 'manual': manual, 'blocked': blocked, 'baselined': baselined,
+              'complete': not failed and not manual and not blocked, 'flags': flags}
     return report, {'version': STATE_VERSION, 'sources': new}
 
 
+def reason_of(detail):
+    d = detail.lower()
+    for key, label in (('skipped', 'skipped after repeated timeouts'), ('timed out', 'timed out'), ('page built by script', 'page built by script'),
+                       ('pdf', 'PDF'), ('http error 403', 'HTTP 403 refused'), ('http error 404', 'HTTP 404 not found'),
+                       ('http error 405', 'HTTP 405 refused'), ('http error 429', 'HTTP 429 rate limit'), ('ssl', 'SSL/certificate'),
+                       ('name or service', 'DNS'), ('http error 5', 'server error 5xx')):
+        if key in d: return label
+    return detail[:60]
+
+
 def markdown(report):
-    lines = ['Daily read-only check of the source pages linked from every Knowledge Hub guide, English and Chinese (%s: %d guides, %d sources watched, %d read OK, %d could not be read, %d links not watched by design).' %
-             (report['checked_on'], report['guides'], report['sources'], report.get('checked_ok', 0), len(report.get('failed', [])), len(report.get('excluded', []))), '',
+    lines = ['Daily read-only check of the source pages linked from every Knowledge Hub guide, English and Chinese (%s: %d guides, %d sources watched, %d read OK, %d could not be read, %d refuse robots and need a check by hand, %d links not watched by design).' %
+             (report['checked_on'], report['guides'], report['sources'], report.get('checked_ok', 0), len(report.get('failed', [])), len(report.get('blocked', [])), len(report.get('excluded', []))), '',
              'Nothing here changes a guide. Recheck each guide below in every language listed, fix it if needed, then add a record to education/_editorial/source-verifications.json with the source, the exact extracted-fact fingerprint shown, every guide and language you checked (covers), verified_on, by and note. The flag clears only when that fingerprint matches the facts now extracted from the page (other wording changes are not tracked) and every listed guide/language is covered.', '']
     if report.get('baselined'):
         lines += ['%d sources were read for the first time (or re-baselined) today: that records what each page says now; it is not a check that the guides agree with it.' % report['baselined'], '']
     if report.get('manual'):
         lines += ['**Manual check needed:** %d Chinese-language sources cannot be judged by the automatic extraction, so coverage is incomplete until someone checks them by hand:' % len(report['manual'])]
         lines += ['- %s' % m['source'] for m in report['manual']] + ['']
+    if report.get('blocked'):
+        lines += ['**Check by hand (site refuses robots):** %d sources answer automated readers with an error but open in a browser:' % len(report['blocked'])]
+        lines += ['- %s (%s)' % (b['source'], b['detail']) for b in report['blocked']] + ['']
     if report.get('failed'):
-        lines += ['**Incomplete run:** %d sources could not be read today, so changes on them are unknown (not "no change"):' % len(report['failed'])]
-        lines += ['- %s (%s)' % (f['source'], f['detail']) for f in report['failed']] + ['']
+        lines += ['**Incomplete run:** %d sources could not be read today, so changes on them are unknown (not "no change").' % len(report['failed']), '',
+                  'By site and reason:']
+        groups = {}
+        for f in report['failed']:
+            groups.setdefault((host_of(f['source']), reason_of(f['detail'])), []).append(f['source'])
+        for (h, why), us in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            lines.append('- %s: %d (%s)' % (h, len(us), why))
+        lines += ['', '<details><summary>Every unread source</summary>', '']
+        lines += ['- %s (%s)' % (f['source'], f['detail']) for f in report['failed']] + ['', '</details>', '']
     if not report['flags']:
         return '\n'.join(lines + ['No guides need a recheck today.' if report.get('complete', not report.get('failed')) else 'No changes found on the sources that were read; coverage is still incomplete (see above).'])
     for f in report['flags']:
@@ -290,5 +359,5 @@ if __name__ == '__main__':
     report, state = run(state, datetime.date.today(), save=lambda st: sp.write_text(json.dumps(st, indent=1, sort_keys=True)))
     sp.write_text(json.dumps(state, indent=1, sort_keys=True))
     Path(a.report).write_text(json.dumps(report, indent=1)); Path(a.markdown).write_text(markdown(report) + '\n')
-    print('SOURCE WATCH: %d guides, %d sources (%d read, %d failed, %d excluded), %d flags' % (
-        report['guides'], report['sources'], report['checked_ok'], len(report['failed']), len(report['excluded']), len(report['flags'])))
+    print('SOURCE WATCH: %d guides, %d sources (%d read, %d failed, %d refuse robots, %d excluded), %d flags' % (
+        report['guides'], report['sources'], report['checked_ok'], len(report['failed']), len(report['blocked']), len(report['excluded']), len(report['flags'])))
