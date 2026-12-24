@@ -43,11 +43,11 @@ a{color:var(--mint)}
 .btn.big{width:100%;justify-content:center;font-size:18px;padding:14px 18px;text-align:center}.hlinks{font-size:15px;margin:10px 0 0;text-align:center}
 .lg{margin:22px 0}.lgh{font-size:19px;margin:0 2px 10px}
 .ltiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
-.lt{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 3px 12px #0B1A4A0a;transition:border-color .15s,transform .15s}
+.lt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 3px 12px #0B1A4A0a;transition:border-color .15s,transform .15s}
 .lt:hover{border-color:var(--mint);transform:translateY(-1px)}.lt.nx{border:2px solid var(--edu);background:#F3FCF7}.lt.ok .li{background:var(--mintb)}
 .lt .li{flex:0 0 48px;height:48px;border-radius:14px;background:var(--soft2);display:grid;place-items:center;font-size:26px}
-.lt .lx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}.lt .ln{font-size:13px;color:var(--mute)}.lt b{font-size:17px;line-height:1.3}.lt .ls{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lt .lst{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.lt .lx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}.lt .ln{font-size:13px;color:var(--mute)}.lt b{font-size:17px;line-height:1.3}.lt .ls{font-size:14px;color:var(--mute);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lt .lst{display:flex;margin-top:6px}.lt .lst .tag{font-size:12.5px;padding:2px 9px}.tag.p{background:#EEF2FB;color:#3B4A7A}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 6px 24px #0B1A4A0d}
 .jam{display:flex;gap:12px;align-items:flex-start;background:var(--mintb);border:1px solid #C7EED8;border-radius:14px;padding:12px 14px;margin:12px 0;color:#0B3D33}
 .jam .jcw{flex:none;width:48px;height:48px;border-radius:50%;background:#0B1638;display:grid;place-items:center;box-shadow:0 2px 6px rgba(11,22,56,.25)}
@@ -529,9 +529,9 @@ function home(){VIEW='home';
  const target=resumeL||next;const tIdx=target?LESSONS.indexOf(target)+1:0;
  const cta=resumeL?`<a class="btn big" href="#${resumeL.id}">▶ ${ZH?`繼續第 ${tIdx} 課：`:`Continue lesson ${tIdx}: `}${esc(ZH?resumeL.zh:resumeL.t)}</a>`:next?`<a class="btn big" href="#${next.id}">▶ ${ZH?(started?'去第 '+tIdx+' 課':'開始第一課')+'：':(started?'Go to lesson '+tIdx:'Start lesson 1')+': '}${esc(ZH?next.zh:next.t)}</a>`:!P.topic?`<a class="btn big" href="#topic">▶ ${ZH?'下一步：準備你嘅 Topic':'Next: prepare your Topic'}</a>`:`<a class="btn big" href="#mock">▶ ${ZH?'做模擬試':'Take the mock test'}</a>`;
  const tile=l=>{const b=lessonBest(l.id),s=P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length,rs=P.lessons[l.id]&&P.lessons[l.id].resume,open=!l.locked||ENR.has,n=LESSONS.indexOf(l)+1;
-  const st=!open?`<span class="tag">🔒 ${ZH?'報名':'Enrol'}</span>`:rs?`<span class="tag y">▶ ${ZH?'練緊':'In progress'}</span>`:b===null?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span> `:'')+`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`:b>=70?`<span class="tag g">✓ ${b}%</span>`:`<span class="tag y">${b}%</span>`;
+  const full=b!==null&&b>=70&&!s&&!rs;const st=!open?`<span class="tag">🔒 ${ZH?'報名':'Enrol'}</span>`:full?`<span class="tag g">✓ ${b}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
   const main=ZH?l.zh:(subT(l)||l.t),sub=ZH?l.t:(subT(l)?l.t:l.g);
-  return `<a class="lt${b!==null&&b>=70?' ok':''}${l===target?' nx':''}" href="#${l.id}"><span class="li" aria-hidden="true">${LICON[l.id]||'📘'}</span><span class="lx"><span class="ln">${ZH?`第 ${n} 課 · 約 ${Math.round(lessonItems(l)*1.2)} 分鐘`:`Lesson ${n} · about ${Math.round(lessonItems(l)*1.2)} min`}</span><b>${esc(main)}</b><span class="ls">${esc(sub)}</span></span><span class="lst">${st}${s&&open&&!rs?`<span class="tag r">⚠ ${ZH?'有題目未做':'Some questions not taken yet'}</span>`:''}</span></a>`};
+  return `<a class="lt${b!==null&&b>=70?' ok':''}${l===target?' nx':''}" href="#${l.id}"><span class="li" aria-hidden="true">${LICON[l.id]||'📘'}</span><span class="lx"><span class="ln">${ZH?`第 ${n} 課 · 約 ${Math.round(lessonItems(l)*1.2)} 分鐘`:`Lesson ${n} · about ${Math.round(lessonItems(l)*1.2)} min`}</span><b>${esc(main)}</b><span class="ls">${esc(sub)}</span><span class="lst">${st}</span></span></a>`};
  const grp=(t,ls,extra)=>`<section class="lg"><h2 class="lgh">${t}</h2><div class="ltiles">${ls.map(tile).join('')}${extra||''}</div></section>`;
  const bankN=LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0);
  app.innerHTML=`<div class="card hero2"><div class="hrow"><div class="hcat">${CAT}</div><div><h1>英國 B1 英語口試：一步一步準備好</h1><p class="mute" style="margin:2px 0 0">Trinity GESE Grade 5 · ${ZH?'12 課 · AI 考官模擬試':'12 lessons · AI examiner mock'}</p></div></div>
