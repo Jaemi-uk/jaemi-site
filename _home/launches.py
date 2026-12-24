@@ -13,7 +13,7 @@ import copy, html, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(os.path.join(HERE, "launches.json"), encoding="utf-8"))
 C = L["courses"]
-ROBOT = L["robot"]
+ROBOTS = L["robots"]
 MISSION = L["mission"]
 
 
@@ -65,8 +65,8 @@ def home_data(D, ids):
                 "photos": [{"src": c["img"], "w": 960, "h": 720, "alt": c["img_alt"], "wide": True}]}
 
     # New course, robots, new course, robots, TV: courses lead, but the banner never becomes education only.
-    # The robot in the "New at Jaemi Space" row leaves the banner, so the two never show the same robot.
-    rest = [f for f in D["featured"] if f.get("title") not in ("Learn something new", ROBOT["name"])]
+    # A robot from the "New at Jaemi Space" row never has its own banner slide as well.
+    rest = [f for f in D["featured"] if f.get("title") not in ["Learn something new"] + [r["name"] for r in ROBOTS["items"].values()]]
     out = []
     new = [slide(i) for i in ids]
     while new or rest:
@@ -121,8 +121,12 @@ def new_section(ids, icon):
     if len(ids) == 1:
         cards.append(card("/education/life-in-the-uk/", "violet", "/education/og.png", "Jaemi Education", "Free course", "Life in the UK test",
                           ["10 story lessons", "Quizzes and review", "Free all the way through"], "Try free", 1200, 630))
-    r = ROBOT
-    cards.insert(1, card(r["url"], r["accent"], r["img"], r["img_alt"], r["tag"], r["name"], r["points"], r["cta"], r["w"], r["h"], "fit"))
+    # Without a known country the card shows the "other" robot and no price; home.js swaps in the visitor's own.
+    r = ROBOTS["items"][ROBOTS["other"]["robot"]]
+    robot = card(r["url"], "cyan", r["img"], r["img_alt"], "Robot pick", r["name"], r["points"], "See the robot", r["w"], r["h"], "fit")
+    data = json.dumps({k: ROBOTS[k] for k in ("names", "items", "picks", "other")}, ensure_ascii=False, separators=(",", ":"))
+    robot = swap(robot, "<li><a ", f'<li id="robot-pick" data-robots="{e(data)}"><a ')
+    cards.insert(1, swap(robot, '<span class="newcard-go">', '<p class="newcard-price" hidden></p><span class="newcard-go">'))
     note = "Our courses are independent study material, not affiliated with " + joined([C[i]["body"] for i in ids], "or") + "."
     return f"""
 <section class="sec sec-new" id="new" aria-labelledby="new-h">
@@ -211,6 +215,19 @@ def education_page(h, lang, ids):
            "@media(max-width:820px){.lpic{width:min(100%,250px);margin-bottom:8px}.course .lthumb{width:100%;height:auto;aspect-ratio:4/3}.course .lthumb svg{width:46%;height:auto}}"
            "@media(max-width:560px){.gsec{grid-template-columns:1fr}}")
     h = h.replace("</style>", css + "</style>", 1)
+    # Knowledge hub: half the cards are useful in any country, not only in the UK
+    hub = "/education/zh/topics/" if zh else "/education/topics/"
+    def hub_card(path, emoji, small, title):
+        return f'<a href="{hub}{path}/"><span class="e" aria-hidden="true">{emoji}</span><span><small>{two(*small)}</small><b>{two(*title)}</b></span></a>'
+    def cut(text, path):
+        a = text.index(f'<a href="{hub}{path}/">', text.index('<div class="gsec">')); b = text.index("</a>", a) + 4
+        return text[:a] + text[b:], text[a:b]
+    h, _ = cut(h, "work-cards/cscs-card-hse-test")
+    h, _ = cut(h, "school-and-family/11-plus-explained")
+    h, ai = cut(h, "ai-and-tech/ai-for-everyday-life")
+    h = swap(h, '<div class="gsec">', '<div class="gsec">' + ai
+             + hub_card("ai-and-tech/use-chatgpt-as-a-tutor", "📚", ("學習方法", "Study skills"), ("用 ChatGPT 做導師", "Use ChatGPT as a tutor"))
+             + hub_card("ai-and-tech/practise-job-interview-with-chatgpt", "💼", ("搵工", "Job search"), ("用 ChatGPT 練習面試", "Practise a job interview with ChatGPT")))
     # mission: one idea that is true for every course, no steps for a single course
     a = h.index("<h2>" + two("Life in the UK 課程點樣學", "How the Life in the UK course works")); b = h.index('<div class="next" id="next-course">')
     h = h[:a] + h[b:]

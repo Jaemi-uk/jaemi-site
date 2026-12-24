@@ -14,6 +14,59 @@
     el.hidden = !(now >= from && now < until);
   });
 
+  // 1a. the visitor's own country, from the device's time zone (nothing is sent anywhere). The market chosen in the Robot
+  // Guide wins. Links made for another market step aside, and the robot card shows one sold where the visitor lives.
+  var COUNTRY = (function () {
+    if (window.JAEMI_VIEW) return window.JAEMI_VIEW;
+    var tz = "", saved = "", C = { Rome: "IT", Vatican: "IT", San_Marino: "IT", Paris: "FR", Berlin: "DE", Busingen: "DE", Madrid: "ES", Canary: "ES", Ceuta: "ES", Amsterdam: "NL", Brussels: "BE",
+      Vienna: "AT", Dublin: "IE", Lisbon: "PT", Madeira: "PT", Azores: "PT", Copenhagen: "DK", Stockholm: "SE", Prague: "CZ", Bratislava: "SK", Sofia: "BG" };
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; saved = localStorage.getItem("jrg-market") || ""; } catch (e) {}
+    var c = "";
+    if (/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/.test(tz)) c = "UK";
+    else if (/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Boise|Anchorage|Juneau|Sitka|Nome|Yakutat|Metlakatla|Adak|Menominee|Indianapolis|Louisville|(Indiana|Kentucky|North_Dakota)\/\w+)|Pacific\/Honolulu|US\/\w+)$/.test(tz)) c = "US";
+    else if (/^(Europe|Atlantic|Africa)\//.test(tz) && C[tz.split("/").pop()]) c = C[tz.split("/").pop()];
+    else if (/^Europe\/(Warsaw|Athens|Helsinki|Mariehamn|Budapest|Bucharest|Zagreb|Ljubljana|Vilnius|Riga|Tallinn|Luxembourg|Malta)$|Nicosia$/.test(tz)) c = "EU";
+    else if (tz && tz !== "UTC") c = "XX";
+    if (saved === "UK") return "UK";
+    if (saved === "NA") return "US";
+    if (saved === "EU" && (c === "UK" || c === "US" || c === "XX" || !c)) return "EU";
+    return c;
+  })();
+  if (COUNTRY) {
+    var region = { UK: "UK", US: "US", XX: "XX" }[COUNTRY] || "EU", boxes = [];
+    document.querySelectorAll("[data-region]").forEach(function (el) { if (boxes.indexOf(el.parentElement) < 0) boxes.push(el.parentElement); });
+    boxes.forEach(function (box) {
+      var kids = Array.prototype.slice.call(box.children), fits = function (k) { var r = k.getAttribute("data-region"); return !r || r === region; };
+      if (!kids.some(fits)) return;
+      kids.forEach(function (k) { k.hidden = !fits(k); });
+      var first = kids.filter(function (k) { return !k.hidden; })[0];
+      if (first && first.classList.contains("btn-ghost")) { first.classList.remove("btn-ghost"); first.classList.add("btn-primary"); }
+    });
+  }
+  var spot = document.getElementById("robot-pick");
+  if (spot) (function () {
+    var R = JSON.parse(spot.getAttribute("data-robots")), pick = R.picks[COUNTRY] || R.other, r = R.items[pick.robot], $ = function (s) { return spot.querySelector(s); };
+    var a = $("a"), img = $("img"), go = $(".newcard-go"), DAY = 864e5;
+    if (img.getAttribute("src") !== r.img) { img.src = r.img; img.alt = r.img_alt; }
+    $("h3").textContent = r.name;
+    if (R.names[COUNTRY]) $(".newcard-tag").textContent = "Robot pick · " + R.names[COUNTRY];
+    spot.querySelectorAll("ul li").forEach(function (li, n) { li.lastChild.textContent = r.points[n]; });
+    a.href = pick.href || r.url;
+    if (pick.href) { a.target = "_blank"; a.rel = "nofollow noopener"; go.firstChild.textContent = "See it at " + pick.shop; }
+    var price = function (text, shop, day, keep) {
+      if (!(now - Date.parse(day) < keep * DAY)) return;   // an old check never shows as today's price
+      var p = $(".newcard-price"); p.textContent = "";
+      var b = document.createElement("b"); b.textContent = text; p.appendChild(b);
+      p.appendChild(document.createTextNode(" at " + shop + " · checked " + new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })));
+      p.hidden = false;
+    };
+    if (pick.price) price(pick.price, pick.shop, pick.checked, 7);
+    if (pick.market) fetch("/robots/data/manifest.json").then(function (x) { return x.json().then(function (m) { return fetch(new URL(m.offers, x.url)); }); }).then(function (x) { return x.json(); }).then(function (d) {
+      var o = d.offers.filter(function (o) { return o.model === pick.robot && o.market === pick.market && o.status === "ok" && o.price > 0 && o.lastVerifiedAt; })[0], sign = o && { GBP: "£", USD: "$" }[o.currency];
+      if (sign) price(sign + (o.price % 1 ? o.price.toFixed(2) : o.price.toLocaleString("en-GB")), o.shop.replace(/ store$/, ""), o.lastVerifiedAt.slice(0, 10), 5);
+    }).catch(function () {});
+  })();
+
   // 1b. phone menu
   var mb = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
   if (mb && nav) {

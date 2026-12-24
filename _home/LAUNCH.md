@@ -22,8 +22,10 @@ Only launch when the course is on its public address, sales are open and Jaemi h
 - **Panel beside the headline = what to do now.** A few big messages that rotate: a course in its launch month, a seasonal
   offer, a new film. Each one leaves when its moment is over (`until` in `home.json`).
 - **"New at Jaemi Space" row = the newest things from the whole site.** Always three cards, always mixed: the robot sits
-  between the courses. The robot is one real robot with its own page (`robot` in `launches.json`), never a general deals
-  card, and it is never in the panel at the same time.
+  between the courses. The robot is one real robot sold in the visitor's own country (`robots` in `launches.json`), never a
+  general deals card, and it never has its own slide in the panel as well. UK and US prices come from the Robot Guide's daily check.
+  Before adding a country, check the shop really delivers there. Unknown or other countries see no price.
+- Links made for one market (UK, US, EU) are left out for visitors from another. The country comes from the device's time zone.
 - Promotion only says "Try free". Which lessons are free, the price and how payment works belong on the course page.
 - Education home speaks for every course: mission, membership and questions never describe just one of them.
 - The mission line follows "Making the future fun". `mission` in `launches.json` changes it on the homepage and About page at launch.

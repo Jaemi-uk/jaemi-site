@@ -111,26 +111,147 @@
    "driving/book-practical-driving-test-gb"
   ]
  },
- "robot": {
-  "_read_me": "The one robot in the New at Jaemi Space row. Always one real robot with its own page in the Robot Guide, never a general deals card. Change it when a newer pick is ready. No prices: its page shows today's price.",
-  "name": "Narwal Freo 20",
-  "tag": "Robot pick",
-  "url": "/robots/narwal-freo-20/",
-  "img": "/assets/home-img/vac-narwal.webp",
-  "w": 600,
-  "h": 600,
-  "img_alt": "Narwal Freo 20 robot vacuum and mop with its base station",
-  "accent": "cyan",
-  "points": [
-   "Vacuums and mops in one go",
-   "Rinses its mop while it cleans",
-   "Tangle-free brushes for pet hair"
-  ],
-  "cta": "See prices and specs"
- },
  "mission": {
   "_read_me": "Replaces the old mission line on the homepage and About page at launch, so it matches 'Making the future fun'.",
   "old": "Bring the future closer to everyone.",
   "new": "Make the future fun, for everyone."
+ },
+ "robots": {
+  "_read_me": "The robot in the New at Jaemi Space row, chosen by the visitor's country, so everyone sees a robot sold where they live. 'market' = price comes from the Robot Guide's daily shop check and the card opens our own page. 'href' = a shop in that country; its typed price shows for 7 days after 'checked', then only the link stays. Any other country sees 'other', with no price. Checked 24 Dec 2026: Narwal's EU store does not deliver to Italy, France, Germany or Ireland, so never use it for all of Europe.",
+  "names": {
+   "UK": "UK",
+   "US": "US",
+   "IT": "Italy",
+   "IE": "Ireland",
+   "FR": "France",
+   "DE": "Germany",
+   "ES": "Spain",
+   "NL": "Netherlands",
+   "BE": "Belgium",
+   "AT": "Austria",
+   "PT": "Portugal",
+   "DK": "Denmark",
+   "SE": "Sweden",
+   "CZ": "Czechia",
+   "SK": "Slovakia",
+   "BG": "Bulgaria"
+  },
+  "items": {
+   "loona": {
+    "name": "Loona Petbot",
+    "url": "/robots/loona/",
+    "img": "/assets/home-img/gift-loona.webp",
+    "w": 600,
+    "h": 600,
+    "img_alt": "Loona robot pet with a screen face and wheels",
+    "points": [
+     "Follows you and plays games",
+     "Answers to your voice",
+     "Goes back to its dock to charge"
+    ]
+   },
+   "narwal-freo-20": {
+    "name": "Narwal Freo 20",
+    "url": "/robots/narwal-freo-20/",
+    "img": "/assets/home-img/vac-narwal.webp",
+    "w": 600,
+    "h": 600,
+    "img_alt": "Narwal Freo 20 robot vacuum and mop with its base station",
+    "points": [
+     "Vacuums and mops in one go",
+     "Rinses its mop while it cleans",
+     "Tangle-free brushes for pet hair"
+    ]
+   }
+  },
+  "picks": {
+   "UK": {
+    "robot": "loona",
+    "market": "UK"
+   },
+   "US": {
+    "robot": "narwal-freo-20",
+    "market": "NA"
+   },
+   "IT": {
+    "robot": "narwal-freo-20",
+    "shop": "Unieuro",
+    "href": "https://www.unieuro.it/online/Robot-Aspirapolvere/Freo-20-pidNNWFREO20",
+    "price": "€799",
+    "checked": "2026-12-24"
+   },
+   "IE": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/en-ie/products/petbot"
+   },
+   "FR": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/fr-fr/products/petbot",
+    "price": "€510",
+    "checked": "2026-12-24"
+   },
+   "DE": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/de-de/products/petbot"
+   },
+   "ES": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/es-es/products/petbot",
+    "price": "€510",
+    "checked": "2026-12-24"
+   },
+   "NL": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/en-nl/products/petbot"
+   },
+   "BE": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/en-be/products/petbot"
+   },
+   "AT": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/de-at/products/petbot"
+   },
+   "PT": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/en-pt/products/petbot"
+   },
+   "DK": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/en-dk/products/petbot"
+   },
+   "SE": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/en-se/products/petbot"
+   },
+   "CZ": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/en-cz/products/petbot"
+   },
+   "SK": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/en-sk/products/petbot"
+   },
+   "BG": {
+    "robot": "loona",
+    "shop": "KEYI Tech",
+    "href": "https://keyirobot.com/en-bg/products/petbot"
+   }
+  },
+  "other": {
+   "robot": "loona"
+  }
  }
 }

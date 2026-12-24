@@ -226,6 +226,15 @@ def footer():
 
 
 # ---------------------------------------------------------------- home page blocks
+def region(market):
+    """Marks a link made for one market, so home.js can leave it out for visitors elsewhere (from the first course launch on)."""
+    return f' data-region="{market}"' if LAUNCHED and market in ("UK", "US", "EU") else ""
+
+
+def label_market(label):
+    return label[-3:-1] if label.endswith(("(UK)", "(US)", "(EU)")) else ""
+
+
 def slides():
     """Hero promotions, top of the page. Each slide shows and hides by its own dates (UK time).
     The season slide comes from the seasons list. Change the order in home.json 'featured'."""
@@ -256,7 +265,7 @@ def slides():
             links = "".join(
                 (f'<a class="btn {"btn-primary" if i == 0 else "btn-ghost"}" href="{e(l["href"])}" data-play-yt="{e(it["video"])}" data-title="{e(it["title"])}">{e(l["label"])}</a>'
                  if it.get("video") and "youtube.com" in l["href"] else
-                 f'<a class="btn {"btn-primary" if i == 0 else "btn-ghost"}" href="{e(l["href"])}">{e(l["label"])}</a>')
+                 f'<a class="btn {"btn-primary" if i == 0 else "btn-ghost"}" href="{e(l["href"])}"{region(label_market(l["label"]))}>{e(l["label"])}</a>')
                 for i, l in enumerate(it["links"]))
             out.append(f"""<article class="slide" role="group" aria-roledescription="slide" style="--accent:var(--{e(it['accent'])})" data-show-from="{e(it['from_'])}" data-show-until="{e(it['until'])}"{hidden}>
           <div class="slide-body"><span class="slide-kicker">{e(it['kicker'])}</span><h2 class="slide-title">{e(it['title'])}</h2><p>{e(it['text'])}</p><p class="slide-links">{links}</p></div>
@@ -295,7 +304,7 @@ def universe():
         pop = ""
         if sp.get("popular"):
             pop = '<ul class="pcard-pop">' + "".join(
-                f'<li><a href="{e(g["href"])}">{e(g["label"])}{(" <span class=mk>" + e(g["market"]) + "</span>") if g["market"] else ""}</a></li>' for g in sp["popular"]) + "</ul>"
+                f'<li{region(g["market"])}><a href="{e(g["href"])}">{e(g["label"])}{(" <span class=mk>" + e(g["market"]) + "</span>") if g["market"] else ""}</a></li>' for g in sp["popular"]) + "</ul>"
         cards += f"""<article class="pcard{' is-on' if on else ''}" id="card-{e(sp['id'])}" style="--accent:var(--{e(sp['accent'])})">
             <div class="pcard-top">{icon(sp['icon'], 'ic pcard-ic')}<span class="pill {'pill-live' if live else 'pill-soon'}">{e(sp['status'])}</span></div>
             {photo}<h3>{e(sp['name'])}</h3><p class="pcard-lead">{e(sp['text'])}</p><p>{e(sp['more'])}</p>{pop}{cta}
@@ -363,7 +372,7 @@ def home():
     guides = ""
     for g in D["guides"]:
         mk = f' <span class="mk">{e(g["market"])}</span>' if g["market"] else ""
-        guides += f'<li><a class="chip" href="{e(g["href"])}">{e(g["label"])}{mk}</a></li>'
+        guides += f'<li{region(g["market"])}><a class="chip" href="{e(g["href"])}">{e(g["label"])}{mk}</a></li>'
     faq = "".join(
         f'<details class="qa"><summary><h3>{e(f["q"])}</h3></summary><p>{e(f["a"])}'
         + (f' <a href="{e(f["link"]["href"])}">{e(f["link"]["label"])}</a>' if f.get("link") else "") + "</p></details>"

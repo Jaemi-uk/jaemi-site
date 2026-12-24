@@ -11,8 +11,8 @@ sys.path.insert(0, HERE)
 import build_home as B, launches as L
 
 IDS = L.L["order"]
-TABS = [("/lab/launch/", "Homepage"), ("/lab/launch/education/", "Education"), ("/lab/launch/education/zh/", "Education 中文"),
-        ("/lab/launch/guide-driving/", "Sample guide: driving"), ("/lab/launch/guide-b1/", "Sample guide: B1 中文")]
+TABS = [("/lab/launch/", "Homepage"), ("/lab/launch/education/", "Education"), ("/lab/launch/education/zh/", "Education 中文")]
+VIEWS = [("", "View from my country"), ("UK", "View from the UK"), ("US", "View from the US"), ("IT", "View from Italy"), ("FR", "View from France"), ("XX", "View from elsewhere")]
 SWAPS = {"/": "/lab/launch/", "/education/": "/lab/launch/education/", "/education/zh/": "/lab/launch/education/zh/",
          "/education/#course": "/lab/launch/education/#course", "/education/topics/driving/theory-test/": "/lab/launch/guide-driving/",
          "/education/zh/topics/english-tests/b1-vs-b2-english/": "/lab/launch/guide-b1/"}
@@ -24,10 +24,14 @@ def preview(h, path):
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
     h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1)
     h = re.sub(r'<a\b[^>]*\shref="([^"]+)"', lambda m: m.group(0).replace(f'href="{m.group(1)}"', f'href="{SWAPS.get(m.group(1), m.group(1))}"'), h)
-    tabs = "".join(f'<a href="{p}"{" aria-current=page" if p == path else ""}>{t}</a>' for p, t in TABS)
-    bar = ('<style>.uatb{background:#FFD400;color:#111;font:700 14px/1.3 Inter,system-ui,sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;justify-content:center}'
-           '.uatb a{color:#111;padding:9px 11px;border-radius:999px;text-decoration:none}.uatb a:hover{background:#ffe768}.uatb a[aria-current]{background:#111;color:#FFD400}.uatb b{margin-right:6px}</style>'
-           f'<nav class="uatb" aria-label="Test preview"><b>For review only. Visitors never see this yellow bar.</b>{tabs}</nav>')
+    pick = 'style="font:inherit;color:#111;background:#fff;border:0;border-radius:8px;min-height:32px;padding:2px 6px;max-width:44vw"'
+    opts = "".join(f'<option value="{p}"{" selected" if p == path else ""}>{t}</option>' for p, t in TABS + ([] if path in dict(TABS) else [(path, "Sample guide")]))
+    bar = ('<div role="region" aria-label="Review bar" style="background:#FFD400;color:#111;font:700 13px/1.2 Inter,system-ui,sans-serif;padding:4px 10px;display:flex;gap:10px;align-items:center;justify-content:center">'
+           f'<select id="uat-page" aria-label="Page" {pick}>{opts}</select>')
+    if path == "/lab/launch/":   # only the homepage changes by country
+        bar += f'<select id="uat-view" aria-label="See it from" {pick}>' + "".join(f'<option value="{v}">{t}</option>' for v, t in VIEWS) + "</select>"
+    bar += ('</div><script>(function(){var v=new URLSearchParams(location.search).get("view")||"",s=document.getElementById("uat-view"),p=document.getElementById("uat-page");'
+            'if(/^(UK|US|IT|FR|XX)$/.test(v))window.JAEMI_VIEW=v;if(s){s.value=window.JAEMI_VIEW||"";s.onchange=function(){location.search=s.value?"view="+s.value:""}}p.onchange=function(){location.href=p.value}})()</script>')
     return re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + bar, h, count=1)
 
 
