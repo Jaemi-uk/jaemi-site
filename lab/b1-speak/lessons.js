@@ -860,8 +860,8 @@ window.LESSONS = [
   "teach": {
    "h": "今課學：講過去發生咗嘅事",
    "h_en": "This lesson: talk about things that happened",
-   "b": "考官問 <b>What did you…?</b> 或者 <b>When did you…?</b>，即係問已經發生咗嘅事。答嗰陣動詞要轉做<b>過去式</b>，唔好再講 did。",
-   "b_en": "When the examiner asks <b>What did you…?</b> or <b>When did you…?</b>, it is about the past. In your answer, change the verb to the <b>past tense</b>. Don't say did again.",
+   "b": "考官問 <b>What did you…?</b> 或者 <b>When did you…?</b>，即係問已經發生咗嘅事。答嗰陣動詞要轉做<b>過去式</b>，肯定句唔好再加 did（講 I went，唔係 I did go）。",
+   "b_en": "When the examiner asks <b>What did you…?</b> or <b>When did you…?</b>, it is about the past. In your answer, change the verb to the <b>past tense</b>. In a positive answer, don't add did: say I went, not I did go.",
    "ex": [
     {
      "en": "I visited my friend.",

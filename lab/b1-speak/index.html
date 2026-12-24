@@ -121,7 +121,7 @@ body.fs .jx-top{display:none!important}
 .steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:var(--soft2)}.steps i.on{background:var(--navy)}.steps i.done{background:var(--edu)}
 .tag{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;line-height:1.4;padding:3px 10px;border-radius:99px;background:var(--soft2);color:var(--navy);white-space:nowrap}
 .list a>span:first-child{min-width:0;flex:1 1 auto}.list a .st{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}.list a .st .tag,.list a>.tag{min-width:92px;flex:0 0 auto}
-.sbox{display:block;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0;background:#fff}.sbox>.sh:first-child,.sbox summary .sh{margin-top:0}.sbox.sq{background:var(--soft2);border-color:transparent}.sbox.sgo{border:2px solid var(--mint)}.sbs{margin:-4px 0 10px}
+.sgo .heard:empty,.sgo #res:empty{display:none}.sgo>.row:last-of-type{margin-bottom:0}.sbox{display:block;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0;background:#fff}.sbox>.sh:first-child,.sbox summary .sh{margin-top:0}.sbox.sq{background:var(--soft2);border-color:transparent}.sbox.sgo{border:2px solid var(--mint)}.sbs{margin:-4px 0 10px}
 details.sbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}details.sbox>summary::-webkit-details-marker{display:none}details.sbox>summary .sh{margin:0}.sbt{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);background:var(--soft2);border-radius:99px;padding:4px 12px}.sbt::after{content:' ▾'}details[open].sbox .sbt{display:none}details[open].sbox>summary{margin-bottom:10px}
 .tag.g{background:var(--mintb);color:var(--good)}.tag.r{background:#FDF1F1;color:var(--bad)}.tag.y{background:#FFF4D6;color:var(--mid)}
 .status{font-size:15px;padding:10px 14px;border-radius:12px;background:var(--soft);margin-top:10px}
@@ -396,7 +396,7 @@ function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');who=who||'f';SAYG
  try{const u=new SpeechSynthesisUtterance(txt);const v=VO[who];if(v)u.voice=v;u.lang='en-GB';u.onstart=()=>{st();ANIM().pulse()};u.onboundary=()=>ANIM().pulse();u.onend=()=>{ANIM().quiet();en()};u.onerror=en;speechSynthesis.speak(u)}catch(e){en()}}
 const exName=w=>w==='m'?'Michael ':'Helen ';
 /* A short answer that fits THIS question (Jamie 23 Dec: "Two years" was shown as the example for every question). */
-const shortEx=it=>{if(/^how long/i.test(it&&it.q||''))return 'Two years';const c=((it&&it.choices)||[]).map(x=>x.en).filter(Boolean).sort((a,b)=>a.length-b.length)[0];return c||''};
+const shortEx=it=>{const q=it&&it.q||'';if(it&&it.short)return it.short;if(/how long/i.test(q))return /job|work/i.test(q)?'Since 2021':/town|city|here/i.test(q)?'Since 2022':'Two years';const c=((it&&it.choices)||[]).map(x=>x.en).filter(Boolean).sort((a,b)=>a.length-b.length)[0];return c&&c.split(/\s+/).length<=4?c:''};
 
 /* ---------- mic ---------- */
 /* Mock fits one screen (Jaemi 21 Dec): examiner, words, timer and buttons all visible; full screen where the browser allows it. */
@@ -412,7 +412,13 @@ addEventListener('resize',()=>document.body.classList.contains('mocking')&&fitMo
 /* Newest words always in view: the question and the learner's words scroll themselves to their last line, and the layout is refitted whenever the dock or the boxes change. */
 /* Lessons (Jaemi 23 Dec): after an answer, the learner's words and the feedback come into view by themselves, above the fixed buttons. */
 const LESSONOBS=new MutationObserver(recs=>{if(document.body.classList.contains('mocking'))return;const r=document.getElementById('res'),o=document.getElementById('out');const el=r&&r.textContent.trim()?r:o&&o.textContent.trim()?o:null;if(!el||!recs.some(x=>el.contains(x.target)||x.target===el))return;
- const d=document.getElementById('dock'),dh=d&&d.offsetHeight||0,b=el.getBoundingClientRect(),room=innerHeight-dh-12;if(b.bottom>room){const by=Math.min(b.bottom-room,Math.max(0,b.top-70));if(by>0)scrollBy({top:by,behavior:'smooth'})}});
+ const d=document.getElementById('dock'),dh=d&&d.offsetHeight||0,b=el.getBoundingClientRect(),room=innerHeight-dh-12;
+ /* Jaemi 24 Dec: land with the section's heading (③) just under the header, the result below it; never hide the heading. */
+ const box=el.closest('.sbox');if(box){const hd=document.querySelector('header.top'),hb=hd?hd.getBoundingClientRect().bottom:0,bt=box.getBoundingClientRect().top;if(bt>=hb+4&&b.bottom<=room)return;const by=bt-(hb+10);if(Math.abs(by)>2)scrollBy({top:by,behavior:'smooth'});return}
+ if(b.bottom>room){const by=Math.min(b.bottom-room,Math.max(0,b.top-70));if(by>0)scrollBy({top:by,behavior:'smooth'})}});
+/* Jaemi 24 Dec: a new question always shows the examiner's question itself; if it would sit below the fixed buttons (phones), the page moves up so it is just under the header. */
+function landQ(){if(document.body.classList.contains('mocking'))return;const q=document.querySelector('#app .sbox.sq');if(!q)return;const t=q.querySelector('.en')||q,hd=document.querySelector('header.top'),hb=hd?hd.getBoundingClientRect().bottom:0,d=document.getElementById('dock'),room=innerHeight-(d&&!d.classList.contains('off')?d.offsetHeight:0)-12,r=t.getBoundingClientRect();if(r.top>=hb+4&&r.bottom<=room)return;scrollBy({top:q.getBoundingClientRect().top-(hb+10)})}
+document.addEventListener('toggle',e=>{const t=e.target;if(!t.matches||!t.matches('details.sbox')||!t.open||document.body.classList.contains('mocking'))return;const hd=document.querySelector('header.top'),hb=hd?hd.getBoundingClientRect().bottom:0,d=document.getElementById('dock'),room=innerHeight-(d&&d.offsetHeight||0)-12,q=t.getBoundingClientRect();if(q.top>=hb+4&&q.bottom<=room)return;scrollBy({top:q.top-(hb+10),behavior:'smooth'})},true);
 addEventListener('DOMContentLoaded',()=>{const a=document.getElementById('app');if(a)LESSONOBS.observe(a,{subtree:true,childList:true,characterData:true})});
 const MOCKOBS=new MutationObserver(()=>{if(!document.body.classList.contains('mocking'))return;['sub','out'].forEach(id=>{const e=document.getElementById(id);if(e)e.scrollTop=e.scrollHeight});fitMock()});
 /* Settings any time (Jaemi 21 Dec): mic check + mic choice + teacher + language, in a sheet over the page so nobody loses their place. */
@@ -538,10 +544,10 @@ function home(){VIEW='home';
  const bankN=LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0);
  app.innerHTML=`<div class="card hero2"><div class="hrow"><div class="hcat">${CAT}</div><div><h1>英國 B1 英語口試：一步一步準備好</h1><p class="mute" style="margin:2px 0 0">Trinity GESE Grade 5 · ${ZH?'12 課 · AI 考官模擬試':'12 lessons · AI examiner mock'}</p></div></div>
  <div class="stats"><div><span>📚</span><b>${done}/${LESSONS.length}</b><small>${ZH?'課練好':'lessons done'}</small></div><div><span>📝</span><b>${P.topic&&P.topic.best>=70?'✓':P.topic?P.topic.best+'%':'—'}</b><small>Topic</small></div><div><span>🏆</span><b>${last?(last.verdict==='practice'?(ZH?'練習':'Practice'):last.grades||last.score+'%'):'—'}</b><small>${ZH?'模擬試':'Mock'}</small></div></div>
- ${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lessons</b> still have speaking to do. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
+ ${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lesson${sk.length>1?'s':''}</b> still ${sk.length>1?'have':'has'} speaking to do. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
  <div class="row" data-stay>${cta}</div>
  <div class="hlisten"><a class="btn sec" id="hintro" href="#tour">▶ ${ZH?'課程介紹（44 秒）':'Course introduction (43 s)'}</a></div>
- <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · <a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · <a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a></p></div>
+ <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · <a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · <a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a></p><p class="mute indep" style="font-size:12.5px;margin:8px 0 0;text-align:center">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p></div>
  ${grp(ZH?'1 · 基本功：考官最常問嘅句式':'1 · Basics: the patterns examiners use most',LESSONS.filter(l=>l.id[0]==='l'))}
  ${grp(ZH?'2 · 六大 Conversation 題目':'2 · The six Conversation subjects',LESSONS.filter(l=>l.id[0]==='c'),`<a class="lt" href="#bank"><span class="li" aria-hidden="true">🎲</span><span class="lx"><span class="ln">${ZH?'隨時練':'Any time'}</span><b>${ZH?'題庫隨機練':'Random question practice'}</b><span class="ls">${ZH?`${bankN} 條考官問題 · 每次抽唔同`:`${bankN} examiner questions · different every time`}</span></span><span class="lst"></span></a>`)}
  <section class="lg"><h2 class="lgh">${ZH?'3 · 考試前':'3 · Before the exam'}</h2><div class="ltiles">
@@ -678,13 +684,13 @@ function lesson(L){
  let queue=null;
  function next(){if(queue){if(!queue.length){finish();return}const k=queue.shift();stage={q:1,a:2,o:3}[k[0]];idx=+k.slice(1);show();return}
   idx++;if(idx>=items[stage].length){stage++;idx=0}show()}
- function show(){scrollTo(0,0);if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP();if(welcome){welcome=false;setTimeout(()=>{const a=app.querySelector('.card');if(a)a.insertAdjacentHTML('afterbegin',jam('歡迎返嚟！由你上次停低嘅地方繼續。'))},0)}}if(stage===1)qa();else if(stage===2)ask();else if(stage===3)own();else finish()}
+ function show(){scrollTo(0,0);setTimeout(landQ,60);if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP();if(welcome){welcome=false;setTimeout(()=>{const a=app.querySelector('.card');if(a)a.insertAdjacentHTML('afterbegin',jam('歡迎返嚟！由你上次停低嘅地方繼續。'))},0)}}if(stage===1)qa();else if(stage===2)ask();else if(stage===3)own();else finish()}
  const clear=k=>{skipped=skipped.filter(x=>x!==k)};
  /* Teaching step (Jaemi 21 Dec): every question = meaning in the learner's language + several answers to pick (easy -> stronger,
     each with translation + teacher audio) + the sentence pattern with a word bank to build your own, then say it. */
  function teach(){const T=L.teach;app.innerHTML=head()+`<div class="card"><div class="mute">開始之前</div><h2>${esc(tx(T,'h'))}</h2>${jam(tx(T,'b'))}
   <div class="chs">${T.ex.map((c,i)=>`<div class="ch"><span class="che">${esc(c.en)}</span>${ZH?`<span class="chz">${esc(c.zh)}</span>`:''}<button class="sec chp" data-tx="${i}" aria-label="Listen">🔊</button></div>`).join('')}</div>
-  <div class="rules">${T.rules.map(r=>`<div><b class="en" style="font-size:18px">${esc(r.k)}</b> <span>${tx(r,'v')}</span></div>`).join('')}</div>
+  <div class="rules">${T.rules.map(r=>{const v=tx(r,'v'),k=String(r.k||'');const dup=k&&v.trim().toLowerCase().startsWith(k.toLowerCase());return `<div>${dup?`<span><b class="en" style="font-size:18px">${esc(k)}</b>${v.trim().slice(k.length)}</span>`:`<b class="en" style="font-size:18px">${esc(k)}</b> <span>${v}</span>`}</div>`}).join('')}</div>
   <div class="row"><button id="go">開始練習 ▶</button></div></div>`;
   app.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>say(T.ex[b.dataset.tx].en,exWho()));$('#go').onclick=()=>{taught=true;show()}}
  const LVN=ZH?{1:'簡單',2:'加長',3:'更多細節'}:{1:'Simple',2:'Extended',3:'More detail'};
@@ -764,11 +770,11 @@ function lesson(L){
  function ask(){const it=L.ask[idx],w=exWho(it.who),k='a'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第2步 · 你問考官 ${idx+1}/${L.ask.length}</div>
   ${idx===0&&!queue?jam('考試入面你<b>每個部分都要問考官最少一條問題</b>，唔問會失分。今次換你問，用英文問佢。'):''}
-  <p class="en" style="font-size:22px">${esc(it.zh)}</p>
-  ${it.alts?`<h3 class="sh">① 揀一個問法</h3>${chList(it.alts,0)}<h3 class="sh">② 句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p><h3 class="sh">③ 開口問考官</h3>`:''}
-  <div class="row">${quiet?'<button id="reveal">睇點問</button>':'<button class="mic" id="mic">🎤 問考官</button>'}${it.alts?'':'<button class="sec" id="hint">💡 提示</button>'}${qBtn(k)}</div>
+  <div class="sbox sq"><p class="en" style="font-size:22px;margin:0">${esc(it.zh)}</p></div>
+  ${it.alts?`<section class="sbox"><h3 class="sh">① 揀一個問法</h3>${chList(it.alts,0)}</section><section class="sbox"><h3 class="sh">② 句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p></section>`:''}
+  <section class="sbox sgo">${it.alts?'<h3 class="sh">③ 開口問考官</h3>':''}<div class="row">${quiet?'<button id="reveal">睇點問</button>':'<button class="mic" id="mic">🎤 問考官</button>'}${it.alts?'':'<button class="sec" id="hint">💡 提示</button>'}${qBtn(k)}</div>
   ${it.alts?'':`<div id="hintbox" class="hide fb">開頭：<b>${esc(it.ans.split(' ').slice(0,3).join(' '))} …?</b></div>`}
-  <div class="heard" id="out"></div><div id="res"></div></div>`;bindSkip();
+  <div class="heard" id="out"></div><div id="res"></div></section></div>`;bindSkip();
   if(it.alts)wirePick(it.alts,[],w,()=>{});else $('#hint').onclick=()=>$('#hintbox').classList.toggle('hide');
   const result=(sc,said)=>{if(sc!=null)results[k]=Math.max(results[k]||0,sc);const n=sc!=null?tryN(k):0,ok=sc==null||sc>=70;
    $('#res').innerHTML=(sc!=null?`<div class="score">${sc}%</div>`:'')+`<div class="fb ${sc==null?'':sc>=80?'good':'bad'}">${sc==null?'':(sc>=80?'✅ 問得啱！':'差少少。英文問題要倒轉：<b>Do you…? / Have you…? / What do you…?</b>')+'<br>'}標準問法：<b>${esc(it.ans)}</b></div>
@@ -817,10 +823,10 @@ function lesson(L){
  function finish(){
   const vals=Object.values(results),avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
   const rec=P.lessons[L.id]||{};rec.resume=null; /* null, not delete: the synced copy merges fields, so a deleted key would come back */if(P.last&&P.last.id===L.id)P.last=null;rec.skipped=skipped;if(avg!==null)rec.best=Math.max(rec.best||0,avg);rec.at=Date.now();P.lessons[L.id]=rec;saveP();
-  const i=LESSONS.indexOf(L),nx=LESSONS[i+1];
-  app.innerHTML=head().replace(/class="(on|)"/g,'class="done"')+`<div class="card"><h2>做完：${esc(L.t)}</h2>
+  const i=LESSONS.indexOf(L),nx=LESSONS[i+1],viewed=avg===null&&skipped.length>0;
+  app.innerHTML=head().replace(/class="(on|)"/g,'class="done"')+`<div class="card"><h2>${viewed?(ZH?'睇完：':'Practice viewed: '):'做完：'}${esc(ZH?(L.zh||L.t):L.t)}</h2>
   ${avg!==null?`<p>今次平均分：<span class="score">${avg}%</span> ${avg>=70?'<span class="tag g">過關</span>':'<span class="tag y">再練多次</span>'}</p>`:''}
-  ${skipped.length?jam(`你今日有 <b>${skipped.length} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>唔練習係學唔識㗎</b>，考試嗰陣會講唔出。方便嘅時候返嚟講埋佢，好快咋！`)+(canMic()?`<div class="row"><button id="redo">而家講埋未練嗰 ${skipped.length} 題 ▶</button></div>`:''):avg!==null&&avg<70?jam('未夠 70% 唔緊要，再練一次一定好啲。我會陪你練到識為止！'):jam('好叻！今日全部都開口講咗。聽日再講多次，會記得更牢。')}
+  ${viewed?jam(ZH?`你已經睇完成課，仲有 <b>${skipped.length} 條要開口講</b>。聽同睇係好開始！方便嘅時候返嚟講埋，開口講先記得牢。`:`You've looked through the whole lesson, and <b>${skipped.length} speaking questions</b> are still to do. Listening is a good start. Come back when you can and say them out loud: speaking is what makes it stick.`)+(canMic()?`<div class="row"><button id="redo">${ZH?`而家講埋嗰 ${skipped.length} 題 ▶`:`Say the ${skipped.length} questions now ▶`}</button></div>`:''):skipped.length?jam(`你今日有 <b>${skipped.length} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>唔練習係學唔識㗎</b>，考試嗰陣會講唔出。方便嘅時候返嚟講埋佢，好快咋！`)+(canMic()?`<div class="row"><button id="redo">而家講埋未練嗰 ${skipped.length} 題 ▶</button></div>`:''):avg!==null&&avg<70?jam('未夠 70% 唔緊要，再練一次一定好啲。我會陪你練到識為止！'):jam('好叻！今日全部都開口講咗。聽日再講多次，會記得更牢。')}
   ${(window.POOL||{})[L.id]?`<div class="row" data-stay><button class="sec qbank" type="button">📋 ${ZH?`溫埋考官可能問嘅 ${window.POOL[L.id].length} 條問題`:`Practise all ${window.POOL[L.id].length} questions the examiner may ask`}</button></div>`:''}
   <div class="row">${nx?`<a class="btn" href="#${nx.id}">下一課：${esc(nx.t)} ▶</a>`:'<a class="btn" href="#topic">下一步：準備 Topic ▶</a>'}<button class="sec" id="again">由頭再練</button><a class="btn sec" href="#home">返課程</a></div></div>`;
   const r=$('#redo');if(r)r.onclick=()=>{quiet=false;queue=[...skipped];skipped=[];next()};
@@ -1338,7 +1344,7 @@ function syncDock(recs){
   }
   if(keep.length){r.className='tools'}else if(!r.children.length)r.remove();
  }
- const rs=recs&&recs.find(r=>r.target.id==='res'&&r.addedNodes.length);if(rs&&rs.target.firstElementChild)setTimeout(()=>rs.target.scrollIntoView({behavior:'smooth',block:'start'}),30);
+ const rs=recs&&recs.find(r=>r.target.id==='res'&&r.addedNodes.length);if(rs&&rs.target.firstElementChild&&!rs.target.closest('.sbox'))setTimeout(()=>rs.target.scrollIntoView({behavior:'smooth',block:'start'}),30);
  din.className='in n'+din.children.length;
  dock.classList.toggle('off',!din.children.length);
  dockMO.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
@@ -1373,6 +1379,7 @@ function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L
  <div class="tile"><span class="e" aria-hidden="true">🎁</span><b>${ZH?'第 3–12 課 + 完整模擬試':'Lessons 3–12 + full mock exams'}</b><span>${ZH?'Topic 準備、題庫同 AI 考官模擬試。':'Topic practice, the question bank and the AI examiner mock.'}</span></div></div>`:''}
  ${off&&off.test&&(off.test_note||off.test_note_zh)?`<div class="status" style="margin-top:12px">🧪 <b>${esc(ZH?(off.test_note_zh||off.test_note):(off.test_note||off.test_note_zh))}</b></div>`:''}
  ${off&&off.price&&!beta?`<p class="mute" style="font-size:14px;margin-top:10px"><a href="${ZH?'/education/zh/course-terms/':'/education/course-terms/'}" target="_blank" rel="noopener">${ZH?'條款同退款':'Terms and refunds'} ↗</a></p>`:''}
+ <p class="mute indep" style="font-size:13px;margin:10px 0 0">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p>
  <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':off&&off.price?`${esc(off.price)} 報名 ▶`:'報名 ▶'}</button></div></div>`;
  $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href});if(r&&r.entitled){ENR.has=true;await loadPaid();route()}}catch(e){}finally{if(b.isConnected)b.disabled=false}}}
 window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
