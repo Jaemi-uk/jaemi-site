@@ -38,3 +38,15 @@ test("numbers, decimals and times are kept as facts (Jamie 06:04)", () => {
   assert.equal(dedupeSay("I have 2 children. I have 2 children. How about you?"), "I have 2 children. How about you?");
   assert.equal(dedupeSay("It starts at 9:30. It starts at 9:30."), "It starts at 9:30.");
 });
+
+test("currency signs are kept as facts (Jamie 24 Dec 09:01)", () => {
+  assert.equal(dedupeSay("I pay £20. I pay $20."), "I pay £20. I pay $20.");
+  assert.equal(dedupeSay("It costs €5. It costs £5."), "It costs €5. It costs £5.");
+  assert.equal(dedupeSay("It costs £5. It costs £5."), "It costs £5.");
+});
+
+test("a repeat with no space between sentences is still caught", () => {
+  assert.equal(dedupeSay("Thank you.Thank you. What do you do?"), "Thank you. What do you do?");
+  assert.equal(dedupeSay("I live in the U.K. and I like it."), "I live in the U.K. and I like it.");
+  assert.equal(dedupeSay("It costs 2.50 a day."), "It costs 2.50 a day.");
+});
