@@ -250,10 +250,9 @@ def education_page(h, lang, ids):
              "All courses are independent study material, not affiliated with " + joined(bodies + ["the UK Government"], "or") + ".") + '</small>\n<details class="vote" id="next-course">')
     h = swap(h, "</body>", '<script>(function(){var d=document.getElementById("next-course");function o(){if(location.hash==="#next-course"){d.open=true;d.scrollIntoView({block:"center"})}}'
              'addEventListener("hashchange",o);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href="#next-course"]\');if(a){d.open=true}});o()})()</script>\n</body>')
-    # course vote: built courses leave the list
-    if "driving" in ids:
-        i0 = h.index('  <button type="button" aria-pressed="false" data-v="driving">'); i1 = h.index("</button>\n", i0) + len("</button>\n")
-        h = h[:i0] + h[i1:]
+    # course vote: built courses leave the list, and so does driving while it is being built (nothing says "coming soon")
+    i0 = h.index('  <button type="button" aria-pressed="false" data-v="driving">'); i1 = h.index("</button>\n", i0) + len("</button>\n")
+    h = h[:i0] + h[i1:]
     if "b1" in ids:
         h = swap(h, 'data-v="english"', 'data-v="english-b2"')
         h = swap(h, two("英文 B1／B2 考試", "English B1/B2 test"), two("英國 B2 英文考試", "UK B2 English test"))

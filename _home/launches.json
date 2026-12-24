@@ -4,6 +4,10 @@
   "b1",
   "driving"
  ],
+ "_read_me_launch_now": "The courses on the launch version at /lab/home-next/ (Life in the UK is always there). One course makes a wide card beside Life in the UK; add \"driving\" when it is ready and the pages go back to three equal cards, with its links, answers, footer and independence line. Then run python3 _home/next/build.py.",
+ "launch_now": [
+  "b1"
+ ],
  "courses": {
   "b1": {
    "live": false,

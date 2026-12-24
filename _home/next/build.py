@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """Unlisted draft of a new homepage and Education home: /lab/home-next/. noindex, linked from no public page.
-Built from the finished launch preview (/lab/launch/), so words, links and robots come from _home/launches.json.
+Built from the public pages with the courses in "launch_now" (_home/launches.json) added: that list is the only switch.
+["b1"] = B1 beside Life in the UK; ["b1", "driving"] = three equal cards. Nothing else needs editing to add a course back.
 Run from the repo root:  python3 _home/next/build.py     Never touches a public page or /lab/launch/."""
 import html, json, os, re, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-import cast, scenes
+sys.path.insert(1, os.path.dirname(HERE))
+import cast, scenes, build_home as B, build_launch_preview as P, launches
 
 OUT = os.path.join(ROOT, "lab/home-next"); BASE = "/lab/home-next/"
 rd = lambda p: open(os.path.join(ROOT, p), encoding="utf-8").read()
 e = html.escape
-L = json.loads(rd("_home/launches.json")); R = L["robots"]; C = L["courses"]
+L = json.loads(rd("_home/launches.json")); R = L["robots"]; C = L["courses"]; IDS = L["launch_now"]
+TWO = " two" if len(IDS) == 1 else ""
+BODIES = [C[i]["body"] for i in IDS]
+B.LAUNCHED = IDS; B.D = launches.home_data(json.loads(rd("_home/home.json")), IDS)
+B1PIC = scenes.B1W + scenes.B1.replace("<svg ", '<svg class="narrow" ', 1) if TWO else scenes.B1
 WAVE, SIT, HEAD = cast.jamcat()
 CAT_DEFS = (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>{cast.GRADS}<g id="cat-wave">{WAVE}</g><g id="cat-sit">{SIT}</g>'
             f'<symbol id="cat-head" viewBox="84 24 252 206">{HEAD}</symbol></defs></svg>')
@@ -41,7 +47,7 @@ ico = lambda k: f'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusabl
 
 
 def home():
-    src = lab(rd("lab/launch/index.html"))
+    src = lab(P.preview(B.home(), "/lab/launch/"))
     head, tail = src[:src.index('<main id="main">') + 16], src[src.index("</main>"):]
     tv, faq = section(src, '<section class="sec tvband" id="tv"'), section(src, '<section class="sec" id="faq"')
     stars = re.search(r'<svg class="starfield".*?</svg>', src, re.S).group(0)
@@ -54,6 +60,8 @@ def home():
     need_tile = lambda cls, href, img, alt, t, s, by="": f'<a class="tile {cls}" href="{href}"{by}><span class="tile-h"><b>{t}</b><span>{s}</span></span><img src="{BASE}img/{img}.webp" alt="{alt}" width="560" height="560" loading="lazy"></a>'
     learn = lambda cls, href, pic, tag, name, line: f'<a class="learn {cls}" href="{href}">{pic}<span class="learn-b"><span class="tag">{tag}</span><b>{name}</b><span>{line}</span><span class="go">Try free <i aria-hidden="true">→</i></span></span></a>'
     value = lambda i, t, s: f"<li>{ico(i)}<div><h3>{t}</h3><p>{s}</p></div></li>"
+    cards = {"b1": learn("l-b1", C["b1"]["url"]["en"], B1PIC, "New", C["b1"]["en"]["name"], "Answer out loud. Get better every time."),
+             "driving": learn("l-car", C["driving"]["url"]["en"], scenes.CAR, "New", C["driving"]["en"]["name"], "Let Jamcat make the mistakes.")}
     r = R["items"][R["other"]["robot"]]
     names = sorted(((k, v) for k, v in R["names"].items() if k not in ("UK", "US")), key=lambda x: x[1])
     opts = "".join(f'<option value="{k}">{v}</option>' for k, v in [("UK", "United Kingdom"), ("US", "United States")] + names) + '<option value="XX" selected>Somewhere else</option>'
@@ -75,6 +83,13 @@ def home():
   </div></nav>
 </section>
 
+<section class="n-sec" id="learn" aria-labelledby="l-h"><div class="wrap">
+  <div class="n-head"><h2 id="l-h">Learn something new.</h2><p class="n-note">Independent UK test preparation</p></div>
+  <div class="learns{TWO}">
+    {"".join(cards[i] for i in IDS)}
+    {learn("l-uk", "/education/life-in-the-uk/", scenes.UK, "Free course", "Life in the UK test", "Ten stories that make the facts stick.")}
+  </div></div></section>
+
 <section class="n-sec" id="robots" aria-labelledby="r-h"><div class="wrap">
   <div class="n-head"><h2 id="r-h">Find your robot.</h2><p class="where"><label for="country">Show shops in</label><span class="sel"><select id="country" autocomplete="off">{opts}</select></span></p></div>
   <div class="bento">
@@ -83,14 +98,6 @@ def home():
     {need_tile("t-pet", "/robots/guides/best-robot-pets/", "pet", "Eilik, a small desk robot", "Keep me company", "Robot pets")}
     {need_tile("t-code", "/robots/guides/best-coding-robots-kids/", "coding", "Dash, a blue robot for learning to code", "Teach me to code", "Coding robots")}
     {need_tile("t-mow", "/robots/guides/best-segway-navimow-robots/", "mower", "Robot lawn mower", "Mow my lawn", "Robot mowers", ' data-uk="/robots/guides/best-robot-lawn-mower-uk/"')}
-  </div></div></section>
-
-<section class="n-sec" id="learn" aria-labelledby="l-h"><div class="wrap">
-  <div class="n-head"><h2 id="l-h">Learn something new.</h2><p class="n-note">Independent UK test preparation</p></div>
-  <div class="learns">
-    {learn("l-b1", C["b1"]["url"]["en"], scenes.B1, "New", C["b1"]["en"]["name"], "Answer out loud. Get better every time.")}
-    {learn("l-car", C["driving"]["url"]["en"], scenes.CAR, "New", C["driving"]["en"]["name"], "Let Jamcat make the mistakes.")}
-    {learn("l-uk", "/education/life-in-the-uk/", scenes.UK, "Free course", "Life in the UK test", "Ten stories that make the facts stick.")}
   </div></div></section>
 '''
     tv = need(tv, '<h2 id="tv-h">Jaemi TV</h2><p>Newest films first.</p>', '<h2 id="tv-h">Press play.</h2>')
@@ -110,7 +117,7 @@ def home():
   </ul></div></section>
 ''' + faq
     page = head + main + tail
-    page = need(page, "All other trademarks belong to their owners.", "All other trademarks belong to their owners. Our courses are independent study material, not affiliated with Trinity College London, DVSA or the UK Government.")
+    page = need(page, "All other trademarks belong to their owners.", "All other trademarks belong to their owners. Our courses are independent study material, not affiliated with " + launches.joined(BODIES + ["the UK Government"], "or") + ".")
     return page
 
 
@@ -128,7 +135,13 @@ READ = [("ai-and-tech/ai-for-everyday-life", "#D9F3FF", "日常 AI", "Everyday A
 
 def education(lang):
     zh = lang == "zh"; hub = "/education/zh/topics/" if zh else "/education/topics/"
-    s = lab(rd("lab/launch/education/" + ("zh/" if zh else "") + "index.html"))
+    path = "education/" + ("zh/" if zh else "")
+    s = lab(P.preview(launches.education_page(rd(path + "index.html"), lang, IDS), "/lab/launch/" + path))
+    # search and share description names the courses on the page
+    names = [C[i][lang]["name"] for i in IDS] + (["Life in the UK 考試"] if zh else ["the Life in the UK test"])
+    old, new = (("Jaemi Education 實用知識庫與網上課程：學 AI、提升工作技能、了解升學同生活資訊。指南註明適用地區，每個課程都可以免費開始。", f"網上課程：{'、'.join(names)}。每個課程都可以免費開始。仲有 AI、工作、升學同生活嘅免費指南。") if zh else
+                ("Practical guides and online courses for AI, work skills, education and everyday life. Check each guide’s country and route, or start a course free.", f"Online courses for the {launches.joined(names, 'and')}. Start free, or read practical guides to AI, work, education and everyday life."))
+    s = need(s, old, new, 9)
     s = s.replace("</head>", f'<link rel="stylesheet" href="{BASE}education.css?v={{V}}">\n</head>', 1)
     s = need(s, '<header class="top"', CAT_DEFS + '\n<header class="top"')
     # way back to Jaemi Space at the top of the page, on every width
@@ -142,18 +155,19 @@ def education(lang):
   <p>{t("網上課程同實用指南，陪你一步一步學，學完用得出。", "Online courses and practical guides that take you one clear step at a time.")}</p>
   <p class="e-btns"><a class="cta" href="#course">{t("睇課程", "Explore courses")}</a><a class="e-link" href="#guides">{t("睇免費指南", "Read free guides")}</a></p>
  </div><img src="{BASE}img/education.svg?v={{V}}" width="640" height="430" alt="{"機械貓 Jamcat 同機械人同學一齊溫書" if zh else "Jamcat the robot cat with a robot classmate reading a book"}" fetchpriority="high"></div></section>''' + s[j:]
-    # three equal course cards, same pictures as the homepage
+    # course cards, same pictures as the homepage
     i, j = s.index('<h2 id="course">'), s.index('<details class="vote"')
     def course(cls, href, pic, tag, new, name, line, chips):
         return (f'<a class="ec {cls}" href="{href}">{pic}<span class="ec-b"><span class="ec-t{" new" if new else ""}">{tag}</span><b>{name}</b><span class="ec-l">{line}</span>'
                 f'<span class="ec-c">{"".join(f"<span>{c}</span>" for c in chips)}</span><span class="ec-go">{t("免費試", "Try free")}</span></span></a>')
     u = lambda k: C[k]["url"][lang]
+    cards = {"b1": course("l-b1", u("b1"), B1PIC, t("新課程", "New"), 1, t(C["b1"]["zh"]["name"], C["b1"]["en"]["name"]), t("開口答，越練越有信心。", "Answer out loud. Get better every time."), [t("12 課", "12 short lessons"), t("即時評語", "Instant feedback")] + ([t("AI 考官模擬試", "AI mock tests")] if TWO else [])),
+             "driving": course("l-car", u("driving"), scenes.CAR, t("新課程", "New"), 1, t(C["driving"]["zh"]["name"], C["driving"]["en"]["name"]), t("等 Jamcat 幫你犯晒啲錯。", "Let Jamcat make the mistakes."), [t("漫畫故事", "Picture stories"), t("危險感知練習", "Hazard practice")])}
     s = s[:i] + f'''<h2 id="course">{t("課程", "Courses")}</h2>
 <p class="lead">{t("現有課程：英國考試備試。獨立編寫，唔係官方課程。", "Current courses: independent UK test preparation.")}</p>
-<div class="ecs">
-{course("l-b1", u("b1"), scenes.B1, t("新課程", "New"), 1, t(C["b1"]["zh"]["name"], C["b1"]["en"]["name"]), t("開口答，越練越有信心。", "Answer out loud. Get better every time."), [t("12 課", "12 short lessons"), t("即時評語", "Instant feedback")])}
-{course("l-car", u("driving"), scenes.CAR, t("新課程", "New"), 1, t(C["driving"]["zh"]["name"], C["driving"]["en"]["name"]), t("等 Jamcat 幫你犯晒啲錯。", "Let Jamcat make the mistakes."), [t("漫畫故事", "Picture stories"), t("危險感知練習", "Hazard practice")])}
-{course("l-uk", "/education/life-in-the-uk/", scenes.UK, t("免費課程", "Free course"), 0, t("Life in the UK 考試", "Life in the UK test"), t("十個故事，幫你記得實。", "Ten stories that make the facts stick."), [t("每日一堂", "One lesson a day"), t("小測", "Quizzes")])}
+<div class="ecs{TWO}">
+{"".join(cards[i] for i in IDS)}
+{course("l-uk", "/education/zh/life-in-the-uk/" if zh else "/education/life-in-the-uk/", scenes.UK, t("免費課程", "Free course"), 0, t("Life in the UK 考試", "Life in the UK test"), t("十個故事，幫你記得實。", "Ten stories that make the facts stick."), [t("每日一堂", "One lesson a day"), t("小測", "Quizzes")])}
 </div>
 ''' + s[j:]
     # knowledge hub: every subject, six different everyday guides, and the school finder
@@ -166,14 +180,16 @@ def education(lang):
 <p><a class="gall" href="{hub}">{t("睇晒知識庫 →", "See the whole knowledge hub →")}</a></p>
 
 ''' + s[j:]
+    # one language all the way: the B1 course has one address for both, so it opens in the language of this page
+    s = need(s, "</body>", '<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(\'a[href="' + u("b1") + '"]\'))try{localStorage.setItem("jb1_lang",\'"' + lang + '"\')}catch(x){}})</script>\n</body>')
     k = s.index('<section class="mission"'); s = s[:k] + re.sub(r'<svg[^>]*>(?:(?!</svg>).)*#jamcat(?:(?!</svg>).)*</svg>', FACE, s[k:], count=1, flags=re.S)
     # no second set of channel cards at the bottom
     i = s.index(f'<h2>{t("Jaemi Space 仲有…", "More from Jaemi Space")}</h2>'); j = s.index("</main>", i)
     s = s[:i] + "</div>\n" + s[j:]
     s = re.sub(r'\s*<a class="yt".*?</a>', "", s, count=1, flags=re.S)
     s = re.sub(r'\s*<li><a href="https://www\.(?:tiktok|instagram)\.com[^\n]*', "", s)
-    s = need(s, "同英國政府冇關係。見到錯？", "同 Trinity College London、DVSA 同英國政府冇關係。見到錯？")
-    s = need(s, "not affiliated with the UK Government. Spotted", "not affiliated with Trinity College London, DVSA or the UK Government. Spotted")
+    s = need(s, "同英國政府冇關係。見到錯？", "同 " + "、".join(BODIES) + " 同英國政府冇關係。見到錯？")
+    s = need(s, "not affiliated with the UK Government. Spotted", "not affiliated with " + launches.joined(BODIES + ["the UK Government"], "or") + ". Spotted")
     s = need(s, "</footer>", '</footer>\n<button class="up" type="button" aria-label="' + ("返去頂部" if zh else "Back to top") + '" onclick="scrollTo({top:0,behavior:matchMedia(\'(prefers-reduced-motion:reduce)\').matches?\'auto\':\'smooth\'})" hidden>↑</button><script>(function(){var b=document.querySelector(".up");addEventListener("scroll",function(){b.hidden=scrollY<700},{passive:true})})()</script>')
     return s
 

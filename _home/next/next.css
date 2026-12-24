@@ -91,6 +91,7 @@
 .n-vals .i{width:44px;height:44px;padding:9px;border-radius:14px;background:var(--c);color:#0B0F17}
 .n-vals li:nth-child(1){--c:#58E4FF}.n-vals li:nth-child(2){--c:#5BE49B}.n-vals li:nth-child(3){--c:#FFD23F}.n-vals li:nth-child(4){--c:#FF8FE3}
 .n-vals h3{margin:14px 0 6px;font-size:1.2rem;color:#fff}.n-vals p{margin:0;color:#C3CCE2;font-size:1rem;line-height:1.5}
+#faq details{overflow-wrap:anywhere;min-width:0}
 #faq{padding-top:clamp(56px,7.4vw,96px)}
 .face{width:36px;height:32px}
 #jc-bubble{display:none!important}
@@ -109,3 +110,8 @@
  .n-vals{gap:10px;grid-template-columns:1fr}.n-vals li{display:flex;gap:14px;padding:16px}.n-vals .i{flex:none}.n-vals h3{margin:0 0 2px;font-size:1.12rem}.n-vals p{font-size:.97rem}
 }
 @media (prefers-reduced-motion:reduce){.tile,.tile img,.learn,.learn svg,.dest{transition:none}}
+/* two courses: the new one is a wide card beside the free one, pictures the same height, buttons on one line */
+.learns.two{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+.two>a>svg{height:clamp(200px,27vw,350px);overflow:visible}.two>a .narrow{display:none}.learns.two .learn-b{position:relative}
+.learns.two .l-b1 .learn-b b{font-size:clamp(1.3rem,2.7vw,2.1rem)!important}
+@media (max-width:700px){.learns.two{grid-template-columns:1fr}.two>a>svg{height:auto}.two>a .wide{display:none}.two>a .narrow{display:block}.learns.two .l-b1 .learn-b b{font-size:1.4rem!important}}

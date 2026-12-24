@@ -42,3 +42,8 @@ main h2{font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:-.02em;margin-top:60
 }
 @media (prefers-reduced-motion:reduce){.ec{transition:none}}
 @media (max-width:640px){.member>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.member .acts a{white-space:normal;text-align:center;padding-left:12px;padding-right:12px}}
+/* two courses: the new one is a wide card beside the free one, pictures the same height, buttons on one line */
+.ecs.two{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+.two>a>svg{height:clamp(200px,24vw,310px);overflow:visible}.two>a .narrow{display:none}.ecs.two .ec-b{position:relative;background:#fff}
+.ecs.two>.l-b1{background:#7FE3C4}.ecs.two>.l-uk{background:#8FB8FF}.ecs.two .l-b1 b{font-size:clamp(1.2rem,2.3vw,1.6rem)}
+@media (max-width:640px){.ecs.two{grid-template-columns:1fr}.two>a>svg{height:auto}.two>a .wide{display:none}.two>a .narrow{display:block}.ecs.two .l-b1 b{font-size:1.3rem}}
