@@ -325,7 +325,7 @@ def planet_promo(sp):
     if p.get("by_country"):
         names = sorted(((k, v) for k, v in R["names"].items() if k not in ("UK", "US")), key=lambda x: x[1])
         opts = "".join(f'<option value="{k}">{e(v)}</option>' for k, v in [("UK", "United Kingdom"), ("US", "United States")] + names)
-        where = f'<label class="where">Shops in <select id="country" autocomplete="off">{opts}<option value="XX" selected>Somewhere else</option></select></label>'
+        where = f'<label class="where">Shops in <select id="country" autocomplete="off">{opts}<option value="EU">Elsewhere in Europe</option><option value="XX" selected>Somewhere else</option></select></label>'
     also = "".join(f'<li><a href="{e(a["href"])}">{e(a["label"])}{" <span class=mk>" + e(a["tag"]) + "</span>" if a.get("tag") else ""}</a></li>' for a in p.get("also", []))
     cls = "pcard-photo promo" + (" cover" if p["w"] > p["h"] else "")
     return dict(attrs=attrs, badge=p["badge"], also=also, body=f'''<div class="{cls}"><img data-r="img" src="{e(p["img"])}" alt="{e(p["img_alt"])}" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async">{bubble}</div>

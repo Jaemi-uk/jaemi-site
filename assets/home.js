@@ -43,7 +43,7 @@
       if (first && first.classList.contains("btn-ghost")) { first.classList.remove("btn-ghost"); first.classList.add("btn-primary"); }
     });
   }
-  // the robot pick. A visitor can also choose the country in the box beside it (#country): that choice wins and is remembered.
+  // the robot pick. A visitor can also choose the country in the box beside it (#country): that choice wins, is remembered and goes with them to the Robot Guide.
   var spot = document.getElementById("robot-pick");
   if (spot) (function () {
     var R = JSON.parse(spot.getAttribute("data-robots")), $ = function (s, r) { return (r && spot.querySelector('[data-r="' + r + '"]')) || spot.querySelector(s); };
@@ -69,15 +69,33 @@
         if (sign) price(sign + (o.price % 1 ? o.price.toFixed(2) : o.price.toLocaleString("en-GB")), o.shop.replace(/ store$/, ""), o.lastVerifiedAt.slice(0, 10), 5);
       }).catch(function () {});
     };
-    var box = document.getElementById("country"), first = COUNTRY;
-    if (box) {
-      var has = function (c) { return !!c && !!box.querySelector('option[value="' + c + '"]'); }, mineIs = "";
-      try { mineIs = localStorage.getItem("jaemi-country") || ""; } catch (e) {}
-      first = !window.JAEMI_VIEW && has(mineIs) ? mineIs : has(COUNTRY) ? COUNTRY : "XX";
-      box.value = first;
-      box.addEventListener("change", function () { try { localStorage.setItem("jaemi-country", box.value); } catch (e) {} show(box.value); });
-    }
-    show(first);
+    var box = document.getElementById("country");
+    if (!box) { show(COUNTRY); return; }
+    // One market for the whole site. A choice here is also written where the Robot Guide keeps its own (jrg-market, mrg-region), so its
+    // pages open on the same market. "jaemi-market" is what was written last: if the Guide's has changed since, the visitor chose again
+    // there, and that newer choice wins here. Only a choice is ever written, never a guess.
+    var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k) || ""; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return ""; };
+    var has = function (c) { return !!c && !!box.querySelector('option[value="' + c + '"]'); };
+    var marketOf = function (c) { return { UK: "UK", US: "NA", XX: "all" }[c] || "EU"; };
+    var choose = function (c) {
+      var m = marketOf(c);
+      store("jaemi-country", c); store("jaemi-market", m); store("jrg-market", m); store("mrg-region", m === "all" ? null : JSON.stringify(m));
+    };
+    var current = function () {
+      if (window.JAEMI_VIEW) return has(COUNTRY) ? COUNTRY : "XX";
+      var mine = store("jaemi-country"), last = store("jaemi-market"), guide = store("jrg-market");
+      if (has(mine) && !last) choose(mine);                       // chosen here before the two were linked
+      if (has(mine) && (!last || !guide || guide === last)) return mine;
+      if (guide === "UK") return "UK";
+      if (guide === "NA") return "US";
+      if (guide === "all") return "XX";
+      if (guide === "EU") return has(COUNTRY) && marketOf(COUNTRY) === "EU" ? COUNTRY : "EU";
+      return has(COUNTRY) ? COUNTRY : "XX";
+    };
+    var sync = function () { box.value = current(); show(box.value); };
+    box.addEventListener("change", function () { choose(box.value); show(box.value); });
+    window.addEventListener("pageshow", function (ev) { if (ev.persisted) sync(); });   // back from the Guide with the Back button
+    sync();
   })();
 
   // 1b. phone menu
