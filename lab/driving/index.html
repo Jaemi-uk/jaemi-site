@@ -77,6 +77,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .hook{background:#E6F6F1;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-weight:700}.hook:before{content:"🧠 "}
 .trap{background:#FDECEE;border-radius:12px;padding:10px 14px;margin:10px 0 0}.trap:before{content:"⚠️ "}
 .endp{font-style:italic;margin:12px 0 0}
+.vb{float:right;min-height:36px;padding:4px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 15px/1.2 inherit;cursor:pointer;margin:-6px 0 0 8px}.vb[aria-pressed="true"]{background:var(--ink);color:#fff}
+.vnow{background:#FFF3C4 !important;box-shadow:0 0 0 3px #FFF3C4;border-radius:6px;transition:background .2s}
 .part{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:34px 0 0;padding:10px 0;border-bottom:3px solid var(--ink)}.part span{background:var(--red);color:#fff;font:800 14px "Baloo 2",sans-serif;border-radius:99px;padding:3px 12px}.part b{font:800 22px/1.2 "Baloo 2","Noto Sans HK",sans-serif}.part i{font-style:normal;color:var(--mute);font-size:14px}
 .pnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pnav button{font:inherit;font-weight:700;font-size:14px;min-height:40px;border:2px solid var(--ink);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer}
 .hooks{background:#E6F6F1;border-radius:16px;padding:14px 18px}.hooks li{margin:6px 0;font-weight:700}
@@ -279,6 +281,7 @@ const C={
  loadT:['你已經買咗呢個課程，載入緊內容','','You own this course. Loading the episode'],loadP:['等一等，通常幾秒就得。','','Hold on, this usually takes a few seconds.'],
  failT:['你已經買咗呢個課程，但呢集暫時載入唔到','','You own this course, but this episode couldn\'t load'],failP:['唔使再俾錢。請撳「再試」；如果仍然唔得，請用頁底「報告錯誤」話我哋知。','','You don\'t need to pay again. Press Retry; if it still fails, tell us with “Report an error” at the bottom of the page.'],
  retry:['再試','','Retry'],chkErr:['暫時查唔到你嘅購買紀錄。如果你已經買咗，唔使再俾錢：','','We couldn\'t check your purchase just now. If you\'ve already bought it, don\'t pay again:'],
+ vPlay:['聽','','Listen'],vStop:['停','','Stop'],
  lockT:['呢集係付費內容','','This episode is part of the paid course'],
  lockP:['頭 2 集免費試睇。完整《Jamcat 學車記》包括所有集數、危險感知練習、英文關鍵字、模擬試同進度記錄。','','Episodes 1 and 2 are free. The full course includes every episode, hazard drills, key English words, mock tests and saved progress.'],
  buy:['購買全套 · '+PRICE+'','','Buy the full course · '+PRICE+''],
@@ -431,17 +434,42 @@ const payCheck=async()=>{if(PST==='loading')return;try{if(!window.JaemiPay)retur
   if(!okEp(d,i)){d=null;try{d=await JaemiPay.content('driving','ep'+(i+1)+'.json')}catch(e){console.log('pay ep'+(i+1),e.code||e.message)}}
   if(okEp(d,i)){Object.keys(EPS[i]).forEach(k=>delete EPS[i][k]);Object.assign(EPS[i],d,{paid:false});FAIL.delete(i)}else FAIL.add(i)}
  }catch(e){console.log('pay',e.code||e.message)}PST='done';route()};
+/* ---------- voice: one Play per scene; words light up as they are read ----------
+ Each episode and language is ONE mp3 plus a timing file {id:[start,end]} (seconds), ids as in data-v.
+ Free episodes: audio/epN-zh|en.mp3 + .json beside this page. Paid: the same names through Jaemi Pay content. */
+const VOX=new Set([]); /* episode numbers that have recorded audio in both languages */
+const VA=new Audio();VA.preload='auto';let VQ=[],VCUR=null,VBTN=null,VWAIT=null,VEND=0;const VSRC={};
+const vl=()=>L==='en'?'en':'zh';
+const VB=(e,k)=>VOX.has(e+1)?`<button class="vb" data-vp="${e}:${k}" aria-pressed="${VBTN===e+':'+k}">${VBTN===e+':'+k?'⏸ '+esc(y_(C.vStop)):'▶ '+esc(y_(C.vPlay))}</button>`:'';
+const vload=async n=>{const k=n+vl();if(VSRC[k])return VSRC[k];const f=`audio/ep${n}-${vl()}`;let src,t;
+ if(n<=FREE){t=await (await fetch(f+'.json')).json();src=f+'.mp3'}else{t=await JaemiPay.content('driving',f+'.json');src=URL.createObjectURL(await JaemiPay.content('driving',f+'.mp3','blob'))}
+ return VSRC[k]={src,t}};
+const vmark=id=>{document.querySelectorAll('.vnow').forEach(x=>x.classList.remove('vnow'));VCUR=id;const el=id&&document.querySelector(`[data-v="${id}"]`);if(el){el.classList.add('vnow');el.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+const vstop=()=>{VA.pause();VQ=[];VWAIT=null;VBTN=null;vmark(null);document.querySelectorAll('.vb').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='▶ '+y_(C.vPlay)})};
+const vids=(e,k,after)=>{const n=e+1,E=EPS[e];if(k==='i')return [E.recap?`e${n}-i0`:null,`e${n}-i1`].filter(Boolean);if(k==='z')return [`e${n}-z0`,`e${n}-z1`];
+ const i=+k.slice(1),s=E.sc[i],V=`e${n}-s${i}`,a=asked[e+'-'+i],key=[...(s.rule||[]).map((r,j)=>`${V}-r${j}`),s.hook?V+'-h':null,s.trap?V+'-t':null,s.end?V+'-end':null].filter(Boolean);
+ if(after)return [`${V}-${a===s.a?'ok':'no'}`,...key];
+ const say=(s.say||[]).map((x,j)=>`${V}-l${j}`);if(!s.ask)return [...say,...key];
+ return a==null?[...say,V+'-q']:[...say,V+'-q',`${V}-${a===s.a?'ok':'no'}`,...key]};
+const vnext=()=>{const T=VSRC[(cur+1)+vl()];while(VQ.length){const id=VQ.shift(),r=T&&T.t[id];if(!r)continue;vmark(id);VEND=r[1];VA.currentTime=r[0];if(VA.paused)VA.play().catch(x=>{if(x&&x.name!=='AbortError')vstop()});return}
+ const w=VWAIT;VA.pause();vstop();if(w){VWAIT=w}};
+VA.ontimeupdate=()=>{if(VBTN&&!VA.paused&&VA.currentTime>=VEND-0.03)vnext()};VA.onended=()=>vnext();
+const vplay=async(e,k,after)=>{const key=e+':'+k;if(VBTN===key&&!after){vstop();return}vstop();VBTN=key;
+ document.querySelectorAll(`[data-vp="${key}"]`).forEach(b=>{b.setAttribute('aria-pressed','true');b.textContent='⏸ '+y_(C.vStop)});
+ try{const A=await vload(e+1);if(VBTN!==key)return;if(VA.dataset.src!==A.src){VA.src=A.src;VA.dataset.src=A.src;await new Promise((ok,no)=>{VA.onloadedmetadata=ok;VA.onerror=()=>no(new Error('audio'))});if(VBTN!==key)return}
+  VQ=vids(e,k,after);const s=k[0]==='s'?EPS[e].sc[+k.slice(1)]:null;VWAIT=s&&s.ask&&asked[e+'-'+k.slice(1)]==null?{e,k}:null;vnext()}
+ catch(x){console.log('voice',x.code||x.message);vstop()}};
 /* ---------- views ---------- */
 const scene1=(s,i,e)=>`<section class="panel"><div class="art">${ART[s.art]()}<div class="bub ${s.bub[1]==='r'?'r':''}" style="${s.bub[1]==='r'?'right:4%':'left:4%'};top:5%">${esc(y_(s.bub[0]))}</div></div>
 <div class="cap"><div class="n">${['場景','','Scene'][LX()]} ${i+1}</div>${s.say?`<div class="say">${s.say.map(([w,t])=>w==='n'?`<p>${esc(y_(t))}</p>`:`<div class="ln ${w}"><span class="who">${esc(y_(C.who[w]))}</span><p>${esc(y_(t))}</p></div>`).join('')}</div>`:`<p>${esc(y_(s.cap))}</p>`}
 ${s.rule?s.rule.map(r=>`<div class="rule">${esc(y_(r))}${L==='en'?'':`<small>${esc(r[2])}</small>`}</div>`).join(''):''}
 ${s.ask?`<p style="margin-top:10px"><b>${esc(y_(s.q))}</b></p><div class="choice">${SHO('a'+e+'-'+i,s.o.length).map(k=>{const o=s.o[k];const a=asked[e+'-'+i];const c=a==null?'':k===s.a&&a===k?'good':k===a?'bad':'';return `<button class="o ${c}" data-ask="${e}-${i}" data-k="${k}">${esc(y_(o))}</button>`}).join('')}</div>${asked[e+'-'+i]!=null?`<div class="fb">${esc(y_(s.fb[asked[e+'-'+i]===s.a?0:1]))}</div>`:''}`:''}${s.hook&&(!s.ask||asked[e+'-'+i]!=null)?`<div class="hook">${esc(y_(s.hook))}</div>`:''}${s.trap&&(!s.ask||asked[e+'-'+i]!=null)?`<div class="trap">${esc(y_(s.trap))}</div>`:''}${s.end&&(!s.ask||asked[e+'-'+i]!=null)?`<p class="endp">${esc(y_(s.end))}</p>`:''}</div></section>`;
-const KEY=s=>`<div class="key"><div class="kh">📌 ${esc(y_(C.keyT))}</div>${(s.rule||[]).map(r=>`<p class="kr">${esc(y_(r))}${L==='en'?'':`<small>${esc(r[2])}</small>`}</p>`).join('')}${s.hook?`<p class="kk"><b>🧠 ${esc(y_(C.hookT))}</b>${esc(y_(s.hook))}</p>`:''}${s.trap?`<p class="kt"><b>⚠️ ${esc(y_(C.trapT))}</b>${esc(y_(s.trap))}</p>`:''}</div>`;
-const scene2=(s,i,e)=>{if(!s.say)return scene1(s,i,e);const id=e+'-'+i,a=asked[id],done=!s.ask||a!=null;
+const KEY=(s,V)=>`<div class="key"><div class="kh">📌 ${esc(y_(C.keyT))}</div>${(s.rule||[]).map((r,j)=>`<p class="kr" data-v="${V}-r${j}">${esc(y_(r))}${L==='en'?'':`<small>${esc(r[2])}</small>`}</p>`).join('')}${s.hook?`<p class="kk" data-v="${V}-h"><b>🧠 ${esc(y_(C.hookT))}</b>${esc(y_(s.hook))}</p>`:''}${s.trap?`<p class="kt" data-v="${V}-t"><b>⚠️ ${esc(y_(C.trapT))}</b>${esc(y_(s.trap))}</p>`:''}</div>`;
+const scene2=(s,i,e)=>{if(!s.say)return scene1(s,i,e);const id=e+'-'+i,a=asked[id],done=!s.ask||a!=null,V=`e${e+1}-s${i}`;
 return `<section class="panel"><div class="art">${ART[s.art]()}<div class="bub ${s.bub[1]==='r'?'r':''}" style="${s.bub[1]==='r'?'right:4%':'left:4%'};top:5%">${esc(y_(s.bub[0]))}</div></div>
-<div class="cap"><div class="n">${['場景','','Scene'][LX()]} ${i+1}</div><div class="say">${s.say.map(([w,t])=>w==='n'?`<p class="nar">${esc(y_(t))}</p>`:`<div class="ln ${w}"><span class="who">${({j:'🐱',m:'👩',s:'🧑‍🏫'})[w]} ${esc(y_(C.who[w]))}</span><p>${esc(y_(t))}</p></div>`).join('')}</div>
-${s.ask?`<div class="askb"><p><b>👉 ${esc(y_(s.q))}</b></p><div class="choice">${SHO('a'+id,s.o.length).map(k=>{const o=s.o[k];const c=a==null?'':k===s.a&&a===k?'good':k===a?'bad':'';return `<button class="o ${c}" data-ask="${id}" data-k="${k}">${esc(y_(o))}</button>`}).join('')}</div>${a!=null?`<div class="fb">${esc(y_(s.fb[a===s.a?0:1]))}</div>`:''}</div>`:''}
-${done&&(s.rule||s.hook||s.trap)?KEY(s):''}${done&&s.end?`<p class="endp">${esc(y_(s.end))}</p>`:''}</div></section>`};
+<div class="cap"><div class="n">${VB(e,'s'+i)}${['場景','','Scene'][LX()]} ${i+1}</div><div class="say">${s.say.map(([w,t],j)=>w==='n'?`<p class="nar" data-v="${V}-l${j}">${esc(y_(t))}</p>`:`<div class="ln ${w}" data-v="${V}-l${j}"><span class="who">${({j:'🐱',m:'👩',s:'🧑‍🏫'})[w]} ${esc(y_(C.who[w]))}</span><p>${esc(y_(t))}</p></div>`).join('')}</div>
+${s.ask?`<div class="askb"><p data-v="${V}-q"><b>👉 ${esc(y_(s.q))}</b></p><div class="choice">${SHO('a'+id,s.o.length).map(k=>{const o=s.o[k];const c=a==null?'':k===s.a&&a===k?'good':k===a?'bad':'';return `<button class="o ${c}" data-ask="${id}" data-k="${k}">${esc(y_(o))}</button>`}).join('')}</div>${a!=null?`<div class="fb" data-v="${V}-${a===s.a?'ok':'no'}">${esc(y_(s.fb[a===s.a?0:1]))}</div>`:''}</div>`:''}
+${done&&(s.rule||s.hook||s.trap)?KEY(s,V):''}${done&&s.end?`<p class="endp" data-v="${V}-end">${esc(y_(s.end))}</p>`:''}</div></section>`};
 const score=e=>{const q=EPS[e].quiz,a=answers[e]||{};return [Object.keys(a).length,Object.entries(a).filter(([i,k])=>q[i].a===k).length]};
 const home=()=>`<section class="hero"><div class="hw"><div><p class="kick">${esc(y_(C.heroK))}</p><h1 class="ht">${y_(C.heroT)}</h1><p class="hp">${esc(y_(C.heroP))}</p><a class="go big" href="#ep1">${esc(y_(C.start))}</a></div>
 <svg class="hcat" viewBox="0 0 32 32" aria-hidden="true">${CAT('happy','')}</svg></div>
@@ -460,7 +488,7 @@ const PARTS=(e,i)=>{let k=0;const tot=e.parts.reduce((a,p)=>a+p.min,0)+4,N=e.par
  e.parts.map((p,q)=>{const h=`<div class="part" id="pt${q+1}"><span>${esc(y_(C.part(q+1)))}</span><b>${esc(y_(p.t))}</b><i>${esc(y_(C.mins(p.min)))}</i></div>`+e.sc.slice(k,k+p.n).map((s,j)=>scene2(s,k+j,i)).join('');k+=p.n;return h}).join('')};
 const ep=i=>{const e=EPS[i],[n,s]=score(i);return `<p><a class="lnk" href="#">${esc(y_(C.back))}</a></p>
 <h1><small>${esc(y_(C.epN(i+1)))}${i<FREE?' · '+esc(y_(C.free)):''}</small>${esc(y_(e.title))}</h1>
-${e.recap?`<div class="recap"><b>${esc(y_(C.recap))}</b> ${esc(y_(e.recap))}</div>`:''}<p class="lead">${esc(y_(e.lead))}</p>
+${VB(i,'i')?`<p style="overflow:hidden;margin:0">${VB(i,'i')}</p>`:''}${e.recap?`<div class="recap" data-v="e${i+1}-i0"><b>${esc(y_(C.recap))}</b> ${esc(y_(e.recap))}</div>`:''}<p class="lead" data-v="e${i+1}-i1">${esc(y_(e.lead))}</p>
 ${e.parts?PARTS(e,i):e.sc.map((s,k)=>scene2(s,k,i)).join('')}
 ${e.rc?`<h2>${esc(y_(RCUI.h))}</h2><p class="lead">${esc(y_(e.rc.t))}</p><p>${esc(y_(RCUI.p))}</p><div class="rc"><video id="rcv" src="${e.rc.v}" playsinline muted preload="metadata"></video><div class="ring" id="rcr" hidden></div><div class="rcb" id="rcb" hidden></div></div><div class="dbar rcbar"><button class="go" id="rcgo">${esc(y_(RCUI.go))}</button><span class="small">${esc(y_(RCUI.src))}</span></div>`:''}
 ${e.parts?`<div class="part" id="pt${e.parts.length+1}"><span>${esc(y_(C.part(e.parts.length+1)))}</span><b>${esc(y_(C.practise))}</b><i>${esc(y_(C.mins(4)))}</i></div>`:''}<h2>${esc(y_(UI.drillT))}</h2><p>${esc(y_(UI.drillP))}</p>
@@ -472,7 +500,7 @@ ${(SRCL[i]||[]).length?`<h2>${esc(y_(['官方資料（英文）','官方资料�
 <h2>${esc(y_(UI.quiz).replace('6',e.quiz.length))}</h2>
 ${e.quiz.map((q,k)=>{const a=(answers[i]||{})[k];return `<div class="q"><h3>${k+1}. ${esc(y_(q.q))}</h3><div class="choice">${SHO('q'+i+'-'+k,q.o.length).map(j=>{const o=q.o[j];const c=a==null?'':j===q.a?'good':j===a?'bad':'';return `<button class="o ${c}" data-q="${i}-${k}" data-k="${j}" ${a!=null?'disabled':''}>${esc(y_(o))}</button>`}).join('')}</div>${a!=null&&q.e?`<div class="fb">💡 ${esc(y_(q.e))}</div>`:''}</div>`}).join('')}
 <p class="score">${n?esc(y_(UI.got(s,e.quiz.length))):''}</p>
-<div class="tease"><b>${esc(y_(UI.tease))}: ${esc(y_(e.tease))}</b>${esc(y_(e.teaseP))}</div>
+<div class="tease">${VB(i,'z')}<b data-v="e${i+1}-z0">${esc(y_(UI.tease))}: ${esc(y_(e.tease))}</b><span data-v="e${i+1}-z1">${esc(y_(e.teaseP))}</span></div>
 ${i+1<EPS.length?`<p style="text-align:right"><a class="go big" href="#ep${i+2}">${esc(y_(C.next))}${!unlocked(i+1)&&!PAID?' 🔒':''}</a></p>`:''}
 <p class="note">${esc(y_(UI.note))}</p>`};
 let cur=-1;
@@ -487,7 +515,7 @@ const save=()=>{EPS.forEach((x,i)=>{const a=answers[i];if(a&&Object.keys(a).leng
  PR.summary=summ();PR.at=Date.now();put('prog',PR);if(SYNCF.push){clearTimeout(syncT);syncT=setTimeout(SYNCF.push,800)}};
 const seen=i=>{const r=PR.eps[i]=PR.eps[i]||{};if(!r.seen){r.seen=1;r.at=Date.now()}PR.last=i;save()};
 const drillDone=(i,sc)=>{const r=PR.eps[i]=PR.eps[i]||{};r.d=Math.max(r.d||0,sc);r.at=Date.now();save()};
-const route=()=>{clearInterval(drillTimer);const m=location.hash.match(/^#ep(\d+)$/),i=m?+m[1]-1:-1;cur=(i>=0&&i<EPS.length)?i:-1;
+const route=()=>{clearInterval(drillTimer);if(VBTN&&!location.hash.endsWith('ep'+(+VBTN.split(':')[0]+1)))vstop();const m=location.hash.match(/^#ep(\d+)$/),i=m?+m[1]-1:-1;cur=(i>=0&&i<EPS.length)?i:-1;
  document.documentElement.lang=L==='en'?'en':'zh-Hant-HK';
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  $('brand').textContent=L==='en'?'UK Driving theory':'英國駕駛理論';{const x=$('exitb');if(x){x.hidden=cur<0;$('exitt').textContent=L==='en'?'Exit':'離開';x.setAttribute('aria-label',L==='en'?'Exit to course home':'離開，返課程主頁')}}document.title=y_(C.brand)+(cur>=0?' · '+y_(C.epN(cur+1)):'');
@@ -498,7 +526,9 @@ const route=()=>{clearInterval(drillTimer);const m=location.hash.match(/^#ep(\d+
  const rt=$('retry');if(rt)rt.onclick=()=>{FAIL.clear();payCheck()};
  const f=$('ownoff');if(f)f.onclick=()=>{OWN=false;put('own',false);route()};
  document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{const t=$('pt'+b.dataset.pt);if(t)t.scrollIntoView({behavior:'smooth'})});
- document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{asked[b.dataset.ask]=+b.dataset.k;keep()});
+ document.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>{const [e,k]=b.dataset.vp.split(':');vplay(+e,k)});
+ if(VCUR)vmark(VCUR);
+ document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{asked[b.dataset.ask]=+b.dataset.k;const w=VWAIT,[e,i]=b.dataset.ask.split('-').map(Number);keep();if(w&&w.e===e&&w.k==='s'+i)vplay(e,'s'+i,true)});
  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const [e,k]=b.dataset.q.split('-').map(Number);(answers[e]=answers[e]||{})[k]=+b.dataset.k;save();keep()});};
 const keep=()=>{const y=window.scrollY;route();window.scrollTo(0,y)};
 const rcInit=()=>{const e=EPS[cur],v=$('rcv');if(!e.rc||!v)return;let k=0;const ring=$('rcr'),bub=$('rcb'),go=$('rcgo');
@@ -516,7 +546,7 @@ const run=()=>{clearInterval(drillTimer);const d=D[EPS[cur].drill],clicks=[],t0=
    const burst=clicks.some((c,i)=>i>=3&&c-clicks[i-3]<1.5),h=clicks.find(c=>c>=d.H&&c<d.H+3.5);
    const sc=burst||!h?0:Math.max(1,5-Math.floor((h-d.H)/0.6));
    drillDone(cur,sc);$('dres').textContent=y_(UI.res(sc,y_(sc===5?(d.e5||UI.e5):sc?UI.eMid:UI.e0)))}},50)};
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;put('lang',L);keep()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{vstop();L=b.dataset.l;put('lang',L);keep()});
 (async()=>{try{if(!/jaemispace\.com$/.test(location.hostname))return;const G="https://www.gstatic.com/firebasejs/10.12.2/",FB=window.JFB;if(!FB)return;
  const AM=await import(G+"firebase-app.js"),app0=AM.getApps().length?AM.getApp():AM.initializeApp(FB),Au=await import(G+"firebase-auth.js"),Fs=await import(G+"firebase-firestore.js");
  const A=Au.getAuth(app0),Db=Fs.getFirestore(app0);let ref=null;
