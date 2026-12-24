@@ -121,6 +121,8 @@ body.fs .jx-top{display:none!important}
 .steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:var(--soft2)}.steps i.on{background:var(--navy)}.steps i.done{background:var(--edu)}
 .tag{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;line-height:1.4;padding:3px 10px;border-radius:99px;background:var(--soft2);color:var(--navy);white-space:nowrap}
 .list a>span:first-child{min-width:0;flex:1 1 auto}.list a .st{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}.list a .st .tag,.list a>.tag{min-width:92px;flex:0 0 auto}
+.sbox{display:block;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0;background:#fff}.sbox>.sh:first-child,.sbox summary .sh{margin-top:0}.sbox.sq{background:var(--soft2);border-color:transparent}.sbox.sgo{border:2px solid var(--mint)}.sbs{margin:-4px 0 10px}
+details.sbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}details.sbox>summary::-webkit-details-marker{display:none}details.sbox>summary .sh{margin:0}.sbt{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--navy);background:var(--soft2);border-radius:99px;padding:4px 12px}.sbt::after{content:' ▾'}details[open].sbox .sbt{display:none}details[open].sbox>summary{margin-bottom:10px}
 .tag.g{background:var(--mintb);color:var(--good)}.tag.r{background:#FDF1F1;color:var(--bad)}.tag.y{background:#FFF4D6;color:var(--mid)}
 .status{font-size:15px;padding:10px 14px;border-radius:12px;background:var(--soft);margin-top:10px}
 .hide{display:none}
@@ -700,12 +702,12 @@ function lesson(L){
   let target=picked[k]||it.choices[0].en;const sel=it.choices.findIndex(c=>c.en===target),own=sel<0;
   app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
   ${idx===0&&!queue?jam(ZH?'考試唔會叫你讀句子，係<b>考官問、你答</b>。每條問題我都俾幾個答案你揀，由簡短到詳細，揀一個啱你嘅，或者用句式砌你自己嘅答案，然後開口答。':'The exam won\'t ask you to read sentences. <b>The examiner asks you questions, and you answer in your own words.</b> For every question there are a few answers, from simple to more detailed. Pick one that is true for you, or build your own with the pattern, then say it.'):''}
-  <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div>
-  <h3 class="sh">① ${ZH?'揀一個答案（簡短答案 → 加長答案 → 更多細節）':'Pick an answer (simple → extended → more detail)'}</h3>${chList(it.choices,sel)}
-  <h3 class="sh">② 想講自己嘅？用呢個句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div>
-  <h3 class="sh">③ ${ZH?'開口答考官':'Answer the examiner'}</h3><p class="zh">${ZH?'撳 🎤：講你揀咗嗰句練習，或者用你自己嘅說話答。短答都得'+(shortEx(it)?'，例如 <b>'+esc(shortEx(it))+'</b>':'')+'，我會教你講成完整句子。':'Press 🎤: say the sentence you picked, or answer in your own words. A short answer'+(shortEx(it)?' like <b>'+esc(shortEx(it))+'</b>':'')+' is fine too; I\'ll show you the full sentence.'}</p>
+  <div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div></div>
+  <section class="sbox"><h3 class="sh">① ${ZH?'揀一個答案':'Pick an answer'}</h3><p class="mute sbs">${ZH?'由簡短到詳細，揀一個啱你嘅':'From simple to more detailed: pick one that is true for you'}</p>${chList(it.choices,sel)}</section>
+  <details class="sbox" ${own?'open':''}><summary><h3 class="sh">② ${ZH?'想講自己嘅？用呢個句式':'Want to say your own? Use this pattern'}</h3><span class="sbt">${ZH?'撳開':'Open'}</span></summary><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div></details>
+  <section class="sbox sgo"><h3 class="sh">③ ${ZH?'開口答考官':'Answer the examiner'}</h3><p class="zh">${ZH?'撳 🎤：講你揀咗嗰句練習，或者用你自己嘅說話答。短答都得'+(shortEx(it)?'，例如 <b>'+esc(shortEx(it))+'</b>':'')+'，我會教你講成完整句子。':'Press 🎤: say the sentence you picked, or answer in your own words. A short answer'+(shortEx(it)?' like <b>'+esc(shortEx(it))+'</b>':'')+' is fine too; I\'ll show you the full sentence.'}</p>
   <div class="row"><button class="sec" id="play">🔊 再聽考官問</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
-  <div class="heard" id="out"></div><div id="res"></div></div>`;
+  <div class="heard" id="out"></div><div id="res"></div></section></div>`;
   $('#play').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t},it.build);
   if(autoMic&&!quiet){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
   if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
