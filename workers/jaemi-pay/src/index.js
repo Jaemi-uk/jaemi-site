@@ -88,6 +88,9 @@ async function route(req, env, url, ctx) {
   // that paid (client_reference_id), never to the caller.
   // Who sells: for the small print at the foot of the course terms (the name is kept out of the public repo).
   if (p === "/v1/seller" && m === "GET") return json(await seller(env, url.searchParams.get("lane") === "test"));
+  // One sample thank-you email to the owner's own warning address (admin Setup), to check delivery before real sales
+  // (Jaemi 24 Dec). Takes no address from the caller, so it can only ever reach the owner; at most once per 10 minutes.
+  if (p === "/v1/setup/test-email" && m === "POST") return json(await testEmail(env));
   if (p === "/v1/confirm" && m === "POST" && !req.headers.get("authorization")) return json(await confirm(env, null, await body(req)));
   const user = await requireUser(req, env);
   if (p === "/v1/enrol" && m === "POST") return json(await enrol(env, req, user, await body(req)));
@@ -858,6 +861,21 @@ async function thankYou(env, s, via) {
 // Setup > Seller (name, number, registered office) with one switch, "registered", ticked once Companies House has
 // registered it. Test lane (sandbox orders, testers' basket, terms preview): the company with blanks marked "to come".
 // Live, before the switch: only "Jaemi Space", and real sales stay closed (ready = false).
+async function testEmail(env) {
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM) throw err(409, "no_email_service", "The email service isn't set up yet (RESEND_API_KEY).");
+  const L = ledger(env), to = (await L.getSetting({ k: "alert_email_to" })) || (await L.getSetting({ k: "report_email_to" })) || String(env.SUPPORT_EMAIL || "").trim();
+  if (!to) throw err(409, "no_address", "Set 'Send warnings to' in admin Setup first.");
+  if (env.JPAY && (await env.JPAY.get("mailtest:last"))) throw err(429, "too_soon", "A test email was sent in the last 10 minutes.");
+  if (env.JPAY) await env.JPAY.put("mailtest:last", "1", { expirationTtl: 600 });
+  const now = Date.now(), sel = await seller(env, true), md = { refund: policyOf(env), terms_version: env.TERMS_VERSION || "" };
+  const m = thankYouEmail({ name: nameFor("b1"), subtotal: 1999, discount: 500, total: 1499, currency: "gbp", code: "XMAS25", open_url: "https://jaemispace.com/lab/b1-speak/#l3",
+    terms_url: env.TERMS_URL || "https://jaemispace.com/education/course-terms/", help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: true,
+    ...confirmExtras(env, false, sel, md, now), confirm: null, order_id: "TEST" + String(now).slice(-6), date: ukDate(now), lang: "en" });
+  const r = await sendEmail(env, to, m, "setup-test/" + now);
+  const masked = String(to).replace(/^(.).*(@.*)$/, "$1***$2");
+  await L.log({ actor: "setup", type: r.sent ? "email.test_sent" : "email.test_failed", target: masked, data: { id: r.id || null, reason: r.reason || null, status: r.status || null } });
+  return { sent: !!r.sent, id: r.id || null, to: masked, reason: r.sent ? null : r.reason || null, status: r.status || null };
+}
 export async function seller(env, test = false) {
   const st = (await ledger(env).getSetting({ k: "seller" })) || {};
   const company = String(st.company || env.SELLER_COMPANY || "").trim(), number = String(st.number || "").trim(), office = String(st.office || "").trim();

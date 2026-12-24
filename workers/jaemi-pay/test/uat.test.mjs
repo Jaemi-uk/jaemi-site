@@ -445,3 +445,22 @@ test("live sales wait for a checked confirmation email (SALES_NEED_EMAIL); sandb
   const e = await cu("POST", "/v1/enrol", { auth: tu, json: { course: "b1", return: RET, consent: "c4-2026-12" } });
   assert.ok(e.body.checkout_url, JSON.stringify(e.body));
 });
+
+test("setup test email: only to the owner's warning address, once per 10 minutes, sample with the 14-day line", async () => {
+  const sent = [], prev = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { if (String(url).startsWith("https://api.resend.com/")) { sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: "em_t" }), { status: 200 }); } return prev(url, init); };
+  try {
+    const env0 = makeEnv({}), c0 = caller(env0);
+    assert.equal((await c0("POST", "/v1/setup/test-email")).body.error, "no_email_service");
+    const env = makeEnv({ RESEND_API_KEY: "re_x", MAIL_FROM: "Jaemi Space <hello@jaemispace.com>", TERMS_URL: "https://jaemispace.com/education/course-terms/", TRADER_ADDRESS: "5 High Street, Bristol BS9 3BY", SELLER_COMPANY: "Jaemi Space Ltd", REFUND_DAYS: "14", REFUND_MAX_LESSONS: "any", REFUND_MAX_MOCKS: "any" });
+    const call = caller(env);
+    assert.equal((await call("POST", "/v1/setup/test-email", { json: { to: "stranger@example.com" } })).body.error, "no_address");
+    await call("PUT", "/v1/admin/features", { auth: env.ADMIN_KEY, json: { alert_email_to: "owner@example.com" } });
+    const r = await call("POST", "/v1/setup/test-email", { json: { to: "stranger@example.com" } });
+    assert.equal(r.body.sent, true); assert.equal(r.body.to, "o***@example.com");
+    assert.equal(sent.length, 1); assert.deepEqual(sent[0].to, ["owner@example.com"], "never the caller's address");
+    assert.match(sent[0].subject, /^\[TEST\]/); assert.match(sent[0].text, /UK B1 English speaking test/); assert.match(sent[0].text, /You can cancel until the end of .* \(UK time\)/);
+    assert.match(sent[0].text, /TEST: proposed seller Jaemi Space Ltd, a company not yet registered/);
+    assert.equal((await call("POST", "/v1/setup/test-email")).status, 429);
+  } finally { globalThis.fetch = prev; }
+});
