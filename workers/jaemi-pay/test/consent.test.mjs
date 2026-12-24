@@ -229,7 +229,7 @@ test("cancel mode (14 days, any use): no waiver words anywhere, full refund afte
   const rf = await call("POST", "/v1/refund", { auth: t, json: { purchase: s.id } });
   assert.equal(rf.status, 200, JSON.stringify(rf.body));
   const t2 = await token("c2", "c2@example.com"), s2 = await buy(call, t2);
-  L.db.prepare("UPDATE orders SET created = ? WHERE id = ?").run(new Date(Date.now() - 14.1 * 864e5).toISOString(), s2.id);
+  L.db.prepare("UPDATE orders SET created = ? WHERE id = ?").run(new Date(Date.now() - 15.1 * 864e5).toISOString(), s2.id); // 15.1 days, so the end of the 14th UK day has passed at any hour (14.1 failed 00:00–02:24 UK)
   const late = await call("POST", "/v1/refund", { auth: t2, json: { purchase: s2.id } });
   assert.equal(late.status, 403); assert.equal(late.body.error, "too_late"); assert.match(late.body.message, /14-day cancellation period has passed/);
 });
