@@ -16,6 +16,438 @@
    "verified_on": "2026-12-23",
    "by": "Clara (Jamie's 10:26 review)",
    "note": "Manual check before extracted-fact fingerprints existed: section 95/98 asylum support, no income or capital check; section 4, no further assessment. Guide corrected EN+zh (PR 133). Has no fingerprint, so it clears nothing automatically."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+   "fingerprint": "e3b0c44298fc1c14",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/compare-ai-assistants-same-task/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/write-better-ai-prompts-before-after/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model",
+   "fingerprint": "e3b0c44298fc1c14",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-meeting-notes-actions/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-plan-with-constraints/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/translate-business-message-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/write-customer-updates-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "fingerprint": "cfb6a1fabda36cb0",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/ai-for-everyday-life/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-search-verify-live-information/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/compare-quotes-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/6783457-what-is-chatgpt",
+   "fingerprint": "e3b0c44298fc1c14",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/ai-for-everyday-life/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-meeting-notes-actions/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-plan-with-constraints/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/practise-conversations-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/practise-job-interview-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/translate-business-message-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/use-chatgpt-as-a-tutor/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/write-customer-updates-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+   "fingerprint": "ba2baac36b2d5181",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+   "fingerprint": "e3b0c44298fc1c14",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/ai-for-everyday-life/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+   "fingerprint": "e3b0c44298fc1c14",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-meeting-notes-actions/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-plan-with-constraints/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/screenshot-to-checklist-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/translate-business-message-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq",
+   "fingerprint": "e3b0c44298fc1c14",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/screenshot-to-checklist-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+   "fingerprint": "e3b0c44298fc1c14",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+   "fingerprint": "6ee78b20272d1ed6",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-meeting-notes-actions/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-plan-with-constraints/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-search-verify-live-information/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/compare-quotes-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/practise-conversations-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/practise-job-interview-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/screenshot-to-checklist-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/translate-business-message-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/use-chatgpt-as-a-tutor/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    },
+    {
+     "guide": "education/topics/ai-and-tech/write-customer-updates-with-chatgpt/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt",
+   "fingerprint": "08a13f690469829f",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+   "fingerprint": "e4fb37f1d9408f48",
+   "covers": [
+    {
+     "guide": "education/topics/ai-and-tech/chatgpt-search-verify-live-information/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Only the help centre's 'Updated N ago' stamp left the extracted facts (PR 177/180 stopped counting it); no figure, date or rule on the page changed, so the guides need no edit."
+  },
+  {
+   "source": "https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/school-admissions/changing-schools-during-school-year-year-admissions",
+   "fingerprint": "faa89cb3266d532d",
+   "covers": [
+    {
+     "guide": "education/topics/school-and-family/apply-for-school-place-mid-year/index.html",
+     "locales": [
+      "en",
+      "zh"
+     ]
+    }
+   ],
+   "verified_on": "2026-12-24",
+   "by": "Clara",
+   "note": "Page now read in full (earlier reading had stray percentages only). Rechecked by hand 24 Dec: tenancy agreement accepted as proof, New Chapter Primary and The Premier Academy contacted directly, Citizen Portal one application per child, accept within 10 school days. The guide's MK example still matches."
   }
  ]
 }

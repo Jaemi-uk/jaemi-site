@@ -53,7 +53,7 @@ EXCLUDED_HOSTS = {
     'culinaryagents.com', 'jobs.ac.uk', 'career-advice.jobs.ac.uk', 'careers.lidl.co.uk', 'roberthalf.com', 'help.glassdoor.com',
     'glassdoor.com', 'careers.dhl.com', 'dice.com', 'gemini.google.com', 'chatgpt.com', 'myaccount.google.com', 'sheets.google.com',
     'docs.google.com', 'youtube.com', 'seltbooking.trinitycollege.co.uk', 'ieltsregistration.britishcouncil.org', 'mynmc.nmc-uk.org',
-    'myjobscotland.gov.uk',  # live job listings: salaries change with every advert
+    'myjobscotland.gov.uk', 'teaching-vacancies.service.gov.uk',  # live job listings: salaries change with every advert
 }
 # Sites that answer automated readers with 403/404/405 although the page opens in a browser (checked by hand 23 Dec 2026).
 # They are still tried every day; when refused they are listed as "check by hand", not as broken links.
@@ -73,7 +73,7 @@ DATE = re.compile(r'\b(?:\d{1,2} )?' + MONTHS + r' \d{4}\b|\b\d{1,2} ' + MONTHS 
 AGE = re.compile(r'\baged? (?:\d+|under \d+|over \d+)\b|\b\d+ (?:or|and) (?:over|older|under|above)\b|\b(?:over|under) the age of \d+\b|\b\d+-year-olds?\b', re.I)
 RULE_WORDS = re.compile(r'eligib|no longer|will change|changes? to the|new rules?|comes? into (?:force|effect)|from \d{1,2} ' + MONTHS + r'|must be (?:aged )?\d+|you (?:must|cannot|can no longer)', re.I)
 # "Last updated 3 May 2026" / "Published 1 June 2026" is page furniture, not a rule change.
-STAMP = re.compile(r'\b(?:last updated|updated on|updated|published|last reviewed|page last reviewed|next review due|reviewed)\s*:?\s*(?:\d{1,2} )?' + MONTHS + r'(?: \d{4})?', re.I)
+STAMP = re.compile(r'\b(?:last updated|updated on|updated|published|last reviewed|page last reviewed|next review due|reviewed|(?:results|data) (?:are |is )?(?:accurate|correct) (?:to|as of|as at))\s*:?\s*(?:\d{1,2} )?' + MONTHS + r'(?: \d{4})?', re.I)
 # "Updated: 11 hours ago" (help centres) is also furniture: it changes every hour.
 # Only the stamp itself: "started less than 12 months ago" or "over 40 years ago" are real facts and stay.
 AGO = re.compile(r'\b(?:last )?(?:updated|edited|posted)\s*:?\s*(?:about |over )?(?:\d+|an?|one)\s+(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\s+ago\b', re.I)
