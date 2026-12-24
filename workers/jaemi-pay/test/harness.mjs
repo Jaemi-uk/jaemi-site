@@ -49,7 +49,7 @@ export function fakeLedger(env) {
 }
 
 // ---- fake Stripe (enough of the API for every flow we use)
-export const st = { products: [], prices: [], sessions: {}, coupons: [], promos: [], refunds: [], subs: {}, n: 0, calls: [] };
+export const st = { chargedAt: {}, products: [], prices: [], sessions: {}, coupons: [], promos: [], refunds: [], subs: {}, n: 0, calls: [] };
 const id = (p) => p + "_" + (++st.n).toString().padStart(12, "0");
 export function stripeFetch(url, init = {}) {
   const u = new URL(url), path = u.pathname.replace("/v1", ""), f = init.body ? Object.fromEntries(new URLSearchParams(String(init.body))) : {};
@@ -83,7 +83,7 @@ export function stripeFetch(url, init = {}) {
   if ((m = path.match(/^\/checkout\/sessions\/(cs_\w+)\/expire$/)) && st.failExpire) { st.failExpire--; return new Response(JSON.stringify({ error: { message: "boom" } }), { status: 500 }); }
   if ((m = path.match(/^\/checkout\/sessions\/(cs_\w+)\/expire$/))) { const x = st.sessions[m[1]]; if (x.status === "open") x.status = "expired"; return ok(x); }
   if (path.startsWith("/checkout/sessions/")) return ok(st.sessions[path.split("/").pop()]);
-  if ((m = path.match(/^\/payment_intents\/(\w+)$/))) return ok({ id: m[1], latest_charge: { id: "ch_" + m[1], receipt_url: "https://pay.stripe.com/receipts/" + m[1] } });
+  if ((m = path.match(/^\/payment_intents\/(\w+)(\?.*)?$/))) return ok({ id: m[1], latest_charge: { id: "ch_" + m[1], receipt_url: "https://pay.stripe.com/receipts/" + m[1], ...(st.chargedAt[m[1]] ? { created: st.chargedAt[m[1]] } : {}) } });
   if (path === "/refunds" && method === "POST") {
     const prev = st.refunds.find((r) => r.idem && r.idem === init.headers["idempotency-key"]); if (prev) return ok(prev);
     const s = Object.values(st.sessions).find((x) => x.payment_intent === f.payment_intent);
@@ -164,7 +164,7 @@ export function caller(env) {
 
 let evn = 0;
 export async function webhookCall(call, type, object, opts = {}) {
-  const raw = JSON.stringify({ id: opts.id || "evt_" + (++evn) + "_" + Date.now(), type, data: { object } });
+  const raw = JSON.stringify({ id: opts.id || "evt_" + (++evn) + "_" + Date.now(), type, ...(opts.created ? { created: opts.created } : {}), data: { object } });
   const ts = Math.floor(Date.now() / 1000);
   const key = await crypto.subtle.importKey("raw", enc("whsec_test"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = Buffer.from(await crypto.subtle.sign("HMAC", key, enc(ts + "." + raw))).toString("hex");

@@ -766,8 +766,22 @@ async function confirm(env, user, b) {
 
 const paidStatus = (s) => s.status === "complete" && (s.payment_status === "paid" || s.payment_status === "no_payment_required");
 
+// When the buyer paid (the contract time; Jamie 23 Dec 23:57), stored once with the order: the time of Stripe's
+// completed event, else the time of the successful charge, else now. A later replay (retry, Back + Pay, admin
+// re-apply) never moves it, because the ledger keeps the first record.
+async function paidAt(env, s, eventAt) {
+  const floor = s.created ? s.created * 1000 : 0;
+  if (eventAt) return Math.max(floor, eventAt);
+  const pi = typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent && s.payment_intent.id;
+  if (pi) {
+    const p = await stripe(envForOrder(env, s), "GET", "/payment_intents/" + pi + "?expand[]=latest_charge").catch(() => null);
+    const c = p && p.latest_charge && typeof p.latest_charge === "object" ? p.latest_charge.created : null;
+    if (c) return Math.max(floor, c * 1000);
+  }
+  return Math.max(floor, Date.now());
+}
 // Turns a paid Checkout Session into an order (and a subscription when it is one). Safe to call many times.
-async function applySession(env, s, via = "stripe") {
+async function applySession(env, s, via = "stripe", eventAt = null) {
   const uid = s.client_reference_id || (s.metadata && s.metadata.uid);
   const courses = splitCourses(s.metadata && s.metadata.courses);
   if (!uid || !courses.length) return { created: false, ignored: true };
@@ -780,7 +794,7 @@ async function applySession(env, s, via = "stripe") {
     subtotal: s.amount_subtotal, discount: td.amount_discount, tax: td.amount_tax, total: s.amount_total, promo: (s.metadata && /^[A-Z0-9_-]{3,40}$/.test(s.metadata.code || "") && s.metadata.code) || (typeof promo === "string" ? promo : promo && promo.id),
     pi: typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent && s.payment_intent.id,
     sub: typeof s.subscription === "string" ? s.subscription : s.subscription && s.subscription.id, livemode: s.livemode, test: !!(s.metadata && s.metadata.test === "true"), policy: (s.metadata && s.metadata.refund) || null,
-    created: s.created ? new Date(s.created * 1000).toISOString() : undefined,
+    created: new Date(await paidAt(env, s, eventAt)).toISOString(),
   });
   const sheetTick = /-(sheet|line)$/.test((s.metadata && s.metadata.consent) || "");
   if (r && r.created && ((s.consent && s.consent.terms_of_service) || sheetTick)) await ledger(env).log({ actor: via, type: "order.consent", target: s.id, data: { terms_of_service: (s.consent && s.consent.terms_of_service) || (/-line$/.test(s.metadata.consent) ? "pressed Pay with the start-now line shown under it" : "ticked on the enrol sheet"), version: (s.metadata && s.metadata.consent) || null, invoice: s.invoice || null, test: (s.metadata && s.metadata.test === "true") || undefined } });
@@ -820,7 +834,7 @@ async function thankYou(env, s, via) {
   await env.JPAY.put("mailq:" + s.id, JSON.stringify({ id: s.id, at: Date.now() }), { expirationTtl: 7 * 86400 });
   const m = thankYouEmail({ name: md.name || md.courses || "your course", subtotal: s.amount_subtotal, discount: (s.total_details || {}).amount_discount || 0, total: s.amount_total,
     currency: s.currency, code: md.code || null, open_url: md.open_url || "https://jaemispace.com/education/", terms_url: (md.lang === "zh" && env.TERMS_URL_ZH) || env.TERMS_URL || "https://jaemispace.com/education/course-terms/",
-    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", ...confirmExtras(env, md.lang === "zh", await seller(env, md.test === "true"), md), confirm: isCancel(rulesOf(env, md.refund)) ? null : md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date((s.created || Date.now() / 1000) * 1000)), lang: md.lang });
+    help: env.SUPPORT_EMAIL || null, reply: !!env.MAIL_REPLY_TO, test: md.test === "true", ...confirmExtras(env, md.lang === "zh", await seller(env, md.test === "true"), md, od && od.created ? Date.parse(od.created) : null), confirm: isCancel(rulesOf(env, md.refund)) ? null : md.lang === "zh" ? "你喺付款前要求即刻開始使用課程，並確認開始之後 14 日取消權就會完結。課程喺付款成功時開始。" : "You asked for the course to start straight away when you paid, and accepted that the 14-day right to cancel ends once it starts. It started when your payment went through.", order_id: s.id.slice(-10), date: ((d) => md.lang === "zh" ? d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }))(new Date(od && od.created ? Date.parse(od.created) : (s.created || Date.now() / 1000) * 1000)), lang: md.lang });
   const r = await sendEmail(env, to, m, "thank-you/" + s.id);
   if (!r.sent) await L.give({ key: claim }).catch(() => {}); // let a retry try again
   if (r.sent) { await env.JPAY.put("mailed:" + s.id, "1", { expirationTtl: 180 * 86400 }); await env.JPAY.delete("mailq:" + s.id); }
@@ -852,11 +866,12 @@ export async function seller(env, test = false) {
   return { company: show ? company : null, number: show ? number || null : null, office: show ? office || null : null, registered: ready, preview: show && !ready,
     short, postal: postal || null, email, line, line_zh, ready };
 }
-function confirmExtras(env, zh, sel, md = {}) {
+function confirmExtras(env, zh, sel, md = {}, paid = null) {
   // Orders keep the terms version and seller from the time of purchase (metadata); older orders fall back to now.
   const r = rulesOf(env, md.refund), ver = String(md.terms_version || env.TERMS_VERSION || "").trim();
   return {
-    promise: isCancel(r) ? (zh ? `買咗 ${r.days} 日內，可以喺「訂單同付款」取消，全數退款。` : `You can cancel within ${r.days} days of buying for a full refund in Orders and payments.`)
+    promise: isCancel(r) ? (paid ? (zh ? `你可以喺 ${ukDate(cancelUntil(paid, r.days), true)} 或之前，喺「訂單同付款」取消，全數退款。` : `You can cancel until the end of ${ukDate(cancelUntil(paid, r.days))} (UK time) for a full refund in Orders and payments.`)
+      : (zh ? `買咗 ${r.days} 日內，可以喺「訂單同付款」取消，全數退款。` : `You can cancel within ${r.days} days of buying for a full refund in Orders and payments.`))
       : r.days ? (zh ? `我哋嘅 ${r.days} 日退款保證：買咗 ${r.days} 日內，如果開咗唔多過 ${r.lessons} 堂付費課堂而且未做過完整模擬考試，可以喺「訂單同付款」申請全數退款。`
       : `Our ${r.days}-day money-back promise: within ${r.days} days of buying, if you have opened no more than ${r.lessons ?? "any"} paid lessons and not taken a full mock exam, you can ask for a full refund in Orders and payments.`) : null,
     terms_version: ver ? (zh ? `課程條款版本：${ver}` : `Course terms version: ${ver}`) : null,
@@ -896,7 +911,7 @@ async function webhook(req, env) {
   if (await L.stripeSeen({ id: ev.id })) return json({ received: true, duplicate: true });
   await migrateLegacy(env);
   const t = ev.type;
-  if (t === "checkout.session.completed" || t === "checkout.session.async_payment_succeeded") { if (paidStatus(o)) await applySession(env, o, "stripe"); }
+  if (t === "checkout.session.completed" || t === "checkout.session.async_payment_succeeded") { if (paidStatus(o)) await applySession(env, o, "stripe", ev.created ? ev.created * 1000 : null); }
   else if (t === "checkout.session.async_payment_failed") await L.log({ actor: "stripe", type: "payment.failed", target: o.id, data: { uid: o.client_reference_id, product: o.metadata && o.metadata.product } });
   else if (t === "charge.refunded" || t === "charge.refund.updated" || t === "refund.updated") {
     const pi = o.payment_intent || (o.object === "refund" && o.payment_intent);
@@ -945,6 +960,19 @@ const cancelMode = (env) => isCancel(refundRules(env));
 // or "none". Refunds, retries and the email use it, never today's settings. Orders from before 23 Dec 21:30 have none
 // stored and fall back to the settings (all of them are test orders).
 const policyOf = (env) => { const r = refundRules(env); return !r.days ? "none" : isCancel(r) ? "cancel:" + r.days : `promise:${r.days}:${r.lessons ?? "any"}:${r.mocks ?? "any"}`; };
+// UK calendar dates (Europe/London, so clock changes are handled). The 14-day right ends at the end of the 14th day
+// after the day the contract was made (CCR 2013 reg. 30(2)): paid on 24 Dec, last day 7 Jan, until 23:59:59.999.
+const ukDay = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
+function ukEndOfDay(ymd) {
+  const [y, m, d] = ymd.split("-").map(Number), next = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+  for (const h of [1, 0]) { const t = Date.UTC(y, m - 1, d + 1) - h * 3600e3; if (ukDay(t) === next && ukDay(t - 1) !== next) return t - 1; }
+  return Date.UTC(y, m - 1, d + 1) - 1;
+}
+export function cancelUntil(paidMs, days) {
+  const [y, m, d] = ukDay(paidMs).split("-").map(Number);
+  return ukEndOfDay(new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10));
+}
+const ukDate = (ms, zh) => { const [y, m, d] = ukDay(ms).split("-").map(Number); return zh ? `${y}年${m}月${d}日` : new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
 function rulesOf(env, policy) {
   const m = /^(cancel|promise|none)(?::(\d+))?(?::(\w+))?(?::(\w+))?$/.exec(String(policy || ""));
   if (!m) return refundRules(env);
@@ -986,7 +1014,7 @@ function consentText(env, lang, days = refundDays(env)) {
 
 // Can this one-off order still use the money-back promise? -> {ok, code, message, until, used}
 async function refundCheck(env, o) {
-  const r = rulesOf(env, o.policy), until = new Date(Date.parse(o.created) + r.days * 864e5).toISOString();
+  const r = rulesOf(env, o.policy), until = new Date(isCancel(r) ? cancelUntil(Date.parse(o.created), r.days) : Date.parse(o.created) + r.days * 864e5).toISOString();
   const used = { lessons: 0, mocks: 0 };
   if (o.uid) for (const c of splitCourses(o.courses)) {
     const u = await ledger(env).usage({ uid: o.uid, course: c === "*" ? undefined : c, since: o.created });

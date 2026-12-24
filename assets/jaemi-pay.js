@@ -177,7 +177,7 @@
 .jpe .jpe-spin{width:44px;height:44px;margin:6px auto 12px;border-radius:50%;border:4px solid #ccfbf1;border-top-color:#0f766e;animation:jpe-spin .8s linear infinite}
 @keyframes jpe-spin{to{transform:rotate(360deg)}}`;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London" }); // UK dates, same as the email
   const PEND = "jpay_enrol";
   function preconnect() {
     for (const h of ["https://checkout.stripe.com", "https://js.stripe.com", "https://m.stripe.network"]) {
@@ -262,7 +262,7 @@
       help.append(el("summary", "", T2("關於呢張訂單嘅幫助", "Help with this order")), in2);
       if (p.status === "active" && p.refundable) {
         const rr = p.refund_rules || r.refund_rules, free = rr.lessons === null && rr.mocks === null;
-        if (free) in2.append(el("p", "n", T2(`你可以喺 ${day(p.refund_until)} 之前取消，全數退款。退款後課程會停止開放。`, `You can cancel until ${day(p.refund_until)} for a full refund. The course then closes on your account.`)));
+        if (free) in2.append(el("p", "n", T2(`你可以喺 ${day(p.refund_until)}（英國時間）或之前取消，全數退款。退款後課程會停止開放。`, `You can cancel until the end of ${day(p.refund_until)} (UK time) for a full refund. The course then closes on your account.`)));
         else in2.append(el("p", "n", T2(`Jaemi Space 5 日退款保證：${day(p.refund_until)} 之前，開咗唔多過 ${rr.lessons} 堂付費課堂而且未做過完整模擬考試，就可以全數退款。退款後課程會停止開放。`,
           `Our 5-day money-back promise: until ${day(p.refund_until)}, if you have opened no more than ${rr.lessons} paid lessons and not taken a full mock exam, you can have a full refund. The course then closes on your account.`)));
         const rb = el("button", "", free ? T2("取消並退款", "Cancel and get a refund") : T2("申請退款", "Ask for a refund")); rb.type = "button"; in2.append(rb);

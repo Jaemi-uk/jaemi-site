@@ -267,3 +267,51 @@ test("policy at purchase: a change of settings never changes old orders; a stale
   const c4 = await call("POST", "/v1/checkout", { auth: await token("p4", "p4@example.com"), json: { product: "course_b1", consent: "c3-2026-12", return: RET } });
   assert.equal(c4.status, 200); assert.match(st.sessions[c4.body.id].f["metadata[consent]"], /^c3-2026-12-cancel14-sheet$/);
 });
+
+// Jamie 23 Dec 23:57: the 14 days run from the day the buyer paid, to the end of the 14th day after (UK calendar).
+test("14-day cutoff: end of the 14th UK day after payment, clock changes included", async () => {
+  const { cancelUntil } = await import("../src/index.js");
+  const at = (s) => Date.parse(s), iso = (ms) => new Date(ms).toISOString();
+  assert.equal(iso(cancelUntil(at("2026-12-24T00:10:00Z"), 14)), "2027-01-07T23:59:59.999Z", "paid just after midnight");
+  assert.equal(iso(cancelUntil(at("2026-12-23T23:50:00Z"), 14)), "2027-01-06T23:59:59.999Z", "paid just before midnight");
+  assert.equal(iso(cancelUntil(at("2026-12-24T09:00:00Z"), 14)), "2027-01-07T23:59:59.999Z", "same day, morning");
+  assert.equal(iso(cancelUntil(at("2027-03-20T12:00:00Z"), 14)), "2027-04-03T22:59:59.999Z", "ends in summer time");
+  assert.equal(iso(cancelUntil(at("2027-03-27T23:30:00Z"), 14)), "2027-04-10T22:59:59.999Z", "paid the night before the clocks go forward");
+  assert.equal(iso(cancelUntil(at("2027-06-01T23:30:00Z"), 14)), "2027-06-16T22:59:59.999Z", "00:30 UK summer time counts as the next day");
+  assert.equal(iso(cancelUntil(at("2027-10-20T12:00:00Z"), 14)), "2027-11-03T23:59:59.999Z", "ends in winter time");
+});
+
+test("14-day cutoff: paid time stored once (event or charge time, never a replay), refunds at 23:59 on day 14, not at 00:00 on day 15", async () => {
+  const CANCEL = { REFUND_DAYS: "14", REFUND_MAX_LESSONS: "any", REFUND_MAX_MOCKS: "any", TERMS_URL: TERMS };
+  const { env, call } = await setup(CANCEL), L = env._ledger;
+  const { webhookCall } = await import("./harness.mjs");
+  // webhook: the event's own time is the paid time, even if delivered late
+  const far = { exp: Math.floor(Date.parse("2027-02-01T00:00:00Z") / 1000) };
+  const t1 = await token("d1", "d1@example.com", far);
+  const co = await call("POST", "/v1/checkout", { auth: t1, json: { product: "course_b1", return: RET } });
+  const s1 = st.sessions[co.body.id];
+  Object.assign(s1, { created: Math.floor(Date.parse("2026-12-23T23:50:00Z") / 1000), status: "complete", payment_status: "paid", metadata: { ...s1.metadata, consent: s1.f["metadata[consent]"], refund: s1.f["metadata[refund]"] } });
+  await webhookCall(call, "checkout.session.completed", s1, { created: Math.floor(Date.parse("2026-12-24T00:10:00Z") / 1000) });
+  await webhookCall(call, "checkout.session.completed", s1); // a replay later changes nothing
+  assert.equal(L.db.prepare("SELECT created FROM orders WHERE id = ?").get(s1.id).created, "2026-12-24T00:10:00.000Z");
+  // return page: the charge time from Stripe, not the time we happened to see it
+  const t2 = await token("d2", "d2@example.com", far);
+  const co2 = await call("POST", "/v1/checkout", { auth: t2, json: { product: "course_b1", return: RET } });
+  const s2 = st.sessions[co2.body.id];
+  st.chargedAt[s2.payment_intent] = Math.floor(Date.parse("2026-12-24T09:00:00Z") / 1000);
+  Object.assign(s2, { created: Math.floor(Date.parse("2026-12-24T08:59:00Z") / 1000), status: "complete", payment_status: "paid", metadata: { ...s2.metadata, consent: s2.f["metadata[consent]"], refund: s2.f["metadata[refund]"] } });
+  assert.equal((await call("POST", "/v1/confirm", { auth: t2, json: { session: s2.id } })).status, 200);
+  assert.equal(L.db.prepare("SELECT created FROM orders WHERE id = ?").get(s2.id).created, "2026-12-24T09:00:00.000Z");
+  // Orders shows the same last day; the cutoff holds at 23:59 on 7 Jan and refuses at 00:00 on 8 Jan
+  const real = Date.now;
+  try {
+    Date.now = () => Date.parse("2027-01-07T12:00:00Z");
+    const p = (await call("GET", "/v1/purchases", { auth: t1 })).body.purchases[0];
+    assert.equal(p.refund_until, "2027-01-07T23:59:59.999Z"); assert.equal(p.refundable, true);
+    Date.now = () => Date.parse("2027-01-08T00:00:00Z");
+    const late = await call("POST", "/v1/refund", { auth: t2, json: { purchase: s2.id } });
+    assert.equal(late.body.error, "too_late");
+    Date.now = () => Date.parse("2027-01-07T23:59:00Z");
+    assert.equal((await call("POST", "/v1/refund", { auth: t1, json: { purchase: s1.id } })).status, 200);
+  } finally { Date.now = real; }
+});
