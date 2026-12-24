@@ -328,11 +328,14 @@ function ttsBlob(txt,who,pc){const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache
 let SAYGEN=0;
 /* No sentence twice in one turn, on screen or in the voice (Jaemi 24 Dec: "Sorry, I didn't quite follow that." twice). Same rule as the worker's
    dedupeSay (workers/jaemi-pay/src/lines.js): exact repeats go; of two near-repeats that start the same way, the longer stays; questions only if identical. */
+const SET_PHRASES=["thank you","thanks","thank you very much","sorry","ok","okay","right","all right","alright","i see","great","good","lovely","fine","fair enough","oh","ah","mm","yes","no"];
+/* Same rule as workers/jaemi-pay/src/lines.js (Jamie 04:02): drop only a truly identical sentence of the same kind, or a bare set phrase that the next statement starts with. */
 function dedupeSay(t){const parts=String(t||'').match(/[^.?!]+[.?!]+["')]*|[^.?!]+$/g)||[];const n=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();const kept=[];
- for(const raw of parts){const p=raw.trim(),a=n(p);if(!a)continue;const q=/\?/.test(p),w=a.split(' ');let skip=false;
-  for(let i=0;i<kept.length;i++){const b=n(kept[i]),v=b.split(' ');if(a===b){skip=true;break}if(q||/\?/.test(kept[i]))continue;
-   if(w.slice(0,2).join(' ')===v.slice(0,2).join(' ')&&Math.min(w.length,v.length)<=4){if(w.length>v.length)kept[i]=p;skip=true;break}}
-  if(!skip)kept.push(p)}return kept.join(' ')||String(t||'')}
+ for(const raw of parts){const p=raw.trim(),a=n(p);if(!a)continue;const q=/\?/.test(p);let skip=false;
+  for(let i=0;i<kept.length;i++){const b=n(kept[i]),qb=/\?/.test(kept[i]);if(a===b&&q===qb){skip=true;break}if(q||qb)continue;
+   if(SET_PHRASES.includes(b)&&a!==b&&a.startsWith(b+' ')){kept[i]=p;skip=true;break}if(SET_PHRASES.includes(a)&&b.startsWith(a+' ')){skip=true;break}}
+  if(!skip)kept.push(p)}
+ return kept.join(' ')||String(t||'')}
 /* One silent mark per examiner turn (Jamie 23 Dec 09:05/12:00). A late mark from an older turn is recorded but never touches the current screen. */
 function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGens||new Set();if(G.has(turn))return;G.add(turn);window.__silentLines=G.size;if(turn===(window.__exTurn||turn))document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}))}
 function playUrls(urls,cb,gen,onFail){let k=0,done=false;const bad=()=>{if(done)return;try{onFail&&onFail()}catch(e){}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
@@ -511,7 +514,9 @@ const jam=t=>`<div class="jam"><span class="jcw">${CAT}</span><div><span class="
 const canMic=()=>!!SR&&!!navigator.mediaDevices;
 const subT=l=>{if(LANG==='zh')return l.zh;const e=trText(l.zh),k=x=>String(x).toLowerCase().replace(/[^a-z]/g,'');return k(e)===k(l.t)||k(l.t).includes(k(e))?'':e};
 function lessonBest(id){const r=P.lessons[id];return r&&typeof r.best==='number'?r.best:null}
-function readiness(){const parts=LESSONS.map(l=>Math.min(100,lessonBest(l.id)||0));parts.push(P.topic?P.topic.best:0);const m=P.mocks.slice(-2);parts.push(m.length?Math.round(m.reduce((a,b)=>a+b.score,0)/m.length):0);
+/* Jamie 24 Dec 04:02: "completed" is separate from the score. A lesson counts as done only when every question was spoken and the average is 70%+; once passed (rec.passed) it stays passed, even after a partial revisit. */
+function lessonDone(id){const r=P.lessons[id];if(!r)return false;if(r.passed)return true;return typeof r.best==='number'&&r.best>=70&&!(r.skipped&&r.skipped.length)&&!r.resume}
+function readiness(){const parts=LESSONS.map(l=>Math.min(lessonDone(l.id)?100:69,lessonBest(l.id)||0));parts.push(P.topic?P.topic.best:0);const m=P.mocks.slice(-2);parts.push(m.length?Math.round(m.reduce((a,b)=>a+b.score,0)/m.length):0);
  return Math.round(parts.reduce((a,b)=>a+b,0)/parts.length)}
 function skippedAll(){return LESSONS.filter(l=>P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length)}
 function voicePicker(){return `<div class="card"><h2>揀你嘅老師</h2><p class="mute">成個課程同模擬試都係同一把聲，唔會中途換人。想換隨時返嚟呢度揀。</p>
@@ -520,8 +525,8 @@ function voicePicker(){return `<div class="card"><h2>揀你嘅老師</h2><p clas
 function bindVoice(){document.querySelectorAll('#exseg button').forEach(b=>b.onclick=()=>{SET.ex=b.dataset.ex;saveSet();document.querySelectorAll('#exseg button').forEach(x=>x.setAttribute('aria-pressed',x===b));say('Hello. Nice to meet you. Shall we start?',SET.ex)})}
 
 /* Course completion for the member's "My courses" page (not readiness): 12 lessons + Topic + one mock. */
-function b1Summary(){const done=LESSONS.filter(l=>lessonBest(l.id)!==null).length+(P.topic?1:0)+(P.mocks.length?1:0),total=LESSONS.length+2;
- const rs=P.last&&P.lessons[P.last.id]&&P.lessons[P.last.id].resume?LESSONS.find(l=>l.id===P.last.id):null,nx=rs||LESSONS.find(l=>lessonBest(l.id)===null);
+function b1Summary(){const done=LESSONS.filter(l=>lessonDone(l.id)).length+(P.topic?1:0)+(P.mocks.length?1:0),total=LESSONS.length+2;
+ const rs=P.last&&P.lessons[P.last.id]&&P.lessons[P.last.id].resume?LESSONS.find(l=>l.id===P.last.id):null,nx=rs||LESSONS.find(l=>!lessonDone(l.id));
  const n=nx?LESSONS.indexOf(nx)+1:0;
  const next=nx?{href:'/lab/b1-speak/#'+nx.id,en:'Lesson '+n+': '+nx.t,zh:'第'+n+'課：'+nx.zh}:!P.topic?{href:'/lab/b1-speak/#topic',en:'Prepare your Topic',zh:'準備你嘅 Topic'}:{href:'/lab/b1-speak/#mock',en:'Full mock exam',zh:'全真模擬試'};
  return {pct:Math.round(100*done/total),done,total,next,at:Date.now()}}
@@ -531,15 +536,15 @@ const LICON={l1:'⏳',l2:'🕰️',l3:'🔮',l4:'⚖️',l5:'🔢',l6:'🙋',c1:
 function lessonItems(l){return l.n||((l.qa||[]).length+(l.ask||[]).length+(l.own||[]).length)||9}
 function home(){VIEW='home';
  const sk=skippedAll(),last=P.mocks[P.mocks.length-1];
- const next=LESSONS.find(l=>lessonBest(l.id)===null)||null;
+ const next=LESSONS.find(l=>!lessonDone(l.id))||null;
  const resumeL=P.last&&P.lessons[P.last.id]&&P.lessons[P.last.id].resume?LESSONS.find(l=>l.id===P.last.id&&(!l.locked||ENR.has)):null;
- const done=LESSONS.filter(l=>(lessonBest(l.id)||0)>=70).length,started=LESSONS.some(l=>lessonBest(l.id)!==null);
+ const done=LESSONS.filter(l=>lessonDone(l.id)).length,started=LESSONS.some(l=>lessonBest(l.id)!==null);
  const target=resumeL||next;const tIdx=target?LESSONS.indexOf(target)+1:0;
  const cta=resumeL?`<a class="btn big" href="#${resumeL.id}">▶ ${ZH?`繼續第 ${tIdx} 課：`:`Continue lesson ${tIdx}: `}${esc(ZH?resumeL.zh:resumeL.t)}</a>`:next?`<a class="btn big" href="#${next.id}">▶ ${ZH?(started?'去第 '+tIdx+' 課':'開始第一課')+'：':(started?'Go to lesson '+tIdx:'Start lesson 1')+': '}${esc(ZH?next.zh:next.t)}</a>`:!P.topic?`<a class="btn big" href="#topic">▶ ${ZH?'下一步：準備你嘅 Topic':'Next: prepare your Topic'}</a>`:`<a class="btn big" href="#mock">▶ ${ZH?'做模擬試':'Take the mock test'}</a>`;
  const tile=l=>{const b=lessonBest(l.id),s=P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length,rs=P.lessons[l.id]&&P.lessons[l.id].resume,open=!l.locked||ENR.has,n=LESSONS.indexOf(l)+1;
-  const full=b!==null&&b>=70&&!s&&!rs;const st=!open?`<span class="tag">🔒 ${ZH?'報名':'Enrol'}</span>`:full?`<span class="tag g">✓ ${b}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
+  const full=lessonDone(l.id)&&!rs;const st=!open?`<span class="tag">🔒 ${ZH?'報名':'Enrol'}</span>`:full?`<span class="tag g">✓ ${b}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
   const main=ZH?l.zh:(subT(l)||l.t),sub=ZH?l.t:(subT(l)?l.t:l.g);
-  return `<a class="lt${b!==null&&b>=70?' ok':''}${l===target?' nx':''}" href="#${l.id}"><span class="li" aria-hidden="true">${LICON[l.id]||'📘'}</span><span class="lx"><span class="ln">${ZH?`第 ${n} 課 · 約 ${Math.round(lessonItems(l)*1.2)} 分鐘`:`Lesson ${n} · about ${Math.round(lessonItems(l)*1.2)} min`}</span><b>${esc(main)}</b><span class="ls">${esc(sub)}</span><span class="lst">${st}</span></span></a>`};
+  return `<a class="lt${full?' ok':''}${l===target?' nx':''}" href="#${l.id}"><span class="li" aria-hidden="true">${LICON[l.id]||'📘'}</span><span class="lx"><span class="ln">${ZH?`第 ${n} 課 · 約 ${Math.round(lessonItems(l)*1.2)} 分鐘`:`Lesson ${n} · about ${Math.round(lessonItems(l)*1.2)} min`}</span><b>${esc(main)}</b><span class="ls">${esc(sub)}</span><span class="lst">${st}</span></span></a>`};
  const grp=(t,ls,extra)=>`<section class="lg"><h2 class="lgh">${t}</h2><div class="ltiles">${ls.map(tile).join('')}${extra||''}</div></section>`;
  const bankN=LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0);
  app.innerHTML=`<div class="card hero2"><div class="hrow"><div class="hcat">${CAT}</div><div><h1>英國 B1 英語口試：一步一步準備好</h1><p class="mute" style="margin:2px 0 0">Trinity GESE Grade 5 · ${ZH?'12 課 · AI 考官模擬試':'12 lessons · AI examiner mock'}</p></div></div>
@@ -644,7 +649,7 @@ function micPage(){
  const opened=async st=>{$('#pick').classList.remove('hide');$('#open').classList.add('hide');meter(st);await fill()};
  $('#open').onclick=async()=>{try{await opened(await openMic(micId))}catch(e){try{micId='';await opened(await openMic(''))}catch(x){app.querySelector('.card').insertAdjacentHTML('beforeend','<div class="status">開唔到咪。請喺瀏覽器網址列允許「麥克風」，或者喺電腦設定揀啱個咪，再重新整理呢頁。</div>')}}};
  $('#dev').onchange=async e=>{micId=e.target.value;LS('mic',micId);try{meter(await openMic(micId))}catch(x){}};
- micBind($('#mic'),$('#out'),t=>{LS('micok',1);const nx=LESSONS.find(l=>lessonBest(l.id)===null)||LESSONS[0];$('#out').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！如果我聽錯晒，揀過第二個咪再試。</div><div class="row"><a class="btn" href="#'+nx.id+'">開始練習 ▶</a></div>'});
+ micBind($('#mic'),$('#out'),t=>{LS('micok',1);const nx=LESSONS.find(l=>!lessonDone(l.id))||LESSONS[0];$('#out').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！如果我聽錯晒，揀過第二個咪再試。</div><div class="row"><a class="btn" href="#'+nx.id+'">開始練習 ▶</a></div>'});
 }
 
 /* ---------- lesson ---------- */
@@ -826,10 +831,10 @@ function lesson(L){
  }
  function finish(){
   const vals=Object.values(results),avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
-  const rec=P.lessons[L.id]||{};rec.resume=null; /* null, not delete: the synced copy merges fields, so a deleted key would come back */if(P.last&&P.last.id===L.id)P.last=null;rec.skipped=skipped;if(avg!==null)rec.best=Math.max(rec.best||0,avg);rec.at=Date.now();P.lessons[L.id]=rec;saveP();
+  const rec=P.lessons[L.id]||{};rec.resume=null; /* null, not delete: the synced copy merges fields, so a deleted key would come back */if(P.last&&P.last.id===L.id)P.last=null;rec.skipped=skipped;if(avg!==null)rec.best=Math.max(rec.best||0,avg);const complete=avg!==null&&!skipped.length;if(complete&&avg>=70)rec.passed=true;rec.at=Date.now();P.lessons[L.id]=rec;saveP();
   const i=LESSONS.indexOf(L),nx=LESSONS[i+1],viewed=avg===null&&skipped.length>0;
   app.innerHTML=head().replace(/class="(on|)"/g,'class="done"')+`<div class="card"><h2>${viewed?(ZH?'睇完：':'Practice viewed: '):'做完：'}${esc(ZH?(L.zh||L.t):L.t)}</h2>
-  ${avg!==null?`<p>今次平均分：<span class="score">${avg}%</span> ${avg>=70?'<span class="tag g">過關</span>':'<span class="tag y">再練多次</span>'}</p>`:''}
+  ${avg!==null?`<p>今次平均分：<span class="score">${avg}%</span> ${!complete?`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`:avg>=70?'<span class="tag g">過關</span>':'<span class="tag y">再練多次</span>'}</p>`:''}
   ${viewed?jam(ZH?`你已經睇完成課，仲有 <b>${skipped.length} 條要開口講</b>。聽同睇係好開始！方便嘅時候返嚟講埋，開口講先記得牢。`:`You've looked through the whole lesson, and <b>${skipped.length} speaking questions</b> are still to do. Listening is a good start. Come back when you can and say them out loud: speaking is what makes it stick.`)+(canMic()?`<div class="row"><button id="redo">${ZH?`而家講埋嗰 ${skipped.length} 題 ▶`:`Say the ${skipped.length} questions now ▶`}</button></div>`:''):skipped.length?jam(`你今日有 <b>${skipped.length} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>唔練習係學唔識㗎</b>，考試嗰陣會講唔出。方便嘅時候返嚟講埋佢，好快咋！`)+(canMic()?`<div class="row"><button id="redo">而家講埋未練嗰 ${skipped.length} 題 ▶</button></div>`:''):avg!==null&&avg<70?jam('未夠 70% 唔緊要，再練一次一定好啲。我會陪你練到識為止！'):jam('好叻！今日全部都開口講咗。聽日再講多次，會記得更牢。')}
   ${(window.POOL||{})[L.id]?`<div class="row" data-stay><button class="sec qbank" type="button">📋 ${ZH?`溫埋考官可能問嘅 ${window.POOL[L.id].length} 條問題`:`Practise all ${window.POOL[L.id].length} questions the examiner may ask`}</button></div>`:''}
   <div class="row">${nx?`<a class="btn" href="#${nx.id}">下一課：${esc(nx.t)} ▶</a>`:'<a class="btn" href="#topic">下一步：準備 Topic ▶</a>'}<button class="sec" id="again">由頭再練</button><a class="btn sec" href="#home">返課程</a></div></div>`;
@@ -935,7 +940,7 @@ function bindPace(){document.querySelectorAll('[data-pace]').forEach(b=>b.onclic
 function mockIntro(){const last=P.mocks[P.mocks.length-1];
  /* Reviewer status can arrive after sign-in loads: check now and redraw this start page once it says reviewer. */
  if(!REVIEWER)reviewerCheck(true);
- const notReady=LESSONS.filter(l=>lessonBest(l.id)===null).length;
+ const notReady=LESSONS.filter(l=>!lessonDone(l.id)).length;
  const w=SET.ex==='f'?'f':'m',exName=w==='f'?'Helen':'Michael';
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>全真模擬試</h1>
  <div class="card mkintro"><div class="exprev"><div class="exart" aria-hidden="true">${window.CARTOON_SVG?CARTOON_SVG(w):''}</div><div><b>${exName}</b> · ${ZH?'AI 考官':'AI examiner'}<p class="mute" style="margin:4px 0 0;font-size:14px">${ZH?'虛構卡通人物：樣、名同聲都係電腦整，唔係真人，亦唔係 Trinity 考官。':'A fictional cartoon: the face, name and voice are computer-made. Not a real person, and not a Trinity examiner.'}</p><a href="#" id="chex" style="font-size:14px">${ZH?'換考官':'Change examiner'}</a></div></div>
@@ -1414,7 +1419,7 @@ function historyPage(){VIEW='history';
  <div class="row"><a class="btn" href="#mock">做模擬試 ▶</a><a class="btn sec" href="#home">返課程</a></div>`;scrollTo(0,0)}
 function mergeRemote(d){if(!d)return;
  Object.entries(d.lessons||{}).forEach(([id,r])=>{const l=P.lessons[id];if(!l){P.lessons[id]=r;return}
-  const b=Math.max(l.best??-1,r.best??-1);if(b>=0)l.best=b;if((r.at||0)>(l.at||0)){l.skipped=r.skipped||[];l.at=r.at}
+  const b=Math.max(l.best??-1,r.best??-1);if(b>=0)l.best=b;if(r.passed)l.passed=true;if((r.at||0)>(l.at||0)){l.skipped=r.skipped||[];l.at=r.at}
   /* where they stopped: the newer of the two copies wins (a finished lesson has resume:null with a newer "at") */
   const la=l.resume?l.resume.at||0:l.at||0,ra=r.resume?r.resume.at||0:r.at||0;if(r.resume!==undefined&&ra>la)l.resume=r.resume});
  if(d.last!==undefined&&(!P.last||(d.last&&d.last.at>(P.last.at||0))))P.last=d.last;

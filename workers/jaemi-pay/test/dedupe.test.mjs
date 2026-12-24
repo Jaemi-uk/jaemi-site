@@ -26,3 +26,9 @@ test("composeSay: the same opener isn't used again within three turns", () => {
   const r = composeSay({ open: "o4", own: "", line: "planned", action: "next_question" }, { next: "How long have you lived there?" }, hist);
   assert.equal(r.say, "How long have you lived there?");
 });
+
+test("different sentences that start the same way are kept (Jamie 04:02)", () => {
+  for (const t of ["I live in London. I live with my family.", "I like music. I like football too.", "I don't. I don't know the town.", "You do? You do.", "Why? Why is that?"]) assert.equal(dedupeSay(t), t);
+  assert.equal(dedupeSay("Thank you. Thank you for that. Where do you work?"), "Thank you for that. Where do you work?");
+  assert.equal(dedupeSay("Sorry, I didn't quite follow that. Sorry, I didn't quite follow that. What do you do?"), "Sorry, I didn't quite follow that. What do you do?");
+});
