@@ -53,8 +53,8 @@ export function lastQuestion(hist, fallback) {
 // Different sentences that share their first words ("I live in London. I live with my family.") are always kept.
 export const SET_PHRASES = ["thank you", "thanks", "thank you very much", "sorry", "ok", "okay", "right", "all right", "alright", "i see", "great", "good", "lovely", "fine", "fair enough", "oh", "ah", "mm", "yes", "no"];
 export function dedupeSay(t) {
-  const parts = String(t || "").trim().split(/(?<=[.?!]["')]*)\s+/).filter(Boolean); // split at sentence ends only, never inside 2.50
-  const n = (x) => x.toLowerCase().replace(/[.?!]+["')]*\s*$/, "").replace(/[^a-z0-9'.:% ]/g, " ").replace(/\s+/g, " ").trim(); // numbers, decimals and times are facts: keep them
+  const parts = String(t || "").trim().split(/(?<=[.?!]["')]*)\s+|(?<=[A-Za-z]{2}[.?!])(?=[A-Z])/).filter(Boolean); // split at sentence ends only (also "Sorry.Sorry."), never inside 2.50 or U.K.
+  const n = (x) => x.toLowerCase().replace(/[.?!]+["')]*\s*$/, "").replace(/[^a-z0-9'.:%£$€ ]/g, " ").replace(/\s+/g, " ").trim(); // numbers, decimals, times and currency signs are facts: keep them
   const kept = [];
   for (const raw of parts) {
     const p = raw.trim(), a = n(p);

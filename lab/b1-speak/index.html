@@ -330,7 +330,7 @@ let SAYGEN=0;
    dedupeSay (workers/jaemi-pay/src/lines.js): exact repeats go; of two near-repeats that start the same way, the longer stays; questions only if identical. */
 const SET_PHRASES=["thank you","thanks","thank you very much","sorry","ok","okay","right","all right","alright","i see","great","good","lovely","fine","fair enough","oh","ah","mm","yes","no"];
 /* Same rule as workers/jaemi-pay/src/lines.js (Jamie 04:02): drop only a truly identical sentence of the same kind, or a bare set phrase that the next statement starts with. */
-function dedupeSay(t){const parts=String(t||'').trim().split(/(?<=[.?!]["')]*)\s+/).filter(Boolean);const n=x=>x.toLowerCase().replace(/[.?!]+["')]*\s*$/,'').replace(/[^a-z0-9'.:% ]/g,' ').replace(/\s+/g,' ').trim();const kept=[];
+function dedupeSay(t){const parts=String(t||'').trim().split(/(?<=[.?!]["')]*)\s+|(?<=[A-Za-z]{2}[.?!])(?=[A-Z])/).filter(Boolean);const n=x=>x.toLowerCase().replace(/[.?!]+["')]*\s*$/,'').replace(/[^a-z0-9'.:%£$€ ]/g,' ').replace(/\s+/g,' ').trim();const kept=[];
  for(const raw of parts){const p=raw.trim(),a=n(p);if(!a)continue;const q=/\?/.test(p);let skip=false;
   for(let i=0;i<kept.length;i++){const b=n(kept[i]),qb=/\?/.test(kept[i]);if(a===b&&q===qb){skip=true;break}if(q||qb)continue;
    if(SET_PHRASES.includes(b)&&a!==b&&a.startsWith(b+' ')){kept[i]=p;skip=true;break}if(SET_PHRASES.includes(a)&&b.startsWith(a+' ')){skip=true;break}}
@@ -518,19 +518,23 @@ function lessonBest(id){const r=P.lessons[id];return r&&typeof r.best==='number'
    reopening ("say the remaining questions"), retakes, revisits and devices. Completed = every question has a spoken score;
    the lesson average is over ALL questions. Passed = completed with an average of 70%+; once passed it stays passed (rec.full = its score).
    Records from before this (no v:2) can't show whether a pass was a full run, so they are never counted as passed. State table: education/b1/tests/progress-states.md */
+function oldTick(r){return !!(r&&r.v!==2&&(r.passed===true||r.full>=70||r.best>=70))}
 function lessonKeys(L){return[...(L.qa||[]).map((_,i)=>'q'+i),...(L.ask||[]).map((_,i)=>'a'+i),...(L.own||[]).map((_,i)=>'o'+i)]}
 function lessonApply(rec,keys,results,now){rec=rec||{};const qs={...(rec.v===2&&rec.qs||{})};
  Object.entries(results||{}).forEach(([k,v])=>{if(typeof v==='number'&&keys.includes(k)){const o=qs[k];qs[k]={s:Math.max(o?o.s:0,Math.round(v)),at:now}}});
  const pending=keys.filter(k=>!qs[k]),scored=keys.filter(k=>qs[k]),complete=keys.length>0&&!pending.length,avg=scored.length?Math.round(scored.reduce((a,k)=>a+qs[k].s,0)/scored.length):null;
  const out={...rec,v:2,qs,skipped:pending,best:avg,complete,at:now,passed:rec.v===2&&rec.passed===true};if(rec.v!==2)delete out.full;
- if(complete&&avg>=70){out.passed=true;out.full=Math.max(out.full||0,avg)}return out}
+ if(complete&&avg>=70){out.passed=true;out.full=Math.max(out.full||0,avg)}
+ out.reset=!out.passed&&(rec.reset===true||oldTick(rec));if(!out.reset)delete out.reset;return out}
 function lessonMergeRec(l,r){if(!l)return r;if(!r)return l;const v2=l.v===2||r.v===2,qs={...(l.v===2&&l.qs||{})};
  Object.entries(r.v===2&&r.qs||{}).forEach(([k,x])=>{const o=qs[k];qs[k]=o?{s:Math.max(o.s,x.s),at:Math.max(o.at||0,x.at||0)}:x});
  const newer=(r.at||0)>(l.at||0)?r:l,m={...l};m.at=Math.max(l.at||0,r.at||0);
  const b=Math.max(l.best??-1,r.best??-1);if(b>=0)m.best=b;
  if(v2){m.v=2;m.qs=qs;m.passed=(l.v===2&&l.passed===true)||(r.v===2&&r.passed===true);const f=Math.max(l.v===2&&l.full||0,r.v===2&&r.full||0);if(f)m.full=f;else delete m.full;
-  m.skipped=[...new Set([...(l.skipped||[]),...(r.skipped||[])])].filter(k=>!qs[k])}else m.skipped=newer.skipped||[];
+  m.skipped=[...new Set([...(l.skipped||[]),...(r.skipped||[])])].filter(k=>!qs[k]);
+  if(!m.passed&&(l.reset===true||r.reset===true||oldTick(l)||oldTick(r)))m.reset=true;else delete m.reset}else m.skipped=newer.skipped||[];
  const la=l.resume?l.resume.at||0:l.at||0,ra=r.resume?r.resume.at||0:r.at||0;if(r.resume!==undefined&&ra>la)m.resume=r.resume;return m}
+function resetLessons(){return LESSONS.filter(l=>{const r=P.lessons[l.id];return oldTick(r)||!!(r&&r.v===2&&r.reset&&!r.passed)})}
 function lessonDone(id){const r=P.lessons[id];return !!(r&&r.v===2&&r.passed===true)}
 function lessonFull(id){const r=P.lessons[id];return r&&r.v===2&&r.passed?r.full:null}
 function readiness(){const parts=LESSONS.map(l=>lessonDone(l.id)?Math.min(100,lessonFull(l.id)||70):Math.min(69,lessonBest(l.id)||0));parts.push(P.topic?P.topic.best:0);const m=P.mocks.slice(-2);parts.push(m.length?Math.round(m.reduce((a,b)=>a+b.score,0)/m.length):0);
@@ -559,14 +563,16 @@ function home(){VIEW='home';
  const target=resumeL||next;const tIdx=target?LESSONS.indexOf(target)+1:0;
  const cta=resumeL?`<a class="btn big" href="#${resumeL.id}">▶ ${ZH?`繼續第 ${tIdx} 課：`:`Continue lesson ${tIdx}: `}${esc(ZH?resumeL.zh:resumeL.t)}</a>`:next?`<a class="btn big" href="#${next.id}">▶ ${ZH?(started?'去第 '+tIdx+' 課':'開始第一課')+'：':(started?'Go to lesson '+tIdx:'Start lesson 1')+': '}${esc(ZH?next.zh:next.t)}</a>`:!P.topic?`<a class="btn big" href="#topic">▶ ${ZH?'下一步：準備你嘅 Topic':'Next: prepare your Topic'}</a>`:`<a class="btn big" href="#mock">▶ ${ZH?'做模擬試':'Take the mock test'}</a>`;
  const tile=l=>{const b=lessonBest(l.id),s=P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length,rs=P.lessons[l.id]&&P.lessons[l.id].resume,open=!l.locked||ENR.has,n=LESSONS.indexOf(l)+1;
-  const full=lessonDone(l.id);const st=!open?`<span class="tag">🔒 ${ZH?'報名':'Enrol'}</span>`:full?`<span class="tag g">✓ ${lessonFull(l.id)}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
+  const full=lessonDone(l.id);const st=!open?`<span class="tag">🔒 ${ZH?'報名':'Enrol'}</span>`:full?`<span class="tag g" title="${ZH?'你暫時最好成績':'Your best so far'}">✓ ${lessonBest(l.id)}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
   const main=ZH?l.zh:(subT(l)||l.t),sub=ZH?l.t:(subT(l)?l.t:l.g);
   return `<a class="lt${full?' ok':''}${l===target?' nx':''}" href="#${l.id}"><span class="li" aria-hidden="true">${LICON[l.id]||'📘'}</span><span class="lx"><span class="ln">${ZH?`第 ${n} 課 · 約 ${Math.round(lessonItems(l)*1.2)} 分鐘`:`Lesson ${n} · about ${Math.round(lessonItems(l)*1.2)} min`}</span><b>${esc(main)}</b><span class="ls">${esc(sub)}</span><span class="lst">${st}</span></span></a>`};
  const grp=(t,ls,extra)=>`<section class="lg"><h2 class="lgh">${t}</h2><div class="ltiles">${ls.map(tile).join('')}${extra||''}</div></section>`;
+ const RN=resetLessons(),rnote=RN.length&&!LS('v2ack')?`<div class="fb" id="v2note"><b>${ZH?'我哋改咗課堂點樣計過關':"We've changed how a lesson counts as passed"}</b><br>${ZH?`而家要<b>每一題都開口講過</b>，而且平均有 70% 或以上，先算過關。你之前嘅紀錄睇唔到係咪每題都講過，所以以下 ${RN.length} 課嘅 ✓ 拎走咗：${RN.map(l=>'第 '+(LESSONS.indexOf(l)+1)+' 課').join('、')}。由頭到尾再做一次，就會攞返個 ✓。你嘅 Topic 同模擬試紀錄冇改變。`:`A lesson now counts as passed only when you've <b>answered every question out loud</b> and your average is 70% or more. Your earlier results don't show whether every question was answered, so the tick has been removed from ${RN.length>1?'these lessons':'this lesson'}: ${RN.map(l=>'Lesson '+(LESSONS.indexOf(l)+1)).join(', ')}. Do ${RN.length>1?'each one':'it'} once more from start to finish to get the tick back. Your Topic and mock test results haven't changed.`}<div class="row" data-stay><button class="sec" id="v2ok" type="button">${ZH?'明白':'Got it'}</button></div></div>`:'';
+ setTimeout(()=>{const b=$('#v2ok');if(b)b.onclick=()=>{LS('v2ack',1);const n=$('#v2note');if(n)n.remove()}},0);
  const bankN=LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0);
  app.innerHTML=`<div class="card hero2"><div class="hrow"><div class="hcat">${CAT}</div><div><h1>英國 B1 英語口試：一步一步準備好</h1><p class="mute" style="margin:2px 0 0">Trinity GESE Grade 5 · ${ZH?'12 課 · AI 考官模擬試':'12 lessons · AI examiner mock'}</p></div></div>
  <div class="stats"><div><span>📚</span><b>${done}/${LESSONS.length}</b><small>${ZH?'課練好':'lessons done'}</small></div><div><span>📝</span><b>${P.topic&&P.topic.best>=70?'✓':P.topic?P.topic.best+'%':'—'}</b><small>Topic</small></div><div><span>🏆</span><b>${last?(last.verdict==='practice'?(ZH?'練習':'Practice'):last.grades||last.score+'%'):'—'}</b><small>${ZH?'模擬試':'Mock'}</small></div></div>
- ${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lesson${sk.length>1?'s':''}</b> still ${sk.length>1?'have':'has'} speaking to do. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
+ ${rnote}${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lesson${sk.length>1?'s':''}</b> still ${sk.length>1?'have':'has'} speaking to do. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
  <div class="row" data-stay>${cta}</div>
  <div class="hlisten"><a class="btn sec" id="hintro" href="#tour">▶ ${ZH?'課程介紹（44 秒）':'Course introduction (43 s)'}</a></div>
  <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · <a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · <a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a></p><p class="mute indep" style="font-size:12.5px;margin:8px 0 0;text-align:center">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p></div>
@@ -848,14 +854,22 @@ function lesson(L){
  }
  function finish(){
   const vals=Object.values(results),avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
-  if(P.last&&P.last.id===L.id)P.last=null;const rec=lessonApply(P.lessons[L.id],lessonKeys(L),results,Date.now());rec.resume=null; /* null, not delete: the synced copy merges fields, so a deleted key would come back */P.lessons[L.id]=rec;saveP();const complete=rec.complete,shown=complete?rec.best:avg;
-  const i=LESSONS.indexOf(L),nx=LESSONS[i+1],viewed=avg===null&&skipped.length>0;
-  app.innerHTML=head().replace(/class="(on|)"/g,'class="done"')+`<div class="card"><h2>${viewed?(ZH?'睇完：':'Practice viewed: '):'做完：'}${esc(ZH?(L.zh||L.t):L.t)}</h2>
-  ${shown!==null?`<p>${complete?(ZH?'成課平均分：':'Lesson average: '):'今次平均分：'}<span class="score">${shown}%</span> ${!complete?`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`:shown>=70?'<span class="tag g">過關</span>':'<span class="tag y">再練多次</span>'}</p>`:''}
-  ${viewed?jam(ZH?`你已經睇完成課，仲有 <b>${skipped.length} 條要開口講</b>。聽同睇係好開始！方便嘅時候返嚟講埋，開口講先記得牢。`:`You've looked through the whole lesson, and <b>${skipped.length} speaking questions</b> are still to do. Listening is a good start. Come back when you can and say them out loud: speaking is what makes it stick.`)+(canMic()?`<div class="row"><button id="redo">${ZH?`而家講埋嗰 ${skipped.length} 題 ▶`:`Say the ${skipped.length} questions now ▶`}</button></div>`:''):skipped.length?jam(`你今日有 <b>${skipped.length} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>唔練習係學唔識㗎</b>，考試嗰陣會講唔出。方便嘅時候返嚟講埋佢，好快咋！`)+(canMic()?`<div class="row"><button id="redo">而家講埋未練嗰 ${skipped.length} 題 ▶</button></div>`:''):complete&&shown<70?jam('未夠 70% 唔緊要，再練一次一定好啲。我會陪你練到識為止！'):jam('好叻！今日全部都開口講咗。聽日再講多次，會記得更牢。')}
+  if(P.last&&P.last.id===L.id)P.last=null;const rec=lessonApply(P.lessons[L.id],lessonKeys(L),results,Date.now());rec.resume=null; /* null, not delete: the synced copy merges fields, so a deleted key would come back */P.lessons[L.id]=rec;saveP();
+  /* What is left comes from the saved record, never from this run: a question with a score is done, so skips in a revisit cost nothing (Jamie 24 Dec 09:01). */
+  const complete=rec.complete,best=rec.best,left=rec.skipped||[],n=left.length,skippedNow=skipped.length;
+  const i=LESSONS.indexOf(L),nx=LESSONS[i+1],viewed=avg===null&&skippedNow>0;
+  const tag=rec.passed?`<span class="tag g">${ZH?'過關':'Passed'}</span>`:!complete?`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`:`<span class="tag y">${ZH?'再練多次':'Practise again'}</span>`;
+  const msg=n?(viewed?jam(ZH?`你已經睇完成課，仲有 <b>${n} 條要開口講</b>。聽同睇係好開始！方便嘅時候返嚟講埋，開口講先記得牢。`:`You've looked through the whole lesson, and <b>${n} speaking question${n>1?'s':''}</b> ${n>1?'are':'is'} still to do. Listening is a good start. Come back when you can and say them out loud: speaking is what makes it stick.`)
+     :jam(ZH?`呢課仲有 <b>${n} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>唔練習係學唔識㗎</b>，考試嗰陣會講唔出。方便嘅時候返嚟講埋佢，好快咋！`:`This lesson still has <b>${n} question${n>1?'s':''}</b> to say out loud. That's fine if now wasn't a good time, but practice is what makes it work: in the exam you need the words ready. Come back and say ${n>1?'them':'it'} when you can. It won't take long.`))+(canMic()?`<div class="row"><button id="redo">${ZH?`而家講埋嗰 ${n} 題 ▶`:`Say the ${n} question${n>1?'s':''} now ▶`}</button></div>`:'')
+   :skippedNow?jam(ZH?`今次你跳過咗 ${skippedNow} 題，唔緊要：每題都已經有分，我哋會保留你每題最好嘅成績。呢課冇嘢要補。`:`You skipped ${skippedNow} this time, and that's fine: every question already has a score, and we keep your best one for each. There's nothing left to do in this lesson.`)
+   :complete&&!rec.passed?jam(ZH?'未夠 70% 唔緊要，再練一次一定好啲。我會陪你練到識為止！':"Not 70% yet, and that's fine. Another go will help, and I'll keep practising with you until you've got it.")
+   :jam(ZH?'好叻！今日全部都開口講咗。聽日再講多次，會記得更牢。':'Well done! You said every answer out loud today. Say them again tomorrow and they will stick even better.');
+  app.innerHTML=head().replace(/class="(on|)"/g,'class="done"')+`<div class="card"><h2>${viewed?(ZH?'睇完：':'Practice viewed: '):(ZH?'做完：':'Finished: ')}${esc(ZH?(L.zh||L.t):L.t)}</h2>
+  ${best!==null?`<p>${ZH?'你暫時最好成績：':'Your best so far: '}<span class="score">${best}%</span> ${tag}</p><p class="mute" style="font-size:15px;margin-top:-6px">${ZH?'每題計你最好嗰次，再平均。唔係今次嘅分數，亦唔代表考試結果。':'Your best answer to each question, averaged. Not just this attempt, and not an exam result.'}</p>`:''}
+  ${msg}
   ${(window.POOL||{})[L.id]?`<div class="row" data-stay><button class="sec qbank" type="button">📋 ${ZH?`溫埋考官可能問嘅 ${window.POOL[L.id].length} 條問題`:`Practise all ${window.POOL[L.id].length} questions the examiner may ask`}</button></div>`:''}
-  <div class="row">${nx?`<a class="btn" href="#${nx.id}">下一課：${esc(nx.t)} ▶</a>`:'<a class="btn" href="#topic">下一步：準備 Topic ▶</a>'}<button class="sec" id="again">由頭再練</button><a class="btn sec" href="#home">返課程</a></div></div>`;
-  const r=$('#redo');if(r)r.onclick=()=>{quiet=false;queue=[...skipped];skipped=[];next()};
+  <div class="row">${nx?`<a class="btn" href="#${nx.id}">${ZH?'下一課：':'Next lesson: '}${esc(ZH?(nx.zh||nx.t):nx.t)} ▶</a>`:`<a class="btn" href="#topic">${ZH?'下一步：準備 Topic':'Next: prepare your Topic'} ▶</a>`}<button class="sec" id="again">${ZH?'由頭再練':'Start again'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;
+  const r=$('#redo');if(r)r.onclick=()=>{quiet=false;queue=[...left];skipped=[];next()};
   $('#again').onclick=()=>lesson(L);scrollTo(0,0);
  }
  if(!RS&&prev&&prev.skipped&&prev.skipped.length&&canMic()){
