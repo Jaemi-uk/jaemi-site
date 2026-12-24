@@ -28,9 +28,14 @@ def private(h):
 def education(lang, rows=None):
     h = open(os.path.join(ROOT, "education/zh" if lang == "zh" else "education", "index.html"), encoding="utf-8").read()
     h = courses.education_home(launches.education_page(h, lang, ["b1"]), lang, rows)
-    # one language all the way: the B1 course has one address for both, so it opens in the language of this page
+    # One language all the way. The B1 course still has one address for both languages, so this page tells it which one to use:
+    # as soon as a first-time visitor opens the page, and again on every way of opening the link (tap, new tab, keyboard).
     b1 = launches.C["b1"]["url"][lang]
-    return h.replace("</body>", '<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(\'a[href="' + b1 + '"]\'))try{localStorage.setItem("jb1_lang",\'"' + lang + '"\')}catch(x){}})</script>\n</body>', 1)
+    js = """<script>(function(){var K="jb1_lang",L='"%s"',set=function(){try{localStorage.setItem(K,L)}catch(e){}};
+try{if(!localStorage.getItem(K))set()}catch(e){}
+["pointerdown","click","auxclick","contextmenu"].forEach(function(t){document.addEventListener(t,function(e){if(e.target.closest&&e.target.closest('a[href="%s"]'))set()},true)})})()</script>
+</body>""" % (lang, b1)
+    return h.replace("</body>", js, 1)
 
 
 def main():

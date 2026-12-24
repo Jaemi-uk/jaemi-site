@@ -43,27 +43,41 @@
       if (first && first.classList.contains("btn-ghost")) { first.classList.remove("btn-ghost"); first.classList.add("btn-primary"); }
     });
   }
+  // the robot pick. A visitor can also choose the country in the box beside it (#country): that choice wins and is remembered.
   var spot = document.getElementById("robot-pick");
   if (spot) (function () {
-    var R = JSON.parse(spot.getAttribute("data-robots")), pick = R.picks[COUNTRY] || R.other, r = R.items[pick.robot], $ = function (s, r) { return (r && spot.querySelector('[data-r="' + r + '"]')) || spot.querySelector(s); };
-    var a = $(".slide-links a", "link"), img = $("img", "img"), DAY = 864e5;
-    if (img.getAttribute("src") !== r.img) { img.src = r.img; img.alt = r.img_alt; }
-    $(".slide-title", "title").textContent = r.title; $(".slide-body > p", "text").textContent = r.text;
-    if (R.names[COUNTRY]) $(".slide-kicker", "kicker").textContent = "Robot pick · " + R.names[COUNTRY];
-    a.href = pick.href || r.url;
-    if (pick.href) { a.target = "_blank"; a.rel = "nofollow noopener"; a.textContent = "See it at " + pick.shop; }
-    var price = function (text, shop, day, keep) {
-      if (!(now - Date.parse(day) < keep * DAY)) return;   // an old check never shows as today's price
-      var p = $(".slide-price"); p.textContent = "";
-      var b = document.createElement("b"); b.textContent = text; p.appendChild(b);
-      p.appendChild(document.createTextNode(" at " + shop + " · checked " + new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })));
-      p.hidden = false;
+    var R = JSON.parse(spot.getAttribute("data-robots")), $ = function (s, r) { return (r && spot.querySelector('[data-r="' + r + '"]')) || spot.querySelector(s); };
+    var a = $(".slide-links a", "link"), img = $("img", "img"), kick = $(".slide-kicker", "kicker"), p = $(".slide-price", "price"), DAY = 864e5, turn = 0, plain = [kick.textContent, a.textContent];
+    var show = function (c) {
+      var mine = ++turn, pick = R.picks[c] || R.other, r = R.items[pick.robot];
+      if (img.getAttribute("src") !== r.img) { img.src = r.img; img.alt = r.img_alt; }
+      $(".slide-title", "title").textContent = r.title; $(".slide-body > p", "text").textContent = r.text;
+      kick.textContent = R.names[c] ? "Robot pick · " + R.names[c] : plain[0];
+      a.href = pick.href || r.url; a.textContent = pick.href ? "See it at " + pick.shop : plain[1];
+      if (pick.href) { a.target = "_blank"; a.rel = "nofollow noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+      p.hidden = true; p.textContent = "";
+      var price = function (text, shop, day, keep) {
+        if (mine !== turn || !(now - Date.parse(day) < keep * DAY)) return;   // an old check never shows as today's price
+        p.textContent = "";
+        var b = document.createElement("b"); b.textContent = text; p.appendChild(b);
+        p.appendChild(document.createTextNode(" at " + shop + " · checked " + new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })));
+        p.hidden = false;
+      };
+      if (pick.price) price(pick.price, pick.shop, pick.checked, 7);
+      if (pick.market) fetch("/robots/data/manifest.json").then(function (x) { return x.json().then(function (m) { return fetch(new URL(m.offers, x.url)); }); }).then(function (x) { return x.json(); }).then(function (d) {
+        var o = d.offers.filter(function (o) { return o.model === pick.robot && o.market === pick.market && o.status === "ok" && o.price > 0 && o.lastVerifiedAt; })[0], sign = o && { GBP: "£", USD: "$" }[o.currency];
+        if (sign) price(sign + (o.price % 1 ? o.price.toFixed(2) : o.price.toLocaleString("en-GB")), o.shop.replace(/ store$/, ""), o.lastVerifiedAt.slice(0, 10), 5);
+      }).catch(function () {});
     };
-    if (pick.price) price(pick.price, pick.shop, pick.checked, 7);
-    if (pick.market) fetch("/robots/data/manifest.json").then(function (x) { return x.json().then(function (m) { return fetch(new URL(m.offers, x.url)); }); }).then(function (x) { return x.json(); }).then(function (d) {
-      var o = d.offers.filter(function (o) { return o.model === pick.robot && o.market === pick.market && o.status === "ok" && o.price > 0 && o.lastVerifiedAt; })[0], sign = o && { GBP: "£", USD: "$" }[o.currency];
-      if (sign) price(sign + (o.price % 1 ? o.price.toFixed(2) : o.price.toLocaleString("en-GB")), o.shop.replace(/ store$/, ""), o.lastVerifiedAt.slice(0, 10), 5);
-    }).catch(function () {});
+    var box = document.getElementById("country"), first = COUNTRY;
+    if (box) {
+      var has = function (c) { return !!c && !!box.querySelector('option[value="' + c + '"]'); }, mineIs = "";
+      try { mineIs = localStorage.getItem("jaemi-country") || ""; } catch (e) {}
+      first = !window.JAEMI_VIEW && has(mineIs) ? mineIs : has(COUNTRY) ? COUNTRY : "XX";
+      box.value = first;
+      box.addEventListener("change", function () { try { localStorage.setItem("jaemi-country", box.value); } catch (e) {} show(box.value); });
+    }
+    show(first);
   })();
 
   // 1b. phone menu
@@ -151,7 +165,7 @@
   }
 
   // 5. "What we do": planets show their card on hover, focus or tap; a #card-... link opens that card
-  var planets = document.querySelectorAll(".planet");
+  var planets = document.querySelectorAll(".planet"), still = false;   // still: the page moved under the mouse, the mouse itself did not
   var pick = function (id) {
     planets.forEach(function (p) { p.setAttribute("aria-pressed", String(p.getAttribute("data-planet") === id)); });
     document.querySelectorAll(".pcard").forEach(function (c) { c.classList.toggle("is-on", c.id === "card-" + id); });
@@ -160,10 +174,22 @@
     var id = p.getAttribute("data-planet");
     p.addEventListener("click", function () { pick(id); });
     p.addEventListener("focus", function () { pick(id); });
-    if (window.matchMedia && matchMedia("(hover: hover)").matches) p.addEventListener("mouseenter", function () { pick(id); });
+    if (window.matchMedia && matchMedia("(hover: hover)").matches) p.addEventListener("mouseenter", function () { if (!still) pick(id); });
   });
+  document.addEventListener("mousemove", function (ev) { if (ev.movementX || ev.movementY) still = false; });
   var fromHash = function () { var m = /^#card-([\w-]+)$/.exec(location.hash); if (m && document.getElementById("card-" + m[1])) { pick(m[1]); var o = document.getElementById("spaces"); if (o) o.scrollIntoView(); } };
   window.addEventListener("hashchange", fromHash); fromHash();
+  // a link on this page to a planet opens it every time, also when the visitor has chosen another planet since
+  document.querySelectorAll('a[href^="#card-"]').forEach(function (l) {
+    l.addEventListener("click", function (ev) {
+      var id = l.getAttribute("href").slice(6), b = document.querySelector('.planet[data-planet="' + id + '"]'), u = document.querySelector(".uni");
+      if (!b || !u) return;
+      ev.preventDefault(); still = true; b.focus({ preventScroll: true }); pick(id);
+      // beside the planets on a wide screen; below them on a phone or tablet, where the whole card should be in view
+      var card = document.getElementById("card-" + id), below = card.getBoundingClientRect().top > b.getBoundingClientRect().bottom, fits = card.offsetHeight < window.innerHeight - 100;
+      (below ? card : u).scrollIntoView({ behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: below && fits ? "end" : "start" });
+    });
+  });
 
   // 6. Jaemi TV: plays here with its own buttons. Each channel plays its newest YouTube films
   //    (the films listed for it in _home/home.json, newest first), one after another.

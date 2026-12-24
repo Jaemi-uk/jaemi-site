@@ -1,10 +1,11 @@
 {
- "_read_me": "What each planet on the homepage promotes. ONE promotion for each planet, shown on its card, with a yellow badge beside the planet. To promote the next thing: change the words, picture and link here, nothing else, then run python3 _home/build_home.py. To stop a promotion: set the planet to null and its normal card comes back. 'live': false = only the private test page /lab/home-planets/ shows them; true = the public homepage shows them. 'open' = the planet that is open when the page loads.",
+ "_read_me": "What each planet on the homepage promotes. ONE promotion for each planet, shown on its card, with a yellow badge beside the planet. To promote the next thing: change the words, picture and link here, nothing else, then run python3 _home/build_home.py. To stop a promotion: set the planet to null and its normal card comes back. 'live': false = only the private test page /lab/home-planets/ shows them; true = the public homepage shows them. 'cue' = a few words for the small link in the first screen that opens this planet (navigation only, one planet at a time). 'open' = the planet that is open when the page loads.",
  "live": false,
  "open": "education",
  "promos": {
   "education": {
    "badge": "New course",
+   "cue": "New: UK B1",
    "title": "UK B1 English speaking test",
    "text": "Practise speaking with instant feedback, then take a mock test with an AI examiner.",
    "button": "Try free",

@@ -33,6 +33,8 @@ CSS = """
 .cf button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .cmore{display:block;margin:16px auto 0;font:800 15px var(--body);min-height:48px;padding:10px 24px;border-radius:14px;border:2px solid var(--mint);background:#fff;color:#0B7A68;cursor:pointer}.cmore[hidden],.cf[hidden]{display:none}
 .gsec.sub{grid-template-columns:repeat(4,minmax(0,1fr))}.gsec.sub i{display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:3px}.gsec.sub b{font-size:16px}
+.top .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px 8px 12px;font:600 13px var(--body);color:var(--tink);text-decoration:none;white-space:nowrap}.top .back:hover{text-decoration:underline}.top .back:focus-visible{outline:3px solid #FFD400;outline-offset:3px}
+@media(max-width:430px){.top .back{font-size:12.5px;padding:8px 2px}}
 .hero.one .art.photo{display:block}.art.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 @media(max-width:1000px){.gsec.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.course.row{grid-template-columns:200px 1fr;gap:12px 18px;align-items:start}.course.row .go{grid-column:2;justify-self:start}}
@@ -49,7 +51,7 @@ b.forEach(function(x){x.onclick=function(){s=x.value;draw()}});if(m)m.onclick=fu
 def row(c, lang):
     return (f'<li data-s="{e(c["subject"])}"><a class="course row" href="{e(c["url"][lang])}"><span class="kv"><img src="{e(c["img"])}" alt="" width="960" height="720" loading="lazy" decoding="async"><q lang="en"{" class=up" if c.get("bubble_at") == "top" else ""}>{e(c["bubble"])}</q></span><span>'
             f'<span class="t">{two(c["name"])}<span class="pill{" new" if c.get("new") else ""}">{two(c["tag"])}</span></span>'
-            f'<span class="can"><small>{two(("學完你可以", "After it, you can"))}</small>{two(c["can"])}</span><span class="d">{two(c["how"])}</span>'
+            f'<span class="can"><small>{two(("你會練習", "You’ll practise"))}</small>{two(c["can"])}</span><span class="d">{two(c["how"])}</span>'
             f'</span><span class="go">{two(("免費試 →", "Try free →"))}</span></a></li>\n')
 
 
@@ -81,4 +83,9 @@ def education_home(h, lang, courses=None):
     a = h.index('<div class="art stage">'); b = h.index("\n\n", a)
     alt = "一位戴耳筒嘅女士對住手提電腦學習，手上揭開一本書" if lang == "zh" else "A woman wearing headphones learns at her laptop with a book open in her hand"
     h = h[:a] + f'<div class="art photo"><img src="/assets/course-img/learn-at-home.webp" alt="{alt}" width="960" height="720" fetchpriority="high"></div></div></div>' + h[b:]
+    # the way back to the main site, beside the logo so it also fits a small phone
+    beta = '<span class="beta" title="Beta">BETA</span>\n'
+    if h.count(beta) != 1:
+        raise SystemExit("courses: header not found")
+    h = h.replace(beta, beta + '<a class="back" href="/"><span aria-hidden="true">‹</span>&nbsp;Jaemi Space</a>\n')
     return h.replace("</style>", CSS + "</style>", 1)

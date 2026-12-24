@@ -321,10 +321,15 @@ def planet_promo(sp):
         data = json.dumps({k: R[k] for k in ("names", "items", "picks", "other")}, ensure_ascii=False, separators=(",", ":"))
         attrs, price = f' id="robot-pick" data-robots="{e(data)}"', '<p class="slide-price" data-r="price" hidden></p>'
     bubble = f'<q>{e(p["bubble"])}</q>' if p.get("bubble") else ""
+    where = ""
+    if p.get("by_country"):
+        names = sorted(((k, v) for k, v in R["names"].items() if k not in ("UK", "US")), key=lambda x: x[1])
+        opts = "".join(f'<option value="{k}">{e(v)}</option>' for k, v in [("UK", "United Kingdom"), ("US", "United States")] + names)
+        where = f'<label class="where">Shops in <select id="country" autocomplete="off">{opts}<option value="XX" selected>Somewhere else</option></select></label>'
     also = "".join(f'<li><a href="{e(a["href"])}">{e(a["label"])}{" <span class=mk>" + e(a["tag"]) + "</span>" if a.get("tag") else ""}</a></li>' for a in p.get("also", []))
     cls = "pcard-photo promo" + (" cover" if p["w"] > p["h"] else "")
     return dict(attrs=attrs, badge=p["badge"], also=also, body=f'''<div class="{cls}"><img data-r="img" src="{e(p["img"])}" alt="{e(p["img_alt"])}" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async">{bubble}</div>
-            <span class="promo-tag" data-r="kicker">{e(kicker)}</span><h3 data-r="title">{e(p["title"])}</h3><p class="pcard-lead" data-r="text">{e(p["text"])}</p>{price}''',
+            <div class="promo-row"><span class="promo-tag" data-r="kicker">{e(kicker)}</span>{where}</div><h3 data-r="title">{e(p["title"])}</h3><p class="pcard-lead" data-r="text">{e(p["text"])}</p>{price}''',
                 cta=f'''<p class="pcard-go"><a class="btn btn-primary" data-r="link" href="{e(p["href"])}">{e(p["button"])}</a><a class="btn btn-ghost" href="{e(sp["href"])}">{e(p["home_button"])}</a></p>''')
 
 
@@ -424,6 +429,14 @@ def tv_set():
       <ul class="chans">{info}</ul>"""
 
 
+def cue():
+    """A small link in the first screen to a planet with news: it only opens that planet, it is not a second promotion."""
+    for i, p in PROMOS.items():
+        if p and p.get("cue"):
+            return f'<a class="cue" href="#card-{e(i)}">{e(p["cue"])}<span aria-hidden="true"> ↓</span></a>'
+    return ""
+
+
 def answers():
     """The questions, with the answers that change while the planets promote a course."""
     return [dict(f, a=PLANETS["answers"].get(f["q"], f["a"])) if PROMOS else f for f in D["faq"]]
@@ -453,7 +466,7 @@ def home():
     <div class="hero-title">
       <span class="kicker">{e(H['kicker'])}</span>
       <h1 id="h1"><span class="h1-brand">{e(H['h1_brand'])}</span> <span class="grad">{e(H['h1_rest'])}</span></h1>
-      <p class="lead">{e(H['lead'])}</p>
+      <p class="lead">{e(H['lead'])}</p>{cue()}
     </div>
     <div class="hero-promo" aria-roledescription="carousel" aria-label="What's on now">
 {promo_panel()}
