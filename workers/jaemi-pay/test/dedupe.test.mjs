@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { dedupeSay, composeSay, OPEN } from "../src/lines.js";
+
+test("no sentence twice in one turn (Jaemi 24 Dec)", () => {
+  assert.equal(dedupeSay("Sorry, I didn't quite follow that. Sorry, I didn't quite follow that. What have you learned in your job as a care worker?"), "Sorry, I didn't quite follow that. What have you learned in your job as a care worker?");
+  assert.equal(dedupeSay("Thank you. Thank you."), "Thank you.");
+  assert.equal(dedupeSay("Thank you. Thank you for that. Where do you work?"), "Thank you for that. Where do you work?");
+  assert.equal(dedupeSay("Thank you. Thank you for telling me. That's the end of the test."), "Thank you for telling me. That's the end of the test.");
+  assert.equal(dedupeSay("OK. OK. What do you do?"), "OK. What do you do?");
+  assert.equal(dedupeSay("I see. I see you like cooking. Why?"), "I see you like cooking. Why?");
+  assert.equal(dedupeSay("That sounds lovely. That's great. Why?"), "That sounds lovely. That's great. Why?");
+  assert.equal(dedupeSay("Why? Why is that?"), "Why? Why is that?");
+});
+
+test("composeSay: every opener + the same words in 'own' never doubles", () => {
+  for (const [id, text] of Object.entries(OPEN)) {
+    const r = composeSay({ open: id, own: text + " Where do you work?", line: "none", action: "follow_up" }, { next: "" }, []);
+    const once = r.say.split(text).length - 1;
+    assert.ok(once <= 1, id + ": " + r.say);
+  }
+});
+
+test("composeSay: the same opener isn't used again within three turns", () => {
+  const hist = [{ r: "e", t: "Thank you. What do you do?" }, { r: "c", t: "I'm a nurse." }, { r: "e", t: "Lovely. Where?" }, { r: "c", t: "Leeds." }];
+  const r = composeSay({ open: "o4", own: "", line: "planned", action: "next_question" }, { next: "How long have you lived there?" }, hist);
+  assert.equal(r.say, "How long have you lived there?");
+});

@@ -324,6 +324,13 @@ function ttsBlob(txt,who,pc){const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache
  p.catch(e=>{TTS.why=String(e&&(e.code||e.message||e.status)||'');TTS.fails=(TTS.fails||0)+1;if(TTS.fails>=5||/limit|429|quota/i.test(String(e&&(e.code||e.message||e.status)||'')))TTS.off=true;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
 /* One voice at a time (Jaemi 22 Dec heard two voices): every new line bumps SAYGEN, and audio from an older line that was still loading never starts. */
 let SAYGEN=0;
+/* No sentence twice in one turn, on screen or in the voice (Jaemi 24 Dec: "Sorry, I didn't quite follow that." twice). Same rule as the worker's
+   dedupeSay (workers/jaemi-pay/src/lines.js): exact repeats go; of two near-repeats that start the same way, the longer stays; questions only if identical. */
+function dedupeSay(t){const parts=String(t||'').match(/[^.?!]+[.?!]+["')]*|[^.?!]+$/g)||[];const n=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();const kept=[];
+ for(const raw of parts){const p=raw.trim(),a=n(p);if(!a)continue;const q=/\?/.test(p),w=a.split(' ');let skip=false;
+  for(let i=0;i<kept.length;i++){const b=n(kept[i]),v=b.split(' ');if(a===b){skip=true;break}if(q||/\?/.test(kept[i]))continue;
+   if(w.slice(0,2).join(' ')===v.slice(0,2).join(' ')&&Math.min(w.length,v.length)<=4){if(w.length>v.length)kept[i]=p;skip=true;break}}
+  if(!skip)kept.push(p)}return kept.join(' ')||String(t||'')}
 /* One silent mark per examiner turn (Jamie 23 Dec 09:05/12:00). A late mark from an older turn is recorded but never touches the current screen. */
 function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGens||new Set();if(G.has(turn))return;G.add(turn);window.__silentLines=G.size;if(turn===(window.__exTurn||turn))document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}))}
 function playUrls(urls,cb,gen,onFail){let k=0,done=false;const bad=()=>{if(done)return;try{onFail&&onFail()}catch(e){}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
@@ -1031,7 +1038,7 @@ function mockRun(){
  /* For a repeat request: the question sentence, with the sentence before it when the question alone says too little ("What can you tell me?"). */
  const qFull=t=>{const q=qSent(t);if(!q||q.split(/\s+/).length>=6)return q;const ss=String(t).match(/[^.?!]+[.?!]/g)||[];const k=ss.findIndex(x=>x.trim()===q);return k>0&&!/^(good|great|lovely|right|ok|i see|interesting|thank you|that|how|oh|wow|nice|really|fine)\b/i.test(ss[k-1].trim())?(ss[k-1].trim()+' '+q):q};
  let introDraft=false;
- const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;{const o=$('#out');if(o&&/^⌨️/.test(o.textContent))o.innerHTML=''}let fired=false,safety=0;
+ const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;txt=dedupeSay(txt);window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;{const o=$('#out');if(o&&/^⌨️/.test(o.textContent))o.innerHTML=''}let fired=false,safety=0;
   /* Words show when the voice starts (Jamie 23 Dec), and the answer button opens only when the voice has really ended.
      The safety timer is re-armed while the examiner is talking, so slow audio never opens the mic early or cuts the line. */
   const myTurn=window.__exTurn;const reveal=()=>{const e=$('#sub');if(e&&e.textContent===txt)e.classList.remove('pending')};

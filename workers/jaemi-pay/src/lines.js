@@ -45,6 +45,32 @@ export function lastQuestion(hist, fallback) {
   return fallback || "";
 }
 // Builds what the examiner says from the AI's choices: opener + own words + line. Old-style answers with "say" pass through.
+// No sentence twice in one turn (Jaemi 24 Dec: "Sorry, I didn't quite follow that. Sorry, I didn't quite follow that."):
+// an exact repeat is dropped, and of two near-repeats that start the same way ("Thank you. Thank you for that.") the longer one stays.
+// Questions are only dropped when exactly the same. The page runs the same check on every line it shows and speaks.
+export function dedupeSay(t) {
+  const parts = String(t || "").match(/[^.?!]+[.?!]+["')]*|[^.?!]+$/g) || [];
+  const n = (x) => x.toLowerCase().replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim();
+  const kept = [];
+  for (const raw of parts) {
+    const p = raw.trim(), a = n(p);
+    if (!a) continue;
+    const q = /\?/.test(p), w = a.split(" ");
+    let skip = false;
+    for (let i = 0; i < kept.length; i++) {
+      const b = n(kept[i]), v = b.split(" ");
+      if (a === b) { skip = true; break; }
+      if (q || /\?/.test(kept[i])) continue;
+      if (w.slice(0, 2).join(" ") === v.slice(0, 2).join(" ") && Math.min(w.length, v.length) <= 4) {
+        if (w.length > v.length) kept[i] = p;
+        skip = true; break;
+      }
+    }
+    if (!skip) kept.push(p);
+  }
+  return kept.join(" ");
+}
+
 export function composeSay(out, b, hist) {
   if (!out || typeof out !== "object" || !("line" in out || "open" in out)) return out;
   const ending = out.action === "end_phase" || out.action === "end_exam";
@@ -52,10 +78,11 @@ export function composeSay(out, b, hist) {
   const lastEx = exLines[exLines.length - 1] || "";
   let open = OPEN[out.open] || "";
   // Never the same opener twice in a row.
-  if (open && lastEx.startsWith(open)) open = "";
+  // Not the same opener as in any of the last three turns.
+  if (open && exLines.slice(-3).some((t) => t.startsWith(open) || t.includes(" " + open))) open = "";
   const own = String(out.own || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 25).join(" ");
   // Two reactions in a row sound robotic ("Lovely. Ha, that's nice."): when "own" already opens with one, drop the opener.
-  if (open && /^(ha\b|oh\b|ah\b|wow\b|lovely|great|nice|good|right|ok\b|okay|i see|interesting|that's|that sounds|how nice|thank you|of course|sure\b|no problem|anyway)/i.test(own)) open = "";
+  if (open && /^(ha\b|oh\b|ah\b|wow\b|lovely|great|nice|good|right|ok\b|okay|i see|interesting|that's|that sounds|how nice|thank you|thanks|of course|sure\b|no problem|anyway|sorry|let me|take your time|fair enough|i understand)/i.test(own)) open = "";
   let lineId = out.line === "c3" ? "planned" : out.line;
   // A recorded follow-up already asked in this exam is replaced by the planned question (no repeats).
   if (FOLLOW[lineId] && exLines.some((t) => t.includes(FOLLOW[lineId])) && b.next) lineId = "planned";
@@ -73,9 +100,9 @@ export function composeSay(out, b, hist) {
   // "Thank you. Thank you. That's the end of the test.": the opener is dropped when the line already starts with it.
   if (open && !own && line && line.toLowerCase().startsWith(open.toLowerCase().replace(/[.!]$/, ""))) open = "";
   const parts = [open, own, line].filter(Boolean);
-  let say = parts.join(" ") || (ending ? OPEN.o4 : "Could you tell me a bit more?");
+  let say = dedupeSay(parts.join(" ")) || (ending ? OPEN.o4 : "Could you tell me a bit more?");
   // The same whole turn twice in a row sounds broken: drop the opener, or ask the planned question instead.
   if (say === lastEx && !ending) say = (b.next && !lastEx.includes(String(b.next).trim()) ? String(b.next).trim() : [own, line].filter(Boolean).join(" ")) || say;
   const { open: _p, own: _o, line: _l, ...rest } = out;
-  return { ...rest, say, asked };
+  return { ...rest, say: dedupeSay(say), asked };
 }
