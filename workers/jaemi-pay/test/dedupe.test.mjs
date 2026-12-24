@@ -32,3 +32,9 @@ test("different sentences that start the same way are kept (Jamie 04:02)", () =>
   assert.equal(dedupeSay("Thank you. Thank you for that. Where do you work?"), "Thank you for that. Where do you work?");
   assert.equal(dedupeSay("Sorry, I didn't quite follow that. Sorry, I didn't quite follow that. What do you do?"), "Sorry, I didn't quite follow that. What do you do?");
 });
+
+test("numbers, decimals and times are kept as facts (Jamie 06:04)", () => {
+  for (const t of ["I have 2 children. I have 3 children.", "Does it take 10 minutes? Does it take 15 minutes?", "I lived here in 2020. I lived here in 2023.", "It starts at 9:30. It starts at 10:30.", "It costs 2.50 pounds. It costs 3.50 pounds."]) assert.equal(dedupeSay(t), t);
+  assert.equal(dedupeSay("I have 2 children. I have 2 children. How about you?"), "I have 2 children. How about you?");
+  assert.equal(dedupeSay("It starts at 9:30. It starts at 9:30."), "It starts at 9:30.");
+});

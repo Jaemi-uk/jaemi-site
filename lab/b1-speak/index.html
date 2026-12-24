@@ -330,7 +330,7 @@ let SAYGEN=0;
    dedupeSay (workers/jaemi-pay/src/lines.js): exact repeats go; of two near-repeats that start the same way, the longer stays; questions only if identical. */
 const SET_PHRASES=["thank you","thanks","thank you very much","sorry","ok","okay","right","all right","alright","i see","great","good","lovely","fine","fair enough","oh","ah","mm","yes","no"];
 /* Same rule as workers/jaemi-pay/src/lines.js (Jamie 04:02): drop only a truly identical sentence of the same kind, or a bare set phrase that the next statement starts with. */
-function dedupeSay(t){const parts=String(t||'').match(/[^.?!]+[.?!]+["')]*|[^.?!]+$/g)||[];const n=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();const kept=[];
+function dedupeSay(t){const parts=String(t||'').trim().split(/(?<=[.?!]["')]*)\s+/).filter(Boolean);const n=x=>x.toLowerCase().replace(/[.?!]+["')]*\s*$/,'').replace(/[^a-z0-9'.:% ]/g,' ').replace(/\s+/g,' ').trim();const kept=[];
  for(const raw of parts){const p=raw.trim(),a=n(p);if(!a)continue;const q=/\?/.test(p);let skip=false;
   for(let i=0;i<kept.length;i++){const b=n(kept[i]),qb=/\?/.test(kept[i]);if(a===b&&q===qb){skip=true;break}if(q||qb)continue;
    if(SET_PHRASES.includes(b)&&a!==b&&a.startsWith(b+' ')){kept[i]=p;skip=true;break}if(SET_PHRASES.includes(a)&&b.startsWith(a+' ')){skip=true;break}}
@@ -514,9 +514,26 @@ const jam=t=>`<div class="jam"><span class="jcw">${CAT}</span><div><span class="
 const canMic=()=>!!SR&&!!navigator.mediaDevices;
 const subT=l=>{if(LANG==='zh')return l.zh;const e=trText(l.zh),k=x=>String(x).toLowerCase().replace(/[^a-z]/g,'');return k(e)===k(l.t)||k(l.t).includes(k(e))?'':e};
 function lessonBest(id){const r=P.lessons[id];return r&&typeof r.best==='number'?r.best:null}
-/* Jamie 24 Dec 04:02: "completed" is separate from the score. A lesson counts as done only when every question was spoken and the average is 70%+; once passed (rec.passed) it stays passed, even after a partial revisit. */
-function lessonDone(id){const r=P.lessons[id];if(!r)return false;if(r.passed)return true;return typeof r.best==='number'&&r.best>=70&&!(r.skipped&&r.skipped.length)&&!r.resume}
-function readiness(){const parts=LESSONS.map(l=>Math.min(lessonDone(l.id)?100:69,lessonBest(l.id)||0));parts.push(P.topic?P.topic.best:0);const m=P.mocks.slice(-2);parts.push(m.length?Math.round(m.reduce((a,b)=>a+b.score,0)/m.length):0);
+/* Lesson progress (Jamie 24 Dec 04:02 + 06:04). Every question keeps its own best score (rec.qs[k].s) across retries,
+   reopening ("say the remaining questions"), retakes, revisits and devices. Completed = every question has a spoken score;
+   the lesson average is over ALL questions. Passed = completed with an average of 70%+; once passed it stays passed (rec.full = its score).
+   Records from before this (no v:2) can't show whether a pass was a full run, so they are never counted as passed. State table: education/b1/tests/progress-states.md */
+function lessonKeys(L){return[...(L.qa||[]).map((_,i)=>'q'+i),...(L.ask||[]).map((_,i)=>'a'+i),...(L.own||[]).map((_,i)=>'o'+i)]}
+function lessonApply(rec,keys,results,now){rec=rec||{};const qs={...(rec.v===2&&rec.qs||{})};
+ Object.entries(results||{}).forEach(([k,v])=>{if(typeof v==='number'&&keys.includes(k)){const o=qs[k];qs[k]={s:Math.max(o?o.s:0,Math.round(v)),at:now}}});
+ const pending=keys.filter(k=>!qs[k]),scored=keys.filter(k=>qs[k]),complete=keys.length>0&&!pending.length,avg=scored.length?Math.round(scored.reduce((a,k)=>a+qs[k].s,0)/scored.length):null;
+ const out={...rec,v:2,qs,skipped:pending,best:avg,complete,at:now,passed:rec.v===2&&rec.passed===true};if(rec.v!==2)delete out.full;
+ if(complete&&avg>=70){out.passed=true;out.full=Math.max(out.full||0,avg)}return out}
+function lessonMergeRec(l,r){if(!l)return r;if(!r)return l;const v2=l.v===2||r.v===2,qs={...(l.v===2&&l.qs||{})};
+ Object.entries(r.v===2&&r.qs||{}).forEach(([k,x])=>{const o=qs[k];qs[k]=o?{s:Math.max(o.s,x.s),at:Math.max(o.at||0,x.at||0)}:x});
+ const newer=(r.at||0)>(l.at||0)?r:l,m={...l};m.at=Math.max(l.at||0,r.at||0);
+ const b=Math.max(l.best??-1,r.best??-1);if(b>=0)m.best=b;
+ if(v2){m.v=2;m.qs=qs;m.passed=(l.v===2&&l.passed===true)||(r.v===2&&r.passed===true);const f=Math.max(l.v===2&&l.full||0,r.v===2&&r.full||0);if(f)m.full=f;else delete m.full;
+  m.skipped=[...new Set([...(l.skipped||[]),...(r.skipped||[])])].filter(k=>!qs[k])}else m.skipped=newer.skipped||[];
+ const la=l.resume?l.resume.at||0:l.at||0,ra=r.resume?r.resume.at||0:r.at||0;if(r.resume!==undefined&&ra>la)m.resume=r.resume;return m}
+function lessonDone(id){const r=P.lessons[id];return !!(r&&r.v===2&&r.passed===true)}
+function lessonFull(id){const r=P.lessons[id];return r&&r.v===2&&r.passed?r.full:null}
+function readiness(){const parts=LESSONS.map(l=>lessonDone(l.id)?Math.min(100,lessonFull(l.id)||70):Math.min(69,lessonBest(l.id)||0));parts.push(P.topic?P.topic.best:0);const m=P.mocks.slice(-2);parts.push(m.length?Math.round(m.reduce((a,b)=>a+b.score,0)/m.length):0);
  return Math.round(parts.reduce((a,b)=>a+b,0)/parts.length)}
 function skippedAll(){return LESSONS.filter(l=>P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length)}
 function voicePicker(){return `<div class="card"><h2>揀你嘅老師</h2><p class="mute">成個課程同模擬試都係同一把聲，唔會中途換人。想換隨時返嚟呢度揀。</p>
@@ -542,7 +559,7 @@ function home(){VIEW='home';
  const target=resumeL||next;const tIdx=target?LESSONS.indexOf(target)+1:0;
  const cta=resumeL?`<a class="btn big" href="#${resumeL.id}">▶ ${ZH?`繼續第 ${tIdx} 課：`:`Continue lesson ${tIdx}: `}${esc(ZH?resumeL.zh:resumeL.t)}</a>`:next?`<a class="btn big" href="#${next.id}">▶ ${ZH?(started?'去第 '+tIdx+' 課':'開始第一課')+'：':(started?'Go to lesson '+tIdx:'Start lesson 1')+': '}${esc(ZH?next.zh:next.t)}</a>`:!P.topic?`<a class="btn big" href="#topic">▶ ${ZH?'下一步：準備你嘅 Topic':'Next: prepare your Topic'}</a>`:`<a class="btn big" href="#mock">▶ ${ZH?'做模擬試':'Take the mock test'}</a>`;
  const tile=l=>{const b=lessonBest(l.id),s=P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length,rs=P.lessons[l.id]&&P.lessons[l.id].resume,open=!l.locked||ENR.has,n=LESSONS.indexOf(l)+1;
-  const full=lessonDone(l.id)&&!rs;const st=!open?`<span class="tag">🔒 ${ZH?'報名':'Enrol'}</span>`:full?`<span class="tag g">✓ ${b}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
+  const full=lessonDone(l.id);const st=!open?`<span class="tag">🔒 ${ZH?'報名':'Enrol'}</span>`:full?`<span class="tag g">✓ ${lessonFull(l.id)}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
   const main=ZH?l.zh:(subT(l)||l.t),sub=ZH?l.t:(subT(l)?l.t:l.g);
   return `<a class="lt${full?' ok':''}${l===target?' nx':''}" href="#${l.id}"><span class="li" aria-hidden="true">${LICON[l.id]||'📘'}</span><span class="lx"><span class="ln">${ZH?`第 ${n} 課 · 約 ${Math.round(lessonItems(l)*1.2)} 分鐘`:`Lesson ${n} · about ${Math.round(lessonItems(l)*1.2)} min`}</span><b>${esc(main)}</b><span class="ls">${esc(sub)}</span><span class="lst">${st}</span></span></a>`};
  const grp=(t,ls,extra)=>`<section class="lg"><h2 class="lgh">${t}</h2><div class="ltiles">${ls.map(tile).join('')}${extra||''}</div></section>`;
@@ -831,11 +848,11 @@ function lesson(L){
  }
  function finish(){
   const vals=Object.values(results),avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
-  const rec=P.lessons[L.id]||{};rec.resume=null; /* null, not delete: the synced copy merges fields, so a deleted key would come back */if(P.last&&P.last.id===L.id)P.last=null;rec.skipped=skipped;if(avg!==null)rec.best=Math.max(rec.best||0,avg);const complete=avg!==null&&!skipped.length;if(complete&&avg>=70)rec.passed=true;rec.at=Date.now();P.lessons[L.id]=rec;saveP();
+  if(P.last&&P.last.id===L.id)P.last=null;const rec=lessonApply(P.lessons[L.id],lessonKeys(L),results,Date.now());rec.resume=null; /* null, not delete: the synced copy merges fields, so a deleted key would come back */P.lessons[L.id]=rec;saveP();const complete=rec.complete,shown=complete?rec.best:avg;
   const i=LESSONS.indexOf(L),nx=LESSONS[i+1],viewed=avg===null&&skipped.length>0;
   app.innerHTML=head().replace(/class="(on|)"/g,'class="done"')+`<div class="card"><h2>${viewed?(ZH?'睇完：':'Practice viewed: '):'做完：'}${esc(ZH?(L.zh||L.t):L.t)}</h2>
-  ${avg!==null?`<p>今次平均分：<span class="score">${avg}%</span> ${!complete?`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`:avg>=70?'<span class="tag g">過關</span>':'<span class="tag y">再練多次</span>'}</p>`:''}
-  ${viewed?jam(ZH?`你已經睇完成課，仲有 <b>${skipped.length} 條要開口講</b>。聽同睇係好開始！方便嘅時候返嚟講埋，開口講先記得牢。`:`You've looked through the whole lesson, and <b>${skipped.length} speaking questions</b> are still to do. Listening is a good start. Come back when you can and say them out loud: speaking is what makes it stick.`)+(canMic()?`<div class="row"><button id="redo">${ZH?`而家講埋嗰 ${skipped.length} 題 ▶`:`Say the ${skipped.length} questions now ▶`}</button></div>`:''):skipped.length?jam(`你今日有 <b>${skipped.length} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>唔練習係學唔識㗎</b>，考試嗰陣會講唔出。方便嘅時候返嚟講埋佢，好快咋！`)+(canMic()?`<div class="row"><button id="redo">而家講埋未練嗰 ${skipped.length} 題 ▶</button></div>`:''):avg!==null&&avg<70?jam('未夠 70% 唔緊要，再練一次一定好啲。我會陪你練到識為止！'):jam('好叻！今日全部都開口講咗。聽日再講多次，會記得更牢。')}
+  ${shown!==null?`<p>${complete?(ZH?'成課平均分：':'Lesson average: '):'今次平均分：'}<span class="score">${shown}%</span> ${!complete?`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`:shown>=70?'<span class="tag g">過關</span>':'<span class="tag y">再練多次</span>'}</p>`:''}
+  ${viewed?jam(ZH?`你已經睇完成課，仲有 <b>${skipped.length} 條要開口講</b>。聽同睇係好開始！方便嘅時候返嚟講埋，開口講先記得牢。`:`You've looked through the whole lesson, and <b>${skipped.length} speaking questions</b> are still to do. Listening is a good start. Come back when you can and say them out loud: speaking is what makes it stick.`)+(canMic()?`<div class="row"><button id="redo">${ZH?`而家講埋嗰 ${skipped.length} 題 ▶`:`Say the ${skipped.length} questions now ▶`}</button></div>`:''):skipped.length?jam(`你今日有 <b>${skipped.length} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>唔練習係學唔識㗎</b>，考試嗰陣會講唔出。方便嘅時候返嚟講埋佢，好快咋！`)+(canMic()?`<div class="row"><button id="redo">而家講埋未練嗰 ${skipped.length} 題 ▶</button></div>`:''):complete&&shown<70?jam('未夠 70% 唔緊要，再練一次一定好啲。我會陪你練到識為止！'):jam('好叻！今日全部都開口講咗。聽日再講多次，會記得更牢。')}
   ${(window.POOL||{})[L.id]?`<div class="row" data-stay><button class="sec qbank" type="button">📋 ${ZH?`溫埋考官可能問嘅 ${window.POOL[L.id].length} 條問題`:`Practise all ${window.POOL[L.id].length} questions the examiner may ask`}</button></div>`:''}
   <div class="row">${nx?`<a class="btn" href="#${nx.id}">下一課：${esc(nx.t)} ▶</a>`:'<a class="btn" href="#topic">下一步：準備 Topic ▶</a>'}<button class="sec" id="again">由頭再練</button><a class="btn sec" href="#home">返課程</a></div></div>`;
   const r=$('#redo');if(r)r.onclick=()=>{quiet=false;queue=[...skipped];skipped=[];next()};
@@ -1418,10 +1435,7 @@ function historyPage(){VIEW='history';
  ${ms.length?`<div class="card">${jam(two?'連續兩次「可以報考」！你已經準備好，可以去報名。':'目標：<b>連續兩次「可以報考」</b>先去報名最穩陣。')}</div>`+ms.map(row).join(''):`<div class="card">${jam('你未做過模擬試。練完課堂就嚟試吓！')}</div>`}
  <div class="row"><a class="btn" href="#mock">做模擬試 ▶</a><a class="btn sec" href="#home">返課程</a></div>`;scrollTo(0,0)}
 function mergeRemote(d){if(!d)return;
- Object.entries(d.lessons||{}).forEach(([id,r])=>{const l=P.lessons[id];if(!l){P.lessons[id]=r;return}
-  const b=Math.max(l.best??-1,r.best??-1);if(b>=0)l.best=b;if(r.passed)l.passed=true;if((r.at||0)>(l.at||0)){l.skipped=r.skipped||[];l.at=r.at}
-  /* where they stopped: the newer of the two copies wins (a finished lesson has resume:null with a newer "at") */
-  const la=l.resume?l.resume.at||0:l.at||0,ra=r.resume?r.resume.at||0:r.at||0;if(r.resume!==undefined&&ra>la)l.resume=r.resume});
+ Object.entries(d.lessons||{}).forEach(([id,r])=>{let m=lessonMergeRec(P.lessons[id],r);const L=LESSONS.find(x=>x.id===id),ks=L?lessonKeys(L):[];if(m&&m.v===2&&ks.length){const rs=m.resume;m=lessonApply(m,ks,{},m.at||Date.now());m.resume=rs}P.lessons[id]=m});
  if(d.last!==undefined&&(!P.last||(d.last&&d.last.at>(P.last.at||0))))P.last=d.last;
  if(d.topic&&(!P.topic||d.topic.best>P.topic.best))P.topic=d.topic;
  const seen=new Set(P.mocks.map(m=>m.at));(d.mocks||[]).forEach(m=>{if(m&&!seen.has(m.at))P.mocks.push(m)});
