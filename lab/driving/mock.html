@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Theory test mock · Jamcat Learns to Drive</title>
+<title>UK driving theory mock test · Jamcat Learns to Drive</title>
 <meta name="claude:search" content="A full mock of the car theory test in Great Britain (England, Scotland and Wales) that copies the test-centre flow: candidate check-in, practice questions, 50 questions in 57 minutes with flag and review, a break, hazard perception clips and a results screen. Our own questions, not official DVSA material.">
 <style>
 :root{--ink:#1d2433;--mute:#5a6478;--line:#c8cfdb;--bg:#eef1f5;--blue:#1d5fbf;--blue2:#174c99;--sel:#dfeaff;--ok:#0b7a52;--bad:#c2253a;--flag:#e0a100}
@@ -101,7 +101,7 @@ const go=f=>{clearInterval(tick);window.scrollTo(0,0);f()};
 $('zh').onclick=()=>{ZH=!ZH;$('zh').setAttribute('aria-pressed',ZH);if(S.redraw)S.redraw()};
 /* 1. check-in */
 const checkin=()=>{S={redraw:checkin};$('tm').hidden=true;nav('');
- $('app').innerHTML=`<div class="card"><h1>Welcome to your theory test</h1>
+ $('app').innerHTML=`<div class="card"><h1>Welcome to your UK driving theory mock test</h1>
  <p>This mock follows the order of the real test at a test centre: check your details, read the instructions, optional practice questions, 50 multiple-choice questions in 57 minutes, a short break, then the hazard perception part.</p>
  <p class="mute"><b>Great Britain only:</b> this mock covers the car theory test in England, Scotland and Wales (DVSA). Northern Ireland has its own test, run by the DVA. Our own practice questions, not official DVSA questions.</p>
  ${ZH?'<p class="mute">呢個模擬試跟足試場次序：確認資料、讀指示、練習題（可略過）、57 分鐘 50 題選擇題、小休，然後危險感知。真試只有英文，中文輔助只係練習用，真試冇。呢個模擬試跟大不列顛（英格蘭、蘇格蘭、威爾斯）嘅考試；北愛爾蘭有自己嘅考試（DVA）。</p>':''}
