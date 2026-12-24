@@ -59,7 +59,11 @@ const TITLES = {
 const SECURITY_HEADERS = {
   "x-frame-options": "SAMEORIGIN",
   "x-content-type-options": "nosniff",
-  "referrer-policy": "no-referrer",
+  // "same-origin", not "no-referrer": with "no-referrer" iPhones (Safari, and the
+  // WhatsApp / LINE / WeChat browsers built on it) send "Origin: null" with the
+  // card's quiet "opened" message, so the open was refused and never counted.
+  // Other websites (Spotify, YouTube...) still get no address from us.
+  "referrer-policy": "same-origin",
   "x-robots-tag": "noindex, nofollow"
 };
 
@@ -189,9 +193,11 @@ async function api(request, env, url) {
   if (!env.XMAS) return json({ error: "Storage not connected" }, 503);
   const path = url.pathname;
   const origin = request.headers.get("Origin");
-  if (request.method === "POST" && origin && !ALLOWED_ORIGINS.includes(origin)) return json({ error: "Not allowed" }, 403);
-
+  // The "opened / music played" messages are always accepted, even with no Origin
+  // or "Origin: null" (some phone browsers send that). They only ever add a count
+  // to a card that already exists, so they need no stronger check.
   if (path === "/xmas/api/event" && request.method === "POST") return event(request, env);
+  if (request.method === "POST" && origin && !ALLOWED_ORIGINS.includes(origin)) return json({ error: "Not allowed" }, 403);
 
   if (path.startsWith("/xmas/api/studio/")) {
     const refused = await gate(request, env);
@@ -323,7 +329,8 @@ async function bdayApi(request, env, url) {
   if (!env.XMAS) return json({ error: "Storage not connected" }, 503);
   const path = url.pathname;
   const origin = request.headers.get("Origin");
-  if (request.method === "POST" && origin && !ALLOWED_ORIGINS.includes(origin)) return json({ error: "Not allowed" }, 403);
+  // Same as the Christmas card: "opened" messages are accepted even with "Origin: null".
+  if (request.method === "POST" && origin && !ALLOWED_ORIGINS.includes(origin) && path !== "/bday/api/event") return json({ error: "Not allowed" }, 403);
 
   if (path === "/bday/api/event" && request.method === "POST") {
     const body = await readJson(request, 500);
