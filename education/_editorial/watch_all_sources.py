@@ -75,7 +75,8 @@ RULE_WORDS = re.compile(r'eligib|no longer|will change|changes? to the|new rules
 # "Last updated 3 May 2026" / "Published 1 June 2026" is page furniture, not a rule change.
 STAMP = re.compile(r'\b(?:last updated|updated on|updated|published|last reviewed|page last reviewed|next review due|reviewed)\s*:?\s*(?:\d{1,2} )?' + MONTHS + r'(?: \d{4})?', re.I)
 # "Updated: 11 hours ago" (help centres) is also furniture: it changes every hour.
-AGO = re.compile(r'\b(?:(?:last )?updated\s*:?\s*)?(?:\d+|an?|one)\s+(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\s+ago\b', re.I)
+# Only the stamp itself: "started less than 12 months ago" or "over 40 years ago" are real facts and stay.
+AGO = re.compile(r'\b(?:last )?(?:updated|edited|posted)\s*:?\s*(?:about |over )?(?:\d+|an?|one)\s+(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\s+ago\b', re.I)
 
 
 def host_of(url):
@@ -155,6 +156,10 @@ def facts(text):
 UA = 'Mozilla/5.0 (compatible; Jaemi-Education-Source-Watch/2.1; read-only)'
 
 
+class PdfText(str):
+    """Text read from a PDF (lets run() re-baseline sources first read before PDFs were parsed)."""
+
+
 def pdf_text(raw):
     """Text of a PDF (needs pypdf, installed by the workflow); without it the PDF is listed for a check by hand."""
     try:
@@ -168,7 +173,7 @@ def pdf_text(raw):
     except Exception as e:  # noqa: BLE001
         raise ValueError('PDF could not be read (%s)' % type(e).__name__)
     if len(s) < 80: raise ValueError('PDF has no text layer (recheck by hand)')
-    return s
+    return PdfText(s)
 
 
 def fetch(url, tries=2):
@@ -278,7 +283,10 @@ def run(state, today, fetcher=fetch, pause=0.5, verified=None, save=None):
                 flags.append({'kind': 'unreachable', 'source': u, 'guides': paths, 'detail': row['last_error']})
             continue
         fp = fingerprint(cur)
-        if 'facts' not in prev:
+        is_pdf = isinstance(text, PdfText)
+        if is_pdf: row['reader'] = 'pdf'
+        # A PDF first read before PDFs were parsed has a meaningless baseline (binary noise): record it afresh, once.
+        if 'facts' not in prev or (is_pdf and prev.get('reader') != 'pdf'):
             row.update(facts=cur, fingerprint=fp, seen_on=today.isoformat()); row.pop('changed_on', None); baselined += 1
         elif cur != prev['facts']:
             if is_verified(verified.get(u), fp, needed):

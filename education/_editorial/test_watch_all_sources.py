@@ -95,6 +95,19 @@ class WatchAllSources(unittest.TestCase):
         r, st = self.go(st, '2026-12-25'); self.assertEqual(r['flags'], [], '"N hours ago" must not alarm')
         self.assertEqual(st['sources']['https://www.gov.uk/x']['facts'], ['£5.50'])
 
+    def test_real_ago_facts_are_kept(self):
+        f = w.facts('If you started your business less than 12 months ago you can earn less. Vehicles first registered over 40 years ago. Updated 3 days ago.')
+        self.assertIn('12 months', f); self.assertIn('40 years', f); self.assertNotIn('3 days', f)
+
+    def test_pdf_first_parsed_is_rebaselined_once_then_watched(self):
+        st = {'version': w.STATE_VERSION, 'sources': {'https://www.gov.uk/x': {'facts': ['116 %'], 'fingerprint': 'x'}}}
+        pdf = lambda u: w.PdfText(w.text_of(self.page))
+        r, st = w.run(st, datetime.date.fromisoformat('2026-12-24'), fetcher=pdf, pause=0, verified={})
+        self.assertEqual((r['flags'], r['baselined']), ([], 1))
+        self.page = PAGE.format('The fee is £6 and you have 15 working days.')
+        r, st = w.run(st, datetime.date.fromisoformat('2026-12-25'), fetcher=pdf, pause=0, verified={})
+        self.assertEqual(r['flags'][0]['kind'], 'facts_changed')
+
     def test_robot_blocked_site_is_listed_for_a_hand_check_not_as_broken(self):
         import urllib.error
         self.g['education/topics/a/b/index.html']['sources'] = ['https://consumer.ftc.gov/articles/job-scams']
