@@ -1,0 +1,84 @@
+"""Education home: the course list and the knowledge hub block, from _home/courses.json.
+
+One row for each course, the same row for 2 courses or 20. From MANY courses on, subject buttons appear and the
+list opens with the first MANY rows. Every course stays in the HTML, so search engines and AI tools read them all.
+"""
+import html, json, os
+
+DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "courses.json"), encoding="utf-8"))
+MANY = 6
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+def two(pair):
+    return f'<span data-l="zh">{e(pair[0])}</span><span data-l="en">{e(pair[1])}</span>'
+
+
+CSS = """
+.cl{display:grid;gap:16px;margin:0;padding:0;list-style:none}.cl li[hidden]{display:none}
+.course.row{grid-template-columns:240px 1fr auto;gap:24px;padding:16px;border-color:var(--line);align-items:center;box-shadow:0 4px 16px rgba(11,26,74,.06)}
+.course.row:hover{border-color:var(--mint)}
+.kv{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#DDE7F7}
+.kv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kv q{position:absolute;left:10px;right:10px;bottom:10px;width:fit-content;max-width:calc(100% - 20px);quotes:none;background:#fff;color:#0B1A4A;font:700 13px/1.3 var(--body);padding:7px 11px;border-radius:12px 12px 12px 3px;box-shadow:0 3px 12px rgba(11,26,74,.25)}
+.kv q.up{bottom:auto;top:10px}
+.row .t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.row .pill{margin:0;font-size:13px;padding:3px 11px}.row .pill.new{background:#FFD400;color:#0B1A4A}
+.row .can{display:block;margin:8px 0 4px;color:var(--navy);font-weight:700;line-height:1.45}.row .can small{display:block;font:700 12.5px var(--body);color:#0B7A68}
+.row .d{display:block}.course.row>span,.gsec.sub a>.e+span{min-width:0;overflow-wrap:anywhere}.gsec.sub .e{flex:none}.row .go{min-width:128px}
+.cf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.cf button{font:700 14px var(--body);min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.cf button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cmore{display:block;margin:16px auto 0;font:800 15px var(--body);min-height:48px;padding:10px 24px;border-radius:14px;border:2px solid var(--mint);background:#fff;color:#0B7A68;cursor:pointer}.cmore[hidden],.cf[hidden]{display:none}
+.gsec.sub{grid-template-columns:repeat(4,minmax(0,1fr))}.gsec.sub i{display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:3px}.gsec.sub b{font-size:16px}
+.hero.one .art.photo{display:block}.art.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+@media(max-width:1000px){.gsec.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.course.row{grid-template-columns:200px 1fr;gap:12px 18px;align-items:start}.course.row .go{grid-column:2;justify-self:start}}
+@media(max-width:560px){.course.row{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.kv{aspect-ratio:16/10}.course.row .go{grid-column:1;justify-self:stretch}.gsec.sub{gap:10px}.gsec.sub a{flex-direction:column;gap:6px;padding:12px}.gsec.sub i{display:none}
+.cl.many{gap:12px}.many .course.row{grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:start}.many .kv{aspect-ratio:1;grid-row:1/3}.many .kv q,.many .d{display:none}.many .t{font-size:18px}.many .can{font-size:14.5px;margin:4px 0 0}.many .course.row .go{grid-column:2;justify-self:start;padding:9px 16px;margin-top:6px}.course.row .go{min-width:0;max-width:100%;white-space:normal}}
+@media(max-width:820px){.hero.one .art.photo img{aspect-ratio:16/10;max-height:300px}}
+"""
+
+JS = """<script>(function(){var l=document.getElementById("cl");if(!l)return;var r=[].slice.call(l.children),m=document.getElementById("cmore"),b=[].slice.call(document.querySelectorAll(".cf button")),all=false,s="";
+function draw(){var n=0;r.forEach(function(x){var fit=!s||x.getAttribute("data-s")===s;if(fit)n++;x.hidden=!fit||(!s&&!all&&n>%d)});if(m)m.hidden=!!s||all||r.length<=%d;b.forEach(function(x){x.setAttribute("aria-pressed",String(x.value===s))})}
+b.forEach(function(x){x.onclick=function(){s=x.value;draw()}});if(m)m.onclick=function(){all=true;var f=r[%d];draw();f.querySelector("a").focus()};draw()})()</script>""" % (MANY, MANY, MANY)
+
+
+def row(c, lang):
+    return (f'<li data-s="{e(c["subject"])}"><a class="course row" href="{e(c["url"][lang])}"><span class="kv"><img src="{e(c["img"])}" alt="" width="960" height="720" loading="lazy" decoding="async"><q lang="en"{" class=up" if c.get("bubble_at") == "top" else ""}>{e(c["bubble"])}</q></span><span>'
+            f'<span class="t">{two(c["name"])}<span class="pill{" new" if c.get("new") else ""}">{two(c["tag"])}</span></span>'
+            f'<span class="can"><small>{two(("學完你可以", "After it, you can"))}</small>{two(c["can"])}</span><span class="d">{two(c["how"])}</span>'
+            f'</span><span class="go">{two(("免費試 →", "Try free →"))}</span></a></li>\n')
+
+
+def course_list(lang, courses=None):
+    cs = DATA["courses"] if courses is None else courses
+    used = [s for s in DATA["subjects"] if any(c["subject"] == s for c in cs)]
+    out = ""
+    if len(cs) >= MANY and len(used) > 1:
+        out += (f'<div class="cf" role="group" aria-label="{"按科目揀課程" if lang == "zh" else "Choose a subject"}"><button type="button" value="" aria-pressed="true">{two(("全部", "All"))}</button>'
+                + "".join(f'<button type="button" value="{s}" aria-pressed="false">{two(DATA["subjects"][s])}</button>' for s in used) + "</div>\n")
+    out += '<ul class="cl' + (" many" if len(cs) >= MANY else "") + '" id="cl">\n' + "".join(row(c, lang) for c in cs) + "</ul>\n"
+    if len(cs) > MANY:
+        out += f'<button class="cmore" id="cmore" type="button">{two(("睇晒所有課程", "Show all courses"))}</button>\n'
+    return out + (JS + "\n" if len(cs) >= MANY else "")
+
+
+def hub(lang):
+    base = "/education/zh/topics/" if lang == "zh" else "/education/topics/"
+    return '<div class="gsec sub">' + "".join(
+        f'<a href="{base}{path}/"><span class="e" aria-hidden="true">{icon}</span><span><b>{two(name)}</b><i>{two(line)}</i></span></a>' for path, icon, name, line in DATA["hub"]) + "</div>"
+
+
+def education_home(h, lang, courses=None):
+    """h = the page after launches.education_page(): swap its course cards and hub cards for the ones above."""
+    a = h.index('<a class="course"', h.index('<h2 id="course">')); b = h.index('<small class="lnote">')
+    h = h[:a] + course_list(lang, courses) + h[b:]
+    a = h.index('<div class="gsec">'); b = h.index('<a class="gall"', a)
+    h = h[:a] + hub(lang) + "\n" + h[b:]
+    a = h.index('<div class="art stage">'); b = h.index("\n\n", a)
+    alt = "一位戴耳筒嘅女士對住手提電腦學習，手上揭開一本書" if lang == "zh" else "A woman wearing headphones learns at her laptop with a book open in her hand"
+    h = h[:a] + f'<div class="art photo"><img src="/assets/course-img/learn-at-home.webp" alt="{alt}" width="960" height="720" fetchpriority="high"></div></div></div>' + h[b:]
+    return h.replace("</style>", CSS + "</style>", 1)

@@ -19,6 +19,8 @@ sys.path.insert(0, HERE)
 import launches
 LAUNCHED = launches.live_ids()
 D = launches.home_data(json.load(open(os.path.join(HERE, "home.json"), encoding="utf-8")), LAUNCHED)
+PLANETS = json.load(open(os.path.join(HERE, "planets.json"), encoding="utf-8"))   # what each planet promotes
+PROMOS = PLANETS["promos"] if PLANETS["live"] else {}
 S = D["site"]
 ORIGIN = S["origin"]
 NOW = datetime.now(timezone.utc)
@@ -241,6 +243,8 @@ def slides():
     out = []
     first_live = [True]
     for f in D["featured"]:
+        if PROMOS and f.get("title") in PLANETS["not_twice"]:
+            continue
         items = []
         if f["type"] == "season":
             for s_ in D["seasons"]:
@@ -303,15 +307,38 @@ def stars(n, w, h, seed):
     return "".join(f'<circle cx="{r.randint(2, w - 2)}" cy="{r.randint(2, h - 2)}" r="{r.choice([0.6, 0.8, 1.1, 1.5])}" opacity="{r.choice([0.3, 0.5, 0.7, 0.95])}"/>' for _ in range(n))
 
 
+def planet_promo(sp):
+    """The one promotion on a planet's card (_home/planets.json): picture, name, one line, one button. Same layout for every planet."""
+    p = PROMOS.get(sp["id"])
+    if not p:
+        return None
+    attrs, price, kicker = "", "", p["badge"]
+    if p.get("by_country"):
+        # Without a known country the card shows the 'other' robot and no price; home.js swaps in the visitor's own.
+        R = launches.ROBOTS
+        r = R["items"][R["other"]["robot"]]
+        p = dict(p, title=r["title"], text=r["text"], href=r["url"], img=r["img"], w=r["w"], h=r["h"], img_alt=r["img_alt"])
+        data = json.dumps({k: R[k] for k in ("names", "items", "picks", "other")}, ensure_ascii=False, separators=(",", ":"))
+        attrs, price = f' id="robot-pick" data-robots="{e(data)}"', '<p class="slide-price" data-r="price" hidden></p>'
+    bubble = f'<q>{e(p["bubble"])}</q>' if p.get("bubble") else ""
+    also = "".join(f'<li><a href="{e(a["href"])}">{e(a["label"])}{" <span class=mk>" + e(a["tag"]) + "</span>" if a.get("tag") else ""}</a></li>' for a in p.get("also", []))
+    cls = "pcard-photo promo" + (" cover" if p["w"] > p["h"] else "")
+    return dict(attrs=attrs, badge=p["badge"], also=also, body=f'''<div class="{cls}"><img data-r="img" src="{e(p["img"])}" alt="{e(p["img_alt"])}" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async">{bubble}</div>
+            <span class="promo-tag" data-r="kicker">{e(kicker)}</span><h3 data-r="title">{e(p["title"])}</h3><p class="pcard-lead" data-r="text">{e(p["text"])}</p>{price}''',
+                cta=f'''<p class="pcard-go"><a class="btn btn-primary" data-r="link" href="{e(p["href"])}">{e(p["button"])}</a><a class="btn btn-ghost" href="{e(sp["href"])}">{e(p["home_button"])}</a></p>''')
+
+
 def universe():
     """'What we do': the Jaemi Space universe. Planets are buttons; hovering, focusing or tapping one
     shows its card. Every card is in the HTML, so Google and AI tools read all four."""
     planets, cards = "", ""
     for i, sp in enumerate(D["spaces"]):
-        on = i == 0
+        promo = planet_promo(sp)
+        on = sp["id"] == PLANETS["open"] if PROMOS else i == 0
+        badge = f'<span class="planet-new">{e(promo["badge"])}</span>' if promo else f'<small>{e(sp["status"])}</small>'
         planets += (f'<button class="planet planet-{e(sp["id"])}" type="button" data-planet="{e(sp["id"])}" aria-controls="card-{e(sp["id"])}" aria-pressed="{"true" if on else "false"}" style="--accent:var(--{e(sp["accent"])})">'
                     f'<span class="planet-ball">{icon(sp["icon"], "ic planet-ic")}</span>'
-                    f'<span class="planet-label">{e(sp["name"].replace("Jaemi ", ""))}<small>{e(sp["status"])}</small></span></button>')
+                    f'<span class="planet-label">{e(sp["name"].replace("Jaemi ", ""))}{badge}</span></button>')
         live = sp["tone"] == "live"
         if sp["href"]:
             cta = f'<a class="btn btn-primary" href="{e(sp["href"])}">{e(sp["cta"])}{icon("arrow", "ic ic-sm")}</a>'
@@ -328,6 +355,13 @@ def universe():
         if sp.get("popular"):
             pop = '<ul class="pcard-pop">' + "".join(
                 f'<li{region(g["market"])}><a href="{e(g["href"])}">{e(g["label"])}{(" <span class=mk>" + e(g["market"]) + "</span>") if g["market"] else ""}</a></li>' for g in sp["popular"]) + "</ul>"
+        if promo:
+            links = pop.replace('<ul class="pcard-pop">', "").replace("</ul>", "") if promo["attrs"] else ""
+            cards += f"""<article class="pcard has-promo{' is-on' if on else ''}" id="card-{e(sp['id'])}" style="--accent:var(--{e(sp['accent'])})"><div{promo["attrs"]}>
+            <div class="pcard-top">{icon(sp['icon'], 'ic pcard-ic')}<b>{e(sp['name'])}</b><span class="pill {'pill-live' if live else 'pill-soon'}">{e(sp['status'])}</span></div>
+            {promo["body"]}{promo["cta"]}<ul class="pcard-pop">{promo["also"]}{links}</ul>
+          </div></article>"""
+            continue
         cards += f"""<article class="pcard{' is-on' if on else ''}" id="card-{e(sp['id'])}" style="--accent:var(--{e(sp['accent'])})">
             <div class="pcard-top">{icon(sp['icon'], 'ic pcard-ic')}<span class="pill {'pill-live' if live else 'pill-soon'}">{e(sp['status'])}</span></div>
             {photo}<h3>{e(sp['name'])}</h3><p class="pcard-lead">{e(sp['text'])}</p><p>{e(sp['more'])}</p>{pop}{cta}
@@ -390,6 +424,11 @@ def tv_set():
       <ul class="chans">{info}</ul>"""
 
 
+def answers():
+    """The questions, with the answers that change while the planets promote a course."""
+    return [dict(f, a=PLANETS["answers"].get(f["q"], f["a"])) if PROMOS else f for f in D["faq"]]
+
+
 def home():
     H = D["home"]
     guides = ""
@@ -399,7 +438,7 @@ def home():
     faq = "".join(
         f'<details class="qa"><summary><h3>{e(f["q"])}</h3></summary><p>{e(f["a"])}'
         + (f' <a href="{e(f["link"]["href"])}">{e(f["link"]["label"])}</a>' if f.get("link") else "") + "</p></details>"
-        for f in D["faq"])
+        for f in answers())
     M = D["mission"]
     values = "".join(f'<li class="val">{icon(v["icon"], "ic val-ic")}<h3>{e(v["title"])}</h3><p>{e(v["text"])}</p></li>' for v in M["values"])
     ticker = "".join(f"<span>{e(t)}</span>" for t in H["ticker"])
@@ -476,7 +515,7 @@ def home():
 </section>"""
 
     faq_ld = {"@type": "FAQPage", "@id": ORIGIN + "/#faq", "mainEntity": [
-        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in D["faq"]]}
+        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in answers()]}
     page = {"@type": "WebPage", "@id": ORIGIN + "/#webpage", "url": ORIGIN + "/", "name": H["title"], "description": H["description"],
             "isPartOf": {"@id": ORIGIN + "/#website"}, "about": {"@id": ORIGIN + "/#org"}, "inLanguage": "en-GB",
             "primaryImageOfPage": {"@type": "ImageObject", "url": absu(S["og_image"])}}

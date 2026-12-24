@@ -1,0 +1,34 @@
+{
+ "_read_me": "What each planet on the homepage promotes. ONE promotion for each planet, shown on its card, with a yellow badge beside the planet. To promote the next thing: change the words, picture and link here, nothing else, then run python3 _home/build_home.py. To stop a promotion: set the planet to null and its normal card comes back. 'live': false = only the private test page /lab/home-planets/ shows them; true = the public homepage shows them. 'open' = the planet that is open when the page loads.",
+ "live": false,
+ "open": "education",
+ "promos": {
+  "education": {
+   "badge": "New course",
+   "title": "UK B1 English speaking test",
+   "text": "Practise speaking with instant feedback, then take a mock test with an AI examiner.",
+   "button": "Try free",
+   "href": "/lab/b1-speak/",
+   "img": "/assets/course-img/uk-b1-speaking.webp", "w": 960, "h": 720,
+   "img_alt": "A woman wearing headphones talks to her laptop",
+   "bubble": "Have you ever been to London?",
+   "also": [{"label": "Life in the UK test", "tag": "Free", "href": "/education/life-in-the-uk/"}],
+   "home_button": "All courses"
+  },
+  "robots": {
+   "_read_me": "by_country: the robot comes from 'robots' in _home/launches.json, so each visitor sees one sold where they live.",
+   "by_country": true,
+   "badge": "Robot pick",
+   "button": "See the robot",
+   "home_button": "Compare robots"
+  },
+  "shop": null,
+  "tv": null
+ },
+ "not_twice": ["Narwal Freo 20", "Learn something new"],
+ "_read_me_not_twice": "Banner slides at the top that leave while these promotions are on, so nothing is promoted twice.",
+ "answers": {
+  "What is Jaemi Education?": "Jaemi Education is our online learning space, live now in beta. Courses help you prepare for the Life in the UK test and the UK B1 English speaking test, and the knowledge hub has free guides.",
+  "How does Jaemi Space make money?": "In two ways. We sell some of our own online courses. We also use affiliate links: when you buy from a shop after clicking one of our links, the shop may pay us a small commission at no extra cost to you. We work through Amazon Associates, Awin and Impact, and every page discloses it."
+ }
+}

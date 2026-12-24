@@ -45,11 +45,11 @@
   }
   var spot = document.getElementById("robot-pick");
   if (spot) (function () {
-    var R = JSON.parse(spot.getAttribute("data-robots")), pick = R.picks[COUNTRY] || R.other, r = R.items[pick.robot], $ = function (s) { return spot.querySelector(s); };
-    var a = $(".slide-links a"), img = $("img"), DAY = 864e5;
+    var R = JSON.parse(spot.getAttribute("data-robots")), pick = R.picks[COUNTRY] || R.other, r = R.items[pick.robot], $ = function (s, r) { return (r && spot.querySelector('[data-r="' + r + '"]')) || spot.querySelector(s); };
+    var a = $(".slide-links a", "link"), img = $("img", "img"), DAY = 864e5;
     if (img.getAttribute("src") !== r.img) { img.src = r.img; img.alt = r.img_alt; }
-    $(".slide-title").textContent = r.title; $(".slide-body > p").textContent = r.text;
-    if (R.names[COUNTRY]) $(".slide-kicker").textContent = "Robot pick · " + R.names[COUNTRY];
+    $(".slide-title", "title").textContent = r.title; $(".slide-body > p", "text").textContent = r.text;
+    if (R.names[COUNTRY]) $(".slide-kicker", "kicker").textContent = "Robot pick · " + R.names[COUNTRY];
     a.href = pick.href || r.url;
     if (pick.href) { a.target = "_blank"; a.rel = "nofollow noopener"; a.textContent = "See it at " + pick.shop; }
     var price = function (text, shop, day, keep) {

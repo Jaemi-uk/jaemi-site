@@ -1,0 +1,37 @@
+{
+ "_read_me": "Every course on the Education home page, in order. Add one entry for each course: the page keeps the same row for 2, 6 or 20 courses. The subject buttons and 'Show all courses' appear by themselves from 6 courses on. 'can' = what the learner can do after the course. 'bubble' = a real question from the course, in English because the tests are in English. Only list courses that are ready: nothing here may say 'coming soon'.",
+ "subjects": {"english": ["英文", "English"], "uk-life": ["英國生活", "UK life"], "driving": ["駕駛", "Driving"], "ai": ["AI 同科技", "AI and tech"], "work": ["工作", "Work"], "school": ["升學", "School"]},
+ "courses": [
+  {
+   "id": "b1", "subject": "english", "new": true,
+   "name": ["英國 B1 英語口試", "UK B1 English speaking test"],
+   "tag": ["新課程", "New course"],
+   "can": ["聽得明考官嘅問題，用完整句子開口答。", "Understand the examiner’s questions and answer out loud in full sentences."],
+   "how": ["12 課練開口講，即時有評語，再同 AI 考官做模擬試。", "12 speaking lessons with instant feedback, then mock tests with an AI examiner."],
+   "url": {"zh": "/lab/b1-speak/", "en": "/lab/b1-speak/"},
+   "img": "/assets/course-img/uk-b1-speaking.webp",
+   "bubble": "Have you ever been to London?"
+  },
+  {
+   "id": "lituk", "subject": "uk-life",
+   "name": ["Life in the UK 考試", "Life in the UK test"],
+   "tag": ["免費課程", "Free course"],
+   "can": ["記得考試會問嘅英國歷史、傳統同法律。", "Remember the history, traditions and laws the test asks about."],
+   "how": ["10 個故事，每日一堂，每堂有小測同溫習。", "Ten stories, one a day, each with a quiz and review."],
+   "url": {"zh": "/education/zh/life-in-the-uk/", "en": "/education/life-in-the-uk/"},
+   "img": "/assets/course-img/life-in-the-uk.webp",
+   "bubble": "Who was the first Tudor king?", "bubble_at": "top"
+  }
+ ],
+ "_read_me_hub": "The Knowledge hub on the Education home page: one tile for each subject. New guides go inside a subject, so this block stays the same size.",
+ "hub": [
+  ["ai-and-tech", "🤖", ["AI 同科技", "AI and tech"], ["用 AI 學習、工作，兼避開騙案", "Use AI to learn and work, and stay safe online"]],
+  ["career-change", "🧭", ["轉行同職涯", "Careers"], ["揀方向、寫 CV、準備面試", "Choose a direction, write a CV, get ready for interviews"]],
+  ["english-tests", "🗣️", ["英文考試", "English tests"], ["揀啱考試，再計劃點樣練", "Pick the right test and plan your practice"]],
+  ["school-and-family", "🎒", ["升學同家庭", "School and family"], ["入學、考試同大學選擇", "Admissions, exams and university choices"]],
+  ["work-cards", "👷", ["工作證同牌照", "Work cards"], ["做某啲工作要考嘅證同牌", "The cards and licences some jobs ask for"]],
+  ["driving", "🚗", ["英國駕駛", "Driving in the UK"], ["由學牌到出國揸車", "From learning to drive to driving abroad"]],
+  ["settling-in-the-uk", "🏡", ["英國安居", "Settling in the UK"], ["簽證、永居同入籍", "Visas, settlement and citizenship"]],
+  ["school-and-family/grammar-school-finder", "🏫", ["英國文法學校助手", "UK Grammar School Helper"], ["搵學校、比較同計劃日期", "Find schools, compare them and plan the dates"]]
+ ]
+}
