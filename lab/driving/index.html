@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jamcat 學車記</title>
+<title>英國駕駛理論試 · Jamcat 學車記</title>
+<meta name="description" content="UK driving theory test, told as a story: Jamcat Learns to Drive covers the car theory test in Great Britain (England, Scotland and Wales), in Traditional Chinese and English.">
+<meta property="og:title" content="UK driving theory test · Jamcat Learns to Drive">
+<meta property="og:description" content="A story course for the car theory test in Great Britain (England, Scotland and Wales). Comic scenes, hazard drills, key English words and a realistic mock test.">
 <meta name="claude:search" content="A sample episode of a story-led driving theory course for Great Britain (England, Scotland and Wales). A robot cat called Jamcat gets a provisional licence and takes a first lesson, told in comic panels in Traditional Chinese, Simplified Chinese or English, with a hazard-spotting drill, key English road words and a quiz. White pages with navy text, like a children's comic crossed with a study app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
@@ -254,10 +257,10 @@ const RCUI={h:['🎥 真實路面個案','','🎥 On a real road'],p:['真實行
 const FREE=2; /* episodes 1..FREE are free */
 const PRICE='£14.99';
 const C={
- brand:['Jamcat 學車記','','Jamcat Learns to Drive'],
- heroK:['大不列顛駕駛理論試 · 故事課','','Great Britain driving theory · story course'],
+ brand:['英國駕駛理論試 · Jamcat 學車記','','UK driving theory test · Jamcat Learns to Drive'],
+ heroK:['英國駕駛理論試 · 故事課','','UK driving theory test · story course'],
  heroT:['跟 Jamcat 學車，<br>一路睇故事一路識規則。','','Learn to drive with Jamcat.<br>Every rule, told as a story.'],
- heroP:['唔係死背題庫。每集一個場景：迴旋處、斑馬線、落雨夜……Jamcat 犯錯，你學識。每集有漫畫、危險感知練習、英文關鍵字同小測。真試只有英文，所以每條規則都有英文對照。','','No cramming from a question bank. Each episode is one trip: a roundabout, a school run, a rainy night. Jamcat makes the mistakes so you don\'t. Every episode has comic scenes, a hazard perception drill, key English words and a quiz.'],
+ heroP:['唔係死背題庫。每集一個場景：迴旋處、斑馬線、落雨夜……Jamcat 犯錯，你學識。每集有漫畫、危險感知練習、英文關鍵字同小測。真試只有英文，所以每條規則都有英文對照。課程教嘅係大不列顛（英格蘭、蘇格蘭、威爾斯）嘅私家車理論試。','','No cramming from a question bank. Each episode is one trip: a roundabout, a school run, a rainy night. Jamcat makes the mistakes so you don\'t. Every episode has comic scenes, a hazard perception drill, key English words and a quiz. It covers the car theory test in Great Britain (England, Scotland and Wales).'],
  start:['由第 1 集開始','','Start Episode 1'],
  stats:[['15 分鐘','','15 min'],['一集','','per episode'],['50 題','','50 questions'],['理論試題數','','in the real test'],['43 分','','43 marks'],['合格線','','to pass']],
  eps:['集數','','Episodes'],
@@ -487,7 +490,7 @@ const drillDone=(i,sc)=>{const r=PR.eps[i]=PR.eps[i]||{};r.d=Math.max(r.d||0,sc)
 const route=()=>{clearInterval(drillTimer);const m=location.hash.match(/^#ep(\d+)$/),i=m?+m[1]-1:-1;cur=(i>=0&&i<EPS.length)?i:-1;
  document.documentElement.lang=L==='en'?'en':'zh-Hant-HK';
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
- $('brand').textContent=L==='en'?'Driving theory':'學車理論試';{const x=$('exitb');if(x){x.hidden=cur<0;$('exitt').textContent=L==='en'?'Exit':'離開';x.setAttribute('aria-label',L==='en'?'Exit to course home':'離開，返課程主頁')}}document.title=y_(C.brand)+(cur>=0?' · '+y_(C.epN(cur+1)):'');
+ $('brand').textContent=L==='en'?'UK Driving theory':'英國駕駛理論';{const x=$('exitb');if(x){x.hidden=cur<0;$('exitt').textContent=L==='en'?'Exit':'離開';x.setAttribute('aria-label',L==='en'?'Exit to course home':'離開，返課程主頁')}}document.title=y_(C.brand)+(cur>=0?' · '+y_(C.epN(cur+1)):'');
  $('app').innerHTML=cur<0?home():unlocked(cur)?ep(cur):PAID&&EPS[cur].paid?ownc(cur):lock(cur);
  if(cur>=0&&unlocked(cur)){idle();$('dgo').onclick=run;rcInit();if(!EPS[cur].paid)seen(cur)}
  const o=$('own');if(o)o.onclick=()=>{OWN=true;put('own',true);route()};
