@@ -13,6 +13,8 @@ import copy, html, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(os.path.join(HERE, "launches.json"), encoding="utf-8"))
 C = L["courses"]
+ROBOT = L["robot"]
+MISSION = L["mission"]
 
 
 def e(s):
@@ -34,11 +36,26 @@ def joined(items, word):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {word} " + items[-1]
 
 
+def everywhere(node, old, new):
+    """Replace words in every text of the homepage data. Returns (data, how many were changed)."""
+    if isinstance(node, str):
+        return node.replace(old, new), node.count(old)
+    if isinstance(node, list):
+        got = [everywhere(x, old, new) for x in node]
+        return [g[0] for g in got], sum(g[1] for g in got)
+    if isinstance(node, dict):
+        got = {k: everywhere(v, old, new) for k, v in node.items()}
+        return {k: g[0] for k, g in got.items()}, sum(g[1] for g in got.values())
+    return node, 0
+
+
 # ---------------------------------------------------------------- homepage
 def home_data(D, ids):
     if not ids:
         return D
-    D = copy.deepcopy(D)
+    D, n = everywhere(copy.deepcopy(D), MISSION["old"], MISSION["new"])
+    if n != 2:
+        raise SystemExit(f"launches: the mission line should be on the homepage and the About page, found {n}")
     names = joined(["the Life in the UK test"] + [C[i]["en"]["inline"] for i in ids], "and")
 
     def slide(i):
@@ -48,7 +65,8 @@ def home_data(D, ids):
                 "photos": [{"src": c["img"], "w": 960, "h": 720, "alt": c["img_alt"], "wide": True}]}
 
     # New course, robots, new course, robots, TV: courses lead, but the banner never becomes education only.
-    rest = [f for f in D["featured"] if f.get("title") != "Learn something new"]
+    # The robot in the "New at Jaemi Space" row leaves the banner, so the two never show the same robot.
+    rest = [f for f in D["featured"] if f.get("title") not in ("Learn something new", ROBOT["name"])]
     out = []
     new = [slide(i) for i in ids]
     while new or rest:
@@ -72,16 +90,15 @@ def home_data(D, ids):
                       "clicking one of our links, the shop may pay us a small commission at no extra cost to you. We work through "
                       "Amazon Associates, Awin and Impact, and every page discloses it.")
     at = next(n for n, f in enumerate(D["faq"]) if f["q"] == "What is Jaemi Education?") + 1
-    free = "; ".join(f"{C[i]['en']['name']}: {C[i]['en']['free'][0].lower()}{C[i]['en']['free'][1:]}" for i in ids)
     D["faq"].insert(at, {"q": "Are the courses free?", "a":
-        f"You can start every course free. The Life in the UK course is free all the way through with a free account. In our new courses, the first two parts are free ({free}). "
-        "The rest is a one-off payment, not a subscription.",
+        "You can start every course free and see if it suits you. Some courses are free all the way through. "
+        "If a course has a price, its page shows it before you decide.",
         "link": {"label": "See all courses", "href": "/education/#course"}})
 
     J = D["jamcat"]
     J["chips"] = ["Which robot should I buy?", "Which courses do you have?", "What is Jaemi TV?", "How do I contact you?"]
-    J["extra"] = [[r"\bb1\b|speaking|english|trinity|gese|英文|英語|口試", ["🗣️ " + C["b1"]["en"]["short"] + " " + C["b1"]["en"]["free"] + ".", [["Try lesson 1", C["b1"]["url"]["en"]]]]],
-                  [r"driv|theory|hazard|highway|licen[cs]e|learner|學車|駕駛|車牌", ["🚗 " + C["driving"]["en"]["short"] + " " + C["driving"]["en"]["free"] + ".", [["Try episode 1", C["driving"]["url"]["en"]]]]]]
+    J["extra"] = [[r"\bb1\b|speaking|english|trinity|gese|英文|英語|口試", ["🗣️ " + C["b1"]["en"]["short"], [["Try free", C["b1"]["url"]["en"]]]]],
+                  [r"driv|theory|hazard|highway|licen[cs]e|learner|學車|駕駛|車牌", ["🚗 " + C["driving"]["en"]["short"], [["Try free", C["driving"]["url"]["en"]]]]]]
     J["extra"] = [x for x, i in zip(J["extra"], ("b1", "driving")) if i in ids] + [
         [r"which courses|courses?\b|課程", [f"🎓 Jaemi Education has courses for {names}. You can start each one free.",
          [[C[i]["en"]["name"], C[i]["url"]["en"]] for i in ids] + [["Life in the UK test", "/education/life-in-the-uk/"]]]]]
@@ -90,31 +107,30 @@ def home_data(D, ids):
 
 
 def new_section(ids, icon):
-    """Cards under the banner. Courses first, then a robots card, so the page still shows the whole of Jaemi Space."""
+    """The newest things from the whole of Jaemi Space. The robot sits between the courses, so the row never looks like a course list."""
     if not ids:
         return ""
 
     def card(href, accent, img, alt, tag, name, points, cta, w=960, h=720, cls=""):
         li = "".join(f"<li>{icon('check', 'ic ic-sm')}{e(p)}</li>" for p in points)
         return (f'<li><a class="newcard" href="{e(href)}" style="--accent:var(--{e(accent)})"><span class="newcard-pic {cls}"><img src="{e(img)}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></span>'
-                f'<span class="newcard-tag">{e(tag)}</span><h3>{e(name)}</h3><ul>{li}</ul><span class="newcard-go">{e(cta)}{icon("arrow", "ic ic-sm")}</span></a></li>')
+                f'<span class="newcard-tag{" new" if tag == "New course" else ""}">{e(tag)}</span><h3>{e(name)}</h3><ul>{li}</ul><span class="newcard-go">{e(cta)}{icon("arrow", "ic ic-sm")}</span></a></li>')
 
-    cards = ""
-    for i in ids:
-        t = C[i]["en"]
-        cards += card(C[i]["url"]["en"], C[i]["accent"], C[i]["img"], C[i]["img_alt"], t["tag"], t["name"], t["points"][:2] + [t["free"]], t["cta"])
+    cards = [card(C[i]["url"]["en"], C[i]["accent"], C[i]["img"], C[i]["img_alt"], C[i]["en"]["tag"], C[i]["en"]["name"], C[i]["en"]["points"], C[i]["en"]["cta"])
+             for i in ids]
     if len(ids) == 1:
-        cards += card("/education/life-in-the-uk/", "violet", "/education/og.png", "Jaemi Education", "Free course", "Life in the UK test",
-                      ["10 story lessons", "Quizzes and review", "Free all the way through"], "Start lesson 1", 1200, 630)
-    cards += card("/robots/guides/robot-deals/", "cyan", "/assets/home-img/vac-narwal.webp", "Robot vacuum and mop with its base station", "Robot Guide", "Robot deals this week",
-                  ["Prices from named shops", "Vacuums, pets and more", "See your own market"], "See robot deals", 600, 600, "fit")
+        cards.append(card("/education/life-in-the-uk/", "violet", "/education/og.png", "Jaemi Education", "Free course", "Life in the UK test",
+                          ["10 story lessons", "Quizzes and review", "Free all the way through"], "Try free", 1200, 630))
+    r = ROBOT
+    cards.insert(1, card(r["url"], r["accent"], r["img"], r["img_alt"], r["tag"], r["name"], r["points"], r["cta"], r["w"], r["h"], "fit"))
     note = "Our courses are independent study material, not affiliated with " + joined([C[i]["body"] for i in ids], "or") + "."
     return f"""
 <section class="sec sec-new" id="new" aria-labelledby="new-h">
   <div class="wrap">
     <span class="kicker">Just in</span>
     <h2 id="new-h" class="sec-title">New at Jaemi Space</h2>
-    <ul class="newgrid">{cards}</ul>
+    <p class="newlead">The latest from every part of Jaemi Space.</p>
+    <ul class="newgrid">{"".join(cards)}</ul>
     <p class="newnote">{e(note)}</p>
   </div>
 </section>
@@ -157,6 +173,9 @@ def education_page(h, lang, ids):
                    f'  <a class="cta" href="{e(c["url"][lang])}" tabindex="-1">{two(e(c["zh"]["cta"]), e(c["en"]["cta"]))}<span aria-hidden="true">→</span></a>\n'
                    f' </div><div class="art"><img class="lpic" src="{e(c["img"])}" alt="{e(c["img_alt"])}" width="960" height="720" loading="lazy" decoding="async"></div></div></div>\n\n')
     lituk = h[a:b].replace("2 / 3", f"{total} / {total}")
+    lituk = swap(lituk, "每日一堂，10 日完成。全部免費：頭 2 堂即刻睇，之後免費登記就上晒。", "每日一堂，10 日完成。")
+    lituk = swap(lituk, "One lesson a day, finished in ten days. It’s all free: start lessons 1 and 2 now, then sign up free for the rest.", "One lesson a day, finished in ten days.")
+    lituk = swap(lituk, two("免費開始第 1 堂", "Start lesson 1 free"), two("免費試", "Try free"))
     # the "Six wives" slide promoted the same course a second time: its place goes to the new courses
     h = h[:a] + slides + lituk + h[end:]
     h = swap(h, 'aria-label="1 / 3"', f'aria-label="1 / {total}"')
@@ -165,18 +184,58 @@ def education_page(h, lang, ids):
     for i in ids:
         c = C[i]
         cards += (f'<a class="course" href="{e(c["url"][lang])}"><div class="cthumb lthumb"><img src="{e(c["img"])}" alt="" width="960" height="720" loading="lazy" decoding="async"></div><div>\n'
-                  f' <div class="t">{two(e(c["zh"]["name"]), e(c["en"]["name"]))}<span class="pill">{two(e(c["zh"]["tag"]), e(c["en"]["tag"]))}</span></div>\n'
+                  f' <div class="t">{two(e(c["zh"]["name"]), e(c["en"]["name"]))}<span class="pill new">{two(e(c["zh"]["tag"]), e(c["en"]["tag"]))}</span></div>\n'
                   f' <div class="d">{two(e(c["zh"]["short"]), e(c["en"]["short"]))}</div>\n'
-                  f' <div class="chips"><span class="lfree" data-l="zh">{e(c["zh"]["free"])}</span><span class="lfree" data-l="en">{e(c["en"]["free"])}</span>{two("一次過付款，唔係月費", "One-off payment, no subscription")}</div>\n'
+                  f' <div class="chips">{"".join(two(e(z), e(x)) for z, x in zip(c["zh"]["points"], c["en"]["points"]))}</div>\n'
                   f' <small class="lnote">{two(e(c["zh"]["note"]), e(c["en"]["note"]))}</small>\n'
                   f'</div><div class="go">{two("免費試 →", "Try free →")}</div></a>\n')
     first = f'<a class="course" href="{root}life-in-the-uk/">'
     h = swap(h, first, cards + first)
+    # Life in the UK: same picture, card and button size as the new courses, and the same words on the button
+    h = swap(h, first + '<div class="cthumb">', first + '<div class="cthumb lthumb">')
+    h = swap(h, '<span class="pill">' + two("全部免費", "All free"), '<span class="pill">' + two("免費課程", "Free course"))
+    h = swap(h, "每堂有小測同溫習。先試頭兩堂，免費登記後可以上埋其餘課堂。", "每堂有小測同溫習。")
+    h = swap(h, "with quizzes and review. Try the first two lessons, then register free for the rest.", "with quizzes and review.")
+    h = swap(h, '</div>\n</div><div class="go">' + two("開始 →", "Start →"), '</div>\n <small class="lnote">'
+             + two("獨立編寫嘅學習材料，同英國政府冇關係。", "Independent study material, not affiliated with the UK Government.")
+             + '</small>\n</div><div class="go">' + two("免費試 →", "Try free →"))
     css = (".lpic{display:block;width:min(100%,400px);height:auto;border-radius:22px;box-shadow:0 20px 40px rgba(0,0,0,.35)}"
-           ".course+.course{margin-top:14px}.lthumb{width:156px;height:117px}.lthumb img{width:100%;height:100%;object-fit:cover}.chips .lfree{background:var(--mintb);color:#0A6B5B}"
+           ".course+.course{margin-top:14px}.course .lthumb{width:176px;height:132px}.lthumb img{width:100%;height:100%;object-fit:cover}.course .lthumb svg{width:104px;height:104px}"
+           ".course .go{min-width:136px}.course .t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.course .pill{margin-left:0}.member .cta{justify-content:center}.pill.new{background:#FFD400;color:#0B1A4A;font-size:13px;padding:4px 12px}"
            ".lnote{display:block;margin-top:8px;color:var(--faint);font-size:12.5px}"
-           "@media(max-width:820px){.lpic{width:min(100%,250px);margin-bottom:8px}.lthumb{width:100%;height:auto;aspect-ratio:4/3}}")
+           ".gsec{grid-template-columns:repeat(3,1fr)}"
+           "details.vote{border:0;padding:0;margin:14px 0 0;background:none}.vote>summary{display:inline-flex;align-items:center;min-height:44px;padding:0;color:#0B8F79;font-weight:700;list-style:none}"
+           ".vote>summary::-webkit-details-marker{display:none}.vote .next{margin-top:6px}"
+           "@media(min-width:821px){.course{min-height:226px}}@media(min-width:1100px){.course{min-height:200px}}"
+           "@media(max-width:900px){.gsec{grid-template-columns:repeat(2,1fr)}}"
+           "@media(max-width:820px){.lpic{width:min(100%,250px);margin-bottom:8px}.course .lthumb{width:100%;height:auto;aspect-ratio:4/3}.course .lthumb svg{width:46%;height:auto}}"
+           "@media(max-width:560px){.gsec{grid-template-columns:1fr}}")
     h = h.replace("</style>", css + "</style>", 1)
+    # mission: one idea that is true for every course, no steps for a single course
+    a = h.index("<h2>" + two("Life in the UK 課程點樣學", "How the Life in the UK course works")); b = h.index('<div class="next" id="next-course">')
+    h = h[:a] + h[b:]
+    for old, new in ((two("將複雜嘅嘢，<br>講得清楚，用得着。", "Make knowledge clear<br>and useful."), two("學得明，學得開心，<br>用得着。", "Make learning clear,<br>fun and useful.")),
+                     (two("將資料拆成清楚步驟，配埋例子、工具同可信來源，幫你由睇得明去到做得到。學習可以為升學、工作，亦可以純粹想識多啲。",
+                          "We turn information into clear steps, examples and useful tools, backed by reliable sources. Learn for education, work or the pleasure of understanding more."),
+                      two("每個課程都係咁：將大題目拆成短步驟，用日常說話講清楚，邊學邊練，學完用得出。內容都有對照可信來源。",
+                          "Every course works the same way. We break a big subject into short steps, explain it in plain words and let you practise as you go. The facts are checked against reliable sources.")),
+                     (two("搵資料", "Find information"), two("學", "Learn")), (two("先查可信來源", "Check reliable sources"), two("短步驟，講得清楚", "Short, clear steps")),
+                     (two("逐步學", "Learn step by step"), two("練", "Practise")), (two("例子、工具、練習", "Examples, tools and practice"), two("邊學邊練", "Try it as you go")),
+                     (two("用得出", "Put it into practice"), two("用", "Use it")), (two("知道下一步點行", "Know your next step"), two("考試、工作、生活", "In tests, work and life"))):
+        h = swap(h, old, new)
+    # the first picture was a tangle ("find information"); it now shows an open book
+    a = h.index("<svg", h.index('<div class="nd">')); b = h.index("</svg>", a) + 6
+    h = h[:a] + ('<svg viewBox="0 0 64 64"><path d="M32 18C26 13 17 12 8 14v36c9-2 18-1 24 4 6-5 15-6 24-4V14c-9-2-18-1-24 4z" fill="#fff" stroke="#1C3A78" stroke-width="3" stroke-linejoin="round"/>'
+                 '<path d="M32 18v36" stroke="#1C3A78" stroke-width="3"/><path d="M15 23c4-.5 7 0 10 1.5M15 31c4-.5 7 0 10 1.5M39 24.5c3-1.5 6-2 10-1.5M39 32.5c3-1.5 6-2 10-1.5" stroke="#0FA88D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>') + h[b:]
+    # course vote: opens from the text link under the courses, no separate box further down
+    a = h.index('<div class="next" id="next-course">'); b = h.index('<section class="member"')
+    box = swap(h[a:b].rstrip(), '<div class="next" id="next-course">', '<div class="next">')
+    box = swap(box, ' <b>' + two("下一個課程，你話事", "You choose our next course") + '</b>\n', "")
+    h = h[:a] + h[b:]
+    h = swap(h, '<a class="gall" href="#next-course">' + two("投票揀下一個課程 →", "Vote for the next course →") + '</a>',
+             '<details class="vote" id="next-course"><summary>' + two("投票揀下一個課程 →", "Vote for the next course →") + "</summary>\n" + box + "\n</details>")
+    h = swap(h, "</body>", '<script>(function(){var d=document.getElementById("next-course");function o(){if(location.hash==="#next-course"){d.open=true;d.scrollIntoView({block:"center"})}}'
+             'addEventListener("hashchange",o);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href="#next-course"]\');if(a){d.open=true}});o()})()</script>\n</body>')
     # course vote: built courses leave the list
     if "driving" in ids:
         i0 = h.index('  <button type="button" aria-pressed="false" data-v="driving">'); i1 = h.index("</button>\n", i0) + len("</button>\n")
@@ -185,23 +244,30 @@ def education_page(h, lang, ids):
         h = swap(h, 'data-v="english"', 'data-v="english-b2"')
         h = swap(h, two("英文 B1／B2 考試", "English B1/B2 test"), two("英文 B2 考試", "English B2 test"))
     # answers that stop being true once a paid course opens (page and its FAQ data)
-    free_en = "You can start every course free. The Life in the UK course is free all the way through with a free Jaemi account. In our newer courses, the first two parts are free and the rest is a one-off payment, not a subscription."
-    free_zh = "每個課程都可以免費開始。Life in the UK 課程全部免費，登記免費 Jaemi 帳戶就可以上晒。新課程頭兩課（集）免費，其餘係一次過付款，唔係月費。"
-    en1 = "Our current courses are free. The first lessons of each course need no sign-up, and a free Jaemi membership unlocks courses."
-    zh1 = "而家嘅課程全部免費。每個課程頭幾堂唔使登記就睇得，加入免費 Jaemi 會員就可以解鎖課程。"
-    en2 = "The current Life in the UK course uses stories, memory hooks, quizzes and spaced review, on phone, tablet or computer."
-    zh2 = "現有 Life in the UK 課程用故事、口訣、小測同分日溫習，手機、平板同電腦都用得。"
-    en3 = "It unlocks courses and remembers where you are, on any device."
-    zh3 = "解鎖課程，換機都記得你讀到邊。"
-    for old, new in ((en1, free_en), (zh1, free_zh),
-                     (en2, "Some are taught as stories with quizzes, others by speaking out loud. They work on phone, tablet and computer."),
-                     (zh2, "有啲用故事同小測，有啲要你開口練。手機、平板同電腦都用得。"),
-                     (en3, "It opens the rest of the free Life in the UK course and remembers where you are, on any device."),
-                     (zh3, "可以上埋免費 Life in the UK 課程其餘課堂，換機都記得你讀到邊。")):
+    answers = (
+        ("Our current courses are free. The first lessons of each course need no sign-up, and a free Jaemi membership unlocks courses.",
+         "You can start every course free. Some are free all the way through. If a course has a price, its page shows it before you decide."),
+        ("而家嘅課程全部免費。每個課程頭幾堂唔使登記就睇得，加入免費 Jaemi 會員就可以解鎖課程。",
+         "每個課程都可以免費開始，有啲由頭到尾都免費。如果課程要收費，課程頁會先列明價錢，你睇清楚先決定。"),
+        ("The current Life in the UK course uses stories, memory hooks, quizzes and spaced review, on phone, tablet or computer.",
+         "You learn in short lessons, practise as you go and check yourself with quizzes or mock tests, on phone, tablet or computer."),
+        ("現有 Life in the UK 課程用故事、口訣、小測同分日溫習，手機、平板同電腦都用得。", "每課都唔長，邊學邊練，再用小測或者模擬試試下自己，手機、平板同電腦都用得。"),
+        ("We help you remember what the exam covers through stories and memory hooks, then lock it in with quizzes and reviews.",
+         "We explain what the test covers, give you plenty of practice and show you what to work on next."),
+        ("我哋用故事同記憶法幫你記住要考嘅內容，再用小測同溫習鞏固。", "我哋講清楚考試考乜，俾你多啲練習，再話你知下一步要加強邊度。"),
+        ("It unlocks courses and remembers where you are, on any device.", "It keeps your courses in one place and remembers where you are, on any device."),
+        ("解鎖課程，換機都記得你讀到邊。", "課程集中喺一個地方，換機都記得你讀到邊。"),
+        ("Vote above and tell us which course you want next.", "Choose “Vote for the next course” under the course list."),
+        ("喺上面「下一個課程」投票話我哋知你想讀咩。", "撳課程下面嘅「投票揀下一個課程」話我哋知。"))
+    for old, new in answers:
         if old not in h:
             raise SystemExit(f"launches: answer not found: {old[:60]}")
         h = h.replace(old, new)
-    h = swap(h, two("解鎖課程", "Unlock courses"), two("解鎖 Life in the UK 免費課程其餘課堂", "Unlock the rest of the free Life in the UK course"))
+    # membership: about the account, not about one course
+    h = swap(h, two("解鎖課程", "Unlock courses"), two("所有課程集中喺一個地方", "All your courses in one place"))
+    join = "%2Feducation%2Fzh%2F" if zh else "%2Feducation%2F"
+    h = swap(h, join + "life-in-the-uk%2F", join, h.count(join + "life-in-the-uk%2F"))
+    h = swap(h, f'<a data-acct="member" class="cta" href="{root}life-in-the-uk/">', f'<a data-acct="member" class="cta" href="/member/{"zh/" if zh else ""}courses/">')
     # footer list
     foot = f'  <li><a href="{root}life-in-the-uk/">Life in the UK'
     h = swap(h, foot, "".join(f'  <li><a href="{e(C[i]["url"][lang])}">{two(e(C[i]["zh"]["name"]), e(C[i]["en"]["name"]))}</a></li>\n' for i in ids) + foot)
@@ -212,7 +278,7 @@ def education_page(h, lang, ids):
 def guide_page(h, lang, cid):
     c, t = C[cid], C[cid][lang]
     card = (f'<aside class="lcard" aria-label="{e(t["name"])}"><img src="{e(c["img"])}" alt="" width="960" height="720" loading="lazy" decoding="async"><div><small>{e(t["tag"])}</small><b>{e(t["name"])}</b>'
-            f'<p>{e(t["guide"])}{"" if lang == "zh" else " "}{e(t["free"])}{"。" if lang == "zh" else "."}</p><a href="{e(c["url"][lang])}">{e(t["cta"])} <span aria-hidden="true">→</span></a><i>{e(t["note"])}</i></div></aside>')
+            f'<p>{e(t["guide"])}</p><a href="{e(c["url"][lang])}">{e(t["cta"])} <span aria-hidden="true">→</span></a><i>{e(t["note"])}</i></div></aside>')
     css = (".lcard{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:center;margin:34px 0;padding:16px;border:2px solid var(--mint);border-radius:22px;background:#F6FCF9}"
            ".lcard img{width:100%;height:auto;border-radius:14px;display:block;margin:0}.lcard small{font:800 12px var(--body);color:var(--mint)}.lcard b{display:block;font:800 21px/1.25 var(--disp);color:var(--navy);margin:2px 0 4px}"
            ".lcard p{margin:0 0 12px;color:var(--muted)}.lcard a{display:inline-flex;gap:8px;align-items:center;min-height:46px;padding:10px 18px;border-radius:14px;background:var(--mint);color:#fff;font-weight:800;text-decoration:none}"

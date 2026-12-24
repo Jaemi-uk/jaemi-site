@@ -12,7 +12,7 @@ import build_home as B, launches as L
 
 IDS = L.L["order"]
 TABS = [("/lab/launch/", "Homepage"), ("/lab/launch/education/", "Education"), ("/lab/launch/education/zh/", "Education 中文"),
-        ("/lab/launch/guide-driving/", "Driving guide"), ("/lab/launch/guide-b1/", "English guide 中文")]
+        ("/lab/launch/guide-driving/", "Sample guide: driving"), ("/lab/launch/guide-b1/", "Sample guide: B1 中文")]
 SWAPS = {"/": "/lab/launch/", "/education/": "/lab/launch/education/", "/education/zh/": "/lab/launch/education/zh/",
          "/education/#course": "/lab/launch/education/#course", "/education/topics/driving/theory-test/": "/lab/launch/guide-driving/",
          "/education/zh/topics/english-tests/b1-vs-b2-english/": "/lab/launch/guide-b1/"}
@@ -27,7 +27,7 @@ def preview(h, path):
     tabs = "".join(f'<a href="{p}"{" aria-current=page" if p == path else ""}>{t}</a>' for p, t in TABS)
     bar = ('<style>.uatb{background:#FFD400;color:#111;font:700 14px/1.3 Inter,system-ui,sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;justify-content:center}'
            '.uatb a{color:#111;padding:9px 11px;border-radius:999px;text-decoration:none}.uatb a:hover{background:#ffe768}.uatb a[aria-current]{background:#111;color:#FFD400}.uatb b{margin-right:6px}</style>'
-           f'<nav class="uatb" aria-label="Test preview"><b>Test preview, not public</b>{tabs}</nav>')
+           f'<nav class="uatb" aria-label="Test preview"><b>For review only. Visitors never see this yellow bar.</b>{tabs}</nav>')
     return re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + bar, h, count=1)
 
 

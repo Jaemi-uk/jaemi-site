@@ -1,10 +1,16 @@
 {
- "_read_me": "Course launches: the one place for how new courses are promoted on the homepage, Education home and guides. live:false = shown only in the unlisted preview at /lab/launch/. To launch a course: set its public addresses here, set live:true, then follow _home/LAUNCH.md. No prices here: the course basket shows the price, so nothing goes out of date.",
- "order": ["b1", "driving"],
+ "_read_me": "Course launches: the one place for how new courses are promoted on the homepage, Education home and guides. live:false = shown only in the unlisted preview at /lab/launch/. To launch a course: set its public addresses here, set live:true, then follow _home/LAUNCH.md. No prices and no 'lessons 1 and 2 free' here: the promotion only says 'Try free', the course page explains the rest. No prices the course basket shows the price, so nothing goes out of date.",
+ "order": [
+  "b1",
+  "driving"
+ ],
  "courses": {
   "b1": {
    "live": false,
-   "url": {"en": "/lab/b1-speak/", "zh": "/lab/b1-speak/"},
+   "url": {
+    "en": "/lab/b1-speak/",
+    "zh": "/lab/b1-speak/"
+   },
    "accent": "green",
    "body": "Trinity College London",
    "img": "/assets/home-img/course-b1.webp",
@@ -16,9 +22,12 @@
     "kicker": "New course · B1 English speaking",
     "title": "Speak up. Get ready for B1.",
     "text": "Hear the question, answer out loud and see straight away what to improve. 12 lessons for Trinity GESE Grade 5, then a mock test with an AI examiner.",
-    "points": ["12 lessons, about 10 minutes each", "Instant feedback on what you say", "Mock tests with an AI examiner"],
-    "free": "Lessons 1 and 2 free",
-    "cta": "Try lesson 1 free",
+    "points": [
+     "12 short lessons",
+     "Instant feedback on your answers",
+     "AI mock tests"
+    ],
+    "cta": "Try free",
     "short": "12 short speaking lessons for Trinity GESE Grade 5. Answer out loud, get feedback straight away, then take a mock test with an AI examiner.",
     "guide": "Practise the questions examiners ask, out loud, with instant feedback.",
     "note": "Independent study material, not affiliated with Trinity College London."
@@ -29,9 +38,12 @@
     "kicker": "新課程 · B1 英語口試",
     "title": "開口練，準備好考 B1",
     "text": "聽考官問，開口答，即刻知道邊度可以講得更好。12 課跟 Trinity GESE Grade 5，最後同 AI 考官做模擬試。",
-    "points": ["12 課，每課約 10 分鐘", "講完即刻有評語", "AI 考官模擬試"],
-    "free": "第 1、2 課免費",
-    "cta": "免費試第 1 課",
+    "points": [
+     "12 課，每課約 10 分鐘",
+     "講完即刻有評語",
+     "AI 考官模擬試"
+    ],
+    "cta": "免費試",
     "short": "跟 Trinity GESE Grade 5 編排嘅 12 課口試練習。開口答，即刻有評語，再同 AI 考官做模擬試。",
     "guide": "開口練考官會問嘅問題，講完即刻有評語。",
     "note": "獨立編寫嘅學習材料，同 Trinity College London 冇關係。"
@@ -39,7 +51,10 @@
   },
   "driving": {
    "live": false,
-   "url": {"en": "/lab/driving/", "zh": "/lab/driving/"},
+   "url": {
+    "en": "/lab/driving/",
+    "zh": "/lab/driving/"
+   },
    "accent": "yellow",
    "body": "DVSA",
    "img": "/assets/home-img/course-driving.webp",
@@ -51,9 +66,12 @@
     "kicker": "New course · Driving theory test",
     "title": "Learn the road with Jamcat",
     "text": "Jamcat makes the mistakes so you don't have to. 12 picture-story episodes for the car theory test in Great Britain, with hazard practice and quizzes.",
-    "points": ["12 picture-story episodes", "Hazard spotting and quizzes", "A timed mock theory test"],
-    "free": "Episodes 1 and 2 free",
-    "cta": "Try episode 1 free",
+    "points": [
+     "12 picture-story episodes",
+     "Hazard spotting and quizzes",
+     "A timed mock theory test"
+    ],
+    "cta": "Try free",
     "short": "12 picture-story episodes for the car theory test in Great Britain, with hazard spotting, quizzes and a timed mock test.",
     "guide": "Learn the rules through picture stories, then try a timed mock theory test.",
     "note": "Independent study material, not affiliated with DVSA."
@@ -64,9 +82,12 @@
     "kicker": "新課程 · 駕駛理論試",
     "title": "跟 Jamcat 學識睇路",
     "text": "Jamcat 犯錯，你學識。12 集漫畫故事，跟大不列顛私家車理論試編排，仲有危險感知練習同小測。",
-    "points": ["12 集漫畫故事", "危險感知同小測", "計時模擬理論試"],
-    "free": "第 1、2 集免費",
-    "cta": "免費睇第 1 集",
+    "points": [
+     "12 集漫畫故事",
+     "危險感知同小測",
+     "計時模擬理論試"
+    ],
+    "cta": "免費試",
     "short": "12 集漫畫故事，準備大不列顛私家車理論試，有危險感知練習、小測同計時模擬試。",
     "guide": "睇漫畫故事學識規則，再試計時模擬理論試。",
     "note": "獨立編寫嘅學習材料，同 DVSA 冇關係。"
@@ -74,7 +95,42 @@
   }
  },
  "guides": {
-  "b1": ["english-tests/b1-vs-b2-english", "english-tests/english-for-settlement", "english-tests/choose-the-right-english-test", "english-tests/trinity-b1-topic-form-five-points", "english-tests/book-approved-selt-uk", "settling-in-the-uk/bno-settlement", "settling-in-the-uk/british-citizenship"],
-  "driving": ["driving/theory-test", "driving/hazard-perception", "driving/private-driving-practice-with-family", "driving/book-practical-driving-test-gb"]
+  "b1": [
+   "english-tests/b1-vs-b2-english",
+   "english-tests/english-for-settlement",
+   "english-tests/choose-the-right-english-test",
+   "english-tests/trinity-b1-topic-form-five-points",
+   "english-tests/book-approved-selt-uk",
+   "settling-in-the-uk/bno-settlement",
+   "settling-in-the-uk/british-citizenship"
+  ],
+  "driving": [
+   "driving/theory-test",
+   "driving/hazard-perception",
+   "driving/private-driving-practice-with-family",
+   "driving/book-practical-driving-test-gb"
+  ]
+ },
+ "robot": {
+  "_read_me": "The one robot in the New at Jaemi Space row. Always one real robot with its own page in the Robot Guide, never a general deals card. Change it when a newer pick is ready. No prices: its page shows today's price.",
+  "name": "Narwal Freo 20",
+  "tag": "Robot pick",
+  "url": "/robots/narwal-freo-20/",
+  "img": "/assets/home-img/vac-narwal.webp",
+  "w": 600,
+  "h": 600,
+  "img_alt": "Narwal Freo 20 robot vacuum and mop with its base station",
+  "accent": "cyan",
+  "points": [
+   "Vacuums and mops in one go",
+   "Rinses its mop while it cleans",
+   "Tangle-free brushes for pet hair"
+  ],
+  "cta": "See prices and specs"
+ },
+ "mission": {
+  "_read_me": "Replaces the old mission line on the homepage and About page at launch, so it matches 'Making the future fun'.",
+  "old": "Bring the future closer to everyone.",
+  "new": "Make the future fun, for everyone."
  }
 }
