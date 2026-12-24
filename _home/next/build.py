@@ -46,6 +46,10 @@ ICON = {"robot": '<rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 
 ico = lambda k: f'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICON[k]}</svg>'
 
 
+# every brand of one kind of robot: the A to Z page has no anchors, so the link names the heading to scroll to
+CATEGORY = "/robots/all/#:~:text="
+
+
 def home():
     src = lab(P.preview(B.home(), "/lab/launch/"))
     head, tail = src[:src.index('<main id="main">') + 16], src[src.index("</main>"):]
@@ -55,13 +59,14 @@ def home():
     head = re.sub(r'href="[^"]*#card-shop"', f'href="{deals}"', head)
     head = re.sub(r'(<button class="jc-btn".*?>)<svg.*?</svg>', lambda m: m.group(1) + FACE, head, flags=re.S)
     tail = re.sub(r'(<div class="jc-head">)<svg.*?</svg>', lambda m: m.group(1) + FACE, tail, flags=re.S)
+    head = need(head, f'href="{deals}">Shop</a>', f'href="{deals}">Robot deals</a>', 9)
     head = head.replace("</head>", f'<link rel="stylesheet" href="{BASE}next.css?v={{V}}">\n<script src="{BASE}country.js?v={{V}}"></script>\n</head>')
     dest = lambda cls, href, i, t, s: f'<a class="dest {cls}" href="{href}">{ico(i)}<span><b>{t}</b><span>{s}</span></span></a>'
     need_tile = lambda cls, href, img, alt, t, s, by="": f'<a class="tile {cls}" href="{href}"{by}><span class="tile-h"><b>{t}</b><span>{s}</span></span><img src="{BASE}img/{img}.webp" alt="{alt}" width="560" height="560" loading="lazy"></a>'
     learn = lambda cls, href, pic, tag, name, line: f'<a class="learn {cls}" href="{href}">{pic}<span class="learn-b"><span class="tag">{tag}</span><b>{name}</b><span>{line}</span><span class="go">Try free <i aria-hidden="true">→</i></span></span></a>'
     value = lambda i, t, s: f"<li>{ico(i)}<div><h3>{t}</h3><p>{s}</p></div></li>"
-    cards = {"b1": learn("l-b1", C["b1"]["url"]["en"], B1PIC, "New", C["b1"]["en"]["name"], "Answer out loud. Get better every time."),
-             "driving": learn("l-car", C["driving"]["url"]["en"], scenes.CAR, "New", C["driving"]["en"]["name"], "Let Jamcat make the mistakes.")}
+    cards = {"b1": learn("l-b1", C["b1"]["url"]["en"], B1PIC, "New", C["b1"]["en"]["name"], "Practise speaking with instant feedback."),
+             "driving": learn("l-car", C["driving"]["url"]["en"], scenes.CAR, "New", C["driving"]["en"]["name"], "Practise road rules and hazard spotting.")}
     r = R["items"][R["other"]["robot"]]
     names = sorted(((k, v) for k, v in R["names"].items() if k not in ("UK", "US")), key=lambda x: x[1])
     opts = "".join(f'<option value="{k}">{v}</option>' for k, v in [("UK", "United Kingdom"), ("US", "United States")] + names) + '<option value="XX" selected>Somewhere else</option>'
@@ -71,14 +76,14 @@ def home():
 <section class="n-hero" aria-labelledby="h1"><div class="aurora" aria-hidden="true"></div>{stars}
   <div class="n-hero-t"><p class="n-kick">재미 (jaemi) means fun</p>
     <h1 id="h1"><span class="grad">Making the future fun.</span></h1>
-    <p class="n-sub">Jaemi Space brings robots, learning, smart shopping and videos together.</p>
+    <p class="n-sub">Jaemi Space brings robots, learning, good deals and videos together.</p>
     <p class="n-btns"><a class="btn btn-primary n-btn" href="#spaces">Explore Jaemi Space</a><a class="n-link" href="#tv">Watch Jaemi TV</a></p></div>
   <div class="stage"><svg class="n-planet" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="pl"><stop offset="0" stop-color="#1590D6"/><stop offset=".5" stop-color="#7B5CFF"/><stop offset="1" stop-color="#E04AD2"/></linearGradient></defs><g class="p-w"><path d="M0 391Q720 261 1440 391V420H0z" fill="url(#pl)"/><path d="M0 391Q720 261 1440 391" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.500"/></g><g class="p-t"><path d="M0 328Q720 263 1440 328V420H0z" fill="url(#pl)"/><path d="M0 328Q720 263 1440 328" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.500"/></g></svg>
   <picture><source media="(max-width:700px)" srcset="{BASE}img/lineup-tall.svg?v={{V}}" width="720" height="540"><img src="{BASE}img/lineup-wide.svg?v={{V}}" width="1440" height="420" alt="Jamcat the robot cat waving with robot friends: one reads a book, one plays the saxophone and one carries a shopping bag" fetchpriority="high"></picture></div>
   <nav class="dests" id="spaces" aria-label="Explore Jaemi Space"><div class="wrap">
     {dest("d-rob", "/robots/", "robot", "Robot Guide", "Compare robots")}
     {dest("d-edu", BASE + "education/", "cap", "Education", "Courses and free guides")}
-    {dest("d-shop", deals, "bag", "Shop", "This week’s robot deals")}
+    {dest("d-shop", deals, "bag", "Robot deals", "This week’s offers")}
     {dest("d-tv", "#tv", "tv", "Jaemi TV", "AI news and jazz")}
   </div></nav>
 </section>
@@ -86,18 +91,19 @@ def home():
 <section class="n-sec" id="learn" aria-labelledby="l-h"><div class="wrap">
   <div class="n-head"><h2 id="l-h">Learn something new.</h2><p class="n-note">Independent UK test preparation</p></div>
   <div class="learns{TWO}">
-    {"".join(cards[i] for i in IDS)}
-    {learn("l-uk", "/education/life-in-the-uk/", scenes.UK, "Free course", "Life in the UK test", "Ten stories that make the facts stick.")}
+    {cards[IDS[0]]}
+    {learn("l-uk", "/education/life-in-the-uk/", scenes.UK, "Free course", "Life in the UK test", "Learn the facts through ten short stories.")}
+    {"".join(cards[i] for i in IDS[1:])}
   </div></div></section>
 
 <section class="n-sec" id="robots" aria-labelledby="r-h"><div class="wrap">
   <div class="n-head"><h2 id="r-h">Find your robot.</h2><p class="where"><label for="country">Show shops in</label><span class="sel"><select id="country" autocomplete="off">{opts}</select></span></p></div>
   <div class="bento">
     <article class="pick" id="pick" data-robots="{e(pick)}" aria-live="polite"><div class="pick-b"><span class="pick-k">Robot pick</span><h3>{e(r["title"])}</h3><p class="pick-t">{e(r["text"])}</p><p class="pick-p" hidden></p><p><a class="pick-a" href="{r["url"]}">See the robot</a></p></div><img src="{r["img"]}" alt="{e(r["img_alt"])}" width="600" height="600"></article>
-    {need_tile("t-vac", "/robots/all/", "vacuum", "White robot vacuum with its base station", "Clean my floors", "Robot vacuums", ' data-uk="/robots/guides/best-robot-vacuum-uk/" data-us="/robots/guides/best-robot-vacuum-us/"')}
+    {need_tile("t-vac", CATEGORY + "Floor%20%26%20window%20cleaning", "vacuum", "White robot vacuum with its base station", "Clean my floors", "Robot vacuums", ' data-uk="/robots/guides/best-robot-vacuum-uk/" data-us="/robots/guides/best-robot-vacuum-us/"')}
     {need_tile("t-pet", "/robots/guides/best-robot-pets/", "pet", "Eilik, a small desk robot", "Keep me company", "Robot pets")}
     {need_tile("t-code", "/robots/guides/best-coding-robots-kids/", "coding", "Dash, a blue robot for learning to code", "Teach me to code", "Coding robots")}
-    {need_tile("t-mow", "/robots/guides/best-segway-navimow-robots/", "mower", "Robot lawn mower", "Mow my lawn", "Robot mowers", ' data-uk="/robots/guides/best-robot-lawn-mower-uk/"')}
+    {need_tile("t-mow", CATEGORY + "Lawn%2C%20garden%20%26%20pool", "mower", "Robot lawn mower", "Mow my lawn", "Robot mowers", ' data-uk="/robots/guides/best-robot-lawn-mower-uk/"')}
   </div></div></section>
 '''
     tv = need(tv, '<h2 id="tv-h">Jaemi TV</h2><p>Newest films first.</p>', '<h2 id="tv-h">Press play.</h2>')
@@ -126,7 +132,7 @@ t = lambda zh, en: f'<span data-l="zh">{zh}</span><span data-l="en">{en}</span>'
 TOPICS = [("ai-and-tech", "🤖", "AI 同科技", "AI and tech"), ("career-change", "🧭", "轉行同職涯", "Careers"), ("english-tests", "🗣️", "英文考試", "English tests"), ("school-and-family", "🎒", "升學同家庭", "School and family"),
           ("work-cards", "👷", "工作證同牌照", "Work cards"), ("driving", "🚗", "英國駕駛", "Driving in the UK"), ("settling-in-the-uk", "🏡", "英國安居同身份", "Settling in the UK")]
 READ = [("ai-and-tech/ai-for-everyday-life", "#D9F3FF", "日常 AI", "Everyday AI", "用 AI 處理日常：10 個即用提示", "AI for everyday tasks: 10 prompts to try"),
-        ("career-change/test-career-change-six-job-adverts", "#FFE9C7", "轉行", "Career change", "用六份真招聘，驗證轉行方向", "Test a career change against six real job adverts"),
+        ("career-change/test-career-change-six-job-adverts", "#FFE9C7", "轉行", "Career change", "用六份真實招聘廣告，驗證轉行方向", "Test a career change against six real job adverts"),
         ("english-tests/free-english-learning-plan", "#E7DEFF", "語言", "Languages", "免費練英文：由一件你真係想做到嘅事開始", "Build a free English practice plan around something you need to do"),
         ("ai-and-tech/spot-scams", "#FFDCE6", "網上安全", "Online safety", "點樣認出詐騙短訊、電郵同電話", "Spot scam texts, emails and calls"),
         ("school-and-family/university-college-apprenticeship-choose-route", "#D8F7E6", "升學", "Next step", "大學、College 定學徒？按國家揀升學路線", "University, college or apprenticeship? Choose a route"),
@@ -152,7 +158,7 @@ def education(lang):
     i, j = s.index('<section class="hero one">'), s.index("</section>", s.index('<section class="hero one">')) + 10
     s = s[:i] + f'''<section class="e-hero" aria-labelledby="e-h"><div class="wrap"><div>
   <h1 id="e-h">{t("學識新技能，<br>搵到你嘅下一步。", "Learn new skills.<br>Find your next step.")}</h1>
-  <p>{t("網上課程同實用指南，陪你一步一步學，學完用得出。", "Online courses and practical guides that take you one clear step at a time.")}</p>
+  <p>{t("網上課程同實用指南，陪你一步一步學，學完即刻用得着。", "Online courses and practical guides that take you one clear step at a time.")}</p>
   <p class="e-btns"><a class="cta" href="#course">{t("睇課程", "Explore courses")}</a><a class="e-link" href="#guides">{t("睇免費指南", "Read free guides")}</a></p>
  </div><img src="{BASE}img/education.svg?v={{V}}" width="640" height="430" alt="{"機械貓 Jamcat 同機械人同學一齊溫書" if zh else "Jamcat the robot cat with a robot classmate reading a book"}" fetchpriority="high"></div></section>''' + s[j:]
     # course cards, same pictures as the homepage
@@ -161,13 +167,14 @@ def education(lang):
         return (f'<a class="ec {cls}" href="{href}">{pic}<span class="ec-b"><span class="ec-t{" new" if new else ""}">{tag}</span><b>{name}</b><span class="ec-l">{line}</span>'
                 f'<span class="ec-c">{"".join(f"<span>{c}</span>" for c in chips)}</span><span class="ec-go">{t("免費試", "Try free")}</span></span></a>')
     u = lambda k: C[k]["url"][lang]
-    cards = {"b1": course("l-b1", u("b1"), B1PIC, t("新課程", "New"), 1, t(C["b1"]["zh"]["name"], C["b1"]["en"]["name"]), t("開口答，越練越有信心。", "Answer out loud. Get better every time."), [t("12 課", "12 short lessons"), t("即時評語", "Instant feedback")] + ([t("AI 考官模擬試", "AI mock tests")] if TWO else [])),
-             "driving": course("l-car", u("driving"), scenes.CAR, t("新課程", "New"), 1, t(C["driving"]["zh"]["name"], C["driving"]["en"]["name"]), t("等 Jamcat 幫你犯晒啲錯。", "Let Jamcat make the mistakes."), [t("漫畫故事", "Picture stories"), t("危險感知練習", "Hazard practice")])}
+    cards = {"b1": course("l-b1", u("b1"), B1PIC, t("新課程", "New"), 1, t(C["b1"]["zh"]["name"], C["b1"]["en"]["name"]), t("練習開口答，即時有評語。", "Practise speaking with instant feedback."), [t("12 課", "12 short lessons"), t("即時評語", "Exam-style questions")] + ([t("AI 考官模擬試", "AI mock tests")] if TWO else [])),
+             "driving": course("l-car", u("driving"), scenes.CAR, t("新課程", "New"), 1, t(C["driving"]["zh"]["name"], C["driving"]["en"]["name"]), t("跟 Jamcat 學，避開常見駕駛錯誤。", "Practise road rules and hazard spotting."), [t("漫畫故事", "Picture stories"), t("危險感知練習", "Hazard practice")])}
     s = s[:i] + f'''<h2 id="course">{t("課程", "Courses")}</h2>
 <p class="lead">{t("現有課程：英國考試備試。獨立編寫，唔係官方課程。", "Current courses: independent UK test preparation.")}</p>
 <div class="ecs{TWO}">
-{"".join(cards[i] for i in IDS)}
-{course("l-uk", "/education/zh/life-in-the-uk/" if zh else "/education/life-in-the-uk/", scenes.UK, t("免費課程", "Free course"), 0, t("Life in the UK 考試", "Life in the UK test"), t("十個故事，幫你記得實。", "Ten stories that make the facts stick."), [t("每日一堂", "One lesson a day"), t("小測", "Quizzes")])}
+{cards[IDS[0]]}
+{course("l-uk", "/education/zh/life-in-the-uk/" if zh else "/education/life-in-the-uk/", scenes.UK, t("免費課程", "Free course"), 0, t("Life in the UK 考試", "Life in the UK test"), t("用十個短故事，學識考試內容。", "Learn the facts through ten short stories."), [t("每日一堂", "One lesson a day"), t("小測", "Quizzes")])}
+{"".join(cards[i] for i in IDS[1:])}
 </div>
 ''' + s[j:]
     # knowledge hub: every subject, six different everyday guides, and the school finder

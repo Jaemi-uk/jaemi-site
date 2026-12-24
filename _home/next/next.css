@@ -1,5 +1,5 @@
 /* Jaemi Space homepage draft: one idea a screen, big pictures, few words. Colours and type come from home.css. */
-.n-hero{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:clamp(18px,3vh,64px) 0 0;background:#0B0F17}
+.n-hero{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:clamp(14px,2.2vh,48px) 0 0;background:#0B0F17}
 .n-hero .aurora{height:100%;inset:-10% -10% auto;background:radial-gradient(44% 48% at 78% 34%,rgba(123,92,255,.55),transparent 70%),radial-gradient(36% 44% at 94% 72%,rgba(255,79,216,.38),transparent 70%),radial-gradient(42% 46% at 14% 26%,rgba(0,229,255,.3),transparent 70%),radial-gradient(60% 40% at 50% 88%,rgba(123,92,255,.45),transparent 70%)}
 .n-hero .starfield{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .n-hero-t{padding:0 20px;position:relative;z-index:2}
@@ -13,10 +13,10 @@
 .n-link{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:rgba(255,255,255,.4)}
 .n-link:hover{text-decoration-color:#fff}
 .stage{position:relative;margin-top:clamp(-34px,-1.4vw,-10px)}
-.stage img{display:block;width:100%;max-width:min(1760px,156vh);margin:0 auto;height:auto;position:relative}
+.stage img{display:block;width:100%;max-width:min(1760px,122vh);margin:0 auto;height:auto;position:relative}
 .n-planet{position:absolute;inset:0;width:100%;height:100%}.n-planet .p-t{display:none}
 /* the four places to go: always visible, always one tap */
-.dests{position:relative;background:linear-gradient(90deg,#1590D6,#7B5CFF 50%,#E04AD2);margin-top:-1px;padding:2px 0 26px;scroll-margin-top:84px}
+.dests{position:relative;background:linear-gradient(90deg,#1590D6,#7B5CFF 50%,#E04AD2);margin-top:-1px;padding:2px 0 20px;scroll-margin-top:84px}
 .dests .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .dest{display:flex;align-items:center;gap:14px;text-align:left;min-height:84px;padding:14px 18px;border-radius:22px;background:#0B0F17;color:#fff;text-decoration:none;transition:transform .2s}
 .dest:hover{transform:translateY(-4px)}
@@ -24,7 +24,8 @@
 .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dest b{display:block;font:800 1.14rem/1.2 var(--disp);letter-spacing:-.01em}.dest span span{color:#B9C3DB;font-size:.95rem;line-height:1.3;display:block}
 .d-rob{--c:#58E4FF}.d-edu{--c:#5BE49B}.d-shop{--c:#FFD23F}.d-tv{--c:#FF8FE3}
-.n-sec{padding:clamp(56px,7.4vw,96px) 0 0}
+.n-sec{padding:clamp(48px,6vw,80px) 0 0}
+#learn{padding-top:clamp(32px,3.4vw,46px)}
 .n-sec [id],.n-sec,.sec.tvband{scroll-margin-top:64px}
 .n-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(18px,2.4vw,32px)}
 .n-head h2,.n-me h2,.tvband .tv-head h2{margin:0;font:800 clamp(2rem,4.4vw,3.4rem)/1.08 var(--disp);letter-spacing:-.03em;color:#fff;background:none}
@@ -112,6 +113,6 @@
 @media (prefers-reduced-motion:reduce){.tile,.tile img,.learn,.learn svg,.dest{transition:none}}
 /* two courses: the new one is a wide card beside the free one, pictures the same height, buttons on one line */
 .learns.two{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
-.two>a>svg{height:clamp(200px,27vw,350px);overflow:visible}.two>a .narrow{display:none}.learns.two .learn-b{position:relative}
+.two>a>svg{height:clamp(190px,22vw,290px);overflow:visible}.two>a .narrow{display:none}.learns.two .learn-b{position:relative}
 .learns.two .l-b1 .learn-b b{font-size:clamp(1.3rem,2.7vw,2.1rem)!important}
-@media (max-width:700px){.learns.two{grid-template-columns:1fr}.two>a>svg{height:auto}.two>a .wide{display:none}.two>a .narrow{display:block}.learns.two .l-b1 .learn-b b{font-size:1.4rem!important}}
+@media (max-width:700px){.learns.two{grid-template-columns:1fr}.two>a>svg{height:clamp(190px,58vw,260px)}.two>a .wide{display:none}.two>a .narrow{display:block}.learns.two .l-b1 .learn-b b{font-size:1.4rem!important}}
