@@ -62,6 +62,9 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
     const s = parseSpec(chain[i]);
     if (!s) { last = aiErr("ai_error"); continue; }
     if (s.provider === "off") { last = Object.assign(new Error("AI examiner is switched off."), { status: 503, code: "ai_off" }); break; }
+    // Free learners, free places, visitors and lesson helpers for them never reach a provider that costs money,
+    // whatever the admin settings say (Jaemi 26 Dec: free must cost £0). Only paying customers and tests do.
+    if (ctx.tier !== "paid" && ctx.tier !== "test" && !s.p.free) { last = last || aiErr("free_ai_used_up"); continue; }
     if (s.p.key && !env[s.p.key]) { last = aiErr("ai_not_configured"); continue; }
     if (s.provider === "workers-ai" && !env.AI) { last = aiErr("ai_not_configured"); continue; }
     // Per-provider monthly caps (calls and, when prices are set, dollars).

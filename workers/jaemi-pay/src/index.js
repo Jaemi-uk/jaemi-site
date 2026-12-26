@@ -13,14 +13,14 @@ import { thankYouEmail, sendEmail } from "./email.js";
 // Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
 import { lessonHelp, lessonCheck } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
-import { mockTts, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
+import { mockTts, releaseVoice, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
 
 export { Ledger };
 
@@ -123,14 +123,15 @@ async function route(req, env, url, ctx) {
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
     const kind = p.endsWith("report") ? "report" : "turn";
     const b = await body(req), course = COURSE_RE.test(b.course || "") ? b.course : "b1";
-    const paid = await ledger(env).has({ uid: user.uid, course, paid_only: true });
+    const tier = await learnerTier(env, user.uid, course), paid = tier === "paid";
     await guardCheck(env, req, user);
     b._mk = mockKey(req);
     try {
-      await spendGuard(env, user, kind, paid);
+      await spendGuard(env, user, kind, tier === "place" ? "place" : paid);
       if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b, out); return json(out); }
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
+      if (b._mk) await releaseVoice(env, user, b._mk);
       await mockMeasured(env, user, b._mk, paid);
       // Our service failed somewhere in this mock (AI call or examiner voice): it doesn't count against the learner.
       if (b._mk && (await serviceFailed(env, b._mk)) && (await giveBackMock(env, req, user, b._mk))) {
@@ -154,22 +155,22 @@ async function route(req, env, url, ctx) {
   }
   if (p === "/v1/lesson/check" && m === "POST") {
     const b = await body(req);
-    return json(await lessonCheck(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
+    return json(await lessonCheck(env, req, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
   }
   if (p === "/v1/lesson/help" && m === "POST") {
     const b = await body(req);
-    return json(await lessonHelp(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
+    return json(await lessonHelp(env, req, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
   }
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
-  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }), b.reason === "service" ? "service" : "")); }
-  if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
+  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"), b.reason === "service" ? "service" : "")); }
+  if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);
     const b = await body(req);
     try {
       b._mk = mockKey(req);
-      if (p === "/v1/mock/tts") return await mockTts(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }));
-      return json(await simliSession(env, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
+      if (p === "/v1/mock/tts") return await mockTts(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid");
+      return json(await simliSession(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
     } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
   }
   const c = p.match(/^\/v1\/content\/([^/]+)\/(.+)$/);
@@ -390,7 +391,7 @@ const SIMPLE_CODES = ["free_ai_used_up", "ai_off", "ai_not_configured", "ai_cap_
 // ai: "full" (first choice AI), "limited" (a fallback AI, e.g. Gemma), "simple" (no AI); resets_at: when it gets better.
 async function mockStatus(env, req, user, courseQ) {
   const L = ledger(env), course = COURSE_RE.test(courseQ || "") ? courseQ : "b1", today = new Date().toISOString().slice(0, 10), month = today.slice(0, 7);
-  const paid = await L.has({ uid: user.uid, course, paid_only: true }), cfg = await aiConfig(env), limits = await aiLimits(env);
+  const ltier = await learnerTier(env, user.uid, course), paid = ltier === "paid", cfg = await aiConfig(env), limits = await aiLimits(env);
   const tier = paid ? "paid" : "free", resets = [];
   let ai = "simple", reason = "";
   const turns = (await L.peek({ key: `use:turn:${user.uid}:${today}` })).n, reports = (await L.peek({ key: `use:report:${user.uid}:${today}` })).n;
@@ -412,14 +413,17 @@ async function mockStatus(env, req, user, courseQ) {
   }
   const ttsDay = (await L.peek({ key: `tts:${user.uid}:${today}` })).n, ttsMonth = (await L.peek({ key: `tts:all:${month}` })).n;
   const tts = !!env.AZURE_SPEECH_KEY && ttsDay < ttsDayLimit(env, paid) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
-  const g = await mockAllowance(env, req, user, paid);
+  const g = await mockAllowance(env, req, user, ltier);
   let can_start = true, why_not = "";
   if (g.blocked) { can_start = false; why_not = "account_blocked"; }
   else if (g.mocks_left_month <= 0) { can_start = false; why_not = "monthly_limit"; resets.push(nextMonth()); }
   else if (g.mocks_left_today <= 0) { can_start = false; why_not = "daily_limit"; resets.push(nextMidnight()); }
   else if (g.ip_full) { can_start = false; why_not = "ip_daily_limit"; resets.push(nextMidnight()); }
+  else if (!paid && (await L.peek({ key: "faim:" + today })).n >= freeAiMocksPerDay(env)) { can_start = false; why_not = "free_ai_full"; resets.push(nextMidnight()); }
   const voice_chars_left = env.AZURE_SPEECH_KEY ? Math.max(0, Math.min(ttsDayLimit(env, paid) - ttsDay, +(env.TTS_CHARS_PER_MONTH || 300000) - ttsMonth)) : 0;
-  return { ai, tts, voice_chars_left, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
+  // Start reserves a whole mock's voice (media.js reserveVoice): voice_ready says whether that reservation would succeed.
+  const voice_ready = voice_chars_left >= Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid));
+  return { ai, tts, voice_chars_left, voice_ready, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
     reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
     can_start, why_not, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
 }

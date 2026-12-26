@@ -38,6 +38,44 @@ export async function lessonVoice(env, url) {
   return mockTts(env, null, { text, voice: url.searchParams.get("v"), rate: "0" });
 }
 
+const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+// At most TTS_PER_MINUTE (default 18, under Azure F0's 20) live voice requests start in one minute; a request over that
+// waits for the next minute when it is no more than TTS_PACE_MAX_MS (default 4000) away, otherwise goes ahead.
+async function paceTts(env) {
+  const L = ledger(env), per = +(env.TTS_PER_MINUTE || 18), maxWait = +(env.TTS_PACE_MAX_MS ?? 4000);
+  for (let i = 0; i < 2; i++) {
+    const now = Date.now(), min = Math.floor(now / 60000), r = await L.take({ key: "tts:rate:" + min, limit: per, ttl_s: 120 });
+    if (r.ok) return;
+    const wait = (min + 1) * 60000 - now + 50;
+    if (wait > maxWait) return;
+    await sleep(wait);
+  }
+}
+// A mock reserves a whole mock's voice when it starts (VOICE_RESERVE_CHARS, default 3,500, never more than the
+// learner's day), so Start is only allowed when the whole mock can be spoken. What isn't used is given back.
+export async function reserveVoice(env, user, mk, paid) {
+  if (!env.AZURE_SPEECH_KEY) return { ok: true, reserved: 0 };
+  const L = ledger(env), R = Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid)), d = today();
+  const kd = `tts:${user.uid}:${d}`, km = `tts:all:${d.slice(0, 7)}`;
+  const a = await L.take({ key: kd, amount: R, limit: ttsDayLimit(env, paid), ttl_s: 172800 });
+  if (!a.ok) return { ok: false, reserved: 0 };
+  const b = await L.take({ key: km, amount: R, limit: +(env.TTS_CHARS_PER_MONTH || 300000), ttl_s: 40 * 86400 });
+  if (!b.ok) { await L.give({ key: kd, amount: R }); return { ok: false, reserved: 0 }; }
+  await L.take({ key: "vres:" + mk, amount: R, limit: 1e12, ttl_s: 86400 });
+  await L.take({ key: "vresd:" + mk, amount: Date.parse(d + "T00:00:00Z") / 86400000, limit: 1e12, ttl_s: 86400 });
+  return { ok: true, reserved: R };
+}
+export async function releaseVoice(env, user, mk) {
+  if (!mk) return 0;
+  const L = ledger(env), left = (await L.peek({ key: "vres:" + mk })).n, dn = (await L.peek({ key: "vresd:" + mk })).n;
+  if (left > 0 && dn) {
+    const d = new Date(dn * 86400000).toISOString().slice(0, 10);
+    await L.give({ key: `tts:${user.uid}:${d}`, amount: left });
+    await L.give({ key: `tts:all:${d.slice(0, 7)}`, amount: left });
+    await L.give({ key: "vres:" + mk, amount: left });
+  }
+  return left;
+}
 export const ttsDayLimit = (env, paid) => paid ? +(env.TTS_CHARS_PER_DAY_PAID || env.TTS_CHARS_PER_DAY || 3000) : +(env.TTS_CHARS_PER_DAY || 3000);
 export async function mockTts(env, user, b, paid) {
   const text = String(b.text || "").replace(/\s+/g, " ").trim();
@@ -55,28 +93,40 @@ export async function mockTts(env, user, b, paid) {
   const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${voice.slice(0, 5)}"><voice name="${xml(voice)}">${inner}</voice></speak>`;
   // Azure bills the text and any SSML markup inside <voice> (the speak and voice tags are free): count that against the monthly cap.
   const L = ledger(env), n = text.length, billed = inner.length;
-  const me = user ? await L.take({ key: `tts:${user.uid}:${today()}`, amount: n, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
+  // Voice reserved when the mock started is used first, so a started mock is never cut short (26 Dec).
+  const vres = b._mk ? (await L.peek({ key: "vres:" + b._mk })).n : 0, use = Math.min(vres, billed);
+  if (use > 0) await L.give({ key: "vres:" + b._mk, amount: use });
+  const needDay = Math.max(0, n - use), needAll = Math.max(0, billed - use);
+  const me = user && needDay ? await L.take({ key: `tts:${user.uid}:${today()}`, amount: needDay, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
   // A voice that failed during a mock is remembered for that mock (mvx): it then can't end the money-back promise.
   const silent = async () => { if (b._mk) await L.take({ key: "mvx:" + b._mk, limit: 1, ttl_s: 86400 }).catch(() => {}); };
-  if (!me.ok) { await silent(); throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead."); }
+  const putBack = async () => { if (use > 0) await L.take({ key: "vres:" + b._mk, amount: use, limit: 1e12, ttl_s: 86400 }); if (user && needDay && me.ok) await L.give({ key: `tts:${user.uid}:${today()}`, amount: needDay }); };
+  if (!me.ok) { await putBack(); await silent(); throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead."); }
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
-  const all = await L.take({ key: `tts:all:${month()}`, amount: billed, limit: cap, ttl_s: 40 * 86400 });
-  if (!all.ok) { await silent(); throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will use your device voice instead."); }
+  const all = needAll ? await L.take({ key: `tts:all:${month()}`, amount: needAll, limit: cap, ttl_s: 40 * 86400 }) : { ok: true, n: (await L.peek({ key: `tts:all:${month()}` })).n + billed };
+  if (!all.ok) { await putBack(); await silent(); throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will use your device voice instead."); }
   if (b._mk) await L.take({ key: "mv:" + b._mk, amount: billed, limit: 1e12, ttl_s: 86400 }); // voice characters for this mock
   await usageAlert(env, "Azure Speech (examiner voice)", "tts", all.n - billed, all.n, cap, "characters");
   const region = String(env.AZURE_SPEECH_REGION || "uksouth").trim();
   if (!/^[a-z0-9]{3,30}$/.test(region)) throw fail(503, "tts_not_configured", "Examiner voice region is wrong.");
   const t0 = Date.now();
-  let r;
-  try {
-    r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+  // Azure's free tier answers 20 requests a minute. Keep under it by waiting a moment when this minute is full,
+  // and try once more when Azure says it's busy, before giving up on the line (26 Dec, 20 learners at once).
+  await paceTts(env);
+  const ask = async () => { try { return await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: "POST", body,
       headers: { "content-type": "application/ssml+xml", "x-microsoft-outputformat": "audio-24khz-48kbitrate-mono-mp3", "ocp-apim-subscription-key": String(env.AZURE_SPEECH_KEY).trim(), "user-agent": "jaemi-pay" },
-    });
-  } catch (e) { r = { ok: false, status: 0, text: async () => String(e.message) }; }
+    }); } catch (e) { return { ok: false, status: 0, headers: new Headers(), text: async () => String(e.message) }; } };
+  let r = await ask();
+  if (!r.ok && (r.status === 429 || r.status === 0 || r.status >= 500)) {
+    const ra = +((r.headers && r.headers.get && r.headers.get("retry-after")) || 0);
+    await sleep(Math.min(5000, ra > 0 ? ra * 1000 : +(env.TTS_RETRY_MS ?? 2500)));
+    await L.take({ key: "tts:busy:" + today(), limit: 1e9, ttl_s: 40 * 86400 }).catch(() => {});
+    r = await ask();
+  }
   const buf = r.ok ? await r.arrayBuffer() : null;
   await L.aiLog({ tier: "mock", kind: "tts", provider: "azure-speech", model: voice, ok: !!(buf && buf.byteLength), tok_in: billed, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
-  if (!buf || !buf.byteLength) { await silent(); console.error("tts", r.status, String(await (r.text ? r.text() : "")).slice(0, 300)); throw fail(502, "tts_error", "The examiner voice is busy. The examiner will use your device voice instead."); }
+  if (!buf || !buf.byteLength) { await putBack(); if (needAll) await L.give({ key: `tts:all:${month()}`, amount: needAll }); await silent(); console.error("tts", r.status, String(await (r.text ? r.text() : "")).slice(0, 300)); throw fail(502, "tts_error", "The examiner voice is busy. The examiner will use your device voice instead."); }
   await cachePut(env, key, buf, 30 * 86400, "audio/mpeg");
   return audio(buf, "miss");
 }

@@ -23,6 +23,8 @@ export const HELP_MAX_TOKENS = 400; // adaptive thinking counts as output on Hai
 export const helpLimits = (env) => ({
   paid: +(env.HELP_PER_DAY_PAID || 10), free: +(env.HELP_PER_DAY_FREE || 3), month: +(env.HELP_CALLS_PER_MONTH || 1500),
   model: String(env.HELP_MODEL || "anthropic:claude-haiku-5-5"),
+  // Free learners and free places: the free AI only (26 Dec, Jaemi: free costs £0).
+  freeModel: String(env.HELP_MODEL_FREE || "workers-ai:@cf/google/gemma-4-26b-a4b-it"),
 });
 const SCHEMA = {
   type: "object", additionalProperties: false, required: ["refuse", "en", "zh", "pattern", "tip"],
@@ -68,7 +70,7 @@ export async function lessonHelp(env, req, user, b, paid) {
 
   let out;
   try {
-    out = await runChain(env, lim.model, { tier: paid ? "paid" : "free", kind: "help", overflowLimit: (await aiConfig(env)).overflow_calls_per_month },
+    out = await runChain(env, paid ? lim.model : lim.freeModel, { tier: paid ? "paid" : "free", kind: "help", overflowLimit: (await aiConfig(env)).overflow_calls_per_month },
       SYSTEM, `Learner's language: ${langName(lang)}\nCourse: ${course}, lesson: ${lesson}\nLearner's text:\n<<<${ask}>>>`, SCHEMA, HELP_MAX_TOKENS, "low");
   } catch (e) {
     if (e.status === 429 || e.code === "free_ai_used_up" || e.code === "ai_cap_reached") throw fail(429, "help_ai_cap", "The helper is resting. Please use the hints in the lesson.");
@@ -128,7 +130,7 @@ export async function lessonCheck(env, req, user, b, paid) {
 
   let out;
   try {
-    out = await runChain(env, lim.model, { tier: paid ? "paid" : "free", kind: "check", overflowLimit: (await aiConfig(env)).overflow_calls_per_month },
+    out = await runChain(env, paid ? lim.model : lim.freeModel, { tier: paid ? "paid" : "free", kind: "check", overflowLimit: (await aiConfig(env)).overflow_calls_per_month },
       CHECK_SYSTEM, `Learner's language: ${langName(lang)}\nExaminer's question:\n<<<${q}>>>\nLearner's answer:\n<<<${said}>>>`, CHECK_SCHEMA, CHECK_MAX_TOKENS, "low");
   } catch (e) {
     if (e.status === 429 || e.code === "free_ai_used_up" || e.code === "ai_cap_reached") throw fail(429, "check_ai_cap", "The answer check is resting.");

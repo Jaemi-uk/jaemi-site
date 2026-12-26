@@ -138,8 +138,9 @@ test("AI examiner: free learners use the free AI, paying learners Claude; the sw
   assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "rm -rf" } } })).status, 400);
   const sw = await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "anthropic:claude-haiku-5-5" } } });
   assert.equal(sw.body.free.turn, "anthropic:claude-haiku-5-5");
-  await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } });
-  assert.equal(lastAI.at(-1).body.model, "claude-haiku-5-5");
+  // 26 Dec (Jaemi: free costs £0): even when the switch names Claude, a free learner never reaches it.
+  const nAI = lastAI.length, sr = await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } });
+  assert.equal(sr.body.error, "free_ai_used_up"); assert.equal(lastAI.length, nAI, "no paid call for a free learner");
   await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "off" } } });
   assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } })).status, 503);
   assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" } })).status, 429, "free turn limit (3)");
@@ -147,18 +148,17 @@ test("AI examiner: free learners use the free AI, paying learners Claude; the sw
   await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "workers-ai:@cf/google/gemma-4-26b-a4b-it, anthropic:claude-haiku-5-5" } } });
 });
 
-test("AI chain (default): free learners get Claude Haiku up to the monthly cap, then Gemma 4 last; no key -> Gemma 4", async () => {
+test("AI chain (default): free learners get the free AI only (Gemma 4), never Claude, whatever the overflow cap", async () => {
   await env.JPAY.delete("cfg:ai");
   const t = await token("u21", "ivy@example.com");
   const before = lastAI.length, gem = env.AI.calls.length, used0 = (await call("GET", "/v1/admin/ai-config", { auth: ADMIN })).body.usage.overflow_calls;
   const r = await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hello" } });
-  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(lastAI.length, before + 1); assert.equal(lastAI.at(-1).body.model, "claude-haiku-5-5");
-  assert.equal((await call("GET", "/v1/admin/ai-config", { auth: ADMIN })).body.usage.overflow_calls, used0 + 1);
+  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(r.body.say, "Free AI here."); assert.equal(env.AI.calls.at(-1).model, "@cf/google/gemma-4-26b-a4b-it");
+  assert.equal(lastAI.length, before, "no paid call"); assert.equal((await call("GET", "/v1/admin/ai-config", { auth: ADMIN })).body.usage.overflow_calls, used0);
   assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { overflow_calls_per_month: -5 } })).status, 400);
   await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { overflow_calls_per_month: used0 + 1 } });
   const r2 = await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hello again" } });
-  assert.equal(r2.status, 200); assert.equal(r2.body.say, "Free AI here."); assert.equal(env.AI.calls.at(-1).model, "@cf/google/gemma-4-26b-a4b-it");
-  assert.equal(lastAI.length, before + 1, "cap reached: no more paid calls");
+  assert.equal(r2.status, 200); assert.equal(r2.body.say, "Free AI here."); assert.equal(lastAI.length, before, "never a paid call");
   // Gemma's free allowance used up too -> clear error, simple examiner takes over in the page
   const run = env.AI.run; env.AI.run = async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); };
   try { const r3 = await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "and again" } }); assert.equal(r3.status, 429); assert.equal(r3.body.error, "free_ai_used_up"); }
@@ -172,7 +172,7 @@ test("AI chain (default): free learners get Claude Haiku up to the monthly cap, 
   assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { overflow_calls_per_month: 6000 } })).status, 409, "raising the cap needs a tick");
   assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { overflow_calls_per_month: 6000, confirm_raise_cap: true } })).status, 200);
   const key = env.ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
-  try { const t2 = await token("u22", "jo@example.com"); const r4 = await call("POST", "/v1/examiner/turn", { auth: t2, json: { said: "hi" } }); assert.equal(r4.body.say, "Free AI here."); assert.equal(lastAI.length, before + 1); }
+  try { const t2 = await token("u22", "jo@example.com"); const r4 = await call("POST", "/v1/examiner/turn", { auth: t2, json: { said: "hi" } }); assert.equal(r4.body.say, "Free AI here."); assert.equal(lastAI.length, before); }
   finally { env.ANTHROPIC_API_KEY = key; }
   assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "a, b, c, d, e" } } })).status, 400);
   assert.ok(gem < env.AI.calls.length);

@@ -1021,7 +1021,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,
   /* Jamie 23 Dec 09:05: a spoken mock starts only with enough examiner voice for the whole mock (~2,500 live characters);
      otherwise it is offered as reading practice, clearly labelled, and its result never says "Ready to book". */
-  lowVoice=ok==='on'&&(st.tts===false||(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED)),left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次 AI 模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> AI mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
+  lowVoice=ok==='on'&&(st.tts===false||(st.voice_ready!=null?st.voice_ready===false:(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED))),left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次 AI 模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> AI mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
    spoken=spokenN==null?'':(LANG==='zh'?`<br>🔊 考官聲音：今日夠做 <b>${spokenN}</b> 次完整有聲模擬試${spokenN<1?'（英國時間午夜重置）':''}。`:`<br>🔊 Examiner voice: enough for <b>${spokenN}</b> full spoken mock${spokenN===1?'':'s'} today${spokenN<1?' (resets at midnight UK time)':''}.`);
   const unav=(ok==='on'&&lowVoice&&!REVIEWER)||ok==='off'||(ok==='limit'&&(UNAV_CODES.test(st.why_not||'')||!LIMIT_MSG[st.why_not]));
   if(unav){el.innerHTML=unavHTML();const g0=$('#go');if(g0){const r0=g0.closest('.row');(r0||g0).classList.add('hide')}return}
@@ -1040,7 +1040,7 @@ const cancelPass=why=>{try{if(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.canc
 /* Friendly words for the server's limit codes. Shown BEFORE the mock starts, never in the middle of one. */
 /* Learners never see quotas, vendors, codes or engineering reasons (Jamie 26 Dec 12:59). */
 const UNAV=()=>ZH?'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。':'Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.';
-const UNAV_CODES=/^(daily_limit|monthly_limit|ip_daily_limit|free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached)$/;
+const UNAV_CODES=/^(voice_unavailable|free_ai_full|daily_limit|monthly_limit|ip_daily_limit|free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached)$/;
 const unavHTML=()=>`<div class="status" role="status">${UNAV()}</div><div class="row" data-stay><a class="btn sec" href="#bank">${ZH?'做文字練習':'Practise written questions'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div>`;
 const LIMIT_MSG={daily_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',monthly_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',ip_daily_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',
  account_blocked:'你嘅帳戶暫時唔可以用 AI 考官，請聯絡我哋。',bot_blocked:'系統認為呢部機唔似真人，請重新載入再試。',robot_check_failed:'真人驗證唔成功，請再試一次。',robot_check_needed:'請先完成真人驗證。',mock_pass_needed:'請重新開始模擬試。'};
@@ -1080,7 +1080,10 @@ function mockRun(){
  window.__typedN=0;window.__silentLines=0;window.__silentGens=new Set();window.READING=!!window.__readingMode;window.__readingMode=false;TTS.why='';const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)setTimeout(()=>{const m=$('#mic'),tg=$('#tgo');if(!m||!tg)return;const sync=()=>{tg.disabled=m.disabled;tg.textContent=m.disabled?(ZH?'等考官講完':'Wait for the examiner'):(ZH?'送出':'Send')};sync();new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['disabled']})},0);
  if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);window.__typedN=(window.__typedN||0)+1;heardAns(t,[],1)};
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
- const onSilent=()=>{const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd');
+ const onSilent=()=>{
+  /* The live examiner voice failed even after the server's retry: stop the mock safely instead of turning it into reading practice (26 Dec). */
+  if(AI&&!window.READING&&TTS.why&&!REVIEWER){setTimeout(()=>done(true,'service'),0);return}
+  const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd');
   /* Never let a silent question look like a normal spoken exam (Jamie 23 Dec 07:35): say why, once, and save it with the result. */
   if(!$('#vnote')){const lim=/limit|429|quota/i.test(TTS.why||'');el.insertAdjacentHTML('afterend',`<div id="vnote" class="mute" style="font-size:13px;margin:2px 0 6px">${window.READING?(ZH?'📖 閱讀練習：有啲問題只會出字、冇聲。':'📖 Reading practice: some questions show as text only.'):'🔇 '+(ZH?'考官嘅聲音暫時用唔到':'The examiner\'s voice isn\'t available right now')+(ZH?'：有啲問題只會出字。由而家開始呢個係閱讀練習，唔係講嘅模擬試。':': some questions show as text only. From here this is reading practice, not a spoken exam.')}</div>`)}}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(window.CARTOON){vc.querySelector('.face').remove();CARTOON.start(vc,w)}else if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}

@@ -17,7 +17,7 @@
 
 import { ledger } from "./ledger.js";
 import { sha256hex } from "./sha256.js";
-import { onceAlert } from "./media.js";
+import { onceAlert, reserveVoice, releaseVoice } from "./media.js";
 
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
 const today = () => new Date().toISOString().slice(0, 10), month = () => today().slice(0, 7);
@@ -25,7 +25,9 @@ const dayBefore = (d, n) => new Date(Date.parse(d + "T00:00:00Z") - n * 86400000
 
 // Defaults agreed 21 Dec (Jaemi asked for conservative numbers; all editable in admin).
 export const GUARD_DEFAULTS = {
-  mocks: { free: { month: 3, day: 1 }, paid: { month: 60, day: 10 } }, // paid raised 22 Dec (Jaemi): 10 a day, 60 a month
+  // paid raised 22 Dec (Jaemi): 10 a day, 60 a month. place = the free New Year places (26 Dec): 4 a month, 1 a day,
+  // which the free examiner voice and the free AI carry at £0.
+  mocks: { free: { month: 3, day: 1 }, paid: { month: 60, day: 10 }, place: { month: 4, day: 1 } },
   ip_mocks_per_day: 6, // free mocks from one IP per day, all accounts together
   turnstile: true, // takes effect once the TURNSTILE_SECRET_KEY secret is set
   require_mock_pass: true, // examiner/tts/simli calls must belong to a started mock
@@ -37,7 +39,7 @@ export const GUARD_DEFAULTS = {
 
 export async function guardConfig(env) {
   const c = (await ledger(env).getSetting({ k: "guard" })) || {}, d = GUARD_DEFAULTS, cm = c.mocks || {};
-  return { ...d, ...c, mocks: { free: { ...d.mocks.free, ...(cm.free || {}) }, paid: { ...d.mocks.paid, ...(cm.paid || {}) } } };
+  return { ...d, ...c, mocks: { free: { ...d.mocks.free, ...(cm.free || {}) }, paid: { ...d.mocks.paid, ...(cm.paid || {}) }, place: { ...d.mocks.place, ...(cm.place || {}) } } };
 }
 
 // PUT /v1/admin/guard: validates, refuses a raise (or a protection switched off) without confirm_raise_cap.
@@ -46,7 +48,7 @@ export async function setGuardConfig(env, b, actor, ip) {
   const num = (v, path, lo = 0, hi = 1e6) => { const n = Number(v); if (!Number.isFinite(n) || Math.floor(n) !== n || n < lo || n > hi) throw fail(400, "bad_guard", `${path}: a whole number from ${lo} to ${hi}.`); return n; };
   let raised = false;
   const put = (obj, key, v, path, lo, hi, higherIsLooser = true) => { if (v === undefined) return; const n = num(v, path, lo, hi); if (higherIsLooser ? n > obj[key] : n < obj[key]) raised = true; obj[key] = n; };
-  for (const tier of ["free", "paid"]) for (const k of ["month", "day"]) put(next.mocks[tier], k, b.mocks && b.mocks[tier] && b.mocks[tier][k], `mocks.${tier}.${k}`);
+  for (const tier of ["free", "paid", "place"]) for (const k of ["month", "day"]) put(next.mocks[tier], k, b.mocks && b.mocks[tier] && b.mocks[tier][k], `mocks.${tier}.${k}`);
   put(next, "ip_mocks_per_day", b.ip_mocks_per_day, "ip_mocks_per_day");
   put(next, "ip_accounts_alert", b.ip_accounts_alert, "ip_accounts_alert", 1, 1000);
   put(next, "streak_days_alert", b.streak_days_alert, "streak_days_alert", 1, 30);
@@ -78,9 +80,10 @@ const turnstileOn = (env, cfg) => !!env.TURNSTILE_SECRET_KEY && cfg.turnstile;
 const blocked = () => fail(403, "account_blocked", "This account can't use the mock exam right now. If you think this is a mistake, please contact us.");
 
 // What is left for this learner (used by GET /v1/mock/status and POST /v1/mock/start).
-export async function mockAllowance(env, req, user, paid, cfg) {
+export async function mockAllowance(env, req, user, paidOrTier, cfg) {
   cfg = cfg || (await guardConfig(env));
-  const L = ledger(env), tier = paid ? "paid" : "free", c = cfg.mocks[tier], ip = ipHash(env, req);
+  const tier = tierOf(paidOrTier), paid = tier !== "free";
+  const L = ledger(env), c = cfg.mocks[tier], ip = ipHash(env, req);
   const day = (await L.peek({ key: `mock:day:${user.uid}:${today()}` })).n, mon = (await L.peek({ key: `mock:mon:${user.uid}:${month()}` })).n;
   const ipUsed = paid || ip === "none" ? 0 : (await L.peek({ key: `mock:ip:${ip}:${today()}` })).n;
   return { mocks_left_today: Math.max(0, Math.min(c.day - day, c.month - mon)), mocks_left_month: Math.max(0, c.month - mon), mocks_per_day: c.day, mocks_per_month: c.month,
@@ -88,7 +91,8 @@ export async function mockAllowance(env, req, user, paid, cfg) {
 }
 
 // POST /v1/mock/start {course, turnstile} -> {mock_pass, expires_at, mocks_left_today, mocks_left_month}
-export async function startMock(env, req, user, b, paid) {
+export async function startMock(env, req, user, b, paidOrTier) {
+  const tier = tierOf(paidOrTier), paid = tier !== "free", aiPaid = tier === "paid";
   const L = ledger(env), cfg = await guardConfig(env), g = { cfg, paid, ip: ipHash(env, req) };
   botCheck(req, cfg);
   if (await L.isBlocked({ uid: user.uid })) throw blocked();
@@ -109,25 +113,40 @@ export async function startMock(env, req, user, b, paid) {
   }
   await noteIp(env, g, user);
   // Count the mock: per account per day and per month, and (free) per IP per day. Check all first, then count.
-  const tier = paid ? "paid" : "free", c = cfg.mocks[tier], d = today(), m = month();
+  const c = cfg.mocks[tier], d = today(), m = month();
   const kDay = `mock:day:${user.uid}:${d}`, kMon = `mock:mon:${user.uid}:${m}`, kIp = `mock:ip:${g.ip}:${d}`;
   const useIp = !paid && g.ip !== "none";
   if ((await L.peek({ key: kMon })).n >= c.month) { await capHit(env, g, user, "mock", "month"); throw fail(429, "monthly_limit", paid ? "This month's AI mock exams are used up. They reset on the 1st." : `Free members get ${c.month} AI mock exams a month, and they're used up. Join the course for more.`); }
   if ((await L.peek({ key: kDay })).n >= c.day) { await capHit(env, g, user, "mock", "day"); throw fail(429, "daily_limit", paid ? `You've done today's ${c.day} AI mock exams. More tomorrow!` : "You've done today's free AI mock exam. More tomorrow!"); }
   if (useIp && (await L.peek({ key: kIp })).n >= cfg.ip_mocks_per_day) { await capHit(env, g, user, "mock", "ip"); throw fail(429, "ip_daily_limit", "Too many free mock exams from this network today. Please try again tomorrow."); }
+  const pass = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, ""), ttl = cfg.pass_hours * 3600;
+  // Free AI (Cloudflare's 10,000 free units a day, about FREE_AI_MOCKS_PER_DAY whole mocks): a whole mock is
+  // booked before Start, so a learner finds out before starting, never mid-mock (26 Dec). Given back on cancel.
+  if (!aiPaid) { const fa = await L.take({ key: "faim:" + d, limit: freeAiMocksPerDay(env), ttl_s: 172800 }); if (!fa.ok) throw fail(503, "free_ai_full", "Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later."); }
+  // A whole mock's examiner voice is reserved before the mock counts: if it can't be, the mock doesn't start (26 Dec).
+  if (!(await reserveVoice(env, user, mockKeyOf(pass), aiPaid)).ok) { if (!aiPaid) await L.give({ key: "faim:" + d }); throw fail(503, "voice_unavailable", "Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later."); }
+  if (!aiPaid) await L.take({ key: "msfree:" + mockKeyOf(pass), limit: 1, ttl_s: ttl });
   await L.take({ key: kMon, limit: 1e9, ttl_s: 40 * 86400 });
   await L.take({ key: kDay, limit: 1e9, ttl_s: 172800 });
   if (useIp) await L.take({ key: kIp, limit: 1e9, ttl_s: 172800 });
-  const pass = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, ""), ttl = cfg.pass_hours * 3600;
   await L.take({ key: `pass:${user.uid}:${sha256hex(pass)}`, limit: 1, ttl_s: ttl });
   // Remember what was counted (start day, and whether the IP counter was used) so a failed start can be given back.
   await L.take({ key: "ms:" + mockKeyOf(pass), amount: (Date.parse(d + "T00:00:00Z") / 86400000) * 10 + (useIp ? 1 : 0), limit: 1e12, ttl_s: ttl });
   await L.take({ key: "mst:" + mockKeyOf(pass), amount: Math.floor(Date.now() / 1000), limit: 1e12, ttl_s: ttl }); // server start time (complete-mock check)
-  const left = await mockAllowance(env, req, user, paid, cfg);
+  const left = await mockAllowance(env, req, user, tier, cfg);
   return { mock_pass: pass, expires_at: new Date(Date.now() + ttl * 1000).toISOString(), mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
 }
 
 // Before every examiner / tts / simli call: bot check, block, and the mock pass.
+/* Which tier a learner is on for the mock and the AI (26 Dec, Jaemi: free places cost £0).
+   "paid": a paying customer or a granted account (Claude, 60 mocks a month); "place": a free New Year place
+   (ents source place: or place-test:, free AI only, 4 a month); "free": everyone else (free AI only). */
+export const freeAiMocksPerDay = (env) => +(env.FREE_AI_MOCKS_PER_DAY || 5);
+export const tierOf = (x) => (x === "paid" || x === "place" || x === "free" ? x : x ? "paid" : "free");
+export async function learnerTier(env, uid, course) {
+  const x = await ledger(env).access({ uid, paid_only: true }), row = x.courses[course] || x.courses["*"];
+  return !row ? "free" : /^place/.test(String(row.source || "")) ? "place" : "paid";
+}
 export const mockKeyOf = (pass) => sha256hex("mock|" + pass).slice(0, 24);
 export const mockKey = (req) => { const p = req.headers.get("x-jaemi-mock-pass") || ""; return p && p.length <= 128 ? mockKeyOf(p) : null; };
 export const CANCEL_MAX_TURNS = 3;
@@ -142,6 +161,8 @@ export async function giveBackMock(env, req, user, mk) {
   await L.give({ key: `mock:day:${user.uid}:${d}` });
   await L.give({ key: `mock:mon:${user.uid}:${d.slice(0, 7)}` });
   if (st % 10 === 1) await L.give({ key: `mock:ip:${ipHash(env, req)}:${d}` });
+  // a free-AI mock stopped before its report: its booking of the day's free AI goes back too
+  if ((await L.peek({ key: "msfree:" + mk })).n && !(await L.peek({ key: "mr:" + mk })).n) await L.give({ key: "faim:" + d });
   await L.give({ key: "ms:" + mk, amount: st });
   return true;
 }
@@ -159,6 +180,7 @@ export async function cancelMock(env, req, user, paid, why) {
   const mk = mockKeyOf(pass), st = (await L.peek({ key: "ms:" + mk })).n;
   const turns = (await L.peek({ key: "mt:" + mk })).n, reported = (await L.peek({ key: "mr:" + mk })).n;
   await L.give({ key: `pass:${user.uid}:${sha256hex(pass)}` }); // the pass ends either way
+  await releaseVoice(env, user, mk);
   const service = why === "service" && (await serviceFailed(env, mk));
   let refunded = false;
   if (st && !reported && (turns <= CANCEL_MAX_TURNS || service)) refunded = await giveBackMock(env, req, user, mk);

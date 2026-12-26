@@ -280,7 +280,7 @@ export async function examinerReport(env, user, b, paid) {
   return r;
 }
 
-export const dailyLimit = (env, kind, paid) => kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 12) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 400) : +(env.TURNS_PER_DAY_FREE || 40));
+export const dailyLimit = (env, kind, paid) => paid === "place" ? (kind === "report" ? +(env.REPORTS_PER_DAY_PLACE || 3) : +(env.TURNS_PER_DAY_PLACE || 80)) : kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 12) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 400) : +(env.TURNS_PER_DAY_FREE || 40));
 
 // Daily limits so a bill can't run away: an atomic counter per member per day in the ledger.
 export async function spendGuard(env, user, kind, paid) {
@@ -298,7 +298,8 @@ export const AI_DEFAULTS = {
   // Free learners (Jaemi, 20 Dec: Gemma 4 is the LAST option): Claude Haiku first, capped each month
   // (overflow_calls_per_month), then Gemma 4 on Cloudflare's free daily allowance (~30 mocks/day).
   // With no ANTHROPIC_API_KEY set, the chain goes straight to Gemma 4.
-  free: { turn: "anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it", report: "anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it" },
+  // 26 Dec (Jaemi): free learners and free places cost £0, so only the free AI. ai.js also refuses any paid provider for them.
+  free: { turn: "workers-ai:@cf/google/gemma-4-26b-a4b-it", report: "workers-ai:@cf/google/gemma-4-26b-a4b-it" },
   paid: { turn: "anthropic:claude-haiku-5-5", report: "anthropic:claude-sonnet-5-5" },
 };
 export async function aiConfig(env) {

@@ -15,10 +15,16 @@ test("lesson help: sign-in needed, bad input refused, Haiku at low effort, answe
   assert.equal((await H(t, ask("x".repeat(201)))).status, 400);
   assert.equal((await H(t, { ...ask("hi"), lesson: "../x" })).status, 400);
   assert.equal((await H(t, ask("hi"), { "user-agent": "python-requests/2.31" })).status, 403);
-  const n = lastAI.length;
+  // a free learner: the free AI only, never Claude (26 Dec, Jaemi: free costs £0)
+  const n = lastAI.length, g = env.AI.calls.length;
   const r = await H(t, ask("我想講我喺曼徹斯特住咗三年"));
-  assert.equal(r.status, 200);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.deepEqual(Object.keys(r.body).sort(), ["en", "pattern", "tip", "zh"]);
+  assert.equal(lastAI.length, n); assert.equal(env.AI.calls.length, g + 1); assert.equal(env.AI.calls.at(-1).model, "@cf/google/gemma-4-26b-a4b-it");
+  // a paying learner: Claude Haiku at low effort
+  await call("POST", "/v1/admin/grant", { auth: env.ADMIN_KEY, json: { uid: "h1p", courses: ["b1"] } });
+  const tp = await token("h1p", "h1p@example.com");
+  assert.equal((await H(tp, ask("我想講我喺利茲住咗兩年"))).status, 200);
   const sent = lastAI[n].body;
   assert.equal(sent.model, "claude-haiku-5-5"); assert.equal(sent.max_tokens, 400); assert.equal(sent.output_config.effort, "low");
   assert.match(sent.messages[0].content, /Hong Kong Cantonese/);
@@ -26,32 +32,34 @@ test("lesson help: sign-in needed, bad input refused, Haiku at low effort, answe
 
 test("lesson help: repeated ask is a cache hit (no AI call, no count); refuse passes through", async () => {
   const t = await token("h2", "h2@example.com");
-  const n = lastAI.length;
+  const n = env.AI.calls.length;
   await H(t, ask("How do I say I like cooking?"));
   const again = await H(t, ask("  how do I say i like COOKING ?? "));
-  assert.equal(again.body.cached, true); assert.equal(lastAI.length, n + 1);
+  assert.equal(again.body.cached, true); assert.equal(env.AI.calls.length, n + 1);
   const keep = aiReplies.help; aiReplies.help = { refuse: true, en: "", zh: "", pattern: "", tip: "" };
   try { const r = await H(t, ask("what are bitcoin prices today")); assert.deepEqual(r.body, { refuse: true }); } finally { aiReplies.help = keep; }
 });
 
 test("lesson help: free learners 3 a day (429 help_daily_limit), monthly cap 429 help_monthly_limit", async () => {
   const t = await token("h3", "h3@example.com");
-  for (let i = 0; i < 2; i++) assert.equal((await H(t, ask("free q " + i))).status, 200);
+  assert.equal((await H(t, ask("free q 0"))).status, 200);
   const over = await H(t, ask("free q 9"));
-  // h1 used 1, h2 used 2: the monthly cap of 5 is reached on h3's third ask
+  // h1 + h1p used 2, h2 used 2: the monthly cap of 5 is reached on h3's second ask
   assert.equal(over.status, 429); assert.equal(over.body.error, "help_monthly_limit");
   env.HELP_CALLS_PER_MONTH = "100";
   try {
     assert.equal((await H(t, ask("free q 10"))).status, 200);
+    assert.equal((await H(t, ask("free q 12"))).status, 200);
     const d = await H(t, ask("free q 11"));
     assert.equal(d.status, 429); assert.equal(d.body.error, "help_daily_limit");
   } finally { env.HELP_CALLS_PER_MONTH = "5"; }
 });
 
-test("lesson help: no Anthropic key -> 503, never falls back to another model", async () => {
+test("lesson help: paying learner with no Anthropic key -> 503, never falls back to another model", async () => {
+  await call("POST", "/v1/admin/grant", { auth: env.ADMIN_KEY, json: { uid: "h4", courses: ["b1"] } });
   const t = await token("h4", "h4@example.com");
   env.HELP_CALLS_PER_MONTH = "100";
   const key = env.ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
-  try { const r = await H(t, ask("no key")); assert.equal(r.status, 503); assert.equal(r.body.error, "help_unavailable"); assert.equal(env.AI.calls.length, 0); }
+  try { const r = await H(t, ask("no key")); assert.equal(r.status, 503); assert.equal(r.body.error, "help_unavailable"); }
   finally { env.ANTHROPIC_API_KEY = key; env.HELP_CALLS_PER_MONTH = "5"; }
 });
