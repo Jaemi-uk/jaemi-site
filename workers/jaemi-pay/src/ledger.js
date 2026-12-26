@@ -44,6 +44,7 @@ CREATE INDEX IF NOT EXISTS mem_email ON members(email);
 CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS mock_admit (id TEXT PRIMARY KEY, pass TEXT NOT NULL, out TEXT NOT NULL, exp TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, t INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mock_pin (mk TEXT PRIMARY KEY, spec TEXT NOT NULL, exp TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS rate_hits_k ON rate_hits (k, t);
 CREATE TABLE IF NOT EXISTS ai_calls (day TEXT, tier TEXT, kind TEXT, provider TEXT, model TEXT, ok INTEGER, calls INTEGER, tok_in INTEGER, tok_out INTEGER, cost_micros INTEGER, ms INTEGER,
   PRIMARY KEY(day, tier, kind, provider, model, ok));
@@ -715,6 +716,20 @@ export class Ledger {
       by_day: this.all("SELECT day, SUM(calls) calls, SUM(cost_micros) cost_micros FROM ai_calls WHERE day >= ? AND day < ? GROUP BY day ORDER BY day", from, to),
     };
   }
+  // Money (Jamie 26 Dec 16:25): every paid AI attempt books its worst-case cost on every counter that limits it, all or
+  // nothing in one step, BEFORE the call, so two calls at the same moment can never both pass a cap. A counter that is
+  // new this month starts from what is already spent (seed). settleSpend gives back only what real usage shows unused.
+  bookSpend(a) {
+    for (const c of a.counters) if (c.seed > 0 && this.peek({ key: c.key }).n === 0) this.take({ key: c.key, amount: c.seed, limit: 1e15, ttl_s: 40 * 86400 });
+    for (const c of a.counters) if (this.peek({ key: c.key }).n + c.amount > c.limit) return { ok: false, key: c.key };
+    for (const c of a.counters) this.take({ key: c.key, amount: c.amount, limit: 1e15, ttl_s: 40 * 86400 });
+    return { ok: true };
+  }
+  settleSpend(a) { for (const c of a.counters) { if (c.back > 0) this.give({ key: c.key, amount: Math.min(c.back, this.peek({ key: c.key }).n) }); else if (c.back < 0) this.take({ key: c.key, amount: -c.back, limit: 1e15, ttl_s: 40 * 86400 }); } return true; } // real above the booking: counted in full
+  // One exact model and its settings for a whole mock (Jamie 16:25: not a position in the list, which changes when the
+  // admin settings change). Set when the mock's first answer arrives; replaced only after a real failure.
+  pinGet(a) { const r = this.one("SELECT spec FROM mock_pin WHERE mk = ? AND exp > ?", a.mk, this.t()); return r ? P(r.spec) : null; }
+  pinSet(a) { this.run("INSERT OR REPLACE INTO mock_pin (mk, spec, exp) VALUES (?,?,?)", a.mk, JSON.stringify(a.spec), iso(this.now() + 86400000)); return true; }
   aiMonth(a) {
     const m = (a.month || this.t().slice(0, 7)) + "-";
     return this.one("SELECT COALESCE(SUM(calls),0) calls, COALESCE(SUM(cost_micros),0) cost_micros FROM ai_calls WHERE day LIKE ? AND provider = ?", m + "%", a.provider);

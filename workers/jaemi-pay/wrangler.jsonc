@@ -21,6 +21,8 @@
     // "object" (any JSON object, keys listed in the instructions) answered 4 of 4 completely. ai.js waiFormat.
     "WAI_FORMAT_MOCK": "object",
     "WAI_FORMAT_HELP": "object",
+    // All paid AI together, pounds a month, tax and a cautious exchange rate included; booked before every call (Jaemi 26 Dec 16:15).
+    "PAID_CAP_GBP": "5",
     "FIREBASE_PROJECT": "jaemi-member",
     "ALLOWED_ORIGINS": "https://jaemispace.com,https://www.jaemispace.com,https://jaemi.uk,https://www.jaemi.uk",
     "RETURN_HOSTS": "jaemispace.com,www.jaemispace.com,jaemi.uk,www.jaemi.uk",
