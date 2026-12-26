@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp
 CREATE TABLE IF NOT EXISTS mock_admit (id TEXT PRIMARY KEY, pass TEXT NOT NULL, out TEXT NOT NULL, exp TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS mock_pin (mk TEXT PRIMARY KEY, spec TEXT NOT NULL, exp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS mock_fail (mk TEXT PRIMARY KEY, uid TEXT NOT NULL, pass_key TEXT, t INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS rate_hits_k ON rate_hits (k, t);
 CREATE TABLE IF NOT EXISTS ai_calls (day TEXT, tier TEXT, kind TEXT, provider TEXT, model TEXT, ok INTEGER, calls INTEGER, tok_in INTEGER, tok_out INTEGER, cost_micros INTEGER, ms INTEGER,
   PRIMARY KEY(day, tier, kind, provider, model, ok));
@@ -654,7 +655,25 @@ export class Ledger {
   touchRun(a) {
     const now = a.now_ms == null ? Date.now() : a.now_ms;
     this.sql.exec("UPDATE rate_hits SET t = ? WHERE k = ?", now, "mockrun|" + a.mk);
+    this.sql.exec("UPDATE mock_fail SET t = ? WHERE mk = ?", now, a.mk); // still in use after a failure: not abandoned
     return { ok: true };
+  }
+  // A mock our service failed (an examiner or report call, mfx:) and that never got a report, then left without a
+  // cancel (tab closed): given back by the learner's next mock status or start, once it has been quiet for quiet_ms
+  // (B1 thread 26 Dec 20:38). Its pass ends, its units and voice go back. refundMock gives back only once.
+  noteMockFail(a) { this.run("INSERT OR REPLACE INTO mock_fail (mk, uid, pass_key, t) VALUES (?,?,?,?)", a.mk, a.uid, a.passKey || null, a.now_ms == null ? Date.now() : a.now_ms); return true; }
+  settleFailedMocks(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms, out = [];
+    for (const r of this.sql.exec("SELECT mk, pass_key, t FROM mock_fail WHERE uid = ?", a.uid).toArray()) {
+      if (this.peek({ key: "mr:" + r.mk }).n) { this.run("DELETE FROM mock_fail WHERE mk = ?", r.mk); continue; } // it got its report after all
+      if (now - r.t < (a.quiet_ms || 300000)) continue; // may still be running
+      const done = this.refundMock({ mk: r.mk, uid: a.uid }).ok;
+      if (r.pass_key) this.give({ key: r.pass_key });
+      this.releaseUnits({ mk: r.mk }); this.releaseVoice({ mk: r.mk, uid: a.uid });
+      this.run("DELETE FROM mock_fail WHERE mk = ?", r.mk);
+      if (done) out.push(r.mk);
+    }
+    return { given_back: out.length };
   }
   releaseVoice(a) {
     this.sql.exec("DELETE FROM rate_hits WHERE k = ?", "mockrun|" + a.mk); // the mock no longer needs live voice
