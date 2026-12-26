@@ -88,7 +88,7 @@ test("mock report: instructions are removed before the marker sees them, and can
   await A("POST", "/v1/admin/grant", { uid: "x4", courses: ["b1"] });
   const t = await token("x4", "x4@example.com");
   const keep = aiReplies.report;
-  aiReplies.report = { ...keep, topic: { grade: "A", why_zh: "x", flags: [] }, conversation: { grade: "A", why_zh: "y", flags: [] } }; // a fooled marker
+  aiReplies.report = { ...keep, topic: { grade: "A", why_zh: "非常好。", flags: [] }, conversation: { grade: "A", why_zh: "非常好。", flags: [] } }; // a fooled marker
   try {
     const start = async (ip) => { const s = await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: { "cf-connecting-ip": ip } }); return { "x-jaemi-mock-pass": s.body.mock_pass }; };
     const E = (t2, p) => ({ r: "e", p, t: t2 }), Cc = (t2, p) => ({ r: "c", p, t: t2 });

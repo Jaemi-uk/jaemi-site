@@ -12,7 +12,7 @@ function setup(extra = {}) {
   env.AI.run = async (m, input) => {
     const js = input.response_format.json_schema, pr = (js.schema || js).properties;
     const rep = !!pr.topic, help = !!pr.pattern, check = !!pr.verdict;
-    const body = rep ? { topic: { grade: "C", why_zh: "a", flags: [] }, conversation: { grade: "C", why_zh: "b", flags: [] }, summary_zh: "s", corrections: [], fixes: [], model_answers: [] }
+    const body = rep ? { topic: { grade: "C", why_zh: "內容一般。", flags: [] }, conversation: { grade: "C", why_zh: "對話一般。", flags: [] }, summary_zh: "整體一般。", corrections: [], fixes: [], model_answers: [] }
       : help ? { refuse: false, en: "I take the bus.", zh: "我搭巴士。", pattern: "I take ___.", tip: "t" } : check ? { verdict: "ok", missing: "", note: "" }
       : { open: "none", own: "Why is that?", line: "none", action: "follow_up", relevance: "on_topic", concern: false, issue: "", asked_examiner: false, say: "Why is that?" };
     return { choices: [{ message: { content: JSON.stringify(body) }, finish_reason: "stop" }], usage: rep ? { prompt_tokens: 2400, completion_tokens: 680 } : help || check ? { prompt_tokens: 330, completion_tokens: 80 } : { prompt_tokens: 1200, completion_tokens: 75 } };
