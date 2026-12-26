@@ -1,6 +1,7 @@
 import { checkReport } from "./reportcheck.js";
 import { injected, INJECT_NOTE } from "./inject.js";
 import { OPEN, FOLLOW, CLOSE, LINE_MENU, composeSay } from "./lines.js";
+import { codeReport } from "./codereport.js";
 // AI examiner for the B1 (Trinity GESE Grade 5) speaking mock.
 // POST /v1/examiner/turn   -> what the examiner says next, reacting to what the learner actually said
 // POST /v1/examiner/report -> A–D per phase with reasons, quotes, corrections and fixes (in the learner's language + English)
@@ -308,6 +309,9 @@ export function sameEnglish(a, b) {
   return x === y || y.includes(x) && y.length - x.length <= 1;
 }
 export async function examinerReport(env, user, b, paid) {
+  // Free learners and free places (26 Dec, after free-AI test 4: no free-AI report was fit for a learner): the report is
+  // built by our own code from what it can prove, with no AI call. It costs nothing and can't invent facts or fail.
+  if (!paid) return codeReport(b);
   const hist = cleanHistory(b.history, 120).map((h) => h.r === "c" && injected(h.t) ? { ...h, t: INJECT_NOTE, inj: true } : h);
   const lines = [
     `Learner's language for all explanations: ${langName(b.lang)}.`,

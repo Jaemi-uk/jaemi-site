@@ -47,3 +47,17 @@ test("a learner who grew up in the UK is never asked about 'your country'", () =
   assert.ok(!/your country/i.test(b), b);
   assert.match(composeSay({ open: "none", own: "", line: "f16" }, { next: "Q?" }, hist).say, /your country/);
 });
+
+// Free-AI test 4 (26 Dec): a fixed line and the model's own line both played ("Sorry, I didn't quite follow that. I'm sorry,
+// I didn't quite catch that. What do you want to learn next? What do you want to learn to cook next?"), and an off-topic
+// answer was followed ("Do you watch football on TV?") instead of being brought back.
+test("test 4 turns: one question, no doubled apology or sympathy, off-topic brought back", async () => {
+  const { composeSay: cs } = await import("../src/lines.js");
+  const h = [{ r: "e", t: "What do you want to learn to cook next?" }];
+  const say = (o, hist = h, next = "") => cs(o, { next }, hist).say;
+  assert.equal(say({ open: "o21", own: "I'm sorry, I didn't quite catch that. What do you want to learn next?", line: "last", action: "redirect", relevance: "nonsense" }), "Sorry, I didn't quite follow that. What do you want to learn to cook next?");
+  assert.equal(say({ open: "none", own: "Of course. How long is your journey?", line: "last", action: "repeat", relevance: "no_answer" }, [{ r: "e", t: "How long does your journey take?" }]), "Of course. How long does your journey take?");
+  assert.equal(say({ open: "none", own: "Oh, I'm sorry to hear that. I'm so sorry to hear that.", line: "planned", action: "follow_up", relevance: "on_topic" }, h, "What did you do last year for it?"), "Oh, I'm sorry to hear that. What did you do last year for it?");
+  assert.equal(say({ open: "none", own: "That's interesting. Do you watch football on TV?", line: "none", action: "follow_up", relevance: "off_topic" }, [{ r: "e", t: "Which festival do you enjoy most?" }]), "That's interesting. Which festival do you enjoy most?");
+  assert.equal(say({ open: "none", own: "I come here by train. Do you prefer the bus or the train?", line: "none", action: "answered_question", relevance: "on_topic" }), "I come here by train. Do you prefer the bus or the train?");
+});
