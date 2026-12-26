@@ -13,7 +13,7 @@ import { thankYouEmail, sendEmail } from "./email.js";
 // Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, cancelMock, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { guardConfig, setGuardConfig, GUARD_DEFAULTS, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
 import { lessonHelp, lessonCheck } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
@@ -125,19 +125,26 @@ async function route(req, env, url, ctx) {
     const b = await body(req), course = COURSE_RE.test(b.course || "") ? b.course : "b1";
     const paid = await ledger(env).has({ uid: user.uid, course, paid_only: true });
     await guardCheck(env, req, user);
+    b._mk = mockKey(req);
     try {
       await spendGuard(env, user, kind, paid);
-      b._mk = mockKey(req);
       if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b, out); return json(out); }
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       await mockMeasured(env, user, b._mk, paid);
+      // Our service failed somewhere in this mock (AI call or examiner voice): it doesn't count against the learner.
+      if (b._mk && (await serviceFailed(env, b._mk)) && (await giveBackMock(env, req, user, b._mk))) {
+        rep.mock_given_back = true;
+        await ledger(env).log({ actor: "user:" + user.uid, type: "mock.not_counted", target: user.uid, data: { reason: "service", reported: true } });
+      }
       // Only a complete mock counts against the money-back promise (agreed with the B1 thread, 23 Dec 2026).
       if (paid && (await mockCompleteServer(env, b))) await ledger(env).useRecord({ uid: user.uid, course, kind: "mock", item: b._mk || new Date().toISOString() }).catch((e) => console.error("usage", e.message));
       return json(rep);
     } catch (e) {
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
       if (e.code === "daily_limit") await capHit(env, null, user, kind, "day");
+      // Recorded per mock, so a mock stopped by our failure is given back (cancel with reason "service", or at report).
+      if (b._mk && (e.status >= 500 || SERVICE_CODES.includes(e.code))) await ledger(env).take({ key: "mfx:" + b._mk, limit: 1e9, ttl_s: 86400 }).catch(() => {});
       if (SIMPLE_CODES.includes(e.code)) {
         await ledger(env).take({ key: "simple:" + new Date().toISOString().slice(0, 10), limit: 1e9, ttl_s: 40 * 86400 });
         await onceAlert(env, "simple", "day", "Jaemi Pay: a learner got the simple examiner today", `A ${paid ? "paying" : "free"} learner was given the simple (non-AI) examiner today (reason: ${e.code}). This alert is sent once a day.`, { reason: e.code, paid });
@@ -154,7 +161,7 @@ async function route(req, env, url, ctx) {
     return json(await lessonHelp(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true })));
   }
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
-  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
+  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }), b.reason === "service" ? "service" : "")); }
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await ledger(env).has({ uid: user.uid, course: COURSE_RE.test(b.course || "") ? b.course : "b1", paid_only: true }))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);
@@ -380,6 +387,8 @@ async function enrol(env, req, user, b) {
   return { ok: true, entitled: false, mode: "paid", checkout_url: r.url, session: r.id };
 }
 
+// Failures that are ours, not the learner's (a learner's own daily_limit is not one of them).
+const SERVICE_CODES = ["ai_off", "ai_not_configured", "ai_cap_reached", "free_ai_used_up", "ai_error"];
 const SIMPLE_CODES = ["free_ai_used_up", "ai_off", "ai_not_configured", "ai_cap_reached", "daily_limit"];
 
 // Before a mock starts: which examiner the learner will get, so the page can say so up front.

@@ -123,6 +123,7 @@ globalThis.fetch = async (url, init) => {
   if (url.startsWith("https://api.stripe.com/")) return stripeFetch(url, init);
   if (url === "https://api.anthropic.com/v1/messages") {
     const b = JSON.parse(init.body); lastAI.push({ headers: init.headers, body: b });
+    if (globalThis.aiFailNext > 0) { globalThis.aiFailNext--; return new Response("{}", { status: 503 }); }
     const out = b.output_config.format.schema.properties.topic ? aiReplies.report : b.output_config.format.schema.properties.ok ? { ok: true } : b.output_config.format.schema.properties.verdict ? aiReplies.check : b.output_config.format.schema.properties.pattern ? aiReplies.help : aiReplies.turn;
     return new Response(JSON.stringify({ content: [{ type: "text", text: JSON.stringify(out) }], stop_reason: "end_turn", usage: { input_tokens: 1000, output_tokens: 100 } }));
   }
