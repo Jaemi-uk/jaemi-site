@@ -19,7 +19,7 @@ header.top{position:sticky;top:0;z-index:30;background:var(--top);border-bottom:
 @media(max-width:420px){.crumb,.pill{display:none}}
 .exitb{margin-left:auto;font:700 13px var(--body);color:var(--tink);text-decoration:none;border:1px solid #43556D;border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;white-space:nowrap}.exitb:hover{border-color:var(--edu)}.exitb[hidden]{display:none}.exitb:not([hidden])+#lang{margin-left:0}
 @media(max-width:380px){.wm i{display:none}}
-.sheet{position:fixed;inset:0;z-index:60;background:rgba(11,22,56,.45);display:grid;place-items:end center;padding:16px}.sheet .card{max-width:440px;width:100%;margin:0 0 calc(8px + env(safe-area-inset-bottom))}
+.sheet.chk [hidden]{display:none!important}.sheet{position:fixed;inset:0;z-index:60;background:rgba(11,22,56,.45);display:grid;place-items:end center;padding:16px}.sheet .card{max-width:440px;width:100%;margin:0 0 calc(8px + env(safe-area-inset-bottom))}
 
 header.top .wrap{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 16px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--tink);flex:none}
@@ -713,7 +713,7 @@ function micPage(){
  <div id="pick" class="hide"><p><b>2.</b> 對住你<b>面前嗰部機</b>講嘢，睇吓綠色 bar 有冇郁。唔郁就揀第二個咪（例如 MacBook 內置咪，唔好揀隔籬嘅 iPhone）。</p>
  <select id="dev" aria-label="揀咪"></select><div class="meter"><i id="lvl"></i></div>
  <p><b>3.</b> 撳紅色掣講：<b>Hello, my name is …</b>，講完撳「■ 講完撳我」。</p>
- <div class="row"><button class="mic" id="mic">🎤 試講</button></div><div class="heard" id="out"></div><div id="srlocal"></div><p class="privacy">🔒 我哋唔會上載或者儲存你把聲，連線全程加密（HTTPS）。你講嘅嘢由瀏覽器嘅語音服務（Chrome 係 Google、Safari 係 Apple）即時轉做文字嚟評分；模擬試入面，你嘅答案文字會交俾扮演模擬考官嘅 AI，等佢可以回應你，我哋唔會保存。你可以即時聽返自己把聲：錄音只留喺部機記憶體，關咗頁就冇，唔會上載。分數會儲喺你部機；如果你登入咗，課堂同模擬試進度亦會同步到你嘅 Jaemi 帳戶。<br><span lang="en">We never keep your voice: the instant playback stays in your device\'s memory and is gone when you close the page. Every connection is encrypted. Your browser\'s speech service turns speech into text for scoring; in the mock, the text goes to the AI that plays the mock examiner so it can reply to you, and we don\'t save it.</span> <a href="/privacy/">Privacy</a></p></div>`
+ <div class="row"><button class="mic" id="mic">🎤 試講</button></div><div class="heard" id="out"></div><div id="srlocal"></div><p class="privacy">🔒 ${ZH?'我哋唔會上載或者儲存你把聲，連線全程加密（HTTPS）。你講嘅嘢由瀏覽器嘅語音服務（Chrome 係 Google、Safari 係 Apple）即時轉做文字嚟評分。模擬試入面，你答案嘅文字會交俾扮演模擬考官嘅 AI，等佢回應你同埋寫回饋；我哋唔會將呢啲文字同你個帳戶一齊保存。為咗更快答到常見問題，AI 嘅回覆可能會保留最多 30 日，但唔會有任何資料顯示係邊個問。你可以即時聽返自己把聲：錄音只留喺部機記憶體，關咗頁就冇。分數同完整嘅模擬試回饋（包括你答案嘅文字）會儲喺呢部機；如果你登入咗，課堂進度同模擬試結果（唔包括你嘅答案）亦會同步到你嘅 Jaemi 帳戶。':'We never upload or keep your voice, and every connection is encrypted (HTTPS). Your browser\'s speech service (Google in Chrome, Apple in Safari) turns your speech into text for scoring. In a mock, the text of your answers goes to the AI that plays the mock examiner, so it can reply to you and write your feedback. We don\'t keep that text with your account. To answer common questions faster, an AI reply may be kept for up to 30 days, without anything that shows who asked. You can play your voice back straight away: the recording stays in your device\'s memory and is gone when you close the page. Your scores and your full mock feedback, including the text of your answers, are saved on this device. If you\'re signed in, your lesson progress and mock results (without your answers) are also saved to your Jaemi account.'} <a href="${ZH?'/member/zh/privacy/':'/member/privacy/'}">${ZH?'私隱':'Privacy'}</a></p></div>`
  :`<div class="status">呢個瀏覽器未支援語音評分。iPhone 請用 <b>Safari</b>，Android 同電腦請用 <b>Chrome</b> 或 <b>Edge</b>。你可以先淨係聽住學，之後轉瀏覽器再開口練。</div><div class="row"><a class="btn" href="#home">返課程</a></div>`}</div>`;
  if(!canMic())return;
  const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?'iPhone / iPad':/Android/.test(ua)?'Android 手機':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows 電腦':'電腦',br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'瀏覽器';
@@ -1051,6 +1051,32 @@ function pacePicker(){const c=pace();return `<div class="card"><h2 style="margin
  <div class="row" data-stay style="flex-wrap:wrap">${Object.entries(PACE).map(([k,v])=>`<button class="${k===c?'':'sec'}" data-pace="${k}" aria-pressed="${k===c}">${v.zh} · ${v.en}</button>`).join('')}</div></div>`}
 function bindPace(){document.querySelectorAll('[data-pace]').forEach(b=>b.onclick=()=>{LS('pace',b.dataset.pace);document.querySelectorAll('[data-pace]').forEach(x=>{const on=x===b;x.className=on?'':'sec';x.setAttribute('aria-pressed',on)});
  const w=SET.ex;mockSay('How do you usually travel around your town?',w,null,AI_STATE==='on'&&MOCK_STATUS.tts!==false&&!!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.active&&JaemiPay.mock.active()),b.dataset.pace)})}
+/* Sound and mic check before every mock (Jamie 26 Dec 19:59): the learner hears the SAME examiner voice the mock will use,
+   then says a short phrase that we must hear and recognise. Nothing is counted until it works. Typing testers skip it.
+   Resolves 'ok', 'cancel' or 'nomic'. */
+const CHECK_SAY='Hello. Nice to meet you. Shall we start?',CHECK_PHRASE="Hello, I'm ready to start.";
+function soundCheck(w){return new Promise(res=>{document.querySelectorAll('.sheet.chk').forEach(x=>x.remove());const sh=document.createElement('div');sh.className='sheet chk';
+ sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="chkh"><h3 id="chkh" style="margin-top:0">${ZH?'開始前：快速檢查聲音同咪':'Before you start: a quick sound and mic check'}</h3>
+  <p class="mute" style="font-size:15px">${ZH?'大約 20 秒。檢查完先開始，未開始唔會計你一次模擬試。':'It takes about 20 seconds. Nothing is counted until the mock starts.'}</p>
+  <h3 class="sh">1. ${ZH?'聽考官':'Listen to your examiner'}</h3><div class="row" data-stay><button class="sec" id="chkplay">▶ ${ZH?'播放考官把聲':'Play the examiner'}</button></div><p id="chkp" class="mute" aria-live="polite"></p>
+  <div id="chk2" hidden><h3 class="sh">2. ${ZH?'讀出呢句':'Say this out loud'}</h3><p class="en" style="font-size:20px"><b>“${CHECK_PHRASE}”</b></p>
+  <div class="row" data-stay><button class="mic" id="chkmic">🎤 ${ZH?'開始講':'Speak'}</button></div><div class="heard" id="chkout"></div><p id="chkr" aria-live="polite"></p></div>
+  <div class="row" data-stay style="margin-top:12px"><button id="chkgo" hidden>${ZH?'開始模擬試':'Start the mock'}</button><button class="sec" id="chkx">${ZH?'遲啲先':'Not now'}</button></div></div>`;
+ document.body.appendChild(sh);trNode(sh);
+ let to=0;const end=v=>{clearTimeout(to);try{curSR&&curSR.abort()}catch(e){}closeMic();sh.remove();removeEventListener('keydown',k);res(v)},k=e=>{if(e.key==='Escape')end('cancel')};addEventListener('keydown',k);
+ const $s=q=>sh.querySelector(q),pl=$s('#chkplay'),p=$s('#chkp');
+ $s('#chkx').onclick=()=>end('cancel');$s('#chkgo').onclick=()=>end('ok');
+ pl.onclick=()=>{pl.disabled=true;p.textContent=ZH?'播放緊…':'Playing…';let done=false;const fin=ok=>{if(done)return;done=true;pl.disabled=false;
+   if(ok){p.innerHTML=(ZH?'聽得清楚嗎？聽唔到就調大聲再播。':'Could you hear the examiner clearly? If not, turn the volume up and play it again.');pl.textContent='▶ '+(ZH?'再播一次':'Play again');$s('#chk2').hidden=false}
+   else p.textContent=ZH?'播唔到考官把聲。請檢查音量或者耳筒，再試一次。':"We couldn't play the examiner's voice. Check your volume or headphones, then try again."};
+  const sf=setTimeout(()=>fin(false),12000);say(CHECK_SAY,w,()=>{clearTimeout(sf);fin(true)})};
+ const r=$s('#chkr'),mic=$s('#chkmic');
+ micBind(mic,$s('#chkout'),t=>{clearTimeout(to);const s=S(t),hit=['hello','ready','start'].filter(x=>s.includes(' '+x+' ')).length;
+  if(hit>=2){r.innerHTML='✅ '+(ZH?'聽到你講嘢，好清楚。準備好就開始。':'We heard you clearly. Start when you\'re ready.');$s('#chkgo').hidden=false;mic.style.display='none';$s('#chkgo').focus()}
+  else r.textContent=ZH?'未聽清楚。請靠近部機少少，再講一次。':"We didn't quite catch that. Please move a little closer and say it again."});
+ const m0=mic.onclick;mic.onclick=()=>{r.textContent='';clearTimeout(to);to=setTimeout(()=>{if(!$s('#chkgo')||!$s('#chkgo').hidden)return;try{curSR&&curSR.stop()}catch(e){}r.textContent=ZH?'未聽到聲。請檢查咪（網址列可以允許「麥克風」），再試一次。':"We didn't hear anything. Check your microphone (allow it in the address bar), then try again."},15000);m0&&m0()};
+ if(!SR){$s('#chk2').innerHTML=`<div class="status">${ZH?'呢個瀏覽器聽唔到你講嘢。iPhone 請用 Safari，Android 同電腦請用 Chrome 或 Edge。':"This browser can't hear your answers. On iPhone use Safari; on Android and computers use Chrome or Edge."}</div>`;$s('#chkgo').hidden=true}
+})}
 function mockIntro(){const last=P.mocks[P.mocks.length-1];
  /* Reviewer status can arrive after sign-in loads: check now and redraw this start page once it says reviewer. */
  if(!REVIEWER)reviewerCheck(true);
@@ -1067,16 +1093,18 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  ${jam(ZH?'同真試一樣：考官同你傾大約 <b>10 分鐘</b>。Part 1 問你嘅 Topic，Part 2 喺 6 個題目隨機揀 2 個。<b>每次題目同考法都唔同</b>。10 分鐘一到考官就會結束考試。每部分記住自然咁反問考官最少一條問題。':'Like the real exam: the examiner talks with you for about <b>10 minutes</b>. Part 1 is about your Topic; Part 2 uses 2 of the 6 subjects, picked at random. <b>The questions change every time</b>. The examiner ends the exam at 10 minutes. In each part, remember to ask the examiner at least one question, naturally.')}
  <p class="mute" style="font-size:15px">準備：安靜地方 · 你嘅 Topic（${esc(getTopic().topic)}）· 唔好睇稿。呢個係練習評估，唔係 Trinity 官方分數。</p>
  <p class="mute" style="font-size:15px">${ZH?'真試開始：喺考試中心做完身份檢查，考官（多數用視像通話）同你打招呼 → 問你 How are you? → 再開始 Topic。記得帶 Trinity 接受嘅<b>正本</b>身份證明（例如護照；UK eVisa 會喺網上核對，唔收副本）同 Topic Form。':'How the real test starts: after the ID check at the test centre, the examiner (usually on a video call) greets you → asks How are you? → then the Topic. Bring <b>original</b> ID that Trinity accepts (for example your passport; a UK eVisa is checked online, copies are not accepted) and your Topic Form.'}</p>
- <p class="privacy">🔒 我哋唔會上載或者儲存你把聲，連線加密。考試文字只用嚟評分，我哋唔會保存。<a href="/privacy/">私隱</a></p></details></div>`;
+ <p class="privacy">🔒 ${ZH?'我哋唔會錄低或者儲存你把聲。你答案嘅文字會交俾扮演模擬考官嘅 AI，等佢回應你同埋寫回饋；我哋唔會將佢同你個帳戶一齊保存。完整回饋（包括你嘅答案）只會儲喺呢部機。':'We never record or keep your voice. The text of your answers goes to the AI that plays the mock examiner, so it can reply and write your feedback; we don\'t keep it with your account. Your full feedback, including your answers, is saved only on this device.'} <a href="${ZH?'/member/zh/privacy/':'/member/privacy/'}">${ZH?'私隱':'Privacy'}</a></p></details></div>`;
  const ce=$('#chex');if(ce)ce.onclick=e=>{e.preventDefault();settingsSheet({onClose:()=>{if(location.hash==='#mock')mockIntro()}})};
  /* Mic check BEFORE a mock is counted (Jamie 22 Dec): a supported browser is not the same as a working microphone.
     Reviewers answer by typing, so they skip it. Nothing is charged if the mic can't open. */
- const micReady=async()=>{if(REVIEWER)return true;try{if(await reviewerCheck(true))return true}catch(e){}try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return false;
-   const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());return ok}catch(e){return false}};
+ const micReady=async()=>{if(REVIEWER)return 'ok';try{if(await reviewerCheck(true))return 'ok'}catch(e){}try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
+   const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());if(!ok)return 'nomic'}catch(e){return 'nomic'}
+   return soundCheck(SET.ex==='f'?'f':'m')};
  const g=$('#go');if(g)g.disabled=true; /* Start waits until the status (AI, voice, today's booking) is known (Jamie 14:01). */
  if(g)g.onclick=async()=>{
   if(AI_STATE!=='on'||g.disabled)return;
-  if(!(await micReady())){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.');return}
+  const mr=await micReady();if(mr==='cancel')return;
+  if(mr!=='ok'){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.');return}
   if(!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start))return;
   {g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
    try{await JaemiPay.mock.start('b1')}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
@@ -1084,6 +1112,8 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
     /* Many learners at once (26 Dec): a friendly wait before Start, nothing counted, Start stays. Never a technical reason. */
     if(cd==='voice_busy'){const mn=Math.max(1,+((String(e.message||'').match(/about (\d+) minute/)||[])[1]||2));if(el)el.innerHTML=`<div class="status" role="status">${ZH?`而家有好多人做緊模擬試。請大約 ${mn} 分鐘後再撳「開始」。呢次冇計你一次模擬試。`:`A lot of people are taking a mock exam right now. Please press Start again in about ${mn} minute${mn===1?'':'s'}. Nothing has been counted.`}</div><div class="row" data-stay><a class="btn sec" href="#bank">${ZH?'等嘅時候做文字練習':'Practise written questions while you wait'}</a></div>`;return}
     const own=LIMIT_MSG[cd]&&!UNAV_CODES.test(cd);if(el)el.innerHTML=own?'⚠️ '+LIMIT_MSG[cd]:unavHTML();if(!own){const r0=g.closest('.row');(r0||g).classList.add('hide')}return}}
+  /* What was left BEFORE this mock (Jamie 26 Dec 19:59): after a reload the page compares, and says "not counted" only when it really wasn't. */
+  LS('live',{at:Date.now(),left:MOCK_STATUS.mocks_left_month??null,today:MOCK_STATUS.mocks_left_today??null});
   mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,
   /* Jamie 23 Dec 09:05: a spoken mock starts only with enough examiner voice for the whole mock (~2,500 live characters);
@@ -1241,7 +1271,7 @@ function mockRun(){
   /* Free AI (26 Dec, Jaemi: free costs £0): a plain, on-topic answer to a planned move-on needs no AI. The examiner
      acknowledges and asks the next planned question; anything the code can't be sure about still goes to the AI. */
   const localTurn=MOCK_STATUS.tier!=='paid'&&follow===false&&j>=0&&plainAnswer(t,cur.q,[T.topic,sub,...hist.filter(h=>h.r==='c').slice(-3,-1).map(h=>h.t)].join(' '),(hist.filter(h=>h.r==='c').slice(-2,-1)[0]||{}).t);
-  (localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):postRetry('/examiner/turn',{course:'b1',...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t})).then(r=>{
+  (localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):postRetry('/examiner/turn',{course:'b1',ex:w,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t})).then(r=>{
    aiFails=0;if(r.concern){concernStop();return}entry.ai=r.relevance;entry.issue=r.issue;
    /* Asking to repeat is not the learner's own question (Jamie 22 Dec). */
    if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
@@ -1288,7 +1318,7 @@ function mockRun(){
     if(j<0){askId='';askPending=false;examinerSays(String(say||'').replace(/[^.?!]*\?/g,'').trim()||'Thank you.',()=>{i=plan.findIndex((x,n)=>n>i&&(x.end||(x.intro&&x.part===part)));if(i<0)i=plan.length;step()});return}
     say=String(say||'').trim();if(!say.includes(plan[j].q))say=(say.replace(/[^.?!]*\?/g,'').trim()+' '+plan[j].q).trim();
     askId=plan[j].id||'';askPending=true;i=j;cur=plan[i];cur.aiAsked=true;examinerSays(say,()=>{busy=false;step()})};
-   new Promise(r=>setTimeout(r,1500)).then(()=>finished?Promise.reject({code:'gone'}):postRetry('/examiner/turn',{course:'b1',...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow:false,history:hist.slice(0,-1),said:t},1)).then(r=>{
+   new Promise(r=>setTimeout(r,1500)).then(()=>finished?Promise.reject({code:'gone'}):postRetry('/examiner/turn',{course:'b1',ex:w,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow:false,history:hist.slice(0,-1),said:t},1)).then(r=>{
     if(finished)return;back();aiFails=0;if(r.concern){concernStop();return}entry.ai=r.relevance;entry.issue=r.issue;
     if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
     moveOn(r.action==='end_exam'||r.action==='end_phase'?'':r.say)
@@ -1317,11 +1347,15 @@ function mockRun(){
   i++;setTimeout(step,400)};
  const cleanup=()=>{clearInterval(timer);document.removeEventListener('talk',onTalk);document.removeEventListener('mocksilent',onSilent);SAYGEN++;if(curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}unMock()};
  const realN=()=>log.filter(x=>x.q&&x.t&&!x.remindNo&&!x.bad).length;
- const onHide=()=>{if(!finished){finished=true;cancelPass()}};addEventListener('pagehide',onHide);
- $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null;cancelPass()};
- function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;removeEventListener('pagehide',onHide);cleanup();const secs=Math.round((Date.now()-t0)/1000);
+ /* Reload or close mid-mock (Jamie 26 Dec 19:59): the mock can't carry on, so it stops kindly. The answers so far stay on this
+    device, the server is asked to give the attempt back ("reload"), and the next page load says what really happened. */
+ const onHide=()=>{if(!finished){finished=true;LS('live',{...(LS('live')||{}),hid:Date.now(),said:log.filter(x=>x.q&&x.t&&!x.remindNo).map(a=>({q:a.q,t:a.t}))});cancelPass('reload')}};addEventListener('pagehide',onHide);
+ $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null;LS('live',null);cancelPass()};
+ function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;removeEventListener('pagehide',onHide);cleanup();const lv=LS('live');LS('live',null);const secs=Math.round((Date.now()-t0)/1000);
   /* Ended early with 3 real answers or fewer (matches the server's 3-turn rule): incomplete, no assessment; the server gives the mock back (3 turns or fewer). */
-  if(why==='service'){const back=cancelPass('service');serviceScreen(log,back);return}
+  /* Connection lost (Jamie 26 Dec 20:50): a cancel sent offline never arrives and would end the pass for nothing, so it waits
+     for the connection to come back, then asks for the attempt back (reason "reload": once per learner per UK day). */
+  if(why==='service'){const back=navigator.onLine===false?offlineBack():cancelPass('service');serviceScreen(log,back);return}
   if(early&&realN()<=3&&why!=='conduct'&&why!=='ended'){const back=cancelPass();incompleteScreen(log,back);return}
   if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
   /* AI dropped out midway (Jamie 22 Dec): no grade from half the evidence. Every answer is kept and shown, practice only. */
@@ -1335,8 +1369,12 @@ function mockRun(){
   if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?(MOCK_STATUS.tier!=='paid'?'我哋檢查緊你嘅答案，好快…':'模擬考官睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…'):(MOCK_STATUS.tier!=='paid'?'We are checking your answers. This only takes a moment…':'The mock examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…'))+'</div>';
    const body={course:'b1',lang:ZH?'zh-HK':'en',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist,pairs,complete,incomplete_why:gaps.join('; '),secs,ended:early?'early':(why||'time'),typed:(window.__typedN||0)>0,silent_lines:window.__silentLines||0,reading:!!window.READING||(window.__silentLines||0)>0,point_ids:ptItems.map(x=>x.id),subject_ids:pair.map(p=>p.id),asked:{1:!!asked[1],2:!!asked[2]},points_done:ptsDone,points_total:ptItems.length},c={F,fk,pair,secs,early,why,log,asked,reminds,complete,gaps};
    /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
+   /* The report body stays on this device until marking works, so a reload can't lose it (Jamie 26 Dec 19:59). */
+   c.qa=window.__mockQA;LS('pending',{at:Date.now(),body,c:repLite(c),left:lv&&lv.left,today:lv&&lv.today});
+   /* No cancel on pagehide from here on: the answers are all in and the attempt stays open in this tab, so "Mark again"
+      works after a reload (the pass is kept in this tab's sessionStorage, Payments 26 Dec). */
    const mark=()=>{app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?(MOCK_STATUS.tier!=='paid'?'我哋檢查緊你嘅答案，好快…':'模擬考官睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…'):(MOCK_STATUS.tier!=='paid'?'We are checking your answers. This only takes a moment…':'The mock examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…'))+'</div>';
-    postRetry('/examiner/report',body,3).then(r=>{endPass();aiReport(r,c)}).catch(e=>{app.innerHTML=`<h1>${ZH?'評分暫時做唔到':'Marking isn\'t available just now'}</h1><div class="card"><p>${ZH?'我哋暫時未能為你嘅模擬試評分。':'We couldn\'t mark your mock just now.'}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
+    postRetry('/examiner/report',body,3).then(r=>{LS('pending',null);endPass();aiReport(r,c)}).catch(e=>{markFail(mark)})};
    mark();return}
   endPass();
   report(log,asked,F,fk,pair,secs,early,hards.length,reminds)}
@@ -1405,6 +1443,33 @@ function serviceScreen(log,back){const said=log.filter(x=>x.q&&x.t);
  LS('stopped',{at:Date.now(),said:said.map(a=>({q:a.q,t:a.t}))});
  app.innerHTML=`<h1>${ZH?'模擬試停咗':'Practice exam stopped'}</h1><div class="card"><p>${ZH?'對唔住，今次模擬試未能繼續。你嘅答案已經儲存。':'Sorry, we couldn\'t continue your practice exam. Your answers are saved.'}</p><p id="giveback" class="mute">${ZH?'請稍後再試。你嘅課堂進度唔受影響。':'Please try again later. Your lesson progress is not affected.'}</p>
  ${said.length?`<h3 class="sh">${ZH?'你講咗咩':'What you said'}</h3>${said.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join('')}`:''}</div>`;scrollTo(0,0);Promise.resolve(back).then(r=>{const el=$('#giveback');if(el&&r&&r.refunded)el.textContent=ZH?'請稍後再試。今次唔會計你用咗一次模擬試，你嘅課堂進度亦唔受影響。':'Please try again later. This attempt won\'t count, and your lesson progress is not affected.'}).catch(()=>{})}
+function offlineBack(){LS('offstop',{at:Date.now()});return new Promise(res=>addEventListener('online',()=>{setTimeout(()=>{LS('offstop',null);res(cancelPass('reload'))},800)},{once:true}))}
+/* Was the attempt given back? Compares what was left before Start with what is left now. Says nothing it can't check. */
+const payReady=async()=>{for(let i=0;i<50&&!(window.JaemiPay&&JaemiPay.mock);i++)await new Promise(r=>setTimeout(r,100));return !!window.JaemiPay};
+async function givenBack(rec){try{await payReady();await aiCheck();const st=MOCK_STATUS||{};
+ if(rec.left!=null&&st.mocks_left_month!=null)return st.mocks_left_month>=rec.left;
+ if(rec.today!=null&&st.mocks_left_today!=null)return st.mocks_left_today>=rec.today}catch(e){}return null}
+const saidHTML=said=>said&&said.length?`<h3 class="sh">${ZH?'你講咗咩':'What you said'}</h3>${said.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join('')}`:'';
+const backLine=ok=>ok===true?(ZH?'✅ 今次唔會計你用咗一次模擬試。準備好就可以再開始。':'✅ This attempt hasn\'t been counted. You can start a new mock whenever you\'re ready.')
+ :ok===false?(ZH?'今次已經計咗做一次模擬試。':'This one has been counted as one of your mocks.'):'';
+/* Reload or closed tab mid-mock: kind words, never the learner's fault, the answers so far, and the real count. */
+function reloadScreen(lv){VIEW='reload';
+ app.innerHTML=`<h1>${ZH?'模擬試停咗':'Your mock exam stopped'}</h1><div class="card"><p>${ZH?'頭先個頁面重新載入或者關咗，模擬試冇辦法由中間繼續，所以喺嗰度停咗。你嘅課堂進度唔受影響。':'The page was reloaded or closed, and a mock can\'t carry on from the middle, so it stopped there. Your lesson progress is not affected.'}</p>
+ <p id="giveback" class="mute">${ZH?'檢查緊…':'Checking…'}</p>${saidHTML(lv.said)}
+ <div class="row"><a class="btn" href="#mock">${ZH?'開始新嘅模擬試':'Start a new mock'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to the course'}</a></div></div>`;scrollTo(0,0);
+ givenBack(lv).then(ok=>{LS('live',null);const el=$('#giveback');if(el)el.textContent=backLine(ok)})}
+/* Marking didn't work: the answers are on this device. "Mark again" uses the same attempt; it never costs another one. */
+function markFail(retry){app.innerHTML=`<h1>${ZH?'評分暫時做唔到':'Marking isn\'t available just now'}</h1><div class="card"><p>${ZH?'我哋暫時未能為你嘅模擬試評分。你嘅答案已經儲存喺呢部機。':'We couldn\'t mark your mock just now. Your answers are saved on this device.'}</p><p>${ZH?'撳「再評分」再試，<b>唔會用多一次模擬試</b>。':'Press "Mark again" to try again. <b>It won\'t use another mock.</b>'}</p><div class="row"><button id="remark">🔁 ${ZH?'再評分':'Mark again'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to the course'}</a></div></div>`;$('#remark').onclick=retry;scrollTo(0,0)}
+/* After a reload with a report body that was never marked: mark it now if the attempt is still open, otherwise show the answers and the real count. */
+async function pendingScreen(pd){VIEW='pending';app.innerHTML=`<div class="card">${jam(ZH?'檢查緊…':'Just a moment…')}</div>`;await payReady();const said=((pd.c&&pd.c.qa&&pd.c.qa.pairs)||pd.body.pairs||[]).map(p=>({q:p.q,t:p.a}));
+ const can=!!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.active&&JaemiPay.mock.active());
+ const mark=()=>{app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'我哋檢查緊你嘅答案，好快…':'We are checking your answers. This only takes a moment…')+'</div>';
+  JaemiPay.post('/examiner/report',pd.body).then(r=>{LS('pending',null);endPass();window.__mockQA=pd.c.qa||null;window.__typedN=pd.body.typed?1:0;window.__silentLines=pd.body.silent_lines||0;window.READING=!!pd.body.reading;aiReport(r,{...pd.c},null)}).catch(()=>markFail(mark))};
+ if(can)return markFail(mark);
+ app.innerHTML=`<h1>${ZH?'模擬試未評分':'Your mock wasn\'t marked'}</h1><div class="card"><p>${ZH?'今次未能評分，頁面就重新載入咗。你嘅答案仲喺度。':'The page reloaded before your mock could be marked. Your answers are still here.'}</p>
+ <p id="giveback" class="mute">${ZH?'檢查緊…':'Checking…'}</p>${saidHTML(said)}
+ <div class="row"><a class="btn" href="#mock">${ZH?'開始新嘅模擬試':'Start a new mock'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to the course'}</a></div></div>`;scrollTo(0,0);
+ givenBack(pd).then(ok=>{LS('pending',null);const el=$('#giveback');if(el)el.textContent=ok===true?backLine(ok):(ZH?'如果係我哋嘅服務令你個模擬試停咗，今次唔會計。下次打開模擬試，你就會見到次數返咗嚟。':'If our service stopped your mock, it won\'t count. You\'ll see it back the next time you open the mock.')})}
 function incompleteScreen(log,back){const said=log.filter(x=>x.q&&x.t);
  app.innerHTML=`<h1>${ZH?'模擬試未完成':'Mock not finished'}</h1><div class="card"><div class="verdict">⏸️ ${ZH?'未完成，冇評估':'Not finished: no result'}</div>
  <p>${ZH?'你提早結束咗，答案太少，冇得評估，所以今次<b>唔俾分</b>，亦唔俾練習回饋。':'You ended early with too few answers to assess, so there is <b>no mark</b> and no feedback this time.'}</p>
@@ -1429,10 +1494,18 @@ function verdictOf(aw,k,typed,silent,reading){return aw==='Fail'?'notyet':typed?
 /* Model answers for a code-built report come from the course itself: the lesson's own answer for the same question,
    for up to 2 Conversation questions, those with a correction or a short answer first. */
 function courseModels(r,c){const qs=[];for(const L of LESSONS)for(const x of [...(L.qa||[]),...(L.own||[])]){const a=String(x.ans||x.model||'').replace(/[{}]/g,'').trim();if(x.q&&a)qs.push({q:x.q,a})}
- const pairs=(window.__mockQA&&window.__mockQA.pairs||[]).filter(p=>p.part===2);const fixed=new Set((r.corrections||[]).map(x=>String(x.said)));
+ const pairs=((c&&c.qa||window.__mockQA||{}).pairs||[]).filter(p=>p.part===2);const fixed=new Set((r.corrections||[]).map(x=>String(x.said)));
  const score=p=>(fixed.has(String(p.a))||(r.corrections||[]).some(x=>String(p.a).includes(x.said))?2:0)+(String(p.a).trim().split(/\s+/).length<6?1:0);
  const out=[];for(const p of pairs.slice().sort((a,b)=>score(b)-score(a))){const m=qs.find(x=>String(p.q).trim().endsWith(x.q.trim()));if(m&&!out.some(o=>o.question===m.q))out.push({question:m.q,answer:m.a,extra:''});if(out.length>=2)break}return out}
-function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.incomplete;const CODE=r.source==='code';
+/* The full report stays on this device so it can be opened again after a reload, from the result or from history (Jamie 26 Dec
+   19:59). Kept: the report as the server sent it, and only what the page needs to draw it again. Last 10 reports, this device only. */
+const repLite=c=>({F:{n:c.F&&c.F.n||''},fk:c.fk,pair:(c.pair||[]).map(p=>({id:p.id,t:p.t})),secs:c.secs,early:!!c.early,why:c.why||'',
+ log:(c.log||[]).map(x=>({part:x.part,ai:x.ai||'',bad:x.bad||''})),asked:c.asked||{},reminds:c.reminds||0,complete:c.complete,gaps:c.gaps||[],qa:c.qa||window.__mockQA||null});
+const repSave=(at,r,c,fl)=>{const L=(LS('reps')||[]).filter(x=>x&&x.at!==at);L.push({at,r,c:repLite(c),fl});while(L.length>10)L.shift();
+ for(let k=0;k<4;k++){try{localStorage.setItem('jb1_reps',JSON.stringify(L));return true}catch(e){L.shift()}}return false};
+const repGet=at=>(LS('reps')||[]).find(x=>x&&x.at===at);
+function repOpen(at){const x=repGet(+at);if(!x){location.hash='#history';return}aiReport(JSON.parse(JSON.stringify(x.r)),x.c,{at:x.at,...x.fl})}
+function aiReport(r,c,re){const r0=re?null:JSON.parse(JSON.stringify(r));const FULL=c.complete!==false&&r.complete!==false&&!r.incomplete;const CODE=r.source==='code';
  if(CODE)r.model_answers=courseModels(r,c);
  /* Safety net on top of the AI marker: answers that didn't answer the question can't pass. A report our code built
     already applied these checks and says each reason once (26 Dec), so they are not added twice. */
@@ -1445,14 +1518,15 @@ function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.inc
     the words only and can't hear pronunciation or fluency. It shows what went well and what to work on. */
  r.award=CODE?null:awardOf(r.topic.grade,r.conversation.grade);
  const k=CODE?'':r.topic.grade+r.conversation.grade;const aw=r.award;
- const TYPED=(window.__typedN||0)>0;if(TYPED)[r.topic,r.conversation].forEach(p=>{p.flags=(p.flags||[]).filter(f=>f!=='P')});
+ const TYPED=re?!!re.typed:(window.__typedN||0)>0;if(TYPED)[r.topic,r.conversation].forEach(p=>{p.flags=(p.flags||[]).filter(f=>f!=='P')});
  /* Typed answers (testers, Jamie 23 Dec): speaking wasn't heard, so never "Ready to book" and no pronunciation point. */
- const SIL=window.__silentLines||0;const READ=!!window.READING||SIL>0;const verdict=CODE?'checked':verdictOf(aw,k,TYPED,SIL,READ);
+ const SIL=re?re.sil||0:window.__silentLines||0;const READ=re?!!re.read:(!!window.READING||SIL>0);const verdict=CODE?'checked':verdictOf(aw,k,TYPED,SIL,READ);
  if(TYPED){const noSpeech=t=>String(t||'').split(/(?<=[.!?])\s+|(?<=[。！？])/).filter(x=>!/spoke|speak(ing)? clearly|pronunc|accent|fluen|hesitat|pause|講得清楚|發音|口音|流利|停頓|猶豫/i.test(x)).join(' ');[r.topic,r.conversation].forEach(p=>{p.why_zh=noSpeech(p.why_zh)});r.summary_zh=noSpeech(r.summary_zh)}
  const V={checked:['',''],ready:[ZH?'✅ 可以報考':'✅ Ready to book','var(--good)'],near:[ZH?'🟡 就快得':'🟡 Nearly there','var(--mid)'],notyet:[ZH?'🔴 未得':'🔴 Not yet','var(--bad)'],typed:[ZH?'⌨️ 打字練習：只評內容':'⌨️ Typed practice: content grade only','var(--mid)'],reading:[ZH?'📖 閱讀練習：有問題冇聲，未測聽力':'📖 Reading practice: some questions had no sound, listening not tested','var(--mid)']}[verdict];
  const sc={A:95,B:80,C:60,D:30};const score=CODE?null:Math.round((sc[r.topic.grade]+sc[r.conversation.grade])/2);
- P.mocks.push({at:Date.now(),typed:TYPED,silent:SIL,reading:READ,score:FULL?score:null,verdict:FULL?verdict:'unfinished',grades:FULL?k:'',award:FULL&&aw?aw:'',fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:CODE?0:1,src:CODE?'code':'ai',flags:[...new Set([...(r.topic.flags||[]),...(r.conversation.flags||[])])]});P.mocks=P.mocks.slice(-50);saveP();
- const twoReady=!CODE&&FULL&&P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready'&&m.typed===false&&!m.silent&&!m.reading);
+ const at=re?re.at:Date.now();if(!re){c.qa=window.__mockQA;repSave(at,r0,c,{typed:TYPED,sil:SIL,read:READ})}
+ if(!re)P.mocks.push({at,typed:TYPED,silent:SIL,reading:READ,score:FULL?score:null,verdict:FULL?verdict:'unfinished',grades:FULL?k:'',award:FULL&&aw?aw:'',fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:CODE?0:1,src:CODE?'code':'ai',flags:[...new Set([...(r.topic.flags||[]),...(r.conversation.flags||[])])]});P.mocks=P.mocks.slice(-50);if(!re)saveP();
+ const twoReady=!re&&!CODE&&FULL&&P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready'&&m.typed===false&&!m.silent&&!m.reading);
  const gc=g=>g==='A'||g==='B'?'var(--good)':g==='C'?'var(--mid)':'var(--bad)';
  const FL=ZH?{CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'}:{CS:'communication',G:'grammar',L:'vocabulary',P:'pronunciation'};
  const ph=(n,p)=>`<div class="card"><h2>${n}${FULL&&!CODE?`：<span style="color:${gc(p.grade)}">${p.grade}</span>`:''}</h2><p>${esc(p.why_zh)}</p>${p.flags.length?`<p class="mute">${ZH?'要改善：':'To work on: '}${p.flags.map(f=>FL[f]||f).join(ZH?'、':', ')}</p>`:''}</div>`;
@@ -1622,6 +1696,10 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
  if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
 function route(){VIEW='';closeMic();{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam(ZH?'檢查緊你嘅報名…':'Checking your access…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
+ /* First page after a reload or a closed tab: a mock that was stopped, or a report not yet marked, comes first (Jamie 26 Dec 19:59). */
+ if(!window.__afterLoad){window.__afterLoad=1;const lv=LS('live'),pd=LS('pending'),os=LS('offstop');if(os){LS('offstop',null);payReady().then(()=>{if(JaemiPay.mock&&JaemiPay.mock.active())cancelPass('reload')})}if(pd&&pd.body&&Date.now()-pd.at<864e5)return pendingScreen(pd);LS('pending',null);
+  if(lv&&lv.at&&Date.now()-lv.at<864e5)return reloadScreen(lv);LS('live',null)}
+ if(h.startsWith('rep-'))return repOpen(h.slice(4));
  const L=LESSONS.find(l=>l.id===h);
  if(L)return lesson(L);if(h==='intro')return intro();if(h==='tour')return tour();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();if(h==='history')return historyPage();if(h==='bank')return bankPage();if(h.startsWith('bank-'))return bankPage(h.slice(5));
  if(h==='home'&&!LS('introSeen')&&!Object.keys(P.lessons).length&&location.hash!=='#home')return tour();
@@ -1639,10 +1717,10 @@ function historyPage(){VIEW='history';
   return `<div class="card"><p class="mute" style="margin:0 0 4px">${esc(dt(m.at))}${m.ai?(ZH?' · 模擬考官':' · Mock examiner'):''}</p>
   <p style="margin:0"><span class="score">${esc(vk==='practice'||vk==='unfinished'||vk==='unfinished_c'||vk==='checked'?'—':m.grades||m.score+'%')}</span> ${m.award?'→ <b>'+esc(ZH?AWARD_ZH[m.award]||m.award:m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span>${m.ai&&m.typed===undefined&&vk!=='unfinished'?` <span class="tag">${ZH?'舊紀錄：未知係打字定講':'Older result: typed or spoken not recorded'}</span>`:''}${m.typed&&m.verdict!=='typed'?` <span class="tag">⌨️ ${ZH?'打字':'Typed'}</span>`:''}${m.reading&&m.verdict!=='reading'&&!m.silent?` <span class="tag">📖 ${ZH?'閱讀練習':'Reading practice'}</span>`:''}${m.silent>=1?` <span class="tag">🔇 ${ZH?m.silent+' 條問題冇聲':m.silent+(m.silent===1?' question had':' questions had')+' no sound'}</span>`:''}</p>
   ${m.subs&&m.subs.length?`<p class="mute" style="font-size:15px;margin:6px 0 0">題目：Topic + ${m.subs.map(id=>esc(lt(id))).join(' + ')}</p>`:''}
-  ${weak.length?`<p style="font-size:15px;margin:6px 0 0">要改善：${weak.join(' · ')}</p>`:''}</div>`};
+  ${weak.length?`<p style="font-size:15px;margin:6px 0 0">要改善：${weak.join(' · ')}</p>`:''}${repGet(m.at)?`<p style="margin:8px 0 0"><a href="#rep-${m.at}">${ZH?'睇返完整回饋 →':'Open the full feedback →'}</a></p>`:''}</div>`};
  const two=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready'&&m.typed===false&&!m.silent&&!m.reading);
  app.innerHTML=`<h1>我嘅模擬試紀錄</h1>
- <div class="card">${st}<p class="mute" style="font-size:15px;margin-bottom:0">我哋只記低成績、日期、題目同改善位，唔會錄低或者儲存你把聲。</p></div>
+ <div class="card">${st}<p class="mute" style="font-size:15px;margin-bottom:0">${ZH?'紀錄只有日期、題目、結果同改善位。完整回饋（包括你答案嘅文字）只會儲喺呢部機，唔會上載。我哋唔會錄低或者儲存你把聲。':'Your history keeps only the date, subjects, result and what to work on. The full feedback, including the text of your answers, is kept only on this device and is not uploaded. We never record or keep your voice.'}</p></div>
  ${ms.length?`<div class="card">${jam(two?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。':ms[0].src==='code'?(ZH?'每次模擬試都會換考官同題目。跟住回饋入面嘅改善位練，下次再試！':'Each mock has a different examiner and different questions. Work on the points in your feedback, then try again!'):'目標：<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。')}</div>`+ms.map(row).join(''):`<div class="card">${jam('你未做過模擬試。練完課堂就嚟試吓！')}</div>`}
  <div class="row"><a class="btn" href="#mock">做模擬試 ▶</a><a class="btn sec" href="#home">返課程</a></div>`;scrollTo(0,0)}
 function mergeRemote(d){if(!d)return;
@@ -1659,7 +1737,7 @@ function mergeRemote(d){if(!d)return;
  window.B1SYNC=()=>{if(!ref)return;clearTimeout(tm);tm=setTimeout(push,800)};
  /* One device, several people (Jamie 22 Dec): local progress belongs to the account that made it. Another account starts
     clean (then loads its own saved copy); signing out starts a clean guest copy. Guest progress made before signing in is kept. */
- const resetP=()=>{Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,{lessons:{},topic:null,mocks:[]});try{localStorage.removeItem('jb1_topic')}catch(e){}};
+ const resetP=()=>{Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,{lessons:{},topic:null,mocks:[]});try{['jb1_topic','jb1_reps','jb1_pending','jb1_live','jb1_stopped'].forEach(k=>localStorage.removeItem(k))}catch(e){}};
  Au.onAuthStateChanged(A,async u=>{if(!u){ref=null;SYNC.user=null;if(P.owner){resetP();LS('prog',P);if(VIEW==='home')home();else if(VIEW==='history')historyPage()}return}
   if(P.owner&&P.owner!==u.uid)resetP();P.owner=u.uid;LS('prog',P);reviewerCheck(true);
   SYNC.user=u.uid;ref=Fs.doc(D,"members",u.uid,"progress","b1");

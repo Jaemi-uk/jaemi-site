@@ -1,6 +1,6 @@
 import { checkReport } from "./reportcheck.js";
 import { injected, INJECT_NOTE } from "./inject.js";
-import { OPEN, FOLLOW, CLOSE, LINE_MENU, composeSay } from "./lines.js";
+import { OPEN, FOLLOW, CLOSE, LINE_MENU, composeSay, lastQuestion } from "./lines.js";
 import { codeReport } from "./codereport.js";
 // AI examiner for the B1 (Trinity GESE Grade 5) speaking mock.
 // POST /v1/examiner/turn   -> what the examiner says next, reacting to what the learner actually said
@@ -192,6 +192,8 @@ export async function examinerTurn(env, user, b, paid) {
   let out = cleanTurn(await aiChain(env, cfg, paid, "turn", b._mk || null, SYS, lines.join("\n"), SCH, paid ? 600 : 300, "low"));
   // A reply in the wrong shape (the free AI's "object" mode doesn't enforce the schema) is never spoken as it is.
   if (!out) out = safeTurn({}, b, hist, theyAsked, last);
+  // The learner asked something: the persona answers it in composeSay (Jamie 26 Dec 19:59), whatever action the model chose.
+  if (theyAsked && !/^(repeat|end_phase|end_exam)$/.test(out.action)) out = { ...out, action: "answered_question" };
   // Checked in code, not only by instruction: an ignored question, or a question already asked in other words, gets ONE retry.
   // The FINAL composed line is checked (Jamie 09:05: "own" + planned line could make two questions).
   out = fixRepeated(out, b, hist, last);
@@ -260,7 +262,7 @@ export function safeTurn(out, b, hist, theyAsked, last) {
   const own = String(out.own || "");
   const reaction = own.split(/(?<=[.!])\s+/).filter((x) => !/\?/.test(x)).join(" ").trim();
   const asked = askedList(hist);
-  let ownNew = theyAsked ? (answersQuestion(reaction, last) ? reaction : quickAnswer(last)) : reaction;
+  let ownNew = theyAsked ? (answersQuestion(reaction, last) ? reaction : quickAnswer(last, b.ex, lastQuestion(hist, ""))) : reaction;
   // Keep the draft's own question only if it is the one problem-free question.
   const q = (own.match(/[^.?!]*\?/g) || []).map((x) => x.trim());
   const planOk = b.next && !repeatOf(String(b.next), asked);
@@ -296,7 +298,7 @@ export function repeatOf(q, asked) {
 export function turnProblem(out, b, hist, theyAsked, last) {
   if (!out || typeof out !== "object") return "";
   if (out.action === "end_phase" || out.action === "end_exam") return "";
-  if (theyAsked && out.action !== "repeat" && !answersQuestion(out.own, last)) return "you did not answer the candidate's question. Start \"own\" with a short personal answer to it (\"Yes, I do. I like ...\").";
+  // An unanswered learner question is no longer a reason for a second draft: composeSay gives the persona's answer.
   if (out.action === "repeat" || out.action === "redirect" || out.line === "last") return "";
   // The line the learner will actually hear.
   const say = String((composeSay(out, b, hist) || {}).say || ""), qs = say.match(/[^.?!]*\?/g) || [];

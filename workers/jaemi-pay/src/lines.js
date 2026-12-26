@@ -1,6 +1,7 @@
 // Recorded examiner lines (B1 mock). The AI picks these by id, so the page can play recordings of the exact words
 // and only the short "own" part of a turn needs live voice. Every text here is recorded in both voices
 // (lab/b1-speak/audio/{m,f}, AUDIO map); change a text = record it again.
+import { personaAnswer, realAnswer, questionTopic, askedPart, PERSONAL, AI_Q, NAME_Q } from "./persona.js";
 export const OPEN = {
   o1: "I see.", o2: "OK.", o3: "Right.", o4: "Thank you.", o5: "Good.", o6: "Interesting.",
   o7: "That sounds lovely.", o8: "That sounds interesting.", o9: "That sounds like fun.", o10: "That sounds difficult.",
@@ -74,42 +75,10 @@ export function dedupeSay(t) {
   return kept.join(" ");
 }
 
-// A short, ordinary examiner answer to the learner's question, used when the model's own answer is missing (Jamie 26 Dec 19:01:
-// "What do you like to cook?" must get a real answer, never only "Good question"). Private questions get a polite no.
-const PERSONAL = /\b(how old|your age|married|husband|wife|boyfriend|girlfriend|children|kids|salary|earn|how much money|your address|where exactly do you live|religion|vote)\b/;
-const TOPIC_ANS = [
-  [/\b(cook|cooking|dish|food|eat|meal|recipe|restaurant)\b/, "I like cooking pasta. It's quick and easy."],
-  [/\b(drink|coffee|tea)\b/, "I prefer tea, to be honest."],
-  [/\b(music|song|songs|sing|band|singer)\b/, "I mostly listen to jazz."],
-  [/\b(film|films|movie|movies|tv|television|programme|series)\b/, "I like old comedies on TV."],
-  [/\b(read|reading|book|books)\b/, "I like detective stories."],
-  [/\b(festival|celebrate|celebration|christmas|birthday|new year|eid|diwali|holiday season)\b/, "I love Christmas with my family."],
-  [/\b(holiday|holidays|travel abroad|trip|visit|country|countries|abroad)\b/, "I went to Scotland last summer. It was lovely."],
-  [/\b(sport|sports|football|exercise|gym|swim|swimming|run|running)\b/, "I go swimming once a week."],
-  [/\b(travel to work|get to work|commute|journey|bus|train|car|drive|transport)\b/, "I usually take the train. It's quicker."],
-  [/\b(job|work|working|do for a living|office)\b/, "I work in an office in town. It's quite busy."],
-  [/\b(weekend|weekends|free time|spare time|hobby|hobbies|relax|evening|evenings)\b/, "I usually go for a long walk at the weekend."],
-  [/\b(shop|shopping|buy|clothes)\b/, "I usually shop online. It's easier."],
-  [/\b(weather|season|seasons|summer|winter|spring|autumn)\b/, "I like spring best. It's not too cold."],
-  [/\b(live|living|from|town|city|area|neighbourhood)\b/, "I live in a small town near here. It's quiet."],
-  [/\b(learn|learning|study|studying|language|languages|course)\b/, "I'm learning to play the piano at the moment."],
-  [/\b(pet|pets|dog|dogs|cat|cats)\b/, "I've got a dog called Max."],
-];
-export function quickAnswer(t) {
-  const s = String(t || "").toLowerCase().replace(/[’]/g, "'");
-  if (PERSONAL.test(s)) return "I'd rather not say, if that's all right.";
-  const m = s.match(/\b(do|did|are|have|can|would|is|were) you\b/);
-  if (m && !/\b(what|where|which|who|how|why|when)\b/.test(s.slice(0, s.indexOf(m[0])))) return { do: "Yes, I do, actually.", did: "Yes, I did.", are: "Yes, I am.", have: "Yes, I have.", can: "Yes, I can.", would: "Yes, I think I would.", is: "Yes, I think so.", were: "Yes, I was." }[m[1]];
-  const hit = TOPIC_ANS.find(([re]) => re.test(s));
-  if (hit) return hit[1];
-  if (/\b(and you|what about you|how about you)\b/.test(s)) return "I'm much the same, actually.";
-  return "Hmm, that's a hard one. I'd say something simple.";
-}
-// Does the non-question part of "own" answer the learner? It needs a personal answer word ("I", "my", "yes", "no"...).
-export function answersQuestion(own) {
-  const plain = String(own || "").split(/(?<=[.!?])\s+/).filter((x) => !/\?/.test(x)).join(" ");
-  return /\b(i|i'm|i've|i'd|i'll|my|me|mine|yes|yeah|no|not really|personally|for me|we|our)\b/i.test(plain);
-}
+// The examiner's answer to the learner's question comes from ONE fictional persona per examiner (persona.js, Jamie 26 Dec
+// 19:59), so it fits the kind of question and never changes or contradicts itself. Kept under the old names for callers.
+export function quickAnswer(t, ex, prev) { return personaAnswer(t, ex, prev); }
+export function answersQuestion(own, q) { return realAnswer(own, q); }
 
 const KIND = [/\b(sorry|apologies)\b.{0,25}\b(didn'?t|did not|don'?t|do not)\b.{0,10}\b(catch|follow|understand|hear|get)\b/i, /\bsorry to hear\b/i, /^(thank you|thanks)\b/i, /^(of course|sure|no problem|certainly)\b/i, /^(take your time|no rush)\b/i];
 const sent = (t) => String(t || "").split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
@@ -147,6 +116,20 @@ export function composeSay(out, b, hist) {
   if (out.action === "answered_question" && lineId === "f32" && b.next && !exLines.some((t) => t.includes(String(b.next).trim()))) lineId = "planned";
   let line = lineId === "planned" ? String(b.next || "").trim() : lineId === "last" ? lastQuestion(hist, b.next) : FOLLOW[lineId] || CLOSE[lineId] || "";
   let asked = lineId === "planned" && line ? "planned" : lineId === "last" ? "last" : FOLLOW[lineId] ? "follow" : "";
+  // Jamie 26 Dec 19:59: the answer is the persona's whenever the question is about something the persona has facts for (or is
+  // private), so it is always the same person; otherwise the model's words stay only if they really answer that kind of
+  // question; if not, a natural "I'm not sure" and the exam moves on. Never "Good question" or "I understand" alone.
+  if (out.action === "answered_question") {
+    const lastC = hist.length && hist[hist.length - 1].r === "c" ? String(hist[hist.length - 1].t) : "";
+    const said = askedPart(String(b.said || lastC)), prev = lastQuestion(hist, "");
+    const back = /^(and you|what about you|how about you|and yourself|what about yourself|you)\W*$/i.test(said.trim());
+    const known = back || questionTopic(said) || AI_Q.test(said.toLowerCase()) || NAME_Q.test(said.toLowerCase()) || PERSONAL.test(said.toLowerCase()) || /\bhow are you\b/i.test(said);
+    const stmts = own.split(/(?<=[.!?])\s+/).filter((x) => !/\?/.test(x)).join(" ").trim();
+    // The model's own question stays when no recorded line asks one, so the turn still ends with a fresh question.
+    const q1 = (own.match(/[^.?!]*\?/g) || [])[0];
+    if (known || !answersQuestion(stmts, said)) own = (personaAnswer(said, b.ex, prev) + (q1 && (!lineId || lineId === "none") ? " " + q1.trim() : "")).trim();
+    if (open === OPEN.o32 || open === OPEN.o15) open = "";
+  }
   // Every turn that doesn't close the phase or exam ends with a question, so the candidate is never left waiting.
   // A planned Topic prompt can be a statement ("Tell me about your job."): that is a clear move too.
   if (!ending && !(asked === "planned" && line) && !/\?\s*$/.test([own, line].filter(Boolean).join(" "))) {
@@ -156,10 +139,6 @@ export function composeSay(out, b, hist) {
   if (!asked && /\?\s*$/.test(own)) asked = "own";
   // The learner's question always gets a real answer before anything else (Jamie 26 Dec 19:01): when the model's "own"
   // has none, an ordinary short answer to that kind of question goes first. Never "Good question" alone.
-  if (out.action === "answered_question" && !answersQuestion(own)) {
-    own = (quickAnswer(b.said) + " " + own).trim();
-    if (open === OPEN.o32) open = "";
-  }
   // "Thank you. Thank you. That's the end of the test.": the opener is dropped when the line already starts with it.
   if (open && !own && line && line.toLowerCase().startsWith(open.toLowerCase().replace(/[.!]$/, ""))) open = "";
   // ONE question per turn, and never the same kind of sentence twice (free-AI test 4: "Sorry, I didn't quite follow that.
