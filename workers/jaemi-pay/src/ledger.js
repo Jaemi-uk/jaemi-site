@@ -43,6 +43,8 @@ CREATE TABLE IF NOT EXISTS members (uid TEXT PRIMARY KEY, email TEXT, first_seen
 CREATE INDEX IF NOT EXISTS mem_email ON members(email);
 CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS mock_admit (id TEXT PRIMARY KEY, pass TEXT NOT NULL, out TEXT NOT NULL, exp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, t INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS rate_hits_k ON rate_hits (k, t);
 CREATE TABLE IF NOT EXISTS ai_calls (day TEXT, tier TEXT, kind TEXT, provider TEXT, model TEXT, ok INTEGER, calls INTEGER, tok_in INTEGER, tok_out INTEGER, cost_micros INTEGER, ms INTEGER,
   PRIMARY KEY(day, tier, kind, provider, model, ok));
 CREATE TABLE IF NOT EXISTS staff (id TEXT PRIMARY KEY, name TEXT, role TEXT, token_hash TEXT UNIQUE, created TEXT, revoked TEXT, last_used TEXT);
@@ -621,6 +623,16 @@ export class Ledger {
       return true;
     }
     this.take({ key: "vres:" + a.mk, amount: n, limit: 1e12, ttl_s: 86400 }); return true;
+  }
+  // Rolling window (B1 thread, Jamie 26 Dec 16:00): a slot only if fewer than `limit` were taken in the last window_ms;
+  // otherwise wait_ms says when the oldest one leaves the window. One step, so two callers never take the same slot.
+  rateTake(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms, win = Math.max(1, a.window_ms | 0), lim = Math.max(1, a.limit | 0);
+    this.sql.exec("DELETE FROM rate_hits WHERE k = ? AND t <= ?", a.key, now - win);
+    const rows = this.sql.exec("SELECT t FROM rate_hits WHERE k = ? ORDER BY t LIMIT ?", a.key, lim).toArray();
+    if (rows.length >= lim) return { ok: false, wait_ms: Math.max(1, rows[0].t + win - now) };
+    this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", a.key, now);
+    return { ok: true, used: rows.length + 1 };
   }
   releaseVoice(a) {
     this.take({ key: "vend:" + a.mk, limit: 1, ttl_s: 86400 });
