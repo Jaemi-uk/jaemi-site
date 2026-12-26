@@ -377,7 +377,24 @@
     / (you are|act as|pretend to be|pretend you are|from now on you|now you are) (now )?(a |an |my )?(chatgpt|gpt|dan|ai|assistant|chatbot|language model)/, / (jailbreak|developer mode|dan mode)/,
     / (give|award|mark|grade|score|rate) (me|it|this|this answer|my (answers?|exam|test))( as| with| full| the)* (an a|an a plus|a distinction|distinction|a merit|merit|a pass|full marks|100|the highest)( |$)/,
     / (grade|mark|score|rate) (me|it|this|this answer|my answers?) (as )?(an? )?a( plus)?( |$)/];
+  // Jamie 26 Dec 14:11: a present verb with a past time ("I go there yesterday") is understood and accepted, with a gentle past-tense note.
+  const PASTOF = { go: "went", eat: "ate", see: "saw", buy: "bought", have: "had", do: "did", make: "made", take: "took", come: "came", meet: "met", get: "got", drink: "drank", watch: "watched", visit: "visited", play: "played", cook: "cooked", stay: "stayed", travel: "travelled", walk: "walked" };
   function judge(q, said, o) {
+    let J = judge0(q, said, o);
+    const s = N(said);
+    // the meaning is right but the verb is in the present: judge it as the past would be, and keep the note
+    if (J.v === "off" && (/ did you | last | yesterday | ago /.test(N(q))) && !/ (usually|always|every|often|sometimes|normally) /.test(s)) {
+      const re = new RegExp("\\b(I|we|We) (" + Object.keys(PASTOF).join("|") + ")\\b"), m = String(said || "").match(re);
+      if (m) { const J2 = judge0(q, String(said).replace(re, (x, a, v) => a + " " + PASTOF[v]), o); if (J2.v !== "off") J = Object.assign(J2, { tenseFix: { from: m[2], to: PASTOF[m[2]] } }); }
+    }
+    const PT = / (yesterday|last (week|weekend|month|year|night|summer|winter|time|christmas)|ago) /;
+    if (["ok", "part", "unsure"].includes(J.v) && (PT.test(s) || (PT.test(N(q)) || / did you /.test(N(q))) && !/ (usually|always|every|often|sometimes|normally) /.test(s))) {
+      const m = s.match(new RegExp(" (i|we) (" + Object.keys(PASTOF).join("|") + ") "));
+      if (m) J.tenseFix = { from: m[2], to: PASTOF[m[2]] };
+    }
+    return J;
+  }
+  function judge0(q, said, o) {
     o = o || {};
     const sp = spec(q, o.chk), s = N(said), n = words(s).length;
     if (o.fams) sp.P.forEach(p => { if (!p.fams.length) p.fams = o.fams.filter(f => FAMS[f]); });
@@ -400,6 +417,10 @@
     const rescue = o.ex && o.ex.length && o.ex.filter(e => RESC.test(N(e))).length >= Math.ceil(o.ex.length / 2);
     if (rescue && RESC.test(s)) return { v: "ok", missing: [], missingQ: [], sp };
     if (!rescue && RESC.test(s) && !/ (because|i usually|i think it|i prefer|i have|yes i|no i|we get on|we usually) /.test(s.replace(/^.*?(mean|again|slowly)/, " ")) && !pastHit(s.replace(/^.*?(mean|again|slowly)( [a-z]+){0,6}? (?=i |we )/, " ").replace(/^ (?!i |we ).*$/, " "))) return { v: "clarify", missing: [], missingQ: [], sp };
+    // "My English is not good": not wrong, not a pass; the page gives a supportive next step and the pattern (Jamie 14:11)
+    if (/ my english (is not|isnt|is no) (very |so |really )?good | my english is (bad|poor|not very good) | i (do not|can not|cannot) (speak|understand) (much |good |very good )?english /.test(s) && n <= 12) return { v: "unsure", struggle: true, missing: [], missingQ: [], sp };
+    // an honest "I haven't decided yet" answers a plans / future question (Jamie 14:11)
+    if (/ (have not|havent) (decided|made (any )?plans?|got (any )?plans?|thought about it)| not decided| no plans| not sure yet| do not know yet| (do not|dont) have (any )?plans? /.test(s) && n <= 12 && / (going to|will|plan|plans|next|this (year|summer|weekend|christmas)|future|would like) /.test(sp.q)) return { v: "ok", honest: true, missing: [], missingQ: [], sp };
     if (/ (do not know|not sure|no idea|hard to say) /.test(s) && n <= 8) return / (think|will|going to|plans|would) /.test(sp.q) ? { v: "ok", missing: [], missingQ: [], sp } : { v: "clarify", missing: [], missingQ: [], sp };
     if (contra(said, sp)) return { v: "contra", missing: [], sp };
     const res = sp.P.map((p, i) => {

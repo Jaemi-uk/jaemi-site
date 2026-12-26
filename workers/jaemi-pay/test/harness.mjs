@@ -115,7 +115,7 @@ export const lastAI = [];
 export const aiReplies = { turn: { say: "Please keep your language polite. This is an exam.", action: "warn", relevance: "rude", issue: "", asked_examiner: false },
   check: { verdict: "ok", missing: "", note: "" },
   help: { refuse: false, en: "I've lived in Manchester for three years.", zh: "我喺曼徹斯特住咗三年。", pattern: "I've lived in ___ for ___ years.", tip: "講完可以加一句原因。" },
-  report: { topic: { grade: "D", why_zh: "x", flags: ["CS"] }, conversation: { grade: "C", why_zh: "y", flags: [] }, summary_zh: "s", corrections: [], fixes: [], model_answers: [] } };
+  report: { topic: { grade: "D", why_zh: "內容答得唔夠完整。", flags: ["CS"] }, conversation: { grade: "C", why_zh: "對話部分可以講多啲。", flags: [] }, summary_zh: "整體唔錯，下次多啲講原因。", corrections: [], fixes: [], model_answers: [] } };
 export const otherAI = [];
 globalThis.fetch = async (url, init) => {
   url = String(url);
@@ -143,7 +143,7 @@ globalThis.fetch = async (url, init) => {
 
 export function makeEnv(extra = {}) {
   const env = { JPAY: kv(), STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", ADMIN_KEY: "admin-key-for-tests-0123456789", FIREBASE_PROJECT: PROJECT, ANTHROPIC_API_KEY: "sk-ant-test", TURNS_PER_DAY_FREE: "3", FREE_AI_MOCKS_PER_DAY: "100000", TERMS_URL: "https://jaemispace.com/education/course-terms/",
-    AI: { calls: [], async run(model, input) { this.calls.push({ model, input }); const pr = input.response_format.json_schema.properties, isReport = !!pr.topic; if (pr.pattern) return { response: aiReplies.help }; if (pr.verdict) return { response: aiReplies.check }; if (pr.ok && !pr.say) return { response: { ok: true } }; return { response: isReport ? { topic: { grade: "C", why_zh: "a", flags: [] }, conversation: { grade: "C", why_zh: "b", flags: [] }, summary_zh: "s", corrections: [], fixes: [], model_answers: [] } : { say: "Free AI here.", action: "follow_up", relevance: "on_topic", issue: "", asked_examiner: false } }; } },
+    AI: { calls: [], async run(model, input) { this.calls.push({ model, input }); const js = input.response_format.json_schema, pr = (js.schema || js).properties, isReport = !!pr.topic; if (pr.pattern) return { response: aiReplies.help }; if (pr.verdict) return { response: aiReplies.check }; if (pr.ok && !pr.say) return { response: { ok: true } }; return { response: isReport ? { topic: { grade: "C", why_zh: "內容一般。", flags: [] }, conversation: { grade: "C", why_zh: "對話一般。", flags: [] }, summary_zh: "整體一般，要多練習。", corrections: [], fixes: [], model_answers: [] } : { say: "Free AI here.", action: "follow_up", relevance: "on_topic", issue: "", asked_examiner: false } }; } },
     ...extra };
   const L = fakeLedger(env); env.LEDGER = L.ns; env._ledger = L;
   // Older tests call the examiner directly: relax the abuse guard here; test "abuse guard" turns it back on.

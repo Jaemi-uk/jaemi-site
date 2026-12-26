@@ -2,7 +2,7 @@ import { cacheGet, cachePut } from "./edgecache.js";
 // Examiner voice and face for the B1 mock exam.
 //
 // POST /v1/mock/tts {text, voice: "m"|"f", rate: "-10%"|"0"|"+10%"}  -> audio/mpeg (Azure Speech, en-GB neural voices)
-//   Voices: m = en-GB-RyanNeural (Michael), f = en-GB-SoniaNeural (Helen); admin > Setup can change them (setting tts_voices).
+//   Voices: m = en-GB-RyanNeural (Michael), f = en-GB-SoniaNeural (Helen). Fixed in code (26 Dec): every saved line uses them.
 //   Cached in KV by SHA-256(provider + voice + rate + text), so fixed examiner lines are made once. Caps (only new audio counts):
 //   TTS_CHARS_PER_DAY per learner (default 3000) and TTS_CHARS_PER_MONTH for everyone (default 300000, well under Azure's
 //   free F0 allowance of 500k characters a month). Over a cap -> 429, and the page uses the device voice instead.
@@ -39,42 +39,42 @@ export async function lessonVoice(env, url) {
 }
 
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
-// At most TTS_PER_MINUTE (default 18, under Azure F0's 20) live voice requests start in one minute; a request over that
-// waits for the next minute when it is no more than TTS_PACE_MAX_MS (default 4000) away, otherwise goes ahead.
+// Voice pace (26 Dec): at most TTS_PER_MINUTE (default 18, under Azure F0's 20) live requests a minute, spread by
+// TTS_PER_10S (default 3) per 10 seconds so a burst doesn't use the whole minute at once. A line over the limit WAITS for
+// the next free slot (up to TTS_PACE_MAX_MS, default 20000; the page waits 30 s before it calls a line silent) and then
+// plays. It is never dropped to silence here (Jaemi 26 Dec 15:46): if no slot comes in time it is sent anyway, and Azure's
+// own busy answer gets the one retry below. Start keeps the number of running mocks within what the voice can carry.
 async function paceTts(env) {
-  const L = ledger(env), per = +(env.TTS_PER_MINUTE || 18), maxWait = +(env.TTS_PACE_MAX_MS ?? 4000);
-  for (let i = 0; i < 2; i++) {
-    const now = Date.now(), min = Math.floor(now / 60000), r = await L.take({ key: "tts:rate:" + min, limit: per, ttl_s: 120 });
-    if (r.ok) return;
-    const wait = (min + 1) * 60000 - now + 50;
-    if (wait > maxWait) return;
-    await sleep(wait);
+  const L = ledger(env), per = +(env.TTS_PER_MINUTE || 18), per10 = +(env.TTS_PER_10S || 3), maxWait = +(env.TTS_PACE_MAX_MS ?? 20000);
+  const until = Date.now() + maxWait;
+  for (;;) {
+    const now = Date.now(), b10 = Math.floor(now / 10000), min = Math.floor(now / 60000);
+    const a = await L.take({ key: "tts:r10:" + b10, limit: per10, ttl_s: 120 });
+    if (a.ok) {
+      const m = await L.take({ key: "tts:rate:" + min, limit: per, ttl_s: 120 });
+      if (m.ok) return true;
+      await L.give({ key: "tts:r10:" + b10, amount: 1 }).catch(() => {});
+    }
+    const next = Math.min((b10 + 1) * 10000, a.ok ? (min + 1) * 60000 : Infinity) + 30;
+    if (next > until) break;
+    await sleep(Math.max(10, next - Date.now()));
   }
+  await L.take({ key: "tts:paced:" + today(), limit: 1e9, ttl_s: 40 * 86400 }).catch(() => {});
+  return false;
 }
 // A mock reserves a whole mock's voice when it starts (VOICE_RESERVE_CHARS, default 3,500, never more than the
 // learner's day), so Start is only allowed when the whole mock can be spoken. What isn't used is given back.
-export async function reserveVoice(env, user, mk, paid) {
-  if (!env.AZURE_SPEECH_KEY) return { ok: true, reserved: 0 };
-  const L = ledger(env), R = Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid)), d = today();
-  const kd = `tts:${user.uid}:${d}`, km = `tts:all:${d.slice(0, 7)}`;
-  const a = await L.take({ key: kd, amount: R, limit: ttsDayLimit(env, paid), ttl_s: 172800 });
-  if (!a.ok) return { ok: false, reserved: 0 };
-  const b = await L.take({ key: km, amount: R, limit: +(env.TTS_CHARS_PER_MONTH || 300000), ttl_s: 40 * 86400 });
-  if (!b.ok) { await L.give({ key: kd, amount: R }); return { ok: false, reserved: 0 }; }
-  await L.take({ key: "vres:" + mk, amount: R, limit: 1e12, ttl_s: 86400 });
-  await L.take({ key: "vresd:" + mk, amount: Date.parse(d + "T00:00:00Z") / 86400000, limit: 1e12, ttl_s: 86400 });
-  return { ok: true, reserved: R };
+// What a whole mock's examiner voice reservation needs; guard.js startMock books it inside the ledger's one-step
+// admitMock (Jamie 26 Dec 14:59), so it is counted together with the mock or not at all. null = voice not switched on.
+export function voiceReservation(env, user, paid) {
+  if (!env.AZURE_SPEECH_KEY) return null;
+  const d = today(), dayLimit = ttsDayLimit(env, paid);
+  return { chars: Math.min(+(env.VOICE_RESERVE_CHARS || 3500), dayLimit), dayKey: `tts:${user.uid}:${d}`, dayLimit, monKey: `tts:all:${d.slice(0, 7)}`, monLimit: +(env.TTS_CHARS_PER_MONTH || 300000) };
 }
+// Gives a mock's unused reserved voice back, once (one ledger step), to the day and month it was taken from.
 export async function releaseVoice(env, user, mk) {
   if (!mk) return 0;
-  const L = ledger(env), left = (await L.peek({ key: "vres:" + mk })).n, dn = (await L.peek({ key: "vresd:" + mk })).n;
-  if (left > 0 && dn) {
-    const d = new Date(dn * 86400000).toISOString().slice(0, 10);
-    await L.give({ key: `tts:${user.uid}:${d}`, amount: left });
-    await L.give({ key: `tts:all:${d.slice(0, 7)}`, amount: left });
-    await L.give({ key: "vres:" + mk, amount: left });
-  }
-  return left;
+  return (await ledger(env).releaseVoice({ mk, uid: user.uid })).left;
 }
 export const ttsDayLimit = (env, paid) => paid ? +(env.TTS_CHARS_PER_DAY_PAID || env.TTS_CHARS_PER_DAY || 3000) : +(env.TTS_CHARS_PER_DAY || 3000);
 export async function mockTts(env, user, b, paid) {
@@ -83,8 +83,9 @@ export async function mockTts(env, user, b, paid) {
   const v = b.voice === "f" ? "f" : "m";
   const rate = RATES[String(b.rate ?? "0")];
   if (rate === undefined) throw fail(400, "bad_rate", 'rate: "-10%", "0" or "+10%".');
-  const set = (await ledger(env).getSetting({ k: "tts_voices" })) || {};
-  const voice = set[v] || (v === "f" ? env.TTS_VOICE_F : env.TTS_VOICE_M) || VOICES[v];
+  // One examiner voice, always (Jaemi 26 Dec 16:04: the voice must never change from time to time): live lines use the
+  // same Azure voice as every saved recording (made through this same route), whatever a setting or the AI behind it says.
+  const voice = VOICES[v];
   const key = "tts:" + sha256hex("azure|" + voice + "|" + rate + "|" + text);
   const hit = await cacheGet(env, key, "arrayBuffer");
   if (hit) return audio(hit, "hit");
@@ -94,13 +95,12 @@ export async function mockTts(env, user, b, paid) {
   // Azure bills the text and any SSML markup inside <voice> (the speak and voice tags are free): count that against the monthly cap.
   const L = ledger(env), n = text.length, billed = inner.length;
   // Voice reserved when the mock started is used first, so a started mock is never cut short (26 Dec).
-  const vres = b._mk ? (await L.peek({ key: "vres:" + b._mk })).n : 0, use = Math.min(vres, billed);
-  if (use > 0) await L.give({ key: "vres:" + b._mk, amount: use });
+  const td = today(), use = b._mk ? (await L.useVoice({ mk: b._mk, chars: billed, day: td, month: td.slice(0, 7), monLimit: +(env.TTS_CHARS_PER_MONTH || 300000) })).use : 0; // one step: two calls can't use the same chars
   const needDay = Math.max(0, n - use), needAll = Math.max(0, billed - use);
-  const me = user && needDay ? await L.take({ key: `tts:${user.uid}:${today()}`, amount: needDay, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
+  const me = user && needDay ? await L.take({ key: `tts:${user.uid}:${td}`, amount: needDay, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
   // A voice that failed during a mock is remembered for that mock (mvx): it then can't end the money-back promise.
   const silent = async () => { if (b._mk) await L.take({ key: "mvx:" + b._mk, limit: 1, ttl_s: 86400 }).catch(() => {}); };
-  const putBack = async () => { if (use > 0) await L.take({ key: "vres:" + b._mk, amount: use, limit: 1e12, ttl_s: 86400 }); if (user && needDay && me.ok) await L.give({ key: `tts:${user.uid}:${today()}`, amount: needDay }); };
+  const putBack = async () => { if (use > 0) await L.unuseVoice({ mk: b._mk, chars: use, uid: user && user.uid, day: td }); if (user && needDay && me.ok) await L.give({ key: `tts:${user.uid}:${td}`, amount: needDay }); };
   if (!me.ok) { await putBack(); await silent(); throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead."); }
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
   const all = needAll ? await L.take({ key: `tts:all:${month()}`, amount: needAll, limit: cap, ttl_s: 40 * 86400 }) : { ok: true, n: (await L.peek({ key: `tts:all:${month()}` })).n + billed };
@@ -110,10 +110,9 @@ export async function mockTts(env, user, b, paid) {
   const region = String(env.AZURE_SPEECH_REGION || "uksouth").trim();
   if (!/^[a-z0-9]{3,30}$/.test(region)) throw fail(503, "tts_not_configured", "Examiner voice region is wrong.");
   const t0 = Date.now();
-  // Azure's free tier answers 20 requests a minute. Keep under it by waiting a moment when this minute is full,
+  // Azure's free tier answers 20 requests a minute. Keep under it by waiting for a free slot (the retry waits too),
   // and try once more when Azure says it's busy, before giving up on the line (26 Dec, 20 learners at once).
-  await paceTts(env);
-  const ask = async () => { try { return await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+  const ask = async () => { await paceTts(env); try { return await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: "POST", body,
       headers: { "content-type": "application/ssml+xml", "x-microsoft-outputformat": "audio-24khz-48kbitrate-mono-mp3", "ocp-apim-subscription-key": String(env.AZURE_SPEECH_KEY).trim(), "user-agent": "jaemi-pay" },
     }); } catch (e) { return { ok: false, status: 0, headers: new Headers(), text: async () => String(e.message) }; } };
@@ -196,8 +195,7 @@ export async function mediaUsage(env) {
   const L = ledger(env), m = month();
   const tts = (await L.peek({ key: `tts:all:${m}` })).n, sim = (await L.peek({ key: `simli:all:${m}` })).n;
   const ttsCap = +(env.TTS_CHARS_PER_MONTH || 300000), simCap = +(env.SIMLI_SESSIONS_PER_MONTH || 200);
-  const tv = (await L.getSetting({ k: "tts_voices" })) || {};
-  return { tts_voices: { m: tv.m || env.TTS_VOICE_M || VOICES.m, f: tv.f || env.TTS_VOICE_F || VOICES.f, defaults: VOICES }, month: m, alert_steps: String(env.USAGE_ALERT_STEPS || "70,80"), alert_email_to: (await L.getSetting({ k: "alert_email_to" })) || "", email_ready: !!env.REPORT_EMAIL,
+  return { tts_voices: { m: VOICES.m, f: VOICES.f, defaults: VOICES, locked: true }, month: m, alert_steps: String(env.USAGE_ALERT_STEPS || "70,80"), alert_email_to: (await L.getSetting({ k: "alert_email_to" })) || "", email_ready: !!env.REPORT_EMAIL,
     tts: { used: tts, cap: ttsCap, pct: Math.round((tts / ttsCap) * 1000) / 10, unit: "characters" }, simli: { used: sim, cap: simCap, pct: Math.round((sim / simCap) * 1000) / 10, unit: "sessions" } };
 }
 

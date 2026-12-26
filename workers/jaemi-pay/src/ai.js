@@ -56,11 +56,42 @@ export async function aiLimits(env) { return (await ledger(env).getSetting({ k: 
 
 // Runs the chain. ctx = {tier: "free"|"paid", kind: "turn"|"report"|"test", overflowLimit}
 // Cloudflare Workers AI units (neurons) per million tokens [input, output], from Cloudflare's price list (26 Dec 2026).
-export const WAI_UNITS = { "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/qwen/qwen3-30b-a3b-fp8": [4625, 30475], "@cf/zai-org/glm-4.7-flash": [5500, 36400] };
+export const WAI_UNITS = { "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/zai-org/glm-4.7-flash": [5500, 36400] };
+// Qwen3 30B (@cf/qwen/qwen3-30b-a3b-fp8) left out: Cloudflare retired it on 20 Nov 2026 (HTTP 410, code 5028).
+// Reasoning models: thinking switched off (chat_template_kwargs.enable_thinking, per their Cloudflare model pages), or
+// they spend the whole allowance thinking and answer nothing (real run, 26 Dec).
+const WAI_NO_THINK = new Set(["@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash"]);
 // Daily unit limits: mock 7,000 + help 1,500 = 8,500, leaving 1,500 of Cloudflare's 10,000 free a day in reserve.
+// Upper bound on input tokens: Latin text at 2 characters a token (real tokenisers average about 4), any other
+// character (Chinese, emoji) at 1.5 tokens, the JSON answer format too, and 64 for the chat template.
+export function tokensUpper(system, user, schema) {
+  const txt = String(system || "") + String(user || "") + (schema ? JSON.stringify(schema) : "");
+  let a = 0, o = 0; for (const ch of txt) (ch.charCodeAt(0) < 128 ? a++ : o++);
+  return Math.ceil(a / 2) + Math.ceil(o * 1.5) + 64;
+}
+// After a Workers AI call: real usage known -> give back the over-booking. Unknown usage -> the full booking stays
+// (fail closed). Real usage ABOVE the booking (should never happen with the bound above) is recorded truthfully and
+// stops all further free-AI calls that day.
+async function settleUnits(L, booked, usage) {
+  if (!booked || !usage || !Number.isFinite(usage.in) || !Number.isFinite(usage.out)) return;
+  const real = Math.ceil((usage.in * booked.price[0] + usage.out * booked.price[1]) / 1e6);
+  if (booked.mk) await L.settleMockUnits({ mk: booked.mk, day: booked.day, booked: booked.est, real, fromRes: booked.fromRes }).catch(() => {});
+  else await L.adjustUnits({ pool: booked.pool, day: booked.day, delta: booked.est - real }).catch(() => {});
+  if (real > booked.est) await L.take({ key: "waiu:over:" + booked.day, limit: 1, ttl_s: 172800 }).catch(() => {});
+}
+// Units reserved for a whole free-AI mock at Start (all turns, retries and the report, from the measured run), and the
+// part of the mock pool kept back so a mock that is already running can always finish.
+export const unitsPerMock = (env) => +(env.WAI_UNITS_PER_MOCK || 300);
+export const mockFinishBuffer = (env) => +(env.WAI_MOCK_FINISH_BUFFER || 1000);
 export const unitsFor = (env, pool) => pool === "help" ? +(env.WAI_UNITS_HELP || 1500) : pool === "mock" ? +(env.WAI_UNITS_MOCK || 7000) : Math.min(+(env.WAI_UNITS_DAY || 8500), 9500);
 export async function runChain(env, slot, ctx, system, user, schema, maxTokens, effort) {
-  const chain = splitChain(slot), L = ledger(env), limits = await aiLimits(env);
+  const L = ledger(env), limits = await aiLimits(env);
+  // One model for the whole mock (Jaemi 26 Dec 16:04, Jamie 16:25): the exact model and answer format that first answered
+  // in a mock are kept for it (ledger pinGet/pinSet), even if the admin list changes meanwhile; it is asked first for the
+  // rest of the mock, and another is used only after a real failure, which then stays for the rest of it.
+  const base = splitChain(slot), pinKey = ctx.mock ? ctx.mock + ":" + ctx.kind : null, pin = pinKey ? await L.pinGet({ mk: pinKey }) : null; // turns and the report each keep their own
+  const chain = pin && pin.spec ? [pin.spec, ...base.filter((x) => x !== pin.spec)] : base;
+  const fmtFor = (k) => (pin && pin.spec === chain[k] && pin.fmt) || waiFormat(env, ctx.kind);
   let last;
   for (let i = 0; i < chain.length; i++) {
     const s = parseSpec(chain[i]);
@@ -71,11 +102,28 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
     if (ctx.tier !== "paid" && ctx.tier !== "test" && !s.p.free) { last = last || aiErr("free_ai_used_up"); continue; }
     if (s.p.key && !env[s.p.key]) { last = aiErr("ai_not_configured"); continue; }
     if (s.provider === "workers-ai" && !env.AI) { last = aiErr("ai_not_configured"); continue; }
-    // Per-provider monthly caps (calls and, when prices are set, dollars).
-    const capCalls = limits.monthly_calls && limits.monthly_calls[s.provider], capUsd = limits.monthly_budget_usd && limits.monthly_budget_usd[s.provider];
-    if (capCalls != null || capUsd != null) {
-      const used = await L.aiMonth({ provider: s.provider });
-      if ((capCalls != null && used.calls >= capCalls) || (capUsd != null && used.cost_micros >= capUsd * 1e6)) { last = aiErr(ctx.tier === "free" ? "free_ai_used_up" : "ai_cap_reached"); continue; }
+    // Money (Jamie 26 Dec 16:25, Jaemi 16:15 "must cap at 5 pounds per month"): every attempt at a provider that costs
+    // money books its worst-case cost before it runs, on every limit at once (ledger bookSpend, one step), so calls at
+    // the same moment can never pass a cap together. Limits: the per-provider monthly calls and dollars (admin) and
+    // ONE cap for all paid AI together in pounds (PAID_CAP_GBP), counted with tax and a cautious exchange rate. A model
+    // with no known price can't be booked, so it isn't called.
+    let spend = null;
+    if (!s.p.free) {
+      const m = new Date().toISOString().slice(0, 7), pkey = s.provider + ":" + s.model;
+      const price = (limits.prices && limits.prices[pkey]) || DEFAULT_PRICES[pkey];
+      const capCalls = limits.monthly_calls && limits.monthly_calls[s.provider], capUsd = limits.monthly_budget_usd && limits.monthly_budget_usd[s.provider], capGbp = paidCapGbp(env);
+      if (!price && (capUsd != null || capGbp != null)) { last = aiErr("ai_cap_reached"); continue; }
+      const worstUsd = price ? Math.ceil(tokensUpper(system, user, schema) * price[0] + maxTokens * price[1]) : 0; // micro-dollars
+      const used = capCalls != null || capUsd != null ? await L.aiMonth({ provider: s.provider }) : null;
+      const counters = [];
+      if (capCalls != null) counters.push({ key: `aicalls:${s.provider}:${m}`, amount: 1, limit: capCalls, seed: used.calls, per: null });
+      if (capUsd != null) counters.push({ key: `aiusd:${s.provider}:${m}`, amount: worstUsd, limit: capUsd * 1e6, seed: used.cost_micros, per: 1 });
+      if (capGbp != null) counters.push({ key: `paidgbp:${m}`, amount: toGbpMicros(env, worstUsd), limit: capGbp * 1e6, seed: 0, per: "gbp" });
+      if (counters.length) {
+        const b = await L.bookSpend({ counters });
+        if (!b.ok) { last = aiErr(ctx.tier === "free" ? "free_ai_used_up" : "ai_cap_reached"); if (b.key.startsWith("paidgbp:")) await onceAlert(env, "paid-cap", "month", "Jaemi Pay: the monthly cap for paid AI is reached", "All paid AI together has reached this month's cap (PAID_CAP_GBP). No more paid AI calls until the 1st."); continue; }
+        spend = { counters, price, worstUsd };
+      }
     }
     // Free learners: every paid provider counts against the monthly overflow cap (atomic, can't overshoot).
     if (ctx.tier === "free" && !s.p.free) {
@@ -98,22 +146,35 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
       const price = WAI_UNITS[s.model];
       if (!price) { last = aiErr("free_ai_used_up"); continue; }
       const pool = ctx.kind === "help" || ctx.kind === "check" ? "help" : "mock";
-      const est = Math.ceil((Math.ceil((String(system).length + String(user).length) / 3) * price[0] + maxTokens * price[1]) / 1e6);
-      const b = await L.takeUnits({ pool, day: day(), amount: est, poolLimit: unitsFor(env, pool), dayLimit: unitsFor(env, "all") });
-      if (!b.ok) { last = aiErr("free_ai_used_up"); continue; }
-      booked = { pool, est, price };
+      // A safe UPPER bound, not a guess (Jamie 26 Dec 14:59): every input token counted high (2 Latin characters or
+      // 1/1.5 of a Chinese character per token, the answer format too, plus the chat template) and the most it may write.
+      // Booked per provider attempt (a retry books again), on the day it was booked; real usage only gives back.
+      const est = Math.ceil((tokensUpper(system, user, schema) * price[0] + maxTokens * price[1]) / 1e6);
+      const bd = day();
+      if ((await L.peek({ key: "waiu:over:" + bd })).n > 0) { last = aiErr("free_ai_used_up"); continue; }
+      if (pool === "mock" && ctx.mock) {
+        // A started mock books from the units reserved for it at Start (guard.js startMock), then from the pool's buffer.
+        const d = await L.drawUnits({ mk: ctx.mock, amount: est, day: bd, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all") });
+        if (!d.ok) { last = aiErr("free_ai_used_up"); continue; }
+        booked = { pool, est, price, day: d.day, mk: ctx.mock, fromRes: d.fromRes };
+      } else {
+        const b = await L.takeUnits({ pool, day: bd, amount: est, poolLimit: unitsFor(env, pool), dayLimit: unitsFor(env, "all") });
+        if (!b.ok) { last = aiErr("free_ai_used_up"); continue; }
+        booked = { pool, est, price, day: bd };
+      }
     }
     const t0 = Date.now();
     try {
-      const { out, usage } = await callOne(env, s, limits, system, user, schema, maxTokens, effort);
+      const { out, usage } = await callOne(env, s, limits, system, user, schema, maxTokens, effort, { ...ctx, fmt: fmtFor(i) });
       await logCall(env, ctx, s, true, usage, Date.now() - t0, limits);
-      if (booked && usage && Number.isFinite(usage.in) && Number.isFinite(usage.out)) {
-        const real = Math.ceil((usage.in * booked.price[0] + usage.out * booked.price[1]) / 1e6);
-        await L.adjustUnits({ pool: booked.pool, day: day(), delta: booked.est - real }).catch(() => {});
-      }
+      await settleUnits(L, booked, usage);
+      await settleSpend(env, L, spend, usage, false);
+      if (pinKey && (!pin || pin.spec !== chain[i])) await L.pinSet({ mk: pinKey, spec: { spec: chain[i], fmt: s.provider === "workers-ai" ? fmtFor(i) : null } });
       return out;
     } catch (e) {
       await logCall(env, ctx, s, false, {}, Date.now() - t0, limits);
+      await settleUnits(L, booked, e.usage);
+      await settleSpend(env, L, spend, e.usage, !!e.refused);
       if (s.provider === "workers-ai" && e.code === "free_ai_used_up") {
         await L.take({ key: "wai:out:" + day(), limit: 1, ttl_s: 600 }); // skip Gemma for 10 minutes, then try again
         await onceAlert(env, "wai-out", "day", "Jaemi Pay: Gemma 4 free allowance used up today", "Cloudflare's free daily AI allowance (Gemma 4) is used up for today. Free learners get the simple examiner until 00:00 UTC.");
@@ -123,6 +184,24 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
     }
   }
   throw last || aiErr("ai_error");
+}
+
+// One cap for all paid AI together, in pounds a month (Jaemi 26 Dec 16:15). Unset or blank = no pound cap (the admin
+// per-provider caps still apply); 0 = no paid AI at all. Counted high: tax added (PAID_TAX, default 20%) and a cautious
+// exchange rate (PAID_FX_USD_PER_GBP, default 1.15 dollars to the pound, below the real rate, so pounds are overstated).
+export function paidCapGbp(env) { const v = String(env.PAID_CAP_GBP ?? "").trim(); return v === "" ? null : Math.max(0, +v || 0); }
+export function toGbpMicros(env, usdMicros) { return Math.ceil(usdMicros * (1 + +(env.PAID_TAX ?? 0.2)) / Math.max(0.5, +(env.PAID_FX_USD_PER_GBP || 1.15))); }
+// After the call: give back what real usage shows unused. Usage unknown (timeout, lost answer) = the whole booking stays;
+// the provider refused the request outright (HTTP error) = nothing was generated, so it all goes back.
+async function settleSpend(env, L, spend, usage, refused) {
+  if (!spend) return;
+  const known = usage && (usage.in != null || usage.out != null);
+  if (!known && !refused) return;
+  const realUsd = refused && !known ? 0 : Math.ceil((usage.in || 0) * spend.price[0] + (usage.out || 0) * spend.price[1]);
+  const backUsd = spend.worstUsd - realUsd; // negative = real use above the booking, counted in full
+  try {
+    await L.settleSpend({ counters: spend.counters.map((c) => ({ key: c.key, back: c.per === 1 ? backUsd : c.per === "gbp" ? c.amount - toGbpMicros(env, realUsd) : 0 })) });
+  } catch (e) { console.error("settleSpend", e.message); }
 }
 
 // Fallback prices ($ per million tokens, in, out) so costs are measured even before admin sets prices.
@@ -135,10 +214,10 @@ async function logCall(env, ctx, s, ok, usage, ms, limits) {
   try { await ledger(env).aiLog({ tier: ctx.tier, kind: ctx.kind, provider: s.provider, model: s.model, ok, tok_in: usage.in, tok_out: usage.out, cost_micros: cost, ms }); } catch (e) { console.error("aiLog", e.message); }
 }
 
-async function callOne(env, s, limits, system, user, schema, maxTokens, effort) {
+async function callOne(env, s, limits, system, user, schema, maxTokens, effort, ctx = {}) {
   if (s.p.fmt === "anthropic") return claude(env, s, system, user, schema, maxTokens, effort);
   if (s.p.fmt === "gemini") return gemini(env, s, system, user, schema, maxTokens);
-  if (s.p.fmt === "workers-ai") return workersAi(env, s, system, user, schema, maxTokens);
+  if (s.p.fmt === "workers-ai") return workersAi(env, s, system, user, schema, maxTokens, ctx.fmt || waiFormat(env, ctx.kind));
   return openaiLike(env, s, limits, system, user, schema, maxTokens);
 }
 
@@ -182,16 +261,42 @@ async function gemini(env, s, system, user, schema, maxTokens) {
   return { out: parseAi(text), usage: { in: j.usageMetadata && j.usageMetadata.promptTokenCount, out: j.usageMetadata && j.usageMetadata.candidatesTokenCount } };
 }
 
-async function workersAi(env, s, system, user, schema, maxTokens) {
+// How Workers AI is asked for its JSON answer, per pool (env WAI_FORMAT_MOCK / WAI_FORMAT_HELP):
+//   "strict": the answer format enforced (json_schema, strict) - Gemma 4's turns and reports were clean this way (26 Dec);
+//   "loose":  the same format, not enforced; "object": any JSON object, with the keys listed in the instructions.
+// In test 2 Gemma's strictly-enforced lesson help and checks filled with blank spaces until cut off.
+export const WAI_FORMATS = ["strict", "loose", "object"];
+export function waiFormat(env, kind) {
+  const f = String((kind === "help" || kind === "check" ? env.WAI_FORMAT_HELP : env.WAI_FORMAT_MOCK) || "strict");
+  return WAI_FORMATS.includes(f) ? f : "strict";
+}
+function keysLine(schema) {
+  const p = (schema && schema.properties) || {};
+  return "Reply with ONE JSON object and nothing else, with exactly these keys: " + Object.entries(p).map(([k, v]) => k + " (" + (v.enum ? "one of " + v.enum.join("/") : v.type || "any") + ")").join(", ") + ". No other keys, no text outside the object.";
+}
+async function workersAi(env, s, system, user, schema, maxTokens, fmt = "strict") {
   let out;
-  try { out = await env.AI.run(s.model, { messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: schema }, max_tokens: maxTokens }); }
-  catch (e) { console.error("workers-ai", e && e.message); throw aiErr(/limit|quota|neuron/i.test(String(e && e.message)) ? "free_ai_used_up" : "ai_error"); }
-  const res = out && out.response !== undefined ? out.response : out;
-  return { out: typeof res === "string" ? parseAi(res) : res, usage: { in: out && out.usage && out.usage.prompt_tokens, out: out && out.usage && out.usage.completion_tokens } };
+  const input = { messages: [{ role: "system", content: fmt === "object" ? system + "\n\n" + keysLine(schema) : system }, { role: "user", content: user }],
+    response_format: fmt === "object" ? { type: "json_object" } : { type: "json_schema", json_schema: { name: "answer", schema, strict: fmt === "strict" } }, max_tokens: maxTokens };
+  // Gemma 4 and GLM 4.7 Flash take the OpenAI-style format {name, schema, strict} (their Cloudflare model pages, 26 Dec).
+  if (WAI_NO_THINK.has(s.model)) input.chat_template_kwargs = { enable_thinking: false };
+  try { out = await env.AI.run(s.model, input); }
+  catch (e) { const msg = String((e && e.message) || e).slice(0, 300); console.error("workers-ai", msg); throw Object.assign(aiErr(/limit|quota|neuron/i.test(msg) ? "free_ai_used_up" : "ai_error"), { cf: msg }); }
+  const usage = { in: out && out.usage && out.usage.prompt_tokens, out: out && out.usage && out.usage.completion_tokens };
+  // Two answer shapes: {response} (older models) or an OpenAI-style chat completion (Gemma 4, seen in the real run on
+  // 26 Dec). A reasoning model can spend every token thinking and give empty content (finish "length"): that is a
+  // failure, never an answer, so the page gets the honest "temporarily unavailable" and the mock is given back.
+  let res = out && out.response !== undefined ? out.response : undefined;
+  if (res === undefined && out && Array.isArray(out.choices)) res = ((out.choices[0] || {}).message || {}).content;
+  if (res === undefined || res === null || res === "") throw Object.assign(aiErr("ai_error"), { status: 502, usage });
+  const parsed = typeof res === "string" ? parseAi(res) : res;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw Object.assign(aiErr("ai_error"), { status: 502, usage });
+  return { out: parsed, usage };
 }
 
 // 429 and 5xx move on to the next model in the chain; other errors stop.
-function httpErr(status) { const e = aiErr("ai_error"); e.status = status === 429 ? 429 : status >= 500 ? 502 : 400; e.code = status === 429 ? "ai_rate_limited" : "ai_error"; return e; }
+// e.refused: the provider answered with an error, so nothing was generated
+function httpErr(status) { const e = aiErr("ai_error"); e.refused = true; e.status = status === 429 ? 429 : status >= 500 ? 502 : 400; e.code = status === 429 ? "ai_rate_limited" : "ai_error"; return e; }
 export function aiErr(code) {
   if (code === "ai_cap_reached") return Object.assign(new Error("The AI examiner has reached this month's limit. Please try again later."), { status: 429, code });
   const msg = code === "free_ai_used_up" ? "今日免費 AI 考官用完，聽日再試，或者報名課程用全日 AI 考官。" : code === "ai_not_configured" ? "AI examiner is not switched on yet." : "The AI examiner is busy. Please try again.";

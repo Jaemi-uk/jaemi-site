@@ -42,3 +42,61 @@ test("Jamie 09:05: different 'how long' questions are not repeats", () => {
   assert.ok(repeatOf("Tell me about your job, what work do you do?", ["What do you do?"]));
   for (const t of ["Could you say that again, please?", "Pardon?"]) assert.equal(learnerAsked(t), false, t);
 });
+
+// Test 2 (26 Dec): Gemma and GLM labelled a plain first answer "repeated"; Gemma's report leaked "[Note: …".
+import { fixRepeated, sameAnswer, cleanNote, stripNotes, reportProblem } from "../src/examiner.js";
+test("a first answer is never left as 'repeated'", () => {
+  const hist = [{ r: "e", t: "Why did you start cooking?" }];
+  const out = fixRepeated({ open: "o27", own: "", line: "last", action: "redirect", relevance: "repeated" }, { next: "What do you like to cook?" }, hist, "I started because I wanted to eat healthy food.");
+  assert.equal(out.relevance, "on_topic");
+  assert.equal(out.open, "none");
+  assert.equal(out.line, "planned");
+  assert.equal(out.action, "next_question");
+  // A follow-up that was fine keeps its words; only the label changes.
+  const f = fixRepeated({ open: "none", own: "I understand. What did you cook first?", line: "none", action: "follow_up", relevance: "repeated" }, {}, hist, "I started because I wanted to eat healthy food.");
+  assert.equal(f.relevance, "on_topic"); assert.equal(f.own, "I understand. What did you cook first?");
+  // The latest answer already at the end of the history is not compared with itself.
+  const h2 = hist.concat([{ r: "c", t: "I started because I wanted to eat healthy food." }]);
+  assert.equal(fixRepeated({ relevance: "repeated", action: "follow_up", line: "none", own: "Why?" }, {}, h2, "I started because I wanted to eat healthy food.").relevance, "on_topic");
+});
+test("a real repeat keeps 'repeated'", () => {
+  const hist = [{ r: "e", t: "What do you do?" }, { r: "c", t: "I like football very much, it is my hobby." }, { r: "e", t: "Where do you live?" }];
+  const o = { open: "o27", own: "", line: "last", action: "redirect", relevance: "repeated" };
+  assert.deepEqual(fixRepeated(o, {}, hist, "I like football very much, it is my hobby"), o);
+  assert.ok(sameAnswer("I like football very much", "I like football very much, it is my hobby"));
+  assert.ok(!sameAnswer("I live in Leeds with my wife", "I like football very much, it is my hobby"));
+});
+test("notes the model writes to itself are removed from the report", () => {
+  assert.equal(cleanNote("Use the past. Here is a model answer: It was fun. [Note: 'It was very fun...' is"), "Use the past. Here is a model answer: It was fun.");
+  assert.equal(cleanNote("Here is a model answer: It was really good."), "It was really good.");
+  assert.equal(cleanNote("Say 'went'. (Note: the learner used go.) Good."), "Say 'went'. Good.");
+  assert.equal(cleanNote("用過去式 went。"), "用過去式 went。");
+  const r = stripNotes({ topic: { grade: "B", why_zh: "Good. [Note: check this]", flags: [] }, corrections: [{ said: "I go", better: "I went", why_zh: "Past. [NB internal" }, { said: "[Note: x]", better: "y", why_zh: "z" }] });
+  assert.equal(r.topic.why_zh, "Good."); assert.equal(r.corrections.length, 1); assert.equal(r.corrections[0].why_zh, "Past.");
+});
+
+test("Jamie 16:00: a changed fact, a negation or an added fact is never 'the same answer'", () => {
+  assert.equal(sameAnswer("I live in London with my wife and two daughters", "I live in Leeds with my wife and two daughters"), false);
+  assert.equal(sameAnswer("I live in Leeds with my wife and two daughters", "I live in London with my wife and two daughters"), false);
+  assert.equal(sameAnswer("I like to go to the park with my friends", "I do not like to go to the park with my friends"), false);
+  assert.equal(sameAnswer("I do not like to go to the park with my friends", "I like to go to the park with my friends"), false);
+  assert.equal(sameAnswer("I like football and I play every Sunday with my son", "I like football"), false); // added facts
+  assert.equal(sameAnswer("Yes.", "Yes."), false); // too short to call a repeat
+  assert.equal(sameAnswer("I like football very much", "I like football very much, it is my hobby"), true);
+  assert.equal(sameAnswer("My hobby is football", "I really like football, it is my hobby"), true);
+  // The label stays only for a real repeat.
+  const hist = [{ r: "e", t: "Where do you live?" }, { r: "c", t: "I live in Leeds with my wife and two daughters." }, { r: "e", t: "Where did you live before?" }];
+  assert.equal(fixRepeated({ relevance: "repeated", action: "redirect", open: "o27", line: "last", own: "" }, { next: "What do you do?" }, hist, "I live in London with my wife and two daughters.").relevance, "on_topic");
+});
+const goodRep = (o = {}) => ({ topic: { grade: "B", why_zh: "你講到點樣開始煮嘢食，內容清楚。", flags: [] }, conversation: { grade: "C", why_zh: "對話部分可以多啲講原因。", flags: [] }, summary_zh: "整體唔錯，下次記得用過去式講 went。", corrections: [{ said: "I go there yesterday", better: "I went there yesterday", why_zh: "講尋日要用過去式 went。" }], fixes: [{ title_zh: "過去式", how_zh: "練習第 2 課。", lesson: "l2" }], model_answers: [{ question: "Q", answer: "I went there yesterday.", extra: "" }], ...o });
+test("Jamie 15:58/16:00: a report with the wrong language, notes, model-answer lead-ins or raw data is rejected, not trimmed", () => {
+  assert.equal(reportProblem(goodRep(), "zh-HK"), "");
+  assert.match(reportProblem(goodRep({ summary_zh: "Good work overall. Use the past tense next time." }), "zh-HK"), /not in Chinese/);
+  assert.match(reportProblem(goodRep({ corrections: [{ said: "I go", better: "I went", why_zh: "用過去式。Here is a model answer: I went there." }] }), "zh-HK"), /model answer/);
+  assert.match(reportProblem(goodRep({ summary_zh: "整體唔錯。 {\"said\": \"I go\", \"better\": \"I went\"}" }), "zh-HK"), /raw data/);
+  assert.match(reportProblem(goodRep({ summary_zh: "整體唔錯。[Note: 'It was very fun' is" }), "zh-HK"), /note/);
+  const en = goodRep({ topic: { grade: "B", why_zh: "You explained clearly why you started cooking.", flags: [] }, conversation: { grade: "C", why_zh: "Give more reasons. You said: I go there.", flags: [] }, summary_zh: "Good overall.", corrections: [], fixes: [{ title_zh: "Past tense", how_zh: "Practise Lesson 2.", lesson: "l2" }] });
+  assert.equal(reportProblem(en, "en"), "");
+  assert.match(reportProblem({ ...en, summary_zh: "整體唔錯" }, "en"), /not in English/);
+  assert.match(reportProblem({ ...goodRep(), topic: { grade: "E" } }, "zh-HK"), /grades/);
+});

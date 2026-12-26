@@ -17,7 +17,8 @@
 
 import { ledger } from "./ledger.js";
 import { sha256hex } from "./sha256.js";
-import { onceAlert, reserveVoice, releaseVoice } from "./media.js";
+import { onceAlert, voiceReservation, releaseVoice } from "./media.js";
+import { unitsPerMock, unitsFor, mockFinishBuffer } from "./ai.js";
 
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
 const today = () => new Date().toISOString().slice(0, 10), month = () => today().slice(0, 7);
@@ -112,28 +113,30 @@ export async function startMock(env, req, user, b, paidOrTier) {
     }
   }
   await noteIp(env, g, user);
-  // Count the mock: per account per day and per month, and (free) per IP per day. Check all first, then count.
+  // Count the mock: per account per day and per month, (free) per network per day, the day's free-AI booking and the
+  // whole mock's examiner voice, in ONE ledger step (Jamie 26 Dec 14:59: two Starts at once both got through). The
+  // page sends a start id; a retry with it gets the same mock pass and counts nothing more.
   const c = cfg.mocks[tier], d = today(), m = month();
   const kDay = `mock:day:${user.uid}:${d}`, kMon = `mock:mon:${user.uid}:${m}`, kIp = `mock:ip:${g.ip}:${d}`;
   const useIp = !paid && g.ip !== "none";
-  if ((await L.peek({ key: kMon })).n >= c.month) { await capHit(env, g, user, "mock", "month"); throw fail(429, "monthly_limit", paid ? "This month's AI mock exams are used up. They reset on the 1st." : `Free members get ${c.month} AI mock exams a month, and they're used up. Join the course for more.`); }
-  if ((await L.peek({ key: kDay })).n >= c.day) { await capHit(env, g, user, "mock", "day"); throw fail(429, "daily_limit", paid ? `You've done today's ${c.day} AI mock exams. More tomorrow!` : "You've done today's free AI mock exam. More tomorrow!"); }
-  if (useIp && (await L.peek({ key: kIp })).n >= cfg.ip_mocks_per_day) { await capHit(env, g, user, "mock", "ip"); throw fail(429, "ip_daily_limit", "Too many free mock exams from this network today. Please try again tomorrow."); }
-  const pass = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, ""), ttl = cfg.pass_hours * 3600;
-  // Free AI (Cloudflare's 10,000 free units a day, about FREE_AI_MOCKS_PER_DAY whole mocks): a whole mock is
-  // booked before Start, so a learner finds out before starting, never mid-mock (26 Dec). Given back on cancel.
-  if (!aiPaid) { const fa = await L.take({ key: "faim:" + d, limit: freeAiMocksPerDay(env), ttl_s: 172800 }); if (!fa.ok) throw fail(503, "free_ai_full", "Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later."); }
-  // A whole mock's examiner voice is reserved before the mock counts: if it can't be, the mock doesn't start (26 Dec).
-  if (!(await reserveVoice(env, user, mockKeyOf(pass), aiPaid)).ok) { if (!aiPaid) await L.give({ key: "faim:" + d }); throw fail(503, "voice_unavailable", "Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later."); }
-  if (!aiPaid) await L.take({ key: "msfree:" + mockKeyOf(pass), limit: 1, ttl_s: ttl });
-  await L.take({ key: kMon, limit: 1e9, ttl_s: 40 * 86400 });
-  await L.take({ key: kDay, limit: 1e9, ttl_s: 172800 });
-  if (useIp) await L.take({ key: kIp, limit: 1e9, ttl_s: 172800 });
-  if (useIp) await L.take({ key: "msip:" + mockKeyOf(pass) + "|" + kIp, limit: 1, ttl_s: ttl }); // the IP count to give back, whatever IP asks later
-  await L.take({ key: `pass:${user.uid}:${sha256hex(pass)}`, limit: 1, ttl_s: ttl });
-  // Remember what was counted (start day, and whether the IP counter was used) so a failed start can be given back.
-  await L.take({ key: "ms:" + mockKeyOf(pass), amount: (Date.parse(d + "T00:00:00Z") / 86400000) * 10 + (useIp ? 1 : 0), limit: 1e12, ttl_s: ttl });
-  await L.take({ key: "mst:" + mockKeyOf(pass), amount: Math.floor(Date.now() / 1000), limit: 1e12, ttl_s: ttl }); // server start time (complete-mock check)
+  const id = /^[A-Za-z0-9_-]{8,64}$/.test(String(b.start_id || "")) ? String(b.start_id) : null;
+  const ttl = cfg.pass_hours * 3600, fresh = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, "");
+  // Free AI (Cloudflare's 10,000 free units a day, about FREE_AI_MOCKS_PER_DAY whole mocks): a whole mock is booked
+  // before Start, so a learner finds out before starting, never mid-mock (26 Dec). Given back on cancel.
+  const r = await L.admitMock({
+    id, uid: user.uid, pass: fresh, mk: mockKeyOf(fresh), passKey: `pass:${user.uid}:${sha256hex(fresh)}`, d, ttl_s: ttl, now_s: Math.floor(Date.now() / 1000),
+    kMon, kDay, kIp: useIp ? kIp : null, mon: c.month, day: c.day, ip: cfg.ip_mocks_per_day,
+    faim: aiPaid ? null : { limit: freeAiMocksPerDay(env) }, voice: voiceReservation(env, user, aiPaid),
+    units: aiPaid ? null : { amount: unitsPerMock(env), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
+  });
+  if (!r.ok) {
+    if (r.why === "blocked") throw blocked();
+    if (r.why === "month") { await capHit(env, g, user, "mock", "month"); throw fail(429, "monthly_limit", paid ? "This month's AI mock exams are used up. They reset on the 1st." : `Free members get ${c.month} AI mock exams a month, and they're used up. Join the course for more.`); }
+    if (r.why === "day") { await capHit(env, g, user, "mock", "day"); throw fail(429, "daily_limit", paid ? `You've done today's ${c.day} AI mock exams. More tomorrow!` : "You've done today's free AI mock exam. More tomorrow!"); }
+    if (r.why === "ip") { await capHit(env, g, user, "mock", "ip"); throw fail(429, "ip_daily_limit", "Too many free mock exams from this network today. Please try again tomorrow."); }
+    throw fail(503, r.why === "voice" ? "voice_unavailable" : "free_ai_full", "Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.");
+  }
+  const pass = r.pass;
   const left = await mockAllowance(env, req, user, tier, cfg);
   return { mock_pass: pass, expires_at: new Date(Date.now() + ttl * 1000).toISOString(), mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
 }
@@ -173,6 +176,7 @@ export async function cancelMock(env, req, user, paid, why) {
   const turns = (await L.peek({ key: "mt:" + mk })).n, reported = (await L.peek({ key: "mr:" + mk })).n;
   await L.give({ key: `pass:${user.uid}:${sha256hex(pass)}` }); // the pass ends either way
   await releaseVoice(env, user, mk);
+  await L.releaseUnits({ mk }); // the free-AI units it didn't use go back to the day's pool
   const service = why === "service" && (await serviceFailed(env, mk));
   let refunded = false;
   if (st && !reported && (turns <= CANCEL_MAX_TURNS || service)) refunded = await giveBackMock(env, req, user, mk);

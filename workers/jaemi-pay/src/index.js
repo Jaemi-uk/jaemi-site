@@ -20,7 +20,7 @@ import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
-import { mockTts, releaseVoice, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
+import { mockTts, releaseVoice, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE, VOICES } from "./media.js";
 
 export { Ledger };
 
@@ -132,6 +132,7 @@ async function route(req, env, url, ctx) {
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       if (b._mk) await releaseVoice(env, user, b._mk);
+      if (b._mk) await ledger(env).releaseUnits({ mk: b._mk });
       await mockMeasured(env, user, b._mk, paid);
       // Our service failed somewhere in this mock (AI call or examiner voice): it doesn't count against the learner.
       if (b._mk && (await serviceFailed(env, b._mk)) && (await giveBackMock(env, req, user, b._mk))) {
@@ -426,7 +427,7 @@ async function mockStatus(env, req, user, courseQ) {
   else if (g.ip_full) { can_start = false; why_not = "ip_daily_limit"; resets.push(nextMidnight()); }
   else if (!paid && (await L.peek({ key: "faim:" + today })).n >= freeAiMocksPerDay(env)) { can_start = false; why_not = "free_ai_full"; resets.push(nextMidnight()); }
   const voice_chars_left = env.AZURE_SPEECH_KEY ? Math.max(0, Math.min(ttsDayLimit(env, paid) - ttsDay, +(env.TTS_CHARS_PER_MONTH || 300000) - ttsMonth)) : 0;
-  // Start reserves a whole mock's voice (media.js reserveVoice): voice_ready says whether that reservation would succeed.
+  // Start reserves a whole mock's voice (ledger admitMock, media.js voiceReservation): voice_ready says whether that reservation would succeed.
   const voice_ready = voice_chars_left >= Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid));
   return { ai, tts, voice_chars_left, voice_ready, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
     reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
@@ -492,7 +493,7 @@ async function testKeyCheck(env) {
 function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: /^(sk|rk)_(test|live)_/.test(sk), stripe_key_kind: sk ? sk.split("_")[0] : null, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
-    admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
+    admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, groq: !!String(env.GROQ_API_KEY || "").trim(), workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
     stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), stripe_test_webhook: !!env.STRIPE_TEST_WEBHOOK_SECRET, uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, thank_you_email: !!(env.RESEND_API_KEY && env.MAIL_FROM), thank_you_email_verified: !!String(env.MAIL_VERIFIED || "").trim(), live_sales_need_email: env.SALES_NEED_EMAIL === "true", report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
 
@@ -1518,6 +1519,8 @@ async function adminRoute(req, env, url, p, m, who, L) {
     if (b.tts_voices !== undefined) {
       const v = b.tts_voices || {}, nv = {};
       for (const k of ["m", "f"]) if (v[k]) { if (!VOICE_RE.test(v[k])) throw err(400, "bad_voice", `tts_voices.${k}: an Azure voice name like en-GB-RyanNeural.`); nv[k] = v[k]; }
+      // The examiner voice is fixed in code (26 Dec): every saved mock line was recorded with it, so a change would mix voices.
+      if (Object.entries(nv).some(([k, x]) => x !== VOICES[k])) throw err(400, "voice_locked", "The examiner voice is fixed so that every line matches the saved recordings (Ryan and Sonia).");
       out.tts_voices = await L.setSetting({ k: "tts_voices", v: nv, ...act });
     }
     if (b.seller !== undefined) {

@@ -42,6 +42,10 @@ CREATE INDEX IF NOT EXISTS ent_email ON ents(email);
 CREATE TABLE IF NOT EXISTS members (uid TEXT PRIMARY KEY, email TEXT, first_seen TEXT, last_seen TEXT);
 CREATE INDEX IF NOT EXISTS mem_email ON members(email);
 CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS mock_admit (id TEXT PRIMARY KEY, pass TEXT NOT NULL, out TEXT NOT NULL, exp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, t INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mock_pin (mk TEXT PRIMARY KEY, spec TEXT NOT NULL, exp TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS rate_hits_k ON rate_hits (k, t);
 CREATE TABLE IF NOT EXISTS ai_calls (day TEXT, tier TEXT, kind TEXT, provider TEXT, model TEXT, ok INTEGER, calls INTEGER, tok_in INTEGER, tok_out INTEGER, cost_micros INTEGER, ms INTEGER,
   PRIMARY KEY(day, tier, kind, provider, model, ok));
 CREATE TABLE IF NOT EXISTS staff (id TEXT PRIMARY KEY, name TEXT, role TEXT, token_hash TEXT UNIQUE, created TEXT, revoked TEXT, last_used TEXT);
@@ -502,6 +506,146 @@ export class Ledger {
     else if (a.delta < 0) { this.take({ key: kp, amount: -a.delta, limit: 1e12, ttl_s: 172800 }); this.take({ key: kd, amount: -a.delta, limit: 1e12, ttl_s: 172800 }); }
     return true;
   }
+  /* Starts a mock in ONE transaction (Jamie 26 Dec 14:59: two Starts at the same moment both passed the 1-a-day
+     limit): block, month, day, network (free), the day's free-AI booking (free/place) and the whole mock's examiner
+     voice are all checked, then all counted, or nothing is. A retry with the same start id gets the same answer and
+     counts nothing more. a = {id?, uid, pass, mk, passKey, d, ttl_s, now_s, kMon, kDay, kIp?, mon, day, ip,
+     faim?: {limit}, voice?: {chars, dayKey, dayLimit, monKey, monLimit}} -> {ok, pass?} | {ok:false, why} */
+  admitMock(a) {
+    const t = this.t(), idk = a.id ? `${a.uid}|${a.id}` : null;
+    if (idk) {
+      this.run("DELETE FROM mock_admit WHERE exp < ?", t);
+      const r = this.one("SELECT pass, out FROM mock_admit WHERE id = ?", idk);
+      if (r) return { ...JSON.parse(r.out), pass: r.pass, again: true };
+    }
+    const no = (why) => ({ ok: false, why });
+    if (this.isBlocked({ uid: a.uid })) return no("blocked");
+    if (this.peek({ key: a.kMon }).n >= a.mon) return no("month");
+    if (this.peek({ key: a.kDay }).n >= a.day) return no("day");
+    if (a.kIp && this.peek({ key: a.kIp }).n >= a.ip) return no("ip");
+    if (a.faim && this.peek({ key: "faim:" + a.d }).n + 1 > a.faim.limit) return no("free_ai");
+    const v = a.voice && a.voice.chars > 0 ? a.voice : null;
+    if (v && (this.peek({ key: v.dayKey }).n + v.chars > v.dayLimit || this.peek({ key: v.monKey }).n + v.chars > v.monLimit)) return no("voice");
+    // The whole mock's free-AI units (Jaemi 26 Dec 15:46: a started mock must never stop because the free allowance ran
+    // out). New mocks may book only up to the pool minus a finish buffer; a mock already running may use that buffer.
+    const u = a.units && a.units.amount > 0 ? a.units : null, ku = u ? `waiu:mock:${u.day}` : null, ka = u ? `waiu:all:${u.day}` : null;
+    if (u && (this.peek({ key: ku }).n + u.amount > u.poolLimit - (u.buffer || 0) || this.peek({ key: ka }).n + u.amount > u.dayLimit)) return no("free_ai");
+    const big = 1e12, ttl = a.ttl_s, mk = a.mk;
+    if (a.faim) { this.take({ key: "faim:" + a.d, limit: big, ttl_s: 172800 }); this.take({ key: "msfree:" + mk, limit: 1, ttl_s: ttl }); }
+    if (v) {
+      this.take({ key: v.dayKey, amount: v.chars, limit: big, ttl_s: 172800 });
+      this.take({ key: v.monKey, amount: v.chars, limit: big, ttl_s: 40 * 86400 });
+      this.take({ key: "vres:" + mk, amount: v.chars, limit: big, ttl_s: 86400 });
+      this.take({ key: "vresd:" + mk, amount: Date.parse(a.d + "T00:00:00Z") / 86400000, limit: big, ttl_s: 86400 });
+    }
+    if (u) {
+      this.take({ key: ku, amount: u.amount, limit: big, ttl_s: 172800 }); this.take({ key: ka, amount: u.amount, limit: big, ttl_s: 172800 });
+      this.take({ key: "mres:" + mk, amount: u.amount, limit: big, ttl_s: 86400 }); this.take({ key: "mresd:" + mk, amount: Date.parse(u.day + "T00:00:00Z") / 86400000, limit: big, ttl_s: 86400 });
+    }
+    this.take({ key: a.kMon, limit: big, ttl_s: 40 * 86400 });
+    this.take({ key: a.kDay, limit: big, ttl_s: 172800 });
+    if (a.kIp) { this.take({ key: a.kIp, limit: big, ttl_s: 172800 }); this.take({ key: "msip:" + mk + "|" + a.kIp, limit: 1, ttl_s: ttl }); }
+    this.take({ key: a.passKey, limit: 1, ttl_s: ttl });
+    this.take({ key: "ms:" + mk, amount: (Date.parse(a.d + "T00:00:00Z") / 86400000) * 10 + (a.kIp ? 1 : 0), limit: big, ttl_s: ttl });
+    this.take({ key: "mst:" + mk, amount: a.now_s, limit: big, ttl_s: ttl });
+    const out = { ok: true, voice: v ? v.chars : 0 };
+    if (idk) this.run("INSERT INTO mock_admit (id, pass, out, exp) VALUES (?,?,?,?)", idk, a.pass, JSON.stringify(out), iso(this.now() + 600000));
+    return { ...out, pass: a.pass };
+  }
+  /* A mock's free-AI units, in ONE step each. drawUnits books a call from the mock's own reservation first, then (only
+     if that is used up) from the mock pool, buffer included, on the reservation's day. settleMockUnits gives the over-booking
+     back to the reservation (so the mock keeps it) and records truthfully what the booking missed. releaseUnits returns
+     what is left once, when the mock ends. */
+  drawUnits(a) {
+    const big = 1e12, dnum = (d) => Date.parse(d + "T00:00:00Z") / 86400000;
+    let left = this.peek({ key: "mres:" + a.mk }).n;
+    const dn = this.peek({ key: "mresd:" + a.mk }).n, rday = dn ? new Date(dn * 86400000).toISOString().slice(0, 10) : a.day;
+    // Past midnight UTC (Jamie 26 Dec 16:00): Cloudflare's free units reset, so the rest of the reservation moves to the
+    // new day, in this same step, if the new day has room; otherwise the call books from the new day like any other.
+    if (left > 0 && rday !== a.day) {
+      this.adjustUnits({ pool: "mock", day: rday, delta: left });
+      this.give({ key: "mres:" + a.mk, amount: left });
+      const t = this.takeUnits({ pool: "mock", day: a.day, amount: left, poolLimit: a.poolLimit, dayLimit: a.dayLimit });
+      if (t.ok) this.take({ key: "mres:" + a.mk, amount: left, limit: big, ttl_s: 86400 }); else left = 0;
+      this.give({ key: "mresd:" + a.mk, amount: dn }); this.take({ key: "mresd:" + a.mk, amount: dnum(a.day), limit: big, ttl_s: 86400 });
+    }
+    const r = Math.min(left, a.amount), rest = a.amount - r;
+    if (rest > 0) { const t = this.takeUnits({ pool: "mock", day: a.day, amount: rest, poolLimit: a.poolLimit, dayLimit: a.dayLimit }); if (!t.ok) return { ok: false }; }
+    if (r > 0) this.give({ key: "mres:" + a.mk, amount: r });
+    return { ok: true, fromRes: r, fromPool: rest, day: a.day };
+  }
+  settleMockUnits(a) {
+    const back = a.booked - a.real;
+    // A mock that has already ended (report or cancel while this call was running): its over-booking goes straight
+    // back to the day's pool, never to the ended mock (Jamie 26 Dec 16:00).
+    const ended = this.peek({ key: "mend:" + a.mk }).n > 0;
+    if (back > 0) {
+      const toRes = ended ? 0 : Math.min(back, a.fromRes);
+      if (toRes > 0) this.take({ key: "mres:" + a.mk, amount: toRes, limit: 1e12, ttl_s: 86400 });
+      if (back - toRes > 0) this.adjustUnits({ pool: "mock", day: a.day, delta: back - toRes });
+    } else if (back < 0) this.adjustUnits({ pool: "mock", day: a.day, delta: back });
+    return true;
+  }
+  releaseUnits(a) {
+    this.take({ key: "mend:" + a.mk, limit: 1, ttl_s: 86400 }); // ended: late results settle to the pool from now on
+    const left = this.peek({ key: "mres:" + a.mk }).n, dn = this.peek({ key: "mresd:" + a.mk }).n;
+    if (!(left > 0 && dn)) return { left: 0 };
+    const d = new Date(dn * 86400000).toISOString().slice(0, 10);
+    this.adjustUnits({ pool: "mock", day: d, delta: left });
+    this.give({ key: "mres:" + a.mk, amount: left });
+    return { left };
+  }
+
+  // The examiner voice reserved for a mock, used and given back in ONE step each (Jamie 26 Dec 14:59: two give-backs
+  // at once both counted). useVoice takes up to `chars` from the reservation; unuseVoice puts a failed call's share back;
+  // releaseVoice claims what is left once and returns it to the day and month it was taken from.
+  useVoice(a) {
+    let left = this.peek({ key: "vres:" + a.mk }).n;
+    const dn = this.peek({ key: "vresd:" + a.mk }).n;
+    // Past the end of the month (Azure's free characters reset monthly): the rest of the reservation moves to the new
+    // month's count in this same step if it has room; otherwise the line is counted like any other (Jamie 26 Dec 16:00).
+    if (left > 0 && dn && a.month && a.day) {
+      const rd = new Date(dn * 86400000).toISOString().slice(0, 10);
+      if (rd.slice(0, 7) !== a.month) {
+        this.give({ key: `tts:all:${rd.slice(0, 7)}`, amount: left });
+        const t = this.take({ key: `tts:all:${a.month}`, amount: left, limit: a.monLimit || 1e12, ttl_s: 40 * 86400 });
+        if (!t.ok) { this.give({ key: "vres:" + a.mk, amount: left }); left = 0; }
+        this.give({ key: "vresd:" + a.mk, amount: dn }); this.take({ key: "vresd:" + a.mk, amount: Date.parse(a.day + "T00:00:00Z") / 86400000, limit: 1e12, ttl_s: 86400 });
+      }
+    }
+    const use = Math.min(left, Math.max(0, a.chars | 0)); if (use > 0) this.give({ key: "vres:" + a.mk, amount: use }); return { use };
+  }
+  // A failed line's share goes back to the mock, or, if the mock has already ended, to the day and month it came from.
+  unuseVoice(a) {
+    const n = a.chars | 0; if (n <= 0) return true;
+    if (this.peek({ key: "vend:" + a.mk }).n && a.uid) {
+      const dn = this.peek({ key: "vresd:" + a.mk }).n, d = dn ? new Date(dn * 86400000).toISOString().slice(0, 10) : a.day;
+      if (d) { this.give({ key: `tts:${a.uid}:${d}`, amount: n }); this.give({ key: `tts:all:${d.slice(0, 7)}`, amount: n }); }
+      return true;
+    }
+    this.take({ key: "vres:" + a.mk, amount: n, limit: 1e12, ttl_s: 86400 }); return true;
+  }
+  // Rolling window (B1 thread, Jamie 26 Dec 16:00): a slot only if fewer than `limit` were taken in the last window_ms;
+  // otherwise wait_ms says when the oldest one leaves the window. One step, so two callers never take the same slot.
+  rateTake(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms, win = Math.max(1, a.window_ms | 0), lim = Math.max(1, a.limit | 0);
+    this.sql.exec("DELETE FROM rate_hits WHERE k = ? AND t <= ?", a.key, now - win);
+    const rows = this.sql.exec("SELECT t FROM rate_hits WHERE k = ? ORDER BY t LIMIT ?", a.key, lim).toArray();
+    if (rows.length >= lim) return { ok: false, wait_ms: Math.max(1, rows[0].t + win - now) };
+    this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", a.key, now);
+    return { ok: true, used: rows.length + 1 };
+  }
+  releaseVoice(a) {
+    this.take({ key: "vend:" + a.mk, limit: 1, ttl_s: 86400 });
+    const left = this.peek({ key: "vres:" + a.mk }).n, dn = this.peek({ key: "vresd:" + a.mk }).n;
+    if (!(left > 0 && dn)) return { left: 0 };
+    const d = new Date(dn * 86400000).toISOString().slice(0, 10);
+    this.give({ key: `tts:${a.uid}:${d}`, amount: left });
+    this.give({ key: `tts:all:${d.slice(0, 7)}`, amount: left });
+    this.give({ key: "vres:" + a.mk, amount: left });
+    return { left };
+  }
+
   // Gives one mock back in ONE transaction (Jamie 26 Dec 14:01: two give-backs at the same moment both counted):
   // claims ms:<mk> and restores the day and month counts, the per-IP count recorded at Start (msip:<mk>|<ip key>),
   // and the day's free-AI booking if no report was made. A second call finds ms:<mk> empty and does nothing. {mk, uid}
@@ -572,6 +716,20 @@ export class Ledger {
       by_day: this.all("SELECT day, SUM(calls) calls, SUM(cost_micros) cost_micros FROM ai_calls WHERE day >= ? AND day < ? GROUP BY day ORDER BY day", from, to),
     };
   }
+  // Money (Jamie 26 Dec 16:25): every paid AI attempt books its worst-case cost on every counter that limits it, all or
+  // nothing in one step, BEFORE the call, so two calls at the same moment can never both pass a cap. A counter that is
+  // new this month starts from what is already spent (seed). settleSpend gives back only what real usage shows unused.
+  bookSpend(a) {
+    for (const c of a.counters) if (c.seed > 0 && this.peek({ key: c.key }).n === 0) this.take({ key: c.key, amount: c.seed, limit: 1e15, ttl_s: 40 * 86400 });
+    for (const c of a.counters) if (this.peek({ key: c.key }).n + c.amount > c.limit) return { ok: false, key: c.key };
+    for (const c of a.counters) this.take({ key: c.key, amount: c.amount, limit: 1e15, ttl_s: 40 * 86400 });
+    return { ok: true };
+  }
+  settleSpend(a) { for (const c of a.counters) { if (c.back > 0) this.give({ key: c.key, amount: Math.min(c.back, this.peek({ key: c.key }).n) }); else if (c.back < 0) this.take({ key: c.key, amount: -c.back, limit: 1e15, ttl_s: 40 * 86400 }); } return true; } // real above the booking: counted in full
+  // One exact model and its settings for a whole mock (Jamie 16:25: not a position in the list, which changes when the
+  // admin settings change). Set when the mock's first answer arrives; replaced only after a real failure.
+  pinGet(a) { const r = this.one("SELECT spec FROM mock_pin WHERE mk = ? AND exp > ?", a.mk, this.t()); return r ? P(r.spec) : null; }
+  pinSet(a) { this.run("INSERT OR REPLACE INTO mock_pin (mk, spec, exp) VALUES (?,?,?)", a.mk, JSON.stringify(a.spec), iso(this.now() + 86400000)); return true; }
   aiMonth(a) {
     const m = (a.month || this.t().slice(0, 7)) + "-";
     return this.one("SELECT COALESCE(SUM(calls),0) calls, COALESCE(SUM(cost_micros),0) cost_micros FROM ai_calls WHERE day LIKE ? AND provider = ?", m + "%", a.provider);

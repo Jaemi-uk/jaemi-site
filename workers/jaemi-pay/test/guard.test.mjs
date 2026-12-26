@@ -154,13 +154,13 @@ test("bot check: AI crawlers and scripts are refused on mock and paid content ro
   assert.notEqual((await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: { "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1" } })).body.error, "bot_blocked");
 });
 
-test("examiner voices: new defaults, admin can change them", async () => {
+test("one examiner voice (Jaemi 16:04): fixed to the voices of the saved recordings, a change is refused, live lines use it", async () => {
   const s = (await A("GET", "/v1/admin/setup")).body.media.tts_voices;
-  assert.equal(s.m, "en-GB-RyanNeural"); assert.equal(s.f, "en-GB-SoniaNeural");
+  assert.equal(s.m, "en-GB-RyanNeural"); assert.equal(s.f, "en-GB-SoniaNeural"); assert.equal(s.locked, true);
   assert.equal((await A("PUT", "/v1/admin/features", { tts_voices: { m: "bad voice" } })).status, 400);
-  await A("PUT", "/v1/admin/features", { tts_voices: { m: "en-GB-ThomasNeural" } });
-  assert.equal((await A("GET", "/v1/admin/setup")).body.media.tts_voices.m, "en-GB-ThomasNeural");
-  assert.equal(lastAI.length >= 0, true);
+  const r = await A("PUT", "/v1/admin/features", { tts_voices: { m: "en-GB-ThomasNeural" } });
+  assert.equal(r.status, 400); assert.equal(r.body.error, "voice_locked");
+  assert.equal((await A("GET", "/v1/admin/setup")).body.media.tts_voices.m, "en-GB-RyanNeural");
 });
 
 test("admin APIs hub: every API listed with on/off, use and what it still needs", async () => {
