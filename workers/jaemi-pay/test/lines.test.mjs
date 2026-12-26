@@ -68,10 +68,12 @@ test("lines: the learner's question always gets a real answer, then the planned 
   const s = (said, out) => composeSay({ open: "o32", own: "", line: "f32", action: "answered_question", relevance: "on_topic", ...out }, { said, next: "What did you do last weekend?" }, []).say;
   assert.equal(s("What do you like to cook?"), "I like cooking pasta. It's quick and easy. What did you do last weekend?");
   assert.equal(s("How old are you?"), "I'd rather not say, if that's all right. What did you do last weekend?");
-  assert.match(s("Do you like football?"), /^Yes, I do/);
+  assert.equal(s("Do you like football?"), "Not really, to be honest. I go swimming. What did you do last weekend?");
   assert.ok(!/Good question/.test(s("What's your favourite colour?")));
-  // a real answer from the model is kept as it is
-  assert.equal(s("What do you like to cook?", { own: "I love making curry." }), "Good question. I love making curry. What did you do last weekend?");
+  // Jamie 19:59: one persona, so the model's own facts never replace the examiner's ("curry" for an examiner who cooks pasta)
+  assert.equal(s("What do you like to cook?", { own: "I love making curry." }), "I like cooking pasta. It's quick and easy. What did you do last weekend?");
+  // a question the persona has no facts for keeps the model's real answer
+  assert.equal(s("Do you believe in ghosts?", { own: "No, I don't, to be honest." }), "No, I don't, to be honest. What did you do last weekend?");
 });
 test("lines: a turn in the wrong shape or cut off is never spoken as it is", async () => {
   const { cleanTurn } = await import("../src/examiner.js");
