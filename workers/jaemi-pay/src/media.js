@@ -5,7 +5,7 @@ import { cacheGet, cachePut } from "./edgecache.js";
 //   Voices: m = en-GB-RyanNeural (Michael), f = en-GB-SoniaNeural (Helen). Fixed in code (26 Dec): every saved line uses them.
 //   Cached in KV by SHA-256(provider + voice + rate + text), so fixed examiner lines are made once. Caps (only new audio counts):
 //   TTS_CHARS_PER_DAY per learner (default 3000) and TTS_CHARS_PER_MONTH for everyone (default 300000, well under Azure's
-//   free F0 allowance of 500k characters a month). Over a cap -> 429, and the page uses the device voice instead.
+//   free F0 allowance of 500k characters a month). Over a cap -> 429; the page never switches to the device voice (one examiner voice only).
 //   Secrets/vars: AZURE_SPEECH_KEY (secret), AZURE_SPEECH_REGION (var, default uksouth).
 // POST /v1/mock/simli-session (OFF until the owner switches it on in admin > Setup: setting simli_enabled) {voice: "m"|"f"} -> {session_token, face, max_seconds}
 //   A short-lived Simli token so the browser can open the lip-sync stream; the API key never leaves the Worker.
@@ -39,29 +39,33 @@ export async function lessonVoice(env, url) {
 }
 
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
-// Voice pace (26 Dec): at most TTS_PER_MINUTE (default 18, under Azure F0's 20) live requests a minute, spread by
-// TTS_PER_10S (default 3) per 10 seconds so a burst doesn't use the whole minute at once. A line over the limit WAITS for
-// the next free slot (up to TTS_PACE_MAX_MS, default 20000; the page waits 30 s before it calls a line silent) and then
-// plays. It is never dropped to silence here (Jaemi 26 Dec 15:46): if no slot comes in time it is sent anyway, and Azure's
-// own busy answer gets the one retry below. Start keeps the number of running mocks within what the voice can carry.
-async function paceTts(env) {
-  const L = ledger(env), per = +(env.TTS_PER_MINUTE || 18), per10 = +(env.TTS_PER_10S || 3), maxWait = +(env.TTS_PACE_MAX_MS ?? 20000);
+// Voice pace (26 Dec, Jamie 16:00): at most TTS_PER_MINUTE (default 18, under Azure F0's 20) live requests in ANY rolling
+// 60 seconds, retries included (one ledger step, rateTake). A line over the limit WAITS until the oldest request leaves
+// the window (up to TTS_PACE_MAX_MS, default 20000; the page waits 30 s before it calls a line silent) and then plays.
+// No slot in time = NO request to Azure at all (Jamie 26 Dec 16:25 B): the line answers 503 tts_busy and the page tries it
+// again quietly. Start admits only as many spoken mocks as the voice can carry (voiceConcurrent), so this is the rare case.
+async function paceTts(env, maxWaitMs) {
+  const L = ledger(env), per = +(env.TTS_PER_MINUTE || 18), maxWait = maxWaitMs ?? +(env.TTS_PACE_MAX_MS ?? 20000);
   const until = Date.now() + maxWait;
   for (;;) {
-    const now = Date.now(), b10 = Math.floor(now / 10000), min = Math.floor(now / 60000);
-    const a = await L.take({ key: "tts:r10:" + b10, limit: per10, ttl_s: 120 });
-    if (a.ok) {
-      const m = await L.take({ key: "tts:rate:" + min, limit: per, ttl_s: 120 });
-      if (m.ok) return true;
-      await L.give({ key: "tts:r10:" + b10, amount: 1 }).catch(() => {});
-    }
-    const next = Math.min((b10 + 1) * 10000, a.ok ? (min + 1) * 60000 : Infinity) + 30;
-    if (next > until) break;
-    await sleep(Math.max(10, next - Date.now()));
+    const r = await L.rateTake({ key: "tts:roll", limit: per, window_ms: 60000 });
+    if (r.ok) return true;
+    const w = Math.max(10, (r.wait_ms || 1000) + 20);
+    if (Date.now() + w > until) break;
+    await sleep(w);
   }
   await L.take({ key: "tts:paced:" + today(), limit: 1e9, ttl_s: 40 * 86400 }).catch(() => {});
   return false;
 }
+// How many spoken mocks may run at the same time: the voice's slots a minute (with 10% kept spare) over the live lines one
+// mock needs a minute (TTS_LIVE_PER_MOCK_MIN, measured on the page's own flow: see the B1 thread's capacity notes).
+// MOCK_VOICE_CONCURRENT overrides it. Mocks count from Start until report or leaving; each request a mock makes renews its place, and one quiet for VOICE_RUN_WINDOW_MIN (8) minutes drops out.
+export function voiceConcurrent(env) {
+  if (env.MOCK_VOICE_CONCURRENT) return +env.MOCK_VOICE_CONCURRENT;
+  const per = +(env.TTS_PER_MINUTE || 18), need = +(env.TTS_LIVE_PER_MOCK_MIN || 1.6); // 1.6 = 10 mocks at once at 18 a minute: the simulation (test/voicesim) keeps every wait under 5 s
+  return Math.max(1, Math.floor((per * 0.9) / need));
+}
+export const voiceRun = (env) => ({ limit: voiceConcurrent(env), window_ms: +(env.VOICE_RUN_WINDOW_MIN || 8) * 60000, est_ms: +(env.MOCK_TYPICAL_MIN || 12) * 60000 });
 // A mock reserves a whole mock's voice when it starts (VOICE_RESERVE_CHARS, default 3,500, never more than the
 // learner's day), so Start is only allowed when the whole mock can be spoken. What isn't used is given back.
 // What a whole mock's examiner voice reservation needs; guard.js startMock books it inside the ledger's one-step
@@ -101,10 +105,10 @@ export async function mockTts(env, user, b, paid) {
   // A voice that failed during a mock is remembered for that mock (mvx): it then can't end the money-back promise.
   const silent = async () => { if (b._mk) await L.take({ key: "mvx:" + b._mk, limit: 1, ttl_s: 86400 }).catch(() => {}); };
   const putBack = async () => { if (use > 0) await L.unuseVoice({ mk: b._mk, chars: use, uid: user && user.uid, day: td }); if (user && needDay && me.ok) await L.give({ key: `tts:${user.uid}:${td}`, amount: needDay }); };
-  if (!me.ok) { await putBack(); await silent(); throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead."); }
+  if (!me.ok) { await putBack(); await silent(); throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up."); }
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
   const all = needAll ? await L.take({ key: `tts:all:${month()}`, amount: needAll, limit: cap, ttl_s: 40 * 86400 }) : { ok: true, n: (await L.peek({ key: `tts:all:${month()}` })).n + billed };
-  if (!all.ok) { await putBack(); await silent(); throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month. The examiner will use your device voice instead."); }
+  if (!all.ok) { await putBack(); await silent(); throw fail(429, "tts_monthly_limit", "The examiner voice is resting this month."); }
   if (b._mk) await L.take({ key: "mv:" + b._mk, amount: billed, limit: 1e12, ttl_s: 86400 }); // voice characters for this mock
   await usageAlert(env, "Azure Speech (examiner voice)", "tts", all.n - billed, all.n, cap, "characters");
   const region = String(env.AZURE_SPEECH_REGION || "uksouth").trim();
@@ -112,20 +116,20 @@ export async function mockTts(env, user, b, paid) {
   const t0 = Date.now();
   // Azure's free tier answers 20 requests a minute. Keep under it by waiting for a free slot (the retry waits too),
   // and try once more when Azure says it's busy, before giving up on the line (26 Dec, 20 learners at once).
-  const ask = async () => { await paceTts(env); try { return await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+  const ask = async (wait) => { if (!(await paceTts(env, wait))) return { ok: false, status: -1, paced: true, headers: new Headers(), text: async () => "no slot" }; try { return await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: "POST", body,
       headers: { "content-type": "application/ssml+xml", "x-microsoft-outputformat": "audio-24khz-48kbitrate-mono-mp3", "ocp-apim-subscription-key": String(env.AZURE_SPEECH_KEY).trim(), "user-agent": "jaemi-pay" },
     }); } catch (e) { return { ok: false, status: 0, headers: new Headers(), text: async () => String(e.message) }; } };
   let r = await ask();
-  if (!r.ok && (r.status === 429 || r.status === 0 || r.status >= 500)) {
+  if (!r.ok && !r.paced && (r.status === 429 || r.status === 0 || r.status >= 500)) {
     const ra = +((r.headers && r.headers.get && r.headers.get("retry-after")) || 0);
     await sleep(Math.min(5000, ra > 0 ? ra * 1000 : +(env.TTS_RETRY_MS ?? 2500)));
     await L.take({ key: "tts:busy:" + today(), limit: 1e9, ttl_s: 40 * 86400 }).catch(() => {});
-    r = await ask();
+    r = await ask(+(env.TTS_RETRY_PACE_MS ?? 5000));
   }
   const buf = r.ok ? await r.arrayBuffer() : null;
   await L.aiLog({ tier: "mock", kind: "tts", provider: "azure-speech", model: voice, ok: !!(buf && buf.byteLength), tok_in: billed, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 });
-  if (!buf || !buf.byteLength) { await putBack(); if (needAll) await L.give({ key: `tts:all:${month()}`, amount: needAll }); await silent(); console.error("tts", r.status, String(await (r.text ? r.text() : "")).slice(0, 300)); throw fail(502, "tts_error", "The examiner voice is busy. The examiner will use your device voice instead."); }
+  if (!buf || !buf.byteLength) { await putBack(); if (needAll) await L.give({ key: `tts:all:${month()}`, amount: needAll }); await silent(); console.error("tts", r.status, String(await (r.text ? r.text() : "")).slice(0, 300)); throw r.paced ? fail(503, "tts_busy", "The examiner voice is busy.") : fail(502, "tts_error", "The examiner voice is busy."); }
   await cachePut(env, key, buf, 30 * 86400, "audio/mpeg");
   return audio(buf, "miss");
 }

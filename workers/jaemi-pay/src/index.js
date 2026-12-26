@@ -62,7 +62,7 @@ export default {
     } catch (e) {
       const status = e.status || 500;
       if (status >= 500) console.error(e && e.stack || e);
-      return json({ error: e.code || "server_error", message: status >= 500 && !e.code ? "Something went wrong. Please try again." : e.message, ...(e.mode ? { mode: e.mode } : {}) }, status, cors);
+      return json({ error: e.code || "server_error", message: status >= 500 && !e.code ? "Something went wrong. Please try again." : e.message, ...(e.mode ? { mode: e.mode } : {}), ...(e.retry_after_s ? { retry_after_s: e.retry_after_s } : {}) }, status, cors);
     }
   },
   // Cron (wrangler.jsonc "triggers"): scheduled reports and the nightly check against Stripe.
@@ -126,6 +126,7 @@ async function route(req, env, url, ctx) {
     const tier = await learnerTier(env, user.uid, course), paid = tier === "paid";
     await guardCheck(env, req, user);
     b._mk = mockKey(req);
+    if (b._mk) await ledger(env).touchRun({ mk: b._mk }).catch(() => {}); // the mock is still running: keep its voice place
     try {
       await spendGuard(env, user, kind, tier === "place" ? "place" : paid);
       if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b, out); return json(out); }
@@ -170,6 +171,7 @@ async function route(req, env, url, ctx) {
     const b = await body(req);
     try {
       b._mk = mockKey(req);
+      if (b._mk) await ledger(env).touchRun({ mk: b._mk }).catch(() => {});
       if (p === "/v1/mock/tts") return await mockTts(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid");
       return json(await simliSession(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
     } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
@@ -463,7 +465,7 @@ async function apiHub(env, L) {
     g("examiner", "AI examiner", f.anthropic || f.workers_ai, "Live examiner turns and the final report, any of 13 AI providers with fallback.", ["POST /examiner/turn", "POST /examiner/report"],
       [["AI calls this month", sum((r) => r.tier !== "mock").calls], ["Errors", sum((r) => r.tier !== "mock").errors], ["Cost this month", "$" + (sum((r) => r.tier !== "mock").cost_micros / 1e6).toFixed(2)], ["Simple examiner days", await peek("simple:" + day) ? "today: yes" : "today: no"],
        ["Measured per finished mock (this month)", await (async () => { const n = await peek("mstat:n:" + month); return n ? "$" + ((await peek("mstat:usd:" + month)) / 1e6 / n).toFixed(3) + " AI, " + Math.round((await peek("mstat:chars:" + month)) / n).toLocaleString("en-GB") + " voice characters (" + n + " mocks)" : "no finished mocks yet"; })()]], ["ANTHROPIC_API_KEY or Cloudflare AI"]),
-    g("voice", "Examiner voice (Azure Speech)", !!env.AZURE_SPEECH_KEY, "British examiner voices, cached; device voice when over the cap.", ["POST /mock/tts"],
+    g("voice", "Examiner voice (Azure Speech)", !!env.AZURE_SPEECH_KEY, "British examiner voices (Ryan and Sonia), cached; never the device voice.", ["POST /mock/tts"],
       [["Characters this month", media.tts.used.toLocaleString("en-GB") + " / " + media.tts.cap.toLocaleString("en-GB") + " (" + media.tts.pct + "%)"]], ["AZURE_SPEECH_KEY"]),
     g("video", "Examiner video (Simli)", f.simli && (await L.getSetting({ k: "simli_enabled" })) === true, "Lip-synced examiner face. Off until payments start.", ["POST /mock/simli-session"],
       [["Sessions this month", media.simli.used + " / " + media.simli.cap]], ["SIMLI_API_KEY, SIMLI_FACE_M, SIMLI_FACE_F", "switch on in Setup"]),
