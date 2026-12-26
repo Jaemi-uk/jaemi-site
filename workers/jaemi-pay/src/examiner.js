@@ -1,3 +1,4 @@
+import { checkReport } from "./reportcheck.js";
 import { injected, INJECT_NOTE } from "./inject.js";
 import { OPEN, FOLLOW, CLOSE, LINE_MENU, composeSay } from "./lines.js";
 // AI examiner for the B1 (Trinity GESE Grade 5) speaking mock.
@@ -16,6 +17,8 @@ The exam has two phases:
 1. Topic phase (up to 5 minutes): the candidate prepared a topic and wrote 5 short points on a Topic Form. You ask about at least 4 of the points, in any order, and you interrupt with natural questions so the candidate can't just recite.
 2. Conversation phase (up to 5 minutes): you choose two of these subject areas: ${SUBJECTS.join(", ")}. You ask real questions and follow up on the candidate's answers.
 In each phase the candidate is expected to ask you at least one question. That is the candidate's job: like a real Trinity examiner, NEVER invite, remind or prompt them to ask you anything. Instead, now and then (about once a phase, when it fits) share one short, ordinary fact about yourself in "own" before your question ("I went to Cornwall last summer."), which leaves a natural opening they can pick up.
+
+Never assume anything the candidate hasn't said: a follow-up question is about something they actually said, in their words ("You said you rest before your shift. How do you rest?"), never a guess about their job, family, feelings or reasons.
 
 Each turn you get the candidate's latest words (from speech recognition, so expect small recognition errors; never comment on spelling or punctuation) and the question you planned to ask next. Decide what a real examiner would say now.
 
@@ -90,7 +93,10 @@ Rules:
 - Assess ONLY the question-and-answer pairs listed under "Questions actually asked". Quote questions word for word from that list. Never mention, mark or invent a question that is not on it, and never judge an answer against a different question from the one it answered.
 - Learner repair is not an answer and is never marked as a failed answer: asking to repeat, asking what a word means, asking for the next question, or saying they didn't hear. If the examiner asked the same question twice, that is the examiner's repetition, not the learner's.
 - Corrections and model answers keep the learner's own facts exactly: never add dates, durations, places, people or reasons they didn't say ("I started as a care worker in March" may become "I've worked as a care worker since March", never "last March, and I have worked here for a year"). If an answer is already correct, don't correct it; you may suggest one extra detail as coaching, clearly as an extra.
-- A short relevant answer ("The bus.") is a valid answer; suggesting a longer one is coaching, not a failure.
+- A short relevant answer ("The bus.", "No, never.") is a valid answer and is never a correction; suggesting a longer one is coaching, not a failure.
+- Read ALL of the learner's sentences for one question together before correcting: "Because I usually sleep at night. I have learned to rest before my shift." is one answer. Never correct one sentence in a way that ignores or contradicts the other.
+- Every corrected sentence and model answer must itself be correct English. Never join "because" and "so" in one sentence, or "although" and "but".
+- In model_answers, "answer" uses only the learner's facts; anything new (a reason, place, time or detail they didn't say) goes in "extra", which the learner sees labelled as an example.
 - Correct only real mistakes. Standard British or American English is correct and is never "corrected": talk with / talk to, at / on the weekend, different from / to, got / gotten, in / on the team. If the learner's sentence is already correct, leave it out of corrections.
 - Lesson links (fixes[].lesson): use the lesson that teaches that problem: how long / present perfect l1; past l2; future plans l3; reasons, opinions, preferences l4; quantity and how often l5; asking to repeat or explain l6; festivals c1; means of transport c2; special occasions c3; entertainment c4; music c5; recent personal experiences c6; the candidate's own topic: topic.
 - If the request says the mock is incomplete, still mark honestly what was said, but say plainly in summary_zh that this was not a full exam.
@@ -123,8 +129,8 @@ const REPORT_SCHEMA = {
       items: { type: "object", additionalProperties: false, required: ["title_zh", "how_zh", "lesson"], properties: { title_zh: { type: "string" }, how_zh: { type: "string" }, lesson: { type: "string", enum: ["l1", "l2", "l3", "l4", "l5", "l6", "c1", "c2", "c3", "c4", "c5", "c6", "topic"] } } },
     },
     model_answers: {
-      type: "array", description: "For 2 questions the learner answered weakly: a better B1 answer using what they tried to say.",
-      items: { type: "object", additionalProperties: false, required: ["question", "answer"], properties: { question: { type: "string" }, answer: { type: "string" } } },
+      type: "array", description: "For 2 questions the learner answered weakly: the learner's own answer in better B1 English, keeping ONLY facts the learner said; plus an optional example extra sentence.",
+      items: { type: "object", additionalProperties: false, required: ["question", "answer", "extra"], properties: { question: { type: "string" }, answer: { type: "string", description: "The learner's own facts only, in correct B1 English. No new places, people, times, numbers, jobs or reasons." }, extra: { type: "string", description: "Optional: ONE extra sentence the learner could add, shown to them as an example only. Empty string if none." } } },
     },
   },
 };
@@ -268,6 +274,9 @@ export async function examinerReport(env, user, b, paid) {
   if (hist.some((h) => h.inj)) r.injected = true;
   // A "correction" that only swaps an accepted variant, or changes nothing, is not a mistake (Jamie 23 Dec: "talking with my friends").
   if (Array.isArray(r.corrections)) r.corrections = r.corrections.filter((c) => !sameEnglish(c && c.said, c && c.better));
+  // Grammar and facts checked in code before anything is shown (Jamie 26 Dec 12:14).
+  const dropped = checkReport(r, hist);
+  if (dropped.length) r.checked_out = dropped.length;
   return r;
 }
 
