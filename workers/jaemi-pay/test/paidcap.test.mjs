@@ -29,11 +29,11 @@ test("cap 0 = no paid AI at all; no cap set = the old per-provider caps only", a
   assert.equal(lastAI.length, n0 + 1);
 });
 
-test("a refused request gives its booking back; an unknown result keeps it", async () => {
+test("a 5xx from the provider may have been billed: its booking stays until reconciled (Jamie 16:59)", async () => {
   const env = makeEnv(); env.PAID_CAP_GBP = "5"; const L = env._ledger.inst, m = new Date().toISOString().slice(0, 7);
   globalThis.aiFailNext = 1;
   await assert.rejects(runChain(env, "anthropic:claude-haiku-5-5", ctx(), "s", "u", S, 50, "low"));
-  assert.equal(L.peek({ key: "paidgbp:" + m }).n, 0);
+  assert.ok(L.peek({ key: "paidgbp:" + m }).n > 0);
 });
 
 test("the exact model is kept for the mock even when the admin list changes", async () => {
