@@ -321,16 +321,21 @@ export async function examinerReport(env, user, b, paid) {
     "", "Transcript (E = examiner, C = candidate; [1] = Topic phase, [2] = Conversation phase):",
     ...hist.map((h) => `[${h.p === 2 ? 2 : 1}] ${h.r === "e" ? "E" : "C"}: ${h.t}`),
   ];
+  // Complete or not is decided here in code, never by the model (Jamie 26 Dec 16:25 A): the page's own check, an early end,
+  // or fewer than 2 answers in either phase = incomplete, practice feedback only, no award.
+  const cN = (ph) => hist.filter((h) => h.r === "c" && h.p === ph).length;
+  const incomplete = b.complete === false || !!b.early || cN(1) < 2 || cN(2) < 2;
+  const ctx = { incomplete, hist };
   const cfgR = (await aiConfig(env))[paid ? "paid" : "free"].report;
   let r = await aiChain(env, cfgR, paid, "report", b._mk || null, REPORT_SYSTEM, lines.join("\n"), REPORT_SCHEMA, 4000, "medium");
   // A report is checked before anything is shown (Jamie 26 Dec 15:58/16:00): wrong language in the learner's fields, notes the
   // model wrote to itself, model-answer lead-ins or raw data mean it is NOT trimmed and shown: it gets ONE new draft, and if
   // that is still wrong the report counts as our service failure (the mock is given back, the learner sees the fixed wording).
-  let bad = reportProblem(r, b.lang);
+  let bad = reportProblem(r, b.lang, ctx);
   if (bad) {
     let again = null;
     try { again = await aiChain(env, cfgR, paid, "report", b._mk || null, REPORT_SYSTEM, lines.concat(["", "YOUR LAST DRAFT WAS NOT USABLE: " + bad + " Write every field again, cleanly."]).join("\n"), REPORT_SCHEMA, 4000, "medium"); } catch (e) { again = null; }
-    bad = again ? reportProblem(again, b.lang) : "no second draft";
+    bad = again ? reportProblem(again, b.lang, ctx) : "no second draft";
     if (bad) { console.error("report rejected", bad); throw Object.assign(new Error("The report isn't available just now."), { status: 503, code: "report_unusable" }); }
     r = again;
   }
@@ -342,7 +347,8 @@ export async function examinerReport(env, user, b, paid) {
     else if (bad && /[AB]/.test(r[key].grade)) r[key].grade = "C";
   }
   const k2 = [r.topic.grade, r.conversation.grade].sort().join("");
-  r.award = k2 === "DD" ? "Fail" : /^A[AB]$/.test(k2) ? "Distinction" : /^(AC|BB|BC)$/.test(k2) ? "Merit" : "Pass";
+  r.award = incomplete ? null : awardOf(r.topic.grade, r.conversation.grade);
+  r.complete = !incomplete; if (incomplete) r.status = "incomplete";
   if (hist.some((h) => h.inj)) r.injected = true;
   // A "correction" that only swaps an accepted variant, or changes nothing, is not a mistake (Jamie 23 Dec: "talking with my friends").
   if (Array.isArray(r.corrections)) r.corrections = r.corrections.filter((c) => !sameEnglish(c && c.said, c && c.better));
@@ -365,7 +371,9 @@ export function cleanNote(t) {
 }
 // What makes a report unusable. Fields ending in _zh are in the learner's language (named by lang).
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/g;
-export function reportProblem(r, lang) {
+export const awardOf = (a, b) => { const k = [a, b].sort().join(""); return k === "DD" ? "Fail" : /^A[AB]$/.test(k) ? "Distinction" : /^(AC|BB|BC)$/.test(k) ? "Merit" : "Pass"; };
+const AWARD_WORD = { Distinction: /\bdistinction\b|優異/i, Merit: /\bmerit\b|良好/i, Fail: /\b(a )?fail(ed)?\b(?! to)|不合格/i };
+export function reportProblem(r, lang, ctx) {
   if (!r || typeof r !== "object" || !r.topic || !r.conversation || !/^[ABCD]$/.test(r.topic.grade) || !/^[ABCD]$/.test(r.conversation.grade)) return "missing grades.";
   const strings = [], learner = [];
   const walk = (v, k) => { if (Array.isArray(v)) v.forEach((x) => walk(x, k)); else if (v && typeof v === "object") for (const [kk, x] of Object.entries(v)) walk(x, kk); else if (typeof v === "string") { strings.push(v); if (/_zh$/.test(k || "")) learner.push(v); } };
@@ -374,6 +382,17 @@ export function reportProblem(r, lang) {
     if (/[\[(]\s*(note|nb|n\.b\.|editor'?s? note|internal note|comment)\b/i.test(t)) return "a note to yourself is in the text.";
     if (/\b(here is|here's) (a|the|an) (model|better|sample|example) answer\b/i.test(t)) return "a 'here is a model answer' phrase is in the text.";
     if (/```|\{\s*"|"\s*:\s*["{\[]|"(said|better|why_zh|title_zh|how_zh|model_answers|grade|flags)"\s*:/.test(t)) return "raw data is in the text.";
+  }
+  // The words must agree with the result the code gives (Jamie 26 Dec 16:25 A: a report said complete and incomplete, Merit and Pass).
+  if (ctx) {
+    const said = learner.concat([r.summary_zh, r.summary].filter((x) => typeof x === "string")).join(" \n ");
+    const aw = awardOf(r.topic.grade, r.conversation.grade);
+    if (ctx.incomplete) {
+      if (/\b(distinction|merit)\b|優異|良好|(你|呢次|今次|整體)[^。，,.]{0,6}(合格|不合格|及格)|\byou (passed|failed)\b|\b(overall|your) (result|award|grade) (is|was)\b/i.test(said)) return "the mock is INCOMPLETE: give no award, grade or pass/fail verdict anywhere.";
+    } else {
+      for (const [k, re] of Object.entries(AWARD_WORD)) if (k !== aw && re.test(said)) return `the grades give ${aw}, but the text names ${k}.`;
+      if (/\bincomplete\b|not a (full|complete) (exam|mock)|未完成|唔係完整|不完整/i.test(said)) return "the mock is complete: don't call it incomplete.";
+    }
   }
   const zh = /^zh/.test(String(lang || "zh-HK")) || !lang;
   for (const t of learner) {

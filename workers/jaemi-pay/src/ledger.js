@@ -648,6 +648,13 @@ export class Ledger {
     this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", a.key, now);
     return { ok: true, used: rows.length + 1 };
   }
+  // A running spoken mock says it is still alive on every request it makes (Jaemi Pay review of PR 213): its place is
+  // kept while it is in use, and a mock that has gone quiet for the window drops out by itself.
+  touchRun(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms;
+    this.sql.exec("UPDATE rate_hits SET t = ? WHERE k = ?", now, "mockrun|" + a.mk);
+    return { ok: true };
+  }
   releaseVoice(a) {
     this.sql.exec("DELETE FROM rate_hits WHERE k = ?", "mockrun|" + a.mk); // the mock no longer needs live voice
     this.take({ key: "vend:" + a.mk, limit: 1, ttl_s: 86400 });

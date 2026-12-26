@@ -83,3 +83,15 @@ test("Start when the voice is busy: a friendly wait with when to try again, no t
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.equal((await call("POST", "/v1/mock/start", { auth: t2, json: {} })).status, 200);
 });
+
+test("a running mock keeps its voice place while it makes requests; a quiet one drops out (Jaemi Pay review)", async () => {
+  const env = makeEnv({}), L = env._ledger.inst, vr = { limit: 1, window_ms: 8 * 60000 };
+  L.sql.exec("DELETE FROM rate_hits WHERE k LIKE 'mockrun|%'");
+  const t0 = 1_900_000_000_000;
+  L.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", "mockrun|hb-a", t0);
+  // 25 minutes of a long mock, a request every 3 minutes: always still running
+  for (let m = 3; m <= 25; m += 3) L.touchRun({ mk: "hb-a", now_ms: t0 + m * 60000 });
+  assert.equal(L.mocksRunning({ window_ms: vr.window_ms, now_ms: t0 + 26 * 60000 }).n, 1, "a long mock still holds its place");
+  // quiet for more than 8 minutes: it no longer counts
+  assert.equal(L.mocksRunning({ window_ms: vr.window_ms, now_ms: t0 + 34 * 60000 }).n, 0);
+});

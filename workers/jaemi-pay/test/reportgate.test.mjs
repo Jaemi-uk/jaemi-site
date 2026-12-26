@@ -36,3 +36,19 @@ test("an unusable report gets one new draft, then counts as our failure (mock gi
     assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(lastAI.length - n2, 1);
   } finally { aiReplies.report = keep; }
 });
+
+test("complete/incomplete and the award are decided in code; the words must agree (Jamie 26 Dec 16:25 A)", async () => {
+  const { reportProblem, awardOf } = await import("../src/examiner.js");
+  const base = (s) => ({ topic: { grade: "B", why_zh: "答得清楚。", flags: [] }, conversation: { grade: "C", why_zh: "可以再講多啲。", flags: [] }, summary_zh: s });
+  assert.equal(awardOf("B", "C"), "Merit");
+  assert.equal(reportProblem(base("整體表現唔錯，達到 Merit。"), "zh-HK", { incomplete: false }), "");
+  assert.match(reportProblem(base("整體表現係 Pass，但都算 Distinction。"), "zh-HK", { incomplete: false }), /names Distinction/);
+  assert.match(reportProblem(base("呢次模擬試未完成，不過你講得幾好。"), "zh-HK", { incomplete: false }), /complete/);
+  assert.match(reportProblem(base("呢次未完成，但係你今次合格。"), "zh-HK", { incomplete: true }), /INCOMPLETE/);
+  assert.match(reportProblem(base("未完成，達到 Merit 水平。"), "zh-HK", { incomplete: true }), /INCOMPLETE/);
+  assert.equal(reportProblem(base("呢次模擬試未完成，只係練習回饋。要合格，記住用 because。"), "zh-HK", { incomplete: true }), "");
+  // English fixtures in English are fine; English in a Chinese learner's fields is not
+  const en = { topic: { grade: "B", why_zh: "Clear answers.", flags: [] }, conversation: { grade: "C", why_zh: "Say a bit more.", flags: [] }, summary_zh: "Good work overall." };
+  assert.equal(reportProblem(en, "en", { incomplete: false }), "");
+  assert.match(reportProblem(en, "zh-HK", { incomplete: false }), /not in Chinese/);
+});

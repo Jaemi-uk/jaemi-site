@@ -123,7 +123,7 @@ test("AI examiner: free learners use the free AI, paying learners Claude; the sw
   assert.equal(env.AI.calls.at(-1).model, "@cf/google/gemma-4-26b-a4b-it");
   assert.match(env.AI.calls.at(-1).input.messages[1].content, /Candidate just said: "you are stupid"/);
   const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { topic: "My job", history: [{ r: "c", p: 1, t: "blah" }] } });
-  assert.equal(rep.body.award, "Pass");
+  assert.equal(rep.body.award, null, "one answer = incomplete: no award (decided in code)"); assert.equal(rep.body.complete, false);
   assert.equal((await call("POST", "/v1/examiner/report", { auth: t, json: {} })).status, 429, "free members get 1 AI report a day");
   // paying learner -> Claude
   const pt = await token("u4", "dee@example.com"); // has the all-site pass from an earlier test
@@ -131,8 +131,8 @@ test("AI examiner: free learners use the free AI, paying learners Claude; the sw
   assert.equal(pr.body.action, "warn");
   assert.equal(lastAI.at(-1).body.model, "claude-haiku-5-5"); assert.equal(lastAI.at(-1).headers["anthropic-version"], "2026-10-21");
   assert.equal(lastAI.at(-1).body.output_config.format.type, "json_schema");
-  const prep = await call("POST", "/v1/examiner/report", { auth: pt, json: { lang: "pl", history: [{ r: "c", p: 1, t: "x" }] } });
-  assert.equal(prep.body.award, "Pass"); assert.equal(lastAI.at(-1).body.model, "claude-sonnet-5-5");
+  const prep = await call("POST", "/v1/examiner/report", { auth: pt, json: { lang: "pl", history: [1, 1, 2, 2].map((p, k) => ({ r: "c", p, t: "x" + k })) } });
+  assert.equal(prep.body.award, "Pass"); assert.equal(prep.body.complete, true); assert.equal(lastAI.at(-1).body.model, "claude-sonnet-5-5");
   assert.match(lastAI.at(-1).body.messages[0].content, /Polish/);
   // the switch
   assert.equal((await call("PUT", "/v1/admin/ai-config", { auth: ADMIN, json: { free: { turn: "rm -rf" } } })).status, 400);
