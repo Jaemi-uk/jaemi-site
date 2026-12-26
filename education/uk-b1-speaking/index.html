@@ -202,7 +202,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script src="/lab/b1-speak/audio.js?v=a9e109e5"></script>
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
 <script src="/lab/b1-speak/i18n.js?v=592f3789"></script>
-<script src="/assets/jaemi-pay.js?v=a18705a6"></script>
+<script src="/assets/jaemi-pay.js?v=2df66537"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -1470,11 +1470,13 @@ const NOTE_ON=()=>ZH?'你已經要求咗開售時 email 通知你。':"You've as
    learner signs in in the payments sheet, which confirms there, so this page then shows only the quiet "you've asked" state. */
 const nfySet=html=>{const n=document.getElementById('nfy');if(n)n.innerHTML=html};
 const nfyTester=m=>{const t=document.createElement('div');t.className='status';t.setAttribute('role','status');t.textContent=m||(ZH?'呢部機嘅測試連結已經無效。喺網址後面加 ?tester=off 就可以用返正常版本。':'The test link on this device is no longer valid. Add ?tester=off to the address to use the normal page.');nfySet('');const n=document.getElementById('nfy');if(n)n.appendChild(t)};
-const nfyFail=c=>{nfySet(`<div class="status" role="status">${NOTE_FAIL(c)}</div><div class="row" data-stay><button class="sec" id="notify" type="button">${ZH?'再試':'Try again'}</button></div>`);const b=document.getElementById('notify');if(b)b.onclick=()=>askNotify((location.hash||'#home').slice(1))};
-async function askNotify(h){const b=document.getElementById('notify');if(b)b.disabled=true;const o=await freshOffer();if(!placesGone(o)){route();return}
- let inn=false;try{inn=!!(window.JaemiPay&&await JaemiPay.signedIn())}catch(e){}
- if(inn){try{await JaemiPay.notify('b1');ENR.notified='new';nfySet(`<div class="fb good" role="status">${NOTE_OK()}</div>`)}catch(e){if(e&&(e.code==='on_sale'||e.code==='offer_changed'||e.code==='places_open')){await freshOffer();route();return}if(e&&e.code==='tester_invalid'){nfyTester(e.message);return}if(e&&(e.code==='account_changed'||e.code==='test_mode_changed')){nfyTester(e.message||(ZH?'自從你撳掣之後，登入帳戶或者測試設定已經改變。請重新載入呢一頁。':'Your sign-in or test settings changed after you pressed the button. Please reload this page.'));return}nfyFail(e&&e.code)}return}
- try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,only:'free_places',intent:'notify'}).then(r=>{if(r&&r.error==='offer_changed')route()}).catch(()=>{})}catch(e){}if(b&&b.isConnected)b.disabled=false}
+const nfyFail=c=>{nfySet(`<div class="status" role="status">${NOTE_FAIL(c)}</div><div class="row" data-stay><button class="sec" id="notify" type="button">${ZH?'再試':'Try again'}</button></div>`);const b=document.getElementById('notify');if(b)b.onclick=()=>askNotify((location.hash||'#home').slice(1),true)};
+/* The press behind "Email me" (account + test mode), taken before any wait and kept for "Try again" (Jamie 26 Dec 11:06). */
+let NPRESS=null;
+async function askNotify(h,again){const press=again&&NPRESS?NPRESS:(NPRESS=window.JaemiPay&&JaemiPay.press?JaemiPay.press():null);const b=document.getElementById('notify');if(b)b.disabled=true;const o=await freshOffer();if(!placesGone(o)){NPRESS=null;route();return}
+ const inn=!!(press&&typeof press.uid==='string');
+ if(inn){try{await JaemiPay.notify('b1',true,press);NPRESS=null;ENR.notified='new';nfySet(`<div class="fb good" role="status">${NOTE_OK()}</div>`)}catch(e){if(e&&(e.code==='on_sale'||e.code==='offer_changed'||e.code==='places_open')){NPRESS=null;await freshOffer();route();return}if(e&&e.code==='tester_invalid'){NPRESS=null;nfyTester(e.message);return}if(e&&(e.code==='account_changed'||e.code==='test_mode_changed'||e.code==='press_missing')){NPRESS=null;nfyTester(e.message||(ZH?'自從你撳掣之後，登入帳戶或者測試設定已經改變。請重新載入呢一頁。':'Your sign-in or test settings changed after you pressed the button. Please reload this page.'));return}nfyFail(e&&e.code)}return}
+ NPRESS=null;try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,only:'free_places',intent:'notify',press}).then(r=>{if(r&&r.error==='offer_changed')route()}).catch(()=>{})}catch(e){}if(b&&b.isConnected)b.disabled=false}
 const NOTE_FAIL=c=>c==='verify_email'?(ZH?'請先喺 email 撳確認連結，然後再試。':'Please confirm your email address with the link we sent you, then try again.'):(ZH?'未能保存你嘅要求，請再試一次。':"We couldn't save your request. Please try again.");
 function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
  const off=ENR.offer,beta=off&&off.mode==='free_beta',free=freeMode(off)&&!placesGone(off),gone=placesGone(off),left=placesLeft(off),total=off&&off.places_total||20;
@@ -1510,9 +1512,9 @@ function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
   ${err?`<div class="status" role="status" style="margin-top:12px">${esc(err)}</div>`:''}
   ${indep}<div class="row" data-stay><button id="enrol">${beta?(ZH?'免費報名，繼續學 ▶':'Enrol free and carry on ▶'):off&&off.price?`${ZH?'報名':'Enrol'} · ${esc(off.price)} ▶`:(ZH?'報名 ▶':'Enrol ▶')}</button></div></div>`}
  /* After the claim, go straight on: Lesson 3 if they came from the end of Lesson 2 or the course list, otherwise the page they asked for. */
- $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;b.textContent=ZH?'處理緊…':'Just a moment…';
+ $('#enrol').onclick=async()=>{const press=window.JaemiPay&&JaemiPay.press?JaemiPay.press():null;const b=$('#enrol');b.disabled=true;b.textContent=ZH?'處理緊…':'Just a moment…';
   if(free){const o=await freshOffer();if(!(freeMode(o)&&!placesGone(o))){enrolPage(h);return}}
-  try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,...(free?{only:'free_places'}:{})});if(r&&r.error==='offer_changed'){await freshOffer();enrolPage(h);return}if(r&&r.entitled){ENR.has=true;if(await loadPaid())route();else enrolPage(h)}else if(b.isConnected)enrolPage(h)}
+  try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,press,...(free?{only:'free_places'}:{})});if(r&&r.error==='offer_changed'){await freshOffer();enrolPage(h);return}if(r&&r.entitled){ENR.has=true;if(await loadPaid())route();else enrolPage(h)}else if(b.isConnected)enrolPage(h)}
   catch(e){const c=e&&e.code||'';if(c==='cancelled'){enrolPage(h);return}
    if(/places?_(full|gone)|sold_out|no_places/.test(c)){ENR.offer={...(ENR.offer||{}),places_left:0};enrolPage(h);return}
    enrolPage(h,ZH?'出咗少少問題，你嘅名額未攞到。請再試一次。':"Something went wrong and your place wasn't saved. Please try again.")}}}

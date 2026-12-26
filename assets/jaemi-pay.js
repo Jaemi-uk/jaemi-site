@@ -21,7 +21,7 @@
   const API = window.JAEMI_PAY_API || "https://api.jaemispace.com/v1";
   const FB = window.JFB || { apiKey: "AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ", authDomain: "jaemi-member.firebaseapp.com", projectId: "jaemi-member", appId: "1:159629659551:web:37e4a38a59b7e61cfb41aa" };
   const G = "https://www.gstatic.com/firebasejs/10.12.2/";
-  let authP = null, meCache = null;
+  let authP = null, meCache = null, curUid; // curUid: the signed-in account as last seen (null = signed out, undefined = not known yet)
   // Private tester link (?tester=…): remembered on this device and sent with each call; taken out of the address bar.
   const TKEY = "jpay_tester";
   try { const q = new URLSearchParams(location.search), tk = q.get("tester"); if (tk && /^[A-Za-z0-9_-]{20,100}$/.test(tk)) { localStorage.setItem(TKEY, tk); q.delete("tester"); history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } } catch (e) {}
@@ -38,7 +38,7 @@
       const appM = await import(G + "firebase-app.js"), Au = await import(G + "firebase-auth.js");
       const app = appM.getApps().length ? appM.getApp() : appM.initializeApp(FB);
       const A = Au.getAuth(app);
-      await new Promise((res) => { const off = Au.onAuthStateChanged(A, () => { off(); res(); }); });
+      await new Promise((res) => { Au.onAuthStateChanged(A, (u) => { curUid = u ? u.uid : null; res(); }); });
       return A;
     })();
     return authP;
@@ -47,7 +47,12 @@
   // opt.uid: the account this write is for; if another account is signed in now, nothing is sent (account_changed).
   // opt.tester: the tester link as it was when the learner pressed ("" = none); if it has changed since, nothing is
   // sent (test_mode_changed). Writes to /enrol and /notify say test true/false, and the server checks it.
+  // Every write to /enrol or /notify must name the press it belongs to (uid + tester, from JaemiPay.press() or the
+  // sheet); one without them is never sent (press_missing). A press with no known account or tester state sends nothing.
   async function call(path, opt = {}) {
+    if (/^\/(enrol|notify)/.test(path) && /^(POST|DELETE)$/i.test(opt.method || "GET") && !("uid" in opt && "tester" in opt)) throw Object.assign(new Error(T("出咗少少問題，所以冇送出。請重新載入呢頁。", "Something went wrong, so nothing was sent. Please reload this page.")), { code: "press_missing", status: 0 });
+    if ("uid" in opt && !opt.uid) throw Object.assign(new Error(T("你而家登入咗另一個帳戶，所以冇送出。請重新載入呢頁。", "A different account is signed in now, so nothing was sent. Please reload this page.")), { code: "account_changed", status: 0 });
+    if ("tester" in opt && typeof opt.tester !== "string") throw Object.assign(new Error(T("測試模式喺另一個分頁改咗，所以冇送出。請重新載入呢頁。", "Test mode was changed in another tab, so nothing was sent. Please reload this page.")), { code: "test_mode_changed", status: 0 });
     if (opt.uid) { const A = await auth(); if (!A.currentUser || A.currentUser.uid !== opt.uid) throw Object.assign(new Error(T("你而家登入咗另一個帳戶，所以冇送出。請重新載入呢頁。", "A different account is signed in now, so nothing was sent. Please reload this page.")), { code: "account_changed", status: 0 }); }
     const tk = opt.tester !== undefined ? opt.tester : testerTok();
     if (opt.tester !== undefined && opt.tester !== testerTok()) throw Object.assign(new Error(T("測試模式喺另一個分頁改咗，所以冇送出。請重新載入呢頁。", "Test mode was changed in another tab, so nothing was sent. Please reload this page.")), { code: "test_mode_changed", status: 0 });
@@ -107,7 +112,11 @@
     offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true, ifSignedIn: true }); },
     // "Email me when it goes on sale" for the signed-in member: notify(course) asks, notify(course, false) cancels,
     // notifyOn(course) says whether they asked. One email about that course, then the request is deleted.
-    notify(course, on = true) { return on ? call("/notify", { method: "POST", body: { course, lang: ZH() ? "zh" : "en" } }) : call("/notify?course=" + encodeURIComponent(course), { method: "DELETE" }); },
+    // press: JaemiPay.press(), taken by the page at the learner's first press, before any wait, and kept for "Try again".
+    // Nothing is sent without it, for another account, or if the tester link has changed since (Jamie 26 Dec 11:06).
+    notify(course, on = true, press) { const p = press || {}, g = { uid: p.uid, tester: p.tester }; return on ? call("/notify", { method: "POST", body: { course, lang: ZH() ? "zh" : "en" }, ...g }) : call("/notify?course=" + encodeURIComponent(course), { method: "DELETE", ...g }); },
+    // The account and test mode at this moment, taken without waiting. uid null = signed out, undefined = not known yet.
+    press() { return { uid: curUid, tester: testerTok(), at: Date.now() }; },
     notifyOn(course) { return call("/notify?course=" + encodeURIComponent(course)).then((r) => !!r.on).catch(() => false); },
     enrol(course, o = {}) { return sheet(course, o); },
     orders(box) { return ordersInto(box); }, // account area only: "Orders and payments" (never in the buying path)
@@ -320,6 +329,8 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
   }
 
   async function sheet(course, o) {
+    // Taken before anything else (Jamie 26 Dec 11:06): the press the page passed in, or this moment.
+    const p0 = o.press || JaemiPay.press();
     let off = await JaemiPay.offer(course).catch(() => ({ mode: "closed", name: course }));
     if (o.code !== undefined && off.cart && (off.cart.code || "") !== o.code) off = await call("/offer/" + encodeURIComponent(course) + "?code=" + encodeURIComponent(o.code), { anon: true, ifSignedIn: true }).catch(() => off);
     // enrol(course, {only: "free_places"}): a page button for one kind of offer. If the offer is anything else now
@@ -343,8 +354,8 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
       // Fixed for this sheet (Jamie 26 Dec 06:04): the tester link as it was when it opened, and the account that
       // signed in for it. A write is never sent for another account or in another mode.
       const whoNow = async () => { const A = await auth().catch(() => null); return (A && A.currentUser && A.currentUser.uid) || null; };
-      const tk0 = testerTok(), who0 = whoNow(); let who = null; // who0: the account signed in when the sheet opened
-      const stopMsg = (e) => e.code === "account_changed" ? T("你而家登入咗另一個帳戶。請關閉呢個視窗再試。", "A different account is signed in now. Please close this window and start again.") : e.code === "test_mode_changed" ? T("測試模式喺另一個分頁改咗。請重新載入呢頁再試。", "Test mode was changed in another tab. Please reload this page and try again.") : null;
+      const tk0 = typeof p0.tester === "string" ? p0.tester : null, who0 = p0.uid !== undefined ? Promise.resolve(p0.uid) : whoNow(); let who = null; // who0: the account signed in at the press
+      const stopMsg = (e) => e.code === "account_changed" ? T("你而家登入咗另一個帳戶。請關閉呢個視窗再試。", "A different account is signed in now. Please close this window and start again.") : e.code === "test_mode_changed" ? T("測試模式喺另一個分頁改咗。請重新載入呢頁再試。", "Test mode was changed in another tab. Please reload this page and try again.") : e.code === "press_missing" ? e.message : null;
       const start = () => { F.close({ entitled: true, redirect: !!off.start }); if (off.start) location.hash = off.start; };
 
       // Already has it: no cart, just a way in.
@@ -530,7 +541,8 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
         btn.disabled = true; say(off.mode === "paid" ? T("打開緊安全付款頁…", "Taking you to secure checkout…") : T("處理緊…", "One moment…"), true);
         try {
           const extra = off.mode === "paid" ? { ...(off.consent ? { consent: off.consent.version } : {}), ...(cart ? { code: cart.code || "" } : {}) } : {};
-          const r = await call("/enrol", { method: "POST", body: { course, want: off.mode, return: o.return || location.href, lang: ZH() ? "zh" : "en", ...extra } });
+          who = who || (await who0);
+          const r = await call("/enrol", { method: "POST", body: { course, want: off.mode, return: o.return || location.href, lang: ZH() ? "zh" : "en", ...extra }, uid: who, tester: tk0 });
           dropPend();
           if (r.already) { meCache = null; return owned(); }
           if (r.checkout_url) {
@@ -663,6 +675,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
     const stopped = (e) => {
       if (e.code === "account_changed") { notice(lang, ["已經轉咗帳戶", "A different account is signed in"], ["你啱先嘅要求屬於另一個帳戶，所以我哋冇用而家呢個帳戶送出。用返原本個帳戶登入，就會自動完成。", "Your earlier request belongs to another account, so nothing was sent for this one. Sign back in with the original account and it will finish by itself."]); return true; }
       if (e.code === "test_mode_changed") { dropPend(p.id); notice(lang, ["測試模式改咗", "Test mode changed"], ["測試模式喺另一個分頁改咗，所以我哋冇送出你啱先嘅要求。請重新再撳一次。", "Test mode was changed in another tab, so your earlier request wasn't sent. Please press the button again."]); return true; }
+      if (e.code === "press_missing") { dropPend(p.id); notice(lang, ["冇送出", "Nothing was sent"], ["出咗少少問題，所以我哋冇送出你啱先嘅要求。請重新載入呢頁，再撳一次。", "Something went wrong, so your earlier request wasn't sent. Please reload this page and press the button again."]); return true; }
       return false;
     };
     const confirmFirst = (what) => notice(lang, ["請先確認你嘅 email", "Please confirm your email address"], ["我哋已經寄咗確認連結去你個 email。撳完連結再返嚟呢頁，我哋就會自動幫你" + (what === "notify" ? "登記" : "完成") + "。", "We've sent a confirmation link to your email. Once you've clicked it, come back to this page and we'll " + (what === "notify" ? "save your request" : "finish for you") + " automatically."]);
@@ -670,7 +683,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
       // Kept pending until the server confirms (Jamie 26 Dec): an unconfirmed email or a failed call keeps the request.
       const tryNotify = async () => {
         try {
-          await call("/notify", { method: "POST", body: { course: p.course, lang }, uid: p.uid, tester: p.tester !== undefined ? p.tester : testerTok() });
+          await call("/notify", { method: "POST", body: { course: p.course, lang }, uid: p.uid, tester: p.tester });
           dropPend(p.id); tell({ notify: true });
           notice(lang, ["搞掂", "Done"], ["課程開售時，我哋會用 email 通知你一次。", "We'll email you once when the course goes on sale."]);
         } catch (e) {
@@ -694,7 +707,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
     // never become a checkout. Anything else is shown as information.
     const tryFree = async () => {
       try {
-        await call("/enrol", { method: "POST", body: { course: p.course, want: p.want || "free_places", return: location.href, lang }, uid: p.uid, tester: p.tester !== undefined ? p.tester : testerTok() });
+        await call("/enrol", { method: "POST", body: { course: p.course, want: p.want || "free_places", return: location.href, lang }, uid: p.uid, tester: p.tester });
         dropPend(p.id);
         meCache = null; tell({ ...(await JaemiPay.me(true)), enrolled: p.course });
       } catch (e) {
