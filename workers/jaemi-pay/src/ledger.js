@@ -42,6 +42,7 @@ CREATE INDEX IF NOT EXISTS ent_email ON ents(email);
 CREATE TABLE IF NOT EXISTS members (uid TEXT PRIMARY KEY, email TEXT, first_seen TEXT, last_seen TEXT);
 CREATE INDEX IF NOT EXISTS mem_email ON members(email);
 CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS mock_admit (id TEXT PRIMARY KEY, pass TEXT NOT NULL, out TEXT NOT NULL, exp TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS ai_calls (day TEXT, tier TEXT, kind TEXT, provider TEXT, model TEXT, ok INTEGER, calls INTEGER, tok_in INTEGER, tok_out INTEGER, cost_micros INTEGER, ms INTEGER,
   PRIMARY KEY(day, tier, kind, provider, model, ok));
 CREATE TABLE IF NOT EXISTS staff (id TEXT PRIMARY KEY, name TEXT, role TEXT, token_hash TEXT UNIQUE, created TEXT, revoked TEXT, last_used TEXT);
@@ -502,6 +503,59 @@ export class Ledger {
     else if (a.delta < 0) { this.take({ key: kp, amount: -a.delta, limit: 1e12, ttl_s: 172800 }); this.take({ key: kd, amount: -a.delta, limit: 1e12, ttl_s: 172800 }); }
     return true;
   }
+  /* Starts a mock in ONE transaction (Jamie 26 Dec 14:59: two Starts at the same moment both passed the 1-a-day
+     limit): block, month, day, network (free), the day's free-AI booking (free/place) and the whole mock's examiner
+     voice are all checked, then all counted, or nothing is. A retry with the same start id gets the same answer and
+     counts nothing more. a = {id?, uid, pass, mk, passKey, d, ttl_s, now_s, kMon, kDay, kIp?, mon, day, ip,
+     faim?: {limit}, voice?: {chars, dayKey, dayLimit, monKey, monLimit}} -> {ok, pass?} | {ok:false, why} */
+  admitMock(a) {
+    const t = this.t(), idk = a.id ? `${a.uid}|${a.id}` : null;
+    if (idk) {
+      this.run("DELETE FROM mock_admit WHERE exp < ?", t);
+      const r = this.one("SELECT pass, out FROM mock_admit WHERE id = ?", idk);
+      if (r) return { ...JSON.parse(r.out), pass: r.pass, again: true };
+    }
+    const no = (why) => ({ ok: false, why });
+    if (this.isBlocked({ uid: a.uid })) return no("blocked");
+    if (this.peek({ key: a.kMon }).n >= a.mon) return no("month");
+    if (this.peek({ key: a.kDay }).n >= a.day) return no("day");
+    if (a.kIp && this.peek({ key: a.kIp }).n >= a.ip) return no("ip");
+    if (a.faim && this.peek({ key: "faim:" + a.d }).n + 1 > a.faim.limit) return no("free_ai");
+    const v = a.voice && a.voice.chars > 0 ? a.voice : null;
+    if (v && (this.peek({ key: v.dayKey }).n + v.chars > v.dayLimit || this.peek({ key: v.monKey }).n + v.chars > v.monLimit)) return no("voice");
+    const big = 1e12, ttl = a.ttl_s, mk = a.mk;
+    if (a.faim) { this.take({ key: "faim:" + a.d, limit: big, ttl_s: 172800 }); this.take({ key: "msfree:" + mk, limit: 1, ttl_s: ttl }); }
+    if (v) {
+      this.take({ key: v.dayKey, amount: v.chars, limit: big, ttl_s: 172800 });
+      this.take({ key: v.monKey, amount: v.chars, limit: big, ttl_s: 40 * 86400 });
+      this.take({ key: "vres:" + mk, amount: v.chars, limit: big, ttl_s: 86400 });
+      this.take({ key: "vresd:" + mk, amount: Date.parse(a.d + "T00:00:00Z") / 86400000, limit: big, ttl_s: 86400 });
+    }
+    this.take({ key: a.kMon, limit: big, ttl_s: 40 * 86400 });
+    this.take({ key: a.kDay, limit: big, ttl_s: 172800 });
+    if (a.kIp) { this.take({ key: a.kIp, limit: big, ttl_s: 172800 }); this.take({ key: "msip:" + mk + "|" + a.kIp, limit: 1, ttl_s: ttl }); }
+    this.take({ key: a.passKey, limit: 1, ttl_s: ttl });
+    this.take({ key: "ms:" + mk, amount: (Date.parse(a.d + "T00:00:00Z") / 86400000) * 10 + (a.kIp ? 1 : 0), limit: big, ttl_s: ttl });
+    this.take({ key: "mst:" + mk, amount: a.now_s, limit: big, ttl_s: ttl });
+    const out = { ok: true, voice: v ? v.chars : 0 };
+    if (idk) this.run("INSERT INTO mock_admit (id, pass, out, exp) VALUES (?,?,?,?)", idk, a.pass, JSON.stringify(out), iso(this.now() + 600000));
+    return { ...out, pass: a.pass };
+  }
+  // The examiner voice reserved for a mock, used and given back in ONE step each (Jamie 26 Dec 14:59: two give-backs
+  // at once both counted). useVoice takes up to `chars` from the reservation; unuseVoice puts a failed call's share back;
+  // releaseVoice claims what is left once and returns it to the day and month it was taken from.
+  useVoice(a) { const left = this.peek({ key: "vres:" + a.mk }).n, use = Math.min(left, Math.max(0, a.chars | 0)); if (use > 0) this.give({ key: "vres:" + a.mk, amount: use }); return { use }; }
+  unuseVoice(a) { if ((a.chars | 0) > 0) this.take({ key: "vres:" + a.mk, amount: a.chars | 0, limit: 1e12, ttl_s: 86400 }); return true; }
+  releaseVoice(a) {
+    const left = this.peek({ key: "vres:" + a.mk }).n, dn = this.peek({ key: "vresd:" + a.mk }).n;
+    if (!(left > 0 && dn)) return { left: 0 };
+    const d = new Date(dn * 86400000).toISOString().slice(0, 10);
+    this.give({ key: `tts:${a.uid}:${d}`, amount: left });
+    this.give({ key: `tts:all:${d.slice(0, 7)}`, amount: left });
+    this.give({ key: "vres:" + a.mk, amount: left });
+    return { left };
+  }
+
   // Gives one mock back in ONE transaction (Jamie 26 Dec 14:01: two give-backs at the same moment both counted):
   // claims ms:<mk> and restores the day and month counts, the per-IP count recorded at Start (msip:<mk>|<ip key>),
   // and the day's free-AI booking if no report was made. A second call finds ms:<mk> empty and does nothing. {mk, uid}

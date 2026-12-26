@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { makeEnv, lastAI } from "./harness.mjs";
-import { runChain, WAI_UNITS } from "../src/ai.js";
+import { runChain, WAI_UNITS, tokensUpper } from "../src/ai.js";
 
 const SCHEMA = { type: "object", additionalProperties: false, properties: { say: { type: "string" } }, required: ["say"] };
 const day = () => new Date().toISOString().slice(0, 10);
@@ -10,15 +10,17 @@ const units = (env, pool) => env._ledger.inst.peek({ key: `waiu:${pool}:${day()}
 const G = "workers-ai:@cf/google/gemma-4-26b-a4b-it";
 
 test("each call is booked in units before it runs; the mock pool stops hard; help keeps its own pool", async () => {
-  const env = makeEnv({ WAI_UNITS_MOCK: "120", WAI_UNITS_HELP: "60" });
+  // upper bound: 3,000 + ~60 (format) + 64 tokens in x 9091 + 600 out x 27273, per million = 28.9 + 16.4 -> 46 units
+  const E = Math.ceil((tokensUpper("s".repeat(3000), "u".repeat(3000), SCHEMA) * 9091 + 600 * 27273) / 1e6);
+  assert.ok(E >= 45 && E <= 47, String(E));
+  const env = makeEnv({ WAI_UNITS_MOCK: String(3 * E + 10), WAI_UNITS_HELP: String(E + 10) });
   const run = (kind) => runChain(env, G, { tier: "free", kind, overflowLimit: 0 }, "s".repeat(3000), "u".repeat(3000), SCHEMA, 600, "low");
-  // estimate: 2000 tokens in x 9091 + 600 out x 27273, per million = 18.2 + 16.4 -> 35 units
-  await run("turn"); assert.equal(units(env, "mock"), 35); assert.equal(units(env, "all"), 35);
-  await run("turn"); await run("turn"); assert.equal(units(env, "mock"), 105);
-  await assert.rejects(run("turn"), (e) => e.code === "free_ai_used_up"); // 140 > 120: refused before any call
+  await run("turn"); assert.equal(units(env, "mock"), E); assert.equal(units(env, "all"), E);
+  await run("turn"); await run("turn"); assert.equal(units(env, "mock"), 3 * E);
+  await assert.rejects(run("turn"), (e) => e.code === "free_ai_used_up"); // 4E > 3E+10: refused before any call
   assert.equal(env.AI.calls.length, 3);
-  await run("help"); assert.equal(units(env, "help"), 35); // help still works when the mock pool is full
-  await assert.rejects(run("check"), (e) => e.code === "free_ai_used_up"); // 70 > 60
+  await run("help"); assert.equal(units(env, "help"), E); // help still works when the mock pool is full
+  await assert.rejects(run("check"), (e) => e.code === "free_ai_used_up"); // 2E > E+10
   assert.equal(env.AI.calls.length, 4);
 });
 
@@ -51,8 +53,25 @@ test("Gemma 4's chat-completion answers: content is used; empty content (all tok
   const env = makeEnv();
   env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: '{"say":"Hello there."}' }, finish_reason: "stop" }], usage: { prompt_tokens: 100, completion_tokens: 10 } });
   assert.deepEqual(await runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low"), { say: "Hello there." });
-  env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: "", reasoning_content: "thinking..." }, finish_reason: "length" }], usage: { prompt_tokens: 1200, completion_tokens: 200 } });
+  env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: "", reasoning_content: "thinking..." }, finish_reason: "length" }], usage: { prompt_tokens: 40, completion_tokens: 200 } });
   await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => e.code === "ai_error");
   env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: null, reasoning: "x" }, finish_reason: "length" }] });
   await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => e.code === "ai_error");
+});
+
+test("the booking is a safe upper bound: the real Gemma prompts of the 26 Dec run fit inside it; Chinese counts high", () => {
+  assert.ok(tokensUpper("a".repeat(4000), "", null) >= 2000); // real tokenisers: about 1,000
+  assert.ok(tokensUpper("", "我返工搭巴士，平時廿分鐘", null) >= 12 * 1.5);
+});
+
+test("a call that somehow used more than its booking is recorded truthfully and stops free AI for the rest of the day; unknown usage keeps the full booking", async () => {
+  const env = makeEnv();
+  env.AI.run = async () => ({ choices: [{ message: { content: '{"say":"Hi."}' } }], usage: { prompt_tokens: 99999, completion_tokens: 10 } });
+  await runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low");
+  assert.equal(units(env, "mock"), Math.ceil((99999 * 9091 + 10 * 27273) / 1e6)); // the truth, not the booking
+  await assert.rejects(runChain(env, G, { tier: "free", kind: "help" }, "s", "u", SCHEMA, 100, "low"), (e) => e.code === "free_ai_used_up");
+  const env2 = makeEnv();
+  env2.AI.run = async () => ({ choices: [{ message: { content: '{"say":"Hi."}' } }] }); // no usage reported
+  await runChain(env2, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low");
+  assert.equal(env2._ledger.inst.peek({ key: `waiu:mock:${day()}` }).n, Math.ceil((tokensUpper("s", "u", SCHEMA) * 9091 + 100 * 27273) / 1e6));
 });

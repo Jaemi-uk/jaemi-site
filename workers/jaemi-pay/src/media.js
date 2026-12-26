@@ -53,28 +53,17 @@ async function paceTts(env) {
 }
 // A mock reserves a whole mock's voice when it starts (VOICE_RESERVE_CHARS, default 3,500, never more than the
 // learner's day), so Start is only allowed when the whole mock can be spoken. What isn't used is given back.
-export async function reserveVoice(env, user, mk, paid) {
-  if (!env.AZURE_SPEECH_KEY) return { ok: true, reserved: 0 };
-  const L = ledger(env), R = Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid)), d = today();
-  const kd = `tts:${user.uid}:${d}`, km = `tts:all:${d.slice(0, 7)}`;
-  const a = await L.take({ key: kd, amount: R, limit: ttsDayLimit(env, paid), ttl_s: 172800 });
-  if (!a.ok) return { ok: false, reserved: 0 };
-  const b = await L.take({ key: km, amount: R, limit: +(env.TTS_CHARS_PER_MONTH || 300000), ttl_s: 40 * 86400 });
-  if (!b.ok) { await L.give({ key: kd, amount: R }); return { ok: false, reserved: 0 }; }
-  await L.take({ key: "vres:" + mk, amount: R, limit: 1e12, ttl_s: 86400 });
-  await L.take({ key: "vresd:" + mk, amount: Date.parse(d + "T00:00:00Z") / 86400000, limit: 1e12, ttl_s: 86400 });
-  return { ok: true, reserved: R };
+// What a whole mock's examiner voice reservation needs; guard.js startMock books it inside the ledger's one-step
+// admitMock (Jamie 26 Dec 14:59), so it is counted together with the mock or not at all. null = voice not switched on.
+export function voiceReservation(env, user, paid) {
+  if (!env.AZURE_SPEECH_KEY) return null;
+  const d = today(), dayLimit = ttsDayLimit(env, paid);
+  return { chars: Math.min(+(env.VOICE_RESERVE_CHARS || 3500), dayLimit), dayKey: `tts:${user.uid}:${d}`, dayLimit, monKey: `tts:all:${d.slice(0, 7)}`, monLimit: +(env.TTS_CHARS_PER_MONTH || 300000) };
 }
+// Gives a mock's unused reserved voice back, once (one ledger step), to the day and month it was taken from.
 export async function releaseVoice(env, user, mk) {
   if (!mk) return 0;
-  const L = ledger(env), left = (await L.peek({ key: "vres:" + mk })).n, dn = (await L.peek({ key: "vresd:" + mk })).n;
-  if (left > 0 && dn) {
-    const d = new Date(dn * 86400000).toISOString().slice(0, 10);
-    await L.give({ key: `tts:${user.uid}:${d}`, amount: left });
-    await L.give({ key: `tts:all:${d.slice(0, 7)}`, amount: left });
-    await L.give({ key: "vres:" + mk, amount: left });
-  }
-  return left;
+  return (await ledger(env).releaseVoice({ mk, uid: user.uid })).left;
 }
 export const ttsDayLimit = (env, paid) => paid ? +(env.TTS_CHARS_PER_DAY_PAID || env.TTS_CHARS_PER_DAY || 3000) : +(env.TTS_CHARS_PER_DAY || 3000);
 export async function mockTts(env, user, b, paid) {
@@ -94,13 +83,12 @@ export async function mockTts(env, user, b, paid) {
   // Azure bills the text and any SSML markup inside <voice> (the speak and voice tags are free): count that against the monthly cap.
   const L = ledger(env), n = text.length, billed = inner.length;
   // Voice reserved when the mock started is used first, so a started mock is never cut short (26 Dec).
-  const vres = b._mk ? (await L.peek({ key: "vres:" + b._mk })).n : 0, use = Math.min(vres, billed);
-  if (use > 0) await L.give({ key: "vres:" + b._mk, amount: use });
+  const use = b._mk ? (await L.useVoice({ mk: b._mk, chars: billed })).use : 0, td = today(); // one step: two calls can't use the same chars
   const needDay = Math.max(0, n - use), needAll = Math.max(0, billed - use);
-  const me = user && needDay ? await L.take({ key: `tts:${user.uid}:${today()}`, amount: needDay, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
+  const me = user && needDay ? await L.take({ key: `tts:${user.uid}:${td}`, amount: needDay, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
   // A voice that failed during a mock is remembered for that mock (mvx): it then can't end the money-back promise.
   const silent = async () => { if (b._mk) await L.take({ key: "mvx:" + b._mk, limit: 1, ttl_s: 86400 }).catch(() => {}); };
-  const putBack = async () => { if (use > 0) await L.take({ key: "vres:" + b._mk, amount: use, limit: 1e12, ttl_s: 86400 }); if (user && needDay && me.ok) await L.give({ key: `tts:${user.uid}:${today()}`, amount: needDay }); };
+  const putBack = async () => { if (use > 0) await L.unuseVoice({ mk: b._mk, chars: use }); if (user && needDay && me.ok) await L.give({ key: `tts:${user.uid}:${td}`, amount: needDay }); };
   if (!me.ok) { await putBack(); await silent(); throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead."); }
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
   const all = needAll ? await L.take({ key: `tts:all:${month()}`, amount: needAll, limit: cap, ttl_s: 40 * 86400 }) : { ok: true, n: (await L.peek({ key: `tts:all:${month()}` })).n + billed };

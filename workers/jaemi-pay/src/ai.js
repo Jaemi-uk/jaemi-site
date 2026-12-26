@@ -58,6 +58,22 @@ export async function aiLimits(env) { return (await ledger(env).getSetting({ k: 
 // Cloudflare Workers AI units (neurons) per million tokens [input, output], from Cloudflare's price list (26 Dec 2026).
 export const WAI_UNITS = { "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/qwen/qwen3-30b-a3b-fp8": [4625, 30475], "@cf/zai-org/glm-4.7-flash": [5500, 36400] };
 // Daily unit limits: mock 7,000 + help 1,500 = 8,500, leaving 1,500 of Cloudflare's 10,000 free a day in reserve.
+// Upper bound on input tokens: Latin text at 2 characters a token (real tokenisers average about 4), any other
+// character (Chinese, emoji) at 1.5 tokens, the JSON answer format too, and 64 for the chat template.
+export function tokensUpper(system, user, schema) {
+  const txt = String(system || "") + String(user || "") + (schema ? JSON.stringify(schema) : "");
+  let a = 0, o = 0; for (const ch of txt) (ch.charCodeAt(0) < 128 ? a++ : o++);
+  return Math.ceil(a / 2) + Math.ceil(o * 1.5) + 64;
+}
+// After a Workers AI call: real usage known -> give back the over-booking. Unknown usage -> the full booking stays
+// (fail closed). Real usage ABOVE the booking (should never happen with the bound above) is recorded truthfully and
+// stops all further free-AI calls that day.
+async function settleUnits(L, booked, usage) {
+  if (!booked || !usage || !Number.isFinite(usage.in) || !Number.isFinite(usage.out)) return;
+  const real = Math.ceil((usage.in * booked.price[0] + usage.out * booked.price[1]) / 1e6);
+  await L.adjustUnits({ pool: booked.pool, day: booked.day, delta: booked.est - real }).catch(() => {});
+  if (real > booked.est) await L.take({ key: "waiu:over:" + booked.day, limit: 1, ttl_s: 172800 }).catch(() => {});
+}
 export const unitsFor = (env, pool) => pool === "help" ? +(env.WAI_UNITS_HELP || 1500) : pool === "mock" ? +(env.WAI_UNITS_MOCK || 7000) : Math.min(+(env.WAI_UNITS_DAY || 8500), 9500);
 export async function runChain(env, slot, ctx, system, user, schema, maxTokens, effort) {
   const chain = splitChain(slot), L = ledger(env), limits = await aiLimits(env);
@@ -98,23 +114,25 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
       const price = WAI_UNITS[s.model];
       if (!price) { last = aiErr("free_ai_used_up"); continue; }
       const pool = ctx.kind === "help" || ctx.kind === "check" ? "help" : "mock";
-      const est = Math.ceil((Math.ceil((String(system).length + String(user).length) / 3) * price[0] + maxTokens * price[1]) / 1e6);
-      const b = await L.takeUnits({ pool, day: day(), amount: est, poolLimit: unitsFor(env, pool), dayLimit: unitsFor(env, "all") });
+      // A safe UPPER bound, not a guess (Jamie 26 Dec 14:59): every input token counted high (2 Latin characters or
+      // 1/1.5 of a Chinese character per token, the answer format too, plus the chat template) and the most it may write.
+      // Booked per provider attempt (a retry books again), on the day it was booked; real usage only gives back.
+      const est = Math.ceil((tokensUpper(system, user, schema) * price[0] + maxTokens * price[1]) / 1e6);
+      const bd = day();
+      if ((await L.peek({ key: "waiu:over:" + bd })).n > 0) { last = aiErr("free_ai_used_up"); continue; }
+      const b = await L.takeUnits({ pool, day: bd, amount: est, poolLimit: unitsFor(env, pool), dayLimit: unitsFor(env, "all") });
       if (!b.ok) { last = aiErr("free_ai_used_up"); continue; }
-      booked = { pool, est, price };
+      booked = { pool, est, price, day: bd };
     }
     const t0 = Date.now();
     try {
       const { out, usage } = await callOne(env, s, limits, system, user, schema, maxTokens, effort);
       await logCall(env, ctx, s, true, usage, Date.now() - t0, limits);
-      if (booked && usage && Number.isFinite(usage.in) && Number.isFinite(usage.out)) {
-        const real = Math.ceil((usage.in * booked.price[0] + usage.out * booked.price[1]) / 1e6);
-        await L.adjustUnits({ pool: booked.pool, day: day(), delta: booked.est - real }).catch(() => {});
-      }
+      await settleUnits(L, booked, usage);
       return out;
     } catch (e) {
       await logCall(env, ctx, s, false, {}, Date.now() - t0, limits);
-      if (booked && e.usage && Number.isFinite(e.usage.in) && Number.isFinite(e.usage.out)) await L.adjustUnits({ pool: booked.pool, day: day(), delta: booked.est - Math.ceil((e.usage.in * booked.price[0] + e.usage.out * booked.price[1]) / 1e6) }).catch(() => {});
+      await settleUnits(L, booked, e.usage);
       if (s.provider === "workers-ai" && e.code === "free_ai_used_up") {
         await L.take({ key: "wai:out:" + day(), limit: 1, ttl_s: 600 }); // skip Gemma for 10 minutes, then try again
         await onceAlert(env, "wai-out", "day", "Jaemi Pay: Gemma 4 free allowance used up today", "Cloudflare's free daily AI allowance (Gemma 4) is used up for today. Free learners get the simple examiner until 00:00 UTC.");
