@@ -1,0 +1,156 @@
+{
+  "id": "ai-meal-plan-grocery-budget",
+  "category": "ai-and-tech",
+  "slug": "ai-meal-plan-grocery-budget",
+  "intent": "AI meal planning on a budget: a prompt that uses real prices",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Plan a week of meals with AI on a real grocery budget: a copy-ready prompt, your own checked prices, whole-pack totals and a pre-checkout checklist.",
+  "modified": "2026-12-26",
+  "published": "2026-12-26",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "ai-meal-plan-grocery-bud-s1",
+      "title": "food allergy and intolerance advice",
+      "url": "https://www.gov.uk/government/publications/food-allergy-and-intolerance-advice-for-consumers/food-allergy-and-intolerance-advice-for-consumers",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "ai-meal-plan-grocery-bud-s2",
+      "title": "cooking your food",
+      "url": "https://www.gov.uk/government/publications/cooking-your-food",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "ai-meal-plan-grocery-bud-s3",
+      "title": "chilling, freezing and defrosting",
+      "url": "https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "AI meal planning on a budget: a prompt that uses real prices | Jaemi",
+      "description": "Plan a week of meals with AI on a real grocery budget: a copy-ready prompt, your own checked prices, whole-pack totals and a pre-checkout checklist.",
+      "h1": "AI meal planning on a budget: a prompt that uses real prices",
+      "lead": "AI can turn what's in your cupboards, your cooking time and your budget into a weekly meal plan. But it can't know real supermarket prices or what's safe for someone with an allergy. Give it your own checked prices, ask it to count whole packs and show totals, then check the basket and labels yourself.",
+      "body_html": "<h2>Start with your budget, not a recipe</h2><p>Write down:</p><ul><li>how many meals you need and how many people are eating</li><li>what you already have</li><li>which evenings you can cook, and for how long</li><li>which ingredients must be left out</li></ul><p>Leave out medical records, children's names, photos of people and your address; the AI doesn't need them. Our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist before uploading to AI</a> explains what to remove.</p><p><strong>If you're cooking for someone with an allergy, the AI can't decide what's safe.</strong> Agree what's suitable with them (or with the child's parent or carer), and check the ingredient labels and cross-contact risks yourself. The Food Standards Agency's <a href=\"https://www.gov.uk/government/publications/food-allergy-and-intolerance-advice-for-consumers/food-allergy-and-intolerance-advice-for-consumers\">food allergy and intolerance advice</a> (section \"Eating in and preparing an allergy-safe meal\") recommends checking the ingredients list on prepacked foods such as sauces, dressings and desserts, keeping allergens separate from other foods, cleaning work surfaces and equipment thoroughly, and keeping a note of the ingredients or the food packet so you can answer questions. It also points out that just taking the allergen off someone's plate isn't enough, and that normal cooking heat doesn't remove an allergen.</p><h2>Step 1: Collect your real prices</h2><p>Keep a small private list. Mark things already in the cupboard as \"owned\", and check their use-by dates and storage separately.</p><p>Take prices from the branch you'll actually use, its website or a recent receipt. Note the date and any conditions, such as a loyalty card price, a multi-buy or a minimum spend. Delivery and substitution charges can change your total, and a promotional headline isn't a checked price.</p><p>For each item, record:</p><ul><li>ingredient and exact pack size</li><li>whole-pack price and how many packs you need</li><li>price conditions (loyalty card, multi-buy and so on)</li><li>owned or to buy</li><li>whether you've checked the label yet (a note to yourself, not a promise that it's safe)</li></ul><h2>Step 2: Paste this prompt</h2><p>Use it with any general AI chat tool. Fill in the brackets, keeping personal details out.</p><blockquote><p>I am planning [number] dinners for [number] people. My maximum additional shop spend is [amount]; include whole packs, not only the part consumed. My table of checked current prices and cupboard stock is below. Use no prices you have not been given. Treat missing prices as unknown. For each dinner show ingredients, planned portions, quantities, and which purchased pack is used on which day. I can cook [time] on [days], and have [equipment]. Ingredient exclusions: [ingredients only]; do not certify allergy safety. Mark every packaged ingredient for human label checking, especially substitutions, sauces and toppings. Do not suggest using out-of-date food or give safety assumptions. Keep a separately itemised buffer of [amount] for missing items/fees. Return a shopping list with pack count × price, subtotal and buffer, and list any unknown costs. Tell me if the plan cannot fit the budget instead of inventing offers.</p><p>My checked prices and owned ingredients: […]</p></blockquote><p>To change something, ask about one thing at a time: \"Replace the second dinner with one using the same vegetables. Recalculate the total from the original packs; don't double count carrots.\" If a price is missing, give the AI the real price before asking it to recalculate. That way it's less likely to slip in a made-up price.</p><p>For more on writing prompts like this, see <a href=\"/education/topics/ai-and-tech/write-better-ai-prompts-before-after/\">how to write a good AI prompt</a> and <a href=\"/education/topics/ai-and-tech/chatgpt-plan-with-constraints/\">plan around fixed times with ChatGPT</a>.</p><h2>Step 3: Check the maths with a worked example</h2><p>These prices are made up for the example. They aren't real shop prices or recommendations.</p><p>A household of two already has rice, pasta, oil and spices (checked). They need four dinners and can spend up to £20 more, including £3 kept back for surprises.</p><table><thead><tr><th>Item</th><th>Pack</th><th>Price</th><th>Packs</th><th>Total</th></tr></thead><tbody><tr><td>Tinned tomatoes</td><td>400g</td><td>£0.80</td><td>2</td><td>£1.60</td></tr><tr><td>Lentils</td><td>400g tin</td><td>£0.90</td><td>2</td><td>£1.80</td></tr><tr><td>Carrots</td><td>1kg</td><td>£1.20</td><td>1</td><td>£1.20</td></tr><tr><td>Onions</td><td>1kg</td><td>£1.30</td><td>1</td><td>£1.30</td></tr><tr><td>Frozen vegetables</td><td>1kg</td><td>£2.20</td><td>1</td><td>£2.20</td></tr><tr><td>Chickpeas</td><td>400g tin</td><td>£0.85</td><td>2</td><td>£1.70</td></tr><tr><td>Eggs</td><td>6</td><td>£2.40</td><td>1</td><td>£2.40</td></tr></tbody></table><p>Subtotal: £12.20. Add the £3 buffer: £15.20. That leaves £4.80 under the £20 limit.</p><p>The AI might suggest tomato and lentil pasta, chickpea stew with rice, vegetable egg fried rice, and another vegetable and lentil dinner. This shows how to plan a budget; it isn't a full nutrition plan or an allergy-safe recipe. Portions depend on appetite and the drained weight of tins, so make sure you have enough pasta and rice, and read the current labels and cooking instructions before you start.</p><p><strong>How to spot AI maths mistakes:</strong></p><ul><li>If the AI says the total is £14.20, it's wrong. Add up every line yourself.</li><li>If it only counts half a bag of onions and one egg, that's the cost of what you eat, not what you pay at the till.</li><li>If the same pack is used in two meals, it should only be bought once.</li></ul><p>A good plan makes the difference between \"used\" and \"bought\" easy to see. If you often check totals like this, <a href=\"/education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">reconcile spreadsheet totals with ChatGPT</a> shows a quick way to catch errors.</p><h2>Step 4: When prices, stock or products change</h2><p><strong>Substitutions:</strong> if the shop swaps a product, read the new ingredient list, size and price, even if the packaging looks familiar. A brand name alone isn't enough for allergy decisions, and the AI calling something \"similar\" doesn't make it suitable. If you're not sure an item is safe for the person eating it, leave it out.</p><p><strong>Food safety:</strong> the Food Standards Agency guides on <a href=\"https://www.gov.uk/government/publications/cooking-your-food\">cooking your food</a> and <a href=\"https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely\">chilling, freezing and defrosting</a> apply in England, Wales and Northern Ireland. In Scotland, check Food Standards Scotland or your local food authority. Follow the instructions on the actual food rather than storage times an AI gives you.</p><p><strong>Price changes:</strong> update just the row that changed. If eggs cost £3.10 instead of £2.40, the subtotal goes up by £0.70 to £12.90; with the same £3 buffer, the planned total is £15.90.</p><p><strong>Delivery fees:</strong> if one appears, compare the checkout total with your limit before you pay. Place the order yourself rather than letting an AI tool do it automatically.</p><h2>Checklist before you pay</h2><ol class=\"checklist\"><li>Every whole pack is counted, with price × number of packs.</li><li>Conditional offers are marked, and you qualify for them.</li><li>You have enough of everything the recipes need.</li><li>You've checked the labels, left-out ingredients and cross-contact yourself.</li><li>Cooking and storage instructions and dates are checked against official guidance.</li><li>Delivery, price changes and the buffer are included.</li><li>Unknown costs are still marked unknown, not counted as zero.</li><li>You've compared the basket total with your limit and decided yourself.</li></ol>",
+      "faqs": [
+        {
+          "q": "Can AI look up today's supermarket prices?",
+          "a": "Some tools can browse the web, but what they can reach and how up to date it is varies. Check the store, pack size, date, stock and basket total yourself. Our guide to checking an AI answer before you use it shows how.",
+          "a_html": "Some tools can browse the web, but what they can reach and how up to date it is varies. Check the store, pack size, date, stock and basket total yourself. Our guide to <a href=\"/education/topics/ai-and-tech/chatgpt-search-verify-live-information/\">checking an AI answer before you use it</a> shows how."
+        },
+        {
+          "q": "Can AI tell me a meal is safe for someone with an allergy?",
+          "a": "No. Ask the person (or the child's parent or carer), check the labels and how the food is prepared, and get professional advice where needed."
+        },
+        {
+          "q": "Why is my shopping bill higher than the recipe cost?",
+          "a": "Recipes count only what you eat. Shops charge for whole packs, and offer conditions, substitutions and delivery all add up. Budget for what you'll actually pay."
+        },
+        {
+          "q": "Can I plan meals around leftovers?",
+          "a": "Yes, if you know they've been stored safely and you follow the official guidance. If you're unsure about a leftover, plan a fresh meal instead."
+        },
+        {
+          "q": "What if the total is over my budget?",
+          "a": "Ask the AI to recalculate with fewer packs or other ingredients you've already priced. Cut optional extras rather than safety checks. The same approach works for other comparisons too: see compare quotes with AI and check the result.",
+          "a_html": "Ask the AI to recalculate with fewer packs or other ingredients you've already priced. Cut optional extras rather than safety checks. The same approach works for other comparisons too: see <a href=\"/education/topics/ai-and-tech/compare-quotes-with-chatgpt/\">compare quotes with AI and check the result</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        },
+        {
+          "path": "topics/ai-and-tech/write-better-ai-prompts-before-after/",
+          "label": "How to write a good AI prompt: five steps"
+        },
+        {
+          "path": "topics/ai-and-tech/chatgpt-plan-with-constraints/",
+          "label": "Plan a busy morning with ChatGPT around fixed times"
+        },
+        {
+          "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+          "label": "Find out why your spreadsheet total does not match, with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/chatgpt-search-verify-live-information/",
+          "label": "Check an AI answer before you use it"
+        },
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "Compare quotes with AI and check the result"
+        }
+      ]
+    },
+    "zh": {
+      "title": "用 AI 計劃一週餐單同買餸預算：用真實價錢唔超支",
+      "description": "用 AI 排一週餐單又唔超支：可直接複製嘅指令、自己核實嘅超市價、按整包計總數、用例子自己計一次，加埋結帳前清單。",
+      "h1": "用 AI 計劃一週餐單同買餸預算：用真實價錢唔超支",
+      "lead": "AI 可以根據你屋企有咩、有幾多時間煮同預算，幫你排一個星期嘅餐單。但佢唔知超市真實價錢，亦判斷唔到食物對敏感人士安唔安全。你要畀佢自己核對過嘅價錢，叫佢按整包計同列出總數，最後自己再核對購物籃同包裝標籤。",
+      "body_html": "<h2>由預算開始，唔係由食譜開始</h2><p>先寫低：</p><ul><li>要煮幾多餐、幾多人食</li><li>屋企已經有咩</li><li>邊幾晚有時間煮、可以煮幾耐</li><li>邊啲食材一定要避免</li></ul><p>醫療紀錄、仔女名、有人樣嘅相同地址都唔使畀 AI。可以睇<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">上載文件畀 AI 前嘅私隱清單</a>，了解要刪走咩。</p><p><strong>幫食物敏感人士煮飯，AI 決定唔到咩係安全。</strong> 要同對方（或者小朋友嘅家長、照顧者）傾清楚咩食得，再自己核對配料標籤同交叉接觸（cross-contact）風險。<a href=\"https://www.gov.uk/government/publications/food-allergy-and-intolerance-advice-for-consumers/food-allergy-and-intolerance-advice-for-consumers\">英國食品標準局（Food Standards Agency）食物敏感及不耐受指引</a>（「Eating in and preparing an allergy-safe meal」一節）建議睇清醬汁、沙律醬同甜品等預先包裝食物嘅成分表、將致敏食物同其他食物分開、徹底清潔工作枱同用具，同埋記低用過嘅食材或者保留包裝，方便回答問題。指引亦提醒，淨係由碟上面拎走致敏食物唔夠，而一般煮食溫度亦唔會去除致敏原。</p><h2>第一步：收集真實價錢</h2><p>整一張簡單嘅私人清單。屋企已有嘅標「已有」，另外核對食用期限同儲存情況。</p><p>價錢要由你會去嗰間分店、佢嘅網站或者最近嘅收據攞。記低日期同條件，例如會員價、多件優惠或者最低消費。送貨同替代貨品收費都會影響總數，而宣傳標題唔等於核實咗嘅價錢。</p><p>每樣貨品記低：</p><ul><li>食材同準確包裝大小</li><li>每包價錢同要買幾包</li><li>價錢條件（會員卡、多件優惠等）</li><li>已有定要買</li><li>檢查咗標籤未（只係提醒自己，唔代表保證安全）</li></ul><h2>第二步：貼上呢段指令</h2><p>可以用喺任何一般 AI 聊天工具。填好括號，唔好填個人資料。</p><blockquote><p>我要為［人數］位人士安排［餐數］餐晚飯，額外買餸最多［金額］。以下係我已核實嘅價格同現有存貨，唔好自行估價，未提供價格請標未知。每餐列食材、份量同每包食材會喺邊日用。我有［器具］，［日子］可用［時間］煮飯。要避免［食材，只列食材］；唔好聲稱任何食材對敏感人士安全，所有有包裝食材，尤其醬料、替代品同配料，都要標明由我親自對標籤。唔好自行推斷儲存安全或者提議食過期食材。預留［金額］應付缺漏或者送貨費。列買餸清單、每包價乘包數、小計同預留金額，未知費用另外列出。超支就直接話我知，唔好亂作優惠。</p><p>以下係已核實價格同存貨：……</p></blockquote><p>要改餐單，一次改一樣：「第二餐改成用同一包菜，重新按原本嘅整包數量計，紅蘿蔔唔好重複收費。」有價錢未知，就先畀 AI 真實價錢再叫佢重計，咁佢就冇咁易偷偷加個作出嚟嘅價。</p><p>想寫好呢類指令，可以睇<a href=\"/education/zh/topics/ai-and-tech/write-better-ai-prompts-before-after/\">點樣寫好 AI 指令</a>同<a href=\"/education/zh/topics/ai-and-tech/chatgpt-plan-with-constraints/\">用 ChatGPT 按固定時間排計劃</a>。</p><h2>第三步：用例子自己計一次</h2><p>以下價錢係為例子作出嚟，唔係真實超市價，亦唔係推介。</p><p>一個兩人家庭已經有米、意粉、油同調味料（核對過）。要煮四餐晚飯，最多額外使 £20，當中預留 £3 應付意外。</p><table><thead><tr><th>貨品</th><th>包裝</th><th>價錢</th><th>包數</th><th>小計</th></tr></thead><tbody><tr><td>罐頭番茄</td><td>400g</td><td>£0.80</td><td>2</td><td>£1.60</td></tr><tr><td>扁豆</td><td>400g 罐</td><td>£0.90</td><td>2</td><td>£1.80</td></tr><tr><td>紅蘿蔔</td><td>1kg</td><td>£1.20</td><td>1</td><td>£1.20</td></tr><tr><td>洋蔥</td><td>1kg</td><td>£1.30</td><td>1</td><td>£1.30</td></tr><tr><td>急凍雜菜</td><td>1kg</td><td>£2.20</td><td>1</td><td>£2.20</td></tr><tr><td>鷹嘴豆</td><td>400g 罐</td><td>£0.85</td><td>2</td><td>£1.70</td></tr><tr><td>雞蛋</td><td>6 隻</td><td>£2.40</td><td>1</td><td>£2.40</td></tr></tbody></table><p>小計 £12.20，加 £3 預留 = £15.20，比 £20 上限仲有 £4.80。</p><p>AI 可能會建議番茄扁豆意粉、鷹嘴豆燴飯、蔬菜蛋炒飯，同另一款蔬菜扁豆晚餐。呢個係示範點樣計預算，唔係完整營養餐單，亦唔係對敏感人士安全嘅食譜。份量視乎食量同罐頭去水後重量，要確認屋企米同意粉夠用，煮之前睇清楚最新標籤同烹調指示。</p><p><strong>點樣捉 AI 計錯數：</strong></p><ul><li>AI 話總數係 £14.20，就係計錯。自己逐行加。</li><li>如果佢只計半包洋蔥同一隻蛋，嗰個係食咗幾多嘅成本，唔係你喺收銀處要畀嘅錢。</li><li>同一包分兩餐用，應該只買一次。</li></ul><p>好嘅計劃會清楚分開「用咗」同「買咗」。如果你成日要咁樣核對總數，可以睇<a href=\"/education/zh/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">用 ChatGPT 對試算表總數</a>。</p><h2>第四步：價錢、存貨或者貨品有變點算？</h2><p><strong>替代貨品：</strong> 超市換咗貨，就算包裝好似一樣，都要重新睇配料表、大小同價錢。淨係睇牌子唔足以判斷敏感問題，AI 話「差唔多」亦唔代表啱用。唔肯定對食嘅人安唔安全，就唔好用。</p><p><strong>食物安全：</strong> 食品標準局嘅<a href=\"https://www.gov.uk/government/publications/cooking-your-food\">烹調指引</a>同<a href=\"https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely\">冷藏、冷凍同解凍指引</a>適用於英格蘭、威爾斯同北愛爾蘭。蘇格蘭就睇 Food Standards Scotland 或者當地食品安全部門。跟食物包裝上嘅指示，唔好跟 AI 講嘅儲存時間。</p><p><strong>加價：</strong> 只改有變動嗰一行。如果雞蛋由 £2.40 變 £3.10，小計加 £0.70 變 £12.90；預留金額一樣係 £3，計劃總數就係 £15.90。</p><p><strong>送貨費：</strong> 如果出現送貨費，畀錢前將結帳總數同上限比較。自己落單，唔好叫 AI 工具自動幫你落單。</p><h2>畀錢前清單</h2><ol class=\"checklist\"><li>每包都按整包計，價錢乘包數。</li><li>有條件嘅優惠已標明，而且你符合條件。</li><li>食譜要用嘅食材全部夠份量。</li><li>親自核對咗標籤、要避免嘅食材同交叉接觸風險。</li><li>烹調、儲存指示同日期已對照官方指引。</li><li>送貨費、價錢變動同預留金額都計埋。</li><li>未知費用仍然標住未知，唔當零蚊。</li><li>自己比較過購物籃總數同上限，再決定。</li></ol>",
+      "faqs": [
+        {
+          "q": "AI 查唔查到今日超市價？",
+          "a": "有啲工具可以上網搜尋，但搵到啲咩、資料幾新都唔一定。分店、包裝大小、日期、存貨同結帳總數都要自己核對。可以睇用 AI 答案之前點樣核實。",
+          "a_html": "有啲工具可以上網搜尋，但搵到啲咩、資料幾新都唔一定。分店、包裝大小、日期、存貨同結帳總數都要自己核對。可以睇<a href=\"/education/zh/topics/ai-and-tech/chatgpt-search-verify-live-information/\">用 AI 答案之前點樣核實</a>。"
+        },
+        {
+          "q": "AI 可唔可以話我知某餐對敏感人士安全？",
+          "a": "唔可以。要問當事人（或者小朋友嘅家長、照顧者），核對標籤同準備食物嘅方法，有需要就搵專業意見。"
+        },
+        {
+          "q": "點解買餸單貴過食譜成本？",
+          "a": "食譜只計你食咗幾多。超市按整包收錢，再加埋優惠條件、替代貨品同送貨費。預算要按實際要畀嘅錢計。"
+        },
+        {
+          "q": "可唔可以用剩餸排餐單？",
+          "a": "可以，前提係你知道剩餸儲存得安全，同埋跟官方指引處理。對某樣剩餸唔肯定，就計劃煮新嘅。"
+        },
+        {
+          "q": "超咗預算點算？",
+          "a": "叫 AI 用少啲包數，或者用你已經查咗價嘅其他食材重新計。減可有可無嘅嘢，唔好減安全檢查。同一個方法都可以用嚟比較其他價錢，可以睇用 AI 比較報價再核對結果。",
+          "a_html": "叫 AI 用少啲包數，或者用你已經查咗價嘅其他食材重新計。減可有可無嘅嘢，唔好減安全檢查。同一個方法都可以用嚟比較其他價錢，可以睇<a href=\"/education/zh/topics/ai-and-tech/compare-quotes-with-chatgpt/\">用 AI 比較報價再核對結果</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        },
+        {
+          "path": "topics/ai-and-tech/write-better-ai-prompts-before-after/",
+          "label": "點寫好 AI Prompt？五格範本，即學即用"
+        },
+        {
+          "path": "topics/ai-and-tech/chatgpt-plan-with-constraints/",
+          "label": "用 ChatGPT 排一個趕時間嘅朝早"
+        },
+        {
+          "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+          "label": "用 ChatGPT 搵出試算表總數對唔到嘅原因"
+        },
+        {
+          "path": "topics/ai-and-tech/chatgpt-search-verify-live-information/",
+          "label": "AI 答得好肯定？用之前，自己核對一次"
+        },
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "用 AI 比較報價：計清楚，仲要知有乜未問"
+        }
+      ]
+    }
+  }
+}

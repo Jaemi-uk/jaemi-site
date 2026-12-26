@@ -1,0 +1,179 @@
+{
+  "id": "parking-penalty-or-private-charge",
+  "category": "driving",
+  "slug": "parking-penalty-or-private-charge",
+  "intent": "Parking ticket or private parking charge? How to check and appeal",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Council Penalty Charge Notice or private Parking Charge Notice? How to tell them apart, check the deadline, and pay or appeal the right way anywhere in the UK.",
+  "modified": "2026-12-26",
+  "published": "2026-12-26",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "parking-penalty-or-priva-s1",
+      "title": "Traffic Penalty Tribunal",
+      "url": "https://www.tpt.gov.uk/how-to-appeal/",
+      "authority": "tpt.gov.uk",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "parking-penalty-or-priva-s2",
+      "title": "GOV.UK's guide to challenging a parking ticket",
+      "url": "https://www.gov.uk/parking-tickets/challenging-a-ticket",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "parking-penalty-or-priva-s3",
+      "title": "mygov.scot's guide to council penalty charge notices",
+      "url": "https://www.mygov.scot/parking-bus-lane-fine/penalty-charge-notice",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "parking-penalty-or-priva-s4",
+      "title": "before-you-appeal guidance",
+      "url": "https://generalregulatorychamber.scot/home/transportappeals/before-you-appeal",
+      "authority": "generalregulatorychamber.scot",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "parking-penalty-or-priva-s5",
+      "title": "nidirect's guide to parking tickets",
+      "url": "https://www.nidirect.gov.uk/articles/parking-tickets-penalty-charge-notices",
+      "authority": "nidirect.gov.uk",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "parking-penalty-or-priva-s6",
+      "title": "GOV.UK's guide to private parking charges",
+      "url": "https://www.gov.uk/parking-on-private-land/if-you-get-a-private-parking-charge",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "parking-penalty-or-priva-s7",
+      "title": "Consumer Council's guide to appealing a parking charge notice",
+      "url": "https://www.consumercouncil.org.uk/consumers/help-consumers/appealing-parking-charge-notice",
+      "authority": "consumercouncil.org.uk",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "parking-penalty-or-priva-s8",
+      "title": "Citizens Advice Scotland's guide to private parking tickets",
+      "url": "https://www.citizensadvice.org.uk/scotland/law-and-courts/parking-tickets/parking-tickets-on-private-land-s/",
+      "authority": "citizensadvice.org.uk",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Parking ticket or private parking charge? Check and appeal | Jaemi",
+      "description": "Council Penalty Charge Notice or private Parking Charge Notice? How to tell them apart, check the deadline, and pay or appeal the right way anywhere in the UK.",
+      "h1": "Parking ticket or private parking charge? How to check and appeal",
+      "lead": "Look at the full name on the notice. A council \"Penalty Charge Notice\" and a private \"Parking Charge Notice\" are both shortened to PCN, but you challenge them in different ways. Check who sent it, write down the deadline, then decide whether to pay or appeal. Don't ignore a real notice, and check any text demand before paying.",
+      "body_html": "<h2>Who sent the parking ticket?</h2><figure class=\"guide-fig\"><img src=\"/education/img/guides/09-pcn-vs-parking-charge.en.svg\" alt=\"Two example notices that both say PCN. A Penalty Charge Notice comes from a council or other authority: check it on the issuer&#x27;s own website; ordinary council PCNs in England and Wales give 28 days to challenge. A Parking Charge Notice comes from a private company: check it&#x27;s real and appeal to the company; in Great Britain it&#x27;s capped at £100 with at least 40% off within 14 days, and POPLA or IAS can hear appeals the company turns down.\" width=\"800\" height=\"1330\" loading=\"lazy\" decoding=\"async\"><figcaption>Mock-ups marked \"Example\". Read the full words and the issuer's name, not just \"PCN\".</figcaption></figure><p>You can't tell from the place alone. Some hospital car parks are run by private companies, and some councils use contractors to handle their penalties. Read the wording and the name of the issuer.</p><table><thead><tr><th>Wording on the notice</th><th>Usually sent by</th><th>What to do first</th></tr></thead><tbody><tr><td>Penalty Charge Notice (PCN)</td><td>A council or another authority with legal powers to charge</td><td>Look it up on the issuer's own official website and use its challenge process.</td></tr><tr><td>Parking Charge Notice (PCN)</td><td>A private parking company saying you broke the car park's terms</td><td>Check the company and the car park are real, then use the company's appeal process.</td></tr><tr><td>Fixed Penalty Notice, Excess Charge Notice or another notice</td><td>The police or another body</td><td>Read the process on that notice. The council PCN steps may not apply.</td></tr></tbody></table><p>The <a href=\"https://www.tpt.gov.uk/how-to-appeal/\">Traffic Penalty Tribunal</a> explains this difference. It handles certain council penalties in England outside London and in Wales, not private parking charges. If the notice is for a bus lane, a clean air zone or another road charge, use that scheme's own appeal route rather than a parking form that looks similar. For clean air zones, see our <a href=\"/education/topics/driving/clean-air-zone-check-before-driving/\">Clean Air Zone and ULEZ guide</a>.</p><h2>Is the parking fine real? Check before you pay</h2><p>A text, email or letter asking for money doesn't prove there's a real charge. Go to the issuer's website yourself (type the address or search for it) and find its parking page, instead of tapping a link in the message. Our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scams</a> shows what fake payment demands look like.</p><p>For a council charge, you can often use the notice number and your registration to see the case and photos. Then check:</p><ul><li>the car registration</li><li>the date, time and place</li><li>what you're said to have done wrong</li><li>who issued it</li><li>the date you received it</li></ul><p>If the number doesn't show up straight away, it may take time to appear. Contact the issuer through its official details; don't assume the charge has been cancelled.</p><p>Keep the notice private. A photo posted online can show your address, registration, notice number, barcode and payment details. If the event never happened or the number plate is wrong, write that down and gather evidence before the deadline.</p><h2>How long do I have to challenge a council parking ticket?</h2><p>In England and Wales, <a href=\"https://www.gov.uk/parking-tickets/challenging-a-ticket\">GOV.UK's guide to challenging a parking ticket</a> gives 28 days to challenge an ordinary council PCN. If you challenge early and lose, you may still be offered the reduced amount. Check your own notice and the council's policy for the exact discount, dates and whether the discount stays open while you challenge.</p><p>How the challenge works depends on the type of notice:</p><ol><li><strong>Ticket on your windscreen:</strong> you can usually challenge informally first.</li><li><strong>Notice to Owner:</strong> if one arrives, you make a formal challenge, called a \"representation\", to the issuer.</li><li><strong>PCN sent by post:</strong> you may go straight to the formal stage.</li><li><strong>Notice of Rejection:</strong> if your representation is turned down and you're offered an appeal, read the rejection letter. GOV.UK's general guidance gives a further 28 days to pay or appeal, but go by the dates on your own letter.</li></ol><p>Paying normally closes the case, so decide first. If you want to challenge, don't pay just to keep the discount; read your notice's instructions. If you pay, use the official service and keep the confirmation. If you challenge, do it through the right route before the deadline and keep a dated copy. Our guide to <a href=\"/education/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">finding the hidden deadline in a document</a> can help you pick out the dates.</p><p>In London, follow the issuer's instructions and the relevant adjudicator route. In England outside London and in Wales, use the <a href=\"https://www.tpt.gov.uk/how-to-appeal/\">Traffic Penalty Tribunal appeal guidance</a> for the notices it covers. A police fixed penalty is different and may go to court rather than a tribunal. If you're not sure which applies, get independent advice.</p><h2>Parking tickets in Scotland and Northern Ireland</h2><p><strong>Scotland:</strong> <a href=\"https://www.mygov.scot/parking-bus-lane-fine/penalty-charge-notice\">mygov.scot's guide to council penalty charge notices</a> gives 28 days to pay, with a 50% discount if you pay within 14 days, for that type of notice. Challenge the council named on the notice first. If you get a Notice of Rejection, you may be able to appeal to the First-tier Tribunal for Scotland (General Regulatory Chamber). Its <a href=\"https://generalregulatorychamber.scot/home/transportappeals/before-you-appeal\">before-you-appeal guidance</a> explains what it covers. Not every Scottish parking ticket is a council PCN.</p><p><strong>Northern Ireland:</strong> <a href=\"https://www.nidirect.gov.uk/articles/parking-tickets-penalty-charge-notices\">nidirect's guide to parking tickets</a> says challenges must be in writing, online or to the processing unit named on the ticket. If an eligible challenge reaches them within 14 days, the discount period stays open while it's looked at. After a Notice to Owner you can make a formal representation, and if that's rejected, you can go to an independent adjudicator. Some car parks in Northern Ireland are run by councils and some privately, so follow the instructions on your own notice.</p><h2>What about a private parking charge?</h2><p>A private company's charge isn't a council fine, but it can still be taken to court as a civil claim, so deal with it.</p><p>In Great Britain, <a href=\"https://www.gov.uk/parking-on-private-land/if-you-get-a-private-parking-charge\">GOV.UK's guide to private parking charges</a> explains how to check the reason and amount, appeal to the company, and ask the business or site owner for help. It says:</p><ul><li>parking charges are capped at £100</li><li>the company must offer at least a 40% discount if you pay within 14 days of the notice being issued</li><li>a further debt recovery charge of up to £70 can be asked for only after any appeal is concluded</li></ul><p>These aren't the same as the council discount rules.</p><p>Asking the shop, hospital or landowner to help doesn't pause your deadline. Appeal to the company, or pay, within the dates on the notice.</p><p>If the company turns down your appeal, you may be able to go to an independent appeals service:</p><table><thead><tr><th>If the company belongs to</th><th>Independent appeal service</th></tr></thead><tbody><tr><td>British Parking Association (BPA)</td><td>POPLA</td></tr><tr><td>International Parking Community (IPC)</td><td>IAS</td></tr></tbody></table><p>Each has its own rules and deadlines, and <a href=\"https://www.gov.uk/parking-tickets/challenging-a-ticket\">GOV.UK lists both routes</a>. Complaining to the trade association about how a company behaved is not the same as appealing.</p><ul><li><strong>Northern Ireland:</strong> read the <a href=\"https://www.consumercouncil.org.uk/consumers/help-consumers/appealing-parking-charge-notice\">Consumer Council's guide to appealing a parking charge notice</a>.</li><li><strong>Scotland:</strong> read <a href=\"https://www.citizensadvice.org.uk/scotland/law-and-courts/parking-tickets/parking-tickets-on-private-land-s/\">Citizens Advice Scotland's guide to private parking tickets</a>.</li></ul><p>Who has to pay (the driver or the registered keeper) depends on where in the UK you are, so avoid one-size-fits-all arguments you read online. If someone else was driving, get independent advice for your part of the UK, and only state facts that are true.</p><h2>What evidence helps a parking appeal?</h2><p>Build your appeal on what really happened, not a generic template that says every ticket is unfair. Depending on your case, useful evidence includes:</p><ul><li>the original parking receipt or parking app record, showing time and registration</li><li>clear photos of the signs and where you parked, taken safely</li><li>proof of a breakdown or medical reason, if that's why you overstayed</li><li>proof that you'd sold the car or were no longer the keeper (see <a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">the V5C in our first car guide</a>)</li></ul><p>A supermarket receipt doesn't prove you followed every parking rule, but it can back up a request to the shop for help.</p><p>Keep a short timeline: when you parked, left and paid, the date on the notice, the date you received it, the appeal deadline, and the names of your evidence files. If you're unsure what you did wrong, ask the company for the evidence it relies on.</p><h2>Example: a private charge after a hospital visit</h2><p>This example is made up.</p><p>A driver gets a £100 Parking Charge Notice after a hospital appointment. Their parking app shows the right registration, but the time on the notice doesn't match. They check the company is real, compare the two records and look at the car park sign. They ask the hospital's parking team for help and, at the same time, send an appeal to the company before the deadline, with the receipt and the time difference. Nothing guarantees the appeal will succeed. If the hospital hasn't answered by the deadline, the driver has still appealed on time.</p><h2>Parking appeal template</h2><p>Send this through the company's or council's official appeal channel and change it to fit your facts.</p><blockquote><p>Re: [notice reference], vehicle [registration], [date/site]. I am challenging this notice because [specific true reason]. The notice states [allegation]. The attached [document/photo] shows [what it actually establishes]. Please consider the evidence and confirm your decision in writing. If you reject the challenge, please provide the reason, evidence relied on, remaining payment/discount deadline and the applicable independent appeal process.</p></blockquote><p>Leave out names and medical details that aren't needed. Use secure upload if it's offered, save the confirmation and put the next deadline in your calendar. If court papers arrive or the case gets complicated, get independent advice quickly.</p><h2>Checklist</h2><ol class=\"checklist\"><li>Check the full type of notice and who issued it, not just \"PCN\".</li><li>Look the case up through the issuer's official website.</li><li>Write down the date received, the discount date and the appeal deadline.</li><li>Keep evidence private and in one place.</li><li>Decide whether to pay or appeal. You usually can't do both.</li><li>Keep the appeal confirmation and follow up before the next deadline.</li><li>Get independent advice if a complicated appeal is rejected or court papers arrive.</li></ol><h2>Words you'll see on parking notices</h2><ul><li><strong>Penalty Charge Notice:</strong> a penalty issued under the law, usually by a council.</li><li><strong>Parking Charge Notice:</strong> usually a private parking company's demand.</li><li><strong>Representation:</strong> a formal challenge to the authority.</li><li><strong>Notice of Rejection:</strong> a letter turning down your challenge and setting out your next options.</li><li><strong>Registered keeper:</strong> the person named on the vehicle's V5C.</li></ul>",
+      "faqs": [
+        {
+          "q": "Can I ignore a private parking ticket because it's not from the council?",
+          "a": "No. The company can take you to court to recover it as a civil debt. Appeal or pay within the deadline."
+        },
+        {
+          "q": "I sold the car before the ticket date. Is it cancelled?",
+          "a": "Not automatically. Gather proof of the sale and the change of keeper, and contact the issuer before the deadline."
+        },
+        {
+          "q": "Can I pay the discount and still appeal?",
+          "a": "Usually not: paying normally ends the case. Check the instructions on your notice before you pay."
+        },
+        {
+          "q": "What if my appeal to POPLA or IAS fails?",
+          "a": "Read the decision carefully for what happens next and any payment date. If you then get court papers, get independent advice straight away."
+        },
+        {
+          "q": "Who sent the parking ticket?",
+          "a": "You can't tell from the place alone. Some hospital car parks are run by private companies, and some councils use contractors to handle their penalties. Read the wording and the name of the issuer."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "Clean Air Zones and ULEZ: when to pay"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "Find the deadline that really applies to you, with ChatGPT"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Buying a first car: tax, insurance and the V5C"
+        }
+      ]
+    },
+    "zh": {
+      "title": "收到泊車告票：市政府罰款定私人收費？",
+      "description": "市政府 Penalty Charge Notice 同私人 Parking Charge Notice 都叫PCN。教你分清兩者、記低期限、準備證據，用啱途徑付款或者申訴。",
+      "h1": "收到泊車告票：市政府罰款定私人收費？",
+      "lead": "先睇清楚告票上面嘅全名。市政府嘅「Penalty Charge Notice」同私人公司嘅「Parking Charge Notice」都簡稱PCN，但申訴方法唔同。搞清楚邊個發、記低期限，再決定付款定申訴。真嘅告票唔好唔理；收到短訊要你俾錢，就先核實再講。",
+      "body_html": "<h2>張告票係邊個發？</h2><figure class=\"guide-fig\"><img src=\"/education/img/guides/09-pcn-vs-parking-charge.zh.svg\" alt=\"兩張都寫 PCN 嘅告票例子。Penalty Charge Notice 由市政府或者有法定收費權嘅機構發出：去發出機構官方網站查，英格蘭同威爾斯一般市政府PCN有28日申訴。Parking Charge Notice 由私人泊車公司發出：先核實再向公司申訴；大不列顛上限£100，14日內付款最少40%折扣，公司拒絕申訴可以搵 POPLA 或 IAS。\" width=\"800\" height=\"1250\" loading=\"lazy\" decoding=\"async\"><figcaption>標明「例子」嘅示意圖。要睇全寫同發出機構名稱，唔好淨係睇「PCN」。</figcaption></figure><p>淨係睇地點唔準。有啲醫院停車場由私人公司管理，有啲市政府亦會搵承辦商代處理罰款。要睇告票上嘅字眼同發出機構名稱。</p><table><thead><tr><th>告票寫住</th><th>通常係邊個發</th><th>第一步</th></tr></thead><tbody><tr><td>Penalty Charge Notice（PCN）</td><td>市政府或者有法定收費權嘅機構</td><td>去發出機構自己嘅官方網站查，用佢嘅申訴程序。</td></tr><tr><td>Parking Charge Notice（PCN）</td><td>私人泊車公司，話你違反咗停車場條款</td><td>先核實公司同停車場係真嘅，再用公司嘅申訴途徑。</td></tr><tr><td>Fixed Penalty Notice、Excess Charge Notice 或其他</td><td>警察或其他機構</td><td>睇返嗰張通知上面嘅程序，市政府PCN嘅步驟未必適用。</td></tr></tbody></table><p><a href=\"https://www.tpt.gov.uk/how-to-appeal/\">Traffic Penalty Tribunal</a> 有解釋呢個分別。佢處理英格蘭（倫敦以外）同威爾斯嘅指定市政府罰款，唔處理私人泊車收費。如果係巴士線、低排放區（clean air zone）或者其他道路收費，就要用嗰個計劃自己嘅申訴途徑，唔好因為表格似樣就用錯。低排放區可以睇 <a href=\"/education/zh/topics/driving/clean-air-zone-check-before-driving/\">Clean Air Zone 同 ULEZ 指南</a>。</p><h2>告票係咪真？俾錢前先核實</h2><p>短訊、電郵或者信件叫你俾錢，唔代表真係有罰款。自己去發出機構網站（自己打網址或者搜尋）搵泊車頁面，唔好撳訊息入面嘅連結。可以睇 <a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">識別詐騙指南</a>，了解假付款要求係點樣。</p><p>市政府告票通常可以用告票編號同車牌上網睇個案同相片。跟住核對：</p><ul><li>車牌</li><li>日期、時間同地點</li><li>指你違反咗乜</li><li>發出機構</li><li>你收到嘅日期</li></ul><p>如果一時查唔到，可能要等吓先入系統。用官方聯絡方法問發出機構，唔好當咗已經取消。</p><p>告票唔好公開。上載上網嘅相可能見到你地址、車牌、告票編號、條碼同付款資料。如果件事根本冇發生，或者車牌唔啱，就寫低，喺期限前收集證據。</p><h2>市政府泊車告票幾耐內要申訴？</h2><p>英格蘭同威爾斯：<a href=\"https://www.gov.uk/parking-tickets/challenging-a-ticket\">GOV.UK 申訴泊車告票指南</a> 話一般市政府PCN有28日申訴。如果早申訴但失敗，可能仍然有減價。實際折扣、日期，同申訴期間折扣會唔會保留，要睇你張告票同市政府政策。</p><p>點樣申訴取決於告票類型：</p><ol><li><strong>貼喺擋風玻璃嘅告票：</strong> 通常可以先非正式申訴。</li><li><strong>Notice to Owner：</strong> 收到呢封信，就要向發出機構作正式申訴，叫做「representation」（陳述理由）。</li><li><strong>郵寄嘅PCN：</strong> 可能一開始就係正式程序。</li><li><strong>Notice of Rejection（拒絕通知）：</strong> 正式申訴被拒而有得上訴，要細心睇封信。GOV.UK 一般指引話之後再有28日付款或者上訴，但以你收到嗰封信嘅日期為準。</li></ol><p>付款通常即係結案，所以要先諗清楚。想申訴就唔好為咗保住折扣先俾錢，睇清楚告票指示。決定俾錢就用官方服務，保留確認。決定申訴就喺期限前用啱途徑，保留有日期嘅副本。可以用 <a href=\"/education/zh/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">喺文件入面搵出隱藏期限</a> 嘅方法幫手執清楚啲日期。</p><p>倫敦：跟發出機構指示同相關裁決機構嘅程序。英格蘭（倫敦以外）同威爾斯：受涵蓋嘅告票用 <a href=\"https://www.tpt.gov.uk/how-to-appeal/\">Traffic Penalty Tribunal 上訴指引</a>。警察嘅 Fixed Penalty 唔同，可能要上法庭而唔係去審裁處。唔肯定就搵獨立意見。</p><h2>蘇格蘭同北愛爾蘭嘅泊車告票</h2><p><strong>蘇格蘭：</strong> <a href=\"https://www.mygov.scot/parking-bus-lane-fine/penalty-charge-notice\">mygov.scot 市政府 PCN 指南</a> 話呢類告票有28日付款，14日內俾就有半價。先向告票上嘅市政府申訴；收到 Notice of Rejection 之後，可能可以上訴去 First-tier Tribunal for Scotland（General Regulatory Chamber）。佢嘅 <a href=\"https://generalregulatorychamber.scot/home/transportappeals/before-you-appeal\">上訴前須知</a> 有講處理範圍。唔係所有蘇格蘭泊車告票都係市政府PCN。</p><p><strong>北愛爾蘭：</strong> <a href=\"https://www.nidirect.gov.uk/articles/parking-tickets-penalty-charge-notices\">nidirect 泊車告票指南</a> 話申訴要用書面、網上，或者寄去告票上指明嘅處理單位。合資格嘅申訴喺14日內收到，審理期間折扣期會保留。收到 Notice to Owner 之後可以正式陳述理由，被拒就可以搵獨立裁決人。北愛有啲停車場由市政府管、有啲由私人管，跟返自己告票嘅指示。</p><h2>私人停車場收費又點？</h2><p>私人公司嘅收費唔係政府罰款，但佢可以透過民事程序追討，所以要處理。</p><p>大不列顛：<a href=\"https://www.gov.uk/parking-on-private-land/if-you-get-a-private-parking-charge\">GOV.UK 私人泊車收費指南</a> 講解點樣查原因同金額、向公司申訴，同埋搵商戶或者場地業主幫手。指南話：</p><ul><li>泊車收費上限係 £100</li><li>由通知發出起14日內付款，公司必須提供最少40%折扣</li><li>任何申訴程序完結之後，先可以再追收最多 £70 追數費</li></ul><p>呢啲同市政府告票嘅折扣規則唔同。</p><p>搵商場、醫院或者業主幫手，唔會令你嘅期限暫停。要喺告票日期內向公司申訴或者付款。</p><p>公司拒絕你嘅申訴之後，你可能可以搵獨立申訴服務：</p><table><thead><tr><th>公司屬於</th><th>獨立申訴服務</th></tr></thead><tbody><tr><td>British Parking Association（BPA）</td><td>POPLA</td></tr><tr><td>International Parking Community（IPC）</td><td>IAS</td></tr></tbody></table><p>兩者各有資格同期限，<a href=\"https://www.gov.uk/parking-tickets/challenging-a-ticket\">GOV.UK 有列出兩條途徑</a>。向行業組織投訴公司行為，同正式上訴係兩回事。</p><ul><li><strong>北愛爾蘭：</strong> 睇 <a href=\"https://www.consumercouncil.org.uk/consumers/help-consumers/appealing-parking-charge-notice\">Consumer Council 私人泊車收費申訴指南</a>。</li><li><strong>蘇格蘭：</strong> 睇 <a href=\"https://www.citizensadvice.org.uk/scotland/law-and-courts/parking-tickets/parking-tickets-on-private-land-s/\">Citizens Advice Scotland 私人停車場告票指南</a>。</li></ul><p>要俾錢嘅係司機定登記車主（registered keeper），英國唔同地區有唔同規定，所以唔好照搬網上一刀切嘅講法。如果當時係其他人揸車，就搵你所在地區嘅獨立意見，只講真實事實。</p><h2>申訴要準備乜證據？</h2><p>用真實發生嘅事申訴，唔好抄一份話所有告票都唔公平嘅模板。按情況，有用嘅證據包括：</p><ul><li>原本嘅泊車收據或者泊車App紀錄，有時間同車牌</li><li>喺安全情況下影嘅告示牌同泊車位置相片</li><li>如果因為死火或者醫療原因超時，相關證明</li><li>已經賣車或者唔再係車主嘅證明（可以睇 <a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">第一架車指南入面嘅 V5C</a>）</li></ul><p>超市收據唔證明你守晒所有泊車規則，但可以用嚟支持你搵商舖幫手。</p><p>寫一條簡單時間線：幾時泊、幾時走、幾時付款、告票日期、收到日期、申訴期限，同埋證據檔案名。唔清楚自己違反咗乜，就要求公司提供佢依賴嘅證據。</p><h2>例子：睇醫生之後收到私人收費</h2><p>以下例子係虛構嘅。</p><p>一位司機去完醫院覆診，收到一張 £100 嘅 Parking Charge Notice。佢嘅泊車App顯示車牌啱，但告票上嘅時間對唔上。佢先核實公司係真，對照兩份紀錄，再睇停車場告示。佢搵醫院泊車部幫手，同時喺期限前向公司申訴，附上收據同時間差異。冇人保證申訴一定成功；就算醫院到期限都未回覆，佢都已經準時申訴咗。</p><h2>英文申訴範本</h2><p>用公司或者市政府嘅官方申訴渠道寄出，按自己真實情況修改。</p><blockquote><p>Re: [notice reference], vehicle [registration], [date/site]. I am challenging this notice because [specific true reason]. The notice states [allegation]. The attached [document/photo] shows [what it actually establishes]. Please consider the evidence and confirm your decision in writing. If you reject the challenge, please provide the reason, evidence relied on, remaining payment/discount deadline and the applicable independent appeal process.</p></blockquote><p>唔需要嘅姓名同醫療資料就唔好寫。有安全上載就用，保存確認，將下一個期限記入日曆。收到法院文件或者個案變得複雜，盡快搵獨立意見。</p><h2>清單</h2><ol class=\"checklist\"><li>睇清楚告票全名同發出機構，唔好淨係睇「PCN」。</li><li>經發出機構官方網站查個案。</li><li>記低收到日期、折扣期同申訴期限。</li><li>證據私下集中保存。</li><li>決定付款定申訴，通常唔可以兩樣都做。</li><li>保留申訴確認，喺下一個期限前跟進。</li><li>複雜個案被拒或者收到法院文件，就搵獨立意見。</li></ol><h2>告票上常見英文</h2><ul><li><strong>Penalty Charge Notice：</strong> 根據法例發出嘅罰款，通常由市政府發出。</li><li><strong>Parking Charge Notice：</strong> 通常係私人泊車公司嘅收費要求。</li><li><strong>Representation：</strong> 向機構提出嘅正式申訴。</li><li><strong>Notice of Rejection：</strong> 拒絕你申訴嘅信，會列出下一步選擇。</li><li><strong>Registered keeper：</strong> 車輛 V5C 上面登記嘅人。</li></ul>",
+      "faqs": [
+        {
+          "q": "私人告票唔係市政府發，可唔可以唔理？",
+          "a": "唔好。公司可以入稟法庭當民事債務追討。喺期限內申訴或者付款。"
+        },
+        {
+          "q": "告票日期之前已經賣咗架車，會唔會自動取消？",
+          "a": "唔會自動取消。準備好賣車同轉車主嘅證明，喺期限前聯絡發出機構。"
+        },
+        {
+          "q": "可唔可以先俾折扣價，之後再申訴？",
+          "a": "通常唔得，付款一般即係結案。俾錢前睇清楚告票指示。"
+        },
+        {
+          "q": "向 POPLA 或 IAS 上訴都輸咗點算？",
+          "a": "細心睇決定書講下一步同付款日期。之後如果收到法院文件，即刻搵獨立意見。"
+        },
+        {
+          "q": "張告票係邊個發？",
+          "a": "淨係睇地點唔準。有啲醫院停車場由私人公司管理，有啲市政府亦會搵承辦商代處理罰款。要睇告票上嘅字眼同發出機構名稱。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "入城揸車要交錢？CAZ、ULEZ 付款限期"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "用 ChatGPT 搵出真正適用你嘅限期"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "第一次買二手車：過戶、車稅、保險點做"
+        }
+      ]
+    }
+  }
+}
