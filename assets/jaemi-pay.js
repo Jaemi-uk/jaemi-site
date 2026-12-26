@@ -48,11 +48,11 @@
   // opt.tester: the tester link as it was when the learner pressed ("" = none); if it has changed since, nothing is
   // sent (test_mode_changed). Writes to /enrol and /notify say test true/false, and the server checks it.
   async function call(path, opt = {}) {
-    if (opt.uid) { const A = await auth(); if (!A.currentUser || A.currentUser.uid !== opt.uid) throw Object.assign(new Error("account changed"), { code: "account_changed", status: 0 }); }
+    if (opt.uid) { const A = await auth(); if (!A.currentUser || A.currentUser.uid !== opt.uid) throw Object.assign(new Error(T("你而家登入咗另一個帳戶，所以冇送出。請重新載入呢頁。", "A different account is signed in now, so nothing was sent. Please reload this page.")), { code: "account_changed", status: 0 }); }
     const tk = opt.tester !== undefined ? opt.tester : testerTok();
-    if (opt.tester !== undefined && opt.tester !== testerTok()) throw Object.assign(new Error("test mode changed"), { code: "test_mode_changed", status: 0 });
+    if (opt.tester !== undefined && opt.tester !== testerTok()) throw Object.assign(new Error(T("測試模式喺另一個分頁改咗，所以冇送出。請重新載入呢頁。", "Test mode was changed in another tab, so nothing was sent. Please reload this page.")), { code: "test_mode_changed", status: 0 });
     let t;
-    if (opt.uid) { const u = (await auth()).currentUser; t = u && u.uid === opt.uid ? await u.getIdToken() : null; if (!t) throw Object.assign(new Error("account changed"), { code: "account_changed", status: 0 }); } // the token of that very account
+    if (opt.uid) { const u = (await auth()).currentUser; t = u && u.uid === opt.uid ? await u.getIdToken() : null; if (!t) throw Object.assign(new Error(T("你而家登入咗另一個帳戶，所以冇送出。請重新載入呢頁。", "A different account is signed in now, so nothing was sent. Please reload this page.")), { code: "account_changed", status: 0 }); } // the token of that very account
     else t = opt.anon ? (opt.ifSignedIn ? await idToken().catch(() => null) : null) : await idToken();
     if (!opt.anon && !t) throw Object.assign(new Error("Please sign in to Jaemi Member."), { code: "sign_in", status: 401 });
     const h = { ...(opt.headers || {}) }; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
