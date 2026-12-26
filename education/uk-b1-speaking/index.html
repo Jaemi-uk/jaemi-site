@@ -197,7 +197,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <nav id="dock" class="off" aria-label="Actions"><div class="in"></div></nav>
 <script src="/lab/b1-speak/lessons.js?v=0f485694"></script>
 <script src="/lab/b1-speak/judge.js?v=da601805"></script>
-<script src="/lab/b1-speak/pool.js?v=4deb2473"></script>
+<script src="/lab/b1-speak/pool.js?v=7fb8398d"></script>
 <script src="/lab/b1-speak/examiner-art.js?v=05e42079"></script>
 <script src="/lab/b1-speak/audio.js?v=a9e109e5"></script>
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
@@ -473,19 +473,37 @@ const MOCKOBS=new MutationObserver(()=>{if(!document.body.classList.contains('mo
 /* Settings any time (Jaemi 21 Dec): mic check + mic choice + teacher + language, in a sheet over the page so nobody loses their place. */
 /* Every question the mock can ask on this subject (the examiner pool, all recorded), each with how to start the answer.
    Jaemi 21 Dec: the lessons must cover everything the mock can ask. */
-const QHOW=[
- [/^(have|has) you (ever|been|tried|had|seen|got|taught|made|organised|given|worked|watched|travelled|used|heard|cooked)|how long have|\bsince\b|\byet\b|you've ever|you've been/i,'l1','Yes, I have. I … last year. / No, I haven\'t, but I\'d like to.','用現在完成式：Yes, I have / No, I haven\'t，再講一件真事。','Present perfect: Yes, I have / No, I haven\'t, then one true detail.'],
- [/\b(did|was|were)\b|\blast\b|yesterday|when you were|\bago\b|this year\?/i,'l2','Last … I went / I watched / I had …','講過去：用過去式（went / had / watched），講幾時、同邊個、覺得點。','Past: use the past tense (went / had / watched); say when, who with, how it was.'],
- [/\bwill\b|going to|\bnext\b|future|would you like/i,'l3','I\'m going to … / I think I\'ll … / I\'d like to …','講將來：I\'m going to… 或者 I think I\'ll…，加一個原因。','Future: I\'m going to… or I think I\'ll…, plus a reason.'],
- [/prefer|rather|\bor\b.*\?|which is|better|\bthink\b|reckon|your take|\bwhy\b|a good idea|too expensive/i,'l4','I prefer … because … / I think … because …','講意見同喜好：I prefer… / I think…，一定要加 because。','Opinion or preference: I prefer… / I think…, always add because.'],
- [/how (much|many|often|long does)|a lot of/i,'l5','Quite often, about twice a week. / Not very much.','講數量同次數：a lot of / a few / about twice a week。','Quantity and how often: a lot of / a few / about twice a week.'],
-];
-function qHow(q){for(const [re,l,start,zh,en] of QHOW)if(re.test(q))return {l,start,zh,en};if(/^(is|are|do|does|can|could|was)\b/i.test(q))return {l:'l4',start:'Yes, it is, because … / No, not really, because …',zh:'是非題：先答 Yes / No，再一定要加 because 同一個例子，唔好淨係答一個字。',en:'Yes/no question: answer Yes or No, then always add because and an example. Never just one word.'};return {l:null,start:'I usually … because …',zh:'用現在式講你平時點：I usually…，再加 because 同一個例子。',en:'Present simple for what you usually do: I usually…, then because and an example.'}}
-function bankSheet(cid){const pool=(window.POOL||{})[cid]||[];if(!pool.length)return;document.querySelectorAll('.sheet.bank').forEach(x=>x.remove());
+/* Answer hint per question type (Jamie 26 Dec 14:03): the type is curated for every pool question (4th field in pool.js),
+   not guessed from words. A short honest answer is always fine; no hint says "always add because". */
+const BANK_HOW={
+ habit:['l4','I usually … / People usually …','Present simple for what usually happens. A short true answer is fine; add a detail if you can.','用現在式講平時點樣：I usually… / People usually…。簡短真實就得，可以加多一個細節。'],
+ past:['l2','Last …, I went / I had … / It was …','Past simple for a finished time: say what happened. A short honest answer is fine, for example No, I didn\'t.','講已經完咗嘅時間用過去式：went / had / was。簡短老實答都得，例如 No, I didn\'t。'],
+ pastcont:['l2','I was watching … / I watched …','You can say I was …ing (past continuous is a Grade 6 extra, not needed for Grade 5) or simply use the past: I watched… / No, I wasn\'t.','可以講 I was …ing（過去進行式係 Grade 6 嘅加分位，Grade 5 唔使），或者簡單用過去式：I watched… / No, I wasn\'t。'],
+ exp:['l1','Yes, I have. I … last year. / No, I haven\'t.','Present perfect for experience: Yes, I have (then one true detail in the past) or No, I haven\'t. Both are full answers.','講經驗用現在完成式：Yes, I have（再用過去式講一件真事）或者 No, I haven\'t，兩個都係完整答案。'],
+ recentpp:['l1','Yes, I\'ve … / No, not recently.','The time includes now (recently, this week), so use the present perfect: Yes, I\'ve… / No, I haven\'t. For the details of a finished event, use the past.','時間包括而家（recently、this week），用現在完成式：Yes, I\'ve… / No, I haven\'t；講完咗嗰件事嘅細節就用過去式。'],
+ ppcount:['l1','I\'ve cooked three times this week. / I haven\'t … at all.','Present perfect with a number: I\'ve … three times this week, or I haven\'t … at all.','現在完成式加次數：I\'ve … three times this week，或者 I haven\'t … at all。'],
+ change:['l1','It\'s changed a lot. / It hasn\'t changed much.','Present perfect for a change up to now: It\'s changed a lot… / It hasn\'t really changed.','講由以前到而家嘅轉變用現在完成式：It\'s changed a lot… / It hasn\'t really changed。'],
+ durpp:['l1','For … years. / Since … .','How long up to now: for + a length of time, or since + when it started. For example: I\'ve known her for ten years.','講由以前到而家有幾耐：for + 一段時間，或者 since + 開始嘅時間。例如：I\'ve known her for ten years。'],
+ durtake:['l5','It takes about twenty minutes.','How long it takes: It takes about… / It depends, but usually about…','講要幾耐：It takes about… / It depends, but usually about…'],
+ durpast:['l2','It took about twenty minutes.','How long it took (a finished time): It took about…','講用咗幾耐（已經完咗）：It took about…'],
+ freq:['l5','About twice a week. / Not very often.','How often: about twice a week, every day, not very often, never.','講幾密：about twice a week、every day、not very often、never。'],
+ qty:['l5','About … / Not many. / Not much.','How much or how many: about…, a lot, not many, not much, none.','講幾多：about…、a lot、not many、not much、none。'],
+ cost:['l5','About £… / I\'m not sure, but I think about £…','A price: About £…. If you don\'t know, say so honestly and add what you do know.','講價錢：About £…。唔肯定可以老實講，再講你知道嘅嘢：I\'m not sure, but I think about £…'],
+ future:['l3','I\'m going to … / I think I\'ll … / I haven\'t decided yet.','Future: I\'m going to… for a plan, I think I\'ll… for a guess. I haven\'t decided yet is a fine honest answer.','講將來：有計劃用 I\'m going to…，估計用 I think I\'ll…。I haven\'t decided yet 都係老實嘅好答案。'],
+ would:['l3','I\'d like to … / Not really.','Would like: I\'d like to… / I\'d love to… / Not really.','講想做嘅嘢：I\'d like to… / I\'d love to… / Not really。'],
+ pref:['l4','I prefer … because … / I\'d rather …','Preference: I prefer… or I\'d rather…. A reason helps (because…).','講喜好：I prefer… 或者 I\'d rather…，加個原因（because…）會更好。'],
+ opinion:['l4','I think … because … / I\'m not sure, but …','Opinion: I think… / In my opinion…. Give a reason if you have one.','講意見：I think… / In my opinion…，有原因就加埋。'],
+ poss:['l1','Yes, I have. / No, I haven\'t.','Have you got…? asks what you have: Yes, I have / No, I haven\'t, then one detail if it fits.','Have you got…? 係問你有冇：Yes, I have / No, I haven\'t，可以加一個細節。'],
+ describe:['l1','The best … was … I … / I haven\'t really had one.','Describe one real example: say what it was, then what happened (in the past). If there isn\'t one, say so honestly.','講一個真實例子：講係咩，再用過去式講發生咗咩事。冇嘅話老實講就得。'],
+ yn:['l4','','Yes/no question: answer with the right short form, then one detail if it fits.','是非題：用啱嘅短答，可以加一個細節。']};
+const ynStart=q=>{const s=String(q).trim().toLowerCase();return /^do you\b/.test(s)?'Yes, I do. / No, I don\'t.':/^does\b/.test(s)?'Yes, it does. / No, it doesn\'t.':/^is there\b/.test(s)?'Yes, there is. / No, there isn\'t.':/^are you\b/.test(s)?'Yes, I am. / No, I\'m not.':/^are\b/.test(s)?'Yes, they are. / No, they aren\'t.':/^is\b/.test(s)?'Yes, it is. / No, it isn\'t.':/^can you\b/.test(s)?'Yes, I can. / No, I can\'t.':'Yes … / No …'};
+function qHow(it){const q=it[0],t=BANK_HOW[it[3]]||BANK_HOW.habit;let start=t[1];if(it[3]==='yn')start=ynStart(q);if(it[3]==='describe'&&/has happened/i.test(q))start='The best thing that\'s happened this year is … I …';return {l:t[0],start,en:t[2],zh:t[3]}}
+const bankPool=cid=>((window.POOL||{})[cid]||[]).filter(x=>!UKB()||!UK_AWAY.test(x[0]+' '+(x[2]||'')));
+function bankSheet(cid){const pool=bankPool(cid);if(!pool.length)return;document.querySelectorAll('.sheet.bank').forEach(x=>x.remove());
  const sh=document.createElement('div');sh.className='sheet bank';const w=SET.ex||'m';
  sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Exam questions"><h3 style="margin-top:0">📋 ${ZH?`考官可能問嘅 ${pool.length} 條問題`:`All ${pool.length} questions the examiner may ask`}</h3>
- <p class="${ZH?'zh':'en'}" style="font-size:14px">${ZH?'真試同模擬試都喺呢度揀題。撳 🔊 聽考官點問，再用提示試下大聲答。':'The mock picks from these. Tap 🔊 to hear the question, then try answering out loud with the hint.'}</p>
- ${pool.map((it,n)=>{const h=qHow(it[2]||it[0]);const L=h.l&&LESSONS.find(x=>x.id===h.l);return `<div class="bq" style="border-top:1px solid var(--line);padding:10px 0">
+ <p class="${ZH?'zh':'en'}" style="font-size:14px">${ZH?'模擬試會用呢啲原創練習題；正式考試嘅題目由考官按對話決定。撳 🔊 聽考官點問，再用提示試下大聲答。':'These are original practice questions, and the mock uses them. In the real exam, the examiner chooses questions as the conversation goes. Tap 🔊 to hear a question, then try answering out loud with the hint.'}</p>
+ ${pool.map((it,n)=>{const h=qHow(it);const L=h.l&&LESSONS.find(x=>x.id===h.l);return `<div class="bq" style="border-top:1px solid var(--line);padding:10px 0">
   <div style="display:flex;gap:8px;align-items:flex-start"><button class="sec" data-q="${n}" aria-label="Play" style="flex:none;padding:6px 10px">🔊</button><div><p style="margin:0;font-size:17px;font-weight:700;line-height:1.35">${esc(it[0])}</p>
   ${it[2]?`<p class="mute" style="margin:2px 0 0;font-size:14px">${ZH?'簡單講法：':'Simpler: '}${esc(it[2])}</p>`:''}${ZH&&it[1]?`<p class="zh" style="margin:2px 0 0">${esc(it[1])}</p>`:''}
   <p class="${ZH?'zh':'en'}" style="margin:4px 0 0;font-size:14px">💡 ${esc(ZH?h.zh:h.en)}<br><span style="font-size:15px;color:var(--blue);font-weight:600" lang="en">${esc(h.start)}</span>${L?` · <a href="#${L.id}">${ZH?'溫習':'Review'}：${esc(L.t)}</a>`:''}</p></div></div></div>`}).join('')}
@@ -946,7 +964,7 @@ function lesson(L){
   app.innerHTML=head().replace(/class="(on|)"/g,'class="done"')+`<div class="card"><h2>${viewed?(ZH?'睇完：':'Practice viewed: '):(ZH?'做完：':'Finished: ')}${esc(ZH?(L.zh||L.t):L.t)}</h2>
   ${best!==null?`<p>${ZH?'你暫時最好成績：':'Your best so far: '}<span class="score">${best}%</span> ${tag}</p><p class="mute" style="font-size:15px;margin-top:-6px">${ZH?'每題計你最好嗰次，再平均。唔係今次嘅分數，亦唔代表考試結果。':'Your best answer to each question, averaged. Not just this attempt, and not an exam result.'}</p>`:''}
   ${msg}
-  ${(window.POOL||{})[L.id]?`<div class="row" data-stay><button class="sec qbank" type="button">📋 ${ZH?`溫埋考官可能問嘅 ${window.POOL[L.id].length} 條問題`:`Practise all ${window.POOL[L.id].length} questions the examiner may ask`}</button></div>`:''}
+  ${(window.POOL||{})[L.id]?`<div class="row" data-stay><button class="sec qbank" type="button">📋 ${ZH?`溫埋考官可能問嘅 ${bankPool(L.id).length} 條問題`:`Practise all ${bankPool(L.id).length} questions the examiner may ask`}</button></div>`:''}
   <div class="row">${nx?`<a class="btn" href="#${nx.id}">${ZH?'下一課：':'Next lesson: '}${esc(ZH?(nx.zh||nx.t):nx.t)} ▶</a>`:`<a class="btn" href="#topic">${ZH?'下一步：準備 Topic':'Next: prepare your Topic'} ▶</a>`}<button class="sec" id="again">${ZH?'由頭再練':'Start again'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;
   const r=$('#redo');if(r)r.onclick=()=>{quiet=false;queue=[...left];skipped=[];next()};
   $('#again').onclick=()=>lesson(L);scrollTo(0,0);
@@ -1447,7 +1465,7 @@ function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.inc
 function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
  const total=subs.reduce((n,l)=>n+subjectPool(l.id).length,0);
  if(!sid){app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>題庫隨機練</h1>
-  <div class="card">${jam(`Conversation 六大題目，共 <b>${total} 條</b>考官問題。每次隨機抽 5 條，你未聽過嘅先出。<b>唔好背答案</b>：用公式 <b>直接答 → because → 例子</b>，乜題都答到。`)}</div>
+  <div class="card">${jam(ZH?`Conversation 六大題目，共 <b>${total} 條</b>原創練習問題。每次隨機抽 5 條，你未聽過嘅先出。<b>唔好背答案</b>：用你自己真實嘅資料，先直接答；適合嘅話再加原因或者例子。`:`Six Conversation subjects, <b>${total}</b> original practice questions. Each time you get 5 at random, ones you haven't heard first. <b>Don't memorise answers</b>: answer directly with your own true facts, then add a reason or an example when it fits.`)}</div>
   <div class="card list">${subs.map(l=>`<a href="#bank-${l.id}"><span><b>${esc(l.t)}</b><span class="mute">${esc(l.zh)} · ${subjectPool(l.id).length} 題</span></span><span class="tag">練 5 題</span></a>`).join('')}
   <a href="#bank-mix"><span><b>六個題目混合</b><span class="mute">好似真試咁，唔知考邊個</span></span><span class="tag">練 6 題</span></a></div>`;return}
  const mix=sid==='mix';const qs=mix?shuffle(subs).flatMap(l=>freshPick(subjectPool(l.id),1).map(x=>({...x,sub:l}))):freshPick(subjectPool(sid),5).map(x=>({...x,sub:subs.find(l=>l.id===sid)}));
