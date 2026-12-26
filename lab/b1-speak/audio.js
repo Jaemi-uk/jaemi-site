@@ -1424,7 +1424,27 @@ window.AUDIO={
 "m:Answers like that are not acceptable in the exam. Please answer the question properly.": "audio/m/4b7f447a6d.mp3",
 "f:Answers like that are not acceptable in the exam. Please answer the question properly.": "audio/f/4b7f447a6d.mp3",
 "m:I'm going to stop the exam here. Thank you.": "audio/m/6963dba7ef.mp3",
-"f:I'm going to stop the exam here. Thank you.": "audio/f/6963dba7ef.mp3"
+"f:I'm going to stop the exam here. Thank you.": "audio/f/6963dba7ef.mp3",
+"m:I was born here, so I've lived here all my life.": "audio/m/e59a2492cb.mp3",
+"f:I was born here, so I've lived here all my life.": "audio/f/e59a2492cb.mp3",
+"m:I've lived here all my life.": "audio/m/43f084cbd8.mp3",
+"f:I've lived here all my life.": "audio/f/43f084cbd8.mp3",
+"m:How many years have you lived here?": "audio/m/9533fb638a.mp3",
+"f:How many years have you lived here?": "audio/f/9533fb638a.mp3",
+"m:Have you been to Scotland before?": "audio/m/53bdba26b3.mp3",
+"f:Have you been to Scotland before?": "audio/f/53bdba26b3.mp3",
+"m:No, I haven't. I usually eat food I cook at home.": "audio/m/48a10ab64a.mp3",
+"f:No, I haven't. I usually eat food I cook at home.": "audio/f/48a10ab64a.mp3",
+"m:How did you spend last weekend?": "audio/m/4eb6abe98f.mp3",
+"f:How did you spend last weekend?": "audio/f/4eb6abe98f.mp3",
+"m:Where did you spend your last holiday?": "audio/m/d0bb1eab5a.mp3",
+"f:Where did you spend your last holiday?": "audio/f/d0bb1eab5a.mp3",
+"m:Where did you go the last time you went on holiday?": "audio/m/eba303ca83.mp3",
+"f:Where did you go the last time you went on holiday?": "audio/f/eba303ca83.mp3",
+"m:My first week was difficult because everything was new. But my teacher helped me and I met some nice classmates.": "audio/m/e3c1773d2d.mp3",
+"f:My first week was difficult because everything was new. But my teacher helped me and I met some nice classmates.": "audio/f/e3c1773d2d.mp3",
+"m:My first week at work was difficult, but my manager helped me and my colleagues were kind.": "audio/m/46805accec.mp3",
+"f:My first week at work was difficult, but my manager helped me and my colleagues were kind.": "audio/f/46805accec.mp3"
 };
 window.EXAMINER_MEDIA={m:{still:"img/michael.jpg",mouth:{lip:.562,mx:.50,mw:.08,jaw:[.43,.575],chin:.70,drop:.011}},f:{still:"img/helen.jpg"}};
 
