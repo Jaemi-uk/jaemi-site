@@ -106,7 +106,7 @@ async function route(req, env, url, ctx) {
   if (p === "/v1/notify") {
     const b = m === "POST" ? await body(req) : {}, course = String(b.course || url.searchParams.get("course") || "").toLowerCase();
     if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
-    const L = ledger(env), tk = req.headers.get("x-jaemi-tester"), test = !!tk && (await inTestGroup(env, user, tk)); // a call made through the tester link uses only the test list
+    const L = ledger(env), test = await testMode(env, user, req, b.lang || url.searchParams.get("lang")); // a call made through the tester link uses only the test list, or is refused
     if (m === "GET") return json(await L.notifyGet({ uid: user.uid, course, test }));
     if (m === "DELETE") return json(await L.notifyOff({ uid: user.uid, course, test, ip: req.headers.get("cf-connecting-ip") || "" }));
     if (m === "POST") {
@@ -214,6 +214,14 @@ function inviteValid(env, tok) {
   const until = String(env.UAT_INVITE_UNTIL || "");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || Date.now() > Date.parse(until + "T23:59:59Z")) return false;
   return String(env.UAT_INVITE_SHA256 || "").split(/[\s,;]+/).filter(Boolean).includes(inviteHash(tok));
+}
+// A call that carries the tester link must really be in test mode (Jamie 26 Dec 04:42): an expired, wrong or full link
+// is refused, never quietly treated as a real learner (no real list entry, no real free place).
+async function testMode(env, user, req, lang) {
+  const tk = req.headers.get("x-jaemi-tester");
+  if (!tk) return false;
+  if (await inTestGroup(env, user, tk)) return true;
+  throw err(403, "tester_invalid", lang === "zh" ? "呢條測試連結已經過期或者用唔到。想用正常方式繼續，請喺網址後面加 ?tester=off 再開。" : "This test link has expired or can't be used. To carry on as a normal learner, open the page again with ?tester=off at the end of the address.");
 }
 async function inTestGroup(env, user, tok) {
   if (!user) return inviteValid(env, tok); // not signed in yet: show the test offer so they can sign up
@@ -351,6 +359,7 @@ async function enrol(env, req, user, b) {
   }
   if (st.mode === "free_places") {
     const zh = b.lang === "zh";
+    await testMode(env, user, req, b.lang); // a broken tester link never takes a real place
     if (!user.email || !user.verified) throw err(403, "verify_email", zh ? "請先喺 email 撳確認連結，然後再試。" : "Please confirm your email address in Jaemi Member first, then try again.");
     if (await L.isBlocked({ uid: user.uid })) throw err(403, "account_blocked", zh ? "呢個帳戶暫時唔可以報名，請聯絡我哋。" : "This account can't enrol right now. Please contact us.");
     await L.seen({ uid: user.uid, email: user.email, verified: user.verified });

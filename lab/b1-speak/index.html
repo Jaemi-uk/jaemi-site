@@ -168,7 +168,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script src="examiner-art.js"></script>
 <script src="audio.js"></script>
 <script src="i18n.js"></script>
-<script src="/assets/jaemi-pay.js?v=973eadf2"></script>
+<script src="/assets/jaemi-pay.js?v=169c4787"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -1438,7 +1438,7 @@ const nfySet=html=>{const n=document.getElementById('nfy');if(n)n.innerHTML=html
 const nfyFail=c=>{nfySet(`<div class="status" role="status">${NOTE_FAIL(c)}</div><div class="row" data-stay><button class="sec" id="notify" type="button">${ZH?'再試':'Try again'}</button></div>`);const b=document.getElementById('notify');if(b)b.onclick=()=>askNotify((location.hash||'#home').slice(1))};
 async function askNotify(h){const b=document.getElementById('notify');if(b)b.disabled=true;const o=await freshOffer();if(!placesGone(o)){route();return}
  let inn=false;try{inn=!!(window.JaemiPay&&await JaemiPay.signedIn())}catch(e){}
- if(inn){try{await JaemiPay.notify('b1');ENR.notified='new';nfySet(`<div class="fb good" role="status">${NOTE_OK()}</div>`)}catch(e){if(e&&(e.code==='on_sale'||e.code==='offer_changed')){await freshOffer();route();return}nfyFail(e&&e.code)}return}
+ if(inn){try{await JaemiPay.notify('b1');ENR.notified='new';nfySet(`<div class="fb good" role="status">${NOTE_OK()}</div>`)}catch(e){if(e&&(e.code==='on_sale'||e.code==='offer_changed'||e.code==='places_open')){await freshOffer();route();return}nfyFail(e&&e.code)}return}
  try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,only:'free_places',intent:'notify'}).then(r=>{if(r&&r.error==='offer_changed')route()}).catch(()=>{})}catch(e){}if(b&&b.isConnected)b.disabled=false}
 const NOTE_FAIL=c=>c==='verify_email'?(ZH?'請先喺 email 撳確認連結，然後再試。':'Please confirm your email address with the link we sent you, then try again.'):(ZH?'未能保存你嘅要求，請再試一次。':"We couldn't save your request. Please try again.");
 function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
@@ -1482,7 +1482,7 @@ function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
    if(/places?_(full|gone)|sold_out|no_places/.test(c)){ENR.offer={...(ENR.offer||{}),places_left:0};enrolPage(h);return}
    enrolPage(h,ZH?'出咗少少問題，你嘅名額未攞到。請再試一次。':"Something went wrong and your place wasn't saved. Please try again.")}}}
 window.addEventListener('jaemipay',e=>{const d=e.detail||{};
- if(d.course==='b1'&&d.error==='offer_changed'){freshOffer().then(()=>route());return}
+ if(d.course==='b1'&&(d.error==='offer_changed'||d.error==='places_open')){freshOffer().then(()=>route());return}
  if(d.course==='b1'&&typeof d.notify==='boolean'){const sheet=!!document.querySelector('.jpe-veil');
   if(d.notify){ENR.notified=sheet||d.already?'on':'new';nfySet(`<div class="fb good" role="status">${ENR.notified==='new'?NOTE_OK():NOTE_ON()}</div>`)}
   else if(!sheet)nfyFail(d.error);

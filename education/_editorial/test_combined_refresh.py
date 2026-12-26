@@ -34,7 +34,7 @@ class CombinedRefreshTests(unittest.TestCase):
    self.assertEqual(article['headline'],a['title']);self.assertEqual(article['name'],a['title']);self.assertEqual(article['description'],a['description'])
    self.assertEqual(article['url'],'https://jaemispace.com/'+path.removesuffix('index.html'))
    self.assertEqual(article['speakable']['cssSelector'],['.uh h1','.uh .ul'])
-   self.assertIn('<h1>'+html.escape(a['title'])+'</h1>',page);self.assertIn('<p class="ul">'+html.escape(a['description'])+'</p>',page)
+   self.assertIn('<h1>'+html.escape(a['title'])+'</h1>',page);self.assertIn('<p class="ul">'+html.escape(a.get('lead') or a['description'])+'</p>',page)
    breadcrumb=next(x for x in graph if x.get('@type')=='BreadcrumbList')
    self.assertEqual(breadcrumb['itemListElement'][-1]['name'],a['title'])
  def test_home_cards_and_hub_search_use_reviewed_titles(self):

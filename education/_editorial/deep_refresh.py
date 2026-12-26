@@ -56,7 +56,7 @@ def apply_deep_refresh(page,path):
  page=re.sub(r'(<details class="tocm"><summary>.*?</summary>)<ol>.*?</ol>',lambda m:m.group(1)+toc,page,count=1,flags=re.S)
  page=re.sub(r'(<nav aria-label="(?:In this guide|本篇內容)"><b>.*?</b>)<ol>.*?</ol>',lambda m:m.group(1)+toc,page,count=1,flags=re.S)
  page=re.sub(r'<h1>.*?</h1>','<h1>'+html.escape(a['title'])+'</h1>',page,count=1,flags=re.S)
- page=re.sub(r'<p class="ul">.*?</p>','<p class="ul">'+html.escape(a['description'])+'</p>',page,count=1,flags=re.S)
+ page=re.sub(r'<p class="ul">.*?</p>','<p class="ul">'+html.escape(a.get('lead') or a['description'])+'</p>',page,count=1,flags=re.S)
  page=re.sub(r'<span aria-current="page">.*?</span>','<span aria-current="page">'+html.escape(a['title'])+'</span>',page,count=1,flags=re.S)
  page=re.sub(r'<span class="ok"[^>]*>.*?</span>','<span class="ok" data-editorial-refresh="20261219-v2" data-deep-refresh="20261219-v1">'+date+'</span>',page,count=1,flags=re.S)
  title=a.get('seo_title',a['title'])+' | Jaemi Education'

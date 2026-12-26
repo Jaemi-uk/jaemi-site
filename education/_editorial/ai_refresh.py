@@ -194,7 +194,7 @@ def refresh_ai(page,path,modified_date):
  page=page[:start]+inner_html+page[end:]
  page=re.sub(r'<h1>.*?</h1>','<h1>'+html.escape(title)+'</h1>',page,count=1,flags=re.S)
  page,n=re.subn(r'<span aria-current="page">.*?</span>','<span aria-current="page">'+html.escape(title)+'</span>',page,count=1,flags=re.S);assert n==1
- page,n=re.subn(r'<p class="ul">.*?</p>','<p class="ul">'+html.escape(description)+'</p>',page,count=1,flags=re.S);assert n==1
+ page,n=re.subn(r'<p class="ul">.*?</p>','<p class="ul">'+html.escape(a.get('lead') or description)+'</p>',page,count=1,flags=re.S);assert n==1
  page=re.sub(r'<title>.*?</title>','<title>'+html.escape(title)+' | Jaemi Education</title>',page,count=1,flags=re.S)
  for attr in ['description','og:title','og:description','og:image:alt','twitter:title','twitter:description']:
   value=title if attr.endswith('title')or attr.endswith('alt')else description
