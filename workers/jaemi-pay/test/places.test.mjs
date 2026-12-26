@@ -158,3 +158,19 @@ test("'email me' while free places are open again: nothing saved, places_open", 
   assert.equal(r.status, 409); assert.equal(r.body.error, "places_open"); assert.equal(r.body.mode, "free_places"); assert.match(r.body.message, /免費名額/);
   assert.equal((await A("GET", "/v1/admin/notify?course=b1")).body.count, 0);
 });
+
+test("a tester link that's wrong, expired or full is refused on every call: no real list entry, no real place", async () => {
+  for (const [label, extra, tok] of [["wrong", {}, "tok_" + "z".repeat(30)], ["expired", { UAT_INVITE_UNTIL: "2020-01-01" }, TOK], ["full", { UAT_INVITE_MAX: "1" }, TOK]]) {
+    const { env, call } = mk(extra), A = (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
+    await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "free_places", places: 2 } } });
+    if (label === "full") await call("POST", "/v1/enrol", { auth: await token("first-in", "first@example.com"), json: { course: "b1" }, headers: { "x-jaemi-tester": TOK } }); // uses the one tester slot
+    const t = await token("bad-" + label, "bad-" + label + "@example.com"), H = { "x-jaemi-tester": tok };
+    for (const [m, p, json] of [["POST", "/v1/notify", { course: "b1", lang: "zh" }], ["GET", "/v1/notify?course=b1"], ["DELETE", "/v1/notify?course=b1"], ["POST", "/v1/enrol", { course: "b1", want: "free_places", lang: "zh" }]]) {
+      const r = await call(m, p, { auth: t, json, headers: H });
+      assert.equal(r.status, 403, `${label} ${m} ${p}: ${JSON.stringify(r.body)}`); assert.equal(r.body.error, "tester_invalid");
+    }
+    const l = (await A("GET", "/v1/admin/notify?course=b1")).body; assert.equal(l.count + l.test_count, 0, label + ": nothing written");
+    assert.equal((await call("GET", "/v1/offer/b1")).body.places_left, 2, label + ": no real place used");
+    assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined);
+  }
+});

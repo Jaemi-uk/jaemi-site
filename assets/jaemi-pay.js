@@ -197,7 +197,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
   const savePends = (all) => { try { Object.keys(all).length ? localStorage.setItem(PEND, JSON.stringify(all)) : localStorage.removeItem(PEND); } catch (e) {} };
   const myPendId = () => { try { return sessionStorage.getItem(TABP) || ""; } catch (e) { return ""; } };
   const putPend = (rec) => { const all = pends(); if (!rec.id) { const old = myPendId(); if (old) delete all[old]; rec.id = Math.random().toString(36).slice(2) + Date.now().toString(36); try { sessionStorage.setItem(TABP, rec.id); } catch (e) {} } all[rec.id] = rec; savePends(all); };
-  const dropPend = (id) => { const all = pends(); delete all[id || myPendId()]; savePends(all); try { if (!id || id === myPendId()) sessionStorage.removeItem(TABP); } catch (e) {} };
+  const dropPend = (id) => { const all = pends(), k = id || myPendId(); delete all[k]; savePends(all); try { localStorage.removeItem("jpay_pend_uid:" + k); } catch (e) {} try { if (!id || id === myPendId()) sessionStorage.removeItem(TABP); } catch (e) {} };
   function preconnect() {
     for (const h of ["https://checkout.stripe.com", "https://js.stripe.com", "https://m.stripe.network"]) {
       if (document.querySelector('link[rel="preconnect"][href="' + h + '"]')) continue;
@@ -434,7 +434,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
         const opt = el("input"); opt.type = "checkbox"; const l2 = el("label"); l2.append(opt, el("span", "", T("Email 新課程同消息畀我（可以隨時取消）", "Email me about new courses and news (unsubscribe at any time)")));
         const keep = () => ({ course, at: Date.now(), want: want0, consent: off.consent ? off.consent.version : undefined, code: cart ? cart.code || "" : undefined, lang: ZH() ? "zh" : "en", ...(wantNotify ? { notify: true } : {}) });
         mail.href = signInURL(nt ? "notify" : fp ? "free" : undefined); // new learners land on Sign up, with a line saying why
-        mail.addEventListener("click", () => putPend(keep()));
+        mail.addEventListener("click", () => { const r = keep(); putPend(r); mail.href = signInURL(nt ? "notify" : fp ? "free" : undefined) + "&pend=" + encodeURIComponent(r.id); });
         g.addEventListener("click", async () => {
           g.disabled = true;
           try {
@@ -488,7 +488,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
           body.append(nb, el("p", "jpe-s jpe-ns", T("只會寄一封關於呢個課程嘅 email，之後就刪除你嘅要求。你可以隨時取消。", "We'll send one email about this course and then delete your request. You can cancel at any time.")), msg);
         }
         window.dispatchEvent(new CustomEvent("jaemipay", { detail: { error: "places_full", course } }));
-        async function askNotify() { try { await JaemiPay.notify(course); done(); tell({ notify: true }); } catch (e) { tell({ notify: false, error: e.code || "error" }); if (e.code === "on_sale") { off = await JaemiPay.offer(course).catch(() => off); return changed(e.message, "paid"); } if (e.code === "places_open") { off = await JaemiPay.offer(course).catch(() => off); return placesOpen(e.message); } say(e.code === "verify_email" ? T("請先喺 email 撳確認連結，然後再試。", "Please confirm your email address with the link we sent you, then try again.") : T("出咗少少問題，請再試。", "Something went wrong. Please try again.")); } }
+        async function askNotify() { try { await JaemiPay.notify(course); done(); tell({ notify: true }); } catch (e) { tell({ notify: false, error: e.code || "error" }); if (e.code === "on_sale") { off = await JaemiPay.offer(course).catch(() => off); return changed(e.message, "paid"); } if (e.code === "places_open") { off = await JaemiPay.offer(course).catch(() => off); return placesOpen(e.message); } if (e.code === "tester_invalid") return say(e.message); say(e.code === "verify_email" ? T("請先喺 email 撳確認連結，然後再試。", "Please confirm your email address with the link we sent you, then try again.") : T("出咗少少問題，請再試。", "Something went wrong. Please try again.")); } }
         full.ask = askNotify;
       }
       let wantNotify = false;
@@ -545,6 +545,20 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
     if (again) { const b = el("button", "jpe-go", L(label || ["再試一次", "Try again"])); b.type = "button"; b.addEventListener("click", () => { F.close(); again(); }); box.append(b); }
     const x = el("button", again ? "jpe-later" : "jpe-go", L(again ? ["遲啲先", "Not now"] : ["好", "OK"])); x.type = "button"; x.addEventListener("click", () => F.close()); box.append(x);
     (again ? box.querySelector(".jpe-go") : x).focus();
+  }
+  // The tester link on this device no longer works: say so, and offer to carry on without it.
+  function testerGone(lang, text) { notice(lang, ["測試連結用唔到", "This test link can't be used"], [text, text], () => { try { localStorage.removeItem(TKEY); } catch (e) {} location.reload(); }, ["唔用測試連結，繼續", "Continue without the test link"]); }
+  // Who is this for? Shown when the account signed in now isn't the one that signed in for the press.
+  async function askWho(lang, email) {
+    await new Promise((ok) => (document.body ? ok() : document.addEventListener("DOMContentLoaded", ok)));
+    const L = (pair) => (lang === "zh" ? pair[0] : pair[1]);
+    return new Promise((res) => {
+      const F = frame("", (v) => res(!!(v && v.yes))), box = F.box;
+      box.append(el("h2", "jpe-c2", L(["繼續之前確認一下", "Before we carry on"])), el("p", "jpe-n jpe-c2", L(["你而家用緊呢個帳戶登入：", "You're signed in as:"]) + " " + email), el("p", "jpe-n jpe-c2", L(["係咪用呢個帳戶完成你啱先嘅要求？", "Should we finish your earlier request with this account?"])));
+      const y = el("button", "jpe-go", L(["係，用呢個帳戶", "Yes, use this account"])); y.type = "button"; y.addEventListener("click", () => F.close({ yes: true }));
+      const n = el("button", "jpe-later", L(["唔係我，取消", "Not me, cancel"])); n.type = "button"; n.addEventListener("click", () => F.close({ yes: false }));
+      box.append(y, n); y.focus();
+    });
   }
   // After paying: a warm welcome with one button into the course.
   async function welcome(w) {
@@ -618,8 +632,10 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
     // the press, or a different account later, never picks it up.
     if (p.uid && p.uid !== u.uid) return;
     if (!p.uid) {
-      const t = Date.parse((u.metadata && (u.metadata.lastSignInTime || u.metadata.creationTime)) || "") || 0;
-      if (t && t < p.at - 120000) { dropPend(p.id); return; }
+      // Tied only by the sign-in made for this press on the member page (it records which account signed in there).
+      // Anything else (an account that was already signed in, or one signed in on another tab) must be confirmed.
+      let tied = ""; try { tied = localStorage.getItem("jpay_pend_uid:" + p.id) || ""; } catch (e) {}
+      if (tied !== u.uid && !(await askWho(p.lang === "zh" ? "zh" : "en", u.email || ""))) { dropPend(p.id); return; }
       p.uid = u.uid; const all = pends(); all[p.id] = p; savePends(all);
     }
     const lang = p.lang === "zh" ? "zh" : "en", say2 = (zh, en) => (lang === "zh" ? zh : en);
@@ -635,6 +651,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
         } catch (e) {
           tell({ notify: false, error: e.code || "error" });
           if (e.code === "verify_email") confirmFirst("notify");
+          else if (e.code === "tester_invalid") { dropPend(p.id); testerGone(lang, e.message); }
           else if (e.code === "places_open") { dropPend(p.id); notice(lang, ["而家有免費名額", "Free places are available"], [e.message, e.message], () => JaemiPay.enrol(p.course, { lang, only: "free_places" }), ["領取我嘅免費名額", "Get my free place"]); }
           else if (e.code === "on_sale") { dropPend(p.id); notice(lang, ["課程已經開售", "The course is on sale now"], [e.message, e.message]); }
           else notice(lang, ["未能登記", "We couldn't save your request"], ["可能係網絡問題，請再試一次。", "This may be a connection problem. Please try again."], tryNotify);
@@ -656,6 +673,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
         meCache = null; tell({ ...(await JaemiPay.me(true)), enrolled: p.course });
       } catch (e) {
         if (e.code === "verify_email") return confirmFirst("free");
+        if (e.code === "tester_invalid") { dropPend(p.id); return testerGone(lang, e.message); }
         if (!e.code || ["network", "error", "server_error"].includes(e.code) || (e.status || 0) >= 500) return notice(lang, ["未能完成", "We couldn't finish that"], ["可能係網絡問題，請再試一次。", "This may be a connection problem. Please try again."], tryFree);
         dropPend(p.id);
         if (e.code === "places_full") tell({ error: "places_full" });
