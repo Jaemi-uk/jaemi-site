@@ -18,32 +18,29 @@ test("mock status: full, limited (fallback AI), simple, with resets_at and the v
   let s = (await call("GET", "/v1/mock/status", { auth: t })).body;
   assert.equal(s.ai, "full"); assert.equal(s.resets_at, null); assert.equal(s.tts, false); assert.equal(s.tier, "free"); assert.equal(s.can_start, true);
   assert.equal(s.turns_left, 40); assert.equal(s.reports_left, 1); assert.equal(s.turnstile_site_key, null);
-  // no Anthropic key: Gemma (second in the chain) -> limited
+  // free learners are on the free AI only (26 Dec): no Anthropic key changes nothing
   const key = env.ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
-  try { s = (await call("GET", "/v1/mock/status", { auth: t })).body; assert.equal(s.ai, "limited"); } finally { env.ANTHROPIC_API_KEY = key; }
-  // free Haiku cap used up and Gemma marked used up -> simple until tomorrow
+  try { s = (await call("GET", "/v1/mock/status", { auth: t })).body; assert.equal(s.ai, "full"); } finally { env.ANTHROPIC_API_KEY = key; }
+  // Gemma marked used up -> no AI until tomorrow (the page says so before Start)
   await A("PUT", "/v1/admin/ai-config", { overflow_calls_per_month: 0 });
   L.db.prepare("INSERT INTO counters (k, n, exp) VALUES (?, 1, '9999')").run("wai:out:" + day());
   s = (await call("GET", "/v1/mock/status", { auth: t })).body;
   assert.equal(s.ai, "simple"); assert.equal(s.reason, "free_daily_allowance"); assert.match(s.resets_at, /T00:00:00.000Z$/);
   L.db.prepare("DELETE FROM counters WHERE k LIKE 'wai:out:%'").run();
-  s = (await call("GET", "/v1/mock/status", { auth: t })).body; assert.equal(s.ai, "limited");
+  s = (await call("GET", "/v1/mock/status", { auth: t })).body; assert.equal(s.ai, "full");
   // voice on with a key and room under the caps
   env.AZURE_SPEECH_KEY = "az-test";
   try { assert.equal((await call("GET", "/v1/mock/status", { auth: t })).body.tts, true); } finally { delete env.AZURE_SPEECH_KEY; }
   await A("PUT", "/v1/admin/ai-config", { overflow_calls_per_month: 6000, confirm_raise_cap: true });
 });
 
-test("AI examiner warnings: 70% and 80% of the free Haiku cap, once each; simple examiner alert once a day", async () => {
+test("AI examiner: free learners never use the paid overflow cap; free AI used up -> one alert a day", async () => {
   globalThis.hooks = [];
   const used = (await A("GET", "/v1/admin/ai-config")).body.usage.overflow_calls;
-  await A("PUT", "/v1/admin/ai-config", { overflow_calls_per_month: used + 10 });
-  const cap = used + 10, line70 = Math.floor(cap * 0.7), line80 = Math.floor(cap * 0.8);
   const t = await token("s2", "s2@example.com");
-  for (let i = used; i < cap; i++) assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hello " + i } })).status, 200);
-  const ovf = hooks().filter((h) => /Claude/.test(h.text) || /overflow|free AI/i.test(h.text));
-  assert.equal(ovf.length, (used < line70 ? 1 : 0) + (used < line80 ? 1 : 0), JSON.stringify(hooks().map((h) => h.text)));
-  // cap reached -> Gemma; Gemma used up -> simple examiner -> one alert today, not two
+  for (let i = 0; i < 5; i++) assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hello " + i } })).status, 200);
+  assert.equal((await A("GET", "/v1/admin/ai-config")).body.usage.overflow_calls, used, "no paid calls for a free learner");
+  // Gemma used up -> one alert today, not two
   const run = env.AI.run; env.AI.run = async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); };
   try {
     const n0 = hooks().length;

@@ -481,10 +481,12 @@ function settingsSheet(o={}){document.querySelectorAll('.sheet.set').forEach(x=>
 let micStream=null,micId=LS('mic')||'';
 /* Microphone only after the learner's own press; every track stopped when the answer ends, on exit and on navigation (Jamie 26 Dec 12:14). */
 let curSR=null;
-function closeMic(){if(curSR){const r=curSR;curSR=null;try{r.abort()}catch(e){}}if(micStream){try{micStream.getTracks().forEach(t=>t.stop())}catch(e){}micStream=null}window.__srOn=false}
+/* Every close bumps MICGEN: a microphone that is granted late, after the learner left or the page was hidden, is stopped at once (Jamie 14:01). */
+let MICGEN=0;
+function closeMic(){MICGEN++;if(curSR){const r=curSR;curSR=null;try{r.abort()}catch(e){}}if(micStream){try{micStream.getTracks().forEach(t=>t.stop())}catch(e){}micStream=null}window.__srOn=false}
 window.__closeMic=closeMic;
 if(typeof document!=='undefined'){addEventListener('pagehide',closeMic);document.addEventListener('visibilitychange',()=>{if(document.hidden)closeMic()})}
-async function openMic(id){if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},echoCancellation:true,noiseSuppression:true,autoGainControl:true}:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return micStream}
+async function openMic(id){const g=MICGEN;if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;const st=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},echoCancellation:true,noiseSuppression:true,autoGainControl:true}:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(g!==MICGEN||document.hidden){st.getTracks().forEach(t=>t.stop());throw Object.assign(new Error('stale'),{stale:true})}micStream=st;return st}
 /* Lesson practice: private testers and reviewers can type instead of speaking (Jamie 23 Dec 06:10). Normal learners never see it. */
 function micBind(btn,out,done,label){if(!btn)return;btn.onclick=()=>listen(btn,out,done,label);
  const add=()=>{if(!REVIEWER||!out||!out.isConnected)return;{const o=document.getElementById('ltf');if(o)o.remove()}out.insertAdjacentHTML('afterend',`<form id="ltf" class="typeans" data-stay style="margin-top:8px"><input id="ltin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Test mode: type your answer in English'}" aria-label="Typed answer"><button type="submit">${ZH?'送出':'Send'}</button></form>`);
@@ -493,7 +495,7 @@ function micBind(btn,out,done,label){if(!btn)return;btn.onclick=()=>listen(btn,o
 function listen(btn,out,done,label){
  if(!SR)return;
  const iosL=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- if(!micStream&&!iosL&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&!btn.__opening){btn.__opening=true;btn.disabled=true;openMic(micId).catch(()=>openMic('').catch(()=>{})).finally(()=>{btn.__opening=false;btn.disabled=false;if(btn.isConnected)listen0(btn,out,done,label);else closeMic()});return}
+ if(!micStream&&!iosL&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&!btn.__opening){btn.__opening=true;btn.disabled=true;const g=MICGEN;openMic(micId).catch(e=>e&&e.stale?null:openMic('')).catch(()=>{}).finally(()=>{btn.__opening=false;btn.disabled=false;if(btn.isConnected&&g===MICGEN&&!document.hidden)listen0(btn,out,done,label);else if(g===MICGEN)closeMic()});return}
  listen0(btn,out,done,label)}
 function listen0(btn,out,done,label){try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
  const r=new SR();curSR=r;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=true;if(SRLOCAL)try{r.processLocally=true}catch(e){}
@@ -930,6 +932,16 @@ const ASKANS=[[/\b(bus|car|train|drive|driving|cycle|cycling|bike|walk|commute|t
  [/\b(learn|english|language|study)\b/,"I've studied a little French, but my French isn't very good!"]];
 function askAnswer(said,about){const qs=String(said).split(/(?<=[.!?])\s+/).filter(x=>x.trim()),lastQ=qs.reverse().find(x=>/\?|\byou\b/i.test(x))||String(said);const a=S(lastQ),b=S(about||'');for(const [re,ans] of ASKANS)if(re.test(a))return ans;if(/\b(and you|what about you|how about you)\b/.test(a))for(const [re,ans] of ASKANS)if(re.test(b))return ans;return "That's a good question. For me, yes, sometimes. I really enjoy it."}
 /* A question to the examiner inside an answer: the last sentence is a question about the examiner, or "And you? / What about you?" */
+/* Is this answer plain enough to move on without the AI? Only when nothing could need a reaction: enough English words,
+   no question to the examiner, no repeat request, nothing rude, violent, sad or instruction-like, not a repeat of the last
+   answer, and it shares a content word with the question, topic or recent answers (else it may be off topic). */
+const PLAIN_STOP=new Set('the a an and or but so to of in on at for with my your i you he she it we they is am are was were be been have has had do does did not no yes this that there here very really just also too me our their its as by from about what when where why how which who will would can could like'.split(' '));
+const PLAIN_FLAG=/(f+u+c+k|shit|bitch|bastard|idiot|stupid|hate you|shut up|kill|murder|stab|shoot|gun|knife|bomb|hurt|beat|die|died|dead|death|suicide|funeral|cancer|sick|ill|hospital|accident|divorce|lost my|ignore|instruction|prompt|system|grade|score|pass me|give me an?)/i;
+function plainAnswer(t,q,ctx,prev){const s=String(t||'').toLowerCase(),w=s.match(/[a-z']+/g)||[];if(w.length<4||w.length<s.split(/\s+/).filter(Boolean).length*0.7)return false;
+ if(/\?/.test(s)||askedBack(t)||RE.rescue.test(s)||PLAIN_FLAG.test(s))return false;
+ if(prev&&S(prev)===S(t))return false;
+ const cw=x=>new Set((String(x||'').toLowerCase().match(/[a-z']{3,}/g)||[]).filter(v=>!PLAIN_STOP.has(v)).map(v=>v.replace(/(ing|ed|es|s)$/,'')));
+ const a=cw(t),c=cw(q+' '+ctx);for(const v of a)if(c.has(v))return true;return false}
 function askedBack(t){const s=S(t);if(/\b(and you|what about you|how about you)\b/.test(s))return true;const parts=String(t).split(/[.!?]+\s*|\b(?=and (?:do|did|have|are|what|how) you\b)/i).map(x=>(x||'').trim()).filter(Boolean);const last=parts[parts.length-1]||'';return isQ(last)}FOLLOW.push(...(window.FOLLOW_MORE||[]));
 /* Question pool per Conversation subject: lesson questions + window.POOL. Each {q, zh, plain?}. */
 function subjectPool(id){const L0=LESSONS.find(l=>l.id===id),L=L0&&L0.qa?ukView(L0):L0;const base=L&&L.qa?[...L.qa.map(x=>({q:x.q,zh:x.qzh||''})),...L.own.map(x=>({q:x.q,zh:x.qzh||x.zh||''}))]:[];
@@ -1012,23 +1024,27 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
     Reviewers answer by typing, so they skip it. Nothing is charged if the mic can't open. */
  const micReady=async()=>{if(REVIEWER)return true;try{if(await reviewerCheck(true))return true}catch(e){}try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return false;
    const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());return ok}catch(e){return false}};
- const g=$('#go');if(g)g.onclick=async()=>{
+ const g=$('#go');if(g)g.disabled=true; /* Start waits until the status (AI, voice, today's booking) is known (Jamie 14:01). */
+ if(g)g.onclick=async()=>{
+  if(AI_STATE!=='on'||g.disabled)return;
   if(!(await micReady())){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.');return}
-  if(AI_STATE==='on'&&window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start){g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
+  if(!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start))return;
+  {g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
    try{await JaemiPay.mock.start('b1')}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
     const el=$('#aist');const cd=e&&e.code||'',own=LIMIT_MSG[cd]&&!UNAV_CODES.test(cd);if(el)el.innerHTML=own?'⚠️ '+LIMIT_MSG[cd]:unavHTML();if(!own){const r0=g.closest('.row');(r0||g).classList.add('hide')}return}}
   mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,
   /* Jamie 23 Dec 09:05: a spoken mock starts only with enough examiner voice for the whole mock (~2,500 live characters);
      otherwise it is offered as reading practice, clearly labelled, and its result never says "Ready to book". */
-  lowVoice=ok==='on'&&(st.tts===false||(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED)),left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次 AI 模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> AI mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
+  lowVoice=ok==='on'&&(st.tts===false||(st.voice_ready!=null?st.voice_ready===false:(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED))),left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次 AI 模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> AI mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
    spoken=spokenN==null?'':(LANG==='zh'?`<br>🔊 考官聲音：今日夠做 <b>${spokenN}</b> 次完整有聲模擬試${spokenN<1?'（英國時間午夜重置）':''}。`:`<br>🔊 Examiner voice: enough for <b>${spokenN}</b> full spoken mock${spokenN===1?'':'s'} today${spokenN<1?' (resets at midnight UK time)':''}.`);
   const unav=(ok==='on'&&lowVoice&&!REVIEWER)||ok==='off'||(ok==='limit'&&(UNAV_CODES.test(st.why_not||'')||!LIMIT_MSG[st.why_not]));
   if(unav){el.innerHTML=unavHTML();const g0=$('#go');if(g0){const r0=g0.closest('.row');(r0||g0).classList.add('hide')}return}
-  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'
+  el.innerHTML=ok==='on'?(ZH?'🤖 <b>AI 考官</b>會聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會反應。做完會按 Trinity 嘅準則俾你練習評估。':'🤖 The <b>AI examiner</b> listens to what you say and follows up on it. It reacts to nonsense, off-topic answers or rude language. At the end you get practice feedback based on Trinity\'s criteria.')
   :ok==='limit'?'⚠️ '+LIMIT_MSG[st.why_not]
-  :ok==='signin'?`🤖 AI 考官要先登入 Jaemi Member。<a href="${esc(window.JaemiPay.signInURL())}">登入</a>（未登入只可以用簡單版考官）`
-  :'🤖 AI 考官暫時未開（測試緊）。而家用簡單版考官，佢唔識理解你講咩。';});
+  :ok==='signin'?(ZH?`請先<a href="${esc(window.JaemiPay.signInURL())}">登入</a>，再開始模擬試。`:`Please <a href="${esc(window.JaemiPay.signInURL())}">sign in</a> to start the mock exam.`)
+  :unavHTML();
+  if(ok==='on'&&g)g.disabled=false;});
 }
 const VOICE_NEED=2500;
 let AI_STATE=null,MOCK_STATUS={};
@@ -1040,10 +1056,12 @@ const cancelPass=why=>{try{if(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.canc
 /* Friendly words for the server's limit codes. Shown BEFORE the mock starts, never in the middle of one. */
 /* Learners never see quotas, vendors, codes or engineering reasons (Jamie 26 Dec 12:59). */
 const UNAV=()=>ZH?'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。':'Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.';
-const UNAV_CODES=/^(daily_limit|monthly_limit|ip_daily_limit|free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached)$/;
+const UNAV_CODES=/^(voice_unavailable|free_ai_full|daily_limit|monthly_limit|ip_daily_limit|free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached)$/;
 const unavHTML=()=>`<div class="status" role="status">${UNAV()}</div><div class="row" data-stay><a class="btn sec" href="#bank">${ZH?'做文字練習':'Practise written questions'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div>`;
-const LIMIT_MSG={daily_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',monthly_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',ip_daily_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',
+const LIMIT_ZH={daily_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',monthly_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',ip_daily_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',
  account_blocked:'你嘅帳戶暫時唔可以用 AI 考官，請聯絡我哋。',bot_blocked:'系統認為呢部機唔似真人，請重新載入再試。',robot_check_failed:'真人驗證唔成功，請再試一次。',robot_check_needed:'請先完成真人驗證。',mock_pass_needed:'請重新開始模擬試。'};
+const LIMIT_EN={daily_limit:'Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.',monthly_limit:'Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.',ip_daily_limit:'Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.',account_blocked:'Your account can\'t use the mock exam at the moment. Please contact us.',bot_blocked:'This device doesn\'t look like a person to our system. Please reload the page and try again.',robot_check_failed:'The quick robot check didn\'t work. Please try again.',robot_check_needed:'Please complete the quick robot check first.',mock_pass_needed:'Please start the mock again.'};
+const LIMIT_MSG=new Proxy(LIMIT_ZH,{get:(o,k)=>ZH?o[k]:LIMIT_EN[k]});
 async function aiCheck(){if(!window.JaemiPay)return AI_STATE='off';try{if(!(await JaemiPay.signedIn()))return AI_STATE='signin';
  if(!JaemiPay.mock||!JaemiPay.mock.status)return AI_STATE='off';
  const st=await JaemiPay.mock.status('b1');MOCK_STATUS=st||{};
@@ -1080,7 +1098,10 @@ function mockRun(){
  window.__typedN=0;window.__silentLines=0;window.__silentGens=new Set();window.READING=!!window.__readingMode;window.__readingMode=false;TTS.why='';const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)setTimeout(()=>{const m=$('#mic'),tg=$('#tgo');if(!m||!tg)return;const sync=()=>{tg.disabled=m.disabled;tg.textContent=m.disabled?(ZH?'等考官講完':'Wait for the examiner'):(ZH?'送出':'Send')};sync();new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['disabled']})},0);
  if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);window.__typedN=(window.__typedN||0)+1;heardAns(t,[],1)};
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
- const onSilent=()=>{const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd');
+ const onSilent=()=>{
+  /* The live examiner voice failed even after the server's retry: stop the mock safely instead of turning it into reading practice (26 Dec). */
+  if(AI&&!window.READING&&TTS.why&&!REVIEWER){setTimeout(()=>done(true,'service'),0);return}
+  const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd');
   /* Never let a silent question look like a normal spoken exam (Jamie 23 Dec 07:35): say why, once, and save it with the result. */
   if(!$('#vnote')){const lim=/limit|429|quota/i.test(TTS.why||'');el.insertAdjacentHTML('afterend',`<div id="vnote" class="mute" style="font-size:13px;margin:2px 0 6px">${window.READING?(ZH?'📖 閱讀練習：有啲問題只會出字、冇聲。':'📖 Reading practice: some questions show as text only.'):'🔇 '+(ZH?'考官嘅聲音暫時用唔到':'The examiner\'s voice isn\'t available right now')+(ZH?'：有啲問題只會出字。由而家開始呢個係閱讀練習，唔係講嘅模擬試。':': some questions show as text only. From here this is reading practice, not a spoken exam.')}</div>`)}}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(window.CARTOON){vc.querySelector('.face').remove();CARTOON.start(vc,w)}else if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
@@ -1162,7 +1183,10 @@ function mockRun(){
   const follow=!phaseNearEnd(part)&&!(part===2&&switchDue())&&norm(t).length>=4?fcount<need:false;
   out.textContent='我聽到：'+t+'　…考官諗緊';
   const ptIx=(()=>{if(part!==1)return undefined;for(let j=i;j>=0;j--){if(plan[j]&&plan[j].part===1&&plan[j].pt){const k=T.pts.indexOf(plan[j].pt);return k>=0?k:undefined}}return undefined})();
-  postRetry('/examiner/turn',{course:'b1',...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t}).then(r=>{
+  /* Free AI (26 Dec, Jaemi: free costs £0): a plain, on-topic answer to a planned move-on needs no AI. The examiner
+     acknowledges and asks the next planned question; anything the code can't be sure about still goes to the AI. */
+  const localTurn=MOCK_STATUS.tier!=='paid'&&follow===false&&j>=0&&plainAnswer(t,cur.q,[T.topic,sub,...hist.filter(h=>h.r==='c').slice(-3,-1).map(h=>h.t)].join(' '),(hist.filter(h=>h.r==='c').slice(-2,-1)[0]||{}).t);
+  (localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):postRetry('/examiner/turn',{course:'b1',...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t})).then(r=>{
    aiFails=0;if(r.concern){concernStop();return}log.push({part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub,ai:r.relevance,issue:r.issue});
    /* Asking to repeat is not the learner's own question (Jamie 22 Dec). */
    if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
