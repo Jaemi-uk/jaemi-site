@@ -30,14 +30,14 @@ PAGES = {
 }
 TEXT = {
     "en": {
-        "title": "UK B1 English speaking test course (Trinity GESE Grade 5) | Jaemi Education",
+        "title": "UK B1 English speaking test course (GESE Grade 5) | Jaemi Education",
         "desc": "Practise for the B1 English speaking and listening test out loud: 12 short lessons with instant scores and an AI examiner mock test. Lessons 1 and 2 are free.",
         "crumb": ("UK B1 speaking", "UK B1"),
         "exit": "✕ Exit",
     },
     "zh": {
         "title": "英國 B1 英語口試課程（Trinity GESE Grade 5）| Jaemi Education",
-        "desc": "開口練習英國 B1 英語口試：12 課短課即刻評分，再加 AI 考官模擬試。第 1、2 課免費。",
+        "desc": "準備 Trinity GESE Grade 5（B1）英語口試：用咪開口練習，12 課短課逐題即刻評分，再加 AI 考官模擬試，話你知合唔合格同點改善。第 1、2 課免費。",
         "crumb": ("英國 B1 口試", "英國 B1"),
         "exit": "✕ 離開",
     },
@@ -116,7 +116,9 @@ def build(lang, src, ls):
     title = re.search(r"<title>.*?</title>", h).group(0)
     alts = "".join(f'\n<link rel="alternate" hreflang="{PAGES[k]["hreflang"]}" data-b1="{k}" href="{SITE}{PAGES[k]["path"]}">' for k in PAGES)
     sub(title, f'<title>{html.escape(t["title"])}</title>\n<meta name="description" content="{html.escape(t["desc"])}">'
-        f'\n<link rel="canonical" href="{SITE}{cfg["path"]}">{alts}\n<link rel="alternate" hreflang="x-default" href="{SITE}{PAGES["en"]["path"]}">')
+        f'\n<link rel="canonical" href="{SITE}{cfg["path"]}">{alts}'
+        f'\n<meta property="og:type" content="website">\n<meta property="og:title" content="{html.escape(t["title"])}">\n<meta property="og:description" content="{html.escape(t["desc"])}">'
+        f'\n<meta property="og:image" content="{SITE}/education/og/a-english-for-settlement-{lang}.jpg">\n<meta property="og:url" content="{SITE}{cfg["path"]}">\n<meta name="twitter:card" content="summary_large_image">\n<link rel="alternate" hreflang="x-default" href="{SITE}{PAGES["en"]["path"]}">')
     # Course scripts load from the test page's folder, with a version so a change reaches visitors at once.
     for name in ["lessons.js", "judge.js", "pool.js", "examiner-art.js", "audio.js", "i18n.js"]:
         v = hashlib.md5((ROOT / "lab/b1-speak" / name).read_bytes()).hexdigest()[:8]
