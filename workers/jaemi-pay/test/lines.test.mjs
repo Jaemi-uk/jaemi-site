@@ -61,3 +61,26 @@ test("test 4 turns: one question, no doubled apology or sympathy, off-topic brou
   assert.equal(say({ open: "none", own: "That's interesting. Do you watch football on TV?", line: "none", action: "follow_up", relevance: "off_topic" }, [{ r: "e", t: "Which festival do you enjoy most?" }]), "That's interesting. Which festival do you enjoy most?");
   assert.equal(say({ open: "none", own: "I come here by train. Do you prefer the bus or the train?", line: "none", action: "answered_question", relevance: "on_topic" }), "I come here by train. Do you prefer the bus or the train?");
 });
+
+// Jamie 26 Dec 19:01: the model left "own" empty after "What do you like to cook?" and the examiner said only "Good question".
+test("lines: the learner's question always gets a real answer, then the planned question", async () => {
+  const { composeSay } = await import("../src/lines.js");
+  const s = (said, out) => composeSay({ open: "o32", own: "", line: "f32", action: "answered_question", relevance: "on_topic", ...out }, { said, next: "What did you do last weekend?" }, []).say;
+  assert.equal(s("What do you like to cook?"), "I like cooking pasta. It's quick and easy. What did you do last weekend?");
+  assert.equal(s("How old are you?"), "I'd rather not say, if that's all right. What did you do last weekend?");
+  assert.match(s("Do you like football?"), /^Yes, I do/);
+  assert.ok(!/Good question/.test(s("What's your favourite colour?")));
+  // a real answer from the model is kept as it is
+  assert.equal(s("What do you like to cook?", { own: "I love making curry." }), "Good question. I love making curry. What did you do last weekend?");
+});
+test("lines: a turn in the wrong shape or cut off is never spoken as it is", async () => {
+  const { cleanTurn } = await import("../src/examiner.js");
+  assert.equal(cleanTurn(null), null);
+  assert.equal(cleanTurn({ explanation: "x" }), null); // object mode, wrong field names
+  assert.equal(cleanTurn({ action: "dance", own: "Hi." }), null);
+  assert.equal(cleanTurn({ action: "next_question", own: 5 }), null);
+  assert.equal(cleanTurn({ action: "next_question", own: "That sounds lovely. I went there last year and the", line: "planned" }).own, "That sounds lovely.");
+  assert.equal(cleanTurn({ action: "next_question", own: "I went there and the", line: "planned" }).own, "");
+  assert.equal(cleanTurn({ action: "next_question", own: "Nice. {\"line\": \"planned\"}", line: "planned" }).own, "");
+  assert.equal(cleanTurn({ action: "next_question", own: "Nice.", line: "f99x" }), null);
+});

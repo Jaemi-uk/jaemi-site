@@ -2,7 +2,7 @@
 // Every line in it is something the code can show from the mock itself: which questions were answered, the learner's
 // own words quoted, Grade 5 language found in those words, and mistakes found by fixed rules with a fixed correction.
 // Nothing is guessed and no AI is called, so it costs nothing, can't invent facts and can't fail at the end of a mock.
-// The estimate is labelled as a practice estimate from these checks, never an exam result.
+// It gives no grade, no predicted award and no readiness: words alone can't show how the real examiner would grade.
 
 const BAD = /^(off_topic|nonsense|rude|violent|repeated|no_answer)$/;
 const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -47,29 +47,46 @@ export function languageUsed(answers) {
 /* ---------- Mistakes found by fixed rules, each with a fixed correction ---------- */
 const PAST_OF = { go: "went", goes: "went", eat: "ate", see: "saw", take: "took", make: "made", buy: "bought", come: "came", get: "got", meet: "met", leave: "left", find: "found", give: "gave", drive: "drove", fly: "flew", write: "wrote", run: "ran", swim: "swam", sit: "sat", speak: "spoke", bring: "brought", tell: "told", say: "said", spend: "spent", sleep: "slept", pay: "paid", lose: "lost", win: "won", sing: "sang", buys: "bought", eats: "ate", watch: "watched", visit: "visited", play: "played", cook: "cooked", travel: "travelled", stay: "stayed", start: "started", walk: "walked", move: "moved", celebrate: "celebrated", try: "tried", study: "studied", decide: "decided", help: "helped", dance: "danced" };
 // Verbs of state (feel, like, know, think, have, be) are left alone: "My mum died last month and I feel very sad" is right.
-const PAST_TIME = /\b(yesterday|last (night|week|weekend|month|year|summer|winter|spring|autumn|time|christmas|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d+ (days?|weeks?|months?|years?) ago|(a|one|two|three|four|five|six|ten|many|few) (days?|weeks?|months?|years?) ago|in (19|20)\d\d|when i was (a child|young|little|a teenager|at school|\d+))\b/i;
+// Every rule below must PROVE the mistake from the sentence itself (Jamie 26 Dec 19:01: a wrong correction is worse than a
+// missed one). When the sentence could be right in another reading, the rule stays silent. Checked on 187 spoken
+// sentences (test/fixtures/spoken-correct.txt) and on 33,182 sentences of edited published English (offline).
+const THIS_YEAR = new Date().getUTCFullYear();
+const PAST_TIME = /\b(yesterday|last (night|week|weekend|month|year|summer|winter|spring|autumn|christmas|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d+ (days?|weeks?|months?|years?) ago|(a|one|two|three|four|five|six|ten|many|few) (days?|weeks?|months?|years?) ago|in (19|20)\d\d)\b/i;
+const pastYearOk = (s) => { const m = s.match(/\bin ((19|20)\d\d)\b/i); return !m || +m[1] < THIS_YEAR; };
+// Anything that can make a present verb right in the same sentence: now, today, habits, plans, reported thoughts.
+const NOT_ONLY_PAST = /\b(now|today|tonight|these days|nowadays|at the moment|currently|still|tomorrow|next|will|'ll|going to|gonna|want|hope|plan|every|usually|always|often|sometimes|never|normally|each|used to|since|would)\b/i;
 const HABIT = /\b(every|usually|always|often|sometimes|never|normally|each)\b/i;
 const UNCOUNT = "food|money|information|advice|furniture|homework|bread|water|rice|traffic|luggage|news|equipment|fun|music|weather|knowledge|milk|sugar|meat|work|time|rain|snow";
 const SUBJ = "i|we|they|you";
+// Clauses: the past-time word only proves the tense in its own clause and the ones that follow it with "and" / "then".
+const clauses = (s) => s.split(/(?=,|;|\b(?:and|but|then|so|because|when|while|after|before|which|that|who)\b)/i);
+const PRON = "i|we|they|you|he|she";
 const RULES = [
   { id: "past_time", lesson: "l2", find(s) {
-    if (!PAST_TIME.test(s) || HABIT.test(s) || /\bused to\b/i.test(s)) return null;
-    let changed = false;
-    let out = s.replace(new RegExp(`\\b(${SUBJ}|he|she|it|my \\w+|our \\w+)(\\s+(?:also|really|just|then|all)\\s+|\\s+)(\\w+)\\b`, "gi"), (m, sub, sp, v) => {
-      const lv = v.toLowerCase();
-      if (/^(will|would|can|could|should|might|must|didn't|did|don't|do|was|were|had|have|has|'ve|to)$/.test(lv)) return m;
-      const p = PAST_OF[lv];
-      if (!p) return m;
-      changed = true;
-      return sub + sp + (v[0] === v[0].toUpperCase() ? p[0].toUpperCase() + p.slice(1) : p);
+    if (!PAST_TIME.test(s) || !pastYearOk(s) || NOT_ONLY_PAST.test(s)) return null;
+    let changed = false, marked = false;
+    const parts = clauses(s).map((c) => {
+      if (PAST_TIME.test(c)) marked = true;
+      else if (!/^\s*(,\s*)?(and|then)\b/i.test(c)) marked = false; // "but…", "because…", "which…": the mark doesn't carry
+      if (!marked) return c;
+      return c.replace(new RegExp(`\\b(${PRON}|my \\w+|our \\w+)(\\s+(?:also|really|just|then|all)\\s+|\\s+)(\\w+)\\b`, "gi"), (m, sub, sp, v) => {
+        const p = PAST_OF[v.toLowerCase()];
+        if (!p) return m;
+        changed = true;
+        return sub + sp + (v[0] === v[0].toUpperCase() ? p[0].toUpperCase() + p.slice(1) : p);
+      });
     });
-    if (changed) out = out.replace(/\b(i|we|they|you|he|she)(\s+(?:also|really|just|then|all)\s+|\s+)have (a|an|lunch|dinner|breakfast|fun|a good time|a party|a picnic|a meal)\b/gi, (m, sub, sp, w) => sub + sp + "had " + w);
-    return changed ? out : null;
+    if (!changed) return null;
+    let out = parts.join("");
+    out = out.replace(/\b(i|we|they|you|he|she)(\s+(?:also|really|just|then|all)\s+|\s+)have (a|an|lunch|dinner|breakfast|fun|a good time|a party|a picnic|a meal)\b/gi, (m, sub, sp, w) => sub + sp + "had " + w);
+    return out;
   } },
   { id: "many_uncount", lesson: "l5", find(s) {
-    const re = new RegExp(`\\b(how many|many) (${UNCOUNT})\\b`, "i");
+    // Only when the uncountable word is the noun itself ("many food." / "many money for"), never a modifier ("many food shops").
+    const after = "(?=\\s*([.,!?;]|$|\\s+(do|did|does|is|are|was|were|have|has|in|at|for|to|from|with|on|every|each|and (i|you|we|they)\\b)))";
+    const re = new RegExp(`\\b(how many|many) (${UNCOUNT})\\b${after}`, "i");
     if (!re.test(s)) return null;
-    return s.replace(new RegExp(`\\b(h)ow many (${UNCOUNT})\\b`, "gi"), "$1ow much $2").replace(new RegExp(`\\b(very )?many (${UNCOUNT})\\b`, "gi"), "a lot of $2");
+    return s.replace(new RegExp(`\\b(h)ow many (${UNCOUNT})\\b${after}`, "gi"), "$1ow much $2").replace(new RegExp(`\\b(very )?many (${UNCOUNT})\\b${after}`, "gi"), "a lot of $2");
   } },
   { id: "plural_uncount", lesson: "l5", find(s) {
     const re = /\b(information|advice|furniture|homework|equipment|luggage|knowledge|vocabulary)s\b/gi;
@@ -84,51 +101,67 @@ const RULES = [
     return re.test(s) ? s.replace(re, "for $1 $2") : null;
   } },
   { id: "for_year", lesson: "l1", find(s) {
-    const re = /\bfor ((19|20)\d\d)\b/gi;
-    return re.test(s) ? s.replace(re, "since $1") : null;
+    // Only after the present perfect ("I've lived here for 2019"): "saving for 2027" and "the budget for 1961" are right.
+    const re = /\b((?:i|we|they|you)(?:'ve| have)|(?:he|she|it)(?:'s| has)) (lived|worked|been|known|studied|had)\b([^.?!]{0,30}?)\bfor ((19|20)\d\d)\b/gi;
+    let ok = false;
+    const out = s.replace(re, (m, sub, v, mid, y) => { if (+y > THIS_YEAR) return m; ok = true; return `${sub} ${v}${mid}since ${y}`; });
+    return ok ? out : null;
   } },
   { id: "am_agree", lesson: "l4", find(s) {
     const re = /\b(i|we|they|you) (am|are|'m|'re) (agree|disagree)\b/gi;
     return re.test(s) ? s.replace(re, "$1 $3") : null;
   } },
   { id: "he_base", lesson: "l5", find(s) {
-    if (/^\s*(did|does|do|can|could|will|would|should|may|might|must)\b/i.test(s)) return null; // a question: "Did he and she go?"
-    const F = { have: "has", do: "does", "don't": "doesn't", go: "goes", like: "likes", want: "wants", live: "lives", work: "works", love: "loves", play: "plays", watch: "watches", need: "needs", make: "makes", cook: "cooks", help: "helps", get: "gets", come: "comes", take: "takes", eat: "eats", drive: "drives", study: "studies", teach: "teaches", know: "knows", think: "thinks", feel: "feels", use: "uses", speak: "speaks", say: "says", enjoy: "enjoys", visit: "visits", buy: "buys", walk: "walks", start: "starts", finish: "finishes" };
+    if (/^\s*(did|does|do|can|could|will|would|should|may|might|must|why|what|where|when|how|who|which)\b/i.test(s)) return null; // questions
+    // "need" (also a modal: "he need only") is left out; "like" only with a person ("it like a…" is a preposition).
+    const F = { have: "has", do: "does", "don't": "doesn't", go: "goes", like: "likes", want: "wants", live: "lives", work: "works", love: "loves", play: "plays", watch: "watches", make: "makes", cook: "cooks", get: "gets", come: "comes", take: "takes", eat: "eats", drive: "drives", study: "studies", teach: "teaches", know: "knows", think: "thinks", speak: "speaks", say: "says", enjoy: "enjoys", visit: "visits", buy: "buys", walk: "walks", start: "starts", finish: "finishes" };
     const re = new RegExp(`(^|[^a-z'])(he|she|it|my (?:son|daughter|husband|wife|mother|father|mum|dad|brother|sister|friend|boss|manager))\\s+(${Object.keys(F).join("|")})\\b`, "gi");
     let changed = false;
     const out = s.replace(re, (m, pre, sub, v, at, str) => {
-      const before = low(str.slice(Math.max(0, at - 12), at + pre.length));
-      if (/\b(did|does|do|will|can|could|would|should|might|must|let|make|help|to|didn't|doesn't|don't)\s*$/.test(before)) return m;
-      if (/^it$/i.test(sub) && /^(do|have|make)$/i.test(v)) return m; // "make it work", "have it done": too risky
-      changed = true; return pre + sub + " " + F[v.toLowerCase()];
+      const before = low(str.slice(Math.max(0, at - 16), at + pre.length));
+      const after = str.slice(at + m.length, at + m.length + 6);
+      // After a verb that takes a bare infinitive ("I saw him go", "help my friend cook"), after "and"/"or" ("He and she work"),
+      // in a reported or relative clause, or when "it" isn't the start of a clause: the base form can be right.
+      if (/\b(did|does|do|will|can|could|would|should|might|must|let|make|made|makes|help|helped|helps|see|saw|watch|watched|hear|heard|have|had|to|didn't|doesn't|don't|and|or|nor|that|who|which|if|whether|wish|insist|suggest|why|what|where|when|how|couldn't|wouldn't|shouldn't|can't|won't|mustn't)\s*$/.test(before)) return m;
+      if (/^it$/i.test(sub) && !(before.trim() === "" || /([,.;]|\b(and|but|because|so))\s*$/.test(before))) return m;
+      if (/^it$/i.test(sub) && /^like$/i.test(v)) return m; // "pecked it like a rooster"
+      if (/^\s*(and|or)\b/i.test(str.slice(at + pre.length + sub.length, at + pre.length + sub.length + 5))) return m;
+      void after; changed = true; return pre + sub + " " + F[v.toLowerCase()];
     });
     if (changed && PAST_TIME.test(s)) return null; // past context: the tense rule handles it
     return changed ? out : null;
   } },
   { id: "did_past", lesson: "l2", find(s) {
     const B = { went: "go", came: "come", saw: "see", ate: "eat", bought: "buy", made: "make", took: "take", got: "get", had: "have", told: "tell", said: "say", thought: "think", felt: "feel", left: "leave", met: "meet", liked: "like", wanted: "want", watched: "watch", visited: "visit", played: "play", enjoyed: "enjoy" };
-    const re = new RegExp(`\\b(did|didn't|did not)\\s+((?:i|you|we|they|he|she|it)\\s+)?(${Object.keys(B).join("|")})\\b`, "gi");
-    return re.test(s) ? s.replace(re, (m, d, who, v) => d + " " + (who || "") + B[v.toLowerCase()]) : null;
+    const V = Object.keys(B).join("|");
+    // "didn't went" anywhere; "did you saw" only as a question (start, or after a question word): "When he finally did he had…" is right.
+    const re = new RegExp(`\\b(didn't|did not)\\s+(${V})\\b|(^\\s*|\\b(?:what|where|when|why|how|who|which)\\s+)(did)\\s+((?:i|you|we|they|he|she|it)\\s+)(${V})\\b`, "gi");
+    let ok = false;
+    const out = s.replace(re, (m, neg, v1, pre, d, who, v2) => { ok = true; return neg ? `${neg} ${B[v1.toLowerCase()]}` : `${pre}${d} ${who}${B[v2.toLowerCase()]}`; });
+    return ok ? out : null;
   } },
   { id: "pres_for_since", lesson: "l1", find(s) {
-    if (!/\b(for (\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|many|several|a few) (years?|months?|weeks?|days?)|since (19|20)\d\d|since (last|i was|january|february|march|april|may|june|july|august|september|october|november|december))\b/i.test(s)) return null;
-    if (PAST_TIME.test(s) && !/\bsince\b/i.test(s)) return null;
-    if (/\b(ago|will|going to|next|last (week|month|year) i)\b/i.test(s)) return null;
-    const PPF = { live: "lived", work: "worked", study: "studied", know: "known", have: "had", am: "been", "'m": "been", is: "been" };
-    const re = /\b(i|we|they)\s*(am|'m|live|work|study|know|have)\b(?!\s+(been|lived|worked|studied|known|had|to|got)\b)/i;
+    // "I live here for five years" / "I work here since 2021": a present simple verb with a length of time up to now.
+    // Silent when anything else can explain it: frequency ("two days a week"), plans, habits, a past story, other verbs.
+    if (/\b(ago|will|'ll|going to|next|want|hope|plan|would|until|then|before|after|if|when)\b/i.test(s) || HABIT.test(s)) return null;
+    if (new RegExp(`\\b(${PAST_IRR})\\b`, "i").test(s) || /\b\w{3,}ed\b/i.test(s.replace(/\b(lived|worked|studied|married)\b/gi, ""))) return null;
+    const forLen = /\bfor (\d+|a few|two|three|four|five|six|seven|eight|nine|ten|many|several) (years|months)\b(?!\s+(a|an|per|every|each)\b)/i;
+    const sinceStart = /\bsince ((19|20)\d\d|last (week|month|year|summer|christmas)|january|february|march|april|may|june|july|august|september|october|november|december)\b/i;
+    const hasFor = forLen.test(s), hasSince = sinceStart.test(s) && !/^\s*(ever )?since\b/i.test(s);
+    if (!hasFor && !hasSince) return null;
+    const PPF = { live: "lived", work: "worked", study: "studied", know: "known", am: "been", "'m": "been" };
+    const re = hasSince ? /\b(i|we|they)\s*(am|'m|live|work|study|know)\b(?!\s+(always|already|been|lived|worked|studied|known|to|for (a|the|my|an)\b))/i : /\b(i|we|they)\s+(live|work|study|know)\b(?!\s+(always|already|for (a|the|my|an|\w+'s)\b|to\b))/i;
     const m = s.match(re);
     if (!m) return null;
-    if (/^(have)$/i.test(m[2]) && /\bhave (a|an|two|three|\d+) (children|kids|sons?|daughters?|car|dog|cat)\b/i.test(s)) {
-      // "I have two children for ten years" is rare; "I have a car for two years" is the error we want. Keep it.
-    }
     const v = m[2].toLowerCase(), sub = m[1];
     const rep = (v === "am" || v === "'m") ? `${sub}'ve been` : `${sub}'ve ${PPF[v]}`;
     return s.replace(re, sub[0] === sub[0].toUpperCase() ? rep[0].toUpperCase() + rep.slice(1) : rep);
   } },
 ];
-// Answers with no verb after "because" ("Because hungry.") get a fix to practise, not a corrected sentence:
-// the code can't know which subject and tense the learner meant.
+// Answers with no subject and no verb after "because" ("Because hungry.") get a fix to practise, not a corrected sentence:
+// the code can't know which subject and tense the learner meant. "Because I cook" and "Because of the weather" are fine.
 const NO_VERB_BECAUSE = /^\s*because\s+(\w+\s*){1,3}[.!]?\s*$/i;
+const HAS_SUBJECT = /\b(i|we|they|you|he|she|it|it's|there|that|this|my|our|his|her|their|of|people|everyone|everybody)\b/i;
 
 export function findIssues(answer) {
   const out = [];
@@ -137,7 +170,8 @@ export function findIssues(answer) {
     for (const r of RULES) { const fixed = r.find(better); if (fixed && fixed !== better) { better = fixed; ids.push(r.id); } }
     if (ids.length) out.push({ said: s, better, rules: ids });
   }
-  if (NO_VERB_BECAUSE.test(String(answer || "")) && !VERB_STRICT.test(String(answer || "").replace(/^\s*because/i, ""))) out.push({ said: clip(answer, 140), better: "", rules: ["because_verb"] });
+  const rest = String(answer || "").replace(/^\s*because/i, "");
+  if (NO_VERB_BECAUSE.test(String(answer || "")) && !HAS_SUBJECT.test(rest) && !VERB_STRICT.test(rest)) out.push({ said: clip(answer, 140), better: "", rules: ["because_verb"] });
   return out;
 }
 const LESSON_OF = { plural_uncount: "l5", past_time: "l2", did_past: "l2", many_uncount: "l5", he_base: "l5", more_er: "l4", am_agree: "l4", since_length: "l1", for_year: "l1", pres_for_since: "l1", because_verb: "l4" };
@@ -183,33 +217,46 @@ const T = {
 };
 const tr = (lang) => /^zh/.test(String(lang || "")) ? T.zh : T.en;
 
-/* ---------- The checks per phase, and an estimate that only uses them ---------- */
+/* ---------- The checks per phase, and what to work on next ---------- */
 // pairs: [{part, q, a, rel}] from the page (rel = the examiner's own label for that answer during the mock, if any).
+const NEG = /\b(not|no|never|don't|doesn't|didn't|haven't|isn't|wasn't|can't|won't|nothing)\b/;
+const STOPW = new Set("the a an and or but so to of in on at for with my our we i i'm i've it it's is am are was were be been do did does have has had very really just also too there that this then yes".split(" "));
+// Every content word of the later answer is already in the earlier one, with the same yes/no polarity.
+export function sameText(a, b) {
+  const w = (t) => [...new Set(words(t).filter((x) => !STOPW.has(x) && !NEG.test(x)))];
+  if (NEG.test(low(a)) !== NEG.test(low(b))) return false;
+  const x = w(a), y = new Set(w(b));
+  return x.length >= 2 && x.every((t) => y.has(t));
+}
 export function phaseFacts(pairs, hist, ph, ctx = {}) {
   const ps = (pairs || []).filter((x) => (+x.part === 2 ? 2 : 1) === ph);
   const answers = ps.filter((x) => String(x.a || "").trim() && !isRepair(x.a));
   const rel = (x) => String(x.rel || "");
-  const bad = answers.filter((x) => BAD.test(rel(x)));
-  const ok = answers.filter((x) => !BAD.test(rel(x)));
+  // The same answer again (a learner repeating one prepared answer) is not a new answer (Jamie 26 Dec 19:01).
+  const all = (pairs || []).filter((x) => String(x.a || "").trim() && !isRepair(x.a));
+  const rep = new Set(answers.filter((x) => all.slice(0, all.indexOf(x)).some((y) => sameText(x.a, y.a))));
+  const bad = answers.filter((x) => BAD.test(rel(x)) || rep.has(x));
+  const ok = answers.filter((x) => !BAD.test(rel(x)) && !rep.has(x));
   const learnerLines = (hist || []).filter((h) => h.r === "c" && (h.p === 2 ? 2 : 1) === ph).map((h) => String(h.t || ""));
   const asked = ctx.asked != null ? !!ctx.asked : learnerLines.some((t) => isQuestionToExaminer(t) && !isRepair(t));
   const okText = ok.map((x) => String(x.a));
   const used = languageUsed(okText);
   const issues = okText.flatMap(findIssues);
   const avgWords = ok.length ? ok.reduce((n, x) => n + words(x.a).length, 0) / ok.length : 0;
-  return { n: answers.length, ok: ok.length, bad: bad.length, asked, used, issues, avgWords: Math.round(avgWords * 10) / 10, points: ctx.points };
+  return { n: answers.length, ok: ok.length, bad: bad.length, rep: rep.size, asked, used, issues, avgWords: Math.round(avgWords * 10) / 10, points: ctx.points };
 }
-// Practice estimate from the checks above, highest first. Each cap names the check that set it, so the learner sees why.
+// What to work on, from the checks above (internal level only, never shown as a grade). Each cap names its check.
 export function estimate(f) {
   const caps = [];
-  if (f.ok < 2) return { grade: "D", caps: ["few_ok"] };
+  if (f.ok < 2) return { grade: "D", caps: f.rep ? ["repeated", "few_ok"] : ["few_ok"] };
   const share = f.n ? f.bad / f.n : 0;
-  if (share >= 0.5) return { grade: "D", caps: ["many_bad"] };
+  if (share >= 0.5) return { grade: "D", caps: f.rep ? ["repeated", "many_bad"] : ["many_bad"] };
   // Our checks can't hear fluency, pronunciation or how natural the talk was, so the estimate never goes above B
   // (Merit overall at most). Distinction needs things only a person can judge.
   let g = "B";
   const cap = (to, why) => { if (to > g) g = to; caps.push(why); };
   const kinds = Object.keys(f.used).length, nIss = f.issues.reduce((n, x) => n + x.rules.length, 0);
+  if (f.rep) caps.push("repeated");
   if (share >= 1 / 3) cap("C", "some_bad");
   if (!f.asked) cap("C", "no_question");
   if (kinds < 2) cap("C", "little_language");
@@ -218,11 +265,10 @@ export function estimate(f) {
 
   return { grade: g, caps };
 }
-const awardOf = (a, b) => { const k = [a, b].sort().join(""); return k === "DD" ? "Fail" : /^A[AB]$/.test(k) ? "Distinction" : /^(AC|BB|BC)$/.test(k) ? "Merit" : "Pass"; };
 
 const CAPWORD = {
-  en: { few_ok: "try to answer each question the examiner asks.", many_bad: "try to answer each question the examiner asks.", some_bad: "make sure each answer matches the question.", no_question: "ask the examiner one question in this part.", little_language: "try a past or future sentence, or a reason with because.", short: "say a bit more, with a reason or an example.", mistakes: "look at the corrections below.", some_language: "try a wider mix of tenses.", shortish: "add a reason or an example." },
-  zh: { few_ok: "試下逐條答考官嘅問題。", many_bad: "試下逐條答考官嘅問題。", some_bad: "留意每個答案都要答返條問題。", no_question: "呢部分問考官一條問題。", little_language: "試下用過去式、將來式，或者用 because 講原因。", short: "講多少少，加原因或者例子。", mistakes: "睇下面嘅改正。", some_language: "試下用多啲唔同嘅時態。", shortish: "加原因或者例子。" },
+  en: { repeated: "give a new answer to each question, not the same one again.", few_ok: "try to answer each question the examiner asks.", many_bad: "try to answer each question the examiner asks.", some_bad: "make sure each answer matches the question.", no_question: "ask the examiner one question in this part.", little_language: "try a past or future sentence, or a reason with because.", short: "say a bit more, with a reason or an example.", mistakes: "look at the corrections below.", some_language: "try a wider mix of tenses.", shortish: "add a reason or an example." },
+  zh: { repeated: "每條問題都要俾新嘅答案，唔好重複同一個答案。", few_ok: "試下逐條答考官嘅問題。", many_bad: "試下逐條答考官嘅問題。", some_bad: "留意每個答案都要答返條問題。", no_question: "呢部分問考官一條問題。", little_language: "試下用過去式、將來式，或者用 because 講原因。", short: "講多少少，加原因或者例子。", mistakes: "睇下面嘅改正。", some_language: "試下用多啲唔同嘅時態。", shortish: "加原因或者例子。" },
 };
 
 // b = the page's report request (history, pairs, lang, complete, points, asked, point_ids...). Returns the report shape the page shows.
@@ -249,12 +295,12 @@ export function codeReport(b, opt = {}) {
     const bySent = new Map();
     for (const [k, s] of Object.entries(f.used)) bySent.set(s, (bySent.get(s) || []).concat(L.used[k]));
     const u = [...bySent.entries()].slice(0, 2);
-    if (u.length) out.push((zh ? "用得好：" : "Good use of ") + u.map(([s, ks]) => `${ks.join(zh ? "、" : " and ")} ${q(qclip(s, 70))}`).join(zh ? "；" : "; ") + (zh ? "。" : "."));
+    if (u.length) out.push((zh ? "用得好：" : "Good use of ") + u.map(([s, ks]) => `${ks.join(zh ? "、" : " and ")} ${q(qclip(s, 70).replace(/[.!?]$/, ""))}`).join(zh ? "；" : "; ") + (zh ? "。" : "."));
     const c = [...new Set(e.caps)].filter((k) => !(k === "mistakes" && !f.issues.length)).map((k) => CW[k]).filter(Boolean).slice(0, 2);
-    if (c.length) out.push((zh ? "下次：" : "Next time: ") + c.join(zh ? "" : " "));
+    if (c.length) out.push((zh ? "下次：" : "Next time: ") + c.map((x, i) => (i && !zh ? x[0].toUpperCase() + x.slice(1) : x)).join(zh ? "" : " "));
     return out.join(" ");
   };
-  const phaseOut = (i) => ({ grade: est[i].grade, why_zh: why(facts[i], est[i], i + 1), flags: [...new Set([facts[i].issues.length ? "G" : "", !facts[i].asked || est[i].caps.includes("some_bad") || est[i].caps.includes("many_bad") || est[i].caps.includes("few_ok") ? "CS" : ""].filter(Boolean))] });
+  const phaseOut = (i) => ({ grade: "", why_zh: why(facts[i], est[i], i + 1), flags: [...new Set([facts[i].issues.length ? "G" : "", !facts[i].asked || est[i].caps.includes("some_bad") || est[i].caps.includes("many_bad") || est[i].caps.includes("few_ok") ? "CS" : ""].filter(Boolean))] });
 
   // One correction per sentence (all rules for that sentence together), never the same sentence twice.
   const seen = new Set(), corrections = [], fixesBy = new Map();
@@ -287,13 +333,14 @@ export function codeReport(b, opt = {}) {
     used: { topic: facts[0].used, conversation: facts[1].used },
   };
   const top = fixesTop[0];
-  // Said once, here: what the estimate is, and that only the mistakes we can check are listed (coordinator 26 Dec 18:34).
+  // No grade and no predicted award (Jamie 26 Dec 19:01): our checks read the words only. They can't hear pronunciation or
+  // fluency, so they can't say how the real examiner would grade this, or whether the learner is ready to book.
+  // What the report can show honestly: what went well, what to work on, and the mistakes our rules can prove.
   const scope = zh ? "我哋只檢查常見嘅文法錯誤，所以冇列出嚟唔代表全部啱晒。" : "We only check common grammar mistakes, so others may not be listed.";
+  const noGrade = zh ? "我哋只睇你講嘅字，聽唔到發音同流利程度，所以呢份回饋唔俾成績，亦唔話你準備好報考未。" : "We only read your words and can't hear your pronunciation or fluency, so this feedback gives no grade and doesn't say whether you're ready to book.";
   const next = top ? (zh ? `下一步：${top.title_zh}。` : ` Next: ${top.title_zh}.`) : "";
-  // The result screen already says "practice, not an official result" and "not a full mock": not repeated here.
-  if (incomplete) r.summary_zh = zh ? `${scope}${next}` : `${scope}${next}`;
-  else r.summary_zh = zh ? `我哋聽唔到流利程度同發音，所以每部分最高係 B。${scope}${next}` : `We can't hear fluency or pronunciation, so each part goes up to B. ${scope}${next}`;
-  r.award = incomplete ? null : awardOf(r.topic.grade, r.conversation.grade);
-  r.complete = !incomplete; if (incomplete) r.status = "incomplete";
+  r.summary_zh = incomplete ? `${scope}${next}` : (zh ? `${noGrade}${scope}${next}` : `${noGrade} ${scope}${next}`);
+  r.award = null;
+  r.complete = !incomplete; r.status = incomplete ? "incomplete" : "practice";
   return r;
 }

@@ -189,7 +189,9 @@ export async function examinerTurn(env, user, b, paid) {
   if (theyAsked) lines.push("", `THE CANDIDATE JUST ASKED YOU A QUESTION: "${clip(last, 200)}". Start "own" with a short, direct answer to it (at most 12 words, an ordinary personal answer), then ask ONE simple question. Action "answered_question".`);
   const cfg = (await aiConfig(env))[paid ? "paid" : "free"].turn;
   const SYS = paid ? TURN_SYSTEM : TURN_SYSTEM_LITE, SCH = paid ? TURN_SCHEMA : TURN_SCHEMA_LITE;
-  let out = await aiChain(env, cfg, paid, "turn", b._mk || null, SYS, lines.join("\n"), SCH, paid ? 600 : 200, "low");
+  let out = cleanTurn(await aiChain(env, cfg, paid, "turn", b._mk || null, SYS, lines.join("\n"), SCH, paid ? 600 : 300, "low"));
+  // A reply in the wrong shape (the free AI's "object" mode doesn't enforce the schema) is never spoken as it is.
+  if (!out) out = safeTurn({}, b, hist, theyAsked, last);
   // Checked in code, not only by instruction: an ignored question, or a question already asked in other words, gets ONE retry.
   // The FINAL composed line is checked (Jamie 09:05: "own" + planned line could make two questions).
   out = fixRepeated(out, b, hist, last);
@@ -201,6 +203,21 @@ export async function examinerTurn(env, user, b, paid) {
     out = again && !turnProblem(again, b, hist, theyAsked, last) ? again : safeTurn(again || out, b, hist, theyAsked, last);
   }
   return composeSay(out, b, hist);
+}
+
+// The model's turn, checked in code (Jamie 26 Dec 19:01): the right types and known values, and no cut-off or leaked text
+// in what the examiner says. A cut-off "own" keeps only its complete sentences. Anything else unusable -> null (safe fallback).
+const ACTIONS = new Set(["follow_up", "next_question", "redirect", "repeat", "warn", "answered_question", "end_phase", "end_exam"]);
+const LEAK = /[{}\[\]<>"]|\bnote\b\s*:|here is|json|\bown\b\s*:|\baction\b\s*:/i;
+export function cleanTurn(out) {
+  if (!out || typeof out !== "object" || Array.isArray(out)) return null;
+  if (typeof out.action !== "string" || !ACTIONS.has(out.action)) return null;
+  for (const k of ["own", "line", "open", "relevance"]) if (out[k] != null && typeof out[k] !== "string") return null;
+  if (out.line != null && !/^(planned|last|none|c3|[foc]\d{1,2})$/.test(out.line)) return null;
+  let own = String(out.own || "").replace(/\s+/g, " ").trim();
+  if (LEAK.test(own)) own = "";
+  if (own && !/[.!?]$/.test(own)) { const m = own.match(/^.*[.!?](?=\s|$)/); own = m ? m[0].trim() : ""; }
+  return { ...out, own };
 }
 
 // "repeated" is checked in code (test 2, 26 Dec: both models called a plain first answer "repeated"): it stands only when
@@ -250,19 +267,8 @@ export function safeTurn(out, b, hist, theyAsked, last) {
   if (q.length && !repeatOf(q[0], asked) && !planOk) return { ...out, own: (ownNew + " " + q[0]).trim(), line: "none", action: theyAsked ? "answered_question" : out.action };
   return { ...out, own: ownNew, line: planOk ? "planned" : "f32", action: theyAsked ? "answered_question" : out.action };
 }
-// A short, neutral examiner answer, by the kind of question (only used when the AI failed twice).
-export function quickAnswer(t) {
-  const s = String(t || "").toLowerCase();
-  const m = s.match(/\b(do|did|are|have|can|would|is|were) you\b/);
-  if (m && !/\b(what|where|which|who|how|why|when)\b/.test(s.slice(0, s.indexOf(m[0])))) return { do: "Yes, I do, actually.", did: "Yes, I did.", are: "Yes, I am.", have: "Yes, I have.", can: "Yes, I can.", would: "Yes, I think I would.", is: "Yes, I think so.", were: "Yes, I was." }[m[1]];
-  if (/\b(and you|what about you|how about you)\b/.test(s)) return "I'm much the same, actually.";
-  return "Good question. For me, it really depends.";
-}
-// Does the non-question part of "own" answer the learner? It needs a personal answer word ("I", "my", "yes", "no"...).
-export function answersQuestion(own, last) {
-  const plain = String(own || "").split(/(?<=[.!?])\s+/).filter((x) => !/\?/.test(x)).join(" ");
-  return /\b(i|i'm|i've|i'd|i'll|my|me|mine|yes|yeah|no|not really|personally|for me|we|our)\b/i.test(plain);
-}
+export { quickAnswer, answersQuestion } from "./lines.js";
+import { quickAnswer, answersQuestion } from "./lines.js";
 
 // A question from the learner (speech recognition often drops the "?").
 export function learnerAsked(t) {

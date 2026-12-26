@@ -2,6 +2,7 @@
 // tests 1-4 (education/b1/review/2026-12-26-retest/ai-sample.json); the lesson sentences check that correct English is never "corrected".
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { codeReport, findIssues, languageUsed } from "../src/codereport.js";
 
 const H = (arr) => arr.map(([r, p, t]) => ({ r, p, t }));
@@ -21,13 +22,16 @@ const full = {
     { part: 2, q: "What will you do for the next one?", a: "I will cook dumplings with my family.", rel: "on_topic" }],
 };
 
-test("code report: the learner's real mistake gets one correct fix, the learner's question is seen, never above Merit", () => {
+test("code report: the learner's real mistake gets one correct fix, the learner's question is seen, no grade and no award", () => {
   const r = codeReport(full);
   assert.equal(r.source, "code");
   assert.deepEqual(r.corrections.map((c) => c.better), ["I went there yesterday with my friend and we ate a lot of food."]);
   assert.match(r.conversation.why_zh, /asked the examiner a question/); // Groq said the learner didn't (test 4)
-  assert.ok(/^[BCD]$/.test(r.topic.grade) && /^[BCD]$/.test(r.conversation.grade));
-  assert.equal(r.award, "Merit"); assert.equal(r.complete, true);
+  // Words alone can't show pronunciation or fluency: no grade, no predicted award, never "ready" (Jamie 26 Dec 19:01).
+  assert.equal(r.topic.grade, ""); assert.equal(r.conversation.grade, "");
+  assert.equal(r.award, null); assert.equal(r.complete, true); assert.equal(r.status, "practice");
+  assert.match(r.summary_zh, /gives no grade and doesn't say whether you're ready to book/);
+  assert.ok(!/\b(merit|distinction|pass|ready to book\.)/i.test(JSON.stringify(r).replace(/whether you're ready to book/g, "")));
   assert.match(r.summary_zh, /only check common grammar mistakes/);
   // every quoted sentence is the learner's own words
   const own = full.history.filter((h) => h.r === "c").map((h) => h.t).join(" ");
@@ -41,7 +45,7 @@ test("code report: Chinese learner gets every learner line in Chinese; incomplet
   for (const t of [r.topic.why_zh, r.conversation.why_zh, r.summary_zh, ...r.corrections.map((c) => c.why_zh), ...r.fixes.map((f) => f.title_zh + f.how_zh)]) assert.match(t, /[\u4e00-\u9fff]/);
   const weak = codeReport({ lang: "en", early: true, complete: false, history: H([["e", 1, "Why did you start cooking?"], ["c", 1, "Yes."], ["c", 1, "Banana banana purple Tuesday."], ["c", 1, "Because hungry."], ["c", 1, "Rice."]]),
     pairs: [{ part: 1, q: "Why did you start cooking?", a: "Yes.", rel: "no_answer" }, { part: 1, q: "Can you tell me more?", a: "Banana banana purple Tuesday.", rel: "nonsense" }, { part: 1, q: "Why did you start cooking?", a: "Because hungry.", rel: "on_topic" }, { part: 1, q: "What's your favourite dish?", a: "Rice.", rel: "on_topic" }] });
-  assert.equal(weak.award, null); assert.equal(weak.status, "incomplete"); assert.equal(weak.topic.grade, "D");
+  assert.equal(weak.award, null); assert.equal(weak.status, "incomplete"); assert.equal(weak.topic.grade, "");
   assert.match(weak.conversation.why_zh, /didn't reach this part/);
   assert.ok(!/estimate/.test(weak.summary_zh)); assert.match(weak.fixes[0].title_zh, /Answer the question/);
   assert.ok(weak.fixes.some((f) => /Because hungry/.test(f.how_zh)), "a mistake with no safe correction is quoted in its fix");
@@ -57,4 +61,39 @@ test("code report: rules fix only real mistakes (typical B1 mistakes caught, cor
   for (const ok of ["My mum died last month and I feel very sad.", "Last year I started a new job and I enjoy it.", "Did he go to the party?", "I usually go to work by bus.", "I've been here since 2022.", "Yesterday I didn't go to work.", "Many people go to the festival.", "I have two children and they go to school nearby."])
     assert.deepEqual(findIssues(ok), [], ok);
   assert.ok(!("future" in languageUsed(["I'm going to the shop."])));
+});
+
+// Jamie 26 Dec 19:01: a wrong correction is worse than a missed one. 187 correct spoken sentences, written to catch the
+// patterns each rule could misread (frequency "for two days a week", plans "for 2027", "He and she work", "Because I cook",
+// "I saw him go", past mixed with now). Offline the rules were also run on 33,182 sentences of edited published English
+// (Brown corpus, not committed): the only hits were the non-standard "He don't care".
+test("code report: no correct sentence is ever corrected (spoken fixture)", () => {
+  const S = readFileSync(new URL("./fixtures/spoken-correct.txt", import.meta.url), "utf8").split("\n").map((x) => x.trim()).filter(Boolean);
+  assert.ok(S.length >= 180);
+  const wrong = S.map((s) => [s, findIssues(s)]).filter(([, i]) => i.length).map(([s, i]) => s + " => " + i.map((x) => x.better || x.rules).join(" | "));
+  assert.deepEqual(wrong, []);
+});
+test("code report: typical mistakes still get the right fix", () => {
+  const fix = (s) => (findIssues(s)[0] || {}).better;
+  const cases = {
+    "Yesterday I go to the park with my children.": "Yesterday I went to the park with my children.",
+    "Last weekend I go to the park and we have a picnic.": "Last weekend I went to the park and we had a picnic.",
+    "I live in the UK for five years.": "I've lived in the UK for five years.",
+    "I work at the hospital since 2021.": "I've worked at the hospital since 2021.",
+    "I've lived in the UK for 2019.": "I've lived in the UK since 2019.",
+    "My husband have a car.": "My husband has a car.",
+    "My son like football.": "My son likes football.",
+    "It make me happy.": "It makes me happy.",
+    "Did you saw the match?": "Did you see the match?",
+    "There is many traffic in the morning.": "There is a lot of traffic in the morning.",
+  };
+  for (const [a, b] of Object.entries(cases)) assert.equal(fix(a), b, a);
+  assert.deepEqual(findIssues("Because tired.").map((x) => x.rules[0]), ["because_verb"]);
+});
+test("code report: the same answer again doesn't count as answering", () => {
+  const A = "I like cooking because it is relaxing and I cook every day.";
+  const pairs = [1, 1, 1, 2, 2, 2].map((p, i) => ({ part: p, q: "Question " + i + "?", a: A, rel: "on_topic" }));
+  const r = codeReport({ lang: "en", complete: true, pairs, history: pairs.flatMap((x) => [{ r: "e", p: x.part, t: x.q }, { r: "c", p: x.part, t: x.a }]) });
+  assert.match(r.topic.why_zh, /You answered 1 of 3 questions/); assert.match(r.topic.why_zh, /not the same one again/);
+  assert.match(r.conversation.why_zh, /You answered 0 of 3/);
 });
