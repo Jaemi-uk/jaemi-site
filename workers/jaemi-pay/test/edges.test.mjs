@@ -135,3 +135,48 @@ test("a mock our service failed, then left without a cancel, is given back by th
   assert.equal(L.peek({ key: "pass:mf1:" + sha256hex(s.mock_pass) }).n, 0, "its pass ended");
   assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, 1, "only once");
 });
+
+// Jamie 26 Dec 22:01: healthy dialogue, voice-only failure (Azure 502, or the voice allowance used up), no cancel, re-entry
+// after 5 minutes: exactly one attempt back, voice + AI reservations released, never twice, a completed result never revoked.
+async function voiceFailCase(how, finish) {
+  const { makeEnv: mk3, caller, token } = await import("./harness.mjs");
+  const { sha256hex } = await import("../src/sha256.js");
+  const uid = "vf-" + how + (finish ? "-done" : "");
+  const env = mk3(), call = caller(env), t = await token(uid, uid + "@example.com"), ip = { "cf-connecting-ip": "198.51.100.72" };
+  const L = env._ledger.inst; L.grant({ uid, courses: ["b1"], actor: "t" }); env.FREE_ONLY_COURSES = "b1";
+  env.AZURE_SPEECH_KEY = "az-test"; env.TTS_RETRY_MS = "0"; env.TTS_RETRY_PACE_MS = "0";
+  const s = (await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: ip })).body; assert.ok(s.mock_pass, JSON.stringify(s));
+  if (how === "used-up") { env.TTS_CHARS_PER_MONTH = "1"; env.VOICE_RESERVE_CHARS = "0"; L.run("DELETE FROM counters WHERE k LIKE 'vres%'"); }
+  assert.equal(s.mocks_left_today, 0);
+  const h = { ...ip, "x-jaemi-mock-pass": s.mock_pass }, mk = (await import("../src/guard.js")).mockKeyOf(s.mock_pass);
+  const real = globalThis.fetch, azure = [];
+  globalThis.fetch = async (url, init) => { if (/tts\.speech\.microsoft\.com/.test(String(url))) { azure.push(1); return new Response("bad gateway", { status: 502 }); } return real(url, init); };
+  try {
+    for (const said of ["I like cooking because it is quick", "I usually cook pasta at the weekend", "My mother taught me when I was young", "I would like to learn Thai food"]) {
+      const r = await call("POST", "/v1/examiner/turn", { auth: t, json: { said, phase: 1 }, headers: h });
+      assert.equal(r.status, 200, "healthy dialogue: " + JSON.stringify(r.body));
+    }
+    const v = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Thank you. Now let's talk about your hobby.", voice: "m" }, headers: h });
+    assert.ok(v.status >= 400, "voice failed: " + v.status);
+    if (how === "used-up") assert.equal(azure.length, 0, "used-up allowance never calls Azure");
+    assert.ok(L.peek({ key: "mvx:" + mk }).n > 0);
+    if (finish) { const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { hist: [], phase: 2 }, headers: h }); assert.equal(rep.status, 200, "report"); assert.equal(rep.body.mock_given_back, true, "given back once, at the report, report kept"); }
+  } finally { globalThis.fetch = real; }
+  // tab closed, no cancel. At once: still counted (unless the report already gave it back)
+  assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, finish ? 1 : 0);
+  L.run("UPDATE mock_fail SET t = t - 400000");
+  const back = 1;
+  for (let i = 0; i < 3; i++) assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, back, "status " + i);
+  assert.equal(L.one("SELECT COUNT(*) AS n FROM mock_fail").n, 0, "queue emptied");
+  const d = new Date().toISOString().slice(0, 10);
+  assert.equal(L.peek({ key: `mock:mon:${uid}:${d.slice(0, 7)}` }).n, 0, "given back exactly once (month count 0, not below)");
+  if (finish) assert.ok(L.peek({ key: "mr:" + mk }).n > 0, "the result stands");
+  if (!finish) {
+    assert.equal(L.peek({ key: "pass:" + uid + ":" + sha256hex(s.mock_pass) }).n, 0, "pass ended");
+    assert.ok(L.peek({ key: "mend:" + mk }).n > 0, "AI units released");
+    assert.ok(L.peek({ key: "vend:" + mk }).n > 0, "voice released");
+  }
+}
+test("voice-only failure (Azure 502), tab closed, no cancel: one attempt back after 5 quiet minutes, never twice", () => voiceFailCase("502"));
+test("voice allowance used up, tab closed, no cancel: one attempt back after 5 quiet minutes, never twice", () => voiceFailCase("used-up"));
+test("voice failed but the mock got its result: nothing given back, the result stands", () => voiceFailCase("502", true));

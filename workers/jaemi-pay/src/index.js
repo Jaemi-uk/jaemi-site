@@ -176,6 +176,7 @@ async function route(req, env, url, ctx) {
     const b = await body(req);
     try {
       b._mk = mockKey(req);
+      if (b._mk) b._passKey = "pass:" + user.uid + ":" + sha256hex(req.headers.get("x-jaemi-mock-pass") || ""); // for the give-back if the voice fails
       if (b._mk) await ledger(env).touchRun({ mk: b._mk }).catch(() => {});
       if (p === "/v1/mock/tts") return await mockTts(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid");
       return json(await simliSession(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));

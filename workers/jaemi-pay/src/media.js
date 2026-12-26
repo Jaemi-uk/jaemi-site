@@ -103,7 +103,9 @@ export async function mockTts(env, user, b, paid) {
   const needDay = Math.max(0, n - use), needAll = Math.max(0, billed - use);
   const me = user && needDay ? await L.take({ key: `tts:${user.uid}:${td}`, amount: needDay, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
   // A voice that failed during a mock is remembered for that mock (mvx): it then can't end the money-back promise.
-  const silent = async () => { if (b._mk) await L.take({ key: "mvx:" + b._mk, limit: 1, ttl_s: 86400 }).catch(() => {}); };
+  // ...and queued like an examiner/report failure, so a mock left after a voice failure (tab closed, no cancel) is given
+  // back by the learner's next mock status/start once quiet for 5 minutes (Jamie 26 Dec 22:01).
+  const silent = async () => { if (b._mk) { await L.take({ key: "mvx:" + b._mk, limit: 1, ttl_s: 86400 }).catch(() => {}); if (user) await L.noteMockFail({ mk: b._mk, uid: user.uid, passKey: b._passKey }).catch(() => {}); } };
   const putBack = async () => { if (use > 0) await L.unuseVoice({ mk: b._mk, chars: use, uid: user && user.uid, day: td }); if (user && needDay && me.ok) await L.give({ key: `tts:${user.uid}:${td}`, amount: needDay }); };
   if (!me.ok) { await putBack(); await silent(); throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up."); }
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
