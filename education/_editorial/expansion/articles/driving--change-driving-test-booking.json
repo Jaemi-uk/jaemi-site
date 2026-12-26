@@ -9,7 +9,7 @@
     "Scotland"
   ],
   "goal": "Make an informed change and verify the replacement booking",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "sources": [
     {
       "id": "driving.change",
@@ -62,7 +62,7 @@
         },
         {
           "q": "Is there a DVSA cancellation waiting list?",
-          "a": "No. Earlier slots can appear when someone changes or cancels; you must check availability through the official service."
+          "a": "Not at most test centres. A few limited-opening centres may offer an on-hold option if the booking service shows it. Otherwise earlier slots appear when someone changes or cancels, or DVSA adds examiner time, so check through the official service."
         },
         {
           "q": "Should I cancel my old booking before searching?",
@@ -109,7 +109,7 @@
         },
         {
           "q": "DVSA有冇取消位候補名單？",
-          "a": "冇。其他人改期或者取消時可能放返早啲嘅位，要用官方服務查。"
+          "a": "大部分考場冇。部分並非每日開放嘅考場可能有 on hold（暫候安排）選項，以官方報名系統顯示為準。其他情況就要等有人改期、取消或者 DVSA 加考官時放返早啲嘅位，用官方服務查。"
         },
         {
           "q": "係咪要先取消舊考期，先睇到其他位？",

@@ -877,8 +877,8 @@
     },
     "driving.gb.release": {
       "value": {
-        "en": "New appointments are released at 6am on Mondays, up to 24 weeks ahead. Earlier appointments can reappear whenever another learner changes or cancels; there is no cancellation waiting list.",
-        "zh": "新考期會喺星期一朝早6點放出，最遠去到24星期後；其他考生改期或取消時，較早考期亦可能隨時出現。官方冇取消考期候補名單。"
+        "en": "DVSA releases a new week of appointments at 6am every Monday, including bank holidays; those appointments are 24 weeks ahead. Earlier slots are not part of the Monday release: they appear when someone cancels or changes a test, or when DVSA adds examiner time. Most test centres have no waiting or cancellation list. A few limited-opening centres may offer an on-hold option if shown in the booking service.",
+        "zh": "DVSA 每個星期一朝早6點（銀行假期都照樣）放出新一個星期嘅考期，日子係24星期後。較早嘅考期唔係星期一放，而係有人取消或改期、或者 DVSA 加考官時出現。大部分考場冇候補或取消考期名單。部分並非每日開放嘅考場可能有 on hold（暫候安排）選項，以官方報名系統實際顯示為準。"
       },
       "jurisdiction": [
         "England",
@@ -886,14 +886,14 @@
         "Scotland"
       ],
       "applicability": "Great Britain: car practical driving tests",
-      "verified_on": "2026-12-19",
+      "verified_on": "2026-12-24",
       "source": {
-        "id": "driving.book",
-        "title": "Book your driving test",
-        "url": "https://www.gov.uk/book-driving-test",
+        "id": "driving.release",
+        "title": "Driving test appointments: release dates and finding earlier tests",
+        "url": "https://www.gov.uk/guidance/driving-test-appointments-release-dates-and-finding-earlier-tests",
         "authority": "DVSA",
-        "checked_on": "2026-12-19",
-        "locator": "Who can book; Before you start"
+        "checked_on": "2026-12-24",
+        "locator": "Updated 21 December 2026: Monday 6am releases; earlier tests; waiting lists"
       }
     },
     "driving.gb.residence": {
