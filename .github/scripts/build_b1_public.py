@@ -37,7 +37,7 @@ TEXT = {
     },
     "zh": {
         "title": "英國 B1 英語口試課程（Trinity GESE Grade 5）| Jaemi Education",
-        "desc": "準備 Trinity GESE Grade 5（B1）英語口試：用咪開口練習，12 課短課逐題即刻評分，再加 AI 考官模擬試，話你知合唔合格同點改善。第 1、2 課免費。",
+        "desc": "準備 Trinity GESE Grade 5（B1）英語口試：用咪開口練習，12 課短課逐題即刻評分，再加 AI 考官模擬試，提供練習評估同改善建議。第 1、2 課免費。",
         "crumb": ("英國 B1 口試", "英國 B1"),
         "exit": "✕ 離開",
     },
@@ -69,7 +69,7 @@ def summary(lang, ls):
 <h2>How each question works</h2>
 <p>You see what the question means, answer choices from easy to top score with examples you can listen to, and a sentence pattern with useful words. Then you say your answer and get a score at once. If now is not a good time to speak, you can listen first and come back to say it later.</p>
 <h2>AI examiner mock test</h2>
-<p>When you are ready, take a full mock test with an AI examiner. At the end you get a grade from A to D for each part, like the real test, whether you would pass, and what to work on next.</p>
+<p>When you are ready, take a full mock test with an AI examiner. At the end you get a grade from A to D for each part, like the real test, an estimate of how you are doing, and what to work on next.</p>
 <h2>Free to start</h2>
 <p>Lessons 1 and 2 are free for everyone. For a limited time, the first 20 learners can get the full course free: no card and nothing to pay. You just sign in, or create a free Jaemi account, to keep your place and progress.</p>
 <p>The course works on a phone, tablet or computer with a microphone, in a recent version of Chrome, Edge or Safari.</p>
@@ -90,7 +90,7 @@ def summary(lang, ls):
 <h2>每條問題點練</h2>
 <p>你會睇到問題嘅意思、由淺到深嘅答案選擇（有中文解釋，可以聽示範），同埋句式同有用詞語。然後你開口答，即刻有分。如果暫時唔方便講，可以先聽，遲啲返嚟講埋。</p>
 <h2>AI 考官模擬試</h2>
-<p>準備好就可以做完整嘅 AI 考官模擬試。做完會有每部分 A 至 D 嘅等級（同真考試一樣）、話你知合唔合格，同埋下一步要練咩。</p>
+<p>準備好就可以做完整嘅 AI 考官模擬試。做完會有每部分 A 至 D 嘅等級（同真考試一樣）、練習用嘅成績估算，同埋下一步要練咩。</p>
 <h2>免費開始</h2>
 <p>第 1、2 課人人免費。限時：頭 20 位學員可以免費攞成個課程，唔使俾卡，唔使付款。只要登入或者免費開個 Jaemi 帳戶，用嚟保留你嘅名額同進度。</p>
 <p>手機、平板或者電腦都用得，要有咪，用新版 Chrome、Edge 或者 Safari。</p>

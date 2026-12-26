@@ -611,6 +611,136 @@ window.LESSONS = [
   "own": [
    {
     "who": "f",
+    "uk": {
+     "q": "How long have you lived in your town, and why do you live there?",
+     "zh": "你喺而家住嘅地方住咗幾耐？點解住喺度？",
+     "model": "I've lived in Leeds all my life. I live here because my family and friends are here.",
+     "pat": "I've lived in my town for ___. I live there because ___.",
+     "slots": [
+      {
+       "k": "for",
+       "to": "time",
+       "pre": "for ",
+       "t": "I've lived in my town for ___.",
+       "zh": "for（一段時間）",
+       "en": "for + how long",
+       "w": [
+        [
+         "six months",
+         "六個月"
+        ],
+        [
+         "two years",
+         "兩年"
+        ],
+        [
+         "five years",
+         "五年"
+        ],
+        [
+         "a long time",
+         "好耐"
+        ]
+       ]
+      },
+      {
+       "k": "since",
+       "to": "time",
+       "pre": "since ",
+       "t": "I've lived in my town since ___.",
+       "zh": "since（由幾時開始）",
+       "en": "since + when it started",
+       "w": [
+        [
+         "2021",
+         "2021 年"
+        ],
+        [
+         "last year",
+         "舊年"
+        ]
+       ]
+      },
+      {
+       "k": "why",
+       "to": "why",
+       "t": "I came here ___.",
+       "zh": "點解嚟",
+       "en": "why you came",
+       "w": [
+        [
+         "to work",
+         "嚟工作"
+        ],
+        [
+         "to study",
+         "嚟讀書"
+        ],
+        [
+         "to join my family",
+         "同屋企人團聚"
+        ],
+        [
+         "for a safer life",
+         "想生活安全啲"
+        ],
+        [
+         "for my children's future",
+         "為咗仔女嘅將來"
+        ]
+       ]
+      }
+     ],
+     "build": {
+      "t": "I've lived in my town {time}. I came here {why}.",
+      "def": {
+       "time": "for two years",
+       "why": "to work"
+      }
+     },
+     "words": {
+      "t": "I've lived here for ten years. I live here ___.",
+      "w": [
+       [
+        "because my family is here",
+        "因為屋企人喺度"
+       ],
+       [
+        "because I work here",
+        "因為我喺度做嘢"
+       ],
+       [
+        "because I grew up here",
+        "因為我喺度長大"
+       ],
+       [
+        "because it's quiet",
+        "因為呢度靜"
+       ],
+       [
+        "because it's near the sea",
+        "因為近海"
+       ]
+      ]
+     },
+     "samples": [
+      {
+       "lv": 1,
+       "en": "I've lived in my town for six years. I live here because I work here.",
+       "zh": "我喺而家住嘅地方住咗六年。我住喺度因為我喺度做嘢。"
+      },
+      {
+       "lv": 2,
+       "en": "I've lived here since 2015. I moved here because my wife got a job here.",
+       "zh": "我由 2015 年開始住喺度。我搬嚟係因為我太太喺度搵到工。"
+      },
+      {
+       "lv": 3,
+       "en": "I've lived in Leeds all my life. I live here because my family and friends are here.",
+       "zh": "我一出世就住喺 Leeds。我住喺度因為我屋企人同朋友都喺度。"
+      }
+     ]
+    },
     "q": "How long have you lived in the UK, and why did you come here?",
     "zh": "你喺英國住咗幾耐？點解嚟？",
     "model": "I've lived in the UK for five years. I came here because I wanted a better future for my children.",
@@ -744,6 +874,53 @@ window.LESSONS = [
    },
    {
     "who": "m",
+    "uk": {
+     "q": "What have you learned since you left school?",
+     "zh": "離開學校之後你學識咗啲咩？",
+     "model": "I've learned to drive. I've also made some good friends at work.",
+     "words": {
+      "t": "I've learned to ___.",
+      "w": [
+       [
+        "drive",
+        "揸車"
+       ],
+       [
+        "cook new dishes",
+        "煮新嘅餸"
+       ],
+       [
+        "swim",
+        "游水"
+       ],
+       [
+        "speak more English",
+        "講多啲英文"
+       ],
+       [
+        "make new friends",
+        "識新朋友"
+       ]
+      ]
+     },
+     "samples": [
+      {
+       "lv": 1,
+       "en": "I've learned to cook new dishes.",
+       "zh": "我學識咗煮新嘅餸。"
+      },
+      {
+       "lv": 2,
+       "en": "I've learned to drive, and I've made some new friends.",
+       "zh": "我學識咗揸車，亦都識咗啲新朋友。"
+      },
+      {
+       "lv": 3,
+       "en": "I've learned to drive. I've also made some good friends at work.",
+       "zh": "我學識咗揸車。我喺公司亦都識咗幾個好朋友。"
+      }
+     ]
+    },
     "q": "What have you learned since you moved here?",
     "zh": "你搬嚟之後學識咗啲咩？",
     "model": "I've learned to use the buses and trains. I've also made some good friends at work.",
@@ -795,6 +972,53 @@ window.LESSONS = [
    },
    {
     "who": "f",
+    "uk": {
+     "q": "Have you ever tried food from another country?",
+     "zh": "你有冇試過其他國家嘅嘢食？",
+     "model": "Yes, I have. I've tried Indian food many times. I like it because it's spicy and full of flavour.",
+     "words": {
+      "t": "Yes, I have. I've tried ___.",
+      "w": [
+       [
+        "Indian food",
+        "印度菜"
+       ],
+       [
+        "Thai food",
+        "泰國菜"
+       ],
+       [
+        "Polish food",
+        "波蘭菜"
+       ],
+       [
+        "Jamaican food",
+        "牙買加菜"
+       ],
+       [
+        "Italian food",
+        "意大利菜"
+       ]
+      ]
+     },
+     "samples": [
+      {
+       "lv": 1,
+       "en": "Yes, I have. I like Italian food.",
+       "zh": "有呀，我鍾意意大利菜。"
+      },
+      {
+       "lv": 2,
+       "en": "Yes, I have. I've tried Thai food. It was delicious.",
+       "zh": "有呀，我試過泰國菜，好好食。"
+      },
+      {
+       "lv": 3,
+       "en": "Yes, I have. I've tried Indian food many times. I like it because it's spicy and full of flavour.",
+       "zh": "有呀，我食過好多次印度菜。我鍾意因為佢夠辣又好有味道。"
+      }
+     ]
+    },
     "q": "Have you ever tried any British food?",
     "zh": "你有冇試過英國嘢食？",
     "model": "Yes, I have. I've tried fish and chips many times. I like it because it's simple and hot.",
@@ -1054,6 +1278,71 @@ window.LESSONS = [
    },
    {
     "who": "f",
+    "uk": {
+     "q": "When did you leave school?",
+     "qzh": "你幾時離開學校㗎？",
+     "tip": "leave 嘅過去式係 <b>left</b>。用 <b>in + 年份</b>。",
+     "tip_en": "The past of leave is <b>left</b>. Use <b>in + year</b>.",
+     "pat": "I left school in ___.",
+     "patzh": "I left school，再講年份。",
+     "patzh_en": "Say I left school, then the year.",
+     "slots": [
+      {
+       "k": "when",
+       "t": "I left school in ___.",
+       "zh": "年份",
+       "en": "year",
+       "w": [
+        [
+         "2008",
+         "2008 年"
+        ],
+        [
+         "2012",
+         "2012 年"
+        ],
+        [
+         "2015",
+         "2015 年"
+        ],
+        [
+         "June 2019",
+         "2019 年六月"
+        ]
+       ]
+      }
+     ],
+     "choices": [
+      {
+       "lv": 1,
+       "en": "I left school in 2010.",
+       "zh": "我 2010 年離開學校。"
+      },
+      {
+       "lv": 1,
+       "en": "I left school ten years ago.",
+       "zh": "我十年前離開學校。"
+      },
+      {
+       "lv": 2,
+       "en": "I left school in 2015, and then I went to college.",
+       "zh": "我 2015 年離開學校，之後去咗讀大專。"
+      },
+      {
+       "lv": 3,
+       "en": "I left school in 2008 and started work in a shop, because I wanted to earn money.",
+       "zh": "我 2008 年離開學校，喺一間舖頭開始做嘢，因為想賺錢。"
+      },
+      {
+       "lv": 2,
+       "en": "I haven't left yet. I'm going to leave school next summer.",
+       "zh": "我仲未離開學校，我打算明年夏天畢業。",
+       "honest": true
+      }
+     ],
+     "ans": "I left school in {2010}.",
+     "zh": "leave → left"
+    },
     "q": "When did you come to the UK?",
     "qzh": "你幾時嚟英國㗎？",
     "tip": "come 嘅過去式係 <b>came</b>。用 <b>in + 年份</b>。",
@@ -1408,6 +1697,53 @@ window.LESSONS = [
    },
    {
     "who": "f",
+    "uk": {
+     "q": "Tell me about your first week at a new job or school.",
+     "zh": "講吓你喺新工或者新學校嘅第一個星期。",
+     "model": "My first week was difficult because everything was new. But my manager helped me and I met some nice people.",
+     "words": {
+      "t": "My first week was ___.",
+      "w": [
+       [
+        "difficult",
+        "好難"
+       ],
+       [
+        "exciting",
+        "好興奮"
+       ],
+       [
+        "very busy",
+        "好忙"
+       ],
+       [
+        "a bit lonely",
+        "有啲孤單"
+       ],
+       [
+        "tiring",
+        "好攰"
+       ]
+      ]
+     },
+     "samples": [
+      {
+       "lv": 1,
+       "en": "My first week was very busy.",
+       "zh": "我第一個星期好忙。"
+      },
+      {
+       "lv": 2,
+       "en": "My first week was exciting because everything was new.",
+       "zh": "我第一個星期好興奮，因為樣樣都好新鮮。"
+      },
+      {
+       "lv": 3,
+       "en": "My first week was difficult because everything was new. But my manager helped me and I met some nice people.",
+       "zh": "我第一個星期好難，因為樣樣都好新。不過我經理幫咗我，我亦識咗啲好好人。"
+      }
+     ]
+    },
     "q": "Tell me about your first week in the UK.",
     "zh": "講吓你嚟英國第一個星期。",
     "model": "My first week was difficult because it rained every day. But I found a nice flat and I met my neighbours.",

@@ -166,6 +166,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 .privacy{font-size:13px;color:var(--mute);margin-top:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .crumb .cs{display:none}@media (max-width:420px){.crumb .cl{display:none}.crumb .cs{display:inline}}
+.ukrow{margin:8px 0 0}.ukrow .ukx,.ukrow .ukx:hover{background:none;border:0;box-shadow:none;padding:8px 0;min-height:24px;width:auto;color:var(--mint);text-decoration:underline;font:600 15px var(--body);cursor:pointer}
 </style>
 <link rel="stylesheet" href="/assets/course-shell.css?v=18f7436e">
 <script src="/assets/course-shell.js?v=18f7436e" defer></script>
@@ -185,7 +186,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <h2>How each question works</h2>
 <p>You see what the question means, answer choices from easy to top score with examples you can listen to, and a sentence pattern with useful words. Then you say your answer and get a score at once. If now is not a good time to speak, you can listen first and come back to say it later.</p>
 <h2>AI examiner mock test</h2>
-<p>When you are ready, take a full mock test with an AI examiner. At the end you get a grade from A to D for each part, like the real test, whether you would pass, and what to work on next.</p>
+<p>When you are ready, take a full mock test with an AI examiner. At the end you get a grade from A to D for each part, like the real test, an estimate of how you are doing, and what to work on next.</p>
 <h2>Free to start</h2>
 <p>Lessons 1 and 2 are free for everyone. For a limited time, the first 20 learners can get the full course free: no card and nothing to pay. You just sign in, or create a free Jaemi account, to keep your place and progress.</p>
 <p>The course works on a phone, tablet or computer with a microphone, in a recent version of Chrome, Edge or Safari.</p>
@@ -194,13 +195,13 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 </section>
 </main>
 <nav id="dock" class="off" aria-label="Actions"><div class="in"></div></nav>
-<script src="/lab/b1-speak/lessons.js?v=0baac32e"></script>
-<script src="/lab/b1-speak/judge.js?v=36c9f399"></script>
+<script src="/lab/b1-speak/lessons.js?v=0f485694"></script>
+<script src="/lab/b1-speak/judge.js?v=169ff262"></script>
 <script src="/lab/b1-speak/pool.js?v=4deb2473"></script>
 <script src="/lab/b1-speak/examiner-art.js?v=05e42079"></script>
 <script src="/lab/b1-speak/audio.js?v=0648fbf9"></script>
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
-<script src="/lab/b1-speak/i18n.js?v=7d023057"></script>
+<script src="/lab/b1-speak/i18n.js?v=592f3789"></script>
 <script src="/assets/jaemi-pay.js?v=51c90b27"></script>
 <script>
 {
@@ -558,6 +559,13 @@ function lessonBest(id){const r=P.lessons[id];return r&&typeof r.best==='number'
    the lesson average is over ALL questions. Passed = completed with an average of 70%+; once passed it stays passed (rec.full = its score).
    Records from before this (no v:2) can't show whether a pass was a full run, so they are never counted as passed. State table: education/b1/tests/progress-states.md */
 function oldTick(r){return !!(r&&r.v!==2&&(r.passed===true||r.full>=70||r.best>=70))}
+/* Learners who grew up in the UK (Jamie 26 Dec 02:46): items with uk:{...} swap to a question that fits them, same grammar. */
+const UKB=()=>!!LS('ukb');
+const ukItem=it=>it&&it.uk&&UKB()?{...it,...it.uk,_ukAlt:true}:it;
+const ukView=L=>({...L,qa:(L.qa||[]).map(ukItem),ask:(L.ask||[]).map(ukItem),own:(L.own||[]).map(ukItem)});
+const UK_AWAY=/\b(your (home )?country|home country|where you come from|back home|since you (came|moved|arrived)|when you arrived|arrived in the UK|reminds you of home|British friend|British festival|from people in your)\b/i;
+const ukSwap=it=>it&&it.uk?`<p class="ukrow" data-stay><button class="lnk ukx" type="button">${it._ukAlt?(ZH?'用返原本嘅問題':'Use the original question'):(ZH?'喺英國長大？換一條啱你嘅問題':'Grew up in the UK? Use a question that fits you')}</button></p>`:'';
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ukx');if(!b)return;e.preventDefault();LS('ukb',!UKB());window.__ukSwap=1;route()});
 function lessonKeys(L){return[...(L.qa||[]).map((_,i)=>'q'+i),...(L.ask||[]).map((_,i)=>'a'+i),...(L.own||[]).map((_,i)=>'o'+i)]}
 function lessonApply(rec,keys,results,now){rec=rec||{};const qs={...(rec.v===2&&rec.qs||{})};
  Object.entries(results||{}).forEach(([k,v])=>{if(typeof v==='number'&&keys.includes(k)){const o=qs[k];qs[k]={s:Math.max(o?o.s:0,Math.round(v)),at:now}}});
@@ -619,7 +627,7 @@ function home(){VIEW='home';
  ${grp(ZH?'2 · 六大 Conversation 題目':'2 · The six Conversation subjects',LESSONS.filter(l=>l.id[0]==='c'),`<a class="lt" href="#bank"><span class="li" aria-hidden="true">🎲</span><span class="lx"><span class="ln">${ZH?'隨時練':'Any time'}</span><b>${ZH?'題庫隨機練':'Random question practice'}</b><span class="ls">${ZH?`${bankN} 條考官問題 · 每次抽唔同`:`${bankN} examiner questions · different every time`}</span></span><span class="lst"></span></a>`)}
  <section class="lg"><h2 class="lgh">${ZH?'3 · 考試前':'3 · Before the exam'}</h2><div class="ltiles">
  <a class="lt" href="#topic"><span class="li" aria-hidden="true">📝</span><span class="lx"><span class="ln">Part 1</span><b>${ZH?'準備你嘅 Topic':'Prepare your Topic'}</b><span class="ls">${ZH?'寫好 5 點，考官就住問你':'Write 5 points; the examiner asks about them'}</span></span><span class="lst">${P.topic?`<span class="tag ${P.topic.best>=70?'g':'y'}">${P.topic.best}%</span>`:''}</span></a>
- <a class="lt" href="#mock"><span class="li" aria-hidden="true">🏆</span><span class="lx"><span class="ln">${ZH?'約 10 分鐘':'About 10 min'}</span><b>${ZH?'全真模擬試':'Full mock test'}</b><span class="ls">${ZH?'AI 考官 · 每次題目唔同 · 話你知合唔合格':'AI examiner · new questions every time · pass or not, and why'}</span></span><span class="lst">${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='near'?'y':'r'}">${last.verdict==='practice'?(ZH?'練習':'Practice'):last.grades||last.score+'%'}</span>`:''}</span></a>
+ <a class="lt" href="#mock"><span class="li" aria-hidden="true">🏆</span><span class="lx"><span class="ln">${ZH?'約 10 分鐘':'About 10 min'}</span><b>${ZH?'全真模擬試':'Full mock test'}</b><span class="ls">${ZH?'AI 考官 · 每次題目唔同 · 練習評估同改善建議':'AI examiner · new questions every time · practice feedback and what to fix'}</span></span><span class="lst">${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='near'?'y':'r'}">${last.verdict==='practice'?(ZH?'練習':'Practice'):last.grades||last.score+'%'}</span>`:''}</span></a>
  ${P.mocks.length?`<a class="lt" href="#history"><span class="li" aria-hidden="true">📈</span><span class="lx"><span class="ln">${ZH?`做過 ${P.mocks.length} 次`:`${P.mocks.length} taken`}</span><b>${ZH?'我嘅模擬試紀錄':'My mock results'}</b><span class="ls">${ZH?'每次成績同要改善嘅地方':'Every grade and what to improve'}</span></span><span class="lst"></span></a>`:''}
  </div></section>`;
  const hs=$('#hset');if(hs)hs.onclick=e=>{e.preventDefault();settingsSheet()};
@@ -716,8 +724,8 @@ function micPage(){
 
 /* ---------- lesson ---------- */
 function lesson(L){
- noteUsage(L.id);
- const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();if(canMic()&&!micStream&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.mediaDevices)openMic(micId).catch(()=>{});const goMic=()=>{const m=$('#mic');if(m)m.click()};
+ noteUsage(L.id);L=ukView(L);
+ const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();if(canMic()&&!micStream&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.mediaDevices)openMic(micId).catch(()=>{});const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
@@ -775,7 +783,7 @@ function lesson(L){
   let target=picked[k]||it.choices[0].en;const sel=it.choices.findIndex(c=>c.en===target),own=sel<0;
   app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
   ${idx===0&&!queue?jam(ZH?'考試唔會叫你讀句子，係<b>考官問、你答</b>。每條問題我都俾幾個答案你揀，由簡短到詳細，揀一個啱你嘅，或者用句式砌你自己嘅答案，然後開口答。':'The exam won\'t ask you to read sentences. <b>The examiner asks you questions, and you answer in your own words.</b> For every question there are a few answers, from simple to more detailed. Pick one that is true for you, or build your own with the pattern, then say it.'):''}
-  <div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div></div>
+  <div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div></div>${ukSwap(it)}
   <section class="sbox"><h3 class="sh">① ${ZH?'揀一個答案':'Pick an answer'}</h3><p class="mute sbs">${ZH?'由簡短到詳細，揀一個啱你嘅':'From simple to more detailed: pick one that is true for you'}</p>${chList(it.choices,sel)}</section>
   <details class="sbox" ${own?'open':''}><summary><h3 class="sh">② ${ZH?'想講自己嘅？用呢個句式':'Want to say your own? Use this pattern'}</h3><span class="sbt">${ZH?'撳開':'Open'}</span></summary><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div></details>
   <section class="sbox sgo"><h3 class="sh">③ ${ZH?'開口答考官':'Answer the examiner'}</h3><p class="zh">${ZH?'撳 🎤：講你揀咗嗰句練習，或者用你自己嘅說話答。短答都得'+(shortEx(it)?'，例如 <b>'+esc(shortEx(it))+'</b>':'')+'，我會教你講成完整句子。':'Press 🎤: say the sentence you picked, or answer in your own words. A short answer'+(shortEx(it)?' like <b>'+esc(shortEx(it))+'</b>':'')+' is fine too; I\'ll show you the full sentence.'}</p>
@@ -859,7 +867,7 @@ function lesson(L){
  function own(){const it=L.own[idx],w=exWho(it.who),k='o'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
   ${idx===0&&!queue?jam('好似真考試咁，先試下自己答。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>直接答 + 原因 + 多一句例子</b>。唔識答就撳 💡 睇例子同句式。'):''}
-  <div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH?`<p class="zh">意思：${esc(it.zh)}</p>`:''}</div>
+  <div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH?`<p class="zh">意思：${esc(it.zh)}</p>`:''}</div>${ukSwap(it)}
   ${it.samples?`<details class="sbox" id="help"><summary><h3 class="sh">💡 ${ZH?'唔識答？睇答案例子同句式':'Not sure? See example answers and the pattern'}</h3><span class="sbt">${ZH?'撳開':'Open'}</span></summary><div id="helpbox"><h3 class="sh">${ZH?'答案例子（簡短 → 詳細）':'Example answers (simple → more detail)'}</h3>${chList(it.samples,-1)}<h3 class="sh">句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots||[it.words])}<div id="mine" class="fb good hide"></div><p class="zh">揀一句、或者自己砌一句，用你自己真實嘅資料講。</p></div></details>`:''}
   <section class="sbox sgo"><h3 class="sh">🎤 ${ZH?'開口答考官':'Answer the examiner'}</h3><div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?`<button id="reveal">${ZH?'睇詳細答案例子':'See a detailed example'}</button>`:'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></section></div>`;
@@ -949,8 +957,8 @@ function askAnswer(said,about){const qs=String(said).split(/(?<=[.!?])\s+/).filt
 /* A question to the examiner inside an answer: the last sentence is a question about the examiner, or "And you? / What about you?" */
 function askedBack(t){const s=S(t);if(/\b(and you|what about you|how about you)\b/.test(s))return true;const parts=String(t).split(/[.!?]+\s*|\b(?=and (?:do|did|have|are|what|how) you\b)/i).map(x=>(x||'').trim()).filter(Boolean);const last=parts[parts.length-1]||'';return isQ(last)}FOLLOW.push(...(window.FOLLOW_MORE||[]));
 /* Question pool per Conversation subject: lesson questions + window.POOL. Each {q, zh, plain?}. */
-function subjectPool(id){const L=LESSONS.find(l=>l.id===id);const base=L&&L.qa?[...L.qa.map(x=>({q:x.q,zh:x.qzh||''})),...L.own.map(x=>({q:x.q,zh:x.qzh||x.zh||''}))]:[];
- const extra=((window.POOL||{})[id]||[]).map(x=>({q:x[0],zh:x[1]||'',plain:x[2]||''}));
+function subjectPool(id){const L0=LESSONS.find(l=>l.id===id),L=L0&&L0.qa?ukView(L0):L0;const base=L&&L.qa?[...L.qa.map(x=>({q:x.q,zh:x.qzh||''})),...L.own.map(x=>({q:x.q,zh:x.qzh||x.zh||''}))]:[];
+ const extra=((window.POOL||{})[id]||[]).filter(x=>!UKB()||!UK_AWAY.test(x[0]+' '+(x[2]||''))).map(x=>({q:x[0],zh:x[1]||'',plain:x[2]||''}));
  // one entry per question; a blank translation never replaces a real one
  const by=new Map();for(const x of [...base,...extra]){const o=by.get(x.q);if(!o)by.set(x.q,{...x});else{if(!o.zh&&x.zh)o.zh=x.zh;if(!o.plain&&x.plain)o.plain=x.plain}}return [...by.values()]}
 /* pick n questions, preferring ones this learner has not heard recently */
@@ -1175,7 +1183,7 @@ function mockRun(){
   const follow=!phaseNearEnd(part)&&!(part===2&&switchDue())&&norm(t).length>=4?fcount<need:false;
   out.textContent='我聽到：'+t+'　…考官諗緊';
   const ptIx=(()=>{if(part!==1)return undefined;for(let j=i;j>=0;j--){if(plan[j]&&plan[j].part===1&&plan[j].pt){const k=T.pts.indexOf(plan[j].pt);return k>=0?k:undefined}}return undefined})();
-  postRetry('/examiner/turn',{course:'b1',phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t}).then(r=>{
+  postRetry('/examiner/turn',{course:'b1',...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t}).then(r=>{
    aiFails=0;if(r.concern){concernStop();return}log.push({part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub,ai:r.relevance,issue:r.issue});
    /* Asking to repeat is not the learner's own question (Jamie 22 Dec). */
    if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
@@ -1359,7 +1367,7 @@ function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.inc
  const FL={CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'};
  const ph=(n,p)=>`<div class="card"><h2>${n}${FULL?`：<span style="color:${gc(p.grade)}">${p.grade}</span>`:''}</h2><p>${esc(p.why_zh)}</p>${p.flags.length?`<p class="mute">要改善：${p.flags.map(f=>FL[f]||f).join('、')}</p>`:''}</div>`;
  const lessonT=id=>{const l=LESSONS.find(x=>x.id===id);return id==='topic'?'準備你嘅 Topic':l?l.t:''};
- const top=FULL?`<div class="verdict" style="color:${V[1]}">${V[0]}</div><p style="margin:8px 0"><span class="score">${r.topic.grade} ${r.conversation.grade}</span> → 預計 <b>${AWARD_ZH[aw]}</b></p>${verdict==='typed'?`<p class="mute">${ZH?'呢個成績只係睇你打嘅內容。打字唔會測你講嘢、發音同流暢度，所以我哋唔會話你可以報考。想知自己準備好未，請用咪做一次講嘅模擬試。':'This grade is for the content of your typed answers only. Typing does not test your speaking, pronunciation or fluency, so we never say you are ready to book from a typed mock. To check readiness, do a spoken mock with your microphone.'}</p>`:verdict==='near'?`<p class="mute">${ZH?'「可以報考」係我哋自己定嘅較高目標，唔係 Trinity 嘅合格線：兩部分都要 C 或以上、預計 Merit 或 Distinction，而且考官嘅聲音要正常播放。Trinity 嘅 Pass 已經係合格（例如 CC 或 CD）。':'“Ready to book” is our own higher target, not Trinity\'s pass mark: both parts C or above, a predicted Merit or Distinction, and the examiner\'s voice working. A Trinity Pass (for example CC or CD) is already a pass.'}${READ?(ZH?(SIL?` 今次有 ${SIL} 條問題冇聲，所以呢次係閱讀練習，未測到你聽唔聽得明。`:' 今次係閱讀練習，未測到你聽唔聽得明。'):(SIL?` This time ${SIL} ${SIL===1?'question':'questions'} had no sound, so this was reading practice and your listening wasn\'t tested.`:' This was reading practice, so your listening wasn\'t tested.')):''}</p>`:''}`
+ const top=FULL?`<div class="verdict" style="color:${V[1]}">${V[0]}</div><p style="margin:8px 0"><span class="score">${r.topic.grade} ${r.conversation.grade}</span> → 預計 <b>${AWARD_ZH[aw]}</b></p><p class="mute" style="font-size:15px">${ZH?'呢個係練習用嘅評估，由我哋自己評分，唔係正式考試結果，亦唔保證你會合格。真試成績由 Trinity 考官決定。':'This is practice feedback from our own marking. It is not an official exam result and does not guarantee a pass. Your real grade is decided by the Trinity examiner.'}</p>${verdict==='typed'?`<p class="mute">${ZH?'呢個成績只係睇你打嘅內容。打字唔會測你講嘢、發音同流暢度，所以我哋唔會話你可以報考。想知自己準備好未，請用咪做一次講嘅模擬試。':'This grade is for the content of your typed answers only. Typing does not test your speaking, pronunciation or fluency, so we never say you are ready to book from a typed mock. To check readiness, do a spoken mock with your microphone.'}</p>`:verdict==='near'?`<p class="mute">${ZH?'「可以報考」係我哋自己定嘅較高目標，唔係 Trinity 嘅合格線：兩部分都要 C 或以上、預計 Merit 或 Distinction，而且考官嘅聲音要正常播放。Trinity 嘅 Pass 已經係合格（例如 CC 或 CD）。':'“Ready to book” is our own higher target, not Trinity\'s pass mark: both parts C or above, a predicted Merit or Distinction, and the examiner\'s voice working. A Trinity Pass (for example CC or CD) is already a pass.'}${READ?(ZH?(SIL?` 今次有 ${SIL} 條問題冇聲，所以呢次係閱讀練習，未測到你聽唔聽得明。`:' 今次係閱讀練習，未測到你聽唔聽得明。'):(SIL?` This time ${SIL} ${SIL===1?'question':'questions'} had no sound, so this was reading practice and your listening wasn\'t tested.`:' This was reading practice, so your listening wasn\'t tested.')):''}</p>`:''}`
   :`<div class="verdict">📝 ${ZH?'練習回饋（唔係完整模擬試，冇成績）':'Practice feedback (not a full mock, no grade)'}</div><p>${ZH?'今次未做完一個完整考試（'+esc((c.gaps||[]).join('、'))+'），所以<b>唔俾 A–D、唔估成績，亦唔話你可唔可以報考</b>。下面係你講過嘅嘢嘅練習回饋。':'This was not a full exam ('+esc((c.gaps||[]).join('; '))+'), so there is <b>no A–D grade, no predicted result and no advice on booking</b>. Below is practice feedback on what you said.'}</p>`;
  app.innerHTML=`<h1>模擬試結果</h1>
  <div class="card">${top}<p>${esc(r.summary_zh)}</p>
@@ -1465,13 +1473,13 @@ const nfyFail=c=>{nfySet(`<div class="status" role="status">${NOTE_FAIL(c)}</div
 async function askNotify(h){const b=document.getElementById('notify');if(b)b.disabled=true;const o=await freshOffer();if(!placesGone(o)){route();return}
  let inn=false;try{inn=!!(window.JaemiPay&&await JaemiPay.signedIn())}catch(e){}
  if(inn){try{await JaemiPay.notify('b1');ENR.notified='new';nfySet(`<div class="fb good" role="status">${NOTE_OK()}</div>`)}catch(e){nfyFail(e&&e.code)}return}
- try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,only:'free_places'}).then(r=>{if(r&&r.error==='offer_changed')route()}).catch(()=>{})}catch(e){}if(b&&b.isConnected)b.disabled=false}
+ try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,only:'free_places',intent:'notify'}).then(r=>{if(r&&r.error==='offer_changed')route()}).catch(()=>{})}catch(e){}if(b&&b.isConnected)b.disabled=false}
 const NOTE_FAIL=c=>c==='verify_email'?(ZH?'請先喺 email 撳確認連結，然後再試。':'Please confirm your email address with the link we sent you, then try again.'):(ZH?'未能保存你嘅要求，請再試一次。':"We couldn't save your request. Please try again.");
 function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
  const off=ENR.offer,beta=off&&off.mode==='free_beta',free=freeMode(off)&&!placesGone(off),gone=placesGone(off),left=placesLeft(off),total=off&&off.places_total||20;
  if(ENR.has&&!ENR.loaded){app.innerHTML=`<div class="card">${jam(ZH?'載入緊你嘅課堂…':'Loading your lessons…')}</div>`;loadPaid().then(ok=>{if(ok)route();else{app.innerHTML=`<div class="card">${jam(ZH?'課堂暫時載入唔到，請過一陣再試。':"Your lessons couldn't load just now. Please try again in a moment.")}<div class="row"><button id="rt">${ZH?'再試 ▶':'Try again ▶'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;$('#rt')&&($('#rt').onclick=route)}});return}
  const indep=`<p class="mute indep" style="font-size:13px;margin:10px 0 0">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p>`;
- const incl=`<ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>${ZH?'第 3–12 課：考官問 → 你答 → 即刻評分':'Lessons 3 to 12: the examiner asks, you answer, you get a score straight away'}</li><li>${ZH?'六大 Conversation 題目，加你自己嘅 Topic':'The six Conversation subjects, plus your own Topic'}</li><li>${ZH?'AI 考官模擬試，做完話你知合唔合格同點改善':'AI examiner mock tests that tell you whether you would pass and what to work on'}</li></ul>`;
+ const incl=`<ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>${ZH?'第 3–12 課：考官問 → 你答 → 即刻評分':'Lessons 3 to 12: the examiner asks, you answer, you get a score straight away'}</li><li>${ZH?'六大 Conversation 題目，加你自己嘅 Topic':'The six Conversation subjects, plus your own Topic'}</li><li>${ZH?'AI 考官模擬試：練習用嘅評估同改善建議，唔係正式考試結果':'AI examiner mock tests with practice feedback and what to work on (not an official exam result)'}</li></ul>`;
  const done2=lessonDone('l2')||(P.lessons.l2&&P.lessons.l2.complete);
  if(offClosed(off)){app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'第 1、2 課免費':'Lessons 1 and 2 are free'}</h1>
   <div class="card">${jam(ZH?'第 1、2 課人人免費，你而家就可以練。成個課程暫時未開放。':"Lessons 1 and 2 are free for everyone, and you can practise them now. The rest of the course isn't open at the moment.")}

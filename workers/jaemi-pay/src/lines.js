@@ -30,6 +30,7 @@ export const CLOSE = {
   c3: "Is there anything you'd like to ask me?",
   c4: "Please talk to someone you trust today.",
 };
+export const UK_AWAY = new Set(["f15", "f16"]);
 export const ALL_LINES = [...Object.values(OPEN), ...Object.values(FOLLOW), ...Object.values(CLOSE)];
 const list = (o) => Object.entries(o).map(([k, v]) => `${k} "${v}"`).join("; ");
 const CLOSE_MENU = Object.fromEntries(Object.entries(CLOSE).filter(([k]) => k !== "c3")); // examiners don't invite questions (Trinity G5 guide)
@@ -86,6 +87,8 @@ export function composeSay(out, b, hist) {
   // Two reactions in a row sound robotic ("Lovely. Ha, that's nice."): when "own" already opens with one, drop the opener.
   if (open && /^(ha\b|oh\b|ah\b|wow\b|lovely|great|nice|good|right|ok\b|okay|i see|interesting|that's|that sounds|how nice|thank you|thanks|of course|sure\b|no problem|anyway|sorry|let me|take your time|fair enough|i understand)/i.test(own)) open = "";
   let lineId = out.line === "c3" ? "planned" : out.line;
+  // A learner who grew up in the UK (page sends home:"uk") is never asked about "your country" (Jamie 26 Dec 02:46).
+  if (b.home === "uk" && UK_AWAY.has(lineId)) lineId = b.next ? "planned" : "f3";
   // A recorded follow-up already asked in this exam is replaced by the planned question (no repeats).
   if (FOLLOW[lineId] && exLines.some((t) => t.includes(FOLLOW[lineId])) && b.next) lineId = "planned";
   let line = lineId === "planned" ? String(b.next || "").trim() : lineId === "last" ? lastQuestion(hist, b.next) : FOLLOW[lineId] || CLOSE[lineId] || "";
