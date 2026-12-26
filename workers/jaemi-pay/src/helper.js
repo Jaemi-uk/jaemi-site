@@ -65,6 +65,20 @@ const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+
 const today = () => new Date().toISOString().slice(0, 10), month = () => new Date().toISOString().slice(0, 7);
 const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 
+// What the helper and the check send back is checked in code (Jamie 26 Dec 19:01): the free AI's "object" mode doesn't
+// enforce the shape, and a cut-off or leaked answer must never reach a learner.
+const LEAKED = /[{}<>]|\[note|here is|json|\b(en|zh|tip|pattern|verdict|note)\s*["']?\s*:/i;
+const CJK = /[\u3400-\u9fff]/g;
+const inLang = (t, lang) => !/^zh/.test(lang) || ((String(t).match(CJK) || []).length / Math.max(1, String(t).replace(/\s/g, "").length)) >= 0.3;
+export function helpUsable(out, r, lang) {
+  if (!out || typeof out !== "object" || Array.isArray(out)) return false;
+  for (const k of ["en", "zh", "pattern", "tip"]) if (typeof out[k] !== "string") return false;
+  if (!r.en || !r.zh || LEAKED.test(r.en + " " + r.zh + " " + r.pattern + " " + r.tip)) return false;
+  if (!/([.!?]|_{2,}\.?)$/.test(r.en)) return false; // cut off mid-sentence
+  if (!inLang(r.zh, lang) || (r.tip && !inLang(r.tip, lang))) return false;
+  return true;
+}
+
 export async function lessonHelp(env, req, user, b, paid) {
   const L = ledger(env), cfg = await guardConfig(env);
   botCheck(req, cfg);
@@ -100,7 +114,7 @@ export async function lessonHelp(env, req, user, b, paid) {
   }
   const r = out && out.refuse === true ? { refuse: true }
     : { en: clip(out && out.en, 300), zh: clip(out && out.zh, 300), pattern: clip(out && out.pattern, 120), tip: clip(out && out.tip, 200) };
-  if (!r.refuse && !r.en) throw fail(503, "help_unavailable", "The helper isn't available just now. Please use the hints in the lesson.");
+  if (!r.refuse && !helpUsable(out, r, lang)) throw fail(503, "help_unavailable", "The helper isn't available just now. Please use the hints in the lesson.");
   await cachePut(env, key, r, 30 * 86400);
   return r;
 }
@@ -160,9 +174,12 @@ export async function lessonCheck(env, req, user, b, paid) {
     if (e.status === 429 || e.code === "free_ai_used_up" || e.code === "ai_cap_reached") throw fail(429, "check_ai_cap", "The answer check is resting.");
     throw fail(503, "check_unavailable", "The answer check isn't available just now.");
   }
-  const v = out && ["ok", "part", "off"].includes(out.verdict) ? out.verdict : null;
-  if (!v) throw fail(503, "check_unavailable", "The answer check isn't available just now.");
-  const r = { verdict: v, missing: v === "part" ? clip(out.missing, 80) : "", note: v === "ok" ? "" : clip(out.note, 160) };
+  const v = out && typeof out === "object" && ["ok", "part", "off"].includes(out.verdict) ? out.verdict : null;
+  if (!v || (out.missing != null && typeof out.missing !== "string") || (out.note != null && typeof out.note !== "string")) throw fail(503, "check_unavailable", "The answer check isn't available just now.");
+  // A cut-off, leaked or wrong-language note is left out rather than shown; the verdict still stands.
+  let note = v === "ok" ? "" : clip(out.note, 160);
+  if (note && (LEAKED.test(note) || !inLang(note, lang))) note = "";
+  const r = { verdict: v, missing: v === "part" && !LEAKED.test(String(out.missing || "")) ? clip(out.missing, 80) : "", note };
   await cachePut(env, key, r, 30 * 86400);
   return r;
 }
