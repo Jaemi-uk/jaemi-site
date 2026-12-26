@@ -40,3 +40,10 @@ test("no doubled 'Thank you.' before a closing line", () => {
   const r = composeSay({ open: "o4", own: "", line: "c2", action: "end_phase" }, { next: "" }, []);
   assert.ok(!/Thank you\. Thank you\./.test(r.say), r.say);
 });
+test("a learner who grew up in the UK is never asked about 'your country'", () => {
+  const a = composeSay({ open: "none", own: "", line: "f16" }, { home: "uk", next: "What music do you like?" }, hist).say;
+  assert.ok(!/your country/i.test(a) && /What music do you like\?/.test(a), a);
+  const b = composeSay({ open: "none", own: "", line: "f15" }, { home: "uk" }, hist).say;
+  assert.ok(!/your country/i.test(b), b);
+  assert.match(composeSay({ open: "none", own: "", line: "f16" }, { next: "Q?" }, hist).say, /your country/);
+});

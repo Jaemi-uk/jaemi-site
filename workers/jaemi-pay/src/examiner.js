@@ -143,6 +143,7 @@ export async function examinerTurn(env, user, b, paid) {
     "", "Conversation so far:", ...hist.map((h) => `${h.r === "e" ? "Examiner" : "Candidate"}: ${h.t}`),
     "", `Candidate just said: "${last || "(nothing)"}"`,
   ];
+  if (b.home === "uk") lines.push("", "The candidate grew up in the UK. Never ask about their \"home country\", \"your country\", moving to or arriving in the UK, or compare the UK with another country they come from. Ask about their own town, family, past or plans instead.");
   // A ledger of what has been asked, so the examiner never cycles back (Jamie 23 Dec 06:10: job asked three times).
   const askedQ = [...new Set(hist.filter((h) => h.r === "e").map((h) => (String(h.t).match(/[^.?!]*\?/g) || []).map((q) => q.trim())).flat().filter(Boolean))].slice(-30);
   if (askedQ.length) lines.push("", "Questions you have ALREADY asked in this exam (never ask any of these again, or anything the candidate has already told you):", ...askedQ.map((q) => `- ${clip(q, 140)}`),

@@ -95,6 +95,7 @@
     challenge: / (challenge|difficult|hard|hardest|problem|problems|language|english|weather|lonely|miss|missed|job|work|money|culture|food|friends|family|understand|accent|accents|rules|system|doctor|housing|rent) /,
     week: / (week|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday|yesterday|today|day|days|went|did|worked|visited|met|saw|watched|cooked|cleaned|studied|shopping|nothing|busy|best part) /,
     arrive: / (came|come|moved|move|arrived|arrive|got here|uk|britain|england|here|flew|flight|visa) /,
+    school: / (left|leave|leaving|school|college|university|finished|graduated|still|yet|job|work|started) /,
     problem: / (problem|problems|broke|broken|lost|late|missed|forgot|wrong|sick|ill|fixed|solved|repair|repaired|called|asked|help|helped|found|sorted|stuck|delay|delayed|leak|leaking|error) /,
   };
   const FAMQ = [ // which families a question is about
@@ -120,6 +121,7 @@
     [/ (this week|yesterday|recently|happened|best part of your week|your week|done this week|something new) /, "week"],
     [/ (problem|solved) /, "problem"],
     [/ (come to the uk|came to the uk|move here|moved here|arrive|first week in the uk) /, "arrive"],
+    [/ (leave school|left school) /, "school"],
   ];
   /* What kind of answer a wh-question needs */
   const TYPE = {
