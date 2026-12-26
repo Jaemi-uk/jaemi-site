@@ -20,7 +20,7 @@ import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
-import { mockTts, releaseVoice, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
+import { mockTts, releaseVoice, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE, VOICES } from "./media.js";
 import { aiSample } from "./aisample.js";
 
 export { Ledger };
@@ -1516,6 +1516,8 @@ async function adminRoute(req, env, url, p, m, who, L) {
     if (b.tts_voices !== undefined) {
       const v = b.tts_voices || {}, nv = {};
       for (const k of ["m", "f"]) if (v[k]) { if (!VOICE_RE.test(v[k])) throw err(400, "bad_voice", `tts_voices.${k}: an Azure voice name like en-GB-RyanNeural.`); nv[k] = v[k]; }
+      // The examiner voice is fixed in code (26 Dec): every saved mock line was recorded with it, so a change would mix voices.
+      if (Object.entries(nv).some(([k, x]) => x !== VOICES[k])) throw err(400, "voice_locked", "The examiner voice is fixed so that every line matches the saved recordings (Ryan and Sonia).");
       out.tts_voices = await L.setSetting({ k: "tts_voices", v: nv, ...act });
     }
     if (b.seller !== undefined) {
