@@ -125,7 +125,11 @@
       async start(course = "b1") {
         const st = await call("/mock/status?course=" + encodeURIComponent(course));
         const turnstile = st.robot_check && st.turnstile_site_key ? await robotCheck(st.turnstile_site_key) : undefined;
-        const r = await call("/mock/start", { method: "POST", body: { course, turnstile } });
+        // One start id per press: if the answer is lost and we ask again, the server gives the same mock and counts
+        // nothing more (Jamie 26 Dec 14:59). Retried once, only when no answer came back at all.
+        const start_id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "");
+        const go = () => call("/mock/start", { method: "POST", body: { course, turnstile, start_id } });
+        const r = await go().catch((e) => (e && e.status ? Promise.reject(e) : go()));
         MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0;
         return { ok: true, expires_at: r.expires_at, mocks_left_today: r.mocks_left_today, mocks_left_month: r.mocks_left_month };
       },
