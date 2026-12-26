@@ -132,6 +132,7 @@ async function route(req, env, url, ctx) {
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       if (b._mk) await releaseVoice(env, user, b._mk);
+      if (b._mk) await ledger(env).releaseUnits({ mk: b._mk });
       await mockMeasured(env, user, b._mk, paid);
       // Our service failed somewhere in this mock (AI call or examiner voice): it doesn't count against the learner.
       if (b._mk && (await serviceFailed(env, b._mk)) && (await giveBackMock(env, req, user, b._mk))) {

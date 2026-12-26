@@ -75,9 +75,14 @@ export function tokensUpper(system, user, schema) {
 async function settleUnits(L, booked, usage) {
   if (!booked || !usage || !Number.isFinite(usage.in) || !Number.isFinite(usage.out)) return;
   const real = Math.ceil((usage.in * booked.price[0] + usage.out * booked.price[1]) / 1e6);
-  await L.adjustUnits({ pool: booked.pool, day: booked.day, delta: booked.est - real }).catch(() => {});
+  if (booked.mk) await L.settleMockUnits({ mk: booked.mk, day: booked.day, booked: booked.est, real, fromRes: booked.fromRes }).catch(() => {});
+  else await L.adjustUnits({ pool: booked.pool, day: booked.day, delta: booked.est - real }).catch(() => {});
   if (real > booked.est) await L.take({ key: "waiu:over:" + booked.day, limit: 1, ttl_s: 172800 }).catch(() => {});
 }
+// Units reserved for a whole free-AI mock at Start (all turns, retries and the report, from the measured run), and the
+// part of the mock pool kept back so a mock that is already running can always finish.
+export const unitsPerMock = (env) => +(env.WAI_UNITS_PER_MOCK || 300);
+export const mockFinishBuffer = (env) => +(env.WAI_MOCK_FINISH_BUFFER || 1000);
 export const unitsFor = (env, pool) => pool === "help" ? +(env.WAI_UNITS_HELP || 1500) : pool === "mock" ? +(env.WAI_UNITS_MOCK || 7000) : Math.min(+(env.WAI_UNITS_DAY || 8500), 9500);
 export async function runChain(env, slot, ctx, system, user, schema, maxTokens, effort) {
   const chain = splitChain(slot), L = ledger(env), limits = await aiLimits(env);
@@ -124,9 +129,16 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
       const est = Math.ceil((tokensUpper(system, user, schema) * price[0] + maxTokens * price[1]) / 1e6);
       const bd = day();
       if ((await L.peek({ key: "waiu:over:" + bd })).n > 0) { last = aiErr("free_ai_used_up"); continue; }
-      const b = await L.takeUnits({ pool, day: bd, amount: est, poolLimit: unitsFor(env, pool), dayLimit: unitsFor(env, "all") });
-      if (!b.ok) { last = aiErr("free_ai_used_up"); continue; }
-      booked = { pool, est, price, day: bd };
+      if (pool === "mock" && ctx.mock) {
+        // A started mock books from the units reserved for it at Start (guard.js startMock), then from the pool's buffer.
+        const d = await L.drawUnits({ mk: ctx.mock, amount: est, day: bd, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all") });
+        if (!d.ok) { last = aiErr("free_ai_used_up"); continue; }
+        booked = { pool, est, price, day: d.day, mk: ctx.mock, fromRes: d.fromRes };
+      } else {
+        const b = await L.takeUnits({ pool, day: bd, amount: est, poolLimit: unitsFor(env, pool), dayLimit: unitsFor(env, "all") });
+        if (!b.ok) { last = aiErr("free_ai_used_up"); continue; }
+        booked = { pool, est, price, day: bd };
+      }
     }
     const t0 = Date.now();
     try {

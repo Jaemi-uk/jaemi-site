@@ -523,6 +523,10 @@ export class Ledger {
     if (a.faim && this.peek({ key: "faim:" + a.d }).n + 1 > a.faim.limit) return no("free_ai");
     const v = a.voice && a.voice.chars > 0 ? a.voice : null;
     if (v && (this.peek({ key: v.dayKey }).n + v.chars > v.dayLimit || this.peek({ key: v.monKey }).n + v.chars > v.monLimit)) return no("voice");
+    // The whole mock's free-AI units (Jaemi 26 Dec 15:46: a started mock must never stop because the free allowance ran
+    // out). New mocks may book only up to the pool minus a finish buffer; a mock already running may use that buffer.
+    const u = a.units && a.units.amount > 0 ? a.units : null, ku = u ? `waiu:mock:${u.day}` : null, ka = u ? `waiu:all:${u.day}` : null;
+    if (u && (this.peek({ key: ku }).n + u.amount > u.poolLimit - (u.buffer || 0) || this.peek({ key: ka }).n + u.amount > u.dayLimit)) return no("free_ai");
     const big = 1e12, ttl = a.ttl_s, mk = a.mk;
     if (a.faim) { this.take({ key: "faim:" + a.d, limit: big, ttl_s: 172800 }); this.take({ key: "msfree:" + mk, limit: 1, ttl_s: ttl }); }
     if (v) {
@@ -530,6 +534,10 @@ export class Ledger {
       this.take({ key: v.monKey, amount: v.chars, limit: big, ttl_s: 40 * 86400 });
       this.take({ key: "vres:" + mk, amount: v.chars, limit: big, ttl_s: 86400 });
       this.take({ key: "vresd:" + mk, amount: Date.parse(a.d + "T00:00:00Z") / 86400000, limit: big, ttl_s: 86400 });
+    }
+    if (u) {
+      this.take({ key: ku, amount: u.amount, limit: big, ttl_s: 172800 }); this.take({ key: ka, amount: u.amount, limit: big, ttl_s: 172800 });
+      this.take({ key: "mres:" + mk, amount: u.amount, limit: big, ttl_s: 86400 }); this.take({ key: "mresd:" + mk, amount: Date.parse(u.day + "T00:00:00Z") / 86400000, limit: big, ttl_s: 86400 });
     }
     this.take({ key: a.kMon, limit: big, ttl_s: 40 * 86400 });
     this.take({ key: a.kDay, limit: big, ttl_s: 172800 });
@@ -541,6 +549,36 @@ export class Ledger {
     if (idk) this.run("INSERT INTO mock_admit (id, pass, out, exp) VALUES (?,?,?,?)", idk, a.pass, JSON.stringify(out), iso(this.now() + 600000));
     return { ...out, pass: a.pass };
   }
+  /* A mock's free-AI units, in ONE step each. drawUnits books a call from the mock's own reservation first, then (only
+     if that is used up) from the mock pool, buffer included, on the reservation's day. settleMockUnits gives the over-booking
+     back to the reservation (so the mock keeps it) and records truthfully what the booking missed. releaseUnits returns
+     what is left once, when the mock ends. */
+  drawUnits(a) {
+    const left = this.peek({ key: "mres:" + a.mk }).n, dn = this.peek({ key: "mresd:" + a.mk }).n;
+    const day = dn ? new Date(dn * 86400000).toISOString().slice(0, 10) : a.day;
+    const r = Math.min(left, a.amount), rest = a.amount - r;
+    if (rest > 0) { const t = this.takeUnits({ pool: "mock", day, amount: rest, poolLimit: a.poolLimit, dayLimit: a.dayLimit }); if (!t.ok) return { ok: false }; }
+    if (r > 0) this.give({ key: "mres:" + a.mk, amount: r });
+    return { ok: true, fromRes: r, fromPool: rest, day };
+  }
+  settleMockUnits(a) {
+    const back = a.booked - a.real;
+    if (back > 0) {
+      const toRes = Math.min(back, a.fromRes);
+      if (toRes > 0) this.take({ key: "mres:" + a.mk, amount: toRes, limit: 1e12, ttl_s: 86400 });
+      if (back - toRes > 0) this.adjustUnits({ pool: "mock", day: a.day, delta: back - toRes });
+    } else if (back < 0) this.adjustUnits({ pool: "mock", day: a.day, delta: back });
+    return true;
+  }
+  releaseUnits(a) {
+    const left = this.peek({ key: "mres:" + a.mk }).n, dn = this.peek({ key: "mresd:" + a.mk }).n;
+    if (!(left > 0 && dn)) return { left: 0 };
+    const d = new Date(dn * 86400000).toISOString().slice(0, 10);
+    this.adjustUnits({ pool: "mock", day: d, delta: left });
+    this.give({ key: "mres:" + a.mk, amount: left });
+    return { left };
+  }
+
   // The examiner voice reserved for a mock, used and given back in ONE step each (Jamie 26 Dec 14:59: two give-backs
   // at once both counted). useVoice takes up to `chars` from the reservation; unuseVoice puts a failed call's share back;
   // releaseVoice claims what is left once and returns it to the day and month it was taken from.

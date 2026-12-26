@@ -18,6 +18,7 @@
 import { ledger } from "./ledger.js";
 import { sha256hex } from "./sha256.js";
 import { onceAlert, voiceReservation, releaseVoice } from "./media.js";
+import { unitsPerMock, unitsFor, mockFinishBuffer } from "./ai.js";
 
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
 const today = () => new Date().toISOString().slice(0, 10), month = () => today().slice(0, 7);
@@ -126,6 +127,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
     id, uid: user.uid, pass: fresh, mk: mockKeyOf(fresh), passKey: `pass:${user.uid}:${sha256hex(fresh)}`, d, ttl_s: ttl, now_s: Math.floor(Date.now() / 1000),
     kMon, kDay, kIp: useIp ? kIp : null, mon: c.month, day: c.day, ip: cfg.ip_mocks_per_day,
     faim: aiPaid ? null : { limit: freeAiMocksPerDay(env) }, voice: voiceReservation(env, user, aiPaid),
+    units: aiPaid ? null : { amount: unitsPerMock(env), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
   });
   if (!r.ok) {
     if (r.why === "blocked") throw blocked();
@@ -174,6 +176,7 @@ export async function cancelMock(env, req, user, paid, why) {
   const turns = (await L.peek({ key: "mt:" + mk })).n, reported = (await L.peek({ key: "mr:" + mk })).n;
   await L.give({ key: `pass:${user.uid}:${sha256hex(pass)}` }); // the pass ends either way
   await releaseVoice(env, user, mk);
+  await L.releaseUnits({ mk }); // the free-AI units it didn't use go back to the day's pool
   const service = why === "service" && (await serviceFailed(env, mk));
   let refunded = false;
   if (st && !reported && (turns <= CANCEL_MAX_TURNS || service)) refunded = await giveBackMock(env, req, user, mk);
