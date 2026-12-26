@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT, updated TEXT, b
 CREATE TABLE IF NOT EXISTS blocks (uid TEXT PRIMARY KEY, at TEXT NOT NULL, actor TEXT, reason TEXT);
 CREATE TABLE IF NOT EXISTS usage (uid TEXT NOT NULL, course TEXT NOT NULL, kind TEXT NOT NULL, item TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (uid, course, kind, item));
 CREATE TABLE IF NOT EXISTS notify (uid TEXT NOT NULL, email TEXT NOT NULL, course TEXT NOT NULL, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course));
+CREATE TABLE IF NOT EXISTS notify_test (uid TEXT NOT NULL, email TEXT NOT NULL, course TEXT NOT NULL, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course));
 CREATE TABLE IF NOT EXISTS reviewers (k TEXT PRIMARY KEY, uid TEXT, email TEXT, added TEXT NOT NULL, actor TEXT);
 `;
 
@@ -71,6 +72,9 @@ export class Ledger {
     // Added 23 Dec 2026 (Jamie): the refund policy in force at purchase, e.g. "cancel:14" or "promise:5:2:0".
     if (!this.sql.exec("PRAGMA table_info(orders)").toArray().some((c) => c.name === "policy")) this.sql.exec("ALTER TABLE orders ADD COLUMN policy TEXT");
     if (!this.sql.exec("PRAGMA table_info(notify)").toArray().some((c) => c.name === "test")) this.sql.exec("ALTER TABLE notify ADD COLUMN test INTEGER NOT NULL DEFAULT 0");
+    // Test requests live in their own table (Jamie 26 Dec 04:03): a tester request can never touch a real one. Move old ones once.
+    this.sql.exec("INSERT OR IGNORE INTO notify_test (uid, email, course, lang, at) SELECT uid, email, course, lang, at FROM notify WHERE test = 1");
+    this.sql.exec("DELETE FROM notify WHERE test = 1");
   }
 
   async fetch(req) {
@@ -239,22 +243,24 @@ export class Ledger {
     return { ok: true, already: false, left: Math.max(0, a.limit - n), place: a.tester ? null : n };
   }
   // "Tell me when it goes on sale" (26 Dec): a member's own request, one email about that course, then deleted.
+  // Real requests in notify; tester-link requests in notify_test. Each call names its list (test true/false), so the
+  // same account can have both and neither ever changes or deletes the other.
   notifyOn(a) {
     if (!a.uid || !a.email || !a.course) throw bad("bad_notify", "uid, email and course needed.");
-    const had = this.one("SELECT 1 x FROM notify WHERE uid = ? AND course = ?", a.uid, a.course);
-    // Requests made through the tester link go on a separate, labelled test list (Jamie 26 Dec), never the real one.
-    this.run("INSERT INTO notify (uid, email, course, lang, at, test) VALUES (?,?,?,?,?,?) ON CONFLICT(uid, course) DO UPDATE SET email = excluded.email, lang = excluded.lang, test = excluded.test", a.uid, String(a.email).toLowerCase(), a.course, a.lang === "zh" ? "zh" : "en", this.t(), a.test ? 1 : 0);
+    const T = a.test ? "notify_test" : "notify";
+    const had = this.one(`SELECT 1 x FROM ${T} WHERE uid = ? AND course = ?`, a.uid, a.course);
+    this.run(`INSERT INTO ${T} (uid, email, course, lang, at) VALUES (?,?,?,?,?) ON CONFLICT(uid, course) DO UPDATE SET email = excluded.email, lang = excluded.lang`, a.uid, String(a.email).toLowerCase(), a.course, a.lang === "zh" ? "zh" : "en", this.t());
     if (!had) this._log("user:" + a.uid, a.test ? "notify.on_test" : "notify.on", a.uid, { course: a.course, lang: a.lang === "zh" ? "zh" : "en", test: !!a.test }, { ip: a.ip });
     return { ok: true, on: true };
   }
-  notifyOff(a) { const n = this.run("DELETE FROM notify WHERE uid = ? AND course = ?", String(a.uid || ""), String(a.course || "")); if (n) this._log(a.actor || "user:" + a.uid, "notify.off", a.uid, { course: a.course }, { ip: a.ip }); return { ok: true, on: false }; }
-  notifyGet(a) { return { on: !!this.one("SELECT 1 x FROM notify WHERE uid = ? AND course = ?", String(a.uid || ""), String(a.course || "")) }; }
+  notifyOff(a) { const n = this.run(`DELETE FROM ${a.test ? "notify_test" : "notify"} WHERE uid = ? AND course = ?`, String(a.uid || ""), String(a.course || "")); if (n) this._log(a.actor || "user:" + a.uid, a.test ? "notify.off_test" : "notify.off", a.uid, { course: a.course }, { ip: a.ip }); return { ok: true, on: false }; }
+  notifyGet(a) { return { on: !!this.one(`SELECT 1 x FROM ${a.test ? "notify_test" : "notify"} WHERE uid = ? AND course = ?`, String(a.uid || ""), String(a.course || "")) }; }
   notifyList(a) {
-    const rows = this.all("SELECT email, lang, at FROM notify WHERE course = ? AND test = 0 ORDER BY at", String(a.course || ""));
-    const tests = this.all("SELECT email, lang, at FROM notify WHERE course = ? AND test = 1 ORDER BY at", String(a.course || ""));
+    const rows = this.all("SELECT email, lang, at FROM notify WHERE course = ? ORDER BY at", String(a.course || ""));
+    const tests = this.all("SELECT email, lang, at FROM notify_test WHERE course = ? ORDER BY at", String(a.course || ""));
     return { course: a.course, count: rows.length, people: rows, test_count: tests.length, test_people: tests };
   }
-  notifyClearTest(a) { const n = this.run("DELETE FROM notify WHERE test = 1"); this._log(a.actor, "notify.test_cleared", "test list", { rows: n }, { ip: a.ip }); return { ok: true, removed: n }; }
+  notifyClearTest(a) { const n = this.run("DELETE FROM notify_test"); this._log(a.actor, "notify.test_cleared", "test list", { rows: n }, { ip: a.ip }); return { ok: true, removed: n }; }
   enrolments(a) {
     const from = a.from || "0000", rows = this.all("SELECT course, COUNT(*) n, SUM(CASE WHEN expires > ? THEN 1 ELSE 0 END) active FROM ents WHERE source LIKE 'beta:%' AND revoked IS NULL AND granted >= ? GROUP BY course", this.t(), from);
     return { enrolments: rows };
@@ -282,7 +288,7 @@ export class Ledger {
 
   clearTestAccess(a) {
     const n = this.run("UPDATE ents SET revoked = ?, note = COALESCE(note,'') || ' | revoked: test access cleared' WHERE revoked IS NULL AND (source IN (SELECT 'order:' || id FROM orders WHERE test = 1) OR source LIKE 'place-test:%')", this.t());
-    const nt = this.run("DELETE FROM notify WHERE test = 1");
+    const nt = this.run("DELETE FROM notify_test");
     this._log(a.actor, "uat.cleared", "test access", { rows: n, test_notify: nt }, { ip: a.ip });
     return { ok: true, removed: n };
   }

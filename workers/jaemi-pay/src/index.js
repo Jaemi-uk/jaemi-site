@@ -106,15 +106,16 @@ async function route(req, env, url, ctx) {
   if (p === "/v1/notify") {
     const b = m === "POST" ? await body(req) : {}, course = String(b.course || url.searchParams.get("course") || "").toLowerCase();
     if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
-    const L = ledger(env);
-    if (m === "GET") return json(await L.notifyGet({ uid: user.uid, course }));
-    if (m === "DELETE") return json(await L.notifyOff({ uid: user.uid, course, ip: req.headers.get("cf-connecting-ip") || "" }));
+    const L = ledger(env), tk = req.headers.get("x-jaemi-tester"), test = !!tk && (await inTestGroup(env, user, tk)); // a call made through the tester link uses only the test list
+    if (m === "GET") return json(await L.notifyGet({ uid: user.uid, course, test }));
+    if (m === "DELETE") return json(await L.notifyOff({ uid: user.uid, course, test, ip: req.headers.get("cf-connecting-ip") || "" }));
     if (m === "POST") {
       if (!user.email || !user.verified) throw err(403, "verify_email", b.lang === "zh" ? "請先喺 email 撳確認連結，然後再試。" : "Please confirm your email address first, then try again.");
       // Already on sale: say so, and save nothing ("when it goes on sale" would never come). The page shows it as information, never a basket.
       const v = await seeOffer(env, course, user, null, testerArg(req));
+      // Free places open again: nothing to wait for. Save nothing; the page offers the free place instead.
+      if (v && v.st.mode === "free_places" && !v.places_gone && (await L.placesUsed({ course })).n < placesTotal(v.o)) throw Object.assign(err(409, "places_open", b.lang === "zh" ? "好消息：而家又有免費名額，可以即刻領取。" : "Good news: free places are available again, so you can get one now."), { mode: "free_places" });
       if (v && v.st.mode === "paid") throw Object.assign(err(409, "on_sale", b.lang === "zh" ? "呢個課程而家已經開售，可以喺課程頁睇詳情。" : "This course is on sale now. You can see the details on the course page."), { mode: "paid" });
-      const test = await inTestGroup(env, user, req.headers.get("x-jaemi-tester"));
       return json({ ...(await L.notifyOn({ uid: user.uid, email: user.email, course, lang: b.lang, test, ip: req.headers.get("cf-connecting-ip") || "" })), test });
     }
   }
