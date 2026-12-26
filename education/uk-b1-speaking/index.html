@@ -1516,6 +1516,7 @@ function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
   if(free){const o=await freshOffer();if(!(freeMode(o)&&!placesGone(o))){enrolPage(h);return}}
   try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,press,...(free?{only:'free_places'}:{})});if(r&&r.error==='offer_changed'){await freshOffer();enrolPage(h);return}if(r&&r.entitled){ENR.has=true;if(await loadPaid())route();else enrolPage(h)}else if(b.isConnected)enrolPage(h)}
   catch(e){const c=e&&e.code||'';if(c==='cancelled'){enrolPage(h);return}
+   if(c==='press_missing'||c==='account_changed'||c==='test_mode_changed'||c==='tester_invalid'){enrolPage(h);const st=document.createElement('div');st.className='status';st.setAttribute('role','status');st.style.marginTop='12px';st.textContent=e.message||(ZH?'自從你撳掣之後，登入帳戶或者測試設定已經改變。請重新載入呢一頁。':'Your sign-in or test settings changed after you pressed the button. Please reload this page.');const eb=$('#enrol');if(eb){const row=eb.closest('.row');if(row){row.before(st);row.remove()}}return}
    if(/places?_(full|gone)|sold_out|no_places/.test(c)){ENR.offer={...(ENR.offer||{}),places_left:0};enrolPage(h);return}
    enrolPage(h,ZH?'出咗少少問題，你嘅名額未攞到。請再試一次。':"Something went wrong and your place wasn't saved. Please try again.")}}}
 window.addEventListener('jaemipay',e=>{const d=e.detail||{};
