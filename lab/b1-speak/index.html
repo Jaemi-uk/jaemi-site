@@ -1424,6 +1424,14 @@ const offClosed=o=>!!o&&o.mode==='closed';
 const freshOffer=async()=>{try{if(window.JaemiPay&&JaemiPay.offer){const o=await JaemiPay.offer('b1');if(o)ENR.offer=o}}catch(e){}return ENR.offer};
 const NOTE_OK=()=>ZH?'搞掂。課程開售時，我哋會用 email 通知你一次。':"Done. We'll email you once when the course goes on sale.";
 const NOTE_ON=()=>ZH?'你已經要求咗開售時 email 通知你。':"You've asked us to email you when the course goes on sale.";
+/* One confirmation only (coordinator 26 Dec): a signed-in learner asks from this page and sees this page's message; a signed-out
+   learner signs in in the payments sheet, which confirms there, so this page then shows only the quiet "you've asked" state. */
+const nfySet=html=>{const n=document.getElementById('nfy');if(n)n.innerHTML=html};
+const nfyFail=c=>{nfySet(`<div class="status" role="status">${NOTE_FAIL(c)}</div><div class="row" data-stay><button class="sec" id="notify" type="button">${ZH?'再試':'Try again'}</button></div>`);const b=document.getElementById('notify');if(b)b.onclick=()=>askNotify((location.hash||'#home').slice(1))};
+async function askNotify(h){const b=document.getElementById('notify');if(b)b.disabled=true;const o=await freshOffer();if(!placesGone(o)){route();return}
+ let inn=false;try{inn=!!(window.JaemiPay&&await JaemiPay.signedIn())}catch(e){}
+ if(inn){try{await JaemiPay.notify('b1');ENR.notified='new';nfySet(`<div class="fb good" role="status">${NOTE_OK()}</div>`)}catch(e){nfyFail(e&&e.code)}return}
+ try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,only:'free_places'}).then(r=>{if(r&&r.error==='offer_changed')route()}).catch(()=>{})}catch(e){}if(b&&b.isConnected)b.disabled=false}
 const NOTE_FAIL=c=>c==='verify_email'?(ZH?'請先喺 email 撳確認連結，然後再試。':'Please confirm your email address with the link we sent you, then try again.'):(ZH?'未能保存你嘅要求，請再試一次。':"We couldn't save your request. Please try again.");
 function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
  const off=ENR.offer,beta=off&&off.mode==='free_beta',free=freeMode(off)&&!placesGone(off),gone=placesGone(off),left=placesLeft(off),total=off&&off.places_total||20;
@@ -1439,8 +1447,7 @@ function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
   ${window.JaemiPay&&JaemiPay.notify?`<div id="nfy">${ENR.notified?`<div class="fb good" role="status">${ENR.notified==='new'?NOTE_OK():NOTE_ON()}</div>`:`<div class="row" data-stay><button class="sec" id="notify" type="button">${ZH?'開售時用 email 通知我':'Email me when it goes on sale'}</button></div>`}</div>`:''}
   ${indep}<div class="row" data-stay><a class="btn" href="#l1">${ZH?'練第 1 課 ▶':'Practise Lesson 1 ▶'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;
   /* The payments sheet handles "places gone": sign-in if needed, one email when it goes on sale, can cancel. */
-  const nb=$('#notify');if(nb)nb.onclick=async()=>{nb.disabled=true;const o=await freshOffer();if(!placesGone(o)){enrolPage(h);return}
-   try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href}).catch(()=>{})}catch(e){}nb.disabled=false};
+  const nb=$('#notify');if(nb)nb.onclick=()=>askNotify(h);
   if(!ENR.notified&&window.JaemiPay&&JaemiPay.notifyOn)JaemiPay.notifyOn('b1').then(on=>{if(on){ENR.notified='on';const n=$('#nfy');if(n)n.innerHTML=`<div class="fb good" role="status">${NOTE_ON()}</div>`}}).catch(()=>{});return}
  if(free){app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'免費攞成個課程':'Get the full course free'}</h1>
   <div class="card">${jam(ZH?`${done2?'做得好，你已經做完兩課免費課堂！':'第 1、2 課人人免費。'}我哋而家將成個課程<b>免費</b>送俾頭 ${total} 位學員${left!==null?`，仲有 <b>${left} 個名額</b>`:''}。`:`${done2?"Well done, you've finished the two free lessons! ":'Lessons 1 and 2 are free for everyone. '}We're giving the full course <b>free</b> to our first ${total} learners${left!==null?`, and <b>${left} place${left===1?' is':'s are'} left</b>`:''}.`)}
@@ -1462,14 +1469,14 @@ function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
  /* After the claim, go straight on: Lesson 3 if they came from the end of Lesson 2 or the course list, otherwise the page they asked for. */
  $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;b.textContent=ZH?'處理緊…':'Just a moment…';
   if(free){const o=await freshOffer();if(!(freeMode(o)&&!placesGone(o))){enrolPage(h);return}}
-  try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href});if(r&&r.entitled){ENR.has=true;if(await loadPaid())route();else enrolPage(h)}else if(b.isConnected)enrolPage(h)}
+  try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,...(free?{only:'free_places'}:{})});if(r&&r.error==='offer_changed'){await freshOffer();enrolPage(h);return}if(r&&r.entitled){ENR.has=true;if(await loadPaid())route();else enrolPage(h)}else if(b.isConnected)enrolPage(h)}
   catch(e){const c=e&&e.code||'';if(c==='cancelled'){enrolPage(h);return}
    if(/places?_(full|gone)|sold_out|no_places/.test(c)){ENR.offer={...(ENR.offer||{}),places_left:0};enrolPage(h);return}
    enrolPage(h,ZH?'出咗少少問題，你嘅名額未攞到。請再試一次。':"Something went wrong and your place wasn't saved. Please try again.")}}}
 window.addEventListener('jaemipay',e=>{const d=e.detail||{};
- if(d.course==='b1'&&typeof d.notify==='boolean'){const n=document.getElementById('nfy');
-  if(d.notify){ENR.notified='new';if(n)n.innerHTML=`<div class="fb good" role="status">${NOTE_OK()}</div>`}
-  else if(n){n.innerHTML=`<div class="status" role="status">${NOTE_FAIL(d.error)}</div><div class="row" data-stay><button class="sec" id="notify" type="button">${ZH?'再試':'Try again'}</button></div>`;const b=document.getElementById('notify');if(b)b.onclick=async()=>{const o=await freshOffer();if(!placesGone(o)){route();return}try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href}).catch(()=>{})}catch(x){}}}
+ if(d.course==='b1'&&typeof d.notify==='boolean'){const sheet=!!document.querySelector('.jpe-veil');
+  if(d.notify){ENR.notified=sheet||d.already?'on':'new';nfySet(`<div class="fb good" role="status">${ENR.notified==='new'?NOTE_OK():NOTE_ON()}</div>`)}
+  else if(!sheet)nfyFail(d.error);
   return}
  if(e.detail&&e.detail.error==='places_full'&&e.detail.course==='b1'){ENR.offer={...(ENR.offer||{}),places_left:0};const h=(location.hash||'#home').slice(1);if(needsEnrol(h)&&!ENR.has)enrolPage(h);else if(VIEW==='home')home();return}
  if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
