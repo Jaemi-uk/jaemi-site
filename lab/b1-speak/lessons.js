@@ -43,7 +43,7 @@ window.INTRO = [
  {
   "ic": "💬",
   "t": "Part 1 · Topic",
-  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⭐</span><b>自己揀一個熟悉嘅題目</b><span>例如 My work as a baker、Growing vegetables in my garden</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✏️</span><b>寫 5 個短點</b><span>寫喺 Topic Form</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">❓</span><b>考官通常問最少 4 點</b><span>次序唔一定</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚫</span><b>唔好揀呢啲</b><span>唔好揀六個 Conversation 題目；Trinity 亦建議唔好揀家庭。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🗣️</span><b>唔好背稿</b><span>考官會打斷你問新嘢</span></div></div>",
+  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⭐</span><b>自己揀一個熟悉嘅題目</b><span>例如 My work as a baker、Growing vegetables in my garden</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✏️</span><b>寫 5 個短點</b><span>寫喺 Topic Form</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">❓</span><b>考官會問最少 4 點</b><span>次序唔一定</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚫</span><b>唔好揀呢啲</b><span>唔好揀六個 Conversation 題目；Trinity 亦建議唔好揀家庭。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🗣️</span><b>唔好背稿</b><span>考官會打斷你問新嘢</span></div></div>",
   "tip": "揀你真係識、真係鍾意講嘅嘢，講起嚟自然啲。"
  },
  {

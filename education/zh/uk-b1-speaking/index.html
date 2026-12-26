@@ -195,13 +195,13 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 </section>
 </main>
 <nav id="dock" class="off" aria-label="Actions"><div class="in"></div></nav>
-<script src="/lab/b1-speak/lessons.js?v=efc3f03f"></script>
+<script src="/lab/b1-speak/lessons.js?v=fe282dd8"></script>
 <script src="/lab/b1-speak/judge.js?v=b296a836"></script>
 <script src="/lab/b1-speak/pool.js?v=7fb8398d"></script>
 <script src="/lab/b1-speak/examiner-art.js?v=05e42079"></script>
 <script src="/lab/b1-speak/audio.js?v=97265afa"></script>
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
-<script src="/lab/b1-speak/i18n.js?v=8544c539"></script>
+<script src="/lab/b1-speak/i18n.js?v=7c290898"></script>
 <script src="/assets/jaemi-pay.js?v=42ad4c38"></script>
 <script>
 {
@@ -333,7 +333,7 @@ function coachLine(build,slots,said,fallback){if(!build)return fallback;const st
   if(m){st.time=m[2]?m[1]+' '+m[2]:'for '+m[1];hit=true}}
  return hit?build.t.replace(/\{(\w+)\}/g,(m,k)=>st[k]||''):fallback}
 const gate=(t,refs,checks)=>{const rel=onTopic(t,refs)>=1,bad=SWEAR.test(t);
- if(bad||!rel)checks.unshift({ok:false,good:'',fix:bad?'考試講粗口會即刻扣分，考官唔會再同你傾落去。用禮貌嘅英文答返個問題。':'你嘅答案好似<b>同問題無關</b>。第一句要直接答考官問嘅嘢，用返問題入面嘅字。'});
+ if(bad||!rel)checks.unshift({ok:false,good:'',fix:bad?'真試講粗口係唔可以接受嘅，會影響你嘅成績，考官亦可能停止考試。用禮貌嘅英文答返個問題。':'你嘅答案好似<b>同問題無關</b>。第一句要直接答考官問嘅嘢，用返問題入面嘅字。'});
  let pass=checks.filter(c=>c.ok).length;if(bad)pass=0;else if(!rel)pass=Math.min(pass,1);
  return {pass,first:checks.find(c=>!c.ok),okList:bad||!rel?[]:checks.filter(c=>c.ok),ok:pass>=3&&rel&&!bad}};
 const VOCAB={life:'work job office company shop factory hospital school college university study course student teacher nurse driver cleaner carer care worker manager boss colleague customer home house flat family wife husband partner son daughter child children kid parent mother mum father dad brother sister friend neighbour live moved country city town london uk britain england hong kong india pakistan bangladesh nigeria ghana poland romania china taiwan philippines ukraine italy spain portugal brazil turkey iran sri lanka nepal home country back home abroad year month week day weekend morning evening night time free hobby sport football gym walk run swim cook food eat drink friend holiday travel trip visit money pay buy price english language learn practise exam test pass plan future hope want need like love enjoy hate prefer favourite good bad better best happy sad tired busy',
@@ -747,7 +747,7 @@ function micPage(){
  <div id="pick" class="hide"><p><b>2.</b> 對住你<b>面前嗰部機</b>講嘢，睇吓綠色 bar 有冇郁。唔郁就揀第二個咪（例如 MacBook 內置咪，唔好揀隔籬嘅 iPhone）。</p>
  <select id="dev" aria-label="揀咪"></select><div class="meter"><i id="lvl"></i></div>
  <p><b>3.</b> 撳紅色掣講：<b>Hello, my name is …</b>，講完撳「■ 講完撳我」。</p>
- <div class="row"><button class="mic" id="mic">🎤 試講</button></div><div class="heard" id="out"></div><div id="srlocal"></div><p class="privacy">🔒 我哋唔會上載或者儲存你把聲，連線全程加密（HTTPS）。你講嘅嘢由瀏覽器嘅語音服務（Chrome 係 Google、Safari 係 Apple）即時轉做文字嚟評分；模擬試嘅文字會交俾 AI 考官評分，我哋唔會保存。你可以即時聽返自己把聲：錄音只留喺部機記憶體，關咗頁就冇，唔會上載。分數只儲喺你部機。<br><span lang="en">We never keep your voice: the instant playback stays in your device\'s memory and is gone when you close the page. Every connection is encrypted. Your browser\'s speech service turns speech into text for scoring; in the mock, the text goes to the AI examiner for marking and we don\'t save it.</span> <a href="/privacy/">Privacy</a></p></div>`
+ <div class="row"><button class="mic" id="mic">🎤 試講</button></div><div class="heard" id="out"></div><div id="srlocal"></div><p class="privacy">🔒 我哋唔會上載或者儲存你把聲，連線全程加密（HTTPS）。你講嘅嘢由瀏覽器嘅語音服務（Chrome 係 Google、Safari 係 Apple）即時轉做文字嚟評分；模擬試嘅文字會交俾 AI 考官評分，我哋唔會保存。你可以即時聽返自己把聲：錄音只留喺部機記憶體，關咗頁就冇，唔會上載。分數會儲喺你部機；如果你登入咗，課堂同模擬試進度亦會同步到你嘅 Jaemi 帳戶。<br><span lang="en">We never keep your voice: the instant playback stays in your device\'s memory and is gone when you close the page. Every connection is encrypted. Your browser\'s speech service turns speech into text for scoring; in the mock, the text goes to the AI examiner for marking and we don\'t save it.</span> <a href="/privacy/">Privacy</a></p></div>`
  :`<div class="status">呢個瀏覽器未支援語音評分。iPhone 請用 <b>Safari</b>，Android 同電腦請用 <b>Chrome</b> 或 <b>Edge</b>。你可以先淨係聽住學，之後轉瀏覽器再開口練。</div><div class="row"><a class="btn" href="#home">返課程</a></div>`}</div>`;
  if(!canMic())return;
  const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?'iPhone / iPad':/Android/.test(ua)?'Android 手機':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows 電腦':'電腦',br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'瀏覽器';
@@ -901,7 +901,7 @@ function lesson(L){
    $('#res').innerHTML=`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
    ${jok?'':`<div class="fb ${J.v==='part'||J.v==='unsure'?'':'bad'}">${jMsg(J,SWEAR.test(t))}</div>`}${jSoft(J)}${jNote(J)}
    <div class="fb ${best.score>=85?'good':''}">${best.score>=85?(ZH?'答得好！句子結構啱晒。':'Well done! The sentence is right.'):`<b>${ZH?'想講得更好：':'To make it better:'}</b>${!fr?tx(L.focus,'fix'):miss.length?(ZH?'可以參考答案例子，留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。':'Compare with the example and listen for <b>'+esc(miss.slice(0,3).join(', '))+'</b>.'):(ZH?'再講清楚少少。':'Say it a little more clearly.')}`}</div>
-   ${SWEAR.test(t)?`<div class="fb bad">${ZH?'考試講粗口會即刻扣分。用返答案入面嘅句子再答。':'Swearing loses marks straight away. Answer again using a sentence from the answers.'}</div>`:''}${ok?'':`<div class="status">${ZH?`答到考官問嘅嘢先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}`:`Answer the examiner's question to go on (try ${n}).${n>=3?' You can <b>practise later</b>.':''}`}</div>`}
+   ${SWEAR.test(t)?`<div class="fb bad">${ZH?'真試講粗口會影響你嘅成績。用返答案入面嘅句子再答。':'Swearing loses marks straight away. Answer again using a sentence from the answers.'}</div>`:''}${ok?'':`<div class="status">${ZH?`答到考官問嘅嘢先去下一題（第 ${n} 次）。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}`:`Answer the examiner's question to go on (try ${n}).${n>=3?' You can <b>practise later</b>.':''}`}</div>`}
    <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 再答一次</button>'}</div>`;
    const a=$('#again');if(a)a.onclick=()=>{autoMic=true;qa()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
@@ -1044,7 +1044,7 @@ function topicPage(){const T=getTopic();
  <div class="card">${jam(ZH?'揀一個你好熟、有嘢講嘅<b>具體</b>題目，例如你份工、一個義工活動、你學緊嘅新技能、你打理嘅花園。唔好用六大 Conversation 題目（例如音樂、節日），亦唔好揀太闊嘅題目（例如「我屋企人」）。寫 <b>5 個短點</b>（唔係句子）。考官會揀<b>最少 4 點</b>問你，次序唔一定。<b>唔好背稿</b>：每點準備 2–3 句同一個例子就夠。':'Pick a <b>specific</b> topic you know well and can talk about, for example your job, a volunteer project, a new skill you are learning or a garden you look after. Don\'t use the six Conversation subjects (like music or festivals), and avoid very broad topics like "My family". Write <b>5 short points</b> (not sentences). The examiner picks <b>at least 4</b> to ask about, in any order. <b>Don\'t learn a script</b>: prepare 2–3 sentences and one example for each point.')}
  <label><b>題目 Topic</b><input type="text" id="tt" value="${esc(T.topic)}" placeholder="e.g. My job as a care worker"></label>
  ${T.pts.map((p,i)=>`<label style="display:block;margin-top:10px">第 ${i+1} 點<input type="text" class="tp" value="${esc(p)}" placeholder="e.g. A normal day"></label>`).join('')}
- <p class="mute" style="font-size:14px">而家係例子，改成你自己嘅題目。只會儲喺你部機。</p>
+ <p class="mute" style="font-size:14px">而家係例子，改成你自己嘅題目。會儲喺你部機；登入咗就會同步到你嘅帳戶。</p>
  ${Object.values(TOPICQ).map(S2=>`<details class="fb" style="margin-top:12px"><summary><b>${S2.t}？考官通常會咁問</b></summary>
  ${S2.q===JOBQ?'<p class="zh" style="margin:8px 0">Grade 5 嘅 Conversation 六大題目冇「工作」（佢係 Grade 4 題目），但好多人揀份工做 Topic，考官就會問以下問題。冇返工可以講讀書或者照顧屋企。</p>':''}
  ${S2.q.map(([q,z,a])=>`<div style="margin:10px 0"><b>${esc(q)}</b> <span class="zh">${esc(z)}</span><br><span style="color:var(--mint)">${esc(a).replace(/\{([^}]*)\}/g,'<u>$1</u>')}</span></div>`).join('')}</details>`).join('')}
@@ -1092,7 +1092,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  const w=SET.ex==='f'?'f':'m',exName=w==='f'?'Helen':'Michael';
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>全真模擬試</h1>
  <div class="card mkintro"><div class="exprev"><div class="exart" aria-hidden="true">${window.CARTOON_SVG?CARTOON_SVG(w):''}</div><div><b>${exName}</b> · ${ZH?'AI 考官':'AI examiner'}<p class="mute" style="margin:4px 0 0;font-size:14px">${ZH?'虛構卡通人物：樣、名同聲都係電腦整，唔係真人，亦唔係 Trinity 考官。':'A fictional cartoon: the face, name and voice are computer-made. Not a real person, and not a Trinity examiner.'}</p><a href="#" id="chex" style="font-size:14px">${ZH?'換考官':'Change examiner'}</a></div></div>
- <ol class="mksteps"><li><span>📝</span><b>Part 1 · Topic</b><small>${ZH?'約 5 分鐘':'about 5 min'}</small></li><li><span>💬</span><b>Part 2 · ${ZH?'傾偈':'Conversation'}</b><small>${ZH?'約 5 分鐘 · 2 個題目':'about 5 min · 2 subjects'}</small></li><li><span>🏆</span><b>${ZH?'結果':'Result'}</b><small>${ZH?'合唔合格 · 點改善':'pass or not · what to fix'}</small></li></ol>
+ <ol class="mksteps"><li><span>📝</span><b>Part 1 · Topic</b><small>${ZH?'約 5 分鐘':'about 5 min'}</small></li><li><span>💬</span><b>Part 2 · ${ZH?'傾偈':'Conversation'}</b><small>${ZH?'約 5 分鐘 · 2 個題目':'about 5 min · 2 subjects'}</small></li><li><span>🏆</span><b>${ZH?'結果':'Result'}</b><small>${ZH?'練習估計 · 點改善':'practice estimate · what to fix'}</small></li></ol>
  ${notReady?`<div class="status">你仲有 ${notReady} 課未練。建議練完先做，不過想試吓水溫都得。</div>`:''}
  ${REVIEWER?`<div class="status" id="revst">⌨️ ${ZH?'審閱模式：考試入面可以打字作答（唔測試咪）。':'Reviewer mode: you can type your answers in the mock (this does not test the mic).'}</div>`:canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
  <div class="status" id="aist">檢查緊 AI 考官…</div>
@@ -1428,7 +1428,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard,reminds){setTimeout(()=>{wi
  ${nHard?`<div class="card"><div class="ck">${log.some(x=>x.rescue)?'✅ 聽唔明嗰陣識叫考官再講':'ℹ️ 考官今次用咗難啲嘅講法。聽唔明可以講 Sorry, could you say that again? 唔會扣分。'}</div></div>`:''}
  ${fixes.length?`<div class="card"><h2>最重要改善位（跟次序練）</h2>${fixes.slice(0,3).map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${f[0]}</b><br>${f[1]}<br><a href="#${f[2]}">去練：${esc(lessonT(f[2]))} →</a></div>`).join('')}</div>`:''}
  <div class="card"><h2>你講咗咩</h2>${said.length?said.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join(''):'<p class="mute">今次未有答案。</p>'}</div>
- <div class="card">${jam(twoReady?'連續兩次「可以報考」！你已經準備好，可以去報名。考試前一日再做一次熱身。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>先去報名最穩陣。我會陪你練到識為止！')}
+ <div class="card">${jam(twoReady?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。考試前一日再做一次熱身。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。我會陪你練到識為止！')}
  <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#history">我嘅模擬試紀錄</a><a class="btn sec" href="#home">返課程</a></div></div>`;
  $('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0);
 }
@@ -1491,7 +1491,7 @@ function aiReport(r,c){const FULL=c.complete!==false&&r.complete!==false&&!r.inc
  ${r.fixes.length?`<div class="card"><h2>最重要改善位（跟次序練）</h2>${r.fixes.map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${esc(f.title_zh)}</b><br>${esc(f.how_zh)}<br>${lessonT(f.lesson)?`<a href="#${f.lesson}">去練：${esc(lessonT(f.lesson))} →</a>`:''}</div>`).join('')}</div>`:''}
  ${r.model_answers.length?`<div class="card"><h2>高分答案示範</h2>${r.model_answers.map(m=>`<p><span class="mute">Q: ${esc(m.question)}</span><br><b>${esc(m.answer)}</b>${m.extra?`<br><span class="mute">${ZH?'可以加多句（只係例子，啱你先用）：':'You could add (an example only, use it if it is true for you):'}</span> ${esc(m.extra)}`:''}</p>`).join('')}</div>`:''}
  <div class="card"><h2>${ZH?'真試點計分':'How the real exam is marked'}</h2><p>${ZH?'Topic 同 Conversation 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。我哋要你做完<b>完整</b>模擬試、攞到 Merit 或以上、冇 D，先叫「可以報考」。':'Topic and Conversation each get one grade, A–D. <b>You only fail if both parts are D</b>: AA/AB = Distinction, AC/BB/BC = Merit, AD/BD/CC/CD = Pass, DD = Fail. We only say "ready to book" after a <b>full</b> mock with Merit or better and no D.'}</p></div>
- <div class="card">${jam(twoReady?'連續兩次「可以報考」！你已經準備好，可以去報名。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>先去報名最穩陣。我會陪你練到識為止！')}
+ <div class="card">${jam(twoReady?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。我會陪你練到識為止！')}
  <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#history">我嘅模擬試紀錄</a><a class="btn sec" href="#home">返課程</a></div></div>`;
  $('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0)}
 
@@ -1666,7 +1666,7 @@ function historyPage(){VIEW='history';
  const two=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready'&&m.typed===false&&!m.silent&&!m.reading);
  app.innerHTML=`<h1>我嘅模擬試紀錄</h1>
  <div class="card">${st}<p class="mute" style="font-size:15px;margin-bottom:0">我哋只記低成績、日期、題目同改善位，唔會錄低或者儲存你把聲。</p></div>
- ${ms.length?`<div class="card">${jam(two?'連續兩次「可以報考」！你已經準備好，可以去報名。':'目標：<b>連續兩次「可以報考」</b>先去報名最穩陣。')}</div>`+ms.map(row).join(''):`<div class="card">${jam('你未做過模擬試。練完課堂就嚟試吓！')}</div>`}
+ ${ms.length?`<div class="card">${jam(two?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。':'目標：<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。')}</div>`+ms.map(row).join(''):`<div class="card">${jam('你未做過模擬試。練完課堂就嚟試吓！')}</div>`}
  <div class="row"><a class="btn" href="#mock">做模擬試 ▶</a><a class="btn sec" href="#home">返課程</a></div>`;scrollTo(0,0)}
 function mergeRemote(d){if(!d)return;
  Object.entries(d.lessons||{}).forEach(([id,r])=>{let m=lessonMergeRec(P.lessons[id],r);const L=LESSONS.find(x=>x.id===id),ks=L?lessonKeys(L):[];if(m&&m.v===2&&ks.length){const rs=m.resume;m=lessonApply(m,ks,{},m.at||Date.now());m.resume=rs}P.lessons[id]=m});
