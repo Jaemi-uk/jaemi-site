@@ -31,7 +31,7 @@ test("20 free-place learners: one full spoken mock each on the same day, then a 
   globalThis.fetch = async (url, init) => String(url).includes(".tts.speech.microsoft.com/") ? (azure.push(Date.now()), new Response(Buffer.from("ID3fake"), { headers: { "content-type": "audio/mpeg" } })) : real(url, init);
   env.AZURE_SPEECH_KEY = "az-test";
   // This test packs a day of voice into a few seconds to check character budgets; the per-minute pace has its own test below.
-  env.TTS_PER_MINUTE = "100000";
+  env.TTS_PER_MINUTE = "100000"; env.TTS_PER_10S = "100000";
   L.db.prepare("DELETE FROM settings WHERE k = 'guard'").run(); // the real guard: paid 10 a day, 60 a month
   try {
     const learners = [];
@@ -57,35 +57,31 @@ test("20 free-place learners: one full spoken mock each on the same day, then a 
     console.log("month:", mocks, "full spoken mocks started and finished; first refused at Start:", refusedAtStart ? "yes" : "no", "; mid-mock voice cut:", JSON.stringify(firstShort), "; month characters", monthUsed());
     // A mock that started is never cut short: it either has its whole voice or it doesn't start.
     assert.ok(!firstShort || !firstShort.started, "a started mock ran out of voice");
-  } finally { globalThis.fetch = real; delete env.AZURE_SPEECH_KEY; delete env.TTS_PER_MINUTE; }
+  } finally { globalThis.fetch = real; delete env.AZURE_SPEECH_KEY; delete env.TTS_PER_MINUTE; delete env.TTS_PER_10S; }
 });
 
-test("Azure busy: one retry voices the line; once the minute is full nothing more reaches Azure, retries included", async () => {
+test("Azure busy: one retry voices the line; a line over the pace waits for a slot and plays, never silent", async () => {
   let n = 0; const seen = [];
   globalThis.fetch = async (url, init) => { if (!String(url).includes(".tts.speech.microsoft.com/")) return real(url, init); n++; seen.push(Date.now()); return n === 1 ? new Response("busy", { status: 429 }) : new Response(Buffer.from("ID3fake"), { headers: { "content-type": "audio/mpeg" } }); };
-  env.AZURE_SPEECH_KEY = "az-test"; env.TTS_RETRY_MS = "10"; env.TTS_PER_MINUTE = "1000";
+  env.AZURE_SPEECH_KEY = "az-test"; env.TTS_RETRY_MS = "10"; env.TTS_PER_MINUTE = "1000"; env.TTS_PER_10S = "1000";
   L.db.prepare("DELETE FROM counters WHERE k LIKE 'tts:%'").run();
   try {
     await A("POST", "/v1/admin/grant", { uid: "busy1", courses: ["b1"] }); const t = await token("busy1", "busy1@example.com");
     const s = await call("POST", "/v1/mock/start", { auth: t, json: {} }); assert.equal(s.status, 200, JSON.stringify(s.body));
     const r = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "A busy moment.", voice: "m" }, headers: { "x-jaemi-mock-pass": s.body.mock_pass } });
     assert.equal(r.status, 200); assert.equal(n, 2);
-    // pacing (Jamie 14:59): once the minute is full, no call reaches Azure, retries included. With 2 a minute and no
-    // waiting allowed, the 3rd request in the same minute is not sent (voice fails softly, characters given back).
+    // pacing (Jaemi 15:46): a line over the limit waits for the next free slot and then plays; it never drops to silence.
+    // With 1 per 10 s and a short wait allowed, the 2nd line waits for the next 10-second slot, then plays.
     const tts = (x) => call("POST", "/v1/mock/tts", { auth: t, json: { text: "Pace " + x, voice: "m" }, headers: { "x-jaemi-mock-pass": s.body.mock_pass } });
-    L.db.prepare("DELETE FROM counters WHERE k LIKE 'tts:rate:%'").run();
-    env.TTS_PER_MINUTE = "2"; env.TTS_PACE_MAX_MS = "0"; n = 1;
-    const sent0 = n;
+    L.db.prepare("DELETE FROM counters WHERE k LIKE 'tts:r%'").run();
+    env.TTS_PER_MINUTE = "1000"; env.TTS_PER_10S = "1"; env.TTS_PACE_MAX_MS = "11000"; n = 1; seen.length = 0;
+    const t0 = Date.now();
     assert.equal((await tts("one")).status, 200); assert.equal((await tts("two")).status, 200);
-    const third = await tts("three");
-    assert.equal(third.status, 502); assert.equal(third.body.error || third.body.code, "tts_error");
-    assert.equal(n - sent0, 2, "a third Azure call went out in a full minute");
-    // A retry also needs a slot: with 1 a minute, a busy answer is not retried in the same minute.
-    L.db.prepare("DELETE FROM counters WHERE k LIKE 'tts:rate:%'").run();
-    env.TTS_PER_MINUTE = "1"; n = 0;
-    const r1 = await tts("retry");
-    assert.equal(n, 1, "the retry went out although the minute was full"); assert.equal(r1.status, 502);
-  } finally { globalThis.fetch = real; for (const k of ["AZURE_SPEECH_KEY", "TTS_RETRY_MS", "TTS_PER_MINUTE", "TTS_PACE_MAX_MS"]) delete env[k]; }
+    assert.ok(seen[1] - t0 >= 0 && Math.floor(seen[1] / 10000) > Math.floor(seen[0] / 10000), "the 2nd call went out in the same full 10 s slot");
+    // No slot in time: still sent (never silent), and counted as paced.
+    env.TTS_PACE_MAX_MS = "0";
+    assert.equal((await tts("three")).status, 200); assert.equal((await tts("four")).status, 200);
+  } finally { globalThis.fetch = real; for (const k of ["AZURE_SPEECH_KEY", "TTS_RETRY_MS", "TTS_PER_MINUTE", "TTS_PER_10S", "TTS_PACE_MAX_MS"]) delete env[k]; }
 });
 
 test("free place: free AI only (examiner, report, helper), 4 mocks a month and 1 a day; a paying learner keeps Claude", async () => {

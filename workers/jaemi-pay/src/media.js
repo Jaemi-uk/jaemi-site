@@ -39,18 +39,25 @@ export async function lessonVoice(env, url) {
 }
 
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
-// At most TTS_PER_MINUTE (default 18, under Azure F0's 20) live voice requests start in one minute, retries included
-// (Jamie 26 Dec 14:59: no call gets through once the minute is full). A request over that waits for the next minute
-// when it is no more than TTS_PACE_MAX_MS (default 4000) away; otherwise it gets no slot and is not sent to Azure.
-// Returns true when a slot was taken.
+// Voice pace (26 Dec): at most TTS_PER_MINUTE (default 18, under Azure F0's 20) live requests a minute, spread by
+// TTS_PER_10S (default 3) per 10 seconds so a burst doesn't use the whole minute at once. A line over the limit WAITS for
+// the next free slot (up to TTS_PACE_MAX_MS, default 20000; the page waits 30 s before it calls a line silent) and then
+// plays. It is never dropped to silence here (Jaemi 26 Dec 15:46): if no slot comes in time it is sent anyway, and Azure's
+// own busy answer gets the one retry below. Start keeps the number of running mocks within what the voice can carry.
 async function paceTts(env) {
-  const L = ledger(env), per = +(env.TTS_PER_MINUTE || 18), maxWait = +(env.TTS_PACE_MAX_MS ?? 4000);
-  for (let i = 0; i < 2; i++) {
-    const now = Date.now(), min = Math.floor(now / 60000), r = await L.take({ key: "tts:rate:" + min, limit: per, ttl_s: 120 });
-    if (r.ok) return true;
-    const wait = (min + 1) * 60000 - now + 50;
-    if (wait > maxWait || i === 1) break;
-    await sleep(wait);
+  const L = ledger(env), per = +(env.TTS_PER_MINUTE || 18), per10 = +(env.TTS_PER_10S || 3), maxWait = +(env.TTS_PACE_MAX_MS ?? 20000);
+  const until = Date.now() + maxWait;
+  for (;;) {
+    const now = Date.now(), b10 = Math.floor(now / 10000), min = Math.floor(now / 60000);
+    const a = await L.take({ key: "tts:r10:" + b10, limit: per10, ttl_s: 120 });
+    if (a.ok) {
+      const m = await L.take({ key: "tts:rate:" + min, limit: per, ttl_s: 120 });
+      if (m.ok) return true;
+      await L.give({ key: "tts:r10:" + b10, amount: 1 }).catch(() => {});
+    }
+    const next = Math.min((b10 + 1) * 10000, a.ok ? (min + 1) * 60000 : Infinity) + 30;
+    if (next > until) break;
+    await sleep(Math.max(10, next - Date.now()));
   }
   await L.take({ key: "tts:paced:" + today(), limit: 1e9, ttl_s: 40 * 86400 }).catch(() => {});
   return false;
@@ -102,15 +109,14 @@ export async function mockTts(env, user, b, paid) {
   const region = String(env.AZURE_SPEECH_REGION || "uksouth").trim();
   if (!/^[a-z0-9]{3,30}$/.test(region)) throw fail(503, "tts_not_configured", "Examiner voice region is wrong.");
   const t0 = Date.now();
-  // Azure's free tier answers 20 requests a minute. Keep under it by waiting a moment when this minute is full,
+  // Azure's free tier answers 20 requests a minute. Keep under it by waiting for a free slot (the retry waits too),
   // and try once more when Azure says it's busy, before giving up on the line (26 Dec, 20 learners at once).
-  const busy = { ok: false, status: 429, headers: new Headers(), text: async () => "no voice slot this minute (paced)" };
-  const ask = async () => { if (!(await paceTts(env))) return busy; try { return await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+  const ask = async () => { await paceTts(env); try { return await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: "POST", body,
       headers: { "content-type": "application/ssml+xml", "x-microsoft-outputformat": "audio-24khz-48kbitrate-mono-mp3", "ocp-apim-subscription-key": String(env.AZURE_SPEECH_KEY).trim(), "user-agent": "jaemi-pay" },
     }); } catch (e) { return { ok: false, status: 0, headers: new Headers(), text: async () => String(e.message) }; } };
   let r = await ask();
-  if (r !== busy && !r.ok && (r.status === 429 || r.status === 0 || r.status >= 500)) {
+  if (!r.ok && (r.status === 429 || r.status === 0 || r.status >= 500)) {
     const ra = +((r.headers && r.headers.get && r.headers.get("retry-after")) || 0);
     await sleep(Math.min(5000, ra > 0 ? ra * 1000 : +(env.TTS_RETRY_MS ?? 2500)));
     await L.take({ key: "tts:busy:" + today(), limit: 1e9, ttl_s: 40 * 86400 }).catch(() => {});
