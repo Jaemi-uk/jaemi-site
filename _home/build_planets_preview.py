@@ -26,8 +26,7 @@ def private(h):
 
 
 def education(lang, rows=None):
-    h = open(os.path.join(ROOT, "education/zh" if lang == "zh" else "education", "index.html"), encoding="utf-8").read()
-    h = courses.education_home(launches.education_page(h, lang, ["b1"]), lang, rows)
+    h = courses.education_home(launches.education_page(courses.saved_page(lang), lang, ["b1"]), lang, rows)
     # One language all the way. The B1 course still has one address for both languages, so this page tells it which one to use:
     # as soon as a first-time visitor opens the page, and again on every way of opening the link (tap, new tab, keyboard).
     b1 = launches.C["b1"]["url"][lang]

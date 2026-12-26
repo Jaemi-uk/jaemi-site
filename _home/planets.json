@@ -1,9 +1,10 @@
 {
- "_read_me": "What each planet on the homepage promotes. ONE promotion for each planet, shown on its card, with a yellow badge beside the planet. To promote the next thing: change the words, picture and link here, nothing else, then run python3 _home/build_home.py. To stop a promotion: set the planet to null and its normal card comes back. 'live': false = only the private test page /lab/home-planets/ shows them; true = the public homepage shows them. 'cue' = a few words for the small link in the first screen that opens this planet (navigation only, one planet at a time). 'open' = the planet that is open when the page loads.",
- "live": false,
+ "_read_me": "What each planet on the homepage promotes. ONE promotion for each planet, shown on its card, with a yellow badge beside the planet. To promote the next thing: change the words, picture and link here, nothing else, then run python3 _home/build_home.py. To stop a promotion: set the planet to null and its normal card comes back. 'live': false = only the private test page /lab/home-planets/ shows them; true = the public homepage shows them. A planet with a 'course' shows on the public homepage only once that course is live in _home/courses.json, and then links to its public address. 'cue' = a few words for the small link in the first screen that opens this planet (navigation only, one planet at a time). 'open' = the planet that is open when the page loads, or the first planet if that one has no promotion.",
+ "live": true,
  "open": "education",
  "promos": {
   "education": {
+   "course": "b1",
    "badge": "New course",
    "cue": "New: UK B1",
    "title": "UK B1 English speaking test",
@@ -26,10 +27,13 @@
   "shop": null,
   "tv": null
  },
- "not_twice": ["Narwal Freo 20", "Learn something new"],
- "_read_me_not_twice": "Banner slides at the top that leave while these promotions are on, so nothing is promoted twice.",
+ "not_twice": {"robots": ["Narwal Freo 20"], "education": ["Learn something new"]},
+ "_read_me_not_twice": "Banner slides at the top that leave while that planet has a promotion, so nothing is promoted twice.",
+ "_read_me_answers": "Used while the education planet promotes a course. The second list is used only once that course is really on sale ('selling' in _home/courses.json).",
  "answers": {
-  "What is Jaemi Education?": "Jaemi Education is our online learning space, live now in beta. Courses help you prepare for the Life in the UK test and the UK B1 English speaking test, and the knowledge hub has free guides.",
+  "What is Jaemi Education?": "Jaemi Education is our online learning space, live now in beta. Courses help you prepare for the Life in the UK test and the UK B1 English speaking test, and the knowledge hub has free guides."
+ },
+ "answers_when_selling": {
   "How does Jaemi Space make money?": "In two ways. We sell some of our own online courses. We also use affiliate links: when you buy from a shop after clicking one of our links, the shop may pay us a small commission at no extra cost to you. We work through Amazon Associates, Awin and Impact, and every page discloses it."
  }
 }

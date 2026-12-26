@@ -1,25 +1,28 @@
 {
- "_read_me": "Every course on the Education home page, in order. Add one entry for each course: the page keeps the same row for 2, 6 or 20 courses. The subject buttons and 'Show all courses' appear by themselves from 6 courses on. 'can' = what the learner practises, said exactly. Never a promised result. 'bubble' = a real question from the course, in English because the tests are in English. Only list courses that are ready: nothing here may say 'coming soon'.",
+ "_read_me": "Every course on the Education home page, in order. Add one entry for each course: the page keeps the same row for 2, 6 or 20 courses. The subject buttons and 'Show all courses' appear by themselves from 6 courses on. 'can' = what the learner practises, said exactly. Never a promised result. 'bubble' = a real question from the course, in English because the tests are in English. 'live' = the switch for the public site: false = the course shows only on the private test pages /lab/home-planets/; true = it also shows on the public Education home and in its planet on the homepage, with the address in 'public_url'. 'selling': true only once people can really buy it: until then the homepage does not say that we sell courses. Nothing here may say 'coming soon'.",
  "subjects": {"english": ["英文", "English"], "uk-life": ["英國生活", "UK life"], "driving": ["駕駛", "Driving"], "ai": ["AI 同科技", "AI and tech"], "work": ["工作", "Work"], "school": ["升學", "School"]},
  "courses": [
   {
-   "id": "b1", "subject": "english", "new": true,
+   "id": "b1", "live": false, "selling": false, "subject": "english", "new": true,
    "name": ["英國 B1 英語口試", "UK B1 English speaking test"],
    "tag": ["新課程", "New course"],
    "can": ["聽考官問題，開口答，講出原因，再反問考官。", "Answering an examiner’s questions out loud, giving reasons and asking questions back."],
    "how": ["12 課練開口講，即時有評語，再同 AI 考官做模擬試。", "12 speaking lessons with instant feedback, then mock tests with an AI examiner."],
    "url": {"zh": "/lab/b1-speak/", "en": "/lab/b1-speak/"},
+   "public_url": {"zh": "/education/zh/uk-b1-speaking/", "en": "/education/uk-b1-speaking/"},
    "img": "/assets/course-img/uk-b1-speaking.webp",
+   "alt": ["一位戴耳筒嘅女士對住手提電腦講英文", "A woman wearing headphones speaks to her laptop"],
    "bubble": "Have you ever been to London?"
   },
   {
-   "id": "lituk", "subject": "uk-life",
+   "id": "lituk", "live": true, "subject": "uk-life",
    "name": ["Life in the UK 考試", "Life in the UK test"],
    "tag": ["免費課程", "Free course"],
    "can": ["記歷史日子、人物、傳統同法律，再做考試式題目。", "Recalling dates, people, traditions and laws, then answering test-style questions."],
    "how": ["10 個故事，每日一堂，每堂有小測同溫習。", "Ten stories, one a day, each with a quiz and review."],
    "url": {"zh": "/education/zh/life-in-the-uk/", "en": "/education/life-in-the-uk/"},
    "img": "/assets/course-img/life-in-the-uk.webp",
+   "alt": ["倫敦國會大樓同泰晤士河，橋上有人行過", "The Houses of Parliament beside the Thames in London, with people walking over the bridge"],
    "bubble": "Who was the first Tudor king?", "bubble_at": "top"
   }
  ],

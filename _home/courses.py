@@ -3,10 +3,54 @@
 One row for each course, the same row for 2 courses or 20. From MANY courses on, subject buttons appear and the
 list opens with the first MANY rows. Every course stays in the HTML, so search engines and AI tools read them all.
 """
-import html, json, os
+import copy, html, json, os, sys
 
 DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "courses.json"), encoding="utf-8"))
 MANY = 6
+
+
+def public_courses():
+    """The courses on the public site, each with its public address."""
+    return [dict(c, url=c.get("public_url", c["url"])) for c in DATA["courses"] if c["live"]]
+
+
+def public_promos(planets):
+    """What the planets promote on the public homepage. A planet that promotes a course waits for that course."""
+    if not planets["live"]:
+        return {}
+    out, live = {}, {c["id"]: c for c in public_courses()}
+    for i, p in planets["promos"].items():
+        if p and p.get("course"):
+            c = live.get(p["course"])
+            p = dict(p, href=c["url"]["en"], selling=c.get("selling")) if c else None
+        out[i] = p
+    return out
+
+
+def saved_page(lang):
+    """Education home before the course list goes in: the publisher's page with the editorial changes only."""
+    ed = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "education", "_editorial")
+    if ed not in sys.path:
+        sys.path.append(ed)
+    from common import enrich
+    path = "education/zh/index.html" if lang == "zh" else "education/index.html"
+    a = next(x for x in json.load(open(os.path.join(ed, "remaining-page-templates.json"), encoding="utf-8"))["pages"] if x["path"] == path)
+    return enrich(a["html"], path, modified_date=a["modified"])[0]
+
+
+def public_page(h, lang):
+    """The public Education home. Called by education/_editorial/build_remaining.py, never by hand."""
+    import launches
+    cs = public_courses()
+    keep = copy.deepcopy(launches.C)
+    for c in cs:
+        if c["id"] in launches.C:
+            launches.C[c["id"]]["url"] = c["url"]
+    try:
+        h = launches.education_page(h, lang, [c["id"] for c in cs if c["id"] in launches.C])
+    finally:
+        launches.C.clear(); launches.C.update(keep)
+    return education_home(h, lang, cs)
 
 
 def e(s):
@@ -49,7 +93,7 @@ b.forEach(function(x){x.onclick=function(){s=x.value;draw()}});if(m)m.onclick=fu
 
 
 def row(c, lang):
-    return (f'<li data-s="{e(c["subject"])}"><a class="course row" href="{e(c["url"][lang])}"><span class="kv"><img src="{e(c["img"])}" alt="" width="960" height="720" loading="lazy" decoding="async"><q lang="en"{" class=up" if c.get("bubble_at") == "top" else ""}>{e(c["bubble"])}</q></span><span>'
+    return (f'<li data-s="{e(c["subject"])}"><a class="course row" href="{e(c["url"][lang])}"><span class="kv"><img src="{e(c["img"])}" alt="{e(c["alt"][lang == "en"])}" width="960" height="720" loading="lazy" decoding="async"><q lang="en"{" class=up" if c.get("bubble_at") == "top" else ""}>{e(c["bubble"])}</q></span><span>'
             f'<span class="t">{two(c["name"])}<span class="pill{" new" if c.get("new") else ""}">{two(c["tag"])}</span></span>'
             f'<span class="can"><small>{two(("你會練習", "You’ll practise"))}</small>{two(c["can"])}</span><span class="d">{two(c["how"])}</span>'
             f'</span><span class="go">{two(("免費試 →", "Try free →"))}</span></a></li>\n')

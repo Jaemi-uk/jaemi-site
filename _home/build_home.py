@@ -16,11 +16,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.join(ROOT, "_home")
 sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
-import launches
+import courses, launches
 LAUNCHED = launches.live_ids()
 D = launches.home_data(json.load(open(os.path.join(HERE, "home.json"), encoding="utf-8")), LAUNCHED)
 PLANETS = json.load(open(os.path.join(HERE, "planets.json"), encoding="utf-8"))   # what each planet promotes
-PROMOS = PLANETS["promos"] if PLANETS["live"] else {}
+PROMOS = courses.public_promos(PLANETS)
 S = D["site"]
 ORIGIN = S["origin"]
 NOW = datetime.now(timezone.utc)
@@ -243,7 +243,7 @@ def slides():
     out = []
     first_live = [True]
     for f in D["featured"]:
-        if PROMOS and f.get("title") in PLANETS["not_twice"]:
+        if f.get("title") in [t for i, ts in PLANETS["not_twice"].items() if PROMOS.get(i) for t in ts]:
             continue
         items = []
         if f["type"] == "season":
@@ -325,7 +325,7 @@ def planet_promo(sp):
     if p.get("by_country"):
         names = sorted(((k, v) for k, v in R["names"].items() if k not in ("UK", "US")), key=lambda x: x[1])
         opts = "".join(f'<option value="{k}">{e(v)}</option>' for k, v in [("UK", "United Kingdom"), ("US", "United States")] + names)
-        where = f'<label class="where">Shops in <select id="country" autocomplete="off">{opts}<option value="EU">Elsewhere in Europe</option><option value="XX" selected>Somewhere else</option></select></label>'
+        where = f'<label class="where" for="country">Shops in <select id="country" autocomplete="off">{opts}<option value="EU">Elsewhere in Europe</option><option value="XX" selected>Somewhere else</option></select></label>'
     also = "".join(f'<li><a href="{e(a["href"])}">{e(a["label"])}{" <span class=mk>" + e(a["tag"]) + "</span>" if a.get("tag") else ""}</a></li>' for a in p.get("also", []))
     cls = "pcard-photo promo" + (" cover" if p["w"] > p["h"] else "")
     return dict(attrs=attrs, badge=p["badge"], also=also, body=f'''<div class="{cls}"><img data-r="img" src="{e(p["img"])}" alt="{e(p["img_alt"])}" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async">{bubble}</div>
@@ -339,7 +339,7 @@ def universe():
     planets, cards = "", ""
     for i, sp in enumerate(D["spaces"]):
         promo = planet_promo(sp)
-        on = sp["id"] == PLANETS["open"] if PROMOS else i == 0
+        on = sp["id"] == PLANETS["open"] if PROMOS.get(PLANETS["open"]) else i == 0
         badge = f'<span class="planet-new">{e(promo["badge"])}</span>' if promo else f'<small>{e(sp["status"])}</small>'
         planets += (f'<button class="planet planet-{e(sp["id"])}" type="button" data-planet="{e(sp["id"])}" aria-controls="card-{e(sp["id"])}" aria-pressed="{"true" if on else "false"}" style="--accent:var(--{e(sp["accent"])})">'
                     f'<span class="planet-ball">{icon(sp["icon"], "ic planet-ic")}</span>'
@@ -439,7 +439,12 @@ def cue():
 
 def answers():
     """The questions, with the answers that change while the planets promote a course."""
-    return [dict(f, a=PLANETS["answers"].get(f["q"], f["a"])) if PROMOS else f for f in D["faq"]]
+    p, new = PROMOS.get("education"), {}
+    if p:
+        new.update(PLANETS["answers"])
+        if p.get("selling"):
+            new.update(PLANETS["answers_when_selling"])
+    return [dict(f, a=new.get(f["q"], f["a"])) for f in D["faq"]]
 
 
 def home():

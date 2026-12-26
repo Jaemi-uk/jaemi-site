@@ -8,7 +8,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.dirname(HERE))
-import cast, scenes, build_home as B, build_launch_preview as P, launches
+import cast, scenes, build_home as B, build_launch_preview as P, courses, launches
 
 OUT = os.path.join(ROOT, "lab/home-next"); BASE = "/lab/home-next/"
 rd = lambda p: open(os.path.join(ROOT, p), encoding="utf-8").read()
@@ -142,7 +142,7 @@ READ = [("ai-and-tech/ai-for-everyday-life", "#D9F3FF", "日常 AI", "Everyday A
 def education(lang):
     zh = lang == "zh"; hub = "/education/zh/topics/" if zh else "/education/topics/"
     path = "education/" + ("zh/" if zh else "")
-    s = lab(P.preview(launches.education_page(rd(path + "index.html"), lang, IDS), "/lab/launch/" + path))
+    s = lab(P.preview(launches.education_page(courses.saved_page(lang), lang, IDS), "/lab/launch/" + path))
     # search and share description names the courses on the page
     names = [C[i][lang]["name"] for i in IDS] + (["Life in the UK 考試"] if zh else ["the Life in the UK test"])
     old, new = (("Jaemi Education 實用知識庫與網上課程：學 AI、提升工作技能、了解升學同生活資訊。指南註明適用地區，每個課程都可以免費開始。", f"網上課程：{'、'.join(names)}。每個課程都可以免費開始。仲有 AI、工作、升學同生活嘅免費指南。") if zh else

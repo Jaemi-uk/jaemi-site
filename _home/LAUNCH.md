@@ -1,5 +1,19 @@
 # Launching a course across the site
 
+**Since 26 December 2026 there is one switch: `"live"` for the course in `_home/courses.json`**, with its address in `public_url`.
+It puts the course on Education home (English and Chinese) and in its planet on the homepage. Everything below about
+`live: true` in `launches.json` is the older plan; leave that flag false, because it still builds the old full homepage.
+
+1. Set `"live": true` for the course in `_home/courses.json`, and `modified` for the two Education home pages in
+   `education/_editorial/remaining-page-templates.json` to today.
+2. Run the four builders in `education/_editorial/README.md`, then `python3 _home/build_home.py` and `python3 _home/qa_home.py`.
+   Set `"selling": true` as well only once people can really buy it. A course can open free before that.
+3. The built pages must never be edited directly. To undo, set `"live": false` and run the same steps.
+
+Private test pages with every course: `python3 _home/build_planets_preview.py` (`/lab/home-planets/`).
+
+## The older plan (steps 1 to 3 are replaced by the switch above; 4 to 7 still apply)
+
 Words, pictures and addresses: `_home/launches.json`. Preview of everything before launch: `/lab/launch/`
 (unlisted), rebuilt with `python3 _home/build_launch_preview.py`.
 

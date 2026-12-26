@@ -144,12 +144,13 @@ def drop_question(h, q):
 
 
 def education_page(h, lang, ids):
-    if not ids:
-        return h
+    # ids = the new courses beside Life in the UK. With none, the page keeps saying "free courses", because they all are.
     zh = lang == "zh"
     root = "/education/zh/" if zh else "/education/"
     # share title and description: no longer only free courses
-    if zh:
+    if not ids:
+        pass
+    elif zh:
         h = h.replace("實用知識、升學指南與免費課程", "實用知識、升學指南與網上課程").replace("實用知識庫與免費課程", "實用知識庫與網上課程")
         h = h.replace("現有 Life in the UK 課程可免費開始。", "每個課程都可以免費開始。")
     else:
@@ -159,7 +160,7 @@ def education_page(h, lang, ids):
     # banner: one welcome. The courses are listed right below it, so it does not show them a second time.
     h = swap(h, "幫你將學到嘅嘢用得出。先睇知識庫，或者揀一個免費課程開始。", "幫你將學到嘅嘢用得出。")
     h = swap(h, "Practical guides and free courses for learning new skills, exploring education and handling everyday tasks. Browse the knowledge hub or start a course.",
-             "Practical guides and online courses for learning new skills, exploring education and handling everyday tasks.")
+             f"Practical guides and {'online' if ids else 'free'} courses for learning new skills, exploring education and handling everyday tasks.")
     # leads under the headings: only what the banner has not said already
     h = swap(h, "揀一個啱你目標嘅課程，按自己節奏開始。每個課程會列明內容、堂數同適用對象。", "揀一個啱你目標嘅課程，按自己節奏開始。")
     h = swap(h, "Choose a course for your goal and learn at your own pace. Each course lists its content, length and who it is for.", "Choose a course for your goal and learn at your own pace.")
@@ -246,7 +247,7 @@ def education_page(h, lang, ids):
              '<details class="vote" id="next-course"><summary>' + two("投票揀下一個課程 →", "Vote for the next course →") + "</summary>\n" + box + "\n</details>")
     # one independence line for all courses, instead of one on every card
     bodies = [C[i]["body"] for i in ids]
-    h = swap(h, '<details class="vote" id="next-course">', '<small class="lnote">' + two(f"全部係獨立編寫嘅學習材料，同 {'、'.join(bodies)} 以及英國政府冇關係。",
+    h = swap(h, '<details class="vote" id="next-course">', '<small class="lnote">' + two(f"全部係獨立編寫嘅學習材料，同{" " + "、".join(bodies) + " 以及" if bodies else ""}英國政府冇關係。",
              "All courses are independent study material, not affiliated with " + joined(bodies + ["the UK Government"], "or") + ".") + '</small>\n<details class="vote" id="next-course">')
     h = swap(h, "</body>", '<script>(function(){var d=document.getElementById("next-course");function o(){if(location.hash==="#next-course"){d.open=true;d.scrollIntoView({block:"center"})}}'
              'addEventListener("hashchange",o);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href="#next-course"]\');if(a){d.open=true}});o()})()</script>\n</body>')
@@ -265,7 +266,7 @@ def education_page(h, lang, ids):
         ("We help you remember what the exam covers through stories and memory hooks, then lock it in with quizzes and reviews.",
          "We explain what the test covers, give you plenty of practice and show you what to work on next."),
         ("我哋用故事同記憶法幫你記住要考嘅內容，再用小測同溫習鞏固。", "我哋講清楚考試考乜，俾你多啲練習，再話你知下一步要加強邊度。"))
-    for old, new in answers:
+    for old, new in answers if ids else answers[2:]:
         if old not in h:
             raise SystemExit(f"launches: answer not found: {old[:60]}")
         h = h.replace(old, new)

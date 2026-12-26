@@ -8,7 +8,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
-import build_home as B, launches as L
+import build_home as B, courses, launches as L
 
 IDS = L.L["order"]
 TABS = [("/lab/launch/", "Homepage"), ("/lab/launch/education/", "Education"), ("/lab/launch/education/zh/", "Education 中文")]
@@ -36,15 +36,15 @@ def preview(h, path):
 
 
 def main():
-    B.LAUNCHED = IDS
+    B.LAUNCHED, B.PROMOS = IDS, {}
     B.D = L.home_data(json.load(open(os.path.join(HERE, "home.json"), encoding="utf-8")), IDS)
     rd = lambda p: open(os.path.join(ROOT, p, "index.html"), encoding="utf-8").read()
     live = set(L.live_ids())
     if live:
         raise SystemExit("A course is live, so the public Education pages may already carry it. Rebuild this preview only for the courses that are not live yet.")
     pages = {"/lab/launch/": B.home(),
-             "/lab/launch/education/": L.education_page(rd("education"), "en", IDS),
-             "/lab/launch/education/zh/": L.education_page(rd("education/zh"), "zh", IDS),
+             "/lab/launch/education/": L.education_page(courses.saved_page("en"), "en", IDS),
+             "/lab/launch/education/zh/": L.education_page(courses.saved_page("zh"), "zh", IDS),
              "/lab/launch/guide-driving/": L.guide_page(rd("education/topics/driving/theory-test"), "en", "driving"),
              "/lab/launch/guide-b1/": L.guide_page(rd("education/zh/topics/english-tests/b1-vs-b2-english"), "zh", "b1")}
     for path, h in pages.items():

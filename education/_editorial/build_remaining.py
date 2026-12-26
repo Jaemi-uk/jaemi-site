@@ -15,6 +15,18 @@ for a in out:
  u='https://jaemispace.com/'+a['path'].removesuffix('index.html');s,n=re.subn(r'(<url>\s*<loc>'+re.escape(u)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)',lambda m:m.group(1)+a['dateModified']+m.group(2),s);assert n==1
 sm.write_text(s);(HERE/'remaining-build-manifest.json').write_text(json.dumps({'pages':out},indent=2)+'\n');print('BUILT',len(out),'remaining pages; navigation and contextual links, no blanket policy recertification')
 
+# Education home: the course list, subjects and shared wording come from _home/courses.json (see _home/LAUNCH.md).
+# Its own step after the publisher page and the editorial changes, so a new course never needs a hand edit here.
+import sys
+sys.dont_write_bytecode=True
+sys.path.append(str(ROOT/'_home'))
+import courses
+for row in out:
+ lang={'education/index.html':'en','education/zh/index.html':'zh'}.get(row['path'])
+ if lang:
+  page=courses.public_page((ROOT/row['path']).read_text(),lang);(ROOT/row['path']).write_text(page);row['sha256']=hashlib.sha256(page.encode()).hexdigest()
+(HERE/'remaining-build-manifest.json').write_text(json.dumps({'pages':out},indent=2)+'\n')
+
 # Explicit expansion runs last in the existing four-builder pipeline.
 from expansion import build_expansion
 expanded=build_expansion()
