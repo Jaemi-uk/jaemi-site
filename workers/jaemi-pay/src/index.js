@@ -164,7 +164,7 @@ async function route(req, env, url, ctx) {
     return json(await lessonHelp(env, req, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
   }
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
-  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"), b.reason === "service" ? "service" : "")); }
+  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"), b.reason === "service" || b.reason === "reload" ? b.reason : "")); }
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);

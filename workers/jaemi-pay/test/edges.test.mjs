@@ -93,3 +93,26 @@ test("test accounts get 3 mocks a day until the set date; learners keep 1; past 
   env.TEST_MOCKS_UNTIL = "2026-01-01";
   assert.equal((await mockAllowance(env, req, { uid: "rv" }, "place")).mocks_per_day, 1);
 });
+
+test("Workers AI: an answer cut off at max_tokens fails even if it parses (Jamie 19:59)", async () => {
+  const env = makeEnv();
+  env.AI.run = async () => ({ choices: [{ message: { content: '{"say":"Hi."}' }, finish_reason: "length" }], usage: { prompt_tokens: 10, completion_tokens: 50 } });
+  const S = { type: "object", properties: { say: { type: "string" } }, required: ["say"] };
+  await assert.rejects(runChain(env, "workers-ai:@cf/google/gemma-4-26b-a4b-it", { tier: "free", kind: "help" }, "s", "u", S, 50, "low"), (e) => e.code === "ai_max_tokens");
+});
+
+test("reload mid-mock: given back once per UK day whatever the turns, never after a report; then the normal rule", async () => {
+  const { makeEnv: mk2, caller, token } = await import("./harness.mjs");
+  const env = mk2(), call = caller(env), t = await token("rl1", "rl1@example.com"), ip = { "cf-connecting-ip": "198.51.100.61" };
+  env.TEST_MOCKS_PER_DAY = "5"; env.TEST_MOCKS_UNTIL = new Date().toISOString().slice(0, 10); env.JPAY.put("tester:rl1", "1");
+  const L = env._ledger.inst; L.grant({ uid: "rl1", courses: ["b1"], actor: "t" }); env.FREE_ONLY_COURSES = "b1"; // a place learner: 80 turns a day
+  const run = async (turns, reason) => {
+    const s = (await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: ip })).body; assert.ok(s.mock_pass, JSON.stringify(s));
+    const h = { ...ip, "x-jaemi-mock-pass": s.mock_pass };
+    for (let i = 0; i < turns; i++) await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "I like cooking because it is fun", phase: 1 }, headers: h });
+    return (await call("POST", "/v1/mock/cancel", { auth: t, json: { reason }, headers: h })).body;
+  };
+  const r1 = await run(6, "reload"); assert.equal(r1.turns, 6); assert.equal(r1.refunded, true, "first reload of the day: given back");
+  assert.equal((await run(6, "reload")).refunded, false, "second reload: normal rule (over 3 turns counts)");
+  assert.equal((await run(2, "reload")).refunded, true, "3 turns or fewer: always given back");
+});

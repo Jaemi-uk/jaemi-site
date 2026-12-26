@@ -31,7 +31,12 @@
   // Test only: ?places=gone (with the tester link) shows the "free places have gone" view; ?places=open goes back.
   try { const q = new URLSearchParams(location.search), pv = q.get("places"); if (pv === "gone" || pv === "open") { pv === "gone" ? sessionStorage.setItem("jpay_test_gone", "1") : sessionStorage.removeItem("jpay_test_gone"); q.delete("places"); history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } } catch (e) {}
   const testGone = () => { try { return sessionStorage.getItem("jpay_test_gone") === "1"; } catch (e) { return false; } };
-  const MOCK = { pass: null, until: 0 };
+  // The mock pass, also kept in this tab's sessionStorage (B1 thread, Jamie 19:59), so that after a reload a failed marking
+  // can be tried again. Same tab only; cleared by end() and cancel(); ignored once expired or if another account is signed in.
+  const MOCK = { pass: null, until: 0, uid: null }, MKEY = "jp_mock";
+  const mockSave = () => { try { if (MOCK.pass) sessionStorage.setItem(MKEY, JSON.stringify(MOCK)); else sessionStorage.removeItem(MKEY); } catch (e) {} };
+  try { const m = JSON.parse(sessionStorage.getItem(MKEY) || "null"); if (m && m.pass && m.until > Date.now()) Object.assign(MOCK, m); else sessionStorage.removeItem(MKEY); } catch (e) {}
+  const mockLive = () => { if (MOCK.pass && (Date.now() >= MOCK.until || (MOCK.uid && curUid && curUid !== MOCK.uid))) { MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); } return !!MOCK.pass; };
 
   function auth() {
     if (!authP) authP = (async () => {
@@ -63,7 +68,7 @@
     const h = { ...(opt.headers || {}) }; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
     if (tk && /^\/(offer|enrol|notify)/.test(path)) { h["x-jaemi-tester"] = tk; if (testGone()) h["x-jaemi-test-gone"] = "1"; }
     if (/^\/(enrol|notify)/.test(path)) { if (opt.body) opt.body = { ...opt.body, test: !!tk }; else path += (path.includes("?") ? "&" : "?") + "test=" + (tk ? 1 : 0); }
-    if (MOCK.pass && /^\/(examiner|mock\/(tts|simli|cancel))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
+    if (mockLive() && /^\/(examiner|mock\/(tts|simli|cancel))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
     const r = await fetch(API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
     if (opt.raw && r.ok) return r;
     const j = await r.json().catch(() => ({}));
@@ -130,20 +135,21 @@
         const start_id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "");
         const go = () => call("/mock/start", { method: "POST", body: { course, turnstile, start_id } });
         const r = await go().catch((e) => (e && e.status ? Promise.reject(e) : go()));
-        MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0;
+        MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0; MOCK.uid = ((await auth()).currentUser || {}).uid || null; mockSave();
         return { ok: true, expires_at: r.expires_at, mocks_left_today: r.mocks_left_today, mocks_left_month: r.mocks_left_month };
       },
-      active() { return !!MOCK.pass && Date.now() < MOCK.until; },
+      active() { return mockLive(); },
       async tts(text, voice = "m", rate = "0") { return (await call("/mock/tts", { method: "POST", body: { text, voice, rate }, raw: true })).blob(); },
-      end() { MOCK.pass = null; MOCK.until = 0; },
+      end() { MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); },
       // Leaving a mock before any report: closes the pass; with 3 turns or fewer the mock is given back. keepalive so it survives the page closing.
       // why "service": the page stopped the mock because our service failed; the server gives it back whatever the turn
-      // count, but only if it recorded that failure itself. The answer says refunded true/false.
+      // count, but only if it recorded that failure itself. why "reload": the page is being reloaded or closed mid-mock;
+      // given back once per learner per UK day if no report yet. The answer says refunded true/false.
       async cancel(course = "b1", why) {
-        if (!MOCK.pass) return { ok: false };
-        const pass = MOCK.pass; MOCK.pass = null; MOCK.until = 0;
+        if (!mockLive()) return { ok: false };
+        const pass = MOCK.pass; MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave();
         const t = await idToken().catch(() => null); if (!t) return { ok: false };
-        const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": pass }, body: JSON.stringify({ course, ...(why === "service" ? { reason: "service" } : {}) }) }).catch(() => null);
+        const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": pass }, body: JSON.stringify({ course, ...(why === "service" || why === "reload" ? { reason: why } : {}) }) }).catch(() => null);
         return r && r.ok ? r.json().catch(() => ({ ok: true })) : { ok: false };
       },
     },

@@ -293,6 +293,8 @@ async function workersAi(env, s, system, user, schema, maxTokens, fmt = "strict"
   // failure, never an answer, so the page gets the honest "temporarily unavailable" and the mock is given back.
   let res = out && out.response !== undefined ? out.response : undefined;
   if (res === undefined && out && Array.isArray(out.choices)) res = ((out.choices[0] || {}).message || {}).content;
+  // Cut off at max_tokens (Jamie 26 Dec 19:59): a failure even if what came back happens to parse, as on the Groq path.
+  if (out && Array.isArray(out.choices) && (out.choices[0] || {}).finish_reason === "length") throw Object.assign(aiErr("ai_error"), { status: 502, code: "ai_max_tokens", usage });
   if (res === undefined || res === null || res === "") throw Object.assign(aiErr("ai_error"), { status: 502, usage });
   const parsed = typeof res === "string" ? parseAi(res) : res;
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw Object.assign(aiErr("ai_error"), { status: 502, usage });

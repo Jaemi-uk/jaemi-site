@@ -199,8 +199,15 @@ export async function cancelMock(env, req, user, paid, why) {
   await L.releaseUnits({ mk }); // the free-AI units it didn't use go back to the day's pool
   const service = why === "service" && (await serviceFailed(env, mk));
   let refunded = false;
-  if (st && !reported && (turns <= CANCEL_MAX_TURNS || service)) refunded = await giveBackMock(env, req, user, mk);
-  await L.log({ actor: "user:" + user.uid, type: refunded ? "mock.not_counted" : "mock.ended", target: user.uid, data: { turns, reported: !!reported, ...(service ? { reason: "service" } : why === "service" ? { reason: "service_not_seen" } : {}) } });
+  // A page reload or closed tab mid-mock (B1 thread, Jamie 19:59): the mock can't be resumed yet, so a mock with no
+  // report is given back once per learner per UK day, whatever its turn count; after that the normal rule applies.
+  let reload = false;
+  if (st && !reported && turns > CANCEL_MAX_TURNS && !service && why === "reload") {
+    const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+    reload = (await L.take({ key: `mreload:${user.uid}:${ukDay}`, limit: 1, ttl_s: 2 * 86400 })).ok;
+  }
+  if (st && !reported && (turns <= CANCEL_MAX_TURNS || service || reload)) refunded = await giveBackMock(env, req, user, mk);
+  await L.log({ actor: "user:" + user.uid, type: refunded ? "mock.not_counted" : "mock.ended", target: user.uid, data: { turns, reported: !!reported, ...(reload ? { reason: "reload" } : service ? { reason: "service" } : why === "service" ? { reason: "service_not_seen" } : {}) } });
   const left = await mockAllowance(env, req, user, paid);
   return { refunded, turns, mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
 }
