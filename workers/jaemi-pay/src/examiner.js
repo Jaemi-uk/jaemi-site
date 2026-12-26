@@ -205,12 +205,17 @@ export async function examinerTurn(env, user, b, paid) {
 // "repeated" is checked in code (test 2, 26 Dec: both models called a plain first answer "repeated"): it stands only when
 // the latest answer really matches an earlier candidate answer. Otherwise it is a normal answer, and a redirect made
 // for that reason becomes the planned question (or a general follow-up).
+const NEG = /\b(not|no|never|don't|dont|doesn't|didn't|haven't|hasn't|isn't|wasn't|aren't|weren't|can't|cannot|won't|wouldn't|nothing|nobody|none)\b/;
+const SA_STOP = new Set("the a an and or but so to of in on at for with my our we i i'm i've it it's is am are was were be been do did does have has had very really just also too there that this then".split(" "));
+// "The same answer again" (Jamie 26 Dec 16:00): only when the latest answer says nothing the earlier one didn't (every
+// content word of the latest is in the earlier one), with the same yes/no polarity and at least two content words.
+// A changed fact (London -> Leeds), a negation (like -> do not like) or an added fact is never a repeat.
 export function sameAnswer(a, b) {
-  const w = (t) => String(t || "").toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter((x) => x.length > 2);
-  const x = w(a), y = new Set(w(b));
-  if (!x.length || !y.size) return false;
-  const hit = x.filter((t) => y.has(t)).length;
-  return hit / Math.max(x.length, y.size) >= 0.6;
+  const low = (t) => String(t || "").toLowerCase().replace(/[’]/g, "'");
+  const w = (t) => low(t).replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter((x) => x && !SA_STOP.has(x) && !NEG.test(x));
+  if (NEG.test(low(a)) !== NEG.test(low(b))) return false;
+  const x = [...new Set(w(a))], y = new Set(w(b));
+  return x.length >= 2 && x.every((t) => y.has(t));
 }
 export function fixRepeated(out, b, hist, last) {
   if (!out || typeof out !== "object" || out.relevance !== "repeated") return out;
@@ -316,7 +321,19 @@ export async function examinerReport(env, user, b, paid) {
     "", "Transcript (E = examiner, C = candidate; [1] = Topic phase, [2] = Conversation phase):",
     ...hist.map((h) => `[${h.p === 2 ? 2 : 1}] ${h.r === "e" ? "E" : "C"}: ${h.t}`),
   ];
-  const r = await aiChain(env, (await aiConfig(env))[paid ? "paid" : "free"].report, paid, "report", b._mk || null, REPORT_SYSTEM, lines.join("\n"), REPORT_SCHEMA, 4000, "medium");
+  const cfgR = (await aiConfig(env))[paid ? "paid" : "free"].report;
+  let r = await aiChain(env, cfgR, paid, "report", b._mk || null, REPORT_SYSTEM, lines.join("\n"), REPORT_SCHEMA, 4000, "medium");
+  // A report is checked before anything is shown (Jamie 26 Dec 15:58/16:00): wrong language in the learner's fields, notes the
+  // model wrote to itself, model-answer lead-ins or raw data mean it is NOT trimmed and shown: it gets ONE new draft, and if
+  // that is still wrong the report counts as our service failure (the mock is given back, the learner sees the fixed wording).
+  let bad = reportProblem(r, b.lang);
+  if (bad) {
+    let again = null;
+    try { again = await aiChain(env, cfgR, paid, "report", b._mk || null, REPORT_SYSTEM, lines.concat(["", "YOUR LAST DRAFT WAS NOT USABLE: " + bad + " Write every field again, cleanly."]).join("\n"), REPORT_SCHEMA, 4000, "medium"); } catch (e) { again = null; }
+    bad = again ? reportProblem(again, b.lang) : "no second draft";
+    if (bad) { console.error("report rejected", bad); throw Object.assign(new Error("The report isn't available just now."), { status: 503, code: "report_unusable" }); }
+    r = again;
+  }
   // Code cap that doesn't depend on the marker: instructions instead of answers can't earn a pass.
   for (const ph of [1, 2]) {
     const c = hist.filter((h) => h.r === "c" && h.p === ph), bad = c.filter((h) => h.inj).length;
@@ -345,6 +362,27 @@ export function cleanNote(t) {
   s = s.replace(/\s*[\[(]\s*(note|nb|n\.b\.|editor'?s? note|internal note|comment)\b.*$/is, "");
   s = s.replace(/^\s*(here is|here's) (a|the) (model|better|sample) answer\s*:\s*/i, "");
   return s.replace(/\s+/g, " ").trim();
+}
+// What makes a report unusable. Fields ending in _zh are in the learner's language (named by lang).
+const CJK = /[\u3400-\u9fff\uf900-\ufaff]/g;
+export function reportProblem(r, lang) {
+  if (!r || typeof r !== "object" || !r.topic || !r.conversation || !/^[ABCD]$/.test(r.topic.grade) || !/^[ABCD]$/.test(r.conversation.grade)) return "missing grades.";
+  const strings = [], learner = [];
+  const walk = (v, k) => { if (Array.isArray(v)) v.forEach((x) => walk(x, k)); else if (v && typeof v === "object") for (const [kk, x] of Object.entries(v)) walk(x, kk); else if (typeof v === "string") { strings.push(v); if (/_zh$/.test(k || "")) learner.push(v); } };
+  walk(r);
+  for (const t of strings) {
+    if (/[\[(]\s*(note|nb|n\.b\.|editor'?s? note|internal note|comment)\b/i.test(t)) return "a note to yourself is in the text.";
+    if (/\b(here is|here's) (a|the|an) (model|better|sample|example) answer\b/i.test(t)) return "a 'here is a model answer' phrase is in the text.";
+    if (/```|\{\s*"|"\s*:\s*["{\[]|"(said|better|why_zh|title_zh|how_zh|model_answers|grade|flags)"\s*:/.test(t)) return "raw data is in the text.";
+  }
+  const zh = /^zh/.test(String(lang || "zh-HK")) || !lang;
+  for (const t of learner) {
+    if (!t.trim()) continue;
+    const han = (t.match(CJK) || []).length, latin = (t.match(/[A-Za-z]/g) || []).length;
+    if (zh && han < Math.max(2, latin * 0.25)) return "a learner-language field is not in Chinese: \"" + t.slice(0, 60) + "\".";
+    if (lang === "en" && han > 0) return "a learner-language field is not in English.";
+  }
+  return "";
 }
 export function stripNotes(r) {
   const walk = (v) => Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : typeof v === "string" ? cleanNote(v) : v;
