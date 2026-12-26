@@ -57,3 +57,20 @@ test("on the test page first: UAT_PLACES shows the free places to testers only w
   assert.ok((await call("GET", "/v1/me", { auth: t, headers: H })).body.courses.b1);
   const out = await call("POST", "/v1/enrol", { auth: await token("outsider", "out@example.com"), json: { course: "b1" } }); assert.notEqual(out.status, 200);
 });
+
+test("email me when it goes on sale: signed-in member's own press, one per course, can cancel; owner sees the list", async () => {
+  const { env, call } = mk(), A = (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
+  assert.equal((await call("POST", "/v1/notify", { json: { course: "b1" } })).status, 401, "signed-in only");
+  const t = await token("n1", "N1@example.com");
+  assert.equal((await call("GET", "/v1/notify?course=b1", { auth: t })).body.on, false);
+  const r = await call("POST", "/v1/notify", { auth: t, json: { course: "b1", lang: "zh", email: "someone-else@example.com" } });
+  assert.equal(r.status, 200); assert.equal(r.body.on, true);
+  await call("POST", "/v1/notify", { auth: t, json: { course: "b1", lang: "zh" } }); // twice: still one
+  assert.equal((await call("GET", "/v1/notify?course=b1", { auth: t })).body.on, true);
+  const l = (await A("GET", "/v1/admin/notify?course=b1")).body;
+  assert.equal(l.count, 1); assert.equal(l.people[0].email, "n1@example.com", "the account's own email, never one typed in"); assert.equal(l.people[0].lang, "zh");
+  assert.equal((await call("POST", "/v1/notify", { auth: await token("n2", "n2@example.com", { email_verified: false }), json: { course: "b1" } })).body.error, "verify_email");
+  assert.equal((await call("DELETE", "/v1/notify?course=b1", { auth: t })).body.on, false);
+  assert.equal((await A("GET", "/v1/admin/notify?course=b1")).body.count, 0);
+  assert.equal((await A("GET", "/v1/admin/audit?type=notify.on")).body.events.length, 1);
+});

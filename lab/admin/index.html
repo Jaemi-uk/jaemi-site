@@ -428,8 +428,15 @@
       <div><label>Private preview emails</label><input name="pv" value="${esc((x.preview || []).join(", "))}" placeholder="empty = everyone" ${ed}></div></div>`;
     $("#ofCard").innerHTML = `<h2>What each course's Enrol button does</h2><p class="note">Free places: the first learners (20 by default) who press the button on the course page get the whole course for good, with no price, no code and no Stripe. Testers don't use up a place. When the places have gone, Lessons 1 and 2 stay free. Free beta: a signed-in member gets the course until the end date, with no card and no Stripe at all. Paid: the same button goes to Stripe Checkout. After the end date a free beta turns into paid by itself.</p>
       ${table([{ h: "Course", f: (x) => esc(x.name || courseName(x.k)) }, { h: "Now", f: (x) => statusPill(x.st.mode === "free_places" ? "free places" : x.st.mode === "free_beta" ? "free beta" : x.preview && x.preview.length && x.st.mode === "paid" ? "private preview" : x.st.mode) }, { h: "Free until / places", f: (x) => esc(x.mode === "free_beta" ? x.until : x.mode === "free_places" ? (r.places && r.places[x.k] != null ? r.places[x.k] + " of " : "") + (x.places || 20) + " taken" : "") }, { h: "Product", k: "product" }, { h: "Beta learners", num: 1, k: "n" }], rows)}
+      ${can("sell") ? `<p class="note" id="ofWait"></p>` : ""}
       ${can("sell") ? `<form id="ofF"><div id="ofRows">${rows.map(line).join("")}</div><div class="btns"><button type="button" class="ghost" id="ofAdd">Add a course</button><button>Save offers</button></div><div class="msg" id="ofMsg"></div></form>` : ""}`;
     if (!can("sell")) return;
+    // People who asked "Email me when it goes on sale" (after the free places went). One email each when sales open.
+    call("GET", "/admin/notify?course=b1").then((w) => {
+      const el = $("#ofWait"); if (!el) return;
+      el.innerHTML = `<b>${w.count}</b> ${w.count === 1 ? "person has" : "people have"} asked to be emailed when UK B1 goes on sale. ` + (w.count ? `<button type="button" class="ghost" id="ofWaitCsv">Download their emails (CSV)</button>` : "");
+      const b = $("#ofWaitCsv"); if (b) b.onclick = () => { const csv = "email,language,asked\n" + w.people.map((x) => [x.email, x.lang, x.at].join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "b1-email-when-on-sale.csv"; a.click(); };
+    }).catch(() => {});
     $("#ofAdd").onclick = () => $("#ofRows").insertAdjacentHTML("beforeend", line({ mode: "free_beta" }));
     $("#ofF").onsubmit = busy($("#ofF button:not([type])"), async () => {
       const offers = {};

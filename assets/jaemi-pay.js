@@ -91,6 +91,10 @@
     async signedIn() { return !!(await idToken()); },
     signInURL,
     offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true, ifSignedIn: true }); },
+    // "Email me when it goes on sale" for the signed-in member: notify(course) asks, notify(course, false) cancels,
+    // notifyOn(course) says whether they asked. One email about that course, then the request is deleted.
+    notify(course, on = true) { return on ? call("/notify", { method: "POST", body: { course, lang: ZH() ? "zh" : "en" } }) : call("/notify?course=" + encodeURIComponent(course), { method: "DELETE" }); },
+    notifyOn(course) { return call("/notify?course=" + encodeURIComponent(course)).then((r) => !!r.on).catch(() => false); },
     enrol(course, o = {}) { return sheet(course, o); },
     orders(box) { return ordersInto(box); }, // account area only: "Orders and payments" (never in the buying path)
     mock: {
@@ -405,7 +409,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
         const g = el("button", "jpe-go jpe-g", T("用 Google 繼續", "Continue with Google"));
         const mail = el("a", "jpe-e", T("用 email 登入或者開帳戶", "Use email instead"));
         const opt = el("input"); opt.type = "checkbox"; const l2 = el("label"); l2.append(opt, el("span", "", T("Email 新課程同消息畀我（可以隨時取消）", "Email me about new courses and news (unsubscribe at any time)")));
-        const keep = () => ({ course, at: Date.now(), consent: off.consent ? off.consent.version : undefined, code: cart ? cart.code || "" : undefined, lang: ZH() ? "zh" : "en" });
+        const keep = () => ({ course, at: Date.now(), consent: off.consent ? off.consent.version : undefined, code: cart ? cart.code || "" : undefined, lang: ZH() ? "zh" : "en", ...(wantNotify ? { notify: true } : {}) });
         mail.href = signInURL();
         mail.addEventListener("click", () => { try { localStorage.setItem(PEND, JSON.stringify(keep())); } catch (x) {} });
         g.addEventListener("click", async () => {
@@ -417,6 +421,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
             if (await owns()) return owned();
             off = await JaemiPay.offer(course).catch(() => off); if (off.cart && cart && cart.code !== off.cart.code) off = await call("/offer/" + encodeURIComponent(course) + "?code=" + encodeURIComponent(cart.code || ""), { anon: true, ifSignedIn: true }).catch(() => off);
             cart = off.cart || cart; note = "";
+            if (off.mode === "free_places" && wantNotify) { await full(); return full.ask && full.ask(); } // places gone: just the request they pressed
             if (off.mode === "free_places") return claim(); // free place: straight in, no basket
             await showCart(); // back to the basket, signed in: the buyer checks the total and presses Pay
           } catch (e) {
@@ -430,11 +435,22 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
       }
 
       // Free places (Jaemi 26 Dec): no basket, no price, no code. Signed in: take a place and go straight in.
-      function full() {
+      async function full() {
         body.textContent = ""; say("");
-        body.append(el("h2", "", T("免費名額已經全部送出", "All the free places have gone")), el("p", "jpe-n", T("多謝你嘅支持！第 1 同第 2 堂仍然免費。", "Thank you for your interest. Lessons 1 and 2 are still free.")), msg);
+        body.append(el("h2", "", T("免費名額已經全部送出", "All the free places have gone")), el("p", "jpe-n", T("多謝你嘅支持！第 1 同第 2 堂仍然免費。", "Thank you for your interest. Lessons 1 and 2 are still free.")));
+        const on = (await signedIn()) && (await JaemiPay.notifyOn(course));
+        const done = () => { body.querySelectorAll(".jpe-go,.jpe-ns").forEach((x) => x.remove()); say(T("搞掂。課程開售時，我哋會用 email 通知你一次。", "Done. We'll email you once when the course goes on sale."), true); };
+        if (on) { body.append(msg); done(); }
+        else {
+          const nb = el("button", "jpe-go", T("開售時用 email 通知我", "Email me when it goes on sale")); nb.type = "button";
+          nb.addEventListener("click", async () => { nb.disabled = true; if (!(await signedIn())) { wantNotify = true; return showAccount(); } await askNotify(); nb.disabled = false; });
+          body.append(nb, el("p", "jpe-s jpe-ns", T("只會寄一封關於呢個課程嘅 email，之後就刪除你嘅要求。你可以隨時取消。", "We'll send one email about this course and then delete your request. You can cancel at any time.")), msg);
+        }
         window.dispatchEvent(new CustomEvent("jaemipay", { detail: { error: "places_full", course } }));
+        async function askNotify() { try { await JaemiPay.notify(course); done(); } catch (e) { say(e.code === "verify_email" ? T("請先喺 email 撳確認連結，然後再試。", "Please confirm your email address with the link we sent you, then try again.") : T("出咗少少問題，請再試。", "Something went wrong. Please try again.")); } }
+        full.ask = askNotify;
       }
+      let wantNotify = false;
       async function claim() {
         body.textContent = ""; body.append(el("h2", "", NM(off) || ""), msg); say(T("處理緊…", "One moment…"), true);
         try {
@@ -541,6 +557,10 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
     let p = null; try { p = JSON.parse(localStorage.getItem(PEND) || "null"); } catch (e) {}
     if (!p || !p.course || Date.now() - p.at > 86400000) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reopenCart); else reopenCart(); return; }
     if (!(await idToken())) return;
+    if (p.notify) { // places had gone: they pressed "Email me when it goes on sale", then signed in by email
+      try { localStorage.removeItem(PEND); await call("/notify", { method: "POST", body: { course: p.course, lang: p.lang } }); window.dispatchEvent(new CustomEvent("jaemipay", { detail: { notify: true, course: p.course } })); } catch (e) {}
+      return;
+    }
     if (p.consent !== undefined) { // paid: show the cart again, signed in now, same code
       try { localStorage.removeItem(PEND); } catch (e) {}
       await new Promise((ok) => (document.body ? ok() : document.addEventListener("DOMContentLoaded", ok)));

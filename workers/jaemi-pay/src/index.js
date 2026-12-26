@@ -102,6 +102,18 @@ async function route(req, env, url, ctx) {
   if (p === "/v1/receipt" && m === "GET") return json(await receipt(env, user, url.searchParams.get("purchase")));
   if (p === "/v1/refund" && m === "POST") return json(await selfRefund(env, user, await body(req)));
   if (p === "/v1/usage" && m === "POST") return json(await recordUsage(env, user, await body(req)));
+  // "Email me when it goes on sale": only for the signed-in member, about one course, by their own press.
+  if (p === "/v1/notify") {
+    const b = m === "POST" ? await body(req) : {}, course = String(b.course || url.searchParams.get("course") || "").toLowerCase();
+    if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
+    const L = ledger(env);
+    if (m === "GET") return json(await L.notifyGet({ uid: user.uid, course }));
+    if (m === "DELETE") return json(await L.notifyOff({ uid: user.uid, course, ip: req.headers.get("cf-connecting-ip") || "" }));
+    if (m === "POST") {
+      if (!user.email || !user.verified) throw err(403, "verify_email", b.lang === "zh" ? "請先喺 email 撳確認連結，然後再試。" : "Please confirm your email address first, then try again.");
+      return json(await L.notifyOn({ uid: user.uid, email: user.email, course, lang: b.lang, ip: req.headers.get("cf-connecting-ip") || "" }));
+    }
+  }
   if (p === "/v1/portal" && m === "POST") return json(await portal(env, user, await body(req)));
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
     const kind = p.endsWith("report") ? "report" : "turn";
@@ -1258,6 +1270,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
   if (p === "members" && m === "GET") { need(who, "read"); return json(await L.members(q)); }
   if (p === "grant" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.grant({ uid: b.uid, email: b.email, courses: b.courses, expires: b.expires || b.expires_at, note: b.note, reviewer: typeof b.reviewer === "boolean" ? b.reviewer : undefined, ...act })); }
   if (p === "reviewer" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.setReviewer({ uid: b.uid, email: b.email, on: !!b.on, ...act })); }
+  if (p === "notify" && m === "GET") { need(who, "sell"); return json(await L.notifyList({ course: COURSE_RE.test(q.course || "") ? q.course : "b1" })); }
   if (p === "uat/clear" && m === "POST") { // before launch: end all test access (test-order courses + tester-link members)
     need(who, "access"); const r = await L.clearTestAccess({ ...act }); let n = 0;
     if (env.JPAY) { const l = await env.JPAY.list({ prefix: "tester:" }); await Promise.all(l.keys.map((k) => env.JPAY.delete(k.name))); n = l.keys.length; }
