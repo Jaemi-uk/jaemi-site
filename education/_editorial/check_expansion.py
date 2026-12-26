@@ -57,7 +57,7 @@ for a in topics:
   actual_related=s.split('<h2 id="related">',1)[1].split('<h2 id="faq">',1)[0]
   expected_related=['/education/'+('zh/'if lang=='zh'else'')+r['path']for r in a['locales'][lang]['related']]
   assert hrefs(actual_related)==expected_related,'Source/rendered related href mismatch'
-  outlinks={html.unescape(u).split('#')[0].split('?')[0]for u in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"]+)"',teaching)if'/topics/'in u}
+  outlinks={html.unescape(u).split('#')[0].split('?')[0]for u in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"]+)"',teaching+s.split('<h2 id="faq">',1)[1].split('</section>',1)[0])if re.search(r'/topics/[^/]+/[^/]+/',u)}
   outlinks={u for u in outlinks if u.removeprefix('https://jaemispace.com')!=url.removeprefix('https://jaemispace.com')}
   assert len(outlinks)>=3,'Rendered body lost teaching links'
   assert all(('/zh/'in u if lang=='zh'else'/zh/'not in u)for u in outlinks),'Rendered body teaching link has wrong locale'

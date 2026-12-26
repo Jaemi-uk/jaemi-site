@@ -88,8 +88,8 @@ def validate_topic(a,plan,claims):
   assert 15<=len(title)<=70,'Full SEO title must be15–70 including brand: '+a['slug']+' '+lang
   assert 50<=len(render(v['description'],lang,claims))<=170,'Description length: '+a['slug']+' '+lang
   SafeContent().check(v['body_html']);assert len(v['faqs'])>=5
-  internal={u.split('#')[0]for u in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"]+)"',v['body_html'])if'/topics/'in u and not u.endswith('/topics/')}
-  assert len(internal)>=3,'Need3distinct contextual internal body teaching links: '+a['slug']+' '+lang
+  internal={u.split('#')[0]for u in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"]+)"',v['body_html']+''.join(f.get('a_html','')for f in v['faqs']))if'/topics/'in u and not u.endswith('/topics/')}
+  assert len(internal)>=3,'Need3distinct contextual internal teaching links in the body or visible FAQ answers: '+a['slug']+' '+lang
   expected_prefix='/education/zh/'if lang=='zh'else'/education/'
   assert all((u.removeprefix('https://jaemispace.com').startswith(expected_prefix)and('/zh/'in u if lang=='zh'else'/zh/'not in u))for u in internal),'Body teaching link has wrong locale'
   assert len({r['path']for r in v['related']})>=3,'Need3distinct related teaching pages'
@@ -190,6 +190,8 @@ def article_html(a,lang,claims,shell):
  if 'class="guide-fig"'in body or'class="checklist"'in body:
   css='\n/* Guide pictures scale to the text column; checklists show tick boxes instead of raw [ ] marks. */\n.abody .guide-fig{margin:20px 0;max-width:100%}.abody .guide-fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid #d3dbf0;border-radius:12px;background:#fff}.abody .guide-fig figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:#4a5878}.abody ol.checklist{list-style:none;padding-left:0}.abody ol.checklist li{position:relative;padding-left:32px;margin:8px 0}.abody ol.checklist li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border:2px solid #0b2a4a;border-radius:4px;background:#fff}\n'
   page=page.replace('</style>',css+'</style>',1)
+ if a.get('published')=='2026-12-26' and '<table' in body:
+  page=page.replace('</style>','\n/* Link words in table cells stay whole on phones; the table scrolls instead. */\n.abody td a,.abody th a{overflow-wrap:normal;word-break:normal}\n</style>',1)
  if a['slug']=='find-jobs-official-portals':
   css='\n/* Named job-platform cards keep every route readable on phones. */\n.abody .job-platform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.abody .job-platform{min-width:0;padding:16px;border:1px solid #cbd8df;border-radius:14px}.abody .job-platform h3{margin:0 0 10px;font-size:1.1em;line-height:1.4}.abody .job-platform p{margin:10px 0}.abody .job-platform a{overflow-wrap:anywhere}@media(max-width:700px){.abody .job-platform-grid{grid-template-columns:minmax(0,1fr)}}\n'
   page=page.replace('</style>',css+'</style>',1)
