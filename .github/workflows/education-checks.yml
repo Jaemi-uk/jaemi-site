@@ -42,4 +42,6 @@ jobs:
           git diff --exit-code -- education/
           test -z "$(git ls-files --others --exclude-standard -- education/)"
       - name: Check public fundamentals, FAQ parity and syntax
-        run: python3 education/_editorial/check_release.py
+        run: |
+          python3 education/_editorial/check_release.py
+          python3 education/_editorial/check_reader_text.py
