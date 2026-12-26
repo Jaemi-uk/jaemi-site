@@ -80,11 +80,24 @@ export const ipHash = (env, req) => {
 const turnstileOn = (env, cfg) => !!env.TURNSTILE_SECRET_KEY && cfg.turnstile;
 const blocked = () => fail(403, "account_blocked", "This account can't use the mock exam right now. If you think this is a mistake, please contact us.");
 
+// Test accounts before opening (coordinator 26 Dec 18:41): reviewers, private tester-link accounts and the owner's
+// all-courses account get TEST_MOCKS_PER_DAY mocks a day (month raised to match) until TEST_MOCKS_UNTIL (UTC date),
+// everything else exactly as a learner. After that date, or with the values removed, they are back to the normal limits.
+async function testLimits(env, user, c) {
+  const until = String(env.TEST_MOCKS_UNTIL || ""), per = +(env.TEST_MOCKS_PER_DAY || 0);
+  if (!per || !/^\d{4}-\d{2}-\d{2}$/.test(until) || today() > until) return c;
+  const L = ledger(env);
+  const isTest = (await L.isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified }))
+    || (env.JPAY && !!(await env.JPAY.get("tester:" + user.uid)))
+    || !!(await L.access({ uid: user.uid, paid_only: true })).courses["*"];
+  return isTest ? { ...c, day: Math.max(c.day, per), month: Math.max(c.month, c.month + per) } : c;
+}
+
 // What is left for this learner (used by GET /v1/mock/status and POST /v1/mock/start).
 export async function mockAllowance(env, req, user, paidOrTier, cfg) {
   cfg = cfg || (await guardConfig(env));
   const tier = tierOf(paidOrTier), paid = tier !== "free";
-  const L = ledger(env), c = cfg.mocks[tier], ip = ipHash(env, req);
+  const L = ledger(env), c = await testLimits(env, user, cfg.mocks[tier]), ip = ipHash(env, req);
   const day = (await L.peek({ key: `mock:day:${user.uid}:${today()}` })).n, mon = (await L.peek({ key: `mock:mon:${user.uid}:${month()}` })).n;
   const ipUsed = paid || ip === "none" ? 0 : (await L.peek({ key: `mock:ip:${ip}:${today()}` })).n;
   return { mocks_left_today: Math.max(0, Math.min(c.day - day, c.month - mon)), mocks_left_month: Math.max(0, c.month - mon), mocks_per_day: c.day, mocks_per_month: c.month,
@@ -116,7 +129,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
   // Count the mock: per account per day and per month, (free) per network per day, the day's free-AI booking and the
   // whole mock's examiner voice, in ONE ledger step (Jamie 26 Dec 14:59: two Starts at once both got through). The
   // page sends a start id; a retry with it gets the same mock pass and counts nothing more.
-  const c = cfg.mocks[tier], d = today(), m = month();
+  const c = await testLimits(env, user, cfg.mocks[tier]), d = today(), m = month();
   const kDay = `mock:day:${user.uid}:${d}`, kMon = `mock:mon:${user.uid}:${m}`, kIp = `mock:ip:${g.ip}:${d}`;
   const useIp = !paid && g.ip !== "none";
   const id = /^[A-Za-z0-9_-]{8,64}$/.test(String(b.start_id || "")) ? String(b.start_id) : null;

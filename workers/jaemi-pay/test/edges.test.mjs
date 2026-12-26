@@ -81,3 +81,15 @@ test("a free-only course puts every learner with access (reviewers, grants, the 
   assert.equal(await learnerTier(env, "rev1", "b1"), "place");
   assert.equal(await learnerTier(env, "nobody", "b1"), "free");
 });
+
+test("test accounts get 3 mocks a day until the set date; learners keep 1; past the date everyone is back to normal", async () => {
+  const { mockAllowance } = await import("../src/guard.js");
+  const env = makeEnv(); const L = env._ledger.inst, req = new Request("https://x/", { headers: { "cf-connecting-ip": "203.0.113.9" } });
+  L.grant({ uid: "rv", courses: ["b1"], reviewer: true, actor: "t" });
+  const day = new Date().toISOString().slice(0, 10);
+  env.TEST_MOCKS_PER_DAY = "3"; env.TEST_MOCKS_UNTIL = day;
+  assert.equal((await mockAllowance(env, req, { uid: "rv" }, "place")).mocks_per_day, 3);
+  assert.equal((await mockAllowance(env, req, { uid: "learner" }, "place")).mocks_per_day, 1);
+  env.TEST_MOCKS_UNTIL = "2026-01-01";
+  assert.equal((await mockAllowance(env, req, { uid: "rv" }, "place")).mocks_per_day, 1);
+});
