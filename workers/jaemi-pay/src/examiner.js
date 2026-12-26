@@ -68,7 +68,8 @@ Rules:
 - Same answer again and again: o27, line "last" (redirect, repeated). Asks for a repeat: say it more simply in "own" (repeat). Silent or almost nothing: o23 + a simpler question (redirect, no_answer).
 - They ask YOU a question (also without "?": "and you", "do you like it"): answer in "own" with one short ordinary personal sentence, then line "planned" or a short follow-up (answered_question). Private questions: politely say you'd rather not say.
 - Phase time nearly up: line c2 (end_phase).
-Also give relevance and, in a few English words, the main language problem (issue).`;
+Relevance of the candidate's LATEST answer: "on_topic" for a normal answer to your question (most answers). "repeated" ONLY when they give the same answer they already gave earlier to a different question (check their earlier lines); a first answer, or one that adds to or confirms an earlier answer, is never "repeated".
+Also give, in a few English words, the main language problem (issue).`;
 const TURN_SCHEMA_LITE = {
   type: "object", additionalProperties: false, required: ["open", "own", "line", "action", "relevance", "concern", "issue", "asked_examiner"],
   properties: { open: { type: "string", enum: ["none", ...Object.keys(OPEN)] }, own: { type: "string" }, line: { type: "string", enum: ["none", "planned", "last", "c1", "c2", "c4"] },
@@ -190,6 +191,7 @@ export async function examinerTurn(env, user, b, paid) {
   let out = await aiChain(env, cfg, paid, "turn", b._mk || null, SYS, lines.join("\n"), SCH, paid ? 600 : 200, "low");
   // Checked in code, not only by instruction: an ignored question, or a question already asked in other words, gets ONE retry.
   // The FINAL composed line is checked (Jamie 09:05: "own" + planned line could make two questions).
+  out = fixRepeated(out, b, hist, last);
   const problem = turnProblem(out, b, hist, theyAsked, last);
   if (problem && !paid) out = safeTurn(out, b, hist, theyAsked, last); // free AI: no second draft, the safe fallback instead
   else if (problem) {
@@ -198,6 +200,33 @@ export async function examinerTurn(env, user, b, paid) {
     out = again && !turnProblem(again, b, hist, theyAsked, last) ? again : safeTurn(again || out, b, hist, theyAsked, last);
   }
   return composeSay(out, b, hist);
+}
+
+// "repeated" is checked in code (test 2, 26 Dec: both models called a plain first answer "repeated"): it stands only when
+// the latest answer really matches an earlier candidate answer. Otherwise it is a normal answer, and a redirect made
+// for that reason becomes the planned question (or a general follow-up).
+export function sameAnswer(a, b) {
+  const w = (t) => String(t || "").toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter((x) => x.length > 2);
+  const x = w(a), y = new Set(w(b));
+  if (!x.length || !y.size) return false;
+  const hit = x.filter((t) => y.has(t)).length;
+  return hit / Math.max(x.length, y.size) >= 0.6;
+}
+export function fixRepeated(out, b, hist, last) {
+  if (!out || typeof out !== "object" || out.relevance !== "repeated") return out;
+  const before = hist.filter((h) => h.r === "c").map((h) => h.t);
+  // The page may already have put the latest answer at the end of the history: don't compare it with itself.
+  if (before.length && String(before[before.length - 1]).trim() === String(last).trim()) before.pop();
+  if (before.some((t) => sameAnswer(last, t))) return out;
+  const fixed = { ...out, relevance: "on_topic", relabelled: "repeated" };
+  if (out.open === "o27") fixed.open = "none";
+  if (out.action === "redirect" && (out.open === "o27" || out.line === "last")) {
+    const asked = askedList(hist);
+    fixed.action = "next_question";
+    fixed.line = b.next && !repeatOf(String(b.next), asked) ? "planned" : "f32";
+    if (/\?/.test(String(fixed.own || ""))) fixed.own = String(fixed.own).split(/(?<=[.!?])\s+/).filter((x) => !/\?/.test(x)).join(" ").trim();
+  }
+  return fixed;
 }
 
 // A rejected draft is never used as it is: keep only its reaction, answer the learner's question briefly, then ONE question
@@ -300,9 +329,27 @@ export async function examinerReport(env, user, b, paid) {
   if (hist.some((h) => h.inj)) r.injected = true;
   // A "correction" that only swaps an accepted variant, or changes nothing, is not a mistake (Jamie 23 Dec: "talking with my friends").
   if (Array.isArray(r.corrections)) r.corrections = r.corrections.filter((c) => !sameEnglish(c && c.said, c && c.better));
+  // Notes the model writes to itself never reach the learner (test 2: "[Note: …" inside corrections[].why_zh).
+  stripNotes(r);
   // Grammar and facts checked in code before anything is shown (Jamie 26 Dec 12:14).
   const dropped = checkReport(r, hist);
   if (dropped.length) r.checked_out = dropped.length;
+  return r;
+}
+
+// Removes "[Note: …]" / "(Note: …)" asides, an unclosed "[Note: …" to the end, and "Here is a model answer:" lead-ins,
+// in every string of the report. A field left empty by this is dropped where it can be (a correction) or kept empty.
+export function cleanNote(t) {
+  let s = String(t == null ? "" : t);
+  s = s.replace(/\s*[\[(]\s*(note|nb|n\.b\.|editor'?s? note|internal note|comment)\b[^\])]*[\])]/gi, "");
+  s = s.replace(/\s*[\[(]\s*(note|nb|n\.b\.|editor'?s? note|internal note|comment)\b.*$/is, "");
+  s = s.replace(/^\s*(here is|here's) (a|the) (model|better|sample) answer\s*:\s*/i, "");
+  return s.replace(/\s+/g, " ").trim();
+}
+export function stripNotes(r) {
+  const walk = (v) => Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : typeof v === "string" ? cleanNote(v) : v;
+  for (const k of Object.keys(r || {})) r[k] = walk(r[k]);
+  if (Array.isArray(r.corrections)) r.corrections = r.corrections.filter((c) => c && c.said && c.better);
   return r;
 }
 

@@ -39,17 +39,21 @@ export async function lessonVoice(env, url) {
 }
 
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
-// At most TTS_PER_MINUTE (default 18, under Azure F0's 20) live voice requests start in one minute; a request over that
-// waits for the next minute when it is no more than TTS_PACE_MAX_MS (default 4000) away, otherwise goes ahead.
+// At most TTS_PER_MINUTE (default 18, under Azure F0's 20) live voice requests start in one minute, retries included
+// (Jamie 26 Dec 14:59: no call gets through once the minute is full). A request over that waits for the next minute
+// when it is no more than TTS_PACE_MAX_MS (default 4000) away; otherwise it gets no slot and is not sent to Azure.
+// Returns true when a slot was taken.
 async function paceTts(env) {
   const L = ledger(env), per = +(env.TTS_PER_MINUTE || 18), maxWait = +(env.TTS_PACE_MAX_MS ?? 4000);
   for (let i = 0; i < 2; i++) {
     const now = Date.now(), min = Math.floor(now / 60000), r = await L.take({ key: "tts:rate:" + min, limit: per, ttl_s: 120 });
-    if (r.ok) return;
+    if (r.ok) return true;
     const wait = (min + 1) * 60000 - now + 50;
-    if (wait > maxWait) return;
+    if (wait > maxWait || i === 1) break;
     await sleep(wait);
   }
+  await L.take({ key: "tts:paced:" + today(), limit: 1e9, ttl_s: 40 * 86400 }).catch(() => {});
+  return false;
 }
 // A mock reserves a whole mock's voice when it starts (VOICE_RESERVE_CHARS, default 3,500, never more than the
 // learner's day), so Start is only allowed when the whole mock can be spoken. What isn't used is given back.
@@ -100,13 +104,13 @@ export async function mockTts(env, user, b, paid) {
   const t0 = Date.now();
   // Azure's free tier answers 20 requests a minute. Keep under it by waiting a moment when this minute is full,
   // and try once more when Azure says it's busy, before giving up on the line (26 Dec, 20 learners at once).
-  await paceTts(env);
-  const ask = async () => { try { return await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+  const busy = { ok: false, status: 429, headers: new Headers(), text: async () => "no voice slot this minute (paced)" };
+  const ask = async () => { if (!(await paceTts(env))) return busy; try { return await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: "POST", body,
       headers: { "content-type": "application/ssml+xml", "x-microsoft-outputformat": "audio-24khz-48kbitrate-mono-mp3", "ocp-apim-subscription-key": String(env.AZURE_SPEECH_KEY).trim(), "user-agent": "jaemi-pay" },
     }); } catch (e) { return { ok: false, status: 0, headers: new Headers(), text: async () => String(e.message) }; } };
   let r = await ask();
-  if (!r.ok && (r.status === 429 || r.status === 0 || r.status >= 500)) {
+  if (r !== busy && !r.ok && (r.status === 429 || r.status === 0 || r.status >= 500)) {
     const ra = +((r.headers && r.headers.get && r.headers.get("retry-after")) || 0);
     await sleep(Math.min(5000, ra > 0 ? ra * 1000 : +(env.TTS_RETRY_MS ?? 2500)));
     await L.take({ key: "tts:busy:" + today(), limit: 1e9, ttl_s: 40 * 86400 }).catch(() => {});

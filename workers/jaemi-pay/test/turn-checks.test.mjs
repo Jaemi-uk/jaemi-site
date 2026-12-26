@@ -42,3 +42,35 @@ test("Jamie 09:05: different 'how long' questions are not repeats", () => {
   assert.ok(repeatOf("Tell me about your job, what work do you do?", ["What do you do?"]));
   for (const t of ["Could you say that again, please?", "Pardon?"]) assert.equal(learnerAsked(t), false, t);
 });
+
+// Test 2 (26 Dec): Gemma and GLM labelled a plain first answer "repeated"; Gemma's report leaked "[Note: …".
+import { fixRepeated, sameAnswer, cleanNote, stripNotes } from "../src/examiner.js";
+test("a first answer is never left as 'repeated'", () => {
+  const hist = [{ r: "e", t: "Why did you start cooking?" }];
+  const out = fixRepeated({ open: "o27", own: "", line: "last", action: "redirect", relevance: "repeated" }, { next: "What do you like to cook?" }, hist, "I started because I wanted to eat healthy food.");
+  assert.equal(out.relevance, "on_topic");
+  assert.equal(out.open, "none");
+  assert.equal(out.line, "planned");
+  assert.equal(out.action, "next_question");
+  // A follow-up that was fine keeps its words; only the label changes.
+  const f = fixRepeated({ open: "none", own: "I understand. What did you cook first?", line: "none", action: "follow_up", relevance: "repeated" }, {}, hist, "I started because I wanted to eat healthy food.");
+  assert.equal(f.relevance, "on_topic"); assert.equal(f.own, "I understand. What did you cook first?");
+  // The latest answer already at the end of the history is not compared with itself.
+  const h2 = hist.concat([{ r: "c", t: "I started because I wanted to eat healthy food." }]);
+  assert.equal(fixRepeated({ relevance: "repeated", action: "follow_up", line: "none", own: "Why?" }, {}, h2, "I started because I wanted to eat healthy food.").relevance, "on_topic");
+});
+test("a real repeat keeps 'repeated'", () => {
+  const hist = [{ r: "e", t: "What do you do?" }, { r: "c", t: "I like football very much, it is my hobby." }, { r: "e", t: "Where do you live?" }];
+  const o = { open: "o27", own: "", line: "last", action: "redirect", relevance: "repeated" };
+  assert.deepEqual(fixRepeated(o, {}, hist, "I like football very much, it is my hobby"), o);
+  assert.ok(sameAnswer("I like football very much", "I like football very much, it is my hobby"));
+  assert.ok(!sameAnswer("I live in Leeds with my wife", "I like football very much, it is my hobby"));
+});
+test("notes the model writes to itself are removed from the report", () => {
+  assert.equal(cleanNote("Use the past. Here is a model answer: It was fun. [Note: 'It was very fun...' is"), "Use the past. Here is a model answer: It was fun.");
+  assert.equal(cleanNote("Here is a model answer: It was really good."), "It was really good.");
+  assert.equal(cleanNote("Say 'went'. (Note: the learner used go.) Good."), "Say 'went'. Good.");
+  assert.equal(cleanNote("用過去式 went。"), "用過去式 went。");
+  const r = stripNotes({ topic: { grade: "B", why_zh: "Good. [Note: check this]", flags: [] }, corrections: [{ said: "I go", better: "I went", why_zh: "Past. [NB internal" }, { said: "[Note: x]", better: "y", why_zh: "z" }] });
+  assert.equal(r.topic.why_zh, "Good."); assert.equal(r.corrections.length, 1); assert.equal(r.corrections[0].why_zh, "Past.");
+});
