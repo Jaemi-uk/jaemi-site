@@ -116,3 +116,22 @@ test("reload mid-mock: given back once per UK day whatever the turns, never afte
   assert.equal((await run(6, "reload")).refunded, false, "second reload: normal rule (over 3 turns counts)");
   assert.equal((await run(2, "reload")).refunded, true, "3 turns or fewer: always given back");
 });
+
+test("a mock our service failed, then left without a cancel, is given back by the next status after 5 quiet minutes; once", async () => {
+  const { makeEnv: mk3, caller, token } = await import("./harness.mjs");
+  const env = mk3(), call = caller(env), t = await token("mf1", "mf1@example.com"), ip = { "cf-connecting-ip": "198.51.100.71" };
+  const L = env._ledger.inst; L.grant({ uid: "mf1", courses: ["b1"], actor: "t" }); env.FREE_ONLY_COURSES = "b1";
+  const s = (await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: ip })).body; assert.ok(s.mock_pass);
+  assert.equal(s.mocks_left_today, 0);
+  const h = { ...ip, "x-jaemi-mock-pass": s.mock_pass };
+  env.AI.run = async () => { throw new Error("upstream 500"); };
+  const r = await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "I like cooking because it is fun", phase: 1 }, headers: h });
+  assert.ok(r.status >= 500, String(r.status));
+  // tab closed. Straight away: still counted (it may still be running)
+  assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, 0);
+  L.run("UPDATE mock_fail SET t = t - 400000");
+  assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, 1, "given back");
+  const { sha256hex } = await import("../src/sha256.js");
+  assert.equal(L.peek({ key: "pass:mf1:" + sha256hex(s.mock_pass) }).n, 0, "its pass ended");
+  assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, 1, "only once");
+});

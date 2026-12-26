@@ -147,7 +147,10 @@ async function route(req, env, url, ctx) {
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
       if (e.code === "daily_limit") await capHit(env, null, user, kind, "day");
       // Recorded per mock, so a mock stopped by our failure is given back (cancel with reason "service", or at report).
-      if (b._mk && (e.status >= 500 || SERVICE_CODES.includes(e.code))) await ledger(env).take({ key: "mfx:" + b._mk, limit: 1e9, ttl_s: 86400 }).catch(() => {});
+      if (b._mk && (e.status >= 500 || SERVICE_CODES.includes(e.code))) {
+        await ledger(env).take({ key: "mfx:" + b._mk, limit: 1e9, ttl_s: 86400 }).catch(() => {});
+        await ledger(env).noteMockFail({ mk: b._mk, uid: user.uid, passKey: "pass:" + user.uid + ":" + sha256hex(req.headers.get("x-jaemi-mock-pass") || "") }).catch(() => {});
+      }
       if (SIMPLE_CODES.includes(e.code)) {
         await ledger(env).take({ key: "simple:" + new Date().toISOString().slice(0, 10), limit: 1e9, ttl_s: 40 * 86400 });
         await onceAlert(env, "simple", "day", "Jaemi Pay: a learner got the simple examiner today", `A ${paid ? "paying" : "free"} learner was given the simple (non-AI) examiner today (reason: ${e.code}). This alert is sent once a day.`, { reason: e.code, paid });
@@ -163,6 +166,8 @@ async function route(req, env, url, ctx) {
     const b = await body(req);
     return json(await lessonHelp(env, req, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
   }
+  // A mock our service failed and that was then left (tab closed) is given back before the learner's next status/start.
+  if ((p === "/v1/mock/status" && m === "GET") || (p === "/v1/mock/start" && m === "POST")) await ledger(env).settleFailedMocks({ uid: user.uid, quiet_ms: +(env.MOCK_FAIL_QUIET_MS || 300000) }).catch((e) => console.error("settleFailedMocks", e.message));
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
   if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"), b.reason === "service" || b.reason === "reload" ? b.reason : "")); }
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"))); }
