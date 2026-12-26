@@ -2,7 +2,7 @@ import { cacheGet, cachePut } from "./edgecache.js";
 // Examiner voice and face for the B1 mock exam.
 //
 // POST /v1/mock/tts {text, voice: "m"|"f", rate: "-10%"|"0"|"+10%"}  -> audio/mpeg (Azure Speech, en-GB neural voices)
-//   Voices: m = en-GB-RyanNeural (Michael), f = en-GB-SoniaNeural (Helen); admin > Setup can change them (setting tts_voices).
+//   Voices: m = en-GB-RyanNeural (Michael), f = en-GB-SoniaNeural (Helen). Fixed in code (26 Dec): every saved line uses them.
 //   Cached in KV by SHA-256(provider + voice + rate + text), so fixed examiner lines are made once. Caps (only new audio counts):
 //   TTS_CHARS_PER_DAY per learner (default 3000) and TTS_CHARS_PER_MONTH for everyone (default 300000, well under Azure's
 //   free F0 allowance of 500k characters a month). Over a cap -> 429, and the page uses the device voice instead.
@@ -83,8 +83,9 @@ export async function mockTts(env, user, b, paid) {
   const v = b.voice === "f" ? "f" : "m";
   const rate = RATES[String(b.rate ?? "0")];
   if (rate === undefined) throw fail(400, "bad_rate", 'rate: "-10%", "0" or "+10%".');
-  const set = (await ledger(env).getSetting({ k: "tts_voices" })) || {};
-  const voice = set[v] || (v === "f" ? env.TTS_VOICE_F : env.TTS_VOICE_M) || VOICES[v];
+  // One examiner voice, always (Jaemi 26 Dec 16:04: the voice must never change from time to time): live lines use the
+  // same Azure voice as every saved recording (made through this same route), whatever a setting or the AI behind it says.
+  const voice = VOICES[v];
   const key = "tts:" + sha256hex("azure|" + voice + "|" + rate + "|" + text);
   const hit = await cacheGet(env, key, "arrayBuffer");
   if (hit) return audio(hit, "hit");
@@ -194,8 +195,7 @@ export async function mediaUsage(env) {
   const L = ledger(env), m = month();
   const tts = (await L.peek({ key: `tts:all:${m}` })).n, sim = (await L.peek({ key: `simli:all:${m}` })).n;
   const ttsCap = +(env.TTS_CHARS_PER_MONTH || 300000), simCap = +(env.SIMLI_SESSIONS_PER_MONTH || 200);
-  const tv = (await L.getSetting({ k: "tts_voices" })) || {};
-  return { tts_voices: { m: tv.m || env.TTS_VOICE_M || VOICES.m, f: tv.f || env.TTS_VOICE_F || VOICES.f, defaults: VOICES }, month: m, alert_steps: String(env.USAGE_ALERT_STEPS || "70,80"), alert_email_to: (await L.getSetting({ k: "alert_email_to" })) || "", email_ready: !!env.REPORT_EMAIL,
+  return { tts_voices: { m: VOICES.m, f: VOICES.f, defaults: VOICES, locked: true }, month: m, alert_steps: String(env.USAGE_ALERT_STEPS || "70,80"), alert_email_to: (await L.getSetting({ k: "alert_email_to" })) || "", email_ready: !!env.REPORT_EMAIL,
     tts: { used: tts, cap: ttsCap, pct: Math.round((tts / ttsCap) * 1000) / 10, unit: "characters" }, simli: { used: sim, cap: simCap, pct: Math.round((sim / simCap) * 1000) / 10, unit: "sessions" } };
 }
 
