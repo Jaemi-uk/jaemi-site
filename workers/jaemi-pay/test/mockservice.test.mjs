@@ -1,0 +1,73 @@
+// Jamie 26 Dec 12:59: a learner never loses a mock because OUR service failed, and only the server's own record counts.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { token, makeEnv, caller } from "./harness.mjs";
+
+const env = makeEnv();
+const call = caller(env);
+const A = (method, path, json) => call(method, path, { auth: env.ADMIN_KEY, json });
+const L = env._ledger;
+let n = 0;
+async function mock(uid) {
+  const t = await token(uid, uid + "@example.com"), ip = { "cf-connecting-ip": "198.51.100." + (++n) };
+  await A("POST", "/v1/admin/grant", { uid, email: uid + "@example.com", courses: ["b1"], note: "test" });
+  const s = (await call("POST", "/v1/mock/start", { auth: t, json: { course: "b1" }, headers: ip })).body;
+  assert.ok(s.mock_pass, JSON.stringify(s));
+  const h = { ...ip, "x-jaemi-mock-pass": s.mock_pass };
+  const turn = () => call("POST", "/v1/examiner/turn", { auth: t, json: { course: "b1", said: "I like cooking with my family", phase: 1 }, headers: h });
+  const cancel = (reason) => call("POST", "/v1/mock/cancel", { auth: t, json: { course: "b1", ...(reason ? { reason } : {}) }, headers: h });
+  const report = () => call("POST", "/v1/examiner/report", { auth: t, json: { course: "b1", history: [{ r: "e", t: "Hello" }, { r: "c", t: "Hi" }] }, headers: h });
+  const left = async () => (await call("GET", "/v1/mock/status?course=b1", { auth: t })).body.mocks_left_today;
+  return { s, turn, cancel, report, left, mk: (await import("../src/guard.js")).mockKeyOf(s.mock_pass) };
+}
+
+test("setup", async () => { await A("PUT", "/v1/admin/guard", { turnstile: false, confirm_raise_cap: true }); });
+
+test("5 good turns, then leaving: still counted (no failure on record)", async () => {
+  const m = await mock("ms1"); const l0 = m.s.mocks_left_today;
+  for (let i = 0; i < 5; i++) assert.equal((await m.turn()).status, 200);
+  const c = (await m.cancel()).body; assert.equal(c.refunded, false); assert.equal(c.mocks_left_today, l0);
+});
+
+test("the page says 'service' but the server saw no failure: not given back", async () => {
+  const m = await mock("ms2"); const l0 = m.s.mocks_left_today;
+  for (let i = 0; i < 5; i++) assert.equal((await m.turn()).status, 200);
+  const c = (await m.cancel("service")).body; assert.equal(c.refunded, false); assert.equal(c.mocks_left_today, l0);
+});
+
+test("AI examiner fails after 5 turns, page stops with 'service': given back, once", async () => {
+  const m = await mock("ms3"); const l0 = m.s.mocks_left_today;
+  for (let i = 0; i < 5; i++) assert.equal((await m.turn()).status, 200);
+  globalThis.aiFailNext = 5; const f = await m.turn(); globalThis.aiFailNext = 0;
+  assert.ok(f.status >= 500, JSON.stringify(f.body));
+  const c = (await m.cancel("service")).body; assert.equal(c.refunded, true, JSON.stringify(c)); assert.equal(c.mocks_left_today, l0 + 1);
+  assert.equal((await m.cancel("service")).status, 403); // the pass has ended: no second give-back
+  assert.equal(await m.left(), l0 + 1);
+});
+
+test("report fails, then 'Mark again' works: the mock isn't counted (failure on record)", async () => {
+  const m = await mock("ms4"); const l0 = m.s.mocks_left_today;
+  for (let i = 0; i < 6; i++) assert.equal((await m.turn()).status, 200);
+  globalThis.aiFailNext = 5; const f = await m.report(); globalThis.aiFailNext = 0; assert.ok(f.status >= 500);
+  const r = await m.report(); assert.equal(r.status, 200); assert.equal(r.body.mock_given_back, true);
+  assert.equal(await m.left(), l0 + 1);
+  const r2 = await m.report(); assert.equal(r2.status, 200); assert.ok(!r2.body.mock_given_back); // only once
+  assert.equal(await m.left(), l0 + 1);
+});
+
+test("report never succeeds: page stops with 'service', given back", async () => {
+  const m = await mock("ms5"); const l0 = m.s.mocks_left_today;
+  for (let i = 0; i < 6; i++) assert.equal((await m.turn()).status, 200);
+  globalThis.aiFailNext = 5; await m.report(); globalThis.aiFailNext = 0;
+  const c = (await m.cancel("service")).body; assert.equal(c.refunded, true); assert.equal(c.mocks_left_today, l0 + 1);
+});
+
+test("examiner voice failed in the mock (mvx): given back at report time; a normal mock stays counted", async () => {
+  const m = await mock("ms6"); const l0 = m.s.mocks_left_today;
+  for (let i = 0; i < 6; i++) assert.equal((await m.turn()).status, 200);
+  await L.inst.take({ key: "mvx:" + m.mk, limit: 1, ttl_s: 86400 });
+  const r = await m.report(); assert.equal(r.status, 200); assert.equal(r.body.mock_given_back, true); assert.equal(await m.left(), l0 + 1);
+  const ok = await mock("ms7"); const k0 = ok.s.mocks_left_today;
+  for (let i = 0; i < 6; i++) await ok.turn();
+  const r7 = await ok.report(); assert.ok(!r7.body.mock_given_back); assert.equal(await ok.left(), k0);
+});

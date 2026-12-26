@@ -134,22 +134,35 @@ export const CANCEL_MAX_TURNS = 3;
 
 // POST /v1/mock/cancel (with the mock pass): a mock that failed or was left at the very start (no report and at most
 // CANCEL_MAX_TURNS answered examiner turns) is not counted against the learner's day and month. The pass ends.
-export async function cancelMock(env, req, user, paid) {
+// Gives a mock back (day, month and per-IP counts) once: ms:<mk> is emptied, so a second call does nothing.
+export async function giveBackMock(env, req, user, mk) {
+  const L = ledger(env), st = (await L.peek({ key: "ms:" + mk })).n;
+  if (!st) return false;
+  const d = new Date(Math.floor(st / 10) * 86400000).toISOString().slice(0, 10);
+  await L.give({ key: `mock:day:${user.uid}:${d}` });
+  await L.give({ key: `mock:mon:${user.uid}:${d.slice(0, 7)}` });
+  if (st % 10 === 1) await L.give({ key: `mock:ip:${ipHash(env, req)}:${d}` });
+  await L.give({ key: "ms:" + mk, amount: st });
+  return true;
+}
+// Did OUR service fail in this mock? Only what the server itself recorded counts, never the page's word: an AI
+// examiner or report call that failed (mfx:<mk>), or the examiner voice failing (mvx:<mk>).
+export async function serviceFailed(env, mk) {
+  const L = ledger(env);
+  return (await L.peek({ key: "mfx:" + mk })).n > 0 || (await L.peek({ key: "mvx:" + mk })).n > 0;
+}
+// why "service": the page stopped the mock because the service failed. It is given back whatever the turn count,
+// but only if the server recorded that failure (Jamie 26 Dec 12:59: a learner never loses a mock to our failure).
+export async function cancelMock(env, req, user, paid, why) {
   const L = ledger(env), pass = req.headers.get("x-jaemi-mock-pass") || "";
   if (!pass || pass.length > 128 || !(await L.peek({ key: `pass:${user.uid}:${sha256hex(pass)}` })).n) throw fail(403, "mock_pass_needed", "Please start the mock again.");
   const mk = mockKeyOf(pass), st = (await L.peek({ key: "ms:" + mk })).n;
   const turns = (await L.peek({ key: "mt:" + mk })).n, reported = (await L.peek({ key: "mr:" + mk })).n;
   await L.give({ key: `pass:${user.uid}:${sha256hex(pass)}` }); // the pass ends either way
+  const service = why === "service" && (await serviceFailed(env, mk));
   let refunded = false;
-  if (st && !reported && turns <= CANCEL_MAX_TURNS) {
-    const d = new Date(Math.floor(st / 10) * 86400000).toISOString().slice(0, 10);
-    await L.give({ key: `mock:day:${user.uid}:${d}` });
-    await L.give({ key: `mock:mon:${user.uid}:${d.slice(0, 7)}` });
-    if (st % 10 === 1) await L.give({ key: `mock:ip:${ipHash(env, req)}:${d}` });
-    await L.give({ key: "ms:" + mk, amount: st });
-    refunded = true;
-  }
-  await L.log({ actor: "user:" + user.uid, type: refunded ? "mock.not_counted" : "mock.ended", target: user.uid, data: { turns, reported: !!reported } });
+  if (st && !reported && (turns <= CANCEL_MAX_TURNS || service)) refunded = await giveBackMock(env, req, user, mk);
+  await L.log({ actor: "user:" + user.uid, type: refunded ? "mock.not_counted" : "mock.ended", target: user.uid, data: { turns, reported: !!reported, ...(service ? { reason: "service" } : why === "service" ? { reason: "service_not_seen" } : {}) } });
   const left = await mockAllowance(env, req, user, paid);
   return { refunded, turns, mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
 }

@@ -133,11 +133,13 @@
       async tts(text, voice = "m", rate = "0") { return (await call("/mock/tts", { method: "POST", body: { text, voice, rate }, raw: true })).blob(); },
       end() { MOCK.pass = null; MOCK.until = 0; },
       // Leaving a mock before any report: closes the pass; with 3 turns or fewer the mock is given back. keepalive so it survives the page closing.
-      async cancel(course = "b1") {
+      // why "service": the page stopped the mock because our service failed; the server gives it back whatever the turn
+      // count, but only if it recorded that failure itself. The answer says refunded true/false.
+      async cancel(course = "b1", why) {
         if (!MOCK.pass) return { ok: false };
         const pass = MOCK.pass; MOCK.pass = null; MOCK.until = 0;
         const t = await idToken().catch(() => null); if (!t) return { ok: false };
-        const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": pass }, body: JSON.stringify({ course }) }).catch(() => null);
+        const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": pass }, body: JSON.stringify({ course, ...(why === "service" ? { reason: "service" } : {}) }) }).catch(() => null);
         return r && r.ok ? r.json().catch(() => ({ ok: true })) : { ok: false };
       },
     },
