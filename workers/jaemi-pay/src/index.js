@@ -21,7 +21,6 @@ import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, 
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
 import { mockTts, releaseVoice, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE } from "./media.js";
-import { aiSample } from "./aisample.js";
 
 export { Ledger };
 
@@ -88,7 +87,6 @@ async function route(req, env, url, ctx) {
   // 15–20 s). The id is Stripe's unguessable one; the answer holds no personal details; access goes to the account
   // that paid (client_reference_id), never to the caller.
   // Who sells: for the small print at the foot of the course terms (the name is kept out of the public repo).
-  if (p === "/v1/ops/ai-sample" && m === "POST") { const r = await aiSample(env, req, await body(req)); return json(r.body, r.status); } // one-off retest, removed after the run
   if (p === "/v1/seller" && m === "GET") return json(await seller(env, url.searchParams.get("lane") === "test"));
   // One sample thank-you email to the owner's own warning address (admin Setup), to check delivery before real sales
   // (Jaemi 24 Dec). Takes no address from the caller, so it can only ever reach the owner; at most once per 10 minutes.
