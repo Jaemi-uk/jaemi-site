@@ -62,3 +62,12 @@ test("one model for the whole mock: after a real failure moves it to the second 
   await runChain(env, slot, { tier: "paid", kind: "turn", mock: "pin2" }, "s", "u", S, 50, "low");
   assert.equal(lastAI.length, a0 + 1);
 });
+
+test("capacity with the live settings: 21 free mocks a day start, the 22nd is refused kindly, each can finish", () => {
+  const L = makeEnv()._ledger.inst; let ok = 0;
+  for (let i = 0; i < 25; i++) { const r = L.admitMock({ uid: "c" + i, pass: "pc" + i, mk: "mc" + i, passKey: "pass:c:" + i, d: D1, ttl_s: 3600, now_s: 1, kMon: "km" + i, kDay: "kd" + i, mon: 9, day: 9, ip: 99, faim: { limit: 25 }, units: { amount: 300, day: D1, poolLimit: 7500, dayLimit: 9000, buffer: 1000 } }); if (r.ok) ok++; else assert.equal(r.why, "free_ai"); }
+  assert.equal(ok, 21);
+  // every started mock can still use its whole 300, and the buffer lets one run over by a few calls
+  for (let i = 0; i < 21; i++) assert.equal(L.drawUnits({ mk: "mc" + i, amount: 300, day: D1, poolLimit: 7500, dayLimit: 9000 }).ok, true);
+  assert.equal(L.drawUnits({ mk: "mc0", amount: 200, day: D1, poolLimit: 7500, dayLimit: 9000 }).ok, true, "over its reservation: from the buffer");
+});

@@ -23,6 +23,15 @@
     "WAI_FORMAT_HELP": "object",
     // All paid AI together, pounds a month, tax and a cautious exchange rate included; booked before every call (Jaemi 26 Dec 16:15).
     "PAID_CAP_GBP": "5",
+    // Free AI per day, in Cloudflare units (10,000 free; tests 3-4 26 Dec): an examiner turn ~16.5 units, a free mock ~15 AI
+    // turns (~250), its report built in code (0). 300 held per mock; new mocks stop 1,000 short of the mock pool, kept for
+    // mocks already running: (7,500 - 1,000) / 300 = 21 mocks a day. Help 1,500. All pools together 9,000.
+    "WAI_UNITS_MOCK": "7500",
+    "WAI_UNITS_HELP": "1500",
+    "WAI_UNITS_DAY": "9000",
+    "WAI_UNITS_PER_MOCK": "300",
+    "WAI_MOCK_FINISH_BUFFER": "1000",
+    "FREE_AI_MOCKS_PER_DAY": "25",
     "FIREBASE_PROJECT": "jaemi-member",
     "ALLOWED_ORIGINS": "https://jaemispace.com,https://www.jaemispace.com,https://jaemi.uk,https://www.jaemi.uk",
     "RETURN_HOSTS": "jaemispace.com,www.jaemispace.com,jaemi.uk,www.jaemi.uk",
