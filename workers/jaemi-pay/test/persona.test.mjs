@@ -105,3 +105,15 @@ test("persona: every topic and kind has an answer in both voices (nothing empty,
     }
   }
 });
+// Payments review of PR 219: the examiner is always honest about being AI (Jaemi 26 Dec 19:38), in both voices.
+test("persona: asked if it is a person or AI, the examiner always says it is AI", () => {
+  const qs = ["Are you a real person?", "Are you AI?", "Are you a robot?", "Are you human?", "Is this a real person?", "Is this AI?", "Am I talking to a computer?", "Are you ChatGPT?", "I like it. Are you a real examiner or a robot?", "Is this a recording?"];
+  for (const ex of ["m", "f"]) for (const q of qs) assert.equal(personaAnswer(q, ex, ""), "I'm a practice examiner played by AI, not a real person. Let's carry on.", `${ex}: ${q}`);
+  // composeSay keeps the honest line even when the model wrote something else
+  for (const ex of ["m", "f"]) {
+    const s = composeSay({ open: "o32", own: "Yes, I'm a real examiner.", line: "planned", action: "answered_question" }, { said: "Are you a real person?", ex, next: "What do you do at the weekend?" }, []).say;
+    assert.equal(s, "I'm a practice examiner played by AI, not a real person. Let's carry on. What do you do at the weekend?");
+  }
+  assert.equal(personaAnswer("What's your name?", "m"), "My name's Michael.");
+  assert.equal(personaAnswer("What is your name?", "f"), "My name's Helen.");
+});

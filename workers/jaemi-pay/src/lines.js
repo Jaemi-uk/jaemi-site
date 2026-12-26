@@ -1,7 +1,7 @@
 // Recorded examiner lines (B1 mock). The AI picks these by id, so the page can play recordings of the exact words
 // and only the short "own" part of a turn needs live voice. Every text here is recorded in both voices
 // (lab/b1-speak/audio/{m,f}, AUDIO map); change a text = record it again.
-import { personaAnswer, realAnswer, questionTopic, askedPart, PERSONAL } from "./persona.js";
+import { personaAnswer, realAnswer, questionTopic, askedPart, PERSONAL, AI_Q, NAME_Q } from "./persona.js";
 export const OPEN = {
   o1: "I see.", o2: "OK.", o3: "Right.", o4: "Thank you.", o5: "Good.", o6: "Interesting.",
   o7: "That sounds lovely.", o8: "That sounds interesting.", o9: "That sounds like fun.", o10: "That sounds difficult.",
@@ -123,7 +123,7 @@ export function composeSay(out, b, hist) {
     const lastC = hist.length && hist[hist.length - 1].r === "c" ? String(hist[hist.length - 1].t) : "";
     const said = askedPart(String(b.said || lastC)), prev = lastQuestion(hist, "");
     const back = /^(and you|what about you|how about you|and yourself|what about yourself|you)\W*$/i.test(said.trim());
-    const known = back || questionTopic(said) || PERSONAL.test(said.toLowerCase()) || /\bhow are you\b/i.test(said);
+    const known = back || questionTopic(said) || AI_Q.test(said.toLowerCase()) || NAME_Q.test(said.toLowerCase()) || PERSONAL.test(said.toLowerCase()) || /\bhow are you\b/i.test(said);
     const stmts = own.split(/(?<=[.!?])\s+/).filter((x) => !/\?/.test(x)).join(" ").trim();
     // The model's own question stays when no recorded line asks one, so the turn still ends with a fresh question.
     const q1 = (own.match(/[^.?!]*\?/g) || [])[0];

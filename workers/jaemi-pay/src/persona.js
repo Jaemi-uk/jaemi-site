@@ -56,7 +56,12 @@ for (const k of Object.keys(T.f)) T.f[k].re = T.m[k].re; // same topic words for
 const ORDER = ["colour", "eatout", "cook", "drink", "music", "film", "read", "festival", "holiday", "sport", "commute", "pet", "learn", "shop", "weather", "friend", "tech", "free", "job", "home"];
 
 // Private questions get a polite no, the same for both examiners.
-export const PERSONAL = /\b(how old|your age|married|husband|wife|boyfriend|girlfriend|partner|children|kids|son|daughter|salary|earn|how much money|your address|where exactly do you live|religion|religious|vote|politics|phone number|your (real )?name)\b/;
+// Asked whether it is a person or AI: always the honest answer, never "not sure" (Jaemi 26 Dec 19:38: AI is never hidden
+// and the examiner is never implied to be a real person).
+export const AI_Q = /\b(are you (a |an )?(real|human|person|people|robot|bot|ai|a\.i\.|computer|machine|recording|program)|is this (an? )?(ai|a\.i\.|robot|bot|real person|real|recording|computer)|am i (talking|speaking) to (a |an )?(real|human|person|robot|bot|ai|computer|machine)|chatgpt|chat gpt|artificial intelligence)\b/;
+export const AI_LINE = "I'm a practice examiner played by AI, not a real person. Let's carry on.";
+export const NAME_Q = /\b(what'?s|what is) your name\b|\bwho are you\b/;
+export const PERSONAL = /\b(how old|your age|married|husband|wife|boyfriend|girlfriend|partner|children|kids|son|daughter|salary|earn|how much money|your address|where exactly do you live|religion|religious|vote|politics|phone number)\b/;
 const NOT_SURE = "Hmm, I'm not sure, to be honest. I haven't really thought about it.";
 
 // The kind of question: often, long, when, where, who, why, yes/no ("yn") or an open question ("a").
@@ -95,6 +100,8 @@ export function questionTopic(q) {
 export function personaAnswer(q, ex, prev) {
   const P = T[ex === "f" ? "f" : "m"];
   let s = askedPart(q);
+  if (AI_Q.test(s)) return AI_LINE;
+  if (NAME_Q.test(s)) return ex === "f" ? "My name's Helen." : "My name's Michael.";
   if (PERSONAL.test(s)) return "I'd rather not say, if that's all right.";
   // "And you?" / "What about you?" asks the examiner's own last question back.
   if (/^(and you|what about you|how about you|you\??$|and yourself|what about yourself)\b/.test(s.replace(/[?.!]/g, "").trim()) && prev) s = norm(prev);
