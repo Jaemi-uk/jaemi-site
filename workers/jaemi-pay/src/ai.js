@@ -114,6 +114,7 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
       return out;
     } catch (e) {
       await logCall(env, ctx, s, false, {}, Date.now() - t0, limits);
+      if (booked && e.usage && Number.isFinite(e.usage.in) && Number.isFinite(e.usage.out)) await L.adjustUnits({ pool: booked.pool, day: day(), delta: booked.est - Math.ceil((e.usage.in * booked.price[0] + e.usage.out * booked.price[1]) / 1e6) }).catch(() => {});
       if (s.provider === "workers-ai" && e.code === "free_ai_used_up") {
         await L.take({ key: "wai:out:" + day(), limit: 1, ttl_s: 600 }); // skip Gemma for 10 minutes, then try again
         await onceAlert(env, "wai-out", "day", "Jaemi Pay: Gemma 4 free allowance used up today", "Cloudflare's free daily AI allowance (Gemma 4) is used up for today. Free learners get the simple examiner until 00:00 UTC.");
@@ -186,8 +187,16 @@ async function workersAi(env, s, system, user, schema, maxTokens) {
   let out;
   try { out = await env.AI.run(s.model, { messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: schema }, max_tokens: maxTokens }); }
   catch (e) { console.error("workers-ai", e && e.message); throw aiErr(/limit|quota|neuron/i.test(String(e && e.message)) ? "free_ai_used_up" : "ai_error"); }
-  const res = out && out.response !== undefined ? out.response : out;
-  return { out: typeof res === "string" ? parseAi(res) : res, usage: { in: out && out.usage && out.usage.prompt_tokens, out: out && out.usage && out.usage.completion_tokens } };
+  const usage = { in: out && out.usage && out.usage.prompt_tokens, out: out && out.usage && out.usage.completion_tokens };
+  // Two answer shapes: {response} (older models) or an OpenAI-style chat completion (Gemma 4, seen in the real run on
+  // 26 Dec). A reasoning model can spend every token thinking and give empty content (finish "length"): that is a
+  // failure, never an answer, so the page gets the honest "temporarily unavailable" and the mock is given back.
+  let res = out && out.response !== undefined ? out.response : undefined;
+  if (res === undefined && out && Array.isArray(out.choices)) res = ((out.choices[0] || {}).message || {}).content;
+  if (res === undefined || res === null || res === "") throw Object.assign(aiErr("ai_error"), { status: 502, usage });
+  const parsed = typeof res === "string" ? parseAi(res) : res;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw Object.assign(aiErr("ai_error"), { status: 502, usage });
+  return { out: parsed, usage };
 }
 
 // 429 and 5xx move on to the next model in the chain; other errors stop.

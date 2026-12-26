@@ -46,3 +46,13 @@ test("free and place tiers never reach a paid provider: not in the chain, not af
   assert.equal(lastAI.length, n0, "no Anthropic call");
   assert.ok(WAI_UNITS["@cf/qwen/qwen3-30b-a3b-fp8"]);
 });
+
+test("Gemma 4's chat-completion answers: content is used; empty content (all tokens spent thinking) is a failure, never passed on", async () => {
+  const env = makeEnv();
+  env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: '{"say":"Hello there."}' }, finish_reason: "stop" }], usage: { prompt_tokens: 100, completion_tokens: 10 } });
+  assert.deepEqual(await runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low"), { say: "Hello there." });
+  env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: "", reasoning_content: "thinking..." }, finish_reason: "length" }], usage: { prompt_tokens: 1200, completion_tokens: 200 } });
+  await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => e.code === "ai_error");
+  env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: null, reasoning: "x" }, finish_reason: "length" }] });
+  await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => e.code === "ai_error");
+});
