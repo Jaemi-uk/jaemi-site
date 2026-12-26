@@ -34,6 +34,7 @@ const USED = [
 export function languageUsed(answers) {
   const found = {};
   for (const a of answers) for (const s of sentences(a)) for (const [k, re] of USED) {
+    if (k === USED[0][0] && findIssues(s).some((x) => x.better)) break; // a sentence with a mistake is never shown as good language
     if (found[k]) continue;
     if (k === "future" && /\bgoing to (the|a|my|school|work|bed|church|london|\w+ (shop|park))\b/i.test(s)) continue; // "going to the shop" is not the future
     if (k === "past" && /\b(i|we|they|you) (have|'ve)\b/i.test(s) && !new RegExp(`\\b(${PAST_IRR})\\b`, "i").test(s.replace(/\b(have|has|'ve) \w+/gi, ""))) continue;
@@ -158,7 +159,7 @@ const T = {
       pres_for_since: "With for / since about something that is still true, use the present perfect: I've lived here for two years.",
       because_verb: "After because, say a whole reason with a subject and a verb: because I was hungry.",
     },
-    fix: { l1: "How long: present perfect with for and since", l2: "Talking about the past", l4: "Reasons, opinions and preferences", l5: "Quantity and how often", ask: "Ask the examiner one question in each part", more: "Give longer answers with a reason or an example", answer: "Answer the question you are asked" },
+    fix: { l1: "How long: for and since", l2: "Talking about the past", l4: "Giving reasons", l5: "Quantity and how often", ask: "Ask the examiner a question", more: "Say a bit more", answer: "Answer the question asked" },
     fixHow: { l1: "Practise Lesson 1: I've lived here for two years / since 2022.", l2: "Practise Lesson 2: yesterday I went…, last year I visited…", l4: "Practise Lesson 4: because + a whole reason; I prefer…, I'd rather…", l5: "Practise Lesson 5: a lot of food, a few friends, she works every day.", ask: "In each part, ask the examiner one short question, for example \"Do you like cooking?\" or \"How do you travel to work?\"", more: "Add one more sentence to each answer: a reason (because…) or an example.", answer: "Listen for the question word (why, when, how long…) and answer that first." },
   },
   zh: {
@@ -176,7 +177,7 @@ const T = {
       pres_for_since: "用 for / since 講到而家仲係咁嘅事，要用現在完成式：I've lived here for two years。",
       because_verb: "because 後面要講完整原因，有主語同動詞：because I was hungry。",
     },
-    fix: { l1: "講幾耐：現在完成式 + for / since", l2: "講過去嘅事", l4: "講原因、意見同喜好", l5: "數量同幾經常", ask: "每部分問考官一條問題", more: "答長啲：加原因或者例子", answer: "答考官問嘅嗰條問題" },
+    fix: { l1: "講幾耐：for 同 since", l2: "講過去嘅事", l4: "講原因", l5: "數量同幾經常", ask: "問考官一條問題", more: "講多少少", answer: "答返考官問嘅嘢" },
     fixHow: { l1: "練第 1 課：I've lived here for two years / since 2022。", l2: "練第 2 課：yesterday I went…、last year I visited…", l4: "練第 4 課：because + 完整原因；I prefer…、I'd rather…", l5: "練第 5 課：a lot of food、a few friends、she works every day。", ask: "每部分問考官一條簡短問題，例如「Do you like cooking?」或者「How do you travel to work?」", more: "每個答案加多一句：原因（because…）或者例子。", answer: "留意問題字（why、when、how long…），先答佢問嘅嘢。" },
   },
 };
@@ -220,8 +221,8 @@ export function estimate(f) {
 const awardOf = (a, b) => { const k = [a, b].sort().join(""); return k === "DD" ? "Fail" : /^A[AB]$/.test(k) ? "Distinction" : /^(AC|BB|BC)$/.test(k) ? "Merit" : "Pass"; };
 
 const CAPWORD = {
-  en: { few_ok: "Fewer than two answers answered the examiner's question.", many_bad: "Half or more of the answers didn't answer the question.", some_bad: "Some answers didn't answer the question.", no_question: "You didn't ask the examiner a question in this part.", little_language: "We found little Grade 5 language in your answers.", short: "Most answers were very short.", mistakes: "We found several grammar mistakes (below).", some_language: "Use a wider range of Grade 5 language.", shortish: "Some answers were short: add a reason or an example." },
-  zh: { few_ok: "答到考官問題嘅答案少過兩個。", many_bad: "一半或者以上嘅答案冇答到問題。", some_bad: "有啲答案冇答到問題。", no_question: "呢部分你冇問考官問題。", little_language: "你嘅答案入面搵到嘅 Grade 5 語言好少。", short: "大部分答案都好短。", mistakes: "我哋搵到幾個文法錯誤（見下面）。", some_language: "可以用多啲唔同嘅 Grade 5 語言。", shortish: "有啲答案比較短：加原因或者例子。" },
+  en: { few_ok: "try to answer each question the examiner asks.", many_bad: "try to answer each question the examiner asks.", some_bad: "make sure each answer matches the question.", no_question: "ask the examiner one question in this part.", little_language: "try a past or future sentence, or a reason with because.", short: "say a bit more, with a reason or an example.", mistakes: "look at the corrections below.", some_language: "try a wider mix of tenses.", shortish: "add a reason or an example." },
+  zh: { few_ok: "試下逐條答考官嘅問題。", many_bad: "試下逐條答考官嘅問題。", some_bad: "留意每個答案都要答返條問題。", no_question: "呢部分問考官一條問題。", little_language: "試下用過去式、將來式，或者用 because 講原因。", short: "講多少少，加原因或者例子。", mistakes: "睇下面嘅改正。", some_language: "試下用多啲唔同嘅時態。", shortish: "加原因或者例子。" },
 };
 
 // b = the page's report request (history, pairs, lang, complete, points, asked, point_ids...). Returns the report shape the page shows.
@@ -236,20 +237,21 @@ export function codeReport(b, opt = {}) {
   const facts = [1, 2].map((ph) => phaseFacts(pairs, hist, ph, { asked: askedFlags[ph], points: ph === 1 ? b.points_done : undefined }));
   const est = facts.map(estimate);
   const q = (s) => (zh ? "「" + s + "」" : "\"" + s + "\"");
+  // Warm, short and human (Jaemi 26 Dec 18:29): what went well first, then at most one or two things to do better.
   const why = (f, e, ph) => {
+    if (!f.n) return zh ? "今次未去到呢部分。" : "You didn't reach this part this time.";
     const out = [];
-    if (!f.n) return zh ? "呢次模擬試未去到呢部分。" : "The mock didn't reach this part.";
-    if (zh) out.push(`你答咗 ${f.n} 條問題，其中 ${f.ok} 個答案答到問題。`);
-    else out.push(`You answered ${f.n} question${f.n === 1 ? "" : "s"}; ${f.ok} of your answers answered the question.`);
-    if (ph === 1 && Number.isFinite(+b.points_done) && Number.isFinite(+b.points_total)) out.push(zh ? `Topic Form 上面 ${b.points_total} 點，你講咗 ${b.points_done} 點。` : `You covered ${b.points_done} of the ${b.points_total} points on your Topic Form.`);
-    if (f.asked) out.push(zh ? "你有問考官問題，做得好。" : "You asked the examiner a question. Well done.");
-    // Each quoted sentence once, with every kind of Grade 5 language it shows ("past simple and reasons: …").
+    if (f.ok === f.n) out.push(zh ? (f.n > 1 ? `${f.n} 條問題你全部都答到。` : "你答到考官嘅問題。") : (f.n > 1 ? `You answered all ${f.n} questions.` : "You answered the question."));
+    else out.push(zh ? `${f.n} 條問題你答到 ${f.ok} 條。` : `You answered ${f.ok} of ${f.n} questions.`);
+    if (ph === 1 && Number.isFinite(+b.points_done) && +b.points_total > 0) out.push(+b.points_done >= +b.points_total ? (zh ? `Topic Form 上面 ${b.points_total} 點你都講齊。` : `You covered all ${b.points_total} points on your Topic Form.`) : (zh ? `Topic Form 上面 ${b.points_total} 點，你講咗 ${b.points_done} 點。` : `You covered ${b.points_done} of the ${b.points_total} points on your Topic Form.`));
+    if (f.asked) out.push(zh ? "你有問考官問題，好好。" : "Nice: you asked the examiner a question.");
+    // Each quoted sentence once, with every kind of Grade 5 language it shows.
     const bySent = new Map();
     for (const [k, s] of Object.entries(f.used)) bySent.set(s, (bySent.get(s) || []).concat(L.used[k]));
-    const u = [...bySent.entries()].slice(0, 3);
-    if (u.length) out.push((zh ? "你用咗：" : "You used: ") + u.map(([s, ks]) => `${ks.join(zh ? "、" : " and ")} ${q(qclip(s, 90))}`).join(zh ? "；" : "; ") + (zh ? "。" : "."));
-    const c = [...new Set(e.caps)].filter((k) => !(k === "mistakes" && !f.issues.length)).map((k) => CW[k]).filter(Boolean);
-    if (c.length) out.push((zh ? "未到更高等級嘅原因：" : "What held this part back: ") + c.join(zh ? "" : " "));
+    const u = [...bySent.entries()].slice(0, 2);
+    if (u.length) out.push((zh ? "用得好：" : "Good use of ") + u.map(([s, ks]) => `${ks.join(zh ? "、" : " and ")} ${q(qclip(s, 70))}`).join(zh ? "；" : "; ") + (zh ? "。" : "."));
+    const c = [...new Set(e.caps)].filter((k) => !(k === "mistakes" && !f.issues.length)).map((k) => CW[k]).filter(Boolean).slice(0, 2);
+    if (c.length) out.push((zh ? "下次：" : "Next time: ") + c.join(zh ? "" : " "));
     return out.join(" ");
   };
   const phaseOut = (i) => ({ grade: est[i].grade, why_zh: why(facts[i], est[i], i + 1), flags: [...new Set([facts[i].issues.length ? "G" : "", !facts[i].asked || est[i].caps.includes("some_bad") || est[i].caps.includes("many_bad") || est[i].caps.includes("few_ok") ? "CS" : ""].filter(Boolean))] });
@@ -265,8 +267,8 @@ export function codeReport(b, opt = {}) {
   }
   const fixes = [];
   const fixRow = (k, lesson) => fixes.push({ title_zh: L.fix[k], how_zh: L.fixHow[k], lesson });
-  if (facts.some((f) => f.n && !f.asked)) fixRow("ask", "l6");
   if (facts.some((f) => f.bad > 0)) fixRow("answer", "l6");
+  if (facts.some((f) => f.n && !f.asked)) fixRow("ask", "l6");
   for (const [lesson] of [...fixesBy.entries()].sort((a, b) => b[1] - a[1])) fixRow(lesson, lesson);
   // A mistake with no safe corrected sentence ("Because hungry.") is quoted in its lesson's fix, so it isn't lost.
   const noFix = facts.flatMap((f) => f.issues).filter((it) => !it.better);
@@ -285,8 +287,12 @@ export function codeReport(b, opt = {}) {
     used: { topic: facts[0].used, conversation: facts[1].used },
   };
   const top = fixesTop[0];
-  if (incomplete) r.summary_zh = zh ? `呢次唔係完整模擬試，所以冇整體估計。上面係你已經答咗嘅部分嘅練習回饋。${top ? "下一步：" + top.title_zh + "。" : ""}` : `This was not a full mock, so there is no overall estimate. Above is practice feedback on what you answered.${top ? " Next step: " + top.title_zh + "." : ""}`;
-  else r.summary_zh = zh ? `呢個係根據上面嘅檢查得出嘅練習估計，唔係正式考試結果。我哋嘅檢查聽唔到流利程度同發音，所以估計最高係 B（整體 Merit）。${top ? "最重要嘅下一步：" + top.title_zh + "。" : ""}` : `This is a practice estimate from the checks above, not an official exam result. Our checks can't hear fluency or pronunciation, so the estimate goes up to B in each part (Merit overall).${top ? " Most important next step: " + top.title_zh + "." : ""}`;
+  // Said once, here: what the estimate is, and that only the mistakes we can check are listed (coordinator 26 Dec 18:34).
+  const scope = zh ? "我哋只檢查常見嘅文法錯誤，所以冇列出嚟唔代表全部啱晒。" : "We only check common grammar mistakes, so others may not be listed.";
+  const next = top ? (zh ? `下一步：${top.title_zh}。` : ` Next: ${top.title_zh}.`) : "";
+  // The result screen already says "practice, not an official result" and "not a full mock": not repeated here.
+  if (incomplete) r.summary_zh = zh ? `${scope}${next}` : `${scope}${next}`;
+  else r.summary_zh = zh ? `我哋聽唔到流利程度同發音，所以每部分最高係 B。${scope}${next}` : `We can't hear fluency or pronunciation, so each part goes up to B. ${scope}${next}`;
   r.award = incomplete ? null : awardOf(r.topic.grade, r.conversation.grade);
   r.complete = !incomplete; if (incomplete) r.status = "incomplete";
   return r;

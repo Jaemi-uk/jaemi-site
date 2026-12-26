@@ -28,7 +28,7 @@ test("code report: the learner's real mistake gets one correct fix, the learner'
   assert.match(r.conversation.why_zh, /asked the examiner a question/); // Groq said the learner didn't (test 4)
   assert.ok(/^[BCD]$/.test(r.topic.grade) && /^[BCD]$/.test(r.conversation.grade));
   assert.equal(r.award, "Merit"); assert.equal(r.complete, true);
-  assert.match(r.summary_zh, /not an official exam result/);
+  assert.match(r.summary_zh, /only check common grammar mistakes/);
   // every quoted sentence is the learner's own words
   const own = full.history.filter((h) => h.r === "c").map((h) => h.t).join(" ");
   for (const ph of ["topic", "conversation"]) for (const m of r[ph].why_zh.matchAll(/"([^"]+)"/g)) assert.ok(own.includes(m[1].replace(/…$/, "")), m[1]);
@@ -43,7 +43,7 @@ test("code report: Chinese learner gets every learner line in Chinese; incomplet
     pairs: [{ part: 1, q: "Why did you start cooking?", a: "Yes.", rel: "no_answer" }, { part: 1, q: "Can you tell me more?", a: "Banana banana purple Tuesday.", rel: "nonsense" }, { part: 1, q: "Why did you start cooking?", a: "Because hungry.", rel: "on_topic" }, { part: 1, q: "What's your favourite dish?", a: "Rice.", rel: "on_topic" }] });
   assert.equal(weak.award, null); assert.equal(weak.status, "incomplete"); assert.equal(weak.topic.grade, "D");
   assert.match(weak.conversation.why_zh, /didn't reach this part/);
-  assert.equal((weak.summary_zh.match(/not a full mock/g) || []).length, 1);
+  assert.ok(!/estimate/.test(weak.summary_zh)); assert.match(weak.fixes[0].title_zh, /Answer the question/);
   assert.ok(weak.fixes.some((f) => /Because hungry/.test(f.how_zh)), "a mistake with no safe correction is quoted in its fix");
   assert.ok(!weak.topic.why_zh.includes("Because hungry"), "\"Because hungry.\" is not shown as Grade 5 language");
 });
