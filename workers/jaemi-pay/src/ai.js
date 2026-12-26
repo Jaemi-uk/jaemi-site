@@ -56,7 +56,11 @@ export async function aiLimits(env) { return (await ledger(env).getSetting({ k: 
 
 // Runs the chain. ctx = {tier: "free"|"paid", kind: "turn"|"report"|"test", overflowLimit}
 // Cloudflare Workers AI units (neurons) per million tokens [input, output], from Cloudflare's price list (26 Dec 2026).
-export const WAI_UNITS = { "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/qwen/qwen3-30b-a3b-fp8": [4625, 30475], "@cf/zai-org/glm-4.7-flash": [5500, 36400] };
+export const WAI_UNITS = { "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/zai-org/glm-4.7-flash": [5500, 36400] };
+// Qwen3 30B (@cf/qwen/qwen3-30b-a3b-fp8) left out: Cloudflare retired it on 20 Nov 2026 (HTTP 410, code 5028).
+// Reasoning models: thinking switched off (chat_template_kwargs.enable_thinking, per their Cloudflare model pages), or
+// they spend the whole allowance thinking and answer nothing (real run, 26 Dec).
+const WAI_NO_THINK = new Set(["@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash"]);
 // Daily unit limits: mock 7,000 + help 1,500 = 8,500, leaving 1,500 of Cloudflare's 10,000 free a day in reserve.
 export const unitsFor = (env, pool) => pool === "help" ? +(env.WAI_UNITS_HELP || 1500) : pool === "mock" ? +(env.WAI_UNITS_MOCK || 7000) : Math.min(+(env.WAI_UNITS_DAY || 8500), 9500);
 export async function runChain(env, slot, ctx, system, user, schema, maxTokens, effort) {
@@ -185,8 +189,10 @@ async function gemini(env, s, system, user, schema, maxTokens) {
 
 async function workersAi(env, s, system, user, schema, maxTokens) {
   let out;
-  try { out = await env.AI.run(s.model, { messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: schema }, max_tokens: maxTokens }); }
-  catch (e) { console.error("workers-ai", e && e.message); throw aiErr(/limit|quota|neuron/i.test(String(e && e.message)) ? "free_ai_used_up" : "ai_error"); }
+  const input = { messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: schema }, max_tokens: maxTokens };
+  if (WAI_NO_THINK.has(s.model)) input.chat_template_kwargs = { enable_thinking: false };
+  try { out = await env.AI.run(s.model, input); }
+  catch (e) { const msg = String((e && e.message) || e).slice(0, 300); console.error("workers-ai", msg); throw Object.assign(aiErr(/limit|quota|neuron/i.test(msg) ? "free_ai_used_up" : "ai_error"), { cf: msg }); }
   const usage = { in: out && out.usage && out.usage.prompt_tokens, out: out && out.usage && out.usage.completion_tokens };
   // Two answer shapes: {response} (older models) or an OpenAI-style chat completion (Gemma 4, seen in the real run on
   // 26 Dec). A reasoning model can spend every token thinking and give empty content (finish "length"): that is a

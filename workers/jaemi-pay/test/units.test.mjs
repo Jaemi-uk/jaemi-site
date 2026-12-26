@@ -44,7 +44,7 @@ test("free and place tiers never reach a paid provider: not in the chain, not af
   await assert.rejects(runChain(env, G + ", anthropic:claude-haiku-5-5", { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low"));
   await assert.rejects(runChain(env, "workers-ai:@cf/meta/some-unpriced-model", { tier: "free", kind: "help" }, "s", "u", SCHEMA, 100, "low"), (e) => e.code === "free_ai_used_up");
   assert.equal(lastAI.length, n0, "no Anthropic call");
-  assert.ok(WAI_UNITS["@cf/qwen/qwen3-30b-a3b-fp8"]);
+  assert.ok(WAI_UNITS["@cf/zai-org/glm-4.7-flash"]); assert.equal(WAI_UNITS["@cf/qwen/qwen3-30b-a3b-fp8"], undefined, "retired by Cloudflare 20 Nov 2026");
 });
 
 test("Gemma 4's chat-completion answers: content is used; empty content (all tokens spent thinking) is a failure, never passed on", async () => {
@@ -55,4 +55,13 @@ test("Gemma 4's chat-completion answers: content is used; empty content (all tok
   await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => e.code === "ai_error");
   env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: null, reasoning: "x" }, finish_reason: "length" }] });
   await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => e.code === "ai_error");
+});
+
+test("reasoning models are asked with thinking off; Cloudflare's own error text is kept for the log", async () => {
+  const env = makeEnv(); let seen;
+  env.AI.run = async (m, i) => { seen = i; return { choices: [{ message: { content: '{"say":"Hi."}' } }], usage: { prompt_tokens: 10, completion_tokens: 3 } }; };
+  await runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low");
+  assert.deepEqual(seen.chat_template_kwargs, { enable_thinking: false });
+  env.AI.run = async () => { throw new Error("5028: model gone"); };
+  await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low"), (e) => e.code === "ai_error");
 });
