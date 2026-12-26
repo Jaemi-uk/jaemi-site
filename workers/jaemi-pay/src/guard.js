@@ -17,7 +17,7 @@
 
 import { ledger } from "./ledger.js";
 import { sha256hex } from "./sha256.js";
-import { onceAlert, voiceReservation, releaseVoice } from "./media.js";
+import { onceAlert, voiceReservation, releaseVoice, voiceRun } from "./media.js";
 import { unitsPerMock, unitsFor, mockFinishBuffer } from "./ai.js";
 
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
@@ -126,7 +126,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
   const r = await L.admitMock({
     id, uid: user.uid, pass: fresh, mk: mockKeyOf(fresh), passKey: `pass:${user.uid}:${sha256hex(fresh)}`, d, ttl_s: ttl, now_s: Math.floor(Date.now() / 1000),
     kMon, kDay, kIp: useIp ? kIp : null, mon: c.month, day: c.day, ip: cfg.ip_mocks_per_day,
-    faim: aiPaid ? null : { limit: freeAiMocksPerDay(env) }, voice: voiceReservation(env, user, aiPaid),
+    faim: aiPaid ? null : { limit: freeAiMocksPerDay(env) }, voice: voiceReservation(env, user, aiPaid), vrun: voiceRun(env),
     units: aiPaid ? null : { amount: unitsPerMock(env), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
   });
   if (!r.ok) {
@@ -134,6 +134,8 @@ export async function startMock(env, req, user, b, paidOrTier) {
     if (r.why === "month") { await capHit(env, g, user, "mock", "month"); throw fail(429, "monthly_limit", paid ? "This month's AI mock exams are used up. They reset on the 1st." : `Free members get ${c.month} AI mock exams a month, and they're used up. Join the course for more.`); }
     if (r.why === "day") { await capHit(env, g, user, "mock", "day"); throw fail(429, "daily_limit", paid ? `You've done today's ${c.day} AI mock exams. More tomorrow!` : "You've done today's free AI mock exam. More tomorrow!"); }
     if (r.why === "ip") { await capHit(env, g, user, "mock", "ip"); throw fail(429, "ip_daily_limit", "Too many free mock exams from this network today. Please try again tomorrow."); }
+    // The voice is busy with other mocks right now: a friendly wait before Start, never a technical reason (Jaemi 15:46).
+    if (r.why === "voice_busy") { const mins = Math.max(1, Math.round((r.wait_s || 120) / 60)); throw Object.assign(fail(503, "voice_busy", `A lot of people are taking a mock exam right now. Please try again in about ${mins} minute${mins === 1 ? "" : "s"}.`), { retry_after_s: r.wait_s || 120 }); }
     throw fail(503, r.why === "voice" ? "voice_unavailable" : "free_ai_full", "Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.");
   }
   const pass = r.pass;

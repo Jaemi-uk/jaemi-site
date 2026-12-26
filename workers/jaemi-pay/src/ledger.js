@@ -527,6 +527,15 @@ export class Ledger {
     if (v && (this.peek({ key: v.dayKey }).n + v.chars > v.dayLimit || this.peek({ key: v.monKey }).n + v.chars > v.monLimit)) return no("voice");
     // The whole mock's free-AI units (Jaemi 26 Dec 15:46: a started mock must never stop because the free allowance ran
     // out). New mocks may book only up to the pool minus a finish buffer; a mock already running may use that buffer.
+    // Voice capacity (B1 thread, Jaemi 26 Dec 15:46): a spoken mock starts only when the examiner voice can keep up with
+    // every mock already running (rows mockrun|<mk> in rate_hits, removed when the mock ends; a mock left open drops out
+    // after window_ms). Otherwise the page shows a friendly wait before Start, with when to try again.
+    const vr = v && a.vrun && a.vrun.limit > 0 ? a.vrun : null, vnow = vr ? (a.vrun.now_ms == null ? Date.now() : a.vrun.now_ms) : 0;
+    if (vr) {
+      this.sql.exec("DELETE FROM rate_hits WHERE k LIKE 'mockrun|%' AND t <= ?", vnow - vr.window_ms);
+      const run = this.sql.exec("SELECT t FROM rate_hits WHERE k LIKE 'mockrun|%' ORDER BY t").toArray();
+      if (run.length >= vr.limit) { const frees = run[run.length - vr.limit].t + (vr.est_ms || 720000); return { ok: false, why: "voice_busy", wait_s: Math.max(30, Math.min(900, Math.ceil((frees - vnow) / 1000))), running: run.length }; }
+    }
     const u = a.units && a.units.amount > 0 ? a.units : null, ku = u ? `waiu:mock:${u.day}` : null, ka = u ? `waiu:all:${u.day}` : null;
     if (u && (this.peek({ key: ku }).n + u.amount > u.poolLimit - (u.buffer || 0) || this.peek({ key: ka }).n + u.amount > u.dayLimit)) return no("free_ai");
     const big = 1e12, ttl = a.ttl_s, mk = a.mk;
@@ -547,6 +556,7 @@ export class Ledger {
     this.take({ key: a.passKey, limit: 1, ttl_s: ttl });
     this.take({ key: "ms:" + mk, amount: (Date.parse(a.d + "T00:00:00Z") / 86400000) * 10 + (a.kIp ? 1 : 0), limit: big, ttl_s: ttl });
     this.take({ key: "mst:" + mk, amount: a.now_s, limit: big, ttl_s: ttl });
+    if (vr) this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", "mockrun|" + mk, vnow);
     const out = { ok: true, voice: v ? v.chars : 0 };
     if (idk) this.run("INSERT INTO mock_admit (id, pass, out, exp) VALUES (?,?,?,?)", idk, a.pass, JSON.stringify(out), iso(this.now() + 600000));
     return { ...out, pass: a.pass };
@@ -626,6 +636,10 @@ export class Ledger {
   }
   // Rolling window (B1 thread, Jamie 26 Dec 16:00): a slot only if fewer than `limit` were taken in the last window_ms;
   // otherwise wait_ms says when the oldest one leaves the window. One step, so two callers never take the same slot.
+  mocksRunning(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms;
+    return { n: this.sql.exec("SELECT COUNT(*) n FROM rate_hits WHERE k LIKE 'mockrun|%' AND t > ?", now - Math.max(1, a.window_ms | 0)).toArray()[0].n };
+  }
   rateTake(a) {
     const now = a.now_ms == null ? Date.now() : a.now_ms, win = Math.max(1, a.window_ms | 0), lim = Math.max(1, a.limit | 0);
     this.sql.exec("DELETE FROM rate_hits WHERE k = ? AND t <= ?", a.key, now - win);
@@ -635,6 +649,7 @@ export class Ledger {
     return { ok: true, used: rows.length + 1 };
   }
   releaseVoice(a) {
+    this.sql.exec("DELETE FROM rate_hits WHERE k = ?", "mockrun|" + a.mk); // the mock no longer needs live voice
     this.take({ key: "vend:" + a.mk, limit: 1, ttl_s: 86400 });
     const left = this.peek({ key: "vres:" + a.mk }).n, dn = this.peek({ key: "vresd:" + a.mk }).n;
     if (!(left > 0 && dn)) return { left: 0 };

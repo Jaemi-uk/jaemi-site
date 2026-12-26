@@ -1070,7 +1070,10 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
   if(!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start))return;
   {g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
    try{await JaemiPay.mock.start('b1')}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
-    const el=$('#aist');const cd=e&&e.code||'',own=LIMIT_MSG[cd]&&!UNAV_CODES.test(cd);if(el)el.innerHTML=own?'⚠️ '+LIMIT_MSG[cd]:unavHTML();if(!own){const r0=g.closest('.row');(r0||g).classList.add('hide')}return}}
+    const el=$('#aist');const cd=e&&e.code||'';
+    /* Many learners at once (26 Dec): a friendly wait before Start, nothing counted, Start stays. Never a technical reason. */
+    if(cd==='voice_busy'){const mn=Math.max(1,+((String(e.message||'').match(/about (\d+) minute/)||[])[1]||2));if(el)el.innerHTML=`<div class="status" role="status">${ZH?`而家有好多人做緊模擬試。請大約 ${mn} 分鐘後再撳「開始」。呢次冇計你一次模擬試。`:`A lot of people are taking a mock exam right now. Please press Start again in about ${mn} minute${mn===1?'':'s'}. Nothing has been counted.`}</div><div class="row" data-stay><a class="btn sec" href="#bank">${ZH?'等嘅時候做文字練習':'Practise written questions while you wait'}</a></div>`;return}
+    const own=LIMIT_MSG[cd]&&!UNAV_CODES.test(cd);if(el)el.innerHTML=own?'⚠️ '+LIMIT_MSG[cd]:unavHTML();if(!own){const r0=g.closest('.row');(r0||g).classList.add('hide')}return}}
   mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,
   /* Jamie 23 Dec 09:05: a spoken mock starts only with enough examiner voice for the whole mock (~2,500 live characters);

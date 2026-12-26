@@ -63,7 +63,7 @@ export default {
     } catch (e) {
       const status = e.status || 500;
       if (status >= 500) console.error(e && e.stack || e);
-      return json({ error: e.code || "server_error", message: status >= 500 && !e.code ? "Something went wrong. Please try again." : e.message, ...(e.mode ? { mode: e.mode } : {}) }, status, cors);
+      return json({ error: e.code || "server_error", message: status >= 500 && !e.code ? "Something went wrong. Please try again." : e.message, ...(e.mode ? { mode: e.mode } : {}), ...(e.retry_after_s ? { retry_after_s: e.retry_after_s } : {}) }, status, cors);
     }
   },
   // Cron (wrangler.jsonc "triggers"): scheduled reports and the nightly check against Stripe.
