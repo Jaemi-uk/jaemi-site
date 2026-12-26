@@ -26,6 +26,9 @@
   const TKEY = "jpay_tester";
   try { const q = new URLSearchParams(location.search), tk = q.get("tester"); if (tk && /^[A-Za-z0-9_-]{20,100}$/.test(tk)) { localStorage.setItem(TKEY, tk); q.delete("tester"); history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } } catch (e) {}
   const testerTok = () => { try { return localStorage.getItem(TKEY) || ""; } catch (e) { return ""; } };
+  // Test only: ?places=gone (with the tester link) shows the "free places have gone" view; ?places=open goes back.
+  try { const q = new URLSearchParams(location.search), pv = q.get("places"); if (pv === "gone" || pv === "open") { pv === "gone" ? sessionStorage.setItem("jpay_test_gone", "1") : sessionStorage.removeItem("jpay_test_gone"); q.delete("places"); history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } } catch (e) {}
+  const testGone = () => { try { return sessionStorage.getItem("jpay_test_gone") === "1"; } catch (e) { return false; } };
   const MOCK = { pass: null, until: 0 };
 
   function auth() {
@@ -43,7 +46,7 @@
     const t = opt.anon ? (opt.ifSignedIn ? await idToken().catch(() => null) : null) : await idToken();
     if (!opt.anon && !t) throw Object.assign(new Error("Please sign in to Jaemi Member."), { code: "sign_in", status: 401 });
     const h = { ...(opt.headers || {}) }; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
-    if (testerTok() && /^\/(offer|enrol)/.test(path)) h["x-jaemi-tester"] = testerTok();
+    if (testerTok() && /^\/(offer|enrol)/.test(path)) { h["x-jaemi-tester"] = testerTok(); if (testGone()) h["x-jaemi-test-gone"] = "1"; }
     if (MOCK.pass && /^\/(examiner|mock\/(tts|simli|cancel))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
     const r = await fetch(API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
     if (opt.raw && r.ok) return r;

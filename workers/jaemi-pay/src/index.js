@@ -81,7 +81,7 @@ async function route(req, env, url, ctx) {
   if (p.startsWith("/v1/admin/")) return admin(req, env, url, p.slice(10), m);
 
   const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
-  if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null, req.headers.get("x-jaemi-tester"), url.searchParams.has("code") ? url.searchParams.get("code") : undefined));
+  if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null, testerArg(req), url.searchParams.has("code") ? url.searchParams.get("code") : undefined));
   if (p === "/v1/voice" && m === "GET") { botCheck(req); return lessonVoice(env, url); }
   // Back from Stripe: confirm by the session id alone, so the page needn't wait for sign-in to load (Jaemi waited
   // 15–20 s). The id is Stripe's unguessable one; the answer holds no personal details; access goes to the account
@@ -229,12 +229,15 @@ async function inTestGroup(env, user, tok) {
   return true;
 }
 // The offer as this person sees it: {o, st, uat, test}. null when the course has no offer at all.
-async function seeOffer(env, course, user, offs, tok) {
+// The tester link, plus a test-only "places gone" view (?places=gone on the tester link) to try the full screen.
+const testerArg = (req) => { const t = req.headers.get("x-jaemi-tester"); return t && req.headers.get("x-jaemi-test-gone") === "1" ? { tok: t, gone: true } : t; };
+async function seeOffer(env, course, user, offs, tokArg) {
+  const tok = tokArg && typeof tokArg === "object" ? tokArg.tok : tokArg, gone = !!(tokArg && tokArg.gone);
   const o = (offs || (await offers(env)))[course], u = uatOffers(env)[course];
   // Free places on the test page first (Jaemi 26 Dec): with UAT_PLACES naming the course, the test group sees the
   // free-places offer while the course is still closed to everyone else. Testers never use up one of the real places.
   if (String(env.UAT_PLACES || "").split(",").map((x) => x.trim()).includes(course) && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user, tok)))
-    return { o: { mode: "free_places", places: 20, name: (o && o.name) || (u && u.name) || nameFor(course), start: (u && u.start) || (o && o.start) }, st: { mode: "free_places", beta_until: null }, uat: null, test: false, places_test: true };
+    return { o: { mode: "free_places", places: 20, name: (o && o.name) || (u && u.name) || nameFor(course), start: (u && u.start) || (o && o.start) }, st: { mode: "free_places", beta_until: null }, uat: null, test: false, places_test: true, places_gone: gone };
   if (u && env.STRIPE_TEST_SECRET_KEY && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user, tok)))
     return { o: { mode: "paid", product: u.product || "course_" + course.replace(/-/g, "_"), name: (o && o.name) || u.name || course, includes: (o && o.includes) || u.includes, includes_zh: (o && o.includes_zh) || u.includes_zh, image: (o && o.image) || u.image, start: (o && o.start) || u.start, start_label: (o && o.start_label) || u.start_label, start_label_zh: (o && o.start_label_zh) || u.start_label_zh }, st: { mode: "paid", beta_until: null, preview: true }, uat: u, test: true, cart_code: o && o.cart_code };
   // The basket's picture, benefits and start button come from UAT_OFFERS too once the course is on sale, unless the offer sets its own.
@@ -310,14 +313,14 @@ async function offer(env, course, user = null, tok = null, codeQ = undefined) {
     if (v.test) Object.assign(out, { test: true, test_note: "Test mode: no money is taken. Card 4242 4242 4242 4242, any future date, any 3 digits.", test_note_zh: "測試模式：唔會真係收錢。測試卡 4242 4242 4242 4242，任何未來日期，任何 3 位數字。" });
   }
   // Free places (Jaemi 26 Dec, "way 2"): the full course free for the first N learners, no price, no code, no card.
-  if (st.mode === "free_places") { const total = placesTotal(o), used = (await ledger(env).placesUsed({ course })).n; Object.assign(out, { places_total: total, places_left: Math.max(0, total - used) }); if (o.start && /^#[\w-]{1,40}$/.test(o.start)) Object.assign(out, { start: o.start }); }
+  if (st.mode === "free_places") { const total = placesTotal(o), used = (await ledger(env).placesUsed({ course })).n; Object.assign(out, { places_total: total, places_left: v.places_gone ? 0 : Math.max(0, total - used) }); if (o.start && /^#[\w-]{1,40}$/.test(o.start)) Object.assign(out, { start: o.start }); }
   // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
   return out;
 }
 async function enrol(env, req, user, b) {
   const course = String(b.course || "").toLowerCase();
   if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
-  const v = await seeOffer(env, course, user, null, req.headers.get("x-jaemi-tester"));
+  const v = await seeOffer(env, course, user, null, testerArg(req));
   if (!v) throw err(404, "no_offer", "This course is not open yet.");
   const { o, st } = v, L = ledger(env);
   if (await L.has({ uid: user.uid, course, paid_only: true })) return { ok: true, entitled: true, mode: "paid", already: true };
@@ -334,6 +337,7 @@ async function enrol(env, req, user, b) {
     if (!user.email || !user.verified) throw err(403, "verify_email", zh ? "請先喺 email 撳確認連結，然後再試。" : "Please confirm your email address in Jaemi Member first, then try again.");
     if (await L.isBlocked({ uid: user.uid })) throw err(403, "account_blocked", zh ? "呢個帳戶暫時唔可以報名，請聯絡我哋。" : "This account can't enrol right now. Please contact us.");
     await L.seen({ uid: user.uid, email: user.email, verified: user.verified });
+    if (v.places_gone) throw err(409, "places_full", zh ? "免費名額已經全部送出。第 1 同第 2 堂仍然免費。" : "All the free places have gone. Lessons 1 and 2 are still free."); // test-only view
     // Testers and reviewers get in without taking one of the places (Jaemi: exactly 20 real learners).
     const tester = await inTestGroup(env, user, req.headers.get("x-jaemi-tester"));
     const r = await L.claimPlace({ uid: user.uid, email: user.email, course, limit: placesTotal(o), tester, ip: req.headers.get("cf-connecting-ip") || "" });
@@ -1744,7 +1748,7 @@ function safeReturn(env, r) {
 function corsHeaders(req, env) {
   const o = req.headers.get("origin") || "";
   const allowed = (env.ALLOWED_ORIGINS || DEF_ORIGINS).split(",").map((x) => x.trim());
-  const h = { "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,idempotency-key,x-jaemi-mock-pass,x-jaemi-tester", "access-control-expose-headers": "content-disposition", "access-control-max-age": "86400", vary: "Origin" };
+  const h = { "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,idempotency-key,x-jaemi-mock-pass,x-jaemi-tester,x-jaemi-test-gone", "access-control-expose-headers": "content-disposition", "access-control-max-age": "86400", vary: "Origin" };
   if (allowed.includes(o)) h["access-control-allow-origin"] = o;
   return h;
 }

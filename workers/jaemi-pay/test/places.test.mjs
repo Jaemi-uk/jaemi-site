@@ -74,3 +74,13 @@ test("email me when it goes on sale: signed-in member's own press, one per cours
   assert.equal((await A("GET", "/v1/admin/notify?course=b1")).body.count, 0);
   assert.equal((await A("GET", "/v1/admin/audit?type=notify.on")).body.events.length, 1);
 });
+
+test("test-only 'places gone' view: tester link + x-jaemi-test-gone shows 0 left and refuses; never for anyone else", async () => {
+  const { call } = mk({ UAT_PLACES: "b1" });
+  const G = { "x-jaemi-tester": TOK, "x-jaemi-test-gone": "1" };
+  assert.equal((await call("GET", "/v1/offer/b1", { headers: G })).body.places_left, 0);
+  const r = await call("POST", "/v1/enrol", { auth: await token("g1", "g1@example.com"), json: { course: "b1", lang: "zh" }, headers: G });
+  assert.equal(r.status, 409); assert.equal(r.body.error, "places_full"); assert.match(r.body.message, /免費名額已經全部送出/);
+  assert.notEqual((await call("GET", "/v1/offer/b1", { headers: { "x-jaemi-test-gone": "1" } })).body.mode, "free_places");
+  assert.equal((await call("GET", "/v1/offer/b1", { headers: { "x-jaemi-tester": TOK } })).body.places_left, 20);
+});
