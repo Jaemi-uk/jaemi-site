@@ -142,7 +142,7 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
     }
     const t0 = Date.now();
     try {
-      const { out, usage } = await callOne(env, s, limits, system, user, schema, maxTokens, effort);
+      const { out, usage } = await callOne(env, s, limits, system, user, schema, maxTokens, effort, ctx);
       await logCall(env, ctx, s, true, usage, Date.now() - t0, limits);
       await settleUnits(L, booked, usage);
       return out;
@@ -170,10 +170,10 @@ async function logCall(env, ctx, s, ok, usage, ms, limits) {
   try { await ledger(env).aiLog({ tier: ctx.tier, kind: ctx.kind, provider: s.provider, model: s.model, ok, tok_in: usage.in, tok_out: usage.out, cost_micros: cost, ms }); } catch (e) { console.error("aiLog", e.message); }
 }
 
-async function callOne(env, s, limits, system, user, schema, maxTokens, effort) {
+async function callOne(env, s, limits, system, user, schema, maxTokens, effort, ctx = {}) {
   if (s.p.fmt === "anthropic") return claude(env, s, system, user, schema, maxTokens, effort);
   if (s.p.fmt === "gemini") return gemini(env, s, system, user, schema, maxTokens);
-  if (s.p.fmt === "workers-ai") return workersAi(env, s, system, user, schema, maxTokens);
+  if (s.p.fmt === "workers-ai") return workersAi(env, s, system, user, schema, maxTokens, waiFormat(env, ctx.kind));
   return openaiLike(env, s, limits, system, user, schema, maxTokens);
 }
 
@@ -217,9 +217,23 @@ async function gemini(env, s, system, user, schema, maxTokens) {
   return { out: parseAi(text), usage: { in: j.usageMetadata && j.usageMetadata.promptTokenCount, out: j.usageMetadata && j.usageMetadata.candidatesTokenCount } };
 }
 
-async function workersAi(env, s, system, user, schema, maxTokens) {
+// How Workers AI is asked for its JSON answer, per pool (env WAI_FORMAT_MOCK / WAI_FORMAT_HELP):
+//   "strict": the answer format enforced (json_schema, strict) - Gemma 4's turns and reports were clean this way (26 Dec);
+//   "loose":  the same format, not enforced; "object": any JSON object, with the keys listed in the instructions.
+// In test 2 Gemma's strictly-enforced lesson help and checks filled with blank spaces until cut off.
+export const WAI_FORMATS = ["strict", "loose", "object"];
+export function waiFormat(env, kind) {
+  const f = String((kind === "help" || kind === "check" ? env.WAI_FORMAT_HELP : env.WAI_FORMAT_MOCK) || "strict");
+  return WAI_FORMATS.includes(f) ? f : "strict";
+}
+function keysLine(schema) {
+  const p = (schema && schema.properties) || {};
+  return "Reply with ONE JSON object and nothing else, with exactly these keys: " + Object.entries(p).map(([k, v]) => k + " (" + (v.enum ? "one of " + v.enum.join("/") : v.type || "any") + ")").join(", ") + ". No other keys, no text outside the object.";
+}
+async function workersAi(env, s, system, user, schema, maxTokens, fmt = "strict") {
   let out;
-  const input = { messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: { name: "answer", schema, strict: true } }, max_tokens: maxTokens };
+  const input = { messages: [{ role: "system", content: fmt === "object" ? system + "\n\n" + keysLine(schema) : system }, { role: "user", content: user }],
+    response_format: fmt === "object" ? { type: "json_object" } : { type: "json_schema", json_schema: { name: "answer", schema, strict: fmt === "strict" } }, max_tokens: maxTokens };
   // Gemma 4 and GLM 4.7 Flash take the OpenAI-style format {name, schema, strict} (their Cloudflare model pages, 26 Dec).
   if (WAI_NO_THINK.has(s.model)) input.chat_template_kwargs = { enable_thinking: false };
   try { out = await env.AI.run(s.model, input); }
