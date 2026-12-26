@@ -64,7 +64,7 @@ export async function aiSample(env, req, b) {
   if (!model || !item || !Number.isInteger(+b.i)) return { status: 400, body: { error: "bad_item" } };
   const L = ledger(env), attempts = [];
   const AI = { run: async (m, input) => {
-    const cap = await L.take({ key: "aisample2:calls", limit: 30, ttl_s: 3 * 86400 });
+    const cap = await L.take({ key: "aisample3:calls", limit: 30, ttl_s: 3 * 86400 });
     if (!cap.ok) { attempts.push({ model: m, refused: "cap_reached" }); throw new Error("ai-sample cap reached"); }
     let r;
     try { r = await env.AI.run(m, input); } catch (e) { attempts.push({ model: m, cf_error: String((e && e.message) || e).slice(0, 300) }); throw e; }
@@ -80,6 +80,7 @@ export async function aiSample(env, req, b) {
     a.missing = a.json ? req2.filter((k) => !(k in parsed)) : req2;
     a.extra = a.json && props.length ? Object.keys(parsed).filter((k) => !props.includes(k)) : [];
     a.ok = !a.empty && a.json && a.finish !== "length" && a.missing.length === 0 && a.extra.length === 0;
+    if (!a.ok) a.raw = String(content == null ? "" : typeof content === "string" ? content : JSON.stringify(content)).slice(0, 400); // the model's reply only (never its reasoning), to see what went wrong
     attempts.push(a);
     return r;
   } };

@@ -1,6 +1,6 @@
 # ONE-OFF RETEST (26 Dec 2026, Jaemi ok 15:24; Cloudflare plan Free): the real Cloudflare models (Gemma 4, GLM 4.7
 # Flash; thinking asked off) on the fixed B1 cases in workers/jaemi-pay/src/aisample.js, through the deployed Worker.
-# Step 1: ONE case per model. Step 2: only for a model whose case passed; cold help and checks first, then reports, then
+# Step 1: the first case of each kind (turn, help, check, report) per model. Step 2: only for a model whose 4 passed; cold help and checks first, then reports, then
 # turns, Gemma before GLM. The Worker counts every provider attempt (internal retries too) and refuses after 30.
 # The job FAILS if any case that ran failed. GitHub's own short-lived sign-in token (OIDC): no secret stored or printed.
 # Removed after the run.
@@ -14,22 +14,26 @@ jobs:
       - name: Run the fixed cases
         run: |
           get() { curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=jaemi-pay-ai-sample" | jq -r .value; }
-          one() { T=$(get); echo "::add-mask::$T"; curl -s -X POST https://api.jaemispace.com/v1/ops/ai-sample -H "authorization: Bearer $T" -H "content-type: application/json" -H "user-agent: Mozilla/5.0 (GitHub Actions ai-sample)" -d "{\"model\":\"$1\",\"kind\":\"$2\",\"i\":$3}" | jq -c . | tee -a out.jsonl | tail -1; }
+          # one MODEL KIND I: prints the case's result line to the log and appends it to out.jsonl; the last line is read back
+          # from the file (never from a captured echo, which would carry the token mask line).
+          one() { T=$(get); echo "::add-mask::$T"; curl -s -X POST https://api.jaemispace.com/v1/ops/ai-sample -H "authorization: Bearer $T" -H "content-type: application/json" -H "user-agent: Mozilla/5.0 (GitHub Actions ai-sample)" -d "{\"model\":\"$1\",\"kind\":\"$2\",\"i\":$3}" > r.json; jq -c . r.json | tee -a out.jsonl || { echo "NOT JSON: $(head -c 300 r.json)"; echo '{"pass":false,"not_run":false,"bad_reply":true}' >> out.jsonl; }; }
+          last() { tail -1 out.jsonl; }
           N='{"turn": 12, "report": 3, "help": 2, "check": 2}'
           ok=""
           for model in gemma glm; do
-            r=$(one $model turn 0)
-            if echo "$r" | jq -e '.pass == true' >/dev/null; then ok="$ok $model"; else echo "STOP $model after one case"; fi
+            good=1
+            for k in turn help check report; do one $model $k 0; last | jq -e '.pass == true' >/dev/null || good=0; done
+            if [ $good = 1 ]; then ok="$ok $model"; else echo "STOP $model after its 4 first cases"; fi
           done
           for model in $ok; do
             for kind in help check report turn; do
               n=$(echo "$N" | jq -r ".$kind")
-              start=$([ "$kind" = turn ] && echo 1 || echo 0)
+              start=1
               for i in $(seq $start $((n-1))); do
-                r=$(one $model $kind $i)
-                if echo "$r" | jq -e '.not_run == true' >/dev/null; then echo "30 attempts used: stopping"; break 3; fi
+                one $model $kind $i
+                if last | jq -e '.not_run == true' >/dev/null; then echo "30 attempts used: stopping"; break 3; fi
               done
             done
           done
-          jq -s 'group_by(.model) | map({model: .[0].model, attempts: (map(.attempts)|add), units: (map(.units)|add), passed: [.[]|select(.pass)|.id], failed: [.[]|select(.pass|not)|select(.not_run|not)|{id, kind, error, detail, expect_ok, bad: [.usage[]|select(.ok|not)|{finish, empty, json, missing, extra, cf_error}]}], reasoning_returned_chars: [.[]|.usage[]|.reasoning_returned_chars]|add, turn_units: [.[]|select(.kind=="turn" and .pass)|.units], report_units: [.[]|select(.kind=="report" and .pass)|.units]})' out.jsonl | tee summary.json
+          jq -s 'group_by(.model) | map({model: .[0].model, attempts: (map(.attempts)|add), units: (map(.units)|add), passed: [.[]|select(.pass)|.id], failed: [.[]|select(.pass|not)|select(.not_run|not)|{id, kind, error, detail, expect_fail, bad: [(.usage // [])[]|select(.ok|not)|{finish, empty, json, missing, extra, cf_error, raw}]}], reasoning_returned_chars: [.[]|.usage[]|.reasoning_returned_chars]|add, turn_units: [.[]|select(.kind=="turn" and .pass)|.units], report_units: [.[]|select(.kind=="report" and .pass)|.units]})' out.jsonl | tee summary.json
           test "$(jq -s '[.[]|select((.pass|not) and (.not_run|not))]|length' out.jsonl)" = "0" || { echo "FAILED CASES ABOVE"; exit 1; }

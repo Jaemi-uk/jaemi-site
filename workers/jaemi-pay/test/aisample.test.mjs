@@ -47,5 +47,5 @@ test("the workflow's token runs one fixed item on the free model, with token cou
   // every provider attempt counts before it is made; past 30 nothing reaches the provider
   for (let n = 0; n < 40; n++) await go(t);
   const last = (await go(t)).body; assert.equal(last.not_run, true); assert.equal(last.pass, false);
-  assert.equal(env._ledger.inst.peek({ key: "aisample2:calls" }).n, 30);
+  assert.equal(env._ledger.inst.peek({ key: "aisample3:calls" }).n, 30);
 });
