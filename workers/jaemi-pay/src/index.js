@@ -21,7 +21,6 @@ import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, 
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
 import { mockTts, releaseVoice, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE, VOICES } from "./media.js";
-import { aiSample } from "./aisample.js";
 
 export { Ledger };
 
@@ -88,7 +87,6 @@ async function route(req, env, url, ctx) {
   // 15–20 s). The id is Stripe's unguessable one; the answer holds no personal details; access goes to the account
   // that paid (client_reference_id), never to the caller.
   // Who sells: for the small print at the foot of the course terms (the name is kept out of the public repo).
-  if (p === "/v1/ops/ai-sample" && m === "POST") { const r = await aiSample(env, req, await body(req)); return json(r.body, r.status); } // one-off test 3, removed after the run
   if (p === "/v1/seller" && m === "GET") return json(await seller(env, url.searchParams.get("lane") === "test"));
   // One sample thank-you email to the owner's own warning address (admin Setup), to check delivery before real sales
   // (Jaemi 24 Dec). Takes no address from the caller, so it can only ever reach the owner; at most once per 10 minutes.
@@ -490,7 +488,7 @@ async function testKeyCheck(env) {
 function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: /^(sk|rk)_(test|live)_/.test(sk), stripe_key_kind: sk ? sk.split("_")[0] : null, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
-    admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
+    admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, groq: !!String(env.GROQ_API_KEY || "").trim(), workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
     stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), stripe_test_webhook: !!env.STRIPE_TEST_WEBHOOK_SECRET, uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, thank_you_email: !!(env.RESEND_API_KEY && env.MAIL_FROM), thank_you_email_verified: !!String(env.MAIL_VERIFIED || "").trim(), live_sales_need_email: env.SALES_NEED_EMAIL === "true", report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
 
