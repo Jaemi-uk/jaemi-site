@@ -71,3 +71,27 @@ test("examiner voice failed in the mock (mvx): given back at report time; a norm
   for (let i = 0; i < 6; i++) await ok.turn();
   const r7 = await ok.report(); assert.ok(!r7.body.mock_given_back); assert.equal(await ok.left(), k0);
 });
+
+test("races: report, report again and cancel at the same moment after a failure give the mock back exactly once", async () => {
+  const m = await mock("ms8"); const l0 = m.s.mocks_left_today;
+  for (let i = 0; i < 6; i++) assert.equal((await m.turn()).status, 200);
+  await L.inst.take({ key: "mfx:" + m.mk, limit: 1e9, ttl_s: 86400 });
+  const rs = await Promise.all([m.report(), m.report(), m.cancel("service"), m.cancel("service")]);
+  const given = rs.filter((r) => r.body && (r.body.mock_given_back || r.body.refunded)).length;
+  assert.equal(given, 1, JSON.stringify(rs.map((r) => [r.status, r.body.mock_given_back, r.body.refunded])));
+  assert.equal(await m.left(), l0 + 1);
+  const { giveBackMock } = await import("../src/guard.js");
+  const m2 = await mock("ms9"); const k0 = m2.s.mocks_left_today;
+  const both = await Promise.all([giveBackMock(env, new Request("https://x/"), { uid: "ms9" }, m2.mk), giveBackMock(env, new Request("https://x/"), { uid: "ms9" }, m2.mk), giveBackMock(env, new Request("https://x/"), { uid: "ms9" }, m2.mk)]);
+  assert.deepEqual(both.filter(Boolean).length, 1); assert.equal(await m2.left(), k0 + 1);
+});
+
+test("a free learner's mock given back from another network restores the IP count of the network it started on", async () => {
+  const t = await token("fr1", "fr1@example.com");
+  const s = (await call("POST", "/v1/mock/start", { auth: t, json: { course: "b1" }, headers: { "cf-connecting-ip": "203.0.113.7" } })).body;
+  assert.ok(s.mock_pass, JSON.stringify(s));
+  const ipKeys = () => L.db.prepare("SELECT k, n FROM counters WHERE k LIKE 'mock:ip:%' AND n > 0").all().map((r) => r.k + "=" + r.n);
+  const before = ipKeys(); assert.equal(before.length, 1, before.join());
+  const c = (await call("POST", "/v1/mock/cancel", { auth: t, json: { course: "b1" }, headers: { "cf-connecting-ip": "192.0.2.99", "x-jaemi-mock-pass": s.mock_pass } })).body;
+  assert.equal(c.refunded, true); assert.deepEqual(ipKeys(), []);
+});

@@ -14,13 +14,18 @@ test("answer check: sign-in needed, bad input refused, Haiku low effort, verdict
   const t = await token("c1", "c1@example.com");
   assert.equal((await C(t, chk(""))).status, 400);
   assert.equal((await C(t, { ...chk("x"), q: "" })).status, 400);
-  const n = lastAI.length;
+  const n = lastAI.length, g = env.AI.calls.length;
   const r = await C(t, chk("Since I was at school."));
   assert.equal(r.status, 200); assert.deepEqual(r.body, { verdict: "ok", missing: "", note: "" });
+  // free learner: free AI only, never Claude (26 Dec)
+  assert.equal(lastAI.length, n); assert.equal(env.AI.calls.length, g + 1);
+  const again = await C(t, chk("since i was at SCHOOL"));
+  assert.equal(again.body.cached, true); assert.equal(env.AI.calls.length, g + 1);
+  // paying learner: Claude Haiku at low effort
+  await call("POST", "/v1/admin/grant", { auth: env.ADMIN_KEY, json: { uid: "c1p", courses: ["b1"] } });
+  assert.equal((await C(await token("c1p", "c1p@example.com"), chk("Since I left school."))).status, 200);
   const sent = lastAI[n].body;
   assert.equal(sent.model, "claude-haiku-5-5"); assert.equal(sent.max_tokens, 300); assert.equal(sent.output_config.effort, "low");
-  const again = await C(t, chk("since i was at SCHOOL"));
-  assert.equal(again.body.cached, true); assert.equal(lastAI.length, n + 1);
 });
 
 test("answer check: per-learner daily cap stops AI calls (429 check_daily_limit), other learners unaffected", async () => {

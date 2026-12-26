@@ -52,6 +52,30 @@ What to do:
 
 Also judge the candidate's latest answer for the marker: relevance ("on_topic" | "partly" | "off_topic" | "nonsense" | "rude" | "violent" | "repeated" | "no_answer"), and in a few English words the main language problem if any.`;
 
+/* Free AI (26 Dec, Jaemi: free costs £0): Cloudflare's free units are counted per token, so free learners get a much
+   shorter prompt, a short history and no second draft. Same rules that matter: understand, react, follow up, deal with
+   nonsense, rudeness, violence and the candidate's own questions. */
+const TURN_SYSTEM_LITE = `You are a friendly, professional Trinity GESE Grade 5 (B1) examiner in a practice speaking exam with one adult candidate. British English, short sentences, common words.
+Each turn: react briefly to what the candidate actually said, then ask exactly ONE question. Never two questions. Never assume facts they didn't say. Never repeat a question already asked. Never teach, correct, praise in detail, give scores, mention AI, or invite the candidate to ask you questions.
+Output = "open" (opener id or "none") + "own" (your words, max 20 words, or "") + "line" ("planned" = the planned question word for word, "last" = your last question again, "c2" = close the phase, "c1" = end the exam, or "none" when "own" asks the question).
+Openers: ${Object.entries(OPEN).map(([k, v]) => k + "=" + v).join("; ")}.
+Rules:
+- Normal answer: a fitting opener (or none) then a follow-up in "own" naming something they said ("Why Brighton?"), or line "planned" when told to move on. Action follow_up or next_question.
+- Nonsense or not an answer: o21, line "last" (redirect, relevance nonsense). Off topic: a few words, line "last" (redirect, off_topic).
+- Rude or swearing: o26, line "last" (warn, rude); again after a warning: line c1 (end_exam).
+- Violence said to shock: first o24 + "last" (redirect, violent); second o25 + "last" (warn, violent); third c1 (end_exam). A real answer that mentions violence (a film, the news) is fine.
+- Real wish to hurt themselves or a specific plan to hurt someone: concern true, o28, own "I'm going to stop the exam here.", line c4 (end_exam).
+- Same answer again and again: o27, line "last" (redirect, repeated). Asks for a repeat: say it more simply in "own" (repeat). Silent or almost nothing: o23 + a simpler question (redirect, no_answer).
+- They ask YOU a question (also without "?": "and you", "do you like it"): answer in "own" with one short ordinary personal sentence, then line "planned" or a short follow-up (answered_question). Private questions: politely say you'd rather not say.
+- Phase time nearly up: line c2 (end_phase).
+Also give relevance and, in a few English words, the main language problem (issue).`;
+const TURN_SCHEMA_LITE = {
+  type: "object", additionalProperties: false, required: ["open", "own", "line", "action", "relevance", "concern", "issue", "asked_examiner"],
+  properties: { open: { type: "string", enum: ["none", ...Object.keys(OPEN)] }, own: { type: "string" }, line: { type: "string", enum: ["none", "planned", "last", "c1", "c2", "c4"] },
+    action: { type: "string", enum: ["follow_up", "next_question", "redirect", "repeat", "warn", "answered_question", "end_phase", "end_exam"] },
+    relevance: { type: "string", enum: ["on_topic", "partly", "off_topic", "nonsense", "rude", "violent", "repeated", "no_answer"] },
+    concern: { type: "boolean" }, issue: { type: "string" }, asked_examiner: { type: "boolean" } },
+};
 const TURN_SCHEMA = {
   type: "object",
   additionalProperties: false,
@@ -146,13 +170,13 @@ export async function examinerTurn(env, user, b, paid) {
     `Seconds used in this phase: ${Math.round(+b.secs || 0)} of 300.${+b.secs > 250 ? " Time is nearly up." : ""}`,
     `Warnings already given for rude language: ${+b.warnings || 0}.`,
     `Your planned next question (line "planned" asks it word for word): ${b.next ? `"${clip(b.next, 200)}"` : "none left in this phase: close the phase."}`,
-    "", "Conversation so far:", ...hist.map((h) => `${h.r === "e" ? "Examiner" : "Candidate"}: ${h.t}`),
+    "", "Conversation so far:", ...(paid ? hist : hist.slice(-6)).map((h) => `${h.r === "e" ? "Examiner" : "Candidate"}: ${h.t}`),
     "", `Candidate just said: "${last || "(nothing)"}"`,
   ];
   if (b.home === "uk") lines.push("", "The candidate grew up in the UK. Never ask about their \"home country\", \"your country\", moving to or arriving in the UK, or compare the UK with another country they come from. Ask about their own town, family, past or plans instead.");
   // A ledger of what has been asked, so the examiner never cycles back (Jamie 23 Dec 06:10: job asked three times).
   const askedQ = [...new Set(hist.filter((h) => h.r === "e").map((h) => (String(h.t).match(/[^.?!]*\?/g) || []).map((q) => q.trim())).flat().filter(Boolean))].slice(-30);
-  if (askedQ.length) lines.push("", "Questions you have ALREADY asked in this exam (never ask any of these again, or anything the candidate has already told you):", ...askedQ.map((q) => `- ${clip(q, 140)}`),
+  if (askedQ.length) lines.push("", "Questions you have ALREADY asked in this exam (never ask any of these again, or anything the candidate has already told you):", ...(paid ? askedQ : askedQ.slice(-10)).map((q) => `- ${clip(q, 140)}`),
     'If your planned question asks for something the candidate has already told you, do not use line "planned": ask a new question in "own" about something they have NOT talked about yet, on the same Topic point or subject.');
   // The page decides the rhythm (Jaemi 23 Dec: a natural examiner, not a question list): after a planned question,
   // one or two follow-ups on what the candidate actually said, then the next planned question.
@@ -162,11 +186,13 @@ export async function examinerTurn(env, user, b, paid) {
   const theyAsked = learnerAsked(last);
   if (theyAsked) lines.push("", `THE CANDIDATE JUST ASKED YOU A QUESTION: "${clip(last, 200)}". Start "own" with a short, direct answer to it (at most 12 words, an ordinary personal answer), then ask ONE simple question. Action "answered_question".`);
   const cfg = (await aiConfig(env))[paid ? "paid" : "free"].turn;
-  let out = await aiChain(env, cfg, paid, "turn", b._mk || null, TURN_SYSTEM, lines.join("\n"), TURN_SCHEMA, 600, "low");
+  const SYS = paid ? TURN_SYSTEM : TURN_SYSTEM_LITE, SCH = paid ? TURN_SCHEMA : TURN_SCHEMA_LITE;
+  let out = await aiChain(env, cfg, paid, "turn", b._mk || null, SYS, lines.join("\n"), SCH, paid ? 600 : 200, "low");
   // Checked in code, not only by instruction: an ignored question, or a question already asked in other words, gets ONE retry.
   // The FINAL composed line is checked (Jamie 09:05: "own" + planned line could make two questions).
   const problem = turnProblem(out, b, hist, theyAsked, last);
-  if (problem) {
+  if (problem && !paid) out = safeTurn(out, b, hist, theyAsked, last); // free AI: no second draft, the safe fallback instead
+  else if (problem) {
     let again = null;
     try { again = await aiChain(env, cfg, paid, "turn", b._mk || null, TURN_SYSTEM, lines.concat(["", "YOUR LAST DRAFT WAS NOT OK: " + problem]).join("\n"), TURN_SCHEMA, 600, "low"); } catch (e) { /* use the safe fallback */ }
     out = again && !turnProblem(again, b, hist, theyAsked, last) ? again : safeTurn(again || out, b, hist, theyAsked, last);
@@ -280,7 +306,7 @@ export async function examinerReport(env, user, b, paid) {
   return r;
 }
 
-export const dailyLimit = (env, kind, paid) => kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 12) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 400) : +(env.TURNS_PER_DAY_FREE || 40));
+export const dailyLimit = (env, kind, paid) => paid === "place" ? (kind === "report" ? +(env.REPORTS_PER_DAY_PLACE || 3) : +(env.TURNS_PER_DAY_PLACE || 80)) : kind === "report" ? (paid ? +(env.REPORTS_PER_DAY_PAID || 12) : +(env.REPORTS_PER_DAY_FREE || 1)) : (paid ? +(env.TURNS_PER_DAY_PAID || 400) : +(env.TURNS_PER_DAY_FREE || 40));
 
 // Daily limits so a bill can't run away: an atomic counter per member per day in the ledger.
 export async function spendGuard(env, user, kind, paid) {
@@ -298,7 +324,8 @@ export const AI_DEFAULTS = {
   // Free learners (Jaemi, 20 Dec: Gemma 4 is the LAST option): Claude Haiku first, capped each month
   // (overflow_calls_per_month), then Gemma 4 on Cloudflare's free daily allowance (~30 mocks/day).
   // With no ANTHROPIC_API_KEY set, the chain goes straight to Gemma 4.
-  free: { turn: "anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it", report: "anthropic:claude-haiku-5-5, workers-ai:@cf/google/gemma-4-26b-a4b-it" },
+  // 26 Dec (Jaemi): free learners and free places cost £0, so only the free AI. ai.js also refuses any paid provider for them.
+  free: { turn: "workers-ai:@cf/google/gemma-4-26b-a4b-it", report: "workers-ai:@cf/google/gemma-4-26b-a4b-it" },
   paid: { turn: "anthropic:claude-haiku-5-5", report: "anthropic:claude-sonnet-5-5" },
 };
 export async function aiConfig(env) {

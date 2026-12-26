@@ -1,0 +1,48 @@
+// Jamie 26 Dec 14:01 points 1-2: free AI has a hard daily stop in Cloudflare units, in two pools, and never reaches a paid provider.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { makeEnv, lastAI } from "./harness.mjs";
+import { runChain, WAI_UNITS } from "../src/ai.js";
+
+const SCHEMA = { type: "object", additionalProperties: false, properties: { say: { type: "string" } }, required: ["say"] };
+const day = () => new Date().toISOString().slice(0, 10);
+const units = (env, pool) => env._ledger.inst.peek({ key: `waiu:${pool}:${day()}` }).n;
+const G = "workers-ai:@cf/google/gemma-4-26b-a4b-it";
+
+test("each call is booked in units before it runs; the mock pool stops hard; help keeps its own pool", async () => {
+  const env = makeEnv({ WAI_UNITS_MOCK: "120", WAI_UNITS_HELP: "60" });
+  const run = (kind) => runChain(env, G, { tier: "free", kind, overflowLimit: 0 }, "s".repeat(3000), "u".repeat(3000), SCHEMA, 600, "low");
+  // estimate: 2000 tokens in x 9091 + 600 out x 27273, per million = 18.2 + 16.4 -> 35 units
+  await run("turn"); assert.equal(units(env, "mock"), 35); assert.equal(units(env, "all"), 35);
+  await run("turn"); await run("turn"); assert.equal(units(env, "mock"), 105);
+  await assert.rejects(run("turn"), (e) => e.code === "free_ai_used_up"); // 140 > 120: refused before any call
+  assert.equal(env.AI.calls.length, 3);
+  await run("help"); assert.equal(units(env, "help"), 35); // help still works when the mock pool is full
+  await assert.rejects(run("check"), (e) => e.code === "free_ai_used_up"); // 70 > 60
+  assert.equal(env.AI.calls.length, 4);
+});
+
+test("the day's total also stops, whatever the pools say", async () => {
+  const env = makeEnv({ WAI_UNITS_MOCK: "1000", WAI_UNITS_HELP: "1000", WAI_UNITS_DAY: "30" });
+  const run = (kind) => runChain(env, G, { tier: "free", kind }, "s", "u", SCHEMA, 600, "low");
+  await run("turn"); await assert.rejects(run("help"), (e) => e.code === "free_ai_used_up");
+});
+
+test("real token counts replace the estimate after the call", async () => {
+  const env = makeEnv();
+  const orig = env.AI.run.bind(env.AI);
+  env.AI.run = async (m, i) => ({ ...(await orig(m, i)), usage: { prompt_tokens: 1000, completion_tokens: 100 } });
+  await runChain(env, G, { tier: "free", kind: "turn" }, "s".repeat(3000), "u".repeat(3000), SCHEMA, 600, "low");
+  assert.equal(units(env, "mock"), Math.ceil((1000 * 9091 + 100 * 27273) / 1e6)); // 12
+});
+
+test("free and place tiers never reach a paid provider: not in the chain, not after a failure, not with an unknown model", async () => {
+  const env = makeEnv({ ANTHROPIC_API_KEY: "x" });
+  const n0 = lastAI.length;
+  await assert.rejects(runChain(env, "anthropic:claude-haiku-5-5", { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low"));
+  env.AI.run = async () => { throw new Error("boom"); };
+  await assert.rejects(runChain(env, G + ", anthropic:claude-haiku-5-5", { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low"));
+  await assert.rejects(runChain(env, "workers-ai:@cf/meta/some-unpriced-model", { tier: "free", kind: "help" }, "s", "u", SCHEMA, 100, "low"), (e) => e.code === "free_ai_used_up");
+  assert.equal(lastAI.length, n0, "no Anthropic call");
+  assert.ok(WAI_UNITS["@cf/qwen/qwen3-30b-a3b-fp8"]);
+});
