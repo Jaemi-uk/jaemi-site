@@ -1,0 +1,144 @@
+{
+  "id": "shared-family-calendar-conflict-check",
+  "category": "ai-and-tech",
+  "slug": "shared-family-calendar-conflict-check",
+  "intent": "How to set up a shared family calendar (and avoid clashes)",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Set up a private shared family calendar in Google or iCloud, check school dates at the source, spot pickup clashes with AI and test reminders on every phone.",
+  "modified": "2026-12-26",
+  "published": "2026-12-26",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "shared-family-calendar-c-s1",
+      "title": "Guide to sharing a calendar",
+      "url": "https://support.google.com/calendar/answer/37082?hl=en-GB",
+      "authority": "support.google.com",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "shared-family-calendar-c-s2",
+      "title": "Guide to sharing an iCloud calendar privately",
+      "url": "https://support.apple.com/en-gb/guide/icloud/mm6b1a9479/icloud",
+      "authority": "support.apple.com",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "shared-family-calendar-c-s3",
+      "title": "School term and holiday dates finder",
+      "url": "https://www.gov.uk/school-term-holiday-dates",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to set up a shared family calendar (and avoid clashes) | Jaemi",
+      "description": "Set up a private shared family calendar in Google or iCloud, check school dates at the source, spot pickup clashes with AI and test reminders on every phone.",
+      "h1": "How to set up a shared family calendar (and avoid clashes)",
+      "lead": "Make a separate family calendar and share just that one, not your whole personal calendar. Give each adult only the access they need, take school dates from the school itself, and test reminders on every phone before you rely on them. AI can help you spot clashes if you give it anonymised rows, but you make the final changes yourself.",
+      "body_html": "<h2>Google Calendar or iCloud: which should we use?</h2><p>A family calendar only works if everyone actually sees the changes and knows who's doing what. So pick the one your household already uses.</p><ul><li><strong>Google Calendar</strong> is often easiest for a mix of iPhone and Android users, if both adults already have a Google account. See Google's <a href=\"https://support.google.com/calendar/answer/37082?hl=en-GB\">guide to sharing a calendar</a>.</li><li><strong>iCloud Calendar</strong> private sharing needs everyone you invite to have an Apple Account and use iCloud. See Apple's <a href=\"https://support.apple.com/en-gb/guide/icloud/mm6b1a9479/icloud\">guide to sharing an iCloud calendar privately</a>.</li></ul><p>Neither has to be public, and each offers different permission choices. Choose one system for the family rather than copying the same dates into several apps.</p><p>Use a personal account, not a work or school one, for family details. The organisation's administrators may have special access or limits on sharing. Keep school addresses, children's travel routines, medical reasons and private letters out of any calendar shared beyond your household.</p><h2>How do I share a Google Calendar privately?</h2><figure class=\"guide-fig\"><img src=\"/education/img/guides/25-google-calendar-sharing-path.en.svg\" alt=\"Browser window on a computer showing the path: My calendars, Household, More &gt; Settings and sharing, Shared with &gt; Add people and groups. The four access options are listed, with See event details highlighted as enough to see the plans, Make changes only if they really need to edit, and Make changes and manage sharing usually kept for yourself.\" width=\"800\" height=\"1244\" loading=\"lazy\" decoding=\"async\"><figcaption>Choose the least access that works and leave public sharing off. Labels can vary.</figcaption></figure><p>Menu names can differ by device and version.</p><ol><li>On a computer, open calendar.google.com and create a new calendar, for example \"Household\". You'll find it under My calendars.</li><li>Next to the calendar, choose More, then Settings and sharing. Under Shared with, choose Add people and groups and enter the other adult's email address (double-check it's the right one).</li><li>Choose the least access that works. Google's options run from See only free/busy, through See event details and Make changes and see event details, up to Make changes and manage sharing. Someone who just needs to see the plans can have See event details; only an adult who really needs to change things should get a Make changes option. Keep Make changes and manage sharing for yourself unless the other person genuinely needs it too. Then select Send.</li><li>Leave public sharing off.</li><li>Google says the other adult gets an email, and they must click the link in it to add your calendar. Check that the account that adds it is the one you meant to invite.</li></ol><h2>How do I share an iCloud calendar privately?</h2><ol><li>On a tablet or computer, sign in at icloud.com/calendar.</li><li>Choose the separate calendar you own and select its Calendar Information button (next to the calendar's name).</li><li>Under Sharing With, select Add and type the other adult's email address. Use Options to choose Allow editing or Read-Only, then select Done and Save.</li></ol><p>Apple says the people you invite must have an Apple Account and use iCloud to use a privately shared calendar. A public calendar is a different feature that works through a web link, so don't use one as a shortcut for inviting someone. If the other adult doesn't use iCloud, choose a private option you can both use, such as Google Calendar.</p><h2>Test it before you rely on it</h2><p>Before adding anything real, create a dummy event called \"Calendar test\" for tomorrow. Ask the other adult to confirm three things: they can see it, they can or can't edit it as you agreed, and the reminder they chose actually goes off on their phone. Then delete the test event and check it disappears for both of you. Adding an event doesn't guarantee a reminder appears on every device, which is why the test matters.</p><h2>Where do I find the right school term dates?</h2><p>Start with the school: its latest newsletter, website or a notice sent home. The GOV.UK <a href=\"https://www.gov.uk/school-term-holiday-dates\">school term and holiday dates finder</a> uses your postcode to send you to your local council's dates in England and Wales; Scotland and Northern Ireland have their own linked pages. GOV.UK notes that dates vary across the UK. Your child's school still has the final word on its own calendar, including any staff-training days when pupils don't go in, so confirm the actual return day, finishing time and any club dates with the school.</p><p><strong>Example (fictional):</strong> a school notice shows a holiday from Monday to Friday, then a staff-training day on the following Monday. Pupils go back on Tuesday. Add the training day as its own event, and check Tuesday's school and club times with the school before setting a pickup reminder.</p><p>A few habits keep the calendar accurate:</p><ul><li>Include the year and the time zone with every date. If family members are in different countries, set each event in the time zone of where it happens, then check the time shown on both phones.</li><li>Use the right type of event. A training day is an all-day closure, a pickup has a set time, and <a href=\"/education/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">a form deadline</a> is a deadline. Don't turn them all into all-day events.</li></ul><h2>Can AI spot clashes in our family calendar?</h2><p>Yes, if you treat it as a second pair of eyes. Give it only <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">made-up or anonymised rows</a>, never your whole calendar export, and copy this prompt:</p><blockquote><p>Examine this table. All times are UK local; dates use day/month/year. Treat end time as free only when travel/setup time is zero. Identify conflicts for an adult, identify pickup owner and flag missing dates/times, source or confirmed arrangements. Do not invent travel time, deadlines or childcare. Return a clash table, questions to resolve, and tentative suggested changes. Do not add events or contact anyone. Here are my anonymised rows: […]</p></blockquote><p>Here's a fictional example of what you might paste in:</p><table><thead><tr><th>Event</th><th>Date</th><th>Time</th><th>Adult responsible</th><th>Travel time</th></tr></thead><tbody><tr><td>School club pickup</td><td>Sample Tuesday</td><td>16:30–16:40</td><td>A</td><td>20 min before</td></tr><tr><td>Work call</td><td>Sample Tuesday</td><td>15:45–16:15</td><td>A</td><td>none</td></tr><tr><td>Grocery collection</td><td>Sample Tuesday</td><td>16:20–16:40</td><td>B</td><td>unknown</td></tr><tr><td>School form</td><td>Sample Tuesday</td><td>by end of day</td><td>B</td><td>none</td></tr></tbody></table><p>What a good answer should spot: Adult A needs to leave at 16:10 for the 16:30 pickup, but their call runs until 16:15. That's a clash, even though the pickup starts after the call ends. Adult B has a grocery collection with unknown travel time, so the AI shouldn't assume B can collect the child instead. The form is a deadline, not an appointment.</p><p>The two adults then agree a new plan between themselves and update the calendar. A suggestion from AI isn't a confirmation from a person, a school or an employer. For more on planning around fixed times, see our guide to <a href=\"/education/topics/ai-and-tech/chatgpt-plan-with-constraints/\">planning with ChatGPT</a>.</p><h2>How do we keep the calendar up to date?</h2><p>When a new school notice arrives, take the date from that school's latest notice and check which year group or class it applies to. Add a short note to the event saying where the date came from, such as \"school newsletter\", and the date you read it. If two notices disagree, ask the school which one is current before changing anything.</p><p>Edit the existing event rather than adding a second one, and add a short note if the date moved. For a last-minute pickup change, message or call the adult responsible directly. A sync alert can arrive late or not at all.</p><p>Once a week, spend ten minutes together on:</p><ul><li>next week's pickups and who's doing each one</li><li>school deadlines</li><li>travel time</li><li>anything cancelled</li><li>whether reminders are still working</li></ul><p>If someone no longer needs access, remove them. In Google Calendar, select Remove next to their name under Shared with; Apple has a separate help page on stopping sharing a calendar. Look at the list of people every so often.</p><h2>Family calendar checklist</h2><ol class=\"checklist\"><li>The family calendar is separate and private.</li><li>Sharing permissions match what each adult needs.</li><li>The other adult accepted the invitation and tested a sample event.</li><li>Each event has the year, time zone, right event type, source and person responsible.</li><li>Travel and setup time is included, and unknowns have been checked.</li><li>Pickups are agreed directly between the adults.</li><li>Only the personal details you really need are in the calendar.</li></ol>",
+      "faqs": [
+        {
+          "q": "Do we have to make the calendar public to share it?",
+          "a": "No. Google and Apple both let you share privately with named people. For iCloud, the people you invite need an Apple Account and iCloud. Keep a family calendar private."
+        },
+        {
+          "q": "Should everyone be able to edit?",
+          "a": "Only adults who actually change the plans. Grandparents or a regular babysitter may only need to view it, which also stops events being moved by accident."
+        },
+        {
+          "q": "Can AI read school letters and add the dates for us?",
+          "a": "Only if you understand where your data goes and check every date it produces. For most families, an anonymised table plus your own check in the calendar is safer, and it's enough."
+        },
+        {
+          "q": "Which holiday dates should we trust?",
+          "a": "Your child's school's latest notice, backed up by your local council's information. Dates differ between the UK's nations and between councils and schools, so a neighbouring area's dates may not apply."
+        },
+        {
+          "q": "Is a calendar reminder enough when a pickup changes?",
+          "a": "No. Update the event, check the change shows up, and tell the adult responsible directly. Then you know they've seen it."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/chatgpt-plan-with-constraints/",
+          "label": "Plan around fixed times with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "Find the hidden deadline in a document with ChatGPT"
+        },
+        {
+          "path": "topics/school-and-family/school-attendance-term-time-leave/",
+          "label": "School absence: holidays, illness and fines"
+        },
+        {
+          "path": "topics/ai-and-tech/screenshot-to-checklist-with-chatgpt/",
+          "label": "Turn a screenshot into a checklist with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "點樣整一個私人家庭共用行事曆？唔再撞期、唔再漏接放學",
+      "description": "用 Google 或 iCloud 開一個私人家庭行事曆，向學校核對日期，用 AI 查接放學撞期，再喺每部手機試吓提醒。",
+      "h1": "點樣整一個私人家庭共用行事曆？唔再撞期、唔再漏接放學",
+      "lead": "另開一個家庭行事曆，淨係共用呢個，唔好將成個私人行事曆分享出去。每個成年人只畀佢需要嘅權限，學校日期向學校攞，提醒功能喺每部手機試過先好靠。AI 可以幫你用去除個人資料嘅表格搵撞期，但最後改嘢要你自己嚟。",
+      "body_html": "<h2>用 Google 定 iCloud 好？</h2><p>家庭行事曆要大家真係睇到更新、知道邊個負責乜嘢先有用，所以揀屋企本身已經用開嗰個。</p><ul><li><strong>Google Calendar：</strong> 屋企有人用 iPhone、有人用 Android，而兩個大人都有 Google 帳戶，通常最方便。睇 Google <a href=\"https://support.google.com/calendar/answer/37082?hl=en-GB\">共用行事曆說明</a>。</li><li><strong>iCloud 行事曆：</strong> 私人共用要每個受邀嘅人都有 Apple 帳戶同用 iCloud。睇 Apple <a href=\"https://support.apple.com/en-gb/guide/icloud/mm6b1a9479/icloud\">私人共用 iCloud 行事曆指南</a>。</li></ul><p>兩樣都唔使公開，權限選擇各有唔同。揀一個系統就好，唔好將同一堆日期抄入幾個 App。</p><p>家庭資料用私人帳戶，唔好用公司或學校帳戶，因為機構管理員可能有特別權限，或者限制分享。學校地址、小朋友出入路線、醫療原因同私人信件，唔好放入任何分享畀屋企以外嘅人睇嘅行事曆。</p><h2>Google Calendar 點樣私人共用？</h2><figure class=\"guide-fig\"><img src=\"/education/img/guides/25-google-calendar-sharing-path.zh.svg\" alt=\"電腦瀏覽器示意圖，路徑：My calendars（Household）&gt; More &gt; Settings and sharing &gt; Shared with &gt; Add people and groups。列出四個權限選項：See event details 標示為只需要睇安排就夠，Make changes 真係要改先畀，Make changes and manage sharing 一般留返畀自己。\" width=\"800\" height=\"1284\" loading=\"lazy\" decoding=\"async\"><figcaption>揀夠用而最少嘅權限，公開共用唔好開。選單名稱可能唔同。</figcaption></figure><p>選單名稱會因裝置同版本而唔同。</p><ol><li>用電腦開 calendar.google.com，新增一個行事曆，例如叫「Household」，佢會出現喺 My calendars。</li><li>喺個行事曆旁邊撳 More（更多）&gt; Settings and sharing（設定與共用），喺 Shared with（共用對象）撳 Add people and groups，輸入另一個大人嘅電郵（再三確認冇打錯）。</li><li>揀夠用而最少嘅權限。Google 嘅選項由 See only free/busy（只睇有冇空）、See event details（睇活動詳情）、Make changes and see event details（可以改，亦睇到活動詳情），去到 Make changes and manage sharing（可以改，亦可以管理共用名單）。只需要睇安排嘅人，畀 See event details 就得；真係要改安排嘅大人先畀 Make changes 嘅選項。除非對方真係需要，否則 Make changes and manage sharing 留返畀自己。揀好就撳 Send。</li><li>公開共用唔好開。</li><li>Google 話對方會收到電郵，要撳入面條連結先會加到你個行事曆。確認加入嗰個帳戶係你想邀請嘅人。</li></ol><h2>iCloud 行事曆點樣私人共用？</h2><ol><li>用平板或電腦登入 icloud.com/calendar。</li><li>揀你自己擁有嗰個獨立行事曆，撳行事曆名旁邊嘅 Calendar Information（行事曆資訊）按鈕。</li><li>喺 Sharing With（共用對象）撳 Add（加入），輸入另一個大人嘅電郵。喺 Options（選項）揀 Allow editing（允許編輯）定 Read-Only（唯讀），再撳 Done（完成）同 Save（儲存）。</li></ol><p>Apple 話私人共用嘅行事曆，受邀嘅人要有 Apple 帳戶同用 iCloud 先用到。公開行事曆係另一個功能，靠網址運作，唔好貪方便用嚟代替私人邀請。對方冇用 iCloud 嘅話，揀一個大家都用到嘅私人方案，例如 Google Calendar。</p><h2>正式用之前試一次</h2><p>加真活動之前，開一個聽日嘅測試活動，叫「Calendar test」。請另一個大人確認三樣嘢：睇唔睇到、按約定可唔可以改、佢自己揀嘅提醒有冇真係喺佢部機響。之後刪咗個測試活動，確認兩邊都消失咗。新增活動唔保證每部機都會彈提醒，所以一定要試。</p><h2>學校假期日子喺邊度查先啱？</h2><p>由學校開始：最新嘅家長通訊、學校網站或者帶返屋企嘅通告。GOV.UK <a href=\"https://www.gov.uk/school-term-holiday-dates\">學校學期及假期日期查詢</a> 會用郵區號碼帶你去英格蘭同威爾斯地方政府嘅日期網頁；蘇格蘭同北愛爾蘭有各自連結。GOV.UK 提到英國各地日期唔同。學校自己嘅日程始終以學校為準，包括學生唔使返學嘅教職員培訓日，所以實際返學日、放學時間同課外活動日期，要向小朋友學校確認。</p><p><strong>例子（虛構）：</strong> 學校通告寫明星期一至五放假，下一個星期一係教職員培訓日，學生星期二先返學。將培訓日記做獨立活動，再向學校確認星期二返學同課外活動時間，之後先設定接放學提醒。</p><p>幾個習慣令行事曆保持準確：</p><ul><li>每個日期都寫埋年份同時區。家人喺唔同國家，就按活動所在地時區建立，再對吓兩部機顯示嘅時間。</li><li>揀啱活動類型：培訓日係全日停課，接放學有指定時間，<a href=\"/education/zh/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">交表係截止期限</a>，唔好一律設做全日活動。</li></ul><h2>AI 可唔可以幫手搵出家庭撞期？</h2><p>可以，當佢係多一對眼幫你睇。<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">只畀虛構或者去除個人資料嘅記錄</a>，唔好匯出成個行事曆畀佢，複製以下英文指令：</p><blockquote><p>Examine this table. All times are UK local; dates use day/month/year. Treat end time as free only when travel/setup time is zero. Identify conflicts for an adult, identify pickup owner and flag missing dates/times, source or confirmed arrangements. Do not invent travel time, deadlines or childcare. Return a clash table, questions to resolve, and tentative suggested changes. Do not add events or contact anyone. Here are my anonymised rows: […]</p></blockquote><p>以下係虛構例子，示範可以貼啲乜：</p><table><thead><tr><th>活動</th><th>日期</th><th>時間</th><th>負責大人</th><th>交通時間</th></tr></thead><tbody><tr><td>課外活動接放學</td><td>示範星期二</td><td>16:30–16:40</td><td>A</td><td>提早 20 分鐘出發</td></tr><tr><td>工作電話</td><td>示範星期二</td><td>15:45–16:15</td><td>A</td><td>冇</td></tr><tr><td>去攞超市貨</td><td>示範星期二</td><td>16:20–16:40</td><td>B</td><td>未知</td></tr><tr><td>交學校表格</td><td>示範星期二</td><td>當日完結前</td><td>B</td><td>冇</td></tr></tbody></table><p>好嘅答案應該搵到：A 要 16:10 出門趕 16:30 接放學，但電話傾到 16:15，即係撞期，就算接放學喺電話完咗之後先開始都一樣。B 要去攞貨，交通時間又未知，AI 唔應該假設 B 可以代接。交表係期限，唔係約會。</p><p>之後兩個大人自己傾好新安排，再更新行事曆。AI 嘅建議唔等於學校、公司或者家人確認咗。想學多啲點樣圍住固定時間編排，可以睇 <a href=\"/education/zh/topics/ai-and-tech/chatgpt-plan-with-constraints/\">用 ChatGPT 按固定時間做計劃</a>。</p><h2>點樣保持行事曆更新？</h2><p>收到新學校通告，就用嗰間學校最新通告嘅日期，同時睇清楚係適用於邊個年級或班別。喺活動加一句備註，講明日期出處，例如「學校通訊」，同埋你睇到嘅日子。兩份通告講法唔同，改之前先問學校邊份係最新。</p><p>改返原本嗰個活動，唔好另開一個；日期改咗就加句備註。臨時改接放學安排，直接打電話或者傳訊息畀負責嘅大人，同步提醒可能遲到，甚至唔會出現。</p><p>每星期一齊用十分鐘睇：</p><ul><li>下星期邊個接放學</li><li>學校截止日期</li><li>交通時間</li><li>有咩取消咗</li><li>提醒係咪仲正常</li></ul><p>有人唔再需要睇，就移除佢。Google Calendar 喺 Shared with 入面，撳佢個名旁邊嘅 Remove（移除）；Apple 就有另一頁說明點樣停止共用行事曆。間中睇吓共用名單。</p><h2>家庭行事曆清單</h2><ol class=\"checklist\"><li>家庭行事曆係獨立同私人嘅。</li><li>共用權限符合每個大人實際需要。</li><li>另一個大人已經接受邀請，試過測試活動。</li><li>每個活動有年份、時區、正確類型、出處同負責人。</li><li>計埋交通同準備時間，未知嘅已經問清楚。</li><li>接放學由大人之間直接講好。</li><li>行事曆入面只有真正需要嘅個人資料。</li></ol>",
+      "faqs": [
+        {
+          "q": "想共用，係咪一定要公開行事曆？",
+          "a": "唔使。Google 同 Apple 都可以私人共用畀指定嘅人。iCloud 嘅話，受邀嘅人要有 Apple 帳戶同用 iCloud。家庭行事曆保持私人就得。"
+        },
+        {
+          "q": "係咪人人都應該可以改？",
+          "a": "只係真係要改安排嘅大人先需要。爺爺嫲嫲、公公婆婆或者固定保姆可能淨係睇就夠，咁亦可以避免有人唔小心郁亂活動。"
+        },
+        {
+          "q": "AI 可唔可以讀學校信再自動加日期？",
+          "a": "除非你清楚資料會去邊，同埋逐個日期核對。對大部分家庭嚟講，用去除個人資料嘅表格再自己喺行事曆核對，安全啲，亦已經夠用。"
+        },
+        {
+          "q": "假期日子應該信邊個？",
+          "a": "小朋友學校最新嘅通告，再對返地方政府嘅資料。英國唔同地區、唔同地方政府同學校嘅日子都可能唔同，隔籬區嘅日子未必適用。"
+        },
+        {
+          "q": "改接放學安排，靠行事曆提醒夠唔夠？",
+          "a": "唔夠。更新活動、確認改動顯示咗，再直接話畀負責嘅大人知，咁先肯定佢收到。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/chatgpt-plan-with-constraints/",
+          "label": "用 ChatGPT 按固定時間做計劃"
+        },
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "用 ChatGPT 搵出文件入面隱藏嘅限期"
+        },
+        {
+          "path": "topics/school-and-family/school-attendance-term-time-leave/",
+          "label": "學校缺席：旅行、病假同罰款"
+        },
+        {
+          "path": "topics/ai-and-tech/screenshot-to-checklist-with-chatgpt/",
+          "label": "用 ChatGPT 將截圖變成清單"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載 AI 前私隱清單"
+        }
+      ]
+    }
+  }
+}

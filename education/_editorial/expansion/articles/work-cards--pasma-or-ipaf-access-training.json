@@ -1,0 +1,211 @@
+{
+  "id": "pasma-or-ipaf-access-training",
+  "category": "work-cards",
+  "slug": "pasma-or-ipaf-access-training",
+  "intent": "PASMA or IPAF: which access training do you need?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "PASMA or IPAF? Find out which course matches the tower or powered platform you'll use, which IPAF category you need, and what to ask before you pay.",
+  "modified": "2026-12-26",
+  "published": "2026-12-26",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "pasma-or-ipaf-access-tra-s1",
+      "title": "PASMA Towers for Users",
+      "url": "https://pasma.co.uk/training/towers-for-users/",
+      "authority": "pasma.co.uk",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s2",
+      "title": "IPAF MEWP Operator Training",
+      "url": "https://www.ipaf.org/en/training-courses/mewp-operator-training",
+      "authority": "ipaf.org",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s3",
+      "title": "Tower scaffolds",
+      "url": "https://www.hse.gov.uk/construction/safetytopics/scaffold.htm",
+      "authority": "hse.gov.uk",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s4",
+      "title": "MEWPs",
+      "url": "https://www.hse.gov.uk/construction/safetytopics/mewp.htm",
+      "authority": "hse.gov.uk",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s5",
+      "title": "HSENI",
+      "url": "https://www.hseni.gov.uk/",
+      "authority": "hseni.gov.uk",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s6",
+      "title": "Low-Level Access",
+      "url": "https://pasma.co.uk/training/low-level-towers-for-users/",
+      "authority": "pasma.co.uk",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s7",
+      "title": "Combined towers and low-level course",
+      "url": "https://pasma.co.uk/training/combined-towers-and-low-level-for-users/",
+      "authority": "pasma.co.uk",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s8",
+      "title": "Linked Towers for Users",
+      "url": "https://pasma.co.uk/training/linked-towers-for-users/",
+      "authority": "pasma.co.uk",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s9",
+      "title": "IPAF PAL Card",
+      "url": "https://www.ipaf.org/en/pal-card",
+      "authority": "ipaf.org",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s10",
+      "title": "IPAF Training",
+      "url": "https://www.ipaf.org/en/ipaf-training",
+      "authority": "ipaf.org",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    },
+    {
+      "id": "pasma-or-ipaf-access-tra-s11",
+      "title": "IPAF Verify PAL Card",
+      "url": "https://www.ipaf.org/en/verify-pal-card",
+      "authority": "ipaf.org",
+      "checked_on": "2026-12-26",
+      "locator": "Confirmed in the 26 Dec 2026 fact check"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "PASMA or IPAF: which access training do you need?",
+      "description": "PASMA or IPAF? Find out which course matches the tower or powered platform you'll use, which IPAF category you need, and what to ask before you pay.",
+      "h1": "PASMA or IPAF: which access training do you need?",
+      "lead": "PASMA training is for mobile access towers. IPAF operator training is for powered access equipment, such as scissor lifts and boom lifts (mobile elevating work platforms, or MEWPs). They aren't interchangeable, and neither is a licence for all work at height. Which one you need depends on the equipment you'll actually use, your role and what your employer asks for.",
+      "body_html": "<p>Start with <a href=\"https://pasma.co.uk/training/towers-for-users/\">PASMA Towers for Users</a> and <a href=\"https://www.ipaf.org/en/training-courses/mewp-operator-training\">IPAF MEWP Operator Training</a>. This guide helps you choose a course; it doesn't teach you how to work at height. Only use access equipment once you've had the right training and your employer has planned the work and authorised you.</p><h2>What's the difference between PASMA and IPAF?</h2><figure class=\"guide-fig\"><img src=\"/education/img/guides/14-tower-podium-scissor-boom.en.svg\" alt=\"Four drawings. Built from parts (PASMA): a mobile access tower (PASMA Towers for Users) and a podium (PASMA Low-Level Access). Powered (IPAF): a scissor lift and a boom lift, each needing the IPAF operator category for that exact machine.\" width=\"800\" height=\"1310\" loading=\"lazy\" decoding=\"async\"><figcaption>Ask your employer exactly which equipment and category the job needs.</figcaption></figure><p>A mobile access tower is built from parts and gives you a platform to work from. A powered access platform lifts you up using a motor. Two jobs that both involve painting ceilings might use different equipment: a print works might use a scissor lift, a maintenance team a tower, and another team a podium for lower work.</p><table><thead><tr><th>Equipment on the job</th><th>Course to ask about</th></tr></thead><tbody><tr><td>Standard mobile access tower</td><td>PASMA Towers for Users</td></tr><tr><td>Low-level unit, such as a podium</td><td>PASMA Low-Level Access</td></tr><tr><td>Linked or cantilever tower</td><td>The right specialist PASMA course, its entry requirements and category</td></tr><tr><td>Powered scissor lift or boom lift</td><td>The IPAF operator category for that exact machine</td></tr><tr><td>Managing MEWP use rather than operating</td><td>Ask your employer about manager or supervisor training</td></tr></tbody></table><p><strong>Where it applies:</strong> in Great Britain, an employer's safety duties are separate from any training scheme. See HSE's guidance on <a href=\"https://www.hse.gov.uk/construction/safetytopics/scaffold.htm\">tower scaffolds</a> and on <a href=\"https://www.hse.gov.uk/construction/safetytopics/mewp.htm\">MEWPs</a>. In Northern Ireland, check <a href=\"https://www.hseni.gov.uk/\">HSENI</a> and ask your employer. An employer, client or main contractor may ask for a particular card, but passing a course doesn't cover every safety duty on site.</p><h2>Which PASMA course do I need?</h2><ol><li>Ask your employer what kind of tower you'll use, and whether you'll put it up, inspect it, move it, take it down or just work from it.</li><li>Pick the course: <a href=\"https://pasma.co.uk/training/towers-for-users/\">Towers for Users</a> if you're new to standard mobile towers, <a href=\"https://pasma.co.uk/training/low-level-towers-for-users/\">Low-Level Access</a> for podiums and other low-level units, or the <a href=\"https://pasma.co.uk/training/combined-towers-and-low-level-for-users/\">combined towers and low-level course</a> if you need both.</li><li>Find a nearby approved centre through the course pages. The first course doesn't cover every tower design: linked towers, bridges and other special set-ups may need more training. <a href=\"https://pasma.co.uk/training/linked-towers-for-users/\">Linked Towers for Users</a>, for example, builds on earlier training.</li><li>Ask the centre about the theory and practical parts, any e-learning beforehand, language support, the assessment and cancellations.</li><li>When you pass, you get a PhotoCard and certificate. PASMA's course pages usually list a five-year period, which can vary by region, so check the date and category on yours.</li></ol><h2>Which IPAF category do I need?</h2><p>The <a href=\"https://www.ipaf.org/en/pal-card\">IPAF PAL Card</a> shows you've completed approved training and assessment for a particular category of equipment. It can cover more than MEWPs, and different powered machines need different categories.</p><p>MEWP operator courses have a theory part with a test, then practical training and assessment at an approved centre. In the UK and Ireland you get a digital PAL card through the free ePAL app. Cards normally last five years, subject to local variation.</p><p>Job adverts often mention categories such as 1B, 3A or 3B. Only list the categories you actually hold on your CV. Check the machine against IPAF's current category list on <a href=\"https://www.ipaf.org/en/ipaf-training\">IPAF Training</a>, and ask your employer exactly which category they expect. If you'll supervise powered access rather than operate it, ask whether extra management training applies.</p><p>Employers can check your details and categories on <a href=\"https://www.ipaf.org/en/verify-pal-card\">IPAF Verify PAL Card</a>. They still need to check you can use the actual machine, give you familiarisation and authorisation, and have a current risk assessment.</p><h2>How much does PASMA or IPAF training cost? Compare quotes</h2><p>There's no fixed national price, so get two written quotes for exactly the same course. Ask each centre:</p><ol class=\"checklist\"><li>Are you approved for this exact course and category?</li><li>Is the practical assessment on the machine included?</li><li>What does the price cover: tuition, assessment, card, VAT if it applies, retests and any online part?</li><li>What are the entry requirements, and what help is there with language or reading?</li><li>How do I get the card, check its category and renew it?</li></ol><p>A cheap theory-only course that doesn't include the practical assessment you need could leave you paying twice. Add travel and any unpaid time off work to the total. Don't rely on adverts promising same-day completion; check dates and terms with the approved centre. Our guide to <a href=\"/education/topics/ai-and-tech/compare-quotes-with-chatgpt/\">comparing quotes</a> helps you set them side by side.</p><h2>Example: a job advert that says \"IPAF/PASMA desirable\"</h2><p>This example is made up.</p><p>A job seeker applies for a stadium maintenance job. The advert says \"IPAF/PASMA desirable\", and they've saved up for one course. Instead of booking both, they ask the manager whether the venue uses podiums, towers, scissor lifts, boom lifts or a mix, and what they'd actually be doing. The manager says the first month is ground-level work, tower training may come after induction, and a later shift uses powered platforms.</p><p>So they ask for the employer's training plan and how authorisation works, check the course and category with the training provider, and only book when there's a clear first need. They spend less and only claim training they really have.</p><h2>Before you start any work at height</h2><p>This guide doesn't teach assembly, operation or rescue. Ask your employer:</p><ul><li>How is the work planned?</li><li>How was the equipment chosen, and who checks its condition?</li><li>What supervision and familiarisation will I get?</li><li>What's the rescue plan?</li></ul><p>If any of this is unclear, wait until the person responsible confirms it before you start. Your card is general evidence; it doesn't replace planning for each task.</p><p>Other cards you might need:</p><ul><li>On a construction site: a <a href=\"/education/topics/work-cards/cscs-card-hse-test/\">CSCS card</a>.</li><li>For other plant machines: see <a href=\"/education/topics/work-cards/npors-construction-plant-operator-card/\">which NPORS card you need</a>.</li><li>Forklift training doesn't replace MEWP training: see <a href=\"/education/topics/work-cards/forklift-certificate-new-employer/\">forklift certificates at a new job</a>.</li></ul><p>Not sure whether a role needs a card at all? Read <a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\">does a UK job need a licence?</a></p>",
+      "faqs": [
+        {
+          "q": "Is PASMA the same as IPAF?",
+          "a": "No. PASMA covers mobile towers and IPAF covers powered platforms. The equipment and duties are different."
+        },
+        {
+          "q": "Does my basic PASMA card cover linked towers?",
+          "a": "Not automatically. Check the tower set-up, the entry requirements and the category you were assessed on."
+        },
+        {
+          "q": "Can I use any powered platform with an IPAF card?",
+          "a": "No. Only the categories on your card, and only where the site has authorised you."
+        },
+        {
+          "q": "Do I get a paper IPAF card?",
+          "a": "In the UK and Ireland, IPAF issues digital PAL cards in the ePAL app. Ask your employer how they verify cards, and ask the centre about replacements."
+        },
+        {
+          "q": "Do I need both PASMA and IPAF?",
+          "a": "Only if your job uses both towers and powered platforms. Ask your employer which equipment you'll use first, then book the matching course."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "Compare quotes with AI and check the result"
+        },
+        {
+          "path": "topics/work-cards/cscs-card-hse-test/",
+          "label": "CSCS card and the HS&E test, explained"
+        },
+        {
+          "path": "topics/work-cards/npors-construction-plant-operator-card/",
+          "label": "Which NPORS card do I need for a construction plant job?"
+        },
+        {
+          "path": "topics/work-cards/forklift-certificate-new-employer/",
+          "label": "Can you use your forklift certificate at a new job?"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Does this job really need a licence?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "PASMA 定 IPAF？高空工作訓練點揀",
+      "description": "PASMA 定 IPAF？按你會用嘅移動塔架或者升降平台揀啱課程、睇清 IPAF 類別，同埋俾錢前要問培訓中心乜。",
+      "h1": "PASMA 定 IPAF？高空工作訓練點揀",
+      "lead": "PASMA 訓練係用移動式工作塔架（mobile access tower）。IPAF 操作員訓練係用動力升降設備，例如剪式升降台同臂式升降台（mobile elevating work platforms，MEWP）。兩者唔可以互換，亦冇一張係通用嘅高空工作牌。你需要邊個，要睇你實際用嘅設備、你嘅職位同僱主要求。",
+      "body_html": "<p>先睇 <a href=\"https://pasma.co.uk/training/towers-for-users/\">PASMA Towers for Users</a> 同 <a href=\"https://www.ipaf.org/en/training-courses/mewp-operator-training\">IPAF MEWP Operator Training</a>。本文幫你揀課程，唔係教你點樣做高空工作。受過適當訓練、僱主已經規劃好工作同授權你之後，先好用高空設備。</p><h2>PASMA 同 IPAF 有咩分別？</h2><figure class=\"guide-fig\"><img src=\"/education/img/guides/14-tower-podium-scissor-boom.zh.svg\" alt=\"四幅圖。組件砌成（PASMA）：移動式塔架（PASMA Towers for Users）同矮工作台 podium（PASMA Low-Level Access）。動力升降（IPAF）：剪式升降台同臂式升降台，要考對應嗰部機嘅 IPAF 操作員類別。\" width=\"800\" height=\"1270\" loading=\"lazy\" decoding=\"async\"><figcaption>問清楚僱主份工用邊種設備、要邊個類別。</figcaption></figure><p>移動式工作塔架係用組件砌出嚟，俾你企喺上面做嘢；動力升降平台就用摩打將你升高。兩份同樣要油天花嘅工，用嘅設備可以唔同：印刷廠可能用剪式升降台，維修隊用塔架，另一隊做矮位工作就用 podium（矮工作台）。</p><table><thead><tr><th>工作用嘅設備</th><th>要問嘅課程</th></tr></thead><tbody><tr><td>標準移動式塔架</td><td>PASMA Towers for Users</td></tr><tr><td>矮工作台，例如 podium</td><td>PASMA Low-Level Access</td></tr><tr><td>連接式或者懸臂式塔架</td><td>合適嘅 PASMA 專項課程、入讀要求同類別</td></tr><tr><td>動力剪式或者臂式升降台</td><td>對應嗰部機嘅 IPAF 操作員類別</td></tr><tr><td>管理 MEWP 使用而唔係親自操作</td><td>問僱主管理或者監督訓練</td></tr></tbody></table><p><strong>適用地區：</strong> 喺大不列顛，僱主嘅安全責任同任何訓練計劃係兩回事。睇 HSE 嘅 <a href=\"https://www.hse.gov.uk/construction/safetytopics/scaffold.htm\">塔式棚架指引</a> 同 <a href=\"https://www.hse.gov.uk/construction/safetytopics/mewp.htm\">MEWP 指引</a>。北愛爾蘭就睇 <a href=\"https://www.hseni.gov.uk/\">HSENI</a>，同問僱主。僱主、客戶或者總承建商可能要求指定嘅卡，但考到課程唔代表工地所有安全責任都處理咗。</p><h2>我要報邊個 PASMA 課程？</h2><ol><li>問僱主你會用邊種塔架，同埋你要搭、檢查、移動、拆，定只係企上去做嘢。</li><li>揀課程：第一次用標準移動塔架就報 <a href=\"https://pasma.co.uk/training/towers-for-users/\">Towers for Users</a>；用 podium 同其他矮工作台就報 <a href=\"https://pasma.co.uk/training/low-level-towers-for-users/\">Low-Level Access</a>；兩樣都要就報 <a href=\"https://pasma.co.uk/training/combined-towers-and-low-level-for-users/\">塔架加矮工作台合併課程</a>。</li><li>經課程頁面搵附近嘅認可中心。第一個課程唔包晒所有塔架設計：連接式塔架、橋接同其他特別配置可能要再受訓。例如 <a href=\"https://pasma.co.uk/training/linked-towers-for-users/\">Linked Towers for Users</a> 係喺之前訓練嘅基礎上再加。</li><li>問中心理論同實習部份、有冇網上預習、語言支援、評核同取消安排。</li><li>合格之後會有 PhotoCard 同證書。PASMA 課程頁面通常列明有效期五年，不同地區可能唔同，以你張卡上嘅日期同類別為準。</li></ol><h2>我要考邊個 IPAF 類別？</h2><p><a href=\"https://www.ipaf.org/en/pal-card\">IPAF PAL Card</a> 證明你完成咗某一類設備嘅認可訓練同評核。佢唔止包 MEWP，唔同動力機器要唔同類別。</p><p>MEWP 操作員課程有理論部份同測驗，之後喺認可中心做實務訓練同評核。喺英國同愛爾蘭，你會經免費嘅 ePAL App 攞到電子 PAL 卡。卡一般有效五年，個別地區可能唔同。</p><p>招聘廣告成日提到 1B、3A 或者 3B 呢啲類別。CV 上淨係寫你真正持有嘅類別。用 <a href=\"https://www.ipaf.org/en/ipaf-training\">IPAF Training</a> 上最新嘅類別清單核對部機，再問僱主佢哋要邊個類別。如果你係監督而唔係操作動力升降設備，問清楚使唔使額外管理訓練。</p><p>僱主可以喺 <a href=\"https://www.ipaf.org/en/verify-pal-card\">IPAF Verify PAL Card</a> 查你嘅資料同類別。佢哋仍然要確認你識用嗰部機、俾你熟習同授權，同埋有最新嘅風險評估。</p><h2>PASMA 或 IPAF 課程要幾錢？比較報價</h2><p>冇全國統一價，所以要攞兩份同一課程嘅書面報價。問每間中心：</p><ol class=\"checklist\"><li>係咪獲批辦呢個課程同類別？</li><li>包唔包用部機做實務評核？</li><li>價錢包乜：學費、評核、卡、適用嘅 VAT、重考同網上部份？</li><li>入讀要求係乜？語言或者閱讀上有冇支援？</li><li>點樣攞卡、核對類別同續期？</li></ol><p>平嘅純理論課程如果唔包你需要嘅實務評核，可能要俾兩次錢。總數要加埋交通同請假冇糧嘅時間。唔好靠廣告話即日完成，日期同條款要同認可中心確認。可以用 <a href=\"/education/zh/topics/ai-and-tech/compare-quotes-with-chatgpt/\">比較報價指南</a> 並排比較。</p><h2>例子：招聘廣告寫「IPAF/PASMA desirable」</h2><p>以下例子係虛構嘅。</p><p>一位求職者申請球場維修工作，廣告寫「IPAF/PASMA desirable」，而佢只儲夠錢報一個課程。佢冇兩個都報，而係先問經理場地用 podium、塔架、剪式升降台、臂式升降台，定係混合，同埋佢實際要做乜。經理話第一個月做地面工作，入職訓練之後可能會提供塔架訓練，之後某啲更份先會用動力升降台。</p><p>於是佢要求僱主俾訓練計劃同講清楚授權安排，再同培訓機構核對課程同類別，到真係有需要先報。佢使少咗錢，亦只係講自己真正有嘅訓練。</p><h2>開始任何高空工作之前</h2><p>本文唔教搭建、操作或者救援。問僱主：</p><ul><li>工作點樣規劃？</li><li>設備點樣揀？邊個檢查設備狀況？</li><li>我會有乜監督同熟習安排？</li><li>救援計劃係點？</li></ul><p>有任何唔清楚，等負責人確認咗先開工。你張卡係一般證明，唔可以代替每項工作嘅規劃。</p><p>你可能需要嘅其他卡：</p><ul><li>喺建築地盤：<a href=\"/education/zh/topics/work-cards/cscs-card-hse-test/\">CSCS 卡</a>。</li><li>其他機械：睇 <a href=\"/education/zh/topics/work-cards/npors-construction-plant-operator-card/\">你需要邊張 NPORS 卡</a>。</li><li>鏟車訓練唔可以代替 MEWP 訓練：睇 <a href=\"/education/zh/topics/work-cards/forklift-certificate-new-employer/\">新工作仲認唔認你嘅鏟車證</a>。</li></ul><p>唔肯定份工使唔使卡？睇 <a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\">點樣查一份工使唔使牌照</a>。</p>",
+      "faqs": [
+        {
+          "q": "PASMA 同 IPAF 係咪一樣？",
+          "a": "唔係。PASMA 係移動塔架，IPAF 係動力升降平台，設備同職責都唔同。"
+        },
+        {
+          "q": "基本 PASMA 卡包唔包連接式塔架？",
+          "a": "唔會自動包。要核對塔架配置、入讀要求同你考咗邊個類別。"
+        },
+        {
+          "q": "有 IPAF 卡可唔可以用任何動力升降台？",
+          "a": "唔可以。只可以用你卡上嘅類別，而且要工地授權你。"
+        },
+        {
+          "q": "IPAF 有冇實體卡？",
+          "a": "喺英國同愛爾蘭，IPAF 經 ePAL App 發電子 PAL 卡。問僱主點樣核實，補領就問中心。"
+        },
+        {
+          "q": "PASMA 同 IPAF 使唔使兩個都考？",
+          "a": "只係當你份工兩種設備都會用先需要。先問僱主你會用邊種設備，再報對應嘅課程。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "用 AI 比較報價：計清楚，仲要知有乜未問"
+        },
+        {
+          "path": "topics/work-cards/cscs-card-hse-test/",
+          "label": "CSCS 地盤卡同 HS&E 考試全攻略"
+        },
+        {
+          "path": "topics/work-cards/npors-construction-plant-operator-card/",
+          "label": "NPORS 紅卡定藍卡？地盤機械操作員考證前先做呢幾步"
+        },
+        {
+          "path": "topics/work-cards/forklift-certificate-new-employer/",
+          "label": "轉工之後，舊鏟車證書仲用唔用得？"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "呢份工真係要牌照？"
+        }
+      ]
+    }
+  }
+}

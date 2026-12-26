@@ -186,3 +186,25 @@ test("a tester link that's wrong, expired or full is refused on every call: no r
     assert.equal((await call("GET", "/v1/me", { auth: t })).body.courses.b1, undefined);
   }
 });
+
+test("a test press that arrives without the tester link (or the other way round) is refused: never becomes real", async () => {
+  const { env, call } = mk(), A = (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
+  await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "free_places", places: 1 } } });
+  await call("POST", "/v1/enrol", { auth: await token("fill-tm", "fill-tm@example.com"), json: { course: "b1" } }); // places gone, so "email me" is allowed
+  await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "free_places", places: 2 } } });
+  const t = await token("tm1", "tm1@example.com");
+  for (const [m, p, json, headers] of [
+    ["POST", "/v1/notify", { course: "b1", lang: "en", test: true }, {}],
+    ["GET", "/v1/notify?course=b1&test=1", undefined, {}],
+    ["DELETE", "/v1/notify?course=b1&test=1", undefined, {}],
+    ["POST", "/v1/enrol", { course: "b1", want: "free_places", test: true }, {}],
+    ["POST", "/v1/notify", { course: "b1", lang: "en", test: false }, { "x-jaemi-tester": TOK }],
+    ["POST", "/v1/enrol", { course: "b1", want: "free_places", test: false }, { "x-jaemi-tester": TOK }]]) {
+    const r = await call(m, p, { auth: t, json, headers });
+    assert.equal(r.status, 409, `${m} ${p} ${JSON.stringify(json)}: ${JSON.stringify(r.body)}`); assert.equal(r.body.error, "test_mode_changed");
+  }
+  const l = (await A("GET", "/v1/admin/notify?course=b1")).body; assert.equal(l.count + l.test_count, 0, "nothing written");
+  assert.equal((await call("GET", "/v1/offer/b1")).body.places_left, 1, "no place used");
+  // the matching pair still works
+  assert.equal((await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", want: "free_places", test: false } })).status, 200);
+});

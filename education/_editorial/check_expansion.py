@@ -7,13 +7,13 @@ from urllib.parse import urlsplit,parse_qs
 from expansion import ROOT,HERE,DATA,frozen_registry,load_topics,read,topic_path,url_for,validate_topic,validate_corpus,render,TOKEN,plain
 baseline,plan=frozen_registry();topics=load_topics();claims=read(DATA/'claims.json')['claims'];validate_corpus(topics,plan,claims)
 planned={(a['category'],a['slug'])for a in plan['articles']};assert {(a['category'],a['slug'])for a in topics}==planned
-assert len({a['intent'].casefold().strip()for a in topics})==77
-counts={c:baseline['category_counts'][c]+sum(a['category']==c for a in topics)for c in plan['categories']};assert counts=={'settling-in-the-uk':14,'driving':16,'work-cards':16,'english-tests':16,'ai-and-tech':21,'school-and-family':15,'career-change':22} and sum(counts.values())==120
-urls={u for a in plan['articles']for u in a['urls']};assert len(urls)==154
-actual_sitemap=set(re.findall('<loc>(.*?)</loc>',(ROOT/'education/sitemap.xml').read_text()));assert actual_sitemap==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|urls and len([u for u in actual_sitemap if u.startswith('https://jaemispace.com/education/')])==262
+assert len({a['intent'].casefold().strip()for a in topics})==112
+counts={c:baseline['category_counts'][c]+sum(a['category']==c for a in topics)for c in plan['categories']};assert counts=={'settling-in-the-uk':19,'driving':21,'work-cards':21,'english-tests':21,'ai-and-tech':26,'school-and-family':20,'career-change':27} and sum(counts.values())==155
+urls={u for a in plan['articles']for u in a['urls']};assert len(urls)==224
+actual_sitemap=set(re.findall('<loc>(.*?)</loc>',(ROOT/'education/sitemap.xml').read_text()));assert actual_sitemap==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|urls and len([u for u in actual_sitemap if u.startswith('https://jaemispace.com/education/')])==332
 sitemap_tree=ET.parse(ROOT/'education/sitemap.xml');ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
 xml_rows={row.find('s:loc',ns).text:row for row in sitemap_tree.getroot().findall('s:url',ns)}
-assert len(sitemap_tree.getroot().findall('s:url',ns))==266 and set(xml_rows)==actual_sitemap and len(xml_rows)==266,'XML sitemap scope/namespace mismatch'
+assert len(sitemap_tree.getroot().findall('s:url',ns))==336 and set(xml_rows)==actual_sitemap and len(xml_rows)==336,'XML sitemap scope/namespace mismatch'
 for topic in topics:
  expected_alternates={'en':url_for(topic_path(topic,'en')),'zh-HK':url_for(topic_path(topic,'zh')),'x-default':url_for(topic_path(topic,'en'))}
  for lang in ['en','zh']:
@@ -57,7 +57,7 @@ for a in topics:
   actual_related=s.split('<h2 id="related">',1)[1].split('<h2 id="faq">',1)[0]
   expected_related=['/education/'+('zh/'if lang=='zh'else'')+r['path']for r in a['locales'][lang]['related']]
   assert hrefs(actual_related)==expected_related,'Source/rendered related href mismatch'
-  outlinks={html.unescape(u).split('#')[0].split('?')[0]for u in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"]+)"',teaching)if'/topics/'in u}
+  outlinks={html.unescape(u).split('#')[0].split('?')[0]for u in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"]+)"',teaching+s.split('<h2 id="faq">',1)[1].split('</section>',1)[0])if re.search(r'/topics/[^/]+/[^/]+/',u)}
   outlinks={u for u in outlinks if u.removeprefix('https://jaemispace.com')!=url.removeprefix('https://jaemispace.com')}
   assert len(outlinks)>=3,'Rendered body lost teaching links'
   assert all(('/zh/'in u if lang=='zh'else'/zh/'not in u)for u in outlinks),'Rendered body teaching link has wrong locale'
@@ -85,7 +85,7 @@ for lang in ['en','zh']:
   assert cards and all(m.start()<cta for m in cards),'Guide cards appear after promotion: '+path
   if tail=='career-change/':
    groups=read(DATA/'career-groups.json');assert [g['id']for g in groups]==['application','industry','pay']
-   assert len({slug for g in groups for slug in g['slugs']})==22
+   assert len({slug for g in groups for slug in g['slugs']})==27
    visible=[]
    for g in groups:
     block=re.search(r'<section data-career-group="'+g['id']+r'">(.*?)</section>',main,re.S);assert block,'Missing career task group'
@@ -101,7 +101,7 @@ for lang in ['en','zh']:
 
 # Global search result cards and its literal data index must remain aligned and complete.
 for lang in ['en','zh']:
- p=ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/index.html');s=p.read_text();m=re.search(r'\bI=(\[.*?\])(?=,cs=)',s,re.S);assert m;records=json.loads(m[1]);assert len(records)==121 and sum(r.get('tool')=='grammar-school-finder' for r in records)==1,'Search index must contain all96articleintents plus the Grammar School Finder tool'
+ p=ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/index.html');s=p.read_text();m=re.search(r'\bI=(\[.*?\])(?=,cs=)',s,re.S);assert m;records=json.loads(m[1]);assert len(records)==156 and sum(r.get('tool')=='grammar-school-finder' for r in records)==1,'Search index must contain all96articleintents plus the Grammar School Finder tool'
  assert all(any(a['slug'].replace('-',' ')in r['q']for r in records)for a in topics)
  assert not re.search(r'\d+\s*(?:free )?guides|\d+\s*篇',plain(re.sub(r'<(script|style)\b.*?</\1>','',s,flags=re.S))) and 'data-last-updated=' not in s,'Hub must not show a guide count or a hub-wide update date'
-print('EXPANSION GATES OK: exact108+154=262URLs;240articlepages/120intents;7categories>=10;author/claim/locale/schema/2hubinlinks+3bodyoutlinks/search/llms')
+print('EXPANSION GATES OK: exact108+224=332URLs;310articlepages/155intents;7categories>=10;author/claim/locale/schema/2hubinlinks+3bodyoutlinks/search/llms')

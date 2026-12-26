@@ -1,0 +1,136 @@
+{
+  "id": "used-ev-battery-and-charging-check",
+  "category": "driving",
+  "slug": "used-ev-battery-and-charging-check",
+  "intent": "Buying a used electric car: battery and charging checks",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Buying a used EV? Check battery health, warranty, connectors and charging costs before you pay. Includes a range calculation and three cost scenarios.",
+  "modified": "2026-12-26",
+  "published": "2026-12-26",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "used-ev-battery-and-char-s1",
+      "title": "Energy Saving Trust guide to buying a used electric car",
+      "url": "https://energysavingtrust.org.uk/advice/buying-a-second-hand-electric-car-or-van/",
+      "authority": "energysavingtrust.org.uk",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    },
+    {
+      "id": "used-ev-battery-and-char-s2",
+      "title": "Public Charge Point Regulations 2023 guidance",
+      "url": "https://www.gov.uk/government/publications/the-public-charge-point-regulations-2023-guidance/public-charge-point-regulations-2023-guidance",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-24",
+      "locator": "Linked in the approved 24 Dec 2026 draft text"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Buying a used electric car: battery and charging checks | Jaemi",
+      "description": "Buying a used EV? Check battery health, warranty, connectors and charging costs before you pay. Includes a range calculation and three cost scenarios.",
+      "h1": "Buying a used electric car: battery and charging checks",
+      "lead": "Don't buy a used electric car just because the dashboard shows a big range. Find out the exact model and battery, ask for a recent battery health report and the warranty details, check the car works with the chargers you'll use, and work out what charging will cost you. A cheap EV is only a bargain if it fits your normal journeys.",
+      "body_html": "<p>This guide is written for buyers in the UK.</p><h2>Start with how you actually drive</h2><p>Before you look at prices, write down one normal week:</p><ul><li>miles driven each day, and days the car sits unused</li><li>where the car will park overnight</li><li>any regular long trips</li><li>whether everyone, plus car seats and luggage, will fit</li><li>where you'll charge: your own driveway, at work (if allowed) or at public chargers</li></ul><p>Someone who drives 20 miles a day and can charge at home needs something very different from someone in a flat who drives 90 miles a day and relies on public chargers near home or work. Choose the car for your hardest regular trip, not your easiest day.</p><h2>Which battery does this car have?</h2><p>Cars with the same name can have different batteries and charging limits depending on the year and trim. Ask the seller for:</p><ul><li>the model year and battery version</li><li>the original and current usable battery capacity, if they know it</li><li>the maximum AC and DC charging speeds</li><li>which connectors the car uses</li></ul><p>The V5C doesn't tell you the battery details. Use the manufacturer's specifications for the exact vehicle (its VIN) if anything doesn't match.</p><p>The <a href=\"https://energysavingtrust.org.uk/advice/buying-a-second-hand-electric-car-or-van/\">Energy Saving Trust guide to buying a used electric car</a> suggests checking battery size, charging speed and whether the battery is leased. Some older models came with a separate battery lease, so the price of the car may not include the battery. Ask for written proof that the battery is owned outright, or for the lease terms, before you pay.</p><h2>How do I check the battery health of a used EV?</h2><p>Three numbers are easy to mix up:</p><table><thead><tr><th>What you see</th><th>What it means</th></tr></thead><tbody><tr><td>Battery capacity (for example 60 kWh)</td><td>The battery's rated size. The usable amount is smaller, because the car keeps some in reserve.</td></tr><tr><td>State of health (SOH)</td><td>An estimate of how the battery compares with its reference capacity. Different testing methods can give different results.</td></tr><tr><td>Range on the dashboard</td><td>A guess based on recent driving, speed, weather, temperature and settings.</td></tr></tbody></table><p>A screenshot of 100% charge isn't a battery health certificate. Ask for a recent report from the manufacturer or a qualified independent tester, showing the date, the vehicle's identity, the testing method, the health result and an explanation of any fault codes.</p><p>Then ask about the manufacturer's battery warranty:</p><ul><li>Is it still running? Until what date and mileage?</li><li>What health level triggers a claim?</li><li>What's excluded, and are there conditions?</li><li>Does it transfer to you?</li><li>What actually happens if the battery drops below the threshold?</li></ul><p>A warranty in an advert doesn't mean every battery fault or loss of range is covered. Check the official warranty documents for this exact car.</p><p>Only a qualified professional should open or work on the high-voltage battery. If the seller can't show what condition it's in, ask for a professional inspection or look at another car.</p><h2>How far will it really go? A worked example</h2><p>This example uses made-up numbers.</p><p>Imagine a car with 45 kWh of usable battery that does 3 miles per kWh on your route.</p><ol><li>Full to empty: 45 × 3 = about 135 miles. That's a ceiling, not something to aim for.</li><li>A cautious planning window from 80% down to 20% uses 27 kWh: about 81 miles.</li><li>On a cold day at 2.5 miles per kWh, the same window gives about 67.5 miles.</li></ol><p>These are sums to show the method, not real ranges or charging rules. Follow the owner's manual on everyday charging and keep a sensible reserve. Our <a href=\"/education/topics/driving/winter-car-safety-checklist/\">winter car checks</a> help for cold-weather trips.</p><p>If you drive 40 miles a day, work out where and when you'd top up before you make an offer. If you regularly drive 180 miles, plan stops using the car's real charging curve and chargers that work with it, with a backup option. Don't assume the car will keep up the top charging speed in the brochure for the whole stop.</p><h2>Will it work with my chargers?</h2><figure class=\"guide-fig\"><img src=\"/education/img/guides/10-charging-connectors.en.svg\" alt=\"Drawing of a Type 2 connector, often used for home and destination AC charging, next to a question mark for rapid DC, because older cars can use a different rapid DC connector. A checklist covers the car&#x27;s charging port, the cables that come with it, what local and route chargers offer, and the car&#x27;s AC limit and DC speed.\" width=\"800\" height=\"1147\" loading=\"lazy\" decoding=\"async\"><figcaption>Check the exact car and cable. A powerful charger won't always deliver its full speed.</figcaption></figure><p>Home and destination AC charging often uses a Type 2 connection, but check the exact car and cable. Older cars can use a different rapid DC connector. Confirm what the car's charging port takes, and what your local chargers and the ones on your routes offer.</p><p>A powerful charger won't always deliver its full speed. The car, battery temperature, how full the battery is and the site itself can all slow it down.</p><p>Ask the seller:</p><ul><li>What cables come with the car, and what condition are they in?</li><li>What's the car's onboard AC limit and its DC charging speed?</li><li>Can I see this car charging (not a different one)?</li></ul><p><strong>Charging at home:</strong> if you want a home charge point, ask a qualified installer to check your parking and electricity supply and give you a written quote. If you rent or share parking, get permission from the landlord, freeholder or site owner first. A cable trailing across a public pavement may not be legal or safe. Check your own electricity tariff and meter rather than an advertised off-peak price that may come with conditions. If you're changing supplier anyway, see <a href=\"/education/topics/settling-in-the-uk/energy-bill-moving-home/\">setting up gas and electricity</a>.</p><h2>How much will charging cost each month?</h2><p>Use two sums:</p><ul><li>Energy the car uses = miles ÷ miles per kWh</li><li>Cost = energy you buy × your price per kWh</li></ul><p>You buy a bit more electricity than ends up in the battery, because some is lost while charging. Use your real bills, or allow a margin.</p><p>Made-up example: 600 miles a month at 3 miles per kWh means the car uses 200 kWh. We've assumed you buy 220 kWh to allow for losses.</p><table><thead><tr><th>How you charge (made-up prices)</th><th>Sum</th><th>Monthly energy cost</th></tr></thead><tbody><tr><td>All at home at 25p/kWh</td><td>220 × £0.25</td><td>£55</td></tr><tr><td>All public at 65p/kWh</td><td>220 × £0.65</td><td>£143</td></tr><tr><td>150 kWh at home + 70 kWh public</td><td>£37.50 + £45.50</td><td>£83</td></tr></tbody></table><p>These prices are invented to show the comparison, not market averages. Also add parking or overstay fees, a home charger, any new standing charges or subscriptions, insurance and servicing, and compare the whole year rather than only electricity. Get an insurance quote early: see <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">how car insurance works</a>.</p><p>The <a href=\"https://www.gov.uk/government/publications/the-public-charge-point-regulations-2023-guidance/public-charge-point-regulations-2023-guidance\">Public Charge Point Regulations 2023 guidance</a> explains how prices must be shown. Contactless payment is required on certain charge points, but not every older one, so check the operator's terms before you travel. Pay through the operator's official app or website rather than scanning a QR sticker you can't verify.</p><h2>What else to check on the test drive</h2><p>Do the usual used car checks too:</p><ul><li>documents, history and any outstanding recalls</li><li>tyres, brakes and lights</li><li>a properly insured test drive</li><li>heating, demisting and controls</li><li>the charging equipment, both keys and the service history</li><li>that the previous owner's access to the car's app and connected services can be removed</li></ul><p>Ask a qualified professional to look at any visible damage or battery warnings. For the paperwork, read <a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">buying your first car</a> and <a href=\"/education/topics/driving/read-a-used-car-mot-history/\">how to read a used car's MOT history</a>. A pass on the MOT doesn't tell you how healthy the battery is or whether the car suits your commute.</p><h2>Message to send the seller</h2><blockquote><p>Please confirm the exact trim and battery variant, current usable battery capacity or recent diagnostic health report if available, remaining manufacturer battery warranty and transfer conditions, AC/DC charging limits and connectors, whether the battery is owned outright, and which charging cables come with the car. Can I see the actual vehicle charging and arrange an independent inspection?</p></blockquote><h2>Example: the cheaper car isn't always cheaper</h2><p>This example is made up.</p><p>A household compares two cars. Car A costs £9,000 but uses a connector the chargers at their workplace don't support. Car B costs £10,000, works with the charger they already use, and has a documented warranty that transfers to them. They work out a year of public charging for Car A and ask both sellers for battery evidence. A lower price stops looking good if it means years of expensive or awkward charging. They hold off paying until an inspection and a charging test confirm the car fits.</p><h2>Checklist before you pay a deposit</h2><ol class=\"checklist\"><li>Exact model, battery size, VIN, and proof the battery is owned (or the lease terms)</li><li>Recent battery health report, warranty threshold, end date and mileage limit</li><li>Home, work and public chargers that fit the car, the right cables, and a backup option</li><li>A cautious range for winter and long trips</li><li>Full monthly cost using your real tariff, not advertised averages</li><li>Insurance quote, usual used car checks, MOT and a qualified inspection</li><li>Purchase terms in writing</li></ol><h2>Useful English</h2><ul><li>\"Is the battery owned or leased?\"</li><li>\"May I see a recent battery health report?\"</li><li>\"What is the maximum AC and DC charging rate?\"</li><li>\"Is the battery warranty transferable?\"</li></ul>",
+      "faqs": [
+        {
+          "q": "Does a car showing 100% mean the battery is healthy?",
+          "a": "No. Charge level tells you how full the battery is, not how much it has worn. You need a state of health report."
+        },
+        {
+          "q": "Does a valid MOT cover the EV battery?",
+          "a": "No. Get separate evidence of battery health."
+        },
+        {
+          "q": "Are used EVs always cheaper to run than petrol cars?",
+          "a": "Not always. It depends on where you charge, your tariff, insurance and other running costs. Run the monthly sums above with your own figures."
+        },
+        {
+          "q": "Can I fit a charger if I rent or have shared parking?",
+          "a": "Only with permission, and only if the supply and parking make it possible. Ask the landlord or site owner and a qualified installer before you buy."
+        },
+        {
+          "q": "Which battery does this car have?",
+          "a": "Cars with the same name can have different batteries and charging limits depending on the year and trim. The V5C doesn't tell you the battery details. Use the manufacturer's specifications for the exact vehicle (its VIN) if anything doesn't match."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/winter-car-safety-checklist/",
+          "label": "Winter car checks: a safer 10-minute routine"
+        },
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "Moving home: set up gas and electricity"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Buying a first car: tax, insurance and the V5C"
+        },
+        {
+          "path": "topics/driving/read-a-used-car-mot-history/",
+          "label": "Read a used car’s MOT history before you pay"
+        }
+      ]
+    },
+    "zh": {
+      "title": "買二手電動車：電池同充電點樣查？",
+      "description": "買二手電動車唔好淨係睇續航里數。先查電池健康報告、保養、插頭同充電速度，再用自己嘅電費計清楚每月成本。",
+      "h1": "買二手電動車：電池同充電點樣查？",
+      "lead": "唔好因為儀錶板顯示續航好遠就買二手電動車。先搞清楚確實型號同電池版本，問賣家攞近期電池健康報告同保養資料，睇吓架車同你會用嘅充電器夾唔夾，再計清楚充電要使幾多錢。平價電動車要啱你平時嘅行程，先至真係抵。",
+      "body_html": "<p>呢篇係寫畀喺英國買車嘅人。</p><h2>由你平時點用車開始</h2><p>睇價錢之前，先寫低平常一個星期：</p><ul><li>每日行幾多英里，邊幾日架車唔使用</li><li>夜晚泊喺邊</li><li>有冇固定長途</li><li>全家人、安全座椅同行李坐唔坐得落</li><li>喺邊度充電：自己車位、公司（如果准）定公共充電樁</li></ul><p>每日行20英里而屋企可以充電，同住大廈、每日行90英里、要靠屋企或公司附近公共充電嘅人，需要好唔同。揀車要遷就你最難搞嘅固定行程，唔係最輕鬆嗰日。</p><h2>架車用緊邊款電池？</h2><p>同一個名嘅車，唔同年份同版本可以有唔同電池同充電上限。問賣家：</p><ul><li>年份同電池版本</li><li>原本同而家嘅可用電池容量（如果知）</li><li>最高 AC 同 DC 充電速度</li><li>用邊種插頭</li></ul><p>V5C 唔會寫電池資料。資料對唔上，就用車架號碼（VIN）查原廠規格。</p><p><a href=\"https://energysavingtrust.org.uk/advice/buying-a-second-hand-electric-car-or-van/\">Energy Saving Trust 二手電動車指南</a> 建議查電池大小、充電速度，同埋電池係咪租用。有啲舊款車嘅電池係另外租嘅，車價未必包電池。俾錢前要攞書面證明電池係完全擁有，或者睇清楚租約條款。</p><h2>點樣查二手電動車電池健康？</h2><p>三個數字好容易搞亂：</p><table><thead><tr><th>你見到嘅</th><th>意思</th></tr></thead><tbody><tr><td>電池容量（例如 60 kWh）</td><td>電池標稱大小；實際可用嘅會少啲，因為車會預留一部份。</td></tr><tr><td>電池健康度（state of health，SOH）</td><td>估計電池而家同參考容量比較係點；唔同測試方法結果可能唔同。</td></tr><tr><td>儀錶板顯示續航</td><td>按最近駕駛、車速、天氣、溫度同設定估出嚟嘅數。</td></tr></tbody></table><p>100%電嘅截圖唔係電池健康證明。要求原廠或者合資格獨立測試員嘅近期報告，上面要有日期、車輛身份、測試方法、健康度結果，同埋任何故障碼嘅解釋。</p><p>跟住問原廠電池保養：</p><ul><li>仲有冇效？到幾時、幾多英里？</li><li>電池健康跌到幾多先可以索償？</li><li>有乜唔包、有乜條件？</li><li>可唔可以轉俾你？</li><li>跌穿門檻之後實際會點處理？</li></ul><p>廣告寫有保養，唔代表所有電池毛病或者續航下降都包。要睇呢架車嘅正式保養文件。</p><p>高壓電池只可以由合資格專業人士打開或者維修。賣家證明唔到電池狀況，就要求專業檢查，或者睇過第二架。</p><h2>實際行到幾遠？計數例子</h2><p>以下數字係虛構嘅。</p><p>假設一架車有 45 kWh 可用電池，喺你條路線每 kWh 行3英里。</p><ol><li>滿電行到零：45 × 3 ＝ 大約135英里。呢個係上限，唔係目標。</li><li>保守啲用 80% 到 20% 計劃，即係 27 kWh：大約81英里。</li><li>凍天如果每 kWh 只行2.5英里，同一段就大約67.5英里。</li></ol><p>以上只係示範計法，唔係任何車嘅真實續航或者充電守則。日常充電跟車主手冊，保留合理餘量。凍天出車可以參考 <a href=\"/education/zh/topics/driving/winter-car-safety-checklist/\">冬天行車安全檢查</a>。</p><p>如果每日來回40英里，出價前就計好喺邊同幾時補電。如果經常行180英里，就用架車真實充電曲線同兼容嘅充電站計劃停站，再預一個後備。唔好假設宣傳冊上嘅最高充電速度可以一路維持。</p><h2>同我用開嘅充電器夾唔夾？</h2><figure class=\"guide-fig\"><img src=\"/education/img/guides/10-charging-connectors.zh.svg\" alt=\"Type 2 插頭示意圖（屋企同目的地 AC 充電好多時用），旁邊係 DC 快充問號，因為舊車嘅 DC 快充插頭可能唔同。清單：架車充電口、跟車電線、附近同沿途充電樁、車載 AC 上限同 DC 充電速度。\" width=\"800\" height=\"987\" loading=\"lazy\" decoding=\"async\"><figcaption>要核對確實車款同電線。大功率充電樁唔一定充到足速。</figcaption></figure><p>屋企同目的地嘅 AC 充電好多時用 Type 2 插頭，但要核對確實車款同電線。舊車嘅 DC 快充插頭可能唔同。確認架車充電口支援乜，同埋你附近同沿途嘅充電樁提供乜。</p><p>大功率充電樁唔一定充到足速。架車本身、電池溫度、電量同站點狀況都可以拖慢速度。</p><p>問賣家：</p><ul><li>跟車有咩電線？狀態點？</li><li>車載 AC 上限同 DC 充電速度係幾多？</li><li>可唔可以睇吓呢架車（唔係另一架）實際充電？</li></ul><p><strong>喺屋企充電：</strong> 想裝家用充電器，就搵合資格安裝師傅實地睇車位同供電，攞書面報價。租屋或者共用車位，要先攞業主、永久業權人（freeholder）或者管理方批准。電線拖過公眾行人路未必合法亦未必安全。睇返自己嘅電費合約同電錶，唔好靠廣告上有條件嘅離峰價。如果本身都要轉電力公司，可以睇 <a href=\"/education/zh/topics/settling-in-the-uk/energy-bill-moving-home/\">搬屋開通煤氣同電力</a>。</p><h2>每月充電費點計？</h2><p>兩條數：</p><ul><li>架車用電 ＝ 英里 ÷ 每 kWh 行幾多英里</li><li>費用 ＝ 你買嘅電 × 每 kWh 電價</li></ul><p>充電時會損耗少少，所以你買嘅電會多過入到電池嘅電。用真實帳單，或者預留多少。</p><p>虛構例子：每月600英里、每 kWh 3英里，即架車用 200 kWh。假設計埋損耗要買 220 kWh。</p><table><thead><tr><th>充電方式（虛構價錢）</th><th>計法</th><th>每月電費</th></tr></thead><tbody><tr><td>全部喺屋企，25p/kWh</td><td>220 × £0.25</td><td>£55</td></tr><tr><td>全部用公共充電，65p/kWh</td><td>220 × £0.65</td><td>£143</td></tr><tr><td>屋企 150 kWh ＋ 公共 70 kWh</td><td>£37.50 ＋ £45.50</td><td>£83</td></tr></tbody></table><p>以上價錢只係用嚟比較，唔係市場平均。另外要計泊車或者超時費、家用充電器、新增嘅固定費或者訂閱、保險同保養，用全年總數比較，唔好淨係睇電費。保險報價要早啲攞，可以睇 <a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">汽車保險點運作</a>。</p><p><a href=\"https://www.gov.uk/government/publications/the-public-charge-point-regulations-2023-guidance/public-charge-point-regulations-2023-guidance\">Public Charge Point Regulations 2023 指引</a> 講解價錢要點樣顯示。部份充電樁規定要接受拍卡（contactless），但唔係每個舊款都要，出發前睇營運商條款。用營運商官方 App 或網站付款，唔好掃一張你核實唔到嘅 QR 貼紙。</p><h2>試車時仲要查乜？</h2><p>一般二手車檢查都要做：</p><ul><li>文件、歷史紀錄同未處理嘅召回</li><li>車胎、煞車同車燈</li><li>有適當保險嘅試車</li><li>暖氣、除霧同各個控制</li><li>充電設備、兩條車匙同保養紀錄</li><li>前車主喺車輛 App 同連線服務嘅權限可以移除</li></ul><p>見到明顯損傷或者電池警告，就搵合資格專業人士睇。文件方面可以睇 <a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">買第一架車</a> 同 <a href=\"/education/zh/topics/driving/read-a-used-car-mot-history/\">點樣睇二手車 MOT 紀錄</a>。MOT 合格唔代表電池健康，亦唔代表啱你返工用。</p><h2>問賣家嘅英文訊息（可複製）</h2><blockquote><p>Please confirm the exact trim and battery variant, current usable battery capacity or recent diagnostic health report if available, remaining manufacturer battery warranty and transfer conditions, AC/DC charging limits and connectors, whether the battery is owned outright, and which charging cables come with the car. Can I see the actual vehicle charging and arrange an independent inspection?</p></blockquote><h2>例子：平啲嗰架未必真係平</h2><p>以下例子係虛構嘅。</p><p>一家人比較兩架車。A車 £9,000，但用嘅插頭公司充電樁唔支援。B車 £10,000，夾佢哋本身用開嘅充電器，仲有文件證明保養可以轉名。佢哋計咗A車一年嘅公共充電費，再向兩個賣家攞電池證據。如果平咗嗰筆錢要換嚟幾年又貴又麻煩嘅充電，就唔再抵。佢哋等檢查同充電測試確認架車啱用，先俾錢。</p><h2>落訂前清單</h2><ol class=\"checklist\"><li>確實型號、電池大小、VIN，同電池擁有權證明（或者租約條款）</li><li>近期電池健康報告、保養門檻、到期日同里數上限</li><li>屋企、公司同公共充電都夾，電線啱，有後備選擇</li><li>保守計算冬天同長途續航</li><li>用真實電價計每月總開支，唔用廣告平均數</li><li>保險報價、一般二手車檢查、MOT 同合資格檢查</li><li>書面買賣條款</li></ol><h2>實用英文</h2><ul><li>\"Is the battery owned or leased?\"（電池係買斷定租嘅？）</li><li>\"May I see a recent battery health report?\"（可唔可以睇近期電池健康報告？）</li><li>\"What is the maximum AC and DC charging rate?\"（AC 同 DC 最高充電速度係幾多？）</li><li>\"Is the battery warranty transferable?\"（電池保養可唔可以轉名？）</li></ul>",
+      "faqs": [
+        {
+          "q": "顯示100%電即係電池好健康？",
+          "a": "唔係。電量話你知電池幾滿，唔係損耗咗幾多；要睇電池健康度報告。"
+        },
+        {
+          "q": "MOT 有效即係電池冇問題？",
+          "a": "唔係。電池健康要另外攞證據。"
+        },
+        {
+          "q": "二手電動車一定慳過汽油車？",
+          "a": "唔一定。要睇你喺邊充電、電價、保險同其他開支。用上面條數代入自己嘅數字計吓。"
+        },
+        {
+          "q": "租屋或者共用車位可唔可以裝充電器？",
+          "a": "要有批准，而且供電同車位條件許可先得。買車前先問業主或者管理方，同合資格安裝師傅。"
+        },
+        {
+          "q": "架車用緊邊款電池？",
+          "a": "同一個名嘅車，唔同年份同版本可以有唔同電池同充電上限。V5C 唔會寫電池資料。資料對唔上，就用車架號碼（VIN）查原廠規格。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/winter-car-safety-checklist/",
+          "label": "冬天出車前 10 分鐘自查：車胎、車燈、視野"
+        },
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "搬屋點開煤氣電力戶口？唔好幫上一手住客交費"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "第一次買二手車：過戶、車稅、保險點做"
+        },
+        {
+          "path": "topics/driving/read-a-used-car-mot-history/",
+          "label": "買二手車前，點樣睇 MOT 紀錄"
+        }
+      ]
+    }
+  }
+}

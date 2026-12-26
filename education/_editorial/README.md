@@ -1,5 +1,9 @@
 # Education editorial source and read-only API
 
+## 26 December: 35 more guides
+
+The expansion plan now appends Jamie's v3.0 pack (35 bilingual guides, 70 URLs). Exact totals: 332 Education indexable URLs, 336 sitemap rows, 310 Article pages, 155 intents. See the 26 December note in `EXPANSION-SCHEMA.md` for guide pictures (`education/img/guides/`) and FAQ `a_html`.
+
 ## Current 20 December candidate
 
 The exact current registry contains 186 Education indexable URLs, 164 Article pages and 82 article intents. It preserves the immutable original 108-URL baseline and the original 32-topic expansion, then appends seven named topics. The full sitemap has 190 rows, including four existing member/privacy URLs. Confirm these numbers with the final release gates before publishing. Local generation is not publication, indexing or browser acceptance.

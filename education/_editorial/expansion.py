@@ -1,11 +1,11 @@
-"""Explicit 39-topic/78-page expansion, sourced facts and discoverability. No live operations."""
+"""Explicit 112-topic/224-page expansion (originally 39/78), sourced facts and discoverability. No live operations."""
 from pathlib import Path
 from html.parser import HTMLParser
 import re,json,html,hashlib,datetime
 from urllib.parse import urlencode,urlsplit
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];DATA=HERE/'expansion'
 BASELINE_SHA='c4b956e29c1c2dfee7c59f9e68da1d466ed38213b3233ce1e4e97cd7dc7086ec'
-PLAN_SHA='2a30ca29020a218c5865a01e5f5872f5c1b4f93bcd045ae734588963333cd3e1'
+PLAN_SHA='0858b35678846b6bbcb7894efea8b861326835559928b2543a78adc01e651544'
 ORIGIN='https://jaemispace.com/'
 def read(p):return json.loads(p.read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -23,8 +23,10 @@ def frozen_registry():
  # 23 Dec: Jamie's v2.0 + v2.1 packs, ten bilingual topics (Claude-checked; Jaemi review before merge).
  additions+=[('settling-in-the-uk','check-tenancy-deposit-return'),('settling-in-the-uk','energy-bill-moving-home'),('settling-in-the-uk','find-nhs-dentist-england'),('driving','check-driving-licence-share-code'),('english-tests','trinity-b1-topic-form-five-points'),('settling-in-the-uk','check-payslip-tax-code'),('work-cards','dbs-check-job-basic-standard-enhanced'),('driving','clean-air-zone-check-before-driving'),('school-and-family','school-attendance-term-time-leave'),('school-and-family','understand-school-performance-ofsted-data')]
  additions+=[('driving','winter-car-safety-checklist'),('work-cards','hgv-driver-cpc-start'),('english-tests','ielts-academic-writing-task-one-overview'),('ai-and-tech','write-better-ai-prompts-before-after'),('school-and-family','childcare-funded-hours-nursery-invoice'),('work-cards','taxi-private-hire-driver-licence'),('english-tests','ielts-general-writing-task-one-letters'),('ai-and-tech','redact-personal-data-before-uploading-ai'),('school-and-family','school-send-support-first-meeting'),('career-change','care-worker-first-job-checklist'),('driving','driving-abroad-idp-checklist'),('work-cards','asbestos-awareness-training-limits'),('english-tests','ielts-listening-word-limit-spelling'),('ai-and-tech','ai-spreadsheet-formula-test-three-rows'),('career-change','skills-bootcamp-free-course-check'),('driving','mot-renewal-failed-expired'),('english-tests','ielts-speaking-part-three-reason-example'),('ai-and-tech','password-manager-passkey-first-setup'),('school-and-family','free-school-meals-eligibility-england'),('career-change','return-to-work-after-career-break'),('work-cards','personal-alcohol-licence-hospitality'),('ai-and-tech','compare-ai-assistants-same-task'),('career-change','teaching-assistant-first-job'),('career-change','entry-level-it-support-portfolio')]
+ # 26 Dec: Jamie's v3.0 pack, 35 bilingual guides (fact-checked 26 Dec; publishing approved by Jaemi).
+ additions+=[('settling-in-the-uk','check-workplace-pension-payslip'),('settling-in-the-uk','return-faulty-online-shopping-uk'),('settling-in-the-uk','train-delay-repay-refund'),('settling-in-the-uk','tv-licence-streaming-household'),('settling-in-the-uk','water-bill-meter-moving-home'),('driving','compare-driving-lesson-quotes'),('driving','first-motorway-drive-checklist'),('driving','motorway-breakdown-what-to-do'),('driving','parking-penalty-or-private-charge'),('driving','used-ev-battery-and-charging-check'),('work-cards','electrician-qualification-ecs-card'),('work-cards','food-allergen-training-hospitality'),('work-cards','gas-safe-engineer-training-registration'),('work-cards','pasma-or-ipaf-access-training'),('work-cards','street-works-swqr-card'),('english-tests','ielts-listening-map-directions'),('english-tests','ielts-reading-true-false-not-given'),('english-tests','ielts-writing-task-two-essay-plan'),('english-tests','pte-home-b1-test-practice'),('english-tests','trinity-b1-ask-examiner-questions'),('ai-and-tech','ai-meal-plan-grocery-budget'),('ai-and-tech','audit-app-subscriptions-before-renewal'),('ai-and-tech','back-up-photos-before-phone-upgrade'),('ai-and-tech','phone-live-captions-setup'),('ai-and-tech','shared-family-calendar-conflict-check'),('school-and-family','appeal-school-admission-refusal'),('school-and-family','choose-gcse-options-year-nine'),('school-and-family','reception-primary-school-application'),('school-and-family','school-allergy-healthcare-plan'),('school-and-family','secondary-school-transition-year-seven'),('career-change','adult-functional-skills-english-maths'),('career-change','beginner-aat-bookkeeping-qualification'),('career-change','first-project-support-role'),('career-change','nhs-healthcare-support-worker-first-job'),('career-change','trainee-train-driver-career-route')]
  assert [(a['category'],a['slug'])for a in plan['articles'][32:]]==additions,'Authorised new paths changed'
- assert (plan['expected_topics'],plan['expected_new_urls'],plan['expected_total_urls'],plan['expected_article_pages'])==(77,154,262,240)
+ assert (plan['expected_topics'],plan['expected_new_urls'],plan['expected_total_urls'],plan['expected_article_pages'])==(112,224,332,310)
  return baseline,plan
 def topic_path(a,lang):return 'education/'+('zh/'if lang=='zh'else'')+'topics/'+a['category']+'/'+a['slug']+'/index.html'
 def url_for(path):return ORIGIN+path.removesuffix('index.html')
@@ -43,7 +45,10 @@ class SafeContent(HTMLParser):
  def __init__(self):super().__init__();self.errors=[];self.h2=0;self.ol=0
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
-  if tag not in {'p','a','ul','ol','li','strong','b','em','i','code','pre','section','div','span','h2','h3','table','thead','tbody','tr','th','td','caption','blockquote','dl','dt','dd','br','details','summary'}:self.errors.append('Content tag not permitted: '+tag)
+  if tag not in {'p','a','ul','ol','li','strong','b','em','i','code','pre','section','div','span','h2','h3','table','thead','tbody','tr','th','td','caption','blockquote','dl','dt','dd','br','details','summary','figure','figcaption','img'}:self.errors.append('Content tag not permitted: '+tag)
+  # Guide pictures: local SVG files only, with real alt text and intrinsic size, lazy-loaded inside a guide figure.
+  if tag=='img'and not(re.fullmatch(r'/education/img/guides/[a-z0-9-]+\.(?:en|zh)\.svg',a.get('src',''))and a.get('alt','').strip()and(a.get('width')or'').isdigit()and(a.get('height')or'').isdigit()and a.get('loading')=='lazy'):self.errors.append('Unsafe guide image')
+  if tag=='figure'and a.get('class')!='guide-fig':self.errors.append('Figure must be a guide-fig')
   if any(k.lower().startswith('on')for k in a):self.errors.append('Content event handler')
   if tag=='a'and not(a.get('href','').startswith(('https://','/education/','#'))):self.errors.append('Unsafe content link')
   if tag=='h2':self.h2+=1
@@ -73,13 +78,18 @@ def validate_topic(a,plan,claims):
    assert not re.search(r'<[a-zA-Z][^>]*>',html.unescape(v[field])),'Plaintext field contains HTML: '+a['slug']+' '+lang+' '+field
   for q in v['faqs']:
    assert not re.search(r'<[a-zA-Z][^>]*>',html.unescape(q.get('q','')+q.get('a',''))),'FAQ must be plaintext; action links belong in body: '+a['slug']+' '+lang
+   # Optional a_html: the same answer with its in-text links kept for the visible page. Only <a> tags, and its text must equal the plain answer used in FAQ schema.
+   if 'a_html'in q:
+    assert set(re.findall(r'</?([a-zA-Z0-9]+)',q['a_html']))<={'a'},'FAQ a_html may only contain links: '+a['slug']+' '+lang
+    assert all(h.startswith(('https://','/education/'))for h in re.findall(r'href="([^"]*)"',q['a_html'])),'Unsafe FAQ link: '+a['slug']+' '+lang
+    assert re.sub(r'\s+',' ',plain(q['a_html'])).strip()==re.sub(r'\s+',' ',q['a']).strip(),'FAQ a_html text differs from schema answer: '+a['slug']+' '+lang
   assert all(v.get(k)for k in ['title','description','h1','lead','body_html','faqs','related']),a['slug']+' '+lang
   title=render(v['title'],lang,claims);title=title if 'Jaemi'in title else title+' | Jaemi Education'
   assert 15<=len(title)<=70,'Full SEO title must be15–70 including brand: '+a['slug']+' '+lang
   assert 50<=len(render(v['description'],lang,claims))<=170,'Description length: '+a['slug']+' '+lang
   SafeContent().check(v['body_html']);assert len(v['faqs'])>=5
-  internal={u.split('#')[0]for u in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"]+)"',v['body_html'])if'/topics/'in u and not u.endswith('/topics/')}
-  assert len(internal)>=3,'Need3distinct contextual internal body teaching links: '+a['slug']+' '+lang
+  internal={u.split('#')[0]for u in re.findall(r'href="((?:https://jaemispace.com)?/education/[^"]+)"',v['body_html']+''.join(f.get('a_html','')for f in v['faqs']))if'/topics/'in u and not u.endswith('/topics/')}
+  assert len(internal)>=3,'Need3distinct contextual internal teaching links in the body or visible FAQ answers: '+a['slug']+' '+lang
   expected_prefix='/education/zh/'if lang=='zh'else'/education/'
   assert all((u.removeprefix('https://jaemispace.com').startswith(expected_prefix)and('/zh/'in u if lang=='zh'else'/zh/'not in u))for u in internal),'Body teaching link has wrong locale'
   assert len({r['path']for r in v['related']})>=3,'Need3distinct related teaching pages'
@@ -137,7 +147,8 @@ def article_html(a,lang,claims,shell):
  body,sections=headings(normalize_links(render(v['body_html'],lang,claims,True)))
  related='<h2 id="related">'+('繼續學落去'if zh else'Related next steps')+'</h2><ul>'+''.join('<li><a href="'+locale_link(r['path'],lang)+'" target="_blank" rel="noopener noreferrer">'+esc(render(r['label'],lang,claims))+'</a></li>'for r in v['related'])+'</ul>'
  faq=[(render(q['q'],lang,claims),render(q['a'],lang,claims))for q in v['faqs']]
- faqhtml='<h2 id="faq">'+('常見問題'if zh else'Common questions')+'</h2><div class="faq">'+''.join('<details><summary>'+esc(q)+'</summary><p>'+esc(ans)+'</p></details>'for q,ans in faq)+'</div>'
+ visible_answers=[normalize_links(render(q['a_html'],lang,claims,True))if'a_html'in q else esc(ans)for q,(_,ans)in zip(v['faqs'],faq)]
+ faqhtml='<h2 id="faq">'+('常見問題'if zh else'Common questions')+'</h2><div class="faq">'+''.join('<details><summary>'+esc(q)+'</summary><p>'+shown+'</p></details>'for (q,ans),shown in zip(faq,visible_answers))+'</div>'
  sources=list(a['sources']);source_urls={s['url']for s in sources}
  for k in a.get('claim_ids',[]):
   if claims[k]['source']['url']not in source_urls:sources.append(claims[k]['source']);source_urls.add(claims[k]['source']['url'])
@@ -176,6 +187,11 @@ def article_html(a,lang,claims,shell):
   attrs=re.sub(r'\s(?:target|rel)="[^"]*"','',m[1]);return '<a'+attrs+' target="_blank" rel="noopener noreferrer">'
  page=re.sub(r'<a(\s[^>]*href="https://jaemispace.com/"[^>]*)>',root_return,page)
  page=page.replace('</style>','\n.abody a{overflow-wrap:anywhere}.abody{min-width:0}.abody code{overflow-wrap:anywhere}.abody pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:14px;background:#f4f7ff;border-radius:12px}.abody table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.abody th,.abody td{padding:10px;border:1px solid #d3dbf0}.scope{font-size:14px;overflow-wrap:anywhere}.uh .scope{color:#DCE6F3;opacity:1;max-width:72ch;overflow-wrap:anywhere}\n</style>',1)
+ if 'class="guide-fig"'in body or'class="checklist"'in body:
+  css='\n/* Guide pictures scale to the text column; checklists show tick boxes instead of raw [ ] marks. */\n.abody .guide-fig{margin:20px 0;max-width:100%}.abody .guide-fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid #d3dbf0;border-radius:12px;background:#fff}.abody .guide-fig figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:#4a5878}.abody ol.checklist{list-style:none;padding-left:0}.abody ol.checklist li{position:relative;padding-left:32px;margin:8px 0}.abody ol.checklist li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border:2px solid #0b2a4a;border-radius:4px;background:#fff}\n'
+  page=page.replace('</style>',css+'</style>',1)
+ if a.get('published')=='2026-12-26' and '<table' in body:
+  page=page.replace('</style>','\n/* Link words in table cells stay whole on phones; the table scrolls instead. */\n.abody td a,.abody th a{overflow-wrap:normal;word-break:normal}\n</style>',1)
  if a['slug']=='find-jobs-official-portals':
   css='\n/* Named job-platform cards keep every route readable on phones. */\n.abody .job-platform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.abody .job-platform{min-width:0;padding:16px;border:1px solid #cbd8df;border-radius:14px}.abody .job-platform h3{margin:0 0 10px;font-size:1.1em;line-height:1.4}.abody .job-platform p{margin:10px 0}.abody .job-platform a{overflow-wrap:anywhere}@media(max-width:700px){.abody .job-platform-grid{grid-template-columns:minmax(0,1fr)}}\n'
   page=page.replace('</style>',css+'</style>',1)
@@ -205,7 +221,7 @@ def group_career_cards(page,lang):
  inner=page[d.inner:d.end];cards={}
  for m in re.finditer(r'<a\b[^>]*class="ac [^"]*".*?</a>',inner,re.S):
   href=re.search(r'href="([^"]+)"',m[0])[1];slug=href.rstrip('/').split('/')[-1];assert slug not in cards;cards[slug]=m[0]
- ordered=[x for g in groups for x in g['slugs']];assert len(ordered)==22 and len(set(ordered))==22 and set(ordered)==set(cards),'Career grouping must cover exact22 real articles'
+ ordered=[x for g in groups for x in g['slugs']];assert len(ordered)==27 and len(set(ordered))==27 and set(ordered)==set(cards),'Career grouping must cover exact27 real articles'
  content='<section data-expansion-list="true" data-career-groups="true"><nav aria-label="'+('揀你想做嘅事'if lang=='zh'else'Choose your task')+'">'+ ' · '.join('<a href="#career-'+g['id']+'">'+html.escape(g['title'][lang])+'</a>'for g in groups)+'</nav>'
  for g in groups:content+='<section data-career-group="'+g['id']+'"><h2 id="career-'+g['id']+'">'+html.escape(g['title'][lang])+'</h2><div class="grid3">'+''.join(cards[x]for x in g['slugs'])+'</div></section>'
  content+='</section>';page=page[:d.start]+content+page[d.end+len('</div>'):]
@@ -265,11 +281,11 @@ def update_hub(page,path,topics,claims,baseline,plan):
 
 def validate_corpus(topics,plan,claims):
  expected={(a['category'],a['slug'])for a in plan['articles']};actual={(a['category'],a['slug'])for a in topics}
- assert len(topics)==77 and actual==expected,'Expansion requires exactly the53planned original topics; no placeholders'
- assert len({a['id']for a in topics})==77,'Duplicate article ID'
- assert len({a['intent'].strip().casefold()for a in topics})==77,'Duplicate intent label (human semantic review is separate)'
+ assert len(topics)==112 and actual==expected,'Expansion requires exactly the53planned original topics; no placeholders'
+ assert len({a['id']for a in topics})==112,'Duplicate article ID'
+ assert len({a['intent'].strip().casefold()for a in topics})==112,'Duplicate intent label (human semantic review is separate)'
  for lang in ['en','zh']:
-  assert len({plain(a['locales'][lang]['body_html']).strip()for a in topics})==77,'Duplicated article body'
+  assert len({plain(a['locales'][lang]['body_html']).strip()for a in topics})==112,'Duplicated article body'
  for a in topics:validate_topic(a,plan,claims)
 
 def build_expansion():
@@ -288,7 +304,7 @@ def build_expansion():
    path=prefix+tail+'index.html';page=update_hub((ROOT/path).read_text(),path,topics,claims,baseline,plan);staged[path]=page;metadata[path]={'dateModified':modified,'kind':'hub'}
  # Exact baseline set plus explicit new URL set. No deleting or recertifying old108.
  sm=ROOT/'education/sitemap.xml';current=sm.read_text();entries=re.findall(r'<url>(.*?)</url>',current,re.S);old={re.search('<loc>(.*?)</loc>',e)[1]:e for e in entries};assert set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])<=set(old),'Existing sitemap URL removed'
- new_urls={u for p in plan['articles']for u in p['urls']};assert len(new_urls)==154 and not new_urls&set(baseline['indexable_urls'])
+ new_urls={u for p in plan['articles']for u in p['urls']};assert len(new_urls)==224 and not new_urls&set(baseline['indexable_urls'])
  for path,info in metadata.items():
   u=url_for(path)
   if info['kind']=='article':
