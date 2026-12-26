@@ -151,7 +151,12 @@ export const freeAiMocksPerDay = (env) => +(env.FREE_AI_MOCKS_PER_DAY || 5);
 export const tierOf = (x) => (x === "paid" || x === "place" || x === "free" ? x : x ? "paid" : "free");
 export async function learnerTier(env, uid, course) {
   const x = await ledger(env).access({ uid, paid_only: true }), row = x.courses[course] || x.courses["*"];
-  return !row ? "free" : /^place/.test(String(row.source || "")) ? "place" : "paid";
+  if (!row) return "free";
+  // A course that is open free-only (FREE_ONLY_COURSES, B1 from 26 Dec): everyone with access, reviewers, testers and
+  // the owner included, gets exactly what a free-place learner gets (free AI only, the same limits), so test runs show
+  // what a new learner sees and nothing can reach paid AI (coordinator 26 Dec 18:37).
+  if (String(env.FREE_ONLY_COURSES || "").split(",").map((x) => x.trim()).includes(course)) return "place";
+  return /^place/.test(String(row.source || "")) ? "place" : "paid";
 }
 export const mockKeyOf = (pass) => sha256hex("mock|" + pass).slice(0, 24);
 export const mockKey = (req) => { const p = req.headers.get("x-jaemi-mock-pass") || ""; return p && p.length <= 128 ? mockKeyOf(p) : null; };

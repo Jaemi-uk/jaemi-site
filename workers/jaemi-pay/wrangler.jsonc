@@ -32,6 +32,8 @@
     "WAI_UNITS_PER_MOCK": "300",
     "WAI_MOCK_FINISH_BUFFER": "1000",
     "FREE_AI_MOCKS_PER_DAY": "25",
+    // B1 opens free-only: every learner with access, reviewers and the owner too, is on the free-place route (guard.js learnerTier).
+    "FREE_ONLY_COURSES": "b1",
     "FIREBASE_PROJECT": "jaemi-member",
     "ALLOWED_ORIGINS": "https://jaemispace.com,https://www.jaemispace.com,https://jaemi.uk,https://www.jaemi.uk",
     "RETURN_HOSTS": "jaemispace.com,www.jaemispace.com,jaemi.uk,www.jaemi.uk",

@@ -71,3 +71,13 @@ test("capacity with the live settings: 21 free mocks a day start, the 22nd is re
   for (let i = 0; i < 21; i++) assert.equal(L.drawUnits({ mk: "mc" + i, amount: 300, day: D1, poolLimit: 7500, dayLimit: 9000 }).ok, true);
   assert.equal(L.drawUnits({ mk: "mc0", amount: 200, day: D1, poolLimit: 7500, dayLimit: 9000 }).ok, true, "over its reservation: from the buffer");
 });
+
+test("a free-only course puts every learner with access (reviewers, grants, the owner) on the free-place route", async () => {
+  const { learnerTier } = await import("../src/guard.js");
+  const env = makeEnv(); const L = env._ledger.inst;
+  L.grant({ uid: "rev1", courses: ["b1"], note: "reviewer", actor: "t" });
+  assert.equal(await learnerTier(env, "rev1", "b1"), "paid");
+  env.FREE_ONLY_COURSES = "b1";
+  assert.equal(await learnerTier(env, "rev1", "b1"), "place");
+  assert.equal(await learnerTier(env, "nobody", "b1"), "free");
+});
