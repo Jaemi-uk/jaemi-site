@@ -46,7 +46,7 @@
     const t = opt.anon ? (opt.ifSignedIn ? await idToken().catch(() => null) : null) : await idToken();
     if (!opt.anon && !t) throw Object.assign(new Error("Please sign in to Jaemi Member."), { code: "sign_in", status: 401 });
     const h = { ...(opt.headers || {}) }; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
-    if (testerTok() && /^\/(offer|enrol)/.test(path)) { h["x-jaemi-tester"] = testerTok(); if (testGone()) h["x-jaemi-test-gone"] = "1"; }
+    if (testerTok() && /^\/(offer|enrol|notify)/.test(path)) { h["x-jaemi-tester"] = testerTok(); if (testGone()) h["x-jaemi-test-gone"] = "1"; }
     if (MOCK.pass && /^\/(examiner|mock\/(tts|simli|cancel))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
     const r = await fetch(API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
     if (opt.raw && r.ok) return r;
@@ -497,6 +497,15 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
       void m0;
     });
   }
+  // A short message after coming back from email sign-in, when no sheet is open, in the language they started in.
+  async function notice(lang, h, n, again) {
+    await new Promise((ok) => (document.body ? ok() : document.addEventListener("DOMContentLoaded", ok)));
+    const L = (pair) => (lang === "zh" ? pair[0] : pair[1]), F = frame("", () => {}), box = F.box;
+    box.append(el("h2", "jpe-c2", L(h)), el("p", "jpe-n jpe-c2", L(n)));
+    if (again) { const b = el("button", "jpe-go", L(["再試一次", "Try again"])); b.type = "button"; b.addEventListener("click", () => { F.close(); again(); }); box.append(b); }
+    const x = el("button", again ? "jpe-later" : "jpe-go", L(again ? ["遲啲先", "Not now"] : ["好", "OK"])); x.type = "button"; x.addEventListener("click", () => F.close()); box.append(x);
+    (again ? box.querySelector(".jpe-go") : x).focus();
+  }
   // After paying: a warm welcome with one button into the course.
   async function welcome(w) {
     if (!w.name && w.course) { const o2 = await JaemiPay.offer(w.course).catch(() => null); if (o2) Object.assign(w, { name: o2.name, start: o2.start, start_label: o2.start_label, start_label_zh: o2.start_label_zh }); }
@@ -561,8 +570,20 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
     if (!p || !p.course || Date.now() - p.at > 86400000) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reopenCart); else reopenCart(); return; }
     if (!(await idToken())) return;
     if (p.notify) { // places had gone: they pressed "Email me when it goes on sale", then signed in by email
-      try { localStorage.removeItem(PEND); await call("/notify", { method: "POST", body: { course: p.course, lang: p.lang } }); window.dispatchEvent(new CustomEvent("jaemipay", { detail: { notify: true, course: p.course } })); } catch (e) {}
-      return;
+      // Kept pending until the server confirms (Jamie 26 Dec): an unconfirmed email or a failed call keeps the request.
+      const tryNotify = async () => {
+        try {
+          await call("/notify", { method: "POST", body: { course: p.course, lang: p.lang } });
+          try { localStorage.removeItem(PEND); } catch (e) {}
+          window.dispatchEvent(new CustomEvent("jaemipay", { detail: { notify: true, course: p.course } }));
+          notice(p.lang, ["搞掂", "Done"], ["課程開售時，我哋會用 email 通知你一次。", "We'll email you once when the course goes on sale."]);
+        } catch (e) {
+          window.dispatchEvent(new CustomEvent("jaemipay", { detail: { notify: false, error: e.code || "error", course: p.course } }));
+          if (e.code === "verify_email") notice(p.lang, ["請先確認你嘅 email", "Please confirm your email address"], ["我哋已經寄咗確認連結去你個 email。撳完連結再返嚟呢頁，我哋就會自動幫你登記。", "We've sent a confirmation link to your email. Once you've clicked it, come back to this page and we'll save your request automatically."]);
+          else notice(p.lang, ["未能登記", "We couldn't save your request"], ["可能係網絡問題，請再試一次。", "This may be a connection problem. Please try again."], tryNotify);
+        }
+      };
+      return tryNotify();
     }
     if (p.consent !== undefined) { // paid: show the cart again, signed in now, same code
       try { localStorage.removeItem(PEND); } catch (e) {}
@@ -577,6 +598,9 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
     } catch (e) {
       if (e.code !== "verify_email") try { localStorage.removeItem(PEND); } catch (x) {}
       if (e.code === "places_full") window.dispatchEvent(new CustomEvent("jaemipay", { detail: { error: "places_full", course: p.course } }));
+      else if (p.consent === undefined && e.code === "verify_email") notice(p.lang, ["請先確認你嘅 email", "Please confirm your email address"], ["我哋已經寄咗確認連結去你個 email。撳完連結再返嚟呢頁，我哋就會自動幫你完成。", "We've sent a confirmation link to your email. Once you've clicked it, come back to this page and we'll finish for you automatically."]);
+      else if (p.consent === undefined && !["consent_needed", "bad_code", "enrol_removed", "account_blocked"].includes(e.code)) notice(p.lang, ["未能完成", "We couldn't finish that"], ["可能係網絡問題，請再試一次。", "This may be a connection problem. Please try again."], () => JaemiPay.enrol(p.course, { lang: p.lang }));
+      else if (p.consent === undefined) notice(p.lang, ["未能完成", "We couldn't finish that"], [e.message || "請聯絡我哋。", e.message || "Please contact us."]);
       if (e.code === "consent_needed" || e.code === "bad_code") JaemiPay.enrol(p.course, { lang: p.lang, code: e.code === "bad_code" ? undefined : p.code }); // show the cart again to fix it
     }
   })();

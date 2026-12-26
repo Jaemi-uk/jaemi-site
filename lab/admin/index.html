@@ -435,6 +435,7 @@
     call("GET", "/admin/notify?course=b1").then((w) => {
       const el = $("#ofWait"); if (!el) return;
       el.innerHTML = `<b>${w.count}</b> ${w.count === 1 ? "person has" : "people have"} asked to be emailed when UK B1 goes on sale. ` + (w.count ? `<button type="button" class="ghost" id="ofWaitCsv">Download their emails (CSV)</button>` : "");
+      if (w.test_count) { el.insertAdjacentHTML("beforeend", ` <span class="pill">TEST</span> ${w.test_count} test ${w.test_count === 1 ? "request" : "requests"} from the tester link (not on the real list). <button type="button" class="ghost" id="ofWaitClr">Clear test requests</button>`); $("#ofWaitClr").onclick = async () => { try { await call("POST", "/admin/notify/clear-test", {}); loadOffers(); } catch (e) { say("#ofMsg", e.message); } }; }
       const b = $("#ofWaitCsv"); if (b) b.onclick = () => { const csv = "email,language,asked\n" + w.people.map((x) => [x.email, x.lang, x.at].join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "b1-email-when-on-sale.csv"; a.click(); };
     }).catch(() => {});
     $("#ofAdd").onclick = () => $("#ofRows").insertAdjacentHTML("beforeend", line({ mode: "free_beta" }));

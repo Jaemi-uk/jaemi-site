@@ -84,3 +84,25 @@ test("test-only 'places gone' view: tester link + x-jaemi-test-gone shows 0 left
   assert.notEqual((await call("GET", "/v1/offer/b1", { headers: { "x-jaemi-test-gone": "1" } })).body.mode, "free_places");
   assert.equal((await call("GET", "/v1/offer/b1", { headers: { "x-jaemi-tester": TOK } })).body.places_left, 20);
 });
+
+test("tester-link requests go on a separate test list; admin can clear it; real list untouched; one record per account", async () => {
+  const { env, call } = mk({ UAT_PLACES: "b1" }), A = (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
+  const real = await token("nr", "real@example.com"), tst = await token("nt", "tester2@example.com");
+  await call("POST", "/v1/notify", { auth: real, json: { course: "b1", lang: "en" } });
+  const t1 = await call("POST", "/v1/notify", { auth: tst, json: { course: "b1", lang: "zh" }, headers: { "x-jaemi-tester": TOK } });
+  assert.equal(t1.body.test, true);
+  await call("POST", "/v1/notify", { auth: tst, json: { course: "b1", lang: "zh" }, headers: { "x-jaemi-tester": TOK } });
+  let l = (await A("GET", "/v1/admin/notify?course=b1")).body;
+  assert.equal(l.count, 1); assert.equal(l.people[0].email, "real@example.com"); assert.equal(l.test_count, 1, "one record per account"); assert.equal(l.test_people[0].lang, "zh");
+  assert.equal((await A("POST", "/v1/admin/notify/clear-test", {})).body.removed, 1);
+  l = (await A("GET", "/v1/admin/notify?course=b1")).body; assert.equal(l.count, 1); assert.equal(l.test_count, 0);
+});
+
+test("a brand-new account with the tester link, unconfirmed then confirmed email: no place used, then straight in", async () => {
+  const { env, call } = mk({ UAT_PLACES: "b1" }), H = { "x-jaemi-tester": TOK };
+  const un = await call("POST", "/v1/enrol", { auth: await token("brandnew", "brand@example.com", { email_verified: false }), json: { course: "b1", lang: "zh" }, headers: H });
+  assert.equal(un.body.error, "verify_email"); assert.match(un.body.message, /確認/);
+  const ok = await call("POST", "/v1/enrol", { auth: await token("brandnew", "brand@example.com"), json: { course: "b1", lang: "zh" }, headers: H });
+  assert.equal(ok.status, 200, JSON.stringify(ok.body)); assert.equal(ok.body.places_left, 20, "no real place used");
+  assert.equal((await call("GET", "/v1/offer/b1", { headers: H })).body.places_left, 20);
+});

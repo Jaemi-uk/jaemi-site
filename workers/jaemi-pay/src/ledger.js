@@ -70,6 +70,7 @@ export class Ledger {
     if (!this.sql.exec("PRAGMA table_info(orders)").toArray().some((c) => c.name === "test")) this.sql.exec("ALTER TABLE orders ADD COLUMN test INTEGER NOT NULL DEFAULT 0");
     // Added 23 Dec 2026 (Jamie): the refund policy in force at purchase, e.g. "cancel:14" or "promise:5:2:0".
     if (!this.sql.exec("PRAGMA table_info(orders)").toArray().some((c) => c.name === "policy")) this.sql.exec("ALTER TABLE orders ADD COLUMN policy TEXT");
+    if (!this.sql.exec("PRAGMA table_info(notify)").toArray().some((c) => c.name === "test")) this.sql.exec("ALTER TABLE notify ADD COLUMN test INTEGER NOT NULL DEFAULT 0");
   }
 
   async fetch(req) {
@@ -241,13 +242,19 @@ export class Ledger {
   notifyOn(a) {
     if (!a.uid || !a.email || !a.course) throw bad("bad_notify", "uid, email and course needed.");
     const had = this.one("SELECT 1 x FROM notify WHERE uid = ? AND course = ?", a.uid, a.course);
-    this.run("INSERT INTO notify (uid, email, course, lang, at) VALUES (?,?,?,?,?) ON CONFLICT(uid, course) DO UPDATE SET email = excluded.email, lang = excluded.lang", a.uid, String(a.email).toLowerCase(), a.course, a.lang === "zh" ? "zh" : "en", this.t());
-    if (!had) this._log("user:" + a.uid, "notify.on", a.uid, { course: a.course, lang: a.lang === "zh" ? "zh" : "en" }, { ip: a.ip });
+    // Requests made through the tester link go on a separate, labelled test list (Jamie 26 Dec), never the real one.
+    this.run("INSERT INTO notify (uid, email, course, lang, at, test) VALUES (?,?,?,?,?,?) ON CONFLICT(uid, course) DO UPDATE SET email = excluded.email, lang = excluded.lang, test = excluded.test", a.uid, String(a.email).toLowerCase(), a.course, a.lang === "zh" ? "zh" : "en", this.t(), a.test ? 1 : 0);
+    if (!had) this._log("user:" + a.uid, a.test ? "notify.on_test" : "notify.on", a.uid, { course: a.course, lang: a.lang === "zh" ? "zh" : "en", test: !!a.test }, { ip: a.ip });
     return { ok: true, on: true };
   }
   notifyOff(a) { const n = this.run("DELETE FROM notify WHERE uid = ? AND course = ?", String(a.uid || ""), String(a.course || "")); if (n) this._log(a.actor || "user:" + a.uid, "notify.off", a.uid, { course: a.course }, { ip: a.ip }); return { ok: true, on: false }; }
   notifyGet(a) { return { on: !!this.one("SELECT 1 x FROM notify WHERE uid = ? AND course = ?", String(a.uid || ""), String(a.course || "")) }; }
-  notifyList(a) { const rows = this.all("SELECT email, lang, at FROM notify WHERE course = ? ORDER BY at", String(a.course || "")); return { course: a.course, count: rows.length, people: rows }; }
+  notifyList(a) {
+    const rows = this.all("SELECT email, lang, at FROM notify WHERE course = ? AND test = 0 ORDER BY at", String(a.course || ""));
+    const tests = this.all("SELECT email, lang, at FROM notify WHERE course = ? AND test = 1 ORDER BY at", String(a.course || ""));
+    return { course: a.course, count: rows.length, people: rows, test_count: tests.length, test_people: tests };
+  }
+  notifyClearTest(a) { const n = this.run("DELETE FROM notify WHERE test = 1"); this._log(a.actor, "notify.test_cleared", "test list", { rows: n }, { ip: a.ip }); return { ok: true, removed: n }; }
   enrolments(a) {
     const from = a.from || "0000", rows = this.all("SELECT course, COUNT(*) n, SUM(CASE WHEN expires > ? THEN 1 ELSE 0 END) active FROM ents WHERE source LIKE 'beta:%' AND revoked IS NULL AND granted >= ? GROUP BY course", this.t(), from);
     return { enrolments: rows };
@@ -275,7 +282,8 @@ export class Ledger {
 
   clearTestAccess(a) {
     const n = this.run("UPDATE ents SET revoked = ?, note = COALESCE(note,'') || ' | revoked: test access cleared' WHERE revoked IS NULL AND (source IN (SELECT 'order:' || id FROM orders WHERE test = 1) OR source LIKE 'place-test:%')", this.t());
-    this._log(a.actor, "uat.cleared", "test access", { rows: n }, { ip: a.ip });
+    const nt = this.run("DELETE FROM notify WHERE test = 1");
+    this._log(a.actor, "uat.cleared", "test access", { rows: n, test_notify: nt }, { ip: a.ip });
     return { ok: true, removed: n };
   }
 
