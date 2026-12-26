@@ -1,0 +1,23 @@
+# ONE-OFF (26 Dec 2026): runs the real Cloudflare models (Gemma 4, Qwen3) on the fixed B1 test exchanges in
+# workers/jaemi-pay/src/aisample.js through the deployed Worker, for a quality check and a true unit count.
+# Uses GitHub's own short-lived sign-in token for this run (OIDC): no secret is stored or printed. Removed after the run.
+name: AI sample (one-off)
+on: workflow_dispatch
+permissions: { id-token: write, contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run the fixed exchanges
+        run: |
+          get() { curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=jaemi-pay-ai-sample" | jq -r .value; }
+          for model in gemma qwen; do
+            for kind in turn report; do
+              n=$([ "$kind" = turn ] && echo 12 || echo 2)
+              for i in $(seq 0 $((n-1))); do
+                T=$(get); echo "::add-mask::$T"
+                curl -s -X POST https://api.jaemispace.com/v1/ops/ai-sample -H "authorization: Bearer $T" -H "content-type: application/json" -H "user-agent: Mozilla/5.0 (GitHub Actions ai-sample)" -d "{\"model\":\"$model\",\"kind\":\"$kind\",\"i\":$i}" | jq -c . | tee -a out.jsonl
+              done
+            done
+          done
+          jq -s 'group_by(.model) | map({model: .[0].model, calls: (map(.calls)|add), units: (map(.units)|add), turn_units_avg: ([.[]|select(.kind=="turn")|.units]|add/length), report_units: [.[]|select(.kind=="report")|.units], errors: [.[]|select(.error)|.id]})' out.jsonl
