@@ -299,6 +299,9 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
   async function sheet(course, o) {
     let off = await JaemiPay.offer(course).catch(() => ({ mode: "closed", name: course }));
     if (o.code !== undefined && off.cart && (off.cart.code || "") !== o.code) off = await call("/offer/" + encodeURIComponent(course) + "?code=" + encodeURIComponent(o.code), { anon: true, ifSignedIn: true }).catch(() => off);
+    // enrol(course, {only: "free_places"}): a page button for one kind of offer. If the offer is anything else now
+    // (closed, paid…), nothing opens, no basket and never Stripe; the page gets {mode, error: "offer_changed"} to redraw.
+    if (o.only && off.mode !== o.only) return { mode: off.mode, error: "offer_changed" };
     const m0 = await JaemiPay.me().catch(() => ({ signedIn: false, courses: {} }));
     if (off.mode === "paid") preconnect(); // warm up the road to Stripe while the learner reads the cart
     const owns = async () => { const m = await JaemiPay.me(); return !!(m.all || m.courses[course]) && !(off.mode === "paid" && m.beta && m.beta[course]); };
@@ -443,14 +446,15 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
         body.append(el("h2", "", T("免費名額已經全部送出", "All the free places have gone")), el("p", "jpe-n", T("多謝你嘅支持！第 1 同第 2 堂仍然免費。", "Thank you for your interest. Lessons 1 and 2 are still free.")));
         const on = (await signedIn()) && (await JaemiPay.notifyOn(course));
         const done = () => { body.querySelectorAll(".jpe-go,.jpe-ns").forEach((x) => x.remove()); say(T("搞掂。課程開售時，我哋會用 email 通知你一次。", "Done. We'll email you once when the course goes on sale."), true); };
-        if (on) { body.append(msg); done(); }
+        const tell = (d) => window.dispatchEvent(new CustomEvent("jaemipay", { detail: { course, ...d } }));
+        if (on) { body.append(msg); done(); tell({ notify: true, already: true }); }
         else {
           const nb = el("button", "jpe-go", T("開售時用 email 通知我", "Email me when it goes on sale")); nb.type = "button";
           nb.addEventListener("click", async () => { nb.disabled = true; if (!(await signedIn())) { wantNotify = true; return showAccount(); } await askNotify(); nb.disabled = false; });
           body.append(nb, el("p", "jpe-s jpe-ns", T("只會寄一封關於呢個課程嘅 email，之後就刪除你嘅要求。你可以隨時取消。", "We'll send one email about this course and then delete your request. You can cancel at any time.")), msg);
         }
         window.dispatchEvent(new CustomEvent("jaemipay", { detail: { error: "places_full", course } }));
-        async function askNotify() { try { await JaemiPay.notify(course); done(); } catch (e) { say(e.code === "verify_email" ? T("請先喺 email 撳確認連結，然後再試。", "Please confirm your email address with the link we sent you, then try again.") : T("出咗少少問題，請再試。", "Something went wrong. Please try again.")); } }
+        async function askNotify() { try { await JaemiPay.notify(course); done(); tell({ notify: true }); } catch (e) { tell({ notify: false, error: e.code || "error" }); say(e.code === "verify_email" ? T("請先喺 email 撳確認連結，然後再試。", "Please confirm your email address with the link we sent you, then try again.") : T("出咗少少問題，請再試。", "Something went wrong. Please try again.")); } }
         full.ask = askNotify;
       }
       let wantNotify = false;
