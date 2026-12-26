@@ -84,3 +84,15 @@ test("reasoning models are asked with thinking off; Cloudflare's own error text 
   env.AI.run = async () => { throw new Error("5028: model gone"); };
   await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low"), (e) => e.code === "ai_error");
 });
+
+test("answer format per pool: strict by default; help/check can be loose or a plain JSON object with the keys listed", async () => {
+  const env = makeEnv({ WAI_FORMAT_HELP: "object" }); const seen = [];
+  env.AI.run = async (m, i) => { seen.push(i); return { choices: [{ message: { content: '{"say":"Hi."}' }, finish_reason: "stop" }], usage: { prompt_tokens: 10, completion_tokens: 3 } }; };
+  await runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low");
+  await runChain(env, G, { tier: "free", kind: "help" }, "s", "u", SCHEMA, 100, "low");
+  assert.equal(seen[0].response_format.json_schema.strict, true);
+  assert.deepEqual(seen[1].response_format, { type: "json_object" }); assert.match(seen[1].messages[0].content, /exactly these keys: say \(string\)/);
+  const e2 = makeEnv({ WAI_FORMAT_HELP: "loose" }); e2.AI.run = env.AI.run;
+  await runChain(e2, G, { tier: "free", kind: "check" }, "s", "u", SCHEMA, 100, "low");
+  assert.equal(seen[2].response_format.json_schema.strict, false);
+});
