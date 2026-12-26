@@ -568,7 +568,7 @@ function home(){VIEW='home';
  const target=resumeL||next;const tIdx=target?LESSONS.indexOf(target)+1:0;
  const cta=resumeL?`<a class="btn big" href="#${resumeL.id}">▶ ${ZH?`繼續第 ${tIdx} 課：`:`Continue lesson ${tIdx}: `}${esc(ZH?resumeL.zh:resumeL.t)}</a>`:next?`<a class="btn big" href="#${next.id}">▶ ${ZH?(started?'去第 '+tIdx+' 課':'開始第一課')+'：':(started?'Go to lesson '+tIdx:'Start lesson 1')+': '}${esc(ZH?next.zh:next.t)}</a>`:!P.topic?`<a class="btn big" href="#topic">▶ ${ZH?'下一步：準備你嘅 Topic':'Next: prepare your Topic'}</a>`:`<a class="btn big" href="#mock">▶ ${ZH?'做模擬試':'Take the mock test'}</a>`;
  const tile=l=>{const b=lessonBest(l.id),s=P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length,rs=P.lessons[l.id]&&P.lessons[l.id].resume,open=!l.locked||ENR.has,n=LESSONS.indexOf(l)+1;
-  const full=lessonDone(l.id);const st=!open?`<span class="tag">${freeMode(ENR.offer)&&!placesGone(ENR.offer)?(ZH?'🎁 免費名額':'🎁 Free place'):placesGone(ENR.offer)?(ZH?'🔒 已鎖':'🔒 Locked'):(ZH?'🔒 報名':'🔒 Enrol')}</span>`:full?`<span class="tag g" title="${ZH?'你暫時最好成績':'Your best so far'}">✓ ${lessonBest(l.id)}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
+  const full=lessonDone(l.id);const st=!open?`<span class="tag">${freeMode(ENR.offer)&&!placesGone(ENR.offer)?(ZH?'🎁 免費名額':'🎁 Free place'):(placesGone(ENR.offer)||offClosed(ENR.offer))?(ZH?'🔒 已鎖':'🔒 Locked'):(ZH?'🔒 報名':'🔒 Enrol')}</span>`:full?`<span class="tag g" title="${ZH?'你暫時最好成績':'Your best so far'}">✓ ${lessonBest(l.id)}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
   const main=ZH?l.zh:(subT(l)||l.t),sub=ZH?l.t:(subT(l)?l.t:l.g);
   return `<a class="lt${full?' ok':''}${l===target?' nx':''}" href="#${l.id}"><span class="li" aria-hidden="true">${LICON[l.id]||'📘'}</span><span class="lx"><span class="ln">${ZH?`第 ${n} 課 · 約 ${Math.round(lessonItems(l)*1.2)} 分鐘`:`Lesson ${n} · about ${Math.round(lessonItems(l)*1.2)} min`}</span><b>${esc(main)}</b><span class="ls">${esc(sub)}</span><span class="lst">${st}</span></span></a>`};
  const grp=(t,ls,extra)=>`<section class="lg"><h2 class="lgh">${t}</h2><div class="ltiles">${ls.map(tile).join('')}${extra||''}</div></section>`;
@@ -1417,19 +1417,31 @@ async function loadPaid(){if(!window.JaemiPay)return false;
    Offer shape agreed with the payments thread: mode 'free_places', places_left, places_total. 0 left (or mode 'closed') = all taken. */
 const freeMode=o=>!!o&&(o.mode==='free_places'||o.mode==='free_gift');
 const placesLeft=o=>o&&typeof o.places_left==='number'?Math.max(0,o.places_left):null;
-const placesGone=o=>!!o&&(o.mode==='closed'||(freeMode(o)&&placesLeft(o)===0));
+/* Jamie 26 Dec 02:06: "closed" (not open yet, or paused) is its own state, never "the places have gone". */
+const placesGone=o=>freeMode(o)&&placesLeft(o)===0;
+const offClosed=o=>!!o&&o.mode==='closed';
+/* Read the offer again just before any button opens the sheet, so a change of state can never lead to a checkout. */
+const freshOffer=async()=>{try{if(window.JaemiPay&&JaemiPay.offer){const o=await JaemiPay.offer('b1');if(o)ENR.offer=o}}catch(e){}return ENR.offer};
+const NOTE_OK=()=>ZH?'搞掂。課程開售時，我哋會用 email 通知你一次。':"Done. We'll email you once when the course goes on sale.";
+const NOTE_ON=()=>ZH?'你已經要求咗開售時 email 通知你。':"You've asked us to email you when the course goes on sale.";
+const NOTE_FAIL=c=>c==='verify_email'?(ZH?'請先喺 email 撳確認連結，然後再試。':'Please confirm your email address with the link we sent you, then try again.'):(ZH?'未能保存你嘅要求，請再試一次。':"We couldn't save your request. Please try again.");
 function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
  const off=ENR.offer,beta=off&&off.mode==='free_beta',free=freeMode(off)&&!placesGone(off),gone=placesGone(off),left=placesLeft(off),total=off&&off.places_total||20;
  if(ENR.has&&!ENR.loaded){app.innerHTML=`<div class="card">${jam(ZH?'載入緊你嘅課堂…':'Loading your lessons…')}</div>`;loadPaid().then(ok=>{if(ok)route();else{app.innerHTML=`<div class="card">${jam(ZH?'課堂暫時載入唔到，請過一陣再試。':"Your lessons couldn't load just now. Please try again in a moment.")}<div class="row"><button id="rt">${ZH?'再試 ▶':'Try again ▶'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;$('#rt')&&($('#rt').onclick=route)}});return}
  const indep=`<p class="mute indep" style="font-size:13px;margin:10px 0 0">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p>`;
  const incl=`<ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>${ZH?'第 3–12 課：考官問 → 你答 → 即刻評分':'Lessons 3 to 12: the examiner asks, you answer, you get a score straight away'}</li><li>${ZH?'六大 Conversation 題目，加你自己嘅 Topic':'The six Conversation subjects, plus your own Topic'}</li><li>${ZH?'AI 考官模擬試，做完話你知合唔合格同點改善':'AI examiner mock tests that tell you whether you would pass and what to work on'}</li></ul>`;
  const done2=lessonDone('l2')||(P.lessons.l2&&P.lessons.l2.complete);
+ if(offClosed(off)){app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'第 1、2 課免費':'Lessons 1 and 2 are free'}</h1>
+  <div class="card">${jam(ZH?'第 1、2 課人人免費，你而家就可以練。成個課程暫時未開放。':"Lessons 1 and 2 are free for everyone, and you can practise them now. The rest of the course isn't open at the moment.")}
+  ${indep}<div class="row" data-stay><a class="btn" href="#l1">${ZH?'練第 1 課 ▶':'Practise Lesson 1 ▶'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;return}
  if(gone){app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'免費名額已經送晒':'The free places have all gone'}</h1>
   <div class="card">${jam(ZH?`多謝你咁有興趣！成個課程嘅 ${total} 個免費名額已經全部送出。第 1、2 課繼續人人免費，你可以隨時返去再練。`:`Thank you for your interest. All ${total} free places for the full course have now been taken. Lessons 1 and 2 stay free for everyone, so you can keep practising them whenever you like.`)}
-  ${window.JaemiPay&&JaemiPay.notify?`<div class="row" data-stay><button class="sec" id="notify" type="button">${ZH?'開售時用 email 通知我':'Email me when it goes on sale'}</button></div>`:''}
+  ${window.JaemiPay&&JaemiPay.notify?`<div id="nfy">${ENR.notified?`<div class="fb good" role="status">${ENR.notified==='new'?NOTE_OK():NOTE_ON()}</div>`:`<div class="row" data-stay><button class="sec" id="notify" type="button">${ZH?'開售時用 email 通知我':'Email me when it goes on sale'}</button></div>`}</div>`:''}
   ${indep}<div class="row" data-stay><a class="btn" href="#l1">${ZH?'練第 1 課 ▶':'Practise Lesson 1 ▶'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;
   /* The payments sheet handles "places gone": sign-in if needed, one email when it goes on sale, can cancel. */
-  const nb=$('#notify');if(nb)nb.onclick=()=>{try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href}).catch(()=>{})}catch(e){}};return}
+  const nb=$('#notify');if(nb)nb.onclick=async()=>{nb.disabled=true;const o=await freshOffer();if(!placesGone(o)){enrolPage(h);return}
+   try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href}).catch(()=>{})}catch(e){}nb.disabled=false};
+  if(!ENR.notified&&window.JaemiPay&&JaemiPay.notifyOn)JaemiPay.notifyOn('b1').then(on=>{if(on){ENR.notified='on';const n=$('#nfy');if(n)n.innerHTML=`<div class="fb good" role="status">${NOTE_ON()}</div>`}}).catch(()=>{});return}
  if(free){app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'免費攞成個課程':'Get the full course free'}</h1>
   <div class="card">${jam(ZH?`${done2?'做得好，你已經做完兩課免費課堂！':'第 1、2 課人人免費。'}我哋而家將成個課程<b>免費</b>送俾頭 ${total} 位學員${left!==null?`，仲有 <b>${left} 個名額</b>`:''}。`:`${done2?"Well done, you've finished the two free lessons! ":'Lessons 1 and 2 are free for everyone. '}We're giving the full course <b>free</b> to our first ${total} learners${left!==null?`, and <b>${left} place${left===1?' is':'s are'} left</b>`:''}.`)}
   ${incl}
@@ -1449,11 +1461,17 @@ function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
   ${indep}<div class="row" data-stay><button id="enrol">${beta?(ZH?'免費報名，繼續學 ▶':'Enrol free and carry on ▶'):off&&off.price?`${ZH?'報名':'Enrol'} · ${esc(off.price)} ▶`:(ZH?'報名 ▶':'Enrol ▶')}</button></div></div>`}
  /* After the claim, go straight on: Lesson 3 if they came from the end of Lesson 2 or the course list, otherwise the page they asked for. */
  $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;b.textContent=ZH?'處理緊…':'Just a moment…';
+  if(free){const o=await freshOffer();if(!(freeMode(o)&&!placesGone(o))){enrolPage(h);return}}
   try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href});if(r&&r.entitled){ENR.has=true;if(await loadPaid())route();else enrolPage(h)}else if(b.isConnected)enrolPage(h)}
   catch(e){const c=e&&e.code||'';if(c==='cancelled'){enrolPage(h);return}
    if(/places?_(full|gone)|sold_out|no_places/.test(c)){ENR.offer={...(ENR.offer||{}),places_left:0};enrolPage(h);return}
    enrolPage(h,ZH?'出咗少少問題，你嘅名額未攞到。請再試一次。':"Something went wrong and your place wasn't saved. Please try again.")}}}
-window.addEventListener('jaemipay',e=>{if(e.detail&&e.detail.error==='places_full'&&e.detail.course==='b1'){ENR.offer={...(ENR.offer||{}),places_left:0};const h=(location.hash||'#home').slice(1);if(needsEnrol(h)&&!ENR.has)enrolPage(h);else if(VIEW==='home')home();return}
+window.addEventListener('jaemipay',e=>{const d=e.detail||{};
+ if(d.course==='b1'&&typeof d.notify==='boolean'){const n=document.getElementById('nfy');
+  if(d.notify){ENR.notified='new';if(n)n.innerHTML=`<div class="fb good" role="status">${NOTE_OK()}</div>`}
+  else if(n){n.innerHTML=`<div class="status" role="status">${NOTE_FAIL(d.error)}</div><div class="row" data-stay><button class="sec" id="notify" type="button">${ZH?'再試':'Try again'}</button></div>`;const b=document.getElementById('notify');if(b)b.onclick=async()=>{const o=await freshOffer();if(!placesGone(o)){route();return}try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href}).catch(()=>{})}catch(x){}}}
+  return}
+ if(e.detail&&e.detail.error==='places_full'&&e.detail.course==='b1'){ENR.offer={...(ENR.offer||{}),places_left:0};const h=(location.hash||'#home').slice(1);if(needsEnrol(h)&&!ENR.has)enrolPage(h);else if(VIEW==='home')home();return}
  if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
 function route(){VIEW='';{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam(ZH?'檢查緊你嘅報名…':'Checking your access…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
