@@ -46,14 +46,17 @@ test("20 learners start together: no silent line, never over Azure's 20 a minute
       if (l.state === "line") {
         const line = l.script[l.k];
         if (!line) { Lg.releaseVoice({ mk: "mk" + l.i, uid: "x" }); l.state = "done"; continue; }
+        Lg.touchRun({ mk: "mk" + l.i, now_ms: now }); // every turn is a request that renews the mock's place
         if (!line.live) { allLines++; l.at = now + line.secs * 1000 + 15000; l.k++; continue; } // examiner speaks, learner answers ~15 s
         if (!l.asking) { l.asking = now; liveLines++; }
         const r = Lg.rateTake({ key: "tts:roll", limit: PER, window_ms: 60000, now_ms: now });
         const waited = now - l.asking;
-        if (r.ok || waited >= MAXWAIT) {
+        // No slot = no Azure call (Jamie 16:25 B): the server waits up to 20 s, then the page asks again quietly.
+        if (r.ok) {
           allLines++; azure.push(now); waits.push(waited); maxLineWait = Math.max(maxLineWait, waited); if (waited + 1000 > PAGE) silent++;
           l.asking = 0; l.at = now + 1000 + line.secs * 1000 + 15000; l.k++;
-        } else l.at = now + Math.min(r.wait_ms + 20, MAXWAIT - waited);
+        } else if (waited + 1000 > PAGE) { silent++; allLines++; l.asking = 0; l.at = now + 15000; l.k++; }
+        else l.at = now + Math.min(r.wait_ms + 20, 2500);
       }
     }
     const running = Lg.mocksRunning({ window_ms: vr.window_ms, now_ms: now }).n; maxRun = Math.max(maxRun, running);
