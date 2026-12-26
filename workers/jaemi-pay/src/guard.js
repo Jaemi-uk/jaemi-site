@@ -129,6 +129,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
   await L.take({ key: kMon, limit: 1e9, ttl_s: 40 * 86400 });
   await L.take({ key: kDay, limit: 1e9, ttl_s: 172800 });
   if (useIp) await L.take({ key: kIp, limit: 1e9, ttl_s: 172800 });
+  if (useIp) await L.take({ key: "msip:" + mockKeyOf(pass) + "|" + kIp, limit: 1, ttl_s: ttl }); // the IP count to give back, whatever IP asks later
   await L.take({ key: `pass:${user.uid}:${sha256hex(pass)}`, limit: 1, ttl_s: ttl });
   // Remember what was counted (start day, and whether the IP counter was used) so a failed start can be given back.
   await L.take({ key: "ms:" + mockKeyOf(pass), amount: (Date.parse(d + "T00:00:00Z") / 86400000) * 10 + (useIp ? 1 : 0), limit: 1e12, ttl_s: ttl });
@@ -155,16 +156,7 @@ export const CANCEL_MAX_TURNS = 3;
 // CANCEL_MAX_TURNS answered examiner turns) is not counted against the learner's day and month. The pass ends.
 // Gives a mock back (day, month and per-IP counts) once: ms:<mk> is emptied, so a second call does nothing.
 export async function giveBackMock(env, req, user, mk) {
-  const L = ledger(env), st = (await L.peek({ key: "ms:" + mk })).n;
-  if (!st) return false;
-  const d = new Date(Math.floor(st / 10) * 86400000).toISOString().slice(0, 10);
-  await L.give({ key: `mock:day:${user.uid}:${d}` });
-  await L.give({ key: `mock:mon:${user.uid}:${d.slice(0, 7)}` });
-  if (st % 10 === 1) await L.give({ key: `mock:ip:${ipHash(env, req)}:${d}` });
-  // a free-AI mock stopped before its report: its booking of the day's free AI goes back too
-  if ((await L.peek({ key: "msfree:" + mk })).n && !(await L.peek({ key: "mr:" + mk })).n) await L.give({ key: "faim:" + d });
-  await L.give({ key: "ms:" + mk, amount: st });
-  return true;
+  return !!(await ledger(env).refundMock({ mk, uid: user.uid })).ok; // one atomic ledger step (ledger.js refundMock)
 }
 // Did OUR service fail in this mock? Only what the server itself recorded counts, never the page's word: an AI
 // examiner or report call that failed (mfx:<mk>), or the examiner voice failing (mvx:<mk>).

@@ -55,6 +55,10 @@ export function providerStatus(env) {
 export async function aiLimits(env) { return (await ledger(env).getSetting({ k: "ai_limits" })) || {}; }
 
 // Runs the chain. ctx = {tier: "free"|"paid", kind: "turn"|"report"|"test", overflowLimit}
+// Cloudflare Workers AI units (neurons) per million tokens [input, output], from Cloudflare's price list (26 Dec 2026).
+export const WAI_UNITS = { "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/qwen/qwen3-30b-a3b-fp8": [4625, 30475], "@cf/zai-org/glm-4.7-flash": [5500, 36400] };
+// Daily unit limits: mock 7,000 + help 1,500 = 8,500, leaving 1,500 of Cloudflare's 10,000 free a day in reserve.
+export const unitsFor = (env, pool) => pool === "help" ? +(env.WAI_UNITS_HELP || 1500) : pool === "mock" ? +(env.WAI_UNITS_MOCK || 7000) : Math.min(+(env.WAI_UNITS_DAY || 8500), 9500);
 export async function runChain(env, slot, ctx, system, user, schema, maxTokens, effort) {
   const chain = splitChain(slot), L = ledger(env), limits = await aiLimits(env);
   let last;
@@ -85,10 +89,28 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
       const w = await L.take({ key: "wai:" + day(), limit: 1e9, ttl_s: 172800 });
       await usageAlert(env, "Gemma 4 free daily allowance (estimate)", "wai", w.n - 1, w.n, waiDailyCalls(env), "AI calls", "day");
     }
+    // Workers AI: a hard daily stop counted in Cloudflare's units (neurons), not calls (Jamie 26 Dec 14:01). The call
+    // is booked before it runs from an estimate (its whole prompt and the most it may write), in its pool: "help"
+    // (lesson help and answer checks) or "mock" (examiner and report), so a mock rush can't take the beginners' help.
+    // Both pools together stay under the 10,000 free a day with a reserve. A model we have no unit price for is refused.
+    let booked = null;
+    if (s.provider === "workers-ai") {
+      const price = WAI_UNITS[s.model];
+      if (!price) { last = aiErr("free_ai_used_up"); continue; }
+      const pool = ctx.kind === "help" || ctx.kind === "check" ? "help" : "mock";
+      const est = Math.ceil((Math.ceil((String(system).length + String(user).length) / 3) * price[0] + maxTokens * price[1]) / 1e6);
+      const b = await L.takeUnits({ pool, day: day(), amount: est, poolLimit: unitsFor(env, pool), dayLimit: unitsFor(env, "all") });
+      if (!b.ok) { last = aiErr("free_ai_used_up"); continue; }
+      booked = { pool, est, price };
+    }
     const t0 = Date.now();
     try {
       const { out, usage } = await callOne(env, s, limits, system, user, schema, maxTokens, effort);
       await logCall(env, ctx, s, true, usage, Date.now() - t0, limits);
+      if (booked && usage && Number.isFinite(usage.in) && Number.isFinite(usage.out)) {
+        const real = Math.ceil((usage.in * booked.price[0] + usage.out * booked.price[1]) / 1e6);
+        await L.adjustUnits({ pool: booked.pool, day: day(), delta: booked.est - real }).catch(() => {});
+      }
       return out;
     } catch (e) {
       await logCall(env, ctx, s, false, {}, Date.now() - t0, limits);
