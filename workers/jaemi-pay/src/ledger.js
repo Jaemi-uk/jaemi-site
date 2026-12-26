@@ -486,6 +486,36 @@ export class Ledger {
     return { n };
   }
   peek(a) { const c = this.one("SELECT n, exp FROM counters WHERE k = ?", a.key); return { n: c && c.exp > this.t() ? c.n : 0 }; }
+  // Workers AI daily units (Cloudflare "neurons"), in ONE transaction: the call's pool ("mock" or "help") and the
+  // day's total must both have room, or nothing is taken. {pool, day, amount, poolLimit, dayLimit}
+  takeUnits(a) {
+    const kp = `waiu:${a.pool}:${a.day}`, kd = `waiu:all:${a.day}`, o = { amount: a.amount, ttl_s: 172800 };
+    const p = this.peek({ key: kp }).n, d = this.peek({ key: kd }).n;
+    if (p + a.amount > a.poolLimit || d + a.amount > a.dayLimit) return { ok: false, pool: p, day: d };
+    this.take({ key: kp, limit: 1e12, ...o }); this.take({ key: kd, limit: 1e12, ...o });
+    return { ok: true, pool: p + a.amount, day: d + a.amount };
+  }
+  // After the call: hand back what the estimate over-booked (delta > 0), or add what it under-booked (delta < 0).
+  adjustUnits(a) {
+    const kp = `waiu:${a.pool}:${a.day}`, kd = `waiu:all:${a.day}`;
+    if (a.delta > 0) { this.give({ key: kp, amount: a.delta }); this.give({ key: kd, amount: a.delta }); }
+    else if (a.delta < 0) { this.take({ key: kp, amount: -a.delta, limit: 1e12, ttl_s: 172800 }); this.take({ key: kd, amount: -a.delta, limit: 1e12, ttl_s: 172800 }); }
+    return true;
+  }
+  // Gives one mock back in ONE transaction (Jamie 26 Dec 14:01: two give-backs at the same moment both counted):
+  // claims ms:<mk> and restores the day and month counts, the per-IP count recorded at Start (msip:<mk>|<ip key>),
+  // and the day's free-AI booking if no report was made. A second call finds ms:<mk> empty and does nothing. {mk, uid}
+  refundMock(a) {
+    const mk = String(a.mk || ""), st = this.peek({ key: "ms:" + mk }).n;
+    if (!mk || !st) return { ok: false };
+    const d = new Date(Math.floor(st / 10) * 86400000).toISOString().slice(0, 10);
+    this.give({ key: `mock:day:${a.uid}:${d}` });
+    this.give({ key: `mock:mon:${a.uid}:${d.slice(0, 7)}` });
+    if (st % 10 === 1) { const r = this.one("SELECT k FROM counters WHERE k LIKE ? AND exp > ? LIMIT 1", "msip:" + mk + "|%", this.t()); if (r) this.give({ key: r.k.split("|")[1] }); }
+    if (this.peek({ key: "msfree:" + mk }).n && !this.peek({ key: "mr:" + mk }).n) this.give({ key: "faim:" + d });
+    this.give({ key: "ms:" + mk, amount: st });
+    return { ok: true };
+  }
 
   /* ---------- what a buyer has used (for the money-back promise) ---------- */
   // One row per paid lesson opened / full mock finished; the first time counts. {uid, course, kind: "lesson"|"mock", item}
