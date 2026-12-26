@@ -189,7 +189,8 @@ async function gemini(env, s, system, user, schema, maxTokens) {
 
 async function workersAi(env, s, system, user, schema, maxTokens) {
   let out;
-  const input = { messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: schema }, max_tokens: maxTokens };
+  const input = { messages: [{ role: "system", content: system }, { role: "user", content: user }], response_format: { type: "json_schema", json_schema: { name: "answer", schema, strict: true } }, max_tokens: maxTokens };
+  // Gemma 4 and GLM 4.7 Flash take the OpenAI-style format {name, schema, strict} (their Cloudflare model pages, 26 Dec).
   if (WAI_NO_THINK.has(s.model)) input.chat_template_kwargs = { enable_thinking: false };
   try { out = await env.AI.run(s.model, input); }
   catch (e) { const msg = String((e && e.message) || e).slice(0, 300); console.error("workers-ai", msg); throw Object.assign(aiErr(/limit|quota|neuron/i.test(msg) ? "free_ai_used_up" : "ai_error"), { cf: msg }); }

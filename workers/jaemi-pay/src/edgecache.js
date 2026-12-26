@@ -6,6 +6,7 @@ const edge = () => (typeof caches !== "undefined" && caches.default) || null;
 const url = (key) => "https://api.jaemispace.com/__cache/" + encodeURIComponent(key);
 
 export async function cacheGet(env, key, type = "json") {
+  if (env && env._cold) return null; // the one-off real-model run: always a cold answer
   const c = edge();
   if (!c) return env.JPAY ? env.JPAY.get(key, type) : null;
   const r = await c.match(url(key)).catch(() => null);
@@ -13,6 +14,7 @@ export async function cacheGet(env, key, type = "json") {
   return type === "arrayBuffer" ? r.arrayBuffer() : type === "json" ? r.json() : r.text();
 }
 export async function cachePut(env, key, value, ttl_s, contentType = "application/json") {
+  if (env && env._cold) return null;
   const c = edge();
   if (!c) return env.JPAY ? env.JPAY.put(key, typeof value === "string" || value instanceof ArrayBuffer ? value : JSON.stringify(value), { expirationTtl: ttl_s }) : null;
   const body = typeof value === "string" || value instanceof ArrayBuffer ? value : JSON.stringify(value);

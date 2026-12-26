@@ -35,6 +35,17 @@ test("the workflow's token runs one fixed item on the free model, with token cou
   assert.equal((await go(t, { model: "qwen", kind: "turn", i: 0 })).status, 400);
   assert.equal((await go(t, { model: "gpt", kind: "turn", i: 0 })).status, 400);
   assert.equal((await go(t, { model: "gemma", kind: "turn", i: 99 })).status, 400);
-  for (let n = 2; n < 30; n++) await go(t);
-  assert.equal((await go(t)).status, 429);
+  const h = await go(t, { model: "gemma", kind: "help", i: 0 }); assert.equal(h.status, 200); assert.equal(h.body.out && h.body.out.cached, undefined, "cold: never from the cache");
+  const c = await go(t, { model: "glm", kind: "check", i: 0 }); assert.equal(c.status, 200); assert.equal(c.body.usage[0].model, "@cf/zai-org/glm-4.7-flash");
+  // cut-off, empty and extra-field answers fail the item; a fallback line can't pass
+  env.AI.run = async () => ({ choices: [{ message: { content: '{"verdict":"part","missing":"why","note":"x"}' }, finish_reason: "length" }], usage: { prompt_tokens: 10, completion_tokens: 300 } });
+  assert.equal((await go(t, { model: "gemma", kind: "check", i: 0 })).body.pass, false);
+  env.AI.run = async () => ({ choices: [{ message: { content: '{"verdict":"part","missing":"why","note":"x","grade":"A"}' }, finish_reason: "stop" }], usage: { prompt_tokens: 10, completion_tokens: 30 } });
+  const ex = (await go(t, { model: "gemma", kind: "check", i: 0 })).body; assert.equal(ex.pass, false, JSON.stringify(ex)); assert.deepEqual(ex.usage[0].extra, ["grade"]);
+  env.AI.run = async () => ({ choices: [{ message: { content: '{"verdict":"part","missing":"why","note":"x"}' }, finish_reason: "stop" }], usage: { prompt_tokens: 10, completion_tokens: 30 } });
+  const ok = (await go(t, { model: "gemma", kind: "check", i: 0 })).body; assert.equal(ok.pass, true, JSON.stringify(ok)); assert.equal(ok.usage[0].reasoning_returned_chars, 0);
+  // every provider attempt counts before it is made; past 30 nothing reaches the provider
+  for (let n = 0; n < 40; n++) await go(t);
+  const last = (await go(t)).body; assert.equal(last.not_run, true); assert.equal(last.pass, false);
+  assert.equal(env._ledger.inst.peek({ key: "aisample2:calls" }).n, 30);
 });
