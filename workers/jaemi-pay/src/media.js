@@ -94,12 +94,12 @@ export async function mockTts(env, user, b, paid) {
   // Azure bills the text and any SSML markup inside <voice> (the speak and voice tags are free): count that against the monthly cap.
   const L = ledger(env), n = text.length, billed = inner.length;
   // Voice reserved when the mock started is used first, so a started mock is never cut short (26 Dec).
-  const use = b._mk ? (await L.useVoice({ mk: b._mk, chars: billed })).use : 0, td = today(); // one step: two calls can't use the same chars
+  const td = today(), use = b._mk ? (await L.useVoice({ mk: b._mk, chars: billed, day: td, month: td.slice(0, 7), monLimit: +(env.TTS_CHARS_PER_MONTH || 300000) })).use : 0; // one step: two calls can't use the same chars
   const needDay = Math.max(0, n - use), needAll = Math.max(0, billed - use);
   const me = user && needDay ? await L.take({ key: `tts:${user.uid}:${td}`, amount: needDay, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
   // A voice that failed during a mock is remembered for that mock (mvx): it then can't end the money-back promise.
   const silent = async () => { if (b._mk) await L.take({ key: "mvx:" + b._mk, limit: 1, ttl_s: 86400 }).catch(() => {}); };
-  const putBack = async () => { if (use > 0) await L.unuseVoice({ mk: b._mk, chars: use }); if (user && needDay && me.ok) await L.give({ key: `tts:${user.uid}:${td}`, amount: needDay }); };
+  const putBack = async () => { if (use > 0) await L.unuseVoice({ mk: b._mk, chars: use, uid: user && user.uid, day: td }); if (user && needDay && me.ok) await L.give({ key: `tts:${user.uid}:${td}`, amount: needDay }); };
   if (!me.ok) { await putBack(); await silent(); throw fail(429, "tts_daily_limit", "Today's examiner voice limit is used up. The examiner will use your device voice instead."); }
   const cap = +(env.TTS_CHARS_PER_MONTH || 300000);
   const all = needAll ? await L.take({ key: `tts:all:${month()}`, amount: needAll, limit: cap, ttl_s: 40 * 86400 }) : { ok: true, n: (await L.peek({ key: `tts:all:${month()}` })).n + billed };

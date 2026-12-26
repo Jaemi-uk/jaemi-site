@@ -85,7 +85,13 @@ export const unitsPerMock = (env) => +(env.WAI_UNITS_PER_MOCK || 300);
 export const mockFinishBuffer = (env) => +(env.WAI_MOCK_FINISH_BUFFER || 1000);
 export const unitsFor = (env, pool) => pool === "help" ? +(env.WAI_UNITS_HELP || 1500) : pool === "mock" ? +(env.WAI_UNITS_MOCK || 7000) : Math.min(+(env.WAI_UNITS_DAY || 8500), 9500);
 export async function runChain(env, slot, ctx, system, user, schema, maxTokens, effort) {
-  const chain = splitChain(slot), L = ledger(env), limits = await aiLimits(env);
+  const L = ledger(env), limits = await aiLimits(env);
+  // One model for the whole mock (Jaemi 26 Dec 16:04: consistent quality): the first model that answers in a mock is
+  // remembered (mpin:<mk>) and asked first for the rest of it; another is tried only after a real failure.
+  const base = splitChain(slot), pinned = ctx.mock && base.length > 1 ? (await L.peek({ key: "mpin:" + ctx.mock })).n : 0;
+  const order = base.map((_, k) => k);
+  if (pinned > 0 && pinned <= base.length) { order.splice(order.indexOf(pinned - 1), 1); order.unshift(pinned - 1); }
+  const chain = order.map((k) => base[k]);
   let last;
   for (let i = 0; i < chain.length; i++) {
     const s = parseSpec(chain[i]);
@@ -145,6 +151,10 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
       const { out, usage } = await callOne(env, s, limits, system, user, schema, maxTokens, effort, ctx);
       await logCall(env, ctx, s, true, usage, Date.now() - t0, limits);
       await settleUnits(L, booked, usage);
+      if (ctx.mock && base.length > 1 && pinned !== order[i] + 1) {
+        if (pinned) await L.give({ key: "mpin:" + ctx.mock, amount: pinned }); // switched after a real failure: the new one stays
+        await L.take({ key: "mpin:" + ctx.mock, amount: order[i] + 1, limit: 1e6, ttl_s: 86400 });
+      }
       return out;
     } catch (e) {
       await logCall(env, ctx, s, false, {}, Date.now() - t0, limits);

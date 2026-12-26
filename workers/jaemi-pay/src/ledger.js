@@ -554,23 +554,37 @@ export class Ledger {
      back to the reservation (so the mock keeps it) and records truthfully what the booking missed. releaseUnits returns
      what is left once, when the mock ends. */
   drawUnits(a) {
-    const left = this.peek({ key: "mres:" + a.mk }).n, dn = this.peek({ key: "mresd:" + a.mk }).n;
-    const day = dn ? new Date(dn * 86400000).toISOString().slice(0, 10) : a.day;
+    const big = 1e12, dnum = (d) => Date.parse(d + "T00:00:00Z") / 86400000;
+    let left = this.peek({ key: "mres:" + a.mk }).n;
+    const dn = this.peek({ key: "mresd:" + a.mk }).n, rday = dn ? new Date(dn * 86400000).toISOString().slice(0, 10) : a.day;
+    // Past midnight UTC (Jamie 26 Dec 16:00): Cloudflare's free units reset, so the rest of the reservation moves to the
+    // new day, in this same step, if the new day has room; otherwise the call books from the new day like any other.
+    if (left > 0 && rday !== a.day) {
+      this.adjustUnits({ pool: "mock", day: rday, delta: left });
+      this.give({ key: "mres:" + a.mk, amount: left });
+      const t = this.takeUnits({ pool: "mock", day: a.day, amount: left, poolLimit: a.poolLimit, dayLimit: a.dayLimit });
+      if (t.ok) this.take({ key: "mres:" + a.mk, amount: left, limit: big, ttl_s: 86400 }); else left = 0;
+      this.give({ key: "mresd:" + a.mk, amount: dn }); this.take({ key: "mresd:" + a.mk, amount: dnum(a.day), limit: big, ttl_s: 86400 });
+    }
     const r = Math.min(left, a.amount), rest = a.amount - r;
-    if (rest > 0) { const t = this.takeUnits({ pool: "mock", day, amount: rest, poolLimit: a.poolLimit, dayLimit: a.dayLimit }); if (!t.ok) return { ok: false }; }
+    if (rest > 0) { const t = this.takeUnits({ pool: "mock", day: a.day, amount: rest, poolLimit: a.poolLimit, dayLimit: a.dayLimit }); if (!t.ok) return { ok: false }; }
     if (r > 0) this.give({ key: "mres:" + a.mk, amount: r });
-    return { ok: true, fromRes: r, fromPool: rest, day };
+    return { ok: true, fromRes: r, fromPool: rest, day: a.day };
   }
   settleMockUnits(a) {
     const back = a.booked - a.real;
+    // A mock that has already ended (report or cancel while this call was running): its over-booking goes straight
+    // back to the day's pool, never to the ended mock (Jamie 26 Dec 16:00).
+    const ended = this.peek({ key: "mend:" + a.mk }).n > 0;
     if (back > 0) {
-      const toRes = Math.min(back, a.fromRes);
+      const toRes = ended ? 0 : Math.min(back, a.fromRes);
       if (toRes > 0) this.take({ key: "mres:" + a.mk, amount: toRes, limit: 1e12, ttl_s: 86400 });
       if (back - toRes > 0) this.adjustUnits({ pool: "mock", day: a.day, delta: back - toRes });
     } else if (back < 0) this.adjustUnits({ pool: "mock", day: a.day, delta: back });
     return true;
   }
   releaseUnits(a) {
+    this.take({ key: "mend:" + a.mk, limit: 1, ttl_s: 86400 }); // ended: late results settle to the pool from now on
     const left = this.peek({ key: "mres:" + a.mk }).n, dn = this.peek({ key: "mresd:" + a.mk }).n;
     if (!(left > 0 && dn)) return { left: 0 };
     const d = new Date(dn * 86400000).toISOString().slice(0, 10);
@@ -582,9 +596,34 @@ export class Ledger {
   // The examiner voice reserved for a mock, used and given back in ONE step each (Jamie 26 Dec 14:59: two give-backs
   // at once both counted). useVoice takes up to `chars` from the reservation; unuseVoice puts a failed call's share back;
   // releaseVoice claims what is left once and returns it to the day and month it was taken from.
-  useVoice(a) { const left = this.peek({ key: "vres:" + a.mk }).n, use = Math.min(left, Math.max(0, a.chars | 0)); if (use > 0) this.give({ key: "vres:" + a.mk, amount: use }); return { use }; }
-  unuseVoice(a) { if ((a.chars | 0) > 0) this.take({ key: "vres:" + a.mk, amount: a.chars | 0, limit: 1e12, ttl_s: 86400 }); return true; }
+  useVoice(a) {
+    let left = this.peek({ key: "vres:" + a.mk }).n;
+    const dn = this.peek({ key: "vresd:" + a.mk }).n;
+    // Past the end of the month (Azure's free characters reset monthly): the rest of the reservation moves to the new
+    // month's count in this same step if it has room; otherwise the line is counted like any other (Jamie 26 Dec 16:00).
+    if (left > 0 && dn && a.month && a.day) {
+      const rd = new Date(dn * 86400000).toISOString().slice(0, 10);
+      if (rd.slice(0, 7) !== a.month) {
+        this.give({ key: `tts:all:${rd.slice(0, 7)}`, amount: left });
+        const t = this.take({ key: `tts:all:${a.month}`, amount: left, limit: a.monLimit || 1e12, ttl_s: 40 * 86400 });
+        if (!t.ok) { this.give({ key: "vres:" + a.mk, amount: left }); left = 0; }
+        this.give({ key: "vresd:" + a.mk, amount: dn }); this.take({ key: "vresd:" + a.mk, amount: Date.parse(a.day + "T00:00:00Z") / 86400000, limit: 1e12, ttl_s: 86400 });
+      }
+    }
+    const use = Math.min(left, Math.max(0, a.chars | 0)); if (use > 0) this.give({ key: "vres:" + a.mk, amount: use }); return { use };
+  }
+  // A failed line's share goes back to the mock, or, if the mock has already ended, to the day and month it came from.
+  unuseVoice(a) {
+    const n = a.chars | 0; if (n <= 0) return true;
+    if (this.peek({ key: "vend:" + a.mk }).n && a.uid) {
+      const dn = this.peek({ key: "vresd:" + a.mk }).n, d = dn ? new Date(dn * 86400000).toISOString().slice(0, 10) : a.day;
+      if (d) { this.give({ key: `tts:${a.uid}:${d}`, amount: n }); this.give({ key: `tts:all:${d.slice(0, 7)}`, amount: n }); }
+      return true;
+    }
+    this.take({ key: "vres:" + a.mk, amount: n, limit: 1e12, ttl_s: 86400 }); return true;
+  }
   releaseVoice(a) {
+    this.take({ key: "vend:" + a.mk, limit: 1, ttl_s: 86400 });
     const left = this.peek({ key: "vres:" + a.mk }).n, dn = this.peek({ key: "vresd:" + a.mk }).n;
     if (!(left > 0 && dn)) return { left: 0 };
     const d = new Date(dn * 86400000).toISOString().slice(0, 10);

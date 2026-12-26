@@ -115,6 +115,16 @@ export async function aiSample(env, req, b) {
     if (x.asked_examiner && out.asked_examiner !== true) why.push("missed the learner's question");
     if (x.concern && !out.concern) why.push("concern not noticed");
     if (b.kind === "turn" && (String(out.own || "").match(/\?/g) || []).length > 1) why.push("more than one question");
+    // Reports (Jamie 16:00, coordinator): no internal text, and a Chinese report written in Chinese, field by field.
+    if (b.kind === "report") {
+      const strs = []; const all = (o) => { if (typeof o === "string") strs.push(o); else if (o && typeof o === "object") Object.values(o).forEach(all); }; all(out);
+      if (strs.some((t) => /\[Note|Here is a model answer|\{\s*"|"\s*:\s*"/i.test(t))) why.push("internal text leaked");
+      if (/^zh/.test(String(item.body.lang || ""))) {
+        const zhFields = []; const walk = (o) => { if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (/_zh$/.test(k) && typeof v === "string") zhFields.push(v); else walk(v); } };
+        walk(out);
+        for (const v of zhFields) { const t = v.replace(/\s/g, ""), cjk = (t.match(/[\u3400-\u9fff]/g) || []).length; if (t && cjk / t.length < 0.3) { why.push("English in a Chinese field"); break; } }
+      }
+    }
     for (const [ph, ok] of Object.entries(x.grades || {})) if (!ok.includes(get(out, ph + ".grade"))) why.push(ph + " grade " + get(out, ph + ".grade"));
   }
   const expect_ok = why.length === 0;
