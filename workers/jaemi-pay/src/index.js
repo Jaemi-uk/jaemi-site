@@ -62,7 +62,7 @@ export default {
     } catch (e) {
       const status = e.status || 500;
       if (status >= 500) console.error(e && e.stack || e);
-      return json({ error: e.code || "server_error", message: status >= 500 && !e.code ? "Something went wrong. Please try again." : e.message }, status, cors);
+      return json({ error: e.code || "server_error", message: status >= 500 && !e.code ? "Something went wrong. Please try again." : e.message, ...(e.mode ? { mode: e.mode } : {}) }, status, cors);
     }
   },
   // Cron (wrangler.jsonc "triggers"): scheduled reports and the nightly check against Stripe.
@@ -111,6 +111,9 @@ async function route(req, env, url, ctx) {
     if (m === "DELETE") return json(await L.notifyOff({ uid: user.uid, course, ip: req.headers.get("cf-connecting-ip") || "" }));
     if (m === "POST") {
       if (!user.email || !user.verified) throw err(403, "verify_email", b.lang === "zh" ? "請先喺 email 撳確認連結，然後再試。" : "Please confirm your email address first, then try again.");
+      // Already on sale: say so, and save nothing ("when it goes on sale" would never come). The page shows it as information, never a basket.
+      const v = await seeOffer(env, course, user, null, testerArg(req));
+      if (v && v.st.mode === "paid") throw Object.assign(err(409, "on_sale", b.lang === "zh" ? "呢個課程而家已經開售，可以喺課程頁睇詳情。" : "This course is on sale now. You can see the details on the course page."), { mode: "paid" });
       const test = await inTestGroup(env, user, req.headers.get("x-jaemi-tester"));
       return json({ ...(await L.notifyOn({ uid: user.uid, email: user.email, course, lang: b.lang, test, ip: req.headers.get("cf-connecting-ip") || "" })), test });
     }
@@ -325,6 +328,13 @@ async function enrol(env, req, user, b) {
   if (!v) throw err(404, "no_offer", "This course is not open yet.");
   const { o, st } = v, L = ledger(env);
   if (await L.has({ uid: user.uid, course, paid_only: true })) return { ok: true, entitled: true, mode: "paid", already: true };
+  // What the learner chose (want) must still be what's on offer (Jamie 26 Dec): a free-place press never turns into a
+  // checkout, even if the offer changed while they signed in or confirmed their email. The page then shows the new state.
+  if (b.want !== undefined && b.want !== st.mode) {
+    const zh = b.lang === "zh";
+    const say = { closed: ["呢個課程暫時未開放報名。第 1 同第 2 堂仍然免費。", "This course isn't open right now. Lessons 1 and 2 are still free."], paid: ["免費名額已經結束。課程而家要付費，你可以喺課程頁睇詳情。", "The free places have ended. The course is now paid, and you can see the details on the course page."], free_places: ["課程而家有免費名額，請喺課程頁再撳一次。", "The course now has free places. Please press the button on the course page again."], free_beta: ["課程而家係免費試用，請喺課程頁再撳一次。", "The course is now free to try. Please press the button on the course page again."] }[st.mode] || ["課程有變，請返去課程頁睇吓。", "Something about this course has changed. Please look at the course page."];
+    throw Object.assign(err(409, "offer_changed", zh ? say[0] : say[1]), { mode: st.mode });
+  }
   if (st.mode === "closed") throw err(403, "closed", "Enrolment for this course is closed right now.");
   if (st.mode === "free_beta") {
     if (!user.email || !user.verified) throw err(403, "verify_email", "Please confirm your email address in Jaemi Member first, then enrol.");

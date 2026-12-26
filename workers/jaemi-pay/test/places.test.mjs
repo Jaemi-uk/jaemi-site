@@ -106,3 +106,25 @@ test("a brand-new account with the tester link, unconfirmed then confirmed email
   assert.equal(ok.status, 200, JSON.stringify(ok.body)); assert.equal(ok.body.places_left, 20, "no real place used");
   assert.equal((await call("GET", "/v1/offer/b1", { headers: H })).body.places_left, 20);
 });
+
+test("a free press never becomes a checkout: offer changed to closed / paid / zero after the press → information, no Stripe", async () => {
+  const { env, call } = mk(), A = (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
+  const t = await token("chg1", "chg@example.com"), before = st.calls.length;
+  await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "closed" } } });
+  let r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", want: "free_places", lang: "zh" } });
+  assert.equal(r.status, 409); assert.equal(r.body.error, "offer_changed"); assert.equal(r.body.mode, "closed"); assert.match(r.body.message, /第 1 同第 2 堂/);
+  const pd = await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "paid", product: "course_b1" } } });
+  assert.equal(pd.status, 200, JSON.stringify(pd.body));
+  r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", want: "free_places", lang: "en", return: "https://jaemispace.com/lab/b1-speak/" } });
+  assert.equal(r.status, 409); assert.equal(r.body.mode, "paid"); assert.equal(r.body.checkout_url, undefined);
+  assert.equal(st.calls.slice(before).filter((c) => /checkout/.test(c.path)).length, 0, "no checkout session created");
+  // "Email me" once it's already on sale: explained, nothing saved
+  const n = await call("POST", "/v1/notify", { auth: t, json: { course: "b1", lang: "en" } });
+  assert.equal(n.status, 409); assert.equal(n.body.error, "on_sale");
+  assert.equal((await A("GET", "/v1/admin/notify?course=b1")).body.count, 0);
+  // zero places left: still free_places, so the answer is places_full (the page shows "all places gone")
+  await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "free_places", places: 1 } } });
+  assert.equal((await call("POST", "/v1/enrol", { auth: await token("chg2", "chg2@example.com"), json: { course: "b1", want: "free_places" } })).status, 200);
+  r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", want: "free_places" } });
+  assert.equal(r.body.error, "places_full");
+});
