@@ -88,7 +88,7 @@ test("Azure busy: one retry voices the line; a line over the pace waits for a sl
   } finally { globalThis.fetch = real; for (const k of ["AZURE_SPEECH_KEY", "TTS_RETRY_MS", "TTS_PER_MINUTE", "TTS_PER_10S", "TTS_PACE_MAX_MS"]) delete env[k]; }
 });
 
-test("free place: free AI only (examiner, report, helper), 4 mocks a month and 1 a day; a paying learner keeps Claude", async () => {
+test("free place: free AI only (examiner, helper), report built by our code, 4 mocks a month and 1 a day; a paying learner keeps Claude", async () => {
   const { lastAI } = await import("./harness.mjs");
   L.db.prepare("DELETE FROM settings WHERE k = 'guard'").run();
   L.db.prepare("INSERT INTO ents (uid, email, course, source, granted) VALUES (?,?,?,?,?)").run("pl1", "pl1@example.com", "b1", "place:pl1", new Date().toISOString());
@@ -98,9 +98,10 @@ test("free place: free AI only (examiner, report, helper), 4 mocks a month and 1
   const s = await call("POST", "/v1/mock/start", { auth: t, json: {} }); assert.equal(s.status, 200, JSON.stringify(s.body));
   const pass = { "x-jaemi-mock-pass": s.body.mock_pass };
   assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "I live in Leeds." }, headers: pass })).status, 200);
-  assert.equal((await call("POST", "/v1/examiner/report", { auth: t, json: { history: [{ r: "c", p: 1, t: "I live in Leeds." }] }, headers: pass })).status, 200);
+  const rp = await call("POST", "/v1/examiner/report", { auth: t, json: { history: [{ r: "c", p: 1, t: "I live in Leeds." }] }, headers: pass });
+  assert.equal(rp.status, 200); assert.equal(rp.body.source, "code", "a free place's report is built by our code, with no AI call");
   assert.equal((await call("POST", "/v1/lesson/help", { auth: t, json: { course: "b1", lesson: "l1", ask: "How do I say I like tea?", lang: "en" } })).status, 200);
-  assert.equal(lastAI.length, n, "no Claude call for a free place"); assert.ok(env.AI.calls.length >= g + 3);
+  assert.equal(lastAI.length, n, "no Claude call for a free place"); assert.ok(env.AI.calls.length >= g + 2); // the turn and the helper; the report makes no AI call
   assert.equal((await call("POST", "/v1/mock/start", { auth: t, json: {} })).body.error, "daily_limit", "1 a day");
   // even if admin points the free slots at Claude, a free place never reaches it
   await A("PUT", "/v1/admin/ai-config", { free: { turn: "anthropic:claude-haiku-5-5" } });
