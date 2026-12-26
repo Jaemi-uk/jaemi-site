@@ -543,7 +543,7 @@ function listen0(btn,out,done,label){try{speechSynthesis.cancel()}catch(e){}if(c
  if(window.MediaRecorder&&live0&&!isIOS){try{rec=new MediaRecorder(micStream);rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.start()}catch(e){rec=null}}
  const stop=()=>{if(stopped)return;stopped=true;mark('stop');try{r.stop()}catch(e){}};btn.onclick=stop;
  r.onresult=e=>{mark('first');TM.last=Math.round(performance.now()-T0);let f='',t='';alts=[];conf=[];for(const res of e.results){t+=res[0].transcript+' ';if(res.isFinal){f+=res[0].transcript+' ';if(res[0].confidence)conf.push(res[0].confidence);alts.push(...[...res].slice(1).map(a=>a.transcript))}}finalText=f.trim();live=t.trim();if(out)out.textContent='我聽到：'+live};
- r.onerror=e=>{if(out)out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?(window.__micHelp?'聽唔到聲。靠近部機再講；或者撳下面「⚙️ 檢查咪」睇吓音量 bar 有冇郁。':'聽唔到聲。返去「設定咪」睇吓音量 bar 有冇郁，靠近部機再講。'):e.error==='audio-capture'?(window.__micHelp?'搵唔到咪。撳下面「⚙️ 檢查咪」揀過個咪。':'搵唔到咪，返去「設定咪」揀過個咪。'):'出咗少少問題（'+e.error+'），再試一次。';
+ r.onerror=e=>{if(out)out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?(window.__micHelp?'聽唔到聲。靠近部機再講；或者撳下面「⚙️ 檢查咪」睇吓音量 bar 有冇郁。':'聽唔到聲。返去「設定咪」睇吓音量 bar 有冇郁，靠近部機再講。'):e.error==='audio-capture'?(window.__micHelp?'搵唔到咪。撳下面「⚙️ 檢查咪」揀過個咪。':'搵唔到咪，返去「設定咪」揀過個咪。'):'出咗少少問題，再試一次。';
   if(out&&window.__micHelp&&/no-speech|audio-capture|not-allowed/.test(e.error)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}};
  r.onend=()=>{window.__srOn=false;if(curSR===r)curSR=null;mark('end');if(prep){prep=false;btn.disabled=false}
   /* Keep the longer of the final text and what was on screen: when the learner taps "done" quickly, the last words may still be interim. */
@@ -1048,22 +1048,21 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
    const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());return ok}catch(e){return false}};
  const g=$('#go');if(g)g.onclick=async()=>{
   if(!(await micReady())){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.');return}
-  if(AI_STATE==='on'&&window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start){g.disabled=true;g.textContent='準備緊考官…';
-   try{await JaemiPay.mock.start('b1')}catch(e){g.disabled=false;g.textContent='開始模擬試 ▶';if(e&&e.code==='cancelled')return;
-    AI_STATE='off';const el=$('#aist');if(el)el.innerHTML='⚠️ '+(LIMIT_MSG[e&&e.code]||'AI 考官暫時連線唔到。')+' 你仍然可以用<b>簡單版考官</b>練習（佢唔識理解你講咩，但題目同流程一樣）。';
-    g.textContent='用簡單版考官開始 ▶';g.onclick=()=>mockRun();return}}
+  if(AI_STATE==='on'&&window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start){g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
+   try{await JaemiPay.mock.start('b1')}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
+    const el=$('#aist');const cd=e&&e.code||'',own=LIMIT_MSG[cd]&&!UNAV_CODES.test(cd);if(el)el.innerHTML=own?'⚠️ '+LIMIT_MSG[cd]:unavHTML();if(!own){const r0=g.closest('.row');(r0||g).classList.add('hide')}return}}
   mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,
   /* Jamie 23 Dec 09:05: a spoken mock starts only with enough examiner voice for the whole mock (~2,500 live characters);
      otherwise it is offered as reading practice, clearly labelled, and its result never says "Ready to book". */
   lowVoice=ok==='on'&&(st.tts===false||(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED)),left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次 AI 模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> AI mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
    spoken=spokenN==null?'':(LANG==='zh'?`<br>🔊 考官聲音：今日夠做 <b>${spokenN}</b> 次完整有聲模擬試${spokenN<1?'（英國時間午夜重置）':''}。`:`<br>🔊 Examiner voice: enough for <b>${spokenN}</b> full spoken mock${spokenN===1?'':'s'} today${spokenN<1?' (resets at midnight UK time)':''}.`);
-  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>'+left+'：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'+spoken+(st.ai==='limited'?'<br>今日用緊<b>精簡版 AI 考官</b>：都識理解你，但追問會少啲。':'')+(st.tts===false?'<br>🔇 今日考官即場講嘅聲用晒（每人每日有限額）。錄好嘅句子照樣有聲，AI 即場講嘅句子就只會出字、冇聲。英國時間午夜（夏令時間凌晨 1 點）重置。':'')
-  :ok==='limit'?'⚠️ '+(LIMIT_MSG[st.why_not]||'AI 模擬試暫時用晒。')+' 你仍然可以用<b>簡單版考官</b>練習。'
+  const unav=(ok==='on'&&lowVoice&&!REVIEWER)||ok==='off'||(ok==='limit'&&(UNAV_CODES.test(st.why_not||'')||!LIMIT_MSG[st.why_not]));
+  if(unav){el.innerHTML=unavHTML();const g0=$('#go');if(g0){const r0=g0.closest('.row');(r0||g0).classList.add('hide')}return}
+  el.innerHTML=ok==='on'?'🤖 <b>AI 考官已開</b>：考官會真係聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會即刻反應。做完由 AI 按 Trinity 準則評分。'
+  :ok==='limit'?'⚠️ '+LIMIT_MSG[st.why_not]
   :ok==='signin'?`🤖 AI 考官要先登入 Jaemi Member。<a href="${esc(window.JaemiPay.signInURL())}">登入</a>（未登入只可以用簡單版考官）`
-  :'🤖 AI 考官暫時未開（測試緊）。而家用簡單版考官，佢唔識理解你講咩。';
-  if(lowVoice){const g2=$('#go');el.innerHTML+='<div class="vlow" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7e6">🔇 '+(ZH?'今日考官嘅聲音限額唔夠做一次完整有聲模擬試（英國時間午夜重置）。你可以做<b>閱讀練習</b>：有啲問題只會出字、冇聲，結果唔會話「可以報考」，但會用一次 AI 模擬試。':'There isn\'t enough examiner voice left today for a full spoken mock (it resets at midnight UK time). You can do <b>reading practice</b> instead: some questions will show as text only, the result will never say “Ready to book”, and it uses one AI mock.')+'</div>';
-   if(g2){g2.textContent=ZH?'📖 做閱讀練習 ▶':'📖 Start reading practice ▶';const on=g2.onclick;g2.onclick=()=>{window.__readingMode=true;return on&&on()}}}});
+  :'🤖 AI 考官暫時未開（測試緊）。而家用簡單版考官，佢唔識理解你講咩。';});
 }
 const VOICE_NEED=2500;
 let AI_STATE=null,MOCK_STATUS={};
@@ -1071,9 +1070,13 @@ const HARD_AI=/^(free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached|daily_l
 const postRetry=(path,body,n=2)=>JaemiPay.post(path,body).catch(e=>{if(n>1&&!HARD_AI.test(e&&e.code||'')&&!(e&&e.code==='ai_refusal'))return new Promise(r=>setTimeout(r,900)).then(()=>postRetry(path,body,n-1));throw e});
 const endPass=()=>{try{window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.end&&JaemiPay.mock.end()}catch(e){}};
 /* Leaving before any report: closes the pass, and with 3 turns or fewer the server gives the mock back. */
-const cancelPass=()=>{try{if(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.cancel)return JaemiPay.mock.cancel('b1');endPass()}catch(e){}};
+const cancelPass=why=>{try{if(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.cancel)return JaemiPay.mock.cancel('b1',why);endPass()}catch(e){}};
 /* Friendly words for the server's limit codes. Shown BEFORE the mock starts, never in the middle of one. */
-const LIMIT_MSG={daily_limit:'今日嘅 AI 模擬試已經用晒，聽日再嚟。',monthly_limit:'今個月嘅 AI 模擬試已經用晒。',ip_daily_limit:'呢個網絡今日已經做咗好多次模擬試，聽日再試。',
+/* Learners never see quotas, vendors, codes or engineering reasons (Jamie 26 Dec 12:59). */
+const UNAV=()=>ZH?'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。':'Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.';
+const UNAV_CODES=/^(daily_limit|monthly_limit|ip_daily_limit|free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached)$/;
+const unavHTML=()=>`<div class="status" role="status">${UNAV()}</div><div class="row" data-stay><a class="btn sec" href="#bank">${ZH?'做文字練習':'Practise written questions'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div>`;
+const LIMIT_MSG={daily_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',monthly_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',ip_daily_limit:'有聲模擬試暫時未能提供。你可以先做文字練習，或者稍後再試。',
  account_blocked:'你嘅帳戶暫時唔可以用 AI 考官，請聯絡我哋。',bot_blocked:'系統認為呢部機唔似真人，請重新載入再試。',robot_check_failed:'真人驗證唔成功，請再試一次。',robot_check_needed:'請先完成真人驗證。',mock_pass_needed:'請重新開始模擬試。'};
 async function aiCheck(){if(!window.JaemiPay)return AI_STATE='off';try{if(!(await JaemiPay.signedIn()))return AI_STATE='signin';
  if(!JaemiPay.mock||!JaemiPay.mock.status)return AI_STATE='off';
@@ -1113,7 +1116,7 @@ function mockRun(){
  const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
  const onSilent=()=>{const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd');
   /* Never let a silent question look like a normal spoken exam (Jamie 23 Dec 07:35): say why, once, and save it with the result. */
-  if(!$('#vnote')){const lim=/limit|429|quota/i.test(TTS.why||'');el.insertAdjacentHTML('afterend',`<div id="vnote" class="mute" style="font-size:13px;margin:2px 0 6px">${window.READING?(ZH?'📖 閱讀練習：有啲問題只會出字、冇聲。':'📖 Reading practice: some questions show as text only.'):'🔇 '+(lim?(ZH?'今日考官嘅即場聲音限額用晒':'Today\'s examiner voice allowance is used up'):(ZH?'考官嘅聲音暫時用唔到':'The examiner\'s voice isn\'t working right now'))+(ZH?'：有啲問題只會出字。由而家開始呢個係閱讀練習，唔係講嘅模擬試。':': some questions show as text only. From here this is reading practice, not a spoken exam.')}</div>`)}}};document.addEventListener('mocksilent',onSilent);
+  if(!$('#vnote')){const lim=/limit|429|quota/i.test(TTS.why||'');el.insertAdjacentHTML('afterend',`<div id="vnote" class="mute" style="font-size:13px;margin:2px 0 6px">${window.READING?(ZH?'📖 閱讀練習：有啲問題只會出字、冇聲。':'📖 Reading practice: some questions show as text only.'):'🔇 '+(ZH?'考官嘅聲音暫時用唔到':'The examiner\'s voice isn\'t available right now')+(ZH?'：有啲問題只會出字。由而家開始呢個係閱讀練習，唔係講嘅模擬試。':': some questions show as text only. From here this is reading practice, not a spoken exam.')}</div>`)}}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(window.CARTOON){vc.querySelector('.face').remove();CARTOON.start(vc,w)}else if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
  let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').classList.toggle('ccoff',!showCC)};
  /* No reminders to ask the examiner a question (Jaemi 23 Dec): a real Trinity examiner doesn't give them.
@@ -1229,9 +1232,9 @@ function mockRun(){
   }).catch(e=>{const c=e&&e.code||'';
    /* The AI declined to answer: almost always an unsuitable answer, so it goes through the same warning rule. */
    if(c==='ai_refusal'){out.textContent='';badAns('unsuitable',t,norm(t).length,conf);return}
-   if(HARD_AI.test(c)){AI_OFF=true;out.textContent=(LIMIT_MSG[c]||'AI 考官今日用唔到。')+' 之後會用簡單版考官，完咗只會俾練習回饋。';busy=false;heardAns(t,[],conf);return}
+   if(HARD_AI.test(c)){busy=false;done(true,'service');return}
    /* A slow or failed connection: the examiner asks again, like a real call; the mock stays on the AI examiner. */
-   aiFails++;if(aiFails>=4){AI_OFF=true;out.textContent='AI 考官連線唔穩定，之後用簡單版考官，完咗只會俾練習回饋。';busy=false;heardAns(t,[],conf);return}
+   aiFails++;if(aiFails>=4){busy=false;done(true,'service');return}
    hist.pop();out.textContent='';examinerSays("Sorry, I didn't quite catch that. Could you say it again, please?",()=>{busy=false;mic.disabled=false})})};
  let AI_OFF=!AI;
  const heardAns=(t,alts,conf)=>{if(busy||!cur||cur.intro||cur.end)return;busy=true;mic.disabled=true;
@@ -1258,6 +1261,7 @@ function mockRun(){
  $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null;cancelPass()};
  function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;removeEventListener('pagehide',onHide);cleanup();const secs=Math.round((Date.now()-t0)/1000);
   /* Ended early with 3 real answers or fewer (matches the server's 3-turn rule): incomplete, no assessment; the server gives the mock back (3 turns or fewer). */
+  if(why==='service'){const back=cancelPass('service');serviceScreen(log,back);return}
   if(early&&realN()<=3&&why!=='conduct'&&why!=='ended'){const back=cancelPass();incompleteScreen(log,back);return}
   if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
   /* AI dropped out midway (Jamie 22 Dec): no grade from half the evidence. Every answer is kept and shown, practice only. */
@@ -1272,7 +1276,7 @@ function mockRun(){
    const body={course:'b1',lang:ZH?'zh-HK':'en',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist,pairs,complete,incomplete_why:gaps.join('; '),secs,ended:early?'early':(why||'time'),typed:(window.__typedN||0)>0,silent_lines:window.__silentLines||0,reading:!!window.READING||(window.__silentLines||0)>0,point_ids:ptItems.map(x=>x.id),subject_ids:pair.map(p=>p.id)},c={F,fk,pair,secs,early,why,log,asked,reminds,complete,gaps};
    /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
    const mark=()=>{app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'考官（AI）睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…':'The AI examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…')+'</div>';
-    postRetry('/examiner/report',body,3).then(r=>{endPass();aiReport(r,c)}).catch(e=>{app.innerHTML=`<h1>評分暫時做唔到</h1><div class="card"><p>${esc(LIMIT_MSG[e&&e.code]||'AI 評分連線唔到。')}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
+    postRetry('/examiner/report',body,3).then(r=>{endPass();aiReport(r,c)}).catch(e=>{app.innerHTML=`<h1>${ZH?'評分暫時做唔到':'Marking isn\'t available just now'}</h1><div class="card"><p>${ZH?'我哋暫時未能為你嘅模擬試評分。':'We couldn\'t mark your mock just now.'}</p><p>你嘅答案已經保存。撳「再評分」再試，<b>唔會用多一次模擬試</b>。</p><div class="row"><button id="remark">🔁 再評分</button><a class="btn sec" href="#home">返課程</a></div></div>`;$('#remark').onclick=mark;scrollTo(0,0)})};
    mark();return}
   endPass();
   report(log,asked,F,fk,pair,secs,early,hards.length,reminds)}
@@ -1322,7 +1326,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard,reminds){setTimeout(()=>{wi
   <div class="ck">${p.gN>=3?'✅':'❌'} 用到唔同時態：${p.gN}/4</div>`}</div>`;
  app.innerHTML=`<h1>模擬試結果</h1>
  <div class="card"><div class="verdict">📝 練習回饋</div>
- <p>${window.__aiDegraded?(ZH?'⚠️ AI 考官今次中途斷咗線，所以<b>今次只係練習，唔估成績</b>，亦唔建議用今次結果決定報考。你所有答案都保留咗喺下面。':'⚠️ The AI examiner dropped out during this mock, so <b>this one is practice only and not marked</b>. Don\'t use it to decide when to book. All your answers are kept below.')+'</p><p>':''}${window.__aiMarkFail?'⚠️ AI 評分今次用唔到（可能係今日次數用完或者連線問題），所以':''}今次用咗<b>簡單版考官</b>評估。佢聽唔明你講嘅內容，所以今次唔俾 A–D，亦唔話你合格定唔合格。下面係你答題嘅長度、原因同文法等練習回饋。想要按 Trinity 準則估分，要用 AI 考官做模擬試。</p>
+ <p>${window.__aiDegraded?(ZH?'⚠️ 呢次模擬試中途停咗，所以<b>今次只係練習，唔估成績</b>。你所有答案都保留咗喺下面。':'⚠️ This mock was interrupted, so <b>it is practice only and not marked</b>. All your answers are kept below.')+'</p><p>':''}${window.__aiMarkFail?(ZH?'⚠️ 今次暫時未能用 AI 評分，所以':'⚠️ AI marking wasn\'t available this time, so '):''}今次用咗<b>簡單版考官</b>評估。佢聽唔明你講嘅內容，所以今次唔俾 A–D，亦唔話你合格定唔合格。下面係你答題嘅長度、原因同文法等練習回饋。想要按 Trinity 準則估分，要用 AI 考官做模擬試。</p>
  <p class="mute" style="font-size:15px">考法：${F.n} · 題目：Topic + ${pair.map(p=>esc(p.t)).join(' + ')} · 用時 ${Math.floor(secs/60)} 分 ${secs%60} 秒${early?' · 提早結束':''}</p></div>
  <div class="card"><h2>真試點計分</h2><p>Trinity 考官會俾 <b>Topic</b> 同 <b>Conversation</b> 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。</p>
  <p class="mute" style="font-size:15px;margin-bottom:0">考官最先睇你有冇答到條問題。冇答到問題，英文幾好都唔會合格。</p></div>
@@ -1335,6 +1339,9 @@ function report(log,asked,F,fk,pair,secs,early,nHard,reminds){setTimeout(()=>{wi
  $('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0);
 }
 
+function serviceScreen(log,back){const said=log.filter(x=>x.q&&x.t);
+ app.innerHTML=`<h1>${ZH?'模擬試停咗':'Mock exam stopped'}</h1><div class="card">${unavHTML()}<p id="giveback" class="mute">${ZH?'你嘅課堂進度唔受影響。':'Your lesson progress is not affected.'}</p>
+ ${said.length?`<h3 class="sh">${ZH?'你講咗咩':'What you said'}</h3>${said.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join('')}`:''}</div>`;scrollTo(0,0);Promise.resolve(back).then(r=>{const el=$('#giveback');if(el&&r&&r.refunded)el.textContent=ZH?'今次唔會計你用咗一次模擬試，你嘅課堂進度亦唔受影響。':'This mock won\'t count as one of your attempts, and your lesson progress is not affected.'}).catch(()=>{})}
 function incompleteScreen(log,back){const said=log.filter(x=>x.q&&x.t);
  app.innerHTML=`<h1>${ZH?'模擬試未完成':'Mock not finished'}</h1><div class="card"><div class="verdict">⏸️ ${ZH?'未完成，冇評估':'Not finished: no result'}</div>
  <p>${ZH?'你提早結束咗，答案太少，冇得評估，所以今次<b>唔俾分</b>，亦唔俾練習回饋。':'You ended early with too few answers to assess, so there is <b>no mark</b> and no feedback this time.'}</p>
@@ -1342,7 +1349,7 @@ function incompleteScreen(log,back){const said=log.filter(x=>x.q&&x.t);
  ${said.length?`<h3 class="sh">${ZH?'你講咗咩':'What you said'}</h3>${said.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join('')}`:''}
  <div class="row"><button id="again">${ZH?'重新開始':'Start again'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;
  $('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0);
- Promise.resolve(back).then(r=>{const el=$('#giveback');if(el&&r&&r.counted===false)el.textContent=ZH?'✅ 今次唔計：你仲有 '+(r.mocks_left_today??'')+' 次今日可以做。':'✅ Not counted: this mock has been given back.'}).catch(()=>{})}
+ Promise.resolve(back).then(r=>{const el=$('#giveback');if(el&&r&&r.counted===false)el.textContent=ZH?'✅ 今次唔計。':'✅ This mock doesn\'t count.'}).catch(()=>{})}
 function supportScreen(){app.innerHTML=`<h1>我哋停咗個模擬試</h1><div class="card"><p>你頭先講嘅嘢，聽落好似你或者身邊嘅人可能有危險。我哋唔會俾分。</p>
  <p><b>如果有人即時有危險，請打 999。</b></p><p>想搵人傾，可以打 <b>Samaritans 116 123</b>（免費、24 小時），或者發短訊 <b>SHOUT</b> 去 <b>85258</b>。你唔使自己一個人面對。</p>
  <div class="row"><a class="btn sec" href="#home">返課程</a></div></div>`;scrollTo(0,0)}
