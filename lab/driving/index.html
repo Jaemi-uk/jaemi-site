@@ -437,7 +437,7 @@ const payCheck=async()=>{if(PST==='loading')return;try{if(!window.JaemiPay)retur
 /* ---------- voice: one Play per scene; words light up as they are read ----------
  Each episode and language is ONE mp3 plus a timing file {id:[start,end]} (seconds), ids as in data-v.
  Free episodes: audio/epN-zh|en.mp3 + .json beside this page. Paid: the same names through Jaemi Pay content. */
-const VOX=new Set([]); /* episode numbers that have recorded audio in both languages */
+const VOX=new Set([1,2]); /* episode numbers that have recorded audio in both languages */
 const VA=new Audio();VA.preload='auto';let VQ=[],VCUR=null,VBTN=null,VWAIT=null,VEND=0;const VSRC={};
 const vl=()=>L==='en'?'en':'zh';
 const VB=(e,k)=>VOX.has(e+1)?`<button class="vb" data-vp="${e}:${k}" aria-pressed="${VBTN===e+':'+k}">${VBTN===e+':'+k?'⏸ '+esc(y_(C.vStop)):'▶ '+esc(y_(C.vPlay))}</button>`:'';
