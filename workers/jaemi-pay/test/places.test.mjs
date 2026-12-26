@@ -1,0 +1,59 @@
+// Free places (Jaemi 26 Dec 2026, "way 2"): the whole course free, for good, for the first 20 learners. No price, no
+// code, no Stripe. One place per account and per email; testers don't use up a place; never more than 20.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { token, makeEnv, caller, st } from "./harness.mjs";
+import { sha256hex } from "../src/sha256.js";
+
+const TOK = "tok_" + "p".repeat(30);
+const mk = (extra = {}) => { const env = makeEnv({ UAT_OFFERS: JSON.stringify({ b1: { product: "course_b1", amount: 1999 } }), STRIPE_TEST_SECRET_KEY: "sk_test_y", UAT_INVITE_SHA256: sha256hex("jaemi-tester|" + TOK), UAT_INVITE_UNTIL: "2099-01-01", ...extra }); return { env, call: caller(env) }; };
+
+test("free places: offer shows places, one press gives the course for good, no Stripe; exactly N, then 'places_full'", async () => {
+  const { env, call } = mk(), A = (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
+  assert.equal((await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "free_places", places: 0 } } })).status, 400);
+  assert.equal((await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "free_places", places: 3, name: "UK B1 English speaking test" } } })).status, 200);
+  const o = (await call("GET", "/v1/offer/b1")).body;
+  assert.equal(o.mode, "free_places"); assert.equal(o.places_total, 3); assert.equal(o.places_left, 3); assert.equal(o.price, null); assert.equal(o.cart, undefined); assert.equal(o.name_zh, "英國 B1 英語口試");
+  const before = st.calls.length;
+  const t1 = await token("fp1", "a@example.com");
+  const r1 = await call("POST", "/v1/enrol", { auth: t1, json: { course: "b1", lang: "zh" } });
+  assert.equal(r1.status, 200, JSON.stringify(r1.body)); assert.equal(r1.body.entitled, true); assert.equal(r1.body.mode, "free_places"); assert.equal(r1.body.places_left, 2);
+  const me = (await call("GET", "/v1/me", { auth: t1 })).body; assert.ok(me.courses.b1, "course in the account"); assert.ok(!(me.courses.b1 && me.courses.b1.expires), "no end date");
+  assert.equal((await call("GET", "/v1/content/b1/x.json", { auth: t1 })).status !== 402, true, "paid lessons open");
+  // again: same place, not a second one; same email on another account: no second place
+  assert.equal((await call("POST", "/v1/enrol", { auth: t1, json: { course: "b1" } })).body.already, true);
+  assert.equal((await call("POST", "/v1/enrol", { auth: await token("fp1b", "A@example.com"), json: { course: "b1" } })).body.already, true);
+  // a tester gets in without taking a place
+  const tt = await token("fptest", "tester@example.com");
+  const rt = await call("POST", "/v1/enrol", { auth: tt, json: { course: "b1" }, headers: { "x-jaemi-tester": TOK } });
+  assert.equal(rt.status, 200, JSON.stringify(rt.body)); assert.equal(rt.body.places_left, 2);
+  // fill the rest at the same time: never more than 3
+  const langs = { 2: "en", 3: "zh", 4: "en", 5: "zh" };
+  const rs = await Promise.all([2, 3, 4, 5].map(async (i) => ({ lang: langs[i], ...(await call("POST", "/v1/enrol", { auth: await token("fp" + i, "p" + i + "@example.com"), json: { course: "b1", lang: langs[i] } })) })));
+  assert.equal(rs.filter((r) => r.status === 200).length, 2); const full = rs.filter((r) => r.status === 409);
+  assert.equal(full.length, 2); assert.equal(full[0].body.error, "places_full");
+  for (const r of full) assert.match(r.body.message, r.lang === "zh" ? /免費名額已經全部送出/ : /All the free places have gone/, "the learner's own language");
+  assert.equal((await call("GET", "/v1/offer/b1")).body.places_left, 0);
+  assert.equal(st.calls.slice(before).filter((c) => /checkout|prices|products|coupons|promotion/.test(c.path)).length, 0, "free places never touch Stripe");
+  assert.equal((await A("GET", "/v1/admin/offers")).body.places.b1, 3);
+  assert.equal((await A("GET", "/v1/admin/audit?type=enrol.free_place")).body.events.length, 3);
+  // unverified email can't take a place
+  const nv = await call("POST", "/v1/enrol", { auth: await token("fpnv", "nv@example.com", { email_verified: false }), json: { course: "b1" } });
+  assert.equal(nv.body.error, "verify_email");
+  // clearing test access removes the tester's row only; the 3 real places stay
+  await A("POST", "/v1/admin/uat/clear", {});
+  assert.ok(!(await call("GET", "/v1/me", { auth: tt })).body.courses.b1, "tester row removed");
+  assert.ok((await call("GET", "/v1/me", { auth: t1 })).body.courses.b1, "real place kept");
+});
+
+test("on the test page first: UAT_PLACES shows the free places to testers only while B1 is closed; testers never use a place", async () => {
+  const { env, call } = mk({ UAT_PLACES: "b1" });
+  const anon = await call("GET", "/v1/offer/b1"); assert.notEqual(anon.body.mode, "free_places");
+  const H = { "x-jaemi-tester": TOK };
+  const o = (await call("GET", "/v1/offer/b1", { headers: H })).body; assert.equal(o.mode, "free_places"); assert.equal(o.places_left, 20);
+  const t = await token("newtester", "new@example.com");
+  const r = await call("POST", "/v1/enrol", { auth: t, json: { course: "b1", lang: "zh" }, headers: H });
+  assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(r.body.entitled, true); assert.equal(r.body.places_left, 20);
+  assert.ok((await call("GET", "/v1/me", { auth: t, headers: H })).body.courses.b1);
+  const out = await call("POST", "/v1/enrol", { auth: await token("outsider", "out@example.com"), json: { course: "b1" } }); assert.notEqual(out.status, 200);
+});

@@ -398,7 +398,9 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
         body.textContent = ""; say("");
         const sum = el("div", "jpe-sum");
         if (cart) { sum.append(el("b", "", NM(off) || ""), el("span", "", (cart.code ? cart.code + " " + (cart.discount || "") + " · " : "") + T("總數 ", "Total ") + cart.total)); }
-        body.append(stepsBar(1, false), sum, el("h2", "", T("登入，或者開個免費帳戶", "Sign in or create a free account")),
+        const fp = off.mode === "free_places";
+        if (fp) sum.append(el("b", "", NM(off) || ""), el("span", "", T("免費名額", "Free place")));
+        body.append(...(fp ? [] : [stepsBar(1, false)]), sum, el("h2", "", fp ? T("登入，或者開個免費帳戶，領取你嘅名額", "Sign in or create a free account to claim your place") : T("登入，或者開個免費帳戶", "Sign in or create a free account")),
           el("p", "jpe-n", T("課程會儲存喺你嘅 Jaemi 帳戶，任何裝置都用得到。", "Your course is saved in your Jaemi account, so you can use it on any device.")));
         const g = el("button", "jpe-go jpe-g", T("用 Google 繼續", "Continue with Google"));
         const mail = el("a", "jpe-e", T("用 email 登入或者開帳戶", "Use email instead"));
@@ -415,6 +417,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
             if (await owns()) return owned();
             off = await JaemiPay.offer(course).catch(() => off); if (off.cart && cart && cart.code !== off.cart.code) off = await call("/offer/" + encodeURIComponent(course) + "?code=" + encodeURIComponent(cart.code || ""), { anon: true, ifSignedIn: true }).catch(() => off);
             cart = off.cart || cart; note = "";
+            if (off.mode === "free_places") return claim(); // free place: straight in, no basket
             await showCart(); // back to the basket, signed in: the buyer checks the total and presses Pay
           } catch (e) {
             g.disabled = false;
@@ -422,8 +425,28 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
           }
         });
         const back = el("button", "jpe-k", T("← 返回購物車", "← Back to basket")); back.type = "button"; back.addEventListener("click", showCart);
-        body.append(g, mail, msg, l2, el("p", "jpe-s", T("新用戶開帳戶免費。繼續即表示你 18 歲或以上，或者係幫子女登記嘅家長／監護人。", "New here? Creating an account is free. By continuing, you confirm that you're 18 or over, or a parent or guardian.")), back);
+        body.append(g, mail, msg, l2, el("p", "jpe-s", T("新用戶開帳戶免費。繼續即表示你 18 歲或以上，或者係幫子女登記嘅家長／監護人。", "New here? Creating an account is free. By continuing, you confirm that you're 18 or over, or a parent or guardian.")), ...(fp ? [] : [back]));
         g.focus();
+      }
+
+      // Free places (Jaemi 26 Dec): no basket, no price, no code. Signed in: take a place and go straight in.
+      function full() {
+        body.textContent = ""; say("");
+        body.append(el("h2", "", T("免費名額已經全部送出", "All the free places have gone")), el("p", "jpe-n", T("多謝你嘅支持！第 1 同第 2 堂仍然免費。", "Thank you for your interest. Lessons 1 and 2 are still free.")), msg);
+        window.dispatchEvent(new CustomEvent("jaemipay", { detail: { error: "places_full", course } }));
+      }
+      async function claim() {
+        body.textContent = ""; body.append(el("h2", "", NM(off) || ""), msg); say(T("處理緊…", "One moment…"), true);
+        try {
+          const r = await call("/enrol", { method: "POST", body: { course, return: o.return || location.href, lang: ZH() ? "zh" : "en" } });
+          try { localStorage.removeItem(PEND); } catch (e) {}
+          meCache = null; const m = await JaemiPay.me(true);
+          window.dispatchEvent(new CustomEvent("jaemipay", { detail: { ...m, enrolled: course } }));
+          F.close({ entitled: true, mode: "free_places", already: !!r.already });
+        } catch (e) {
+          if (e.code === "places_full") return full();
+          say(e.code === "verify_email" ? T("請先喺 email 撳確認連結，然後再試。", "Please confirm your email address with the link we sent you, then try again.") : e.message || T("出咗少少問題，請再試。", "Something went wrong. Please try again."));
+        }
       }
 
       async function pay(btn) {
@@ -447,7 +470,10 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
         }
       }
 
-      (async () => { if (await signedIn() && (await owns())) return owned(); await showCart(); const b = body.querySelector(".jpe-go"); if (b) b.focus(); })()
+      (async () => {
+        if (await signedIn() && (await owns())) return off.mode === "free_places" ? F.close({ entitled: true, mode: "free_places", already: true }) : owned();
+        if (off.mode === "free_places") return off.places_left === 0 ? full() : (await signedIn()) ? claim() : showAccount();
+        await showCart(); const b = body.querySelector(".jpe-go"); if (b) b.focus(); })()
         .catch(() => say(T("暫時連唔到，請稍後再試。", "We can't connect right now. Please try again in a moment.")));
       void m0;
     });
@@ -527,6 +553,7 @@ const day = (iso) => new Date(iso).toLocaleDateString(ZH() ? "zh-HK" : "en-GB", 
       meCache = null; window.dispatchEvent(new CustomEvent("jaemipay", { detail: { ...(await JaemiPay.me(true)), enrolled: p.course } }));
     } catch (e) {
       if (e.code !== "verify_email") try { localStorage.removeItem(PEND); } catch (x) {}
+      if (e.code === "places_full") window.dispatchEvent(new CustomEvent("jaemipay", { detail: { error: "places_full", course: p.course } }));
       if (e.code === "consent_needed" || e.code === "bad_code") JaemiPay.enrol(p.course, { lang: p.lang, code: e.code === "bad_code" ? undefined : p.code }); // show the cart again to fix it
     }
   })();

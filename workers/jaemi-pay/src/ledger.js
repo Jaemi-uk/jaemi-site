@@ -216,6 +216,26 @@ export class Ledger {
     this._log("user:" + a.uid, "enrol.free_beta", a.uid, { course: a.course, until: exp, email: a.email || null }, { ip: a.ip, site: a.site });
     return { ok: true, already: false, until: exp };
   }
+  // Free places (Jaemi 26 Dec): the full course for good, for the first `limit` learners. One place per account and
+  // per email; the Durable Object runs one call at a time, so two learners can never take the last place together.
+  // Testers get a "place-test:" row that isn't counted (and is removed with the other test access before launch).
+  placesUsed(a) { return { n: this.one("SELECT COUNT(*) n FROM ents WHERE course = ? AND source LIKE 'place:%' AND revoked IS NULL", String(a.course || "")).n }; }
+  claimPlace(a) {
+    if (!a.uid || !a.course || !(a.limit > 0)) throw bad("bad_enrol", "uid, course and a number of places needed.");
+    const email = a.email ? String(a.email).toLowerCase().trim() : null;
+    const q = "SELECT source, revoked FROM ents WHERE course = ? AND (source = ? OR source = ?" + (email ? " OR (source LIKE 'place:%' AND email = ?)" : "") + ")";
+    const rows = this.all(q, a.course, "place:" + a.uid, "place-test:" + a.uid, ...(email ? [email] : []));
+    const used = () => this.placesUsed(a).n, left = () => Math.max(0, a.limit - used());
+    if (rows.some((r) => !r.revoked)) return { ok: true, already: true, left: left() };
+    if (rows.some((r) => r.revoked && r.source.startsWith("place:"))) throw bad("enrol_removed", "Your access to this course was removed. Please contact us.", 403);
+    if (!a.tester && used() >= a.limit) { this._log("user:" + a.uid, "enrol.place_full", a.uid, { course: a.course }, { ip: a.ip }); return { ok: false, full: true, left: 0 }; }
+    const src = (a.tester ? "place-test:" : "place:") + a.uid;
+    if (rows.some((r) => r.source === src)) this.run("UPDATE ents SET revoked = NULL, granted = ? WHERE source = ? AND course = ?", this.t(), src, a.course); // a tester trying again
+    else this.run("INSERT INTO ents (uid, email, course, source, granted, expires, note, actor) VALUES (?,?,?,?,?,?,?,?)", a.uid, email, a.course, src, this.t(), null, a.tester ? "free place (tester, not counted)" : "free place", "user:" + a.uid);
+    const n = used();
+    this._log("user:" + a.uid, a.tester ? "enrol.place_tester" : "enrol.free_place", a.uid, { course: a.course, email, place: a.tester ? null : n, of: a.limit }, { ip: a.ip });
+    return { ok: true, already: false, left: Math.max(0, a.limit - n), place: a.tester ? null : n };
+  }
   enrolments(a) {
     const from = a.from || "0000", rows = this.all("SELECT course, COUNT(*) n, SUM(CASE WHEN expires > ? THEN 1 ELSE 0 END) active FROM ents WHERE source LIKE 'beta:%' AND revoked IS NULL AND granted >= ? GROUP BY course", this.t(), from);
     return { enrolments: rows };
@@ -242,7 +262,7 @@ export class Ledger {
   liveOrderFor(a) { return !!this.one("SELECT 1 x FROM orders WHERE uid = ? AND test = 0 AND status != 'refunded' AND (',' || courses || ',') LIKE ?", String(a.uid || ""), "%," + String(a.course || "") + ",%"); }
 
   clearTestAccess(a) {
-    const n = this.run("UPDATE ents SET revoked = ?, note = COALESCE(note,'') || ' | revoked: test access cleared' WHERE revoked IS NULL AND source IN (SELECT 'order:' || id FROM orders WHERE test = 1)", this.t());
+    const n = this.run("UPDATE ents SET revoked = ?, note = COALESCE(note,'') || ' | revoked: test access cleared' WHERE revoked IS NULL AND (source IN (SELECT 'order:' || id FROM orders WHERE test = 1) OR source LIKE 'place-test:%')", this.t());
     this._log(a.actor, "uat.cleared", "test access", { rows: n }, { ip: a.ip });
     return { ok: true, removed: n };
   }

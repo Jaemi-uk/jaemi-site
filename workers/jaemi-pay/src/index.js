@@ -157,10 +157,11 @@ async function route(req, env, url, ctx) {
    Setting "offers" (admin > Products > Course offers): {b1: {mode: "free_beta"|"paid"|"closed", until: "2027-01-31",
    product: "course_b1", name: "UK B1 English speaking test"}}. free_beta: signed-in member gets the course until the beta ends, no
    payment, no card. paid (or the beta is over): the same call returns a Stripe Checkout address. */
+const placesTotal = (o) => (Number.isInteger(o && o.places) && o.places > 0 && o.places <= 1000 ? o.places : 20);
 async function offers(env) { return (await ledger(env).getSetting({ k: "offers" })) || {}; }
 function offerState(o, now = Date.now()) {
   const end = o.until ? Date.parse(o.until + "T23:59:59Z") : 0;
-  const mode = o.mode === "free_beta" && end > now ? "free_beta" : o.mode === "closed" ? "closed" : "paid";
+  const mode = o.mode === "free_beta" && end > now ? "free_beta" : o.mode === "free_places" ? "free_places" : o.mode === "closed" ? "closed" : "paid";
   return { mode, beta_until: mode === "free_beta" ? new Date(end).toISOString() : null };
 }
 // Private preview: a paid offer with a "preview" list of member emails is open to those signed-in, verified
@@ -218,6 +219,10 @@ async function inTestGroup(env, user, tok) {
 // The offer as this person sees it: {o, st, uat, test}. null when the course has no offer at all.
 async function seeOffer(env, course, user, offs, tok) {
   const o = (offs || (await offers(env)))[course], u = uatOffers(env)[course];
+  // Free places on the test page first (Jaemi 26 Dec): with UAT_PLACES naming the course, the test group sees the
+  // free-places offer while the course is still closed to everyone else. Testers never use up one of the real places.
+  if (String(env.UAT_PLACES || "").split(",").map((x) => x.trim()).includes(course) && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user, tok)))
+    return { o: { mode: "free_places", places: 20, name: (o && o.name) || (u && u.name) || nameFor(course), start: (u && u.start) || (o && o.start) }, st: { mode: "free_places", beta_until: null }, uat: null, test: false, places_test: true };
   if (u && env.STRIPE_TEST_SECRET_KEY && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user, tok)))
     return { o: { mode: "paid", product: u.product || "course_" + course.replace(/-/g, "_"), name: (o && o.name) || u.name || course, includes: (o && o.includes) || u.includes, includes_zh: (o && o.includes_zh) || u.includes_zh, image: (o && o.image) || u.image, start: (o && o.start) || u.start, start_label: (o && o.start_label) || u.start_label, start_label_zh: (o && o.start_label_zh) || u.start_label_zh }, st: { mode: "paid", beta_until: null, preview: true }, uat: u, test: true, cart_code: o && o.cart_code };
   // The basket's picture, benefits and start button come from UAT_OFFERS too once the course is on sale, unless the offer sets its own.
@@ -292,6 +297,8 @@ async function offer(env, course, user = null, tok = null, codeQ = undefined) {
     out.consent = { version: CONSENT_VERSION, text: c.line, text_zh: cz.line, terms_url: env.TERMS_URL || null };
     if (v.test) Object.assign(out, { test: true, test_note: "Test mode: no money is taken. Card 4242 4242 4242 4242, any future date, any 3 digits.", test_note_zh: "測試模式：唔會真係收錢。測試卡 4242 4242 4242 4242，任何未來日期，任何 3 位數字。" });
   }
+  // Free places (Jaemi 26 Dec, "way 2"): the full course free for the first N learners, no price, no code, no card.
+  if (st.mode === "free_places") { const total = placesTotal(o), used = (await ledger(env).placesUsed({ course })).n; Object.assign(out, { places_total: total, places_left: Math.max(0, total - used) }); if (o.start && /^#[\w-]{1,40}$/.test(o.start)) Object.assign(out, { start: o.start }); }
   // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
   return out;
 }
@@ -309,6 +316,17 @@ async function enrol(env, req, user, b) {
     await L.seen({ uid: user.uid, email: user.email, verified: user.verified });
     const r = await L.enrolBeta({ uid: user.uid, email: user.email, course, until: st.beta_until, ip: req.headers.get("cf-connecting-ip") || "" });
     return { ok: true, entitled: true, mode: "free_beta", until: r.until, already: r.already };
+  }
+  if (st.mode === "free_places") {
+    const zh = b.lang === "zh";
+    if (!user.email || !user.verified) throw err(403, "verify_email", zh ? "請先喺 email 撳確認連結，然後再試。" : "Please confirm your email address in Jaemi Member first, then try again.");
+    if (await L.isBlocked({ uid: user.uid })) throw err(403, "account_blocked", zh ? "呢個帳戶暫時唔可以報名，請聯絡我哋。" : "This account can't enrol right now. Please contact us.");
+    await L.seen({ uid: user.uid, email: user.email, verified: user.verified });
+    // Testers and reviewers get in without taking one of the places (Jaemi: exactly 20 real learners).
+    const tester = await inTestGroup(env, user, req.headers.get("x-jaemi-tester"));
+    const r = await L.claimPlace({ uid: user.uid, email: user.email, course, limit: placesTotal(o), tester, ip: req.headers.get("cf-connecting-ip") || "" });
+    if (r.full) throw err(409, "places_full", zh ? "免費名額已經全部送出。第 1 同第 2 堂仍然免費。" : "All the free places have gone. Lessons 1 and 2 are still free.");
+    return { ok: true, entitled: true, mode: "free_places", already: !!r.already, places_left: r.left };
   }
   if (!o.product) throw err(503, "no_product", "This course can't be bought yet.");
   const r = await checkout(v.test ? testEnv(env) : env, user, { product: o.product, return: b.return, lang: b.lang, consent: b.consent, code: b.code, _course: course, _uat: v.uat, _start: o.start, _name: nameFor(course, o.name, b.lang === "zh") });
@@ -1384,19 +1402,20 @@ async function adminRoute(req, env, url, p, m, who, L) {
     return json({ sites: await L.setSetting({ k: "sites", v: sites, ...act }) });
   }
   /* course offers: free beta / paid / closed */
-  if (p === "offers" && m === "GET") { need(who, "read"); const o = await offers(env); return json({ offers: o, state: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, offerState(v)])), sales: Object.fromEntries(Object.keys(parseJSON(env.SALE, {})).map((c) => { const x = saleFor(env, c); return [c, x ? { code: saleCode(x), label: x.label || null, until: x.until } : null]; }).filter((e) => e[1] && e[1].code)), ...(await L.enrolments({})) }); }
+  if (p === "offers" && m === "GET") { need(who, "read"); const o = await offers(env); const places = {}; for (const [k, v] of Object.entries(o)) if (v && v.mode === "free_places") places[k] = (await L.placesUsed({ course: k })).n; return json({ places, offers: o, state: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, offerState(v)])), sales: Object.fromEntries(Object.keys(parseJSON(env.SALE, {})).map((c) => { const x = saleFor(env, c); return [c, x ? { code: saleCode(x), label: x.label || null, until: x.until } : null]; }).filter((e) => e[1] && e[1].code)), ...(await L.enrolments({})) }); }
   if (p === "offers" && m === "PUT") {
     need(who, "sell"); const b = await body(req), cur = await offers(env), next = { ...cur };
     for (const [k, v] of Object.entries(b.offers || {})) {
       if (!COURSE_RE.test(k)) throw err(400, "bad_course", "Course id: " + k);
       if (v === null) { delete next[k]; continue; }
-      if (!["free_beta", "paid", "closed"].includes(v.mode)) throw err(400, "bad_mode", k + ": mode is free_beta, paid or closed.");
+      if (!["free_beta", "free_places", "paid", "closed"].includes(v.mode)) throw err(400, "bad_mode", k + ": mode is free_beta, free_places, paid or closed.");
+      if (v.mode === "free_places" && !(Number.isInteger(+v.places) && +v.places >= 1 && +v.places <= 1000)) throw err(400, "bad_places", k + ": free places needs a number of places (1–1000).");
       if (v.mode === "free_beta" && !(/^\d{4}-\d{2}-\d{2}$/.test(v.until || "") && Date.parse(v.until + "T23:59:59Z") > Date.now())) throw err(400, "bad_until", k + ": free beta needs a future end date (YYYY-MM-DD).");
       if (v.product && !/^[a-z0-9_]{2,60}$/.test(v.product)) throw err(400, "bad_product", k + ": product is a lookup key like course_b1.");
       if (v.mode === "paid" && !v.product) throw err(400, "bad_product", k + ": a paid course needs its product (lookup key).");
       const pv = (Array.isArray(v.preview) ? v.preview : String(v.preview || "").split(/[\s,;]+/)).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
       if (pv.some((e) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) || pv.length > 20) throw err(400, "bad_preview", k + ": preview is up to 20 member emails.");
-      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80), ...(pv.length ? { preview: pv } : {}), ...(cur[k] && cur[k].cart_code != null ? { cart_code: cur[k].cart_code } : {}) };
+      next[k] = { mode: v.mode, until: v.mode === "free_beta" ? v.until : v.until || null, product: v.product || null, name: String(v.name || "").slice(0, 80), ...(pv.length ? { preview: pv } : {}), ...(v.mode === "free_places" ? { places: +v.places } : {}), ...(cur[k] && cur[k].start ? { start: cur[k].start } : v.start && /^#[\w-]{1,40}$/.test(v.start) ? { start: v.start } : {}), ...(cur[k] && cur[k].cart_code != null ? { cart_code: cur[k].cart_code } : {}) };
     }
     return json({ offers: await L.setSetting({ k: "offers", v: next, ...act }) });
   }

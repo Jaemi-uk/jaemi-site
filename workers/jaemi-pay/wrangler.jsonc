@@ -59,6 +59,8 @@
     // Christmas launch offer, applied at checkout by itself (draft end date, Jaemi 23 Dec 2026).
     "MAIL_FROM": "Jaemi Space <hello@jaemispace.com>",
     "MAIL_REPLY_TO": "enquiry@jaemispace.com",
+    // Free places (Jaemi 26 Dec): the tester link shows B1's free-places offer while B1 is closed to everyone else.
+    "UAT_PLACES": "b1",
     "SALE": "{\"b1\": {\"amount_off\": 500, \"until\": \"2027-01-05\", \"label\": \"Christmas launch offer\", \"label_zh\": \"聖誕及開張優惠\", \"code\": \"XMAS25\"}}",
     // Buyers give up the 14-day cancellation right at checkout (express request + acknowledgement), confirmed on the
     // emailed invoice (Stripe: 0.4% per sale, max $2). On top, Jaemi Space's own money-back promise (Jaemi 22 Dec):
