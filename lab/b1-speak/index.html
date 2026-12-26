@@ -179,7 +179,12 @@ const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('jb
    applied to the page text as it renders (window.B1_I18N, plus the paid lessons' own dictionary). English is the default
    unless the browser is set to Hong Kong Chinese / Cantonese. Exam English (questions, answers) is never translated. ---------- */
 window.JFB={apiKey:'AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ',authDomain:'jaemi-member.firebaseapp.com',projectId:'jaemi-member',storageBucket:'jaemi-member.firebasestorage.app',messagingSenderId:'159629659551',appId:'1:159629659551:web:37e4a38a59b7e61cfb41aa'};
-const LANG=(()=>{const l=LS('lang');if(l)return l;const n=(navigator.languages||[navigator.language||'']).join(',');return /zh-HK|zh-Hant-HK|yue/i.test(n)?'zh':'en'})();
+/* The public pages /education/uk-b1-speaking/ (English) and /education/zh/uk-b1-speaking/ (Chinese) are built from this file by
+   .github/scripts/build_b1_public.py and carry <meta name="b1-lang">: there the address decides the language, and switching
+   language moves to the other address (same place in the course). This test page keeps the saved choice. */
+const PAGE_LANG=(document.querySelector('meta[name="b1-lang"]')||{}).content||'';
+const setLang=l=>{LS('lang',l);const alt=PAGE_LANG&&document.querySelector('link[rel="alternate"][data-b1="'+l+'"]');if(alt&&l!==PAGE_LANG)location.href=new URL(alt.getAttribute('href')).pathname+location.hash;else location.reload()};
+const LANG=(()=>{if(PAGE_LANG){LS('lang',PAGE_LANG);return PAGE_LANG}const l=LS('lang');if(l)return l;const n=(navigator.languages||[navigator.language||'']).join(',');return /zh-HK|zh-Hant-HK|yue/i.test(n)?'zh':'en'})();
 const ZH=LANG==='zh';const tx=(o,k)=>ZH?o[k]:(o[k+'_en']||o[k]);
 const I18N={dict:Object.assign({},(window.B1_I18N||{})[LANG]||{}),re:null};
 function i18nAdd(d){if(!d)return;Object.assign(I18N.dict,d);I18N.re=null}
@@ -196,7 +201,7 @@ if(LANG!=='zh'){document.documentElement.lang=LANG;document.title=trText(documen
  const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}});
  mo.observe(document.body,{childList:true,subtree:true,characterData:true});trNode(document.body)}
 window.JACCT={lang:LANG,member:LANG==='zh'?'/member/zh/':'/member/',courses:LANG==='zh'?'/education/zh/':'/education/',privacy:LANG==='zh'?'/member/zh/privacy/':'/member/privacy/'};
-{const sel=document.getElementById('lang');if(sel){sel.value=LANG;sel.onchange=()=>{LS('lang',sel.value);location.reload()}}}
+{const sel=document.getElementById('lang');if(sel){sel.value=LANG;sel.onchange=()=>setLang(sel.value)}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -462,7 +467,7 @@ function settingsSheet(o={}){document.querySelectorAll('.sheet.set').forEach(x=>
  let raf=0,ctx=null;const end=()=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}sh.remove();removeEventListener('keydown',k);o.onClose&&o.onClose()},k=e=>{if(e.key==='Escape')end()};addEventListener('keydown',k);
  sh.onclick=e=>{if(e.target===sh)end()};sh.querySelector('#sclose').onclick=end;
  sh.querySelectorAll('#sex button').forEach(b=>b.onclick=()=>{SET.ex=b.dataset.ex;saveSet();sh.querySelectorAll('#sex button').forEach(x=>x.setAttribute('aria-pressed',x===b));say('Hello. Nice to meet you.',SET.ex)});
- sh.querySelectorAll('#slang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===LANG)return;LS('lang',b.dataset.l);location.reload()});
+ sh.querySelectorAll('#slang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===LANG)return;setLang(b.dataset.l)});
  if(!canMic())return;
  const meter=st=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
   const loop=()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const el=sh.querySelector('#slvl');if(!el||!sh.isConnected)return;el.style.width=Math.min(100,m*1.6)+'%';raf=requestAnimationFrame(loop)};loop()};
@@ -563,7 +568,7 @@ function home(){VIEW='home';
  const target=resumeL||next;const tIdx=target?LESSONS.indexOf(target)+1:0;
  const cta=resumeL?`<a class="btn big" href="#${resumeL.id}">▶ ${ZH?`繼續第 ${tIdx} 課：`:`Continue lesson ${tIdx}: `}${esc(ZH?resumeL.zh:resumeL.t)}</a>`:next?`<a class="btn big" href="#${next.id}">▶ ${ZH?(started?'去第 '+tIdx+' 課':'開始第一課')+'：':(started?'Go to lesson '+tIdx:'Start lesson 1')+': '}${esc(ZH?next.zh:next.t)}</a>`:!P.topic?`<a class="btn big" href="#topic">▶ ${ZH?'下一步：準備你嘅 Topic':'Next: prepare your Topic'}</a>`:`<a class="btn big" href="#mock">▶ ${ZH?'做模擬試':'Take the mock test'}</a>`;
  const tile=l=>{const b=lessonBest(l.id),s=P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length,rs=P.lessons[l.id]&&P.lessons[l.id].resume,open=!l.locked||ENR.has,n=LESSONS.indexOf(l)+1;
-  const full=lessonDone(l.id);const st=!open?`<span class="tag">🔒 ${ZH?'報名':'Enrol'}</span>`:full?`<span class="tag g" title="${ZH?'你暫時最好成績':'Your best so far'}">✓ ${lessonBest(l.id)}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
+  const full=lessonDone(l.id);const st=!open?`<span class="tag">${freeMode(ENR.offer)&&!placesGone(ENR.offer)?(ZH?'🎁 免費名額':'🎁 Free place'):placesGone(ENR.offer)?(ZH?'🔒 已鎖':'🔒 Locked'):(ZH?'🔒 報名':'🔒 Enrol')}</span>`:full?`<span class="tag g" title="${ZH?'你暫時最好成績':'Your best so far'}">✓ ${lessonBest(l.id)}%</span>`:(b===null&&!s&&!rs)?(!l.locked&&!ENR.has?`<span class="tag g">${ZH?'免費':'Free'}</span>`:`<span class="tag">○ ${ZH?'未做':'Not taken yet'}</span>`):`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`;
   const main=ZH?l.zh:(subT(l)||l.t),sub=ZH?l.t:(subT(l)?l.t:l.g);
   return `<a class="lt${full?' ok':''}${l===target?' nx':''}" href="#${l.id}"><span class="li" aria-hidden="true">${LICON[l.id]||'📘'}</span><span class="lx"><span class="ln">${ZH?`第 ${n} 課 · 約 ${Math.round(lessonItems(l)*1.2)} 分鐘`:`Lesson ${n} · about ${Math.round(lessonItems(l)*1.2)} min`}</span><b>${esc(main)}</b><span class="ls">${esc(sub)}</span><span class="lst">${st}</span></span></a>`};
  const grp=(t,ls,extra)=>`<section class="lg"><h2 class="lgh">${t}</h2><div class="ltiles">${ls.map(tile).join('')}${extra||''}</div></section>`;
@@ -1407,24 +1412,47 @@ async function loadPaid(){if(!window.JaemiPay)return false;
  try{ENR.has=await JaemiPay.has('b1');ENR.checked=true;if(!ENR.has)return false;if(ENR.loaded)return true;
   const d=await JaemiPay.content('b1','lessons.json');if(d&&d.i18n)i18nAdd(d.i18n[LANG]);for(const L of LESSONS){const x=d&&d.lessons&&d.lessons[L.id];if(x){Object.assign(L,x);delete L.locked}}
   ENR.loaded=!LESSONS.some(l=>l.locked);return ENR.loaded}catch(e){ENR.checked=true;ENR.err=e;return false}}
-function enrolPage(h){const L=LESSONS.find(l=>l.id===h);const what=L?`「${esc(L.t)}」`:h==='mock'?'模擬試':h==='topic'?'Topic 練習':'題庫';
- const off=ENR.offer,beta=off&&off.mode==='free_beta',until=beta&&off.beta_until?new Date(off.beta_until).toLocaleDateString('zh-HK',{day:'numeric',month:'long',year:'numeric'}):'';
- if(ENR.has&&!ENR.loaded){app.innerHTML=`<div class="card">${jam('載入緊你嘅課堂…')}</div>`;loadPaid().then(ok=>{if(ok)route();else app.innerHTML=`<div class="card">${jam('課堂暫時載入唔到，請過一陣再試。')}<div class="row"><button id="rt">再試 ▶</button><a class="btn sec" href="#home">返課程</a></div></div>`,$('#rt')&&($('#rt').onclick=route)});return}
- app.innerHTML=`<div class="mute"><a href="#home">← 課程</a></div><h1>報名繼續學</h1>
- <div class="card">${jam(ZH?`你已經試咗頭兩課。${what}同之後嘅課堂、Topic、題庫同 AI 模擬試，要<b>報名</b>先用得。`:`You've tried the first two lessons. <b>Enrol</b> to open the whole course: all 12 lessons, Topic practice, the question bank and AI mock exams.`)}
- <ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>12 課逐句練：考官問 → 你答 → 即刻評分</li><li>六大 Conversation 題目 + 你自己嘅 Topic</li><li>AI 考官模擬試，做完話你知合唔合格同點改善</li></ul>
- ${beta?`<p style="margin-top:12px"><b>${'Beta 期間免費'+(until?`，到 ${until}`:'')}</b> · 唔使俾卡</p>`:off&&off.price?`<div class="tiles" style="margin-top:12px">
- <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} ${ZH?'一次過':'one-off'}</b><span>${(ZH?off.offer_note_zh:off.offer_note)?`<b>${esc(ZH?off.offer_note_zh:off.offer_note)}</b><br>`:''}${ZH?'一次過付款，唔係月費。課程仍然提供期間，你可以繼續使用。':'One-off payment. No subscription. Access for as long as we offer this course.'}</span></div>
- <div class="tile"><span class="e" aria-hidden="true">🔒</span><b>安全付款</b><span>Apple Pay、Google Pay 或者銀行卡，經 Stripe 處理</span></div>
- <div class="tile"><span class="e" aria-hidden="true">🎁</span><b>${ZH?'第 3–12 課 + 完整模擬試':'Lessons 3–12 + full mock exams'}</b><span>${ZH?'Topic 準備、題庫同 AI 考官模擬試。':'Topic practice, the question bank and the AI examiner mock.'}</span></div></div>`:''}
- ${off&&off.test&&(off.test_note||off.test_note_zh)?`<div class="status" style="margin-top:12px">🧪 <b>${esc(ZH?(off.test_note_zh||off.test_note):(off.test_note||off.test_note_zh))}</b></div>`:''}
- ${off&&off.price&&!beta?`<p class="mute" style="font-size:14px;margin-top:10px"><a href="${ZH?'/education/zh/course-terms/':'/education/course-terms/'}" target="_blank" rel="noopener">${ZH?'條款同退款':'Terms and refunds'} ↗</a></p>`:''}
- <p class="mute indep" style="font-size:13px;margin:10px 0 0">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p>
- <div class="row" data-stay><button id="enrol">${beta?'免費報名，繼續學 ▶':off&&off.price?`${esc(off.price)} 報名 ▶`:'報名 ▶'}</button></div></div>`;
- $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href});if(r&&r.entitled){ENR.has=true;await loadPaid();route()}}catch(e){}finally{if(b.isConnected)b.disabled=false}}}
+/* Free places (Jaemi 26 Dec, "way 2"): until paid sales open, the first learners get the full course free. No price, no basket:
+   one button signs them in (or makes a free account), claims the place and opens Lesson 3 in the same language.
+   Offer shape agreed with the payments thread: mode 'free_places', places_left, places_total. 0 left (or mode 'closed') = all taken. */
+const freeMode=o=>!!o&&(o.mode==='free_places'||o.mode==='free_gift');
+const placesLeft=o=>o&&typeof o.places_left==='number'?Math.max(0,o.places_left):null;
+const placesGone=o=>!!o&&(o.mode==='closed'||(freeMode(o)&&placesLeft(o)===0));
+function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
+ const off=ENR.offer,beta=off&&off.mode==='free_beta',free=freeMode(off)&&!placesGone(off),gone=placesGone(off),left=placesLeft(off),total=off&&off.places_total||20;
+ if(ENR.has&&!ENR.loaded){app.innerHTML=`<div class="card">${jam(ZH?'載入緊你嘅課堂…':'Loading your lessons…')}</div>`;loadPaid().then(ok=>{if(ok)route();else{app.innerHTML=`<div class="card">${jam(ZH?'課堂暫時載入唔到，請過一陣再試。':"Your lessons couldn't load just now. Please try again in a moment.")}<div class="row"><button id="rt">${ZH?'再試 ▶':'Try again ▶'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;$('#rt')&&($('#rt').onclick=route)}});return}
+ const indep=`<p class="mute indep" style="font-size:13px;margin:10px 0 0">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p>`;
+ const incl=`<ul style="margin:10px 0 0 18px;padding:0;line-height:1.7"><li>${ZH?'第 3–12 課：考官問 → 你答 → 即刻評分':'Lessons 3 to 12: the examiner asks, you answer, you get a score straight away'}</li><li>${ZH?'六大 Conversation 題目，加你自己嘅 Topic':'The six Conversation subjects, plus your own Topic'}</li><li>${ZH?'AI 考官模擬試，做完話你知合唔合格同點改善':'AI examiner mock tests that tell you whether you would pass and what to work on'}</li></ul>`;
+ const done2=lessonDone('l2')||(P.lessons.l2&&P.lessons.l2.complete);
+ if(gone){app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'免費名額已經送晒':'The free places have all gone'}</h1>
+  <div class="card">${jam(ZH?`多謝你咁有興趣！成個課程嘅 ${total} 個免費名額已經全部送出。第 1、2 課繼續人人免費，你可以隨時返去再練。`:`Thank you for your interest. All ${total} free places for the full course have now been taken. Lessons 1 and 2 stay free for everyone, so you can keep practising them whenever you like.`)}
+  ${indep}<div class="row" data-stay><a class="btn" href="#l1">${ZH?'練第 1 課 ▶':'Practise Lesson 1 ▶'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;return}
+ if(free){app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'免費攞成個課程':'Get the full course free'}</h1>
+  <div class="card">${jam(ZH?`${done2?'做得好，你已經做完兩課免費課堂！':'第 1、2 課人人免費。'}我哋而家將成個課程<b>免費</b>送俾頭 ${total} 位學員${left!==null?`，仲有 <b>${left} 個名額</b>`:''}。`:`${done2?"Well done, you've finished the two free lessons! ":'Lessons 1 and 2 are free for everyone. '}We're giving the full course <b>free</b> to our first ${total} learners${left!==null?`, and <b>${left} place${left===1?' is':'s are'} left</b>`:''}.`)}
+  ${incl}
+  <p style="margin:12px 0 0"><b>${ZH?'唔使俾卡，唔使付款。':'No card and nothing to pay.'}</b> ${ZH?'只要登入或者免費開個 Jaemi 帳戶，用嚟保留你嘅名額同進度。你喺第 1、2 課嘅進度會照樣保留。':'Just sign in, or create a free Jaemi account, so we can keep your place and your progress. Your progress in Lessons 1 and 2 is kept.'}</p>
+  ${err?`<div class="status" role="status" style="margin-top:12px">${esc(err)}</div>`:''}
+  ${indep}<div class="row"><button id="enrol">${ZH?'攞我嘅免費名額 ▶':'Get my free place ▶'}</button></div></div>`}
+ else{app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'報名繼續學':'Enrol to carry on'}</h1>
+  <div class="card">${jam(ZH?`你已經試咗頭兩課。${L?`「${esc(L.zh||L.t)}」`:h==='mock'?'模擬試':h==='topic'?'Topic 練習':'題庫'}同之後嘅課堂、Topic、題庫同 AI 模擬試，要<b>報名</b>先用得。`:`You've tried the first two lessons. <b>Enrol</b> to open the whole course: all 12 lessons, Topic practice, the question bank and AI mock exams.`)}
+  ${incl}
+  ${beta?`<p style="margin-top:12px"><b>${ZH?'Beta 期間免費':'Free during the beta'}</b> · ${ZH?'唔使俾卡':'No card needed'}</p>`:off&&off.price?`<div class="tiles" style="margin-top:12px">
+  <div class="tile"><span class="e" aria-hidden="true">💷</span><b>${esc(off.price)} ${ZH?'一次過':'one-off'}</b><span>${(ZH?off.offer_note_zh:off.offer_note)?`<b>${esc(ZH?off.offer_note_zh:off.offer_note)}</b><br>`:''}${ZH?'一次過付款，唔係月費。課程仍然提供期間，你可以繼續使用。':'One-off payment. No subscription. Access for as long as we offer this course.'}</span></div>
+  <div class="tile"><span class="e" aria-hidden="true">🔒</span><b>${ZH?'安全付款':'Secure payment'}</b><span>${ZH?'Apple Pay、Google Pay 或者銀行卡，經 Stripe 處理':'Apple Pay, Google Pay or card, handled by Stripe'}</span></div>
+  <div class="tile"><span class="e" aria-hidden="true">🎁</span><b>${ZH?'第 3–12 課 + 完整模擬試':'Lessons 3–12 + full mock exams'}</b><span>${ZH?'Topic 準備、題庫同 AI 考官模擬試。':'Topic practice, the question bank and the AI examiner mock.'}</span></div></div>`:''}
+  ${off&&off.test&&(off.test_note||off.test_note_zh)?`<div class="status" style="margin-top:12px">🧪 <b>${esc(ZH?(off.test_note_zh||off.test_note):(off.test_note||off.test_note_zh))}</b></div>`:''}
+  ${off&&off.price&&!beta?`<p class="mute" style="font-size:14px;margin-top:10px"><a href="${ZH?'/education/zh/course-terms/':'/education/course-terms/'}" target="_blank" rel="noopener">${ZH?'條款同退款':'Terms and refunds'} ↗</a></p>`:''}
+  ${err?`<div class="status" role="status" style="margin-top:12px">${esc(err)}</div>`:''}
+  ${indep}<div class="row" data-stay><button id="enrol">${beta?(ZH?'免費報名，繼續學 ▶':'Enrol free and carry on ▶'):off&&off.price?`${ZH?'報名':'Enrol'} · ${esc(off.price)} ▶`:(ZH?'報名 ▶':'Enrol ▶')}</button></div></div>`}
+ /* After the claim, go straight on: Lesson 3 if they came from the end of Lesson 2 or the course list, otherwise the page they asked for. */
+ $('#enrol').onclick=async()=>{const b=$('#enrol');b.disabled=true;b.textContent=ZH?'處理緊…':'Just a moment…';
+  try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href});if(r&&r.entitled){ENR.has=true;if(await loadPaid())route();else enrolPage(h)}else if(b.isConnected)enrolPage(h)}
+  catch(e){const c=e&&e.code||'';if(c==='cancelled'){enrolPage(h);return}
+   if(/places?_(full|gone)|sold_out|no_places/.test(c)){ENR.offer={...(ENR.offer||{}),places_left:0};enrolPage(h);return}
+   enrolPage(h,ZH?'出咗少少問題，你嘅名額未攞到。請再試一次。':"Something went wrong and your place wasn't saved. Please try again.")}}}
 window.addEventListener('jaemipay',e=>{if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
 function route(){VIEW='';{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
- if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam('檢查緊你嘅報名…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
+ if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam(ZH?'檢查緊你嘅報名…':'Checking your access…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
  const L=LESSONS.find(l=>l.id===h);
  if(L)return lesson(L);if(h==='intro')return intro();if(h==='tour')return tour();if(h==='mic')return micPage();if(h==='topic')return topicPage();if(h==='mock')return mockIntro();if(h==='history')return historyPage();if(h==='bank')return bankPage();if(h.startsWith('bank-'))return bankPage(h.slice(5));
  if(h==='home'&&!LS('introSeen')&&!Object.keys(P.lessons).length&&location.hash!=='#home')return tour();
@@ -1475,7 +1503,7 @@ document.getElementById('exitb').addEventListener('click',e=>{if(!window.__mockL
  sh.querySelector('#leave').onclick=()=>{close();window.__mockLeave&&window.__mockLeave();location.hash='#home'}});
 addEventListener('hashchange',()=>{window.__micHelp=null;unMock();route()});route();
 /* Check the enrolment once in the background so the course list shows what is open. */
-loadPaid().then(()=>{if(VIEW==='home')home()});
+Promise.all([loadPaid(),window.JaemiPay&&JaemiPay.offer?JaemiPay.offer('b1').then(o=>{ENR.offer=o}).catch(()=>{}):0]).then(()=>{if(VIEW==='home')home()});
 }
 </script>
 <button id="totop" type="button" aria-label="Back to top" title="Back to top">↑</button>
