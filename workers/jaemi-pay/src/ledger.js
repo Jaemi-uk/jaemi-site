@@ -662,6 +662,7 @@ export class Ledger {
   // cancel (tab closed): given back by the learner's next mock status or start, once it has been quiet for quiet_ms
   // (B1 thread 26 Dec 20:38). Its pass ends, its units and voice go back. refundMock gives back only once.
   noteMockFail(a) { this.run("INSERT OR REPLACE INTO mock_fail (mk, uid, pass_key, t) VALUES (?,?,?,?)", a.mk, a.uid, a.passKey || null, a.now_ms == null ? Date.now() : a.now_ms); return true; }
+  dropMockFail(a) { this.run("DELETE FROM mock_fail WHERE mk = ?", String(a.mk || "")); return true; }
   settleFailedMocks(a) {
     const now = a.now_ms == null ? Date.now() : a.now_ms, out = [];
     for (const r of this.sql.exec("SELECT mk, pass_key, t FROM mock_fail WHERE uid = ?", a.uid).toArray()) {

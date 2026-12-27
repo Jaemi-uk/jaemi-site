@@ -160,16 +160,16 @@ async function voiceFailCase(how, finish) {
     assert.ok(v.status >= 400, "voice failed: " + v.status);
     if (how === "used-up") assert.equal(azure.length, 0, "used-up allowance never calls Azure");
     assert.ok(L.peek({ key: "mvx:" + mk }).n > 0);
-    if (finish) { const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { hist: [], phase: 2 }, headers: h }); assert.equal(rep.status, 200, "report"); assert.equal(rep.body.mock_given_back, true, "given back once, at the report, report kept"); }
+    if (finish) { const rep = await call("POST", "/v1/examiner/report", { auth: t, json: { hist: [], phase: 2 }, headers: h }); assert.equal(rep.status, 200, "report"); assert.ok(!rep.body.mock_given_back, "a report after a voice failure counts"); }
   } finally { globalThis.fetch = real; }
   // tab closed, no cancel. At once: still counted (unless the report already gave it back)
-  assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, finish ? 1 : 0);
+  assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, 0);
   L.run("UPDATE mock_fail SET t = t - 400000");
-  const back = 1;
+  const back = finish ? 0 : 1;
   for (let i = 0; i < 3; i++) assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, back, "status " + i);
   assert.equal(L.one("SELECT COUNT(*) AS n FROM mock_fail").n, 0, "queue emptied");
   const d = new Date().toISOString().slice(0, 10);
-  assert.equal(L.peek({ key: `mock:mon:${uid}:${d.slice(0, 7)}` }).n, 0, "given back exactly once (month count 0, not below)");
+  assert.equal(L.peek({ key: `mock:mon:${uid}:${d.slice(0, 7)}` }).n, back ? 0 : 1, back ? "given back exactly once (month count 0, not below)" : "still counted");
   if (finish) assert.ok(L.peek({ key: "mr:" + mk }).n > 0, "the result stands");
   if (!finish) {
     assert.equal(L.peek({ key: "pass:" + uid + ":" + sha256hex(s.mock_pass) }).n, 0, "pass ended");
@@ -179,4 +179,50 @@ async function voiceFailCase(how, finish) {
 }
 test("voice-only failure (Azure 502), tab closed, no cancel: one attempt back after 5 quiet minutes, never twice", () => voiceFailCase("502"));
 test("voice allowance used up, tab closed, no cancel: one attempt back after 5 quiet minutes, never twice", () => voiceFailCase("used-up"));
-test("voice failed but the mock got its result: nothing given back, the result stands", () => voiceFailCase("502", true));
+test("voice failed but the mock got its result: it counts, nothing gives it back later", () => voiceFailCase("502", true));
+
+// B1 thread 27 Dec 00:29: the page stops only when no sound can play at all, with ONE cancel("service").
+async function serviceStop(serverSaw, extra) {
+  const { makeEnv: mk3, caller, token } = await import("./harness.mjs");
+  const { sha256hex } = await import("../src/sha256.js");
+  const uid = "ss-" + (serverSaw ? "saw" : "blind") + (extra || "");
+  const env = mk3(), call = caller(env), t = await token(uid, uid + "@example.com"), ip = { "cf-connecting-ip": "198.51.100.73" };
+  const L = env._ledger.inst; L.grant({ uid, courses: ["b1"], actor: "t" }); env.FREE_ONLY_COURSES = "b1";
+  env.AZURE_SPEECH_KEY = "az-test"; env.TTS_RETRY_MS = "0"; env.TTS_RETRY_PACE_MS = "0";
+  const s = (await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: ip })).body; assert.ok(s.mock_pass);
+  const h = { ...ip, "x-jaemi-mock-pass": s.mock_pass }, mk = (await import("../src/guard.js")).mockKeyOf(s.mock_pass);
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url, init) => /tts\.speech\.microsoft\.com/.test(String(url)) ? new Response("x", { status: 502 }) : real(url, init);
+  try {
+    for (const said of ["I like cooking because it is quick", "I usually cook pasta at the weekend", "My mother taught me when I was young", "I would like to learn Thai food", "I cook for my friends too"])
+      assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said, phase: 1 }, headers: h })).status, 200);
+    if (serverSaw) assert.ok((await call("POST", "/v1/mock/tts", { auth: t, json: { text: "Thank you.", voice: "m" }, headers: h })).status >= 400);
+  } finally { globalThis.fetch = real; }
+  return { env, call, t, ip, h, L, uid, mk, pass: s.mock_pass, sha256hex };
+}
+test("cancel('service') after 5 turns, voice failure seen by the server: one attempt back, reservations released, never twice", async () => {
+  const c = await serviceStop(true);
+  const r = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h })).body;
+  assert.equal(r.refunded, true); assert.equal(r.mocks_left_today, 1);
+  assert.ok(c.L.peek({ key: "mend:" + c.mk }).n > 0 && c.L.peek({ key: "vend:" + c.mk }).n > 0, "AI + voice released");
+  c.L.run("UPDATE mock_fail SET t = t - 400000");
+  for (let i = 0; i < 3; i++) assert.equal((await c.call("GET", "/v1/mock/status", { auth: c.t, headers: c.ip })).body.mocks_left_today, 1);
+  const d = new Date().toISOString().slice(0, 10);
+  assert.equal(c.L.peek({ key: `mock:mon:${c.uid}:${d.slice(0, 7)}` }).n, 0, "exactly once");
+  assert.equal((await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h })).status, 403, "second cancel refused: pass ended");
+});
+test("cancel('service') the server didn't see (browser plays no sound): given back once a UK day, like a reload", async () => {
+  const c = await serviceStop(false);
+  const r = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h })).body;
+  assert.equal(r.refunded, true);
+});
+test("a mock cancelled without a give-back is not given back later by the 5-minute recovery", async () => {
+  const c = await serviceStop(true, "-used");
+  const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  c.L.take({ key: `mreload:${c.uid}:${ukDay}`, limit: 1, ttl_s: 86400 }); // today's reload give-back already used
+  c.L.run("DELETE FROM counters WHERE k = ?", "mvx:" + c.mk); // and not a server-seen failure
+  const r = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "reload" }, headers: c.h })).body;
+  assert.equal(r.refunded, false);
+  c.L.run("UPDATE mock_fail SET t = t - 400000");
+  assert.equal((await c.call("GET", "/v1/mock/status", { auth: c.t, headers: c.ip })).body.mocks_left_today, 0, "still counted");
+});

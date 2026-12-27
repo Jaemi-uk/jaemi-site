@@ -197,12 +197,14 @@ export async function cancelMock(env, req, user, paid, why) {
   await L.give({ key: `pass:${user.uid}:${sha256hex(pass)}` }); // the pass ends either way
   await releaseVoice(env, user, mk);
   await L.releaseUnits({ mk }); // the free-AI units it didn't use go back to the day's pool
+  await L.dropMockFail({ mk }); // settled here: the 5-minute recovery must not give it back later
   const service = why === "service" && (await serviceFailed(env, mk));
   let refunded = false;
   // A page reload or closed tab mid-mock (B1 thread, Jamie 19:59): the mock can't be resumed yet, so a mock with no
   // report is given back once per learner per UK day, whatever its turn count; after that the normal rule applies.
   let reload = false;
-  if (st && !reported && turns > CANCEL_MAX_TURNS && !service && why === "reload") {
+  // A "service" stop the server didn't see itself (the browser could play no sound at all) is treated the same way.
+  if (st && !reported && turns > CANCEL_MAX_TURNS && !service && (why === "reload" || why === "service")) {
     const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
     reload = (await L.take({ key: `mreload:${user.uid}:${ukDay}`, limit: 1, ttl_s: 2 * 86400 })).ok;
   }

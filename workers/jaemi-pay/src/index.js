@@ -135,8 +135,9 @@ async function route(req, env, url, ctx) {
       if (b._mk) await releaseVoice(env, user, b._mk);
       if (b._mk) await ledger(env).releaseUnits({ mk: b._mk });
       await mockMeasured(env, user, b._mk, paid);
-      // Our service failed somewhere in this mock (AI call or examiner voice): it doesn't count against the learner.
-      if (b._mk && (await serviceFailed(env, b._mk)) && (await giveBackMock(env, req, user, b._mk))) {
+      // Our AI examiner or report failed in this mock: it doesn't count against the learner. A live voice failure alone
+      // doesn't: the page then plays a recorded line and the mock carries on, so a mock with a report counts (B1 thread 27 Dec 00:29).
+      if (b._mk && (await ledger(env).peek({ key: "mfx:" + b._mk })).n > 0 && (await giveBackMock(env, req, user, b._mk))) {
         rep.mock_given_back = true;
         await ledger(env).log({ actor: "user:" + user.uid, type: "mock.not_counted", target: user.uid, data: { reason: "service", reported: true } });
       }

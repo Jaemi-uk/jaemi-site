@@ -29,9 +29,11 @@ test("5 good turns, then leaving: still counted (no failure on record)", async (
   const c = (await m.cancel()).body; assert.equal(c.refunded, false); assert.equal(c.mocks_left_today, l0);
 });
 
-test("the page says 'service' but the server saw no failure: not given back", async () => {
+test("the page says 'service' but the server saw no failure: only the once-a-UK-day reload give-back applies", async () => {
   const m = await mock("ms2"); const l0 = m.s.mocks_left_today;
   for (let i = 0; i < 5; i++) assert.equal((await m.turn()).status, 200);
+  const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  await L.inst.take({ key: `mreload:ms2:${ukDay}`, limit: 1, ttl_s: 86400 }); // today's one is used
   const c = (await m.cancel("service")).body; assert.equal(c.refunded, false); assert.equal(c.mocks_left_today, l0);
 });
 
@@ -62,11 +64,11 @@ test("report never succeeds: page stops with 'service', given back", async () =>
   const c = (await m.cancel("service")).body; assert.equal(c.refunded, true); assert.equal(c.mocks_left_today, l0 + 1);
 });
 
-test("examiner voice failed in the mock (mvx): given back at report time; a normal mock stays counted", async () => {
+test("examiner voice failed in the mock (mvx) but it got a report: it counts (the page played recorded lines); a normal mock too", async () => {
   const m = await mock("ms6"); const l0 = m.s.mocks_left_today;
   for (let i = 0; i < 6; i++) assert.equal((await m.turn()).status, 200);
   await L.inst.take({ key: "mvx:" + m.mk, limit: 1, ttl_s: 86400 });
-  const r = await m.report(); assert.equal(r.status, 200); assert.equal(r.body.mock_given_back, true); assert.equal(await m.left(), l0 + 1);
+  const r = await m.report(); assert.equal(r.status, 200); assert.ok(!r.body.mock_given_back); assert.equal(await m.left(), l0);
   const ok = await mock("ms7"); const k0 = ok.s.mocks_left_today;
   for (let i = 0; i < 6; i++) await ok.turn();
   const r7 = await ok.report(); assert.ok(!r7.body.mock_given_back); assert.equal(await ok.left(), k0);
