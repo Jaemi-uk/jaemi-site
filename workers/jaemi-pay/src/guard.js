@@ -196,26 +196,12 @@ export async function cancelMock(env, req, user, paid, why) {
   if (!pass || pass.length > 128 || !((await L.peek({ key: pk })).n || (await L.peek({ key: "pown:" + pk })).n)) throw fail(403, "mock_pass_needed", "Please start the mock again.");
   const mk = mockKeyOf(pass);
   const left0 = async () => { const l = await mockAllowance(env, req, user, paid); return { refunded: false, settled: true, mocks_left_today: l.mocks_left_today, mocks_left_month: l.mocks_left_month }; };
-  if (!(await L.settleCancel({ mk })).first) return left0(); // already settled by an earlier cancel: same answer, no second give-back
-  const st = (await L.peek({ key: "ms:" + mk })).n;
-  const turns = (await L.peek({ key: "mt:" + mk })).n, reported = (await L.peek({ key: "mr:" + mk })).n;
-  await L.give({ key: pk }); // the pass ends either way
-  await releaseVoice(env, user, mk);
-  await L.releaseUnits({ mk }); // the free-AI units it didn't use go back to the day's pool
-  const service = why === "service" && (await serviceFailed(env, mk));
-  let refunded = false;
-  // A page reload or closed tab mid-mock (B1 thread, Jamie 19:59): the mock can't be resumed yet, so a mock with no
-  // report is given back once per learner per UK day, whatever its turn count; after that the normal rule applies.
-  let reload = false;
-  // A "service" stop the server didn't see itself (the browser could play no sound at all) is treated the same way.
-  if (st && !reported && turns > CANCEL_MAX_TURNS && !service && (why === "reload" || why === "service")) {
-    const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
-    reload = (await L.take({ key: `mreload:${user.uid}:${ukDay}`, limit: 1, ttl_s: 2 * 86400 })).ok;
-    // A "no sound could play" stop the server couldn't see, after today's reload give-back was used: one more a UK month
-    // (Jamie 27 Dec 02:57: bounded recovery where our failure can't be proven).
-    if (!reload && why === "service") reload = (await L.take({ key: `mserv:${user.uid}:${ukDay.slice(0, 7)}`, limit: 1, ttl_s: 40 * 86400 })).ok;
-  }
-  if (st && !reported && (turns <= CANCEL_MAX_TURNS || service || reload)) refunded = await giveBackMock(env, req, user, mk);
+  const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  // One ledger step (a page reload or closed tab mid-mock gives back once a UK day, a no-sound stop the server didn't see
+  // one more a month, a server-seen failure always, 3 turns or fewer always; see ledger.cancelSettle).
+  const c = await L.cancelSettle({ mk, uid: user.uid, passKey: pk, why, maxTurns: CANCEL_MAX_TURNS, ukDay });
+  if (!c.first) return left0(); // already settled by an earlier cancel: same answer, no second give-back
+  const { refunded, turns, reported, service, reload } = c;
   await L.log({ actor: "user:" + user.uid, type: refunded ? "mock.not_counted" : "mock.ended", target: user.uid, data: { turns, reported: !!reported, ...(reload ? { reason: "reload" } : service ? { reason: "service" } : why === "service" ? { reason: "service_not_seen" } : {}) } });
   const left = await mockAllowance(env, req, user, paid);
   return { refunded, turns, mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };

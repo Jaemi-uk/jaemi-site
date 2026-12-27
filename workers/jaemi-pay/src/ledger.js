@@ -669,6 +669,27 @@ export class Ledger {
     // A late failure (e.g. a voice request still in flight) after the mock was settled by a cancel or a report changes nothing.
     if (this.peek({ key: "mcx:" + a.mk }).n || this.peek({ key: "mr:" + a.mk }).n) return false;
     this.run("INSERT OR REPLACE INTO mock_fail (mk, uid, pass_key, t) VALUES (?,?,?,?)", a.mk, a.uid, a.passKey || null, a.now_ms == null ? Date.now() : a.now_ms); return true; }
+  // The whole cancel in ONE ledger step (Jamie 27 Dec 04:56): marking it settled, ending the pass, releasing voice and
+  // units, and any give-back happen together or not at all, so an interrupted Worker can't leave it "settled" half-done.
+  // A repeat answers first: false and changes nothing.
+  cancelSettle(a) {
+    const mk = String(a.mk || "");
+    if (!mk || this.peek({ key: "mcx:" + mk }).n) return { first: false };
+    const st = this.peek({ key: "ms:" + mk }).n, turns = this.peek({ key: "mt:" + mk }).n, reported = this.peek({ key: "mr:" + mk }).n;
+    const service = a.why === "service" && (this.peek({ key: "mfx:" + mk }).n > 0 || this.peek({ key: "mvx:" + mk }).n > 0);
+    this.take({ key: "mcx:" + mk, limit: 1, ttl_s: 172800 });
+    this.run("DELETE FROM mock_fail WHERE mk = ?", mk);
+    if (a.passKey) this.give({ key: a.passKey });
+    this.releaseVoice({ mk, uid: a.uid });
+    this.releaseUnits({ mk });
+    let reload = false, serv = false;
+    if (st && !reported && turns > a.maxTurns && !service && (a.why === "reload" || a.why === "service")) {
+      reload = this.take({ key: `mreload:${a.uid}:${a.ukDay}`, limit: 1, ttl_s: 2 * 86400 }).ok;
+      if (!reload && a.why === "service") serv = reload = this.take({ key: `mserv:${a.uid}:${String(a.ukDay).slice(0, 7)}`, limit: 1, ttl_s: 40 * 86400 }).ok;
+    }
+    const refunded = !!(st && !reported && (turns <= a.maxTurns || service || reload) && this.refundMock({ mk, uid: a.uid }).ok);
+    return { first: true, refunded, turns, reported: !!reported, service, reload, serv };
+  }
   // A cancel settles the mock once: true the first time, false after (the page may retry a saved cancel).
   settleCancel(a) {
     const mk = String(a.mk || "");

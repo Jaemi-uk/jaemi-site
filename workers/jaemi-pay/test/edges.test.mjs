@@ -268,3 +268,19 @@ test("a live voice failure arriving after the cancel doesn't bring a settled moc
     assert.equal(c.L.peek({ key: `mock:mon:${c.uid}:${d.slice(0, 7)}` }).n, reloadUsed ? 1 : 0, "never credited twice");
   }
 });
+test("a Worker cut off in the middle of a cancel leaves nothing half done: the retry settles it fully, once", async () => {
+  const c = await serviceStop(true, "-cut");
+  const orig = c.L.refundMock.bind(c.L); let cut = true;
+  c.L.refundMock = (a) => { if (cut) throw new Error("worker interrupted"); return orig(a); };
+  const r1 = await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h });
+  assert.ok(r1.status >= 500, "first try fails: " + r1.status);
+  assert.equal(c.L.peek({ key: "mcx:" + c.mk }).n, 0, "not marked settled");
+  assert.equal(c.L.peek({ key: "vend:" + c.mk }).n, 0, "voice not half released");
+  assert.equal(c.L.peek({ key: "pass:" + c.uid + ":" + c.sha256hex(c.pass) }).n, 1, "pass still live");
+  cut = false;
+  const r2 = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h })).body;
+  assert.equal(r2.refunded, true, JSON.stringify(r2)); assert.ok(!r2.settled);
+  assert.ok(c.L.peek({ key: "vend:" + c.mk }).n > 0 && c.L.peek({ key: "mend:" + c.mk }).n > 0, "released");
+  const r3 = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h })).body;
+  assert.equal(r3.settled, true); assert.equal(r3.refunded, false); assert.equal(r3.mocks_left_today, 1);
+});

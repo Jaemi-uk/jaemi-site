@@ -39,16 +39,24 @@
   // A cancel the page couldn't get to the server (offline, token, closed tab) is kept per account in localStorage until the
   // server has settled it, and sent again by mock.settle() on the next load, 'online' or a new tab (Jamie 27 Dec 02:57).
   const CKEY = "jp_cancel";
-  const pendAll = () => { try { return JSON.parse(localStorage.getItem(CKEY) || "{}") || {}; } catch (e) { return {}; } };
-  const pendSet = (uid, rec) => { try { const a = pendAll(); if (rec) a[uid] = rec; else delete a[uid]; for (const k of Object.keys(a)) if (!a[k] || Date.now() - (a[k].at || 0) > 172800000) delete a[k]; Object.keys(a).length ? localStorage.setItem(CKEY, JSON.stringify(a)) : localStorage.removeItem(CKEY); } catch (e) {} };
+  // Per account, one record per pass, so a new mock never overwrites a cancel that hasn't been settled (Jamie 27 Dec 04:56).
+  const pendAll = () => { try { const a = JSON.parse(localStorage.getItem(CKEY) || "{}") || {}; for (const u of Object.keys(a)) if (a[u] && a[u].pass) a[u] = { [a[u].pass]: a[u] }; return a; } catch (e) { return {}; } };
+  const pendSet = (uid, pass, rec) => { try { const a = pendAll(), now = Date.now(); a[uid] = a[uid] || {}; if (rec) a[uid][pass] = rec; else delete a[uid][pass];
+    for (const u of Object.keys(a)) { for (const k of Object.keys(a[u] || {})) if (!a[u][k] || !a[u][k].pass || now - (a[u][k].at || 0) > 172800000) delete a[u][k]; if (!a[u] || !Object.keys(a[u]).length) delete a[u]; }
+    Object.keys(a).length ? localStorage.setItem(CKEY, JSON.stringify(a)) : localStorage.removeItem(CKEY); } catch (e) {} };
+  // The last cancel the server settled, per account (kept 2 days), so "nothing pending" can be checked against what happened.
+  const LKEY = "jp_cancel_last";
+  const lastGet = (uid) => { try { const l = (JSON.parse(localStorage.getItem(LKEY) || "{}") || {})[uid]; return l && Date.now() - l.at < 172800000 ? l : null; } catch (e) { return null; } };
+  const lastSet = (uid, v) => { try { const a = JSON.parse(localStorage.getItem(LKEY) || "{}") || {}; a[uid] = v; localStorage.setItem(LKEY, JSON.stringify(a)); } catch (e) {} };
   const mockLive = () => { if (MOCK.pass && (Date.now() >= MOCK.until || (MOCK.uid && curUid && curUid !== MOCK.uid))) { MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); } return !!MOCK.pass; };
 
   async function sendCancel(uid, rec) {
     const t = await idToken().catch(() => null); if (!t) return { ok: false, pending: true };
     const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": rec.pass }, body: JSON.stringify({ course: rec.course || "b1", ...(rec.why ? { reason: rec.why } : {}) }) }).catch(() => null);
     if (!r) return { ok: false, pending: true };
-    if (r.ok) { pendSet(uid, null); const j = await r.json().catch(() => ({})); return { ...j, ok: true }; }
-    if (r.status === 403 || r.status === 409) { pendSet(uid, null); return { ok: true, settled: true, refunded: false }; } // already ended or settled
+    const done = (j) => { pendSet(uid, rec.pass, null); lastSet(uid === "?" ? (curUid || "?") : uid, { pass: rec.pass, why: rec.why, refunded: !!j.refunded, settled: !!j.settled, at: Date.now() }); return { ...j, ok: true }; };
+    if (r.ok) return done(await r.json().catch(() => ({})));
+    if (r.status === 403 || r.status === 409) return done({ settled: true, refunded: false }); // already ended or settled
     return { ok: false, pending: true };
   }
   function auth() {
@@ -162,16 +170,25 @@
       // mock.settle() sends it again later. A repeat never counts twice (the server answers settled: true).
       async cancel(course = "b1", why) {
         if (!mockLive()) return this.settle();
-        const uid = MOCK.uid || curUid || "?", rec = { pass: MOCK.pass, why: why === "service" || why === "reload" ? why : "", course, at: Date.now() };
-        pendSet(uid, rec); MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); // the pass is no longer used for examiner calls
+        const uid = MOCK.uid || curUid || "?", rec = this.stage(course, why);
         return sendCancel(uid, rec);
       },
-      // Sends a saved cancel for the signed-in account, if there is one: { ok: true, none: true } when there is nothing to send.
+      // Saves the cancel for the live pass with its reason, with no network call (offline), and ends the pass in this page.
+      stage(course = "b1", why) {
+        if (!mockLive()) return null;
+        const uid = MOCK.uid || curUid || "?", rec = { pass: MOCK.pass, why: why === "service" || why === "reload" ? why : "", course, at: Date.now() };
+        pendSet(uid, rec.pass, rec); MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); // no more examiner calls with it
+        return rec;
+      },
+      // Sends every saved cancel of the signed-in account. Nothing saved: { ok: true, none: true, active, last } where active
+      // says a mock pass is still live (so nothing has been settled) and last is the last cancel the server settled.
       async settle() {
         await auth().catch(() => null);
-        const a = pendAll(), uid = curUid && a[curUid] ? curUid : a["?"] ? "?" : null;
-        if (!uid) return { ok: true, none: true };
-        return sendCancel(uid, a[uid]);
+        const a = pendAll(), uids = [curUid, "?"].filter((u) => u && a[u] && Object.keys(a[u]).length);
+        if (!uids.length) return { ok: true, none: true, active: mockLive(), last: lastGet(curUid || "?") };
+        let out = null;
+        for (const u of uids) for (const rec of Object.values(a[u]).filter((x) => x && x.pass)) { const r = await sendCancel(u, rec); if (!r.ok) return r; out = r; }
+        return out;
       },
       pending() { const a = pendAll(); return !!((curUid && a[curUid]) || a["?"]); },
     },
