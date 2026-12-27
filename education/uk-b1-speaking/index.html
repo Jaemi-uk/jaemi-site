@@ -160,7 +160,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 .vc .rec{position:absolute;left:12px;top:10px;font-size:13px;background:#0008;padding:3px 10px;border-radius:8px}
 .vc .tm{position:absolute;right:12px;top:10px;font-size:14px;background:#0008;padding:3px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
 .vc .tm.low{background:#C0392Bcc}
-.sub.nosnd::before{content:"🔇 ";font-size:.8em}.sub{min-height:2.6em;font:700 clamp(19px,3.6vw,24px)/1.35 var(--disp);margin:12px 0 4px}
+.sub.nocap{display:none!important}.sub.nosnd::before{content:"🔇 ";font-size:.8em}.sub{min-height:2.6em;font:700 clamp(19px,3.6vw,24px)/1.35 var(--disp);margin:12px 0 4px}
 .verdict{font:800 clamp(28px,6vw,42px)/1.1 var(--disp)}
 .ck{margin:4px 0}
 .privacy{font-size:13px;color:var(--mute);margin-top:14px}
@@ -199,7 +199,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script src="/lab/b1-speak/judge.js?v=b296a836"></script>
 <script src="/lab/b1-speak/pool.js?v=7fb8398d"></script>
 <script src="/lab/b1-speak/examiner-art.js?v=05e42079"></script>
-<script src="/lab/b1-speak/audio.js?v=857a9666"></script>
+<script src="/lab/b1-speak/audio.js?v=2f6532df"></script>
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
 <script src="/lab/b1-speak/i18n.js?v=84905fe4"></script>
 <script src="/assets/jaemi-pay.js?v=1b963a1f"></script>
@@ -390,7 +390,7 @@ function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGen
 function playUrls(urls,cb,gen,onFail){let k=0,done=false,tries=0;const bad=()=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
   if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
-  try{onFail&&onFail()}catch(e){}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
+  let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(took){done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));return}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
  const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);/* Late events from audio that was already given up (Jamie 23 Dec 14:57) never reach the current turn. *//* Every signal is checked against THIS clip and generation (Jamie 23 Dec 18:00): a late error or rejected play() from an older clip does nothing. */
   const live=()=>!done&&curAudio===a&&(gen===undefined||gen===SAYGEN);const failA=()=>{if(live())bad()};
   a.onplay=()=>{if(live())document.dispatchEvent(new CustomEvent('talk',{detail:true}))};a.onended=()=>{if(live())nx()};a.onerror=failA;
@@ -400,22 +400,50 @@ function playUrls(urls,cb,gen,onFail){let k=0,done=false,tries=0;const bad=()=>{
    if(Date.now()-last>(moved?(window.__STALL_MS||5000):(window.__START_MS||8000))){clearInterval(wd);try{a.pause()}catch(e){}bad();if(curAudio===a)curAudio=null}},500); /* the watchdog's own failure counts once */
   a.addEventListener('ended',()=>clearInterval(wd));a.addEventListener('error',()=>clearInterval(wd));
   const pr=a.play();if(pr&&pr.catch)pr.catch(failA)};nx()}
-/* Mock: the examiner's own voice only. Recorded line, else live voice in the same voice, else the words on screen with no sound.
-   Never the device voice: it is a different person and sounded like a second examiner. */
-function mockSay(txt,who,cb,useTTS,pc){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';const gen=++SAYGEN;
+/* Mock: ONE examiner voice, and the examiner always speaks (Jaemi 26 Dec 23:41; Jamie 27 Dec 00:02).
+   The voice is pinned for the whole mock: the examiner chosen at Start, Azure Ryan (m) or Sonia (f), normal pace, the same
+   SSML and audio format for recorded and live lines (they come from the same server route, so the same sentence is the same
+   audio). Never the device voice, never the other examiner, never the intro voice, never words without sound.
+   Each reply is decided as ONE complete line before any of it plays. A line we recorded plays at once. A line that needs live
+   voice gets LIVE_MS (2.8 s); if its audio isn't ready by then, a complete recorded line in the same voice that fits the turn
+   is said instead (recoveryLine), and the late live audio is ignored: never both, never a switch halfway through a sentence.
+   If a line breaks while playing, the recorded line is said from the start. Only when no sound can be played at all does the
+   mock stop (mocksilent -> the page stops kindly, keeps the answers and gives the attempt back). onSpoken(text) gets the line
+   that was really said, so the examiner's memory and the transcript always match the voice. */
+const REC_ACK=['Thank you.','OK.','Right.','I see.'];
+const REC_FOLLOW=['Can you tell me a bit more about that?','Can you give me an example?','What else can you tell me about it?','How did you feel about that?'];
+const REC_NOTSURE="Hmm, I'm not sure, to be honest. I haven't really thought about it.";
+let ALTN=0;
+function recUrls(t,who,pc){const sg=voiceSegs(t,who,pc||'normal');return sg.length&&sg.every(x=>x.rec)?[].concat(...sg.map(x=>x.rec)):null}
+function recoveryLine(txt,who,o){o=o||{};const pc='normal';if(o.alt&&recUrls(o.alt,who,pc))return o.alt;
+ const ss=(String(txt).match(/[^.?!]+[.?!]+["')]*|[^.?!]+$/g)||[String(txt)]).map(x=>x.trim()).filter(Boolean);
+ const qs=[...ss].reverse().find(x=>/\?/.test(x))||'';const recent=o.recent||[];const used=t=>recent.some(r=>r.includes(t));
+ if(!qs){if(/end of the test/i.test(txt))return "Thank you. That's the end of the test.";
+  if(/let's talk about/i.test(txt))return /^thank you/i.test(txt)?"Thank you. Now let's talk about something different.":"Now let's talk about something different.";
+  const kept=ss.filter(x=>recorded(x,who,pc));return kept.length?kept.join(' '):'Thank you.'}
+ const head=o.asked?REC_NOTSURE:REC_ACK[(ALTN++)%REC_ACK.length];let tail;
+ if(recorded(qs,who,pc))tail=qs;else if(o.topicStart)tail='So, can you tell me a little about your topic?';
+ else{for(let k=0;k<REC_FOLLOW.length;k++){tail=REC_FOLLOW[(ALTN+k)%REC_FOLLOW.length];if(!used(tail))break}ALTN++}
+ const line=head+' '+tail;return recUrls(line,who,pc)?line:(recUrls(tail,who,pc)?tail:null)}
+function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';o=o||{};const gen=++SAYGEN;
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
- const turn=window.__exTurn||('g'+gen);const mark=()=>markTurnSilent(turn,txt);
- const silent=()=>{if(gen!==SAYGEN)return;mark();setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},1200+txt.length*55)};
- const rec=recorded(txt,who,pc);if(rec){playUrls(rec,cb,gen,mark);return}
- /* Split into sentences: recorded sentences play from the recording, only the new ones use live voice (same voice), so a line like
-    "That sounds lovely. <recorded question>" costs only its first sentence from the daily voice allowance. */
- const segs=voiceSegs(txt,who,pc);if(!segs.some(x=>x.rec)&&!(useTTS&&!TTS.off)){silent();return}
- /* The WHOLE line is ready before the examiner starts (Jamie 26 Dec 16:35: a recorded opening played, then silence while the
-    live part loaded). Every part is fetched and loaded first, then the parts play back to back in the same voice. */
+ const turn=window.__exTurn||('g'+gen);
+ const noSound=()=>{if(gen!==SAYGEN)return;markTurnSilent(turn,txt);if(window.READING)setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},1200+txt.length*55)};
+ let alt;const altLine=()=>{if(alt===undefined)alt=recoveryLine(txt,who,o)||'';return alt};
+ const commit=(t,how)=>{const L=window.__voiceLog=window.__voiceLog||[];L.push({turn,who,said:t,meant:t===txt?undefined:txt,how});try{o.onSpoken&&o.onSpoken(t,how)}catch(e){}};
+ /* Plays a committed line; if it breaks part-way, the recorded line is said once, from the start (Jamie 00:02). */
+ const playLine=(t,urls,how)=>{commit(t,how);playUrls(urls,cb,gen,()=>{if(how==='recovery')return false;const a=altLine(),u=a&&recUrls(a,who,pc);if(!u)return false;
+  preload(u).then(()=>{if(gen===SAYGEN)playLine(a,u,'recovery')});return true})};
+ const rec=recorded(txt,who,pc);if(rec){playLine(txt,rec,'recorded');return}
+ const a=altLine(),aU=a?recUrls(a,who,pc):null;if(aU)preload(aU);
+ const sayAlt=()=>{if(aU)playLine(a,aU,'recovery');else noSound()};
+ if(!(useTTS&&!TTS.off)){sayAlt();return}
+ const segs=voiceSegs(txt,who,pc);let decided=false;
  const live=t=>ttsTry(t,who,pc).then(u=>[u]).catch(()=>null);
- const jobs=segs.map(x=>x.rec?Promise.resolve(x.rec):(useTTS&&!TTS.off?live(x.t):Promise.resolve(null)));
- Promise.all(jobs).then(all=>{if(gen!==SAYGEN)return;if(all.some(u=>!u)){silent();return}
-  const urls=[].concat(...all);preload(urls).then(()=>{if(gen===SAYGEN)playUrls(urls,cb,gen,mark)})})}
+ const jobs=segs.map(x=>x.rec?Promise.resolve(x.rec):live(x.t));
+ const late=setTimeout(()=>{if(decided||gen!==SAYGEN)return;decided=true;sayAlt()},aU?(window.__LIVE_MS||2800):25000);
+ Promise.all(jobs).then(all=>{if(decided||gen!==SAYGEN)return;if(all.some(u=>!u)){decided=true;clearTimeout(late);sayAlt();return}
+  const urls=[].concat(...all);preload(urls).then(()=>{if(decided||gen!==SAYGEN)return;decided=true;clearTimeout(late);playLine(txt,urls,'live')})})}
 /* Load audio before it is needed, so a line starts at once and the next part follows with no gap. Waits at most 6 s. */
 const PRE=new Map();
 function preload(urls){return Promise.all(urls.map(u=>{if(PRE.has(u))return PRE.get(u);const p=new Promise(res=>{const a=new Audio();a.preload='auto';let t=setTimeout(res,6000);const ok=()=>{clearTimeout(t);res()};a.addEventListener('canplaythrough',ok,{once:true});a.addEventListener('error',()=>{clearTimeout(t);PRE.delete(u);res()},{once:true});a.src=u;try{a.load()}catch(e){}});PRE.set(u,p);if(PRE.size>200)PRE.delete(PRE.keys().next().value);return p}))}
@@ -1099,16 +1127,31 @@ function soundCheck(w){return new Promise(res=>{document.querySelectorAll('.shee
  document.body.appendChild(sh);trNode(sh);
  let to=0;const end=v=>{clearTimeout(to);try{curSR&&curSR.abort()}catch(e){}closeMic();sh.remove();removeEventListener('keydown',k);res(v)},k=e=>{if(e.key==='Escape')end('cancel')};addEventListener('keydown',k);
  const $s=q=>sh.querySelector(q),pl=$s('#chkplay'),p=$s('#chkp');
- $s('#chkx').onclick=()=>end('cancel');$s('#chkgo').onclick=()=>end('ok');
- pl.onclick=()=>{pl.disabled=true;p.textContent=ZH?'播放緊…':'Playing…';let done=false;const fin=ok=>{if(done)return;done=true;pl.disabled=false;
-   if(ok){p.innerHTML=(ZH?'聽得清楚嗎？聽唔到就調大聲再播。':'Could you hear the examiner clearly? If not, turn the volume up and play it again.');pl.textContent='▶ '+(ZH?'再播一次':'Play again');$s('#chk2').hidden=false}
-   else p.textContent=ZH?'播唔到考官把聲。請檢查音量或者耳筒，再試一次。':"We couldn't play the examiner's voice. Check your volume or headphones, then try again."};
-  const sf=setTimeout(()=>fin(false),12000);say(CHECK_SAY,w,()=>{clearTimeout(sf);fin(true)})};
+ $s('#chkx').onclick=()=>end('cancel');$s('#chkgo').onclick=()=>{if(heard&&micOk&&SR)end('ok')};
+ /* Step 1 (Jamie 26 Dec 22:51): play the selected examiner's own recorded clip. Only a clip that really started and ran to its end
+    counts as played: a load or play error, no start within 8 s, or a stall is a failure (never the device voice, never a silent
+    "success"). Then the learner must say they heard it. A failed or timed-out replay locks Start again until it plays and is confirmed. */
+ let heard=false,micOk=false;const gate=()=>{const g=$s('#chkgo');if(g)g.hidden=!(heard&&micOk&&SR)};
+ const askHeard=()=>{p.innerHTML=`${ZH?'聽唔聽到考官講嘢？':'Did you hear the examiner?'}<div class="row" data-stay style="margin-top:8px"><button id="chkyes">✅ ${ZH?'聽到':'Yes, I heard it'}</button><button class="sec" id="chkno">${ZH?'聽唔到':'No'}</button></div>`;
+  $s('#chkyes').onclick=()=>{heard=true;p.textContent='✅ '+(ZH?'好，聽到考官。':'Good, you can hear the examiner.');$s('#chk2').hidden=false;gate();(micOk?$s('#chkgo'):$s('#chkmic'))?.focus()};
+  $s('#chkno').onclick=()=>{heard=false;gate();p.textContent=ZH?'請調大聲或者檢查耳筒，再撳「再播一次」。':'Turn the volume up or check your headphones, then press "Play again".'}};
+ pl.onclick=()=>{heard=false;gate();pl.disabled=true;p.textContent=ZH?'播放緊…':'Playing…';
+  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
+  const urls=audioPieces(CHECK_SAY,w)||[];let done=false,k=0,a=null,started=false,wd=0;
+  const fin=ok=>{if(done)return;done=true;clearInterval(wd);if(!ok&&a){try{a.pause()}catch(e){}}if(curAudio===a)curAudio=null;pl.disabled=false;pl.textContent='▶ '+(ZH?'再播一次':'Play again');
+   if(ok)askHeard();else{heard=false;gate();p.textContent=ZH?'播唔到考官把聲。請檢查音量或者耳筒，再試一次。':"We couldn't play the examiner's voice. Check your volume or headphones, then try again."}};
+  window.__chkFin=fin;
+  const next=()=>{if(done)return;if(k>=urls.length){fin(started);return}a=new Audio(urls[k++]);curAudio=a;let t0=Date.now(),last=-1,lastT=Date.now();
+   a.onplaying=()=>{started=true};a.onended=()=>{if(a.currentTime>0.3||a.duration>0.3)next();else fin(false)};a.onerror=()=>fin(false);
+   clearInterval(wd);wd=setInterval(()=>{if(done)return;const ct=a.currentTime||0;if(ct!==last){last=ct;lastT=Date.now()}
+    if(!started&&Date.now()-t0>(window.__START_MS||8000))fin(false);else if(started&&Date.now()-lastT>(window.__STALL_MS||5000))fin(false)},250);
+   const pr=a.play();pr&&pr.catch(()=>fin(false))};
+  if(!urls.length)fin(false);else next()};
  const r=$s('#chkr'),mic=$s('#chkmic');
  micBind(mic,$s('#chkout'),t=>{clearTimeout(to);const s=S(t),hit=['hello','ready','start'].filter(x=>s.includes(' '+x+' ')).length;
-  if(hit>=2){r.innerHTML='✅ '+(ZH?'聽到你講嘢，好清楚。準備好就開始。':'We heard you clearly. Start when you\'re ready.');$s('#chkgo').hidden=false;mic.style.display='none';$s('#chkgo').focus()}
+  if(hit>=2){micOk=true;r.innerHTML='✅ '+(ZH?'聽到你講嘢，好清楚。準備好就開始。':'We heard you clearly. Start when you\'re ready.');mic.style.display='none';gate();heard&&$s('#chkgo').focus()}
   else r.textContent=ZH?'未聽清楚。請靠近部機少少，再講一次。':"We didn't quite catch that. Please move a little closer and say it again."});
- const m0=mic.onclick;mic.onclick=()=>{r.textContent='';clearTimeout(to);to=setTimeout(()=>{if(!$s('#chkgo')||!$s('#chkgo').hidden)return;try{curSR&&curSR.stop()}catch(e){}r.textContent=ZH?'未聽到聲。請檢查咪（網址列可以允許「麥克風」），再試一次。':"We didn't hear anything. Check your microphone (allow it in the address bar), then try again."},15000);m0&&m0()};
+ const m0=mic.onclick;mic.onclick=()=>{r.textContent='';clearTimeout(to);to=setTimeout(()=>{if(micOk)return;try{curSR&&curSR.stop()}catch(e){}r.textContent=ZH?'未聽到聲。請檢查咪（網址列可以允許「麥克風」），再試一次。':"We didn't hear anything. Check your microphone (allow it in the address bar), then try again."},15000);m0&&m0()};
  if(!SR){$s('#chk2').innerHTML=`<div class="status">${ZH?'呢個瀏覽器聽唔到你講嘢。iPhone 請用 Safari，Android 同電腦請用 Chrome 或 Edge。':"This browser can't hear your answers. On iPhone use Safari; on Android and computers use Chrome or Edge."}</div>`;$s('#chkgo').hidden=true}
 })}
 function mockIntro(){const last=P.mocks[P.mocks.length-1];
@@ -1208,8 +1251,8 @@ function mockRun(){
  const log=[],asked={1:false,2:false};let i=0,t0=Date.now(),timer=0;
  app.innerHTML=`<div class="mk" id="mk"><div class="mkbar"><span class="mute"><span>模擬試 · ${F.n}</span> · <span id="part"></span></span><span class="mktools">${FS_OK?'<button class="sec" id="mkfs" type="button">⛶ 全螢幕</button>':''}<button class="sec" id="mkset" type="button">⚙️ 咪</button><button class="sec" id="quit" type="button">結束模擬試</button></span></div>
  <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm" title="Time left">10:00</span><span class="nm">${esc(name)} · ${ZH?'模擬考官（虛構）':'Mock examiner (fictional)'}</span></div>
- <div class="mkinfo"><div class="sub" id="sub"></div><div class="heard" id="out"></div><div class="mute cchint">真試冇字幕。想挑戰自己就收埋字幕，聽唔明就講 <b>Sorry, could you say that again?</b></div></div>
- ${`<form class="typeans${REVIEWER?'':' hide'}" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button><button class="sec" id="cc">字幕</button></div></div>`;
+ <div class="mkinfo"><div class="sub nocap" id="sub" aria-hidden="true"></div><div class="heard" id="out"></div><div class="mute cchint">${ZH?'同真試一樣，畫面唔會出考官講嘅字：聽清楚就答。聽唔到就講 <b>Sorry, could you say that again?</b>':'Just like the real test, there\'s nothing to read: listen and answer. If you miss a question, just say <b>Sorry, could you say that again?</b>'}</div></div>
+ ${`<form class="typeans${REVIEWER?'':' hide'}" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button></div></div>`;
  document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);{const mk=$('#mk'),dk=document.getElementById('dock');if(mk)MOCKOBS.observe(mk,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});if(dk)MOCKOBS.observe(dk,{subtree:true,childList:true,characterData:true})}
  window.__typedN=0;window.__silentLines=0;window.__silentGens=new Set();window.READING=!!window.__readingMode;window.__readingMode=false;TTS.why='';TTS.fails=0;TTS.off=false;const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)setTimeout(()=>{const m=$('#mic'),tg=$('#tgo');if(!m||!tg)return;const sync=()=>{tg.disabled=m.disabled;tg.textContent=m.disabled?(ZH?'等考官講完':'Wait for the examiner'):(ZH?'送出':'Send')};sync();new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['disabled']})},0);
  if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);window.__typedN=(window.__typedN||0)+1;heardAns(t,[],1)};
@@ -1222,7 +1265,6 @@ function mockRun(){
   /* Never let a silent question look like a normal spoken exam (Jamie 23 Dec 07:35): say why, once, and save it with the result. */
   if(!$('#vnote')){el.insertAdjacentHTML('afterend',`<div id="vnote" class="mute" style="font-size:13px;margin:2px 0 6px">${ZH?'📖 閱讀練習：有啲問題只會出字、冇聲。':'📖 Reading practice: some questions show as text only.'}</div>`)}}};document.addEventListener('mocksilent',onSilent);
  const media=window.EXAMINER_MEDIA&&window.EXAMINER_MEDIA[w];if(window.CARTOON){vc.querySelector('.face').remove();CARTOON.start(vc,w)}else if(media&&media.still){vc.querySelector('.face').remove();if(media.mouth)MOUTH.start(vc,media);else vc.insertAdjacentHTML('afterbegin',`<img class="still" src="${media.still}" alt="">`)}
- let showCC=true;$('#cc').onclick=()=>{showCC=!showCC;$('#sub').classList.toggle('ccoff',!showCC)};
  /* No reminders to ask the examiner a question (Jaemi 23 Dec): a real Trinity examiner doesn't give them.
     Asking at least one question per part is taught in the lessons, on the start screen and in the report. */
  const reminds=0;
@@ -1249,15 +1291,19 @@ function mockRun(){
  let lastQ='',lastQId='',askId='',askPending=false,nudged='';const QA=[];const qSent=t=>{const m=String(t||'').match(/[^.?!]+\?/g);return m?m[m.length-1].trim():''};
  /* For a repeat request: the question sentence, with the sentence before it when the question alone says too little ("What can you tell me?"). */
  const qFull=t=>{const q=qSent(t);if(!q||q.split(/\s+/).length>=6)return q;const ss=String(t).match(/[^.?!]+[.?!]/g)||[];const k=ss.findIndex(x=>x.trim()===q);return k>0&&!/^(good|great|lovely|right|ok|i see|interesting|thank you|that|how|oh|wow|nice|really|fine)\b/i.test(ss[k-1].trim())?(ss[k-1].trim()+' '+q):q};
- let introDraft=false;
- const examinerSays=(txt,cb,keepQ)=>{if(finished||!$('#sub'))return;txt=dedupeSay(txt);window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */hist.push({r:'e',p:cur&&cur.part||1,t:txt});if(!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm))){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;{const o=$('#out');if(o&&/^⌨️/.test(o.textContent))o.innerHTML=''}let fired=false,safety=0;
+ let introDraft=false,exAsked=false;
+ const examinerSays=(txt,cb,keepQ,o)=>{if(finished||!$('#sub'))return;txt=dedupeSay(txt);window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */const ent={r:'e',p:cur&&cur.part||1,t:txt};hist.push(ent);const setQ=!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm));if(setQ){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;
+  /* The line really said, recorded or live, is what the examiner remembers and what the report shows (Jamie 00:02). */
+  const so={asked:exAsked,...(o||{}),recent:hist.filter(h=>h.r==='e').slice(-5,-1).map(h=>h.t),topicStart:!!(cur&&cur.id==='t0'&&!cur.aiAsked),onSpoken:(said,how)=>{if(said!==txt){ent.t=said;ent.meant=txt;if(setQ&&lastQ===txt)lastQ=said;const e=$('#sub');if(e)e.textContent=said}ent.how=how}};sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;{const o=$('#out');if(o&&/^⌨️/.test(o.textContent))o.innerHTML=''}let fired=false,safety=0;
   /* Words show when the voice starts (Jamie 23 Dec), and the answer button opens only when the voice has really ended.
      The safety timer is re-armed while the examiner is talking, so slow audio never opens the mic early or cuts the line. */
   const myTurn=window.__exTurn;const reveal=()=>{const e=$('#sub');if(e&&e.textContent===txt)e.classList.remove('pending')};
   /* The safety timer firing means the voice never finished: that turn counts as silent, and its audio is stopped so nothing late plays over the next turn. */
   const timedOut=()=>{if(fired||myTurn!==window.__exTurn)return;markTurnSilent(myTurn,txt);SAYGEN++;if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}document.dispatchEvent(new CustomEvent('talk',{detail:false}));go()};const arm=ms=>{clearTimeout(safety);safety=setTimeout(timedOut,ms)};
-  const onT=e=>{if(fired)return;if(e.detail){reveal();arm(20000+txt.length*120)}};document.addEventListener('talk',onT);document.addEventListener('mocksilent',reveal,{once:true});setTimeout(reveal,2500);
-  const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
+  const onT=e=>{if(fired)return;if(e.detail){reveal();
+   /* The learner never loses exam time to a slow examiner (Jamie 00:02): waiting beyond 2 s after their answer goes back on the clock. */
+   if(window.__ansAt){const d=Date.now()-window.__ansAt-2000;window.__ansAt=0;if(d>0){t0+=d;phaseT0+=d;window.__timeBack=(window.__timeBack||0)+d}}arm(20000+txt.length*120)}};document.addEventListener('talk',onT);document.addEventListener('mocksilent',reveal,{once:true});setTimeout(reveal,2500);
+  const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC,so);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});if(cur.note)out.innerHTML=ZH?'🪪 練習嚟㗎：<b>唔好</b>攞真身份證出嚟，揮下手就得。':'🪪 Practice only: <b>don\'t</b> show a real ID. Just wave at the screen.';return}
@@ -1301,12 +1347,14 @@ function mockRun(){
   out.textContent='我聽到：'+t+'　…考官諗緊';
   /* Every answer is saved BEFORE the examiner is asked (Jamie 26 Dec 16:35), so a failed request never loses it. */
   const entry={part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub};log.push(entry);const askT=Date.now();
+  /* The recorded line the examiner would say if live voice is late is loaded while the examiner service thinks (Jamie 00:02). */
+  [j>=0?REC_ACK[ALTN%4]+' '+plan[j].q:'',REC_ACK[ALTN%4]+' '+REC_FOLLOW[ALTN%4],REC_NOTSURE].forEach(x=>{const u=x&&recUrls(x,w);if(u)preload(u)});
   const ptIx=(()=>{if(part!==1)return undefined;for(let j=i;j>=0;j--){if(plan[j]&&plan[j].part===1&&plan[j].pt){const k=T.pts.indexOf(plan[j].pt);return k>=0?k:undefined}}return undefined})();
   /* Free AI (26 Dec, Jaemi: free costs £0): a plain, on-topic answer to a planned move-on needs no AI. The examiner
      acknowledges and asks the next planned question; anything the code can't be sure about still goes to the AI. */
   const localTurn=MOCK_STATUS.tier!=='paid'&&follow===false&&j>=0&&plainAnswer(t,cur.q,[T.topic,sub,...hist.filter(h=>h.r==='c').slice(-3,-1).map(h=>h.t)].join(' '),(hist.filter(h=>h.r==='c').slice(-2,-1)[0]||{}).t);
   (localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):postRetry('/examiner/turn',{course:'b1',ex:w,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t})).then(r=>{
-   aiFails=0;if(r.concern){concernStop();return}entry.ai=r.relevance;entry.issue=r.issue;
+   aiFails=0;if(r.concern){concernStop();return}entry.ai=r.relevance;entry.issue=r.issue;exAsked=!!(r.asked_examiner||askedBack(t));
    /* Asking to repeat is not the learner's own question (Jamie 22 Dec). */
    if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
    let conduct=false;if(/^(rude|violent|repeated)$/.test(r.relevance||'')&&log.filter(x=>/^(rude|violent|repeated)$/.test(x.ai||'')).length>=3){conduct=true;r.action='end_exam';r.say="I'm going to stop the exam here, because the answers haven't been suitable for the exam. Thank you."}
@@ -1346,7 +1394,7 @@ function mockRun(){
       examiner asks once more quietly, then goes on with the next planned question in the same voice. The time the retries
       took is given back to the clock. Only when nothing can go on does the mock stop, answers kept, attempt given back. */
    aiFails++;if(aiFails>=3||finished){busy=false;finished||done(true,'service');return}
-   const back=()=>{const d=Date.now()-askT-3000;if(d>0){t0+=d;phaseT0+=d}};
+   const back=()=>{}; /* waiting time is given back once, when the examiner starts speaking */
    /* Go on as after any answer: the next planned question, or close this part/subject; time up = the closing line. */
    const moveOn=say=>{if(left()<=0){examinerSays("Thank you. That's the end of the test.",()=>done(false,'time'));return}fcount=0;
     if(j<0){askId='';askPending=false;examinerSays(String(say||'').replace(/[^.?!]*\?/g,'').trim()||'Thank you.',()=>{i=plan.findIndex((x,n)=>n>i&&(x.end||(x.intro&&x.part===part)));if(i<0)i=plan.length;step()});return}
@@ -1361,7 +1409,7 @@ function mockRun(){
     /* Still no answer from the examiner service: go on like any move-on, in the same voice. */
     moveOn(['Thank you.','OK.','Right.','I see.'][(++ovN)%4])})})};
  let AI_OFF=!AI;
- const heardAns=(t,alts,conf)=>{if(busy||!cur||cur.intro||cur.end)return;busy=true;mic.disabled=true;
+ const heardAns=(t,alts,conf)=>{if(busy||!cur||cur.intro||cur.end)return;busy=true;mic.disabled=true;window.__ansAt=Date.now();exAsked=false;
   if(cur.warm){hist.push({r:'c',p:1,t});examinerSays(SWEAR.test(t)?'Please keep your language polite in the exam.':askedBack(t)?"I'm very well, thank you.":pick(['Good, thank you.','Good to hear.','Fine, thank you.']),()=>{i++;setTimeout(step,300)});return}
   if(CONCERN.test(t)){concernStop();return}
   const nW=norm(t).length,repair=RE.rescue.test(S(t))&&nW<=10;
@@ -1389,7 +1437,7 @@ function mockRun(){
   /* Ended early with 3 real answers or fewer (matches the server's 3-turn rule): incomplete, no assessment; the server gives the mock back (3 turns or fewer). */
   /* Connection lost (Jamie 26 Dec 20:50): a cancel sent offline never arrives and would end the pass for nothing, so it waits
      for the connection to come back, then asks for the attempt back (reason "reload": once per learner per UK day). */
-  if(why==='service'){const back=navigator.onLine===false?offlineBack():cancelPass('service');serviceScreen(log,back);return}
+  if(why==='service'){const back=navigator.onLine===false?offlineBack():serviceBack();serviceScreen(log,back);return}
   if(early&&realN()<=3&&why!=='conduct'&&why!=='ended'){const back=cancelPass();incompleteScreen(log,back);return}
   if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
   /* AI dropped out midway (Jamie 22 Dec): no grade from half the evidence. Every answer is kept and shown, practice only. */
@@ -1477,6 +1525,8 @@ function serviceScreen(log,back){const said=log.filter(x=>x.q&&x.t);
  LS('stopped',{at:Date.now(),said:said.map(a=>({q:a.q,t:a.t}))});
  app.innerHTML=`<h1>${ZH?'模擬試停咗':'Practice exam stopped'}</h1><div class="card"><p>${ZH?'對唔住，今次模擬試未能繼續。你嘅答案已經儲存。':'Sorry, we couldn\'t continue your practice exam. Your answers are saved.'}</p><p id="giveback" class="mute">${ZH?'請稍後再試。你嘅課堂進度唔受影響。':'Please try again later. Your lesson progress is not affected.'}</p>
  ${said.length?`<h3 class="sh">${ZH?'你講咗咩':'What you said'}</h3>${said.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join('')}`:''}</div>`;scrollTo(0,0);Promise.resolve(back).then(r=>{const el=$('#giveback');if(el&&r&&r.refunded)el.textContent=ZH?'請稍後再試。今次唔會計你用咗一次模擬試，你嘅課堂進度亦唔受影響。':'Please try again later. This attempt won\'t count, and your lesson progress is not affected.'}).catch(()=>{})}
+/* A stop that the server hasn't confirmed yet is kept, so the next visit asks again (Jamie 22:01: a cancel that never arrives). */
+function serviceBack(){LS('offstop',{at:Date.now()});return Promise.resolve(cancelPass('service')).then(r=>{LS('offstop',null);return r})}
 function offlineBack(){LS('offstop',{at:Date.now()});return new Promise(res=>addEventListener('online',()=>{setTimeout(()=>{LS('offstop',null);res(cancelPass('reload'))},800)},{once:true}))}
 /* Was the attempt given back? Compares what was left before Start with what is left now. Says nothing it can't check. */
 const payReady=async()=>{for(let i=0;i<50&&!(window.JaemiPay&&JaemiPay.mock);i++)await new Promise(r=>setTimeout(r,100));return !!window.JaemiPay};

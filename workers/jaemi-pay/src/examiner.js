@@ -262,7 +262,8 @@ export function safeTurn(out, b, hist, theyAsked, last) {
   const own = String(out.own || "");
   const reaction = own.split(/(?<=[.!])\s+/).filter((x) => !/\?/.test(x)).join(" ").trim();
   const asked = askedList(hist);
-  let ownNew = theyAsked ? (answersQuestion(reaction, last) ? reaction : quickAnswer(last, b.ex, lastQuestion(hist, ""))) : reaction;
+  const sure = theyAsked ? personaSure(last, b.ex, lastQuestion(hist, "")) : null;
+  let ownNew = theyAsked ? (sure || (answersQuestion(reaction, last) ? reaction : NOT_SURE)) : reaction;
   // Keep the draft's own question only if it is the one problem-free question.
   const q = (own.match(/[^.?!]*\?/g) || []).map((x) => x.trim());
   const planOk = b.next && !repeatOf(String(b.next), asked);
@@ -271,6 +272,7 @@ export function safeTurn(out, b, hist, theyAsked, last) {
 }
 export { quickAnswer, answersQuestion } from "./lines.js";
 import { quickAnswer, answersQuestion } from "./lines.js";
+import { personaSure, NOT_SURE } from "./persona.js";
 
 // A question from the learner (speech recognition often drops the "?").
 export function learnerAsked(t) {
