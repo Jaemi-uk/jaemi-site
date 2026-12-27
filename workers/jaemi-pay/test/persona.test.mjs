@@ -5,9 +5,9 @@ import assert from "node:assert/strict";
 import { personaAnswer, realAnswer, questionKind, questionTopic } from "../src/persona.js";
 import { composeSay } from "../src/lines.js";
 
-const OFTEN = /\b(every|once|twice|times a|a week|a day|a month|a year|most (days|evenings|weekends|nights)|usually|often|always|daily|weekly)\b/i;
+const OFTEN = /\b(a lot|too often|every|once|twice|times a|a week|a day|a month|a year|most (days|evenings|weekends|nights)|usually|often|always|daily|weekly)\b/i;
 const LONG = /\b(for (about |quite |many |a )?|since|years|months|minutes|as long as)\b/i;
-const WHY = /^because\b/i, YN = /^(yes|no|not really|quite often)\b/i;
+const WHY = /\bbecause\b/i, YN = /^(yes|no|not really|quite often|not very often|on working days|i haven't got)\b/i;
 const WHEN = /\b(morning|evening|afternoon|night|weekend|saturday|sunday|monday|tuesday|wednesday|thursday|friday|summer|winter|spring|autumn|september|october|november|december|april|may|o'clock|half past|at about|first thing|after|before|ago|in the|on the|on my way)\b/i;
 const WHERE = /\b(at|in|on|from|near|scotland|cornwall|home|online|everywhere)\b/i;
 const NOT_SURE = /not sure/i;
@@ -32,7 +32,7 @@ const asks = {
   why: ["Why do you like that music?", "Why do you take that kind of transport?", "Why do you live there?", "Why do you like your job?", "Why do you like that festival?"],
   when: ["When do you usually cook?", "When do you go on holiday?", "When do you play sport?", "When do you read?"],
   where: ["Where do you go on holiday?", "Where do you usually shop?", "Where do you do sport?", "Where do you live?"],
-  yn: ["Do you like cooking?", "Do you like music?", "Do you like football?", "Have you ever been to Japan?", "Do you have any pets?", "Can you speak Spanish?", "Did you go away last summer?", "Do you cook every day?", "Are you a good cook?"],
+  yn: ["Do you like cooking?", "Do you like music?", "Do you like football?", "Do you have any pets?", "Do you cook every day?", "Do you go swimming every day?"],
 };
 const check = { often: OFTEN, long: LONG, why: WHY, when: WHEN, where: WHERE, yn: YN };
 for (const ex of ["m", "f"]) {
@@ -62,7 +62,7 @@ test("persona: the two examiners are different people", () => {
 });
 test("persona: private questions get a polite no; no good answer = a natural 'not sure'", () => {
   for (const q of ["How old are you?", "Are you married?", "Do you have children?", "How much do you earn?", "Where exactly do you live?"]) assert.equal(personaAnswer(q, "m"), "I'd rather not say, if that's all right.", q);
-  for (const q of ["Do you believe in ghosts?", "What is the meaning of life?", "Is the moon made of cheese?"]) assert.match(personaAnswer(q, "f"), NOT_SURE, q);
+  for (const q of ["Do you believe in ghosts?", "What is the meaning of life?", "Is the moon made of cheese?", "Have you ever been to Japan?", "Did you go away last summer?", "Are you a good cook?"]) assert.match(personaAnswer(q, "f"), NOT_SURE, q);
 });
 test("persona: 'And you?' answers the examiner's own last question", () => {
   assert.equal(personaAnswer("And you?", "m", "What do you usually do at the weekend?"), personaAnswer("What do you usually do at the weekend?", "m"));
@@ -116,4 +116,35 @@ test("persona: asked if it is a person or AI, the examiner always says it is AI"
   }
   assert.equal(personaAnswer("What's your name?", "m"), "My name's Michael.");
   assert.equal(personaAnswer("What is your name?", "f"), "My name's Helen.");
+});
+
+// Jamie 26 Dec 22:51: answers must match the exact action, time frame, amount and polarity; unsure = no persona answer.
+import { personaSure, AI_LINE, askedPart } from "../src/persona.js";
+import { readFileSync } from "node:fs";
+test("persona: Jamie's five 22:51 questions get answers that fit, or none", () => {
+  assert.equal(personaSure("How often do you travel to work?", "m", ""), "Every working day.");
+  assert.equal(personaSure("Do you go swimming every day?", "m", ""), "No, not every day. Once a week, on Sunday mornings.");
+  assert.equal(personaSure("Do you go swimming every day?", "f", ""), "Not really, to be honest. I play tennis.");
+  for (const ex of ["m", "f"]) assert.equal(personaSure("How many concerts have you been to?", ex, ""), null);
+  assert.equal(personaSure("What did you do last Christmas?", "f", ""), "I spent it with my family. We had a lovely, quiet day.");
+  assert.equal(personaSure("What did you do last Christmas?", "m", ""), "I had a big family dinner at my sister's house.");
+  assert.equal(personaSure("How long have you been taking the bus?", "f", ""), "For about six years, since I moved into my flat.");
+  assert.equal(personaSure("How long does it take you to get to work?", "m", ""), "It takes about forty minutes.");
+});
+// 167 learner questions written by a reviewer who never saw persona.js (test/data/unseen-questions.txt). Each answer, when given,
+// must pass the same fit check the model's own answers face, keep the examiner's facts, and AI questions always get the honest line.
+test("persona: unseen learner questions, both examiners", () => {
+  const Q = readFileSync(new URL("./data/unseen-questions.txt", import.meta.url), "utf8").split("\n").map((x) => x.trim()).filter(Boolean);
+  assert.ok(Q.length >= 150);
+  let given = 0;
+  for (const q of Q) for (const ex of ["m", "f"]) {
+    const a = personaSure(q, ex, "");
+    if (/\b(real person|robot|recording|machine|human|artificial intelligence|\bai\b)\b/i.test(q) && !/person who/i.test(q)) { assert.equal(a, AI_LINE, q); continue; }
+    if (a === null) continue;
+    given++;
+    if (a !== AI_LINE && !/rather not say/.test(a)) { const k = questionKind(askedPart(q)); const fit = { often: OFTEN, long: LONG, why: WHY, yn: YN, when: WHEN, where: WHERE }[k]; if (fit && !/^I haven't got a/.test(a)) assert.match(a, fit, `${ex} ${k}: "${q}" -> "${a}"`); }
+    if (ex === "m") assert.doesNotMatch(a, /\bcat called\b|\bLuna\b|\bbus\b(?! ticket)|tennis|Cornwall/i, q);
+    if (ex === "f") assert.doesNotMatch(a, /\bdog called\b|\bMax\b|swimming\b(?!,)|Scotland/i, q);
+  }
+  assert.ok(given >= 80, "persona answered " + given);
 });

@@ -1474,7 +1474,23 @@ window.AUDIO={
 "m:How much did you spend on food shopping last week?": "audio/m/7b8d958a4d.mp3",
 "f:How much did you spend on food shopping last week?": "audio/f/7b8d958a4d.mp3",
 "m:How long did it take you to get ready this morning?": "audio/m/32ae46030c.mp3",
-"f:How long did it take you to get ready this morning?": "audio/f/32ae46030c.mp3"
+"f:How long did it take you to get ready this morning?": "audio/f/32ae46030c.mp3",
+"m:I'm very well, thank you.": "audio/m/f39e10c34e.mp3",
+"f:I'm very well, thank you.": "audio/f/f39e10c34e.mp3",
+"m:Hmm, I'm not sure, to be honest. I haven't really thought about it.": "audio/m/a3cadbd0db.mp3",
+"f:Hmm, I'm not sure, to be honest. I haven't really thought about it.": "audio/f/a3cadbd0db.mp3",
+"m:I'm a practice examiner played by AI, not a real person. Let's carry on.": "audio/m/bcc163c208.mp3",
+"f:I'm a practice examiner played by AI, not a real person. Let's carry on.": "audio/f/bcc163c208.mp3",
+"m:So, can you tell me a little about your topic?": "audio/m/7c82f33113.mp3",
+"f:So, can you tell me a little about your topic?": "audio/f/7c82f33113.mp3",
+"m:Now let's talk about something different.": "audio/m/968d58f929.mp3",
+"f:Now let's talk about something different.": "audio/f/968d58f929.mp3",
+"m:What else can you tell me about it?": "audio/m/2d7edb3979.mp3",
+"f:What else can you tell me about it?": "audio/f/2d7edb3979.mp3",
+"m:My name's Michael.": "audio/m/01787866d4.mp3",
+"f:My name's Michael.": "audio/f/01787866d4.mp3",
+"m:My name's Helen.": "audio/m/6a0505c205.mp3",
+"f:My name's Helen.": "audio/f/6a0505c205.mp3"
 };
 window.EXAMINER_MEDIA={m:{still:"img/michael.jpg",mouth:{lip:.562,mx:.50,mw:.08,jaw:[.43,.575],chin:.70,drop:.011}},f:{still:"img/helen.jpg"}};
 
