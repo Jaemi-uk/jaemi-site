@@ -1191,6 +1191,8 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
   if(mr!=='ok'){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.');return}
   if(!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start))return;
   {g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
+   /* An earlier stopped mock not settled yet (Jamie 04:56): settle it first; never start over it. */
+   if(LS('offstop')||payPending()){await settleStop();if(LS('offstop')||payPending()){g.disabled=false;g.textContent=g0t;const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'我哋仲整理緊你上次嘅模擬試。請檢查網絡，等一陣再撳開始。':'We\'re still sorting out your last practice exam. Please check your connection and press Start again in a moment.');return}}
    try{await JaemiPay.mock.start('b1')}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
     const el=$('#aist');const cd=e&&e.code||'';
     /* Many learners at once (26 Dec): a friendly wait before Start, nothing counted, Start stays. Never a technical reason. */
@@ -1447,14 +1449,14 @@ function mockRun(){
  const realN=()=>log.filter(x=>x.q&&x.t&&!x.remindNo&&!x.bad).length;
  /* Reload or close mid-mock (Jamie 26 Dec 19:59): the mock can't carry on, so it stops kindly. The answers so far stay on this
     device, the server is asked to give the attempt back ("reload"), and the next page load says what really happened. */
- const onHide=()=>{if(!finished){finished=true;LS('live',{...(LS('live')||{}),hid:Date.now(),said:log.filter(x=>x.q&&x.t&&!x.remindNo).map(a=>({q:a.q,t:a.t}))});cancelPass('reload')}};addEventListener('pagehide',onHide);
- $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null;LS('live',null);cancelPass()};
+ const onHide=()=>{if(!finished){finished=true;LS('live',{...(LS('live')||{}),hid:Date.now(),said:log.filter(x=>x.q&&x.t&&!x.remindNo).map(a=>({q:a.q,t:a.t}))});stopBack('reload')}};addEventListener('pagehide',onHide);
+ $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null;LS('live',null);stopBack('')};
  function done(early,why){if(finished)return;finished=true;window.__mockLeave=null;removeEventListener('pagehide',onHide);cleanup();const lv=LS('live');LS('live',null);const secs=Math.round((Date.now()-t0)/1000);
   /* Ended early with 3 real answers or fewer (matches the server's 3-turn rule): incomplete, no assessment; the server gives the mock back (3 turns or fewer). */
   /* Connection lost (Jamie 26 Dec 20:50): a cancel sent offline never arrives and would end the pass for nothing, so it waits
      for the connection to come back, then asks for the attempt back (reason "reload": once per learner per UK day). */
   if(why==='service'){const back=navigator.onLine===false?offlineBack():serviceBack();serviceScreen(log,back);return}
-  if(early&&realN()<=3&&why!=='conduct'&&why!=='ended'){const back=cancelPass();incompleteScreen(log,back);return}
+  if(early&&realN()<=3&&why!=='conduct'&&why!=='ended'){const back=stopBack('');incompleteScreen(log,back);return}
   if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
   /* AI dropped out midway (Jamie 22 Dec): no grade from half the evidence. Every answer is kept and shown, practice only. */
   if(AI&&AI_OFF)window.__aiDegraded=1;
@@ -1544,15 +1546,31 @@ function serviceScreen(log,back){const said=log.filter(x=>x.q&&x.t);
 /* A stop that the server hasn't confirmed yet is kept, so the next visit asks again (Jamie 22:01: a cancel that never arrives). */
 /* The stop marker is cleared only when the server has really settled the attempt (Jamie 02:57). A failed send keeps it, and the
    next load, or the connection coming back, asks again. Payments' settle() re-sends the stored cancel even after the tab's pass is gone. */
-const settled=r=>!!(r&&r.ok!==false);
-function settleStop(){const os=LS('offstop');if(!os)return Promise.resolve(null);if(Date.now()-(os.at||0)>7*864e5){LS('offstop',null);return Promise.resolve(null)}
- if(settleStop.p)return settleStop.p;
- settleStop.p=payReady().then(()=>{const M=window.JaemiPay&&JaemiPay.mock;if(!M)return null;
-  if(M.settle)return M.settle();if(M.active&&M.active())return M.cancel('b1',os.why||'reload');return null})
- .then(r=>{if(settled(r)){const o=LS('offstop');if(o&&o.at===os.at)LS('offstop',null)}return r}).catch(()=>null).finally(()=>{settleStop.p=null});return settleStop.p}
-function serviceBack(){const at=Date.now();LS('offstop',{at,why:'service'});return Promise.resolve(cancelPass('service')).then(r=>{if(settled(r)){const o=LS('offstop');if(o&&o.at===at)LS('offstop',null)}return r})}
-function offlineBack(){LS('offstop',{at:Date.now(),why:'reload'});return new Promise(res=>addEventListener('online',()=>{setTimeout(()=>{res(settleStop())},800)},{once:true}))}
-addEventListener('online',()=>setTimeout(()=>{if(LS('offstop'))settleStop()},1200));
+const settled=r=>!!(r&&r.ok!==false&&!r.pending);
+const payM=()=>window.JaemiPay&&JaemiPay.mock;
+const payPending=()=>{try{const M=payM();return !!(M&&M.pending&&M.pending())}catch(e){return false}};
+/* Every stop that should give the attempt back goes through here (Jamie 27 Dec 04:56). The cancel is saved by the payment
+   client at once, with the real reason, even offline. The page's marker is cleared only by a real answer from the server:
+   a sent cancel, or "nothing left to send" after a cancel that we know was saved (the client removes it only once the
+   server has settled it). "Nothing to send" on its own is never taken as proof. */
+function stopBack(why){const at=Date.now();LS('offstop',{at,why,saved:false});
+ const r=Promise.resolve(cancelPass(why));const o=LS('offstop');if(o&&o.at===at&&payPending())LS('offstop',{...o,saved:true});
+ return r.then(x=>{const c=LS('offstop');if(c&&c.at===at){if(settled(x)&&!x.none)LS('offstop',null);else if(payPending())LS('offstop',{...c,saved:true})}return x})}
+function settleStop(){const os=LS('offstop');
+ if(os&&Date.now()-(os.at||0)>2*864e5){LS('offstop',null)} /* the server keeps a cancel for 2 days; after that nothing more can be done */
+ if(settleStop.p)return settleStop.p;const os0=LS('offstop');
+ settleStop.p=payReady().then(()=>{const M=payM();if(!M)return null;const o=LS('offstop');if(!o&&!payPending())return null;
+  /* A pass still live in this tab is cancelled with its real reason; otherwise the saved cancel for this account is sent. */
+  if(M.active&&M.active())return M.cancel('b1',(o&&o.why)||'reload');return M.settle?M.settle():null})
+ .then(r=>{const o=LS('offstop');if(o&&os0&&o.at===os0.at){
+   if(settled(r)&&!r.none)LS('offstop',null);
+   else if(r&&r.ok&&r.none&&!r.active&&(o.saved||(r.last&&r.last.at>=o.at)))LS('offstop',null)}
+  return r}).catch(()=>null).finally(()=>{settleStop.p=null});return settleStop.p}
+function serviceBack(){return stopBack('service')}
+/* Offline: the cancel is saved now (reason 'service', not 'reload'), and sent when the connection comes back. */
+function offlineBack(){const first=stopBack('service');return new Promise(res=>{let done=false;const fin=x=>{if(!done){done=true;res(x)}};
+ first.then(x=>{if(settled(x)&&!x.none)fin(x)});addEventListener('online',()=>{setTimeout(()=>{settleStop().then(fin)},800)},{once:true})})}
+addEventListener('online',()=>setTimeout(()=>{if(LS('offstop')||payPending())settleStop()},1200));
 /* Was the attempt given back? Compares what was left before Start with what is left now. Says nothing it can't check. */
 const payReady=async()=>{for(let i=0;i<50&&!(window.JaemiPay&&JaemiPay.mock);i++)await new Promise(r=>setTimeout(r,100));return !!window.JaemiPay};
 async function givenBack(rec){try{await payReady();await aiCheck();const st=MOCK_STATUS||{};
@@ -1806,7 +1824,7 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
 function route(){VIEW='';closeMic();{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam(ZH?'檢查緊你嘅報名…':'Checking your access…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
  /* First page after a reload or a closed tab: a mock that was stopped, or a report not yet marked, comes first (Jamie 26 Dec 19:59). */
- if(!window.__afterLoad){window.__afterLoad=1;const lv=LS('live'),pd=LS('pending'),os=LS('offstop');if(os)settleStop();if(pd&&pd.body&&Date.now()-pd.at<864e5)return pendingScreen(pd);LS('pending',null);
+ if(!window.__afterLoad){window.__afterLoad=1;const lv=LS('live'),pd=LS('pending'),os=LS('offstop');if(os||payPending())settleStop();if(pd&&pd.body&&Date.now()-pd.at<864e5)return pendingScreen(pd);LS('pending',null);
   if(lv&&lv.at&&Date.now()-lv.at<864e5)return reloadScreen(lv);LS('live',null)}
  if(h.startsWith('rep-'))return repOpen(h.slice(4));
  const L=LESSONS.find(l=>l.id===h);
