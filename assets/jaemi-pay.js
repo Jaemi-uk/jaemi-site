@@ -36,8 +36,21 @@
   const MOCK = { pass: null, until: 0, uid: null }, MKEY = "jp_mock";
   const mockSave = () => { try { if (MOCK.pass) sessionStorage.setItem(MKEY, JSON.stringify(MOCK)); else sessionStorage.removeItem(MKEY); } catch (e) {} };
   try { const m = JSON.parse(sessionStorage.getItem(MKEY) || "null"); if (m && m.pass && m.until > Date.now()) Object.assign(MOCK, m); else sessionStorage.removeItem(MKEY); } catch (e) {}
+  // A cancel the page couldn't get to the server (offline, token, closed tab) is kept per account in localStorage until the
+  // server has settled it, and sent again by mock.settle() on the next load, 'online' or a new tab (Jamie 27 Dec 02:57).
+  const CKEY = "jp_cancel";
+  const pendAll = () => { try { return JSON.parse(localStorage.getItem(CKEY) || "{}") || {}; } catch (e) { return {}; } };
+  const pendSet = (uid, rec) => { try { const a = pendAll(); if (rec) a[uid] = rec; else delete a[uid]; for (const k of Object.keys(a)) if (!a[k] || Date.now() - (a[k].at || 0) > 172800000) delete a[k]; Object.keys(a).length ? localStorage.setItem(CKEY, JSON.stringify(a)) : localStorage.removeItem(CKEY); } catch (e) {} };
   const mockLive = () => { if (MOCK.pass && (Date.now() >= MOCK.until || (MOCK.uid && curUid && curUid !== MOCK.uid))) { MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); } return !!MOCK.pass; };
 
+  async function sendCancel(uid, rec) {
+    const t = await idToken().catch(() => null); if (!t) return { ok: false, pending: true };
+    const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": rec.pass }, body: JSON.stringify({ course: rec.course || "b1", ...(rec.why ? { reason: rec.why } : {}) }) }).catch(() => null);
+    if (!r) return { ok: false, pending: true };
+    if (r.ok) { pendSet(uid, null); const j = await r.json().catch(() => ({})); return { ...j, ok: true }; }
+    if (r.status === 403 || r.status === 409) { pendSet(uid, null); return { ok: true, settled: true, refunded: false }; } // already ended or settled
+    return { ok: false, pending: true };
+  }
   function auth() {
     if (!authP) authP = (async () => {
       const appM = await import(G + "firebase-app.js"), Au = await import(G + "firebase-auth.js");
@@ -145,13 +158,22 @@
       // why "service": the page stopped the mock because our service failed; the server gives it back whatever the turn
       // count, but only if it recorded that failure itself. why "reload": the page is being reloaded or closed mid-mock;
       // given back once per learner per UK day if no report yet. The answer says refunded true/false.
+      // Kept until the server settles it: on a network or sign-in failure the answer is { ok: false, pending: true } and
+      // mock.settle() sends it again later. A repeat never counts twice (the server answers settled: true).
       async cancel(course = "b1", why) {
-        if (!mockLive()) return { ok: false };
-        const pass = MOCK.pass; MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave();
-        const t = await idToken().catch(() => null); if (!t) return { ok: false };
-        const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": pass }, body: JSON.stringify({ course, ...(why === "service" || why === "reload" ? { reason: why } : {}) }) }).catch(() => null);
-        return r && r.ok ? r.json().catch(() => ({ ok: true })) : { ok: false };
+        if (!mockLive()) return this.settle();
+        const uid = MOCK.uid || curUid || "?", rec = { pass: MOCK.pass, why: why === "service" || why === "reload" ? why : "", course, at: Date.now() };
+        pendSet(uid, rec); MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); // the pass is no longer used for examiner calls
+        return sendCancel(uid, rec);
       },
+      // Sends a saved cancel for the signed-in account, if there is one: { ok: true, none: true } when there is nothing to send.
+      async settle() {
+        await auth().catch(() => null);
+        const a = pendAll(), uid = curUid && a[curUid] ? curUid : a["?"] ? "?" : null;
+        if (!uid) return { ok: true, none: true };
+        return sendCancel(uid, a[uid]);
+      },
+      pending() { const a = pendAll(); return !!((curUid && a[curUid]) || a["?"]); },
     },
   };
 

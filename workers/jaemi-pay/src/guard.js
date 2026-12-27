@@ -191,13 +191,17 @@ export async function serviceFailed(env, mk) {
 // but only if the server recorded that failure (Jamie 26 Dec 12:59: a learner never loses a mock to our failure).
 export async function cancelMock(env, req, user, paid, why) {
   const L = ledger(env), pass = req.headers.get("x-jaemi-mock-pass") || "";
-  if (!pass || pass.length > 128 || !(await L.peek({ key: `pass:${user.uid}:${sha256hex(pass)}` })).n) throw fail(403, "mock_pass_needed", "Please start the mock again.");
-  const mk = mockKeyOf(pass), st = (await L.peek({ key: "ms:" + mk })).n;
+  const pk = `pass:${user.uid}:${sha256hex(pass)}`;
+  // A live pass, or (for a cancel the page saved and sends again after a reload) a pass this account owned in the last 2 days.
+  if (!pass || pass.length > 128 || !((await L.peek({ key: pk })).n || (await L.peek({ key: "pown:" + pk })).n)) throw fail(403, "mock_pass_needed", "Please start the mock again.");
+  const mk = mockKeyOf(pass);
+  const left0 = async () => { const l = await mockAllowance(env, req, user, paid); return { refunded: false, settled: true, mocks_left_today: l.mocks_left_today, mocks_left_month: l.mocks_left_month }; };
+  if (!(await L.settleCancel({ mk })).first) return left0(); // already settled by an earlier cancel: same answer, no second give-back
+  const st = (await L.peek({ key: "ms:" + mk })).n;
   const turns = (await L.peek({ key: "mt:" + mk })).n, reported = (await L.peek({ key: "mr:" + mk })).n;
-  await L.give({ key: `pass:${user.uid}:${sha256hex(pass)}` }); // the pass ends either way
+  await L.give({ key: pk }); // the pass ends either way
   await releaseVoice(env, user, mk);
   await L.releaseUnits({ mk }); // the free-AI units it didn't use go back to the day's pool
-  await L.dropMockFail({ mk }); // settled here: the 5-minute recovery must not give it back later
   const service = why === "service" && (await serviceFailed(env, mk));
   let refunded = false;
   // A page reload or closed tab mid-mock (B1 thread, Jamie 19:59): the mock can't be resumed yet, so a mock with no
@@ -207,6 +211,9 @@ export async function cancelMock(env, req, user, paid, why) {
   if (st && !reported && turns > CANCEL_MAX_TURNS && !service && (why === "reload" || why === "service")) {
     const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
     reload = (await L.take({ key: `mreload:${user.uid}:${ukDay}`, limit: 1, ttl_s: 2 * 86400 })).ok;
+    // A "no sound could play" stop the server couldn't see, after today's reload give-back was used: one more a UK month
+    // (Jamie 27 Dec 02:57: bounded recovery where our failure can't be proven).
+    if (!reload && why === "service") reload = (await L.take({ key: `mserv:${user.uid}:${ukDay.slice(0, 7)}`, limit: 1, ttl_s: 40 * 86400 })).ok;
   }
   if (st && !reported && (turns <= CANCEL_MAX_TURNS || service || reload)) refunded = await giveBackMock(env, req, user, mk);
   await L.log({ actor: "user:" + user.uid, type: refunded ? "mock.not_counted" : "mock.ended", target: user.uid, data: { turns, reported: !!reported, ...(reload ? { reason: "reload" } : service ? { reason: "service" } : why === "service" ? { reason: "service_not_seen" } : {}) } });

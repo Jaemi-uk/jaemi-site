@@ -209,7 +209,8 @@ test("cancel('service') after 5 turns, voice failure seen by the server: one att
   for (let i = 0; i < 3; i++) assert.equal((await c.call("GET", "/v1/mock/status", { auth: c.t, headers: c.ip })).body.mocks_left_today, 1);
   const d = new Date().toISOString().slice(0, 10);
   assert.equal(c.L.peek({ key: `mock:mon:${c.uid}:${d.slice(0, 7)}` }).n, 0, "exactly once");
-  assert.equal((await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h })).status, 403, "second cancel refused: pass ended");
+  const again = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h })).body;
+  assert.equal(again.refunded, false, "a repeated cancel never credits twice"); assert.equal(again.settled, true); assert.equal(again.mocks_left_today, 1);
 });
 test("cancel('service') the server didn't see (browser plays no sound): given back once a UK day, like a reload", async () => {
   const c = await serviceStop(false);
@@ -225,4 +226,45 @@ test("a mock cancelled without a give-back is not given back later by the 5-minu
   assert.equal(r.refunded, false);
   c.L.run("UPDATE mock_fail SET t = t - 400000");
   assert.equal((await c.call("GET", "/v1/mock/status", { auth: c.t, headers: c.ip })).body.mocks_left_today, 0, "still counted");
+});
+
+// Jamie 27 Dec 02:57: a cancel the page saved is sent again later (same tab after a reload, a new tab, after the pass
+// expired); a late voice failure after the cancel can't put the mock back in the queue or credit it twice.
+test("a saved cancel sent again after the pass expired still settles once; a repeat answers settled", async () => {
+  const c = await serviceStop(false, "-late");
+  c.L.run("DELETE FROM counters WHERE k = ?", "pass:" + c.uid + ":" + c.sha256hex(c.pass)); // the 3-hour pass has expired
+  const r = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "reload" }, headers: c.h })).body;
+  assert.equal(r.refunded, true, JSON.stringify(r)); assert.equal(r.mocks_left_today, 1);
+  const again = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "reload" }, headers: c.h })).body;
+  assert.equal(again.refunded, false); assert.equal(again.settled, true); assert.equal(again.mocks_left_today, 1);
+  const { token } = await import("./harness.mjs"); const other = await token("someone-else", "else@example.com");
+  assert.equal((await c.call("POST", "/v1/mock/cancel", { auth: other, json: { reason: "reload" }, headers: c.h })).status, 403, "another account can't use the pass");
+});
+test("no-sound stop with today's reload give-back used: one more a month; after that answered (counted), nothing later gives it back", async () => {
+  const c0 = await serviceStop(false, "-mon");
+  const ukDay0 = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  c0.L.take({ key: `mreload:${c0.uid}:${ukDay0}`, limit: 1, ttl_s: 86400 });
+  assert.equal((await c0.call("POST", "/v1/mock/cancel", { auth: c0.t, json: { reason: "service" }, headers: c0.h })).body.refunded, true, "the month's one extra");
+  const c = await serviceStop(false, "-used2");
+  const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  c.L.take({ key: `mreload:${c.uid}:${ukDay}`, limit: 1, ttl_s: 86400 }); c.L.take({ key: `mserv:${c.uid}:${ukDay.slice(0, 7)}`, limit: 1, ttl_s: 86400 });
+  const r = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h })).body;
+  assert.equal(r.refunded, false); assert.equal(r.mocks_left_today, 0);
+  c.L.run("UPDATE mock_fail SET t = t - 400000");
+  assert.equal((await c.call("GET", "/v1/mock/status", { auth: c.t, headers: c.ip })).body.mocks_left_today, 0);
+});
+test("a live voice failure arriving after the cancel doesn't bring a settled mock back or credit it twice", async () => {
+  for (const reloadUsed of [false, true]) {
+    const c = await serviceStop(false, reloadUsed ? "-tts2" : "-tts1");
+    if (reloadUsed) { const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date()); c.L.take({ key: `mreload:${c.uid}:${ukDay}`, limit: 1, ttl_s: 86400 }); }
+    const r = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "reload" }, headers: c.h })).body;
+    assert.equal(r.refunded, !reloadUsed);
+    // the voice request that was still in flight fails now
+    assert.equal(c.L.noteMockFail({ mk: c.mk, uid: c.uid, passKey: "pass:" + c.uid + ":" + c.sha256hex(c.pass) }), false);
+    assert.equal(c.L.one("SELECT COUNT(*) AS n FROM mock_fail").n, 0);
+    c.L.run("UPDATE mock_fail SET t = t - 400000");
+    for (let i = 0; i < 2; i++) assert.equal((await c.call("GET", "/v1/mock/status", { auth: c.t, headers: c.ip })).body.mocks_left_today, reloadUsed ? 0 : 1);
+    const d = new Date().toISOString().slice(0, 10);
+    assert.equal(c.L.peek({ key: `mock:mon:${c.uid}:${d.slice(0, 7)}` }).n, reloadUsed ? 1 : 0, "never credited twice");
+  }
 });

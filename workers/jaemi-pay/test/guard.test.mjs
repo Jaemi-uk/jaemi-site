@@ -202,7 +202,7 @@ test("a mock that failed or was left at the start is given back; a real mock is 
   const c = await call("POST", "/v1/mock/cancel", { auth: t, json: {}, headers: { ...ip, "x-jaemi-mock-pass": s.mock_pass } });
   assert.equal(c.body.refunded, true); assert.equal(c.body.mocks_left_today, 1);
   // the pass has ended, and a second cancel can't give back twice
-  assert.equal((await call("POST", "/v1/mock/cancel", { auth: t, json: {}, headers: { ...ip, "x-jaemi-mock-pass": s.mock_pass } })).status, 403);
+  { const again = await call("POST", "/v1/mock/cancel", { auth: t, json: {}, headers: { ...ip, "x-jaemi-mock-pass": s.mock_pass } }); assert.equal(again.status, 200); assert.equal(again.body.refunded, false); assert.equal(again.body.settled, true); } // a repeat is answered, never credited twice
   assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "hi" }, headers: { "x-jaemi-mock-pass": s.mock_pass } })).body.error, "mock_pass_needed");
   // a real mock (report made) stays counted
   s = await start(); const h = { ...ip, "x-jaemi-mock-pass": s.mock_pass };

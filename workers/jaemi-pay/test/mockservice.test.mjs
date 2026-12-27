@@ -29,11 +29,11 @@ test("5 good turns, then leaving: still counted (no failure on record)", async (
   const c = (await m.cancel()).body; assert.equal(c.refunded, false); assert.equal(c.mocks_left_today, l0);
 });
 
-test("the page says 'service' but the server saw no failure: only the once-a-UK-day reload give-back applies", async () => {
+test("the page says 'service' but the server saw no failure: only the once-a-day reload and once-a-month extra give-backs apply", async () => {
   const m = await mock("ms2"); const l0 = m.s.mocks_left_today;
   for (let i = 0; i < 5; i++) assert.equal((await m.turn()).status, 200);
   const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
-  await L.inst.take({ key: `mreload:ms2:${ukDay}`, limit: 1, ttl_s: 86400 }); // today's one is used
+  await L.inst.take({ key: `mreload:ms2:${ukDay}`, limit: 1, ttl_s: 86400 }); await L.inst.take({ key: `mserv:ms2:${ukDay.slice(0, 7)}`, limit: 1, ttl_s: 86400 }); // both used
   const c = (await m.cancel("service")).body; assert.equal(c.refunded, false); assert.equal(c.mocks_left_today, l0);
 });
 
@@ -43,7 +43,7 @@ test("AI examiner fails after 5 turns, page stops with 'service': given back, on
   globalThis.aiFailNext = 5; const f = await m.turn(); globalThis.aiFailNext = 0;
   assert.ok(f.status >= 500, JSON.stringify(f.body));
   const c = (await m.cancel("service")).body; assert.equal(c.refunded, true, JSON.stringify(c)); assert.equal(c.mocks_left_today, l0 + 1);
-  assert.equal((await m.cancel("service")).status, 403); // the pass has ended: no second give-back
+  { const again = (await m.cancel("service")).body; assert.equal(again.refunded, false); assert.equal(again.settled, true); } // a repeat (saved cancel) is answered, no second give-back
   assert.equal(await m.left(), l0 + 1);
 });
 

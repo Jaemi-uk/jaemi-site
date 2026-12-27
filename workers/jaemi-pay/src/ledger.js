@@ -554,9 +554,13 @@ export class Ledger {
     }
     this.take({ key: a.kMon, limit: big, ttl_s: 40 * 86400 });
     this.take({ key: a.kDay, limit: big, ttl_s: 172800 });
-    if (a.kIp) { this.take({ key: a.kIp, limit: big, ttl_s: 172800 }); this.take({ key: "msip:" + mk + "|" + a.kIp, limit: 1, ttl_s: ttl }); }
+    // What a give-back needs (ms, msip) and who owns the pass (pown) are kept 2 days, longer than the pass itself, so a
+    // cancel the page saved and retries later, or the 5-minute recovery, still works after the pass expired (Jamie 27 Dec 02:57).
+    const keep = Math.max(ttl, 172800);
+    if (a.kIp) { this.take({ key: a.kIp, limit: big, ttl_s: 172800 }); this.take({ key: "msip:" + mk + "|" + a.kIp, limit: 1, ttl_s: keep }); }
     this.take({ key: a.passKey, limit: 1, ttl_s: ttl });
-    this.take({ key: "ms:" + mk, amount: (Date.parse(a.d + "T00:00:00Z") / 86400000) * 10 + (a.kIp ? 1 : 0), limit: big, ttl_s: ttl });
+    this.take({ key: "pown:" + a.passKey, limit: 1, ttl_s: keep });
+    this.take({ key: "ms:" + mk, amount: (Date.parse(a.d + "T00:00:00Z") / 86400000) * 10 + (a.kIp ? 1 : 0), limit: big, ttl_s: keep });
     this.take({ key: "mst:" + mk, amount: a.now_s, limit: big, ttl_s: ttl });
     if (vr) this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", "mockrun|" + mk, vnow);
     const out = { ok: true, voice: v ? v.chars : 0 };
@@ -661,12 +665,21 @@ export class Ledger {
   // A mock our service failed (an examiner or report call, mfx:) and that never got a report, then left without a
   // cancel (tab closed): given back by the learner's next mock status or start, once it has been quiet for quiet_ms
   // (B1 thread 26 Dec 20:38). Its pass ends, its units and voice go back. refundMock gives back only once.
-  noteMockFail(a) { this.run("INSERT OR REPLACE INTO mock_fail (mk, uid, pass_key, t) VALUES (?,?,?,?)", a.mk, a.uid, a.passKey || null, a.now_ms == null ? Date.now() : a.now_ms); return true; }
-  dropMockFail(a) { this.run("DELETE FROM mock_fail WHERE mk = ?", String(a.mk || "")); return true; }
+  noteMockFail(a) {
+    // A late failure (e.g. a voice request still in flight) after the mock was settled by a cancel or a report changes nothing.
+    if (this.peek({ key: "mcx:" + a.mk }).n || this.peek({ key: "mr:" + a.mk }).n) return false;
+    this.run("INSERT OR REPLACE INTO mock_fail (mk, uid, pass_key, t) VALUES (?,?,?,?)", a.mk, a.uid, a.passKey || null, a.now_ms == null ? Date.now() : a.now_ms); return true; }
+  // A cancel settles the mock once: true the first time, false after (the page may retry a saved cancel).
+  settleCancel(a) {
+    const mk = String(a.mk || "");
+    if (!this.take({ key: "mcx:" + mk, limit: 1, ttl_s: 172800 }).ok) return { first: false };
+    this.run("DELETE FROM mock_fail WHERE mk = ?", mk);
+    return { first: true };
+  }
   settleFailedMocks(a) {
     const now = a.now_ms == null ? Date.now() : a.now_ms, out = [];
     for (const r of this.sql.exec("SELECT mk, pass_key, t FROM mock_fail WHERE uid = ?", a.uid).toArray()) {
-      if (this.peek({ key: "mr:" + r.mk }).n) { this.run("DELETE FROM mock_fail WHERE mk = ?", r.mk); continue; } // it got its report after all
+      if (this.peek({ key: "mr:" + r.mk }).n || this.peek({ key: "mcx:" + r.mk }).n) { this.run("DELETE FROM mock_fail WHERE mk = ?", r.mk); continue; } // reported or cancelled: settled
       if (now - r.t < (a.quiet_ms || 300000)) continue; // may still be running
       const done = this.refundMock({ mk: r.mk, uid: a.uid }).ok;
       if (r.pass_key) this.give({ key: r.pass_key });
