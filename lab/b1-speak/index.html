@@ -1098,7 +1098,7 @@ function soundCheck(w){return new Promise(res=>{document.querySelectorAll('.shee
   <div class="row" data-stay><button class="mic" id="chkmic">🎤 ${ZH?'開始講':'Speak'}</button></div><div class="heard" id="chkout"></div><p id="chkr" aria-live="polite"></p></div>
   <div class="row" data-stay style="margin-top:12px"><button id="chkgo" hidden>${ZH?'開始模擬試':'Start the mock'}</button><button class="sec" id="chkx">${ZH?'遲啲先':'Not now'}</button></div></div>`;
  document.body.appendChild(sh);trNode(sh);
- let to=0;const end=v=>{clearTimeout(to);try{curSR&&curSR.abort()}catch(e){}closeMic();sh.remove();removeEventListener('keydown',k);res(v)},k=e=>{if(e.key==='Escape')end('cancel')};addEventListener('keydown',k);
+ let to=0,stopPlay=()=>{};const end=v=>{stopPlay();clearTimeout(to);try{curSR&&curSR.abort()}catch(e){}closeMic();sh.remove();removeEventListener('keydown',k);res(v)},k=e=>{if(e.key==='Escape')end('cancel')};addEventListener('keydown',k);
  const $s=q=>sh.querySelector(q),pl=$s('#chkplay'),p=$s('#chkp');
  $s('#chkx').onclick=()=>end('cancel');$s('#chkgo').onclick=()=>{if(heard&&micOk&&SR)end('ok')};
  /* Step 1 (Jamie 26 Dec 22:51): play the selected examiner's own recorded clip. Only a clip that really started and ran to its end
@@ -1113,7 +1113,8 @@ function soundCheck(w){return new Promise(res=>{document.querySelectorAll('.shee
   const urls=audioPieces(CHECK_SAY,w)||[];let done=false,k=0,a=null,started=false,wd=0;
   const fin=ok=>{if(done)return;done=true;clearInterval(wd);if(!ok&&a){try{a.pause()}catch(e){}}if(curAudio===a)curAudio=null;pl.disabled=false;pl.textContent='▶ '+(ZH?'再播一次':'Play again');
    if(ok)askHeard();else{heard=false;gate();p.textContent=ZH?'播唔到考官把聲。請檢查音量或者耳筒，再試一次。':"We couldn't play the examiner's voice. Check your volume or headphones, then try again."}};
-  window.__chkFin=fin;
+  /* Closing the box (Not now, Escape or Start) stops the sample, its watchdog and the shared audio at once (Jamie 28 Dec 08:01). */
+  stopPlay=()=>{done=true;clearInterval(wd);if(a){try{a.pause()}catch(e){}a.onplaying=a.onended=a.onerror=null}if(curAudio===a)curAudio=null};
   const next=()=>{if(done)return;if(k>=urls.length){fin(started);return}a=new Audio(urls[k++]);curAudio=a;let t0=Date.now(),last=-1,lastT=Date.now();
    a.onplaying=()=>{started=true};a.onended=()=>{if(a.currentTime>0.3||a.duration>0.3)next();else fin(false)};a.onerror=()=>fin(false);
    clearInterval(wd);wd=setInterval(()=>{if(done)return;const ct=a.currentTime||0;if(ct!==last){last=ct;lastT=Date.now()}
