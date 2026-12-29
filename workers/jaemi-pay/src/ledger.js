@@ -46,6 +46,7 @@ CREATE TABLE IF NOT EXISTS mock_admit (id TEXT PRIMARY KEY, pass TEXT NOT NULL, 
 CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS mock_pin (mk TEXT PRIMARY KEY, spec TEXT NOT NULL, exp TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS req_once (k TEXT PRIMARY KEY, state TEXT NOT NULL, out TEXT, t INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mock_open (mk TEXT PRIMARY KEY, uid TEXT NOT NULL, pass_key TEXT, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS mock_fail (mk TEXT PRIMARY KEY, uid TEXT NOT NULL, pass_key TEXT, t INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS rate_hits_k ON rate_hits (k, t);
 CREATE TABLE IF NOT EXISTS ai_calls (day TEXT, tier TEXT, kind TEXT, provider TEXT, model TEXT, ok INTEGER, calls INTEGER, tok_in INTEGER, tok_out INTEGER, cost_micros INTEGER, ms INTEGER,
@@ -566,6 +567,9 @@ export class Ledger {
     if (vr) this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", "mockrun|" + mk, vnow);
     const out = { ok: true, voice: v ? v.chars : 0 };
     if (idk) this.run("INSERT INTO mock_admit (id, pass, out, exp) VALUES (?,?,?,?)", idk, a.pass, JSON.stringify(out), iso(this.now() + 600000));
+    // Every new mock is watched until it has more than a few turns or a report (Jamie 29 Dec 19:05): one whose Start
+    // answer never reached the page, or that was left at once without a cancel, is given back like a cancel would.
+    this.run("INSERT OR REPLACE INTO mock_open (mk, uid, pass_key, t) VALUES (?,?,?,?)", mk, a.uid, a.passKey, Date.now());
     return { ...out, pass: a.pass };
   }
   /* A mock's free-AI units, in ONE step each. drawUnits books a call from the mock's own reservation first, then (only
@@ -661,6 +665,7 @@ export class Ledger {
     const now = a.now_ms == null ? Date.now() : a.now_ms;
     this.sql.exec("UPDATE rate_hits SET t = ? WHERE k = ?", now, "mockrun|" + a.mk);
     this.sql.exec("UPDATE mock_fail SET t = ? WHERE mk = ?", now, a.mk); // still in use after a failure: not abandoned
+    this.sql.exec("UPDATE mock_open SET t = ? WHERE mk = ?", now, a.mk);
     return { ok: true };
   }
   // One examiner turn per turn id, one report per mock (Jamie 29 Dec 14:59): a retry or a late duplicate never runs the
@@ -721,6 +726,20 @@ export class Ledger {
       if (r.pass_key) this.give({ key: r.pass_key });
       this.releaseUnits({ mk: r.mk }); this.releaseVoice({ mk: r.mk, uid: a.uid });
       this.run("DELETE FROM mock_fail WHERE mk = ?", r.mk);
+      if (done) out.push(r.mk);
+    }
+    // Mocks left with 3 turns or fewer (or never reached the page) and no report or cancel: given back once quiet; a mock
+    // that went further is a real attempt and stays counted (its row is just dropped).
+    for (const r of this.sql.exec("SELECT mk, pass_key, t FROM mock_open WHERE uid = ?", a.uid).toArray()) {
+      const turns = this.peek({ key: "mt:" + r.mk }).n;
+      const settled = this.peek({ key: "mr:" + r.mk }).n || this.peek({ key: "mcx:" + r.mk }).n;
+      if (settled || turns > (a.max_turns ?? 3)) { this.run("DELETE FROM mock_open WHERE mk = ?", r.mk); continue; }
+      if (now - r.t < (a.open_quiet_ms || 1200000)) continue; // 20 quiet minutes: well past any real start
+      this.take({ key: "mcx:" + r.mk, limit: 1, ttl_s: 172800 }); // settled now: a later cancel answers "settled"
+      const done = this.refundMock({ mk: r.mk, uid: a.uid }).ok;
+      if (r.pass_key) this.give({ key: r.pass_key });
+      this.releaseUnits({ mk: r.mk }); this.releaseVoice({ mk: r.mk, uid: a.uid });
+      this.run("DELETE FROM mock_open WHERE mk = ?", r.mk);
       if (done) out.push(r.mk);
     }
     return { given_back: out.length };

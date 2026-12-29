@@ -350,3 +350,30 @@ test("the same report sent twice (first answer lost): one settlement, the mock i
   const d = new Date().toISOString().slice(0, 10);
   assert.equal(c.L.peek({ key: `mock:mon:${c.uid}:${d.slice(0, 7)}` }).n, 0, "given back once, never below");
 });
+
+// Jamie 29 Dec 19:05: a Start whose answer never reached the page (or a mock left at once without a cancel) is given
+// back after 20 quiet minutes, once; a mock that went past 3 turns stays counted.
+test("a Start answer lost on the way: the mock is given back after 20 quiet minutes, once; a later cancel answers settled", async () => {
+  const { makeEnv: mk3, caller, token } = await import("./harness.mjs");
+  const env = mk3(), call = caller(env), uid = "lost-start", t = await token(uid, uid + "@example.com"), ip = { "cf-connecting-ip": "198.51.100.75" };
+  const L = env._ledger.inst; L.grant({ uid, courses: ["b1"], actor: "t" }); env.FREE_ONLY_COURSES = "b1";
+  const s = (await call("POST", "/v1/mock/start", { auth: t, json: { start_id: "start-lost-1" }, headers: ip })).body; assert.ok(s.mock_pass);
+  // the page never got it; the same start id again gets the SAME pass and counts nothing more
+  const s2 = (await call("POST", "/v1/mock/start", { auth: t, json: { start_id: "start-lost-1" }, headers: ip })).body;
+  assert.equal(s2.mock_pass, s.mock_pass);
+  assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, 0, "counted while it may still start");
+  L.run("UPDATE mock_open SET t = t - 1000000");
+  assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, 0, "not yet: under 20 minutes");
+  L.run("UPDATE mock_open SET t = t - 300000");
+  for (let i = 0; i < 3; i++) assert.equal((await call("GET", "/v1/mock/status", { auth: t, headers: ip })).body.mocks_left_today, 1, "given back " + i);
+  const c = (await call("POST", "/v1/mock/cancel", { auth: t, json: { reason: "service" }, headers: { ...ip, "x-jaemi-mock-pass": s.mock_pass } })).body;
+  assert.equal(c.refunded, false); assert.equal(c.settled, true); assert.equal(c.mocks_left_today, 1);
+  const d = new Date().toISOString().slice(0, 10);
+  assert.equal(L.peek({ key: `mock:mon:${uid}:${d.slice(0, 7)}` }).n, 0, "exactly once");
+});
+test("a mock that went past 3 turns and was then left stays counted after 20 minutes", async () => {
+  const c = await serviceStop(false, "-open");
+  c.L.run("UPDATE mock_open SET t = t - 1500000");
+  assert.equal((await c.call("GET", "/v1/mock/status", { auth: c.t, headers: c.ip })).body.mocks_left_today, 0);
+  assert.equal(c.L.one("SELECT COUNT(*) AS n FROM mock_open").n, 0, "row dropped");
+});

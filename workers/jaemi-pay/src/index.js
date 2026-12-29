@@ -186,7 +186,7 @@ async function route(req, env, url, ctx) {
     return json(await lessonHelp(env, req, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
   }
   // A mock our service failed and that was then left (tab closed) is given back before the learner's next status/start.
-  if ((p === "/v1/mock/status" && m === "GET") || (p === "/v1/mock/start" && m === "POST")) await ledger(env).settleFailedMocks({ uid: user.uid, quiet_ms: +(env.MOCK_FAIL_QUIET_MS || 300000) }).catch((e) => console.error("settleFailedMocks", e.message));
+  if ((p === "/v1/mock/status" && m === "GET") || (p === "/v1/mock/start" && m === "POST")) await ledger(env).settleFailedMocks({ uid: user.uid, quiet_ms: +(env.MOCK_FAIL_QUIET_MS || 300000), open_quiet_ms: +(env.MOCK_OPEN_QUIET_MS || 1200000) }).catch((e) => console.error("settleFailedMocks", e.message));
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
   if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"), b.reason === "service" || b.reason === "reload" ? b.reason : "")); }
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"))); }
