@@ -285,8 +285,13 @@ async function workersAi(env, s, system, user, schema, maxTokens, fmt = "strict"
     response_format: fmt === "object" ? { type: "json_object" } : { type: "json_schema", json_schema: { name: "answer", schema, strict: fmt === "strict" } }, max_tokens: maxTokens };
   // Gemma 4 and GLM 4.7 Flash take the OpenAI-style format {name, schema, strict} (their Cloudflare model pages, 26 Dec).
   if (WAI_NO_THINK.has(s.model)) input.chat_template_kwargs = { enable_thinking: false };
-  try { out = await env.AI.run(s.model, input); }
+  // A call that never answers would hold the learner's turn forever (29 Dec: a real mock froze for 7 minutes): give up
+  // after AI_TIMEOUT_MS (default 20 s) as a service failure, so the mock is recorded as ours (mfx) and given back.
+  const tmo = +(env.AI_TIMEOUT_MS || 20000);
+  let timer;
+  try { out = await Promise.race([env.AI.run(s.model, input), new Promise((_, rej) => { timer = setTimeout(() => rej(new Error("ai timeout after " + tmo + " ms")), tmo); })]); }
   catch (e) { const msg = String((e && e.message) || e).slice(0, 300); console.error("workers-ai", msg); throw Object.assign(aiErr(/limit|quota|neuron/i.test(msg) ? "free_ai_used_up" : "ai_error"), { cf: msg }); }
+  finally { clearTimeout(timer); }
   const usage = { in: out && out.usage && out.usage.prompt_tokens, out: out && out.usage && out.usage.completion_tokens };
   // Two answer shapes: {response} (older models) or an OpenAI-style chat completion (Gemma 4, seen in the real run on
   // 26 Dec). A reasoning model can spend every token thinking and give empty content (finish "length"): that is a

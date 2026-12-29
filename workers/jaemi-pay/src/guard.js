@@ -83,14 +83,22 @@ const blocked = () => fail(403, "account_blocked", "This account can't use the m
 // Test accounts before opening (coordinator 26 Dec 18:41): reviewers, private tester-link accounts and the owner's
 // all-courses account get TEST_MOCKS_PER_DAY mocks a day (month raised to match) until TEST_MOCKS_UNTIL (UTC date),
 // everything else exactly as a learner. After that date, or with the values removed, they are back to the normal limits.
-async function testLimits(env, user, c) {
+// Test accounts (reviewers, tester-link accounts, all-courses owner accounts) while TEST_MOCKS_UNTIL lasts (UAT only;
+// removed before opening). Sets user._test so the per-account examiner voice day allowance scales the same way.
+export async function isTestAccount(env, user) {
   const until = String(env.TEST_MOCKS_UNTIL || ""), per = +(env.TEST_MOCKS_PER_DAY || 0);
-  if (!per || !/^\d{4}-\d{2}-\d{2}$/.test(until) || today() > until) return c;
+  if (!per || !/^\d{4}-\d{2}-\d{2}$/.test(until) || today() > until) return false;
+  if (user._test !== undefined) return user._test;
   const L = ledger(env);
-  const isTest = (await L.isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified }))
+  user._test = !!((await L.isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified }))
     || (env.JPAY && !!(await env.JPAY.get("tester:" + user.uid)))
-    || !!(await L.access({ uid: user.uid, paid_only: true })).courses["*"];
-  return isTest ? { ...c, day: Math.max(c.day, per), month: Math.max(c.month, c.month + per) } : c;
+    || !!(await L.access({ uid: user.uid, paid_only: true })).courses["*"]);
+  return user._test;
+}
+async function testLimits(env, user, c) {
+  const per = +(env.TEST_MOCKS_PER_DAY || 0);
+  if (!(await isTestAccount(env, user))) return c;
+  return { ...c, day: Math.max(c.day, per), month: Math.max(c.month, c.month + per * 31) };
 }
 
 // What is left for this learner (used by GET /v1/mock/status and POST /v1/mock/start).

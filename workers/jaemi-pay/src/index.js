@@ -13,7 +13,7 @@ import { thankYouEmail, sendEmail } from "./email.js";
 // Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { isTestAccount, guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
 import { lessonHelp, lessonCheck } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
@@ -197,6 +197,7 @@ async function route(req, env, url, ctx) {
       b._mk = mockKey(req);
       if (b._mk) b._passKey = "pass:" + user.uid + ":" + sha256hex(req.headers.get("x-jaemi-mock-pass") || ""); // for the give-back if the voice fails
       if (b._mk) await ledger(env).touchRun({ mk: b._mk }).catch(() => {});
+      await isTestAccount(env, user);
       if (p === "/v1/mock/tts") return await mockTts(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid");
       return json(await simliSession(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
     } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
@@ -418,6 +419,7 @@ const SIMPLE_CODES = ["free_ai_used_up", "ai_off", "ai_not_configured", "ai_cap_
 // Before a mock starts: which examiner the learner will get, so the page can say so up front.
 // ai: "full" (first choice AI), "limited" (a fallback AI, e.g. Gemma), "simple" (no AI); resets_at: when it gets better.
 async function mockStatus(env, req, user, courseQ) {
+  await isTestAccount(env, user); // UAT test accounts: their voice day allowance scales with their test mocks
   const L = ledger(env), course = COURSE_RE.test(courseQ || "") ? courseQ : "b1", today = new Date().toISOString().slice(0, 10), month = today.slice(0, 7);
   const ltier = await learnerTier(env, user.uid, course), paid = ltier === "paid", cfg = await aiConfig(env), limits = await aiLimits(env);
   const tier = paid ? "paid" : "free", resets = [];
@@ -440,7 +442,7 @@ async function mockStatus(env, req, user, courseQ) {
     if (ai === "simple" && !reason) reason = "no_ai_available";
   }
   const ttsDay = (await L.peek({ key: `tts:${user.uid}:${today}` })).n, ttsMonth = (await L.peek({ key: `tts:all:${month}` })).n;
-  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < ttsDayLimit(env, paid) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
+  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < ttsDayLimit(env, paid, user) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
   const g = await mockAllowance(env, req, user, ltier);
   let can_start = true, why_not = "";
   if (g.blocked) { can_start = false; why_not = "account_blocked"; }
@@ -448,12 +450,12 @@ async function mockStatus(env, req, user, courseQ) {
   else if (g.mocks_left_today <= 0) { can_start = false; why_not = "daily_limit"; resets.push(nextMidnight()); }
   else if (g.ip_full) { can_start = false; why_not = "ip_daily_limit"; resets.push(nextMidnight()); }
   else if (!paid && (await L.peek({ key: "faim:" + today })).n >= freeAiMocksPerDay(env)) { can_start = false; why_not = "free_ai_full"; resets.push(nextMidnight()); }
-  const voice_chars_left = env.AZURE_SPEECH_KEY ? Math.max(0, Math.min(ttsDayLimit(env, paid) - ttsDay, +(env.TTS_CHARS_PER_MONTH || 300000) - ttsMonth)) : 0;
+  const voice_chars_left = env.AZURE_SPEECH_KEY ? Math.max(0, Math.min(ttsDayLimit(env, paid, user) - ttsDay, +(env.TTS_CHARS_PER_MONTH || 300000) - ttsMonth)) : 0;
   // Start reserves a whole mock's voice (ledger admitMock, media.js voiceReservation): voice_ready says whether that reservation would succeed.
   const voice_ready = voice_chars_left >= Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid));
   return { ai, tts, voice_chars_left, voice_ready, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
     reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
-    can_start, why_not, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
+    can_start, why_not, test_account: !!user._test, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
 }
 
 /* ---------------- measured cost of each mock ----------------

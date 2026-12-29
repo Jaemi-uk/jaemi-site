@@ -36,8 +36,8 @@
     "FREE_ONLY_COURSES": "b1",
     // TEMPORARY, before the free places open: reviewers, tester-link accounts and the owner get 3 mocks a day (guard.js
     // testLimits; ends by itself after this UTC date). Remove both lines before opening.
-    "TEST_MOCKS_PER_DAY": "3",
-    "TEST_MOCKS_UNTIL": "2026-12-27",
+    "TEST_MOCKS_PER_DAY": "10",
+    "TEST_MOCKS_UNTIL": "2027-01-10",
     "FIREBASE_PROJECT": "jaemi-member",
     "ALLOWED_ORIGINS": "https://jaemispace.com,https://www.jaemispace.com,https://jaemi.uk,https://www.jaemi.uk",
     "RETURN_HOSTS": "jaemispace.com,www.jaemispace.com,jaemi.uk,www.jaemi.uk",

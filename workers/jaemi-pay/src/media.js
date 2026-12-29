@@ -72,15 +72,16 @@ export const voiceRun = (env) => ({ limit: voiceConcurrent(env), window_ms: +(en
 // admitMock (Jamie 26 Dec 14:59), so it is counted together with the mock or not at all. null = voice not switched on.
 export function voiceReservation(env, user, paid) {
   if (!env.AZURE_SPEECH_KEY) return null;
-  const d = today(), dayLimit = ttsDayLimit(env, paid);
-  return { chars: Math.min(+(env.VOICE_RESERVE_CHARS || 3500), dayLimit), dayKey: `tts:${user.uid}:${d}`, dayLimit, monKey: `tts:all:${d.slice(0, 7)}`, monLimit: +(env.TTS_CHARS_PER_MONTH || 300000) };
+  const d = today(), dayLimit = ttsDayLimit(env, paid, user);
+  return { chars: Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid)), dayKey: `tts:${user.uid}:${d}`, dayLimit, monKey: `tts:all:${d.slice(0, 7)}`, monLimit: +(env.TTS_CHARS_PER_MONTH || 300000) };
 }
 // Gives a mock's unused reserved voice back, once (one ledger step), to the day and month it was taken from.
 export async function releaseVoice(env, user, mk) {
   if (!mk) return 0;
   return (await ledger(env).releaseVoice({ mk, uid: user.uid })).left;
 }
-export const ttsDayLimit = (env, paid) => paid ? +(env.TTS_CHARS_PER_DAY_PAID || env.TTS_CHARS_PER_DAY || 3000) : +(env.TTS_CHARS_PER_DAY || 3000);
+// A test account (user._test, UAT only) gets the day's voice for each of its test mocks; the monthly cap stays.
+export const ttsDayLimit = (env, paid, user) => (paid ? +(env.TTS_CHARS_PER_DAY_PAID || env.TTS_CHARS_PER_DAY || 3000) : +(env.TTS_CHARS_PER_DAY || 3000)) * (user && user._test ? Math.max(1, +(env.TEST_MOCKS_PER_DAY || 1)) : 1);
 export async function mockTts(env, user, b, paid) {
   const text = String(b.text || "").replace(/\s+/g, " ").trim();
   if (!text || text.length > 600) throw fail(400, "bad_text", "Text: 1–600 characters.");
@@ -101,7 +102,7 @@ export async function mockTts(env, user, b, paid) {
   // Voice reserved when the mock started is used first, so a started mock is never cut short (26 Dec).
   const td = today(), use = b._mk ? (await L.useVoice({ mk: b._mk, chars: billed, day: td, month: td.slice(0, 7), monLimit: +(env.TTS_CHARS_PER_MONTH || 300000) })).use : 0; // one step: two calls can't use the same chars
   const needDay = Math.max(0, n - use), needAll = Math.max(0, billed - use);
-  const me = user && needDay ? await L.take({ key: `tts:${user.uid}:${td}`, amount: needDay, limit: ttsDayLimit(env, paid), ttl_s: 172800 }) : { ok: true };
+  const me = user && needDay ? await L.take({ key: `tts:${user.uid}:${td}`, amount: needDay, limit: ttsDayLimit(env, paid, user), ttl_s: 172800 }) : { ok: true };
   // A voice that failed during a mock is remembered for that mock (mvx): it then can't end the money-back promise.
   // ...and queued like an examiner/report failure, so a mock left after a voice failure (tab closed, no cancel) is given
   // back by the learner's next mock status/start once quiet for 5 minutes (Jamie 26 Dec 22:01).

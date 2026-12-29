@@ -377,3 +377,31 @@ test("a mock that went past 3 turns and was then left stays counted after 20 min
   assert.equal((await c.call("GET", "/v1/mock/status", { auth: c.t, headers: c.ip })).body.mocks_left_today, 0);
   assert.equal(c.L.one("SELECT COUNT(*) AS n FROM mock_open").n, 0, "row dropped");
 });
+
+test("an AI call that never answers fails after AI_TIMEOUT_MS as our failure (mfx): the turn doesn't hang", async () => {
+  const c = await onceSetup("hang");
+  c.env.AI_TIMEOUT_MS = "300";
+  c.env.AI.run = () => new Promise(() => {});
+  const t0 = Date.now();
+  const r = await c.call("POST", "/v1/examiner/turn", { auth: c.t, json: { said: "I like cooking", phase: 1, turn_id: "turn-hang1" }, headers: c.h });
+  assert.ok(r.status >= 500, String(r.status)); assert.ok(Date.now() - t0 < 5000, "answered in time");
+  const mk = (await import("../src/guard.js")).mockKeyOf(c.h["x-jaemi-mock-pass"]);
+  assert.ok(c.L.peek({ key: "mfx:" + mk }).n > 0, "recorded as our failure");
+});
+
+test("UAT test account (all-courses owner) gets 10 spoken mocks a day with voice for each; a learner keeps 1", async () => {
+  const { makeEnv: mk3, caller, token } = await import("./harness.mjs");
+  const env = mk3(), call = caller(env); env.FREE_ONLY_COURSES = "b1"; env.TEST_MOCKS_PER_DAY = "10"; env.TEST_MOCKS_UNTIL = "2099-01-01"; env.AZURE_SPEECH_KEY = "az-test";
+  const L = env._ledger.inst, own = await token("own1", "own1@example.com"), lrn = await token("lrn1", "lrn1@example.com");
+  L.grant({ uid: "own1", courses: ["*"], actor: "t" }); L.grant({ uid: "lrn1", courses: ["b1"], actor: "t" });
+  const st = (await call("GET", "/v1/mock/status", { auth: own, headers: { "cf-connecting-ip": "203.0.113.9" } })).body;
+  assert.equal(st.test_account, true); assert.equal(st.mocks_left_today, 10); assert.equal(st.voice_ready, true);
+  for (let i = 0; i < 10; i++) {
+    const s = await call("POST", "/v1/mock/start", { auth: own, json: {}, headers: { "cf-connecting-ip": "203.0.113.9" } });
+    assert.equal(s.status, 200, i + ": " + JSON.stringify(s.body));
+  }
+  const s11 = await call("POST", "/v1/mock/start", { auth: own, json: {}, headers: { "cf-connecting-ip": "203.0.113.9" } });
+  assert.equal(s11.status, 429);
+  const sl = (await call("GET", "/v1/mock/status", { auth: lrn, headers: { "cf-connecting-ip": "203.0.113.10" } })).body;
+  assert.equal(sl.test_account, false); assert.equal(sl.mocks_left_today, 1);
+});
