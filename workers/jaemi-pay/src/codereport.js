@@ -228,9 +228,29 @@ export function sameText(a, b) {
   const x = w(a), y = new Set(w(b));
   return x.length >= 2 && x.every((t) => y.has(t));
 }
+// ONE rule for "complete", the same as the page's (Jamie 29 Dec 14:59): real question-and-answer evidence, not history lines.
+// An answer counts unless it was judged off topic/nonsense/rude/repeated with the words clearly heard (confidence 0.7+);
+// repair never counts. Complete = the page says complete, not early, Topic 2+ answers and min(4, points) covered,
+// Conversation 2+ answers with every subject answered.
+export function evidence(b) {
+  // A request with no question-and-answer list (an older page) falls back to the learner's lines in the transcript.
+  const ps = (Array.isArray(b.pairs) && b.pairs.length ? b.pairs : (Array.isArray(b.history) ? b.history : []).filter((h) => h && h.r === "c").map((h) => ({ part: h.p, a: h.t }))).filter((x) => String(x.a || "").trim() && !isRepair(x.a));
+  const counts = (x) => !(BAD.test(String(x.rel || "")) && (+x.conf || 0) >= 0.7);
+  const rel = ps.filter(counts), n = (ph) => rel.filter((x) => (+x.part === 2 ? 2 : 1) === ph).length;
+  const total = +b.points_total || 0, done = +b.points_done || 0, need = Math.min(4, total);
+  const subs = Array.isArray(b.subject_ids) ? b.subject_ids : [];
+  const subsOk = !subs.length || !(Array.isArray(b.pairs) && b.pairs.length) || subs.every((id) => rel.some((x) => +x.part === 2 && x.sub === id));
+  const ptsOk = !total || done >= need;
+  const complete = b.complete !== false && !b.early && n(1) >= 2 && n(2) >= 2 && ptsOk && subsOk;
+  return { complete, n1: n(1), n2: n(2), ptsOk, subsOk };
+}
 export function mayMishear(x, issues) {
-  const conf = +x.conf || 0, alts = (Array.isArray(x.alts) ? x.alts : []).map(String).filter((a) => a.trim());
-  if (conf > 0 && conf < 0.7) return [];
+  // Recognition must be sure for a correction to stand (Jamie 29 Dec 14:59): unknown (0) or low confidence supports nothing.
+  const conf = +x.conf || 0;
+  if (!(conf >= 0.7)) return [];
+  // Only whole-utterance alternatives count (a stray segment reading proves nothing about the rest of the answer).
+  const n = words(x.a).length;
+  const alts = (Array.isArray(x.alts) ? x.alts : []).map(String).filter((a) => { const m = words(a).length; return m >= n * 0.7 && m <= n * 1.3 && m > 0; });
   if (!alts.length) return issues;
   const altRules = alts.map((a) => new Set(findIssues(a).flatMap((it) => it.rules)));
   return issues.filter((it) => altRules.every((rs) => it.rules.some((r) => rs.has(r))));
@@ -242,8 +262,10 @@ export function phaseFacts(pairs, hist, ph, ctx = {}) {
   // The same answer again (a learner repeating one prepared answer) is not a new answer (Jamie 26 Dec 19:01).
   const all = (pairs || []).filter((x) => String(x.a || "").trim() && !isRepair(x.a));
   const rep = new Set(answers.filter((x) => all.slice(0, all.indexOf(x)).some((y) => sameText(x.a, y.a))));
-  const bad = answers.filter((x) => BAD.test(rel(x)) || rep.has(x));
-  const ok = answers.filter((x) => !BAD.test(rel(x)) && !rep.has(x));
+  // A judged-irrelevant answer counts against the learner only when the words were clearly heard (confidence 0.7+).
+  const badRel = (x) => BAD.test(rel(x)) && (+x.conf || 0) >= 0.7;
+  const bad = answers.filter((x) => badRel(x) || rep.has(x));
+  const ok = answers.filter((x) => !badRel(x) && !rep.has(x));
   const learnerLines = (hist || []).filter((h) => h.r === "c" && (h.p === 2 ? 2 : 1) === ph).map((h) => String(h.t || ""));
   const asked = ctx.asked != null ? !!ctx.asked : learnerLines.some((t) => isQuestionToExaminer(t) && !isRepair(t));
   const okText = ok.map((x) => String(x.a));
@@ -285,10 +307,10 @@ export function codeReport(b, opt = {}) {
   const zh = /^zh/.test(String(b.lang || "zh-HK"));
   const L = tr(b.lang), CW = zh ? CAPWORD.zh : CAPWORD.en;
   const hist = (Array.isArray(b.history) ? b.history : []).map((h) => ({ r: h && h.r === "e" ? "e" : "c", p: h && h.p === 2 ? 2 : 1, t: clip(h && h.t, 600) })).filter((h) => h.t);
-  const pairs = (Array.isArray(b.pairs) ? b.pairs : []).slice(0, 40).map((x) => ({ part: +x.part === 2 ? 2 : 1, q: clip(x.q, 200), a: clip(x.a, 400), rel: x.rel || "", id: x.id, conf: +x.conf || 0, alts: (Array.isArray(x.alts) ? x.alts : []).slice(0, 3).map((a) => clip(a, 400)) }));
+  const pairs = (Array.isArray(b.pairs) ? b.pairs : []).slice(0, 40).map((x) => ({ part: +x.part === 2 ? 2 : 1, q: clip(x.q, 200), a: clip(x.a, 400), rel: x.rel || "", id: x.id, sub: x.sub || "", conf: +x.conf || 0, alts: (Array.isArray(x.alts) ? x.alts : []).slice(0, 3).map((a) => clip(a, 400)) }));
   const askedFlags = b.asked && typeof b.asked === "object" ? b.asked : {};
   const cN = (ph) => hist.filter((h) => h.r === "c" && h.p === ph).length;
-  const incomplete = b.complete === false || !!b.early || cN(1) < 2 || cN(2) < 2;
+  const incomplete = !evidence(b).complete;
   const facts = [1, 2].map((ph) => phaseFacts(pairs, hist, ph, { asked: askedFlags[ph], points: ph === 1 ? b.points_done : undefined }));
   const est = facts.map(estimate);
   const q = (s) => (zh ? "「" + s + "」" : "\"" + s + "\"");
