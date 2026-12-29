@@ -1215,9 +1215,10 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
   {g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
    /* An earlier stopped mock not settled yet (Jamie 04:56): settle it first; never start over it. */
    if(LS('offstop')||payPending()){await settleStop();if(LS('offstop')||payPending()){g.disabled=false;g.textContent=g0t;const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'我哋仲整理緊你上次嘅模擬試。請檢查網絡，等一陣再撳開始。':'We\'re still sorting out your last practice exam. Please check your connection and press Start again in a moment.');return}}
-   const sp=JaemiPay.mock.start('b1');try{await inTime(sp,window.__START_WAIT||20000)}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
-    /* Start never hangs (Jamie 29 Dec 14:59): after 20 s nothing starts, and a start that lands late is given straight back. */
-    if(e&&e.code==='slow'){Promise.resolve(sp).then(()=>{window.__lateStartBack=1;cancelPass('service')},()=>{});const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'暫時開始唔到。冇計你一次模擬試。請等一陣再撳「開始」。':'We couldn\'t start just now, and nothing was counted. Please press Start again in a moment.');return}
+   const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'}}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
+    /* Start never hangs (Jamie 29 Dec 14:59): after 20 s nothing starts. The next press reuses the same start (payments
+       library, 29 Dec 19:05), so a late first answer is the same mock and nothing counts twice; the page never cancels it. */
+    if(e&&/^(slow|timeout|aborted)$/.test(e.code||'')){const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'暫時開始唔到。冇計你一次模擬試。請等一陣再撳「開始」。':'We couldn\'t start just now, and nothing was counted. Please press Start again in a moment.');return}
     const el=$('#aist');const cd=e&&e.code||'';
     /* Many learners at once (26 Dec): a friendly wait before Start, nothing counted, Start stays. Never a technical reason. */
     if(cd==='voice_busy'){const mn=Math.max(1,+((String(e.message||'').match(/about (\d+) minute/)||[])[1]||2));if(el)el.innerHTML=`<div class="status" role="status">${ZH?`而家有好多人做緊模擬試。請大約 ${mn} 分鐘後再撳「開始」。呢次冇計你一次模擬試。`:`A lot of people are taking a mock exam right now. Please press Start again in about ${mn} minute${mn===1?'':'s'}. Nothing has been counted.`}</div><div class="row" data-stay><a class="btn sec" href="#bank">${ZH?'等嘅時候做文字練習':'Practise written questions while you wait'}</a></div>`;return}
