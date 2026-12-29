@@ -101,8 +101,12 @@ window.LESSONS = [
      "zh": "我由 2021 年開始喺度做，做到而家。"
     },
     {
-     "en": "Yes, I have. / No, I haven't.",
-     "zh": "有呀，試過。／未試過。（答 Have you ever…? 用）"
+     "en": "Yes, I have.",
+     "zh": "有，試過。（答 Have you ever…? 用）"
+    },
+    {
+     "en": "No, I haven't.",
+     "zh": "冇，未試過。"
     }
    ],
    "rules": [
@@ -624,7 +628,7 @@ window.LESSONS = [
     "ans": "Have you ever been to Scotland?",
     "who": "m",
     "reply": "Yes, I have. I went to Edinburgh last year. It was beautiful.",
-    "pat": "Have you ever been to + [place]?",
+    "pat": "Have you ever been to …? (for example Scotland)",
     "patzh_en": "To ask if someone has been somewhere: Have you ever been to, then the place.",
     "patzh": "問「你有冇去過…？」：Have you ever been to，再講地方。",
     "alts": [
@@ -1459,8 +1463,8 @@ window.LESSONS = [
     "who": "m",
     "q": "What were you doing at this time yesterday?",
     "qzh": "尋日呢個時間你做緊咩？",
-    "tip": "What were you doing…? 問<b>嗰陣做緊咩</b>。可以用 <b>I was + 動詞-ing</b>。呢個係 Grade 6 嘅加分位，Grade 5 唔使，用簡單過去式答都得。",
-    "tip_en": "What were you doing…? asks what you were in the middle of. You can say <b>I was + verb-ing</b>. It's a Grade 6 extra, not needed for Grade 5: a simple past answer is fine too.",
+    "tip": "What were you doing…? 問<b>嗰陣做緊咩</b>。可以用 <b>I was + 動詞-ing</b>。用簡單過去式答都得。",
+    "tip_en": "What were you doing…? asks what you were in the middle of. You can say <b>I was + verb-ing</b>. A simple past answer is fine too.",
     "pat": "At this time yesterday I was ___.",
     "patzh": "I was 後面放一個 -ing 動詞。",
     "patzh_en": "After I was, put a verb with -ing.",

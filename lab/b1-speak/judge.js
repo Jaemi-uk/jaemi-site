@@ -389,8 +389,17 @@
     }
     const PT = / (yesterday|last (week|weekend|month|year|night|summer|winter|time|christmas)|ago) /;
     if (["ok", "part", "unsure"].includes(J.v) && (PT.test(s) || (PT.test(N(q)) || / did you /.test(N(q))) && !/ (usually|always|every|often|sometimes|normally) /.test(s))) {
-      const m = s.match(new RegExp(" (i|we) (" + Object.keys(PASTOF).join("|") + ") "));
-      if (m) J.tenseFix = { from: m[2], to: PASTOF[m[2]] };
+      // Walk 29 Dec: look sentence by sentence, never at "Yes, I have." / present perfect (I have lived) / "I have a few friends"
+      // without a finished time in that same sentence.
+      const PP = /^(been|had|got|done|seen|made|known|met|lived|worked|tried|learned|learnt|visited|stayed|travelled|gone|eaten|taken|come|bought|watched|played|cooked|walked|never|always|just|already|ever|not)$/;
+      for (const raw of String(said || "").split(/[.!?;]+/)) {
+        const t = N(raw), m = t.match(new RegExp(" (i|we) (" + Object.keys(PASTOF).join("|") + ")( |$)"));
+        if (!m) continue;
+        const after = t.slice(t.indexOf(m[0]) + m[0].length).trim().split(" ")[0] || "";
+        if (m[2] === "have" && (!after || PP.test(after) || /ed$/.test(after) || !PT.test(t))) continue;
+        if (!PT.test(t) && !(PT.test(N(q)) || / did you /.test(N(q)))) continue;
+        J.tenseFix = { from: m[2], to: PASTOF[m[2]] }; break;
+      }
     }
     return J;
   }
