@@ -228,6 +228,13 @@ export function sameText(a, b) {
   const x = w(a), y = new Set(w(b));
   return x.length >= 2 && x.every((t) => y.has(t));
 }
+export function mayMishear(x, issues) {
+  const conf = +x.conf || 0, alts = (Array.isArray(x.alts) ? x.alts : []).map(String).filter((a) => a.trim());
+  if (conf > 0 && conf < 0.7) return [];
+  if (!alts.length) return issues;
+  const altRules = alts.map((a) => new Set(findIssues(a).flatMap((it) => it.rules)));
+  return issues.filter((it) => altRules.every((rs) => it.rules.some((r) => rs.has(r))));
+}
 export function phaseFacts(pairs, hist, ph, ctx = {}) {
   const ps = (pairs || []).filter((x) => (+x.part === 2 ? 2 : 1) === ph);
   const answers = ps.filter((x) => String(x.a || "").trim() && !isRepair(x.a));
@@ -241,7 +248,9 @@ export function phaseFacts(pairs, hist, ph, ctx = {}) {
   const asked = ctx.asked != null ? !!ctx.asked : learnerLines.some((t) => isQuestionToExaminer(t) && !isRepair(t));
   const okText = ok.map((x) => String(x.a));
   const used = languageUsed(okText);
-  const issues = okText.flatMap(findIssues);
+  // Speech recognition can mishear (Jaemi 29 Dec): a mistake is never marked when it may be a mishearing: the browser was
+  // unsure of the words (confidence below 0.7), or one of its other readings of the same answer doesn't have that mistake.
+  const issues = ok.flatMap((x) => mayMishear(x, findIssues(String(x.a))));
   const avgWords = ok.length ? ok.reduce((n, x) => n + words(x.a).length, 0) / ok.length : 0;
   return { n: answers.length, ok: ok.length, bad: bad.length, rep: rep.size, asked, used, issues, avgWords: Math.round(avgWords * 10) / 10, points: ctx.points };
 }
@@ -276,7 +285,7 @@ export function codeReport(b, opt = {}) {
   const zh = /^zh/.test(String(b.lang || "zh-HK"));
   const L = tr(b.lang), CW = zh ? CAPWORD.zh : CAPWORD.en;
   const hist = (Array.isArray(b.history) ? b.history : []).map((h) => ({ r: h && h.r === "e" ? "e" : "c", p: h && h.p === 2 ? 2 : 1, t: clip(h && h.t, 600) })).filter((h) => h.t);
-  const pairs = (Array.isArray(b.pairs) ? b.pairs : []).slice(0, 40).map((x) => ({ part: +x.part === 2 ? 2 : 1, q: clip(x.q, 200), a: clip(x.a, 400), rel: x.rel || "", id: x.id }));
+  const pairs = (Array.isArray(b.pairs) ? b.pairs : []).slice(0, 40).map((x) => ({ part: +x.part === 2 ? 2 : 1, q: clip(x.q, 200), a: clip(x.a, 400), rel: x.rel || "", id: x.id, conf: +x.conf || 0, alts: (Array.isArray(x.alts) ? x.alts : []).slice(0, 3).map((a) => clip(a, 400)) }));
   const askedFlags = b.asked && typeof b.asked === "object" ? b.asked : {};
   const cN = (ph) => hist.filter((h) => h.r === "c" && h.p === ph).length;
   const incomplete = b.complete === false || !!b.early || cN(1) < 2 || cN(2) < 2;

@@ -113,7 +113,7 @@ Task fulfilment comes first. Judge every candidate answer first on whether it re
 - Violence in a real answer is fine (a crime film they liked, a news story, history, a sport): judge that answer normally.
 
 Rules:
-- The transcript comes from speech recognition: ignore spelling, capitals and punctuation, and allow small recognition errors.
+- The transcript comes from speech recognition, which often mishears words: ignore spelling, capitals and punctuation. Never correct or mark down a single odd word, a missing small word or an ending (-s, -ed) that could be a mishearing, or anything in an answer marked (unclear audio). Correct a grammar point only when the same kind of mistake shows in two or more answers, or the whole sentence structure is clearly wrong in a way no mishearing explains.
 - Nonsense, random words, swearing or rudeness are not communication and cannot score above D for that phase. Not asking the examiner any question in a phase stops that phase from getting A or B. Grade 5 needs ONE relevant question from the candidate in each phase: never tell the learner to ask two or more.
 - Be honest and specific. Quote the learner's own words (short quotes) and give the corrected English.
 - Assess ONLY the question-and-answer pairs listed under "Questions actually asked". Quote questions word for word from that list. Never mention, mark or invent a question that is not on it, and never judge an answer against a different question from the one it answered.
@@ -331,7 +331,7 @@ export async function examinerReport(env, user, b, paid) {
     b.typed ? "The candidate TYPED the answers (test mode), so you have NOT heard them speak. Never comment on speaking, pronunciation, accent, fluency, hesitation, pauses or speaking clearly, and never use the P flag; say \"your answers\" or \"your written answers\", never \"you spoke\"." : "",
     b.complete === false ? `This mock is INCOMPLETE (${clip(b.incomplete_why || "not all parts covered", 160)}): practice feedback only.` : "",
     ...(Array.isArray(b.pairs) && b.pairs.length ? ["", "Questions actually asked (id | phase | examiner's question as shown | candidate's answer):",
-      ...b.pairs.slice(0, 40).map((x) => `${clip(x.id, 12)} | ${+x.part === 2 ? 2 : 1} | ${clip(x.q, 200)} | ${injected(String(x.a || "")) ? INJECT_NOTE : clip(x.a, 400)}`)] : []),
+      ...b.pairs.slice(0, 40).map((x) => `${clip(x.id, 12)} | ${+x.part === 2 ? 2 : 1} | ${clip(x.q, 200)} | ${injected(String(x.a || "")) ? INJECT_NOTE : clip(x.a, 400)}${+x.conf > 0 && +x.conf < 0.7 ? " (unclear audio)" : ""}`)] : []),
     "", "Transcript (E = examiner, C = candidate; [1] = Topic phase, [2] = Conversation phase):",
     ...hist.map((h) => `[${h.p === 2 ? 2 : 1}] ${h.r === "e" ? "E" : "C"}: ${h.t}`),
   ];

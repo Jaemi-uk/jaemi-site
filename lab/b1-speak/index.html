@@ -561,6 +561,8 @@ function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window._
  const add=()=>{if(!REVIEWER||!out||!out.isConnected)return;{const o=document.getElementById('ltf');if(o)o.remove()}out.insertAdjacentHTML('afterend',`<form id="ltf" class="typeans" data-stay style="margin-top:8px"><input id="ltin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Test mode: type your answer in English'}" aria-label="Typed answer"><button type="submit">${ZH?'送出':'Send'}</button></form>`);
   const f=document.getElementById('ltf');f.onsubmit=e=>{e.preventDefault();const i=document.getElementById('ltin'),t=i.value.trim();if(!t)return;i.value='';done(t,[],0)}};
  if(REVIEWER)add();else reviewerCheck(false).then(r=>{if(r)add()})}
+/* During a mock a learner sees no words, neither the examiner's nor their own (Jaemi 23:41, 29 Dec): what was heard is in the report. Reviewers still see it. */
+const HIDE_HEARD=()=>document.body.classList.contains('mocking')&&!REVIEWER;
 function listen(btn,out,done,label){
  if(!SR)return;
  const iosL=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -568,7 +570,7 @@ function listen(btn,out,done,label){
  listen0(btn,out,done,label)}
 function listen0(btn,out,done,label){try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
  const r=new SR();curSR=r;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=true;if(SRLOCAL)try{r.processLocally=true}catch(e){}
- let finalText='',alts=[],live='',stopped=false,conf=[];
+ let finalText='',alts=[],live='',stopped=false,conf=[],lastRes=0;const tStart=Date.now();window.__cutAns=false;
  /* Timings (ms from the tap) so we can see where any delay comes from: window.__srTimes */
  window.__srOn=true;window.__lastAct=Date.now();const T0=performance.now(),TM={local:!!SRLOCAL};window.__srTimes=TM;const mark=k=>{if(TM[k]==null)TM[k]=Math.round(performance.now()-T0)};
  let prep=true;btn.classList.add('on');btn.textContent='… 準備緊';btn.disabled=true;if(out)out.textContent='';const ready=()=>{if(!prep)return;prep=false;btn.disabled=false;btn.textContent='■ 講完撳我'};
@@ -579,7 +581,7 @@ function listen0(btn,out,done,label){try{speechSynthesis.cancel()}catch(e){}if(c
  const live0=micStream&&micStream.getAudioTracks()[0]&&micStream.getAudioTracks()[0].readyState==='live';
  if(window.MediaRecorder&&live0&&!isIOS){try{rec=new MediaRecorder(micStream);rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.start()}catch(e){rec=null}}
  const stop=()=>{if(stopped)return;stopped=true;mark('stop');try{r.stop()}catch(e){}};btn.onclick=stop;
- r.onresult=e=>{mark('first');TM.last=Math.round(performance.now()-T0);let f='',t='';alts=[];conf=[];for(const res of e.results){t+=res[0].transcript+' ';if(res.isFinal){f+=res[0].transcript+' ';if(res[0].confidence)conf.push(res[0].confidence);alts.push(...[...res].slice(1).map(a=>a.transcript))}}finalText=f.trim();live=t.trim();if(out)out.textContent='我聽到：'+live};
+ r.onresult=e=>{mark('first');TM.last=Math.round(performance.now()-T0);lastRes=Date.now();let f='',t='';alts=[];conf=[];for(const res of e.results){t+=res[0].transcript+' ';if(res.isFinal){f+=res[0].transcript+' ';if(res[0].confidence)conf.push(res[0].confidence);alts.push(...[...res].slice(1).map(a=>a.transcript))}}finalText=f.trim();live=t.trim();if(out)out.textContent=HIDE_HEARD()?(ZH?'🎙️ 聽緊…':'🎙️ Listening…'):(ZH?'我聽到：':'We heard: ')+live};
  r.onerror=e=>{if(out)out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?(window.__micHelp?'聽唔到聲。靠近部機再講；或者撳下面「⚙️ 檢查咪」睇吓音量 bar 有冇郁。':'聽唔到聲。返去「設定咪」睇吓音量 bar 有冇郁，靠近部機再講。'):e.error==='audio-capture'?(window.__micHelp?'搵唔到咪。撳下面「⚙️ 檢查咪」揀過個咪。':'搵唔到咪，返去「設定咪」揀過個咪。'):'出咗少少問題，再試一次。';
   if(out&&window.__micHelp&&/no-speech|audio-capture|not-allowed/.test(e.error)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}};
  r.onend=()=>{window.__srOn=false;if(curSR===r)curSR=null;mark('end');if(prep){prep=false;btn.disabled=false}
@@ -589,7 +591,9 @@ function listen0(btn,out,done,label){try{speechSynthesis.cancel()}catch(e){}if(c
    const res=out&&out.parentElement&&out.parentElement.querySelector('#res');if(res&&res.firstElementChild&&!res.querySelector('#mine')){res.insertAdjacentHTML('afterbegin','<div class="tools"><button class="sec" id="mine">🔊 聽返自己</button></div>');res.querySelector('#mine').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}new Audio(window.__take).play()}}};try{R.stop()}catch(e){}}setTimeout(()=>{if(!curSR)closeMic()},rec?400:0);btn.classList.remove('on');btn.textContent=label||'🎤 再講一次';btn.onclick=()=>listen(btn,out,done,label);if(said&&btn.isConnected)done(said,alts,conf.length?conf.reduce((x,y)=>x+y,0)/conf.length:0)};
  const tr=micStream&&micStream.getAudioTracks()[0];
  if(tr&&tr.readyState==='live'&&window.chrome){try{r.start(tr)}catch(e){try{r.start()}catch(x){}}}else{try{r.start()}catch(x){}}
- setTimeout(stop,45000);
+ /* Mock (Jaemi 29 Dec, Trinity: the examiner "will gently interrupt"): a long answer is never cut mid-word. After 40 s the
+    answer ends at the next natural pause (0.9 s with no new words), at 60 s at the latest. Never counted as a fault. */
+ if(document.body.classList.contains('mocking')){const LONG=window.__longMs||40000;const iv=setInterval(()=>{if(stopped){clearInterval(iv);return}const el=Date.now()-tStart;const over=window.__mockOver&&window.__mockOver();if(el>=LONG+20000||((el>=LONG||over)&&lastRes&&Date.now()-lastRes>=900)){clearInterval(iv);window.__cutAns=true;stop()}},150)}else setTimeout(stop,45000);
 }
 /* Speech-recognition confidence is not a pronunciation score: say only how clearly the browser heard the words (Jamie 22 Dec). */
 const heardFb=conf=>!conf?'':conf>=.8?`<div>👂 ${ZH?'語音辨識清楚聽到你講嘅字。睇吓上面嘅文字係咪你講嘅嘢。':'Speech recognition heard your words clearly. Check the text above is what you said.'}</div>`:conf>=.55?`<div>👂 ${ZH?'語音辨識大致聽到。講慢少少、每個字尾講清楚會更好。':'Speech recognition heard most of it. Speak a little more slowly and say the ends of words clearly.'}</div>`:`<div>👂 ${ZH?'語音辨識聽得唔係好清楚。講慢啲、大聲啲，對住咪講。':'Speech recognition didn\'t hear you clearly. Speak more slowly and loudly, towards the mic.'}</div>`;
@@ -1236,9 +1240,9 @@ function mockRun(){
  <div class="mkinfo"><div class="sub nocap" id="sub" aria-hidden="true"></div><div class="heard" id="out"></div><div class="mute cchint">${ZH?'同真試一樣，畫面唔會出考官講嘅字：聽清楚就答。聽唔到就講 <b>Sorry, could you say that again?</b>':'Just like the real test, there\'s nothing to read: listen and answer. If you miss a question, just say <b>Sorry, could you say that again?</b>'}</div></div>
  ${`<form class="typeans${REVIEWER?'':' hide'}" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button></div></div>`;
  document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);{const mk=$('#mk'),dk=document.getElementById('dock');if(mk)MOCKOBS.observe(mk,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});if(dk)MOCKOBS.observe(dk,{subtree:true,childList:true,characterData:true})}
- window.__typedN=0;window.__silentLines=0;window.__silentGens=new Set();window.READING=!!window.__readingMode;window.__readingMode=false;TTS.why='';TTS.fails=0;TTS.off=false;const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)setTimeout(()=>{const m=$('#mic'),tg=$('#tgo');if(!m||!tg)return;const sync=()=>{tg.disabled=m.disabled;tg.textContent=m.disabled?(ZH?'等考官講完':'Wait for the examiner'):(ZH?'送出':'Send')};sync();new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['disabled']})},0);
+ window.__typedN=0;window.__ackSaid=false;window.__fillP=null;window.__cutAns=false;window.__silentLines=0;window.__silentGens=new Set();window.READING=!!window.__readingMode;window.__readingMode=false;TTS.why='';TTS.fails=0;TTS.off=false;const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)setTimeout(()=>{const m=$('#mic'),tg=$('#tgo');if(!m||!tg)return;const sync=()=>{tg.disabled=m.disabled;tg.textContent=m.disabled?(ZH?'等考官講完':'Wait for the examiner'):(ZH?'送出':'Send')};sync();new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['disabled']})},0);
  if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);window.__typedN=(window.__typedN||0)+1;heardAns(t,[],1)};
- const vc=$('#vc');const onTalk=e=>vc&&vc.classList.toggle('talk',e.detail);document.addEventListener('talk',onTalk);
+ const vc=$('#vc');const onTalk=e=>{vc&&vc.classList.toggle('talk',e.detail);if(e.detail)startClock()};document.addEventListener('talk',onTalk);
  const onSilent=()=>{
   /* A spoken mock never turns into reading practice halfway (Jamie 26 Dec 16:35): a line that still can't be heard after the
      quiet retries stops the mock safely, answers kept, attempt given back. The same for reviewers and learners. */
@@ -1253,12 +1257,16 @@ function mockRun(){
  /* Part 2 is split in half between the two subjects, from the time actually left when it starts. */
  /* A complete mock needs at least 9 active minutes (Jamie 23 Dec); the server checks the same with MOCK_MIN_SECS. */
  const MOCK_MIN_SECS=window.__mockMinSecs!=null?window.__mockMinSecs:540;
- let p2Len=300;let pausedAt=0;const T_ALL=600,T_P1=300,left=()=>T_ALL-Math.floor(((pausedAt||Date.now())-t0)/1000),left0=()=>left()<=20;
+ let p2Len=300;let pausedAt=0,clockOn=false;const T_ALL=600,T_P1=300,left=()=>clockOn?T_ALL-Math.floor(((pausedAt||Date.now())-t0)/1000):T_ALL,left0=()=>left()<=20;
+ /* The 10 minutes start when the examiner starts speaking, not when the screen opens (Jaemi 29 Dec). */
+ /* Time up while the learner is talking: their answer ends at the next natural pause, then the examiner closes the test. */
+ window.__mockOver=()=>clockOn&&left()<=0;
+ const startClock=()=>{if(clockOn)return;clockOn=true;const d=Date.now()-t0;t0+=d;phaseT0+=d;window.__clockAt=Date.now()};
  const mset=()=>{if(pausedAt)return;pausedAt=Date.now();settingsSheet({mock:true,onClose:()=>{t0+=Date.now()-pausedAt;phaseT0+=Date.now()-pausedAt;pausedAt=0}})};window.__micHelp=mset;$('#mkset').onclick=mset;
  if($('#mkfs'))$('#mkfs').onclick=toggleFS;
  timer=setInterval(()=>{const el=$('#tm');if(!el){clearInterval(timer);return}const s=Math.max(0,left());el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');el.classList.toggle('low',s<=60);
   /* Past time: never cut the examiner off mid-sentence; wait for the line to end (up to 60 s over). */
-  if(!finished&&(left()<=-60||(left()<=-25&&!(vc&&vc.classList.contains('talk'))))){clearInterval(timer);done(false,'time')}
+  if(!finished&&(left()<=-60||(left()<=-25&&!(vc&&vc.classList.contains('talk'))&&!window.__srOn&&!busy))){clearInterval(timer);done(false,'time')}
   /* Long silence (Jamie 23 Dec, a 131 s gap): after 30 s with the mic ready and nothing said, the examiner repeats the question once, as a real examiner would. */
   if(!finished&&left()>20&&cur&&!cur.intro&&!cur.end&&!busy&&!mic.disabled&&!window.__srOn&&!(vc&&vc.classList.contains('talk'))&&window.__lastAct&&Date.now()-window.__lastAct>30000&&nudged!==i+'|'+lastQ){nudged=i+'|'+lastQ;const q=qFull(lastQ)||cur.q;if(q){window.__lastAct=Date.now();examinerSays('Take your time. '+q,null,true)}}},500);
  const mic=$('#mic'),out=$('#out');
@@ -1273,8 +1281,12 @@ function mockRun(){
  let lastQ='',lastQId='',askId='',askPending=false,nudged='';const QA=[];window.__QA=QA;const qSent=t=>{const m=String(t||'').match(/[^.?!]+\?/g);return m?m[m.length-1].trim():''};
  /* For a repeat request: the question sentence, with the sentence before it when the question alone says too little ("What can you tell me?"). */
  const qFull=t=>{const q=qSent(t);if(!q||q.split(/\s+/).length>=6)return q;const ss=String(t).match(/[^.?!]+[.?!]/g)||[];const k=ss.findIndex(x=>x.trim()===q);return k>0&&!/^(good|great|lovely|right|ok|i see|interesting|thank you|that|how|oh|wow|nice|really|fine)\b/i.test(ss[k-1].trim())?(ss[k-1].trim()+' '+q):q};
- let introDraft=false,exAsked=false,exAi=false,lastQAudio=null,rxN=0;
- const examinerSays=(txt,cb,keepQ,o)=>{if(finished||!$('#sub'))return;txt=dedupeSay(txt);window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */const ent={r:'e',p:cur&&cur.part||1,t:txt};hist.push(ent);const setQ=!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm));if(setQ){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;
+ let introDraft=false,exAsked=false,exAi=false,lastQAudio=null,rxN=0,ptT0=0;
+ /* The examiner keeps Trinity's time (Jaemi 29 Dec: long answers left no time for the other points). The Topic time left is
+    shared between the points still to come: once the current point has had its share, the examiner moves on to the next
+    point instead of asking a follow-up. Long answers are fine and never a fault: they just get fewer follow-ups. */
+ const ptOver=()=>{if(!cur||cur.part!==1||!ptT0)return false;const rest=plan.filter((x,n)=>n>i&&x.part===1&&x.pt&&!x.aiAsked).length;if(!rest)return false;const p1Left=T_P1*1000-30000-(Date.now()-t0);return Date.now()-ptT0>=Math.max(30000,p1Left/(rest+1))};
+ const examinerSays=(txt,cb,keepQ,o)=>{if(finished||!$('#sub'))return;if(window.__fillP){const fp=window.__fillP;window.__fillP=null;fp.then(()=>examinerSays(txt,cb,keepQ,o));return}if(window.__ackSaid){window.__ackSaid=false;const st=String(txt).replace(ACK_RE,'');if(st.trim())txt=st;else if(cb){setTimeout(cb,0);return}}txt=dedupeSay(txt);window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */if(o&&o.planned&&cur&&cur.pt)ptT0=Date.now();const ent={r:'e',p:cur&&cur.part||1,t:txt};hist.push(ent);const setQ=!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm));if(setQ){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;
   /* The line really said, recorded or live, is what the examiner remembers and what the report shows (Jamie 00:02). */
   const so={asked:exAsked,aiQ:exAi,...(o||{}),recent:hist.filter(h=>h.r==='e').slice(-5,-1).map(h=>h.t),topicStart:!!(cur&&cur.id==='t0'&&!cur.aiAsked),expect:setQ||!!(cur&&cur.q&&!cur.intro&&!cur.end&&!cur.warm),onSpoken:(said,how,urls,same)=>{if(said!==txt){ent.t=said;ent.meant=txt;if(setQ&&lastQ===txt)lastQ=said;const e=$('#sub');if(e)e.textContent=said}ent.how=how;
    if(setQ&&urls){const qs=(String(said).match(/[^.?!]+[.?!]+/g)||[]).map(x=>x.trim()).reverse().find(x=>/\?/.test(x)),qr=qs&&recorded(qs,w,PC);lastQAudio=qr?{text:qs,urls:qr}:{text:said,urls}}
@@ -1291,7 +1303,7 @@ function mockRun(){
   const onT=e=>{if(fired)return;if(e.detail){reveal();
    /* The learner never loses exam time to a slow examiner (Jamie 00:02): waiting beyond 2 s after their answer goes back on the clock. */
    if(window.__ansAt){const d=Date.now()-window.__ansAt-2000;window.__ansAt=0;if(d>0){t0+=d;phaseT0+=d;window.__timeBack=(window.__timeBack||0)+d}}arm(20000+txt.length*120)}};document.addEventListener('talk',onT);document.addEventListener('mocksilent',reveal,{once:true});setTimeout(reveal,2500);
-  const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC,so);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
+  const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;startClock();window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC,so);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});if(cur.note)out.innerHTML=ZH?'🪪 練習嚟㗎：<b>唔好</b>攞真身份證出嚟，揮下手就得。':'🪪 Practice only: <b>don\'t</b> show a real ID. Just wave at the screen.';return}
@@ -1327,6 +1339,14 @@ function mockRun(){
   else{const sid=cur&&cur.sub===pair[0].id&&!switchDue()?pair[0].id:(pair[1]||pair[0]).id;items=freshPick(subjectPool(sid),6).filter(x=>!plan.some(y=>y.q===x.q)&&!seenQ(x.q)).slice(0,2).map(x=>({part:2,q:x.q,plain:x.plain||undefined,sub:sid,id:sid+'-x'+(++extraN)}))}
   if(!items.length)return -1;plan.splice(at,0,...items);return at};
  const phaseNearEnd=part=>part===1?Date.now()-t0>=T_P1*1000-30000:left()<=30;
+ /* A slow examiner never leaves a long silence (Jaemi 29 Dec): if the next line isn't ready after about 2 s, the examiner says
+    a short recorded "Right." / "I see." in the same voice, the way a real examiner acknowledges an answer, and the real line
+    follows straight after (without a second acknowledgement). */
+ const ACKS=['Right.','I see.','OK.'];const ACK_RE=/^\s*(thank you( very much)?|thanks|ok(ay)?|right|i see|good|great|lovely|fine|alright|all right)\s*[.!,]+\s*/i;
+ const trackFill=(local,p)=>{if(local)return p;let settled=false;p.then(()=>{settled=true},()=>{settled=true});
+  setTimeout(()=>{if(settled||finished||!$('#mk'))return;const a=ACKS[(ALTN++)%ACKS.length],u=recUrls(a,w,PC);if(!u)return;window.__ackSaid=true;window.__fillers=(window.__fillers||0)+1;
+   (window.__voiceLog=window.__voiceLog||[]).push({turn:window.__exTurn,who:w,at:Date.now(),said:a,how:'ack',sameQ:true});hist.push({r:'e',p:cur&&cur.part||1,t:a});
+   window.__fillP=new Promise(res=>{let ok=false;const end=()=>{if(!ok){ok=true;res()}};playUrls(u,end,SAYGEN,()=>{end();return true});setTimeout(end,4000)})},window.__FILL_MS!=null?window.__FILL_MS:1900);return p};
  const aiTurn=(t,conf)=>{const part=cur.part;let j=nextQIdx();hist.push({r:'c',p:part,t});
   /* Part still has time but no planned question is left: add some first, so the AI always has a next question. */
   if(j<0&&!phaseNearEnd(part)&&!(part===2&&switchDue())){const at=plan.findIndex((x,n)=>n>i&&(x.part!==part||x.end||x.intro));const k=refill(part,at<0?plan.length:at);if(k>=0)j=k}
@@ -1334,8 +1354,8 @@ function mockRun(){
   /* A natural examiner (Jaemi, 23 Dec): after each planned question, one or two follow-ups on what the learner actually said
      (two after a long answer or in the follow-up style), then the next planned question. Not near the end of a part or subject. */
   const need=(fk==='fu'||norm(t).length>=12)?2:1;
-  const follow=!phaseNearEnd(part)&&!(part===2&&switchDue())&&norm(t).length>=4?fcount<need:false;
-  out.textContent='我聽到：'+t+'　…考官諗緊';
+  const cutAns=!!window.__cutAns;window.__cutAns=false;const follow=!phaseNearEnd(part)&&!(part===2&&switchDue())&&!cutAns&&!(part===1&&ptOver())&&norm(t).length>=4?fcount<need:false;
+  out.textContent=HIDE_HEARD()?'':(ZH?'我聽到：':'We heard: ')+t+(ZH?'　…考官諗緊':'  …examiner thinking');
   /* Every answer is saved BEFORE the examiner is asked (Jamie 26 Dec 16:35), so a failed request never loses it. */
   const entry={part,q:cur.q,t,n:norm(t).length,conf,hard:!!cur.plain,sub:cur.sub};log.push(entry);const askT=Date.now();
   /* The recorded line the examiner would say if live voice is late is loaded while the examiner service thinks (Jamie 00:02). */
@@ -1344,7 +1364,7 @@ function mockRun(){
   /* Free AI (26 Dec, Jaemi: free costs £0): a plain, on-topic answer to a planned move-on needs no AI. The examiner
      acknowledges and asks the next planned question; anything the code can't be sure about still goes to the AI. */
   const localTurn=MOCK_STATUS.tier!=='paid'&&follow===false&&j>=0&&plainAnswer(t,cur.q,[T.topic,sub,...hist.filter(h=>h.r==='c').slice(-3,-1).map(h=>h.t)].join(' '),(hist.filter(h=>h.r==='c').slice(-2,-1)[0]||{}).t);
-  (localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):inTime(postRetry('/examiner/turn',{course:'b1',ex:w,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t}),turnLeft(askT))).then(r=>{
+  trackFill(localTurn,(localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):inTime(postRetry('/examiner/turn',{course:'b1',ex:w,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t}),turnLeft(askT)))).then(r=>{
    aiFails=0;if(r.concern){concernStop();return}entry.ai=r.relevance;entry.issue=r.issue;exAsked=!!(r.asked_examiner||askedBack(t));
    /* Asking to repeat is not the learner's own question (Jamie 22 Dec). */
    if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
@@ -1404,7 +1424,7 @@ function mockRun(){
   if(cur.warm){hist.push({r:'c',p:1,t});examinerSays(SWEAR.test(t)?'Please keep your language polite in the exam.':askedBack(t)?"I'm very well, thank you.":pick(['Good, thank you.','Good to hear.','Fine, thank you.']),()=>{i++;setTimeout(step,300)});return}
   if(CONCERN.test(t)){concernStop();return}
   const nW=norm(t).length,repair=RE.rescue.test(S(t))&&nW<=10;
-  QA.push({at:Date.now(),id:lastQId||cur.id||'',part:cur.part,sub:cur.sub||'',q:lastQ||cur.q,a:t,kind:repair?'repair':'answer'});
+  QA.push({at:Date.now(),id:lastQId||cur.id||'',part:cur.part,sub:cur.sub||'',q:lastQ||cur.q,a:t,kind:repair?'repair':'answer',conf:+conf||0,alts:(alts||[]).slice(0,3).map(x=>String(x).slice(0,400))});
   /* "Sorry, could you say that again?" gets the same question again, word for word, on every path (Jamie 23 Dec). */
   if(repair&&!AI_OFF){const lq=qFull(lastQ)||qFull(cur.q);if(lq){hist.push({r:'c',p:cur.part,t});log.push({part:cur.part,rescue:true,hard:!!cur.plain});examinerSays('Of course. '+lq,()=>{busy=false;mic.disabled=false},true,{replay:lastQAudio});return}}
   if(!AI_OFF&&!cur.end){aiTurn(t,conf);return}
@@ -1418,7 +1438,7 @@ function mockRun(){
   log.push({part:cur.part,q:cur.q,t,n,conf,hard:!!cur.plain,sub:cur.sub});
   if(!cur.followOf&&Math.random()<F.follow){const f=pick(RE.past.test(S(t))&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);plan.splice(i+1,0,{part:cur.part,q:f,followOf:cur.q})}
   i++;setTimeout(step,400)};
- const cleanup=()=>{clearInterval(timer);document.removeEventListener('talk',onTalk);document.removeEventListener('mocksilent',onSilent);SAYGEN++;if(curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}unMock()};
+ const cleanup=()=>{clearInterval(timer);window.__mockOver=null;document.removeEventListener('talk',onTalk);document.removeEventListener('mocksilent',onSilent);SAYGEN++;if(curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}unMock()};
  const realN=()=>log.filter(x=>x.q&&x.t&&!x.remindNo&&!x.bad).length;
  /* Reload or close mid-mock (Jamie 26 Dec 19:59): the mock can't carry on, so it stops kindly. The answers so far stay on this
     device, the server is asked to give the attempt back ("reload"), and the next page load says what really happened. */
@@ -1433,12 +1453,14 @@ function mockRun(){
   if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
   /* AI dropped out midway (Jamie 22 Dec): no grade from half the evidence. Every answer is kept and shown, practice only. */
   if(AI&&AI_OFF)window.__aiDegraded=1;
-  /* A full exam = ran to time, at least 4 Topic points answered, and both Conversation subjects answered (2+ each).
-     Anything less is practice only: no grade, no award, never "ready to book" (Jamie 23 Dec). */
+  /* A full exam = both phases ran to time (Jaemi 29 Dec, Trinity: the examiner keeps the time and the candidate is never
+     penalised for long answers): the mock ran its 9+ minutes and both Conversation subjects got answers. The number of Topic
+     points covered is feedback, not a condition. Anything less is practice only: no overall result, never "ready to book"
+     (Jamie 23 Dec), but every phase with answers still gets its feedback. */
   const ansQA=QA.filter(x=>x.kind==='answer'&&x.id&&x.id!=='w'),ptItems=plan.filter(x=>x.pt),ptsDone=ptItems.filter(x=>ansQA.some(p=>p.id===x.id||p.id.startsWith(x.id+'.'))).length,needPts=Math.min(4,ptItems.length);
   const subN=pair.map(s=>ansQA.filter(p=>p.sub===s.id&&p.part===2).length);
-  const gaps=[];if(early)gaps.push(ZH?'提早結束':'ended early');if(secs<MOCK_MIN_SECS)gaps.push(ZH?`只做咗 ${Math.round(secs/60)} 分鐘（要最少 9 分鐘）`:`only ${Math.round(secs/60)} minutes (at least 9 needed)`);if(ptsDone<needPts)gaps.push(ZH?`Topic 只答咗 ${ptsDone}/${needPts} 個重點`:`only ${ptsDone} of ${needPts} Topic points answered`);pair.forEach((s,k)=>{if(subN[k]<2)gaps.push(ZH?`「${s.t}」答得太少`:`too few answers on ${s.t}`)});
-  const relOf=x=>{const e=log.find(l=>l.part===x.part&&l.t===x.a);return e?(e.ai||e.bad||''):''};const complete=!gaps.length,pairs=ansQA.map(x=>({id:x.id,part:x.part,sub:x.sub||'',q:x.q,a:x.a,rel:relOf(x)}));window.__mockQA={complete,gaps,pairs,ptsDone,subN};
+  const gaps=[];if(early)gaps.push(ZH?'提早結束':'ended early');if(secs<MOCK_MIN_SECS)gaps.push(ZH?`只做咗 ${Math.round(secs/60)} 分鐘（要最少 9 分鐘）`:`only ${Math.round(secs/60)} minutes (at least 9 needed)`);if(!subN.some(n=>n>0))gaps.push(ZH?'未去到 Conversation':'the Conversation wasn\'t reached');else pair.forEach((s,k)=>{if(subN[k]<1)gaps.push(ZH?`未去到「${s.t}」`:`${s.t} wasn't reached`)});
+  const relOf=x=>{const e=log.find(l=>l.part===x.part&&l.t===x.a);return e?(e.ai||e.bad||''):''};const complete=!gaps.length,pairs=ansQA.map(x=>({id:x.id,part:x.part,sub:x.sub||'',q:x.q,a:x.a,rel:relOf(x),conf:x.conf||0,alts:x.alts||[]}));window.__mockQA={complete,gaps,pairs,ptsDone,subN};
   if(AI&&!AI_OFF&&hist.some(h=>h.r==='c')){app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?(MOCK_STATUS.tier!=='paid'?'我哋檢查緊你嘅答案，好快…':'模擬考官睇緊你成個考試嘅表現，按 Trinity 準則評分，大約 10–20 秒…'):(MOCK_STATUS.tier!=='paid'?'We are checking your answers. This only takes a moment…':'The mock examiner is marking your whole exam against the Trinity criteria. This takes about 10–20 seconds…'))+'</div>';
    const body={course:'b1',lang:ZH?'zh-HK':'en',topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),early:!!early||why==='ended',history:hist,pairs,complete,incomplete_why:gaps.join('; '),secs,ended:early?'early':(why||'time'),typed:(window.__typedN||0)>0,silent_lines:window.__silentLines||0,reading:!!window.READING||(window.__silentLines||0)>0,point_ids:ptItems.map(x=>x.id),subject_ids:pair.map(p=>p.id),asked:{1:!!asked[1],2:!!asked[2]},points_done:ptsDone,points_total:ptItems.length},c={F,fk,pair,secs,early,why,log,asked,reminds,complete,gaps};
    /* Marking never falls back to the simple marker: keep the answers and offer "mark again" (no extra mock used). */
@@ -1605,11 +1627,15 @@ const repSave=(at,r,c,fl)=>{const L=(LS('reps')||[]).filter(x=>x&&x.at!==at);L.p
  for(let k=0;k<4;k++){try{localStorage.setItem('jb1_reps',JSON.stringify(L));return true}catch(e){L.shift()}}return false};
 const repGet=at=>(LS('reps')||[]).find(x=>x&&x.at===at);
 function repOpen(at){const x=repGet(+at);if(!x){location.hash='#history';return}aiReport(JSON.parse(JSON.stringify(x.r)),x.c,{at:x.at,...x.fl})}
+/* What speech recognition heard, shown only after the mock (Jaemi 29 Dec: it often mishears). Possible mishearings are never
+   marked as the learner's mistakes. */
+function heardCard(c){const ps=((c&&c.qa&&c.qa.pairs)||[]).filter(x=>x&&x.a);if(!ps.length)return'';
+ return `<div class="card"><details><summary><b>${ZH?'我哋聽到你講咩':'What we heard you say'}</b></summary><p class="mute" style="font-size:14px">${ZH?'呢啲係語音辨識聽到嘅字。如果有字唔啱，好可能係部機聽錯，唔係你講錯：我哋唔會將可能聽錯嘅字當係你嘅錯。':'These are the words speech recognition heard. If a word looks wrong, the browser may have misheard you: we never mark a possible mishearing as your mistake.'}</p>${ps.map(x=>`<p><span class="mute">Q: ${esc(x.q)}</span><br>${esc(x.a)}</p>`).join('')}</details></div>`}
 function aiReport(r,c,re){const r0=re?null:JSON.parse(JSON.stringify(r));const FULL=c.complete!==false&&r.complete!==false&&!r.incomplete;const CODE=r.source==='code';
  if(CODE)r.model_answers=courseModels(r,c);
  /* Safety net on top of the AI marker: answers that didn't answer the question can't pass. A report our code built
     already applied these checks and says each reason once (26 Dec), so they are not added twice. */
- if(!CODE){const BAD=/^(off_topic|nonsense|rude|violent|repeated|no_answer)$/;[['topic',1],['conversation',2]].forEach(([ph,n])=>{const a=(c.log||[]).filter(x=>x.part===n&&(x.ai||x.bad));const okN=a.filter(x=>!BAD.test(x.ai||x.bad||'')).length;if(okN<2&&r[ph].grade!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 呢部分答到問題嘅答案太少，所以係 D。';return}if(!a.length)return;const share=a.filter(x=>BAD.test(x.ai||x.bad||'')).length/a.length;
+ if(!CODE){const BAD=/^(off_topic|nonsense|rude|violent|repeated|no_answer)$/;[['topic',1],['conversation',2]].forEach(([ph,n])=>{const a=(c.log||[]).filter(x=>x.part===n&&(x.ai||x.bad));const okN=a.filter(x=>!BAD.test(x.ai||x.bad||'')).length;if(!FULL&&okN<2)return;if(okN<2&&r[ph].grade!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 呢部分答到問題嘅答案太少，所以係 D。';return}if(!a.length)return;const share=a.filter(x=>BAD.test(x.ai||x.bad||'')).length/a.length;
   const g=r[ph].grade;if(share>=.5&&g!=='D'){r[ph].grade='D';r[ph].why_zh=(r[ph].why_zh||'')+' 好多答案都冇答到考官嘅問題，所以呢部分係 D。'}else if(share>=1/3&&(g==='A'||g==='B')){r[ph].grade='C';r[ph].why_zh=(r[ph].why_zh||'')+' 有幾個答案冇答到問題，所以最多係 C。'}});
  /* No question to the examiner in a phase: that phase can't be A or B (Trinity asks for one per phase at Grade 5). */
  [['topic',1],['conversation',2]].forEach(([ph,n])=>{if(c.asked&&!c.asked[n]&&(r[ph].grade==='A'||r[ph].grade==='B')){r[ph].grade='C'}
@@ -1629,15 +1655,21 @@ function aiReport(r,c,re){const r0=re?null:JSON.parse(JSON.stringify(r));const F
  const twoReady=!re&&!CODE&&FULL&&P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready'&&m.typed===false&&!m.silent&&!m.reading);
  const gc=g=>g==='A'||g==='B'?'var(--good)':g==='C'?'var(--mid)':'var(--bad)';
  const FL=ZH?{CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'}:{CS:'communication',G:'grammar',L:'vocabulary',P:'pronunciation'};
- const ph=(n,p)=>`<div class="card"><h2>${n}${FULL&&!CODE?`：<span style="color:${gc(p.grade)}">${p.grade}</span>`:''}</h2><p>${esc(p.why_zh)}</p>${p.flags.length?`<p class="mute">${ZH?'要改善：':'To work on: '}${p.flags.map(f=>FL[f]||f).join(ZH?'、':', ')}</p>`:''}</div>`;
+ /* Every phase the learner really did gets its feedback (Jaemi 29 Dec: "finished parts always get something"). In an unfinished
+    mock a phase with at least 2 real answers also shows a practice band from the mock examiner (never a Trinity grade, no
+    overall result); a phase with fewer answers gets feedback only, and a phase not reached says so plainly. */
+ const realIn=n=>(c.log||[]).filter(x=>x.part===n&&x.q&&x.t&&!x.bad&&!/^(off_topic|nonsense|rude|violent|repeated|no_answer)$/.test(x.ai||'')).length;
+ const bandOK=n=>!FULL&&!CODE&&realIn(n)>=2;
+ const ph=(n,p,k)=>!(c.log||[]).some(x=>x.part===k&&x.q&&x.t)?`<div class="card"><h2>${n}</h2><p class="mute">${ZH?'今次未去到呢部分，所以冇回饋。':'You didn\'t reach this part this time, so there\'s no feedback on it.'}</p></div>`:`<div class="card"><h2>${n}${FULL&&!CODE?`：<span style="color:${gc(p.grade)}">${p.grade}</span>`:bandOK(k)?`<span class="mute" style="font-size:15px;font-weight:400"> · ${ZH?'練習等級':'Practice band'} </span><span style="color:${gc(p.grade)}">${p.grade}</span>`:''}</h2>${bandOK(k)?`<p class="mute" style="font-size:14px">${ZH?'呢部分嘅練習等級，由模擬考官按你講過嘅嘢評，唔係 Trinity 成績。':'A practice band for this part from the mock examiner, based on what you said. It is not a Trinity grade.'}</p>`:''}<p>${esc(p.why_zh)}</p>${p.flags.length?`<p class="mute">${ZH?'要改善：':'To work on: '}${p.flags.map(f=>FL[f]||f).join(ZH?'、':', ')}</p>`:''}</div>`;
  const lessonT=id=>{const l=LESSONS.find(x=>x.id===id);return id==='topic'?(ZH?'準備你嘅 Topic':'Prepare your Topic'):l?l.t:''};
  const top=FULL&&CODE?`<div class="verdict">📝 ${ZH?'練習回饋':'Practice feedback'}</div><p class="mute" style="font-size:15px">${ZH?'呢個係練習回饋，唔係正式考試結果，亦唔保證你會合格。真試成績由 Trinity 考官決定。':'This is practice feedback, not an official exam result, and it does not guarantee a pass. Your real grade is decided by the Trinity examiner.'}</p>`
   :FULL?`<div class="verdict" style="color:${V[1]}">${V[0]}</div><p style="margin:8px 0"><span class="score">${r.topic.grade} ${r.conversation.grade}</span> → ${ZH?'預計':'predicted'} <b>${ZH?AWARD_ZH[aw]:aw}</b></p><p class="mute" style="font-size:15px">${ZH?'呢個係練習用嘅評估，由我哋自己評分，唔係正式考試結果，亦唔保證你會合格。真試成績由 Trinity 考官決定。':'This is practice feedback from our own marking. It is not an official exam result and does not guarantee a pass. Your real grade is decided by the Trinity examiner.'}</p>${verdict==='typed'?`<p class="mute">${ZH?'呢個成績只係睇你打嘅內容。打字唔會測你講嘢、發音同流暢度，所以我哋唔會話你可以報考。想知自己準備好未，請用咪做一次講嘅模擬試。':'This grade is for the content of your typed answers only. Typing does not test your speaking, pronunciation or fluency, so we never say you are ready to book from a typed mock. To check readiness, do a spoken mock with your microphone.'}</p>`:verdict==='near'?`<p class="mute">${ZH?'「可以報考」係我哋自己定嘅較高目標，唔係 Trinity 嘅合格線：兩部分都要 C 或以上、預計 Merit 或 Distinction，而且考官嘅聲音要正常播放。Trinity 嘅 Pass 已經係合格（例如 CC 或 CD）。':'“Ready to book” is our own higher target, not Trinity\'s pass mark: both parts C or above, a predicted Merit or Distinction, and the examiner\'s voice working. A Trinity Pass (for example CC or CD) is already a pass.'}${READ?(ZH?(SIL?` 今次有 ${SIL} 條問題冇聲，所以呢次係閱讀練習，未測到你聽唔聽得明。`:' 今次係閱讀練習，未測到你聽唔聽得明。'):(SIL?` This time ${SIL} ${SIL===1?'question':'questions'} had no sound, so this was reading practice and your listening wasn\'t tested.`:' This was reading practice, so your listening wasn\'t tested.')):''}</p>`:''}`
-  :`<div class="verdict">📝 ${ZH?'練習回饋（唔係完整模擬試，冇成績）':'Practice feedback (not a full mock, no grade)'}</div><p>${ZH?'今次未做完一個完整考試（'+esc((c.gaps||[]).join('、'))+'），所以<b>唔俾 A–D、唔估成績，亦唔話你可唔可以報考</b>。下面係你講過嘅嘢嘅練習回饋。':'This was not a full exam ('+esc((c.gaps||[]).join('; '))+'), so there is <b>no A–D grade, no predicted result and no advice on booking</b>. Below is practice feedback on what you said.'}</p>`;
+  :`<div class="verdict">📝 ${ZH?'練習回饋':'Practice feedback'}</div><p>${ZH?'今次未做完成個考試（'+esc((c.gaps||[]).join('、'))+'），所以<b>冇整體成績，亦唔話你可唔可以報考</b>。你做咗嘅部分，下面都有回饋'+(CODE?'':'同練習等級')+'。':'This wasn\'t a full exam ('+esc((c.gaps||[]).join('; '))+'), so there is <b>no overall result and no advice on booking</b>. Every part you did has its feedback below'+(CODE?'':', with a practice band')+'.'}</p>`;
  app.innerHTML=`<h1>${ZH?'模擬試結果':'Mock exam results'}</h1>
  <div class="card">${top}<p>${esc(r.summary_zh)}</p>
  <p class="mute" style="font-size:15px">${CODE?(ZH?'按我哋對你答案嘅檢查':'From our checks of your answers'):(ZH?'模擬考官按 Trinity 準則評分（練習評估，唔係官方成績）':'Marked by the mock examiner against Trinity\'s criteria (practice feedback, not an official result)')} · ${c.F.n} · Topic + ${c.pair.map(p=>esc(p.t)).join(' + ')} · ${ZH?`${Math.floor(c.secs/60)} 分 ${c.secs%60} 秒`:`${Math.floor(c.secs/60)} min ${c.secs%60} sec`}${c.why==='ended'?(ZH?' · 考官終止咗考試':' · The examiner ended the exam'):c.early?(ZH?' · 提早結束':' · Ended early'):''}</p></div>
- ${ph('Part 1 · Topic',r.topic)}${ph('Part 2 · Conversation',r.conversation)}
+ ${ph('Part 1 · Topic',r.topic,1)}${ph('Part 2 · Conversation',r.conversation,2)}
+ ${heardCard(c)}
  ${r.corrections.length?`<div class="card"><h2>${ZH?'你講錯咗咩、點講先啱':'What to correct, and how to say it'}</h2>${r.corrections.map(x=>`<div class="fb"><span class="mute">${ZH?'你講：':'You said: '}</span>${esc(x.said)}<br><span class="mute">${ZH?'應該：':'Better: '}</span><b>${esc(x.better)}</b><br>${esc(x.why_zh)}</div>`).join('')}</div>`:''}
  ${r.fixes.length?`<div class="card"><h2>${ZH?'最重要改善位（跟次序練）':'What to work on first (in this order)'}</h2>${r.fixes.map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${esc(f.title_zh)}</b><br>${esc(f.how_zh)}<br>${lessonT(f.lesson)?`<a href="#${f.lesson}">${ZH?'去練：':'Practise: '}${esc(lessonT(f.lesson))} →</a>`:''}</div>`).join('')}</div>`:''}
  ${r.model_answers.length?`<div class="card"><h2>${ZH?'高分答案示範':'Model answers'}</h2>${CODE?`<p class="mute">${ZH?'嚟自課程嘅示範答案（只係例子，請用你自己嘅事實）':'Model answers from the course (examples only: use your own facts)'}</p>`:''}${r.model_answers.map(m=>`<p><span class="mute">Q: ${esc(m.question)}</span><br><b>${esc(m.answer)}</b>${m.extra?`<br><span class="mute">${ZH?'可以加多句（只係例子，啱你先用）：':'You could add (an example only, use it if it is true for you):'}</span> ${esc(m.extra)}`:''}</p>`).join('')}</div>`:''}
