@@ -131,7 +131,7 @@ body.fs .jx-top{display:none!important}
 .howrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 -4px}.howrow button{min-height:38px;padding:4px 12px;font-size:14px;border-radius:99px;flex:0 0 auto}.howrow .howsay{margin-left:auto}.howrow button:disabled{opacity:.4}
 .fb{border-left:5px solid var(--acc);padding:12px 14px;background:var(--soft);border-radius:12px;margin-top:12px;animation:fd .2s ease-out}
 .fb.good{border-color:var(--good);background:var(--mintb)}.fb.bad{border-color:var(--bad);background:#FDF1F1}
-.steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:var(--soft2)}.steps i.on{background:var(--navy)}.steps i.done{background:var(--edu)}
+.steps{display:flex;gap:6px;margin:10px 0}.steps i{flex:1;height:8px;border-radius:4px;background:var(--soft2)}.steps i.on{background:var(--navy)}.stepcap{margin:-4px 0 8px;font-size:14px;color:var(--mute,#5b6475)}.steps i.done{background:var(--edu)}
 .tag{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;line-height:1.4;padding:3px 10px;border-radius:99px;background:var(--soft2);color:var(--navy);white-space:nowrap}
 .list a>span:first-child{min-width:0;flex:1 1 auto}.list a .st{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}.list a .st .tag,.list a>.tag{min-width:92px;flex:0 0 auto}
 .sgo .heard:empty,.sgo #res:empty{display:none}.sgo>.row:last-of-type{margin-bottom:0}.sbox{display:block;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0;background:#fff}.sbox>.sh:first-child,.sbox summary .sh{margin-top:0}.sbox.sq{background:var(--soft2);border-color:transparent}.sbox.sgo{border:2px solid var(--mint)}.sbs{margin:-4px 0 10px}
@@ -642,6 +642,9 @@ function oldTick(r){return !!(r&&r.v!==2&&(r.passed===true||r.full>=70||r.best>=
 /* Learners who grew up in the UK (Jamie 26 Dec 02:46): items with uk:{...} swap to a question that fits them, same grammar. */
 const UKB=()=>!!LS('ukb');
 const ukItem=it=>it&&it.uk&&UKB()?{...it,...it.uk,_ukAlt:true}:it;
+/* The three bars are the three steps of THIS lesson, not the course or the day (Jaemi 29 Dec): say so under them. */
+const STEPN=()=>ZH?['答考官問題','問考官','講你自己嘅答案']:['Answer the examiner','Ask the examiner','Your own answers'];
+const stepCap=st=>st>3?(ZH?'呢課 3 個步驟全部做完':'This lesson: all 3 steps done'):(ZH?`呢課：第 ${st} 步（共 3 步）· ${STEPN()[st-1]}`:`This lesson: step ${st} of 3 · ${STEPN()[st-1]}`);
 const ukView=L=>({...L,qa:(L.qa||[]).map(ukItem),ask:(L.ask||[]).map(ukItem),own:(L.own||[]).map(ukItem)});
 const UK_AWAY=/\b(your (home )?country|home country|where you come from|back home|since you (came|moved|arrived)|when you arrived|arrived in the UK|reminds you of home|British friend|British festival|from people in your)\b/i;
 const ukSwap=it=>it&&it.uk?`<p class="ukrow" data-stay><button class="lnk ukx" type="button">${it._ukAlt?(ZH?'用返原本嘅問題':'Use the original question'):(ZH?'喺英國長大？換一條啱你嘅問題':'Grew up in the UK? Use a question that fits you')}</button></p>`:'';
@@ -809,7 +812,7 @@ function lesson(L){
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
-  <div class="steps">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div><div class="howrow"><button class="sec lback" type="button" ${atStart()?'disabled':''}>‹ 上一題</button><button class="sec lset" type="button">⚙️ 咪同設定</button><button class="sec howsay" type="button">🙋 點用英文講？</button>${helpItem()?`<button class="sec helpme" type="button">🆘 ${ZH?'幫我答呢題':'Help me answer this'}</button>`:''}${(window.POOL||{})[L.id]?`<button class="sec qbank" type="button">📋 ${ZH?'全部考試問題':'All exam questions'}</button>`:''}</div>`;
+  <div class="steps" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div><p class="stepcap">${stepCap(stage)}</p><div class="howrow"><button class="sec lback" type="button" ${atStart()?'disabled':''}>‹ 上一題</button><button class="sec lset" type="button">⚙️ 咪同設定</button><button class="sec howsay" type="button">🙋 點用英文講？</button>${helpItem()?`<button class="sec helpme" type="button">🆘 ${ZH?'幫我答呢題':'Help me answer this'}</button>`:''}${(window.POOL||{})[L.id]?`<button class="sec qbank" type="button">📋 ${ZH?'全部考試問題':'All exam questions'}</button>`:''}</div>`;
  /* "How do I say this in English?" helper (Jaemi 21 Dec): signed-in learners, server-capped (Jaemi Pay /lesson/help, Haiku, cached).
     On any limit or error it falls back to this lesson's own patterns. */
  window.__micHelp=()=>settingsSheet();
@@ -994,12 +997,12 @@ function lesson(L){
    $('#pm').onclick=()=>say(it.model,other(w));const a=$('#again');if(a)a.onclick=()=>{autoMic=true;own()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
    J.onAi=r=>{if(r==='ok')paint('ok');else results[k]=Math.min(results[k]||0,40)};paint(v0)},'🎤 再答一次');
  }
- function finish(){
+ function finish(){stage=4;
   const vals=Object.values(results),avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
   if(P.last&&P.last.id===L.id)P.last=null;const rec=lessonApply(P.lessons[L.id],lessonKeys(L),results,Date.now());rec.resume=null; /* null, not delete: the synced copy merges fields, so a deleted key would come back */P.lessons[L.id]=rec;saveP();
   /* What is left comes from the saved record, never from this run: a question with a score is done, so skips in a revisit cost nothing (Jamie 24 Dec 09:01). */
   const complete=rec.complete,best=rec.best,left=rec.skipped||[],n=left.length,skippedNow=skipped.length;
-  const i=LESSONS.indexOf(L),nx=LESSONS[i+1],viewed=avg===null&&skippedNow>0;
+  const i=LESSONS.findIndex(x=>x.id===L.id),nx=i>=0?LESSONS[i+1]:null,viewed=avg===null&&skippedNow>0;
   const tag=rec.passed?`<span class="tag g">${ZH?'過關':'Passed'}</span>`:!complete?`<span class="tag p">${ZH?'未完成':'Not fully completed'}</span>`:`<span class="tag y">${ZH?'再練多次':'Practise again'}</span>`;
   const msg=n?(viewed?jam(ZH?`你已經睇完成課，仲有 <b>${n} 條要開口講</b>。聽同睇係好開始！方便嘅時候返嚟講埋，開口講先記得牢。`:`You've looked through the whole lesson, and <b>${n} speaking question${n>1?'s':''}</b> ${n>1?'are':'is'} still to do. Listening is a good start. Come back when you can and say them out loud: speaking is what makes it stick.`)
      :jam(ZH?`呢課仲有 <b>${n} 題未開口講</b>。冇問題，可能你頭先唔方便。不過記住：<b>唔練習係學唔識㗎</b>，考試嗰陣會講唔出。方便嘅時候返嚟講埋佢，好快咋！`:`This lesson still has <b>${n} question${n>1?'s':''}</b> to say out loud. That's fine if now wasn't a good time, but practice is what makes it work: in the exam you need the words ready. Come back and say ${n>1?'them':'it'} when you can. It won't take long.`))+(canMic()?`<div class="row"><button id="redo">${ZH?`而家講埋嗰 ${n} 題 ▶`:`Say the ${n} question${n>1?'s':''} now ▶`}</button></div>`:'')
@@ -1218,7 +1221,10 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
 const VOICE_NEED=2500;
 let AI_STATE=null,MOCK_STATUS={};
 const HARD_AI=/^(free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached|daily_limit|monthly_limit|sign_in)$/;
-const postRetry=(path,body,n=2)=>JaemiPay.post(path,body).catch(e=>{if(n>1&&!HARD_AI.test(e&&e.code||'')&&!(e&&e.code==='ai_refusal'))return new Promise(r=>setTimeout(r,900)).then(()=>postRetry(path,body,n-1));throw e});
+const inTime=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj({code:'slow'}),Math.max(0,ms)))]),
+ /* Hard limit (Jaemi 29 Dec, "very long thinking time"): from the learner's last word to the examiner's next line being chosen is
+    at most TURN_MS. A slow examiner service never holds the learner: the examiner goes on in the same voice, and a late answer is ignored. */
+ turnLeft=t0=>(window.__TURN_MS||4000)-(Date.now()-t0),postRetry=(path,body,n=2)=>JaemiPay.post(path,body).catch(e=>{if(n>1&&!HARD_AI.test(e&&e.code||'')&&!(e&&e.code==='ai_refusal'))return new Promise(r=>setTimeout(r,900)).then(()=>postRetry(path,body,n-1));throw e});
 const endPass=()=>{try{window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.end&&JaemiPay.mock.end()}catch(e){}};
 /* Leaving before any report: closes the pass, and with 3 turns or fewer the server gives the mock back. */
 const cancelPass=why=>{try{if(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.cancel)return JaemiPay.mock.cancel('b1',why);endPass()}catch(e){}};
@@ -1372,7 +1378,7 @@ function mockRun(){
   /* Free AI (26 Dec, Jaemi: free costs £0): a plain, on-topic answer to a planned move-on needs no AI. The examiner
      acknowledges and asks the next planned question; anything the code can't be sure about still goes to the AI. */
   const localTurn=MOCK_STATUS.tier!=='paid'&&follow===false&&j>=0&&plainAnswer(t,cur.q,[T.topic,sub,...hist.filter(h=>h.r==='c').slice(-3,-1).map(h=>h.t)].join(' '),(hist.filter(h=>h.r==='c').slice(-2,-1)[0]||{}).t);
-  (localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):postRetry('/examiner/turn',{course:'b1',ex:w,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t})).then(r=>{
+  (localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):inTime(postRetry('/examiner/turn',{course:'b1',ex:w,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t}),turnLeft(askT))).then(r=>{
    aiFails=0;if(r.concern){concernStop();return}entry.ai=r.relevance;entry.issue=r.issue;exAsked=!!(r.asked_examiner||askedBack(t));
    /* Asking to repeat is not the learner's own question (Jamie 22 Dec). */
    if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
@@ -1412,14 +1418,14 @@ function mockRun(){
    /* Our own failure is never the learner's (Jamie 26 Dec 16:35): no "I didn't catch that". The answer stays saved, the
       examiner asks once more quietly, then goes on with the next planned question in the same voice. The time the retries
       took is given back to the clock. Only when nothing can go on does the mock stop, answers kept, attempt given back. */
-   aiFails++;if(aiFails>=3||finished){busy=false;finished||done(true,'service');return}
+   if(c!=='slow')aiFails++;if(aiFails>=3||finished){busy=false;finished||done(true,'service');return}
    const back=()=>{}; /* waiting time is given back once, when the examiner starts speaking */
    /* Go on as after any answer: the next planned question, or close this part/subject; time up = the closing line. */
    const moveOn=say=>{if(left()<=0){examinerSays("Thank you. That's the end of the test.",()=>done(false,'time'));return}fcount=0;
     if(j<0){askId='';askPending=false;examinerSays(String(say||'').replace(/[^.?!]*\?/g,'').trim()||'Thank you.',()=>{i=plan.findIndex((x,n)=>n>i&&(x.end||(x.intro&&x.part===part)));if(i<0)i=plan.length;step()});return}
     say=String(say||'').trim();if(!say.includes(plan[j].q))say=(say.replace(/[^.?!]*\?/g,'').trim()+' '+plan[j].q).trim();
     askId=plan[j].id||'';askPending=true;i=j;cur=plan[i];cur.aiAsked=true;examinerSays(say,()=>{busy=false;step()},false,{planned:true})};
-   new Promise(r=>setTimeout(r,1500)).then(()=>finished?Promise.reject({code:'gone'}):postRetry('/examiner/turn',{course:'b1',ex:w,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow:false,history:hist.slice(0,-1),said:t},1)).then(r=>{
+   (turnLeft(askT)<1500?Promise.reject({code:'slow'}):inTime(new Promise(r=>setTimeout(r,300)).then(()=>finished?Promise.reject({code:'gone'}):postRetry('/examiner/turn',{course:'b1',ex:w,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow:false,history:hist.slice(0,-1),said:t},1)),turnLeft(askT))).then(r=>{
     if(finished)return;back();aiFails=0;if(r.concern){concernStop();return}entry.ai=r.relevance;entry.issue=r.issue;
     if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
     moveOn(r.action==='end_exam'||r.action==='end_phase'?'':r.say)
