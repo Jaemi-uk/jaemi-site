@@ -456,7 +456,9 @@ const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,
   const gr=o.createRadialGradient(jw/2,0,jw*.18,jw/2,0,jw*.5);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=gr;o.fillRect(0,0,jw,jh);o.globalCompositeOperation='source-over';
   c.drawImage(off,lx0,ly+d);c.restore()}};
 window.__MOUTH=MOUTH;const ANIM=()=>window.CARTOON&&CARTOON.on?CARTOON:MOUTH;
-function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');who=who||'f';SAYGEN++;
+function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');
+ /* A gap or a placeholder is never read aloud (Jaemi 29 Dec 22:15: "underscore underscore"). */
+ if(/_{2,}|\[[^\]]*\]|＿/.test(txt)){cb&&setTimeout(cb,0);return}who=who||'f';SAYGEN++;
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
  const urls=audioPieces(txt,who);
  const st=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true})),en=()=>{document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
@@ -805,18 +807,27 @@ function lesson(L){
  /* "Help me answer this" (Jamie 14:11): one tap, sends the current question and the learner's last attempt; keeps their facts.
     Without sign-in, a limit or an error, it shows this question's own pattern and example instead. */
  const helpItem=()=>{if(queue===null&&stage===1&&L.teach&&idx===0&&!taught&&!skipTeach)return null;const it=stage===1?L.qa[idx]:stage===3?L.own[idx]:null;return it&&it.q?it:null};
- async function helpMe(){const it=helpItem();if(!it)return;const tried=String(window.__lastHeard||'').slice(0,300);const sh=document.createElement('div');sh.className='sheet';
-  const ex=it.model||(it.choices&&it.choices[it.choices.length-1]&&it.choices[it.choices.length-1].en)||'';
-  const local=msg=>`${msg?`<div class="fb">${msg}</div>`:''}${it.pat?`<div class="mute" style="margin-top:8px">${ZH?'句式：':'Pattern:'}</div><p class="en pat">${esc(it.pat)}</p>`:''}${ex?`<div class="mute" style="margin-top:8px">${ZH?'答案例子（換成你自己嘅資料）：':'Example answer (change it to your own facts):'}</div><p class="en">${esc(ex)}</p>`:''}`;
-  sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="${ZH?'幫我答呢題':'Help me answer this'}"><h3 style="margin-top:0">🆘 ${ZH?'幫我答呢題':'Help me answer this'}</h3><p class="en">“${esc(it.q)}”</p>${tried?`<p class="mute">${ZH?'你上次講：':'You said:'} <b>${esc(tried)}</b></p>`:''}<div id="hmres"><p class="mute">${ZH?'諗緊…':'Thinking…'}</p></div><div class="row" data-stay><button class="sec" id="hmx">${ZH?'關閉':'Close'}</button></div></div>`;
+ /* "Help me answer this" (Jaemi 29 Dec 22:15): complete spoken answers the learner can say straight away, never a gap.
+    Built from this question's own checked answers (no AI call): 2-3 full answers with their meaning and a Listen button,
+    the part to change highlighted with a few swaps, one short explanation, a line for someone without that experience
+    where the lesson has one, then "Now say yours". */
+ function helpMe(){const it=helpItem();if(!it)return;const sh=document.createElement('div');sh.className='sheet';
+  const clean=t=>String(t||'').replace(/[{}]/g,'').trim(),ok=t=>t&&!/_{2,}|\[[^\]]*\]|＿/.test(t);
+  let A=((it.choices&&it.choices.length?it.choices:it.samples)||[]).filter(c=>ok(clean(c.en))).map(c=>({en:clean(c.en),zh:c.zh||'',lv:c.lv||1,h:!!c.honest}));
+  if(!A.length&&ok(clean(it.model)))A=[{en:clean(it.model),zh:it.modelzh||it.mzh||'',lv:1}];
+  const main=A.filter(x=>!x.h&&x.lv<3).slice(0,2),extra=A.find(x=>x.h)||A.find(x=>x.lv>=3&&!main.includes(x))||A.find(x=>!main.includes(x));const show=[...main,...(extra?[extra]:[])].slice(0,3);
+  const hl=it.build&&it.build.t&&it.build.def?esc(it.build.t).replace(/\{(\w+)\}/g,(m,k)=>`<mark>${esc((it.build.def[k]||'').trim())}</mark>`):'';
+  const swaps=(it.slots||[]).filter(sl=>sl.w&&sl.w.length).slice(0,2).map(sl=>`<p class="mute" style="margin:6px 0 0;font-size:15px">${esc(ZH?(sl.zh||sl.en||''):(sl.en||sl.zh||''))}：${sl.w.slice(0,4).map(w=>`<b class="en">${esc((sl.pre||'')+w[0])}</b>${ZH&&w[1]?` <span class="mute">（${esc(w[1])}）</span>`:''}`).join(' · ')}</p>`).join('');
+  const tip=ZH?(it.tip||''):(it.tip_en||'');
+  sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="${ZH?'幫我答呢題':'Help me answer this'}"><h3 style="margin-top:0">🆘 ${ZH?'幫我答呢題':'Help me answer this'}</h3><p class="en">“${esc(it.q)}”</p>
+   <div class="mute">${ZH?'你可以咁講（揀一句，換成你自己嘅資料）：':'You could say (pick one and change it to your own facts):'}</div>
+   ${show.map((x,n)=>`<div class="fb" style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div>${x.h?`<span class="lv lvh">${ZH?'唔啱你？咁答':"Doesn't fit you?"}</span>`:''}<p class="en" style="margin:0;font-size:18px">${esc(x.en)}</p>${ZH&&x.zh?`<p class="zh mute" style="margin:2px 0 0">${esc(x.zh)}</p>`:''}</div><button class="sec hmplay" data-n="${n}" type="button" aria-label="${ZH?'聽':'Listen'}">🔊</button></div>`).join('')}
+   ${hl?`<div class="mute" style="margin-top:10px">${ZH?'要換嘅部分：':'The part to change:'}</div><p class="en" style="margin:2px 0">${hl}</p>${swaps}`:''}
+   ${tip?`<p class="mute" style="margin-top:10px;font-size:15px">${tip}</p>`:''}
+   <div class="row" data-stay><button id="hmtry" type="button">🎤 ${ZH?'而家講你自己嘅答案':'Now say yours'}</button><button class="sec" id="hmx" type="button">${ZH?'關閉':'Close'}</button></div></div>`;
   document.body.appendChild(sh);const close=()=>{sh.remove();removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc_);sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector('#hmx').onclick=close;
-  const out=sh.querySelector('#hmres');
-  try{if(!window.JaemiPay||!(await JaemiPay.signedIn())){out.innerHTML=local('');return}
-   const r=await JaemiPay.post('/lesson/help',{course:'b1',lesson:L.id,q:String(it.q).slice(0,200),tried,lang:LANG});
-   if(!r||r.refuse||!r.en){out.innerHTML=local(ZH?'用下面嘅句式，講你自己真實嘅資料。':'Use the pattern below with your own true facts.');return}
-   const en=r.en;out.innerHTML=`<div class="mute">${ZH?'你可以咁講：':'You could say:'}</div><p class="en" style="color:var(--blue);font-size:19px">${esc(en)}</p>${ZH&&r.zh?`<p class="zh">意思：${esc(r.zh)}</p>`:''}${r.tip?`<div class="fb">${esc(r.tip)}</div>`:''}${r.pattern?`<p class="en pat">${esc(r.pattern)}</p>`:''}<div class="row" data-stay><button class="sec" id="hmplay">🔊 ${ZH?'聽':'Listen'}</button><button id="hmtry">🎤 ${ZH?'返去試下答':'Go back and answer'}</button></div>`;
-   sh.querySelector('#hmplay').onclick=()=>say(en,exWho());sh.querySelector('#hmtry').onclick=()=>{close();const m=$('#mic')||$('#again');if(m)m.click()};
-  }catch(e){out.innerHTML=local(ZH?'而家用唔到即時幫手，用下面嘅句式同例子先。':'Instant help isn\'t available just now. Use the pattern and example below.')}}
+  sh.querySelectorAll('.hmplay').forEach(b=>b.onclick=()=>say(show[+b.dataset.n].en,exWho()));
+  sh.querySelector('#hmtry').onclick=()=>{close();const m=$('#mic')||$('#again');if(m)m.click()}}
  app.onclick=e=>{if(e.target.closest('.helpme'))helpMe();else if(e.target.closest('.qbank'))bankSheet(L.id);else if(e.target.closest('.howsay'))helpSheet();else if(e.target.closest('.lset'))settingsSheet();else if(e.target.closest('.lback'))back()};
  function helpSheet(){const sh=document.createElement('div');sh.className='sheet';
   const pats=[...new Set([...L.qa,...(L.own||[])].map(x=>x.pat).filter(Boolean))];
@@ -830,6 +841,7 @@ function lesson(L){
   sh.querySelector('#hgo').onclick=async()=>{const ask=sh.querySelector('#hq').value.trim();if(!ask)return;const go=sh.querySelector('#hgo');go.disabled=true;out.innerHTML='<p class="mute">諗緊…</p>';
    try{if(!window.JaemiPay||!(await JaemiPay.signedIn())){out.innerHTML=fallback(`呢個幫手要先登入 Jaemi Member。<a href="${esc(window.JaemiPay?JaemiPay.signInURL():'/member/')}">登入</a>`);return}
     const r=await JaemiPay.post('/lesson/help',{course:'b1',lesson:L.id,ask,lang:LANG});
+    const gap=t=>/_{2,}|\[[^\]]*\]|＿/.test(String(t||''));if(r&&r.pattern&&(gap(r.en)||String(r.pattern).trim().toLowerCase()===String(r.en||'').trim().toLowerCase()))r.pattern='';if(r&&gap(r.tip))r.tip='';if(r&&gap(r.en))r.en='';
     if(!r||r.refuse||!r.en){out.innerHTML=fallback('我只可以幫你講同今課有關嘅英文，或者答今課嘅問題。');return}
     out.innerHTML=`<p class="en" style="color:var(--blue)">${esc(r.en)}</p>${ZH&&r.zh?`<p class="zh">意思：${esc(r.zh)}</p>`:''}${r.pattern?`<p class="en pat">${esc(r.pattern)}</p>`:''}${r.tip?`<div class="fb">${esc(r.tip)}</div>`:''}
      <div class="row" data-stay><button class="sec" id="hplay">🔊 聽</button><button class="mic" id="hmic">🎤 試下講</button></div><div class="heard" id="hout"></div><div id="hsc"></div>`;

@@ -34,6 +34,7 @@ const SYSTEM = `You help adult learners preparing for the Trinity GESE Grade 5 (
 The learner writes what they want to say in the exam, in any language, or asks how to say something in English.
 Reply with:
 - en: ONE natural spoken British English answer at B1 level, 1-2 short sentences, max 30 words, that a candidate could say to the examiner.
+  Complete and ready to say aloud: never ___, blanks, brackets or placeholders.
 - zh: the same answer in the learner's language (named below), short and natural.
 - pattern: the reusable sentence pattern with slots, e.g. "I've been ___ing for ___ years." (max 12 words).
 - tip: one short tip (max 20 words) in the learner's language on using it in the exam.
@@ -48,7 +49,8 @@ Reply with:
 - en: ONE natural spoken British English answer at B1 level, 1-2 short sentences, max 30 words, that answers the question.
   Keep the learner's own facts and meaning exactly (e.g. "Since March" about work -> "I've worked here since March."). Never add facts,
   numbers, places or names they didn't say. If the attempt has no usable facts (empty, nonsense, another subject, or "My English is not good"),
-  write a model answer with ___ where their own detail goes (e.g. "I usually go to work by ___ because ___.").
+  write a complete model answer with an ordinary example detail they can change (e.g. "I usually go to work by bus because it's cheap.").
+  Never use ___, blanks, brackets or placeholders in en or zh: every answer must be ready to say aloud as it is.
   An honest answer counts ("I haven't decided yet", "I don't celebrate it"): keep it and add a short reason.
 - zh: the same answer in the learner's language (named below), short and natural.
 - pattern: the reusable sentence pattern with slots (max 12 words).
@@ -78,7 +80,8 @@ export function helpUsable(out, r, lang) {
   if (!out || typeof out !== "object" || Array.isArray(out)) return false;
   for (const k of ["en", "zh", "pattern", "tip"]) if (typeof out[k] !== "string") return false;
   if (!r.en || !r.zh || LEAKED.test(r.en + " " + r.zh + " " + r.pattern + " " + r.tip)) return false;
-  if (!/([.!?]|_{2,}\.?)$/.test(r.en)) return false; // cut off mid-sentence
+  if (/_{2,}|＿|\[[^\]]*\]/.test(r.en + " " + r.zh)) return false; // a gap is never shown or read aloud as an answer (Jaemi 29 Dec 22:15)
+  if (!/[.!?]$/.test(r.en)) return false; // cut off mid-sentence
   if (!inLang(r.zh, lang) || (r.tip && !inLang(r.tip, lang))) return false;
   return true;
 }
