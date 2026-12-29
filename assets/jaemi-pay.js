@@ -34,6 +34,7 @@
   // The mock pass, also kept in this tab's sessionStorage (B1 thread, Jamie 19:59), so that after a reload a failed marking
   // can be tried again. Same tab only; cleared by end() and cancel(); ignored once expired or if another account is signed in.
   const MOCK = { pass: null, until: 0, uid: null }, MKEY = "jp_mock";
+  let startSeq = 0, startPend = null; // the Start still waiting for its answer (its id is reused by the next press)
   const mockSave = () => { try { if (MOCK.pass) sessionStorage.setItem(MKEY, JSON.stringify(MOCK)); else sessionStorage.removeItem(MKEY); } catch (e) {} };
   try { const m = JSON.parse(sessionStorage.getItem(MKEY) || "null"); if (m && m.pass && m.until > Date.now()) Object.assign(MOCK, m); else sessionStorage.removeItem(MKEY); } catch (e) {}
   // A cancel the page couldn't get to the server (offline, token, closed tab) is kept per account in localStorage until the
@@ -170,15 +171,31 @@
     orders(box) { return ordersInto(box); }, // account area only: "Orders and payments" (never in the buying path)
     mock: {
       status(course = "b1") { return call("/mock/status?course=" + encodeURIComponent(course)); },
-      async start(course = "b1") {
-        const st = await call("/mock/status?course=" + encodeURIComponent(course));
+      // Start. o = { signal, timeout } (default 20 s). Pressing Start again after a Start that got no answer (timeout,
+      // cancelled, offline) REUSES that start's id, so the server answers with the same mock and counts nothing more:
+      // a late first answer can never swap, orphan or count a second mock (Jamie 29 Dec 19:05). A late answer that
+      // still differs from the mock running in this page never touches it: that mock is cancelled (given back) and the
+      // answer is { ok: false, superseded: true }. The server also gives back, after 20 quiet minutes, a mock whose
+      // Start answer never reached the page.
+      async start(course = "b1", o = {}) {
+        const seq = ++startSeq;
+        const st = await call("/mock/status?course=" + encodeURIComponent(course), { signal: o.signal, timeout: o.timeout || 20000 });
         const turnstile = st.robot_check && st.turnstile_site_key ? await robotCheck(st.turnstile_site_key) : undefined;
-        // One start id per press: if the answer is lost and we ask again, the server gives the same mock and counts
-        // nothing more (Jamie 26 Dec 14:59). Retried once, only when no answer came back at all.
-        const start_id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "");
-        const go = () => call("/mock/start", { method: "POST", body: { course, turnstile, start_id } });
-        const r = await go().catch((e) => (e && e.status ? Promise.reject(e) : go()));
-        MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0; MOCK.uid = ((await auth()).currentUser || {}).uid || null; mockSave();
+        if (!startPend || startPend.course !== course || Date.now() - startPend.at > 540000) startPend = { id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, ""), course, at: Date.now() };
+        const pend = startPend, start_id = pend.id;
+        const go = () => call("/mock/start", { method: "POST", body: { course, turnstile, start_id }, signal: o.signal, timeout: o.timeout || 20000 });
+        // Retried once, only when no answer came back at all (never after a time limit or a cancel: the next press reuses the id).
+        let r;
+        try { r = await go().catch((e) => (e && (e.status || e.code === "timeout" || e.code === "aborted") ? Promise.reject(e) : go())); }
+        catch (e) { if (e && e.status && startPend === pend) startPend = null; throw e; } // a real answer (e.g. today's mock used): a new press is a new start
+        if (startPend === pend) startPend = null;
+        const uid = ((await auth()).currentUser || {}).uid || null;
+        if (mockLive() && MOCK.pass !== r.mock_pass) { // an older start answering after another mock began here
+          sendCancel(uid || "?", { pass: r.mock_pass, why: "service", course, at: Date.now() }).catch(() => {});
+          return { ok: false, superseded: true };
+        }
+        if (seq !== startSeq && mockLive()) return { ok: true, expires_at: new Date(MOCK.until).toISOString(), again: true };
+        MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0; MOCK.uid = uid; mockSave();
         return { ok: true, expires_at: r.expires_at, mocks_left_today: r.mocks_left_today, mocks_left_month: r.mocks_left_month };
       },
       active() { return mockLive(); },
