@@ -284,3 +284,69 @@ test("a Worker cut off in the middle of a cancel leaves nothing half done: the r
   const r3 = (await c.call("POST", "/v1/mock/cancel", { auth: c.t, json: { reason: "service" }, headers: c.h })).body;
   assert.equal(r3.settled, true); assert.equal(r3.refunded, false); assert.equal(r3.mocks_left_today, 1);
 });
+
+// Jamie 29 Dec 14:59: a retry or late duplicate of a turn (same turn id) or of a report never runs the AI or settles twice.
+async function onceSetup(tag) {
+  const { makeEnv: mk3, caller, token } = await import("./harness.mjs");
+  const env = mk3(), call = caller(env), uid = "once-" + tag, t = await token(uid, uid + "@example.com"), ip = { "cf-connecting-ip": "198.51.100.74" };
+  const L = env._ledger.inst; L.grant({ uid, courses: ["b1"], actor: "t" }); env.FREE_ONLY_COURSES = "b1"; env.ONCE_WAIT_MS = "3000";
+  const s = (await call("POST", "/v1/mock/start", { auth: t, json: {}, headers: ip })).body;
+  const h = { ...ip, "x-jaemi-mock-pass": s.mock_pass };
+  const run0 = env.AI.run.bind(env.AI); let n = 0, gate = null;
+  env.AI.run = async (...a) => { n++; if (gate) await gate; return run0(...a); };
+  return { env, call, t, ip, h, L, uid, calls: () => n, setGate: (g) => { gate = g; } };
+}
+test("the same turn id sent twice: one AI call, the second gets the first answer", async () => {
+  const c = await onceSetup("seq");
+  const j = { said: "I like cooking because it is quick", phase: 1, turn_id: "turn-0001" };
+  const a = await c.call("POST", "/v1/examiner/turn", { auth: c.t, json: j, headers: c.h }); assert.equal(a.status, 200);
+  const n1 = c.calls(); assert.ok(n1 >= 1);
+  const b = await c.call("POST", "/v1/examiner/turn", { auth: c.t, json: j, headers: c.h });
+  assert.equal(b.status, 200); assert.equal(b.body.repeat, true); assert.equal(c.calls(), n1, "no second AI call");
+  assert.equal(b.body.say, a.body.say);
+  const other = await c.call("POST", "/v1/examiner/turn", { auth: c.t, json: { ...j, turn_id: "turn-0002" }, headers: c.h });
+  assert.equal(other.status, 200); assert.ok(!other.body.repeat); assert.ok(c.calls() > n1, "a new turn id is a new turn");
+});
+test("a late duplicate while the first is still running waits for it: still one AI call", async () => {
+  const c = await onceSetup("race");
+  let open; c.setGate(new Promise((r) => { open = r; }));
+  const j = { said: "I usually cook pasta at the weekend", phase: 1, turn_id: "turn-race1" };
+  const p1 = c.call("POST", "/v1/examiner/turn", { auth: c.t, json: j, headers: c.h });
+  await new Promise((r) => setTimeout(r, 50));
+  const p2 = c.call("POST", "/v1/examiner/turn", { auth: c.t, json: j, headers: c.h });
+  await new Promise((r) => setTimeout(r, 400)); open(); c.setGate(null);
+  const [a, b] = await Promise.all([p1, p2]);
+  assert.equal(a.status, 200); assert.equal(b.status, 200); assert.equal(b.body.repeat, true);
+  assert.equal(c.calls(), 1, "one AI call for both");
+});
+test("a duplicate that waits too long gets a quiet 'still working' (409), no AI call; a failed first run can be retried", async () => {
+  const c = await onceSetup("busy");
+  c.env.ONCE_WAIT_MS = "200";
+  let open; c.setGate(new Promise((r) => { open = r; }));
+  const j = { said: "My mother taught me when I was young", phase: 1, turn_id: "turn-busy1" };
+  const p1 = c.call("POST", "/v1/examiner/turn", { auth: c.t, json: j, headers: c.h });
+  await new Promise((r) => setTimeout(r, 50));
+  const b = await c.call("POST", "/v1/examiner/turn", { auth: c.t, json: j, headers: c.h });
+  assert.equal(b.status, 409); assert.equal(b.body.error, "turn_busy"); assert.equal(c.calls(), 1);
+  open(); c.setGate(null); assert.equal((await p1).status, 200);
+  // a run that fails is dropped, so the retry runs again
+  const run1 = c.env.AI.run; let fail = true;
+  c.env.AI.run = async (...a) => { if (fail) { fail = false; throw new Error("upstream 500"); } return run1(...a); };
+  const j2 = { said: "I would like to learn Thai food", phase: 1, turn_id: "turn-fail1" };
+  const f = await c.call("POST", "/v1/examiner/turn", { auth: c.t, json: j2, headers: c.h }); assert.ok(f.status >= 500 || f.status === 200);
+  const r = await c.call("POST", "/v1/examiner/turn", { auth: c.t, json: j2, headers: c.h }); assert.equal(r.status, 200);
+});
+test("the same report sent twice (first answer lost): one settlement, the mock is never given back twice", async () => {
+  const c = await onceSetup("rep");
+  for (const said of ["I like cooking because it is quick", "I usually cook pasta at the weekend", "My mother taught me when I was young", "I would like to learn Thai food"])
+    assert.equal((await c.call("POST", "/v1/examiner/turn", { auth: c.t, json: { said, phase: 1 }, headers: c.h })).status, 200);
+  const mk = (await import("../src/guard.js")).mockKeyOf(c.h["x-jaemi-mock-pass"]);
+  c.L.take({ key: "mfx:" + mk, limit: 1e9, ttl_s: 86400 }); // a failure on record: the report gives it back
+  const body = { history: [{ r: "c", p: 1, t: "I like cooking" }], phase: 2 };
+  const r1 = await c.call("POST", "/v1/examiner/report", { auth: c.t, json: body, headers: c.h });
+  assert.equal(r1.status, 200); assert.equal(r1.body.mock_given_back, true);
+  const r2 = await c.call("POST", "/v1/examiner/report", { auth: c.t, json: body, headers: c.h });
+  assert.equal(r2.status, 200); assert.equal(r2.body.repeat, true); assert.ok(!r2.body.mock_given_back);
+  const d = new Date().toISOString().slice(0, 10);
+  assert.equal(c.L.peek({ key: `mock:mon:${c.uid}:${d.slice(0, 7)}` }).n, 0, "given back once, never below");
+});

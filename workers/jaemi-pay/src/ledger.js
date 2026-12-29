@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp
 CREATE TABLE IF NOT EXISTS mock_admit (id TEXT PRIMARY KEY, pass TEXT NOT NULL, out TEXT NOT NULL, exp TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS mock_pin (mk TEXT PRIMARY KEY, spec TEXT NOT NULL, exp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS req_once (k TEXT PRIMARY KEY, state TEXT NOT NULL, out TEXT, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS mock_fail (mk TEXT PRIMARY KEY, uid TEXT NOT NULL, pass_key TEXT, t INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS rate_hits_k ON rate_hits (k, t);
 CREATE TABLE IF NOT EXISTS ai_calls (day TEXT, tier TEXT, kind TEXT, provider TEXT, model TEXT, ok INTEGER, calls INTEGER, tok_in INTEGER, tok_out INTEGER, cost_micros INTEGER, ms INTEGER,
@@ -662,6 +663,20 @@ export class Ledger {
     this.sql.exec("UPDATE mock_fail SET t = ? WHERE mk = ?", now, a.mk); // still in use after a failure: not abandoned
     return { ok: true };
   }
+  // One examiner turn per turn id, one report per mock (Jamie 29 Dec 14:59): a retry or a late duplicate never runs the
+  // AI (or settles the mock) a second time. onceBegin -> "new" (go ahead), "busy" (the first is still running) or "done"
+  // with its stored answer. A "busy" row older than stale_ms is taken over (the first Worker died); a failed run is dropped.
+  onceBegin(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms;
+    this.run("DELETE FROM req_once WHERE t < ?", now - 86400000);
+    const r = this.one("SELECT state, out, t FROM req_once WHERE k = ?", a.k);
+    if (r && r.state === "done") return { state: "done", out: JSON.parse(r.out) };
+    if (r && now - r.t < (a.stale_ms || 90000)) return { state: "busy" };
+    this.run("INSERT OR REPLACE INTO req_once (k, state, out, t) VALUES (?, 'busy', NULL, ?)", a.k, now);
+    return { state: "new" };
+  }
+  onceEnd(a) { this.run("UPDATE req_once SET state = 'done', out = ?, t = ? WHERE k = ?", JSON.stringify(a.out), Date.now(), a.k); return true; }
+  onceDrop(a) { this.run("DELETE FROM req_once WHERE k = ? AND state = 'busy'", a.k); return true; }
   // A mock our service failed (an examiner or report call, mfx:) and that never got a report, then left without a
   // cancel (tab closed): given back by the learner's next mock status or start, once it has been quiet for quiet_ms
   // (B1 thread 26 Dec 20:38). Its pass ends, its units and voice go back. refundMock gives back only once.

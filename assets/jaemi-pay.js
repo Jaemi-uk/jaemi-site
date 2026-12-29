@@ -52,7 +52,7 @@
 
   async function sendCancel(uid, rec) {
     const t = await idToken().catch(() => null); if (!t) return { ok: false, pending: true };
-    const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": rec.pass }, body: JSON.stringify({ course: rec.course || "b1", ...(rec.why ? { reason: rec.why } : {}) }) }).catch(() => null);
+    const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": rec.pass }, body: JSON.stringify({ course: rec.course || "b1", ...(rec.why ? { reason: rec.why } : {}) }) }).catch(() => null);
     if (!r) return { ok: false, pending: true };
     const done = (j) => { pendSet(uid, rec.pass, null); lastSet(uid === "?" ? (curUid || "?") : uid, { pass: rec.pass, why: rec.why, refunded: !!j.refunded, settled: !!j.settled, at: Date.now() }); return { ...j, ok: true }; };
     if (r.ok) return done(await r.json().catch(() => ({})));
@@ -90,11 +90,33 @@
     if (tk && /^\/(offer|enrol|notify)/.test(path)) { h["x-jaemi-tester"] = tk; if (testGone()) h["x-jaemi-test-gone"] = "1"; }
     if (/^\/(enrol|notify)/.test(path)) { if (opt.body) opt.body = { ...opt.body, test: !!tk }; else path += (path.includes("?") ? "&" : "?") + "test=" + (tk ? 1 : 0); }
     if (mockLive() && /^\/(examiner|mock\/(tts|simli|cancel))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
-    const r = await fetch(API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
-    if (opt.raw && r.ok) return r;
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(j.message || "Request failed"), { code: j.error || "error", status: r.status, mode: j.mode });
-    return j;
+    // Every request has a time limit and can be cancelled (Jamie 29 Dec 14:59: a request that never settled hung a real mock
+    // for 7 minutes). opt.timeout (ms) overrides the default for the path; opt.signal (an AbortSignal) cancels it. Either way
+    // the promise rejects with code "timeout" or "aborted" (status 0), body reading included. Nothing is retried here: a
+    // checkout, place claim or "Email me" that timed out is not sent again (and the server never makes a second one).
+    const ac = new AbortController(), ms = +(opt.timeout || timeoutFor(path));
+    let why = "";
+    const timer = setTimeout(() => { why = "timeout"; ac.abort(); }, ms);
+    const onAbort = () => { why = why || "aborted"; ac.abort(); };
+    if (opt.signal) { if (opt.signal.aborted) onAbort(); else opt.signal.addEventListener("abort", onAbort, { once: true }); }
+    const stopped = () => Object.assign(new Error(why === "timeout" ? T("暫時連唔到，請再試一次。", "That took too long. Please try again.") : T("已取消。", "Cancelled.")), { code: why || "aborted", status: 0 });
+    try {
+      let r;
+      try { r = await fetch(API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, signal: ac.signal }); }
+      catch (e) { if (ac.signal.aborted) throw stopped(); throw e; }
+      if (opt.raw && r.ok) { try { const as = opt.as || "blob"; return await (as === "json" ? r.json() : as === "text" ? r.text() : r.blob()); } catch (e) { if (ac.signal.aborted) throw stopped(); throw e; } }
+      const j = await r.json().catch(() => { if (ac.signal.aborted) throw stopped(); return {}; });
+      if (!r.ok) throw Object.assign(new Error(j.message || "Request failed"), { code: j.error || "error", status: r.status, mode: j.mode });
+      return j;
+    } finally { clearTimeout(timer); if (opt.signal) opt.signal.removeEventListener("abort", onAbort); }
+  }
+  // Default time limits: an examiner turn must answer quickly (the page then uses its own fallback); a report may take longer.
+  function timeoutFor(path) {
+    if (/^\/examiner\/turn/.test(path)) return 15000;
+    if (/^\/examiner\/report/.test(path)) return 45000;
+    if (/^\/mock\/(tts|simli)/.test(path)) return 12000;
+    if (/^\/content\//.test(path)) return 60000;
+    return 30000;
   }
   const ZH = () => /^zh/i.test(document.documentElement.lang || "");
   const T = (zh, en) => (ZH() ? zh : en);
@@ -126,13 +148,13 @@
       location.href = r.url;
     },
     async content(course, file, as = "json") {
-      const r = await call("/content/" + encodeURIComponent(course) + "/" + file.split("/").map(encodeURIComponent).join("/"), { raw: true });
-      return as === "json" ? r.json() : as === "text" ? r.text() : r.blob();
+      return call("/content/" + encodeURIComponent(course) + "/" + file.split("/").map(encodeURIComponent).join("/"), { raw: true, as });
     },
-    // Any signed-in API call, e.g. JaemiPay.post('/examiner/turn', {...})
-    post(path, body) { return call(path, { method: "POST", body }); },
+    // Any signed-in API call, e.g. JaemiPay.post('/examiner/turn', {...}, { signal, timeout }). For examiner turns, send a
+    // turn_id (the same one on every retry of that turn): the server answers a repeat with the first answer, no second AI call.
+    post(path, body, o = {}) { return call(path, { method: "POST", body, signal: o.signal, timeout: o.timeout }); },
     // Signed-in POST that returns a Blob (e.g. examiner audio from /mock/tts).
-    async postBlob(path, body) { return (await call(path, { method: "POST", body, raw: true })).blob(); },
+    postBlob(path, body, o = {}) { return call(path, { method: "POST", body, raw: true, as: "blob", signal: o.signal, timeout: o.timeout }); },
     async signedIn() { return !!(await idToken()); },
     signInURL,
     offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true, ifSignedIn: true }); },
@@ -160,7 +182,7 @@
         return { ok: true, expires_at: r.expires_at, mocks_left_today: r.mocks_left_today, mocks_left_month: r.mocks_left_month };
       },
       active() { return mockLive(); },
-      async tts(text, voice = "m", rate = "0") { return (await call("/mock/tts", { method: "POST", body: { text, voice, rate }, raw: true })).blob(); },
+      tts(text, voice = "m", rate = "0", o = {}) { return call("/mock/tts", { method: "POST", body: { text, voice, rate }, raw: true, as: "blob", signal: o.signal, timeout: o.timeout }); },
       end() { MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); },
       // Leaving a mock before any report: closes the pass; with 3 turns or fewer the mock is given back. keepalive so it survives the page closing.
       // why "service": the page stopped the mock because our service failed; the server gives it back whatever the turn

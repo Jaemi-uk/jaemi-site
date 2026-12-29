@@ -127,9 +127,25 @@ async function route(req, env, url, ctx) {
     await guardCheck(env, req, user);
     b._mk = mockKey(req);
     if (b._mk) await ledger(env).touchRun({ mk: b._mk }).catch(() => {}); // the mock is still running: keep its voice place
+    // One turn per turn id and one report per mock: a duplicate gets the first answer, never a second AI call or settlement.
+    // A duplicate = same answers, same server turn count and same server mock start, so a real re-mark still runs.
+    const mtNow = b._mk && kind === "report" ? (await ledger(env).peek({ key: "mt:" + b._mk })).n : 0;
+    const mstNow = b._mk && kind === "report" ? (await ledger(env).peek({ key: "mst:" + b._mk })).n : 0;
+    const fxNow = b._mk && kind === "report" ? [(await ledger(env).peek({ key: "mfx:" + b._mk })).n > 0, (await ledger(env).peek({ key: "mvx:" + b._mk })).n > 0] : 0;
+    const onceK = b._mk ? (kind === "report" ? "r:" + b._mk + ":" + sha256hex(JSON.stringify([{ ...b, _mk: undefined }, mtNow, mstNow, fxNow])).slice(0, 16) : /^[A-Za-z0-9_-]{6,64}$/.test(String(b.turn_id || "")) ? "t:" + b._mk + ":" + b.turn_id : null) : null;
+    if (onceK) {
+      const L = ledger(env), stale = +(env.ONCE_STALE_MS || 90000), until = Date.now() + +(env.ONCE_WAIT_MS ?? 8000);
+      for (;;) {
+        const o = await L.onceBegin({ k: onceK, stale_ms: stale });
+        if (o.state === "done") { const { mock_given_back, ...first } = o.out; return json({ ...first, repeat: true }); } // given back only in the first answer
+        if (o.state === "new") break;
+        if (Date.now() >= until) throw Object.assign(new Error("Still working on that. Please wait a moment."), { status: 409, code: kind === "report" ? "report_busy" : "turn_busy" });
+        await new Promise((r) => setTimeout(r, 300));
+      }
+    }
     try {
       await spendGuard(env, user, kind, tier === "place" ? "place" : paid);
-      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b, out); return json(out); }
+      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b, out); if (onceK) await ledger(env).onceEnd({ k: onceK, out }); return json(out); }
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       if (b._mk) await releaseVoice(env, user, b._mk);
@@ -141,10 +157,12 @@ async function route(req, env, url, ctx) {
         rep.mock_given_back = true;
         await ledger(env).log({ actor: "user:" + user.uid, type: "mock.not_counted", target: user.uid, data: { reason: "service", reported: true } });
       }
+      if (onceK) await ledger(env).onceEnd({ k: onceK, out: rep });
       // Only a complete mock counts against the money-back promise (agreed with the B1 thread, 23 Dec 2026).
       if (paid && (await mockCompleteServer(env, b))) await ledger(env).useRecord({ uid: user.uid, course, kind: "mock", item: b._mk || new Date().toISOString() }).catch((e) => console.error("usage", e.message));
       return json(rep);
     } catch (e) {
+      if (onceK) await ledger(env).onceDrop({ k: onceK }).catch(() => {}); // failed: a retry may run it again
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
       if (e.code === "daily_limit") await capHit(env, null, user, kind, "day");
       // Recorded per mock, so a mock stopped by our failure is given back (cancel with reason "service", or at report).
