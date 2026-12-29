@@ -13,13 +13,13 @@ const full = {
     ["e", 2, "How do you usually travel to work?"], ["c", 2, "I take the bus every day."], ["e", 2, "Have you ever travelled by train in the UK?"], ["c", 2, "Yes, I've been to Edinburgh by train. It was expensive but very comfortable."], ["c", 2, "How do you travel to work?"], ["e", 2, "I usually cycle."],
     ["e", 2, "Which festival do you enjoy most?"], ["c", 2, "I go there yesterday with my friend and we eat many food."], ["e", 2, "What will you do for the next one?"], ["c", 2, "I will cook dumplings with my family."]]),
   pairs: [
-    { part: 1, q: "Why did you start cooking?", a: "I started cooking when I moved to the UK because food in restaurants is expensive.", rel: "on_topic" },
-    { part: 1, q: "What's your favourite dish to cook?", a: "My favourite is chicken curry. I've made it many times and my children love it.", rel: "on_topic" },
-    { part: 1, q: "What do you want to learn to cook next?", a: "I want to learn to make bread, because it's healthier than bread from the supermarket.", rel: "on_topic" },
-    { part: 2, q: "How do you usually travel to work?", a: "I take the bus every day.", rel: "on_topic" },
-    { part: 2, q: "Have you ever travelled by train in the UK?", a: "Yes, I've been to Edinburgh by train. It was expensive but very comfortable.", rel: "on_topic" },
-    { part: 2, q: "Which festival do you enjoy most?", a: "I go there yesterday with my friend and we eat many food.", rel: "on_topic" },
-    { part: 2, q: "What will you do for the next one?", a: "I will cook dumplings with my family.", rel: "on_topic" }],
+    { part: 1, conf: 0.95, q: "Why did you start cooking?", a: "I started cooking when I moved to the UK because food in restaurants is expensive.", rel: "on_topic" },
+    { part: 1, conf: 0.95, q: "What's your favourite dish to cook?", a: "My favourite is chicken curry. I've made it many times and my children love it.", rel: "on_topic" },
+    { part: 1, conf: 0.95, q: "What do you want to learn to cook next?", a: "I want to learn to make bread, because it's healthier than bread from the supermarket.", rel: "on_topic" },
+    { part: 2, conf: 0.95, q: "How do you usually travel to work?", a: "I take the bus every day.", rel: "on_topic" },
+    { part: 2, conf: 0.95, q: "Have you ever travelled by train in the UK?", a: "Yes, I've been to Edinburgh by train. It was expensive but very comfortable.", rel: "on_topic" },
+    { part: 2, conf: 0.95, q: "Which festival do you enjoy most?", a: "I go there yesterday with my friend and we eat many food.", rel: "on_topic" },
+    { part: 2, conf: 0.95, q: "What will you do for the next one?", a: "I will cook dumplings with my family.", rel: "on_topic" }],
 };
 
 test("code report: the learner's real mistake gets one correct fix, the learner's question is seen, no grade and no award", () => {
@@ -44,7 +44,7 @@ test("code report: Chinese learner gets every learner line in Chinese; incomplet
   const r = codeReport({ ...full, lang: "zh-HK" });
   for (const t of [r.topic.why_zh, r.conversation.why_zh, r.summary_zh, ...r.corrections.map((c) => c.why_zh), ...r.fixes.map((f) => f.title_zh + f.how_zh)]) assert.match(t, /[\u4e00-\u9fff]/);
   const weak = codeReport({ lang: "en", early: true, complete: false, history: H([["e", 1, "Why did you start cooking?"], ["c", 1, "Yes."], ["c", 1, "Banana banana purple Tuesday."], ["c", 1, "Because hungry."], ["c", 1, "Rice."]]),
-    pairs: [{ part: 1, q: "Why did you start cooking?", a: "Yes.", rel: "no_answer" }, { part: 1, q: "Can you tell me more?", a: "Banana banana purple Tuesday.", rel: "nonsense" }, { part: 1, q: "Why did you start cooking?", a: "Because hungry.", rel: "on_topic" }, { part: 1, q: "What's your favourite dish?", a: "Rice.", rel: "on_topic" }] });
+    pairs: [{ part: 1, conf: 0.95, q: "Why did you start cooking?", a: "Yes.", rel: "no_answer" }, { part: 1, conf: 0.95, q: "Can you tell me more?", a: "Banana banana purple Tuesday.", rel: "nonsense" }, { part: 1, conf: 0.95, q: "Why did you start cooking?", a: "Because hungry.", rel: "on_topic" }, { part: 1, conf: 0.95, q: "What's your favourite dish?", a: "Rice.", rel: "on_topic" }] });
   assert.equal(weak.award, null); assert.equal(weak.status, "incomplete"); assert.equal(weak.topic.grade, "");
   assert.match(weak.conversation.why_zh, /didn't reach this part/);
   assert.ok(!/estimate/.test(weak.summary_zh)); assert.match(weak.fixes[0].title_zh, /Answer the question/);
@@ -92,7 +92,7 @@ test("code report: typical mistakes still get the right fix", () => {
 });
 test("code report: the same answer again doesn't count as answering", () => {
   const A = "I like cooking because it is relaxing and I cook every day.";
-  const pairs = [1, 1, 1, 2, 2, 2].map((p, i) => ({ part: p, q: "Question " + i + "?", a: A, rel: "on_topic" }));
+  const pairs = [1, 1, 1, 2, 2, 2].map((p, i) => ({ part: p, conf: 0.95, q: "Question " + i + "?", a: A, rel: "on_topic" }));
   const r = codeReport({ lang: "en", complete: true, pairs, history: pairs.flatMap((x) => [{ r: "e", p: x.part, t: x.q }, { r: "c", p: x.part, t: x.a }]) });
   assert.match(r.topic.why_zh, /You answered 1 of 3 questions/); assert.match(r.topic.why_zh, /not the same one again/);
   assert.match(r.conversation.why_zh, /You answered 0 of 3/);

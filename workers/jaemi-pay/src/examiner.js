@@ -1,7 +1,7 @@
 import { checkReport } from "./reportcheck.js";
 import { injected, INJECT_NOTE } from "./inject.js";
 import { OPEN, FOLLOW, CLOSE, LINE_MENU, composeSay, lastQuestion } from "./lines.js";
-import { codeReport } from "./codereport.js";
+import { codeReport, evidence, mayMishear } from "./codereport.js";
 // AI examiner for the B1 (Trinity GESE Grade 5) speaking mock.
 // POST /v1/examiner/turn   -> what the examiner says next, reacting to what the learner actually said
 // POST /v1/examiner/report -> A–D per phase with reasons, quotes, corrections and fixes (in the learner's language + English)
@@ -331,14 +331,14 @@ export async function examinerReport(env, user, b, paid) {
     b.typed ? "The candidate TYPED the answers (test mode), so you have NOT heard them speak. Never comment on speaking, pronunciation, accent, fluency, hesitation, pauses or speaking clearly, and never use the P flag; say \"your answers\" or \"your written answers\", never \"you spoke\"." : "",
     b.complete === false ? `This mock is INCOMPLETE (${clip(b.incomplete_why || "not all parts covered", 160)}): practice feedback only.` : "",
     ...(Array.isArray(b.pairs) && b.pairs.length ? ["", "Questions actually asked (id | phase | examiner's question as shown | candidate's answer):",
-      ...b.pairs.slice(0, 40).map((x) => `${clip(x.id, 12)} | ${+x.part === 2 ? 2 : 1} | ${clip(x.q, 200)} | ${injected(String(x.a || "")) ? INJECT_NOTE : clip(x.a, 400)}${+x.conf > 0 && +x.conf < 0.7 ? " (unclear audio)" : ""}`)] : []),
+      ...b.pairs.slice(0, 40).map((x) => `${clip(x.id, 12)} | ${+x.part === 2 ? 2 : 1} | ${clip(x.q, 200)} | ${injected(String(x.a || "")) ? INJECT_NOTE : clip(x.a, 400)}${!(+x.conf >= 0.7) ? " (unclear audio)" : ""}`)] : []),
     "", "Transcript (E = examiner, C = candidate; [1] = Topic phase, [2] = Conversation phase):",
     ...hist.map((h) => `[${h.p === 2 ? 2 : 1}] ${h.r === "e" ? "E" : "C"}: ${h.t}`),
   ];
   // Complete or not is decided here in code, never by the model (Jamie 26 Dec 16:25 A): the page's own check, an early end,
   // or fewer than 2 answers in either phase = incomplete, practice feedback only, no award.
   const cN = (ph) => hist.filter((h) => h.r === "c" && h.p === ph).length;
-  const incomplete = b.complete === false || !!b.early || cN(1) < 2 || cN(2) < 2;
+  const incomplete = !evidence(b).complete;
   const ctx = { incomplete, hist };
   const cfgR = (await aiConfig(env))[paid ? "paid" : "free"].report;
   let r = await aiChain(env, cfgR, paid, "report", b._mk || null, REPORT_SYSTEM, lines.join("\n"), REPORT_SCHEMA, 4000, "medium");
@@ -366,6 +366,10 @@ export async function examinerReport(env, user, b, paid) {
   if (hist.some((h) => h.inj)) r.injected = true;
   // A "correction" that only swaps an accepted variant, or changes nothing, is not a mistake (Jamie 23 Dec: "talking with my friends").
   if (Array.isArray(r.corrections)) r.corrections = r.corrections.filter((c) => !sameEnglish(c && c.said, c && c.better));
+  // The same mishearing guard as the code report, in code, not left to the prompt (Jamie 29 Dec 14:59): a correction stands
+  // only when the sentence it quotes is in an answer that was clearly heard (confidence 0.7+) and every whole-utterance
+  // alternative reading of that answer has the same words. Unknown confidence or a different reading = no correction.
+  if (Array.isArray(r.corrections)) r.corrections = r.corrections.filter((c) => clearlyHeard(c && c.said, b.pairs));
   // Notes the model writes to itself never reach the learner (test 2: "[Note: …" inside corrections[].why_zh).
   stripNotes(r);
   // Grammar and facts checked in code before anything is shown (Jamie 26 Dec 12:14).
@@ -376,6 +380,16 @@ export async function examinerReport(env, user, b, paid) {
 
 // Removes "[Note: …]" / "(Note: …)" asides, an unclosed "[Note: …" to the end, and "Here is a model answer:" lead-ins,
 // in every string of the report. A field left empty by this is dropped where it can be (a correction) or kept empty.
+const normW = (t) => String(t || "").toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+export function clearlyHeard(said, pairs) {
+  const q = normW(said);
+  if (!q) return false;
+  const p = (Array.isArray(pairs) ? pairs : []).find((x) => normW(x && x.a).includes(q));
+  if (!p || !((+p.conf || 0) >= 0.7)) return false;
+  const n = normW(p.a).split(" ").length;
+  const alts = (Array.isArray(p.alts) ? p.alts : []).map(normW).filter((a) => { const m = a.split(" ").length; return a && m >= n * 0.7 && m <= n * 1.3; });
+  return alts.every((a) => a.includes(q));
+}
 export function cleanNote(t) {
   let s = String(t == null ? "" : t);
   s = s.replace(/\s*[\[(]\s*(note|nb|n\.b\.|editor'?s? note|internal note|comment)\b[^\])]*[\])]/gi, "");
