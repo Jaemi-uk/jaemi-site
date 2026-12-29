@@ -597,9 +597,12 @@ function listen0(btn,out,done,label){try{speechSynthesis.cancel()}catch(e){}if(c
   if(out&&window.__micHelp&&/no-speech|audio-capture|not-allowed/.test(e.error)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}};
  r.onend=()=>{window.__srOn=false;if(curSR===r)curSR=null;mark('end');if(prep){prep=false;btn.disabled=false}
   /* Keep the longer of the final text and what was on screen: when the learner taps "done" quickly, the last words may still be interim. */
-  const said=(live.trim().length>finalText.trim().length+2?live:finalText||live).trim();
+  const sp=x=>String(x||'').replace(/\s+/g,' ').trim();const said=sp(sp(live).length>sp(finalText).length+2?live:finalText||live);
   if(rec){const R=rec;rec=null;R.onstop=()=>{if(!chunks.length||!said)return;if(window.__take)URL.revokeObjectURL(window.__take);window.__take=URL.createObjectURL(new Blob(chunks,{type:R.mimeType||'audio/webm'}));
-   const res=out&&out.parentElement&&out.parentElement.querySelector('#res');if(res&&res.firstElementChild&&!res.querySelector('#mine')){res.insertAdjacentHTML('afterbegin','<div class="tools"><button class="sec" id="mine">🔊 聽返自己</button></div>');res.querySelector('#mine').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}new Audio(window.__take).play()}}};try{R.stop()}catch(e){}}setTimeout(()=>{if(!curSR)closeMic()},rec?400:0);btn.classList.remove('on');btn.textContent=label||'🎤 再講一次';btn.onclick=()=>listen(btn,out,done,label);if(said&&btn.isConnected)done(said,alts,conf.length?Math.min(...conf):0)};
+   const res=out&&out.parentElement&&out.parentElement.querySelector('#res');if(res&&res.firstElementChild&&!res.querySelector('#mine')){res.insertAdjacentHTML('afterbegin','<div class="tools"><button class="sec" id="mine">🔊 聽返自己</button></div>');res.querySelector('#mine').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}new Audio(window.__take).play()}}};try{R.stop()}catch(e){}}setTimeout(()=>{if(!curSR)closeMic()},rec?400:0);btn.classList.remove('on');btn.textContent=label||'🎤 再講一次';btn.onclick=()=>listen(btn,out,done,label);/* Words not final yet (Jamie 29 Dec 19:05): if the answer includes them, they never inherit the earlier segments'
+     confidence or alternatives. The words are kept, but the answer counts as uncertain (0): nothing in it can be marked. */
+  const prov=said!==sp(finalText);window.__lastProv=prov;
+  if(said&&btn.isConnected)done(said,prov?[]:alts,prov||!conf.length?0:Math.min(...conf))};
  const tr=micStream&&micStream.getAudioTracks()[0];
  if(tr&&tr.readyState==='live'&&window.chrome){try{r.start(tr)}catch(e){try{r.start()}catch(x){}}}else{try{r.start()}catch(x){}}
  /* Mock (Jaemi 29 Dec, Trinity: the examiner "will gently interrupt"): a long answer is never cut mid-word. After 40 s the
