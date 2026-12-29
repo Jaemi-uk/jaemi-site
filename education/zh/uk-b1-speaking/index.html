@@ -430,6 +430,7 @@ function recoveryLine(txt,who,o){o=o||{};const pc='normal';o.sameQ=true;if(o.alt
  if(recorded(qs,who,pc))tail=qs;else if(o.topicStart)tail='So, can you tell me a little about your topic?';
  else{o.sameQ=false;for(let k=0;k<REC_FOLLOW.length;k++){tail=REC_FOLLOW[(ALTN+k)%REC_FOLLOW.length];if(!used(tail))break}ALTN++}
  const line=head+' '+tail;return recUrls(line,who,pc)?line:(recUrls(tail,who,pc)?tail:null)}
+const ACK_RX=/^\s*(thank you( very much)?|thanks|ok(ay)?|right|i see|good|great|lovely|fine|alright|all right)\s*[.!,]+\s*/i;
 function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';o=o||{};const gen=++SAYGEN;
  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
  const turn=window.__exTurn||('g'+gen);
@@ -437,7 +438,14 @@ function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=
  let alt;const altLine=()=>{if(alt===undefined)alt=recoveryLine(txt,who,o)||'';return alt};
  const commit=(t,how,urls)=>{const L=window.__voiceLog=window.__voiceLog||[];L.push({turn,who,at:Date.now(),said:t,meant:t===txt?undefined:txt,how,sameQ:how==='recovery'?o.sameQ!==false:true});try{o.onSpoken&&o.onSpoken(t,how,urls,how!=='recovery'||o.sameQ!==false)}catch(e){}};
  /* Plays a committed line; if it breaks part-way, the recorded line is said once, from the start (Jamie 00:02). */
- const playLine=(t,urls,how)=>{commit(t,how,urls);playUrls(urls,cb,gen,()=>{const a=how==='recovery'||how==='replay'?'':altLine(),u=a&&recUrls(a,who,pc);if(!u){noSound();return true}
+ const playLine=(t,urls,how)=>{if(gen!==SAYGEN)return;
+  /* Never over the acknowledgement: wait for it to end. */
+  if(window.__ackP){const ap=window.__ackP;ap.then(()=>playLine(t,urls,how));return}
+  /* An acknowledgement was said while this line was loading: drop the line's own leading "Right./I see." if it can be dropped. */
+  if(window.__ackLive){window.__ackLive=false;window.__ackSaid=false;window.__fillP=null;const st=String(t).replace(ACK_RX,'');
+   if(st!==String(t)){if(!st.trim()){window.__lastSay=Date.now();setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},0);return}
+    const u2=how==='live'&&urls.__segs?urls.__segs:recUrls(st,who,pc);if(u2&&u2.length){t=st;urls=u2}}}
+  window.__lastSay=Date.now();commit(t,how,urls);playUrls(urls,cb,gen,()=>{const a=how==='recovery'||how==='replay'?'':altLine(),u=a&&recUrls(a,who,pc);if(!u){noSound();return true}
   preload(u).then(()=>{if(gen===SAYGEN)playLine(a,u,'recovery')});return true})};
  /* "Sorry, could you say that again?": the exact audio the learner heard, after a recorded "Of course." No new voice request and no substitute question (Jamie 02:57). */
  if(o.replay&&o.replay.urls&&o.replay.urls.length){const ofc=recorded('Of course.',who,pc);if(ofc){const t='Of course. '+o.replay.text,u=[...ofc,...o.replay.urls];preload(u).then(()=>{if(gen===SAYGEN)playLine(t,u,'replay')});return}}
@@ -450,7 +458,7 @@ function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=
  const jobs=segs.map(x=>x.rec?Promise.resolve(x.rec):live(x.t));
  const late=setTimeout(()=>{if(decided||gen!==SAYGEN)return;decided=true;sayAlt()},aU?(window.__LIVE_MS||2800):25000);
  Promise.all(jobs).then(all=>{if(decided||gen!==SAYGEN)return;if(all.some(u=>!u)){decided=true;clearTimeout(late);sayAlt();return}
-  const urls=[].concat(...all);preload(urls).then(()=>{if(decided||gen!==SAYGEN)return;decided=true;clearTimeout(late);playLine(txt,urls,'live')})})}
+  const urls=[].concat(...all);if(segs.length>1&&segs[0].rec&&!String(segs[0].t).replace(ACK_RX,'').trim())urls.__segs=[].concat(...all.slice(1));preload(urls).then(()=>{if(decided||gen!==SAYGEN)return;decided=true;clearTimeout(late);playLine(txt,urls,'live')})})}
 /* Load audio before it is needed, so a line starts at once and the next part follows with no gap. Waits at most 6 s. */
 const PRE=new Map();
 function preload(urls){return Promise.all(urls.map(u=>{if(PRE.has(u))return PRE.get(u);const p=new Promise(res=>{const a=new Audio();a.preload='auto';let t=setTimeout(res,6000);const ok=()=>{clearTimeout(t);res()};a.addEventListener('canplaythrough',ok,{once:true});a.addEventListener('error',()=>{clearTimeout(t);PRE.delete(u);res()},{once:true});a.src=u;try{a.load()}catch(e){}});PRE.set(u,p);if(PRE.size>200)PRE.delete(PRE.keys().next().value);return p}))}
@@ -1330,7 +1338,7 @@ function mockRun(){
     shared between the points still to come: once the current point has had its share, the examiner moves on to the next
     point instead of asking a follow-up. Long answers are fine and never a fault: they just get fewer follow-ups. */
  const ptOver=()=>{if(!cur||cur.part!==1||!ptT0)return false;const rest=plan.filter((x,n)=>n>i&&x.part===1&&x.pt&&!x.aiAsked).length;if(!rest)return false;const p1Left=T_P1*1000-30000-(Date.now()-t0);return Date.now()-ptT0>=Math.max(30000,p1Left/(rest+1))};
- const examinerSays=(txt,cb,keepQ,o)=>{if(finished||!$('#sub'))return;if(window.__fillP){const fp=window.__fillP;window.__fillP=null;fp.then(()=>examinerSays(txt,cb,keepQ,o));return}if(window.__ackSaid){window.__ackSaid=false;const st=String(txt).replace(ACK_RE,'');if(st.trim())txt=st;else if(cb){setTimeout(cb,0);return}}txt=dedupeSay(txt);window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */if(o&&o.planned&&cur&&cur.pt)ptT0=Date.now();const ent={r:'e',p:cur&&cur.part||1,t:txt};hist.push(ent);const setQ=!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm));if(setQ){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;
+ const examinerSays=(txt,cb,keepQ,o)=>{if(finished||!$('#sub'))return;if(window.__fillP){const fp=window.__fillP;window.__fillP=null;fp.then(()=>examinerSays(txt,cb,keepQ,o));return}if(window.__ackSaid){window.__ackSaid=false;window.__ackLive=false;const st=String(txt).replace(ACK_RE,'');if(st.trim())txt=st;else if(cb){setTimeout(cb,0);return}}txt=dedupeSay(txt);window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */if(o&&o.planned&&cur&&cur.pt)ptT0=Date.now();const ent={r:'e',p:cur&&cur.part||1,t:txt};hist.push(ent);const setQ=!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm));if(setQ){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false}const sb=$('#sub');sb.textContent=txt;
   /* The line really said, recorded or live, is what the examiner remembers and what the report shows (Jamie 00:02). */
   const so={asked:exAsked,aiQ:exAi,...(o||{}),recent:hist.filter(h=>h.r==='e').slice(-5,-1).map(h=>h.t),topicStart:!!(cur&&cur.id==='t0'&&!cur.aiAsked),expect:setQ||!!(cur&&cur.q&&!cur.intro&&!cur.end&&!cur.warm),onSpoken:(said,how,urls,same)=>{if(said!==txt){ent.t=said;ent.meant=txt;if(setQ&&lastQ===txt)lastQ=said;const e=$('#sub');if(e)e.textContent=said}ent.how=how;
    if(setQ&&urls){const qs=(String(said).match(/[^.?!]+[.?!]+/g)||[]).map(x=>x.trim()).reverse().find(x=>/\?/.test(x)),qr=qs&&recorded(qs,w,PC);lastQAudio=qr?{text:qs,urls:qr}:{text:said,urls}}
@@ -1387,10 +1395,17 @@ function mockRun(){
     a short recorded "Right." / "I see." in the same voice, the way a real examiner acknowledges an answer, and the real line
     follows straight after (without a second acknowledgement). */
  const ACKS=['Right.','I see.','OK.'];const ACK_RE=/^\s*(thank you( very much)?|thanks|ok(ay)?|right|i see|good|great|lovely|fine|alright|all right)\s*[.!,]+\s*/i;
- const trackFill=(local,p)=>{if(local)return p;let settled=false;p.then(()=>{settled=true},()=>{settled=true});
-  setTimeout(()=>{if(settled||finished||!$('#mk'))return;const a=ACKS[(ALTN++)%ACKS.length],u=recUrls(a,w,PC);if(!u)return;window.__ackSaid=true;window.__fillers=(window.__fillers||0)+1;
+ /* 29 Dec (coordinator, Jamie): the same short acknowledgement covers ANY quiet wait after an answer, whatever the cause
+    (examiner service slow, or a live line still loading), never only the AI wait. It plays only if no examiner sound has
+    started since the answer, and nothing ever plays over it: a line that becomes ready meanwhile waits for it to end, and
+    a leading "Right./I see." of that line is dropped so it isn't said twice. */
+ let FILLSEQ=0;
+ const trackFill=(local,p)=>{const at=window.__ansAt||Date.now(),me=++FILLSEQ;
+  setTimeout(()=>{if(me!==FILLSEQ||finished||!$('#mk')||!busy||(window.__lastSay||0)>=at||window.__ackP)return;const a=ACKS[(ALTN++)%ACKS.length],u=recUrls(a,w,PC);if(!u)return;
+   window.__ackSaid=true;window.__ackLive=true;window.__fillers=(window.__fillers||0)+1;
    (window.__voiceLog=window.__voiceLog||[]).push({turn:window.__exTurn,who:w,at:Date.now(),said:a,how:'ack',sameQ:true});hist.push({r:'e',p:cur&&cur.part||1,t:a});
-   window.__fillP=new Promise(res=>{let ok=false;const end=()=>{if(!ok){ok=true;res()}};playUrls(u,end,SAYGEN,()=>{end();return true});setTimeout(end,4000)})},window.__FILL_MS!=null?window.__FILL_MS:1900);return p};
+   const pr=new Promise(res=>{let ok=false;const end=()=>{if(!ok){ok=true;res()}};playUrls(u,end,SAYGEN,()=>{end();return true});setTimeout(end,4000)});
+   window.__fillP=window.__ackP=pr;pr.then(()=>{if(window.__ackP===pr)window.__ackP=null})},window.__FILL_MS!=null?window.__FILL_MS:1900);return p};
  const aiTurn=(t,conf)=>{const part=cur.part;let j=nextQIdx();hist.push({r:'c',p:part,t});
   /* Part still has time but no planned question is left: add some first, so the AI always has a next question. */
   if(j<0&&!phaseNearEnd(part)&&!(part===2&&switchDue())){const at=plan.findIndex((x,n)=>n>i&&(x.part!==part||x.end||x.intro));const k=refill(part,at<0?plan.length:at);if(k>=0)j=k}
