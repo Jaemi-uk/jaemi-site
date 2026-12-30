@@ -261,11 +261,15 @@ export function phaseFacts(pairs, hist, ph, ctx = {}) {
   const rel = (x) => String(x.rel || "");
   // The same answer again (a learner repeating one prepared answer) is not a new answer (Jamie 26 Dec 19:01).
   const all = (pairs || []).filter((x) => String(x.a || "").trim() && !isRepair(x.a));
-  const rep = new Set(answers.filter((x) => all.slice(0, all.indexOf(x)).some((y) => sameText(x.a, y.a))));
+  // A repeat counts only when both were clearly heard; an unclear repeat is neutral (may be a mishearing, Jamie 30 Dec 01:03).
+  const clear = (x) => (+x.conf || 0) >= 0.7;
+  const same = (x) => all.slice(0, all.indexOf(x)).filter((y) => sameText(x.a, y.a));
+  const rep = new Set(answers.filter((x) => clear(x) && same(x).some(clear)));
+  const unsureRep = new Set(answers.filter((x) => !rep.has(x) && same(x).length));
   // A judged-irrelevant answer counts against the learner only when the words were clearly heard (confidence 0.7+).
   const badRel = (x) => BAD.test(rel(x)) && (+x.conf || 0) >= 0.7;
   const bad = answers.filter((x) => badRel(x) || rep.has(x));
-  const ok = answers.filter((x) => !badRel(x) && !rep.has(x));
+  const ok = answers.filter((x) => !badRel(x) && !rep.has(x) && !unsureRep.has(x));
   const learnerLines = (hist || []).filter((h) => h.r === "c" && (h.p === 2 ? 2 : 1) === ph).map((h) => String(h.t || ""));
   const asked = ctx.asked != null ? !!ctx.asked : learnerLines.some((t) => isQuestionToExaminer(t) && !isRepair(t));
   const okText = ok.map((x) => String(x.a));
@@ -319,17 +323,20 @@ export function unofficialResult(b, pairs, hist, facts, ev) {
     const f = facts[ph - 1];
     const ps = all.filter((x) => x.part === ph);
     // Questions left unanswered never help (Jamie 30 Dec 00:04): they cap the part like weak answers do.
-    // The page sends only answered turns, so also count the examiner's questions in the transcript against the learner's turns.
-    const hp = (Array.isArray(hist) ? hist : []).filter((h) => h.p === ph), eQ = hp.filter((h) => h.r === "e" && /\?/.test(h.t)).length, cT = hp.filter((h) => h.r === "c").length;
-    const askedN = Math.max(pairs.filter((x) => x.part === ph && !isRepair(x.a || "")).length, eQ);
-    const missed = Math.max(pairs.filter((x) => x.part === ph && !String(x.a || "").trim()).length, eQ - cT, 0);
+    // Skipped = examiner questions (by id) the page saw go unanswered (b.unanswered); a learner's own question or a repeat
+    // request never counts, and a question cut off by the clock is left out by the page (Jamie 30 Dec 01:03).
+    const un = Array.isArray(b.unanswered) ? b.unanswered.filter((x) => x && (+x.part === 2 ? 2 : 1) === ph) : [];
+    const missed = Math.max(un.length, pairs.filter((x) => x.part === ph && !String(x.a || "").trim()).length);
+    const askedN = pairs.filter((x) => x.part === ph && String(x.a || "").trim() && !isRepair(x.a)).length + missed;
     const missShare = askedN ? missed / askedN : 0;
-    const rep = new Set(ps.filter((x) => all.slice(0, all.indexOf(x)).some((y) => sameText(x.a, y.a))));
     const heard = (x) => (+x.conf || 0) >= 0.7;
+    const same = (x) => all.slice(0, all.indexOf(x)).filter((y) => sameText(x.a, y.a));
+    const rep = new Set(ps.filter((x) => heard(x) && same(x).some(heard)));
+    const unsureRep = new Set(ps.filter((x) => !rep.has(x) && same(x).length));
     const bad = ps.filter((x) => rep.has(x) || (BAD.test(String(x.rel || "")) && heard(x)));
     const ctx = ph === 1 ? String(b.topic || "") + " " + (Array.isArray(b.points) ? b.points.join(" ") : "") : "";
     const own = (x) => { const a = cw(x.a), c = cw(x.q + " " + ctx); return englishish(x.a) && [...a].some((w) => c.has(w)); };
-    const good = ps.filter((x) => !bad.includes(x) && (x.rel && !BAD.test(String(x.rel)) ? true : own(x)));
+    const good = ps.filter((x) => !bad.includes(x) && !unsureRep.has(x) && (x.rel && !BAD.test(String(x.rel)) ? true : own(x)));
     const judged = good.length + bad.length;
     const avg = good.length ? good.reduce((n, x) => n + words(x.a).length, 0) / good.length : 0;
     const kinds = Object.keys(languageUsed(good.map((x) => String(x.a)))).length;
@@ -363,8 +370,11 @@ export function unofficialResult(b, pairs, hist, facts, ev) {
   };
   const p1 = part(1), p2 = part(2);
   const lv = [p1.level, p2.level];
-  const ran = b.complete !== false && !b.early;
-  const overall = !ran ? "unknown" : lv.includes("notyet") ? "notyet" : lv.includes("unknown") ? "unknown" : lv.every((x) => x === "pass") ? "pass" : "border";
+  // Same completion rule as the rest of the report: no overall result unless the evidence says the mock was complete.
+  const ran = !!(ev && ev.complete) && b.complete !== false && !b.early;
+  // A mock that ran to time but lacks evidence because answers were clearly off topic can still say Not yet (never a pass).
+  const ranTime = b.complete !== false && !b.early;
+  const overall = !ran ? (ranTime && lv.includes("notyet") ? "notyet" : "unknown") : lv.includes("notyet") ? "notyet" : lv.includes("unknown") ? "unknown" : lv.every((x) => x === "pass") ? "pass" : "border";
   const CW = zh ? CAPWORD.zh : CAPWORD.en;
   const worst = [p1, p2].sort((x, y) => y.caps.length - x.caps.length)[0];
   const order = ["missed", "some_bad", "no_question", "short", "little_language", "mistakes"];
