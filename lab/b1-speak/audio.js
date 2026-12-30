@@ -1492,7 +1492,29 @@ window.AUDIO={
 "m:My name's Helen.": "audio/m/6a0505c205.mp3",
 "f:My name's Helen.": "audio/f/6a0505c205.mp3",
 "m:Thank you. This is practice, so please don't show any real ID.": "audio/m/7b12938db1.mp3",
-"f:Thank you. This is practice, so please don't show any real ID.": "audio/f/7b12938db1.mp3"
+"f:Thank you. This is practice, so please don't show any real ID.": "audio/f/7b12938db1.mp3",
+"m:Can you tell me your full name, please?": "audio/m/13a11d3a79.mp3",
+"f:Can you tell me your full name, please?": "audio/f/13a11d3a79.mp3",
+"m:Nice to meet you.": "audio/m/67bd7ea9f2.mp3",
+"f:Nice to meet you.": "audio/f/67bd7ea9f2.mp3",
+"m:Now we're going to talk about something different.": "audio/m/920321dff0.mp3",
+"f:Now we're going to talk about something different.": "audio/f/920321dff0.mp3",
+"m:Let's talk about festivals.": "audio/m/5ae832fcca.mp3",
+"f:Let's talk about festivals.": "audio/f/5ae832fcca.mp3",
+"m:Let's talk about means of transport.": "audio/m/d2c200c082.mp3",
+"f:Let's talk about means of transport.": "audio/f/d2c200c082.mp3",
+"m:Let's talk about special occasions.": "audio/m/cf37c92f01.mp3",
+"f:Let's talk about special occasions.": "audio/f/cf37c92f01.mp3",
+"m:Let's talk about entertainment.": "audio/m/32fc07c1df.mp3",
+"f:Let's talk about entertainment.": "audio/f/32fc07c1df.mp3",
+"m:Let's talk about music.": "audio/m/144ee0efb0.mp3",
+"f:Let's talk about music.": "audio/f/144ee0efb0.mp3",
+"m:Let's talk about recent personal experiences.": "audio/m/e70fb325ad.mp3",
+"f:Let's talk about recent personal experiences.": "audio/f/e70fb325ad.mp3",
+"m:It was nice to meet you.": "audio/m/9c05859552.mp3",
+"f:It was nice to meet you.": "audio/f/9c05859552.mp3",
+"m:Goodbye.": "audio/m/0101977b40.mp3",
+"f:Goodbye.": "audio/f/0101977b40.mp3"
 };
 window.EXAMINER_MEDIA={m:{still:"img/michael.jpg",mouth:{lip:.562,mx:.50,mw:.08,jaw:[.43,.575],chin:.70,drop:.011}},f:{still:"img/helen.jpg"}};
 
