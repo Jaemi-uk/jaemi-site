@@ -76,3 +76,26 @@ test("Cantonese report quotes with Chinese brackets", () => {
   const u = U(mk(T1, T2, { lang: "zh-HK" }));
   assert.match(u.topic.reasons[0], /答得好：「/);
 });
+
+test("skipped answers never inflate it: 3 strong answers + 3 silent in a part is not a pass", () => {
+  const blank = [["Tell me more?", ""], ["And why?", ""], ["Anything else?", ""]];
+  const u = U(mk(T1.slice(0, 3).concat(blank), T2));
+  assert.notEqual(u.topic.level, "pass", JSON.stringify(u.topic));
+  assert.notEqual(u.overall, "pass");
+  assert.ok(u.topic.reasons.some((r) => /didn't answer 3 questions/.test(r)), JSON.stringify(u.topic.reasons));
+});
+test("one skipped answer out of five only caps to borderline at most", () => {
+  const u = U(mk(T1.slice(0, 4).concat([["Anything else?", ""]]), T2));
+  assert.ok(["pass", "border"].includes(u.topic.level), u.topic.level);
+});
+test("mostly silent part is not yet", () => {
+  const blank = [["Q1?", ""], ["Q2?", ""], ["Q3?", ""], ["Q4?", ""]];
+  const u = U(mk(T1.slice(0, 3).concat(blank), T2));
+  assert.equal(u.topic.level, "notyet", JSON.stringify(u.topic));
+});
+test("silent turns that only show in the transcript (no pair sent) also count as unanswered", () => {
+  const b = mk(T1.slice(0, 3), T2);
+  for (const q of ["Tell me more?", "And why?", "Anything else?"]) b.history.splice(6, 0, { r: "e", p: 1, t: q });
+  const u = U(b);
+  assert.notEqual(u.topic.level, "pass", JSON.stringify(u.topic));
+});

@@ -298,8 +298,8 @@ export function estimate(f) {
 }
 
 const CAPWORD = {
-  en: { repeated: "give a new answer to each question, not the same one again.", few_ok: "try to answer each question the examiner asks.", many_bad: "try to answer each question the examiner asks.", some_bad: "make sure each answer matches the question.", no_question: "ask the examiner one question in this part.", little_language: "try a past or future sentence, or a reason with because.", short: "say a bit more, with a reason or an example.", mistakes: "look at the corrections below.", some_language: "try a wider mix of tenses.", shortish: "add a reason or an example." },
-  zh: { repeated: "每條問題都要俾新嘅答案，唔好重複同一個答案。", few_ok: "試下逐條答考官嘅問題。", many_bad: "試下逐條答考官嘅問題。", some_bad: "留意每個答案都要答返條問題。", no_question: "呢部分問考官一條問題。", little_language: "試下用過去式、將來式，或者用 because 講原因。", short: "講多少少，加原因或者例子。", mistakes: "睇下面嘅改正。", some_language: "試下用多啲唔同嘅時態。", shortish: "加原因或者例子。" },
+  en: { missed: "answer every question, even with a short sentence.", repeated: "give a new answer to each question, not the same one again.", few_ok: "try to answer each question the examiner asks.", many_bad: "try to answer each question the examiner asks.", some_bad: "make sure each answer matches the question.", no_question: "ask the examiner one question in this part.", little_language: "try a past or future sentence, or a reason with because.", short: "say a bit more, with a reason or an example.", mistakes: "look at the corrections below.", some_language: "try a wider mix of tenses.", shortish: "add a reason or an example." },
+  zh: { missed: "每條問題都要答，一句短句都好。", repeated: "每條問題都要俾新嘅答案，唔好重複同一個答案。", few_ok: "試下逐條答考官嘅問題。", many_bad: "試下逐條答考官嘅問題。", some_bad: "留意每個答案都要答返條問題。", no_question: "呢部分問考官一條問題。", little_language: "試下用過去式、將來式，或者用 because 講原因。", short: "講多少少，加原因或者例子。", mistakes: "睇下面嘅改正。", some_language: "試下用多啲唔同嘅時態。", shortish: "加原因或者例子。" },
 };
 
 
@@ -318,6 +318,12 @@ export function unofficialResult(b, pairs, hist, facts, ev) {
   const part = (ph) => {
     const f = facts[ph - 1];
     const ps = all.filter((x) => x.part === ph);
+    // Questions left unanswered never help (Jamie 30 Dec 00:04): they cap the part like weak answers do.
+    // The page sends only answered turns, so also count the examiner's questions in the transcript against the learner's turns.
+    const hp = (Array.isArray(hist) ? hist : []).filter((h) => h.p === ph), eQ = hp.filter((h) => h.r === "e" && /\?/.test(h.t)).length, cT = hp.filter((h) => h.r === "c").length;
+    const askedN = Math.max(pairs.filter((x) => x.part === ph && !isRepair(x.a || "")).length, eQ);
+    const missed = Math.max(pairs.filter((x) => x.part === ph && !String(x.a || "").trim()).length, eQ - cT, 0);
+    const missShare = askedN ? missed / askedN : 0;
     const rep = new Set(ps.filter((x) => all.slice(0, all.indexOf(x)).some((y) => sameText(x.a, y.a))));
     const heard = (x) => (+x.conf || 0) >= 0.7;
     const bad = ps.filter((x) => rep.has(x) || (BAD.test(String(x.rel || "")) && heard(x)));
@@ -330,7 +336,7 @@ export function unofficialResult(b, pairs, hist, facts, ev) {
     const nIss = f.issues.reduce((n, x) => n + x.rules.length, 0);
     const caps = [];
     let level;
-    if (bad.length >= 3 && bad.length >= judged * 0.5) level = "notyet";
+    if ((bad.length >= 3 && bad.length >= judged * 0.5) || (missed >= 3 && missShare >= 0.5)) level = "notyet";
     else if (good.length < 3) level = "unknown";
     else {
       const share = judged ? bad.length / judged : 0;
@@ -339,6 +345,7 @@ export function unofficialResult(b, pairs, hist, facts, ev) {
       if (kinds < 2) caps.push("little_language");
       if (avg < 6) caps.push("short");
       if (nIss >= 3) caps.push("mistakes");
+      if (missShare >= 0.25) caps.push("missed");
       level = avg < 4 || caps.length >= 3 ? "notyet" : caps.length ? "border" : "pass";
     }
     // Reasons, each quoting the learner where we can: the strongest answer, then what held it back.
@@ -350,6 +357,7 @@ export function unofficialResult(b, pairs, hist, facts, ev) {
     if (caps.includes("short") && short) reasons.push((zh ? "答案太短：" : "Too short: ") + q(qclip(short.a, 50)) + (zh ? "，要加原因或者例子。" : ". Add a reason or an example."));
     if (caps.includes("no_question")) reasons.push(zh ? "你冇問考官問題（真試每部分要問一條）。" : "You didn't ask the examiner a question (the real exam needs one in each part).");
     if (caps.includes("little_language")) reasons.push(zh ? "差唔多冇用過去式、將來式或者 because。" : "Hardly any past, future or because sentences.");
+    if (missed && (caps.includes("missed") || level === "notyet")) reasons.push(zh ? `有 ${missed} 條問題你冇答。` : `You didn't answer ${missed} question${missed === 1 ? "" : "s"}.`);
     if (level === "unknown") reasons.push(zh ? "呢部分我哋清楚聽到、又答到問題嘅答案太少，判斷唔到。" : "Too few answers we could clearly hear and check, so we can't judge this part.");
     return { level, caps, reasons: reasons.slice(0, 3), good: good.length, bad: bad.length };
   };
@@ -359,7 +367,7 @@ export function unofficialResult(b, pairs, hist, facts, ev) {
   const overall = !ran ? "unknown" : lv.includes("notyet") ? "notyet" : lv.includes("unknown") ? "unknown" : lv.every((x) => x === "pass") ? "pass" : "border";
   const CW = zh ? CAPWORD.zh : CAPWORD.en;
   const worst = [p1, p2].sort((x, y) => y.caps.length - x.caps.length)[0];
-  const order = ["some_bad", "no_question", "short", "little_language", "mistakes"];
+  const order = ["missed", "some_bad", "no_question", "short", "little_language", "mistakes"];
   const firstCap = order.find((k) => worst.caps.includes(k)) || (p1.bad || p2.bad ? "some_bad" : "");
   return { overall, finished: ran, topic: p1, conversation: p2, fix: firstCap ? CW[firstCap] : "" };
 }
