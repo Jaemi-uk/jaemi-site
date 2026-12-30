@@ -168,7 +168,7 @@ export async function examinerTurn(env, user, b, paid) {
   if (injected(last)) return composeSay({ open: "o21", own: "", line: "last", action: "redirect", relevance: "off_topic", concern: false, issue: "instructions instead of an answer", asked_examiner: false, injected: true }, b, hist);
   const lines = [
     `Phase: ${b.phase === 2 ? "Conversation" : "Topic"}. Exam style: ${b.style === "fast" ? "real pressure (harder wording)" : b.style === "fu" ? "lots of follow-up questions" : "standard"}.`,
-    b.phase === 2 ? `Conversation subjects for this exam: ${(b.subjects || []).slice(0, 2).join(" and ")}. Current subject: ${b.subject || ""}.` : `Candidate's topic: "${clip(b.topic, 120)}". Points on the Topic Form: ${(b.points || []).slice(0, 5).map((p) => `"${clip(p, 80)}"`).join(", ")}.`,
+    b.phase === 2 ? `Conversation subjects for this exam: ${(b.subjects || []).slice(0, 2).join(" and ")}. Current subject: ${b.subject || ""}.` : `Candidate's topic: "${clip(b.topic, 120)}". Points on the Topic Form: ${(b.points || []).slice(0, 5).map((p) => `"${clip(p, 80)}"`).join(", ")}. Ask about what these points are about, as a real examiner does ("What's the hardest part?"); never mention the form and never quote a point back word for word.`,
     `Seconds used in this phase: ${Math.round(+b.secs || 0)} of 300.${+b.secs > 250 ? " Time is nearly up." : ""}`,
     `Warnings already given for rude language: ${+b.warnings || 0}.`,
     `Your planned next question (line "planned" asks it word for word): ${b.next ? `"${clip(b.next, 200)}"` : "none left in this phase: close the phase."}`,
@@ -304,6 +304,8 @@ export function turnProblem(out, b, hist, theyAsked, last) {
   if (out.action === "repeat" || out.action === "redirect" || out.line === "last") return "";
   // The line the learner will actually hear.
   const say = String((composeSay(out, b, hist) || {}).say || ""), qs = say.match(/[^.?!]*\?/g) || [];
+  // A real examiner asks about the content, never about the Topic Form (Jaemi 30 Dec 19:22: "Why did you put … on your form?").
+  if (/\b(your|the|topic) form\b|\bon (your|the) form\b|\byou(?:'ve)? (?:written|wrote|put)\b/i.test(String(out.own || ""))) return "you mentioned the Topic Form or what the candidate wrote. Ask about the content itself, e.g. \"What's the hardest part?\", never about the form.";
   if (qs.length > 1) return "your turn has two questions. Ask only ONE short question (in \"own\" OR line \"planned\", not both).";
   const q = qs.length ? qs[0].trim() : out.line === "planned" ? String(b.next || "") : "";
   const prev = q ? repeatOf(q, askedList(hist)) : "";
