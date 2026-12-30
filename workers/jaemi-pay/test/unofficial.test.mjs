@@ -84,18 +84,51 @@ test("skipped answers never inflate it: 3 strong answers + 3 silent in a part is
   assert.notEqual(u.overall, "pass");
   assert.ok(u.topic.reasons.some((r) => /didn't answer 3 questions/.test(r)), JSON.stringify(u.topic.reasons));
 });
-test("one skipped answer out of five only caps to borderline at most", () => {
+test("one skipped answer out of five is below the 25% line, so it doesn't lower the part", () => {
   const u = U(mk(T1.slice(0, 4).concat([["Anything else?", ""]]), T2));
-  assert.ok(["pass", "border"].includes(u.topic.level), u.topic.level);
+  assert.equal(u.topic.level, "pass", JSON.stringify(u.topic));
 });
 test("mostly silent part is not yet", () => {
   const blank = [["Q1?", ""], ["Q2?", ""], ["Q3?", ""], ["Q4?", ""]];
   const u = U(mk(T1.slice(0, 3).concat(blank), T2));
   assert.equal(u.topic.level, "notyet", JSON.stringify(u.topic));
 });
-test("silent turns that only show in the transcript (no pair sent) also count as unanswered", () => {
+test("skipped questions come from the page's unanswered ids: 3 of 5 skipped is not yet", () => {
   const b = mk(T1.slice(0, 3), T2);
-  for (const q of ["Tell me more?", "And why?", "Anything else?"]) b.history.splice(6, 0, { r: "e", p: 1, t: q });
+  b.unanswered = [{ id: "t4", part: 1 }, { id: "t5", part: 1 }, { id: "t6", part: 1 }];
   const u = U(b);
-  assert.notEqual(u.topic.level, "pass", JSON.stringify(u.topic));
+  assert.equal(u.topic.level, "notyet", JSON.stringify(u.topic));
+});
+test("a learner's own question or a repeat request never counts as a skipped question", () => {
+  const b = mk(T1, T2);
+  // the transcript has extra examiner lines with '?' (answering the learner, repeating) but nothing was left unanswered
+  b.history.splice(4, 0, { r: "c", p: 1, t: "Sorry, could you say that again?" }, { r: "e", p: 1, t: "Of course. What do you do every day?" }, { r: "e", p: 1, t: "Yes, I do. And you?" });
+  b.unanswered = [];
+  const u = U(b);
+  assert.equal(u.topic.level, "pass", JSON.stringify(u.topic));
+});
+test("Jamie 01:03: strong answers but evidence incomplete (points_done 1) gives no overall pass", () => {
+  const b = mk(T1, T2, { pts: 1 });
+  const r = codeReport(b);
+  assert.notEqual(r.unofficial.overall, "pass", JSON.stringify(r.unofficial));
+  assert.equal(r.unofficial.finished, false);
+});
+test("Jamie 01:03: second subject not answered (subject_ids c5,c6, only c5 answered) gives no overall pass", () => {
+  const b = mk(T1, T2);
+  b.subject_ids = ["c5", "c6"];
+  const r = codeReport(b);
+  assert.notEqual(r.unofficial.overall, "pass", JSON.stringify(r.unofficial));
+});
+test("Jamie 01:03: the same unclear phrase five times (conf 0) is neutral, never Not yet", () => {
+  const same = "I go to the shop because I like it and I buy food there.";
+  const t1 = T1.map(([q]) => [q, same]);
+  const b = mk(t1, T2, { conf: 0 });
+  b.pairs.forEach((x) => { if (x.part === 2) x.conf = 0.9; });
+  const u = U(b);
+  assert.notEqual(u.topic.level, "notyet", JSON.stringify(u.topic));
+});
+test("complete strong mock still gets an overall pass", () => {
+  const r = codeReport(mk(T1, T2));
+  assert.equal(r.unofficial.overall, "pass");
+  assert.equal(r.unofficial.finished, true);
 });
