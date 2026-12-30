@@ -1031,7 +1031,9 @@ function lesson(L){
 }
 
 /* ---------- Topic ---------- */
-const TQ=["Tell me about {p}.","You've written '{o}' on your form. Can you tell me more about that?","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you tell me about {p}?"];
+/* Topic questions ask about the content of the learner's point, never about the form itself (Jaemi 30 Dec 19:22: "Why did you
+   put 'the hardest part' on the form?" is not something an examiner asks). {p} = the point in the examiner's voice. */
+const TQ=["Tell me about {p}.","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you tell me about {p}?"];
 TQ.push(...(window.TQ_MORE||[]));
 const JOBQ=[["What do you do?","你做咩工作？","I work as a {job} at {a care home}. / I'm a {job}."],["What does a normal day look like for you?","你平時一日點過？","I usually start at {eight}. First I {…}, then I {…}."],["How long have you worked there?","你喺度做咗幾耐？","I've worked there for {three years}. / since {2022}."],["What do you like most about your job?","你最鍾意份工邊樣？","What I like most is {…} because {…}."],["What's the hardest part of your job?","份工最難係咩？","The hardest part is {…}, so I {…}."],["What would you like to do in the future?","你將來想做咩？","I'm going to {…}. / I hope to {…} because {…}."]];
 const TOPICQ={

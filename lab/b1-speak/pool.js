@@ -223,15 +223,11 @@ window.POOL = {
  ]
 };
 
-/* Extra Topic-phase question wordings. {p} = the learner's point in examiner voice, {o} = exactly as written on the form. */
+/* Extra Topic-phase question wordings. {p} = the learner's point in examiner voice. Every wording asks about the content of the
+   point, never about the form (no "Why did you put … on your form?"), and reads well with any point ("how you started"). */
 window.TQ_MORE = [
- "Your next point is '{o}'. Go ahead.",
- "Why did you put '{o}' on your form?",
- "What's the most important thing about {p}?",
- "How do you feel about {p}?",
- "I see you've written '{o}'. What do you mean by that?",
- "Let's move on to {p}.",
- "Tell me more about {p}, please."
+ "Could you tell me about {p}, please?",
+ "Let's move on to {p}. Can you tell me about that?"
 ];
 
 /* Extra examiner follow-ups, like the real examiner reacting to an answer. */
