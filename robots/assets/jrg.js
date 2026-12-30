@@ -153,7 +153,8 @@ if(location.protocol==="http:"&&/(^|\.)jaemispace\.com$/.test(location.hostname)
     var md = t.slice(5);
     if (md >= "11-01" && md <= "12-17") return "Robot deals before Christmas";
     if (md >= "12-18" && md <= "12-24") return "This week's best robot deals";
-    if (md >= "12-25" && md <= "12-31") return "Boxing Day robot deals";
+    if (md >= "12-25" && md <= "12-27") return "Boxing Day robot deals";
+    if (md >= "12-28" && md <= "12-31") return "New Year robot deals";
     if (md >= "01-01" && md <= "01-31") return "January robot deals";
     return "The week's best robot deals"; }
   function lead(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(LKEY) || "{}"); localStorage.setItem(LKEY, JSON.stringify(v)); } catch (e) { return {}; } }
