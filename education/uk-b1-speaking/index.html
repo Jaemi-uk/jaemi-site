@@ -198,9 +198,9 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <nav id="dock" class="off" aria-label="Actions"><div class="in"></div></nav>
 <script src="/lab/b1-speak/lessons.js?v=0b3148e8"></script>
 <script src="/lab/b1-speak/judge.js?v=a03160eb"></script>
-<script src="/lab/b1-speak/pool.js?v=f780434f"></script>
+<script src="/lab/b1-speak/pool.js?v=ddfb8e1d"></script>
 <script src="/lab/b1-speak/examiner-art.js?v=05e42079"></script>
-<script src="/lab/b1-speak/audio.js?v=d4c75cdb"></script>
+<script src="/lab/b1-speak/audio.js?v=a56c794a"></script>
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
 <script src="/lab/b1-speak/i18n.js?v=85845169"></script>
 <script src="/assets/jaemi-pay.js?v=c6a83025"></script>
@@ -412,6 +412,8 @@ function playUrls(urls,cb,gen,onFail){let k=0,done=false,tries=0;const bad=()=>{
    mock stop (mocksilent -> the page stops kindly, keeps the answers and gives the attempt back). onSpoken(text) gets the line
    that was really said, so the examiner's memory and the transcript always match the voice. */
 const REC_ACK=['Thank you.','OK.','Right.','I see.'];
+/* Trinity's closing rubric ("Thank you. It was nice to meet you. Goodbye."), after our end-of-test line. */
+const END_LINE="Thank you. That's the end of the test. It was nice to meet you. Goodbye.";
 const REC_FOLLOW=['Can you tell me a bit more about that?','Can you give me an example?','What else can you tell me about it?','How did you feel about that?'];
 const REC_NOTSURE="Hmm, I'm not sure, to be honest. I haven't really thought about it.";
 const REC_AI="I'm a practice examiner played by AI, not a real person. Let's carry on.";
@@ -422,7 +424,7 @@ function recUrls(t,who,pc){const whole=recorded(t,who,pc||'normal');if(whole)ret
 function recoveryLine(txt,who,o){o=o||{};const pc='normal';o.sameQ=true;if(o.alt&&recUrls(o.alt,who,pc))return o.alt;
  const ss=(String(txt).match(/[^.?!]+[.?!]+["')]*|[^.?!]+$/g)||[String(txt)]).map(x=>x.trim()).filter(Boolean);
  const qs=[...ss].reverse().find(x=>/\?/.test(x))||'';const recent=o.recent||[];const used=t=>recent.some(r=>r.includes(t));
- if(!qs){if(/end of the test/i.test(txt))return "Thank you. That's the end of the test.";
+ if(!qs){if(/end of the test/i.test(txt))return END_LINE;
   if(/let's talk about/i.test(txt))return /^thank you/i.test(txt)?"Thank you. Now let's talk about something different.":"Now let's talk about something different.";
   if(/end of (this|the first) part/i.test(txt))return 'Thank you.';
   if(o.noQ&&(o.aiQ||o.asked)){const h=o.aiQ?REC_AI:REC_NOTSURE;if(recUrls(h,who,pc))return h}
@@ -1069,6 +1071,31 @@ function lesson(L){
    put 'the hardest part' on the form?" is not something an examiner asks). {p} = the point in the examiner's voice. */
 const TQ=["Tell me about {p}.","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you tell me about {p}?"];
 TQ.push(...(window.TQ_MORE||[]));
+/* A Topic point turned into the question a real examiner asks (Trinity Grade 5: ordinary questions about the content of each
+   point, any order; research 30 Dec). "How I started" -> "Can you tell me how you started?", "The hardest part" -> "What's the
+   hardest part?", "A normal day" -> "What's a normal day like for you?", "My plans for next year" -> "What are your plans for
+   next year?", "I love cooking" -> "So, you love cooking. Can you tell me more about that?". Anything else: "Can you tell me about …?" */
+function pointQ(p){let raw=String(p||'').trim().replace(/[.!?:;,]+$/,'').replace(/\s+/g,' ');
+ const r=y=>y[Math.floor(Math.random()*y.length)],ask=x=>r(['Can you tell me about '+x+'?','Could you tell me about '+x+'?']);
+ if(!raw||/^(intro|introduction|conclusion|summary|overview|background|about me|other|misc\w*)$/i.test(raw))return 'Can you tell me a little more about your topic?';
+ if(/^(19|20)\d\d$/.test(raw))return 'What happened in '+raw+'?';
+ if(/^(future|the future|plans|my plans|future plans)$/i.test(raw))return 'What are your plans for the future?';
+ let m=raw.match(/^future (\w+)(?: planned)?$/i);if(m)return 'What future '+m[1].toLowerCase()+' have you planned?';
+ // a missing article: "hardest part" = "the hardest part", "normal day" = "a normal day", "first weeks" = "your first weeks"
+ if(/^(best|closest|oldest|eldest|youngest) (friends?|mates?|brothers?|sisters?|sons?|daughters?|children|child)\b/i.test(raw))raw='my '+raw.charAt(0).toLowerCase()+raw.slice(1);
+ else if(/^(best|worst|hardest|easiest|biggest|most|least|\w+est)\b/i.test(raw)&&!/^(interest|forest|honest|test|rest|west|guest|nest|chest|quest|pest|vest|harvest|contest|request|protest)\b/i.test(raw))raw='the '+raw.charAt(0).toLowerCase()+raw.slice(1);
+ else if(/^(normal|typical|usual|ordinary|busy|good|bad|special) \w+$/i.test(raw))raw='a '+raw.charAt(0).toLowerCase()+raw.slice(1);
+ else if(/^(first|last|early|earliest|favourite|favorite) /i.test(raw))raw='my '+raw.charAt(0).toLowerCase()+raw.slice(1);
+ const x=lc(raw);
+ if(/^(how|what|why|where|when|who|which|whether)\b/i.test(raw))return r(['Can you tell me '+x+'?','Could you tell me '+x+'?']);
+ if(/^(I|we)\b/i.test(raw))return 'So, '+x+'. Can you tell me more about that?';
+ m=raw.match(/^(?:my |our )?(future plans|plans)\b(.*)$/i);if(m)return 'What are your plans'+(m[2].trim()?' '+lc(m[2].trim()):'')+'?';
+ if(/^the (best|worst|hardest|easiest|biggest|most \w+|least \w+|\w+est) /i.test(raw))return "What's "+x+'?';
+ if(/^(a|an) /i.test(raw))return "What's "+x+' like for you?';
+ if(/^(my|our|the|your) /i.test(raw))return r([ask(x),'Tell me about '+x+', please.','Now, what about '+x+'?']);
+ // a bare noun ("History", "Food", "Places to visit"): "What can you tell me about the history?"
+ if(!/^\w+ing\b/i.test(raw)&&!/[,&]/.test(raw)&&raw.split(' ').length<=3)return 'What can you tell me about the '+x+'?';
+ return ask(x)}
 const JOBQ=[["What do you do?","你做咩工作？","I work as a {job} at {a care home}. / I'm a {job}."],["What does a normal day look like for you?","你平時一日點過？","I usually start at {eight}. First I {…}, then I {…}."],["How long have you worked there?","你喺度做咗幾耐？","I've worked there for {three years}. / since {2022}."],["What do you like most about your job?","你最鍾意份工邊樣？","What I like most is {…} because {…}."],["What's the hardest part of your job?","份工最難係咩？","The hardest part is {…}, so I {…}."],["What would you like to do in the future?","你將來想做咩？","I'm going to {…}. / I hope to {…} because {…}."]];
 const TOPICQ={
  job:{re:/\b(job|work|career|nurse|carer|driver|chef|cleaner|teacher|business)\b/i,t:'💼 講你份工',q:JOBQ},
@@ -1094,7 +1121,7 @@ const ASKANS=[[/\b(bus|car|train|drive|driving|cycle|cycling|bike|walk|commute|t
  [/\b(live|town|city|from|born|area)\b/,"I live in a small town near Manchester. It's quiet, but I like it."],
  [/\b(weather|rain|cold|summer|winter)\b/,"I don't mind the rain, to be honest. I'm used to it."],
  [/\b(learn|english|language|study)\b/,"I've studied a little French, but my French isn't very good!"]];
-function askAnswer(said,about){if(AIQ.test(String(said)))return REC_AI;const qs=String(said).split(/(?<=[.!?])\s+/).filter(x=>x.trim()),lastQ=qs.reverse().find(x=>/\?|\byou\b/i.test(x))||String(said);const a=S(lastQ),b=S(about||'');for(const [re,ans] of ASKANS)if(re.test(a))return ans;if(/\b(and you|what about you|how about you)\b/.test(a))for(const [re,ans] of ASKANS)if(re.test(b))return ans;return "That's a good question. For me, yes, sometimes. I really enjoy it."}
+function askAnswer(said,about){if(AIQ.test(String(said)))return REC_AI;const qs=String(said).split(/(?<=[.!?])\s+/).filter(x=>x.trim()),lastQ=qs.reverse().find(x=>/\?|\byou\b/i.test(x))||String(said);const a=S(lastQ),b=S(about||'');for(const [re,ans] of ASKANS)if(re.test(a))return ans;if(/\b(and you|what about you|how about you)\b/.test(a))for(const [re,ans] of ASKANS)if(re.test(b))return ans;return REC_NOTSURE}
 /* A question to the examiner inside an answer: the last sentence is a question about the examiner, or "And you? / What about you?" */
 /* Is this answer plain enough to move on without the AI? Only when nothing could need a reaction: enough English words,
    no question to the examiner, no repeat request, nothing rude, violent, sad or instruction-like, not a repeat of the last
@@ -1119,7 +1146,7 @@ function freshPick(pool,n,opt){opt=opt||{};const seen=new Set(P.seenQ||[]);let c
  P.seenQ=[...(P.seenQ||[]).filter(q=>!out.some(o=>o.q===q)),...out.map(o=>o.q)].slice(-180);saveP();return out}
 function getTopic(){return LS('topic')||JSON.parse(JSON.stringify(window.TOPIC_SAMPLE||{topic:'',pts:['','','','','']}))}
 function lc(p){p=String(p).trim().replace(/[.!?]+$/,'');p=/^I\b/.test(p)?p:p.charAt(0).toLowerCase()+p.slice(1);
- return p.replace(/\bI've\b/g,"you've").replace(/\bI'm\b/g,"you're").replace(/\bI\b/g,'you').replace(/\b[Mm]y\b/g,'your').replace(/\bmine\b/g,'yours').replace(/\bme\b/g,'you').replace(/\bmyself\b/g,'yourself')}
+ return p.replace(/\bI am\b/g,'you are').replace(/\bI was\b/g,'you were').replace(/\bI've\b/g,"you've").replace(/\bI'm\b/g,"you're").replace(/\bI\b/g,'you').replace(/\b[Mm]y\b/g,'your').replace(/\bmine\b/g,'yours').replace(/\bme\b/g,'you').replace(/\bmyself\b/g,'yourself').replace(/\bourselves\b/g,'yourselves').replace(/\b[Oo]urs\b/g,'yours').replace(/\b[Oo]ur\b/g,'your').replace(/\b[Ww]e're\b/g,"you're").replace(/\b[Ww]e've\b/g,"you've").replace(/\b[Ww]e\b/g,'you').replace(/\bus\b/g,'you').replace(/\s*&\s*/g,' and ')}
 function topicPage(){const T=getTopic();
  app.innerHTML=`<div class="mute"><a href="#home">← 課程</a> · Part 1</div><h1>準備你嘅 Topic</h1>
  <div class="card">${jam(ZH?'揀一個你好熟、有嘢講嘅<b>具體</b>題目，例如你份工、一個義工活動、你學緊嘅新技能、你打理嘅花園。唔好用六大 Conversation 題目（例如音樂、節日），亦唔好揀太闊嘅題目（例如「我屋企人」）。寫 <b>5 個短點</b>（唔係句子）。考官會揀<b>最少 4 點</b>問你，次序唔一定。<b>唔好背稿</b>：每點準備 2–3 句同一個例子就夠。':'Pick a <b>specific</b> topic you know well and can talk about, for example your job, a volunteer project, a new skill you are learning or a garden you look after. Don\'t use the six Conversation subjects (like music or festivals), and avoid very broad topics like "My family". Write <b>5 short points</b> (not sentences). The examiner picks <b>at least 4</b> to ask about, in any order. <b>Don\'t learn a script</b>: prepare 2–3 sentences and one example for each point.')}
@@ -1137,7 +1164,7 @@ function topicPage(){const T=getTopic();
 }
 function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let i=0,sc=[],asked=false;const w=exWho();
  const set=Object.values(TOPICQ).find(x=>x.re.test(T.topic+' '+T.pts.join(' '))),job=!!set,jq=set?shuffle(set.q.map(x=>x[0])):[];
- const draw=()=>{const p=pts[i],q=job&&i%2===1&&jq.length?jq.pop():pick(TQ).replace('{p}',lc(p.p)).replace('{o}',p.p);
+ const draw=()=>{const p=pts[i],q=job&&i%2===1&&jq.length?jq.pop():pointQ(p.p);
   app.innerHTML=`<div class="mute"><a href="#topic">← 改 Topic</a></div><h1>${esc(T.topic)}</h1><div class="steps">${pts.map((x,n)=>`<i class="${n<i?'done':n===i?'on':''}"></i>`).join('')}<i class="${i>=pts.length?'on':''}"></i></div>
   <div class="card"><div class="mute">${exName(w)}問（第 ${p.i+1} 點）：</div><p class="en">“${esc(q)}”</p>
   <div class="row"><button class="sec" id="play">🔊 再聽</button>${canMic()?'<button class="mic" id="mic">🎤 回答</button>':''}<button class="sec" id="nx">下一點 ▶</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
@@ -1224,7 +1251,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  <details class="mkmore"><summary>${ZH?'考試前要知':'Good to know before you start'}</summary>
  ${jam(ZH?'同真試一樣：考官同你傾大約 <b>10 分鐘</b>。Part 1 問你嘅 Topic，Part 2 喺 6 個題目隨機揀 2 個。<b>每次題目同考法都唔同</b>。10 分鐘一到考官就會結束考試。每部分記住自然咁反問考官最少一條問題。':'Like the real exam: the examiner talks with you for about <b>10 minutes</b>. Part 1 is about your Topic; Part 2 uses 2 of the 6 subjects, picked at random. <b>The questions change every time</b>. The examiner ends the exam at 10 minutes. In each part, remember to ask the examiner at least one question, naturally.')}
  <p class="mute" style="font-size:15px">準備：安靜地方 · 你嘅 Topic（${esc(getTopic().topic)}）· 唔好睇稿。呢個係練習評估，唔係 Trinity 官方分數。</p>
- <p class="mute" style="font-size:15px">${ZH?'真試開始：喺考試中心做完身份檢查，考官（多數用視像通話）同你打招呼 → 問你 How are you? → 再開始 Topic。記得帶 Trinity 接受嘅<b>正本</b>身份證明（例如護照；UK eVisa 會喺網上核對，唔收副本）同 Topic Form。':'How the real test starts: after the ID check at the test centre, the examiner (usually on a video call) greets you → asks How are you? → then the Topic. Bring <b>original</b> ID that Trinity accepts (for example your passport; a UK eVisa is checked online, copies are not accepted) and your Topic Form.'}</p>
+ <p class="mute" style="font-size:15px">${ZH?'真試開始：喺考試中心做完身份檢查，考官（多數用視像通話）同你打招呼 → 問你 How are you? 同你嘅全名 → 再開始 Topic。記得帶 Trinity 接受嘅<b>正本</b>身份證明（例如護照；UK eVisa 會喺網上核對，唔收副本）同 Topic Form。':'How the real test starts: after the ID check at the test centre, the examiner (usually on a video call) greets you → asks how you are and your full name → then the Topic. Bring <b>original</b> ID that Trinity accepts (for example your passport; a UK eVisa is checked online, copies are not accepted) and your Topic Form.'}</p>
  <p class="privacy">🔒 ${ZH?'我哋唔會錄低或者儲存你把聲。你答案嘅文字會交俾扮演模擬考官嘅 AI，等佢回應你同埋寫回饋；我哋唔會將佢同你個帳戶一齊保存。完整回饋（包括你嘅答案）只會儲喺呢部機。':'We never record or keep your voice. The text of your answers goes to the AI that plays the mock examiner, so it can reply and write your feedback; we don\'t keep it with your account. Your full feedback, including your answers, is saved only on this device.'} <a href="${ZH?'/member/zh/privacy/':'/member/privacy/'}">${ZH?'私隱':'Privacy'}</a></p></details></div>`;
  const ce=$('#chex');if(ce)ce.onclick=e=>{e.preventDefault();settingsSheet({onClose:()=>{if(location.hash==='#mock')mockIntro()}})};
  /* Mic check BEFORE a mock is counted (Jamie 22 Dec): a supported browser is not the same as a working microphone.
@@ -1305,16 +1332,15 @@ function mockRun(){
  const T=getTopic(),tp=shuffle(T.pts).slice(0,5);
  const hards=shuffle(HARD).slice(0,F.hard);
  const plan=[{part:1,q:`Hello. I'm ${name}. How are you today?`,warm:1},
-  {part:1,say:`Thank you. This is practice, so please don't show any real ID.`,intro:true,wait:600,note:1},
-  {part:1,say:`Thank you. And I have your topic form here. Let's start with your topic.`,intro:true}];
+  {part:1,q:`Can you tell me your full name, please?`,warm:1,reply:'Thank you. Nice to meet you.'}];
  const tset=Object.values(TOPICQ).find(x=>x.re.test(T.topic+' '+T.pts.join(' '))),tq=tset?shuffle(tset.q.map(x=>x[0])):[];
  /* Every Topic Form point is asked, each with its own id, so the code (not the AI) knows what has been covered. */
  /* The Topic opens with the learner's own topic, then the points (coordinator review 23 Dec). */
- plan.push({part:1,q:`Your topic is '${T.topic}'. Can you tell me a little about it?`,id:'t0'});
- tp.forEach((p,k)=>plan.push({part:1,q:pick(TQ).replace('{p}',lc(p)).replace('{o}',p),id:'t'+(k+1),pt:p}));
+ plan.push({part:1,q:`We're going to start with your topic. So, we're going to talk about '${T.topic}'. Can you tell me a little about it?`,id:'t0'});
+ tp.forEach((p,k)=>plan.push({part:1,q:pointQ(p),id:'t'+(k+1),pt:p}));
  plan.push({part:1,end:true,prompt:F.prompt});
- plan.push({part:2,say:`Thank you. Now let's talk about something different. First, ${pair[0].t.toLowerCase()}.`,intro:true});
- pair.forEach((s,si)=>{const pool=freshPick(subjectPool(s.id),5,{hard:fk==='fast'&&si===1});if(si===1)plan.push({part:2,say:`Now let's talk about ${s.t.toLowerCase()}.`,intro:true});pool.forEach((x,k)=>plan.push({part:2,q:x.q,plain:x.plain||undefined,sub:s.id,id:s.id+'-'+(k+1)}))});
+ plan.push({part:2,say:`Thank you. Now we're going to talk about something different. Let's talk about ${pair[0].t.toLowerCase()}.`,intro:true});
+ pair.forEach((s,si)=>{const pool=freshPick(subjectPool(s.id),5,{hard:fk==='fast'&&si===1});if(si===1)plan.push({part:2,say:`Thank you. Now let's talk about ${s.t.toLowerCase()}.`,intro:true});pool.forEach((x,k)=>plan.push({part:2,q:x.q,plain:x.plain||undefined,sub:s.id,id:s.id+'-'+(k+1)}))});
  /* A harder-worded question stays inside its own subject (stand-in run 23 Dec: a festival question came up during transport). */
  hards.forEach((h,k)=>{const s=pair.find(p=>/festival/i.test(h[0])?/festival/i.test(p.t):/get about|travel/i.test(h[0])?/transport/i.test(p.t):false);if(!s)return;
   const ix=plan.map((x,n)=>x.sub===s.id&&x.q?n:-1).filter(n=>n>=0);if(ix.length<2)return;const at=ix[1];plan.splice(at,0,{part:2,q:h[0],plain:h[1],sub:s.id,id:'h'+(k+1)})});
@@ -1392,12 +1418,12 @@ function mockRun(){
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
   if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});if(cur.note)out.innerHTML=ZH?'🪪 練習嚟㗎：<b>唔好</b>攞任何真身份證明出嚟。':'🪪 Practice only: please <b>don\'t</b> show any real ID.';return}
-  if(left()<=0){finished||examinerSays("Thank you. That's the end of the test.",()=>done(false,'time'));return}
+  if(left()<=0){finished||examinerSays(END_LINE,()=>done(false,'time'));return}
   if(cur.part===1&&!cur.intro&&!cur.end&&Date.now()-t0>=T_P1*1000){const k=plan.findIndex((x,n)=>n>i&&x.part===2);if(k>0){i=k;step();return}}
   /* Questions ran out but Part 2 still has time: add fresh questions instead of ending early (Jamie 23 Dec). */
   if(cur.end){if(cur.part===2&&left()>30){const k=refill(2,i);if(k>=0){step();return}}
    /* The test always closes in the examiner's voice (Jamie 00:02 matrix: closing line), unless it has just been said. */
-   if(cur.part===2&&!plan.slice(i+1).some(x=>x.q||x.say)&&!/end of the test/i.test((hist.filter(h=>h.r==='e').slice(-1)[0]||{}).t||'')){examinerSays("Thank you. That's the end of the test.",()=>done());return}
+   if(cur.part===2&&!plan.slice(i+1).some(x=>x.q||x.say)&&!/end of the test/i.test((hist.filter(h=>h.r==='e').slice(-1)[0]||{}).t||'')){examinerSays(END_LINE,()=>done());return}
    i++;step();return}
   if(cur.part===2&&!cur.t0Set){cur.t0Set=1;if(!plan.slice(0,i).some(x=>x.part===2&&x.q)){phaseT0=Date.now();p2Len=Math.max(0,left())}}
   /* Both Conversation subjects get time (Jamie 22 Dec): after half of Part 2, move on to the second subject. */
@@ -1411,7 +1437,7 @@ function mockRun(){
  /* Next planned question in this part; stops at a subject change so the examiner says "Now let's talk about…" first. */
  const nextQIdx=()=>{const sw=switchDue();if(cur.part===1&&Date.now()-t0>=T_P1*1000)return -1;for(let j=i+1;j<plan.length;j++){const x=plan[j];if(x.part!==cur.part||x.intro)return -1;if(sw&&x.sub===pair[0].id)continue;if(x.q&&!x.pt&&seenQ(x.q)){x.skip=1;continue}if(x.q)return j}return -1};
  /* Fresh questions when the plan runs out while the part still has time. Inserted at index at; returns at, or -1. */
- let ovN=0;let extraN=0;const TFALL=["Why did you choose this topic?","What do you enjoy most about it?","How has it changed for you over time?","What would you like to do next with it?","Can you tell me about a time when it went really well?","What advice would you give someone who wants to start?","Who else is involved in it?","How do you feel about it now?"];
+ let ovN=0;let extraN=0;const TFALL=["Why did you choose this topic?","What do you enjoy most about it?","How has it changed for you over time?","What would you like to do next with it?","Can you tell me about a time when it went really well?","What advice would you give someone who wants to start?","How do you feel about it now?"];
  /* Never ask what was already asked or already covered (stand-in run 23 Dec: "How long have you worked there?" came twice,
     and "a normal day" came back after the learner had talked about it). Compares content words with every examiner line so far and the Topic points. */
  const QSTOP=new Set('what when where which while would could should have your about there their them they this that with from like does tell more much many been some into just very really think make made back other than then also only well'.split(' '));
@@ -1479,10 +1505,10 @@ function mockRun(){
    if(a==='end_exam'){examinerSays(r.say,()=>done(false,'ended'));return}
    if(a==='end_phase'){const k=plan.findIndex((x,n)=>n>i&&x.part!==part);
     /* The last part closes the whole test, never "the end of this part" (stand-in run 23 Dec). */
-    if(part===2){r.say=String(r.say||'').replace(/\s*That's the end of this part\.?/i,'').trim();if(!/end of the test/i.test(r.say))r.say=(r.say?r.say+' ':'')+"That's the end of the test."}
+    if(part===2){r.say=String(r.say||'').replace(/\s*That's the end of this part\.?/i,'').trim();if(!/end of the test/i.test(r.say))r.say=(r.say?r.say+' ':'')+"That's the end of the test.";if(!/goodbye/i.test(r.say))r.say+=' It was nice to meet you. Goodbye.'}
     examinerSays(r.say,()=>{i=k<0?plan.length:k;step()});return}
    /* Time is up: no new question after 0:00, go straight to the closing line (Jamie 22 Dec). */
-   if(left()<=0){examinerSays("Thank you. That's the end of the test.",()=>done(false,'time'));return}
+   if(left()<=0){examinerSays(END_LINE,()=>done(false,'time'));return}
    fcount=a==='next_question'?0:fcount+1;
    if(a==='next_question'||(fcount>=3&&a!=='warn')){fcount=0;if(j<0){askId='';askPending=false;
      /* Moving to the next subject or part: no question that would never get its answer. */
@@ -1499,7 +1525,7 @@ function mockRun(){
    if(c!=='slow'&&c!=='gone')aiFails++;if(aiFails>=3||finished){busy=false;finished||done(true,'service');return}
    const back=()=>{}; /* waiting time is given back once, when the examiner starts speaking */
    /* Go on as after any answer: the next planned question, or close this part/subject; time up = the closing line. */
-   const moveOn=say=>{if(left()<=0){examinerSays("Thank you. That's the end of the test.",()=>done(false,'time'));return}fcount=0;
+   const moveOn=say=>{if(left()<=0){examinerSays(END_LINE,()=>done(false,'time'));return}fcount=0;
     if(j<0){askId='';askPending=false;examinerSays(String(say||'').replace(/[^.?!]*\?/g,'').trim()||'Thank you.',()=>{i=plan.findIndex((x,n)=>n>i&&(x.end||(x.intro&&x.part===part)));if(i<0)i=plan.length;step()});return}
     say=String(say||'').trim();if(!say.includes(plan[j].q))say=(say.replace(/[^.?!]*\?/g,'').trim()+' '+plan[j].q).trim();
     askId=plan[j].id||'';askPending=true;i=j;cur=plan[i];cur.aiAsked=true;examinerSays(say,()=>{busy=false;step()},false,{planned:true})};
@@ -1515,7 +1541,7 @@ function mockRun(){
     moveOn(['Thank you.','OK.','Right.','I see.'][(++ovN)%4])})})};
  let AI_OFF=!AI;
  const heardAns=(t,alts,conf)=>{if(busy||!cur||cur.intro||cur.end)return;busy=true;mic.disabled=true;window.__ansAt=Date.now();exAsked=askedBack(t);exAi=AIQ.test(String(t));
-  if(cur.warm){hist.push({r:'c',p:1,t});examinerSays(SWEAR.test(t)?'Please keep your language polite in the exam.':askedBack(t)?"I'm very well, thank you.":pick(['Good, thank you.','Good to hear.','Fine, thank you.']),()=>{i++;setTimeout(step,300)});return}
+  if(cur.warm){hist.push({r:'c',p:1,t});examinerSays(SWEAR.test(t)?'Please keep your language polite in the exam.':cur.reply?cur.reply:askedBack(t)?"I'm very well, thank you.":pick(['Good to hear.','Good.']),()=>{i++;setTimeout(step,300)});return}
   if(CONCERN.test(t)){concernStop();return}
   const nW=norm(t).length,repair=RE.rescue.test(S(t))&&nW<=10;
   QA.push({at:Date.now(),id:lastQId||cur.id||'',part:cur.part,sub:cur.sub||'',q:lastQ||cur.q,a:t,kind:repair?'repair':'answer',conf:+conf||0,alts:(alts||[]).slice(0,3).map(x=>String(x).slice(0,400))});
