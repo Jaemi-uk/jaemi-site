@@ -200,9 +200,9 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script src="/lab/b1-speak/judge.js?v=a03160eb"></script>
 <script src="/lab/b1-speak/pool.js?v=7fb8398d"></script>
 <script src="/lab/b1-speak/examiner-art.js?v=05e42079"></script>
-<script src="/lab/b1-speak/audio.js?v=9742afdc"></script>
+<script src="/lab/b1-speak/audio.js?v=d4c75cdb"></script>
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
-<script src="/lab/b1-speak/i18n.js?v=71568b0d"></script>
+<script src="/lab/b1-speak/i18n.js?v=85845169"></script>
 <script src="/assets/jaemi-pay.js?v=c6a83025"></script>
 <script>
 {
@@ -687,7 +687,7 @@ function lessonMergeRec(l,r){if(!l)return r;if(!r)return l;const v2=l.v===2||r.v
 function resetLessons(){return LESSONS.filter(l=>{const r=P.lessons[l.id];return oldTick(r)||!!(r&&r.v===2&&r.reset&&!r.passed)})}
 function lessonDone(id){const r=P.lessons[id];return !!(r&&r.v===2&&r.passed===true)}
 function lessonFull(id){const r=P.lessons[id];return r&&r.v===2&&r.passed?r.full:null}
-function readiness(){const parts=LESSONS.map(l=>lessonDone(l.id)?Math.min(100,lessonFull(l.id)||70):Math.min(69,lessonBest(l.id)||0));parts.push(P.topic?P.topic.best:0);const m=P.mocks.slice(-2);parts.push(m.length?Math.round(m.reduce((a,b)=>a+b.score,0)/m.length):0);
+function readiness(){const parts=LESSONS.map(l=>lessonDone(l.id)?Math.min(100,lessonFull(l.id)||70):Math.min(69,lessonBest(l.id)||0));parts.push(P.topic?P.topic.best:0);const m=P.mocks.filter(x=>mockDone(x)&&typeof x.score==='number').slice(-2);parts.push(m.length?Math.round(m.reduce((a,b)=>a+b.score,0)/m.length):0);
  return Math.round(parts.reduce((a,b)=>a+b,0)/parts.length)}
 function skippedAll(){return LESSONS.filter(l=>P.lessons[l.id]&&P.lessons[l.id].skipped&&P.lessons[l.id].skipped.length)}
 function voicePicker(){return `<div class="card"><h2>揀你嘅老師</h2><p class="mute">成個課程同模擬試都係同一把聲，唔會中途換人。想換隨時返嚟呢度揀。</p>
@@ -696,10 +696,14 @@ function voicePicker(){return `<div class="card"><h2>揀你嘅老師</h2><p clas
 function bindVoice(){document.querySelectorAll('#exseg button').forEach(b=>b.onclick=()=>{SET.ex=b.dataset.ex;saveSet();document.querySelectorAll('#exseg button').forEach(x=>x.setAttribute('aria-pressed',x===b));say('Hello. Nice to meet you. Shall we start?',SET.ex)})}
 
 /* Course completion for the member's "My courses" page (not readiness): 12 lessons + Topic + one mock. */
-function b1Summary(){const done=LESSONS.filter(l=>lessonDone(l.id)).length+(P.topic?1:0)+(P.mocks.length?1:0),total=LESSONS.length+2;
+/* A mock counts as done only when it was a complete spoken mock (Jamie 30 Dec 07:56). New records carry completed:true/false.
+   Older records: anything unfinished, stopped, practice-only, typed, silent or reading never counts. member/courses.js uses the same rule. */
+function mockDone(m){if(!m)return false;if(typeof m.completed==='boolean')return m.completed;return !!m.verdict&&!/^(unfinished|unfinished_c|practice|typed|reading)$/.test(m.verdict)&&!m.stopped&&!m.typed&&!m.silent&&!m.reading}
+function mockTag(m){return mockDone(m)?[ZH?'✓ 完成':'✓ Completed','g']:m&&/^(practice|typed|reading)$/.test(m.verdict)&&!m.ai?[ZH?'練習':'Practice','y']:[ZH?'未完成':'Not finished','y']}
+function b1Summary(){const done=LESSONS.filter(l=>lessonDone(l.id)).length+(P.topic?1:0)+(P.mocks.some(mockDone)?1:0),total=LESSONS.length+2;
  const rs=P.last&&P.lessons[P.last.id]&&P.lessons[P.last.id].resume?LESSONS.find(l=>l.id===P.last.id):null,nx=rs||LESSONS.find(l=>!lessonDone(l.id));
  const n=nx?LESSONS.indexOf(nx)+1:0;
- const next=nx?{href:'/education/zh/uk-b1-speaking/#'+nx.id,en:'Lesson '+n+': '+nx.t,zh:'第'+n+'課：'+nx.zh}:!P.topic?{href:'/education/zh/uk-b1-speaking/#topic',en:'Prepare your Topic',zh:'準備你嘅 Topic'}:{href:'/education/zh/uk-b1-speaking/#mock',en:'Full mock exam',zh:'全真模擬試'};
+ const next=nx?{href:'#'+nx.id,en:'Lesson '+n+': '+nx.t,zh:'第'+n+'課：'+nx.zh}:!P.topic?{href:'#topic',en:'Prepare your Topic',zh:'準備你嘅 Topic'}:{href:'#mock',en:'Full mock exam',zh:'全真模擬試'};
  return {pct:Math.round(100*done/total),done,total,next,at:Date.now()}}
 /* ---------- home ---------- */
 let VIEW='';
@@ -721,7 +725,7 @@ function home(){VIEW='home';
  setTimeout(()=>{const b=$('#v2ok');if(b)b.onclick=()=>{LS('v2ack',1);const n=$('#v2note');if(n)n.remove()}},0);
  const bankN=LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0);
  app.innerHTML=`<div class="card hero2"><div class="hrow"><div class="hcat">${CAT}</div><div><h1>英國 B1 英語口試：一步一步準備好</h1><p class="mute" style="margin:2px 0 0">Trinity GESE Grade 5 · ${ZH?'12 課 · 模擬考官模擬試':'12 lessons · mock exams with a mock examiner'}</p></div></div>
- <div class="stats"><div><span>📚</span><b>${done}/${LESSONS.length}</b><small>${ZH?'課練好':'lessons done'}</small></div><div><span>📝</span><b>${P.topic&&P.topic.best>=70?'✓':P.topic?P.topic.best+'%':'—'}</b><small>Topic</small></div><div><span>🏆</span><b>${last?(last.verdict==='practice'?(ZH?'練習':'Practice'):last.verdict==='unfinished'?(ZH?'未完成':'Unfinished'):last.grades||last.score+'%'):'—'}</b><small>${ZH?'模擬試':'Mock'}</small></div></div>
+ <div class="stats"><div><span>📚</span><b>${done}/${LESSONS.length}</b><small>${ZH?'課練好':'lessons done'}</small></div><div><span>📝</span><b>${P.topic&&P.topic.best>=70?'✓':P.topic?P.topic.best+'%':'—'}</b><small>Topic</small></div><div><span>🏆</span><b>${last?mockTag(last)[0]:'—'}</b><small>${ZH?'模擬試':'Mock'}</small></div></div>
  ${rnote}${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lesson${sk.length>1?'s':''}</b> still ${sk.length>1?'have':'has'} speaking to do. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
  <div class="row" data-stay>${cta}</div>
  <div class="hlisten"><a class="btn sec" id="hintro" href="#tour">▶ ${ZH?'課程介紹（44 秒）':'Course introduction (43 s)'}</a></div>
@@ -730,7 +734,7 @@ function home(){VIEW='home';
  ${grp(ZH?'2 · 六大 Conversation 題目':'2 · The six Conversation subjects',LESSONS.filter(l=>l.id[0]==='c'),`<a class="lt" href="#bank"><span class="li" aria-hidden="true">🎲</span><span class="lx"><span class="ln">${ZH?'隨時練':'Any time'}</span><b>${ZH?'題庫隨機練':'Random question practice'}</b><span class="ls">${ZH?`${bankN} 條考官問題 · 每次抽唔同`:`${bankN} examiner questions · different every time`}</span></span><span class="lst"></span></a>`)}
  <section class="lg"><h2 class="lgh">${ZH?'3 · 考試前':'3 · Before the exam'}</h2><div class="ltiles">
  <a class="lt" href="#topic"><span class="li" aria-hidden="true">📝</span><span class="lx"><span class="ln">Part 1</span><b>${ZH?'準備你嘅 Topic':'Prepare your Topic'}</b><span class="ls">${ZH?'寫好 5 點，考官就住問你':'Write 5 points; the examiner asks about them'}</span></span><span class="lst">${P.topic?`<span class="tag ${P.topic.best>=70?'g':'y'}">${P.topic.best}%</span>`:''}</span></a>
- <a class="lt" href="#mock"><span class="li" aria-hidden="true">🏆</span><span class="lx"><span class="ln">${ZH?'約 10 分鐘':'About 10 min'}</span><b>${ZH?'全真模擬試':'Full mock test'}</b><span class="ls">${ZH?'模擬考官 · 每次題目唔同 · 練習評估同改善建議':'Mock examiner · new questions every time · practice feedback and what to fix'}</span></span><span class="lst">${last?`<span class="tag ${last.verdict==='ready'?'g':last.verdict==='notyet'?'r':'y'}">${last.verdict==='practice'?(ZH?'練習':'Practice'):last.verdict==='unfinished'?(ZH?'未完成':'Unfinished'):last.grades||last.score+'%'}</span>`:''}</span></a>
+ <a class="lt" href="#mock"><span class="li" aria-hidden="true">🏆</span><span class="lx"><span class="ln">${ZH?'約 10 分鐘':'About 10 min'}</span><b>${ZH?'全真模擬試':'Full mock test'}</b><span class="ls">${ZH?'模擬考官 · 每次題目唔同 · 練習評估同改善建議':'Mock examiner · new questions every time · practice feedback and what to fix'}</span></span><span class="lst">${last?`<span class="tag ${mockTag(last)[1]}">${mockTag(last)[0]}</span>`:''}</span></a>
  ${P.mocks.length?`<a class="lt" href="#history"><span class="li" aria-hidden="true">📈</span><span class="lx"><span class="ln">${ZH?`做過 ${P.mocks.length} 次`:`${P.mocks.length} taken`}</span><b>${ZH?'我嘅模擬試紀錄':'My mock results'}</b><span class="ls">${ZH?'每次成績同要改善嘅地方':'Every grade and what to improve'}</span></span><span class="lst"></span></a>`:''}
  </div></section>`;
  const hs=$('#hset');if(hs)hs.onclick=e=>{e.preventDefault();settingsSheet()};
@@ -1299,7 +1303,7 @@ function mockRun(){
  const T=getTopic(),tp=shuffle(T.pts).slice(0,5);
  const hards=shuffle(HARD).slice(0,F.hard);
  const plan=[{part:1,q:`Hello. I'm ${name}. How are you today?`,warm:1},
-  {part:1,say:`Thank you. Before we start, can I see your ID, please? Just hold it up to the camera.`,intro:true,wait:3500,note:1},
+  {part:1,say:`Thank you. This is practice, so please don't show any real ID.`,intro:true,wait:600,note:1},
   {part:1,say:`Thank you. And I have your topic form here. Let's start with your topic.`,intro:true}];
  const tset=Object.values(TOPICQ).find(x=>x.re.test(T.topic+' '+T.pts.join(' '))),tq=tset?shuffle(tset.q.map(x=>x[0])):[];
  /* Every Topic Form point is asked, each with its own id, so the code (not the AI) knows what has been covered. */
@@ -1385,7 +1389,7 @@ function mockRun(){
   const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;startClock();window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC,so);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  const step=()=>{busy=false;if(i>=plan.length){done();return}cur=plan[i];retried=false;out.textContent='';
   $('#part').textContent=cur.part===1?'Part 1 · Topic':'Part 2 · Conversation';
-  if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});if(cur.note)out.innerHTML=ZH?'🪪 練習嚟㗎：<b>唔好</b>攞真身份證出嚟，揮下手就得。':'🪪 Practice only: <b>don\'t</b> show a real ID. Just wave at the screen.';return}
+  if(cur.intro){examinerSays(cur.say,()=>{i++;setTimeout(step,cur.wait||500)});if(cur.note)out.innerHTML=ZH?'🪪 練習嚟㗎：<b>唔好</b>攞任何真身份證明出嚟。':'🪪 Practice only: please <b>don\'t</b> show any real ID.';return}
   if(left()<=0){finished||examinerSays("Thank you. That's the end of the test.",()=>done(false,'time'));return}
   if(cur.part===1&&!cur.intro&&!cur.end&&Date.now()-t0>=T_P1*1000){const k=plan.findIndex((x,n)=>n>i&&x.part===2);if(k>0){i=k;step();return}}
   /* Questions ran out but Part 2 still has time: add fresh questions instead of ending early (Jamie 23 Dec). */
@@ -1611,7 +1615,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard,reminds){setTimeout(()=>{wi
  if(!gram.perf)fixes.push(['冇用 present perfect','<b>I\'ve lived… / Have you ever…?</b> 係 Grade 5 必考文法。','l1']);
  if(pct('clear')<.7)fixes.push(['考官未必聽得明','講慢啲、字尾講清楚；聽唔明就講 <b>Sorry, could you say that again?</b>','l6']);
  const lessonT=id=>{const l=LESSONS.find(x=>x.id===id);return l?l.t:''};
- const rec={at:Date.now(),score:null,verdict:'practice',grades:'',award:'',fmt:fk,subs:pair.map(p=>p.id),secs,weak:fixes.slice(0,3).map(f=>f[2])};P.mocks.push(rec);P.mocks=P.mocks.slice(-50);saveP();
+ const rec={at:Date.now(),completed:!!(window.__mockQA&&window.__mockQA.complete)&&!early&&!window.READING&&!(window.__silentLines>0)&&!((window.__typedN||0)>0),score:null,verdict:'practice',grades:'',award:'',fmt:fk,subs:pair.map(p=>p.id),secs,weak:fixes.slice(0,3).map(f=>f[2])};P.mocks.push(rec);P.mocks=P.mocks.slice(-50);saveP();
  const twoReady=false;
  const phaseCard=(name,p,a,ok)=>`<div class="card"><h2>${name}</h2>
   ${p.ntp?'<div class="ck">❌ 呢部分冇答到題目。</div>':`
@@ -1630,7 +1634,7 @@ function report(log,asked,F,fk,pair,secs,early,nHard,reminds){setTimeout(()=>{wi
  ${nHard?`<div class="card"><div class="ck">${log.some(x=>x.rescue)?'✅ 聽唔明嗰陣識叫考官再講':'ℹ️ 考官今次用咗難啲嘅講法。聽唔明可以講 Sorry, could you say that again? 唔會扣分。'}</div></div>`:''}
  ${fixes.length?`<div class="card"><h2>最重要改善位（跟次序練）</h2>${fixes.slice(0,3).map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${f[0]}</b><br>${f[1]}<br><a href="#${f[2]}">去練：${esc(lessonT(f[2]))} →</a></div>`).join('')}</div>`:''}
  <div class="card"><h2>你講咗咩</h2>${said.length?said.map(a=>`<p><span class="mute">Q: ${esc(a.q)}</span><br>${esc(a.t)}</p>`).join(''):'<p class="mute">今次未有答案。</p>'}</div>
- <div class="card">${jam(twoReady?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。考試前一日再做一次熱身。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。我會陪你練到識為止！')}
+ <div class="card">${jam(twoReady?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。考試前一日再做一次熱身。':'下次模擬試會換題目、換考法，考官都係你揀嗰位。<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。我會陪你練到識為止！')}
  <div class="row"><button id="again">再做一次（唔同題目）</button><a class="btn sec" href="#history">我嘅模擬試紀錄</a><a class="btn sec" href="#home">返課程</a></div></div>`;
  $('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0);
 }
@@ -1713,7 +1717,7 @@ function incompleteScreen(log,back,asked){const said=log.filter(x=>x.q&&x.t);
 function supportScreen(){app.innerHTML=`<h1>我哋停咗個模擬試</h1><div class="card"><p>你頭先講嘅嘢，聽落好似你或者身邊嘅人可能有危險。我哋唔會俾分。</p>
  <p><b>如果有人即時有危險，請打 999。</b></p><p>想搵人傾，可以打 <b>Samaritans 116 123</b>（免費、24 小時），或者發短訊 <b>SHOUT</b> 去 <b>85258</b>。你唔使自己一個人面對。</p>
  <div class="row"><a class="btn sec" href="#home">返課程</a></div></div>`;scrollTo(0,0)}
-function stoppedScreen(c){P.mocks.push({at:Date.now(),score:0,verdict:'notyet',grades:'DD',award:'Fail',fmt:c&&c.fk,subs:c&&c.pair?c.pair.map(p=>p.id):[],secs:c&&c.secs,stopped:1,weak:['l4']});P.mocks=P.mocks.slice(-50);saveP();
+function stoppedScreen(c){P.mocks.push({at:Date.now(),completed:false,score:null,verdict:'unfinished',grades:'',award:'',fmt:c&&c.fk,subs:c&&c.pair?c.pair.map(p=>p.id):[],secs:c&&c.secs,stopped:1,weak:['l4']});P.mocks=P.mocks.slice(-50);saveP();
  app.innerHTML=`<h1>模擬試已經停咗</h1><div class="card"><div class="verdict" style="color:var(--bad)">🔴 Fail（不合格）</div>
  <p><b>原因：</b>考官警告咗你之後，你仍然冇答考官嘅問題（例如講暴力、冒犯嘅嘢，或者重複同一句）。所以考官停咗個試，成績係 Fail。</p>
  <p>真試都係咁：答案要答到條問題。英文幾好，冇答到問題都唔會合格。</p>
@@ -1770,8 +1774,8 @@ function aiReport(r,c,re){const r0=re?null:JSON.parse(JSON.stringify(r));const F
  const V={checked:['',''],ready:[ZH?'✅ 可以報考':'✅ Ready to book','var(--good)'],near:[ZH?'🟡 就快得':'🟡 Nearly there','var(--mid)'],notyet:[ZH?'🔴 未得':'🔴 Not yet','var(--bad)'],typed:[ZH?'⌨️ 打字練習：只評內容':'⌨️ Typed practice: content grade only','var(--mid)'],reading:[ZH?'📖 閱讀練習：有問題冇聲，未測聽力':'📖 Reading practice: some questions had no sound, listening not tested','var(--mid)']}[verdict];
  const sc={A:95,B:80,C:60,D:30};const score=CODE?null:Math.round((sc[r.topic.grade]+sc[r.conversation.grade])/2);
  const at=re?re.at:Date.now();if(!re){c.qa=window.__mockQA;repSave(at,r0,c,{typed:TYPED,sil:SIL,read:READ})}
- if(!re)P.mocks.push({at,typed:TYPED,silent:SIL,reading:READ,score:FULL?score:null,verdict:FULL?verdict:'unfinished',grades:FULL?k:'',award:FULL&&aw?aw:'',fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:CODE?0:1,src:CODE?'code':'ai',flags:[...new Set([...(r.topic.flags||[]),...(r.conversation.flags||[])])]});P.mocks=P.mocks.slice(-50);if(!re)saveP();
- const twoReady=!re&&!CODE&&FULL&&P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready'&&m.typed===false&&!m.silent&&!m.reading);
+ if(!re)P.mocks.push({at,completed:!!FULL&&!TYPED&&!SIL&&!READ,typed:TYPED,silent:SIL,reading:READ,score:FULL?score:null,verdict:FULL?verdict:'unfinished',grades:FULL?k:'',award:FULL&&aw?aw:'',fmt:c.fk,subs:c.pair.map(p=>p.id),secs:c.secs,ai:CODE?0:1,src:CODE?'code':'ai',flags:[...new Set([...(r.topic.flags||[]),...(r.conversation.flags||[])])]});P.mocks=P.mocks.slice(-50);if(!re)saveP();
+ const twoReady=!re&&!CODE&&FULL&&P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>mockDone(m)&&m.verdict==='ready'&&m.typed===false&&!m.silent&&!m.reading);
  const gc=g=>g==='A'||g==='B'?'var(--good)':g==='C'?'var(--mid)':'var(--bad)';
  const FL=ZH?{CS:'溝通技巧',G:'文法',L:'詞彙',P:'發音'}:{CS:'communication',G:'grammar',L:'vocabulary',P:'pronunciation'};
  /* Every phase the learner really did gets its feedback (Jaemi 29 Dec: "finished parts always get something"). In an unfinished
@@ -1806,7 +1810,7 @@ function aiReport(r,c,re){const r0=re?null:JSON.parse(JSON.stringify(r));const F
  ${r.fixes.length?`<div class="card"><h2>${ZH?'最重要改善位（跟次序練）':'What to work on first (in this order)'}</h2>${r.fixes.map((f,n)=>`<div class="fb ${n?'':'bad'}"><b>${n+1}. ${esc(f.title_zh)}</b><br>${esc(f.how_zh)}<br>${lessonT(f.lesson)?`<a href="#${f.lesson}">${ZH?'去練：':'Practise: '}${esc(lessonT(f.lesson))} →</a>`:''}</div>`).join('')}</div>`:''}
  ${r.model_answers.length?`<div class="card"><h2>${ZH?'答案示範':'Model answers'}</h2>${CODE?`<p class="mute">${ZH?'嚟自課程嘅示範答案（只係例子，請用你自己嘅事實）':'Model answers from the course (examples only: use your own facts)'}</p>`:''}${r.model_answers.map(m=>`<p><span class="mute">Q: ${esc(m.question)}</span><br><b>${esc(m.answer)}</b>${m.extra?`<br><span class="mute">${ZH?'可以加多句（只係例子，啱你先用）：':'You could add (an example only, use it if it is true for you):'}</span> ${esc(m.extra)}`:''}</p>`).join('')}</div>`:''}
  <div class="card"><h2>${ZH?'真試點計分':'How the real exam is marked'}</h2><p>${CODE?(ZH?'真試入面，考官會俾 Topic 同 Conversation 各一個 A 至 D 嘅等級，Trinity 再將兩個等級合成 Distinction、Merit、Pass 或者 Fail。':'In the real exam, the examiner gives Topic and Conversation a grade each, from A to D, and Trinity combines them into Distinction, Merit, Pass or Fail.'):ZH?'Topic 同 Conversation 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。我哋要你做完<b>完整</b>模擬試、攞到 Merit 或以上、冇 D，先叫「可以報考」。':'Topic and Conversation each get one grade, A–D. <b>You only fail if both parts are D</b>: AA/AB = Distinction, AC/BB/BC = Merit, AD/BD/CC/CD = Pass, DD = Fail. We only say "ready to book" after a <b>full</b> mock with Merit or better and no D.'}${CODE&&!U?' '+(ZH?'呢份練習回饋唔俾成績：發音同流利程度要真人先判斷到。':'This practice feedback gives no grade: pronunciation and fluency need a person to judge.'):''}</p></div>
- <div class="card">${jam(CODE?(ZH?'下次模擬試會換考官、換題目、換考法。我會陪你練到識為止！':'Next mock will have a different examiner, different questions and a different style. I\'ll practise with you until you get it!'):twoReady?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。':'下次模擬試會換考官、換題目、換考法。<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。我會陪你練到識為止！')}
+ <div class="card">${jam(CODE?(ZH?'下次模擬試會換題目、換考法，考官都係你揀嗰位。我會陪你練到識為止！':'Next mock will have different questions and a different style, with the same examiner you chose. I\'ll practise with you until you get it!'):twoReady?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。':'下次模擬試會換題目、換考法，考官都係你揀嗰位。<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。我會陪你練到識為止！')}
  <div class="row"><button id="again">${ZH?'再做一次（唔同題目）':'Try again (different questions)'}</button><a class="btn sec" href="#history">${ZH?'我嘅模擬試紀錄':'My mock history'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to the course'}</a></div></div>`;
  $('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0)}
 
@@ -1981,15 +1985,15 @@ function historyPage(){VIEW='history';
  const ms=[...P.mocks].reverse();
  const st=SYNC.user?(SYNC.ok===false?'<p class="mute">⚠️ 暫時未能同步到你嘅 Jaemi 帳戶，紀錄仍然儲存喺呢部機。</p>':'<div class="fb good">✓ 已登入：紀錄會儲存喺你嘅 Jaemi 會員帳戶，換機都睇到。</div>')
   :`<div class="fb">💾 <b>登入 Jaemi 會員，紀錄就會跟住你個帳戶</b><br><span class="mute">而家只係儲存喺呢部機。</span><div class="row"><a class="btn sec" href="/member/?next=${encodeURIComponent(location.href.split('#')[0]+'#history')}">登入 / 免費登記</a></div></div>`;
- const row=m=>{const vk=m.ai&&m.verdict==='practice'?'unfinished':m.verdict==='unfinished'&&m.src==='code'?'unfinished_c':m.verdict,v=V[vk]||V.near,weak=(m.weak||[]).map(id=>`<a href="#${id}">${esc(lt(id))}</a>`).concat((m.flags||[]).map(f=>FL[f]?`<a href="#${FL[f]}">${esc(FLN[f]||f)}</a>`:'')).filter(Boolean);
+ const row=m=>{const vk=!mockDone(m)&&!/^(practice|typed|reading|unfinished|unfinished_c)$/.test(m.verdict)?'unfinished':m.ai&&m.verdict==='practice'?'unfinished':m.verdict==='unfinished'&&m.src==='code'?'unfinished_c':m.verdict,v=V[vk]||V.near,weak=(m.weak||[]).map(id=>`<a href="#${id}">${esc(lt(id))}</a>`).concat((m.flags||[]).map(f=>FL[f]?`<a href="#${FL[f]}">${esc(FLN[f]||f)}</a>`:'')).filter(Boolean);
   return `<div class="card"><p class="mute" style="margin:0 0 4px">${esc(dt(m.at))}${m.ai?(ZH?' · 模擬考官':' · Mock examiner'):''}</p>
-  <p style="margin:0"><span class="score">${esc(vk==='practice'||vk==='unfinished'||vk==='unfinished_c'||vk==='checked'?'—':m.grades||m.score+'%')}</span> ${m.award?'→ <b>'+esc(ZH?AWARD_ZH[m.award]||m.award:m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span>${m.ai&&m.typed===undefined&&vk!=='unfinished'?` <span class="tag">${ZH?'舊紀錄：未知係打字定講':'Older result: typed or spoken not recorded'}</span>`:''}${m.typed&&m.verdict!=='typed'?` <span class="tag">⌨️ ${ZH?'打字':'Typed'}</span>`:''}${m.reading&&m.verdict!=='reading'&&!m.silent?` <span class="tag">📖 ${ZH?'閱讀練習':'Reading practice'}</span>`:''}${m.silent>=1?` <span class="tag">🔇 ${ZH?m.silent+' 條問題冇聲':m.silent+(m.silent===1?' question had':' questions had')+' no sound'}</span>`:''}</p>
+  <p style="margin:0"><span class="score">${esc(vk==='practice'||vk==='unfinished'||vk==='unfinished_c'||vk==='checked'?'—':m.grades||m.score+'%')}</span> ${m.award&&mockDone(m)?'→ <b>'+esc(ZH?AWARD_ZH[m.award]||m.award:m.award)+'</b>':''} <span class="tag ${v[1]}">${v[0]}</span>${m.ai&&m.typed===undefined&&vk!=='unfinished'?` <span class="tag">${ZH?'舊紀錄：未知係打字定講':'Older result: typed or spoken not recorded'}</span>`:''}${m.typed&&m.verdict!=='typed'?` <span class="tag">⌨️ ${ZH?'打字':'Typed'}</span>`:''}${m.reading&&m.verdict!=='reading'&&!m.silent?` <span class="tag">📖 ${ZH?'閱讀練習':'Reading practice'}</span>`:''}${m.silent>=1?` <span class="tag">🔇 ${ZH?m.silent+' 條問題冇聲':m.silent+(m.silent===1?' question had':' questions had')+' no sound'}</span>`:''}</p>
   ${m.subs&&m.subs.length?`<p class="mute" style="font-size:15px;margin:6px 0 0">題目：Topic + ${m.subs.map(id=>esc(lt(id))).join(' + ')}</p>`:''}
   ${weak.length?`<p style="font-size:15px;margin:6px 0 0">要改善：${weak.join(' · ')}</p>`:''}${repGet(m.at)?`<p style="margin:8px 0 0"><a href="#rep-${m.at}">${ZH?'睇返完整回饋 →':'Open the full feedback →'}</a></p>`:''}</div>`};
- const two=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>m.verdict==='ready'&&m.typed===false&&!m.silent&&!m.reading);
+ const two=P.mocks.slice(-2).length===2&&P.mocks.slice(-2).every(m=>mockDone(m)&&m.verdict==='ready'&&m.typed===false&&!m.silent&&!m.reading);
  app.innerHTML=`<h1>我嘅模擬試紀錄</h1>
  <div class="card">${st}<p class="mute" style="font-size:15px;margin-bottom:0">${ZH?'紀錄只有日期、題目、結果同改善位。完整回饋（包括你答案嘅文字）只會儲喺呢部機，唔會上載。我哋唔會錄低或者儲存你把聲。':'Your history keeps only the date, subjects, result and what to work on. The full feedback, including the text of your answers, is kept only on this device and is not uploaded. We never record or keep your voice.'}</p></div>
- ${ms.length?`<div class="card">${jam(two?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。':ms[0].src==='code'?(ZH?'每次模擬試都會換考官同題目。跟住回饋入面嘅改善位練，下次再試！':'Each mock has a different examiner and different questions. Work on the points in your feedback, then try again!'):'目標：<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。')}</div>`+ms.map(row).join(''):`<div class="card">${jam('你未做過模擬試。練完課堂就嚟試吓！')}</div>`}
+ ${ms.length?`<div class="card">${jam(two?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。':ms[0].src==='code'?(ZH?'每次模擬試都會換題目，考官都係你揀嗰位。跟住回饋入面嘅改善位練，下次再試！':'Each mock has different questions, with the same examiner you chose. Work on the points in your feedback, then try again!'):'目標：<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。')}</div>`+ms.map(row).join(''):`<div class="card">${jam('你未做過模擬試。練完課堂就嚟試吓！')}</div>`}
  <div class="row"><a class="btn" href="#mock">做模擬試 ▶</a><a class="btn sec" href="#home">返課程</a></div>`;scrollTo(0,0)}
 function mergeRemote(d){if(!d)return;
  Object.entries(d.lessons||{}).forEach(([id,r])=>{let m=lessonMergeRec(P.lessons[id],r);const L=LESSONS.find(x=>x.id===id),ks=L?lessonKeys(L):[];if(m&&m.v===2&&ks.length){const rs=m.resume;m=lessonApply(m,ks,{},m.at||Date.now());m.resume=rs}P.lessons[id]=m});
