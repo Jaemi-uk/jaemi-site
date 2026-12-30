@@ -1490,7 +1490,9 @@ window.AUDIO={
 "m:My name's Michael.": "audio/m/01787866d4.mp3",
 "f:My name's Michael.": "audio/f/01787866d4.mp3",
 "m:My name's Helen.": "audio/m/6a0505c205.mp3",
-"f:My name's Helen.": "audio/f/6a0505c205.mp3"
+"f:My name's Helen.": "audio/f/6a0505c205.mp3",
+"m:Thank you. This is practice, so please don't show any real ID.": "audio/m/7b12938db1.mp3",
+"f:Thank you. This is practice, so please don't show any real ID.": "audio/f/7b12938db1.mp3"
 };
 window.EXAMINER_MEDIA={m:{still:"img/michael.jpg",mouth:{lip:.562,mx:.50,mw:.08,jaw:[.43,.575],chin:.70,drop:.011}},f:{still:"img/helen.jpg"}};
 

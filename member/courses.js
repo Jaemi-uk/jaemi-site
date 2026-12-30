@@ -54,7 +54,7 @@
       id: "b1", live: false, icon: "🗣️",
       name: T("英國 B1 英語口試", "UK B1 English speaking test"),
       blurb: T("Trinity GESE Grade 5：考試介紹、12 課開口練習、模擬試。", "Trinity GESE Grade 5: the exam explained, 12 speaking lessons and mock tests."),
-      home: "/lab/b1-speak/",
+      home: ZH ? "/education/zh/uk-b1-speaking/" : "/education/uk-b1-speaking/",
       local: () => ls("jb1_prog"),
       merge(loc, rem) {
         const a = loc || {}, b = rem || {};
@@ -66,24 +66,29 @@
       },
       started: (d) => Object.keys(d.lessons).length > 0 || d.mocks.length > 0 || !!d.topic,
       view(d) {
+        /* Same rules as the course page (lab/b1-speak lessonDone + mockDone, Jamie 30 Dec 07:56): a lesson counts only when it is
+           passed, and the mock step only when a complete spoken mock was saved. The saved summary is not trusted for the count,
+           because older course pages counted any mock. Links always go to the public course page in the viewer's language. */
         const L = window.LESSONS || [];
         const name = (l) => l ? (ZH ? (l.zh || l.t) : (l.t || l.zh)) : "";
-        const scored = L.filter((l) => d.lessons[l.id] && typeof d.lessons[l.id].best === "number");
-        const total = (L.length || 12) + 2, done = scored.length + (d.topic ? 1 : 0) + (d.mocks.length ? 1 : 0);
-        const resume = d.last && d.lessons[d.last.id] && d.lessons[d.last.id].resume ? L.find((l) => l.id === d.last.id) : null;
-        const nxl = resume || L.find((l) => !(d.lessons[l.id] && typeof d.lessons[l.id].best === "number"));
-        let next = nxl ? { href: this.home + "#" + nxl.id, label: (resume ? T("繼續：", "Carry on: ") : "") + name(nxl) } : !d.topic ? { href: this.home + "#topic", label: T("Topic 環節練習", "Topic phase practice") } : { href: this.home + "#mock", label: T("模擬試", "Mock test") };
+        const passed = (id) => { const r = d.lessons[id]; return !!(r && r.v === 2 && r.passed === true); };
+        const mockDone = (m) => { if (!m) return false; if (typeof m.completed === "boolean") return m.completed; return !!m.verdict && !/^(unfinished|unfinished_c|practice|typed|reading)$/.test(m.verdict) && !m.stopped && !m.typed && !m.silent && !m.reading; };
+        const ids = L.length ? L.map((l) => l.id) : ["l1", "l2", "l3", "l4", "l5", "l6", "c1", "c2", "c3", "c4", "c5", "c6"];
+        const lessonN = ids.filter(passed).length, mockOK = d.mocks.some(mockDone);
+        const total = ids.length + 2, done = lessonN + (d.topic ? 1 : 0) + (mockOK ? 1 : 0);
+        const resume = d.last && d.lessons[d.last.id] && d.lessons[d.last.id].resume && !passed(d.last.id) ? L.find((l) => l.id === d.last.id) : null;
+        const nxl = resume || L.find((l) => !passed(l.id));
+        const next = nxl ? { href: this.home + "#" + nxl.id, label: (resume ? T("繼續：", "Carry on: ") : "") + name(nxl) }
+          : !L.length && lessonN < ids.length ? { href: this.home, label: T("繼續課程", "Carry on with the course") }
+          : !d.topic ? { href: this.home + "#topic", label: T("Topic 環節練習", "Topic phase practice") }
+          : !mockOK ? { href: this.home + "#mock", label: T("做一次完整模擬試", "Take a full mock test") } : null;
         const m = d.mocks[d.mocks.length - 1];
+        const scored = L.filter((l) => d.lessons[l.id] && typeof d.lessons[l.id].best === "number");
         const weak = scored.filter((l) => d.lessons[l.id].best < 70).sort((x, y) => d.lessons[x.id].best - d.lessons[y.id].best)[0];
-        let pct = Math.round(done / total * 100), doneN = done, totalN = total, unit = T("步", "steps");
-        if (d.summary && typeof d.summary.pct === "number") {
-          pct = Math.max(0, Math.min(100, Math.round(d.summary.pct)));
-          if (d.summary.total) { doneN = d.summary.done || 0; totalN = d.summary.total; }
-          if (d.summary.next && d.summary.next.href) next = { href: d.summary.next.href, label: ZH ? (d.summary.next.zh || d.summary.next.en) : (d.summary.next.en || d.summary.next.zh) };
-        }
+        const pct = Math.round(done / total * 100);
         return {
-          pct, done: doneN, total: totalN, unit, next: pct >= 100 ? null : next,
-          result: m ? T("最近模擬試：" + (m.score != null ? m.score + "%" : "") + (typeof m.award === "string" ? " · " + m.award : ""), "Latest mock: " + (m.score != null ? m.score + "%" : "") + (typeof m.award === "string" ? " · " + m.award : "")) + ((m.at || m.t) ? " · " + when(m.at || m.t) : "") : "",
+          pct, done, total, unit: T("步", "steps"), next: done >= total ? null : next,
+          result: m ? T("最近模擬試：" + (mockDone(m) ? "完成" : "未完成"), "Latest mock: " + (mockDone(m) ? "completed" : "not finished")) + ((m.at || m.t) ? " · " + when(m.at || m.t) : "") : "",
           practise: weak ? { href: this.home + "#" + weak.id, label: T("要再練：" + name(weak) + "（最好 " + d.lessons[weak.id].best + "%）", "Practise again: " + name(weak) + " (best " + d.lessons[weak.id].best + "%)") } : null,
           at: Math.max(0, ...Object.values(d.lessons).map((r) => r.at || 0), ...(d.mocks.map((x) => x.at || x.t || 0)))
         };
