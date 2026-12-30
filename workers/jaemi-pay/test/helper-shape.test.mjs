@@ -8,7 +8,9 @@ const r = (o) => ({ en: o.en || "", zh: o.zh || "", pattern: o.pattern || "", ti
 const ok = { en: "I've worked here since March.", zh: "我由三月開始喺度做嘢。", pattern: "I've ___ since ___.", tip: "用 since 加開始嘅時間。", refuse: false };
 test("helper: a complete answer in the learner's language passes", () => {
   assert.equal(helpUsable(ok, r(ok), "zh-HK"), true);
-  assert.equal(helpUsable({ ...ok, en: "I usually go to work by ___ because ___." }, r({ ...ok, en: "I usually go to work by ___ because ___." }), "zh-HK"), true);
+  // a gap is never an answer (Jaemi 29 Dec 22:15: "I have been my job for underscore underscore")
+  assert.equal(helpUsable({ ...ok, en: "I usually go to work by ___ because ___." }, r({ ...ok, en: "I usually go to work by ___ because ___." }), "zh-HK"), false);
+  assert.equal(helpUsable({ ...ok, en: "I have had my job for [time]." }, r({ ...ok, en: "I have had my job for [time]." }), "zh-HK"), false);
 });
 test("helper: cut-off, leaked, wrong-language or wrong-shape answers are refused", () => {
   const bad = [

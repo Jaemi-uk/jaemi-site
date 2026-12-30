@@ -31,7 +31,8 @@ test("code report: the learner's real mistake gets one correct fix, the learner'
   assert.equal(r.topic.grade, ""); assert.equal(r.conversation.grade, "");
   assert.equal(r.award, null); assert.equal(r.complete, true); assert.equal(r.status, "practice");
   assert.match(r.summary_zh, /gives no grade and doesn't say whether you're ready to book/);
-  assert.ok(!/\b(merit|distinction|pass|ready to book\.)/i.test(JSON.stringify(r).replace(/whether you're ready to book/g, "")));
+  // The unofficial result (Jaemi 29 Dec 23:38) has its own level words; everything else still names no award.
+  assert.ok(!/\b(merit|distinction|pass|ready to book\.)/i.test(JSON.stringify({ ...r, unofficial: null }).replace(/whether you're ready to book/g, "")));
   assert.match(r.summary_zh, /only check common grammar mistakes/);
   // every quoted sentence is the learner's own words
   const own = full.history.filter((h) => h.r === "c").map((h) => h.t).join(" ");

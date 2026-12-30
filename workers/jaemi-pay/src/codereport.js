@@ -302,6 +302,67 @@ const CAPWORD = {
   zh: { repeated: "每條問題都要俾新嘅答案，唔好重複同一個答案。", few_ok: "試下逐條答考官嘅問題。", many_bad: "試下逐條答考官嘅問題。", some_bad: "留意每個答案都要答返條問題。", no_question: "呢部分問考官一條問題。", little_language: "試下用過去式、將來式，或者用 because 講原因。", short: "講多少少，加原因或者例子。", mistakes: "睇下面嘅改正。", some_language: "試下用多啲唔同嘅時態。", shortish: "加原因或者例子。" },
 };
 
+
+// Unofficial practice result (Jaemi 29 Dec 23:38, coordinator): one plain verdict per part and overall, from the words only.
+// Levels: "pass" (on track for a pass), "border" (borderline), "notyet", "unknown" (too little to judge / not finished).
+// Our faults and uncertain hearing never lower it: an answer counts against the learner only when it was judged off topic,
+// nonsense, rude or repeated with the words clearly heard (0.7+). An answer with no judgement counts FOR the learner only when
+// our own check can see it is English and about the question; otherwise it is left out (neither good nor bad).
+const STOP_U = new Set("the and you your what about tell with that this have has had for are was were they them there their from when where which would could should does did do can will just very really some much many more most like also then than been into over only other such its it's i'm i've don't".split(" "));
+const cw = (t) => new Set(words(t).filter((w) => w.length >= 3 && !STOP_U.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, "")));
+const englishish = (a) => { const raw = String(a || "").trim().split(/\s+/).filter(Boolean); const w = words(a); return w.length >= 4 && w.length >= raw.length * 0.8 && VERB_STRICT.test(a); };
+export function unofficialResult(b, pairs, hist, facts, ev) {
+  const zh = /^zh/.test(String(b.lang || "zh-HK"));
+  const q = (s) => (zh ? "「" + s + "」" : "\u201c" + s + "\u201d");
+  const all = pairs.filter((x) => String(x.a || "").trim() && !isRepair(x.a));
+  const part = (ph) => {
+    const f = facts[ph - 1];
+    const ps = all.filter((x) => x.part === ph);
+    const rep = new Set(ps.filter((x) => all.slice(0, all.indexOf(x)).some((y) => sameText(x.a, y.a))));
+    const heard = (x) => (+x.conf || 0) >= 0.7;
+    const bad = ps.filter((x) => rep.has(x) || (BAD.test(String(x.rel || "")) && heard(x)));
+    const ctx = ph === 1 ? String(b.topic || "") + " " + (Array.isArray(b.points) ? b.points.join(" ") : "") : "";
+    const own = (x) => { const a = cw(x.a), c = cw(x.q + " " + ctx); return englishish(x.a) && [...a].some((w) => c.has(w)); };
+    const good = ps.filter((x) => !bad.includes(x) && (x.rel && !BAD.test(String(x.rel)) ? true : own(x)));
+    const judged = good.length + bad.length;
+    const avg = good.length ? good.reduce((n, x) => n + words(x.a).length, 0) / good.length : 0;
+    const kinds = Object.keys(languageUsed(good.map((x) => String(x.a)))).length;
+    const nIss = f.issues.reduce((n, x) => n + x.rules.length, 0);
+    const caps = [];
+    let level;
+    if (bad.length >= 3 && bad.length >= judged * 0.5) level = "notyet";
+    else if (good.length < 3) level = "unknown";
+    else {
+      const share = judged ? bad.length / judged : 0;
+      if (share >= 1 / 3) caps.push("some_bad");
+      if (!f.asked) caps.push("no_question");
+      if (kinds < 2) caps.push("little_language");
+      if (avg < 6) caps.push("short");
+      if (nIss >= 3) caps.push("mistakes");
+      level = avg < 4 || caps.length >= 3 ? "notyet" : caps.length ? "border" : "pass";
+    }
+    // Reasons, each quoting the learner where we can: the strongest answer, then what held it back.
+    const reasons = [];
+    const best = [...good].sort((x, y) => words(y.a).length - words(x.a).length)[0];
+    if (best && level !== "notyet") reasons.push((zh ? "答得好：" : "A strong answer: ") + q(qclip(best.a, 90)));
+    if (bad[0]) reasons.push((zh ? "呢個冇答到問題：" : "This didn't answer the question: ") + q(qclip(bad[0].a, 70)) + (zh ? `（問題：${qclip(bad[0].q, 60)}）` : ` (the question was: ${qclip(bad[0].q, 60)})`));
+    const short = good.filter((x) => words(x.a).length <= 4)[0];
+    if (caps.includes("short") && short) reasons.push((zh ? "答案太短：" : "Too short: ") + q(qclip(short.a, 50)) + (zh ? "，要加原因或者例子。" : ". Add a reason or an example."));
+    if (caps.includes("no_question")) reasons.push(zh ? "你冇問考官問題（真試每部分要問一條）。" : "You didn't ask the examiner a question (the real exam needs one in each part).");
+    if (caps.includes("little_language")) reasons.push(zh ? "差唔多冇用過去式、將來式或者 because。" : "Hardly any past, future or because sentences.");
+    if (level === "unknown") reasons.push(zh ? "呢部分我哋清楚聽到、又答到問題嘅答案太少，判斷唔到。" : "Too few answers we could clearly hear and check, so we can't judge this part.");
+    return { level, caps, reasons: reasons.slice(0, 3), good: good.length, bad: bad.length };
+  };
+  const p1 = part(1), p2 = part(2);
+  const lv = [p1.level, p2.level];
+  const ran = b.complete !== false && !b.early;
+  const overall = !ran ? "unknown" : lv.includes("notyet") ? "notyet" : lv.includes("unknown") ? "unknown" : lv.every((x) => x === "pass") ? "pass" : "border";
+  const CW = zh ? CAPWORD.zh : CAPWORD.en;
+  const worst = [p1, p2].sort((x, y) => y.caps.length - x.caps.length)[0];
+  const order = ["some_bad", "no_question", "short", "little_language", "mistakes"];
+  const firstCap = order.find((k) => worst.caps.includes(k)) || (p1.bad || p2.bad ? "some_bad" : "");
+  return { overall, finished: ran, topic: p1, conversation: p2, fix: firstCap ? CW[firstCap] : "" };
+}
 // b = the page's report request (history, pairs, lang, complete, points, asked, point_ids...). Returns the report shape the page shows.
 export function codeReport(b, opt = {}) {
   const zh = /^zh/.test(String(b.lang || "zh-HK"));
@@ -372,6 +433,7 @@ export function codeReport(b, opt = {}) {
   const next = top ? (zh ? `下一步：${top.title_zh}。` : ` Next: ${top.title_zh}.`) : "";
   r.summary_zh = incomplete ? `${scope}${next}` : (zh ? `${noGrade}${scope}${next}` : `${noGrade} ${scope}${next}`);
   r.award = null;
+  r.unofficial = unofficialResult(b, pairs, hist, facts, evidence(b));
   r.complete = !incomplete; r.status = incomplete ? "incomplete" : "practice";
   return r;
 }
