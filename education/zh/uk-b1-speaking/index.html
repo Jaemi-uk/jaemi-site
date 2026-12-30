@@ -198,7 +198,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <nav id="dock" class="off" aria-label="Actions"><div class="in"></div></nav>
 <script src="/lab/b1-speak/lessons.js?v=0b3148e8"></script>
 <script src="/lab/b1-speak/judge.js?v=a03160eb"></script>
-<script src="/lab/b1-speak/pool.js?v=7fb8398d"></script>
+<script src="/lab/b1-speak/pool.js?v=f780434f"></script>
 <script src="/lab/b1-speak/examiner-art.js?v=05e42079"></script>
 <script src="/lab/b1-speak/audio.js?v=d4c75cdb"></script>
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
@@ -1065,7 +1065,9 @@ function lesson(L){
 }
 
 /* ---------- Topic ---------- */
-const TQ=["Tell me about {p}.","You've written '{o}' on your form. Can you tell me more about that?","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you tell me about {p}?"];
+/* Topic questions ask about the content of the learner's point, never about the form itself (Jaemi 30 Dec 19:22: "Why did you
+   put 'the hardest part' on the form?" is not something an examiner asks). {p} = the point in the examiner's voice. */
+const TQ=["Tell me about {p}.","Let's talk about {p}. What can you tell me?","I'd like to hear about {p}.","Now, what about {p}?","Can you tell me about {p}?"];
 TQ.push(...(window.TQ_MORE||[]));
 const JOBQ=[["What do you do?","你做咩工作？","I work as a {job} at {a care home}. / I'm a {job}."],["What does a normal day look like for you?","你平時一日點過？","I usually start at {eight}. First I {…}, then I {…}."],["How long have you worked there?","你喺度做咗幾耐？","I've worked there for {three years}. / since {2022}."],["What do you like most about your job?","你最鍾意份工邊樣？","What I like most is {…} because {…}."],["What's the hardest part of your job?","份工最難係咩？","The hardest part is {…}, so I {…}."],["What would you like to do in the future?","你將來想做咩？","I'm going to {…}. / I hope to {…} because {…}."]];
 const TOPICQ={
