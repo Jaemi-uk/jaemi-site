@@ -202,7 +202,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script src="/lab/b1-speak/examiner-art.js?v=05e42079"></script>
 <script src="/lab/b1-speak/audio.js?v=9742afdc"></script>
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
-<script src="/lab/b1-speak/i18n.js?v=1a6a3be5"></script>
+<script src="/lab/b1-speak/i18n.js?v=71568b0d"></script>
 <script src="/assets/jaemi-pay.js?v=c6a83025"></script>
 <script>
 {
@@ -602,11 +602,9 @@ function closeMic(){MICGEN++;if(curSR){const r=curSR;curSR=null;try{r.abort()}ca
 window.__closeMic=closeMic;
 if(typeof document!=='undefined'){addEventListener('pagehide',closeMic);document.addEventListener('visibilitychange',()=>{if(document.hidden)closeMic()})}
 async function openMic(id){const g=MICGEN;if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;const st=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},echoCancellation:true,noiseSuppression:true,autoGainControl:true}:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(g!==MICGEN||document.hidden){st.getTracks().forEach(t=>t.stop());throw Object.assign(new Error('stale'),{stale:true})}micStream=st;return st}
-/* Lesson practice: private testers and reviewers can type instead of speaking (Jamie 23 Dec 06:10). Normal learners never see it. */
+/* Speaking only: no typed answers anywhere in the course (Jamie 30 Dec 00:04). */
 function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window.__lastHeard=t;return done(t,...a)};btn.onclick=()=>listen(btn,out,d2,label);
- const add=()=>{if(!REVIEWER||!out||!out.isConnected)return;{const o=document.getElementById('ltf');if(o)o.remove()}out.insertAdjacentHTML('afterend',`<form id="ltf" class="typeans" data-stay style="margin-top:8px"><input id="ltin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Test mode: type your answer in English'}" aria-label="Typed answer"><button type="submit">${ZH?'送出':'Send'}</button></form>`);
-  const f=document.getElementById('ltf');f.onsubmit=e=>{e.preventDefault();const i=document.getElementById('ltin'),t=i.value.trim();if(!t)return;i.value='';done(t,[],0)}};
- if(REVIEWER)add();else reviewerCheck(false).then(r=>{if(r)add()})}
+}
 /* During a mock a learner sees no words, neither the examiner's nor their own (Jaemi 23:41, 29 Dec): what was heard is in the report. Reviewers still see it. */
 const HIDE_HEARD=()=>document.body.classList.contains('mocking')&&!REVIEWER;
 function listen(btn,out,done,label){
@@ -1139,16 +1137,17 @@ function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let
   <div class="row"><button class="sec" id="play">🔊 再聽</button>${canMic()?'<button class="mic" id="mic">🎤 回答</button>':''}<button class="sec" id="nx">下一點 ▶</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
   setTimeout(()=>say(q,w),300);$('#play').onclick=()=>say(q,w);$('#nx').onclick=()=>{i++;i<pts.length?draw():askPart()};
   if(canMic())micBind($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length;
-   const checks=[{ok:n>=20,good:'講得夠長',fix:'每點講 2–3 句：<b>係咩 → 點解 → 一個例子</b>。'},{ok:RE.reason.test(s),good:'有原因',fix:'加 <b>because…</b> 講原因。'},{ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s),good:'用到過去 / 完成 / 將來式',fix:'加一句過去經歷（<b>Last year I…</b>）或者計劃（<b>Next year I\'m going to…</b>）。'},{ok:conf===0||conf>=.55,good:'講得清楚',fix:'講慢啲、每個字尾講清楚。'}];
-   const {pass,first,okList}=gate(t,[q,T.topic,...T.pts,VOCAB.life],checks);sc[i]=Math.max(sc[i]||0,pass*25);
-   $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢點講得好完整。'}</div>${!asked?`<div class="fb" style="margin-top:10px">🙋 <b>練埋反問考官：</b>答完可以咁問返佢 → <b>And what about you? ${esc(q)}</b></div>`:''}`;
+   const checks=[{ok:n>=20,good:'講得夠長',fix:'每點講 2–3 句：<b>係咩 → 點解 → 一個例子</b>。'},{ok:RE.reason.test(s),good:'有原因',fix:'加 <b>because…</b> 講原因。'},{ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s),good:'用到過去 / 完成 / 將來式',fix:'加一句過去經歷（<b>Last year I…</b>）或者計劃（<b>Next year I\'m going to…</b>）。'}];
+   const {pass,first,okList}=gate(t,[q,T.topic,...T.pts,VOCAB.life],checks);sc[i]=Math.max(sc[i]||0,Math.round(pass*100/3));
+   $('#res').innerHTML=`<div class="score">${pass}/3</div>${heardFb(conf)}${okList.map(c=>`<div>✅ ${c.good}</div>`).join('')}<div class="fb ${first?'':'good'}">${first?'<b>最重要改善位：</b>'+first.fix:'好！呢點講得好完整。'}</div>${!asked?`<div class="fb" style="margin-top:10px">🙋 <b>練埋反問考官：</b>答完可以咁問返佢 → <b>And what about you? ${esc(q)}</b></div>`:''}`;
    if(Math.random()<.5){const f=pick(RE.past.test(s)&&n>=8?[...FOLLOW,...(window.FOLLOW_PAST||[])]:FOLLOW);setTimeout(()=>{$('#res').insertAdjacentHTML('beforeend',`<div class="mute" style="margin-top:10px">考官追問：</div><p class="en" style="font-size:20px">“${f}”</p><p class="zh">真試考官會咁追問。再撳 🎤 答多一兩句。</p>`);say(f,w)},600)}},'🎤 再答');};
  const askPart=()=>{app.innerHTML=`<h1>${esc(T.topic)}</h1><div class="card">${jam('Topic 部分完之前，<b>你要問考官最少一條問題</b>。例如：<b>Do you like your job?</b> / <b>Have you ever been to …?</b>')}
   <div class="row">${canMic()?'<button class="mic" id="mic">🎤 問考官</button>':''}<button class="sec" id="done">完成</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
   $('#done').onclick=fin;if(canMic())micBind($('#mic'),$('#out'),t=>{asked=isQ(t);const r=askAnswer(t);$('#res').innerHTML=asked?`<div class="fb good">✅ 問得好！</div><p class="en" style="font-size:19px">“${r}”</p>`:'<div class="fb bad">聽落唔似問題。英文問題要倒轉：<b>Do you…? / Have you…? / What do you…?</b> 再試一次。</div>';if(asked)say(r,w)},'🎤 再問')};
- const fin=()=>{const v=sc.filter(x=>typeof x==='number');let avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0;if(!asked)avg=Math.max(0,avg-15);
-  P.topic={best:Math.max(P.topic?P.topic.best:0,avg),at:Date.now()};saveP();
-  app.innerHTML=`<h1>Topic 練完</h1><div class="card"><p>今次：<span class="score">${avg}%</span></p>${!asked?jam('記住要問考官問題，今次扣咗分。'):''}${jam('每次練考官都會問唔同嘅點、用唔同講法。練到每點都講到 2–3 句同一個例子，就可以做模擬試。')}
+ const fin=()=>{const v=sc.filter(x=>typeof x==='number'),full=v.length>=pts.length;let avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0;if(!asked)avg=Math.max(0,avg-15);
+  /* Jamie 22:09/00:04: a skipped point means no overall % and no saved best. */
+  if(full){P.topic={best:Math.max(P.topic?P.topic.best:0,avg),at:Date.now()};saveP()}
+  app.innerHTML=`<h1>Topic 練完</h1><div class="card">${full?`<p>今次：<span class="score">${avg}%</span></p>`:`<p>今次答咗 <b>${v.length}/${pts.length}</b> 點（未完成），所以冇總分。上面每點嘅回饋照樣有用。</p>`}${!asked?jam('記住要問考官問題，今次扣咗分。'):''}${jam('每次練考官都會問唔同嘅點、用唔同講法。練到每點都講到 2–3 句同一個例子，就可以做模擬試。')}
   <div class="row"><button id="again">再練一次</button><a class="btn" href="#mock">做模擬試 ▶</a><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=()=>topicRun(T)};
  draw();
 }
@@ -1213,9 +1212,9 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  <div class="card mkintro"><div class="exprev"><div class="exart" aria-hidden="true">${window.CARTOON_SVG?CARTOON_SVG(w):''}</div><div><b>${exName}</b> · ${ZH?'模擬考官':'Mock examiner'}<p class="mute" style="margin:4px 0 0;font-size:14px">${ZH?'虛構卡通人物：樣、名同聲都係電腦整，唔係真人，亦唔係 Trinity 考官。':'A fictional cartoon: the face, name and voice are computer-made. Not a real person, and not a Trinity examiner.'}</p><a href="#" id="chex" style="font-size:14px">${ZH?'換考官':'Change examiner'}</a></div></div>
  <ol class="mksteps"><li><span>📝</span><b>Part 1 · Topic</b><small>${ZH?'約 5 分鐘':'about 5 min'}</small></li><li><span>💬</span><b>Part 2 · ${ZH?'傾偈':'Conversation'}</b><small>${ZH?'約 5 分鐘 · 2 個題目':'about 5 min · 2 subjects'}</small></li><li><span>🏆</span><b>${ZH?'結果':'Result'}</b><small>${ZH?'練習估計 · 點改善':'practice estimate · what to fix'}</small></li></ol>
  ${notReady?`<div class="status">你仲有 ${notReady} 課未練。建議練完先做，不過想試吓水溫都得。</div>`:''}
- ${REVIEWER?`<div class="status" id="revst">⌨️ ${ZH?'審閱模式：考試入面可以打字作答（唔測試咪）。':'Reviewer mode: you can type your answers in the mock (this does not test the mic).'}</div>`:canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
+ ${canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
  <div class="status" id="aist">${ZH?'檢查緊模擬考官…':'Checking the mock examiner…'}</div>
- <div class="row">${canMic()||REVIEWER?'<button id="go">開始模擬試 ▶</button>':''}<a class="btn sec" href="#topic">改 Topic</a></div>
+ <div class="row">${canMic()?'<button id="go">開始模擬試 ▶</button>':''}<a class="btn sec" href="#topic">改 Topic</a></div>
  <details class="mkmore"><summary>${ZH?'考試前要知':'Good to know before you start'}</summary>
  ${jam(ZH?'同真試一樣：考官同你傾大約 <b>10 分鐘</b>。Part 1 問你嘅 Topic，Part 2 喺 6 個題目隨機揀 2 個。<b>每次題目同考法都唔同</b>。10 分鐘一到考官就會結束考試。每部分記住自然咁反問考官最少一條問題。':'Like the real exam: the examiner talks with you for about <b>10 minutes</b>. Part 1 is about your Topic; Part 2 uses 2 of the 6 subjects, picked at random. <b>The questions change every time</b>. The examiner ends the exam at 10 minutes. In each part, remember to ask the examiner at least one question, naturally.')}
  <p class="mute" style="font-size:15px">準備：安靜地方 · 你嘅 Topic（${esc(getTopic().topic)}）· 唔好睇稿。呢個係練習評估，唔係 Trinity 官方分數。</p>
@@ -1224,7 +1223,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  const ce=$('#chex');if(ce)ce.onclick=e=>{e.preventDefault();settingsSheet({onClose:()=>{if(location.hash==='#mock')mockIntro()}})};
  /* Mic check BEFORE a mock is counted (Jamie 22 Dec): a supported browser is not the same as a working microphone.
     Reviewers answer by typing, so they skip it. Nothing is charged if the mic can't open. */
- const micReady=async()=>{if(REVIEWER)return 'ok';try{if(await reviewerCheck(true))return 'ok'}catch(e){}try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
+ const micReady=async()=>{try{if(await reviewerCheck(true))return 'ok'}catch(e){}try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
    const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());if(!ok)return 'nomic'}catch(e){return 'nomic'}
    return soundCheck(SET.ex==='f'?'f':'m')};
  const g=$('#go');if(g)g.disabled=true; /* Start waits until the status (AI, voice, today's booking) is known (Jamie 14:01). */
@@ -1252,7 +1251,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
      otherwise it is offered as reading practice, clearly labelled, and its result never says "Ready to book". */
   lowVoice=ok==='on'&&(st.tts===false||(st.voice_ready!=null?st.voice_ready===false:(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED))),left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
    spoken=spokenN==null?'':(LANG==='zh'?`<br>🔊 考官聲音：今日夠做 <b>${spokenN}</b> 次完整有聲模擬試${spokenN<1?'（英國時間午夜重置）':''}。`:`<br>🔊 Examiner voice: enough for <b>${spokenN}</b> full spoken mock${spokenN===1?'':'s'} today${spokenN<1?' (resets at midnight UK time)':''}.`);
-  const unav=(ok==='on'&&lowVoice&&!REVIEWER)||ok==='off'||(ok==='limit'&&(UNAV_CODES.test(st.why_not||'')||!LIMIT_MSG[st.why_not]));
+  const unav=(ok==='on'&&lowVoice)||ok==='off'||(ok==='limit'&&(UNAV_CODES.test(st.why_not||'')||!LIMIT_MSG[st.why_not]));
   if(unav){el.innerHTML=unavHTML();const g0=$('#go');if(g0){const r0=g0.closest('.row');(r0||g0).classList.add('hide')}return}
   el.innerHTML=ok==='on'?(ZH?'🤖 <b>模擬考官</b>由 AI 扮演，會聽你講咩、追問你講過嘅嘢；亂講、離題或者講粗口，考官都會反應。做完你會收到練習回饋。':'🤖 The <b>mock examiner</b> is played by AI. It listens to what you say, follows up on it, and reacts to nonsense, off-topic answers or rude language. At the end you get practice feedback.')
   :ok==='limit'?'⚠️ '+LIMIT_MSG[st.why_not]
@@ -1318,10 +1317,10 @@ function mockRun(){
  app.innerHTML=`<div class="mk" id="mk"><div class="mkbar"><span class="mute"><span>模擬試 · ${F.n}</span> · <span id="part"></span></span><span class="mktools">${FS_OK?'<button class="sec" id="mkfs" type="button">⛶ 全螢幕</button>':''}<button class="sec" id="mkset" type="button">⚙️ 咪</button><button class="sec" id="quit" type="button">結束模擬試</button></span></div>
  <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm" title="Time left">10:00</span><span class="nm">${esc(name)} · ${ZH?'模擬考官（虛構）':'Mock examiner (fictional)'}</span></div>
  <div class="mkinfo"><div class="sub nocap" id="sub" aria-hidden="true"></div><div class="heard" id="out"></div><div class="mute cchint">${ZH?'同真試一樣，畫面唔會出考官講嘅字：聽清楚就答。聽唔到就講 <b>Sorry, could you say that again?</b>':'Just like the real test, there\'s nothing to read: listen and answer. If you miss a question, just say <b>Sorry, could you say that again?</b>'}</div></div>
- ${`<form class="typeans${REVIEWER?'':' hide'}" id="tform" data-stay><input id="tin" autocomplete="off" placeholder="${ZH?'審閱模式：打你嘅答案（英文）':'Reviewer mode: type your answer in English'}" aria-label="Typed answer"><button id="tgo" type="submit">${ZH?'送出':'Send'}</button></form>`}<div class="row"><button class="mic" id="mic" disabled>🎤 回答</button></div></div>`;
+ <div class="row"><button class="mic" id="mic" disabled>🎤 回答</button></div></div>`;
  document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);{const mk=$('#mk'),dk=document.getElementById('dock');if(mk)MOCKOBS.observe(mk,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});if(dk)MOCKOBS.observe(dk,{subtree:true,childList:true,characterData:true})}
  window.__typedN=0;window.__ackSaid=false;window.__fillP=null;window.__cutAns=false;window.__silentLines=0;window.__silentGens=new Set();window.READING=!!window.__readingMode;window.__readingMode=false;TTS.why='';TTS.fails=0;TTS.off=false;const tf=$('#tform');if(!REVIEWER)reviewerCheck(true).then(r=>{if(r&&tf)tf.classList.remove('hide')});if(tf)setTimeout(()=>{const m=$('#mic'),tg=$('#tgo');if(!m||!tg)return;const sync=()=>{tg.disabled=m.disabled;tg.textContent=m.disabled?(ZH?'等考官講完':'Wait for the examiner'):(ZH?'送出':'Send')};sync();new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['disabled']})},0);
- if(tf)tf.onsubmit=e=>{e.preventDefault();const t=$('#tin').value.trim();if(!t||mic.disabled)return;$('#tin').value='';const o=$('#out');if(o)o.innerHTML='⌨️ '+esc(t);window.__typedN=(window.__typedN||0)+1;heardAns(t,[],1)};
+ 
  const vc=$('#vc');const onTalk=e=>{vc&&vc.classList.toggle('talk',e.detail);if(e.detail)startClock()};document.addEventListener('talk',onTalk);
  const onSilent=()=>{
   /* A spoken mock never turns into reading practice halfway (Jamie 26 Dec 16:35): a line that still can't be heard after the
@@ -1839,8 +1838,8 @@ function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
    $('#res').innerHTML=`<div class="score">${pass}/4</div>${heardFb(conf)}${jSoft(J)}${jNote(J)}${answered?`<div>✅ ${ZH?'答到問題':'Answered the question'}</div>${tips.filter(c=>c.ok).map(c=>`<div>✅ ${c.good}</div>`).join('')}`:''}
    <div class="fb ${!answered?(J.v==='part'||J.v==='unsure'?'':'bad'):first?'':'good'}">${!answered?`<b>${ZH?'最重要改善位：':'Most important:'}</b> ${jMsg(J,bad)}`:first?`<b>${ZH?'想講得更好：':'To make it stronger:'}</b> ${first.fix}`:(ZH?'好！呢個答案有齊考試要嘅嘢。':'Good! This answer has what the exam needs.')}</div>
    <div class="fb" style="margin-top:10px">🙋 <b>${ZH?'真試每部分都要問考官最少一條問題。':'In the real exam, ask the examiner at least one question in each part.'}</b> ${ZH?'例如問一條同題目有關嘅問題：':'For example, a question about the same subject:'} <b>${esc(lq)}</b></div>`},'🎤 再答');};
- const fin=()=>{const v=sc.filter(x=>typeof x==='number'),avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
-  app.innerHTML=`<h1>題庫練完</h1><div class="card">${avg!==null?`<p>今次：<span class="score">${avg}%</span></p>`:''}${jam(v.length<qs.length?'有題目你冇開口答。<b>唔練習係學唔識㗎</b>，方便嘅時候再嚟。':'好！下次會抽其他題目，你未聽過嘅先出。')}
+ const fin=()=>{const v=sc.filter(x=>typeof x==='number'),avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null,full=v.length>=qs.length;
+  app.innerHTML=`<h1>題庫練完</h1><div class="card">${full&&avg!==null?`<p>今次：<span class="score">${avg}%</span></p>`:`<p>今次答咗 <b>${v.length}/${qs.length}</b> 題（未完成），所以冇總分。</p>`}${jam(v.length<qs.length?'有題目你冇開口答。<b>唔練習係學唔識㗎</b>，方便嘅時候再嚟。':'好！下次會抽其他題目，你未聽過嘅先出。')}
   <div class="row"><button id="again">再抽 ${qs.length} 題</button><a class="btn sec" href="#bank">揀第二個題目</a><a class="btn sec" href="#home">返課程</a></div></div>`;$('#again').onclick=()=>bankPage(sid)};
  draw();
 }
@@ -1878,9 +1877,10 @@ const noteUsage=id=>{if(!PAID_IDS.has(id)||usedSent.has(id)||!ENR.has||!window.J
 /* Reviewer accounts (Jamie, Jaemi 22 Dec) may type answers in the mock instead of speaking: same AI examiner and marking. Never shown to learners. */
 /* Reviewer tools (typing box, marker grades) only when switched on with ?review=1 (off with ?review=0), so the owner's
    own test runs see exactly what a learner sees (Jaemi 29 Dec 22:06). */
-const REVIEW_ON=()=>{try{const q=new URLSearchParams(location.search).get('review');if(q!=null)localStorage.setItem('jb1_review',q==='1'?'1':'0');return localStorage.getItem('jb1_review')==='1'}catch(e){return false}};
+/* Jamie 30 Dec 00:04: reviewer view only for this page load (?review=1), never stored; it changes only what the report shows, never the mic/sound checks. No typing in the mock. */
+const REVIEW_ON=()=>{try{localStorage.removeItem('jb1_review');return new URLSearchParams(location.search).get('review')==='1'}catch(e){return false}};
 let REVIEWER=false;const reviewerCheck=fresh=>{try{if(!(window.JaemiPay&&JaemiPay.me))return Promise.resolve(false);return JaemiPay.me(fresh).then(m=>{REVIEWER=REVIEW_ON()&&!!(m&&(m.reviewer||(m.flags||[]).includes('reviewer')||(m.flags||[]).includes('typed_answers')));try{const wl=(m&&m.waiting_for_email_confirm)||[];let wb=document.getElementById('emailwait');if(wl.length){if(!wb){wb=document.createElement('div');wb.id='emailwait';wb.className='status';wb.setAttribute('role','status');wb.style.margin='8px 12px';(document.querySelector('main')||document.body).prepend(wb)}wb.textContent=ZH?'請先確認你嘅電郵（去收件箱撳確認連結，記得睇埋垃圾郵件），之後重新登入，你嘅課程同審閱權限先會開通。':'Please confirm your email first (open the link in your inbox, and check spam), then sign in again to unlock your access.'}else if(wb)wb.remove()}catch(e){}const tf=document.getElementById('tform');if(tf){tf.classList.toggle('hide',!REVIEWER);try{fitMock()}catch(e){}}
- if(REVIEWER&&document.querySelector('.mkintro')&&!document.getElementById('revst')&&!document.getElementById('mk')&&!(document.getElementById('go')||{}).disabled)mockIntro();return REVIEWER}).catch(()=>REVIEWER)}catch(e){return Promise.resolve(REVIEWER)}};
+ return REVIEWER}).catch(()=>REVIEWER)}catch(e){return Promise.resolve(REVIEWER)}};
 /* Sign-in loads after the page, so check again once it has (Jamie's typing box was missing because the first check ran signed out). */
 reviewerCheck();addEventListener('jaemipay',()=>reviewerCheck(true));setTimeout(()=>reviewerCheck(true),2500);setTimeout(()=>reviewerCheck(true),8000);
 const PAID_ROUTES=['topic','mock','bank'];
