@@ -157,7 +157,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
     if (r.why === "ip") { await capHit(env, g, user, "mock", "ip"); throw fail(429, "ip_daily_limit", "Too many free mock exams from this network today. Please try again tomorrow."); }
     // The voice is busy with other mocks right now: a friendly wait before Start, never a technical reason (Jaemi 15:46).
     if (r.why === "voice_busy") { const mins = Math.max(1, Math.round((r.wait_s || 120) / 60)); throw Object.assign(fail(503, "voice_busy", `A lot of people are taking a mock exam right now. Please try again in about ${mins} minute${mins === 1 ? "" : "s"}.`), { retry_after_s: r.wait_s || 120 }); }
-    throw fail(503, r.why === "voice" ? "voice_unavailable" : "free_ai_full", "Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.");
+    throw fail(503, r.why === "voice" ? "voice_unavailable" : "free_ai_full", "Spoken mock exams aren't available right now. Please try again later: no mock has been used.");
   }
   const pass = r.pass;
   const left = await mockAllowance(env, req, user, tier, cfg);
