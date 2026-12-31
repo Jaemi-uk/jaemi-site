@@ -1614,7 +1614,9 @@ function mockRun(){const PM=PART;PART=null;
   /* Connection lost (Jamie 26 Dec 20:50): a cancel sent offline never arrives and would end the pass for nothing, so it waits
      for the connection to come back, then asks for the attempt back (reason "reload": once per learner per UK day). */
   if(why==='service'){const back=navigator.onLine===false?offlineBack():serviceBack();serviceScreen(log,back,asked);return}
-  if(PM&&why!=='conduct'){endPass();partScreen(PM,log,asked);return}
+  if(PM&&why!=='conduct'){let er=null;try{er=window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.end&&JaemiPay.mock.end()}catch(e){}partScreen(PM,log,asked);
+   /* The server says how many part runs are left today (Payments PR 255): none left = lead on to the drills, never a limit message. */
+   Promise.resolve(er).then(x=>{if(x&&x.part_left_today!=null&&MOCK_STATUS.part){MOCK_STATUS.part.left_today=x.part_left_today;const a=$('#again');if(x.part_left_today===0&&a){const r=a.closest('.row');if(r)r.outerHTML=partDrill()}}}).catch(()=>{});return}
   if(early&&realN()<=3&&why!=='conduct'&&why!=='ended'){const back=stopBack('');incompleteScreen(log,back,asked);return}
   if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
   /* AI dropped out midway (Jamie 22 Dec): no grade from half the evidence. Every answer is kept and shown, practice only. */
