@@ -19,7 +19,7 @@ LIVE = True, rebuild, and add the two addresses to the sitemap.
 """
 import hashlib, html, json, pathlib, re, subprocess, sys
 
-LIVE = False
+LIVE = True
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "lab/b1-speak/index.html"
 LAB = "/lab/b1-speak/"
