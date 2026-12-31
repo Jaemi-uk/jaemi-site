@@ -67,6 +67,8 @@ export default {
   },
   // Cron (wrangler.jsonc "triggers"): scheduled reports and the nightly check against Stripe.
   async scheduled(event, env, ctx) {
+    // Every 5 minutes: copy new customer records to HubSpot (nothing else runs on that beat).
+    if (event.cron === HS_CRON) { ctx.waitUntil(hubspotSync(env).catch((e) => console.error("hubspot", e && e.stack || e))); return; }
     ctx.waitUntil(runSchedules(env, deps, new Date(event.scheduledTime || Date.now())).catch((e) => console.error("schedules", e && e.stack || e)));
     ctx.waitUntil(retryMail(env).catch((e) => console.error("mail", e && e.stack || e)));
   },
@@ -495,6 +497,46 @@ async function mockStatus(env, req, user, courseQ) {
    Every examiner call adds its cost to mc:<mock> and every new voice clip its characters to mv:<mock> (the mock is
    identified by a hash of its mock pass). When the report is made, the totals are written to the audit log
    (mock.measured) and added to this month's counters, so admin > APIs shows the real average per finished mock. */
+/* ---------------- HubSpot copy (Jaemi 31 Dec 20:46) ----------------
+   Each learner record (free place, "email me", purchase, feedback) becomes one note on that person's HubSpot contact,
+   found or made by email. Runs only from the cron, so a learner never waits on HubSpot and a HubSpot problem never
+   reaches them. Contacts are never subscribed to anything. Needs secret HUBSPOT_TOKEN (Jaemi pastes it) and
+   var HUBSPOT_SINCE (records from then on). */
+export const HS_CRON = "*/5 * * * *";
+const HS = "https://api.hubapi.com";
+async function hsFetch(env, path, opt = {}) {
+  const r = await fetch(HS + path, { method: opt.method || "GET", headers: { authorization: "Bearer " + String(env.HUBSPOT_TOKEN).trim(), ...(opt.body ? { "content-type": "application/json" } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined, signal: AbortSignal.timeout(10000) });
+  const j = r.status === 204 ? {} : await r.json().catch(() => ({}));
+  if (!r.ok && !(opt.ok || []).includes(r.status)) throw Object.assign(new Error(`HubSpot ${r.status}: ${String(j.message || j.category || "").slice(0, 200)}`), { status: r.status });
+  return { status: r.status, j };
+}
+async function hsContact(env, email) {
+  const g = await hsFetch(env, `/crm/v3/objects/contacts/${encodeURIComponent(email)}?idProperty=email`, { ok: [404] });
+  if (g.status !== 404 && g.j.id) return String(g.j.id);
+  const c = await hsFetch(env, "/crm/v3/objects/contacts", { method: "POST", body: { properties: { email } }, ok: [409] });
+  if (c.status === 409) { const m = String(c.j.message || "").match(/Existing ID:\s*(\d+)/); if (m) return m[1]; throw new Error("HubSpot 409 without an id"); }
+  return String(c.j.id);
+}
+export async function hubspotSync(env) {
+  if (!String(env.HUBSPOT_TOKEN || "").trim() || !env.HUBSPOT_SINCE) return { off: true };
+  const L = ledger(env), plan = await L.hsPlan({ since: env.HUBSPOT_SINCE, limit: 40 }), out = { up: 0, gone: 0, failed: 0 };
+  for (const x of plan.gone) {
+    try { await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(x.note_id)}`, { method: "DELETE", ok: [404] }); await L.hsDone({ ref: x.ref, gone: true }); out.gone++; }
+    catch (e) { out.failed++; await L.hsFail({ ref: x.ref, err: e.message }); if (e.status === 429 || e.status === 401) return { ...out, stopped: e.status }; }
+  }
+  for (const x of plan.up) {
+    try {
+      const props = { hs_timestamp: new Date(x.ts).toISOString(), hs_note_body: x.body.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>") };
+      const contact = x.contact_id || (await hsContact(env, x.email));
+      let id = x.note_id;
+      if (id) { const u = await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(id)}`, { method: "PATCH", body: { properties: props }, ok: [404] }); if (u.status === 404) id = null; }
+      if (!id) id = (await hsFetch(env, "/crm/v3/objects/notes", { method: "POST", body: { properties: props, associations: [{ to: { id: contact }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 }] }] } })).j.id;
+      await L.hsDone({ ref: x.ref, note_id: id, contact_id: contact, hash: x.hash }); out.up++;
+    } catch (e) { out.failed++; await L.hsFail({ ref: x.ref, err: e.message }); if (e.status === 429 || e.status === 401) return { ...out, stopped: e.status }; }
+  }
+  return out;
+}
+
 async function saveFeedback(env, req, user, b) {
   const course = String(b.course || "b1").toLowerCase(), kind = String(b.kind || "");
   if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
@@ -569,7 +611,7 @@ async function testKeyCheck(env) {
 function setupFlags(env) {
   const sk = String(env.STRIPE_SECRET_KEY || "").trim();
   return { stripe: /^(sk|rk)_(test|live)_/.test(sk), stripe_key_kind: sk ? sk.split("_")[0] : null, stripe_test_mode: sk.startsWith("sk_test_") || sk.startsWith("rk_test_"), webhook: !!env.STRIPE_WEBHOOK_SECRET, admin_key: !!String(env.ADMIN_KEY || "").trim(),
-    admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, groq: !!String(env.GROQ_API_KEY || "").trim(), workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
+    admin_key_long_enough: String(env.ADMIN_KEY || "").trim().length >= 24, anthropic: !!env.ANTHROPIC_API_KEY, groq: !!String(env.GROQ_API_KEY || "").trim(), hubspot: !!String(env.HUBSPOT_TOKEN || "").trim(), workers_ai: !!env.AI, storage: !!env.JPAY, ledger: !!env.LEDGER,
     stripe_test_key: /^(sk|rk)_test_/.test(String(env.STRIPE_TEST_SECRET_KEY || "").trim()), stripe_test_webhook: !!env.STRIPE_TEST_WEBHOOK_SECRET, uat_courses: Object.keys(uatOffers(env)), report_webhook: !!env.REPORT_WEBHOOK_URL, thank_you_email: !!(env.RESEND_API_KEY && env.MAIL_FROM), thank_you_email_verified: !!String(env.MAIL_VERIFIED || "").trim(), live_sales_need_email: env.SALES_NEED_EMAIL === "true", report_email: !!env.REPORT_EMAIL, azure_tts: !!env.AZURE_SPEECH_KEY, simli: !!(env.SIMLI_API_KEY && env.SIMLI_FACE_M && env.SIMLI_FACE_F) };
 }
 
@@ -1447,6 +1489,8 @@ async function adminRoute(req, env, url, p, m, who, L) {
   if (p === "grant" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.grant({ uid: b.uid, email: b.email, courses: b.courses, expires: b.expires || b.expires_at, note: b.note, reviewer: typeof b.reviewer === "boolean" ? b.reviewer : undefined, ...act })); }
   if (p === "reviewer" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.setReviewer({ uid: b.uid, email: b.email, on: !!b.on, ...act })); }
   if (p === "notify/clear-test" && m === "POST") { need(who, "sell"); return json(await L.notifyClearTest({ ...act })); }
+  if (p === "hubspot" && m === "GET") { need(who, "sell"); return json({ key: !!String(env.HUBSPOT_TOKEN || "").trim(), since: env.HUBSPOT_SINCE || null, ...(env.HUBSPOT_SINCE ? await L.hsStatus({ since: env.HUBSPOT_SINCE }) : {}) }); }
+  if (p === "hubspot/run" && m === "POST") { need(who, "settings"); return json(await hubspotSync(env)); }
   if (p === "feedback" && m === "GET") { need(who, "sell"); x = await L.feedbackList({ course: COURSE_RE.test(q.course || "") ? q.course : null }); return q.format === "csv" ? csv(x.items, "jaemi-feedback") : json(x); }
   if (p === "notify" && m === "GET") { need(who, "sell"); return json(await L.notifyList({ course: COURSE_RE.test(q.course || "") ? q.course : "b1" })); }
   if (p === "uat/clear" && m === "POST") { // before launch: end all test access (test-order courses + tester-link members)

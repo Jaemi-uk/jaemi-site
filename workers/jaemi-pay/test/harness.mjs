@@ -137,6 +137,7 @@ globalThis.fetch = async (url, init) => {
     const tok = init.body.get("response"); (globalThis.turnstile = globalThis.turnstile || []).push({ secret: init.body.get("secret"), tok, ip: init.body.get("remoteip") });
     return new Response(JSON.stringify(tok === "ok-token" ? { success: true, hostname: "jaemispace.com" } : { success: false, "error-codes": ["invalid-input-response"] }));
   }
+  if (url.startsWith("https://api.hubapi.com/") && globalThis.hsFake) return globalThis.hsFake(url, init || {});
   if (url.startsWith("https://hooks.example/")) { (globalThis.hooks = globalThis.hooks || []).push(JSON.parse(init.body)); return new Response("ok"); }
   throw new Error("unexpected fetch " + url);
 };

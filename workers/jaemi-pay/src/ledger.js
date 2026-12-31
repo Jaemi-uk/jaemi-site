@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS usage (uid TEXT NOT NULL, course TEXT NOT NULL, kind 
 CREATE TABLE IF NOT EXISTS notify (uid TEXT NOT NULL, email TEXT NOT NULL, course TEXT NOT NULL, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course));
 CREATE TABLE IF NOT EXISTS notify_test (uid TEXT NOT NULL, email TEXT NOT NULL, course TEXT NOT NULL, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course));
 CREATE TABLE IF NOT EXISTS reviewers (k TEXT PRIMARY KEY, uid TEXT, email TEXT, added TEXT NOT NULL, actor TEXT);
+CREATE TABLE IF NOT EXISTS hs_sync (ref TEXT PRIMARY KEY, note_id TEXT, contact_id TEXT, hash TEXT, at TEXT, err TEXT, tries INTEGER NOT NULL DEFAULT 0, next_at TEXT);
 CREATE TABLE IF NOT EXISTS feedback (uid TEXT NOT NULL, course TEXT NOT NULL, kind TEXT NOT NULL, email TEXT, result TEXT, rating INTEGER, text TEXT, consent_quote INTEGER NOT NULL DEFAULT 0, consent_text TEXT, consent_at TEXT, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course, kind));
 `;
 
@@ -283,6 +284,56 @@ export class Ledger {
   feedbackList(a) {
     const rows = this.all("SELECT course, kind, email, result, rating, text, consent_quote, consent_text, consent_at, lang, at FROM feedback" + (a.course ? " WHERE course = ?" : "") + " ORDER BY at DESC LIMIT 2000", ...(a.course ? [a.course] : []));
     return { count: rows.length, items: rows.map((r) => ({ ...r, consent_quote: !!r.consent_quote })) };
+  }
+  /* ---------- HubSpot copy (Jaemi 31 Dec 20:46: all customer information goes through HubSpot) ----------
+     The ledger stays the master. hsPlan() works out what each learner's HubSpot record should show (one note per
+     record) and what changed since the last copy; the Worker's cron sends it and reports back with hsDone/hsFail.
+     Only records from `since` on. Test-link records and test orders are never copied. */
+  _hsWanted(since) {
+    const W = new Map(), C = (x) => ({ b1: "UK B1 speaking", driving: "Driving theory", b2: "UK B2 speaking" }[x] || x);
+    for (const f of this.all("SELECT * FROM feedback WHERE at >= ?", since)) {
+      const K = { exam: "Exam result", l2: "After Lesson 2", mock: "After a mock" }[f.kind] || f.kind, R = { passed: "Passed", not_yet: "Not passed yet", not_taken: "Not taken yet" };
+      W.set(`fb:${f.uid}:${f.course}:${f.kind}`, { email: f.email, ts: f.at, body: [`Feedback (${C(f.course)}): ${K}`, f.result && `Result: ${R[f.result] || f.result}`, f.rating && `Rating: ${f.rating}/5`, f.text && `Their words: "${f.text}"`,
+        f.consent_quote ? `May quote: YES (agreed ${String(f.consent_at || "").slice(0, 16).replace("T", " ")} UTC to: "${f.consent_text}")` : "May quote: NO", `Language: ${f.lang || "en"}`] });
+    }
+    for (const e of this.all("SELECT e.id, e.uid, e.course, e.granted, e.revoked, COALESCE(e.email, m.email) email FROM ents e LEFT JOIN members m ON m.uid = e.uid WHERE e.source LIKE 'place:%' AND e.granted >= ?", since))
+      W.set("place:" + e.id, { email: e.email, ts: e.granted, body: [`Free place: ${C(e.course)}`, `Claimed ${String(e.granted).slice(0, 16).replace("T", " ")} UTC`, e.revoked ? `Access removed ${String(e.revoked).slice(0, 10)}` : "Access: active"] });
+    for (const n of this.all("SELECT * FROM notify WHERE at >= ?", since))
+      W.set(`notify:${n.uid}:${n.course}`, { email: n.email, ts: n.at, body: [`Asked: email me when ${C(n.course)} goes on sale`, `Language: ${n.lang || "en"}`, "One email when sales open, then the request is deleted."] });
+    for (const o of this.all("SELECT * FROM orders WHERE created >= ? AND COALESCE(test, 0) = 0 AND COALESCE(livemode, 1) = 1", since)) {
+      const m = (v) => (o.currency || "gbp").toUpperCase() + " " + ((v | 0) / 100).toFixed(2);
+      W.set("order:" + o.id, { email: o.email, ts: o.created, body: [`Purchase: ${o.product || o.courses || ""}`, `Paid ${m(o.total)}` + (o.discount ? ` (discount ${m(o.discount)}${o.promo ? ", code " + o.promo : ""})` : ""), `Status: ${o.status}` + (o.refunded ? `, refunded ${m(o.refunded)}` : ""), `Order ${o.id}`] });
+    }
+    for (const [k, v] of W) { if (!v.email) { W.delete(k); continue; } v.body = v.body.filter(Boolean).join("\n"); v.hash = sha256hex(String(v.email).toLowerCase() + "|" + v.body); }
+    return W;
+  }
+  hsPlan(a) {
+    const since = String(a.since || "9999"), now = this.t(), W = this._hsWanted(since), up = [], gone = [];
+    const S = new Map(this.all("SELECT * FROM hs_sync").map((r) => [r.ref, r]));
+    for (const [ref, v] of W) { const s = S.get(ref); if (s && s.hash === v.hash && s.note_id) continue; if (s && s.next_at && s.next_at > now) continue; up.push({ ref, email: String(v.email).toLowerCase(), body: v.body, ts: v.ts, hash: v.hash, note_id: s ? s.note_id : null, contact_id: s ? s.contact_id : null }); }
+    for (const [ref, s] of S) if (!W.has(ref) && s.note_id && !(s.next_at && s.next_at > now)) gone.push({ ref, note_id: s.note_id });
+    for (const [ref, s] of S) if (!W.has(ref) && !s.note_id) this.run("DELETE FROM hs_sync WHERE ref = ?", ref);
+    const lim = Math.max(1, a.limit | 0 || 40);
+    return { up: up.slice(0, lim), gone: gone.slice(0, lim), waiting: up.length + gone.length };
+  }
+  hsDone(a) {
+    if (a.gone) { this.run("DELETE FROM hs_sync WHERE ref = ?", a.ref); return { ok: true }; }
+    this.run("INSERT INTO hs_sync (ref, note_id, contact_id, hash, at, err, tries, next_at) VALUES (?,?,?,?,?,NULL,0,NULL) ON CONFLICT(ref) DO UPDATE SET note_id = excluded.note_id, contact_id = excluded.contact_id, hash = excluded.hash, at = excluded.at, err = NULL, tries = 0, next_at = NULL",
+      a.ref, String(a.note_id), a.contact_id ? String(a.contact_id) : null, a.hash, this.t());
+    return { ok: true };
+  }
+  hsFail(a) {
+    const s = this.one("SELECT tries FROM hs_sync WHERE ref = ?", a.ref), n = (s ? s.tries : 0) + 1, wait = Math.min(24 * 60, 5 * 2 ** Math.min(n, 9)) * 60000;
+    this.run("INSERT INTO hs_sync (ref, err, tries, next_at, at) VALUES (?,?,?,?,?) ON CONFLICT(ref) DO UPDATE SET err = excluded.err, tries = excluded.tries, next_at = excluded.next_at",
+      a.ref, String(a.err || "").slice(0, 300), n, iso(this.now() + wait), this.t());
+    return { ok: true, tries: n };
+  }
+  hsStatus(a) {
+    const since = String(a.since || "9999"), W = this._hsWanted(since), p = this.hsPlan({ since, limit: 1 });
+    const failed = this.all("SELECT ref, err, tries, at FROM hs_sync WHERE err IS NOT NULL ORDER BY at DESC LIMIT 10");
+    const older = { feedback: this.one("SELECT COUNT(*) n FROM feedback WHERE at < ?", since).n, places: this.one("SELECT COUNT(*) n FROM ents WHERE source LIKE 'place:%' AND granted < ?", since).n,
+      notify: this.one("SELECT COUNT(*) n FROM notify WHERE at < ?", since).n, orders: this.one("SELECT COUNT(*) n FROM orders WHERE created < ? AND COALESCE(test, 0) = 0 AND COALESCE(livemode, 1) = 1", since).n };
+    return { since, records: W.size, copied: this.one("SELECT COUNT(*) n FROM hs_sync WHERE note_id IS NOT NULL AND err IS NULL").n, waiting: p.waiting, failed, older_not_copied: older, last: (this.one("SELECT MAX(at) t FROM hs_sync WHERE err IS NULL") || {}).t || null };
   }
   notifyList(a) {
     const rows = this.all("SELECT email, lang, at FROM notify WHERE course = ? ORDER BY at", String(a.course || ""));
