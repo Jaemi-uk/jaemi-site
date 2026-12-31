@@ -9,6 +9,8 @@ from prompt_copy import install_prompt_copy
 from article_identity import article_identity
 from hub_ux import career_navigation
 HERE=Path(__file__).resolve().parent;LINKS=json.loads((HERE/'common-links.json').read_text())
+_COURSES=HERE.parents[1]/'_home/courses.json'
+LIVE_COURSES={c['id']:dict(c,url=c.get('public_url',c['url']))for c in (json.loads(_COURSES.read_text(encoding='utf-8'))['courses']if _COURSES.exists()else[])if c['live']}
 PAY={'cscs-card-hse-test','nmc-test-overseas-nurses','cloud-ai-certificates','choose-the-right-english-test','english-for-settlement','check-if-a-job-requires-a-licence','forklift-certificate-new-employer'}
 def clean_public_presentation(page,modified_date,zh,show_date=False):
  # Kenny: links keep new-tab behaviour without visible announcements.
@@ -46,6 +48,12 @@ def enrich(page,path,summary=None,modified_date='2026-12-19'):
   base='/education/'+('zh/'if zh else'')+'topics/driving/'+to+'/'
   label={('theory-test',False):('Free guide','The UK driving theory test, explained →'),('hazard-perception',False):('Free practice','Hazard perception: understand and practise →'),('theory-test',True):('免費指南','英國駕駛理論試全攻略 →'),('hazard-perception',True):('免費練習','危險感知：睇明發展，再練判斷 →')}[(to,zh)]
   page=re.sub(r'<a class="crs" href="/education/(?:zh/)?life-in-the-uk/">.*?</a>','<a class="crs" href="'+base+'"><span aria-hidden="true">🚗</span><b>'+label[0]+'</b>'+label[1]+'</a>',page,count=1,flags=re.S)
+ # The two B1 test guides point to the B1 course once it is public (_home/courses.json).
+ em=re.match(r'education/(zh/)?topics/english-tests/(english-for-settlement|choose-the-right-english-test)/index\.html$',path)
+ if em and 'b1'in LIVE_COURSES:
+  c=LIVE_COURSES['b1'];label=('免費試課程','英國 B1 英語口試 →')if zh else('Try the course free','UK B1 English speaking test →')
+  page,n=re.subn(r'<a class="crs" href="/education/(?:zh/)?life-in-the-uk/">.*?</a>','<a class="crs" href="'+c['url']['zh'if zh else'en']+'"><span aria-hidden="true">🗣️</span><b>'+label[0]+'</b>'+label[1]+'</a>',page,count=1,flags=re.S)
+  if n!=1 and c['url']['zh'if zh else'en']not in page:raise ValueError('Course card not found: '+path)
  if path in ('education/index.html','education/zh/index.html'):
   # Platform first; course-specific facts stay with their named course.
   page=re.sub(r'<h1>.*?</h1>','<h1><span data-l="zh">學識新技能，<br>搵到你嘅下一步。</span><span data-l="en">Learn new skills.<br>Find your next step.</span></h1>',page,count=1,flags=re.S)

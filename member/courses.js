@@ -51,7 +51,7 @@
       }
     },
     {
-      id: "b1", live: false, icon: "🗣️",
+      id: "b1", live: true, icon: "🗣️",
       name: T("英國 B1 英語口試", "UK B1 English speaking test"),
       blurb: T("Trinity GESE Grade 5：考試介紹、12 課開口練習、模擬試。", "Trinity GESE Grade 5: the exam explained, 12 speaking lessons and mock tests."),
       home: ZH ? "/education/zh/uk-b1-speaking/" : "/education/uk-b1-speaking/",

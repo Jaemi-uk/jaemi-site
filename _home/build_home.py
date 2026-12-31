@@ -672,6 +672,11 @@ def write(rel, text):
     os.replace(tmp, p)  # never leaves a half-written file behind
 
 
+def llms_courses():
+    """Newer courses for AI assistants, from _home/courses.json."""
+    return "".join(f'- [{c["name"][1]}]({ORIGIN}{c["url"]["en"]}): {c["how"][1]} Free to start. Independent study material.\n' for c in courses.public_courses() if c.get("public_url"))
+
+
 def content_hash(text):
     # the build stamp in asset URLs is not content
     return hashlib.sha256(re.sub(r"\?v=\d+", "", text).encode()).hexdigest()
@@ -729,7 +734,7 @@ def main():
 ## Jaemi Education (beta)
 - [Jaemi Education]({ORIGIN}/education/): online learning in English and Cantonese (beta). Practical guides for life, work, school and English tests, mostly UK-focused, each stating where it applies; written by Jaemi N. with official sources. Study material only, not immigration or legal advice.
 - [Life in the UK test course]({ORIGIN}/education/life-in-the-uk/): 10 story lessons with practice questions; lessons 1 and 2 are open to everyone and can also be read as web pages ([all lessons]({ORIGIN}/education/life-in-the-uk/lessons/)).
-- [Full Education index for AI assistants]({ORIGIN}/education/llms.txt) ([Cantonese]({ORIGIN}/education/zh/llms.txt))
+{llms_courses()}- [Full Education index for AI assistants]({ORIGIN}/education/llms.txt) ([Cantonese]({ORIGIN}/education/zh/llms.txt))
 
 ## Coming next
 - Jaemi Shop.

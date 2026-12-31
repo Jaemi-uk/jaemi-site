@@ -3,7 +3,7 @@
  "subjects": {"english": ["英文", "English"], "uk-life": ["英國生活", "UK life"], "driving": ["駕駛", "Driving"], "ai": ["AI 同科技", "AI and tech"], "work": ["工作", "Work"], "school": ["升學", "School"]},
  "courses": [
   {
-   "id": "b1", "live": false, "selling": false, "subject": "english", "new": true,
+   "id": "b1", "live": true, "selling": false, "subject": "english", "new": true,
    "name": ["英國 B1 英語口試", "UK B1 English speaking test"],
    "tag": ["新課程", "New course"],
    "can": ["聽考官問題，開口答，講出原因，再反問考官。", "Answering an examiner’s questions out loud, giving reasons and asking questions back."],
