@@ -431,7 +431,9 @@ function recoveryLine(txt,who,o){o=o||{};const pc='normal';o.sameQ=true;if(o.alt
   if(!o.expect){const kept=ss.filter(x=>recorded(x,who,pc));return kept.length?kept.join(' '):'Thank you.'}}
  const head=o.aiQ?REC_AI:o.asked?REC_NOTSURE:REC_ACK[(ALTN++)%REC_ACK.length];let tail;
  if(recorded(qs,who,pc))tail=qs;else if(o.topicStart)tail='So, can you tell me a little about your topic?';
- else{o.sameQ=false;for(let k=0;k<REC_FOLLOW.length;k++){tail=REC_FOLLOW[(ALTN+k)%REC_FOLLOW.length];if(!used(tail))break}ALTN++}
+ else{o.sameQ=false;let fresh=false;for(let k=0;k<REC_FOLLOW.length;k++){tail=REC_FOLLOW[(ALTN+k)%REC_FOLLOW.length];if(!used(tail)){fresh=true;break}}ALTN++;
+  /* Every recorded follow-up already said (live voice down for a long time): a recorded question not yet asked in this mock, never one again (Jaemi 31 Dec). */
+  if(!fresh&&o.spare){const sp=o.spare();if(sp)tail=sp;else if(o.dry&&recUrls('Thank you.',who,pc)){o.moveOn=true;return 'Thank you.'}}}
  const line=head+' '+tail;return recUrls(line,who,pc)?line:(recUrls(tail,who,pc)?tail:null)}
 const ACK_RX=/^\s*(thank you( very much)?|thanks|ok(ay)?|right|i see|good|great|lovely|fine|alright|all right)\s*[.!,]+\s*/i;
 function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';o=o||{};const gen=++SAYGEN;
@@ -1076,6 +1078,19 @@ TQ.push(...(window.TQ_MORE||[]));
    point, any order; research 30 Dec). "How I started" -> "Can you tell me how you started?", "The hardest part" -> "What's the
    hardest part?", "A normal day" -> "What's a normal day like for you?", "My plans for next year" -> "What are your plans for
    next year?", "I love cooking" -> "So, you love cooking. Can you tell me more about that?". Anything else: "Can you tell me about …?" */
+/* Jaemi 31 Dec: "a normal day" was asked twice (the Topic point, then the job question "What does a normal day look like for you?").
+   One meaning check for every question the examiner is about to ask: same kind of question (what/why/how long…) and the same
+   content words after common synonyms, so different wording of the same thing counts as the same question. */
+const QSTOP2=new Set("what what's whats does did do doing done you you're your yours for like look looks tell can could would will about me please the a an is are was were it it's its that this there these those so now and or of in at on to with some more little bit kind sort any much many really very okay ok right thank thanks see well also just then than have has had been else usually often normally ever be being get got go going went one ones thing things something anything give say talk talking speak let's lets shall should might may must our we us they them their i i'm my mine he she his her him not no yes".split(' '));
+const QSYN=[[/\b(typical|usual|ordinary|average|regular)\b/g,'normal'],[/\b(most difficult|difficult|hardest|harder|tough|toughest)\b/g,'hard'],[/\b(easiest|easier)\b/g,'easy'],[/\b(favorite|favourite|best-loved)\b/g,'favourite'],[/\b(working|worked|works)\b/g,'work'],[/\b(jobs?|careers?)\b/g,'work'],[/\b(days)\b/g,'day'],[/\b(started|starting|begin|began|beginning)\b/g,'start'],[/\b(learned|learnt|learning)\b/g,'learn'],[/\b(enjoyed|enjoying)\b/g,'enjoy'],[/\b(plans|planning|planned)\b/g,'plan'],[/\b(changed|changes|changing)\b/g,'change']];
+function qKey(t){let s=' '+String(t||'').toLowerCase().replace(/[’']/g,"'")+' ';
+ const kind=/\bwhy\b/.test(s)?'why':/\bhow long\b/.test(s)?'howlong':/\bhow often\b/.test(s)?'howoften':/\bhow (much|many)\b/.test(s)?'howmuch':/\bwhen\b/.test(s)?'when':/\bwhere\b/.test(s)?'where':/\bwho\b/.test(s)?'who':/\bhow\b/.test(s)?'how':/\b(what|which|tell me|describe)\b|\?/.test(s)?'what':'';
+ for(const [re,v] of QSYN)s=s.replace(re,v);
+ const w=[...new Set(s.replace(/'s\b/g,'').replace(/[^a-z' ]/g,' ').split(/\s+/).filter(x=>x.length>=3&&!QSTOP2.has(x)&&!/^(why|how|when|where|who|which|long|often)$/.test(x)).map(x=>x.length>4&&/[^s]s$/.test(x)?x.slice(0,-1):x))];return {kind,w}}
+function sameAsk(a,b){const A=qKey(a),B=qKey(b);const n=x=>String(x||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();if(!A.w.length||!B.w.length)return n(a).split(' ').length>=3&&n(a)===n(b);
+ if(A.kind&&B.kind&&A.kind!==B.kind)return false;const sb=new Set(B.w);let c=0;A.w.forEach(x=>sb.has(x)&&c++);
+ const lo=Math.min(A.w.length,B.w.length),hi=Math.max(A.w.length,B.w.length);
+ return lo>=2?(c===lo||c/(A.w.length+B.w.length-c)>=0.67):(c===1&&hi===1)}
 function pointQ(p){let raw=String(p||'').trim().replace(/[.!?:;,]+$/,'').replace(/\s+/g,' ');
  const r=y=>y[Math.floor(Math.random()*y.length)],ask=x=>r(['Can you tell me about '+x+'?','Could you tell me about '+x+'?']);
  if(!raw||/^(intro|introduction|conclusion|summary|overview|background|about me|other|misc\w*)$/i.test(raw))return 'Can you tell me a little more about your topic?';
@@ -1400,7 +1415,7 @@ function mockRun(){
  const ptOver=()=>{if(!cur||cur.part!==1||!ptT0)return false;const rest=plan.filter((x,n)=>n>i&&x.part===1&&x.pt&&!x.aiAsked).length;if(!rest)return false;const p1Left=T_P1*1000-30000-(Date.now()-t0);return Date.now()-ptT0>=Math.max(30000,p1Left/(rest+1))};
  const examinerSays=(txt,cb,keepQ,o)=>{if(finished||!$('#sub'))return;if(window.__fillP){const fp=window.__fillP;window.__fillP=null;fp.then(()=>examinerSays(txt,cb,keepQ,o));return}if(window.__ackSaid){window.__ackSaid=false;window.__ackLive=false;const st=String(txt).replace(ACK_RE,'');if(st.trim())txt=st;else if(cb){setTimeout(cb,0);return}}txt=dedupeSay(txt);window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */if(o&&o.planned&&cur&&cur.pt)ptT0=Date.now();const ent={r:'e',p:cur&&cur.part||1,t:txt};hist.push(ent);const setQ=!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm));if(setQ){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false;if(lastQId&&cur&&cur.part&&!QASK.some(x=>x.id===lastQId))QASK.push({id:lastQId,part:cur.part,at:Date.now()})}const sb=$('#sub');sb.textContent=txt;
   /* The line really said, recorded or live, is what the examiner remembers and what the report shows (Jamie 00:02). */
-  const so={asked:exAsked,aiQ:exAi,...(o||{}),recent:hist.filter(h=>h.r==='e').slice(-5,-1).map(h=>h.t),topicStart:!!(cur&&cur.id==='t0'&&!cur.aiAsked),expect:setQ||!!(cur&&cur.q&&!cur.intro&&!cur.end&&!cur.warm),onSpoken:(said,how,urls,same)=>{if(said!==txt){ent.t=said;ent.meant=txt;if(setQ&&lastQ===txt)lastQ=said;const e=$('#sub');if(e)e.textContent=said}ent.how=how;
+  const so={asked:exAsked,aiQ:exAi,...(o||{}),recent:hist.filter(h=>h.r==='e').map(h=>h.t),dry:true,spare:()=>{const part=cur&&cur.part||1,c=[];const j=nextQIdx();if(j>=0&&plan[j].q)c.push(plan[j].q);if(part===1)c.push(...tq);else{const sid=cur&&cur.sub||pair[0].id;c.push(...subjectPool(sid).map(x=>x.q))}return c.find(q=>q&&recUrls(q,w,PC)&&!askedQ(q))||''},topicStart:!!(cur&&cur.id==='t0'&&!cur.aiAsked),expect:setQ||!!(cur&&cur.q&&!cur.intro&&!cur.end&&!cur.warm),onSpoken:(said,how,urls,same)=>{if(said!==txt){ent.t=said;ent.meant=txt;if(setQ&&lastQ===txt)lastQ=said;const e=$('#sub');if(e)e.textContent=said}ent.how=how;
    if(setQ&&urls){const qs=(String(said).match(/[^.?!]+[.?!]+/g)||[]).map(x=>x.trim()).reverse().find(x=>/\?/.test(x)),qr=qs&&recorded(qs,w,PC);lastQAudio=qr?{text:qs,urls:qr}:{text:said,urls}}
    /* A recorded line that asks a DIFFERENT question (Jamie 02:57): the answer is paired with the question really asked, and a planned
       question or Topic point that was not asked is put back to be asked later (once), so it is never counted as covered. */
@@ -1415,7 +1430,9 @@ function mockRun(){
   const onT=e=>{if(fired)return;if(e.detail){reveal();
    /* The learner never loses exam time to a slow examiner (Jamie 00:02): waiting beyond 2 s after their answer goes back on the clock. */
    if(window.__ansAt){const d=Date.now()-window.__ansAt-2000;window.__ansAt=0;if(d>0){t0+=d;phaseT0+=d;window.__timeBack=(window.__timeBack||0)+d}}arm(20000+txt.length*120)}};document.addEventListener('talk',onT);document.addEventListener('mocksilent',reveal,{once:true});setTimeout(reveal,2500);
-  const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;startClock();window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC,so);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
+  const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;
+   /* No recorded question left that hasn't been asked: the examiner says "Thank you." and moves on to the next subject or part, never a question again. */
+   if(so.moveOn){so.moveOn=false;startClock();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();const part=cur&&cur.part||1,k=plan.findIndex((x,n)=>n>i&&(x.intro||x.end||x.part!==part));busy=false;i=k<0?plan.length:k;setTimeout(step,300);return}startClock();window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC,so);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  /* Shown just above the mic while the examiner asks for the learner's name. */
  const nameNote=on=>{let n=document.getElementById('mnote');if(!on){if(n)n.remove();return}if(!n){n=document.createElement('p');n.id='mnote';n.className='mnote';n.style.cssText='margin:.4em 0;font-size:.95em;color:#334;background:#f2f6ff;border-radius:8px;padding:.5em .7em';mic.parentNode.insertBefore(n,mic)}
   n.textContent=ZH?'呢度係模擬口試，講一個虛構嘅全名就得，唔使講真名。🪪 練習嚟㗎：唔好攞任何真身份證明出嚟。':'Use a made-up full name for this practice. You don\u2019t need to give your real name. 🪪 This is practice, so please don\u2019t show any real ID.'};
@@ -1434,12 +1451,13 @@ function mockRun(){
   if(cur.part===2&&!cur.aiAsked&&cur.sub&&pair[1]&&cur.sub===pair[0].id&&phaseT0&&Date.now()-phaseT0>=Math.max(60,p2Len)/2*1000){const k=plan.findIndex((x,n)=>n>i&&x.intro&&plan[n+1]&&plan[n+1].sub===pair[1].id);if(k>0){i=k;step();return}}
   const openMic=en=>{if(en)mic.disabled=false;mic.textContent='🎤 回答';mic.onclick=()=>listen(mic,out,heardAns,'🎤 回答')};
   if(cur.aiAsked){openMic(true);return}
+  if(cur.q&&(askedQ(cur.q)||(cur.pt&&askedQ(cur.pt)))){cur.skip=1;if(cur.pt)cur.covered=1;i++;step();return}
   askId=cur.id||'';askPending=true;examinerSays(cur.q,null,false,{planned:true});openMic();
  };
  /* ---- AI examiner: reacts to what the learner really said ---- */
  const switchDue=()=>cur&&cur.part===2&&pair[1]&&cur.sub===pair[0].id&&Date.now()-phaseT0>=Math.max(60,p2Len)/2*1000;
  /* Next planned question in this part; stops at a subject change so the examiner says "Now let's talk about…" first. */
- const nextQIdx=()=>{const sw=switchDue();if(cur.part===1&&Date.now()-t0>=T_P1*1000)return -1;for(let j=i+1;j<plan.length;j++){const x=plan[j];if(x.part!==cur.part||x.intro)return -1;if(sw&&x.sub===pair[0].id)continue;if(x.q&&!x.pt&&seenQ(x.q)){x.skip=1;continue}if(x.q)return j}return -1};
+ const nextQIdx=()=>{const sw=switchDue();if(cur.part===1&&Date.now()-t0>=T_P1*1000)return -1;for(let j=i+1;j<plan.length;j++){const x=plan[j];if(x.part!==cur.part||x.intro)return -1;if(sw&&x.sub===pair[0].id)continue;if(x.q&&!x.pt&&seenQ(x.q)){x.skip=1;continue}if(x.q&&x.pt&&(askedQ(x.q)||askedQ(x.pt))){x.skip=1;x.covered=1;continue}if(x.q)return j}return -1};
  /* Fresh questions when the plan runs out while the part still has time. Inserted at index at; returns at, or -1. */
  let ovN=0;let extraN=0;const TFALL=["Why did you choose this topic?","What do you enjoy most about it?","How has it changed for you over time?","What would you like to do next with it?","Can you tell me about a time when it went really well?","What advice would you give someone who wants to start?","How do you feel about it now?"];
  /* Never ask what was already asked or already covered (stand-in run 23 Dec: "How long have you worked there?" came twice,
@@ -1448,7 +1466,9 @@ function mockRun(){
  const cw=t=>String(t||'').toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!QSTOP.has(w));
  const seenQ=q=>{const w=[...new Set(cw(q))];if(!w.length)return false;const need=Math.min(2,w.length);
   const prev=hist.filter(h=>h.r==='e'&&/\?/.test(h.t)).map(h=>h.t).concat(T.pts||[]);
-  return prev.some(t=>{const v=new Set(cw(t));let c=0;w.forEach(x=>v.has(x)&&c++);return c>=need})};
+  return prev.some(t=>sameAsk(q,t)||(()=>{const v=new Set(cw(t));let c=0;w.forEach(x=>v.has(x)&&c++);return c>=need})())};
+ /* Already asked in this mock, in any wording (Jaemi 31 Dec): every examiner question said so far. */
+ const askedQ=q=>hist.some(h=>h.r==='e'&&/\?/.test(h.t)&&(String(h.t).match(/[^.?!]*\?/g)||[]).some(x=>sameAsk(q,x)));
  const refill=(part,at)=>{let items=[];
   if(part===1){items=[...tq,...TFALL].filter(q=>!plan.some(x=>x.q===q)&&!seenQ(q)).slice(0,2).map(q=>({part:1,q,id:'tx'+(++extraN)}))}
   else{const sid=cur&&cur.sub===pair[0].id&&!switchDue()?pair[0].id:(pair[1]||pair[0]).id;items=freshPick(subjectPool(sid),6).filter(x=>!plan.some(y=>y.q===x.q)&&!seenQ(x.q)).slice(0,2).map(x=>({part:2,q:x.q,plain:x.plain||undefined,sub:sid,id:sid+'-x'+(++extraN)}))}
@@ -1494,13 +1514,21 @@ function mockRun(){
    /* The code, not the AI, decides when a part or the exam ends (Jamie 23 Dec: it ended by itself at 4:51).
       end_exam only for conduct; end_phase only when the part's time is nearly up. Otherwise go on to the next question. */
    /* Part 1 may close early once every Topic point has been asked and answered and 4 minutes have passed. */
-   const ptsAll=()=>{const ans=QA.filter(x=>x.kind==='answer');return plan.filter(x=>x.pt).every(x=>ans.some(p=>p.id===x.id||p.id.startsWith(x.id+'.')))};
+   const ptsAll=()=>{const ans=QA.filter(x=>x.kind==='answer');return plan.filter(x=>x.pt).every(x=>x.covered||ans.some(p=>p.id===x.id||p.id.startsWith(x.id+'.')))};
    const closeOK=part===1?phaseNearEnd(1)||(ptsAll()&&Date.now()-t0>=240000):phaseNearEnd(2);
    if((r.action==='end_exam'&&!conduct)||(r.action==='end_phase'&&!closeOK)){
     /* Overruled close: drop its closing words and go on with the next question, never "That's the end of this part" + a question. */
     if(j<0&&!(part===2&&switchDue())){const at=plan.findIndex((x,n)=>n>i&&(x.part!==part||x.end||x.intro));const k=refill(part,at<0?plan.length:at);if(k>=0)j=k}
     r.action='next_question';const ov=['','Right. ','OK. ',''][(++ovN)%4];r.say=j>=0?ov+plan[j].q:'Thank you.'}
    if(r.asked==='planned'&&j>=0&&r.action!=='end_phase'&&r.action!=='end_exam')r.action='next_question';
+   /* Never the same question twice (Jaemi 31 Dec), in any wording. A follow-up that asks the next planned question counts as
+      asking it; one that repeats an earlier question is replaced by the next planned question. Asking again on purpose
+      (asked:'last', an unclear answer) and the learner's own "Sorry, could you repeat?" are the only repeats. */
+   if(r.action!=='end_phase'&&r.action!=='end_exam'&&r.asked!=='last'){const qs=String(r.say||'').match(/[^.?!]*\?/g)||[],nq=String(qs[qs.length-1]||'').trim();
+    if(nq&&j>=0&&r.action!=='next_question'&&(sameAsk(nq,plan[j].q)||(plan[j].pt&&sameAsk(nq,plan[j].pt))))r.action='next_question';
+    else if(nq&&askedQ(nq)){window.__dedup=(window.__dedup||0)+1;
+     if(j<0&&!phaseNearEnd(part)&&!(part===2&&switchDue())){const at=plan.findIndex((x,n)=>n>i&&(x.part!==part||x.end||x.intro));const k=refill(part,at<0?plan.length:at);if(k>=0)j=k}
+     const st=String(r.say||'').replace(/[^.?!]*\?/g,'').replace(/\s+/g,' ').trim();r.say=j>=0?((st||['Thank you.','OK.','Right.','I see.'][(++ovN)%4])+' '+plan[j].q).trim():(st||'Thank you.');r.action='next_question'}}
    /* Every turn ends with a question or a clear move: add the next question, or ask the last one again. */
    if(r.action!=='end_phase'&&r.action!=='end_exam'&&!/\?\s*$/.test(r.say||'')){const nq=j>=0?plan[j].q:'';if(nq&&String(r.say||'').includes(nq)){}else if(nq&&r.action==='next_question')r.say=(r.say?r.say+' ':'')+nq;else if(r.action!=='next_question'||j>=0){const lq=qSent(lastQ);if(lq)r.say=(r.say?r.say+' ':'')+lq}}
    askId=r.action==='next_question'&&j>=0?plan[j].id||'':r.asked==='last'?lastQId:(cur.id||'')+'.f';askPending=r.action!=='end_phase'&&r.action!=='end_exam';
