@@ -1,0 +1,233 @@
+{
+  "id": "council-tax-reduction-low-income-uk",
+  "category": "settling-in-the-uk",
+  "slug": "council-tax-reduction-low-income-uk",
+  "intent": "Council Tax Reduction: how to apply on a low income",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Low income or on Universal Credit? See where to apply for Council Tax Reduction in your UK nation, what to send, and how to check your new bill.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "council-tax-reduction-lo-s1",
+      "title": "Apply for Council Tax Reduction",
+      "url": "https://www.gov.uk/apply-council-tax-reduction",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s2",
+      "title": "Council Tax discounts, disregards, exemptions and reductions",
+      "url": "https://www.gov.wales/council-tax-discounts-disregards-exemptions-and-reductions",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s3",
+      "title": "Public funds",
+      "url": "https://www.gov.uk/government/publications/public-funds--2/public-funds",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s4",
+      "title": "Find an immigration adviser",
+      "url": "https://www.gov.uk/find-an-immigration-adviser",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s5",
+      "title": "Local authority Council Tax contacts",
+      "url": "https://www.gov.wales/local-authority-council-tax-contacts",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s6",
+      "title": "Council Tax discounts, exemptions and reductions",
+      "url": "https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s7",
+      "title": "Applying for Rate Rebate",
+      "url": "https://www.nidirect.gov.uk/articles/applying-rate-rebate",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s8",
+      "title": "People on a low income",
+      "url": "https://www.nidirect.gov.uk/articles/people-low-income",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s9",
+      "title": "Council Tax reduction for working-age people claiming Universal Credit",
+      "url": "https://www.oxford.gov.uk/benefits-support/council-tax-reduction-working-age-people-universal-credit",
+      "authority": "Oxford City Council",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s10",
+      "title": "What is Local Council Tax Reduction?",
+      "url": "https://www.doncaster.gov.uk/services/council-tax-benefits/what-is-local-council-tax-reduction",
+      "authority": "City of Doncaster Council",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s11",
+      "title": "How Council Tax works",
+      "url": "https://www.mygov.scot/council-tax",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s12",
+      "title": "Water services - charging principles: 2021 to 2027",
+      "url": "https://www.gov.scot/publications/principles-of-charging-2021-2027/",
+      "authority": "Scottish Government",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s13",
+      "title": "Council tax reduction appeal",
+      "url": "https://valuationtribunal.gov.uk/council-tax-appeals/council-tax-reduction-appeal/",
+      "authority": "Valuation Tribunal Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-reduction-lo-s14",
+      "title": "How Council Tax works: Who has to pay",
+      "url": "https://www.gov.uk/council-tax/who-has-to-pay",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Council Tax Reduction: how to apply on a low income",
+      "description": "Low income or on Universal Credit? See where to apply for Council Tax Reduction in your UK nation, what to send, and how to check your new bill.",
+      "h1": "Council Tax Reduction: how to apply on a low income",
+      "lead": "Apply to your local council, not to the Universal Credit office. Council Tax Reduction can cut your bill by up to 100% if your income is low, whether you work, rent or own your home. How much comes off depends on where you live, your income, savings and household. Northern Ireland has its own scheme.",
+      "body_html": "<h2>Who can get Council Tax Reduction?</h2><p>You don't have to be unemployed. The council looks at your <a href=\"https://www.gov.uk/apply-council-tax-reduction\">household income, savings, pensions, children and the other adults at home</a>. Some councils call it Council Tax Support.</p><p>In Wales, you usually can't get it with <a href=\"https://www.gov.wales/council-tax-discounts-disregards-exemptions-and-reductions\">£16,000 or more in savings</a>. The exception is if you're 65 or over and you or your partner get the Guarantee Credit part of Pension Credit. In England, each council sets its own scheme, so read yours.</p><p>Check your immigration permission first. <a href=\"https://www.gov.uk/government/publications/public-funds--2/public-funds\">Council Tax Reduction counts as public funds</a>, so if yours says \"no recourse to public funds\", talk to a <a href=\"https://www.gov.uk/find-an-immigration-adviser\">registered immigration adviser</a> before you apply.</p><h2>Where do you apply?</h2><table><thead><tr><th>Where you live</th><th>What to ask for</th><th>Where to go</th></tr></thead><tbody><tr><td>England</td><td>Council Tax Reduction or Support</td><td><a href=\"https://www.gov.uk/apply-council-tax-reduction\">Enter your postcode on GOV.UK</a></td></tr><tr><td>Wales</td><td>Council Tax Reduction Scheme</td><td><a href=\"https://www.gov.wales/local-authority-council-tax-contacts\">Your council's contact details</a></td></tr><tr><td>Scotland</td><td>Council Tax Reduction</td><td><a href=\"https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions\">Pick your council on mygov.scot</a></td></tr><tr><td>Northern Ireland, on Universal Credit</td><td>Rate Rebate</td><td><a href=\"https://www.nidirect.gov.uk/articles/applying-rate-rebate\">Apply online to Land &amp; Property Services</a></td></tr><tr><td>Northern Ireland, State Pension age</td><td>Housing Benefit and Rate Relief</td><td><a href=\"https://www.nidirect.gov.uk/articles/people-low-income\">Help for people on a low income</a></td></tr></tbody></table><p>If you're changing address, you'll deal with a new council and a new claim. Sort out <a href=\"/education/topics/settling-in-the-uk/council-tax-when-you-move/\">Council Tax for both homes</a> at the same time.</p><h2>Does Universal Credit pay your Council Tax?</h2><p>No. And whether you need a second form depends on your council. Here are two real English examples:</p><table><thead><tr><th>Council</th><th>If you're on Universal Credit</th></tr></thead><tbody><tr><td><a href=\"https://www.oxford.gov.uk/benefits-support/council-tax-reduction-working-age-people-universal-credit\">Oxford</a></td><td>You must apply to the council separately</td></tr><tr><td><a href=\"https://www.doncaster.gov.uk/services/council-tax-benefits/what-is-local-council-tax-reduction\">Doncaster</a></td><td>No separate claim if you said on your Universal Credit claim that you want Council Tax Reduction</td></tr></tbody></table><p>So don't assume. Ask your council one question: \"Have you received a Council Tax Reduction claim for me?\"</p><h2>How to apply for Council Tax Reduction</h2><ol><li>Find your latest Council Tax bill and note the account number and who's named on it.</li><li>Open your council's own form. Never apply through a link in a text or a social media message.</li><li>Get your proof together: payslips, savings, benefit letters, and details of your partner and anyone else at home. On Universal Credit, save the full payment breakdown from your online account.</li><li>Send it today, even if one document is missing, and ask how to add the rest.</li><li>Ask what date the reduction will start from and whether it can be backdated.</li><li>Keep paying your current bill until a new one arrives.</li></ol><p>Can't afford the payments while you wait? Don't just cancel the Direct Debit. Send this instead:</p><blockquote><p>Subject: Council Tax account [number]: reduction claim and payments</p><p>Hello, my income changed on [date] and I'm struggling to pay. Please could you confirm whether you have my Council Tax Reduction claim, what evidence you still need, and what I should pay each month while you decide? If I can pay a smaller amount for now, please confirm it in writing.</p></blockquote><h2>How do you check the new bill?</h2><p>Your council won't usually send you cash. It sends a new bill, and you divide what's left over the months that remain.</p><blockquote><p>Example (fictional): Dev and Morgan's bill is £1,800 for the year, in ten payments of £180. They've made four payments. The council then takes £540 off the whole year.</p></blockquote><table><thead><tr><th>Step</th><th>Sum</th><th>Amount</th></tr></thead><tbody><tr><td>New bill for the year</td><td>£1,800 − £540</td><td>£1,260</td></tr><tr><td>Already paid</td><td>4 × £180</td><td>£720</td></tr><tr><td>Still to pay</td><td>£1,260 − £720</td><td>£540</td></tr><tr><td>Each of six payments left</td><td>£540 ÷ 6</td><td>£90</td></tr></tbody></table><p>If yours doesn't add up, check the start date. A claim that only counts from October won't cut the bill for April to September. Old debts on the account can change it too.</p><h2>Why isn't your Scottish bill zero?</h2><p>For most homes in Scotland, <a href=\"https://www.mygov.scot/council-tax\">water and waste charges are billed with Council Tax</a>. Even if your Council Tax goes down to nothing, you'll usually still owe something for water. If your home has no water meter, getting Council Tax Reduction can also bring <a href=\"https://www.gov.scot/publications/principles-of-charging-2021-2027/\">up to 35% off those charges</a> under rules that run to 2027. Water works differently elsewhere, so see <a href=\"/education/topics/settling-in-the-uk/water-bill-meter-moving-home/\">who pays the water bill</a>.</p><h2>How long do you have to claim in Northern Ireland?</h2><p>You pay rates, not Council Tax. If you get Universal Credit, <a href=\"https://www.nidirect.gov.uk/articles/applying-rate-rebate\">claim Rate Rebate within three months</a> so it can be backdated to the day your Universal Credit started. If that was 10 January 2027, claim by 10 April 2027. Homeowners and most renters can apply, but not people in supported accommodation. Keep paying your rates until you get a decision.</p><h2>What if the council says no?</h2><p>In England, write to the council first and say what's wrong. It should reply within two months. If you still disagree, you can <a href=\"https://valuationtribunal.gov.uk/council-tax-appeals/council-tax-reduction-appeal/\">appeal for free to the Valuation Tribunal</a>:</p><ul><li>within two months of the date on the council's decision</li><li>or within four months of first writing, if the council never replied</li></ul><p>The tribunal can check whether the council followed its own scheme. It can't decide that the scheme is unfair. Elsewhere in the UK, use the appeal steps in your decision letter.</p><ol class=\"checklist\"><li>I've got proof that my claim was received</li><li>I know the start date and what I should pay for now</li><li>I've checked the income and people listed in the decision</li><li>I've told the council about any new job, partner, lodger or move</li></ol>",
+      "faqs": [
+        {
+          "q": "Can I get Council Tax Reduction if I'm working?",
+          "a": "Yes. You can apply whether you're working or unemployed. The result depends on your income and household.",
+          "a_html": "Yes. You can <a href=\"https://www.gov.uk/apply-council-tax-reduction\">apply whether you're working or unemployed</a>. The result depends on your income and household."
+        },
+        {
+          "q": "Is it the same as the 25% single person discount?",
+          "a": "No. The 25% discount is for having only one counted adult at home, whatever you earn. If your income is low as well, ask your council to look at both.",
+          "a_html": "No. The <a href=\"https://www.gov.uk/council-tax/who-has-to-pay\">25% discount</a> is for having only one counted adult at home, whatever you earn. If your income is low as well, ask your council to look at both."
+        },
+        {
+          "q": "Can I apply if I rent?",
+          "a": "Yes, if you're the one responsible for the Council Tax bill. If your landlord pays it, there's no bill in your name to reduce."
+        },
+        {
+          "q": "Do I need to reapply if my income goes up and then down again?",
+          "a": "Sometimes. Oxford, for example, asks for a new application if your old claim ended because you earned too much. Ask your council as soon as your pay drops."
+        },
+        {
+          "q": "What else should I sort out when money is tight?",
+          "a": "Check you're on the right energy account and paying for real readings, not guesses. If you've just moved, start with setting up gas and electricity.",
+          "a_html": "Check you're on the right energy account and paying for real readings, not guesses. If you've just moved, start with <a href=\"/education/topics/settling-in-the-uk/energy-bill-moving-home/\">setting up gas and electricity</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax when you move home"
+        },
+        {
+          "path": "topics/settling-in-the-uk/water-bill-meter-moving-home/",
+          "label": "Water bill when you move home: meter readings and who pays"
+        },
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "Moving home: set up gas and electricity"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "收入低點申請 Council Tax Reduction？",
+      "description": "收入低或者領緊 Universal Credit，Council Tax 最多可以減到零。睇清英國四地去邊度申請、要交咩文件、新帳單點核對，同埋被拒點上訴。",
+      "h1": "收入低點申請 Council Tax Reduction？",
+      "lead": "要向你住嗰區嘅市議會 council 申請，唔係搵 Universal Credit 部門。收入低嘅話，Council Tax Reduction 最多可以減到 100%，有返工、租屋或者有樓都可以申請。減幾多要睇你住邊度、收入、存款，同埋屋企有邊個一齊住。北愛爾蘭就有另一套計劃。",
+      "body_html": "<h2>邊個可以攞 Council Tax Reduction？</h2><p>唔一定要失業。Council 會睇你<a href=\"https://www.gov.uk/apply-council-tax-reduction\">屋企嘅收入、存款、退休金、小朋友同其他同住成人</a>。有啲 council 會叫佢做 Council Tax Support。</p><p>喺威爾斯，<a href=\"https://www.gov.wales/council-tax-discounts-disregards-exemptions-and-reductions\">存款有 £16,000 或以上</a>通常就攞唔到，除非你 65 歲或以上，而你或者伴侶有領 Pension Credit 入面嘅 Guarantee Credit。英格蘭每個 council 自己定規則，要睇返你嗰區。</p><p>申請之前先睇簽證條件。<a href=\"https://www.gov.uk/government/publications/public-funds--2/public-funds\">Council Tax Reduction 屬於公帑</a>，如果你嘅簽證寫明 no recourse to public funds（不可領取公帑），就先問<a href=\"https://www.gov.uk/find-an-immigration-adviser\">註冊移民顧問</a>。</p><h2>去邊度申請？</h2><table><thead><tr><th>你住邊度</th><th>要申請嘅嘢</th><th>去邊度</th></tr></thead><tbody><tr><td>英格蘭</td><td>Council Tax Reduction 或者 Support</td><td><a href=\"https://www.gov.uk/apply-council-tax-reduction\">喺 GOV.UK 輸入郵編</a></td></tr><tr><td>威爾斯</td><td>Council Tax Reduction Scheme</td><td><a href=\"https://www.gov.wales/local-authority-council-tax-contacts\">各區 council 聯絡方法</a></td></tr><tr><td>蘇格蘭</td><td>Council Tax Reduction</td><td><a href=\"https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions\">喺 mygov.scot 揀你嘅 council</a></td></tr><tr><td>北愛爾蘭，領緊 Universal Credit</td><td>Rate Rebate</td><td><a href=\"https://www.nidirect.gov.uk/articles/applying-rate-rebate\">上網向 Land &amp; Property Services 申請</a></td></tr><tr><td>北愛爾蘭，到咗 State Pension 年齡</td><td>Housing Benefit and Rate Relief</td><td><a href=\"https://www.nidirect.gov.uk/articles/people-low-income\">低收入人士支援</a></td></tr></tbody></table><p>如果搬去另一區，就要同新 council 重新申請。記得同時搞掂<a href=\"/education/zh/topics/settling-in-the-uk/council-tax-when-you-move/\">新舊兩邊嘅 Council Tax</a>。</p><h2>Universal Credit 包唔包 Council Tax？</h2><p>唔包。使唔使再填多份表，就要睇你個 council。以下係英格蘭兩個真實例子：</p><table><thead><tr><th>Council</th><th>領緊 Universal Credit 嘅話</th></tr></thead><tbody><tr><td><a href=\"https://www.oxford.gov.uk/benefits-support/council-tax-reduction-working-age-people-universal-credit\">Oxford</a></td><td>一定要另外向 council 申請</td></tr><tr><td><a href=\"https://www.doncaster.gov.uk/services/council-tax-benefits/what-is-local-council-tax-reduction\">Doncaster</a></td><td>如果申請 Universal Credit 嗰陣已經講明想要 Council Tax Reduction，就唔使另外申請</td></tr></tbody></table><p>所以唔好靠估，直接問 council 一句：\"Have you received a Council Tax Reduction claim for me?\"（你哋有冇收到我嘅申請？）</p><h2>Council Tax Reduction 點樣申請？</h2><ol><li>搵返最新嘅 Council Tax 帳單，記低戶口號碼同上面寫咗邊個名。</li><li>用 council 自己網站嘅表格。唔好撳短訊或者社交媒體傳嚟嘅連結。</li><li>準備證明：糧單、存款、福利信，同埋伴侶同其他同住人嘅資料。領緊 Universal Credit 嘅話，喺網上戶口儲低完整嘅付款明細。</li><li>爭一份文件都好，今日就交咗先，再問點樣補。</li><li>問清楚減免由邊日開始計，可唔可以追溯。</li><li>未收到新帳單之前，照原本帳單交錢。</li></ol><p>等緊結果但交唔起？唔好自己取消 Direct Debit。可以發以下電郵，問 council 有冇收到申請、仲爭咩文件、等緊嘅時候每月要交幾多，同埋可唔可以暫時交少啲：</p><blockquote><p>Subject: Council Tax account [number]: reduction claim and payments</p><p>Hello, my income changed on [date] and I'm struggling to pay. Please could you confirm whether you have my Council Tax Reduction claim, what evidence you still need, and what I should pay each month while you decide? If I can pay a smaller amount for now, please confirm it in writing.</p></blockquote><h2>新帳單點樣核對？</h2><p>Council 通常唔會畀現金你，而係出一張新帳單，再將餘數分返落剩低嘅月份。</p><blockquote><p>例子（虛構）：Dev 同 Morgan 全年帳單係 £1,800，分十期，每期 £180，已經交咗四期。之後 council 將全年減咗 £540。</p></blockquote><table><thead><tr><th>步驟</th><th>算式</th><th>金額</th></tr></thead><tbody><tr><td>全年新帳單</td><td>£1,800 − £540</td><td>£1,260</td></tr><tr><td>已經交咗</td><td>4 × £180</td><td>£720</td></tr><tr><td>仲要交</td><td>£1,260 − £720</td><td>£540</td></tr><tr><td>剩低六期，每期</td><td>£540 ÷ 6</td><td>£90</td></tr></tbody></table><p>如果你張單計唔啱數，先睇開始日期。由 10 月先開始計嘅減免，唔會減到 4 月至 9 月嗰部分。戶口有舊欠款都會有影響。</p><h2>點解蘇格蘭張單唔係零？</h2><p>喺蘇格蘭，<a href=\"https://www.mygov.scot/council-tax\">大部分住宅嘅水費同污水費會同 Council Tax 一齊收</a>。就算 Council Tax 減到零，水費通常都仲要交。如果你屋企冇裝水錶，有 Council Tax Reduction 嘅話，<a href=\"https://www.gov.scot/publications/principles-of-charging-2021-2027/\">水費同污水費最多可以減 35%</a>，呢套規則行到 2027 年。其他地區收水費嘅方法唔同，可以睇<a href=\"/education/zh/topics/settling-in-the-uk/water-bill-meter-moving-home/\">水費應該邊個交</a>。</p><h2>北愛爾蘭要幾耐之內申請？</h2><p>北愛爾蘭交嘅係 rates（物業稅），唔係 Council Tax。如果你有 Universal Credit，要<a href=\"https://www.nidirect.gov.uk/articles/applying-rate-rebate\">喺三個月內申請 Rate Rebate</a>，先可以追溯到 Universal Credit 開始嗰日。例如嗰日係 2027 年 1 月 10 日，就要喺 2027 年 4 月 10 日或之前申請。業主同大部分租客都可以申請，住 supported accommodation（支援房屋）就唔得。未有結果之前，照交 rates。</p><h2>Council 拒絕咗點算？</h2><p>喺英格蘭，先寫信畀 council 講明邊度有錯，佢應該兩個月內回覆。如果仲係唔同意，可以<a href=\"https://valuationtribunal.gov.uk/council-tax-appeals/council-tax-reduction-appeal/\">免費向 Valuation Tribunal 上訴</a>：</p><ul><li>由 council 決定信上面嘅日期起計，兩個月內</li><li>如果 council 一直冇覆，就由你第一次寫信起計，四個月內</li></ul><p>審裁處可以睇 council 有冇跟足自己嘅計劃，但唔會判個計劃公唔公平。其他地區就跟決定信上面嘅上訴步驟。</p><ol class=\"checklist\"><li>我有證明 council 收到申請</li><li>我知道開始日期，同埋而家要交幾多</li><li>我核對咗決定信上面嘅收入同家庭成員</li><li>轉工、伴侶搬入、有租客或者搬屋，我已經通知 council</li></ol>",
+      "faqs": [
+        {
+          "q": "有返工可唔可以申請？",
+          "a": "可以。有工冇工都申請得，結果要睇你嘅收入同家庭情況。",
+          "a_html": "可以。<a href=\"https://www.gov.uk/apply-council-tax-reduction\">有工冇工都申請得</a>，結果要睇你嘅收入同家庭情況。"
+        },
+        {
+          "q": "同一個人住嘅 25% 折扣係咪一樣？",
+          "a": "唔係。25% 折扣係因為屋企只有一個要計嘅成人，同收入無關。如果你收入都低，叫 council 兩樣都睇埋。",
+          "a_html": "唔係。<a href=\"https://www.gov.uk/council-tax/who-has-to-pay\">25% 折扣</a>係因為屋企只有一個要計嘅成人，同收入無關。如果你收入都低，叫 council 兩樣都睇埋。"
+        },
+        {
+          "q": "租屋可唔可以申請？",
+          "a": "可以，前提係 Council Tax 由你負責交。如果係業主交，就冇一張你名下嘅帳單可以減。"
+        },
+        {
+          "q": "收入升咗又跌返，使唔使重新申請？",
+          "a": "有時要。例如 Oxford，如果你之前因為收入太高而停咗減免，就要重新申請。人工一跌就即刻問 council。"
+        },
+        {
+          "q": "手頭緊，仲有咩要先處理？",
+          "a": "睇下能源戶口啱唔啱，同埋係咪按真實讀數收費，唔係靠估。啱啱搬屋嘅話，由開煤氣同電力戶口開始。",
+          "a_html": "睇下能源戶口啱唔啱，同埋係咪按真實讀數收費，唔係靠估。啱啱搬屋嘅話，由<a href=\"/education/zh/topics/settling-in-the-uk/energy-bill-moving-home/\">開煤氣同電力戶口</a>開始。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "搬屋之後 Council Tax 點處理"
+        },
+        {
+          "path": "topics/settling-in-the-uk/water-bill-meter-moving-home/",
+          "label": "英國搬屋水費點計？水錶讀數、供應商同第一張單"
+        },
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "搬屋點開煤氣電力戶口？唔好幫上一手住客交費"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        }
+      ]
+    }
+  }
+}

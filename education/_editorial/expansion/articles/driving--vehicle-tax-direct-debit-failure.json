@@ -1,0 +1,188 @@
+{
+  "id": "vehicle-tax-direct-debit-failure",
+  "category": "driving",
+  "slug": "vehicle-tax-direct-debit-failure",
+  "intent": "Car tax Direct Debit failed? What to do next",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Missed a car tax payment? See when DVLA tries again, when your car stops being taxed, how to re-tax it quickly and how to avoid the £80 fine.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "vehicle-tax-direct-debit-s1",
+      "title": "Vehicle tax Direct Debit payments: If a Direct Debit payment fails",
+      "url": "https://www.gov.uk/vehicle-tax-direct-debit/payment-fails",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-tax-direct-debit-s2",
+      "title": "Vehicle tax Direct Debit payments: Set up a Direct Debit",
+      "url": "https://www.gov.uk/vehicle-tax-direct-debit",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-tax-direct-debit-s3",
+      "title": "Check if a vehicle is taxed",
+      "url": "https://www.gov.uk/check-vehicle-tax",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-tax-direct-debit-s4",
+      "title": "Tax your vehicle",
+      "url": "https://www.gov.uk/vehicle-tax",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-tax-direct-debit-s5",
+      "title": "Register your vehicle as off the road (SORN)",
+      "url": "https://www.gov.uk/make-a-sorn",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-tax-direct-debit-s6",
+      "title": "Vehicle tax Direct Debit payments (printable version)",
+      "url": "https://www.gov.uk/vehicle-tax-direct-debit/print",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-tax-direct-debit-s7",
+      "title": "Vehicle tax and SORN: Contact DVLA",
+      "url": "https://www.gov.uk/contact-the-dvla/y/vehicle-tax-and-sorn",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-tax-direct-debit-s8",
+      "title": "Vehicle tax Direct Debit payments: Renewing your vehicle tax",
+      "url": "https://www.gov.uk/vehicle-tax-direct-debit/renewing",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Car tax Direct Debit failed? What to do next",
+      "description": "Missed a car tax payment? See when DVLA tries again, when your car stops being taxed, how to re-tax it quickly and how to avoid the £80 fine.",
+      "h1": "Car tax Direct Debit failed? What to do next",
+      "lead": "If your car tax Direct Debit fails because there isn't enough money in the account, DVLA tries again within four working days. Top up the account now. If the second try fails too, the Direct Debit is cancelled and your car is no longer taxed, so you can't drive it until you've taxed it again.",
+      "body_html": "<h2>Has it failed once or twice?</h2><p>DVLA emails the person whose bank account pays, and that may not be the car's keeper. If your partner or parent pays, ask them to check their inbox and spam folder. The <a href=\"https://www.gov.uk/vehicle-tax-direct-debit/payment-fails\">rules for failed payments</a> are the same across the UK.</p><table><thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td>No payment yet, no email</td><td>It may not be due</td><td>Check the date and your tax status</td></tr><tr><td>One failure email</td><td>DVLA will try again within 4 working days</td><td>Put the money in and leave it there</td></tr><tr><td>Second failure email</td><td>Direct Debit cancelled, car untaxed</td><td>Don't drive. Tax it again</td></tr><tr><td>You cancelled it at the bank</td><td>DVLA has no way to collect</td><td>Tax the car again, by card or a new Direct Debit</td></tr></tbody></table><p>Payments after the first one go out on the <a href=\"https://www.gov.uk/vehicle-tax-direct-debit\">first working day of the month</a>. A brand new Direct Debit is different: the first payment can take up to 10 days, and you can use the car while you wait.</p><p>Not sure where you stand? Put your number plate into the <a href=\"https://www.gov.uk/check-vehicle-tax\">official tax checker</a>. It's free. After you tax a car or declare it off the road, the record can take up to two working days to update.</p><h2>What should I do after the first failed payment?</h2><ol><li>Open your banking app yourself. Don't tap a link in a text or email.</li><li>Move in enough money for the payment, plus anything else due that week.</li><li>Check that the Direct Debit to DVLA is still active.</li><li>Don't tax the car again \"to be safe\". While the Direct Debit is running, you could pay twice.</li><li>Check the money has gone out after four working days, then check the car's tax status.</li></ol><p>Fake DVLA messages about failed payments are common bait. Our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scam texts and emails</a> shows what to look for.</p><h2>How do I tax the car after a second failure?</h2><p>You need the V5C (log book), and it must be in the name of the person using it. There are three ways to <a href=\"https://www.gov.uk/vehicle-tax\">tax your vehicle</a>:</p><ul><li><strong>Online:</strong> pay by card or set up a new Direct Debit.</li><li><strong>By phone:</strong> 0300 123 4321, open 24 hours. You can't set up a Direct Debit this way, so have a card ready.</li><li><strong>At a Post Office that deals with vehicle tax:</strong> take the V5C and your payment or bank details. You might be asked for proof of a valid MOT. In Northern Ireland you also need a paper insurance certificate or cover note, and MOT evidence.</li></ul><p>Don't drive to the Post Office. The car is untaxed until you've finished. If the MOT has run out as well, sort that first with our <a href=\"/education/topics/driving/mot-renewal-failed-expired/\">MOT expiry guide</a>.</p><h2>What if I can't afford to tax it yet?</h2><p>Take the car off the road and <a href=\"https://www.gov.uk/make-a-sorn\">make a SORN</a>, which tells DVLA you're not using it. There's no tax to pay, but the car has to stay on a drive, in a garage or on other private land. It can't be parked on the street.</p><p>Doing neither gets expensive. DVLA fines you £80 and you still owe tax for the untaxed time. If you don't pay the fine on time, the car could be clamped or crushed, or the debt passed to a collection agency.</p><h2>Example: how the dates and costs work</h2><p><strong>Example (fictional):</strong> Priya pays monthly. The payment due on Monday 1 February 2027 fails. Four working days later is Friday 5 February, so Priya adds the money on Monday evening and leaves it there until it goes out.</p><p>Priya's car tax is £200 a year (a made-up round figure). Paying monthly adds 5%:</p><table><thead><tr><th>How you pay</th><th>Sum</th><th>Total for the year</th></tr></thead><tbody><tr><td>Once a year</td><td>£200</td><td>£200</td></tr><tr><td>Monthly</td><td>£200 + 5% = £210, or £17.50 a month</td><td>£210</td></tr></tbody></table><p>Priya also asks about moving the payment to payday. DVLA always collects on the first working day, so the date can't be changed. A standing order into the bill account a few days earlier does the same job.</p><h2>How do I stop it happening again?</h2><ol class=\"checklist\"><li>Put a reminder two days before the first working day of each month</li><li>Keep one month's payment spare in that account</li><li>Make sure DVLA has the payer's current email address</li><li>Changing to another account? <a href=\"https://www.gov.uk/vehicle-tax-direct-debit/print\">Tell DVLA at least five working days</a> before the next payment if your bank can't move it</li><li>Note when the MOT and <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">car insurance</a> run out</li></ol><p>If you use a bank switching service, most UK banks move the Direct Debit for you.</p><p>If the tax checker and your emails don't match, <a href=\"https://www.gov.uk/contact-the-dvla/y/vehicle-tax-and-sorn\">contact DVLA</a> by webchat, email or phone. You can paste this:</p><blockquote><p>My vehicle tax Direct Debit payment failed on [date]. The registration is [REG]. Is the vehicle still taxed today, will you try to collect again, and do I need to do anything else?</p></blockquote>",
+      "faqs": [
+        {
+          "q": "How long does DVLA take to retry a failed Direct Debit?",
+          "a": "Within four working days. Weekends and bank holidays don't count as working days."
+        },
+        {
+          "q": "Can I drive after one failed payment?",
+          "a": "DVLA says the car becomes untaxed after the second failure, not the first. Check the online tax checker before you set off, because that shows the car's status on the day."
+        },
+        {
+          "q": "Will my car tax renew by itself?",
+          "a": "Yes, if the Direct Debit is active. You'll get an email or letter with the payment dates, not the usual V11 reminder. The car needs a registered keeper, an MOT that's still valid if it needs one and, if it's registered in Northern Ireland, insurance.",
+          "a_html": "Yes, if the Direct Debit is active. You'll get an email or letter with the payment dates, not the usual V11 reminder. The car needs a <a href=\"https://www.gov.uk/vehicle-tax-direct-debit/renewing\">registered keeper, an MOT that's still valid</a> if it needs one and, if it's registered in Northern Ireland, insurance."
+        },
+        {
+          "q": "Can someone else pay my car tax by Direct Debit?",
+          "a": "Yes. The payer doesn't have to be the registered keeper. Just remember that failure emails go to them, not you."
+        },
+        {
+          "q": "Does taxing the car now cancel an £80 fine?",
+          "a": "Don't count on it. The fine is for the time the car was neither taxed nor off the road. Follow the instructions on the letter."
+        },
+        {
+          "q": "I've just bought a car. Does the old Direct Debit carry on?",
+          "a": "No. The seller's Direct Debit is cancelled when they tell DVLA about the sale. You need to tax it yourself, and our first car guide walks you through it.",
+          "a_html": "No. The seller's Direct Debit is cancelled when they tell DVLA about the sale. You need to tax it yourself, and our <a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">first car guide</a> walks you through it."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/mot-renewal-failed-expired/",
+          "label": "MOT renewal, expiry and failure: what to do"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Buying a first car: tax, insurance and the V5C"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "車稅 Direct Debit 過唔到數點算好？",
+      "description": "車稅自動轉帳扣唔到錢，唔使即刻再交一次。睇清楚 DVLA 幾時再扣、幾時開始當你冇車稅、點樣快手補交，同埋點避開 £80 罰款。",
+      "h1": "車稅 Direct Debit 過唔到數點算好？",
+      "lead": "如果因為戶口唔夠錢，車稅 Direct Debit（自動轉帳）扣唔到數，DVLA 會喺四個工作天內再試扣多一次。你而家要做嘅，就係快啲入返夠錢。第二次都扣唔到，自動轉帳會取消，架車亦即刻變成冇車稅，要重新交咗先可以再揸。",
+      "body_html": "<h2>係失敗咗一次定兩次？</h2><p>DVLA 會寄電郵畀付款戶口嘅持有人，嗰個人未必係車主。如果係伴侶或者屋企人幫你畀，叫佢睇睇收件箱同垃圾郵件。全英國都係跟同一套<a href=\"https://www.gov.uk/vehicle-tax-direct-debit/payment-fails\">扣款失敗規則</a>。</p><table><thead><tr><th>你見到嘅情況</th><th>即係點</th><th>要做咩</th></tr></thead><tbody><tr><td>未扣錢，又冇電郵</td><td>可能未到期</td><td>查扣款日同車稅狀態</td></tr><tr><td>收到一封失敗電郵</td><td>DVLA 四個工作天內會再扣</td><td>入夠錢，唔好郁佢</td></tr><tr><td>收到第二封失敗電郵</td><td>自動轉帳取消，架車冇車稅</td><td>唔好揸，重新交稅</td></tr><tr><td>你自己喺銀行取消咗</td><td>DVLA 收唔到錢</td><td>重新交稅，用卡或者開過個新 Direct Debit</td></tr></tbody></table><p>第一期之後，每期都係喺<a href=\"https://www.gov.uk/vehicle-tax-direct-debit\">當月第一個工作天</a>扣。啱啱開嘅自動轉帳就唔同，第一期可能要等最多 10 日，等緊嗰陣架車照用得。</p><p>唔肯定自己係邊種？將車牌號碼入落<a href=\"https://www.gov.uk/check-vehicle-tax\">官方車稅查詢</a>，免費㗎。交完稅或者申報停用之後，紀錄最多要兩個工作天先更新。</p><h2>第一次扣唔到，要點做？</h2><ol><li>自己打開銀行 app 睇，唔好撳短訊或者電郵入面嘅連結。</li><li>入夠車稅嘅錢，連埋嗰個星期其他要扣嘅數。</li><li>睇吓畀 DVLA 嘅 Direct Debit 仲喺唔喺度。</li><li>唔好為咗安心而再交一次。自動轉帳仲生效嘅話，可能會畀雙份錢。</li><li>四個工作天之後，睇吓錢扣咗未，再查一次車稅狀態。</li></ol><p>扮 DVLA 話你扣數失敗，係好常見嘅騙案手法。點樣分真假，可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">識破詐騙短訊同電郵</a>。</p><h2>第二次都失敗，點樣重新交稅？</h2><p>你要有 V5C（log book，車輛登記文件），而且上面要係用嗰個人嘅名。<a href=\"https://www.gov.uk/vehicle-tax\">交車稅</a>有三個方法：</p><ul><li><strong>上網：</strong> 用卡畀，或者開過個新 Direct Debit。</li><li><strong>打電話：</strong> 0300 123 4321，24 小時。電話開唔到 Direct Debit，記得準備張卡。</li><li><strong>去有辦車稅嘅郵局：</strong> 帶 V5C 同付款或者銀行資料，可能仲要證明 MOT 有效。喺北愛爾蘭就要多帶紙本保險證明（certificate 或者 cover note）同 MOT 證明。</li></ul><p>唔好揸架車去郵局，因為未搞掂之前，佢都係冇車稅。如果 MOT 都過埋期，就跟住<a href=\"/education/zh/topics/driving/mot-renewal-failed-expired/\">MOT 過期指南</a>先處理嗰樣。</p><h2>暫時冇錢交，可以點？</h2><p>將架車擺離公路，再<a href=\"https://www.gov.uk/make-a-sorn\">申報 SORN（停用）</a>。咁就唔使交車稅，但架車一定要放喺自己車道、車房或者其他私人地方，唔可以泊喺街。</p><p>兩樣都唔做就貴喇。DVLA 會罰你 £80，冇車稅嗰段時間嘅稅照計。罰款遲咗畀，架車可能會被鎖甚至壓爛，或者將筆數交畀追數公司。</p><h2>例子：日子同錢點計</h2><p><strong>例子（虛構）：</strong> Priya 每個月交車稅。2027 年 2 月 1 日（星期一）嗰期扣唔到。四個工作天之後係 2 月 5 日（星期五），所以 Priya 星期一夜晚就入錢，擺到扣咗為止。</p><p>假設 Priya 架車嘅車稅係 £200 一年（虛構整數），每月畀要加 5%：</p><table><thead><tr><th>點畀</th><th>計法</th><th>全年總數</th></tr></thead><tbody><tr><td>一年一次</td><td>£200</td><td>£200</td></tr><tr><td>每個月</td><td>£200 + 5% = £210，即每月 £17.50</td><td>£210</td></tr></tbody></table><p>Priya 想將扣款日改做出糧日，但 DVLA 一定係每月第一個工作天扣，改唔到。可以早幾日設定 standing order（定期過數），自動過錢入交費戶口，效果一樣。</p><h2>點樣避免再發生？</h2><ol class=\"checklist\"><li>每月第一個工作天之前兩日，設個提示</li><li>戶口長期留多一期嘅錢</li><li>確保 DVLA 有付款人而家用緊嘅電郵</li><li>想轉去另一個戶口，而銀行又搬唔到，就要喺下次扣款前<a href=\"https://www.gov.uk/vehicle-tax-direct-debit/print\">最少五個工作天通知 DVLA</a></li><li>記低 MOT 同<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">汽車保險</a>幾時到期</li></ol><p>如果你係用銀行轉戶服務，大部分英國銀行會幫你搬埋個 Direct Debit。</p><p>如果網上狀態同電郵講嘅唔夾，可以用網上對話、電郵或者電話<a href=\"https://www.gov.uk/contact-the-dvla/y/vehicle-tax-and-sorn\">聯絡 DVLA</a>。下面呢段英文係問架車今日仲有冇車稅、會唔會再扣，同埋你仲要做啲咩：</p><blockquote><p>My vehicle tax Direct Debit payment failed on [date]. The registration is [REG]. Is the vehicle still taxed today, will you try to collect again, and do I need to do anything else?</p></blockquote>",
+      "faqs": [
+        {
+          "q": "DVLA 幾耐會再扣？",
+          "a": "四個工作天內。星期六、日同銀行假期唔計工作天。"
+        },
+        {
+          "q": "失敗咗一次，仲揸唔揸得？",
+          "a": "DVLA 講明係第二次失敗之後先變冇車稅，唔係第一次。出車前上網查一查，嗰度會顯示架車當日嘅狀態。"
+        },
+        {
+          "q": "車稅會唔會自動續？",
+          "a": "Direct Debit 生效就會。你會收到電郵或者信講扣款日，唔會有平時嗰封 V11。不過 DVLA 要有登記車主，需要 MOT 嘅車要仲有效；喺北愛爾蘭登記嘅車，仲要有保險。",
+          "a_html": "Direct Debit 生效就會。你會收到電郵或者信講扣款日，唔會有平時嗰封 V11。不過 DVLA 要<a href=\"https://www.gov.uk/vehicle-tax-direct-debit/renewing\">有登記車主，需要 MOT 嘅車要仲有效</a>；喺北愛爾蘭登記嘅車，仲要有保險。"
+        },
+        {
+          "q": "可唔可以由第二個人幫我用 Direct Debit 畀？",
+          "a": "可以，付款人唔使係登記車主。但記住，扣款失敗嘅電郵係寄畀佢，唔係寄畀你。"
+        },
+        {
+          "q": "而家補交車稅，£80 罰款會唔會取消？",
+          "a": "唔好預咗會。罰款係針對架車之前冇車稅又冇申報停用嗰段時間。跟封信嘅指示處理。"
+        },
+        {
+          "q": "啱啱買車，上手嘅 Direct Debit 會唔會繼續？",
+          "a": "唔會。賣家通知 DVLA 賣咗車，佢嘅自動轉帳就會取消。你要自己交車稅，步驟可以睇買第一架車指南。",
+          "a_html": "唔會。賣家通知 DVLA 賣咗車，佢嘅自動轉帳就會取消。你要自己交車稅，步驟可以睇<a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">買第一架車指南</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/mot-renewal-failed-expired/",
+          "label": "MOT 幾時驗車？過期、肥佬同重驗點處理"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "第一次買二手車：過戶、車稅、保險點做"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}

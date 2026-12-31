@@ -1,0 +1,178 @@
+{
+  "id": "phone-hotspot-home-broadband-backup",
+  "category": "ai-and-tech",
+  "slug": "phone-hotspot-home-broadband-backup",
+  "intent": "Broadband down? Use your phone as a hotspot",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Get a laptop online in minutes with an iPhone or Android hotspot, stop it eating your data, and check if your UK provider owes you £10.34 a day.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "phone-hotspot-home-broad-s1",
+      "title": "Share a mobile connection by hotspot or tethering on Android",
+      "url": "https://support.google.com/android/answer/9059108?hl=en-GB",
+      "authority": "Android Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-hotspot-home-broad-s2",
+      "title": "Connect to the Personal Hotspot of an iPhone or iPad",
+      "url": "https://support.apple.com/en-gb/111785",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-hotspot-home-broad-s3",
+      "title": "If Personal Hotspot isn't working on iPhone or iPad",
+      "url": "https://support.apple.com/en-gb/119837",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-hotspot-home-broad-s4",
+      "title": "Metered connections in Windows",
+      "url": "https://support.microsoft.com/en-gb/windows/experience/connectivity-networking/metered-connections-in-windows",
+      "authority": "Microsoft Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-hotspot-home-broad-s5",
+      "title": "Use Low Data Mode on your iPhone and iPad",
+      "url": "https://support.apple.com/en-gb/102433",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-hotspot-home-broad-s6",
+      "title": "How to control how much data Netflix uses",
+      "url": "https://help.netflix.com/en/node/87",
+      "authority": "Netflix Help Center",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-hotspot-home-broad-s7",
+      "title": "Automatic compensation: What you need to know",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-hotspot-home-broad-s8",
+      "title": "Your landline is going digital: what you need to know",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/landline-phones/future-of-landline-calls",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Broadband down? Use your phone as a hotspot",
+      "description": "Get a laptop online in minutes with an iPhone or Android hotspot, stop it eating your data, and check if your UK provider owes you £10.34 a day.",
+      "h1": "Broadband down? Use your phone as a hotspot",
+      "lead": "Yes, your phone can stand in for broken broadband. Turn on its hotspot, then join it from your laptop's Wi-Fi list using the password on the phone. Connect one device first and pause big downloads, because everything uses your mobile data. Report the fault too, as some UK providers pay you for slow repairs.",
+      "body_html": "<h2>Will a hotspot work for me? Check two things</h2><ol><li>Turn off Wi-Fi on your phone and open a web page. If it doesn't load, the hotspot won't work either. Try near a window or upstairs.</li><li>Open your mobile network's app and check how much data you have left and when it resets. Some networks <a href=\"https://support.google.com/android/answer/9059108?hl=en-GB\">limit hotspot use or charge extra</a>, so check your plan covers it.</li></ol><p>If you only need to send one form, try doing it on the phone itself. You may not need a hotspot at all.</p><h2>How do I turn on a hotspot on iPhone?</h2><ol><li>Open Settings and tap Personal Hotspot. It may be under Mobile.</li><li>Turn on Allow Others to Join. The Wi-Fi password is on the same screen.</li><li>Stay on that screen until the other device connects.</li><li>On the laptop or tablet, open the Wi-Fi list, pick your phone's name and type the password.</li></ol><p>If you change the password, Apple asks for <a href=\"https://support.apple.com/en-gb/111785\">at least eight characters</a>, using English letters, numbers and common punctuation. Go longer than that. Devices on the same Apple Account or in the same Family Sharing group may connect without it.</p><p>If the laptop can't see your phone, look for <a href=\"https://support.apple.com/en-gb/119837\">Maximise Compatibility</a> on the hotspot screen. It can make the connection slower and less secure, so turn it off afterwards.</p><h2>How do I turn on a hotspot on Android?</h2><ol><li>Swipe down from the top of the screen.</li><li>Touch and hold Hotspot to open its settings. If it isn't there, tap Edit and add it.</li><li>Tap the hotspot name or password to see it or change it. Keep a password on: don't pick None under Security.</li><li>Turn on the Wi-Fi hotspot, then join it from the other device.</li></ol><p>Menus vary by maker, so search Settings for \"hotspot\" if yours looks different. Google says up to <a href=\"https://support.google.com/android/answer/9059108?hl=en-GB\">10 devices</a> can join, but start with one. You can also share by USB cable, though not from Android to a Mac.</p><h2>How do I stop my laptop using all my data?</h2><p>Your laptop thinks it's on normal Wi-Fi. It may start updates, photo uploads and game downloads without asking.</p><ul><li><strong>Windows 11 or 10:</strong> go to Settings, Network &amp; internet, Wi-Fi, choose your phone's network and turn on <a href=\"https://support.microsoft.com/en-gb/windows/experience/connectivity-networking/metered-connections-in-windows\">Metered connection</a>. Windows then only downloads priority updates.</li><li><strong>iPad or a second iPhone:</strong> go to Settings, Wi-Fi, tap the Info button next to the network and turn on <a href=\"https://support.apple.com/en-gb/102433\">Low Data Mode</a>.</li><li><strong>Any computer:</strong> pause cloud photo and file syncing, game launchers and backups.</li><li><strong>TVs and consoles:</strong> leave them off the hotspot.</li></ul><p>Turn everything back on when your broadband returns, especially updates.</p><h2>How long will my data last?</h2><p>Video is what empties an allowance. Netflix lists <a href=\"https://help.netflix.com/en/node/87\">data used per hour</a> for each device in a browser:</p><table><thead><tr><th>Quality</th><th>Up to, per hour</th><th>How long 3 GB could last</th></tr></thead><tbody><tr><td>Low</td><td>0.3 GB</td><td>About 10 hours</td></tr><tr><td>Medium</td><td>0.7 GB</td><td>About 4 hours</td></tr><tr><td>High, HD</td><td>3 GB</td><td>About 1 hour</td></tr></tbody></table><p><strong>Example (fictional):</strong> a household has 4 GB left and it resets tomorrow. They keep 1 GB for emergencies, so they have 3 GB to use. They connect one laptop, send a 10 MB school form and save the confirmation. The network's app shows 0.3 GB gone, because web pages and background apps count too. That leaves 3 − 0.3 = 2.7 GB. A film in HD could use all of it, so the film waits.</p><p>If you need this often, <a href=\"/education/topics/ai-and-tech/compare-mobile-plans-ai-switch/\">compare mobile plans on total cost</a>, including hotspot rules.</p><h2>Can I get compensation when my broadband is down?</h2><p>Often, yes. Report the fault straight away, because the clock starts then. Under Ofcom's <a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">automatic compensation scheme</a>, you get £10.34 if it still isn't fixed two full working days after you report it, then £10.34 for each full day after that. A missed engineer visit is £32.31. These are the amounts shown in December 2026, and they rise each year.</p><p>So if repairs run three full days past the first payment, that's £10.34 × 4 = £41.36.</p><p>It only covers providers that signed up, including BT, EE, Plusnet, Sky, TalkTalk, Virgin Media, Vodafone and Zen. There are restrictions for some TalkTalk customers, and <a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">Ofcom's list</a> explains which. The scheme doesn't cover a fault caused by equipment in your own home.</p><p>You can send this in your provider's chat:</p><blockquote><p>My broadband stopped working on [date and time]. I've restarted the router and it's still down. Please log a fault, give me the reference number and tell me when it should be fixed. Please also confirm whether automatic compensation applies.</p></blockquote><p>Be wary of surprise calls about your broadband that ask for remote access or bank details. Our guide covers <a href=\"/education/topics/ai-and-tech/spot-scams/\">how to spot scam calls</a>.</p><h2>Save this backup plan</h2><ol class=\"checklist\"><li>Provider's fault number and my account number, saved on my phone</li><li>Hotspot tested once with the laptop</li><li>A strong hotspot password, kept <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">in a password manager</a></li><li>Data left and reset date checked</li><li>Phone charger or power bank ready</li><li>Fault reported, with the reference and time written down</li></ol>",
+      "faqs": [
+        {
+          "q": "Does using a hotspot cost extra?",
+          "a": "It uses your normal mobile data. Some networks charge extra or limit it, and you may pay more if you go over your allowance. Check your plan before a long session."
+        },
+        {
+          "q": "Why does my laptop say connected but nothing loads?",
+          "a": "It has joined your phone, but the phone may have no internet. Turn off Wi-Fi on the phone and load a page. If that fails, the problem is your mobile signal or data."
+        },
+        {
+          "q": "Will a hotspot work in a power cut?",
+          "a": "It can, as long as your phone and laptop have charge and the mobile network is still up. Don't rely on a digital landline: Ofcom says it won't work in a power cut without a battery back-up.",
+          "a_html": "It can, as long as your phone and laptop have charge and the mobile network is still up. Don't rely on a digital landline: Ofcom says it <a href=\"https://www.ofcom.org.uk/phones-and-broadband/landline-phones/future-of-landline-calls\">won't work in a power cut</a> without a battery back-up."
+        },
+        {
+          "q": "Can I connect an iPad to an Android phone's hotspot?",
+          "a": "Yes, over Wi-Fi. Pick the phone's hotspot name on the iPad and enter the password."
+        },
+        {
+          "q": "Is it safe to leave my hotspot on?",
+          "a": "Turn it off when you've finished. It saves battery and avoids surprise data use. If you've shared the password with people outside your home, change it."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/compare-mobile-plans-ai-switch/",
+          "label": "Is the £8 SIM deal really cheaper than your current plan?"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/settling-in-the-uk/tv-licence-streaming-household/",
+          "label": "Do I need a TV Licence for Netflix, YouTube or iPlayer?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "屋企寬頻斷咗？用手機熱點頂住先",
+      "description": "iPhone 同 Android 熱點幾分鐘開好，教你電腦慳數據、計清楚夠唔夠用，仲有英國寬頻壞咗幾時有每日 £10.34 賠償。",
+      "h1": "屋企寬頻斷咗？用手機熱點頂住先",
+      "lead": "可以，手機可以暫時頂替壞咗嘅寬頻。開咗熱點，再喺電腦嘅 Wi-Fi 名單揀你部手機，輸入手機顯示嘅密碼就得。先連一部機，暫停大型下載，因為全部都係用你嘅流動數據。記得同時報壞，英國有啲供應商維修慢咗要賠錢。",
+      "body_html": "<h2>熱點幫唔幫到我？先睇兩樣嘢</h2><ol><li>關咗手機 Wi-Fi，開個網頁。開唔到嘅話，熱點都唔會得，可以行近窗邊或者上樓再試。</li><li>打開電訊商 app，睇下仲剩幾多數據、幾時重新計過。有啲網絡會<a href=\"https://support.google.com/android/answer/9059108?hl=en-GB\">限制熱點或者另外收費</a>，要睇清楚自己個 plan 包唔包。</li></ol><p>如果只係要交一份表格，可以試下直接用手機搞掂，未必要開熱點。</p><h2>iPhone 點開熱點？</h2><ol><li>打開「設定」，撳 Personal Hotspot（個人熱點），有機會喺「流動網絡」入面。</li><li>開啟 Allow Others to Join（允許其他人加入）。同一頁會見到 Wi-Fi 密碼。</li><li>留喺呢一頁，等另一部機連到先好走開。</li><li>喺電腦或者平板打開 Wi-Fi 名單，揀你手機個名，輸入密碼。</li></ol><p>想改密碼，Apple 要求<a href=\"https://support.apple.com/en-gb/111785\">最少八個字元</a>，只可以用英文字母、數字同常見標點，建議再長啲。用同一個 Apple 帳戶，或者喺同一個「家人共享」群組嘅裝置，可能唔使打密碼都連到。</p><p>電腦見唔到你部手機？睇下熱點頁有冇 <a href=\"https://support.apple.com/en-gb/119837\">Maximise Compatibility</a>（提高兼容性）。開咗可能會慢啲，安全性亦會低啲，用完就關返。</p><h2>Android 點開熱點？</h2><ol><li>由螢幕頂向下掃。</li><li>長按 Hotspot（熱點）入設定。搵唔到就撳 Edit，將佢加入去。</li><li>撳熱點名或者密碼，就可以睇或者改。一定要有密碼，Security（安全性）唔好揀 None。</li><li>開啟 Wi-Fi hotspot，再用另一部機連入去。</li></ol><p>唔同牌子嘅選單會有分別，搵唔到就喺設定搜尋 hotspot。Google 話最多可以畀 <a href=\"https://support.google.com/android/answer/9059108?hl=en-GB\">10 部裝置</a>連入，但先連一部就好。用 USB 線都可以分享，不過 Android 唔可以咁樣分享畀 Mac。</p><h2>點樣唔畀電腦食晒數據？</h2><p>電腦以為自己用緊普通 Wi-Fi，可能會自己開始更新、上載相片同下載遊戲。</p><ul><li><strong>Windows 11 或 10：</strong> 入 Settings、Network &amp; internet、Wi-Fi，揀你手機個網絡，開啟 <a href=\"https://support.microsoft.com/en-gb/windows/experience/connectivity-networking/metered-connections-in-windows\">Metered connection</a>（計量付費連線）。之後 Windows 只會下載優先更新。</li><li><strong>iPad 或者另一部 iPhone：</strong> 入「設定」、Wi-Fi，撳網絡隔籬嘅資訊掣，開啟 <a href=\"https://support.apple.com/en-gb/102433\">Low Data Mode</a>（低數據模式）。</li><li><strong>任何電腦：</strong> 暫停雲端相片同檔案同步、遊戲平台同備份。</li><li><strong>電視同遊戲機：</strong> 唔好連熱點。</li></ul><p>寬頻修好之後記得全部開返，尤其係更新。</p><h2>啲數據用得幾耐？</h2><p>最食數據嘅係影片。Netflix 有列出用瀏覽器睇時，每部裝置<a href=\"https://help.netflix.com/en/node/87\">每小時用幾多數據</a>：</p><table><thead><tr><th>畫質</th><th>每小時最多</th><th>3 GB 大約睇到</th></tr></thead><tbody><tr><td>Low（低）</td><td>0.3 GB</td><td>約 10 小時</td></tr><tr><td>Medium（中）</td><td>0.7 GB</td><td>約 4 小時</td></tr><tr><td>High（高），HD</td><td>3 GB</td><td>約 1 小時</td></tr></tbody></table><p><strong>例子（虛構）：</strong> 一家人剩 4 GB，聽日先重新計過。佢哋留 1 GB 應急，即係有 3 GB 用。佢哋只連一部電腦，交咗份 10 MB 嘅學校表格，再儲存確認通知。電訊商 app 顯示用咗 0.3 GB，因為開網頁同背景 app 都計數。剩返 3 − 0.3 = 2.7 GB。睇一套 HD 電影就可能用晒，所以套戲等寬頻返嚟先睇。</p><p>如果成日都要靠熱點，可以<a href=\"/education/zh/topics/ai-and-tech/compare-mobile-plans-ai-switch/\">計清楚總數，比較手機月費</a>，連熱點條款一齊睇。</p><h2>寬頻壞咗有冇得賠？</h2><p>好多時有。即刻報壞，因為由你報壞嗰刻先開始計。按 Ofcom（英國通訊監管機構）嘅<a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">自動賠償計劃</a>，報壞後兩個完整工作天都未修好，就有 £10.34，之後每多一個完整日子再加 £10.34。工程師約咗冇嚟，就賠 £32.31。以上係 2026 年 12 月顯示嘅金額，每年會調高。</p><p>所以第一筆賠償之後再拖多三個完整日子，就係 £10.34 × 4 = £41.36。</p><p>只有參加咗計劃嘅供應商先適用，包括 BT、EE、Plusnet、Sky、TalkTalk、Virgin Media、Vodafone 同 Zen。TalkTalk 對部分客戶有限制，記得<a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">睇返 Ofcom 名單</a>。如果係你屋企自己嘅設備搞到斷線，就唔包。</p><p>可以用呢段英文喺供應商嘅網上對話報壞，意思係講明幾時斷線、要求記錄故障同畀參考編號，再問有冇自動賠償：</p><blockquote><p>My broadband stopped working on [date and time]. I've restarted the router and it's still down. Please log a fault, give me the reference number and tell me when it should be fixed. Please also confirm whether automatic compensation applies.</p></blockquote><p>突然有人打嚟話你寬頻有問題，要遙控你部電腦或者攞銀行資料，就要小心。可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙電話</a>。</p><h2>儲低呢份後備計劃</h2><ol class=\"checklist\"><li>手機存咗供應商報壞電話同我嘅客戶號碼</li><li>試過用電腦連一次熱點</li><li>熱點密碼夠強，存喺<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">密碼管理工具</a></li><li>睇咗剩餘數據同重新計算日期</li><li>準備好充電器或者尿袋</li><li>已經報壞，記低參考編號同時間</li></ol>",
+      "faqs": [
+        {
+          "q": "用熱點要唔要另外畀錢？",
+          "a": "熱點用嘅係你平時嘅流動數據。有啲網絡會另外收費或者設限，用超咗亦可能要畀多啲。打算用耐啲，就先睇清楚個 plan。"
+        },
+        {
+          "q": "點解電腦話已連線，但咩都開唔到？",
+          "a": "電腦連到你部手機，但手機自己可能冇網。關咗手機 Wi-Fi 再開網頁，都開唔到嘅話，就係流動訊號或者數據有問題。"
+        },
+        {
+          "q": "停電用唔用到熱點？",
+          "a": "手機同電腦有電，加上流動網絡仲運作，就用到。唔好靠數碼家居電話：Ofcom 話冇後備電池嘅話，停電就用唔到。",
+          "a_html": "手機同電腦有電，加上流動網絡仲運作，就用到。唔好靠數碼家居電話：Ofcom 話冇後備電池嘅話，<a href=\"https://www.ofcom.org.uk/phones-and-broadband/landline-phones/future-of-landline-calls\">停電就用唔到</a>。"
+        },
+        {
+          "q": "iPad 可唔可以連 Android 手機嘅熱點？",
+          "a": "可以，用 Wi-Fi 就得。喺 iPad 揀手機嘅熱點名，再輸入密碼。"
+        },
+        {
+          "q": "熱點長開住安唔安全？",
+          "a": "用完就關。慳電之餘，又唔會無端端用咗數據。如果將密碼畀過屋企以外嘅人，就改過佢。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/compare-mobile-plans-ai-switch/",
+          "label": "£8 手機月費真係平？教你用 AI 計清楚、轉台唔甩漏"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/settling-in-the-uk/tv-licence-streaming-household/",
+          "label": "英國睇 Netflix、YouTube、iPlayer 要唔要電視牌照？"
+        }
+      ]
+    }
+  }
+}

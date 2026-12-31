@@ -1,0 +1,170 @@
+{
+  "id": "family-shared-photo-album-privacy",
+  "category": "ai-and-tech",
+  "slug": "family-shared-photo-album-privacy",
+  "intent": "How to share a private family photo album",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Share family photos with only the people you pick. iPhone and Google Photos steps, the link setting people miss, and how to remove someone properly.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "family-shared-photo-albu-s1",
+      "title": "How to use Shared Albums in Photos on your iPhone, iPad or Apple Vision Pro",
+      "url": "https://support.apple.com/en-gb/108314",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "family-shared-photo-albu-s2",
+      "title": "Shared Albums limits",
+      "url": "https://support.apple.com/en-gb/148868",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "family-shared-photo-albu-s3",
+      "title": "Create a temporary shared album on iPhone, iPad, Mac or Apple Vision Pro",
+      "url": "https://support.apple.com/en-gb/127875",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "family-shared-photo-albu-s4",
+      "title": "Stop sharing an album, and manage settings",
+      "url": "https://support.google.com/photos/answer/6280921?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Google Photos Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "family-shared-photo-albu-s5",
+      "title": "Share photos and videos",
+      "url": "https://support.google.com/photos/answer/6131416?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Google Photos Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "family-shared-photo-albu-s6",
+      "title": "How shared album controls give your photos more privacy",
+      "url": "https://support.google.com/photos/answer/9789702?hl=en-GB",
+      "authority": "Google Photos Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to share a private family photo album",
+      "description": "Share family photos with only the people you pick. iPhone and Google Photos steps, the link setting people miss, and how to remove someone properly.",
+      "h1": "How to share a private family photo album",
+      "lead": "Make a separate album for the occasion, invite relatives by name, and don't leave it open to anyone with the link. On iPhone, choose to invite and approve people. In Google Photos, add specific accounts and turn link sharing off. Nobody can un-send a photo, though, so check each picture before you share it.",
+      "body_html": "<h2>iPhone album or Google Photos: which is better for family?</h2><table><thead><tr><th>Your family</th><th>Good choice</th><th>Setting to check</th></tr></thead><tbody><tr><td>Mostly iPhones and iPads</td><td>Apple Shared Album</td><td>Invite and approve people</td></tr><tr><td>A mix of phones</td><td>Google Photos album</td><td>Link sharing off</td></tr><tr><td>Someone has no Google account</td><td>iPhone album from iOS 27, or send the photo directly</td><td>Who can join</td></tr><tr><td>Just one photo</td><td>Send it straight to the person</td><td>The right chat</td></tr></tbody></table><p>From iOS 27, relatives can <a href=\"https://support.apple.com/en-gb/108314\">join an iPhone album on the web</a> even without an Apple Account or Apple device. That makes it more useful for mixed families than it used to be.</p><p>One catch is storage. Photos in an album made on version 27 or later <a href=\"https://support.apple.com/en-gb/148868\">count towards the owner's iCloud storage</a>, including the ones other people add. Albums made on version 26 or earlier don't, but their photos are shrunk to 2,048 pixels on the long edge. Neither replaces <a href=\"/education/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">a proper photo backup</a>.</p><h2>How do I make a private shared album on iPhone?</h2><p>First go to Settings, tap your name, then iCloud, then Photos, and turn on Shared Albums. On iOS 27 or later, iCloud Photos needs to be on too, unless you're making a temporary album.</p><ol><li>Open Photos, tap Collections and scroll down to Shared Albums.</li><li>Tap Shared Albums, then the Add button. Give the album a name and pick your photos.</li><li>On iOS 27, tap Sharing Options and choose to invite and approve people. On iOS 26, choose the people to invite instead.</li><li>Tap Done. On iOS 26, tap Create as well.</li><li>On iOS 27, open the album, tap Manage Shared Album and invite people from there. Tap a name to decide whether they can add photos.</li></ol><p>On iOS 26 or earlier, leave Public Website off. Apple says it publishes your photos to a website <a href=\"https://support.apple.com/en-gb/108314\">anyone can see</a>.</p><p>Sharing one weekend or party? On iOS 27 you can turn on Make Album Temporary, though it isn't available in every country. A <a href=\"https://support.apple.com/en-gb/127875\">temporary album</a> expires after 30 days and doesn't use your iCloud storage. Photos nobody has saved to their library are deleted when it ends.</p><h2>How do I make a private album in Google Photos?</h2><ol><li>Select your photos, tap Create, then Album, and give it a title.</li><li>Tap Share and add each relative by their Google Account. Check the email address, not only the name.</li><li>Open the album, tap More, then Sharing (it may say Sharing settings).</li><li>Turn Link sharing off.</li><li>Turn Collaborate off if you don't want others adding photos. It's all or nothing: <a href=\"https://support.google.com/photos/answer/6280921?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">you can't stop just one person</a>.</li></ol><p>On an iPhone the app's menu is slightly different: More, Sharing settings, then Manage access.</p><p>Two things surprise people. With link sharing on, <a href=\"https://support.google.com/photos/answer/6131416?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">anyone who has the link can see the album</a>, and they can add photos while Collaborate is on. And people you've added <a href=\"https://support.google.com/photos/answer/9789702?hl=en-GB\">can add others</a>, so tell the family it's for them only and look at the member list now and then.</p><h2>How do I remove someone from a shared album?</h2><ul><li><strong>iPhone, iOS 27:</strong> open the album, tap Manage Shared Album, tap the person, then Remove Participant.</li><li><strong>iPhone, iOS 26:</strong> tap More, then the album name, the person, and Remove Subscriber.</li><li><strong>Google Photos:</strong> open the album, tap More, then Sharing. Find the person, tap More beside their name, then Remove person.</li></ul><p>In Google Photos, turn link sharing off as well, or the person you removed can come back through the old link. To share by link again later, switch it off and on. The <a href=\"https://support.google.com/photos/answer/9789702?hl=en-GB\">old link stops working</a> and you get a new one.</p><p>Removing someone in Google Photos also removes the photos and comments they added. Save any you want to keep first, with their OK.</p><h2>What should I check in each photo?</h2><p>Zoom in on the edges, not only the faces. Look for:</p><ol class=\"checklist\"><li>School badges, uniforms or a club's name</li><li>House numbers, street signs and car number plates</li><li>Letters, tickets or screens in the background</li><li>Other people's children, whose parents haven't said yes</li><li>An album name that gives away a full name, school or birthday</li></ol><p>The same habit helps <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">before you upload a letter to AI</a>.</p><h2>Example (fictional): the link that got forwarded</h2><p>A parent shares eight birthday photos by link with four relatives. One relative forwards the link to the person booking the restaurant. That's now five people with access, and the parent only knows about four.</p><p>The fix takes a few minutes. The parent turns link sharing off, adds the four relatives by account and checks the member list says four. They delete one photo showing the house number, which leaves seven. Then they ask a grandparent to open the album and confirm it works.</p><p>You can send the family this:</p><blockquote><p>Hi all, I've put the birthday photos in a private album. Please don't forward it or post the pictures anywhere, as other people's children are in some of them. If someone else would like to see them, let me know and I'll add them.</p></blockquote><p>If dates and pick-ups also live in the family chat, <a href=\"/education/topics/ai-and-tech/shared-family-calendar-conflict-check/\">a shared family calendar</a> works on the same idea: named people, no public link.</p>",
+      "faqs": [
+        {
+          "q": "Can anyone with the link see my shared album?",
+          "a": "In Google Photos, yes, while link sharing is on. On iPhone it depends on Sharing Options in iOS 27: you can approve people or let anyone with the link join. A long link is hard to guess, but it's easy to forward."
+        },
+        {
+          "q": "Do my relatives need an iPhone or an Apple Account?",
+          "a": "Not for albums made on iOS 27 or later. They can open the link and join on the web. For an album made on iOS 26 or earlier, people without iCloud can only see it if you turn on Public Website, so pick another method for private photos."
+        },
+        {
+          "q": "How many people can join an iPhone shared album?",
+          "a": "Up to 100, including you, for albums made on version 27 or later. Older albums allow 99 subscribers."
+        },
+        {
+          "q": "If I delete the album, do the photos disappear from everyone's phone?",
+          "a": "The album goes, but copies people have already saved, downloaded or screenshotted stay with them. Deleting an iPhone shared album permanently deletes the photos in it, so save anything you need first."
+        },
+        {
+          "q": "I got an email saying someone shared an album with me. Is it safe?",
+          "a": "Only open it if you were expecting it. Ask the person in your usual chat, or open the Photos app yourself and look there. Our guide shows how to spot a fake message.",
+          "a_html": "Only open it if you were expecting it. Ask the person in your usual chat, or open the Photos app yourself and look there. Our guide shows how to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spot a fake message</a>."
+        },
+        {
+          "q": "Can my child join a family album?",
+          "a": "With an Apple Child Account, a child can only join if an adult from your Family Sharing group is in the album too."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "How to back up your photos before you upgrade your phone"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "How to set up a shared family calendar (and avoid clashes)"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "家庭共享相簿點設定先夠私隱？iPhone 同 Google 相簿",
+      "description": "想畀屋企人睇相，又唔想條連結周圍傳？跟住設定 iPhone 或 Google 相簿，限制邊個入到，移除人時亦唔會漏關連結。",
+      "h1": "家庭共享相簿點設定先夠私隱？iPhone 同 Google 相簿",
+      "lead": "為件事獨立開個相簿，逐個邀請親友，唔好設成有連結就人人入到。iPhone 就揀「邀請同批准參加者」；Google 相簿就加指定帳戶，再關閉連結分享。不過相片一傳咗出去就收唔返，所以分享之前要逐張睇清楚。",
+      "body_html": "<h2>iPhone 定 Google 相簿，邊個適合屋企人？</h2><table><thead><tr><th>你屋企嘅情況</th><th>可以用</th><th>要檢查嘅設定</th></tr></thead><tbody><tr><td>大部分人用 iPhone、iPad</td><td>Apple 共享相簿</td><td>要邀請同批准先入到</td></tr><tr><td>唔同牌子手機都有</td><td>Google 相簿</td><td>關閉連結分享</td></tr><tr><td>有人冇 Google 帳戶</td><td>iOS 27 起嘅 iPhone 相簿，或者直接傳相</td><td>邊個可以加入</td></tr><tr><td>得一張相</td><td>直接傳畀嗰個人</td><td>有冇揀錯對話</td></tr></tbody></table><p>由 iOS 27 開始，親友就算冇 Apple 帳戶或者 Apple 裝置，都可以<a href=\"https://support.apple.com/en-gb/108314\">用網頁加入 iPhone 相簿</a>，所以屋企有唔同手機都用得著。</p><p>不過要留意容量。用版本 27 或以上開嘅相簿，入面啲相會<a href=\"https://support.apple.com/en-gb/148868\">計入相簿主人嘅 iCloud 容量</a>，連其他人加嘅都計。版本 26 或以前開嘅就唔計，但相片長邊會縮到 2,048 像素。兩種都代替唔到<a href=\"/education/zh/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">真正嘅相片備份</a>。</p><h2>iPhone 點開私人共享相簿？</h2><p>首先入「設定」，撳自己個名，再入 iCloud、「相片」，開啟 Shared Albums（共享相簿）。iOS 27 或以上仲要開埋 iCloud Photos（iCloud 相片），開臨時相簿就唔使。</p><ol><li>打開「相片」，撳 Collections（選集），向下碌到 Shared Albums。</li><li>撳入 Shared Albums，再撳新增掣，改名同揀相。</li><li>iOS 27 就撳 Sharing Options（分享選項），揀邀請同批准參加者。iOS 26 就直接揀邀請邊個。</li><li>撳完成。iOS 26 仲要再撳 Create（建立）。</li><li>iOS 27 開返個相簿，撳 Manage Shared Album（管理共享相簿）邀請親友。撳個名，就可以決定佢加唔加到相。</li></ol><p>如果用 iOS 26 或以前版本，記得唔好開 Public Website（公開網站）。Apple 講明，開咗之後相片會放上一個<a href=\"https://support.apple.com/en-gb/108314\">任何人都睇到</a>嘅網站。</p><p>只係想分享一次旅行或者派對？iOS 27 可以開 Make Album Temporary，不過唔係每個國家都有。<a href=\"https://support.apple.com/en-gb/127875\">臨時相簿</a> 30 日後到期，唔使用你嘅 iCloud 容量，但冇人儲存低嘅相到時會刪除。</p><h2>Google 相簿點樣設成私人？</h2><ol><li>揀好相，撳 Create（建立），再撳 Album（相簿），改個名。</li><li>撳 Share（分享），用 Google 帳戶逐個加親友。要核對電郵地址，唔好淨係睇個名。</li><li>打開相簿，撳 More（更多），再撳 Sharing（分享），有時會寫 Sharing settings。</li><li>關閉 Link sharing（連結分享）。</li><li>唔想其他人加相，就關埋 Collaborate（協作）。呢個設定係一開就全部人都得，<a href=\"https://support.google.com/photos/answer/6280921?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">唔可以淨係禁止某一個人</a>。</li></ol><p>用 iPhone 版 app，選單有少少唔同：More、Sharing settings，再入 Manage access。</p><p>有兩樣嘢好多人唔知。第一，開咗連結分享，<a href=\"https://support.google.com/photos/answer/6131416?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">有連結嘅人都睇到相簿</a>；如果 Collaborate 都開住，佢哋仲可以加相。第二，你加咗嘅人<a href=\"https://support.google.com/photos/answer/9789702?hl=en-GB\">可以再加其他人</a>。所以要同屋企人講明只係自己人睇，間中亦要望下成員名單。</p><h2>點樣移除共享相簿入面嘅人？</h2><ul><li><strong>iPhone，iOS 27：</strong> 打開相簿，撳 Manage Shared Album，揀嗰個人，再撳 Remove Participant。</li><li><strong>iPhone，iOS 26：</strong> 撳 More，再撳相簿名，揀嗰個人，撳 Remove Subscriber。</li><li><strong>Google 相簿：</strong> 打開相簿，撳 More，再撳 Sharing。搵到嗰個人，撳佢隔籬嘅 More，再撳 Remove person。</li></ul><p>Google 相簿仲要關埋連結分享，否則對方用舊連結又入得返。之後想再用連結，就熄咗再開，<a href=\"https://support.google.com/photos/answer/9789702?hl=en-GB\">舊連結會失效</a>，你會有條新嘅。</p><p>喺 Google 相簿移除一個人，佢加過嘅相同留言都會一齊消失。想留低就先問過對方，再儲存。</p><h2>分享前，每張相要睇啲乜？</h2><p>唔好淨係睇塊面，要放大睇埋四邊：</p><ol class=\"checklist\"><li>校徽、校服或者興趣班名稱</li><li>門牌、街名同車牌</li><li>背景有冇信件、車飛或者螢幕</li><li>有冇其他小朋友，而家長未應承</li><li>相簿名有冇寫出全名、學校或者生日</li></ol><p><a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">上載信件畀 AI 之前</a>，都可以用同一套檢查方法。</p><h2>例子（虛構）：條連結畀人轉發咗</h2><p>一位家長用連結將八張生日相分享畀四位親友。其中一位將連結轉咗畀幫手訂餐廳嘅人。結果有五個人入到，但家長只知道四個。</p><p>其實幾分鐘就搞得掂。家長關閉連結分享，用帳戶逐個加返四位親友，再睇清楚名單係咪四個人。有張相影到門牌，刪咗之後剩返七張。最後請婆婆打開相簿，確認睇到。</p><p>可以傳呢段英文畀親友，意思係相簿只畀自己人睇，請唔好轉發，想加人就搵你：</p><blockquote><p>Hi all, I've put the birthday photos in a private album. Please don't forward it or post the pictures anywhere, as other people's children are in some of them. If someone else would like to see them, let me know and I'll add them.</p></blockquote><p>如果接放學同約會日期都係散落喺群組，可以整個<a href=\"/education/zh/topics/ai-and-tech/shared-family-calendar-conflict-check/\">家庭共用行事曆</a>。道理一樣：指定人先睇到，唔用公開連結。</p>",
+      "faqs": [
+        {
+          "q": "係咪有連結就睇到我個相簿？",
+          "a": "Google 相簿開住連結分享嘅話，係。iPhone 就要睇 iOS 27 嘅 Sharing Options：你可以逐個批准，亦可以畀有連結嘅人直接加入。連結好長雖然難估，但好易轉發。"
+        },
+        {
+          "q": "親友一定要有 iPhone 或者 Apple 帳戶？",
+          "a": "iOS 27 或以上開嘅相簿唔使，打開連結就可以喺網頁加入。iOS 26 或以前開嘅相簿，冇用 iCloud 嘅人就要靠公開網站先睇到，私人相片應該改用其他方法。"
+        },
+        {
+          "q": "iPhone 共享相簿最多幾多人？",
+          "a": "版本 27 或以上開嘅相簿，連你自己最多 100 人。舊版相簿最多 99 位訂閱者。"
+        },
+        {
+          "q": "我刪除相簿，其他人手機入面啲相會唔會冇埋？",
+          "a": "相簿會消失，但人哋已經儲存、下載或者截圖嘅相仲喺度。刪除 iPhone 共享相簿亦會永久刪除入面嘅相，要留嘅就先儲存。"
+        },
+        {
+          "q": "收到電郵話有人分享相簿畀我，安唔安全？",
+          "a": "有預期先好開。用平時嘅對話問返對方，或者自己打開相片 app 睇。呢篇文教你認出假訊息。",
+          "a_html": "有預期先好開。用平時嘅對話問返對方，或者自己打開相片 app 睇。呢篇文教你<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">認出假訊息</a>。"
+        },
+        {
+          "q": "小朋友可唔可以加入家庭相簿？",
+          "a": "如果用 Apple 兒童帳戶（Child Account），你哋「家人共享」群組要有一位成人都喺個相簿入面，小朋友先加入到。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "換手機前點樣備份相片？iCloud 同 Google 相簿檢查步驟"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "點樣整一個私人家庭共用行事曆？唔再撞期、唔再漏接放學"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "driving-prescription-otc-medicines-uk",
+  "category": "driving",
+  "slug": "driving-prescription-otc-medicines-uk",
+  "intent": "Can I drive after taking medicine? UK rules",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Cold remedy, hay fever tablet or prescription painkiller? See which medicines can make driving illegal, what to ask a pharmacist and when to stay home.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "driving-prescription-otc-s1",
+      "title": "Antihistamines",
+      "url": "https://www.nhs.uk/medicines/antihistamines/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-prescription-otc-s2",
+      "title": "Diphenhydramine: an antihistamine for allergies and sleep problems",
+      "url": "https://www.nhs.uk/medicines/diphenhydramine/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-prescription-otc-s3",
+      "title": "Common questions about loratadine",
+      "url": "https://www.nhs.uk/medicines/loratadine/common-questions-about-loratadine/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-prescription-otc-s4",
+      "title": "Common questions about co-codamol for adults",
+      "url": "https://www.nhs.uk/medicines/co-codamol-for-adults/common-questions-about-co-codamol-for-adults/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-prescription-otc-s5",
+      "title": "Drugs and driving: the law",
+      "url": "https://www.gov.uk/drug-driving-law",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-prescription-otc-s6",
+      "title": "Drug driving",
+      "url": "https://www.nidirect.gov.uk/articles/drug-driving",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-prescription-otc-s7",
+      "title": "Drug driving: guidance for healthcare professionals",
+      "url": "https://www.gov.uk/government/publications/drug-driving-and-medicine-advice-for-healthcare-professionals/drug-driving-guidance-for-healthcare-professionals",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-prescription-otc-s8",
+      "title": "Check if a health condition affects your driving",
+      "url": "https://www.gov.uk/health-conditions-and-driving",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-prescription-otc-s9",
+      "title": "How to tell DVA about your medical condition",
+      "url": "https://www.nidirect.gov.uk/articles/how-tell-dva-about-medical-condition",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Can I drive after taking medicine? UK rules",
+      "description": "Cold remedy, hay fever tablet or prescription painkiller? See which medicines can make driving illegal, what to ask a pharmacist and when to stay home.",
+      "h1": "Can I drive after taking medicine? UK rules",
+      "lead": "You can drive after taking medicine only if it isn't affecting you. It's illegal anywhere in the UK to drive while unfit because of drugs, and that includes prescription tablets and cold remedies from a shop. If you feel sleepy, dizzy or slow, don't drive. Not sure? Ask a pharmacist before you set off.",
+      "body_html": "<h2>Which common medicines can affect driving?</h2><p>Look at the active ingredient on the box, not the brand name. The same brand often sells a day version and a night version.</p><table><thead><tr><th>Medicine</th><th>Often used for</th><th>What the NHS says</th></tr></thead><tbody><tr><td>Chlorphenamine (Piriton), promethazine</td><td>Allergies</td><td>These are <a href=\"https://www.nhs.uk/medicines/antihistamines/\">drowsy antihistamines</a>. Don't drive after taking them</td></tr><tr><td><a href=\"https://www.nhs.uk/medicines/diphenhydramine/\">Diphenhydramine</a></td><td>Sleep problems, some night-time cold and cough remedies</td><td>Also a drowsy antihistamine. Common side effects are feeling very sleepy and dizzy. Don't drive until they've gone</td></tr><tr><td><a href=\"https://www.nhs.uk/medicines/loratadine/common-questions-about-loratadine/\">Loratadine</a>, cetirizine, fexofenadine</td><td>Hay fever</td><td>Less likely to make you sleepy, but it can still happen</td></tr><tr><td><a href=\"https://www.nhs.uk/medicines/co-codamol-for-adults/common-questions-about-co-codamol-for-adults/\">Co-codamol</a> (contains codeine)</td><td>Pain</td><td>Don't drive if you're sleepy, dizzy, clumsy or can't concentrate, or your vision is blurred</td></tr></tbody></table><p>This isn't a full list. \"Non-drowsy\" on the box means less likely, not never.</p><h2>What does the law say?</h2><p>There are two separate offences in Great Britain, and people often know only one of them.</p><table><thead><tr><th></th><th>England, Wales and Scotland</th><th>Northern Ireland</th></tr></thead><tbody><tr><td>Driving while unfit because of any drug or medicine</td><td><a href=\"https://www.gov.uk/drug-driving-law\">Illegal</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/drug-driving\">Illegal</a></td></tr><tr><td>Set blood limits for certain drugs</td><td>Yes</td><td>GOV.UK says this law doesn't cover Northern Ireland</td></tr><tr><td>Minimum ban if convicted</td><td>1 year</td><td>1 year</td></tr><tr><td>Maximum fine</td><td>Unlimited</td><td>£5,000</td></tr><tr><td>How long it stays on your licence</td><td>11 years</td><td>11 years</td></tr></tbody></table><p>You could also go to prison and get a criminal record.</p><p>The blood limits in Great Britain cover some prescription medicines, including diazepam, lorazepam, temazepam, methadone, morphine, and opioids such as codeine and tramadol. If you've been prescribed one, you can still drive, even above the limit, as long as you both:</p><ul><li>follow the advice you were given on how to take it</li><li>aren't unfit to drive</li></ul><p>A prescription protects you from the blood-limit offence. It doesn't protect you if your driving is actually impaired.</p><p>If you take one of these, it helps to carry <a href=\"https://www.gov.uk/government/publications/drug-driving-and-medicine-advice-for-healthcare-professionals/drug-driving-guidance-for-healthcare-professionals\">proof that it's yours</a>, such as the repeat slip or the pharmacy label with your name on it.</p><h2>When is the risk highest?</h2><p>Take extra care, or leave the car at home, when:</p><ul><li>you've just started a medicine</li><li>your dose has gone up or down</li><li>you've added a cold remedy or painkiller to something you already take</li><li>you've had any alcohol, even a little</li><li>the illness itself has left you tired or foggy</li></ul><h2>How do I check before I drive?</h2><ol><li>Read the leaflet's section on driving and using machines. Lost it? A pharmacist can look up your exact product.</li><li>Check the active ingredients of everything you've taken today.</li><li>Ask a pharmacist if anything is new or you're mixing medicines. You don't need an appointment.</li><li>Before you pick up the keys, ask yourself: am I sleepy, dizzy, shaky, slow or seeing less clearly?</li><li>If the answer is yes or maybe, don't drive.</li></ol><p>You can show or read this to the pharmacist:</p><blockquote><p>I take [medicine and strength] and I've just started [new medicine]. I need to drive to work. Could either of these, or the two together, make me unsafe to drive? What signs should I look out for?</p></blockquote><p>Please don't skip or cut a prescribed dose just so you can drive. Ask your doctor or pharmacist whether another medicine or a different time of day would work.</p><h2>Example: the school run after a bad night</h2><p><strong>Example (fictional):</strong> Dan has a cold and takes a night-time remedy at 2am. At 8am he has to drive his daughter to school, 10 minutes away.</p><p>He checks the box and finds diphenhydramine. He also feels groggy when he stands up. A short trip doesn't change anything, because he's still unfit to drive. He calls another parent, walks part of the way and later asks a pharmacist for something he can take on driving days.</p><p>If someone else offers to drive your car, check they're <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">insured on it</a> first.</p><h2>What if I feel drowsy while I'm already driving?</h2><p>Stop somewhere safe as soon as you can and don't drive on until you're fit. On a motorway, leave at the next exit or services. The hard shoulder is for emergencies, not for resting. If you really can't go on, follow our <a href=\"/education/topics/driving/motorway-breakdown-what-to-do/\">motorway breakdown steps</a>.</p><h2>Pre-drive check</h2><ol class=\"checklist\"><li>I know the active ingredients in what I've taken</li><li>I've read the driving advice in the leaflet</li><li>Nothing is new, changed or mixed, or I've asked a pharmacist</li><li>I feel alert and can see clearly</li><li>I have a backup, such as a lift, bus or taxi</li></ol><p>Do it along with your <a href=\"/education/topics/driving/winter-car-safety-checklist/\">winter car checks</a> in cold season.</p>",
+      "faqs": [
+        {
+          "q": "How long after taking a drowsy medicine can I drive?",
+          "a": "There's no single safe number of hours. It depends on the medicine, the dose and you. Ask a pharmacist about your exact product, and don't drive while you still feel any effect."
+        },
+        {
+          "q": "Can I drive after taking codeine?",
+          "a": "Only if it isn't affecting you and you've taken it as advised. Codeine can make you sleepy, and it's one of the drugs covered by the blood limits in Great Britain."
+        },
+        {
+          "q": "Can the police test me for medicine?",
+          "a": "Yes. They can ask you to do simple tests at the roadside, like walking in a straight line. If they think you're unfit, they can arrest you and take a sample at the police station."
+        },
+        {
+          "q": "Do I have to tell DVLA about my medicine?",
+          "a": "What matters is the condition. In Great Britain, use GOV.UK to see if yours must be reported. In Northern Ireland, tell the DVA instead. You can be fined up to £1,000 for not reporting a condition that affects your driving.",
+          "a_html": "What matters is the condition. In Great Britain, use GOV.UK to <a href=\"https://www.gov.uk/health-conditions-and-driving\">see if yours must be reported</a>. In Northern Ireland, <a href=\"https://www.nidirect.gov.uk/articles/how-tell-dva-about-medical-condition\">tell the DVA</a> instead. You can be fined up to £1,000 for not reporting a condition that affects your driving."
+        },
+        {
+          "q": "Will coffee cancel out a drowsy medicine?",
+          "a": "Don't rely on it. Coffee doesn't remove the medicine from your body. If you feel drowsy, get someone else to drive."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/winter-car-safety-checklist/",
+          "label": "Winter car checks: a safer 10-minute routine"
+        },
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "Broken down on the motorway? What to do, step by step"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "First time driving on a motorway: a practical checklist"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        }
+      ]
+    },
+    "zh": {
+      "title": "食咗藥可唔可以揸車？英國規定一次睇清",
+      "description": "感冒藥、鼻敏感藥、止痛藥都可能令你唔適合揸車。睇清楚英國法例點講、邊類藥要小心、點樣問藥劑師，同埋出車前要自己查啲咩。",
+      "h1": "食咗藥可唔可以揸車？英國規定一次睇清",
+      "lead": "食咗藥可唔可以揸車，要睇隻藥有冇影響到你。喺英國任何地方，受藥物影響而唔適合駕駛都係犯法，處方藥同超市買嘅感冒藥都計。如果覺得眼瞓、頭暈或者反應慢咗，就唔好揸。唔肯定嘅話，出車前問藥劑師。",
+      "body_html": "<h2>邊啲常見藥會影響揸車？</h2><p>睇盒上面嘅有效成分（active ingredient），唔好淨係睇牌子。同一個牌子，好多時有日用同夜用兩種。</p><table><thead><tr><th>藥物</th><th>通常用嚟醫咩</th><th>NHS 點講</th></tr></thead><tbody><tr><td>Chlorphenamine（Piriton）、promethazine</td><td>敏感</td><td>屬於<a href=\"https://www.nhs.uk/medicines/antihistamines/\">會眼瞓嘅抗敏感藥</a>，食咗唔好揸車</td></tr><tr><td><a href=\"https://www.nhs.uk/medicines/diphenhydramine/\">Diphenhydramine</a></td><td>失眠，亦有啲夜用傷風咳藥會有</td><td>都係會眼瞓嘅抗敏感藥，常見副作用係好眼瞓同頭暈。未完全冇晒之前，唔好揸車</td></tr><tr><td><a href=\"https://www.nhs.uk/medicines/loratadine/common-questions-about-loratadine/\">Loratadine</a>、cetirizine、fexofenadine</td><td>花粉症</td><td>冇咁易眼瞓，但都有可能</td></tr><tr><td><a href=\"https://www.nhs.uk/medicines/co-codamol-for-adults/common-questions-about-co-codamol-for-adults/\">Co-codamol</a>（含 codeine 可待因）</td><td>止痛</td><td>眼瞓、頭暈、手腳唔靈活、集中唔到或者視力模糊，就唔好揸</td></tr></tbody></table><p>呢個表唔係齊全名單。盒上寫「non-drowsy」，意思係冇咁易眼瞓，唔係一定唔會。</p><h2>法例點講？</h2><p>大不列顛（英格蘭、威爾斯、蘇格蘭）其實有兩條唔同嘅罪，好多人只知道其中一條。</p><table><thead><tr><th></th><th>英格蘭、威爾斯、蘇格蘭</th><th>北愛爾蘭</th></tr></thead><tbody><tr><td>受任何藥物影響，唔適合揸車仍然揸</td><td><a href=\"https://www.gov.uk/drug-driving-law\">犯法</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/drug-driving\">犯法</a></td></tr><tr><td>指定藥物嘅血液濃度上限</td><td>有</td><td>GOV.UK 話呢條法例唔包北愛爾蘭</td></tr><tr><td>定罪後最少停牌</td><td>1 年</td><td>1 年</td></tr><tr><td>最高罰款</td><td>冇上限</td><td>£5,000</td></tr><tr><td>喺車牌紀錄留幾耐</td><td>11 年</td><td>11 年</td></tr></tbody></table><p>除此之外，仲可能要坐監同留案底。</p><p>大不列顛嘅血液上限，包括咗部分處方藥，例如 diazepam、lorazepam、temazepam、methadone、morphine，同埋 codeine、tramadol 呢類鴉片類止痛藥。如果係醫生開畀你，就算超過上限都可以揸，但要同時做到：</p><ul><li>跟足專業人員教你嘅食法</li><li>冇因為隻藥而變得唔適合揸車</li></ul><p>即係話，處方可以幫你應付「超過上限」嗰條罪，但如果你揸車真係受影響，處方幫唔到你。</p><p>食緊呢類藥嘅話，帶住<a href=\"https://www.gov.uk/government/publications/drug-driving-and-medicine-advice-for-healthcare-professionals/drug-driving-guidance-for-healthcare-professionals\">證明係你嘅藥</a>會穩陣啲，例如覆配處方紙，或者有你個名嘅藥房標籤。</p><h2>幾時最高危？</h2><p>以下情況要格外小心，或者索性唔好揸：</p><ul><li>啱啱開始食一隻新藥</li><li>加咗或者減咗份量</li><li>本身食緊藥，再加感冒藥或者止痛藥</li><li>飲過酒，少少都計</li><li>個病本身已經令你好攰、個腦好朦</li></ul><h2>揸車前點樣查？</h2><ol><li>睇說明書講駕駛同操作機器嗰段。唔見咗就叫藥劑師幫你查返同一隻藥。</li><li>睇晒今日食過嘅所有藥有咩有效成分。</li><li>有新藥或者幾隻藥撈埋食，就問藥劑師，唔使預約。</li><li>攞車匙之前問自己：有冇眼瞓、頭暈、手震、反應慢，或者睇嘢冇咁清？</li><li>答案係「有」或者「可能有」，就唔好揸。</li></ol><p>可以將下面呢段英文畀藥劑師睇，問兩隻藥分開食或者一齊食會唔會影響揸車，同埋要留意咩徵狀：</p><blockquote><p>I take [medicine and strength] and I've just started [new medicine]. I need to drive to work. Could either of these, or the two together, make me unsafe to drive? What signs should I look out for?</p></blockquote><p>唔好為咗揸車而自己停食或者減少處方藥。問吓醫生或者藥劑師，可唔可以轉第二隻，或者改個時間食。</p><h2>例子：瞓得唔好，第二朝仲要送小朋友返學</h2><p><strong>例子（虛構）：</strong> Dan 感冒，半夜 2 點食咗夜用感冒藥。朝早 8 點要揸車送個女返學，車程 10 分鐘。</p><p>佢睇返個盒，見到有 diphenhydramine，企起身仲覺得暈陀陀。路程短都冇分別，因為佢始終係唔適合揸。佢打畀另一位家長幫手，自己陪個女行一段路，之後再問藥劑師，要揸車嘅日子可以食咩。</p><p>如果有人話幫你揸你架車，記得先睇清楚佢<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">有冇受你份保險保障</a>。</p><h2>揸緊車先覺得眼瞓，點算？</h2><p>盡快搵個安全地方停車，等到適合先再揸。喺高速公路就喺下一個出口或者服務站離開。硬路肩（hard shoulder）係緊急先用，唔係畀人休息。真係揸唔落去，就跟<a href=\"/education/zh/topics/driving/motorway-breakdown-what-to-do/\">高速公路死火步驟</a>做。</p><h2>出車前自查</h2><ol class=\"checklist\"><li>知道自己食咗嘅藥有咩有效成分</li><li>睇過說明書講駕駛嗰段</li><li>冇新藥、冇改份量、冇撈埋食，或者已經問咗藥劑師</li><li>個人清醒，睇嘢清楚</li><li>有後備方法，例如搭順風車、巴士或者的士</li></ol><p>天氣凍嘅時候，可以同<a href=\"/education/zh/topics/driving/winter-car-safety-checklist/\">冬天車輛檢查</a>一齊做。</p>",
+      "faqs": [
+        {
+          "q": "食咗會眼瞓嘅藥，隔幾耐先揸得？",
+          "a": "冇一個通用嘅安全鐘數，要睇邊隻藥、食幾多同你個人反應。拎住隻藥去問藥劑師，仲覺得有影響就唔好揸。"
+        },
+        {
+          "q": "食咗 codeine 可唔可以揸車？",
+          "a": "要冇受影響，而且跟足指示食先得。Codeine 會令人眼瞓，亦係大不列顛設有血液上限嘅藥物之一。"
+        },
+        {
+          "q": "警察可唔可以驗我有冇食藥？",
+          "a": "可以。佢哋可以叫你喺路邊做簡單測試，例如行直線。如果覺得你唔適合揸車，就可以拘捕你，帶返警署抽樣化驗。"
+        },
+        {
+          "q": "食緊藥使唔使通知 DVLA？",
+          "a": "重點係你個病，唔係隻藥。喺大不列顛，先查吓你個病要唔要申報；喺北愛爾蘭就要通知 DVA。有影響駕駛嘅病而唔報，最高可以罰 £1,000。",
+          "a_html": "重點係你個病，唔係隻藥。喺大不列顛，先<a href=\"https://www.gov.uk/health-conditions-and-driving\">查吓你個病要唔要申報</a>；喺北愛爾蘭就要<a href=\"https://www.nidirect.gov.uk/articles/how-tell-dva-about-medical-condition\">通知 DVA</a>。有影響駕駛嘅病而唔報，最高可以罰 £1,000。"
+        },
+        {
+          "q": "飲咖啡可唔可以抵消眼瞓藥？",
+          "a": "唔好靠佢。咖啡唔會將隻藥清走。覺得眼瞓就搵第二個人揸。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/winter-car-safety-checklist/",
+          "label": "冬天出車前 10 分鐘自查：車胎、車燈、視野"
+        },
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "高速公路死火點算？先保命再叫拖車"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "第一次揸高速公路：路線、入線同出口實用清單"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        }
+      ]
+    }
+  }
+}

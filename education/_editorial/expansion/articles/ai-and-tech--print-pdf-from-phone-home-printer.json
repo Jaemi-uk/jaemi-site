@@ -1,0 +1,172 @@
+{
+  "id": "print-pdf-from-phone-home-printer",
+  "category": "ai-and-tech",
+  "slug": "print-pdf-from-phone-home-printer",
+  "intent": "How to print a PDF from your phone, no computer",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Print a form or return label straight from an iPhone or Android phone. Steps, printer-not-found fixes and a ruler check so barcodes still scan.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "print-pdf-from-phone-hom-s1",
+      "title": "Use AirPrint to print from your iPhone or iPad",
+      "url": "https://support.apple.com/en-gb/109349",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "print-pdf-from-phone-hom-s2",
+      "title": "Print from your device",
+      "url": "https://support.google.com/pixelphone/answer/3473588?hl=en-GB",
+      "authority": "Pixel Phone Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "print-pdf-from-phone-hom-s3",
+      "title": "Print from Chrome",
+      "url": "https://support.google.com/chrome/answer/1069693?hl=en-GB&co=GENIE.Platform%3DAndroid",
+      "authority": "Google Chrome Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "print-pdf-from-phone-hom-s4",
+      "title": "Migrate from Cloud Print",
+      "url": "https://support.google.com/android/answer/10177839?hl=en-GB",
+      "authority": "Android Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "print-pdf-from-phone-hom-s5",
+      "title": "Create, edit and share a Guest Wi-Fi network",
+      "url": "https://support.google.com/googlehome/answer/6327302?hl=en-GB",
+      "authority": "Google Home and Nest Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "print-pdf-from-phone-hom-s6",
+      "title": "The complete guide to shipping labels",
+      "url": "https://www.dhl.com/discover/en-my/e-commerce-advice/e-commerce-best-practice/shipping-label-template",
+      "authority": "DHL",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "print-pdf-from-phone-hom-s7",
+      "title": "Local library services",
+      "url": "https://www.gov.uk/local-library-services",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to print a PDF from your phone, no computer",
+      "description": "Print a form or return label straight from an iPhone or Android phone. Steps, printer-not-found fixes and a ruler check so barcodes still scan.",
+      "h1": "How to print a PDF from your phone, no computer",
+      "lead": "Put your phone and printer on the same Wi-Fi, open the PDF, then tap Share or the menu and choose Print. On iPhone the printer must support AirPrint. On Android you may need to turn on a print service first. Print one page as a test, especially if it's a return label with a barcode.",
+      "body_html": "<h2>Will my printer work with my phone?</h2><table><thead><tr><th>Your printer</th><th>iPhone or iPad</th><th>Android</th></tr></thead><tbody><tr><td>Wi-Fi, supports AirPrint</td><td>Yes, no extra app needed</td><td>Usually, through a print service</td></tr><tr><td>Wi-Fi, no AirPrint</td><td>Try the printer maker's own app</td><td>Try the maker's print service</td></tr><tr><td>USB cable only</td><td>Not with AirPrint directly</td><td>Check the maker's website</td></tr></tbody></table><p>Look up the exact model on the maker's website and search for \"AirPrint\" or \"mobile printing\". A printer with Bluetooth isn't automatically an AirPrint printer. Apple says AirPrint <a href=\"https://support.apple.com/en-gb/109349\">needs a Wi-Fi or wired network</a>.</p><h2>How do I print a PDF from an iPhone or iPad?</h2><ol><li>Check your phone and printer are on the same Wi-Fi.</li><li>Open the PDF itself, not the email's preview. Saving it to the Files app first makes this easier.</li><li>Tap the Share button, scroll down and tap Print.</li><li>Tap No Printer Selected and choose your printer.</li><li>Set the number of copies and which pages you want.</li><li>Tap Print at the top right.</li></ol><p>No Print option? <a href=\"https://support.apple.com/en-gb/109349\">Not every app can print</a>, so open the file in Files and try again there.</p><h2>How do I print a PDF from an Android phone?</h2><p>First make sure printing is on. This is the path on a Google Pixel, and other makers may name it differently:</p><ol><li>Open Settings, then Connected devices, Connection preferences and Printing. Or search Settings for \"printing\".</li><li>Tap a print service and <a href=\"https://support.google.com/pixelphone/answer/3473588?hl=en-GB\">turn it on</a>. If your printer's brand isn't listed, tap Add service.</li></ol><p>Then print:</p><ol><li>Open the PDF and look under Menu, More or Share for Print.</li><li>Choose your printer at the top.</li><li>Tap the down arrow to change pages, copies, paper size and colour, if your printer offers them.</li><li>Tap Print.</li></ol><p>If the PDF is on a web page in Chrome, tap <a href=\"https://support.google.com/chrome/answer/1069693?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">More, Share, then Print</a>.</p><p>Ignore old advice about Google Cloud Print. Google <a href=\"https://support.google.com/android/answer/10177839?hl=en-GB\">stopped supporting it</a> on 1 January 2021.</p><h2>Why can't my phone find the printer?</h2><p>Work down this list and stop when it appears:</p><ol><li>Wake the printer and clear any paper or ink warning.</li><li>Check your phone is on Wi-Fi, not mobile data.</li><li>Check both are on the same network. <a href=\"https://support.google.com/googlehome/answer/6327302?hl=en-GB\">Guest Wi-Fi is a separate network</a>, so it may not see a printer on your main one.</li><li>On Android, check the print service is still on.</li><li>Restart the phone and the printer.</li><li>Look at the maker's website for your model, or use its official app.</li></ol><p>Don't factory reset the router or printer as a first step. You'd have to set up every device in the house again.</p><h2>How do I print a return label at the right size?</h2><p>Follow the instructions on the label. If it gives a size or says 100% or \"actual size\", don't use \"fit to page\". DHL also says to <a href=\"https://www.dhl.com/discover/en-my/e-commerce-advice/e-commerce-best-practice/shipping-label-template\">print labels at actual size, 100%</a>, because resizing can distort the barcode.</p><p>Use a ruler to check. Say the instructions tell you the label is 150 mm tall and yours measures 141 mm. That's 141 ÷ 150 = 94%, so it's been shrunk. Change the scale and print again. If your phone has no scale option, print from a computer or ask the shop for another way to return the item.</p><p>Check the paper size too. A4 and US Letter aren't the same shape, so choose the size that's really in your printer, then look for cut-off edges on the test page.</p><p>Once the label's printed, our guide to <a href=\"/education/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">refund rights in the UK</a> covers who pays for the return and how long you have.</p><h2>Example (fictional): a 12-page school form</h2><p>A school emails a 12-page PDF, and only pages 3 and 4 need signing. The parent opens the full PDF, sets the page range to 3-4 and prints one copy. Printed one-sided, that's 2 sheets instead of 12, so 10 saved.</p><p>A screenshot would have been a mistake. An ordinary one only captures what's on the screen, so the signature box on page 4 could be missing. Not sure which pages they want? You can <a href=\"/education/topics/ai-and-tech/screenshot-to-checklist-with-chatgpt/\">turn the instructions into a checklist</a> first.</p><h2>Quick checklist before you print</h2><ol class=\"checklist\"><li>The full PDF is open, not a preview or screenshot</li><li>Right printer, right pages, one copy</li><li>Paper size matches the document</li><li>Label printed at the size it asks for</li><li>First page checked for cut-off edges and faint print</li><li>Private pages collected from the printer straight away</li></ol><p>Don't upload a passport, bank statement or medical letter to a free \"PDF printing\" or converter site just to get it on paper. If you do need an online tool, <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">cover the personal details first</a>.</p>",
+      "faqs": [
+        {
+          "q": "Can an iPhone print to any Wi-Fi printer?",
+          "a": "Not through the built-in Print button. The printer has to support AirPrint. If it doesn't, see whether the maker has its own iPhone app."
+        },
+        {
+          "q": "Can I print only some pages of a PDF?",
+          "a": "Yes, most of the time. Look for the page range on the print screen, choose the pages and check the preview."
+        },
+        {
+          "q": "Where can I print if I don't have a printer?",
+          "a": "Ask your local library whether it prints documents and what it charges. In England and Wales you can find your library service on GOV.UK. For a return, ask the shop if there's a way to send it back without printing.",
+          "a_html": "Ask your local library whether it prints documents and what it charges. In England and Wales you can <a href=\"https://www.gov.uk/local-library-services\">find your library service on GOV.UK</a>. For a return, ask the shop if there's a way to send it back without printing."
+        },
+        {
+          "q": "Why does the job say it's sent but nothing prints?",
+          "a": "Look at the printer's screen for a paper, ink or jam message. Then cancel the stuck job, restart the printer and send one page."
+        },
+        {
+          "q": "I got a return label I wasn't expecting. Should I print it?",
+          "a": "Not until you've checked it. Open the shop's own app or website and see if there's really a return. Our guide shows how to spot a fake email.",
+          "a_html": "Not until you've checked it. Open the shop's own app or website and see if there's really a return. Our guide shows how to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spot a fake email</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "Return a faulty item or change your mind: your UK refund rights"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/ai-and-tech/screenshot-to-checklist-with-chatgpt/",
+          "label": "Turn a photo of a notice into a checklist with ChatGPT"
+        }
+      ]
+    },
+    "zh": {
+      "title": "手機點樣直接列印 PDF？iPhone 同 Android 教學",
+      "description": "唔使開電腦，用 iPhone 或 Android 直接印表格同退貨標籤。有逐步教學、搵唔到打印機嘅解決次序，仲教你用間尺檢查大細。",
+      "h1": "手機點樣直接列印 PDF？iPhone 同 Android 教學",
+      "lead": "將手機同打印機連去同一個 Wi-Fi，打開 PDF，再喺分享或者選單撳 Print（列印）就得。iPhone 要用支援 AirPrint 嘅打印機；Android 可能要先開啟列印服務。先試印一頁，如果係有條碼嘅退貨標籤，就更加要檢查。",
+      "body_html": "<h2>我部打印機用唔用到手機列印？</h2><table><thead><tr><th>你部打印機</th><th>iPhone 或 iPad</th><th>Android</th></tr></thead><tbody><tr><td>有 Wi-Fi，支援 AirPrint</td><td>得，唔使裝其他 app</td><td>通常得，用列印服務</td></tr><tr><td>有 Wi-Fi，冇 AirPrint</td><td>試下打印機品牌自己嘅 app</td><td>試下品牌嘅列印服務</td></tr><tr><td>淨係得 USB 線</td><td>唔可以直接用 AirPrint</td><td>睇品牌網站</td></tr></tbody></table><p>用完整型號喺品牌網站搵 \"AirPrint\" 或者 \"mobile printing\"。打印機有藍牙，唔等於支援 AirPrint。Apple 講明 AirPrint <a href=\"https://support.apple.com/en-gb/109349\">要用 Wi-Fi 或者有線網絡</a>。</p><h2>iPhone 或 iPad 點列印 PDF？</h2><ol><li>確認手機同打印機用緊同一個 Wi-Fi。</li><li>打開 PDF 本身，唔好淨係睇電郵預覽。先存入「檔案」app 會方便啲。</li><li>撳分享掣，向下碌，撳 Print。</li><li>撳 No Printer Selected（未選打印機），揀你部打印機。</li><li>設定份數同要印邊幾頁。</li><li>撳右上角 Print。</li></ol><p>搵唔到 Print？<a href=\"https://support.apple.com/en-gb/109349\">唔係個個 app 都印得</a>，試下喺「檔案」打開份 PDF 再印。</p><h2>Android 手機點列印 PDF？</h2><p>首先確認已經開啟列印功能。以下係 Google Pixel 嘅位置，其他牌子個名可能唔同：</p><ol><li>打開設定，入 Connected devices、Connection preferences，再入 Printing。亦可以直接喺設定搜尋 printing。</li><li>撳一個列印服務，<a href=\"https://support.google.com/pixelphone/answer/3473588?hl=en-GB\">將佢開啟</a>。冇你部打印機嘅牌子，就撳 Add service（加入服務）。</li></ol><p>跟住列印：</p><ol><li>打開 PDF，喺 Menu、More 或者 Share 入面搵 Print。</li><li>喺上面揀你部打印機。</li><li>撳向下箭嘴，改頁數、份數、紙張大細同顏色（要睇打印機支援啲乜）。</li><li>撳 Print。</li></ol><p>如果份 PDF 喺 Chrome 網頁打開，就撳 <a href=\"https://support.google.com/chrome/answer/1069693?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">More、Share，再撳 Print</a>。</p><p>見到舊文叫你用 Google Cloud Print，唔使理。Google 由 2021 年 1 月 1 日起已經<a href=\"https://support.google.com/android/answer/10177839?hl=en-GB\">停止支援</a>。</p><h2>點解手機搵唔到打印機？</h2><p>由上而下試，搵到就可以停：</p><ol><li>叫醒部打印機，處理咗缺紙或者缺墨警告。</li><li>睇清楚手機用緊 Wi-Fi，唔係流動數據。</li><li>確認兩部機喺同一個網絡。<a href=\"https://support.google.com/googlehome/answer/6327302?hl=en-GB\">訪客 Wi-Fi 係另一個獨立網絡</a>，可能見唔到主網絡嘅打印機。</li><li>Android 就檢查列印服務仲有冇開住。</li><li>重新開過手機同打印機。</li><li>去品牌網站查你個型號，或者用佢嘅官方 app。</li></ol><p>唔好一開始就將路由器或者打印機還原做原廠設定，因為成間屋嘅裝置都要由頭設定過。</p><h2>退貨標籤點樣印啱大細？</h2><p>跟標籤上面嘅指示。如果寫明尺寸、100% 或者 \"actual size\"（實際大小），就唔好揀 \"fit to page\"（配合頁面）。DHL 都叫人<a href=\"https://www.dhl.com/discover/en-my/e-commerce-advice/e-commerce-best-practice/shipping-label-template\">用實際大小（100%）印標籤</a>，因為改咗大細，條碼可能會變形。</p><p>用間尺度一度。假設指示話標籤高 150 mm，你印出嚟得 141 mm，141 ÷ 150 = 94%，即係縮細咗，要改返比例再印。手機冇比例選項嘅話，就用電腦印，或者問舖頭有冇其他退貨方法。</p><p>紙張大細都要睇。A4 同美國 Letter 紙嘅長闊唔同，要揀返打印機入面真係放緊嗰種，再睇下試印嗰頁有冇切邊。</p><p>印好標籤之後，可以睇<a href=\"/education/zh/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">英國退款權利</a>，了解邊個畀運費同有幾多時間退貨。</p><h2>例子（虛構）：12 頁嘅學校表格</h2><p>學校寄嚟一份 12 頁嘅 PDF，得第 3 同第 4 頁要簽名。家長打開完整 PDF，將頁數設做 3-4，印一份。單面印用 2 張紙，唔使印 12 張，慳咗 10 張。</p><p>如果截圖嚟印就錯喇，因為普通截圖只影到螢幕見到嘅部分，可能會漏咗第 4 頁嘅簽名位。唔肯定學校要邊幾頁？可以先<a href=\"/education/zh/topics/ai-and-tech/screenshot-to-checklist-with-chatgpt/\">將指示變成清單</a>。</p><h2>列印前快速檢查</h2><ol class=\"checklist\"><li>打開咗完整 PDF，唔係預覽或者截圖</li><li>打印機、頁數啱，只印一份</li><li>紙張大細同文件一致</li><li>標籤按要求嘅尺寸印</li><li>睇過第一頁有冇切邊或者太淺色</li><li>私人文件印完即刻攞走</li></ol><p>唔好為咗印出嚟，就將護照、銀行月結單或者醫療信上載去免費「PDF 列印」或者轉檔網站。真係要用網上工具，就<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">先遮住個人資料</a>。</p>",
+      "faqs": [
+        {
+          "q": "iPhone 係咪所有 Wi-Fi 打印機都用到？",
+          "a": "用內置 Print 掣就唔係，打印機一定要支援 AirPrint。唔支援嘅話，睇下品牌有冇自己嘅 iPhone app。"
+        },
+        {
+          "q": "可唔可以只印 PDF 其中幾頁？",
+          "a": "多數得。喺列印畫面搵頁數範圍，揀好再睇預覽。"
+        },
+        {
+          "q": "屋企冇打印機可以去邊度印？",
+          "a": "問下附近圖書館有冇列印服務同收幾多錢。喺英格蘭同威爾斯，可以用 GOV.UK 搵圖書館服務。如果係退貨，就問舖頭有冇唔使列印嘅方法。",
+          "a_html": "問下附近圖書館有冇列印服務同收幾多錢。喺英格蘭同威爾斯，可以<a href=\"https://www.gov.uk/local-library-services\">用 GOV.UK 搵圖書館服務</a>。如果係退貨，就問舖頭有冇唔使列印嘅方法。"
+        },
+        {
+          "q": "顯示已傳送，但印唔到嘢出嚟？",
+          "a": "睇下打印機有冇缺紙、缺墨或者塞紙訊息。跟住取消卡住嘅工作，重新開打印機，再試印一頁。"
+        },
+        {
+          "q": "無端端收到退貨標籤，應唔應該印？",
+          "a": "查清楚先。自己打開商店 app 或者網站，睇下係咪真係有退貨。呢篇文教你認出假電郵。",
+          "a_html": "查清楚先。自己打開商店 app 或者網站，睇下係咪真係有退貨。呢篇文教你<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">認出假電郵</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "英國退貨：壞貨同改變主意，退款權利點分？"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/ai-and-tech/screenshot-to-checklist-with-chatgpt/",
+          "label": "用 ChatGPT 將通告相片變成清單"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "id": "child-screen-time-family-device-plan",
+  "category": "ai-and-tech",
+  "slug": "child-screen-time-family-device-plan",
+  "intent": "How to set screen time limits on a child's phone",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Limit games without blocking homework. Set up Apple Screen Time or Google Family Link, avoid the two-device trap and copy a simple family agreement.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "child-screen-time-family-s1",
+      "title": "Get started with Family Link",
+      "url": "https://support.google.com/families/answer/7101025?hl=en-GB",
+      "authority": "Google For Families Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-screen-time-family-s2",
+      "title": "Set up Screen Time Schedules and Time Allowances on your kid's device",
+      "url": "https://support.apple.com/en-gb/guide/child-safety/azgjjn208bw9/web",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-screen-time-family-s3",
+      "title": "Choose apps and people to always allow on your child's device",
+      "url": "https://support.apple.com/en-gb/guide/child-safety/j103x81xtz4g/web",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-screen-time-family-s4",
+      "title": "How to create a Screen Time passcode on an iPhone or iPad",
+      "url": "https://support.apple.com/en-gb/126533",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-screen-time-family-s5",
+      "title": "Approve your child's purchases, downloads, and Screen Time requests",
+      "url": "https://support.apple.com/en-gb/guide/child-safety/dq4vly6fq1je/web",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-screen-time-family-s6",
+      "title": "Set a schedule on your child's device",
+      "url": "https://support.google.com/families/answer/15938652?hl=en-GB",
+      "authority": "Google For Families Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-screen-time-family-s7",
+      "title": "Manage your child's screen time",
+      "url": "https://support.google.com/families/answer/7103340?hl=en-GB",
+      "authority": "Google For Families Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-screen-time-family-s8",
+      "title": "Use Screen Time to manage your child's iPhone or iPad",
+      "url": "https://support.apple.com/en-gb/108806",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-screen-time-family-s9",
+      "title": "Set app time limits on your child's device",
+      "url": "https://support.google.com/families/answer/15957417?hl=en-GB",
+      "authority": "Google For Families Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to set screen time limits on a child's phone",
+      "description": "Limit games without blocking homework. Set up Apple Screen Time or Google Family Link, avoid the two-device trap and copy a simple family agreement.",
+      "h1": "How to set screen time limits on a child's phone",
+      "lead": "Use Apple's Screen Time for an iPhone or iPad, and Google's Family Link for an Android phone or Chromebook. Limit games and entertainment rather than the whole device, keep school apps and family calls open, and set a bedtime cut-off. Then test it on your child's own device before the first school night.",
+      "body_html": "<h2>Which app do I need for my child's device?</h2><p>It depends on the child's device, not yours.</p><table><thead><tr><th>Your child uses</th><th>Use this</th><th>Good to know</th></tr></thead><tbody><tr><td>iPhone or iPad</td><td>Screen Time, in Settings</td><td>Your child needs their own Child Account in your Family Sharing group</td></tr><tr><td>Android phone or tablet</td><td>Google Family Link</td><td>You can run the parent app on an iPhone</td></tr><tr><td>Chromebook</td><td>Google Family Link</td><td>School-run Google accounts can't be managed this way</td></tr><tr><td>Games console or Windows PC</td><td>Its own parental controls</td><td>Family Link and Screen Time won't cover it</td></tr></tbody></table><p>Google is clear that Family Link <a href=\"https://support.google.com/families/answer/7101025?hl=en-GB\">can't supervise iPhones, iPads</a> or ordinary computers. If your child has a mix of devices, you'll need more than one tool.</p><h2>Agree the rules before you touch the settings</h2><p>One daily limit sounds simple, but it can cut off homework. Split the day into four instead:</p><ul><li><strong>Homework:</strong> school apps stay available</li><li><strong>Fun:</strong> games and videos have a time budget</li><li><strong>Contact:</strong> your child can always reach you</li><li><strong>Sleep:</strong> the device goes quiet at a set time</li></ul><p>Tell your child what you're setting and why. Secret rules tend to turn into arguments.</p><h2>How do I limit screen time on an iPhone or iPad?</h2><p>These steps are for iOS 27. To use the new controls, <a href=\"https://support.apple.com/en-gb/guide/child-safety/azgjjn208bw9/web\">every device in the family</a> needs version 27 or later. If one can't update, you can carry on with the older Screen Time.</p><ol><li>On your own iPhone, open Settings, tap Family, then your child's name.</li><li>Tap Screen Time and follow the set-up steps.</li><li>Tap Time Allowances and set daily time for Games, Entertainment and Social Media.</li><li>Tap Screen Time Schedule, turn on Schedule and add time windows for school days and weekends.</li><li>Tap <a href=\"https://support.apple.com/en-gb/guide/child-safety/j103x81xtz4g/web\">Always Allowed</a> and add the school apps. Phone, Messages, FaceTime and Maps are there by default.</li><li>Tap Passcode &amp; Management, then Lock Screen Time Settings, and set a <a href=\"https://support.apple.com/en-gb/126533\">four-digit Screen Time passcode</a>. Don't use the code that unlocks your child's phone.</li></ol><p>Your child can ask for more time when they reach a limit. The request comes to you in Messages, and you can <a href=\"https://support.apple.com/en-gb/guide/child-safety/dq4vly6fq1je/web\">approve 15 minutes, an hour or all day</a>.</p><h2>How do I limit screen time on Android or a Chromebook?</h2><ol><li>Open Family Link on your phone and select your child.</li><li>Tap Screen time, then Time limits, then App limits. Choose a game and tap Set limit. Each limit is for one app, so split your total if there are several games.</li><li>For homework apps on an Android device, choose Unlimited time. They won't count towards the daily limit.</li><li>If you want a cap on the whole device as well, go back to Time limits, turn on Daily limit and open Weekly schedule.</li><li>For bedtime, go to Screen time, Schedules and turn on <a href=\"https://support.google.com/families/answer/15938652?hl=en-GB\">Downtime</a>. School time is on the same page.</li></ol><p>Need a one-off extension? Tap <a href=\"https://support.google.com/families/answer/7103340?hl=en-GB\">Bonus time</a> under the device name. It adds time for that day and leaves the normal limits alone.</p><p>When an Android phone is locked, your child can still answer calls and make emergency calls if it has a calling plan. For texting during Downtime, their messages app must be set to Unlimited time.</p><h2>The two-device trap (fictional example)</h2><p>A family wants 45 minutes of games a day, Monday to Thursday. Their child has an Android phone and a Chromebook, which is also for homework.</p><p>They set a 45-minute daily limit. But Google applies the daily limit <a href=\"https://support.google.com/families/answer/7103340?hl=en-GB\">to each device separately</a>:</p><table><thead><tr><th></th><th>Phone</th><th>Chromebook</th><th>Total a day</th><th>Monday to Thursday</th></tr></thead><tbody><tr><td>What they wanted</td><td>45 min</td><td>Homework only</td><td>45 min</td><td>3 hours</td></tr><tr><td>What they got</td><td>45 min</td><td>45 min</td><td>90 min</td><td>6 hours</td></tr></tbody></table><p>Worse, homework used up the Chromebook's 45 minutes. Google only supports Unlimited time on Android 7 and later, so they couldn't rely on it to protect school apps there.</p><p>Their fix: they turn Daily limit off and use app limits instead. Their child plays two games, so one gets 25 minutes and the other 20, which makes 45. Both games stay on the phone and are deleted from the Chromebook. They don't use Block for that, because <a href=\"https://support.google.com/families/answer/7101025?hl=en-GB\">blocking an app blocks it on all the child's devices</a>. Downtime handles bedtime. App limits don't cover games played on websites, so they agree a rule for those. On film night they use Bonus time instead of changing the schedule.</p><p>The 45 minutes is only an example. Pick what suits your child's age, sleep and schoolwork.</p><h2>Test it for five minutes</h2><p>Do this in the afternoon, not at bedtime:</p><ol class=\"checklist\"><li>A school app opens while games are blocked</li><li>A blocked game really is blocked</li><li>Your child can show you how to ask for more time</li><li>Your child can still call you</li><li>You can unlock the device yourself</li><li>Any test rule is removed afterwards</li></ol><p>Never dial emergency services as a test.</p><h2>Family screen agreement to copy</h2><blockquote><p>Homework comes first, on: ______<br>Games and videos: ______ minutes on school days, ______ at weekends<br>Screens off at: ______ and devices charge in: ______<br>If I need more time for school, I'll ask by: ______<br>If something online upsets me or a stranger contacts me, I'll tell: ______ and I won't be in trouble<br>We'll look at this again on: ______</p></blockquote><p>Clubs, exams and trips will change the plan, so put them in <a href=\"/education/topics/ai-and-tech/shared-family-calendar-conflict-check/\">a shared family calendar</a>. If your child is about to move up to secondary school, our <a href=\"/education/topics/school-and-family/secondary-school-transition-year-seven/\">Year 7 checklist</a> helps with the rest of the new routine.</p>",
+      "faqs": [
+        {
+          "q": "Can I control my child's Android phone from my iPhone?",
+          "a": "Yes. The Family Link parent app works on iPhone and iPad with iOS 16 or later. Your child's own device needs to be a supported Android device or Chromebook."
+        },
+        {
+          "q": "Does one daily limit cover all my child's devices?",
+          "a": "Not with Family Link. A two-hour daily limit gives two hours on each device. Use app limits and keep games on one device only."
+        },
+        {
+          "q": "What happens when my child turns 13?",
+          "a": "On Google, 13 is the usual age, though some countries set a different one. After that, you or your child can stop supervision, but your child needs your approval to do it until they're 18. Talk about it before the birthday, not after."
+        },
+        {
+          "q": "Should I share my own account or password with my child?",
+          "a": "No. Apple says a child should have their own account, and sharing yours also opens up your messages, photos and payments. Keep your passcodes in a password manager.",
+          "a_html": "No. Apple says a child should have their own account, and sharing yours also opens up your messages, photos and payments. Keep your passcodes in <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">a password manager</a>."
+        },
+        {
+          "q": "Are parental controls enough to keep my child safe online?",
+          "a": "No. They help, but they can't cover every app or conversation. Talk about strangers, private photos and money, and look at examples of scam messages together.",
+          "a_html": "No. They help, but they can't cover every app or conversation. Talk about strangers, private photos and money, and look at <a href=\"/education/topics/ai-and-tech/spot-scams/\">examples of scam messages</a> together."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "How to set up a shared family calendar (and avoid clashes)"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/school-and-family/secondary-school-transition-year-seven/",
+          "label": "Starting Year 7: a four-week checklist for parents"
+        }
+      ]
+    },
+    "zh": {
+      "title": "點限制小朋友手機使用時間？iPhone 同 Android 設定",
+      "description": "限制打機但唔阻做功課：Apple 螢幕使用時間同 Google Family Link 逐步設定，避開兩部機雙倍時間嘅陷阱，附家庭約定範本。",
+      "h1": "點限制小朋友手機使用時間？iPhone 同 Android 設定",
+      "lead": "小朋友用 iPhone 或 iPad，就用 Apple 嘅「螢幕使用時間」（Screen Time）；用 Android 手機或 Chromebook，就用 Google 嘅 Family Link。限制遊戲同娛樂，留返學校 app 同屋企電話，再設定瞓覺時間，最後喺小朋友部機試一次。",
+      "body_html": "<h2>小朋友部機應該用邊個 app？</h2><p>要睇小朋友用咩機，唔係睇你用咩機。</p><table><thead><tr><th>小朋友用</th><th>你要用</th><th>留意</th></tr></thead><tbody><tr><td>iPhone 或 iPad</td><td>設定入面嘅 Screen Time</td><td>小朋友要有自己嘅兒童帳戶（Child Account），並加入你嘅「家人共享」群組</td></tr><tr><td>Android 手機或平板</td><td>Google Family Link</td><td>家長版 app 可以裝喺 iPhone</td></tr><tr><td>Chromebook</td><td>Google Family Link</td><td>學校管理嘅 Google 帳戶用唔到</td></tr><tr><td>遊戲機或 Windows 電腦</td><td>佢自己嘅家長控制</td><td>Family Link 同 Screen Time 都管唔到</td></tr></tbody></table><p>Google 講明 Family Link <a href=\"https://support.google.com/families/answer/7101025?hl=en-GB\">管唔到 iPhone、iPad</a> 同一般電腦。小朋友有幾款機，就要用多過一個工具。</p><h2>未㩒設定，先傾好規矩</h2><p>一個每日上限聽落簡單，但可能連功課都做唔到。不如將一日分做四部分：</p><ul><li><strong>功課：</strong> 學校 app 一直用得</li><li><strong>娛樂：</strong> 遊戲同影片有時間上限</li><li><strong>聯絡：</strong> 小朋友隨時搵到你</li><li><strong>瞓覺：</strong> 到指定時間就停機</li></ul><p>講清楚你設定咗啲乜同點解。靜雞雞落規矩，好易變成嗌交。</p><h2>iPhone 或 iPad 點樣限制使用時間？</h2><p>以下係 iOS 27 嘅步驟。要用新版控制，<a href=\"https://support.apple.com/en-gb/guide/child-safety/azgjjn208bw9/web\">全家嘅裝置</a>都要更新到版本 27 或以上。有部機更新唔到，都可以繼續用舊版 Screen Time。</p><ol><li>喺你自己部 iPhone 打開「設定」，撳 Family（家庭），再揀小朋友個名。</li><li>撳 Screen Time，跟畫面完成設定。</li><li>撳 Time Allowances（時間額度），設定遊戲、娛樂同社交媒體每日用幾耐。</li><li>撳 Screen Time Schedule（使用時間表），開啟 Schedule，分開加返學日同週末嘅時段。</li><li>撳 <a href=\"https://support.apple.com/en-gb/guide/child-safety/j103x81xtz4g/web\">Always Allowed</a>（永遠允許），加入學校 app。電話、訊息、FaceTime 同地圖預設已經喺度。</li><li>撳 Passcode &amp; Management，再撳 Lock Screen Time Settings，設定<a href=\"https://support.apple.com/en-gb/126533\">四位數字嘅 Screen Time 密碼</a>。唔好同小朋友解鎖手機嘅密碼一樣。</li></ol><p>小朋友用夠時間，可以申請加時。你會喺「訊息」收到要求，可以<a href=\"https://support.apple.com/en-gb/guide/child-safety/dq4vly6fq1je/web\">批准 15 分鐘、一個鐘或者全日</a>。</p><h2>Android 或 Chromebook 點樣限制？</h2><ol><li>喺你手機打開 Family Link，揀小朋友。</li><li>撳 Screen time、Time limits，再入 App limits。揀個遊戲，撳 Set limit（設定上限）。每個上限只計一個 app，有幾隻遊戲就要將總時間分開。</li><li>Android 裝置上做功課用嘅 app，就揀 Unlimited time（無限時間），唔會計入每日上限。</li><li>想成部機都有上限，就返去 Time limits，開啟 Daily limit，再入 Weekly schedule 逐日設定。</li><li>瞓覺時間就入 Screen time、Schedules，開啟 <a href=\"https://support.google.com/families/answer/15938652?hl=en-GB\">Downtime</a>（休息時間）。School time（上學時間）都喺同一頁。</li></ol><p>想破例加一次時間？喺裝置名下面撳 <a href=\"https://support.google.com/families/answer/7103340?hl=en-GB\">Bonus time</a>（額外時間）。只係加當日，平時嘅上限唔使改。</p><p>Android 手機鎖咗之後，如果有通話計劃，小朋友仍然接到電話同打到緊急電話。想喺 Downtime 傳訊息，就要將佢個訊息 app 設做 Unlimited time。</p><h2>兩部機嘅陷阱（虛構例子）</h2><p>有家人想小朋友星期一至四，每日打 45 分鐘機。小朋友有部 Android 手機，仲有部 Chromebook，而 Chromebook 要用嚟做功課。</p><p>佢哋設咗每日上限 45 分鐘。但 Google 嘅每日上限係<a href=\"https://support.google.com/families/answer/7103340?hl=en-GB\">逐部機獨立計</a>：</p><table><thead><tr><th></th><th>手機</th><th>Chromebook</th><th>一日合共</th><th>星期一至四</th></tr></thead><tbody><tr><td>原本想要</td><td>45 分鐘</td><td>淨係做功課</td><td>45 分鐘</td><td>3 小時</td></tr><tr><td>實際結果</td><td>45 分鐘</td><td>45 分鐘</td><td>90 分鐘</td><td>6 小時</td></tr></tbody></table><p>更麻煩嘅係，做功課用晒 Chromebook 嗰 45 分鐘。Google 嘅 Unlimited time 只支援 Android 7 或以上，所以唔可以指望佢喺 Chromebook 保住學校 app。</p><p>解決方法：熄咗 Daily limit，改用 app 上限。小朋友玩兩隻遊戲，一隻 25 分鐘，另一隻 20 分鐘，加埋 45 分鐘。兩隻遊戲都只留喺手機，喺 Chromebook 就刪除。佢哋冇用封鎖，因為<a href=\"https://support.google.com/families/answer/7101025?hl=en-GB\">封鎖一個 app，小朋友所有裝置都會一齊封</a>。瞓覺時間就交畀 Downtime。App 上限管唔到網頁遊戲，所以要另外講好規矩。睇電影嗰晚用 Bonus time，唔使改時間表。</p><p>45 分鐘只係例子，要按小朋友年紀、睡眠同功課調整。</p><h2>用五分鐘試一次</h2><p>揀下晝試，唔好等到瞓覺前：</p><ol class=\"checklist\"><li>遊戲封鎖期間，學校 app 仍然開到</li><li>應該封鎖嘅遊戲真係開唔到</li><li>小朋友識得示範點申請加時</li><li>小朋友仍然打到電話畀你</li><li>你自己解鎖到部機</li><li>試完已經刪走測試用嘅規則</li></ol><p>千祈唔好打緊急電話嚟測試。</p><h2>可以抄低嘅家庭約定</h2><blockquote><p>先做功課，用邊部機：______<br>遊戲同影片：返學日 ______ 分鐘，週末 ______ 分鐘<br>幾點熄機：______，部機喺邊度充電：______<br>功課要用耐啲，我會點樣問：______<br>網上見到唔舒服嘅嘢，或者有陌生人搵我，我會話畀邊個知：______，而且唔會畀人鬧<br>幾時再傾過：______</p></blockquote><p>興趣班、考試同旅行都會令安排有變，可以放入<a href=\"/education/zh/topics/ai-and-tech/shared-family-calendar-conflict-check/\">家庭共用行事曆</a>。小朋友就快升中學，可以睇<a href=\"/education/zh/topics/school-and-family/secondary-school-transition-year-seven/\">升 Year 7 清單</a>，準備埋其他新習慣。</p>",
+      "faqs": [
+        {
+          "q": "我用 iPhone，管唔管到小朋友部 Android？",
+          "a": "管到。Family Link 家長版 app 支援 iOS 16 或以上嘅 iPhone 同 iPad。小朋友部機就要係支援嘅 Android 裝置或者 Chromebook。"
+        },
+        {
+          "q": "一個每日上限係咪包晒所有裝置？",
+          "a": "Family Link 唔係。設兩小時，即係每部機各有兩小時。可以改用 app 上限，再只留一部機打機。"
+        },
+        {
+          "q": "小朋友滿 13 歲會點？",
+          "a": "Google 一般以 13 歲為界，有啲國家會唔同。之後你或者小朋友都可以停止監管，但小朋友 18 歲之前要你批准先停到。最好生日之前就傾定。"
+        },
+        {
+          "q": "可唔可以畀小朋友用我個帳戶或密碼？",
+          "a": "唔好。Apple 話小朋友應該有自己嘅帳戶。共用你個帳戶，仲會畀佢見到你嘅訊息、相片同付款資料。啲密碼可以存喺密碼管理工具。",
+          "a_html": "唔好。Apple 話小朋友應該有自己嘅帳戶。共用你個帳戶，仲會畀佢見到你嘅訊息、相片同付款資料。啲密碼可以存喺<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">密碼管理工具</a>。"
+        },
+        {
+          "q": "開咗家長控制，上網係咪就安全？",
+          "a": "唔係。佢幫到手，但管唔到每個 app 同每段對話。要同小朋友傾陌生人、私人相片同金錢，亦可以一齊睇詐騙訊息例子。",
+          "a_html": "唔係。佢幫到手，但管唔到每個 app 同每段對話。要同小朋友傾陌生人、私人相片同金錢，亦可以一齊睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">詐騙訊息例子</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "點樣整一個私人家庭共用行事曆？唔再撞期、唔再漏接放學"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/school-and-family/secondary-school-transition-year-seven/",
+          "label": "升中 Year 7：家長四星期準備清單"
+        }
+      ]
+    }
+  }
+}

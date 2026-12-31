@@ -1,0 +1,230 @@
+{
+  "id": "child-benefit-claim-high-income-charge",
+  "category": "settling-in-the-uk",
+  "slug": "child-benefit-claim-high-income-charge",
+  "intent": "Child Benefit: who should claim if you earn over £60k?",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "See what Child Benefit pays in 2026/27, which parent should claim, and how much goes back in tax once one of you earns over £60,000, with worked sums.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "child-benefit-claim-high-s1",
+      "title": "Child Benefit: Who can get Child Benefit",
+      "url": "https://www.gov.uk/child-benefit/eligibility",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s2",
+      "title": "Child Benefit if you move to the UK",
+      "url": "https://www.gov.uk/child-benefit-move-to-uk",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s3",
+      "title": "Public funds",
+      "url": "https://www.gov.uk/government/publications/public-funds--2/public-funds",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s4",
+      "title": "Find an immigration adviser",
+      "url": "https://www.gov.uk/find-an-immigration-adviser",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s5",
+      "title": "Child Benefit: How it works",
+      "url": "https://www.gov.uk/child-benefit",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s6",
+      "title": "Child Benefit, Guardian's Allowance and tax credits: rates and allowances",
+      "url": "https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s7",
+      "title": "Child Benefit: Make a change to your claim",
+      "url": "https://www.gov.uk/child-benefit/make-a-change-to-your-claim",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s8",
+      "title": "High Income Child Benefit Charge: Overview",
+      "url": "https://www.gov.uk/child-benefit-tax-charge",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s9",
+      "title": "Personal Allowances: adjusted net income",
+      "url": "https://www.gov.uk/guidance/adjusted-net-income",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s10",
+      "title": "Child Benefit tax calculator",
+      "url": "https://www.gov.uk/child-benefit-tax-calculator",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s11",
+      "title": "Child Benefit: Make a claim",
+      "url": "https://www.gov.uk/child-benefit/how-to-claim",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s12",
+      "title": "High Income Child Benefit Charge: Pay the tax charge through PAYE",
+      "url": "https://www.gov.uk/child-benefit-tax-charge/pay-tax-charge-paye",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s13",
+      "title": "High Income Child Benefit Charge: Pay the tax charge through Self Assessment",
+      "url": "https://www.gov.uk/child-benefit-tax-charge/pay-tax-charge-self-assessment",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "child-benefit-claim-high-s14",
+      "title": "Child Benefit: What you'll get",
+      "url": "https://www.gov.uk/child-benefit/what-youll-get",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Child Benefit: who should claim if you earn over £60k? | Jaemi",
+      "description": "See what Child Benefit pays in 2026/27, which parent should claim, and how much goes back in tax once one of you earns over £60,000, with worked sums.",
+      "h1": "Child Benefit: who should claim if you earn over £60k?",
+      "lead": "If one of you isn't working or earns very little, that parent should usually claim, because they get National Insurance credits towards their State Pension. The £60,000 limit looks at each person's income, not your joint total. Between £60,000 and £80,000 you pay some of the money back in tax. Above £80,000 you pay back all of it.",
+      "body_html": "<h2>Who can claim Child Benefit?</h2><p>You can normally claim if you live in the UK and you're <a href=\"https://www.gov.uk/child-benefit/eligibility\">responsible for a child under 16</a>, or under 20 if they stay in approved education or training. There's no limit on the number of children, but only one person can claim for each child.</p><p>Moved here from abroad? You also need the UK to be your main home and to have <a href=\"https://www.gov.uk/child-benefit-move-to-uk\">the right to reside</a>. Pre-settled status comes with extra conditions.</p><p>Look at your immigration permission before you apply. If it says \"no recourse to public funds\", you usually can't claim, even if your child was born here or you pay UK tax. <a href=\"https://www.gov.uk/government/publications/public-funds--2/public-funds\">Child Benefit counts as public funds</a>. A few nationalities are exempt, so if you're not sure, ask a <a href=\"https://www.gov.uk/find-an-immigration-adviser\">registered immigration adviser</a> first. Claiming and turning the money down is still a claim.</p><h2>How much is Child Benefit in 2026/27?</h2><p>It's usually <a href=\"https://www.gov.uk/child-benefit\">paid every four weeks</a>, not once a month. HMRC has also published <a href=\"https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance\">provisional rates for April 2027</a>.</p><table><thead><tr><th>Weekly amount</th><th>2026/27</th><th>2027/28 (provisional)</th></tr></thead><tbody><tr><td>Eldest or only child</td><td>£27.05</td><td>£28.00</td></tr><tr><td>Each other child</td><td>£17.90</td><td>£18.55</td></tr><tr><td>Two children, per week</td><td>£44.95</td><td>£46.55</td></tr><tr><td>Two children, every four weeks</td><td>£179.80</td><td>£186.20</td></tr></tbody></table><p>Over 52 weeks at the 2026/27 rates, two children bring in £44.95 × 52 = £2,337.40.</p><h2>Which parent should claim?</h2><p>Think pension first, bank account second. Whoever claims for a child under 12 <a href=\"https://www.gov.uk/child-benefit\">gets National Insurance credits automatically</a>. They fill gaps if you're not working or you earn too little to pay National Insurance.</p><table><thead><tr><th>Your situation</th><th>Who usually gains more by claiming</th></tr></thead><tbody><tr><td>One works, one is at home with the children</td><td>The parent at home</td></tr><tr><td>One earns too little to pay National Insurance</td><td>The lower earner</td></tr><tr><td>Both already pay National Insurance all year</td><td>Either of you</td></tr></tbody></table><p>Picked the wrong person already? The current claimant <a href=\"https://www.gov.uk/child-benefit/make-a-change-to-your-claim\">contacts the Child Benefit Office</a>, then the other parent makes a new claim. If the credits went to the wrong partner, ask about transferring them. If you have a National Insurance number, keep it handy when you claim. If you don't, here's <a href=\"/education/topics/settling-in-the-uk/apply-national-insurance-number/\">how to apply for your first one</a>.</p><h2>How much do you pay back over £60,000?</h2><p>The High Income Child Benefit Charge is <a href=\"https://www.gov.uk/child-benefit-tax-charge\">1% of your Child Benefit for every £200</a> of income over £60,000. If you're both over, the higher earner pays it, even if the other one gets the money.</p><p>Here's what a full year for two children (£2,337.40) looks like. The pounds are rounded.</p><table><thead><tr><th>Higher earner's adjusted net income</th><th>Charge</th><th>You pay back</th><th>You keep</th></tr></thead><tbody><tr><td>£60,000 or less</td><td>0%</td><td>£0</td><td>£2,337</td></tr><tr><td>£65,000</td><td>25%</td><td>£584</td><td>£1,753</td></tr><tr><td>£70,000</td><td>50%</td><td>£1,169</td><td>£1,169</td></tr><tr><td>£75,000</td><td>75%</td><td>£1,753</td><td>£584</td></tr><tr><td>£80,000 or more</td><td>100%</td><td>£2,337</td><td>£0</td></tr></tbody></table><p>So two parents on £45,000 each pay nothing back, even though they bring in £90,000 together.</p><p>The income that counts is your <a href=\"https://www.gov.uk/guidance/adjusted-net-income\">\"adjusted net income\"</a>, not your take-home pay. It includes work benefits, savings interest and dividends. It leaves out Gift Aid donations and pension contributions.</p><blockquote><p>Example (fictional): Robin has £70,000 of taxable income and pays £4,000 into a personal pension, where the provider adds basic-rate tax relief. HMRC takes off £4,000 × 1.25 = £5,000. Robin's adjusted net income is £65,000, so the charge drops from 50% to 25%.</p></blockquote><p>Workplace pensions are taken in different ways, so look at <a href=\"/education/topics/settling-in-the-uk/check-workplace-pension-payslip/\">the pension deduction on your payslip</a> before you do this sum. Then put your real dates and income into the <a href=\"https://www.gov.uk/child-benefit-tax-calculator\">official calculator</a>.</p><h2>Should you claim if you earn over £80,000?</h2><p>If you're eligible, it's still worth making the claim and <a href=\"https://www.gov.uk/child-benefit-tax-charge\">opting out of the payments</a>. You get no cash and no tax charge, but you keep the National Insurance credits, and your child gets a National Insurance number automatically shortly before turning 16.</p><p>Opting out isn't backdated. You still owe the charge on any payments made before they stopped.</p><h2>How do you claim Child Benefit?</h2><ol><li>Register the birth. You can <a href=\"https://www.gov.uk/child-benefit/how-to-claim\">claim 48 hours later</a>, or as soon as a child comes to live with you.</li><li>Decide which parent claims, and whether you want the payments.</li><li>Get your bank details, both parents' National Insurance numbers and the birth or adoption certificate if you have it.</li><li>Claim online, by post or by phone. If the birth was registered outside the UK, you'll need to post the original certificate and the child's passport or travel document.</li><li>Don't wait for missing papers. Claims are only backdated up to three months, so a claim made when your baby is six months old loses about three months of money.</li></ol><h2>How do you pay the charge, and by when?</h2><p>You can have it <a href=\"https://www.gov.uk/child-benefit-tax-charge/pay-tax-charge-paye\">taken through your wages (PAYE)</a> if you don't need a tax return for another reason and you sign up in time. Otherwise it goes on a <a href=\"https://www.gov.uk/child-benefit-tax-charge/pay-tax-charge-self-assessment\">Self Assessment tax return</a>.</p><table><thead><tr><th>Tax year you owe for</th><th>Last day to use PAYE</th></tr></thead><tbody><tr><td>2025/26</td><td>31 January 2027</td></tr><tr><td>2026/27</td><td>31 January 2028</td></tr></tbody></table><p>New to Self Assessment? Tell HMRC by 5 October after the tax year ends. If you choose PAYE, your tax code changes, so check <a href=\"/education/topics/settling-in-the-uk/check-payslip-tax-code/\">the code on your next payslip</a>.</p><p>Run through this every April, and whenever someone's pay or address changes:</p><ol class=\"checklist\"><li>We've estimated each person's adjusted net income</li><li>The right parent is the claimant</li><li>We've decided to take the money or opt out</li><li>We've told HMRC if a partner moved in or out, or a child left education</li></ol>",
+      "faqs": [
+        {
+          "q": "Is the £60,000 limit for one person or the household?",
+          "a": "One person. HMRC looks at each partner's adjusted net income separately and never adds the two together."
+        },
+        {
+          "q": "Do we pay the charge if we're not married?",
+          "a": "Yes, if you live together as a couple. The charge covers the period from when you move in together until you separate for good or the payments stop."
+        },
+        {
+          "q": "Can we both claim if we have two children?",
+          "a": "You can each claim for a different child. But if you live together, only one of you gets the higher eldest-child rate, so you don't gain anything extra.",
+          "a_html": "You can each claim for a different child. But if you live together, <a href=\"https://www.gov.uk/child-benefit/what-youll-get\">only one of you gets the higher eldest-child rate</a>, so you don't gain anything extra."
+        },
+        {
+          "q": "Can I start the payments again after opting out?",
+          "a": "Yes. If you still qualify you can restart them at any time, for example after a pay cut.",
+          "a_html": "Yes. If you still qualify you can <a href=\"https://www.gov.uk/child-benefit/make-a-change-to-your-claim\">restart them at any time</a>, for example after a pay cut."
+        },
+        {
+          "q": "Is Child Benefit the same as help with nursery fees?",
+          "a": "No, they're separate, and you can get both if you qualify. In England, start with funded childcare hours.",
+          "a_html": "No, they're separate, and you can get both if you qualify. In England, start with <a href=\"/education/topics/school-and-family/childcare-funded-hours-nursery-invoice/\">funded childcare hours</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/childcare-funded-hours-nursery-invoice/",
+          "label": "Funded childcare: codes, deadlines and costs"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-payslip-tax-code/",
+          "label": "First UK payslip: check your PAYE tax code"
+        },
+        {
+          "path": "topics/settling-in-the-uk/apply-national-insurance-number/",
+          "label": "Apply for your first National Insurance number"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-workplace-pension-payslip/",
+          "label": "Workplace pension on your payslip: how to check the deduction"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Child Benefit 點申請？年薪過 £60,000 要交幾多稅？",
+      "description": "Child Benefit 2026/27 有幾多錢、應該由爸爸定媽媽申請、其中一個收入過 £60,000 要交返幾多稅，連計算例子、申請步驟同交稅限期一次睇清。",
+      "h1": "Child Benefit 點申請？年薪過 £60,000 要交幾多稅？",
+      "lead": "如果你哋其中一個冇返工或者人工好低，通常由嗰個申請比較好，因為可以攞到 National Insurance credits，幫手儲 State Pension 年資。£60,000 條線係睇每個人自己嘅收入，唔係夫婦加埋。收入喺 £60,000 至 £80,000 之間，要用稅交返一部分；過咗 £80,000，就要全數交返。",
+      "body_html": "<h2>邊個可以申請 Child Benefit？</h2><p>一般嚟講，你住喺英國，又<a href=\"https://www.gov.uk/child-benefit/eligibility\">負責照顧 16 歲以下嘅小朋友</a>，就可以申請；如果佢繼續讀認可課程或者培訓，可以去到 20 歲之前。小朋友數目冇上限，但每個小朋友只可以由一個人申請。</p><p>由外地搬嚟？你仲要以英國做主要居所，同埋有<a href=\"https://www.gov.uk/child-benefit-move-to-uk\">居留權利 right to reside</a>。Pre-settled status 仲有額外條件。</p><p>申請之前，睇清楚你嘅簽證條件。如果寫明 no recourse to public funds（不可領取公帑），通常都申請唔到，就算小朋友喺英國出世、你有交英國稅都一樣，因為<a href=\"https://www.gov.uk/government/publications/public-funds--2/public-funds\">Child Benefit 屬於公帑</a>。有少數國籍例外，唔肯定就先問<a href=\"https://www.gov.uk/find-an-immigration-adviser\">註冊移民顧問</a>。申請咗但揀唔收錢，都一樣係申請。</p><h2>2026/27 年度有幾多錢？</h2><p>通常<a href=\"https://www.gov.uk/child-benefit\">每四個星期出一次</a>，唔係每個月。HMRC 亦都公布咗 <a href=\"https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance\">2027 年 4 月嘅暫定金額</a>。</p><table><thead><tr><th>每星期金額</th><th>2026/27</th><th>2027/28（暫定）</th></tr></thead><tbody><tr><td>最大或者唯一嘅小朋友</td><td>£27.05</td><td>£28.00</td></tr><tr><td>其他每個小朋友</td><td>£17.90</td><td>£18.55</td></tr><tr><td>兩個小朋友，每星期</td><td>£44.95</td><td>£46.55</td></tr><tr><td>兩個小朋友，每四星期</td><td>£179.80</td><td>£186.20</td></tr></tbody></table><p>用 2026/27 金額計 52 個星期，兩個小朋友就係 £44.95 × 52 = £2,337.40。</p><h2>應該由爸爸定媽媽申請？</h2><p>先諗退休金，再諗入邊個戶口。幫 12 歲以下小朋友申請嗰位，會<a href=\"https://www.gov.uk/child-benefit\">自動攞到 National Insurance credits</a>（國民保險年資）。如果你冇返工，或者人工低到唔使交 National Insurance，呢啲 credits 可以幫你補返空白期。</p><table><thead><tr><th>你哋嘅情況</th><th>通常邊個申請着數啲</th></tr></thead><tbody><tr><td>一個返工，一個喺屋企湊仔女</td><td>喺屋企嗰個</td></tr><tr><td>其中一個人工低到唔使交 National Insurance</td><td>人工低嗰個</td></tr><tr><td>兩個全年都有交 National Insurance</td><td>邊個都得</td></tr></tbody></table><p>揀錯咗人？由而家嘅申請人<a href=\"https://www.gov.uk/child-benefit/make-a-change-to-your-claim\">聯絡 Child Benefit Office</a>，之後另一位再交新申請。如果 credits 去咗錯嗰位度，可以問埋點樣轉。有 National Insurance number 就要準備定，未有嘅話睇<a href=\"/education/zh/topics/settling-in-the-uk/apply-national-insurance-number/\">第一次點申請</a>。</p><h2>收入過 £60,000 要交返幾多？</h2><p>呢筆稅叫 High Income Child Benefit Charge：收入過咗 £60,000 之後，<a href=\"https://www.gov.uk/child-benefit-tax-charge\">每多 £200，就要交返 Child Benefit 嘅 1%</a>。如果兩個都過線，由收入高嗰個交，就算錢係入另一位戶口都一樣。</p><p>以下用兩個小朋友收足一年（£2,337.40）計，金額四捨五入到整數。</p><table><thead><tr><th>收入較高嗰位嘅 adjusted net income</th><th>比例</th><th>要交返</th><th>自己留到</th></tr></thead><tbody><tr><td>£60,000 或以下</td><td>0%</td><td>£0</td><td>£2,337</td></tr><tr><td>£65,000</td><td>25%</td><td>£584</td><td>£1,753</td></tr><tr><td>£70,000</td><td>50%</td><td>£1,169</td><td>£1,169</td></tr><tr><td>£75,000</td><td>75%</td><td>£1,753</td><td>£584</td></tr><tr><td>£80,000 或以上</td><td>100%</td><td>£2,337</td><td>£0</td></tr></tbody></table><p>所以兩個人各自賺 £45,000，加埋有 £90,000，都係一毫子都唔使交返。</p><p>計嘅係 <a href=\"https://www.gov.uk/guidance/adjusted-net-income\">\"adjusted net income\"</a>（調整後淨收入），唔係你實際袋到幾多。公司福利、存款利息同股息都要計入去；Gift Aid 捐款同退休金供款就可以減走。</p><blockquote><p>例子（虛構）：Robin 應課稅收入係 £70,000，自己供咗 £4,000 入私人退休金，供應商會幫手加返基本稅率嘅退稅。HMRC 會減 £4,000 × 1.25 = £5,000，所以 Robin 嘅 adjusted net income 係 £65,000，要交返嘅比例由 50% 跌到 25%。</p></blockquote><p>公司退休金有幾種扣法，計之前先<a href=\"/education/zh/topics/settling-in-the-uk/check-workplace-pension-payslip/\">睇清楚糧單點扣</a>，再將真實日期同收入放入<a href=\"https://www.gov.uk/child-benefit-tax-calculator\">官方計算器</a>。</p><h2>收入過 £80,000 仲使唔使申請？</h2><p>如果你合資格，都值得申請，然後<a href=\"https://www.gov.uk/child-benefit-tax-charge\">揀唔收錢（opt out）</a>。咁樣冇錢收，亦都冇稅要交，但仲有 National Insurance credits，小朋友差唔多 16 歲嗰陣亦會自動收到 National Insurance number。</p><p>Opt out 唔會追溯。停之前已經收咗嘅錢，相關嘅稅都係要交。</p><h2>Child Benefit 點樣申請？</h2><ol><li>登記出世。<a href=\"https://www.gov.uk/child-benefit/how-to-claim\">48 小時之後就可以申請</a>；如果係小朋友搬嚟同你住，即刻就可以。</li><li>決定由邊個申請，同埋收唔收錢。</li><li>準備銀行資料、兩個人嘅 National Insurance number，有出世紙或者領養證明都攞埋。</li><li>上網、寄信或者打電話申請。如果喺英國以外登記出世，要寄出世紙正本，同埋小朋友嘅護照或者旅行證件。</li><li>唔好等齊文件先申請。最多只可以追溯三個月，BB 六個月大先申請，就會少收大約三個月嘅錢。</li></ol><h2>筆稅點交？幾時截止？</h2><p>如果你冇其他原因要報稅，又趕得切登記，可以<a href=\"https://www.gov.uk/child-benefit-tax-charge/pay-tax-charge-paye\">直接喺人工度扣（PAYE）</a>。否則就要用 <a href=\"https://www.gov.uk/child-benefit-tax-charge/pay-tax-charge-self-assessment\">Self Assessment 報稅</a>。</p><table><thead><tr><th>邊個稅年嘅稅</th><th>用 PAYE 嘅最後一日</th></tr></thead><tbody><tr><td>2025/26</td><td>2027 年 1 月 31 日</td></tr><tr><td>2026/27</td><td>2028 年 1 月 31 日</td></tr></tbody></table><p>第一次用 Self Assessment，要喺稅年完結之後嘅 10 月 5 日或之前通知 HMRC。如果揀 PAYE，稅碼會改，記得<a href=\"/education/zh/topics/settling-in-the-uk/check-payslip-tax-code/\">喺下一張糧單核對</a>。</p><p>每年 4 月，或者人工、住址有變嘅時候，逐項睇：</p><ol class=\"checklist\"><li>我哋估算咗每個人嘅 adjusted net income</li><li>申請人係啱嗰位</li><li>決定咗收錢定 opt out</li><li>伴侶搬入搬走，或者小朋友停學，已經通知 HMRC</li></ol>",
+      "faqs": [
+        {
+          "q": "£60,000 係計一個人定成個家庭？",
+          "a": "一個人。HMRC 會分開睇你哋各自嘅 adjusted net income，唔會加埋計。"
+        },
+        {
+          "q": "我哋冇結婚，使唔使交？",
+          "a": "如果你哋好似夫婦咁同住，都要。由搬埋一齊住開始計，直到永久分開或者停止收錢為止。"
+        },
+        {
+          "q": "有兩個小朋友，可唔可以一人申請一個？",
+          "a": "可以。不過如果你哋同住，只有一個人可以收最大嗰個小朋友嘅較高金額，所以唔會收多咗。",
+          "a_html": "可以。不過如果你哋同住，<a href=\"https://www.gov.uk/child-benefit/what-youll-get\">只有一個人可以收最大嗰個小朋友嘅較高金額</a>，所以唔會收多咗。"
+        },
+        {
+          "q": "Opt out 咗，之後可唔可以再收返？",
+          "a": "可以。只要仲合資格，隨時都可以重新開始收，例如減咗人工之後。",
+          "a_html": "可以。只要仲合資格，<a href=\"https://www.gov.uk/child-benefit/make-a-change-to-your-claim\">隨時都可以重新開始收</a>，例如減咗人工之後。"
+        },
+        {
+          "q": "Child Benefit 即係托兒資助？",
+          "a": "唔係，兩樣分開，合資格嘅話可以兩樣都攞。喺英格蘭，可以由資助托兒時數開始睇。",
+          "a_html": "唔係，兩樣分開，合資格嘅話可以兩樣都攞。喺英格蘭，可以由<a href=\"/education/zh/topics/school-and-family/childcare-funded-hours-nursery-invoice/\">資助托兒時數</a>開始睇。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/childcare-funded-hours-nursery-invoice/",
+          "label": "英格蘭資助托兒：申請資格、限期同 nursery 收費"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-payslip-tax-code/",
+          "label": "第一張英國糧單：點查 PAYE 稅碼同臨時扣稅？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/apply-national-insurance-number/",
+          "label": "第一次申請National Insurance number：由查舊號碼到收信"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-workplace-pension-payslip/",
+          "label": "英國糧單上嘅公司退休金扣款：點樣睇、點樣核對？"
+        }
+      ]
+    }
+  }
+}

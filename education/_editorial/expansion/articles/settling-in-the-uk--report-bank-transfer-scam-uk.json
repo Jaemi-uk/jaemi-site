@@ -1,0 +1,162 @@
+{
+  "id": "report-bank-transfer-scam-uk",
+  "category": "settling-in-the-uk",
+  "slug": "report-bank-transfer-scam-uk",
+  "intent": "Sent money to a scammer? How to get it back (UK)",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Call your bank now, then use this script. See when UK banks must refund a transfer scam, the £85,000 limit, the deadlines and what to do if they refuse.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "report-bank-transfer-sca-s1",
+      "title": "159 Phone number",
+      "url": "https://stopscamsuk.org.uk/our-programmes/159-phone-number/",
+      "authority": "Stop Scams UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-bank-transfer-sca-s2",
+      "title": "APP fraud reimbursement protections",
+      "url": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/",
+      "authority": "Payment Systems Regulator",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-bank-transfer-sca-s3",
+      "title": "UK's Home for Reporting Cyber Crime & Fraud",
+      "url": "https://www.reportfraud.police.uk/",
+      "authority": "Report Fraud",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-bank-transfer-sca-s4",
+      "title": "How to complain",
+      "url": "https://www.financial-ombudsman.org.uk/consumers/how-to-complain",
+      "authority": "Financial Ombudsman Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-bank-transfer-sca-s5",
+      "title": "Fraud and scams",
+      "url": "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/fraud-scams",
+      "authority": "Financial Ombudsman Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-bank-transfer-sca-s6",
+      "title": "Understanding compensation for financial loss",
+      "url": "https://www.financial-ombudsman.org.uk/consumers/expect/compensation",
+      "authority": "Financial Ombudsman Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Sent money to a scammer? How to get it back (UK)",
+      "description": "Call your bank now, then use this script. See when UK banks must refund a transfer scam, the £85,000 limit, the deadlines and what to do if they refuse.",
+      "h1": "Sent money to a scammer? How to get it back (UK)",
+      "lead": "Call your bank straight away, using the number on your card or 159, and say you've been scammed. If you were tricked into making a UK bank transfer, your bank usually has to refund you, up to £85,000. It may keep back up to £100, and there are exceptions. Don't send the scammer another penny.",
+      "body_html": "<h2>What should I do in the first 10 minutes?</h2><ol><li>Stop talking to the scammer. Hang up, don't reply and don't pay any \"release fee\".</li><li>Call your bank on the number on your card or in its app. <a href=\"https://stopscamsuk.org.uk/our-programmes/159-phone-number/\">159</a> also connects you to most UK banks. Never use a number the scammer gave you.</li><li>Ask the bank to try to stop or recover the payment, and to open a scam claim.</li><li>Tell them if you shared a code or password, or let someone control your device.</li><li>Write down the reference number and the time you called.</li><li>Change any password you gave away, using a device you trust, and start with your email. Here's <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">how to secure your email account</a>.</li></ol><h2>What do I say to the bank?</h2><blockquote><p>I've been tricked into sending a bank transfer. I think it's an authorised push payment scam.<br>On [date] at [time], I sent £[amount] to [account name, sort code and account number].<br>The person said they were [who]. I realised it was a scam at [time].<br>Please try to recover the money, open a reimbursement claim and give me a reference number.<br>Is there anything I need to do to protect my account?</p></blockquote><p>If you were ill, under pressure or going through a hard time, say so. It can count in your favour. Your real bank won't need your full password or PIN for this.</p><h2>Will my bank refund a transfer I made myself?</h2><p>Often, yes. This is called authorised push payment (APP) fraud: you pressed the button, but you were deceived. <a href=\"https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/\">The refund rules</a> cover payments made on or after 7 October 2024 from one UK bank account to another, by Faster Payments or CHAPS.</p><table><thead><tr><th>What happened</th><th>What to ask your bank about</th></tr></thead><tbody><tr><td>You were tricked into making a UK transfer</td><td>An APP scam refund</td></tr><tr><td>Someone took money without your permission</td><td>An unauthorised payment</td></tr><tr><td>You paid a scammer by card</td><td>The card's own protection</td></tr><tr><td>You sent it abroad</td><td>What protection your bank offers, as these rules don't cover it</td></tr><tr><td>You typed the wrong account number</td><td>Recovering a mistaken payment</td></tr><tr><td>A genuine seller sent something faulty or didn't deliver</td><td>It isn't fraud, so use your <a href=\"/education/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">consumer refund rights</a></td></tr></tbody></table><p>You can be refused if you were in on the fraud or were \"grossly negligent\". That's a high bar, and the negligence exception can't be used against vulnerable customers. Credit unions, municipal banks and national savings banks aren't part of these rules.</p><h2>How much will I get back, and how long does it take?</h2><table><thead><tr><th>Rule</th><th>Limit</th></tr></thead><tbody><tr><td>Most the bank has to refund</td><td>£85,000 per claim</td></tr><tr><td>Amount the bank can keep back</td><td>Up to £100, but nothing if you're classed as vulnerable</td></tr><tr><td>Usual time for a refund</td><td>5 business days</td></tr><tr><td>Longest, if the bank needs more information</td><td>35 business days, about 7 weeks</td></tr><tr><td>Your deadline to report it</td><td>13 months from the payment</td></tr></tbody></table><p>These figures are from the <a href=\"https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/\">Payment Systems Regulator</a>. Don't wait, though. The sooner you call, the better the chance of stopping the money.</p><p>Example (fictional): Maya sends £750 to a fake seller by bank transfer on 10 January 2027. If the claim is approved and the bank keeps the full £100, Maya gets £650. If the bank doesn't charge it, or Maya is classed as vulnerable, it's £750. The very last date to report would be 10 February 2028.</p><h2>What evidence should I keep?</h2><ol class=\"checklist\"><li>the payment confirmation, with the time and account details</li><li>messages, emails and phone numbers</li><li>the advert, profile or web address</li><li>any warning your bank showed you, and why you still paid</li><li>when you realised, and when you called the bank</li></ol><p>Don't delete the chat, even if it's upsetting to look at. Don't go back to the scam website for screenshots either.</p><h2>Do I need to report it to the police?</h2><p>Yes, or let your bank do it for you. The refund rules expect you to agree to one or the other.</p><ul><li>England, Wales and Northern Ireland: <a href=\"https://www.reportfraud.police.uk/\">Report Fraud</a>, online or on 0300 123 2040.</li><li>Scotland: call Police Scotland on 101.</li></ul><p>If you're in danger, call 999.</p><h2>What if the bank refuses to refund me?</h2><ol><li>Ask for the reason in writing, and what evidence they used.</li><li>Make a formal complaint. For scams, the bank has <a href=\"https://www.financial-ombudsman.org.uk/consumers/how-to-complain\">15 days to answer</a>, not the usual 8 weeks.</li><li>If you're still unhappy, or they don't reply in time, go to the <a href=\"https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/fraud-scams\">Financial Ombudsman Service</a>. It's free, and you have 6 months from the bank's final response.</li></ol><p>The Ombudsman can also look at losses above £85,000. It can tell a bank to pay <a href=\"https://www.financial-ombudsman.org.uk/consumers/expect/compensation\">up to £455,000</a> for complaints sent to it on or after 1 April 2026 about something that happened since April 2019.</p><p>Watch out for a second scam. People who've lost money are often contacted by \"recovery agents\" who want a fee first. You don't need to pay anyone to claim. Our guide shows <a href=\"/education/topics/ai-and-tech/spot-scams/\">how to spot scam texts, emails and calls</a>.</p>",
+      "faqs": [
+        {
+          "q": "Can a bank reverse a transfer once it's gone?",
+          "a": "Sometimes, if the money is still in the other account. That's why the first call matters so much. Even if it's gone, you may still get a refund under the scam rules."
+        },
+        {
+          "q": "I ignored a warning from my bank. Can I still claim?",
+          "a": "Yes, you can still claim. The bank has to show more than a simple mistake to refuse you. Tell them honestly what the warning said and what the scammer told you."
+        },
+        {
+          "q": "Does this cover PayPal, cards, cash or crypto?",
+          "a": "Not under these rules. Cards, cash and cheques have separate protections. If you moved money through several accounts, tell your bank about every step and ask which part is covered."
+        },
+        {
+          "q": "What if I paid for a fake job or a fake flat?",
+          "a": "A bank transfer to a fake employer or landlord can count as APP fraud too. Save the advert and report it in the same way. See how to check a job offer before you pay anything else.",
+          "a_html": "A bank transfer to a fake employer or landlord can count as APP fraud too. Save the advert and report it in the same way. See <a href=\"/education/topics/career-change/recognise-job-offer-scams/\">how to check a job offer</a> before you pay anything else."
+        },
+        {
+          "q": "Is it worth reporting a small amount?",
+          "a": "Yes. The bank can keep back up to £100, so you may not get much for a very small loss, but not every bank does that. Your report can also help stop the account being used on someone else."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "Return a faulty item or change your mind: your UK refund rights"
+        },
+        {
+          "path": "topics/career-change/recognise-job-offer-scams/",
+          "label": "Recognise job-offer scams before you pay"
+        }
+      ]
+    },
+    "zh": {
+      "title": "過數畀騙徒點算？英國銀行轉帳追回步驟",
+      "description": "即刻打畀銀行，照住英文講稿講。睇清楚英國銀行幾時要退款、£85,000 上限、£100 自付額同限期，銀行拒絕又可以點樣免費投訴。",
+      "h1": "過數畀騙徒點算？英國銀行轉帳追回步驟",
+      "lead": "即刻打卡背面電話或者 159 搵銀行，講明自己被騙。如果你係受騙而做咗英國境內銀行轉帳，銀行通常要退款，上限 £85,000，不過可能扣起最多 £100，亦有例外。千祈唔好再過數畀騙徒。",
+      "body_html": "<h2>頭十分鐘要做咩？</h2><ol><li>停止同騙徒溝通。收線、唔好覆，亦唔好畀任何「解凍費」。</li><li>打銀行卡背面或者銀行 App 入面嘅電話。<a href=\"https://stopscamsuk.org.uk/our-programmes/159-phone-number/\">159</a> 亦可以接通大部分英國銀行。唔好用騙徒畀你嘅號碼。</li><li>叫銀行嘗試截停或者追回筆錢，同時開騙案申索。</li><li>如果講咗驗證碼或者密碼，或者畀人遙控過你部機，要話畀銀行知。</li><li>記低檔案編號同打電話嘅時間。</li><li>用信得過嘅裝置改返洩漏咗嘅密碼，由電郵開始。可以睇<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">點樣保障重要電郵</a>。</li></ol><h2>打畀銀行要講咩？</h2><p>下面段英文講明你被騙過數、幾時過咗幾多錢去邊個戶口、對方扮邊個，再要求追款、開退款申索同攞編號：</p><blockquote><p>I've been tricked into sending a bank transfer. I think it's an authorised push payment scam.<br>On [date] at [time], I sent £[amount] to [account name, sort code and account number].<br>The person said they were [who]. I realised it was a scam at [time].<br>Please try to recover the money, open a reimbursement claim and give me a reference number.<br>Is there anything I need to do to protect my account?</p></blockquote><p>如果你當時病緊、受壓，或者處境好艱難，記得講埋，可能對你有利。真銀行唔會為咗呢件事要你講出完整密碼或者 PIN。</p><h2>自己撳掣過數，銀行會唔會退款？</h2><p>好多時會。呢種情況叫 authorised push payment（APP）fraud，即係你自己授權過數，但其實係被騙。<a href=\"https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/\">退款規則</a>適用於 2024 年 10 月 7 日或之後，用 Faster Payments 或 CHAPS，由一個英國銀行戶口轉去另一個嘅款項。</p><table><thead><tr><th>發生咩事</th><th>要問銀行咩</th></tr></thead><tbody><tr><td>被騙而做咗英國境內轉帳</td><td>APP 騙案退款</td></tr><tr><td>有人未經你同意攞走錢</td><td>未經授權交易</td></tr><tr><td>用卡畀錢騙徒</td><td>張卡本身嘅保障</td></tr><tr><td>過咗數去外國</td><td>銀行有咩保障，因為呢套規則唔包</td></tr><tr><td>自己打錯戶口號碼</td><td>追回錯誤轉帳</td></tr><tr><td>真商戶寄咗壞貨或者冇送貨</td><td>唔算詐騙，要用<a href=\"/education/zh/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">消費者退款權利</a></td></tr></tbody></table><p>如果你有份參與詐騙，或者屬於「grossly negligent」（嚴重疏忽），銀行可以拒絕。不過嚴重疏忽嘅門檻好高，亦唔可以用嚟拒絕 vulnerable（易受傷害）客戶。信用合作社 credit union、市政銀行同國家儲蓄銀行唔喺呢套規則入面。</p><h2>可以攞返幾多？要等幾耐？</h2><table><thead><tr><th>規則</th><th>限額或者時間</th></tr></thead><tbody><tr><td>銀行最多要退幾多</td><td>每宗 £85,000</td></tr><tr><td>銀行可以扣起幾多</td><td>最多 £100；被列為 vulnerable 就唔可以扣</td></tr><tr><td>一般幾耐退款</td><td>5 個工作天</td></tr><tr><td>銀行要多啲資料，最長幾耐</td><td>35 個工作天，大約 7 個星期</td></tr><tr><td>你最遲幾時要報</td><td>過數後 13 個月內</td></tr></tbody></table><p>以上數字嚟自 <a href=\"https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/\">Payment Systems Regulator（支付系統監管機構）</a>。但唔好等，越早打去，越有機會截住筆錢。</p><p>例子（虛構）：Maya 喺 2027 年 1 月 10 日過咗 £750 畀假賣家。如果申索獲批，銀行扣足 £100，Maya 攞返 £650。如果銀行唔扣，或者 Maya 被列為 vulnerable，就攞返 £750。最遲嘅報告日期係 2028 年 2 月 10 日。</p><h2>要留低咩證據？</h2><ol class=\"checklist\"><li>過數確認，要有時間同戶口資料</li><li>訊息、電郵同電話號碼</li><li>廣告、個人檔案或者網址</li><li>銀行當時彈過咩警告，同你點解仲係過咗數</li><li>幾時發現被騙，幾時打畀銀行</li></ol><p>就算睇到唔開心，都唔好刪對話。亦唔好為咗截圖，再入去騙徒個網站。</p><h2>要唔要報警？</h2><p>要，或者畀銀行代你報。退款規則要求你同意其中一樣。</p><ul><li>英格蘭、威爾斯同北愛爾蘭：搵 <a href=\"https://www.reportfraud.police.uk/\">Report Fraud</a>，可以網上報，或者打 0300 123 2040。</li><li>蘇格蘭：打 101 搵 Police Scotland。</li></ul><p>如果有即時危險，就打 999。</p><h2>銀行唔肯退款點算？</h2><ol><li>要求書面講明原因，同佢哋用咗咩證據。</li><li>正式投訴。詐騙個案銀行<a href=\"https://www.financial-ombudsman.org.uk/consumers/how-to-complain\">要喺 15 日內回覆</a>，唔係一般嘅 8 個星期。</li><li>仲係唔滿意，或者過期都冇回覆，就搵 <a href=\"https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/fraud-scams\">Financial Ombudsman Service（金融申訴專員）</a>。服務免費，要喺銀行最終答覆後 6 個月內申請。</li></ol><p>損失超過 £85,000 都可以搵申訴專員。2026 年 4 月 1 日或之後提交、涉及 2019 年 4 月之後事件嘅投訴，佢可以要求銀行賠<a href=\"https://www.financial-ombudsman.org.uk/consumers/expect/compensation\">最多 £455,000</a>。</p><p>小心有第二次騙局。蝕咗錢嘅人，成日會收到所謂「追款專員」聯絡，要你先畀手續費。申索唔使畀錢任何人。可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙短訊、電郵同電話</a>。</p>",
+      "faqs": [
+        {
+          "q": "過咗數，銀行仲可唔可以拉返轉頭？",
+          "a": "如果筆錢仲喺對方戶口，有時可以，所以第一個電話好緊要。就算錢已經走咗，都可能按騙案規則攞到退款。"
+        },
+        {
+          "q": "我當時冇理銀行嘅警告，仲可唔可以申索？",
+          "a": "可以。銀行要拒絕你，淨係話你一時大意係唔夠嘅。老實講返個警告寫咩，同騙徒點樣講。"
+        },
+        {
+          "q": "PayPal、銀行卡、現金或者加密貨幣包唔包？",
+          "a": "呢套規則唔包。銀行卡、現金同支票有另外嘅保障。如果筆錢經過幾個戶口，就將每一步話畀銀行知，問清楚邊部分受保障。"
+        },
+        {
+          "q": "畀咗錢假僱主或者假業主，計唔計？",
+          "a": "用銀行轉帳畀假僱主或者假業主，都可以算 APP 詐騙。儲低廣告，用同一個方法報。再畀任何錢之前，先睇點樣核實工作邀請。",
+          "a_html": "用銀行轉帳畀假僱主或者假業主，都可以算 APP 詐騙。儲低廣告，用同一個方法報。再畀任何錢之前，先睇<a href=\"/education/zh/topics/career-change/recognise-job-offer-scams/\">點樣核實工作邀請</a>。"
+        },
+        {
+          "q": "金額好細，值唔值得報？",
+          "a": "值得。銀行可以扣起最多 £100，所以金額太細可能攞返唔多，但唔係間間銀行都扣。你報咗，亦可以幫手阻止個戶口再呃其他人。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "英國退貨：壞貨同改變主意，退款權利點分？"
+        },
+        {
+          "path": "topics/career-change/recognise-job-offer-scams/",
+          "label": "工作邀請似詐騙？付款交證件前先核實"
+        }
+      ]
+    }
+  }
+}

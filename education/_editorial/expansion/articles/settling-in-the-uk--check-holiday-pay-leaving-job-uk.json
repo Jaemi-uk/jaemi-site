@@ -1,0 +1,180 @@
+{
+  "id": "check-holiday-pay-leaving-job-uk",
+  "category": "settling-in-the-uk",
+  "slug": "check-holiday-pay-leaving-job-uk",
+  "intent": "Leaving a job: how much holiday pay am I owed?",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "The number in your holiday app isn't what you'll be paid. Work out the unused days you're owed, check your final payslip and copy an email to payroll.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "check-holiday-pay-leavin-s1",
+      "title": "Holiday entitlement: Entitlement",
+      "url": "https://www.gov.uk/holiday-entitlement-rights",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-holiday-pay-leavin-s2",
+      "title": "Calculate holiday entitlement",
+      "url": "https://www.gov.uk/calculate-your-holiday-entitlement",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-holiday-pay-leavin-s3",
+      "title": "Holiday entitlement: Taking holiday before leaving a job",
+      "url": "https://www.gov.uk/holiday-entitlement-rights/taking-holiday-before-leaving-a-job",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-holiday-pay-leavin-s4",
+      "title": "Holiday entitlement: Holiday pay",
+      "url": "https://www.gov.uk/holiday-entitlement-rights/holiday-pay",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-holiday-pay-leavin-s5",
+      "title": "Holiday entitlement: Calculate leave entitlement",
+      "url": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-holiday-pay-leavin-s6",
+      "title": "Taking your holidays",
+      "url": "https://www.nidirect.gov.uk/articles/taking-your-holidays",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-holiday-pay-leavin-s7",
+      "title": "Final pay when someone leaves a job",
+      "url": "https://www.acas.org.uk/final-pay-when-someone-leaves-a-job",
+      "authority": "Acas",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-holiday-pay-leavin-s8",
+      "title": "Employment tribunal time limits",
+      "url": "https://www.acas.org.uk/employment-tribunal-time-limits",
+      "authority": "Acas",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Leaving a job: how much holiday pay am I owed?",
+      "description": "The number in your holiday app isn't what you'll be paid. Work out the unused days you're owed, check your final payslip and copy an email to payroll.",
+      "h1": "Leaving a job: how much holiday pay am I owed?",
+      "lead": "When you leave a job, your employer must pay you for any legal holiday you've built up but not taken, even if you were sacked. To estimate it, take your yearly holiday, multiply by the share of the holiday year you worked, subtract the days you've used, then multiply by a day's pay.",
+      "body_html": "<h2>How do I work out my unused holiday pay?</h2><ol><li>Find your holiday year in your contract. It might run from January, from April or from the day you started.</li><li>Find your yearly holiday. The legal minimum is <a href=\"https://www.gov.uk/holiday-entitlement-rights\">5.6 weeks</a>, so 28 days if you work five days a week, or 16.8 days for three.</li><li>Work out the share you've earned: days from the start of the holiday year to your last day of employment, divided by 365.</li><li>Subtract every day you've taken, including bank holidays if they come out of the same allowance.</li><li>Multiply what's left by a day's pay before tax.</li></ol><p>Then check your answer with the <a href=\"https://www.gov.uk/calculate-your-holiday-entitlement\">GOV.UK holiday calculator</a>. Use the date your employment ends, which may be later than your last day at work.</p><p>Bank holidays <a href=\"https://www.gov.uk/holiday-entitlement-rights\">don't have to be extra</a>. If your contract says 28 days including bank holidays, those eight days are already in the 28.</p><h2>Example: the app says 19 days, but how many get paid?</h2><p>Example (fictional): Jordan works five days a week and gets 28 days a year, bank holidays included. The holiday year starts on 1 January and Jordan leaves on 30 June 2027. That's 181 days out of 365. A day's pay is £100 before tax.</p><p>Holiday earned: 28 × 181 ÷ 365 = 13.88 days.</p><table><thead><tr><th></th><th>Took 9 days</th><th>Took 16 days</th></tr></thead><tbody><tr><td>Holiday app shows (28 minus days taken)</td><td>19 left</td><td>12 left</td></tr><tr><td>Really earned by 30 June</td><td>13.88</td><td>13.88</td></tr><tr><td>Difference</td><td>4.88 days owed to Jordan</td><td>2.12 days too many</td></tr><tr><td>Before tax</td><td>£488 to Jordan</td><td>£212 that might be deducted</td></tr></tbody></table><p>The app shows the whole year. Jordan only worked about half of it. Payroll may round a little differently, so ask how if your figure is slightly off.</p><h2>Can my employer take money back if I took too much holiday?</h2><p>Only if <a href=\"https://www.gov.uk/holiday-entitlement-rights/taking-holiday-before-leaving-a-job\">you agreed to it beforehand in writing</a>, for example in your contract. If you see a deduction you didn't expect, ask which clause they're relying on.</p><h2>What rate should holiday be paid at?</h2><p>If your hours and pay are the same every week, use your normal pay. If you do regular overtime or earn commission, basic pay may be too low. In England, Wales and Scotland:</p><table><thead><tr><th>Your work</th><th>What the law says</th></tr></thead><tbody><tr><td>Regular hours, all year</td><td><a href=\"https://www.gov.uk/holiday-entitlement-rights/holiday-pay\">At least 4 weeks a year at your \"normal\" rate</a>, including commission and regular overtime. The other 1.6 weeks can be at basic pay</td></tr><tr><td>Irregular hours or part of the year</td><td>All of it at your normal rate</td></tr></tbody></table><p>If your hours change all the time, in those three nations you build up holiday at <a href=\"https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement\">12.07% of the hours you work</a>. So 30 hours earns 3.6 hours, which rounds up to 4. Some of these workers get holiday pay added to each payslip instead, called \"rolled-up\" holiday pay. If that's you, it may already have been paid.</p><p>In Northern Ireland, you also <a href=\"https://www.nidirect.gov.uk/articles/taking-your-holidays\">get paid for legal holiday you haven't taken</a>, but the pay calculation is different. If your pay varies, it's normally averaged over 12 weeks.</p><h2>What should I check on my final payslip?</h2><p>You should normally get your final pay <a href=\"https://www.acas.org.uk/final-pay-when-someone-leaves-a-job\">on your usual payday</a>, not on your last day. Before you lose access to work systems, save these:</p><ol class=\"checklist\"><li>your contract and the holiday policy</li><li>a screenshot of your holiday record</li><li>your payslips</li><li>emails approving leave or carrying days over</li></ol><p>On the payslip, look for \"holiday pay\", \"accrued leave\" or \"payment in lieu of holiday\". \"Payment in lieu of notice\" is different: that's pay for notice you didn't work.</p><p>The amount in your bank will be lower than your estimate because of tax and other deductions. Our guides to <a href=\"/education/topics/settling-in-the-uk/check-payslip-tax-code/\">payslips and tax codes</a> and <a href=\"/education/topics/settling-in-the-uk/check-workplace-pension-payslip/\">pension deductions</a> explain the other lines.</p><h2>What if my holiday pay is missing or wrong?</h2><p>Email payroll first. Ask for the sum, not just \"is this right?\"</p><blockquote><p>Hi [name],<br>My last day of employment was [date], and my holiday year started on [date].<br>I make it [x] days earned and [y] days taken, so [z] days owed at £[amount] a day.<br>I can't see this on my final payslip. Please send me your calculation, including the daily rate you used and any days carried over.<br>If it's been missed, please tell me when it will be paid.<br>Thanks, [your name]</p></blockquote><p>If that doesn't fix it, make a formal complaint, called a grievance, but keep an eye on the clock. In England, Wales and Scotland, you usually have <a href=\"https://www.acas.org.uk/employment-tribunal-time-limits\">6 months minus 1 day</a> to contact Acas and start a tribunal claim if you were paid wrongly on or after 1 October 2026. It was 3 months minus 1 day before that.</p><p>So if you were paid the wrong amount on 29 January 2027, your limit is 28 July 2027. A grievance doesn't extend it.</p><p>In Northern Ireland, the system is separate. The <a href=\"https://www.nidirect.gov.uk/articles/taking-your-holidays\">Labour Relations Agency</a> gives free advice, so ask about your deadline early.</p>",
+      "faqs": [
+        {
+          "q": "Do I get holiday pay if I resign?",
+          "a": "Yes. You're paid for legal holiday you've earned and not taken, whether you resign or your contract ends."
+        },
+        {
+          "q": "Do I lose my holiday pay if I'm sacked?",
+          "a": "No. Your employer must pay for untaken legal holiday even after gross misconduct. Extra days above the legal 5.6 weeks can have different rules, so check your contract.",
+          "a_html": "No. Your employer must pay for untaken legal holiday <a href=\"https://www.gov.uk/holiday-entitlement-rights/taking-holiday-before-leaving-a-job\">even after gross misconduct</a>. Extra days above the legal 5.6 weeks can have different rules, so check your contract."
+        },
+        {
+          "q": "Can I use my holiday during my notice period?",
+          "a": "You may be able to, if your employer agrees the dates. Any days you take then won't be paid out at the end."
+        },
+        {
+          "q": "Can I be paid for holiday without leaving my job?",
+          "a": "Not for your legal minimum holiday. Leaving is the only time it can be swapped for money. Your employer may have its own rules for extra days."
+        },
+        {
+          "q": "Does my new job have to honour holiday I've booked?",
+          "a": "Not automatically. Mention booked trips before you say yes, and compare the holiday in each offer while you're at it.",
+          "a_html": "Not automatically. Mention booked trips before you say yes, and <a href=\"/education/topics/career-change/compare-job-offers-pay-hours/\">compare the holiday in each offer</a> while you're at it."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-payslip-tax-code/",
+          "label": "First UK payslip: check your PAYE tax code"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-workplace-pension-payslip/",
+          "label": "Workplace pension on your payslip: how to check the deduction"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "Compare job offers: pay, hours and conditions"
+        },
+        {
+          "path": "topics/career-change/find-jobs-official-portals/",
+          "label": "Where to find jobs in the UK and US"
+        }
+      ]
+    },
+    "zh": {
+      "title": "辭職未放嘅年假點計錢？查最後糧單",
+      "description": "假期系統寫住剩 19 日，唔代表會賠 19 日。教你計離職時真正有幾多日年假、放多咗會唔會扣錢、點查最後糧單，附例子同追數英文電郵。",
+      "h1": "辭職未放嘅年假點計錢？查最後糧單",
+      "lead": "離職嗰陣，已經累積但未放嘅法定年假，公司一定要計返錢畀你，就算你係被炒都一樣。想自己估，就用全年假期乘以今個假期年度做咗嘅比例，減去放咗嘅日數，再乘一日人工。",
+      "body_html": "<h2>未放年假點計錢？</h2><ol><li>喺合約搵返假期年度由幾時開始，可能係 1 月、4 月，或者你入職嗰日。</li><li>搵返全年有幾多日假。法定最少係 <a href=\"https://www.gov.uk/holiday-entitlement-rights\">5.6 個星期</a>，一星期返五日就係 28 日，返三日就係 16.8 日。</li><li>計已經賺咗幾多：由假期年度開始，數到僱傭正式完結嗰日，再除 365。</li><li>減去所有放咗嘅假。如果 bank holiday 都係用同一個額度，亦要減埋。</li><li>剩低嘅日數，乘以一日稅前人工。</li></ol><p>之後用 <a href=\"https://www.gov.uk/calculate-your-holiday-entitlement\">GOV.UK 年假計算器</a>對一對。日期要用僱傭完結日，可能遲過你最後返工嗰日。</p><p>Bank holiday <a href=\"https://www.gov.uk/holiday-entitlement-rights\">唔一定係額外送</a>。如果合約寫 28 日已包 bank holiday，嗰八日就已經計咗喺入面。</p><h2>例子：系統話剩 19 日，實際賠幾多日？</h2><p>例子（虛構）：Jordan 一星期返五日，全年 28 日假，包 bank holiday。假期年度由 1 月 1 日開始，2027 年 6 月 30 日離職，即係 365 日入面做咗 181 日。一日人工係稅前 £100。</p><p>已賺假期：28 × 181 ÷ 365 = 13.88 日。</p><table><thead><tr><th></th><th>放咗 9 日</th><th>放咗 16 日</th></tr></thead><tbody><tr><td>系統顯示（28 減已放日數）</td><td>剩 19 日</td><td>剩 12 日</td></tr><tr><td>到 6 月 30 日真正賺咗</td><td>13.88 日</td><td>13.88 日</td></tr><tr><td>相差</td><td>公司欠 Jordan 4.88 日</td><td>多放咗 2.12 日</td></tr><tr><td>稅前金額</td><td>畀返 Jordan £488</td><td>可能會扣 £212</td></tr></tbody></table><p>系統顯示嘅係全年額度，但 Jordan 只係做咗大約半年。Payroll 捨入小數嘅方法可能有少少唔同，差少少就問下佢哋點計。</p><h2>放多咗年假，公司可唔可以扣返錢？</h2><p>要<a href=\"https://www.gov.uk/holiday-entitlement-rights/taking-holiday-before-leaving-a-job\">你事先書面同意過</a>先得，例如合約有寫。見到無啦啦扣錢，就問清楚係根據邊一條。</p><h2>年假應該用咩人工計？</h2><p>如果每星期工時同人工都一樣，用平時人工就得。如果你經常加班或者有佣金，淨係計底薪可能會少咗。喺英格蘭、威爾斯同蘇格蘭：</p><table><thead><tr><th>工作模式</th><th>法例點講</th></tr></thead><tbody><tr><td>固定工時、全年返工</td><td><a href=\"https://www.gov.uk/holiday-entitlement-rights/holiday-pay\">每年最少 4 個星期用「normal」人工</a>，要包佣金同經常加班；另外 1.6 個星期可以用底薪</td></tr><tr><td>工時唔固定，或者一年只做部分時間</td><td>全部用 normal 人工</td></tr></tbody></table><p>喺呢三個地區，工時成日變嘅話，年假係按<a href=\"https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement\">工作時數嘅 12.07%</a> 累積。做 30 個鐘就有 3.6 個鐘，向上執做 4 個鐘。呢類員工有啲會每次出糧已經加埋假期錢，叫做「rolled-up holiday pay」，如果係咁，你可能已經收咗。</p><p>喺北愛爾蘭，未放嘅法定年假<a href=\"https://www.nidirect.gov.uk/articles/taking-your-holidays\">一樣有錢補</a>，但計法唔同。人工唔固定嘅話，一般會用 12 個星期嘅平均數。</p><h2>最後一張糧單要查啲咩？</h2><p>最後一份糧，通常喺<a href=\"https://www.acas.org.uk/final-pay-when-someone-leaves-a-job\">平時出糧日</a>先收到，唔係走嗰日。公司戶口未閂之前，儲定呢啲：</p><ol class=\"checklist\"><li>合約同年假規定</li><li>假期紀錄截圖</li><li>糧單</li><li>批假或者帶假過年度嘅電郵</li></ol><p>喺糧單搵「holiday pay」、「accrued leave」或者「payment in lieu of holiday」。「Payment in lieu of notice」係另一樣嘢，即係冇做嘅通知期人工（代通知金）。</p><p>因為要扣稅同其他嘢，銀行實收會少過你估嘅數。其他項目可以睇<a href=\"/education/zh/topics/settling-in-the-uk/check-payslip-tax-code/\">糧單同稅碼</a>同<a href=\"/education/zh/topics/settling-in-the-uk/check-workplace-pension-payslip/\">退休金扣款</a>。</p><h2>假期錢冇出或者計錯點算？</h2><p>先電郵 payroll，要求睇條數，唔好淨係問「啱唔啱」。下面段英文列出你賺咗、放咗同仲欠幾多日，請對方交代計法同幾時補錢：</p><blockquote><p>Hi [name],<br>My last day of employment was [date], and my holiday year started on [date].<br>I make it [x] days earned and [y] days taken, so [z] days owed at £[amount] a day.<br>I can't see this on my final payslip. Please send me your calculation, including the daily rate you used and any days carried over.<br>If it's been missed, please tell me when it will be paid.<br>Thanks, [your name]</p></blockquote><p>仲未搞掂，就可以提出正式申訴（grievance），但要睇實限期。喺英格蘭、威爾斯同蘇格蘭，如果 2026 年 10 月 1 日或之後出錯糧，你通常有 <a href=\"https://www.acas.org.uk/employment-tribunal-time-limits\">6 個月減 1 日</a>去聯絡 Acas，展開勞資審裁處申索。之前嘅個案就係 3 個月減 1 日。</p><p>例如 2027 年 1 月 29 日出錯糧，限期就係 2027 年 7 月 28 日。內部申訴唔會延長呢個限期。</p><p>北愛爾蘭有另一套制度，<a href=\"https://www.nidirect.gov.uk/articles/taking-your-holidays\">Labour Relations Agency</a> 有免費意見，早啲問清楚你嘅限期。</p>",
+      "faqs": [
+        {
+          "q": "自己辭職有冇假期錢？",
+          "a": "有。唔理係你辭職定合約完結，已經賺咗又未放嘅法定年假都要計返錢。"
+        },
+        {
+          "q": "被公司炒，會唔會冇咗假期錢？",
+          "a": "唔會。就算因為嚴重失當被炒，未放嘅法定年假都要畀。超出法定 5.6 個星期嘅額外假期可以有另外規定，要睇合約。",
+          "a_html": "唔會。<a href=\"https://www.gov.uk/holiday-entitlement-rights/taking-holiday-before-leaving-a-job\">就算因為嚴重失當被炒</a>，未放嘅法定年假都要畀。超出法定 5.6 個星期嘅額外假期可以有另外規定，要睇合約。"
+        },
+        {
+          "q": "通知期可唔可以放埋啲假？",
+          "a": "公司同意日期嘅話就可以。嗰陣放咗嘅日數，走嗰時就唔會再計錢。"
+        },
+        {
+          "q": "唔辭職，可唔可以將年假換錢？",
+          "a": "法定最低年假唔得，只有離職先可以換錢。額外假期就要睇公司自己嘅規定。"
+        },
+        {
+          "q": "新公司係咪一定要批我一早訂咗嘅假？",
+          "a": "唔一定。應承之前講定已訂嘅行程，順便比較每份 offer 嘅假期。",
+          "a_html": "唔一定。應承之前講定已訂嘅行程，順便<a href=\"/education/zh/topics/career-change/compare-job-offers-pay-hours/\">比較每份 offer 嘅假期</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-payslip-tax-code/",
+          "label": "第一張英國糧單：點查 PAYE 稅碼同臨時扣稅？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-workplace-pension-payslip/",
+          "label": "英國糧單上嘅公司退休金扣款：點樣睇、點樣核對？"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "兩份 offer 點揀：對清薪酬、工時同條款"
+        },
+        {
+          "path": "topics/career-change/find-jobs-official-portals/",
+          "label": "英國、美國搵工：揀啱網站，跟住做得到"
+        }
+      ]
+    }
+  }
+}

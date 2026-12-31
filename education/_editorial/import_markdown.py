@@ -94,6 +94,7 @@ def body(md, errs):
 
 def parse(path):
     errs = []; raw = Path(path).read_text().replace('\r', '')
+    errs += ['check_release.py forbids this wording: ' + w for w in ('另開分頁', 'opens a new tab', 'opens in a new tab', 'Update history', '更新紀錄') if w in raw]
     parts = re.split(r'^=== (EN|ZH) ===\s*$', raw, flags=re.M)
     if len(parts) != 5: return None, ['needs exactly one === EN === and one === ZH === marker']
     head = dict(re.findall(r'^([a-z0-9_]+):\s*(.+)$', parts[0], re.M))

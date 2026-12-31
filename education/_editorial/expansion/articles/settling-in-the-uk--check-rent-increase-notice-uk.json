@@ -1,0 +1,186 @@
+{
+  "id": "check-rent-increase-notice-uk",
+  "category": "settling-in-the-uk",
+  "slug": "check-rent-increase-notice-uk",
+  "intent": "Rent increase notice: is it valid and can I fight it?",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Check the form, the notice period and the date, then see how to challenge or negotiate a private rent increase, wherever you live in the UK.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "check-rent-increase-noti-s1",
+      "title": "Assured periodic tenancies: a guide for tenants: Rent increases",
+      "url": "https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-rent-increase-noti-s2",
+      "title": "Private residential tenancy: information for tenants: Rent and other charges",
+      "url": "https://www.gov.scot/publications/private-residential-tenancies-tenants-guide/pages/rent-and-other-charges/",
+      "authority": "Scottish Government",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-rent-increase-noti-s3",
+      "title": "Renting homes: frequently asked questions (landlords)",
+      "url": "https://www.gov.wales/renting-homes-frequently-asked-questions-landlords",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-rent-increase-noti-s4",
+      "title": "Private rent and tenancies",
+      "url": "https://www.nidirect.gov.uk/articles/private-rent-and-tenancies",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-rent-increase-noti-s5",
+      "title": "UK Government Renters' Rights Act 2025",
+      "url": "https://rentsmart.gov.wales/en/rentersrights/",
+      "authority": "Rent Smart Wales",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-rent-increase-noti-s6",
+      "title": "Assured periodic tenancies: a guide for landlords",
+      "url": "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/print",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-rent-increase-noti-s7",
+      "title": "Apply for an open market rent determination",
+      "url": "https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-rent-increase-noti-s8",
+      "title": "Tenant rights and protections",
+      "url": "https://www.gov.scot/policies/private-renting/tenant-rights-and-protections/",
+      "authority": "Scottish Government",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-rent-increase-noti-s9",
+      "title": "Notice of variation of rent: form RHW12",
+      "url": "https://www.gov.wales/notice-variation-rent-form-rhw12",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Rent increase notice: is it valid and can I fight it? | Jaemi",
+      "description": "Check the form, the notice period and the date, then see how to challenge or negotiate a private rent increase, wherever you live in the UK.",
+      "h1": "Rent increase notice: is it valid and can I fight it?",
+      "lead": "A private rent increase usually needs proper written notice: at least two months in England and Wales, and three in Scotland and Northern Ireland. Check the form, the start date and when your rent last went up. If it looks wrong or too high, act before the deadline, because emailing your landlord doesn't stop the clock.",
+      "body_html": "<h2>How much notice does a landlord have to give?</h2><p>It depends on where the home is, not where your landlord lives.</p><table><thead><tr><th>Where you rent</th><th>Minimum notice</th><th>How often</th><th>What to look for</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases\">England</a></td><td>2 months</td><td>Once a year, and not in the first year</td><td>Form 4A</td></tr><tr><td><a href=\"https://www.gov.scot/publications/private-residential-tenancies-tenants-guide/pages/rent-and-other-charges/\">Scotland</a></td><td>3 months, plus 48 hours if it's posted or emailed</td><td>Once in 12 months</td><td>\"Landlord's rent-increase notice to tenant(s)\"</td></tr><tr><td><a href=\"https://www.gov.wales/renting-homes-frequently-asked-questions-landlords\">Wales</a></td><td>2 months</td><td>Yearly after the first increase</td><td>Form RHW12</td></tr><tr><td><a href=\"https://www.nidirect.gov.uk/articles/private-rent-and-tenancies\">Northern Ireland</a></td><td>3 months, in writing</td><td>Not within 12 months of the tenancy starting or the last increase</td><td>A letter, email or text can count</td></tr></tbody></table><p>This covers the usual private tenancies: assured periodic tenancies in England, private residential tenancies in Scotland and periodic standard contracts in Wales. Council homes, living with your landlord, student halls and some older tenancies work differently.</p><p>In Wales, rent can only go up during a fixed term <a href=\"https://rentsmart.gov.wales/en/rentersrights/\">if you both agree</a>, and there's no legal limit on the amount.</p><h2>Is my rent increase notice valid in England?</h2><p>Go through these before you argue about the money:</p><ol class=\"checklist\"><li>It's on Form 4A, not just a text or a new figure in the portal.</li><li>It gives you at least two months before the new rent starts.</li><li>Your tenancy will be at least a year old when the rent goes up.</li><li>It's been at least a year since the last increase took effect.</li><li>Your name and address are right, and it's signed.</li><li>If it came by email, your tenancy agreement allows that.</li></ol><p>Your landlord has to use Form 4A <a href=\"https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/print\">even if you've already agreed the new rent</a>.</p><p>Two older cases still come up. A Form 4 notice given before 1 May 2026 keeps its own dates and amount. But an increase under a rent review clause <a href=\"https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases\">doesn't apply if it was due after 1 May 2026</a>.</p><h2>How do I challenge a rent increase in England?</h2><ol><li>Find the start date on the notice. You must <a href=\"https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination\">apply to the First-tier Tribunal before that date</a>, even if you're still collecting evidence.</li><li>Apply online, or use form MR1 by email or post. It costs £47 (as of December 2026). Help with fees is available if you're on a low income or get certain benefits.</li><li>Say if you also think the notice is invalid. If that's your only argument, you have to use the paper MR1 form.</li><li>Send photos, room sizes, repair problems and the rents of similar homes nearby.</li><li>Keep paying your current rent while you wait.</li></ol><p>The tribunal decides the open market rent, which can come out lower than the notice or the same. If its decision comes after the proposed start date, the new rent usually begins on the next payment date after the decision. If it finds the notice invalid, you don't have to pay the new amount.</p><h2>How do I challenge a rent increase in Scotland?</h2><p>You currently have <a href=\"https://www.gov.scot/publications/private-residential-tenancies-tenants-guide/pages/rent-and-other-charges/\">21 days from getting the notice</a> to contact a rent officer. Fill in Part 3 of the notice and return it to your landlord too.</p><p>There's a risk to weigh up. For now, a rent officer can set a higher rent than your landlord asked for, and you'd owe it from the date in the original notice. Put the difference aside while you wait.</p><p><a href=\"https://www.gov.scot/policies/private-renting/tenant-rights-and-protections/\">From 1 April 2027</a>, you'll have up to 30 days, and the rent set can't be more than your landlord requested. A ban on increases in the first 12 months is also planned, but it has no start date yet.</p><h2>What can I do in Wales or Northern Ireland?</h2><p>Start with the notice, because the rules on timing are your strongest point. If it's wrong, tell your landlord in writing which part is wrong and keep a copy.</p><ul><li>Wales: it should be on <a href=\"https://www.gov.wales/notice-variation-rent-form-rhw12\">Form RHW12</a> with two months' notice. If it's correct, there's no legal limit on the amount, so your best move is usually to negotiate using similar local rents.</li><li>Northern Ireland: check the three months' written notice and the 12-month gap. A Rent Officer <a href=\"https://www.nidirect.gov.uk/articles/private-rent-and-tenancies\">only controls some rents</a>, such as protected or statutory tenancies and homes a council officer has found unfit. For other homes, try to negotiate.</li></ul><p>If your landlord won't budge, get advice before the new rent starts: Citizens Advice in Wales, or Housing Rights in Northern Ireland.</p><h2>What evidence shows the rent is too high?</h2><p>Find three to five homes that are close to yours in area, size, condition and what's included. Save the advert, the date and the monthly rent. An advert only shows an asking price, so a real agreed rent from a similar let is stronger.</p><p>Don't compare a room with a whole flat, or a tired kitchen with a new one. If you're wondering whether to stay at all, our guide to <a href=\"/education/topics/career-change/uk-salary-cities-living-costs/\">what a UK salary covers</a> helps you test the new rent against your budget.</p><h2>Example: £1,250 going up to £1,325</h2><p>Example (fictional): Sam rents in England. The tenancy began in July 2025 and the rent has never gone up. On 3 March 2027 Sam gets a Form 4A asking for £1,325 from 1 June.</p><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Notice</td><td>3 March to 1 June is more than two months</td></tr><tr><td>Increase</td><td>£75 a month, £900 a year, 6%</td></tr><tr><td>Similar homes nearby</td><td>£1,270, £1,275 and £1,300</td></tr><tr><td>Last day to apply to the tribunal</td><td>31 May 2027</td></tr></tbody></table><p>Sam offers £1,275, but also applies to the tribunal in May in case talks fail. If the tribunal decides on 20 July, the new rent would usually start on 1 August. Sam would pay £1,250 for June and July, which is £150 less than under the notice.</p><h2>What should I say to my landlord?</h2><p>This asks questions without agreeing to the increase:</p><blockquote><p>Hi [name],<br>Thanks for your message about the rent. It's now £[amount], and you've proposed £[amount] from [date].<br>Please send me the formal rent increase notice, if you haven't already, and confirm the date it was given.<br>Similar homes nearby are around £[amount], so would you consider £[amount]?<br>I'm still looking into this, so please don't treat this message as agreement.<br>Thanks, [your name]</p></blockquote><p>If you'd rather move, plan for overlapping bills with our guides to <a href=\"/education/topics/settling-in-the-uk/council-tax-when-you-move/\">Council Tax when you move</a> and <a href=\"/education/topics/settling-in-the-uk/check-tenancy-deposit-return/\">getting your deposit back in England</a>.</p>",
+      "faqs": [
+        {
+          "q": "Can my landlord raise the rent because their mortgage went up?",
+          "a": "They can give that as a reason, but it doesn't let them skip the rules. They still need the right notice, and in England the tribunal looks at the market rent."
+        },
+        {
+          "q": "Does an email to my landlord count as a challenge?",
+          "a": "No. It's useful for negotiating, but in England you need to apply to the tribunal, and in Scotland you need to contact a rent officer."
+        },
+        {
+          "q": "Can I stop paying rent while I dispute it?",
+          "a": "No. Keep paying the rent that's already due, because arrears could put your home at risk. Set the extra aside in case you need it."
+        },
+        {
+          "q": "Is there a maximum rent increase in the UK?",
+          "a": "There's no single UK percentage. England uses the open market rent as the test, and Wales doesn't limit the amount. In Scotland, ministers can cap rises in an area by making it a rent pressure zone, so check yours.",
+          "a_html": "There's no single UK percentage. England uses the open market rent as the test, and Wales doesn't limit the amount. In Scotland, ministers can cap rises in an area by making it a <a href=\"https://www.gov.scot/publications/private-residential-tenancies-tenants-guide/pages/rent-and-other-charges/\">rent pressure zone</a>, so check yours."
+        },
+        {
+          "q": "Does a rent increase notice mean I have to move out?",
+          "a": "No. It isn't an eviction notice. If you've been given notice to leave as well, contact Citizens Advice or a housing adviser straight away."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-tenancy-deposit-return/",
+          "label": "Get your rental deposit back in England"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax when you move home"
+        },
+        {
+          "path": "topics/career-change/uk-salary-cities-living-costs/",
+          "label": "Will this UK salary cover your living costs?"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "收到加租通知點算？有冇效、點樣反對",
+      "description": "私人租客收到加租信，先查表格、通知期同生效日期。英格蘭、蘇格蘭、威爾斯、北愛爾蘭規則逐個講，附計數例子、反對限期同英文回覆範本。",
+      "h1": "收到加租通知點算？有冇效、點樣反對",
+      "lead": "私人業主加租，通常要畀足書面通知：英格蘭同威爾斯最少兩個月，蘇格蘭同北愛爾蘭最少三個月。收到信先查表格、生效日期，同上次幾時加過租。覺得唔妥或者太貴，就要喺限期前正式反對，因為淨係電郵業主，限期照樣會過。",
+      "body_html": "<h2>業主加租要提早幾耐通知？</h2><p>睇單位喺邊度，唔係睇業主住邊。</p><table><thead><tr><th>租住地方</th><th>最短通知期</th><th>幾耐可以加一次</th><th>要搵咩文件</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases\">英格蘭</a></td><td>2 個月</td><td>一年一次，第一年唔加得</td><td>Form 4A</td></tr><tr><td><a href=\"https://www.gov.scot/publications/private-residential-tenancies-tenants-guide/pages/rent-and-other-charges/\">蘇格蘭</a></td><td>3 個月，寄信或電郵要再加 48 小時</td><td>12 個月一次</td><td>「Landlord's rent-increase notice to tenant(s)」</td></tr><tr><td><a href=\"https://www.gov.wales/renting-homes-frequently-asked-questions-landlords\">威爾斯</a></td><td>2 個月</td><td>第一次之後每年一次</td><td>Form RHW12</td></tr><tr><td><a href=\"https://www.nidirect.gov.uk/articles/private-rent-and-tenancies\">北愛爾蘭</a></td><td>3 個月，要書面</td><td>起租或上次加租後 12 個月內唔加得</td><td>信、電郵或短訊都可以</td></tr></tbody></table><p>上面講嘅係常見私人租約：英格蘭嘅 assured periodic tenancy（定期續期租約）、蘇格蘭嘅 private residential tenancy，同威爾斯嘅 periodic standard contract。公營房屋、同業主一齊住、學生宿舍同部分舊租約，規矩會唔同。</p><p>喺威爾斯，固定租期入面<a href=\"https://rentsmart.gov.wales/en/rentersrights/\">要雙方同意先加得</a>，而法例冇限制加幾多。</p><h2>英格蘭嘅加租通知有冇效？</h2><p>未傾價錢，先逐項剔：</p><ol class=\"checklist\"><li>用 Form 4A，唔係淨係一個短訊，或者網上系統突然改咗個數。</li><li>距離新租金生效，最少有兩個月。</li><li>加租嗰日，你份租約已經滿一年。</li><li>距離上次加租生效，最少一年。</li><li>你個名同地址冇錯，亦有簽名。</li><li>如果用電郵送，你份租約有寫明可以。</li></ol><p>就算你已經口頭應承咗新租金，<a href=\"https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/print\">業主一樣要用 Form 4A</a>。</p><p>仲有兩種舊情況：2026 年 5 月 1 日前發出嘅 Form 4，照返上面寫嘅日期同金額。但如果係租約入面嘅租金檢討條款，而加租喺 2026 年 5 月 1 日之後先生效，<a href=\"https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases\">就唔算數</a>。</p><h2>英格蘭點樣正式反對加租？</h2><ol><li>睇通知上面新租金幾時開始。你一定要<a href=\"https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination\">喺嗰日之前向 First-tier Tribunal（初級審裁處）申請</a>，證據未齊都要先交。</li><li>網上申請，或者用 MR1 表格電郵或郵寄。費用 £47（2026 年 12 月計），收入低或者攞緊某啲福利，可以申請減免。</li><li>如果你覺得通知本身無效，都要寫埋。只係爭拗通知有冇效嘅話，就要用紙本 MR1。</li><li>附上相片、房間大細、維修問題，同附近類似單位嘅租金。</li><li>等結果期間，照交現有租金。</li></ol><p>審裁處會定出公開市場租金，結果可以低過通知，亦可以一樣。如果裁決遲過原定加租日，新租金通常由裁決後下一個交租日開始。如果裁定通知無效，你就唔使交新租金。</p><h2>蘇格蘭點樣反對加租？</h2><p>而家你要喺<a href=\"https://www.gov.scot/publications/private-residential-tenancies-tenants-guide/pages/rent-and-other-charges/\">收到通知後 21 日內</a>聯絡 rent officer（租金評定主任），仲要填好通知嘅 Part 3 交返畀業主。</p><p>不過要諗清楚風險：現時 rent officer 可以定一個高過業主要求嘅租金，而且要由原本通知寫嘅日期開始補交。等結果期間，記得儲定個差額。</p><p><a href=\"https://www.gov.scot/policies/private-renting/tenant-rights-and-protections/\">由 2027 年 4 月 1 日起</a>，申請時間最多有 30 日，定出嚟嘅租金亦唔可以高過業主要求。另外會禁止起租首 12 個月加租，不過未有生效日期。</p><h2>威爾斯同北愛爾蘭可以點做？</h2><p>先查份通知，因為時間規則係你最有力嘅理據。如果有錯，就書面話畀業主知邊度唔啱，自己留返副本。</p><ul><li>威爾斯：要用 <a href=\"https://www.gov.wales/notice-variation-rent-form-rhw12\">Form RHW12</a>，通知期要有兩個月。如果份通知冇問題，因為法例冇限制加幾多，通常最實際係攞附近類似單位嘅租金同業主傾。</li><li>北愛爾蘭：查下有冇三個月書面通知，同埋距離起租或上次加租夠唔夠 12 個月。Rent Officer <a href=\"https://www.nidirect.gov.uk/articles/private-rent-and-tenancies\">只係管部分租金</a>，例如 protected 或 statutory tenancy（受保障嘅舊式租約），同埋被市議會人員評為唔適合居住嘅單位。其他單位就試下同業主傾。</li></ul><p>業主唔肯讓步，就喺新租金開始之前搵人幫手：威爾斯搵 Citizens Advice，北愛爾蘭搵 Housing Rights。</p><h2>點樣證明租金太貴？</h2><p>搵三至五個同你屋企地區、大細、狀況同包埋嘅嘢都差唔多嘅單位，儲低廣告、日期同月租。廣告只係叫價，類似單位真正簽咗約嘅租金會更有力。</p><p>唔好用一間房同成個單位比，亦唔好用舊廚房同全新裝修比。如果你諗緊仲住唔住得落，可以用<a href=\"/education/zh/topics/career-change/uk-salary-cities-living-costs/\">英國人工夠唔夠生活</a>嗰篇，將新租金放入預算度試計。</p><h2>例子：£1,250 加到 £1,325</h2><p>例子（虛構）：Sam 喺英格蘭租屋，2025 年 7 月起租，一直未加過。2027 年 3 月 3 日收到 Form 4A，要由 6 月 1 日起交 £1,325。</p><table><thead><tr><th>查咩</th><th>結果</th></tr></thead><tbody><tr><td>通知期</td><td>3 月 3 日至 6 月 1 日，多過兩個月</td></tr><tr><td>加幅</td><td>每月 £75，一年 £900，即 6%</td></tr><tr><td>附近類似單位</td><td>£1,270、£1,275 同 £1,300</td></tr><tr><td>向審裁處申請嘅最後一日</td><td>2027 年 5 月 31 日</td></tr></tbody></table><p>Sam 還價 £1,275，但怕傾唔掂，5 月已經同時向審裁處申請。如果 7 月 20 日先有裁決，新租金通常 8 月 1 日先開始。即係 6 月同 7 月照交 £1,250，比通知上嘅數少畀 £150。</p><h2>點樣回覆業主？</h2><p>下面段英文係問清楚通知同送達日期，順便還價，同時講明你未應承加租：</p><blockquote><p>Hi [name],<br>Thanks for your message about the rent. It's now £[amount], and you've proposed £[amount] from [date].<br>Please send me the formal rent increase notice, if you haven't already, and confirm the date it was given.<br>Similar homes nearby are around £[amount], so would you consider £[amount]?<br>I'm still looking into this, so please don't treat this message as agreement.<br>Thanks, [your name]</p></blockquote><p>如果寧願搬，就預埋重疊嘅開支，睇下<a href=\"/education/zh/topics/settling-in-the-uk/council-tax-when-you-move/\">搬屋點處理 Council Tax</a>同<a href=\"/education/zh/topics/settling-in-the-uk/check-tenancy-deposit-return/\">英格蘭點攞返租屋按金</a>。</p>",
+      "faqs": [
+        {
+          "q": "業主話供樓貴咗，可唔可以加租？",
+          "a": "可以用嚟做理由，但唔代表可以跳過規矩。通知一樣要合格，而喺英格蘭，審裁處睇嘅係市場租金。"
+        },
+        {
+          "q": "我電郵業主話唔同意，算唔算正式反對？",
+          "a": "唔算。電郵可以用嚟傾價，但英格蘭要向審裁處申請，蘇格蘭就要聯絡 rent officer。"
+        },
+        {
+          "q": "爭拗期間可唔可以唔交租？",
+          "a": "唔可以。本身應交嘅租金要照交，欠租可能會令你冇咗個住處。加咗嗰部分就儲定，以防之後要畀。"
+        },
+        {
+          "q": "英國加租有冇上限？",
+          "a": "冇一個全英國通用嘅百分比。英格蘭睇公開市場租金，威爾斯冇限制金額。蘇格蘭政府可以將某個地區定為 rent pressure zone（租金壓力區），為加幅設上限，要查下你嗰區。",
+          "a_html": "冇一個全英國通用嘅百分比。英格蘭睇公開市場租金，威爾斯冇限制金額。蘇格蘭政府可以將某個地區定為 <a href=\"https://www.gov.scot/publications/private-residential-tenancies-tenants-guide/pages/rent-and-other-charges/\">rent pressure zone（租金壓力區）</a>，為加幅設上限，要查下你嗰區。"
+        },
+        {
+          "q": "收到加租通知係咪即係要搬？",
+          "a": "唔係，加租通知唔係收樓通知。如果同時收到叫你走嘅通知，就要即刻搵 Citizens Advice 或者房屋顧問。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-tenancy-deposit-return/",
+          "label": "英格蘭租屋按金點攞返？由入住到退租實用指南"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "搬屋之後 Council Tax 點處理"
+        },
+        {
+          "path": "topics/career-change/uk-salary-cities-living-costs/",
+          "label": "呢份英國人工夠唔夠生活？由七個城市背景到自己張預算"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        }
+      ]
+    }
+  }
+}

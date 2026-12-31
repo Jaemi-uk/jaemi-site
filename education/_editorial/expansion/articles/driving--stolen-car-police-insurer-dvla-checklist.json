@@ -1,0 +1,186 @@
+{
+  "id": "stolen-car-police-insurer-dvla-checklist",
+  "category": "driving",
+  "slug": "stolen-car-police-insurer-dvla-checklist",
+  "intent": "Car stolen in the UK: what to do first",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Car gone from the driveway? Check it wasn't towed, report it, call your insurer and tell DVLA at the right time, with a phone script and record sheet.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "stolen-car-police-insure-s1",
+      "title": "Advice",
+      "url": "https://navcis.police.uk/advice/",
+      "authority": "NAVCIS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stolen-car-police-insure-s2",
+      "title": "How to report",
+      "url": "https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/",
+      "authority": "Police.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stolen-car-police-insure-s3",
+      "title": "How to report a lost or stolen vehicle",
+      "url": "https://www.met.police.uk/ro/report/lsv/report-lost-or-stolen-vehicle",
+      "authority": "Metropolitan Police",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stolen-car-police-insure-s4",
+      "title": "What to do if your vehicle has been stolen: Report your vehicle as stolen",
+      "url": "https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stolen-car-police-insure-s5",
+      "title": "Vehicle theft",
+      "url": "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/motor-insurance/vehicle-theft",
+      "authority": "Financial Ombudsman Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stolen-car-police-insure-s6",
+      "title": "Motor valuations and write-offs",
+      "url": "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/motor-insurance/vehicle-valuations-write-offs",
+      "authority": "Financial Ombudsman Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stolen-car-police-insure-s7",
+      "title": "What to do if your vehicle has been stolen: Get a vehicle tax refund",
+      "url": "https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen/vehicle-tax-refund",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stolen-car-police-insure-s8",
+      "title": "What to do if your vehicle has been stolen: If you had a private (personalised) registration number",
+      "url": "https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen/personalised-registration-number",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stolen-car-police-insure-s9",
+      "title": "Lost or stolen vehicles",
+      "url": "https://www.met.police.uk/advice/advice-and-information/vr/vehicle-recovery/lost-stolen/lost-or-stolen-vehicles/",
+      "authority": "Metropolitan Police",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Car stolen in the UK: what to do first",
+      "description": "Car gone from the driveway? Check it wasn't towed, report it, call your insurer and tell DVLA at the right time, with a phone script and record sheet.",
+      "h1": "Car stolen in the UK: what to do first",
+      "lead": "If your car has been stolen, call 999 if it's happening now or the thief is nearby. Otherwise, quickly check it hasn't been towed, then report it to the police on 101 or online and get a crime reference number. Call your insurer next. The police tell DVLA about the theft; you contact DVLA if your insurer pays out.",
+      "body_html": "<h2>Should I call 999 or 101?</h2><table><thead><tr><th>What's happening</th><th>What to do</th></tr></thead><tbody><tr><td>Someone is taking the car now, a suspect is nearby, or anyone is in danger</td><td>Call 999</td></tr><tr><td>The car has gone and nobody is in danger</td><td>Call 101, or report online if your local force offers it</td></tr></tbody></table><p><a href=\"https://navcis.police.uk/advice/\">101 reaches your local police</a> in England, Wales, Scotland and Northern Ireland. You can also <a href=\"https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/\">find your force and its online form</a>.</p><p>Don't chase the car or go to where a tracker says it is. Give the location to the police.</p><h2>Could it have been towed instead?</h2><p>Take five minutes to rule this out, unless you already have reason to think it was stolen.</p><ol class=\"checklist\"><li>Walk the street again and ask anyone else who drives it</li><li>Look for parking suspension signs or a tow notice</li><li>In London, <a href=\"https://www.met.police.uk/ro/report/lsv/report-lost-or-stolen-vehicle\">use the TRACE service</a> online or on 0300 077 0100. It covers cars removed by any London council. Elsewhere, ask your local council</li><li>Check whether your tax had run out, because untaxed cars can be taken to a pound for DVLA</li><li>If you have a tracking service, call it. It'll often deal with the police for you</li></ol><p>If it was towed, you may have a ticket to deal with. Our guide to <a href=\"/education/topics/driving/parking-penalty-or-private-charge/\">council penalties and private parking charges</a> covers what to do next.</p><h2>What do the police need to know?</h2><ol><li>Registration number, make, model and colour. <a href=\"https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen\">GOV.UK says to have these ready</a>.</li><li>Where it was parked.</li><li>When you last saw it, and when you noticed it was gone. These are two different times, so don't guess the exact time of the theft.</li><li>Whether you have every key.</li><li>Any CCTV, doorbell footage, witnesses or tracker details.</li></ol><p>Ask for the <strong>crime reference number</strong> and write it down. Your insurer will need it. Save the original video file too, because clips sent through chat apps lose quality.</p><h2>What to say to your insurer</h2><p>Ring the number on your policy the same day. You can read this out:</p><blockquote><p>My car has been stolen and I'd like to make a claim. The registration is [____]. I last saw it at [time] on [date] at [place], and found it missing at [time]. The crime reference is [____]. I have [number] of [number] keys.<br>Please tell me: am I covered for theft, what is my excess, do I get a courtesy car, which documents do you need, and by when?</p></blockquote><p>Third party, fire and theft policies and comprehensive ones normally cover theft. Third party only doesn't. If you're not sure which you have, see <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">how car insurance cover and excess work</a>.</p><p>Be straight about the keys. The ombudsman says insurers sometimes refuse claims because they <a href=\"https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/motor-insurance/vehicle-theft\">think the key was left in the car</a>, and it'll look at whether you handed over all of them.</p><p>If the car is on finance or leased, call that company as well. Keep making the payments until it tells you in writing what happens next.</p><h2>How much will insurance pay for a stolen car?</h2><p>If the car isn't found, insurers <a href=\"https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/motor-insurance/vehicle-valuations-write-offs\">usually pay its market value just before it was stolen</a>, not what you paid for it.</p><p><strong>Example (fictional):</strong> Alex's car was worth £6,400. The excess is £500 and £6,700 is still owed on finance.</p><ul><li>Payout: £6,400 − £500 = £5,900</li><li>Still owed after that: £6,700 − £5,900 = £800</li></ul><p>So Alex needs to ask the lender about the £800, and check for a GAP insurance policy, which may cover some or all of the difference. If the offer looks low, send the insurer adverts for cars of the same model, age and mileage. If you can't agree, complain to the insurer first, then go to the Financial Ombudsman Service, which is free.</p><h2>When do I tell DVLA?</h2><p>The police tell DVLA that the car has been stolen, and again if it's found. Your turn comes later:</p><ol><li>The insurer pays your claim.</li><li><strong>Want to keep a private plate? Do that before step 3.</strong></li><li><a href=\"https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen\">Tell DVLA the car has been sold to the insurance company</a>, online or with the yellow section of the log book (V5C).</li><li>DVLA cancels the tax and any Direct Debit, and <a href=\"https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen/vehicle-tax-refund\">sends a cheque for the full months left</a>.</li></ol><h2>How to keep a private plate after a theft</h2><p><a href=\"https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen/personalised-registration-number\">Apply by post with form V317</a> and £80 (the fee in December 2026). You must have reported the theft to the police, and the car must have had valid tax and an MOT when it was taken. Apply as soon as you can. The limit is two years and six months after DVLA was told about the theft.</p><p>If the car isn't found, you'll wait six months before you can put the number on another car. Your tax refund isn't automatic in this case, so ask DVLA for form V33.</p><h2>What if the police find my car?</h2><p>Speak to your insurer before you collect it. If it has already paid you, the car may now belong to the insurer.</p><p>Rules at the pound vary by force. In London, <a href=\"https://www.met.police.uk/advice/advice-and-information/vr/vehicle-recovery/lost-stolen/lost-or-stolen-vehicles/\">the Met charges for removal and storage</a>, even though you're the victim. Storage starts at midday the day after removal, and an uncollected car can be disposed of after seven days. Your insurer will often pay, so call quickly. Have the car taken to a garage and checked before you drive it.</p><h2>Keep a record of every call</h2><table><thead><tr><th>Date and time</th><th>Who I spoke to</th><th>Reference</th><th>What they need</th><th>By when</th></tr></thead><tbody><tr><td></td><td>Police</td><td></td><td></td><td></td></tr><tr><td></td><td>Insurer</td><td></td><td></td><td></td></tr><tr><td></td><td>Finance company</td><td></td><td></td><td></td></tr><tr><td></td><td>DVLA</td><td></td><td></td><td></td></tr></tbody></table><p>If someone texts to say your car's been found and asks for a release fee, don't pay from the link. Ring the police or insurer on a number you already have, and check the other <a href=\"/education/topics/ai-and-tech/spot-scams/\">signs of a scam</a>.</p>",
+      "faqs": [
+        {
+          "q": "Do I need to tell DVLA my car has been stolen?",
+          "a": "Not at first. The police pass on the theft report. You tell DVLA when your insurer pays out, because the car then belongs to the insurer."
+        },
+        {
+          "q": "Can I go and get my car if the tracker shows where it is?",
+          "a": "No. Give the live location to the police and your tracking company. You don't know who's with the car."
+        },
+        {
+          "q": "What if I'm not insured for theft?",
+          "a": "Report it anyway. You'll need the crime reference if the car turns up or if fines arrive for it. If you had cover but the claim was refused, ask for the reason in writing."
+        },
+        {
+          "q": "What if I get parking or speeding fines after the theft?",
+          "a": "Reply before the deadline, give the crime reference number and the date you reported it, and ask for the fine to be cancelled. Don't just ignore it."
+        },
+        {
+          "q": "Should I cancel my insurance after my car is stolen?",
+          "a": "Not yet. Talk to your insurer first, because cancelling could complicate the claim. When you're ready to replace the car, use our guide to tax, insurance and the V5C.",
+          "a_html": "Not yet. Talk to your insurer first, because cancelling could complicate the claim. When you're ready to replace the car, use our <a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">guide to tax, insurance and the V5C</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "Parking ticket or private parking charge? How to check and appeal"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Buying a first car: tax, insurance and the V5C"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國架車畀人偷咗點算？報警、保險、DVLA 次序",
+      "description": "朝早出門發現架車唔見咗？先查係咪畀人拖走，再報警攞編號、通知保險，等賠償先搵 DVLA。附英文電話稿、紀錄表同攞返車牌方法。",
+      "h1": "英國架車畀人偷咗點算？報警、保險、DVLA 次序",
+      "lead": "架車畀人偷緊，或者疑犯就喺附近，即刻打 999。如果架車已經唔見咗，先快快查吓係咪畀人拖走，再打 101 或者上網報警，攞 crime reference number（罪案編號），跟住通知保險公司。警方會話畀 DVLA 知；到保險賠咗錢，先輪到你通知 DVLA。",
+      "body_html": "<h2>打 999 定 101？</h2><table><thead><tr><th>情況</th><th>點做</th></tr></thead><tbody><tr><td>有人正在偷車、疑犯喺附近，或者有人有危險</td><td>打 999</td></tr><tr><td>架車已經唔見咗，冇人有危險</td><td>打 101；當地警方有網上報案就可以上網報</td></tr></tbody></table><p>英格蘭、威爾斯、蘇格蘭同北愛爾蘭，<a href=\"https://navcis.police.uk/advice/\">打 101 都會接到當地警方</a>。亦可以<a href=\"https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/\">查你嗰區嘅警隊同網上報案方法</a>。</p><p>唔好追車，亦唔好自己去定位器顯示嘅地方。將位置交畀警方。</p><h2>會唔會其實係畀人拖走咗？</h2><p>除非你已經有理由相信係畀人偷，否則用五分鐘查一查：</p><ol class=\"checklist\"><li>喺條街行多次，問吓平時會揸架車嘅人</li><li>睇吓附近有冇暫停泊車嘅牌，或者拖車通知</li><li>喺倫敦，<a href=\"https://www.met.police.uk/ro/report/lsv/report-lost-or-stolen-vehicle\">查 TRACE</a>，可以上網或者打 0300 077 0100，倫敦任何一個 council 拖走嘅車都查到。其他地方就問當地市議會 council</li><li>睇吓路稅係咪過咗期，冇交稅嘅車可能會被代 DVLA 做嘢嘅公司拖去車場</li><li>有用追蹤服務就打去問，佢哋好多時會幫你聯絡警方</li></ol><p>如果真係拖走咗，可能仲有張告票要處理，跟住可以睇<a href=\"/education/zh/topics/driving/parking-penalty-or-private-charge/\">市議會罰款同私人泊車收費點分</a>。</p><h2>報警要準備咩資料？</h2><ol><li>車牌、牌子、型號同顏色。<a href=\"https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen\">GOV.UK 叫你報警前準備好呢幾樣</a>。</li><li>架車泊喺邊。</li><li>最後一次見到架車係幾時，同埋幾時發現唔見咗。呢兩個係唔同時間，唔好亂估幾點畀人偷。</li><li>車匙係咪齊晒。</li><li>有冇 CCTV、門鐘鏡頭、目擊者或者定位資料。</li></ol><p>記住問攞 <strong>crime reference number</strong>，保險公司一定會問。影片要儲起原檔，因為經聊天 App 傳過之後會變矇。</p><h2>打去保險公司講咩？</h2><p>當日就打保單上面嘅電話。可以照讀下面段英文，內容係講明架車畀人偷、時間地點、罪案編號同有幾多條車匙，再問保障、自負額、代用車、文件同限期：</p><blockquote><p>My car has been stolen and I'd like to make a claim. The registration is [____]. I last saw it at [time] on [date] at [place], and found it missing at [time]. The crime reference is [____]. I have [number] of [number] keys.<br>Please tell me: am I covered for theft, what is my excess, do I get a courtesy car, which documents do you need, and by when?</p></blockquote><p>「第三者、火災及盜竊」同「全保」一般都包偷車，淨係「第三者」就唔包。唔記得自己買咗邊種，可以睇<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">車保類別同自負額點計</a>。</p><p>車匙嘅事要照直講。申訴專員話，有啲保險公司拒賠，係因為<a href=\"https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/motor-insurance/vehicle-theft\">認為車匙留咗喺車入面</a>，而專員亦會睇你有冇交齊所有車匙。</p><p>如果架車仲供緊，或者係租賃，就要通知埋嗰間公司。未收到書面講明點處理之前，繼續照供。</p><h2>架車畀人偷咗，保險會賠幾多？</h2><p>搵唔返架車嘅話，保險公司<a href=\"https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/motor-insurance/vehicle-valuations-write-offs\">通常賠畀人偷之前嗰刻嘅市價</a>，唔係你當初嘅買車價。</p><p><strong>例子（虛構）：</strong> Alex 架車市價 £6,400，自負額 £500，供車仲爭 £6,700。</p><ul><li>賠款：£6,400 − £500 = £5,900</li><li>賠完仲爭：£6,700 − £5,900 = £800</li></ul><p>所以 Alex 要問財務公司呢 £800 點處理，再睇吓自己有冇買 GAP insurance（差額保險），可能會賠到部分或者全部差額。覺得賠得少，就搵同款、同年份、咪數差唔多嘅賣車廣告畀保險公司睇。傾唔掂就先向保險公司投訴，再去 Financial Ombudsman Service（金融申訴專員），唔使收費。</p><h2>幾時先要通知 DVLA？</h2><p>架車畀人偷，或者之後搵返，都係警方通知 DVLA。你要做嘅係後面嗰段：</p><ol><li>保險公司賠咗錢。</li><li><strong>想留返自訂車牌？要喺第 3 步之前做。</strong></li><li><a href=\"https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen\">話畀 DVLA 知架車已經賣咗畀保險公司</a>，可以上網，或者用 V5C 黃色嗰部分。</li><li>DVLA 會取消路稅同 Direct Debit，再<a href=\"https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen/vehicle-tax-refund\">寄支票退返剩低嘅完整月份</a>。</li></ol><h2>點樣留返自訂車牌？</h2><p><a href=\"https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen/personalised-registration-number\">用 V317 表郵寄申請</a>，費用 £80（2026 年 12 月）。你一定要報咗警，而且架車畀人偷嗰陣，路稅同 MOT 都要有效。越早申請越好，最遲係 DVLA 收到失車通知之後兩年零六個月內。</p><p>如果架車搵唔返，要等六個月先可以將車牌轉去另一架車。呢種情況唔會自動退路稅，要向 DVLA 攞 V33 表申請。</p><h2>警方搵返架車，跟住點？</h2><p>攞車之前，先搵保險公司。如果已經賠咗畀你，架車可能已經屬於保險公司。</p><p>每個警區嘅車場安排唔同。喺倫敦，<a href=\"https://www.met.police.uk/advice/advice-and-information/vr/vehicle-recovery/lost-stolen/lost-or-stolen-vehicles/\">就算你係受害人，Met 警方都會收拖車費同存放費</a>。存放費由拖走之後第二日中午開始計，過咗七日冇人攞，架車可能會被處理掉。保險公司好多時會畀，所以要快啲打去問。架車先拖去車房檢查，再決定揸唔揸得。</p><h2>每個電話都記低</h2><table><thead><tr><th>日期時間</th><th>同邊個講</th><th>編號</th><th>要我交咩</th><th>限期</th></tr></thead><tbody><tr><td></td><td>警方</td><td></td><td></td><td></td></tr><tr><td></td><td>保險公司</td><td></td><td></td><td></td></tr><tr><td></td><td>供車公司</td><td></td><td></td><td></td></tr><tr><td></td><td>DVLA</td><td></td><td></td><td></td></tr></tbody></table><p>有人傳短訊話搵到你架車，要你畀「放車費」？唔好撳連結畀錢。用你本身有嘅電話搵警方或者保險公司，再對吓其他<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">詐騙特徵</a>。</p>",
+      "faqs": [
+        {
+          "q": "架車畀人偷咗，要唔要自己通知 DVLA？",
+          "a": "一開始唔使，警方會轉交失車報告。到保險公司賠咗錢，架車變成佢哋嘅，你先要通知 DVLA。"
+        },
+        {
+          "q": "定位器見到架車，可唔可以自己去攞？",
+          "a": "唔好。將即時位置交畀警方同追蹤公司。你唔知架車附近有啲咩人。"
+        },
+        {
+          "q": "我份保險唔包偷車點算？",
+          "a": "一樣要報警。之後搵返架車，或者有罰款寄嚟，都要用到罪案編號。如果明明有保障但係被拒賠，就叫保險公司書面講明原因。"
+        },
+        {
+          "q": "架車畀人偷咗之後，收到泊車或者超速罰款點算？",
+          "a": "喺限期之前回覆，寫明罪案編號同報警日期，要求取消罰款。唔好當冇件事。"
+        },
+        {
+          "q": "架車畀人偷咗，係咪應該取消保險？",
+          "a": "唔好住，先同保險公司傾，因為取消保單可能會影響索償。準備買返架車嗰陣，可以跟路稅、保險同 V5C 指南做。",
+          "a_html": "唔好住，先同保險公司傾，因為取消保單可能會影響索償。準備買返架車嗰陣，可以跟<a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">路稅、保險同 V5C 指南</a>做。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "收到泊車告票：市政府罰款定私人收費？"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "第一次買二手車：過戶、車稅、保險點做"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "id": "driving-with-dog-cat-safe-car-travel",
+  "category": "driving",
+  "slug": "driving-with-dog-cat-safe-car-travel",
+  "intent": "How to travel with a dog or cat in the car (UK)",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Taking a dog or cat in the car? See what the Highway Code says, which harness, crate or carrier to use, when to stop, and what to do in hot weather.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "driving-with-dog-cat-saf-s1",
+      "title": "The Highway Code: Rules about animals (47 to 58)",
+      "url": "https://www.gov.uk/guidance/the-highway-code/rules-about-animals-47-to-58",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s2",
+      "title": "Rules about animals (47 to 58)",
+      "url": "https://www.nidirect.gov.uk/articles/rules-about-animals-47-58",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s3",
+      "title": "The Highway Code: Introduction",
+      "url": "https://www.gov.uk/guidance/the-highway-code/introduction",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s4",
+      "title": "Safe car travel for pets",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets",
+      "authority": "PDSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s5",
+      "title": "Travelling with your cat",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/travelling-with-your-cat",
+      "authority": "Cats Protection",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s6",
+      "title": "How to train your dog to travel in the car",
+      "url": "https://www.dogstrust.org.uk/dog-advice/training/outdoors/car-travel",
+      "authority": "Dogs Trust",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s7",
+      "title": "Car sickness and motion sickness in dogs",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/car-sickness-and-motion-sickness-in-dogs",
+      "authority": "PDSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s8",
+      "title": "The Highway Code: Rules for drivers and motorcyclists (89 to 102)",
+      "url": "https://www.gov.uk/guidance/the-highway-code/rules-for-drivers-and-motorcyclists-89-to-102",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s9",
+      "title": "Dogs die in hot cars",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/dogsinhotcars",
+      "authority": "RSPCA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s10",
+      "title": "Looking after your pets during hot weather",
+      "url": "https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/health-wellbeing/looking-after-pets-during-hot-weather",
+      "authority": "Met Office",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s11",
+      "title": "The Highway Code: Breakdowns and incidents (275 to 287)",
+      "url": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s12",
+      "title": "Breakdowns and incidents (274 to 287)",
+      "url": "https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s13",
+      "title": "Pets and breakdowns",
+      "url": "https://www.rac.co.uk/drive/advice/driving-advice/pets-and-breakdowns/",
+      "authority": "RAC",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-with-dog-cat-saf-s14",
+      "title": "Guide to travelling with your dog in the car",
+      "url": "https://www.rac.co.uk/drive/advice/know-how/seven-dos-and-seven-donts-for-taking-your-dog-in-a-car/",
+      "authority": "RAC",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to travel with a dog or cat in the car (UK)",
+      "description": "Taking a dog or cat in the car? See what the Highway Code says, which harness, crate or carrier to use, when to stop, and what to do in hot weather.",
+      "h1": "How to travel with a dog or cat in the car (UK)",
+      "lead": "Keep your dog or cat restrained for the whole journey, even a short one. The Highway Code suggests a seat belt harness, pet carrier, dog cage or dog guard, so your pet can't distract you or be thrown forward if you brake hard. Plan stops for water and toilet breaks, and never leave a pet in a warm car.",
+      "body_html": "<h2>Is it illegal to drive with a dog loose in the car?</h2><p>Rule 57 of the Highway Code says dogs and other animals should be \"suitably restrained\". It's worded the same way in <a href=\"https://www.gov.uk/guidance/the-highway-code/rules-about-animals-47-to-58\">Great Britain</a> and <a href=\"https://www.nidirect.gov.uk/articles/rules-about-animals-47-58\">Northern Ireland</a>.</p><p>Rule 57 is advice, because it doesn't use the word MUST. Breaking it isn't an offence by itself. But <a href=\"https://www.gov.uk/guidance/the-highway-code/introduction\">the Code can be used as evidence in court</a>, so a loose dog could count against you after a crash or if it stops you controlling the car. Check your insurance policy too, because <a href=\"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets\">many require pets to be restrained</a>.</p><h2>Which is best: harness, crate, guard or carrier?</h2><table><thead><tr><th>Your pet</th><th>What usually works</th><th>Watch out for</th></tr></thead><tbody><tr><td>Cat</td><td>A sturdy, well-ventilated carrier, <a href=\"https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/travelling-with-your-cat\">on the back seat with a seat belt round it</a></td><td>Keep your cat inside it for the whole drive</td></tr><tr><td>Small dog</td><td>A secured carrier, or a car harness on the back seat</td><td>The harness has to be the right size</td></tr><tr><td>Medium or large dog on the back seat</td><td><a href=\"https://www.dogstrust.org.uk/dog-advice/training/outdoors/car-travel\">A car harness fixed to the seat belt attachment</a></td><td>Follow the maker's fitting instructions</td></tr><tr><td>Large dog in a hatchback or estate</td><td>A secured crate in the boot, or a dog guard</td><td><a href=\"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets\">A guard protects the people in front, not the dog</a></td></tr><tr><td>Two or more pets</td><td>A restraint for each one</td><td>Each needs room to lie down</td></tr></tbody></table><p>Look for a harness sold for car travel, not just for walks. Pet restraints <a href=\"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets\">don't have to be crash tested by law</a>, so check what testing the maker has done. Your lap isn't a restraint, because you can't hold an animal in a hard stop.</p><p>If you have children in the car, fit their seats first. Then check the pet's straps don't get in the way of them.</p><h2>How to get your pet used to the car</h2><ol><li>Leave the harness or carrier out at home for a few days. Put a blanket or treats in it.</li><li>Sit together in the parked car for a few minutes, and reward calm behaviour.</li><li>Go for a very short drive and come home. For dogs, <a href=\"https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/car-sickness-and-motion-sickness-in-dogs\">PDSA suggests one or two minutes at first</a>.</li><li>Make trips longer bit by bit, and end some of them somewhere nice and not always at the vet.</li><li>Watch for drooling, vomiting, panting or constant crying. Ask your vet about travel sickness, and don't give human medicine.</li></ol><h2>How often should I stop on a long drive?</h2><p>For you, the Highway Code recommends <a href=\"https://www.gov.uk/guidance/the-highway-code/rules-for-drivers-and-motorcyclists-89-to-102\">at least a 15-minute break after every two hours of driving</a>. Use those stops to give your dog water, a toilet break and a stretch, and stop sooner if they look hot or unwell. The Highway Code doesn't set an interval for pets.</p><p><strong>Example (fictional): a four-hour drive to a holiday cottage with a dog</strong></p><table><thead><tr><th>Time</th><th>What happens</th></tr></thead><tbody><tr><td>9:00</td><td>Leave after a walk and a small drink</td></tr><tr><td>10:45 to 11:05</td><td>Stop 1: lead on before the door opens, water, toilet</td></tr><tr><td>12:50 to 13:10</td><td>Stop 2: the same, and swap drivers</td></tr><tr><td>13:40</td><td>Arrive</td></tr></tbody></table><p>That's 1h 45m + 1h 45m + 30m = 4 hours of driving, plus 40 minutes of stops. With two adults, one stays with the dog while the other goes inside. On your own, choose a stop where the dog can come with you.</p><p>For cats, keep the carrier shut whenever a car door is open, so a scared cat can't bolt. Cats Protection suggests <a href=\"https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/travelling-with-your-cat\">no more than four hours' travel a day if you can</a>, with a check every two to four hours on longer trips.</p><p>If part of the trip is new to you, our <a href=\"/education/topics/driving/first-motorway-drive-checklist/\">first motorway drive checklist</a> helps you plan the junctions and services.</p><h2>Can I leave my dog in the car for five minutes?</h2><p>Not on a warm day. The RSPCA says that when it's 22°C outside, <a href=\"https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/dogsinhotcars\">a car can reach 47°C within an hour</a>. Shade, open windows and a bowl of water <a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/health-wellbeing/looking-after-pets-during-hot-weather\">aren't enough</a>, and it can happen on a cloudy day. This goes for cats too.</p><p><strong>If you see a dog in trouble in a hot car,</strong> call 999 and ask for the police. Signs include heavy panting, drooling, weakness, confusion or collapse. Stay with the dog, and note the registration. Breaking a window could be treated as criminal damage, so tell the police first what you plan to do and why, and take photos.</p><p>If it's your own dog that overheats, cool it first with water that's cooler than the dog, on the neck, tummy and thighs and not the head. Ring the nearest vet while you do it.</p><h2>What if I break down on a motorway with a pet?</h2><p>People get out and wait well away from traffic. The pet doesn't. In both <a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">Great Britain</a> and <a href=\"https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287\">Northern Ireland</a>, animals must stay in the vehicle or, in an emergency, be kept under control on the verge. Never go into the road after a loose pet.</p><p>When you ring for help, say you have an animal with you, because not every recovery vehicle will take one in the cab. With the RAC, for example, <a href=\"https://www.rac.co.uk/drive/advice/driving-advice/pets-and-breakdowns/\">it's up to the operator</a>, and pets may have to stay in your car while it's moved. Our <a href=\"/education/topics/driving/motorway-breakdown-what-to-do/\">motorway breakdown guide</a> has the full steps.</p><h2>Pet travel checklist</h2><ol class=\"checklist\"><li>Harness, crate, guard or carrier fitted and checked with a firm tug</li><li>Heavy bags held in place, so they can't hit your pet</li><li>Air reaching the back of the car, not just the front</li><li>Lead, water, bowl, poo bags, towel and any medicine</li><li>Your mobile number on the tag, and microchip details up to date</li><li>Phone number of a vet near where you're going</li><li>Two possible stops on the route</li><li>In cold weather, a blanket and the <a href=\"/education/topics/driving/winter-car-safety-checklist/\">winter car checks</a></li></ol>",
+      "faqs": [
+        {
+          "q": "Can my dog sit in the front seat?",
+          "a": "The Highway Code doesn't ban it, but the back seat, or the boot of a hatchback or estate, is the better choice. If there's no other option, the RAC says to move the seat right back and switch off the passenger airbag. Your car's handbook shows how.",
+          "a_html": "The Highway Code doesn't ban it, but the back seat, or the boot of a hatchback or estate, is the better choice. If there's no other option, the RAC says to <a href=\"https://www.rac.co.uk/drive/advice/know-how/seven-dos-and-seven-donts-for-taking-your-dog-in-a-car/\">move the seat right back and switch off the passenger airbag</a>. Your car's handbook shows how."
+        },
+        {
+          "q": "Can a cat travel on someone's lap?",
+          "a": "It's best not to. A frightened cat can end up under the pedals. Use a carrier, even for a five-minute trip to the vet."
+        },
+        {
+          "q": "Can my dog put its head out of the window?",
+          "a": "Don't let it. It could hit its head, fall out or be hurt by flying stones. Open the window just enough for air.",
+          "a_html": "Don't let it. It could <a href=\"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets\">hit its head, fall out or be hurt by flying stones</a>. Open the window just enough for air."
+        },
+        {
+          "q": "Should I feed my dog before a car journey?",
+          "a": "Not just before. For dogs that get car sick, PDSA says to feed at least two to three hours before you travel. Offer water at stops. Ask your vet if your pet is often ill or needs regular food.",
+          "a_html": "Not just before. For dogs that get car sick, PDSA says to <a href=\"https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/car-sickness-and-motion-sickness-in-dogs\">feed at least two to three hours before you travel</a>. Offer water at stops. Ask your vet if your pet is often ill or needs regular food."
+        },
+        {
+          "q": "Who do I call about an animal in a hot car, the RSPCA or the police?",
+          "a": "The police, on 999, if the animal's in danger. The RSPCA has no power to break into a car and would need the police as well."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "Broken down on the motorway? What to do, step by step"
+        },
+        {
+          "path": "topics/driving/winter-car-safety-checklist/",
+          "label": "Winter car checks: a safer 10-minute routine"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "First time driving on a motorway: a practical checklist"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國帶狗貓坐車：安全帶、寵物箱同熱天注意",
+      "description": "帶狗帶貓坐車要唔要綁安全帶？睇清楚 Highway Code 點講、胸帶同寵物箱點揀、長途幾耐停一次，仲有熱天同高速公路壞車點做。",
+      "h1": "英國帶狗貓坐車：安全帶、寵物箱同熱天注意",
+      "lead": "帶狗帶貓坐車，就算短途都要全程固定好。英國 Highway Code 建議用安全帶胸帶、寵物箱、狗籠或者狗欄，咁你急煞嗰陣，寵物先唔會飛出去或者令你分心。長途要預停低飲水同去廁所嘅時間，暖天就千祈唔好留寵物獨自喺車。",
+      "body_html": "<h2>喺英國，狗喺車入面周圍走犯唔犯法？</h2><p>Highway Code 第 57 條話，狗同其他動物都應該適當固定（suitably restrained）。<a href=\"https://www.gov.uk/guidance/the-highway-code/rules-about-animals-47-to-58\">英格蘭、威爾斯、蘇格蘭</a>同<a href=\"https://www.nidirect.gov.uk/articles/rules-about-animals-47-58\">北愛爾蘭</a>講法一樣。</p><p>第 57 條冇用「MUST」呢個字，所以係建議，單單冇跟唔算犯法。不過<a href=\"https://www.gov.uk/guidance/the-highway-code/introduction\">法庭可以用 Highway Code 做證據</a>，如果撞咗車，或者隻狗搞到你控制唔到架車，冇固定好就可能對你不利。亦都睇埋保單，<a href=\"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets\">好多都要求固定好寵物</a>。</p><h2>胸帶、籠、狗欄定寵物箱，邊樣好？</h2><table><thead><tr><th>你嘅寵物</th><th>通常用咩</th><th>要留意</th></tr></thead><tbody><tr><td>貓</td><td>堅固、通風嘅寵物箱，<a href=\"https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/travelling-with-your-cat\">放後座，用安全帶扣好</a></td><td>全程都要留喺箱入面</td></tr><tr><td>細狗</td><td>固定好嘅寵物箱，或者喺後座用車用胸帶</td><td>胸帶尺寸一定要啱</td></tr><tr><td>坐後座嘅中型或大狗</td><td><a href=\"https://www.dogstrust.org.uk/dog-advice/training/outdoors/car-travel\">車用胸帶，扣落安全帶扣位</a></td><td>跟說明書安裝</td></tr><tr><td>坐掀背車或者旅行車尾箱嘅大狗</td><td>喺尾箱固定好嘅狗籠，或者狗欄</td><td><a href=\"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets\">狗欄保護到前面啲人，保護唔到隻狗</a></td></tr><tr><td>兩隻或以上</td><td>每隻都要各自固定</td><td>每隻都要有位瞓低</td></tr></tbody></table><p>要揀寫明坐車用嘅胸帶，唔好淨係用散步嗰種。法例<a href=\"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets\">冇要求寵物固定用品做撞擊測試</a>，所以買之前睇吓廠方做過咩測試。抱住都唔算固定，急煞嗰下你係捉唔住嘅。</p><p>如果有小朋友一齊坐車，先裝好兒童座椅。再睇清楚寵物嘅帶有冇阻住座椅。</p><h2>點樣令寵物慣咗坐車？</h2><ol><li>將胸帶或者寵物箱擺喺屋企幾日，放張氈或者小食入去。</li><li>一齊坐入泊定嘅車幾分鐘，佢冷靜就獎勵佢。</li><li>揸一段好短嘅路就返屋企。狗嘅話，<a href=\"https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/car-sickness-and-motion-sickness-in-dogs\">PDSA 建議開頭揸一兩分鐘就夠</a>。</li><li>慢慢加長，有時去啲佢鍾意嘅地方，唔好次次都係去睇獸醫。</li><li>留意有冇流口水、嘔、喘氣或者不停叫。暈車就問獸醫，唔好餵人食嘅藥。</li></ol><h2>揸長途，幾耐要停一次？</h2><p>Highway Code 建議司機<a href=\"https://www.gov.uk/guidance/the-highway-code/rules-for-drivers-and-motorcyclists-89-to-102\">每揸兩個鐘，最少休息 15 分鐘</a>。停車嗰陣順便畀隻狗飲水、去廁所、郁吓。見佢好熱或者唔舒服，就早啲停。Highway Code 冇寫寵物幾耐要停一次。</p><p><strong>例子（虛構）：帶狗揸四個鐘車去度假屋</strong></p><table><thead><tr><th>時間</th><th>做啲咩</th></tr></thead><tbody><tr><td>9:00</td><td>散完步、飲少少水就出發</td></tr><tr><td>10:45 至 11:05</td><td>第一次停：未開門先扣好狗帶，飲水、去廁所</td></tr><tr><td>12:50 至 13:10</td><td>第二次停：照做，順便換司機</td></tr><tr><td>13:40</td><td>到埗</td></tr></tbody></table><p>揸車時間係 1 小時 45 分 + 1 小時 45 分 + 30 分 = 4 小時，另加停車 40 分鐘。有兩個大人，就一個睇狗，一個入去買嘢。自己一個就要揀狗可以跟埋你去嘅地方。</p><p>帶貓嘅話，車門一開，寵物箱就要閂好，免得佢受驚走甩。Cats Protection 建議<a href=\"https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/travelling-with-your-cat\">盡量一日唔好坐超過四個鐘車</a>，再長嘅路程就每兩至四個鐘停低睇吓佢。</p><p>如果未揸過高速公路，可以先睇<a href=\"/education/zh/topics/driving/first-motorway-drive-checklist/\">第一次揸高速公路清單</a>，計劃好出口同服務站。</p><h2>留隻狗喺車五分鐘得唔得？</h2><p>暖天就唔得。RSPCA 話，外面 22°C，<a href=\"https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/dogsinhotcars\">車廂一個鐘內可以升到 47°C</a>。泊喺陰位、開窗、放碗水都<a href=\"https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/health-wellbeing/looking-after-pets-during-hot-weather\">唔夠</a>，陰天一樣會出事。貓都係一樣。</p><p><strong>見到有狗困喺好熱嘅車入面唔妥，</strong> 打 999 搵警察。徵狀包括大力喘氣、流口水、無力、混亂或者暈低。留喺隻狗附近，記低車牌。打爛車窗有機會當刑事毀壞，所以要先話畀警察知你想做咩同點解，再影低相。</p><p>如果係自己隻狗過熱，先降溫：用比佢體溫涼嘅水，淋頸、肚同大髀，唔好淋頭，同時打去最近嘅獸醫診所。</p><h2>帶住寵物喺高速公路壞車點算？</h2><p>人要落車，企遠啲避開車流，寵物就唔同。<a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">英格蘭、威爾斯、蘇格蘭</a>同<a href=\"https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287\">北愛爾蘭</a>都規定，動物一定要留喺車入面；有緊急情況先可以帶落路邊草地，而且要控制住。寵物走甩咗，都千祈唔好衝出馬路追。</p><p>打去求助時講明有動物，因為唔係每架救援車都肯畀動物坐車頭。例如 RAC 就<a href=\"https://www.rac.co.uk/drive/advice/driving-advice/pets-and-breakdowns/\">由救援人員決定</a>，寵物可能要留喺你架車度一齊拖走。詳細步驟睇<a href=\"/education/zh/topics/driving/motorway-breakdown-what-to-do/\">高速公路死火指南</a>。</p><h2>帶寵物坐車清單</h2><ol class=\"checklist\"><li>胸帶、籠、狗欄或者寵物箱裝好，大力拉過都唔鬆</li><li>重行李固定好，唔會撞到寵物</li><li>後面都有風，唔係淨係前座涼</li><li>狗帶、水、碗、便便袋、毛巾同要食嘅藥</li><li>名牌有你手機號碼，晶片資料係最新</li><li>目的地附近獸醫嘅電話</li><li>路上揀定兩個可以停嘅地方</li><li>凍天帶埋氈，出車前做埋<a href=\"/education/zh/topics/driving/winter-car-safety-checklist/\">冬天車輛檢查</a></li></ol>",
+      "faqs": [
+        {
+          "q": "狗可唔可以坐前座？",
+          "a": "Highway Code 冇禁止，但後座，或者掀背車、旅行車嘅尾箱會好啲。真係冇其他位，RAC 話要將座椅推到最後，再熄咗乘客位安全氣袋，點熄就睇車主手冊。",
+          "a_html": "Highway Code 冇禁止，但後座，或者掀背車、旅行車嘅尾箱會好啲。真係冇其他位，RAC 話要<a href=\"https://www.rac.co.uk/drive/advice/know-how/seven-dos-and-seven-donts-for-taking-your-dog-in-a-car/\">將座椅推到最後，再熄咗乘客位安全氣袋</a>，點熄就睇車主手冊。"
+        },
+        {
+          "q": "貓可唔可以坐人大髀？",
+          "a": "最好唔好。貓一驚，可能會走咗去腳踏下面。就算去獸醫得五分鐘車程，都用寵物箱。"
+        },
+        {
+          "q": "可唔可以畀隻狗伸個頭出窗？",
+          "a": "唔好。佢可能會撞到頭、跌出車，或者畀彈起嘅石仔整傷。開少少窗透氣就夠。",
+          "a_html": "唔好。佢可能會<a href=\"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets\">撞到頭、跌出車，或者畀彈起嘅石仔整傷</a>。開少少窗透氣就夠。"
+        },
+        {
+          "q": "坐車之前餵唔餵隻狗好？",
+          "a": "唔好臨出發先餵。會暈車嘅狗，PDSA 話要出發前最少兩至三個鐘餵，中途停車就畀水。如果隻寵物成日暈車，或者要定時食嘢，就問獸醫。",
+          "a_html": "唔好臨出發先餵。會暈車嘅狗，PDSA 話要<a href=\"https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/car-sickness-and-motion-sickness-in-dogs\">出發前最少兩至三個鐘餵</a>，中途停車就畀水。如果隻寵物成日暈車，或者要定時食嘢，就問獸醫。"
+        },
+        {
+          "q": "見到動物困喺熱車，打去 RSPCA 定警察？",
+          "a": "有危險就打 999 搵警察。RSPCA 冇權自己開車門，都要靠警察幫手。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "高速公路死火點算？先保命再叫拖車"
+        },
+        {
+          "path": "topics/driving/winter-car-safety-checklist/",
+          "label": "冬天出車前 10 分鐘自查：車胎、車燈、視野"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "第一次揸高速公路：路線、入線同出口實用清單"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        }
+      ]
+    }
+  }
+}

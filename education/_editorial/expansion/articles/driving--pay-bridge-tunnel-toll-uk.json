@@ -1,0 +1,226 @@
+{
+  "id": "pay-bridge-tunnel-toll-uk",
+  "category": "driving",
+  "slug": "pay-bridge-tunnel-toll-uk",
+  "intent": "How to pay bridge and tunnel tolls after driving",
+  "jurisdiction": [
+    "England"
+  ],
+  "goal": "No barrier doesn't mean no charge. Compare Dartford, Tyne, Mersey and London tunnel tolls, payment deadlines and what a missed one costs.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "pay-bridge-tunnel-toll-u-s1",
+      "title": "Pay the Dartford Crossing charge (Dart Charge)",
+      "url": "https://www.gov.uk/pay-dartford-crossing-charge",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s2",
+      "title": "Paying the Blackwall and Silvertown tunnels charge",
+      "url": "https://tfl.gov.uk/modes/driving/silvertown-blackwall-tunnels-charge/paying-blackwall-and-silvertown-tunnel-charges",
+      "authority": "Transport for London",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s3",
+      "title": "Tyne Tunnels homepage: toll charges",
+      "url": "https://www.tt2.co.uk/",
+      "authority": "TT2 (Tyne Tunnels)",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s4",
+      "title": "How to Pay",
+      "url": "https://www.tt2.co.uk/using-the-tunnels/how-to-pay/",
+      "authority": "TT2 (Tyne Tunnels)",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s5",
+      "title": "Toll/Charge",
+      "url": "https://merseyflow.co.uk/toll-charges",
+      "authority": "Merseyflow",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s6",
+      "title": "Make payment for additional crossings",
+      "url": "https://merseyflow.co.uk/how-to-pay-for-a-crossing",
+      "authority": "Merseyflow",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s7",
+      "title": "Mersey Tunnel Tolls, Fees & Charges",
+      "url": "https://www.merseytravel.gov.uk/tunnels/tolls-fees-and-charges/",
+      "authority": "Merseytravel",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s8",
+      "title": "Toll road charges",
+      "url": "https://www.gov.uk/uk-toll-roads",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s9",
+      "title": "Pay the Dartford Crossing charge (Dart Charge): Fines (Penalty Charge Notices)",
+      "url": "https://www.gov.uk/pay-dartford-crossing-charge/fines-penalty-charge-notices",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s10",
+      "title": "Penalty charges for Blackwall and Silvertown tunnels",
+      "url": "https://tfl.gov.uk/modes/driving/silvertown-blackwall-tunnels-charge/penalty-charges-for-blackwall-and-silvertown-tunnels",
+      "authority": "Transport for London",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s11",
+      "title": "How does Unpaid Toll Charge Notice (UTCN) work?",
+      "url": "https://www.tt2.co.uk/pay-an-unpaid-toll-charge-notice-utcn/how-does-unpaid-toll-charge-notice-utcn-work/",
+      "authority": "TT2 (Tyne Tunnels)",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s12",
+      "title": "Mersey Gateway toll charges",
+      "url": "https://merseygateway.co.uk/mersey-gateway-toll-charges/",
+      "authority": "Mersey Gateway",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pay-bridge-tunnel-toll-u-s13",
+      "title": "Pay the Dartford Crossing charge (Dart Charge): Charges",
+      "url": "https://www.gov.uk/pay-dartford-crossing-charge/charges",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to pay bridge and tunnel tolls after driving",
+      "description": "No barrier doesn't mean no charge. Compare Dartford, Tyne, Mersey and London tunnel tolls, payment deadlines and what a missed one costs.",
+      "h1": "How to pay bridge and tunnel tolls after driving",
+      "lead": "Several English crossings have no barrier. Cameras read your number plate and you pay online afterwards. For Dartford, the Tyne Tunnels and the Mersey Gateway or Silver Jubilee bridges, pay by midnight the day after you cross. For London's Blackwall and Silvertown tunnels, you have until midnight on the third day after.",
+      "body_html": "<h2>Which crossings do I have to pay for afterwards?</h2><p>These are the car prices as of December 2026. Each one is a separate scheme with its own website, and you pay for each direction.</p><table><thead><tr><th>Crossing</th><th>Car price, one way</th><th>Pay by</th><th>Where to pay</th></tr></thead><tbody><tr><td>Dartford Crossing (M25), 6am to 10pm</td><td>£3.50</td><td>Midnight the next day</td><td><a href=\"https://www.gov.uk/pay-dartford-crossing-charge\">Dart Charge</a></td></tr><tr><td>Blackwall and Silvertown tunnels, London, 6am to 10pm</td><td>£4.20 online or by phone</td><td>Midnight on the third day after</td><td><a href=\"https://tfl.gov.uk/modes/driving/silvertown-blackwall-tunnels-charge/paying-blackwall-and-silvertown-tunnel-charges\">TfL</a></td></tr><tr><td>Tyne Tunnels (A19)</td><td><a href=\"https://www.tt2.co.uk/\">£2.60</a></td><td>Midnight the next day</td><td><a href=\"https://www.tt2.co.uk/using-the-tunnels/how-to-pay/\">TT2</a></td></tr><tr><td>Mersey Gateway and Silver Jubilee bridges, Halton</td><td>See the <a href=\"https://merseyflow.co.uk/toll-charges\">Merseyflow price tool</a></td><td>11.59pm the next day</td><td><a href=\"https://merseyflow.co.uk/how-to-pay-for-a-crossing\">Merseyflow</a></td></tr></tbody></table><p><strong>From 1 March 2027:</strong> the London tunnels go up to £4.30 for a car if you pay online or by phone. The off-peak rate with a TfL Auto Pay account goes from £1.55 to £1.60.</p><p>Dartford charges on every day of the year. The London tunnels don't charge on Christmas Day.</p><p>Don't mix up the Mersey ones. The Queensway and Kingsway tunnels in Liverpool still have barriers, so you <a href=\"https://www.merseytravel.gov.uk/tunnels/tolls-fees-and-charges/\">pay at the toll lane</a> by card or exact change.</p><p>GOV.UK keeps a <a href=\"https://www.gov.uk/uk-toll-roads\">list of toll roads, bridges and tunnels</a>. In December 2026, every crossing on it is in England. It doesn't mention Blackwall or Silvertown, so don't treat it as complete.</p><h2>How do I pay without making a mistake?</h2><ol><li>Check your route history for the exact crossing, date and time.</li><li>Count every crossing. There and back is two.</li><li>Type the operator's address yourself or use the links above. Search results can include copycat sites.</li><li>Enter the number plate slowly. TfL can fine you if you pay for the wrong plate or the wrong day.</li><li>Save the receipt or take a screenshot with the date, plate and amount.</li></ol><p>Got a text saying you owe a toll? Don't use its link. Check on the operator's own site first, and see our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scam texts</a>.</p><h2>Example: a two-day trip</h2><p><strong>Example (fictional):</strong> Sam drives a car through Dartford at 10am on Monday 8 February 2027 and back at 2pm on Tuesday. At 8pm on Tuesday, Sam also uses the Silvertown Tunnel.</p><table><thead><tr><th>Crossing</th><th>Paid one by one</th><th>With accounts</th><th>Last moment to pay</th></tr></thead><tbody><tr><td>Dartford, Monday</td><td>£3.50</td><td>£2.80 (pre-pay)</td><td>Midnight at the end of Tuesday</td></tr><tr><td>Dartford, Tuesday</td><td>£3.50</td><td>£2.80 (pre-pay)</td><td>Midnight at the end of Wednesday</td></tr><tr><td>Silvertown, Tuesday 8pm</td><td>£4.20</td><td>£1.55 (Auto Pay off-peak)</td><td>Midnight at the end of Friday</td></tr><tr><td><strong>Total</strong></td><td><strong>£11.20</strong></td><td><strong>£7.15</strong></td><td></td></tr></tbody></table><p>Accounts would save Sam £4.05, and there'd be no deadlines to remember. But a Dart Charge account doesn't cover TfL's tunnels, so Sam needs both.</p><h2>What happens if I miss the deadline?</h2><table><thead><tr><th>Crossing</th><th>Pay quickly</th><th>Standard</th><th>If you leave it</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/pay-dartford-crossing-charge/fines-penalty-charge-notices\">Dartford</a></td><td>£35 within 14 days</td><td>£70</td><td>£105</td></tr><tr><td><a href=\"https://tfl.gov.uk/modes/driving/silvertown-blackwall-tunnels-charge/penalty-charges-for-blackwall-and-silvertown-tunnels\">London tunnels</a></td><td>£90 within 14 days</td><td>£180</td><td>£270</td></tr><tr><td><a href=\"https://www.tt2.co.uk/pay-an-unpaid-toll-charge-notice-utcn/how-does-unpaid-toll-charge-notice-utcn-work/\">Tyne Tunnels</a></td><td>£30 at first</td><td>£60</td><td>£100, then debt collection fees</td></tr><tr><td><a href=\"https://merseygateway.co.uk/mersey-gateway-toll-charges/\">Mersey bridges</a></td><td>£25 within 14 days</td><td>£50</td><td>£75</td></tr></tbody></table><p>At Dartford and the Tyne Tunnels, you pay the original toll on top.</p><p>Two things are worth knowing. At the Tyne Tunnels, a late payment counts towards your next trip, not the one you missed, so ring TT2 instead of paying online. At the Mersey bridges, if it's your first penalty and you're not registered, you can use the £25 to open an account and have the penalty cancelled, as long as you act within 14 days.</p><p>If the car on the notice wasn't yours, challenge it with the operator. The rules differ from <a href=\"/education/topics/driving/parking-penalty-or-private-charge/\">parking tickets and private charges</a>, so follow the steps on the notice.</p><h2>What if it's a hire car?</h2><p>Ask before you drive off. Some firms pay tolls for you and add a fee, while others leave it to you. Send this:</p><blockquote><p>Hi, I'm hiring [REG] from [date] to [date] and will use the [name] crossing. Do you pay the toll and bill me, or should I pay the operator directly? Is there an admin fee?</p></blockquote><p>If you pay it yourself, keep the receipt until your deposit is back.</p><h2>Trip checklist</h2><ol class=\"checklist\"><li>Crossing name, date, time and direction</li><li>Number plate, copied from the car</li><li>Deadline in your phone calendar</li><li>Receipt saved</li><li><a href=\"/education/topics/driving/clean-air-zone-check-before-driving/\">Clean Air Zone or ULEZ</a> checked, because that's a separate charge</li></ol>",
+      "faqs": [
+        {
+          "q": "Can I pay the Dartford charge before I travel?",
+          "a": "Yes. A payment made in advance is valid for 12 months and is used up on your next crossing."
+        },
+        {
+          "q": "Is the Dartford Crossing free at night?",
+          "a": "Yes, between 10pm and 6am."
+        },
+        {
+          "q": "Do electric cars pay tolls?",
+          "a": "Usually, yes. Being electric isn't on Dart Charge's list of vehicles that don't have to pay. Check each operator's own list."
+        },
+        {
+          "q": "Do Blue Badge holders cross free?",
+          "a": "It depends. Dartford is free if you get free vehicle tax because of a disability, so a Blue Badge alone isn't enough. TfL offers a 100% discount, but you have to apply. Merseyflow asks for a one-off £5 registration.",
+          "a_html": "It depends. <a href=\"https://www.gov.uk/pay-dartford-crossing-charge/charges\">Dartford</a> is free if you get free vehicle tax because of a disability, so a Blue Badge alone isn't enough. TfL offers a 100% discount, but you have to apply. Merseyflow asks for a one-off £5 registration."
+        },
+        {
+          "q": "Can I pay a toll in cash?",
+          "a": "Often. Dart Charge and Merseyflow take cash at Payzone shops, and the Tyne Tunnels use PayPoint shops. The same deadlines apply."
+        },
+        {
+          "q": "Does one account cover every toll?",
+          "a": "No. Dart Charge, TfL Auto Pay, TT2 and Merseyflow accounts are all separate."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "Clean Air Zones and ULEZ: when to pay"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "Parking ticket or private parking charge? How to check and appeal"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "First time driving on a motorway: a practical checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "過咗橋或者隧道，點樣補交過路費？",
+      "description": "冇收費閘唔代表免費。一個表睇清 Dartford、Tyne、Mersey 同倫敦隧道幾錢、幾時之前要畀、過咗期罰幾多，仲有租車點處理。",
+      "h1": "過咗橋或者隧道，點樣補交過路費？",
+      "lead": "英格蘭有幾個過河位係冇閘嘅，鏡頭影低車牌，之後你自己上網畀錢。Dartford、Tyne Tunnels，同 Mersey Gateway／Silver Jubilee 橋，要喺過橋翌日午夜前畀；倫敦 Blackwall 同 Silvertown 隧道，就可以等到行程之後第三日午夜。",
+      "body_html": "<h2>邊啲橋同隧道要事後自己畀錢？</h2><p>以下係 2026 年 12 月嘅私家車收費。每個都係獨立計劃，有自己網站，而且來回要分開計。</p><table><thead><tr><th>過河位</th><th>私家車單程</th><th>最遲幾時畀</th><th>喺邊度畀</th></tr></thead><tbody><tr><td>Dartford Crossing（M25），朝早 6 點至夜晚 10 點</td><td>£3.50</td><td>翌日午夜</td><td><a href=\"https://www.gov.uk/pay-dartford-crossing-charge\">Dart Charge</a></td></tr><tr><td>倫敦 Blackwall 同 Silvertown 隧道，朝早 6 點至夜晚 10 點</td><td>上網或電話 £4.20</td><td>之後第三日午夜</td><td><a href=\"https://tfl.gov.uk/modes/driving/silvertown-blackwall-tunnels-charge/paying-blackwall-and-silvertown-tunnel-charges\">TfL</a></td></tr><tr><td>Tyne Tunnels（A19）</td><td><a href=\"https://www.tt2.co.uk/\">£2.60</a></td><td>翌日午夜</td><td><a href=\"https://www.tt2.co.uk/using-the-tunnels/how-to-pay/\">TT2</a></td></tr><tr><td>Halton 嘅 Mersey Gateway 同 Silver Jubilee 橋</td><td>睇 <a href=\"https://merseyflow.co.uk/toll-charges\">Merseyflow 價錢工具</a></td><td>翌日夜晚 11:59</td><td><a href=\"https://merseyflow.co.uk/how-to-pay-for-a-crossing\">Merseyflow</a></td></tr></tbody></table><p><strong>2027 年 3 月 1 日起：</strong> 倫敦兩條隧道加價，私家車上網或者電話畀會變 £4.30；用 TfL Auto Pay 戶口嘅非繁忙時段價，由 £1.55 加到 £1.60。</p><p>Dartford 全年日日都收。倫敦隧道聖誕日唔收。</p><p>Mersey 嗰幾個唔好撈亂。利物浦嘅 Queensway 同 Kingsway 隧道仲有閘，係<a href=\"https://www.merseytravel.gov.uk/tunnels/tolls-fees-and-charges/\">喺收費位即場畀</a>，可以拍卡或者畀啱數嘅散紙。</p><p>GOV.UK 有張<a href=\"https://www.gov.uk/uk-toll-roads\">收費道路、橋同隧道名單</a>。2026 年 12 月睇，上面全部都喺英格蘭。不過入面冇提 Blackwall 同 Silvertown，所以唔好當佢齊全。</p><h2>點樣畀先唔會搞錯？</h2><ol><li>睇返導航紀錄，確認過咗邊度、邊日、幾點。</li><li>數清楚次數，一去一返係兩次。</li><li>自己打營辦商網址，或者用上面嘅連結。搜尋結果可能有抄襲網站。</li><li>慢慢入車牌。TfL 講明，畀錯車牌或者畀錯日子都可以罰你。</li><li>留低收據或者截圖，要見到日期、車牌同金額。</li></ol><p>收到短訊話你爭過路費？唔好撳條連結，先去營辦商自己個網站查，再睇吓點樣<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">認出詐騙短訊</a>。</p><h2>例子：兩日行程點計</h2><p><strong>例子（虛構）：</strong> Sam 揸私家車，2027 年 2 月 8 日（星期一）朝早 10 點過 Dartford，星期二下晝 2 點返程。星期二夜晚 8 點，Sam 又行咗 Silvertown 隧道。</p><table><thead><tr><th>行程</th><th>逐次畀</th><th>用戶口畀</th><th>最遲幾時畀</th></tr></thead><tbody><tr><td>星期一 Dartford</td><td>£3.50</td><td>£2.80（pre-pay 預付）</td><td>星期二完結嗰個午夜</td></tr><tr><td>星期二 Dartford</td><td>£3.50</td><td>£2.80（pre-pay 預付）</td><td>星期三完結嗰個午夜</td></tr><tr><td>星期二夜晚 8 點 Silvertown</td><td>£4.20</td><td>£1.55（Auto Pay 非繁忙）</td><td>星期五完結嗰個午夜</td></tr><tr><td><strong>總數</strong></td><td><strong>£11.20</strong></td><td><strong>£7.15</strong></td><td></td></tr></tbody></table><p>開戶口可以慳 £4.05，又唔使記住限期。不過 Dart Charge 戶口唔包 TfL 隧道，Sam 要兩個都開。</p><h2>過咗期會罰幾多？</h2><table><thead><tr><th>過河位</th><th>快手畀</th><th>標準罰款</th><th>再拖落去</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/pay-dartford-crossing-charge/fines-penalty-charge-notices\">Dartford</a></td><td>14 日內 £35</td><td>£70</td><td>£105</td></tr><tr><td><a href=\"https://tfl.gov.uk/modes/driving/silvertown-blackwall-tunnels-charge/penalty-charges-for-blackwall-and-silvertown-tunnels\">倫敦隧道</a></td><td>14 日內 £90</td><td>£180</td><td>£270</td></tr><tr><td><a href=\"https://www.tt2.co.uk/pay-an-unpaid-toll-charge-notice-utcn/how-does-unpaid-toll-charge-notice-utcn-work/\">Tyne Tunnels</a></td><td>初期 £30</td><td>£60</td><td>£100，之後再加追數費</td></tr><tr><td><a href=\"https://merseygateway.co.uk/mersey-gateway-toll-charges/\">Mersey 兩條橋</a></td><td>14 日內 £25</td><td>£50</td><td>£75</td></tr></tbody></table><p>Dartford 同 Tyne Tunnels 仲要補返原本嘅過路費。</p><p>有兩點好值得知。Tyne Tunnels 過咗限期先畀嘅錢，會當係下一次行程，唔會補返上次，所以應該打電話搵 TT2，唔好照上網畀。Mersey 兩條橋，如果你未登記而又係第一次收罰單，14 日內可以用嗰 £25 開戶口，然後取消張罰單。</p><p>如果罰單上面架車根本唔係你嘅，就向營辦商提出異議。做法同<a href=\"/education/zh/topics/driving/parking-penalty-or-private-charge/\">泊車罰單或者私人收費</a>唔同，要跟通知書上面嘅步驟。</p><h2>租車點處理？</h2><p>攞車之前問清楚。有啲公司會幫你畀，再加手續費；有啲就要你自己搞。可以 send 呢段英文，問佢哋邊個負責畀過路費，同埋有冇行政費：</p><blockquote><p>Hi, I'm hiring [REG] from [date] to [date] and will use the [name] crossing. Do you pay the toll and bill me, or should I pay the operator directly? Is there an admin fee?</p></blockquote><p>自己畀嘅話，收據留到攞返按金為止。</p><h2>行程清單</h2><ol class=\"checklist\"><li>橋或隧道名、日期、時間同方向</li><li>車牌號碼，對住架車抄</li><li>限期入咗電話日曆</li><li>收據已經儲存</li><li>查咗 <a href=\"/education/zh/topics/driving/clean-air-zone-check-before-driving/\">Clean Air Zone 或者 ULEZ</a>，嗰啲係另外收費</li></ol>",
+      "faqs": [
+        {
+          "q": "Dartford 可唔可以出發前畀定？",
+          "a": "可以。預先畀嘅錢 12 個月內有效，下次過嗰陣會自動用咗佢。"
+        },
+        {
+          "q": "Dartford 夜晚係咪免費？",
+          "a": "係，夜晚 10 點至朝早 6 點唔收錢。"
+        },
+        {
+          "q": "電動車使唔使畀？",
+          "a": "通常都要。Dart Charge 嘅免收費車種入面，冇列明電動車。每個營辦商要分開查。"
+        },
+        {
+          "q": "有 Blue Badge（傷健泊車證）係咪免費？",
+          "a": "睇邊度。Dartford 要你因為傷健而免車稅先免費，淨係有 Blue Badge 唔夠。TfL 有 100% 折扣，但要申請。Merseyflow 就要畀一次過 £5 登記費。",
+          "a_html": "睇邊度。<a href=\"https://www.gov.uk/pay-dartford-crossing-charge/charges\">Dartford</a> 要你因為傷健而免車稅先免費，淨係有 Blue Badge 唔夠。TfL 有 100% 折扣，但要申請。Merseyflow 就要畀一次過 £5 登記費。"
+        },
+        {
+          "q": "可唔可以畀現金？",
+          "a": "好多時得。Dart Charge 同 Merseyflow 可以去 Payzone 商店畀，Tyne Tunnels 就去 PayPoint 商店。限期一樣。"
+        },
+        {
+          "q": "一個戶口可唔可以通用？",
+          "a": "唔得。Dart Charge、TfL Auto Pay、TT2 同 Merseyflow 戶口全部分開。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "入城揸車要交錢？CAZ、ULEZ 付款限期"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "收到泊車告票：市政府罰款定私人收費？"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "第一次揸高速公路：路線、入線同出口實用清單"
+        }
+      ]
+    }
+  }
+}

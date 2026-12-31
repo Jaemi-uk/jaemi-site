@@ -1,0 +1,156 @@
+{
+  "id": "gmail-household-receipts-filter-labels",
+  "category": "ai-and-tech",
+  "slug": "gmail-household-receipts-filter-labels",
+  "intent": "How to auto-label receipts in Gmail with filters",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Stop hunting for tickets and receipts. Build a Gmail filter that labels them for you, test it first, and copy search lines that skip the adverts.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "gmail-household-receipts-s1",
+      "title": "Create and manage labels in Gmail",
+      "url": "https://support.google.com/mail/answer/118708?hl=en-GB",
+      "authority": "Gmail Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "gmail-household-receipts-s2",
+      "title": "Create rules to filter your emails",
+      "url": "https://support.google.com/mail/answer/6579?hl=en-GB",
+      "authority": "Gmail Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "gmail-household-receipts-s3",
+      "title": "Tips to optimize your Gmail inbox",
+      "url": "https://support.google.com/a/users/answer/9308648?hl=en",
+      "authority": "Google Workspace Learning Center",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "gmail-household-receipts-s4",
+      "title": "Refine searches in Gmail",
+      "url": "https://support.google.com/mail/answer/7190?hl=en-GB",
+      "authority": "Gmail Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "gmail-household-receipts-s5",
+      "title": "Create and manage labels in Gmail (Android)",
+      "url": "https://support.google.com/mail/answer/118708?hl=en-GB&co=GENIE.Platform%3DAndroid",
+      "authority": "Gmail Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to auto-label receipts in Gmail with filters",
+      "description": "Stop hunting for tickets and receipts. Build a Gmail filter that labels them for you, test it first, and copy search lines that skip the adverts.",
+      "h1": "How to auto-label receipts in Gmail with filters",
+      "lead": "Open Gmail on a computer, search for the shop's email address plus words from the subject line, then choose Create filter and apply a label such as Receipts. Gmail will label matching emails as they arrive. Run the search first to check what it catches, and leave emails in your inbox until you trust it.",
+      "body_html": "<h2>Which labels should I start with?</h2><p>Four is plenty. An email can have more than one, so a train ticket can sit under both Travel and Receipts.</p><table><thead><tr><th>Label</th><th>What goes in it</th></tr></thead><tbody><tr><td>Receipts</td><td>Order confirmations and invoices</td></tr><tr><td>Travel</td><td>Tickets, bookings and timetable changes</td></tr><tr><td>School</td><td>Emails from the school's real address</td></tr><tr><td>To check</td><td>Anything you need to act on or aren't sure about</td></tr></tbody></table><p>To make one, go to Labels on the left of Gmail and click <a href=\"https://support.google.com/mail/answer/118708?hl=en-GB\">Create new label</a>. Labels aren't folders and they don't make copies. If you delete an email, it goes from every label too. Only you can see your labels.</p><h2>How do I create a Gmail filter?</h2><p>You need a computer for <a href=\"https://support.google.com/mail/answer/6579?hl=en-GB\">Google's steps</a>.</p><ol><li>Open a real receipt from the shop. Click the sender's name and note the full email address.</li><li>In Gmail's search box, click Show search options.</li><li>Put the address in From and a phrase that's always there in Subject, such as \"order confirmation\".</li><li>Click Search and read the results. Are they all receipts? Is one you expected missing?</li><li>Open the search options again and click Create filter.</li><li>Tick <a href=\"https://support.google.com/a/users/answer/9308648?hl=en\">Apply the label</a> and choose Receipts.</li><li>Click Create filter.</li></ol><p>There's a shortcut too. Tick an email in your inbox, click More, then Filter messages like these. Check what Gmail has filled in before you save it.</p><p>For now, don't choose the options that archive, delete or forward. If your rule is slightly wrong, those are the ones that hide a cancelled train or send your bank details to someone else.</p><h2>Search lines you can copy</h2><p>Type these into Gmail's search box and swap in your own shop's address. They use Gmail's <a href=\"https://support.google.com/mail/answer/7190?hl=en-GB\">search operators</a>.</p><table><thead><tr><th>To find</th><th>Type this</th></tr></thead><tbody><tr><td>Order emails from one shop</td><td>from:shop@example.com subject:\"order confirmation\"</td></tr><tr><td>The same, from two shops</td><td>{from:shop@example.com from:store@example.com} subject:\"order confirmation\"</td></tr><tr><td>Emails from a shop, minus its sales adverts</td><td>from:shop@example.com -sale</td></tr><tr><td>Receipts with a PDF attached</td><td>subject:receipt filename:pdf</td></tr><tr><td>Travel emails from the last month</td><td>label:travel newer_than:1m</td></tr></tbody></table><p>Be careful with a minus word. It would also skip a real receipt that happens to say \"sale\". Gmail searches whole conversations, so an email you tried to leave out can still show up in the results.</p><h2>Example (fictional): sorting a family trip</h2><p>Here are four emails. The addresses are made up.</p><table><thead><tr><th>Email</th><th>From</th><th>Subject</th></tr></thead><tbody><tr><td>1</td><td>receipts@example.com</td><td>Booking confirmation: train</td></tr><tr><td>2</td><td>receipts@example.com</td><td>Booking confirmation: museum</td></tr><tr><td>3</td><td>offers@example.com</td><td>New family ticket offers</td></tr><tr><td>4</td><td>notices@example.com</td><td>Booking confirmation: school club</td></tr></tbody></table><p>You want a Travel label on 1 and 2 only.</p><ul><li><strong>Subject only</strong> (\"booking confirmation\"): catches 1, 2 and 4. The school club gets in.</li><li><strong>Sender only</strong> (receipts@example.com): catches 1 and 2 today, but also anything else that address sends later.</li><li><strong>Sender and subject together:</strong> catches 1 and 2, and keeps out the rest.</li></ul><p>So use both. The train time still belongs in your diary, not only in an email, so add it to <a href=\"/education/topics/ai-and-tech/shared-family-calendar-conflict-check/\">your shared family calendar</a>.</p><h2>How do I check the filter works?</h2><ol class=\"checklist\"><li>Open the label and look at the last five emails</li><li>Find one real receipt it missed, and compare the sender and subject</li><li>Find one email that shouldn't be there, and ask why it matched</li><li>Wait for your next real order and see it land in the inbox with its label</li><li>Look again in a month, because shops change their addresses</li></ol><p>To fix it, click Settings, See all settings, then Filters and blocked addresses. You can edit or delete the filter there.</p><h2>What labelled receipts are good for</h2><ul><li><strong>Returns:</strong> the receipt gives you the order date and number when you <a href=\"/education/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">send something faulty back</a>.</li><li><strong>Subscriptions:</strong> search the label for \"renewal\" and <a href=\"/education/topics/ai-and-tech/audit-app-subscriptions-before-renewal/\">cancel what you don't use</a> before the next payment.</li><li><strong>Warranties:</strong> add a star to receipts for big items so they're easy to find.</li></ul><p>A label doesn't mean an email is real, though. A scammer can copy a shop's name and subject line, and your filter may label it Receipts. If you didn't order it, don't click. Open the shop's own app, or see how to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spot a scam email</a>.</p>",
+      "faqs": [
+        {
+          "q": "Can I create a Gmail filter on my phone?",
+          "a": "Google's instructions are for a computer, so set filters up there. You'll find your labels in the Gmail app's menu, under All labels on Android.",
+          "a_html": "Google's instructions are for a computer, so set filters up there. You'll find <a href=\"https://support.google.com/mail/answer/118708?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">your labels in the Gmail app's menu</a>, under All labels on Android."
+        },
+        {
+          "q": "Will a filter sort my old emails too?",
+          "a": "Don't count on it. Google describes filters as a way to manage incoming emails. For old ones, run the same search, tick the emails you want, click Labels at the top and choose Receipts.",
+          "a_html": "Don't count on it. Google describes filters as a way to manage incoming emails. For old ones, run the same search, tick the emails you want, click <a href=\"https://support.google.com/mail/answer/118708?hl=en-GB\">Labels at the top</a> and choose Receipts."
+        },
+        {
+          "q": "Why didn't my filter catch a receipt?",
+          "a": "Usually the shop used a different address or subject line. Open the email, compare both with your filter, and add the second address rather than making the rule much wider."
+        },
+        {
+          "q": "Why are replies not getting the label?",
+          "a": "Google says a reply is only filtered if it matches the same search itself. A reply from another address won't match, so label it by hand."
+        },
+        {
+          "q": "Can Gmail forward all my receipts to my partner?",
+          "a": "Yes, filters can forward emails, though only new ones, but think first. Receipts can show addresses, card digits and what you bought. Forwarding the odd one by hand is safer."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "Return a faulty item or change your mind: your UK refund rights"
+        },
+        {
+          "path": "topics/ai-and-tech/audit-app-subscriptions-before-renewal/",
+          "label": "How to cancel app subscriptions before they renew"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "How to set up a shared family calendar (and avoid clashes)"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Gmail 點自動分類收據同車票？篩選器教學",
+      "description": "唔使再喺收件匣搵收據同車票。教你開 Gmail 標籤同篩選器，先測試再套用，附可以照抄嘅搜尋字句，避開廣告又唔怕睇漏。",
+      "h1": "Gmail 點自動分類收據同車票？篩選器教學",
+      "lead": "用電腦打開 Gmail，搜尋商店嘅電郵地址同主旨常見字眼，再揀 Create filter（建立篩選器），加上「收據」之類嘅標籤。之後新電郵一到，Gmail 就會自動分類。建立之前先睇搜尋結果有冇捉錯，未放心就繼續留啲電郵喺收件匣。",
+      "body_html": "<h2>開頭整邊幾個標籤？</h2><p>四個就夠。一封電郵可以有多過一個標籤，所以火車飛可以同時放入「行程」同「收據」。</p><table><thead><tr><th>標籤</th><th>放啲乜</th></tr></thead><tbody><tr><td>Receipts（收據）</td><td>訂單確認同發票</td></tr><tr><td>Travel（行程）</td><td>車票、預訂同班次更改</td></tr><tr><td>School（學校）</td><td>由學校真正地址寄出嘅電郵</td></tr><tr><td>To check（待核對）</td><td>要跟進或者唔肯定嘅嘢</td></tr></tbody></table><p>想新增標籤，就喺 Gmail 左邊「標籤」隔籬撳 <a href=\"https://support.google.com/mail/answer/118708?hl=en-GB\">Create new label</a>（建立新標籤）。標籤唔係資料夾，亦唔會幫你抄多份。刪除一封電郵，所有標籤入面都會冇埋。你嘅標籤只有你自己睇到。</p><h2>Gmail 篩選器點建立？</h2><p>要用電腦，跟 <a href=\"https://support.google.com/mail/answer/6579?hl=en-GB\">Google 嘅步驟</a>做。</p><ol><li>打開一封真收據，撳寄件人個名，記低完整電郵地址。</li><li>喺 Gmail 搜尋格撳 Show search options（顯示搜尋選項）。</li><li>From（寄件者）填地址，Subject（主旨）填每次都有嘅字，例如 \"order confirmation\"。</li><li>撳 Search，逐封睇。係咪全部都係收據？有冇漏咗邊封？</li><li>再打開搜尋選項，撳 Create filter。</li><li>剔選 <a href=\"https://support.google.com/a/users/answer/9308648?hl=en\">Apply the label</a>（套用標籤），揀 Receipts。</li><li>撳 Create filter 完成。</li></ol><p>仲有條捷徑：喺收件匣剔選一封電郵，撳 More（更多），再撳 Filter messages like these（篩選類似電郵）。儲存之前，要睇清楚 Gmail 幫你填咗啲乜。</p><p>暫時唔好揀封存、刪除或者轉寄。條件稍為有錯，呢幾個選項就會令你睇漏火車取消通知，或者將銀行資料寄咗畀人。</p><h2>可以照抄嘅搜尋字句</h2><p>貼入 Gmail 搜尋格，再換成你間舖頭嘅地址。呢啲係 Gmail 嘅<a href=\"https://support.google.com/mail/answer/7190?hl=en-GB\">搜尋運算子</a>。</p><table><thead><tr><th>想搵</th><th>輸入</th></tr></thead><tbody><tr><td>一間舖頭嘅訂單</td><td>from:shop@example.com subject:\"order confirmation\"</td></tr><tr><td>兩間舖頭嘅訂單</td><td>{from:shop@example.com from:store@example.com} subject:\"order confirmation\"</td></tr><tr><td>某間舖頭嘅電郵，但唔要減價廣告</td><td>from:shop@example.com -sale</td></tr><tr><td>有 PDF 附件嘅收據</td><td>subject:receipt filename:pdf</td></tr><tr><td>最近一個月嘅行程電郵</td><td>label:travel newer_than:1m</td></tr></tbody></table><p>用減號要小心。如果真收據入面啱啱好有 sale 呢個字，都會畀佢隔走。另外，Gmail 係成串對話咁搜尋，所以你想隔走嘅電郵，有時都仲會見到。</p><h2>例子（虛構）：整理家庭旅行電郵</h2><p>以下有四封電郵，地址全部係作出嚟嘅。</p><table><thead><tr><th>電郵</th><th>寄件者</th><th>主旨</th></tr></thead><tbody><tr><td>1</td><td>receipts@example.com</td><td>Booking confirmation: train</td></tr><tr><td>2</td><td>receipts@example.com</td><td>Booking confirmation: museum</td></tr><tr><td>3</td><td>offers@example.com</td><td>New family ticket offers</td></tr><tr><td>4</td><td>notices@example.com</td><td>Booking confirmation: school club</td></tr></tbody></table><p>你只想第 1 同第 2 封有 Travel 標籤。</p><ul><li><strong>淨係用主旨</strong>（\"booking confirmation\"）：捉到 1、2、4，連學校興趣班都入埋。</li><li><strong>淨係用寄件者</strong>（receipts@example.com）：今日捉到 1、2，但呢個地址第日寄其他嘢都會中。</li><li><strong>寄件者加主旨：</strong> 只捉到 1、2，其他都隔走。</li></ul><p>所以兩樣一齊用。火車時間唔好淨係留喺電郵，要加入<a href=\"/education/zh/topics/ai-and-tech/shared-family-calendar-conflict-check/\">家庭共用行事曆</a>。</p><h2>點知篩選器有冇用？</h2><ol class=\"checklist\"><li>打開標籤，睇最近五封電郵</li><li>搵一封漏咗嘅真收據，比較寄件者同主旨</li><li>搵一封唔應該喺度嘅電郵，睇下點解會中</li><li>等下次真係買嘢，睇封電郵係咪喺收件匣兼且有標籤</li><li>一個月後再睇，因為舖頭會轉電郵地址</li></ol><p>要改就撳 Settings（設定）、See all settings，再入 Filters and blocked addresses（篩選器同封鎖地址），喺嗰度修改或者刪除。</p><h2>分類好嘅收據有咩用？</h2><ul><li><strong>退貨：</strong> 要<a href=\"/education/zh/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">退返壞咗嘅貨</a>，即刻搵到訂單日期同編號。</li><li><strong>訂閱：</strong> 喺標籤入面搜尋 \"renewal\"，下次扣數之前<a href=\"/education/zh/topics/ai-and-tech/audit-app-subscriptions-before-renewal/\">取消唔用嘅訂閱</a>。</li><li><strong>保養：</strong> 貴嘢嘅收據加粒星，之後易搵。</li></ul><p>不過有標籤唔代表封電郵係真。騙徒可以抄舖頭名同主旨，篩選器一樣會當佢係收據。冇買過就唔好撳，自己打開商店 app 查，或者睇下<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點認出詐騙電郵</a>。</p>",
+      "faqs": [
+        {
+          "q": "手機可唔可以建立 Gmail 篩選器？",
+          "a": "Google 嘅指引係用電腦做，所以喺電腦設定就啱。標籤就喺手機 Gmail app 嘅選單搵到，Android 係喺 All labels（所有標籤）下面。",
+          "a_html": "Google 嘅指引係用電腦做，所以喺電腦設定就啱。標籤就<a href=\"https://support.google.com/mail/answer/118708?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">喺手機 Gmail app 嘅選單</a>搵到，Android 係喺 All labels（所有標籤）下面。"
+        },
+        {
+          "q": "篩選器會唔會整理埋舊電郵？",
+          "a": "唔好預咗會。Google 講明篩選器係用嚟處理收到嘅新電郵。舊電郵就用返同一組字搜尋，剔選想分類嗰啲，撳上面嘅 Labels（標籤），再揀 Receipts。",
+          "a_html": "唔好預咗會。Google 講明篩選器係用嚟處理收到嘅新電郵。舊電郵就用返同一組字搜尋，剔選想分類嗰啲，撳<a href=\"https://support.google.com/mail/answer/118708?hl=en-GB\">上面嘅 Labels（標籤）</a>，再揀 Receipts。"
+        },
+        {
+          "q": "點解有封收據捉唔到？",
+          "a": "通常係舖頭用咗另一個地址或者主旨。打開封電郵同篩選器比較，加多個地址就得，唔好一下子放到好寬。"
+        },
+        {
+          "q": "點解回覆冇標籤？",
+          "a": "Google 話回覆本身都要符合同一組搜尋條件先會篩選。由另一個地址寄出嘅回覆唔會中，要自己加標籤。"
+        },
+        {
+          "q": "可唔可以將所有收據自動轉寄畀另一半？",
+          "a": "篩選器可以轉寄新電郵，不過要諗清楚。收據可能有地址、卡號尾數同你買咗啲乜。有需要先人手轉寄會安全啲。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "英國退貨：壞貨同改變主意，退款權利點分？"
+        },
+        {
+          "path": "topics/ai-and-tech/audit-app-subscriptions-before-renewal/",
+          "label": "App 訂閱點樣喺續費前取消？刪 App 唔等於停收費"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "點樣整一個私人家庭共用行事曆？唔再撞期、唔再漏接放學"
+        }
+      ]
+    }
+  }
+}

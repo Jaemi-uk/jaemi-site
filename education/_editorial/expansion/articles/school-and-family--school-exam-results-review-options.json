@@ -1,0 +1,191 @@
+{
+  "id": "school-exam-results-review-options",
+  "category": "school-and-family",
+  "slug": "school-exam-results-review-options",
+  "intent": "GCSE or A level remark: is it worth it?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Northern Ireland",
+    "Scotland"
+  ],
+  "goal": "One mark off a grade? See what a GCSE or A level remark checks, what it costs, 2027 deadlines, whether grades can drop, and how Scottish appeals differ.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "school-exam-results-revi-s1",
+      "title": "Post results",
+      "url": "https://www.jcq.org.uk/exam-results-data/post-results/",
+      "authority": "JCQ",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-exam-results-revi-s2",
+      "title": "Post-results services",
+      "url": "https://www.aqa.org.uk/exams-administration/after-results/post-results",
+      "authority": "AQA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-exam-results-revi-s3",
+      "title": "Review and priority review of marking",
+      "url": "https://www.aqa.org.uk/exams-administration/after-results/post-results/review-and-priority-review-of-mark",
+      "authority": "AQA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-exam-results-revi-s4",
+      "title": "Results days",
+      "url": "https://www.aqa.org.uk/exams-administration/results-days",
+      "authority": "AQA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-exam-results-revi-s5",
+      "title": "Appealing your grades",
+      "url": "https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/results-day/unexpected-grades/appealing-your-grades",
+      "authority": "UCAS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-exam-results-revi-s6",
+      "title": "Support and information ahead of results day",
+      "url": "https://www.qualifications.gov.scot/support-and-information-ahead-of-results-day",
+      "authority": "Qualifications Scotland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-exam-results-revi-s7",
+      "title": "Appeals",
+      "url": "https://www.sqa.org.uk/sqa/79049.html",
+      "authority": "Qualifications Scotland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-exam-results-revi-s8",
+      "title": "Background information for Appeals",
+      "url": "https://www.sqa.org.uk/sqa/115752.html",
+      "authority": "Qualifications Scotland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-exam-results-revi-s9",
+      "title": "Appeal against a GCSE, AS or A level grade or the result of a qualification",
+      "url": "https://www.gov.uk/appeal-qualification-result",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "GCSE or A level remark: is it worth it?",
+      "description": "One mark off a grade? See what a GCSE or A level remark checks, what it costs, 2027 deadlines, whether grades can drop, and how Scottish appeals differ.",
+      "h1": "GCSE or A level remark: is it worth it?",
+      "lead": "A GCSE or A level review of marking is worth asking for when a teacher can point to a likely marking error, and the student would still be all right if the grade went down. Being one mark short isn't proof of a mistake. School sends the request, the student must agree in writing, and deadlines are tight.",
+      "body_html": "<h2>What does a GCSE or A level remark actually check?</h2><p>People say \"remark\", but nobody marks the paper again from scratch. A reviewer checks whether the mark scheme was applied properly and <a href=\"https://www.jcq.org.uk/exam-results-data/post-results/\">only corrects errors</a>. These are the options at the main exam boards in England, Wales and Northern Ireland:</p><table><thead><tr><th>Service</th><th>What it does</th><th>Good for</th></tr></thead><tbody><tr><td>Copy of the marked paper</td><td>Shows how it was marked</td><td>Deciding whether to go further</td></tr><tr><td>Clerical re-check</td><td>Checks every part was marked and the marks add up</td><td>A total that looks wrong</td></tr><tr><td>Review of marking</td><td>Looks for errors in the marking, and includes the clerical check</td><td>An answer that seems to deserve more under the mark scheme</td></tr><tr><td>Priority review</td><td>A faster review for A level and some other level 3 courses</td><td>A university place at risk</td></tr><tr><td>Appeal</td><td>Comes after a review, if you still think there's a mistake</td><td>A review that got it wrong</td></tr></tbody></table><p>If a result is missing or says \"pending\", that's different. School can query it with the exam board, which <a href=\"https://www.jcq.org.uk/exam-results-data/post-results/\">reports back without charge</a>.</p><p>Coursework marked by the school can't be reviewed for just one student after results. The exam boards only check the marking of the school's whole sample.</p><h2>Can my grade go down after a review?</h2><p>Yes. Marks and grades can go up, down or stay the same, and <a href=\"https://www.jcq.org.uk/exam-results-data/post-results/\">you can't undo a lower grade</a>. That's why the student has to agree in writing, after results day. A parent's signature isn't enough.</p><p>So look at the gap in both directions, not just the one above.</p><p><strong>Example (fictional):</strong> Ade gets 119 for GCSE maths. The next grade up starts at 120 and his current grade starts at 101. He's 1 mark from going up and 19 marks from going down. If his grade had started at 118, losing just 2 marks would drop him. Same near miss, very different risk.</p><h2>How much does a remark cost?</h2><p>Each exam board sets its own fees, and your school may ask you to pay. These are <a href=\"https://www.aqa.org.uk/exams-administration/after-results/post-results\">AQA's fees</a> as shown in December 2026:</p><table><thead><tr><th>AQA service</th><th>GCSE</th><th>A level</th></tr></thead><tbody><tr><td>Copy of marked paper</td><td>Free</td><td>Free</td></tr><tr><td>Clerical re-check, per paper</td><td>£9.70</td><td>£9.70</td></tr><tr><td>Review of marking, per paper</td><td>£44.85</td><td>£51.95</td></tr><tr><td>Priority review, per paper</td><td>Not available</td><td>£61.70</td></tr></tbody></table><p>With AQA, <a href=\"https://www.aqa.org.uk/exams-administration/after-results/post-results/review-and-priority-review-of-mark\">you don't pay if the overall grade changes</a>. Timing matters, though. Say you want two GCSE papers reviewed: 2 x £44.85 = £89.70. Ask for both together and, if one of them changes the grade, neither is charged. Ask for the second only after the first has come back unchanged, and you'll still pay £44.85 for the first.</p><h2>What are the deadlines for 2027?</h2><table><thead><tr><th>Exams</th><th>Results</th><th>Last date to ask the board for a review</th></tr></thead><tbody><tr><td>GCSE, November 2026</td><td>January 2027</td><td><a href=\"https://www.jcq.org.uk/exam-results-data/post-results/\">18 February 2027</a></td></tr><tr><td>A level, summer 2027</td><td><a href=\"https://www.aqa.org.uk/exams-administration/results-days\">12 August 2027</a></td><td>Priority: 19 August. Standard: 24 September (AQA)</td></tr><tr><td>GCSE, summer 2027</td><td><a href=\"https://www.aqa.org.uk/exams-administration/results-days\">19 August 2027</a></td><td>24 September (AQA)</td></tr></tbody></table><p>The summer review dates are on <a href=\"https://www.aqa.org.uk/exams-administration/after-results/post-results\">AQA's deadlines page</a>. Want to see the paper before you decide? AQA's cut-offs for a priority copy are earlier: 28 January 2027 for November GCSEs, 26 August for A levels and 2 September for summer GCSEs. For another board, ask the exams officer. School's own cut-off will be earlier, because staff need time to collect consent and send the form.</p><p>For the 2026 exams, boards aimed to finish a standard review in 20 calendar days and a priority one in 15.</p><h2>What to do on results day</h2><ol><li>Get the marks for each paper, not just the grade, and the grade boundaries.</li><li>Talk to the subject teacher. Ask, \"Is there an answer or a total that looks wrong?\"</li><li>If a university or sixth form place is at risk, ring them straight away, before anything else is settled.</li><li>Is a university place waiting on it? Go straight to a priority review, <a href=\"https://www.aqa.org.uk/exams-administration/after-results/post-results\">as AQA advises</a>. If there's no rush, get the free copy and check it.</li><li>Work out the gap to the grade below, then let the student decide.</li><li>Ask the exams officer for the cost, the school's deadline and when to expect an answer, all by email.</li></ol><blockquote><p>Hello, I'd like to discuss a review of marking for [subject, paper number]. My candidate number is [number].</p><p>Please could you tell me the marks for each paper, the school's deadline, the fee, and whether I get it back if my grade changes? Can I see a copy of the marked paper first?</p><p>My next step is [course or place], and I need an answer by [date].</p></blockquote><h2>Will university or sixth form hold my place?</h2><p>They might, but they don't have to. UCAS says to <a href=\"https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/results-day/unexpected-grades/appealing-your-grades\">contact the university as soon as possible</a> and look at Clearing while you wait. For sixth form or college, ask what other subjects or levels they'd consider.</p><p>Have a backup you'd actually be happy with. Our guide to <a href=\"/education/topics/school-and-family/university-college-apprenticeship-choose-route/\">university, college and apprenticeships</a> can help. If the problem was running out of time rather than marking, a review won't fix it. Ask about <a href=\"/education/topics/school-and-family/gcse-exam-access-arrangements/\">extra time and other exam support</a> before a resit.</p><h2>How do National 5 and Higher appeals work in Scotland?</h2><p>It's a separate system run by Qualifications Scotland, formerly the SQA. A senior marker reviews your exam papers and any coursework that was marked centrally. In 2026 <a href=\"https://www.qualifications.gov.scot/support-and-information-ahead-of-results-day\">the service was free</a>, and you could appeal yourself or ask your school to do it.</p><ul><li>Grades <a href=\"https://www.sqa.org.uk/sqa/79049.html\">can go up, down or stay the same</a>, and the decision is final.</li><li>You <a href=\"https://www.sqa.org.uk/sqa/115752.html\">usually can't appeal a grade A</a>, or a course marked entirely by your school.</li><li>If a college, university, training or job offer depends on the grade, you can ask for a priority appeal.</li></ul><p>The 2026 service has closed. As a guide, results came out on 4 August 2026, and students appealing themselves had until 11 August for priority and 25 August for everything else. Check the 2027 dates when they're published.</p>",
+      "faqs": [
+        {
+          "q": "Can a parent ask for a GCSE remark?",
+          "a": "Not directly. For students at a school or college, the exam board only takes requests from the school. Private candidates can ask the exam board themselves."
+        },
+        {
+          "q": "What if the school refuses to ask for a review?",
+          "a": "Ask for its internal appeals procedure. Every exam centre must have one in writing for this kind of disagreement. Do it the same day, because the exam board's deadline won't wait."
+        },
+        {
+          "q": "Can I appeal if the review doesn't change anything?",
+          "a": "Yes, if you still think there's a mistake, but school has to send the appeal and there may be a fee. In England, if the board didn't follow the appeal process properly, you can then ask school to request a review from Ofqual. Private candidates can go to Ofqual themselves. Ofqual must get the request within 15 working days of the appeal decision.",
+          "a_html": "Yes, if you still think there's a mistake, but school has to send the appeal and there may be a fee. In England, if the board didn't follow the appeal process properly, you can then <a href=\"https://www.gov.uk/appeal-qualification-result\">ask school to request a review from Ofqual</a>. Private candidates can go to Ofqual themselves. Ofqual must get the request within 15 working days of the appeal decision."
+        },
+        {
+          "q": "Is it worth a remark if I'm one mark off?",
+          "a": "It can be, if you're well clear of the grade below and a teacher can see a possible error. If you're close to both boundaries, think harder."
+        },
+        {
+          "q": "What if I still don't get the grade I need?",
+          "a": "Ask the college or employer exactly which grades they'll take. Resits are one option. For English and maths, Functional Skills may be enough for some courses and jobs, so check first.",
+          "a_html": "Ask the college or employer exactly which grades they'll take. Resits are one option. For English and maths, <a href=\"/education/topics/career-change/adult-functional-skills-english-maths/\">Functional Skills</a> may be enough for some courses and jobs, so check first."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/university-college-apprenticeship-choose-route/",
+          "label": "University, college or apprenticeship? Choose a route"
+        },
+        {
+          "path": "topics/school-and-family/gcse-exam-access-arrangements/",
+          "label": "GCSE extra time and access arrangements: how to ask"
+        },
+        {
+          "path": "topics/school-and-family/choose-gcse-options-year-nine/",
+          "label": "GCSE options: how to choose subjects in Year 9"
+        },
+        {
+          "path": "topics/career-change/adult-functional-skills-english-maths/",
+          "label": "Functional Skills English and maths for adults: where to start"
+        }
+      ]
+    },
+    "zh": {
+      "title": "GCSE、A level 覆核成績值唔值得？費用同限期",
+      "description": "差一分就升級，應唔應該覆核？講清楚 GCSE 同 A level 覆核查啲咩、收幾多錢、2027 年限期、會唔會跌級，同蘇格蘭上訴有咩分別。",
+      "h1": "GCSE、A level 覆核成績值唔值得？費用同限期",
+      "lead": "如果老師指得出邊度可能改錯卷，而學生就算跌級都接受到，GCSE 或者 A level 覆核先值得做。差一分唔代表改錯。申請要由學校交，學生本人要書面同意，而且限期好趕。",
+      "body_html": "<h2>GCSE、A level 覆核實際上查啲咩？</h2><p>好多人叫 \"remark\"，但其實唔會由頭改過份卷。覆核員淨係睇有冇跟足評分準則，<a href=\"https://www.jcq.org.uk/exam-results-data/post-results/\">發現有錯先會改</a>。英格蘭、威爾斯同北愛爾蘭主要考試局有以下選擇：</p><table><thead><tr><th>服務</th><th>做啲咩</th><th>幾時用</th></tr></thead><tbody><tr><td>攞改咗嘅試卷副本</td><td>睇返份卷點改</td><td>決定好唔好再跟進</td></tr><tr><td>Clerical re-check（查分）</td><td>查有冇漏改、加錯分</td><td>總分好似唔啱</td></tr><tr><td>Review of marking（覆核評分）</td><td>查改卷有冇錯，已經包埋查分</td><td>跟評分準則，有答案似乎應該高分啲</td></tr><tr><td>Priority review（加急覆核）</td><td>快啲，畀 A level 同部分 level 3 課程用</td><td>大學學位有危險</td></tr><tr><td>Appeal（上訴）</td><td>覆核之後仍然覺得有錯先用</td><td>覆核本身有問題</td></tr></tbody></table><p>如果成績單冇咗某科成績，或者寫住 pending，就係另一回事。學校可以向考試局查詢，考試局會<a href=\"https://www.jcq.org.uk/exam-results-data/post-results/\">免費回覆</a>。</p><p>學校自己改嘅 coursework，放榜後唔可以淨係為一個學生覆核。考試局只會查成間學校交過去嘅樣本。</p><h2>覆核之後會唔會跌級？</h2><p>會。分數同等級可以升、跌或者不變，而且<a href=\"https://www.jcq.org.uk/exam-results-data/post-results/\">跌咗就改唔返</a>。所以一定要學生本人喺放榜之後書面同意，淨係家長簽名係唔夠嘅。</p><p>所以唔好淨係睇差幾多分升級，仲要睇差幾多分會跌。</p><p><strong>例子（虛構）：</strong> Ade 嘅 GCSE 數學有 119 分。上一級要 120 分，而佢而家嗰級由 101 分起。即係差 1 分就升，要跌 19 分先會降級。但如果佢而家嗰級係由 118 分起，少 2 分就跌級。同樣係差一分，風險差好遠。</p><h2>覆核要幾多錢？</h2><p>每個考試局自己定價，學校可能會叫你畀。以下係 <a href=\"https://www.aqa.org.uk/exams-administration/after-results/post-results\">AQA 嘅收費</a>，係 2026 年 12 月顯示嘅價錢：</p><table><thead><tr><th>AQA 服務</th><th>GCSE</th><th>A level</th></tr></thead><tbody><tr><td>試卷副本</td><td>免費</td><td>免費</td></tr><tr><td>查分，每份卷</td><td>£9.70</td><td>£9.70</td></tr><tr><td>覆核評分，每份卷</td><td>£44.85</td><td>£51.95</td></tr><tr><td>加急覆核，每份卷</td><td>冇呢項服務</td><td>£61.70</td></tr></tbody></table><p>AQA 方面，<a href=\"https://www.aqa.org.uk/exams-administration/after-results/post-results/review-and-priority-review-of-mark\">如果全科等級有變就唔使畀錢</a>，不過申請時間好重要。例如你想覆核兩份 GCSE 卷：2 x £44.85 = £89.70。兩份一齊交，只要其中一份令等級改變，兩份都唔收錢。但如果第一份覆核完冇變，你先再交第二份，第一份嘅 £44.85 就照收。</p><h2>2027 年限期係幾時？</h2><table><thead><tr><th>考試</th><th>放榜</th><th>考試局最後收覆核申請日期</th></tr></thead><tbody><tr><td>2026 年 11 月 GCSE</td><td>2027 年 1 月</td><td><a href=\"https://www.jcq.org.uk/exam-results-data/post-results/\">2027 年 2 月 18 日</a></td></tr><tr><td>2027 年夏季 A level</td><td><a href=\"https://www.aqa.org.uk/exams-administration/results-days\">2027 年 8 月 12 日</a></td><td>加急：8 月 19 日；一般：9 月 24 日（AQA）</td></tr><tr><td>2027 年夏季 GCSE</td><td><a href=\"https://www.aqa.org.uk/exams-administration/results-days\">2027 年 8 月 19 日</a></td><td>9 月 24 日（AQA）</td></tr></tbody></table><p>夏季覆核日期喺 <a href=\"https://www.aqa.org.uk/exams-administration/after-results/post-results\">AQA 限期頁</a>。想睇咗試卷先決定？AQA 收優先副本申請嘅日期早啲：11 月 GCSE 係 2027 年 1 月 28 日，A level 係 8 月 26 日，夏季 GCSE 係 9 月 2 日。其他考試局就問學校嘅 exams officer（考試主任）。學校自己嘅截止日會更早，因為要時間收同意書同交表。</p><p>以 2026 年考試嚟講，一般覆核目標係 20 個曆日內完成，加急就係 15 個曆日。</p><h2>放榜當日做咩？</h2><ol><li>攞每份卷嘅分數同等級分界線，唔好淨係睇等級。</li><li>搵科任老師，問：\"Is there an answer or a total that looks wrong?\"（有冇邊題或者總分好似唔啱？）</li><li>如果大學或者 sixth form 學位有危險，即刻打電話，唔好等其他嘢搞掂先。</li><li>等緊大學學位？直接申請加急覆核，<a href=\"https://www.aqa.org.uk/exams-administration/after-results/post-results\">AQA 都係咁建議</a>。如果唔急，就先攞免費副本睇清楚。</li><li>計埋同下面一級差幾多分，再由學生自己決定。</li><li>用電郵問考試主任費用、學校截止日同幾時有結果。</li></ol><blockquote><p>Hello, I'd like to discuss a review of marking for [subject, paper number]. My candidate number is [number].</p><p>Please could you tell me the marks for each paper, the school's deadline, the fee, and whether I get it back if my grade changes? Can I see a copy of the marked paper first?</p><p>My next step is [course or place], and I need an answer by [date].</p></blockquote><p>呢段由學生發，問每份卷幾多分、學校截止日、費用、升跌級會唔會退錢、可唔可以先睇試卷，再講明下一步要入讀咩同幾時要有答案。</p><h2>大學或者 sixth form 會唔會留位？</h2><p>有機會，但佢哋冇責任一定要留。UCAS 叫你<a href=\"https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/results-day/unexpected-grades/appealing-your-grades\">盡快聯絡大學</a>，等結果期間一齊睇 Clearing 學位。Sixth form 或者 college 就問吓肯唔肯收其他科目或者程度。</p><p>預備一個你真係肯讀嘅後備方案，可以睇<a href=\"/education/zh/topics/school-and-family/university-college-apprenticeship-choose-route/\">大學、college 同學徒點揀</a>。如果問題係唔夠時間做，而唔係改錯卷，覆核幫唔到你。重考之前先問<a href=\"/education/zh/topics/school-and-family/gcse-exam-access-arrangements/\">加時同其他考試支援</a>。</p><h2>蘇格蘭 National 5 同 Higher 點上訴？</h2><p>蘇格蘭係另一套制度，由 Qualifications Scotland（前身係 SQA）負責。資深評卷員會覆核你嘅試卷，同埋由佢哋統一批改嘅功課。2026 年<a href=\"https://www.qualifications.gov.scot/support-and-information-ahead-of-results-day\">呢項服務免費</a>，可以自己申請，亦可以叫學校幫手。</p><ul><li>等級<a href=\"https://www.sqa.org.uk/sqa/79049.html\">可以升、跌或者不變</a>，決定係最終結果。</li><li>攞咗 A <a href=\"https://www.sqa.org.uk/sqa/115752.html\">通常唔可以上訴</a>，全部由學校自己評分嘅課程都唔得。</li><li>如果 college、大學、培訓或者工作 offer 要睇呢個成績，可以申請優先處理。</li></ul><p>2026 年服務已經截止。畀你參考：當年 8 月 4 日放榜，自己申請嘅學生，優先上訴要喺 8 月 11 日前交，其他就係 8 月 25 日前。2027 年日期要等官方公布。</p>",
+      "faqs": [
+        {
+          "q": "家長可唔可以幫手申請 GCSE 覆核？",
+          "a": "唔可以直接申請。學校或者 college 嘅學生，考試局只收學校交嘅申請。私人考生就可以自己搵考試局。"
+        },
+        {
+          "q": "學校唔肯幫我申請覆核點算？",
+          "a": "問學校攞內部上訴程序（internal appeals procedure）。每個考試中心都一定要有書面程序處理呢類分歧。即日就要做，因為考試局唔會等你。"
+        },
+        {
+          "q": "覆核冇改到，可唔可以再上訴？",
+          "a": "如果你仍然覺得有錯就可以，但都係要由學校交，而且可能要收費。喺英格蘭，如果考試局冇跟足上訴程序，之後仲可以叫學校向 Ofqual 申請覆檢，私人考生就可以自己搵 Ofqual。Ofqual 要喺你收到上訴決定後 15 個工作天內收到申請。",
+          "a_html": "如果你仍然覺得有錯就可以，但都係要由學校交，而且可能要收費。喺英格蘭，如果考試局冇跟足上訴程序，之後仲可以<a href=\"https://www.gov.uk/appeal-qualification-result\">叫學校向 Ofqual 申請覆檢</a>，私人考生就可以自己搵 Ofqual。Ofqual 要喺你收到上訴決定後 15 個工作天內收到申請。"
+        },
+        {
+          "q": "差一分值唔值得覆核？",
+          "a": "如果離下面一級仲有一段距離，老師又見到可能改錯嘅地方，就值得考慮。如果上下兩條界線都好近，就要諗清楚啲。"
+        },
+        {
+          "q": "最後都攞唔到要求嘅成績點算？",
+          "a": "問清楚 college 或者僱主實際收咩成績。重考係其中一個方法。英文同數學方面，有啲課程同工作可能收 Functional Skills，報讀前要先問。",
+          "a_html": "問清楚 college 或者僱主實際收咩成績。重考係其中一個方法。英文同數學方面，有啲課程同工作可能收 <a href=\"/education/zh/topics/career-change/adult-functional-skills-english-maths/\">Functional Skills</a>，報讀前要先問。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/university-college-apprenticeship-choose-route/",
+          "label": "大學、College定學徒？按國家揀升學路線"
+        },
+        {
+          "path": "topics/school-and-family/gcse-exam-access-arrangements/",
+          "label": "GCSE 加時同考試調適：點樣申請？"
+        },
+        {
+          "path": "topics/school-and-family/choose-gcse-options-year-nine/",
+          "label": "GCSE 點樣揀科？Year 9 學生同家長選科指南"
+        },
+        {
+          "path": "topics/career-change/adult-functional-skills-english-maths/",
+          "label": "成人讀 Functional Skills 英文同數學：點揀、點開始？"
+        }
+      ]
+    }
+  }
+}

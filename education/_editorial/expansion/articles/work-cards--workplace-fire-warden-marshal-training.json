@@ -1,0 +1,191 @@
+{
+  "id": "workplace-fire-warden-marshal-training",
+  "category": "work-cards",
+  "slug": "workplace-fire-warden-marshal-training",
+  "intent": "Fire warden training: do you need it and who pays?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Asked to be the fire warden at work? See what the role involves, who pays for training, how often to refresh it and how to spot gaps on your shift.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "workplace-fire-warden-ma-s1",
+      "title": "Fire safety risk assessment: offices and shops (accessible)",
+      "url": "https://www.gov.uk/government/publications/fire-safety-risk-assessment-offices-and-shops/fire-safety-risk-assessment-offices-and-shops-accessible",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "workplace-fire-warden-ma-s2",
+      "title": "Decide what training and information you need",
+      "url": "https://www.hse.gov.uk/simple-health-safety/training/decide.htm",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "workplace-fire-warden-ma-s3",
+      "title": "The Regulatory Reform (Fire Safety) Order 2005, article 21",
+      "url": "https://www.legislation.gov.uk/uksi/2005/1541/article/21",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "workplace-fire-warden-ma-s4",
+      "title": "The Regulatory Reform (Fire Safety) Order 2005, article 15",
+      "url": "https://www.legislation.gov.uk/uksi/2005/1541/article/15",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "workplace-fire-warden-ma-s5",
+      "title": "Fire safety training",
+      "url": "https://www.london-fire.gov.uk/safety/the-workplace/fire-safety-training",
+      "authority": "London Fire Brigade",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "workplace-fire-warden-ma-s6",
+      "title": "Fire safety equipment, drills and training",
+      "url": "https://www.gov.uk/workplace-fire-safety-your-responsibilities/fire-safety-equipment-drills-and-training",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "workplace-fire-warden-ma-s7",
+      "title": "Fire safety in the workplace",
+      "url": "https://www.gov.uk/workplace-fire-safety-your-responsibilities",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "workplace-fire-warden-ma-s8",
+      "title": "Business advice and guidance",
+      "url": "https://firescotland.gov.uk/businesses-and-landlords/business-advice-and-guidance/",
+      "authority": "Scottish Fire and Rescue Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "workplace-fire-warden-ma-s9",
+      "title": "Business Fire Safety",
+      "url": "https://www.nifrs.org/home/staying-safe/business-fire-safety/",
+      "authority": "Northern Ireland Fire & Rescue Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Fire warden training: do you need it and who pays?",
+      "description": "Asked to be the fire warden at work? See what the role involves, who pays for training, how often to refresh it and how to spot gaps on your shift.",
+      "h1": "Fire warden training: do you need it and who pays?",
+      "lead": "If your employer makes you a fire warden, also called a fire marshal, they must train you for it. There's no national fire warden licence, and a general online certificate isn't enough alone, because you need to know your own building and evacuation plan. Workplace safety training should be free and in working hours.",
+      "body_html": "<h2>What does a fire warden do?</h2><p>Fire warden and fire marshal mean the same thing. The government's <a href=\"https://www.gov.uk/government/publications/fire-safety-risk-assessment-offices-and-shops/fire-safety-risk-assessment-offices-and-shops-accessible\">fire safety guide for offices and shops</a> in England says the job may include:</p><ul><li>helping people leave</li><li>checking that everyone's out</li><li>shutting down dangerous equipment</li><li>using an extinguisher, if it's safe and you've been trained</li><li>telling firefighters what's happening when they arrive</li></ul><p>Your workplace's own plan decides which of these are yours. You're not a firefighter. If an area looks unsafe, don't go in, and report it instead.</p><h2>How is it different from normal staff fire training?</h2><p>Everyone at work needs basic fire training. Wardens need more on top.</p><table><thead><tr><th></th><th>All staff</th><th>Fire wardens</th></tr></thead><tbody><tr><td>Alarm, exits and meeting point</td><td>Yes</td><td>Yes</td></tr><tr><td>Walking the escape routes</td><td>Yes</td><td>Yes</td></tr><tr><td>Searching an area safely, and when not to</td><td>No</td><td>Yes</td></tr><tr><td>Helping people who can't use the stairs</td><td>Where needed</td><td>In more detail</td></tr><tr><td>How people behave in a fire</td><td>No</td><td>Yes</td></tr><tr><td>Extinguishers</td><td>Where relevant</td><td>Extra training</td></tr></tbody></table><p>A good course covers the right-hand column. Then somebody has to walk you round your actual building.</p><h2>Who pays for fire warden training?</h2><p>Your employer, if they want you to do the job. The Health and Safety Executive says health and safety training <a href=\"https://www.hse.gov.uk/simple-health-safety/training/decide.htm\">must be free for employees and should be in working hours</a>. HSE covers England, Wales and Scotland. In England and Wales, fire safety law also says your <a href=\"https://www.legislation.gov.uk/uksi/2005/1541/article/21\">fire training must happen in working hours</a>.</p><p>So don't buy a course because an advert says \"fire marshal certificate desirable\". Ask this first:</p><blockquote><p>Hello, the advert mentions a fire marshal certificate. Do I need one before I apply, or do you train the person you choose? If it's required, which course do you ask for? Thank you.</p></blockquote><h2>How many fire wardens does a workplace need?</h2><p>The law doesn't give a number. In England and Wales, whoever is responsible for the premises must name <a href=\"https://www.legislation.gov.uk/uksi/2005/1541/article/15\">enough competent people</a> to carry out the evacuation. \"Enough\" depends on the building, the people and the shifts.</p><p><strong>Example (fictional):</strong> a warehouse has two areas and three shifts. The manager decides that each area needs one warden on every shift, plus one deputy per shift for holidays and sickness.</p><table><thead><tr><th>Shift</th><th>Wardens needed</th><th>Deputy</th><th>Trained now</th><th>Still short</th></tr></thead><tbody><tr><td>Morning</td><td>2</td><td>1</td><td>3</td><td>0</td></tr><tr><td>Late</td><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><td>Weekend</td><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><td><strong>Total</strong></td><td><strong>6</strong></td><td><strong>3</strong></td><td><strong>3</strong></td><td><strong>6</strong></td></tr></tbody></table><p>\"We've got three fire wardens\" sounded fine until someone looked at the rota. All three work mornings. This is one manager's plan rather than an official formula, but the check works anywhere.</p><h2>How often should fire warden training be refreshed?</h2><p>No UK-wide law sets an expiry date. A date printed on a certificate is the training company's choice. Here's what official sources say:</p><table><thead><tr><th>What</th><th>How often</th><th>Where it comes from</th></tr></thead><tbody><tr><td>All staff</td><td>On starting, when risks or duties change, then repeated when appropriate</td><td><a href=\"https://www.legislation.gov.uk/uksi/2005/1541/article/21\">Fire safety law</a>, England and Wales</td></tr><tr><td>All staff refresher</td><td>At least once a year</td><td><a href=\"https://www.london-fire.gov.uk/safety/the-workplace/fire-safety-training\">London Fire Brigade advice</a></td></tr><tr><td>Fire wardens refresher</td><td>Every six months</td><td>London Fire Brigade advice</td></tr><tr><td>Fire drill</td><td>At least once a year, with results recorded</td><td><a href=\"https://www.gov.uk/workplace-fire-safety-your-responsibilities/fire-safety-equipment-drills-and-training\">GOV.UK</a>, England and Wales</td></tr></tbody></table><p>London Fire Brigade's six months is good practice and not a legal limit. Your employer should set the timing from their fire risk assessment.</p><h2>Are the rules the same across the UK?</h2><p>The idea is the same everywhere: assess the risk, then train people. The law and the enforcer differ.</p><ul><li><strong>England and Wales:</strong> the \"responsible person\" is in charge, under the <a href=\"https://www.gov.uk/workplace-fire-safety-your-responsibilities\">Fire Safety Order</a>.</li><li><strong>Scotland:</strong> the \"duty holder\" is in charge, under the <a href=\"https://firescotland.gov.uk/businesses-and-landlords/business-advice-and-guidance/\">Fire (Scotland) Act 2005</a>.</li><li><strong>Northern Ireland:</strong> separate laws apply, and the <a href=\"https://www.nifrs.org/home/staying-safe/business-fire-safety/\">fire service there</a> lists fire warden skills as part of adequate training.</li></ul><h2>What to ask before you say yes</h2><ol class=\"checklist\"><li>Can I see the evacuation plan and the part that's mine?</li><li>Which area do I check, and who do I report to?</li><li>Who calls 999, and who meets the fire service?</li><li>Does anyone need help to get out, and what's their plan?</li><li>Who covers me when I'm off?</li><li>When is my training, my walk-round and the next drill?</li></ol><p><strong>Example (fictional):</strong> Sam moves from an office to a warehouse shift-lead job and mentions an old fire marshal certificate. It shows Sam knows the basics. But the new site has forklifts, two loading doors and agency staff, so the manager still arranges a walk-round and a briefing. At the next drill, two agency workers go to the wrong meeting point. The manager adds it to their first-day induction.</p><p>If you're starting this kind of work, our guide to <a href=\"/education/topics/career-change/warehouse-job-entry-uk/\">warehouse jobs</a> covers what else to expect.</p>",
+      "faqs": [
+        {
+          "q": "Is fire warden training a legal requirement?",
+          "a": "Your employer must give you fire training, and in England and Wales they must name enough competent people to run an evacuation. The law doesn't demand one particular course or certificate."
+        },
+        {
+          "q": "Can I use my fire marshal certificate at a new job?",
+          "a": "You can show it as proof of what you've learned. Your new employer still has to train you on their building, plan and risks. It's similar with a forklift certificate at a new job.",
+          "a_html": "You can show it as proof of what you've learned. Your new employer still has to train you on their building, plan and risks. It's similar with <a href=\"/education/topics/work-cards/forklift-certificate-new-employer/\">a forklift certificate at a new job</a>."
+        },
+        {
+          "q": "Is an online fire warden course enough?",
+          "a": "It can cover the theory. It can't show you your exits, your alarm points or who needs help on your floor. Ask your employer to add that part on site."
+        },
+        {
+          "q": "Can I refuse to be a fire warden?",
+          "a": "Talk to your manager first. Check whether it's in your contract or job description, and say what worries you, such as mobility, health or no training. If you can't agree, your union or an employment advice service can explain where you stand."
+        },
+        {
+          "q": "Is a fire warden the same as a first aider?",
+          "a": "No. They're separate roles with separate training. If you're asked to do both, make sure they don't clash in an emergency, and see which first aid course fits your workplace.",
+          "a_html": "No. They're separate roles with separate training. If you're asked to do both, make sure they don't clash in an emergency, and see <a href=\"/education/topics/work-cards/first-aid-at-work-training/\">which first aid course fits your workplace</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/first-aid-at-work-training/",
+          "label": "First aid at work: choose the course your workplace needs"
+        },
+        {
+          "path": "topics/career-change/warehouse-job-entry-uk/",
+          "label": "Warehouse jobs in the UK: from first search to a safe start"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Does this job really need a licence?"
+        },
+        {
+          "path": "topics/work-cards/forklift-certificate-new-employer/",
+          "label": "Can you use your forklift certificate at a new job?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Fire warden 消防訓練：要唔要考、邊個畀錢？",
+      "description": "老闆叫你做 fire warden（消防安全員）？睇清要做啲乜、訓練費邊個畀、幾耐重溫一次、一更要幾多人，附問主管清單同輪班例子。",
+      "h1": "Fire warden 消防訓練：要唔要考、邊個畀錢？",
+      "lead": "如果僱主叫你做 fire warden（消防安全員，又叫 fire marshal），就一定要畀相關訓練。英國冇全國統一嘅 fire warden 牌照。淨係得張通用網上證書都唔夠，因為你要識自己返工嗰座大廈同逃生計劃。職場安全訓練應該免費，並且喺工作時間內進行。",
+      "body_html": "<h2>Fire warden 要做啲乜？</h2><p>Fire warden 同 fire marshal 係同一樣嘢。政府為英格蘭寫嘅<a href=\"https://www.gov.uk/government/publications/fire-safety-risk-assessment-offices-and-shops/fire-safety-risk-assessment-offices-and-shops-accessible\">寫字樓同商舖消防指引</a>話，職責可能包括：</p><ul><li>協助大家離開</li><li>檢查係咪所有人都走晒</li><li>熄咗危險設備</li><li>安全而你又受過訓練嘅話，用滅火筒</li><li>消防員到場時講清楚情況</li></ul><p>邊樣由你負責，要睇公司自己嘅計劃。你唔係消防員，見到地方唔安全就唔好入去，即刻報告。</p><h2>同一般員工消防訓練有咩分別？</h2><p>所有員工都要有基本消防訓練，fire warden 要學多啲。</p><table><thead><tr><th></th><th>所有員工</th><th>Fire warden</th></tr></thead><tbody><tr><td>警鐘、出口同集合點</td><td>要</td><td>要</td></tr><tr><td>親身行一次逃生路線</td><td>要</td><td>要</td></tr><tr><td>點樣安全搜索，幾時唔好入去</td><td>唔使</td><td>要</td></tr><tr><td>協助用唔到樓梯嘅人</td><td>有需要先學</td><td>學得更詳細</td></tr><tr><td>火警時人嘅反應</td><td>唔使</td><td>要</td></tr><tr><td>滅火筒</td><td>有關先學</td><td>額外訓練</td></tr></tbody></table><p>好嘅課程會教晒右邊嗰欄。之後仲要有人帶你喺公司實地行一圈。</p><h2>Fire warden 訓練邊個畀錢？</h2><p>公司要你做，就由公司畀。Health and Safety Executive（HSE，健康安全局）講明，職安訓練<a href=\"https://www.hse.gov.uk/simple-health-safety/training/decide.htm\">對員工一定要免費，亦應該喺工作時間內做</a>。HSE 管英格蘭、威爾斯同蘇格蘭。喺英格蘭同威爾斯，消防法例亦規定<a href=\"https://www.legislation.gov.uk/uksi/2005/1541/article/21\">消防訓練要喺工作時間內進行</a>。</p><p>所以見到廣告寫「fire marshal certificate desirable」（有證書更好），唔好即刻自己畀錢讀。先問一句：</p><blockquote><p>Hello, the advert mentions a fire marshal certificate. Do I need one before I apply, or do you train the person you choose? If it's required, which course do you ask for? Thank you.</p></blockquote><p>意思係：問清楚係咪申請前就要有證書，定係請咗人之後公司會訓練；如果一定要，指定邊個課程。</p><h2>一間公司要幾多個 fire warden？</h2><p>法例冇寫數字。喺英格蘭同威爾斯，場所負責人要指定<a href=\"https://www.legislation.gov.uk/uksi/2005/1541/article/15\">足夠嘅合資格人手</a>去執行疏散。幾多先夠，要睇大廈、入面嘅人同輪班。</p><p><strong>例子（虛構）：</strong> 一個貨倉有兩個區、三更。經理決定每更每區要一個 fire warden，每更再加一個後備，應付放假同病假。</p><table><thead><tr><th>更次</th><th>要幾多個</th><th>後備</th><th>而家受訓嘅人</th><th>仲差</th></tr></thead><tbody><tr><td>早更</td><td>2</td><td>1</td><td>3</td><td>0</td></tr><tr><td>中更</td><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><td>週末更</td><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><td><strong>合共</strong></td><td><strong>6</strong></td><td><strong>3</strong></td><td><strong>3</strong></td><td><strong>6</strong></td></tr></tbody></table><p>「我哋有三個 fire warden」聽落好夠，但對一對更表，先發現三個都返早更。呢個係一位經理嘅安排，唔係官方公式，不過個核對方法邊度都用得。</p><h2>Fire warden 訓練幾耐要重溫？</h2><p>全英國冇統一法定到期日。證書上面印嘅日期，係培訓公司自己定。官方資料係咁講：</p><table><thead><tr><th>項目</th><th>幾耐一次</th><th>出處</th></tr></thead><tbody><tr><td>所有員工</td><td>入職時、風險或者職責改變時，之後適時重複</td><td><a href=\"https://www.legislation.gov.uk/uksi/2005/1541/article/21\">消防法例</a>，英格蘭同威爾斯</td></tr><tr><td>所有員工重溫</td><td>每年最少一次</td><td><a href=\"https://www.london-fire.gov.uk/safety/the-workplace/fire-safety-training\">倫敦消防隊建議</a></td></tr><tr><td>Fire warden 重溫</td><td>每六個月</td><td>倫敦消防隊建議</td></tr><tr><td>火警演習</td><td>每年最少一次，仲要記錄結果</td><td><a href=\"https://www.gov.uk/workplace-fire-safety-your-responsibilities/fire-safety-equipment-drills-and-training\">GOV.UK</a>，英格蘭同威爾斯</td></tr></tbody></table><p>倫敦消防隊講嘅六個月係良好做法，唔係法定期限。僱主應該按自己嘅火警風險評估去定時間。</p><h2>全英國規則係咪一樣？</h2><p>大原則一樣：先評估風險，再訓練員工。不過法例同執法機構唔同。</p><ul><li><strong>英格蘭同威爾斯：</strong> 由 responsible person（負責人）負責，跟 <a href=\"https://www.gov.uk/workplace-fire-safety-your-responsibilities\">Fire Safety Order</a>。</li><li><strong>蘇格蘭：</strong> 由 duty holder（責任人）負責，跟 <a href=\"https://firescotland.gov.uk/businesses-and-landlords/business-advice-and-guidance/\">Fire (Scotland) Act 2005</a>。</li><li><strong>北愛爾蘭：</strong> 有另一套法例，<a href=\"https://www.nifrs.org/home/staying-safe/business-fire-safety/\">當地消防部門</a>將 fire warden 技能列為足夠訓練嘅一部分。</li></ul><h2>答應之前問清楚</h2><ol class=\"checklist\"><li>可唔可以睇逃生計劃，同埋我負責嘅部分？</li><li>我檢查邊個範圍？向邊個報告？</li><li>邊個打 999？邊個接應消防員？</li><li>有冇人需要協助先走到？安排係點？</li><li>我放假邊個頂？</li><li>訓練、實地行一圈同下次演習喺幾時？</li></ol><p><strong>例子（虛構）：</strong> Sam 由寫字樓轉去貨倉做更長，提起自己有張舊 fire marshal 證書。張證書證明 Sam 識基本嘢。不過新地方有鏟車、兩道上落貨門同中介員工，所以經理照樣安排實地行一圈同講解。下次演習，有兩個中介員工去錯集合點，經理就將呢樣加入佢哋第一日嘅入職簡介。</p><p>如果你準備入行，可以睇<a href=\"/education/zh/topics/career-change/warehouse-job-entry-uk/\">英國倉務工作指南</a>，了解其他要準備嘅嘢。</p>",
+      "faqs": [
+        {
+          "q": "法例係咪規定要有 fire warden 訓練？",
+          "a": "僱主一定要畀你消防訓練。喺英格蘭同威爾斯，仲要指定足夠合資格嘅人負責疏散。不過法例冇指定要讀邊個課程或者攞邊張證書。"
+        },
+        {
+          "q": "舊公司嘅 fire marshal 證書，新工用唔用得？",
+          "a": "可以用嚟證明你學過。但新僱主仍然要教你佢哋嘅大廈、計劃同風險。鏟車證書轉工嘅情況都差唔多。",
+          "a_html": "可以用嚟證明你學過。但新僱主仍然要教你佢哋嘅大廈、計劃同風險。<a href=\"/education/zh/topics/work-cards/forklift-certificate-new-employer/\">鏟車證書轉工</a>嘅情況都差唔多。"
+        },
+        {
+          "q": "網上 fire warden 課程夠唔夠？",
+          "a": "可以學理論，但係教唔到你公司嘅出口、警鐘位置，同埋你嗰層邊個需要幫手。叫僱主喺現場補返呢部分。"
+        },
+        {
+          "q": "可唔可以拒絕做 fire warden？",
+          "a": "先同經理傾。睇下合約或者職責說明有冇寫，再講清楚你擔心乜，例如行動不便、健康，或者未受訓。傾唔掂，可以問工會或者勞工諮詢服務你有咩權利。"
+        },
+        {
+          "q": "Fire warden 同急救員係咪一樣？",
+          "a": "唔係，係兩個角色，訓練都分開。如果兩樣都叫你做，就要確保緊急時唔會撞埋一齊，再睇公司適合邊種急救課程。",
+          "a_html": "唔係，係兩個角色，訓練都分開。如果兩樣都叫你做，就要確保緊急時唔會撞埋一齊，再睇<a href=\"/education/zh/topics/work-cards/first-aid-at-work-training/\">公司適合邊種急救課程</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/first-aid-at-work-training/",
+          "label": "工作急救訓練：先睇工作需要，再揀FAW或EFAW"
+        },
+        {
+          "path": "topics/career-change/warehouse-job-entry-uk/",
+          "label": "英國倉務點入行：由第一次搵工到安全開工"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "呢份工真係要牌照？"
+        },
+        {
+          "path": "topics/work-cards/forklift-certificate-new-employer/",
+          "label": "轉工之後，舊鏟車證書仲用唔用得？"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "uk-hire-car-check-deposit-damage",
+  "category": "driving",
+  "slug": "uk-hire-car-check-deposit-damage",
+  "intent": "Hire car deposit, excess and damage checks (UK)",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Hiring a car in the UK? See how deposit and excess differ, what to photograph at pickup and return, and copy an email to dispute a damage charge.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "uk-hire-car-check-deposi-s1",
+      "title": "Renting a car: what to look out for",
+      "url": "https://www.gov.uk/government/publications/renting-a-car-advice-for-consumers/hiring-a-car-what-to-watch-out-for",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-hire-car-check-deposi-s2",
+      "title": "Rental: Frequently Asked Questions",
+      "url": "https://www.bvrla.co.uk/home/consumer-advice/rental-frequently-asked-quesions",
+      "authority": "BVRLA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-hire-car-check-deposi-s3",
+      "title": "Selling car rental: complying with consumer law",
+      "url": "https://www.gov.uk/government/publications/selling-car-rental-advice-for-businesses/selling-car-rental-complying-with-consumer-law",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-hire-car-check-deposi-s4",
+      "title": "View or share your driving licence information",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-hire-car-check-deposi-s5",
+      "title": "Renew your driving licence online",
+      "url": "https://www.nidirect.gov.uk/services/renew-your-driving-licence-online",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-hire-car-check-deposi-s6",
+      "title": "ADR (Alternative Dispute Resolution) FAQs",
+      "url": "https://www.bvrla.co.uk/home/consumer-advice/making-a-complaint-adr/adr-procedures",
+      "authority": "BVRLA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-hire-car-check-deposi-s7",
+      "title": "Section 75 and chargeback protection",
+      "url": "https://www.moneyhelper.org.uk/en/everyday-money/credit/how-youre-protected-when-you-pay-by-card",
+      "authority": "MoneyHelper",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-hire-car-check-deposi-s8",
+      "title": "Taking a vehicle abroad",
+      "url": "https://www.bvrla.co.uk/home/consumer-advice/taking-a-vehicle-abroad",
+      "authority": "BVRLA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Hire car deposit, excess and damage checks (UK)",
+      "description": "Hiring a car in the UK? See how deposit and excess differ, what to photograph at pickup and return, and copy an email to dispute a damage charge.",
+      "h1": "Hire car deposit, excess and damage checks (UK)",
+      "lead": "A hire car deposit is money blocked on your card. The excess is the most you'd normally pay if the car is damaged or stolen, as long as the cover applies. Before you book, compare both as well as the daily price. At pickup and return, photograph every panel, wheel, window and the dashboard, and get existing damage written down.",
+      "body_html": "<h2>What's the difference between deposit, excess and CDW?</h2><table><thead><tr><th>Word</th><th>What it means for you</th></tr></thead><tbody><tr><td>Deposit (pre-authorisation)</td><td>An amount held on your card. You can't spend it until it's released</td></tr><tr><td>Excess</td><td>Your share of the bill for covered damage or theft</td></tr><tr><td>Collision Damage Waiver (CDW)</td><td>Limits what you pay for damage to the excess. <a href=\"https://www.gov.uk/government/publications/renting-a-car-advice-for-consumers/hiring-a-car-what-to-watch-out-for\">It often leaves out tyres and glass</a></td></tr><tr><td>Excess waiver from the hire company</td><td>Cuts the excess, often to zero, and usually the deposit too</td></tr><tr><td>Excess insurance from another company</td><td>You pay the hire company first, then claim the money back</td></tr></tbody></table><p>The rental trade body, the BVRLA, says the excess is <a href=\"https://www.bvrla.co.uk/home/consumer-advice/rental-frequently-asked-quesions\">usually £1,000 to £2,000</a> (its figure in December 2026). Roof, underbody and careless damage may not be covered at all, and then the excess doesn't cap your bill.</p><h2>Is the cheapest hire car really cheaper?</h2><p><strong>Example (made-up quotes, four days):</strong></p><table><thead><tr><th></th><th>Quote A</th><th>Quote B</th></tr></thead><tbody><tr><td>Hire</td><td>£96</td><td>£152, second driver included</td></tr><tr><td>Second driver</td><td>£20</td><td>£0</td></tr><tr><td><strong>Total to pay</strong></td><td><strong>£116</strong></td><td><strong>£152</strong></td></tr><tr><td>Deposit</td><td>£1,000</td><td>£300</td></tr><tr><td>Damage excess</td><td>£1,500</td><td>£350</td></tr></tbody></table><p>A is £36 cheaper. But it blocks £700 more on your card, and one bad scrape could cost you £1,150 more. If your card has £600 of credit left, you can't even collect car A.</p><p>A third option is A plus separate excess insurance. At £25 (also made up), that's £141, still £11 less than B. You'd need the £1,000 deposit though, and you'd pay for any damage before claiming it back.</p><h2>What should I check before I book?</h2><p>UK sites should show you <a href=\"https://www.gov.uk/government/publications/selling-car-rental-advice-for-businesses/selling-car-rental-complying-with-consumer-law\">the full price with all compulsory charges</a>, and the excess and deposit no more than one click away. Still check:</p><ol class=\"checklist\"><li><strong>Card:</strong> many companies only take a credit card for the deposit. Ask whether it must be in the main driver's name</li><li><strong>Age:</strong> limits are often 21 and 75, and under-25s may pay extra</li><li><strong>Licence:</strong> you may need to have held it for at least a year. With a licence from abroad, check <a href=\"/education/topics/driving/exchange-foreign-driving-licence/\">whether you can drive on it here</a> as well as the company's own rules</li><li><strong>Fuel or charge:</strong> what level to bring it back at, and the fee if you don't</li><li><strong>Mileage:</strong> any limit, and the price per extra mile</li><li><strong>Extras:</strong> second driver, child seat, one-way drop-off, out-of-hours return</li><li><strong>Where you can go:</strong> ferries, islands and other countries</li></ol><p>The age, licence and card points come from the <a href=\"https://www.bvrla.co.uk/home/consumer-advice/rental-frequently-asked-quesions\">BVRLA's rental questions</a>. Every company sets its own rules, so read yours.</p><h2>Do I need a DVLA check code to hire a car?</h2><p>Some companies ask for one. If your licence was issued in England, Wales or Scotland, <a href=\"https://www.gov.uk/view-driving-licence\">create the code on GOV.UK</a>. It lasts 21 days, so don't make it too early. You'll need your licence number, National Insurance number and postcode. Our <a href=\"/education/topics/driving/check-driving-licence-share-code/\">guide to DVLA check codes</a> shows each step.</p><p>With a Northern Ireland licence, use a <a href=\"https://www.nidirect.gov.uk/services/renew-your-driving-licence-online\">verified nidirect account linked to your licence</a> to create a code for a hire company.</p><h2>Hire car inspection: what to photograph</h2><p>Do this before you leave the branch, in good light if you can.</p><ol><li>Film one slow lap of the car, then photograph each side, the bumpers and the roof.</li><li>Take close-ups of all four wheels and tyres, the windscreen, windows and mirrors.</li><li>Photograph the dashboard with the engine on: mileage, fuel or charge level and any warning lights.</li><li>Photograph the seats and boot.</li><li>Compare all this with the company's form. <a href=\"https://www.gov.uk/government/publications/renting-a-car-advice-for-consumers/hiring-a-car-what-to-watch-out-for\">Get every mark added, however small, make sure you both sign, and keep a copy</a>.</li><li>If it's dark or raining, look again as soon as you can and send any new marks to the company straight away.</li></ol><p>Do the same six checks when you bring it back. Return while the branch is open and ask someone to sign that there's no new damage. If you leave the car after hours, <a href=\"https://www.bvrla.co.uk/home/consumer-advice/rental-frequently-asked-quesions\">you're responsible for it until staff inspect it</a>, so photograph where you parked too.</p><p>Under pressure at the desk to buy cover you don't want? The official advice is to consider another company. If you can't, pay, write on the contract that you object, and complain to head office.</p><h2>Charged for damage you didn't do?</h2><p>Send this as soon as you see the charge:</p><blockquote><p>Subject: Disputed damage charge, rental agreement [number]<br>I returned [registration] on [date] at [time]. You have charged me £[amount] for damage I did not cause.<br>Please send me: dated photos of the damage, the signed pickup and return forms, the repair invoice or how you worked out the cost, and the contract term you are relying on.<br>My photos from pickup and return are attached. Please refund the charge or send me your final written response.</p></blockquote><p>If that doesn't settle it, you have two main routes. Pick carefully, because the first one won't take your case if your card provider is already investigating.</p><ul><li><strong>BVRLA dispute service:</strong> <a href=\"https://www.bvrla.co.uk/home/consumer-advice/making-a-complaint-adr/adr-procedures\">free, for UK rentals from its members</a>. Finish the company's complaints process first, then apply within 12 months of its final reply. It won't rule on the repair method or cost.</li><li><strong>Your card provider:</strong> if you paid by credit card and the hire cost more than £100 and up to £30,000, <a href=\"https://www.moneyhelper.org.uk/en/everyday-money/credit/how-youre-protected-when-you-pay-by-card\">Section 75</a> may help if the company broke the contract or misled you. With a debit card, ask about chargeback.</li></ul>",
+      "faqs": [
+        {
+          "q": "Is the deposit the most I can be charged?",
+          "a": "No. The excess can be higher than the deposit, and damage that isn't covered can cost more than the excess. Fuel, fines and late return are extra too."
+        },
+        {
+          "q": "Can I hire a car with a debit card?",
+          "a": "Sometimes. Many companies want a credit card for the deposit, even if they let you pay for the booking by debit card. Get the answer in writing before you travel."
+        },
+        {
+          "q": "Can a friend drive my hire car?",
+          "a": "Only if they're added to the rental agreement. Their own car insurance isn't a substitute."
+        },
+        {
+          "q": "Can I drive a hire car from Northern Ireland to Ireland?",
+          "a": "Yes, if the company agrees. The BVRLA says you need a VE103 certificate from it, even for that border. For trips further afield, use our driving abroad checklist.",
+          "a_html": "Yes, if the company agrees. The BVRLA says you need a <a href=\"https://www.bvrla.co.uk/home/consumer-advice/taking-a-vehicle-abroad\">VE103 certificate</a> from it, even for that border. For trips further afield, use our <a href=\"/education/topics/driving/driving-abroad-idp-checklist/\">driving abroad checklist</a>."
+        },
+        {
+          "q": "Who pays parking fines and Clean Air Zone charges?",
+          "a": "You do, and the company will usually add an admin fee. Check your route for Clean Air Zones and ULEZ before you set off.",
+          "a_html": "You do, and the company will usually add an admin fee. Check your route for <a href=\"/education/topics/driving/clean-air-zone-check-before-driving/\">Clean Air Zones and ULEZ</a> before you set off."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "DVLA check code: check and share your licence"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "Clean Air Zones and ULEZ: when to pay"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "Parking ticket or private parking charge? How to check and appeal"
+        },
+        {
+          "path": "topics/driving/driving-abroad-idp-checklist/",
+          "label": "Driving abroad: do you need an IDP?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國租車按金、自負額同驗車清單",
+      "description": "英國租車見到日租好平，先睇清楚按金同自負額有咩分別。附兩份報價計數例子、取車還車影相清單，同埋畀人亂扣損毀費時用嘅英文電郵。",
+      "h1": "英國租車按金、自負額同驗車清單",
+      "lead": "租車按金（deposit）係喺你張卡凍結住嘅錢；自負額（excess）係架車整花或者畀人偷咗，而保障又適用嗰陣，你一般最多要畀嘅數。訂車唔好淨係睇日租，兩樣都要比較。取車同還車都要影晒車身、車轆、玻璃同錶板，舊花痕要寫低。",
+      "body_html": "<h2>按金、自負額同 CDW 有咩分別？</h2><table><thead><tr><th>字眼</th><th>對你嚟講即係咩</th></tr></thead><tbody><tr><td>Deposit（按金／預先授權）</td><td>喺卡上面凍結嘅數目，解凍之前用唔到</td></tr><tr><td>Excess（自負額）</td><td>保障範圍內嘅損毀或者失竊，你自己要畀嗰份</td></tr><tr><td>Collision Damage Waiver（CDW，碰撞損毀減免）</td><td>將你要賠嘅損毀費封頂喺自負額。<a href=\"https://www.gov.uk/government/publications/renting-a-car-advice-for-consumers/hiring-a-car-what-to-watch-out-for\">好多時唔包車胎同玻璃</a></td></tr><tr><td>租車公司自己賣嘅 excess waiver</td><td>減低自負額，好多時減到零，按金通常亦會少咗</td></tr><tr><td>外面公司賣嘅自負額保險</td><td>你要先畀錢租車公司，之後先攞單索償</td></tr></tbody></table><p>英國租車業公會 BVRLA 話，自負額<a href=\"https://www.bvrla.co.uk/home/consumer-advice/rental-frequently-asked-quesions\">通常係 £1,000 至 £2,000</a>（2026 年 12 月嘅數字）。車頂、車底，或者因為疏忽整壞嘅，可能完全唔保，咁條數就唔會停喺自負額。</p><h2>日租最平，係咪真係最抵？</h2><p><strong>例子（虛構報價，租四日）：</strong></p><table><thead><tr><th></th><th>報價 A</th><th>報價 B</th></tr></thead><tbody><tr><td>租金</td><td>£96</td><td>£152，已包第二位司機</td></tr><tr><td>第二位司機</td><td>£20</td><td>£0</td></tr><tr><td><strong>要畀嘅總數</strong></td><td><strong>£116</strong></td><td><strong>£152</strong></td></tr><tr><td>按金</td><td>£1,000</td><td>£300</td></tr><tr><td>損毀自負額</td><td>£1,500</td><td>£350</td></tr></tbody></table><p>A 平 £36，但係要凍結多 £700，萬一刮花得嚴重，又可能要畀多 £1,150。如果張信用卡淨返 £600 額度，A 架車你連攞都攞唔到。</p><p>第三個方法，係揀 A 再另外買自負額保險。當保費係 £25（都係虛構），總數就係 £141，仲平過 B £11。不過 £1,000 按金照樣要有，有損毀亦要自己畀咗先，之後先攞得返。</p><h2>訂車之前要睇清楚啲咩？</h2><p>英國嘅租車網站應該列明<a href=\"https://www.gov.uk/government/publications/selling-car-rental-advice-for-businesses/selling-car-rental-complying-with-consumer-law\">包晒必須收費嘅總價</a>，自負額同按金亦應該撳一下就睇到。但你仲要核對：</p><ol class=\"checklist\"><li><strong>卡：</strong> 好多公司嘅按金只收信用卡。問埋係咪一定要主司機個名</li><li><strong>年齡：</strong> 好多時係 21 至 75 歲，未夠 25 歲可能要加錢</li><li><strong>車牌：</strong> 可能要攞咗車牌最少一年。用外地車牌，除咗睇公司規定，仲要查<a href=\"/education/zh/topics/driving/exchange-foreign-driving-licence/\">喺英國揸唔揸得</a></li><li><strong>油或者電：</strong> 還車要去到幾多，唔夠點收費</li><li><strong>里數：</strong> 有冇上限，超咗每英里收幾多</li><li><strong>附加費：</strong> 第二位司機、兒童座椅、異地還車、收工後還車</li><li><strong>可以去邊：</strong> 渡輪、離島同其他國家</li></ol><p>年齡、車牌同卡嘅資料嚟自 <a href=\"https://www.bvrla.co.uk/home/consumer-advice/rental-frequently-asked-quesions\">BVRLA 租車問答</a>。每間公司規矩唔同，記住睇返自己份條款。</p><h2>租車要唔要 DVLA check code？</h2><p>有啲公司會問你攞。如果車牌係英格蘭、威爾斯或者蘇格蘭發出，<a href=\"https://www.gov.uk/view-driving-licence\">可以喺 GOV.UK 整個 code</a>。有效期係 21 日，所以唔好太早整。你要有車牌號碼、National Insurance number 同郵政編碼。逐步做法睇 <a href=\"/education/zh/topics/driving/check-driving-licence-share-code/\">DVLA check code 攻略</a>。</p><p>北愛車牌就用<a href=\"https://www.nidirect.gov.uk/services/renew-your-driving-licence-online\">已核實身份、連結咗車牌嘅 nidirect 戶口</a>，整個 code 畀租車公司。</p><h2>取車驗車：要影啲咩？</h2><p>未離開分店之前就要做，盡量喺光啲嘅地方。</p><ol><li>慢慢圍住架車拍一圈片，再影四邊車身、泵把同車頂。</li><li>近鏡影四個車轆、車胎、擋風玻璃、車窗同倒後鏡。</li><li>著咗車再影錶板：咪數、油量或者電量，仲有警告燈。</li><li>影座位同車尾箱。</li><li>同公司張表對一次。<a href=\"https://www.gov.uk/government/publications/renting-a-car-advice-for-consumers/hiring-a-car-what-to-watch-out-for\">幾細嘅花痕都要寫上去，雙方簽名，自己留一份</a>。</li><li>如果天黑或者落雨，之後盡快再睇多次，見到新花痕就即刻傳畀公司。</li></ol><p>還車嗰陣，六樣再做一次。盡量喺分店開門時還，叫職員簽名確認冇新損毀。收工後先放低架車，<a href=\"https://www.bvrla.co.uk/home/consumer-advice/rental-frequently-asked-quesions\">職員檢查之前都仲係你負責</a>，所以泊車位置都要影埋。</p><p>櫃檯迫你買唔想要嘅保障？官方建議係考慮搵第二間。真係冇得揀，就畀錢先，喺合約寫明你反對，之後再向總公司投訴。</p><h2>唔係你整花，但係畀人扣咗錢？</h2><p>一見到扣數就寄呢封英文電郵，內容係唔承認損毀，要求對方畀相、簽名表格、維修單或者計法，同埋合約條款：</p><blockquote><p>Subject: Disputed damage charge, rental agreement [number]<br>I returned [registration] on [date] at [time]. You have charged me £[amount] for damage I did not cause.<br>Please send me: dated photos of the damage, the signed pickup and return forms, the repair invoice or how you worked out the cost, and the contract term you are relying on.<br>My photos from pickup and return are attached. Please refund the charge or send me your final written response.</p></blockquote><p>仲係傾唔掂，主要有兩條路。揀之前要諗清楚，因為發卡公司已經查緊嘅個案，BVRLA 就唔會接。</p><ul><li><strong>BVRLA 爭議服務：</strong> <a href=\"https://www.bvrla.co.uk/home/consumer-advice/making-a-complaint-adr/adr-procedures\">免費，只限佢哋會員喺英國租出嘅車</a>。要先行完公司嘅投訴程序，收到最後答覆之後 12 個月內申請。佢唔會判斷維修方法或者維修費合唔合理。</li><li><strong>發卡公司：</strong> 用信用卡畀錢，而租車費多過 £100、唔超過 £30,000，如果公司違反合約或者誤導你，<a href=\"https://www.moneyhelper.org.uk/en/everyday-money/credit/how-youre-protected-when-you-pay-by-card\">Section 75</a> 可能幫到手。用扣賬卡就問銀行有冇 chargeback（退款申請）。</li></ul>",
+      "faqs": [
+        {
+          "q": "按金係咪最多要畀嘅數？",
+          "a": "唔係。自負額可以高過按金，唔受保嘅損毀又可以貴過自負額。油費、罰款同遲還車都會另外計。"
+        },
+        {
+          "q": "用扣賬卡 debit card 租唔租到車？",
+          "a": "有時得。好多公司就算畀你用扣賬卡訂車，按金都要用信用卡。出發之前，叫公司用文字答你。"
+        },
+        {
+          "q": "朋友可唔可以揸我租嘅車？",
+          "a": "要加咗佢個名落租車合約先得。佢自己架車嘅保險代替唔到。"
+        },
+        {
+          "q": "喺北愛爾蘭租車，可唔可以揸去愛爾蘭共和國？",
+          "a": "公司批准就可以。BVRLA 話就算只係過呢條邊界，都要由公司發 VE103 證明。去更遠嘅地方，可以跟外國揸車清單準備。",
+          "a_html": "公司批准就可以。BVRLA 話就算只係過呢條邊界，都要由公司發 <a href=\"https://www.bvrla.co.uk/home/consumer-advice/taking-a-vehicle-abroad\">VE103 證明</a>。去更遠嘅地方，可以跟<a href=\"/education/zh/topics/driving/driving-abroad-idp-checklist/\">外國揸車清單</a>準備。"
+        },
+        {
+          "q": "泊車罰款同 Clean Air Zone 收費邊個畀？",
+          "a": "係你畀，公司通常仲會加行政費。出發之前先查條路線會唔會經過 Clean Air Zone 或 ULEZ。",
+          "a_html": "係你畀，公司通常仲會加行政費。出發之前先查條路線會唔會經過 <a href=\"/education/zh/topics/driving/clean-air-zone-check-before-driving/\">Clean Air Zone 或 ULEZ</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "查駕駛執照、扣分及 DVLA check code 攻略"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "入城揸車要交錢？CAZ、ULEZ 付款限期"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "收到泊車告票：市政府罰款定私人收費？"
+        },
+        {
+          "path": "topics/driving/driving-abroad-idp-checklist/",
+          "label": "英國車牌去外國揸車：要唔要國際車牌 IDP？"
+        }
+      ]
+    }
+  }
+}
