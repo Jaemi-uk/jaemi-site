@@ -143,7 +143,7 @@
       '<li><a href="https://www.youtube.com/@ClockedOutCats" target="_blank" rel="noopener">YouTube @ClockedOutCats</a></li>' +
       '<li><a href="https://www.youtube.com/@JamiesJazzRooms" target="_blank" rel="noopener">Jamie\'s Jazz Rooms</a></li></ul></div>' +
       "</div>" +
-      '<div class="jx-fend"><span>© ' + new Date().getFullYear() + " Jaemi Space. " + esc(T("版權所有。", "All rights reserved.")) + "</span><span>" + esc(T("Jamcat 係原創角色。", "Jamcat is an original character.")) + "</span></div>";
+      '<div class="jx-fend"><span>© ' + new Date().getFullYear() + " Jaemi Space Ltd. " + esc(T("版權所有。", "All rights reserved.")) + "</span><span>" + esc(T("Jamcat 係原創角色。", "Jamcat is an original character.")) + ' <a href="' + T("/company/zh/", "/company/") + '">' + esc(T("公司資料", "Company information")) + "</a></span></div>";
   }
   var foot = D.querySelector("footer.jx-foot");
   if (!foot) { foot = D.createElement("footer"); foot.className = "jx-foot"; D.body.appendChild(foot); }

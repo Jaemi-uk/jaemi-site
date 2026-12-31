@@ -592,7 +592,7 @@ def contact_page():
       <div class="field"><label for="c-name">Your name <span class="opt">(optional)</span></label><input id="c-name" name="firstname" type="text" autocomplete="given-name" maxlength="60"></div>
       <div class="field"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" required inputmode="email"></div>
       <div class="field"><label for="c-msg">Your message</label><textarea id="c-msg" name="message" rows="6" required maxlength="3500"></textarea></div>
-      <div class="field check"><input id="c-ok" name="ok" type="checkbox" required><label for="c-ok">I agree to Jaemi Space storing my details to reply to this message. <a href="/privacy/">Privacy</a></label></div>
+      <div class="field check"><input id="c-ok" name="ok" type="checkbox" required><label for="c-ok">I agree to Jaemi Space Ltd storing my details to reply to this message. <a href="/privacy/">Privacy</a></label></div>
       <button class="btn btn-primary" type="submit">Send message</button>
       <p class="msg" role="status" aria-live="polite"></p>
     </form>
