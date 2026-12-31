@@ -7,7 +7,7 @@
     "Global CEFR communication learning; separate explicitly scoped UK immigration box"
   ],
   "goal": "Reader completes a first/second speaking attempt plus an unrehearsed follow-up, identifies one communication improvement and checks the correct formal evidence route if needed.",
-  "modified": "2026-12-20",
+  "modified": "2026-12-31",
   "author": "Jaemi N.",
   "sources": [
     {
@@ -137,6 +137,14 @@
       "authority": "British Council",
       "checked_on": "2026-12-20",
       "locator": "B1 speaking lessons: video-led exchange, agreeing/disagreeing and practice tasks."
+    },
+    {
+      "id": "b1-vs-b2-english-r20261231-0",
+      "title": "Written question 52172: Immigration: Hong Kong (answered 17 December 2026)",
+      "url": "https://questions-statements.parliament.uk/written-questions/detail/2026-12-11/52172/",
+      "authority": "UK Parliament",
+      "checked_on": "2026-12-31",
+      "locator": "Opened 2026-12-31 for this update"
     }
   ],
   "locales": {
@@ -165,7 +173,7 @@
         },
         {
           "q": "Does everyone applying in the UK need B2 now?",
-          "a": "No. {{claim:english.b1b2.uk.bno}} {{claim:english.b1b2.uk.future_settlement}} Check your own route, date, evidence and exemptions; citizenship and four-skills routes are separate checks."
+          "a": "No. {{claim:english.b1b2.uk.bno}} {{claim:english.b1b2.uk.future_settlement}} For BN(O) settlement, the Home Office expects B2 to start in March 2028, but those rules aren’t published yet. Check your own route, date, evidence and exemptions; citizenship and four-skills routes are separate checks."
         },
         {
           "q": "Can I complete these exercises and claim I am B2?",
@@ -212,7 +220,7 @@
         },
         {
           "q": "喺英國申請，係咪人人而家要B2？",
-          "a": "唔係。{{claim:english.b1b2.uk.bno}} {{claim:english.b1b2.uk.future_settlement}} 自己路線、日期、證明同豁免要查；入籍同四項技能路線亦要分開。"
+          "a": "唔係。{{claim:english.b1b2.uk.bno}} {{claim:english.b1b2.uk.future_settlement}} BN(O)永居方面，內政部預計2028年3月先開始要B2，但規則仲未公布。自己路線、日期、證明同豁免要查；入籍同四項技能路線亦要分開。"
         },
         {
           "q": "跟呢篇做完練習，可唔可以話自己有B2？",

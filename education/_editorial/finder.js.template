@@ -59,7 +59,8 @@ const flows={
  ['2027-02-08',dual('Test registration opens at noon','中午開放報考'),7,1],
  ['2027-03-19',dual('Test registration closes at noon','中午截止報考'),14,1],
  ['2027-07-03',dual('Gloucestershire entrance test','Gloucestershire 入學試'),28,1],
- ['',dual('Check your home council’s separate application deadline for this intake','查住址議會呢一屆嘅獨立學位申請限期'),0,3]
+ ['2027-10-31',dual('Home-council application deadline','住址議會學位申請截止'),14,3],
+ ['2028-03-01',dual('National Offer Day','正式派位日'),7,3]
  ]},
  'pates27':{name:dual('Pate’s · Sep 2027','Pate’s｜2027年9月'),events:[
  ['2026-06-26',dual('Main test registration closes','主要報考截止'),14,2],
