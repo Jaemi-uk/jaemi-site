@@ -14,6 +14,18 @@
    "alt": ["一位戴耳筒嘅女士對住手提電腦講英文", "A woman wearing headphones speaks to her laptop"],
    "bubble": "Have you ever been to London?",
    "offer": {
+    "promote": true,
+    "_read_me_promote": "true = the public pages also show the slide in the Education banner, the price line in the course list and the slim top strip on the homepage. false = only the private test pages do. Jaemi must see a picture and say yes before this turns true.",
+    "slide": {
+     "kick": ["新課程 · 英國 B1 英語口試", "New course · UK B1 speaking test"],
+     "title": ["20 個免費位，<br>手快有！", "20 free places.<br>Be quick!"],
+     "text": ["成個課程：12 課，加有聲模擬試。唔使信用卡。", "The full course: 12 lessons and spoken mock exams. No card needed."],
+     "gone_title": ["開口講英文，<br>第 1、2 課免費", "Speak up.<br>Lessons 1 and 2 free."],
+     "img": "/assets/course-img/uk-b1-offer.webp", "alt": ["一位戴耳筒嘅男士喺廚房對住手提電腦講嘢", "A man wearing headphones talks to his laptop in a kitchen"]
+    },
+    "price": ["開賣後 £19.99，頭 20 位 £0", "£19.99 when sales open. First 20 learners: £0"],
+    "hurry": ["首 20 位免費，搶啲啦！", "First 20 free. Be quick!"],
+    "strip": {"countries": ["UK"], "long": "£19.99 when sales open. First 20 learners: £0", "short": "first 20 free", "name": "UK B1 speaking course", "name_short": "UK B1 course:", "button": "Get my free place", "button_short": "Get it free"},
     "_read_me": "Free places (Jaemi 31 Dec: say it plainly, no click needed). assets/course-offer.js reads the real number left and shows the 'gone' words by itself when the places have gone. Remove this block when the offer ends for good. The same words are on the course page.",
     "pill": ["首 20 位免費", "Free for first 20"],
     "title": ["首 20 位學員：成個英國 B1 口試課程免費", "First 20 learners: the full UK B1 speaking course, free"],
@@ -39,6 +51,19 @@
    "bubble": "Who was the first Tudor king?", "bubble_at": "top"
   }
  ],
+ "_read_me_films": "The pictures in the channel cards at the foot of the Education home. A seasonal picture needs 'from' and 'until' and leaves by itself when its time is over; every channel must keep at least two without dates. Look at the picture itself: words inside it can be seasonal too.",
+ "films": {
+  "@MinoAINews": [
+   {"img": "/education/img/mino-3.jpg", "alt": "Mino AI News: humanoid robots by 2030"},
+   {"img": "/education/img/mino-2.jpg", "alt": "Mino AI News: China's robot bodies, America's chips"},
+   {"img": "/education/img/mino-4.jpg", "alt": "Mino AI News: Starship caught from orbit"}
+  ],
+  "@JamiesJazzRooms": [
+   {"img": "/education/img/jazz-2.jpg", "alt": "Jamie's Jazz Rooms: Tokyo Jazz Bar"},
+   {"img": "/education/img/jazz-3.jpg", "alt": "Jamie's Jazz Rooms: Rainy Day Jazz"},
+   {"img": "/assets/home-img/tv-japan-jazz.webp", "alt": "Jamie's Jazz Rooms: Come to Japan With Me"}
+  ]
+ },
  "_read_me_hub": "The Knowledge hub on the Education home page: one tile for each subject. New guides go inside a subject, so this block stays the same size.",
  "hub": [
   ["ai-and-tech", "🤖", ["AI 同科技", "AI and tech"], ["用 AI 學習、工作，兼避開騙案", "Use AI to learn and work, and stay safe online"]],

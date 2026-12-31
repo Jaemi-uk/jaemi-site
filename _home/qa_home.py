@@ -166,7 +166,10 @@ for path, rel in PAGES.items():
     text = " ".join(p.text)
     low = src.lower()
     if "jaemi.uk" in low: fail(path, "mentions the old .uk address (promote jaemispace.com only)")
-    if re.search(r"[£$€]\s?\d", text): fail(path, "a price typed into text (prices belong in the Robot Guide's database)")
+    course_prices = [c["offer"]["price"][1] for c in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "courses.json"), encoding="utf-8"))["courses"] if c.get("live") and c.get("offer", {}).get("promote")]
+    typed = text
+    for line in course_prices: typed = typed.replace(line, "")   # our own course's price line is the one price allowed here
+    if re.search(r"[£$€]\s?\d", typed): fail(path, "a price typed into text (prices belong in the Robot Guide's database)")
     for w in ("lorem", "todo", "tbd", "giveaway", "kenny", "clocked out cats", "readers in the uk"):
         if re.search(rf"\b{w}\b", text, re.I): fail(path, f'outdated or placeholder word "{w}"')
     for t_, a in tags:  # referenced local assets exist

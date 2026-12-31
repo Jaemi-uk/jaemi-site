@@ -152,7 +152,7 @@ def shell(path, title, desc, body, graph, page_class=""):
 <body class="{page_class}">
 {JAMCAT}
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+{courses.strip() if path == "/" else ""}<header class="top">
   <div class="wrap top-in">
     <a class="logo" href="/" aria-label="Jaemi Space home"><svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#jamcat"/></svg><span class="wm"><b>Jaemi</b> Space</span></a>
     <nav class="nav" id="nav" aria-label="Main">{nav}<a class="nav-cta-m" href="{e(D['header_cta']['href'])}">{e(D['header_cta']['label'])}</a></nav>
@@ -326,6 +326,9 @@ def planet_promo(sp):
     lead, link, button, badge = e(p["text"]), f'href="{e(p["href"])}"', e(p["button"]), e(p["badge"])
     if w:
         kicker, badge, link, button, lead = w["pill"], w["pill"], w["link"], w["button"], lead
+        c = next(c for c in courses.DATA["courses"] if c["id"] == p["course"])
+        if courses.promoted(c):
+            price = f'<p class="offer-price" data-offer="{e(c["id"])}" data-when="open"><b>{e(c["offer"]["price"][1])}</b>{courses.left_badge(c, "en", "oleft")}</p>'
     bubble = f'<q>{e(p["bubble"])}</q>' if p.get("bubble") else ""
     where = ""
     if p.get("by_country"):
