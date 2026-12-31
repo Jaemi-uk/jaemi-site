@@ -33,7 +33,7 @@
  {"@type":"Organization","@id":"#org","name":"Mino AI","url":"https://www.youtube.com/@MinoAINews","sameAs":["https://www.youtube.com/@MinoAINews","https://www.tiktok.com/@minoainews","https://www.pinterest.com/jaemirobotguide/"]},
  {"@type":"Organization","@id":"https://jaemispace.com/#org","name":"Jaemi Space","alternateName":["JaemiSpace","jaemispace.com"],"url":"https://jaemispace.com/","email":"hello@jaemispace.com","founder":{"@type":"Person","name":"Jaemi N.","alternateName":"Jaemi"},"address":{"@type":"PostalAddress","addressCountry":"GB"},"sameAs":["https://www.youtube.com/@MinoAINews","https://www.tiktok.com/@minoainews","https://www.pinterest.com/jaemirobotguide/"]},
  {"@type":"WebSite","@id":"https://jaemispace.com/robots/#site","url":"https://jaemispace.com/robots/","name":"Jaemi Robot Guide","alternateName":["JaemiSpace Robot Guide","Jaemispace Robot Guide","Jaemi Space Robot Guide","Jaemi Robot Buying Guide","Jaemi Robots"],"description":"Jaemi Robot Guide (also called the JaemiSpace robot guide) is an independent robot buying guide at jaemispace.com/robots, the robot section of Jaemi Space (jaemispace.com), by Jaemi of Mino AI. It compares robots you can buy or pre-order, with prices from named sellers in the UK, Europe, North America and Asia, specs, verdicts and owner guides.","publisher":{"@id":"https://jaemispace.com/#org"},"inLanguage":"en-GB"},
- {"@type":"Article","headline":"Compare, choose and buy robots worldwide (2026)","author":{"@type":"Person","name":"Jaemi","jobTitle":"Worldwide robot specialist","worksFor":{"@id":"#org"}},"publisher":{"@id":"#org"},"dateModified":"2026-12-31T12:59:08Z","inLanguage":"en-GB"},
+ {"@type":"Article","headline":"Compare, choose and buy robots worldwide (2026)","author":{"@type":"Person","name":"Jaemi","jobTitle":"Worldwide robot specialist","worksFor":{"@id":"#org"}},"publisher":{"@id":"#org"},"dateModified":"2026-12-31T13:16:31Z","inLanguage":"en-GB"},
  {"@type":"ItemList","name":"Robots compared on Jaemi Robot Guide (November 2026)","itemListElement":[
   {"@type":"ListItem","position":1,"name":"Reachy Mini"},{"@type":"ListItem","position":2,"name":"Microduck"},{"@type":"ListItem","position":3,"name":"SO-101 robot arm"},{"@type":"ListItem","position":4,"name":"Petoi Bittle X"},
   {"@type":"ListItem","position":5,"name":"Living.AI EMO"},{"@type":"ListItem","position":6,"name":"KEYI Loona"},{"@type":"ListItem","position":7,"name":"Casio Moflin"},{"@type":"ListItem","position":8,"name":"WowWee Dog-E"},
@@ -4010,13 +4010,20 @@ function bestOffer(r){const l=offersFor(r).filter(isShop),reg=S.region||"UK";con
 const relOf=o=>o&&o[5]?"sponsored noopener":"noopener";
 function shopOffers(r,k){return k?r.offers.filter(o=>o[0]===k&&isShop(o)&&!/add-on/i.test(o[4]||"")).map(o=>({o,p:parseP(o[1],k)})).filter(x=>x.p):[];}
 /* The price a visitor sees: an exact local shop price when one exists, otherwise a converted maker price marked "≈". */
+/* 31 Dec 2026 (Kenny): never show £0 / $0. A robot with no price for the visitor's country says so in words. */
+const hasP=r=>{const [a]=baseOf(r);return a>0;};
+function noPrice(r,k){const o=(r.offers||[]).find(x=>x[0]===k||x[0]==="ALL");
+  if(o&&!/\d/.test(o[1]))return {main:`See price at ${o[2]}`,sub:"The shop shows its own price",seller:o[2],kind:"seeshop",o};
+  const any=(r.offers||[]).find(x=>/\d/.test(x[1]));
+  return {main:k?"Not sold in your country yet":"Price not announced yet",sub:any?`Sold in ${any[0]==="NA"?"the US":any[0]==="EU"?"Europe":any[0]}`:"No shop price yet",kind:"none"};}
 function priceFor(r,k=S.region,cur=S.cur){
   const [a,c]=baseOf(r);
-  if(QUOTE.has(r.id))return {main:"Quote only",sub:`Guide: from ${fmtA(conv(a,c,cur),cur)}`,kind:"quote"};
+  if(QUOTE.has(r.id))return {main:"Quote only",sub:a>0?`Guide: from ${fmtA(conv(a,c,cur),cur)}`:"Price on request",kind:"quote"};
   const offs=shopOffers(r,k);
   if(offs.length){offs.sort((x,y)=>conv(x.p.a,x.p.c,"USD")-conv(y.p.a,y.p.c,"USD"));const {o,p}=offs[0];
     if(p.c===cur)return {main:fmtA(p.a,p.c,true),sub:`Shop price at ${o[2]}${vatOf(o)}`,seller:o[2],kind:"seller",o};
     return {main:fmtA(conv(p.a,p.c,cur),cur),sub:`${fmtA(p.a,p.c,true)} at ${o[2]}${vatOf(o)}`,seller:o[2],kind:"sellerconv",o};}
+  if(!(a>0))return noPrice(r,k);
   if(c===cur)return {main:fmtA(a,c,true),sub:"Maker's price"+(nV(r)>1?", from":""),kind:"maker"};
   return {main:fmtA(conv(a,c,cur),cur),sub:`Maker's price ${fmtA(a,c,true)}${k?" · no local shop listed yet":""}`,kind:"conv"};}
 /* Stock / availability for a region, from the shop listing first, then the region status. */
@@ -4123,9 +4130,9 @@ function suggest(q){let ch=false;const out=q.split(/\s+/).map(w=>{const lw=w.toL
   let best=null,bd=9;for(const v of vocab()){const d=lev(lw,v.toLowerCase());if(d<bd){bd=d;best=v;}}
   if(best&&bd<=(lw.length<=5?1:2)){ch=true;return best;}return w;}).join(" ");return ch?out:null;}
 function visible(q=S.q){
-  let l=R.filter(r=>(S.cat==="all"||r.cat===S.cat)&&(S.who==="all"||r.users.includes(S.who))&&(S.bud==="all"||tier(usdOf(r))===+S.bud)&&(S.org==="all"||r.origin.split(" /")[0]===S.org)&&(!S.mine||!S.region||["yes","dist","pre","low","imp"].includes(avail(r,S.region)))&&
+  let l=R.filter(r=>(S.cat==="all"||r.cat===S.cat)&&(S.who==="all"||r.users.includes(S.who))&&(S.bud==="all"||(usdOf(r)>0&&tier(usdOf(r))===+S.bud))&&(S.org==="all"||r.origin.split(" /")[0]===S.org)&&(!S.mine||!S.region||["yes","dist","pre","low","imp"].includes(avail(r,S.region)))&&
     (S.stock==="all"||!S.region||(S.stock==="now"?NOWST.includes(avail(r,S.region)):avail(r,S.region)===S.stock))&&matchQ(r,q));
-  l.sort((a,b)=>S.sort==="featured"?(ptier(a)-ptier(b))||a.name.localeCompare(b.name):S.sort==="name"?a.name.localeCompare(b.name):S.sort==="price-d"?usdOf(b)-usdOf(a):usdOf(a)-usdOf(b));
+  l.sort((a,b)=>S.sort==="featured"?(ptier(a)-ptier(b))||a.name.localeCompare(b.name):S.sort==="name"?a.name.localeCompare(b.name):S.sort==="price-d"?(usdOf(b)||0)-(usdOf(a)||0):(usdOf(a)||Infinity)-(usdOf(b)||Infinity));
   return l;
 }
 function card(r){const p=priceFor(r),st=avail(r,S.region),n=nV(r);const inB=S.basket.some(i=>i.id===r.id);
@@ -4152,8 +4159,8 @@ function bindOpen(el){$$("[data-open]",el).forEach(b=>b.addEventListener("click"
 
 /* ===== compare ===== */
 let cS={k:"name",d:1};
-function makerP(r){const [a,c]=baseOf(r);return QUOTE.has(r.id)?"Quote":(nV(r)>1?"From ":"")+fmtA(a,c,true);}
-function usdP(r){const [a,c]=baseOf(r);return c==="USD"?fmtA(a,"USD",true):fmtA(conv(a,c,"USD"),"USD");}
+function makerP(r){const [a,c]=baseOf(r);return QUOTE.has(r.id)?"Quote":!(a>0)?"Not announced":(nV(r)>1?"From ":"")+fmtA(a,c,true);}
+function usdP(r){const [a,c]=baseOf(r);return !(a>0)?"—":c==="USD"?fmtA(a,"USD",true):fmtA(conv(a,c,"USD"),"USD");}
 function renderCmp(){
   const rk=S.region||"UK",showCur=S.cur!=="USD";
   const COLS=[["name","Robot"],["cat","Type"],["maker","Maker price"],["usd","In US$"],...(showCur?[["local",`Your price (${S.cur})`]]:[]),["avail","Where sold"],["size","Size / weight"],["run","Runtime"],["programmable","Programmable"],["sub","Subscription"]];
@@ -4289,7 +4296,7 @@ function renderFinder(){
   if(done<2){el.innerHTML=`<h3>Your top picks appear here</h3><p class="hint">Pick at least two answers. Results update as you go.</p>`;return;}
   const sc=R.map(r=>{let s=0;const why=[];
     if(A.use){if(r.use[0]===A.use){s+=6;why.push("built for this job");}else if(r.use.includes(A.use)){s+=3.5;why.push("good fit");}else s-=4;}
-    if(A.budget){const d=tier(usdOf(r))-+A.budget;if(d===0){s+=3;why.push("in budget");}else if(d<0){s+=1.5;why.push("under budget");}else s-=3*d;}
+    if(A.budget&&usdOf(r)>0){const d=tier(usdOf(r))-+A.budget;if(d===0){s+=3;why.push("in budget");}else if(d<0){s+=1.5;why.push("under budget");}else s-=3*d;}
     if(A.user){r.users.includes(A.user)?s+=2.5:s-=1.5;}
     if(A.region){const st=avail(r,A.region);s+={yes:2.5,low:2,imp:1.5,dist:2,pre:.5,soon:-1,check:-1.5,out:-1,quote:-1,end:-3,no:-6}[st];const p=priceFor(r,A.region);why.push(`${p.main}${p.seller?" at "+p.seller:p.kind==="conv"?" (converted; no local shop yet)":""}`);why.push(ST[st].toLowerCase());}
     if((A.user==="family"||A.user==="senior")&&["humanoid","dog"].includes(r.cat)&&r.usd>1000)s-=2;
