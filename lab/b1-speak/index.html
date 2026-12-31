@@ -1251,6 +1251,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  ${canMic()?'':'<div class="status">模擬試要用咪。iPhone 用 Safari，Android 同電腦用 Chrome。</div>'}
  <div class="status" id="aist">${ZH?'檢查緊模擬考官…':'Checking the mock examiner…'}</div>
  <div class="row">${canMic()?'<button id="go">開始模擬試 ▶</button>':''}<a class="btn sec" href="#topic">改 Topic</a></div>
+ <div id="ptbox"></div>
  <details class="mkmore"><summary>${ZH?'考試前要知':'Good to know before you start'}</summary>
  ${jam(ZH?'同真試一樣：考官同你傾大約 <b>10 分鐘</b>。Part 1 問你嘅 Topic，Part 2 喺 6 個題目揀 2 個：真試由考官揀，呢個模擬試就隨機揀。<b>每次題目同考法都唔同</b>。10 分鐘一到考官就會結束考試。每部分記住自然咁反問考官最少一條問題。':'Like the real exam: the examiner talks with you for about <b>10 minutes</b>. Part 1 is about your Topic; Part 2 uses 2 of the 6 subjects. In the real exam the examiner chooses them; this mock picks them at random. <b>The questions change every time</b>. The examiner ends the exam at 10 minutes. In each part, remember to ask the examiner at least one question, naturally.')}
  <p class="mute" style="font-size:15px">準備：安靜地方 · 你嘅 Topic（${esc(getTopic().topic)}）· 唔好睇稿。呢個係練習評估，唔係 Trinity 官方分數。</p>
@@ -1262,7 +1263,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  const micReady=async()=>{/* Every account takes the real mic + sound check (Jamie 30 Dec 01:03). */try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
    const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());if(!ok)return 'nomic'}catch(e){return 'nomic'}
    return soundCheck(SET.ex==='f'?'f':'m')};
- const g=$('#go');if(g)g.disabled=true; /* Start waits until the status (AI, voice, today's booking) is known (Jamie 14:01). */
+ const g=$('#go');if(g)g.disabled=true;if(g)g.addEventListener('pointerdown',()=>{PART=null}); /* Start waits until the status (AI, voice, today's booking) is known (Jamie 14:01). */
  if(g)g.onclick=async()=>{
   if(AI_STATE!=='on'||g.disabled)return;
   const mr=await micReady();if(mr==='cancel')return;
@@ -1271,11 +1272,12 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
   {g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
    /* An earlier stopped mock not settled yet (Jamie 04:56): settle it first; never start over it. */
    if(LS('offstop')||payPending()){await settleStop();if(LS('offstop')||payPending()){g.disabled=false;g.textContent=g0t;const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'我哋仲整理緊你上次嘅模擬試。請檢查網絡，等一陣再撳開始。':'We\'re still sorting out your last practice exam. Please check your connection and press Start again in a moment.');return}}
-   const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'}}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
+   const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW,...(PART?{part:PART}:{})});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'}}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
     /* Start never hangs (Jamie 29 Dec 14:59): after 20 s nothing starts. The next press reuses the same start (payments
        library, 29 Dec 19:05), so a late first answer is the same mock and nothing counts twice; the page never cancels it. */
     if(e&&/^(slow|timeout|aborted)$/.test(e.code||'')){const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'暫時開始唔到。冇計你一次模擬試。請等一陣再撳「開始」。':'We couldn\'t start just now, and nothing was counted. Please press Start again in a moment.');return}
     const el=$('#aist');const cd=e&&e.code||'';
+    if(PART&&/^part_(full_today|off)$/.test(cd)){PART=null;const pb=$('#ptbox');if(pb)pb.innerHTML=cd==='part_off'?'':partDrill();return}
     /* Many learners at once (26 Dec): a friendly wait before Start, nothing counted, Start stays. Never a technical reason. */
     if(cd==='voice_busy'){const mn=Math.max(1,+((String(e.message||'').match(/about (\d+) minute/)||[])[1]||2));if(el)el.innerHTML=`<div class="status" role="status">${ZH?`而家有好多人做緊模擬試。請大約 ${mn} 分鐘後再撳「開始」。呢次冇計你一次模擬試。`:`A lot of people are taking a mock exam right now. Please press Start again in about ${mn} minute${mn===1?'':'s'}. Nothing has been counted.`}</div>`;return}
     const own=LIMIT_MSG[cd]&&!UNAV_CODES.test(cd);if(el)el.innerHTML=own?'⚠️ '+LIMIT_MSG[cd]:unavHTML();if(!own){const r0=g.closest('.row');(r0||g).classList.add('hide')}return}}
@@ -1293,7 +1295,9 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
   :ok==='limit'?'⚠️ '+LIMIT_MSG[st.why_not]
   :ok==='signin'?(ZH?`請先<a href="${esc(window.JaemiPay.signInURL())}">登入</a>，再開始模擬試。`:`Please <a href="${esc(window.JaemiPay.signInURL())}">sign in</a> to start the mock exam.`)
   :unavHTML();
-  if(ok==='on'&&g)g.disabled=false;});
+  if(ok==='on'&&g)g.disabled=false;
+  const pb=$('#ptbox');if(pb&&ok==='on'&&partOn()&&canMic()){pb.innerHTML=MOCK_STATUS.part.left_today===0?partDrill():`<div class="mkpart"><h3 class="sh">${ZH?'淨係練一部分（約 5 分鐘）':'Practise one part (about 5 minutes)'}</h3><p class="mute" style="font-size:14px;margin:2px 0 8px">${ZH?'同一個考官，淨係練 Topic，或者一個 Conversation 題目。唔計入完整模擬試。':"The same examiner, just the Topic or one Conversation subject. It doesn't use one of your full mock exams."}</p><div class="row" data-stay><button class="sec" id="pt1" type="button">📝 ${ZH?'練 Topic':'Practise the Topic'}</button><button class="sec" id="pt2" type="button">💬 ${ZH?'練一個 Conversation 題目':'Practise one Conversation subject'}</button></div></div>`;
+   const run=pm=>()=>{const g1=$('#go');if(!g1||g1.disabled)return;PART=pm;g1.onclick()};const b1=$('#pt1'),b2=$('#pt2');if(b1)b1.onclick=run('topic');if(b2)b2.onclick=run('conv')}});
 }
 const VOICE_NEED=2500;
 let AI_STATE=null,MOCK_STATUS={};
@@ -1307,6 +1311,17 @@ const inTime=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj({code
   const ok=()=>(!o.alive||o.alive())&&(!o.until||Date.now()<o.until);if(!ok())return Promise.reject({code:'gone'});
   return JaemiPay.post(path,body).catch(e=>{if(n>1&&!HARD_AI.test(e&&e.code||'')&&!(e&&e.code==='ai_refusal')&&(!o.until||Date.now()+900+1000<o.until))return new Promise(r=>setTimeout(r,900)).then(()=>ok()?postRetry(path,body,n-1,o):Promise.reject({code:'gone'}));throw e})};
 let REPTRY=0;const REPORT_MS=()=>window.__REPORT_MS||(MOCK_STATUS.tier==='paid'?45000:20000);
+/* Part practice (coordinator OK 31 Dec, test page only): one part of the mock alone, Topic or one Conversation subject, 5 minutes.
+   Shown only when the server says it is on for this account (mock.status part.on). Its own small free booking, never one of the
+   4 full mocks; no AI report (the note is made on the page). When today's part runs are used, the page leads on to spoken drills. */
+let PART=null;const partOn=()=>!!(MOCK_STATUS&&MOCK_STATUS.part&&MOCK_STATUS.part.on);
+const partDrill=()=>`<div class="status" id="ptdone">${ZH?'今日嘅分部練習做完喇，做得好！繼續用隨機考官問題練開口：':"That's today's part practice done. Well done! Keep your speaking going with random examiner questions:"}<div class="row" data-stay><a class="btn sec" href="#bank">${ZH?'題庫隨機練 ▶':'Random question practice ▶'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;
+function partScreen(pm,log,asked){const n=(log||[]).filter(x=>x.q&&x.t&&!x.rescue).length,more=!(MOCK_STATUS.part&&MOCK_STATUS.part.left_today===0);
+ app.innerHTML=`<h1>${pm==='topic'?(ZH?'分部練習：Topic':'Part practice: Topic'):(ZH?'分部練習：Conversation':'Part practice: Conversation')}</h1><div class="card">
+ ${jam(n?(ZH?`你答咗 ${n} 條問題。下面係你嘅練習筆記：睇吓做得好嘅地方，同下次可以加多啲咩。`:`You answered ${n} question${n===1?'':'s'}. Here are your practice notes: what went well, and what to add next time.`):(ZH?'今次未有答案。準備好就再試一次。':'No answers this time. Try again when you are ready.'))}
+ ${localFeedback(log,asked)}<p class="mute" style="font-size:14px">${ZH?'分部練習唔計入你每月嘅完整模擬試。練習回饋，唔係正式考試結果。':"Part practice doesn't use one of your full mock exams. Practice feedback, not an official result."}</p>
+ ${more?`<div class="row"><button id="again">${ZH?'再練一次':'Practise again'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div>`:partDrill()}</div>`;
+ const a=$('#again');if(a)a.onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0)}
 const endPass=()=>{try{window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.end&&JaemiPay.mock.end()}catch(e){}};
 /* Leaving before any report: closes the pass, and with 3 turns or fewer the server gives the mock back. */
 const cancelPass=why=>{try{if(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.cancel)return JaemiPay.mock.cancel('b1',why);endPass()}catch(e){}};
@@ -1327,10 +1342,10 @@ async function aiCheck(){if(!window.JaemiPay)return AI_STATE='off';try{if(!(awai
  try{console.info('[b1 mock status]',JSON.stringify({can_start:st&&st.can_start,why_not:st&&st.why_not||'',ai:st&&st.ai||'',tts:st&&st.tts,voice_left:st&&st.voice_chars_left,today:st&&st.mocks_left_today,month:st&&st.mocks_left_month}))}catch(e){}
  if(st&&st.can_start===false)return AI_STATE='limit';
  return AI_STATE=st&&st.ai&&st.ai!=='simple'?'on':'off'}catch(e){return AI_STATE='off'}}
-function mockRun(){
+function mockRun(){const PM=PART;PART=null;
  const subs=LESSONS.filter(l=>l.id[0]==='c'),lastPair=P.lastPair||[];
  let pair;for(let t=0;t<20;t++){pair=shuffle(subs).slice(0,2);if(!pair.every(p=>lastPair.includes(p.id)))break}
- const fk=pick(Object.keys(FORMATS).filter(k=>k!==P.lastFmt)),F=FORMATS[fk];P.lastPair=pair.map(p=>p.id);P.lastFmt=fk;saveP();
+ const fk=pick(Object.keys(FORMATS).filter(k=>k!==P.lastFmt)),F=FORMATS[fk];if(PM==='conv')pair=pair.slice(0,1);P.lastPair=pair.map(p=>p.id);P.lastFmt=fk;saveP();
  const w=SET.ex,name=pick(NAMES[w]);
  const T=getTopic(),tp=shuffle(T.pts).slice(0,5);
  const hards=shuffle(HARD).slice(0,F.hard);
@@ -1348,9 +1363,10 @@ function mockRun(){
  hards.forEach((h,k)=>{const s=pair.find(p=>/festival/i.test(h[0])?/festival/i.test(p.t):/get about|travel/i.test(h[0])?/transport/i.test(p.t):false);if(!s)return;
   const ix=plan.map((x,n)=>x.sub===s.id&&x.q?n:-1).filter(n=>n>=0);if(ix.length<2)return;const at=ix[1];plan.splice(at,0,{part:2,q:h[0],plain:h[1],sub:s.id,id:'h'+(k+1)})});
  plan.push({part:2,end:true,prompt:F.prompt});
+ if(PM){const keep=plan.filter(x=>PM==='topic'?(x.part===1&&!x.name):((x.warm&&!x.name)||x.part===2));plan.splice(0,plan.length,...keep);if(PM==='conv'){const it=plan.find(x=>x.intro);if(it)it.say=`Thank you. Now let's talk about ${pair[0].t.toLowerCase()}.`}}
  const log=[],asked={1:false,2:false};let i=0,t0=Date.now(),timer=0;
  app.innerHTML=`<div class="mk" id="mk"><div class="mkbar"><span class="mute"><span>模擬試 · ${F.n}</span> · <span id="part"></span></span><span class="mktools">${FS_OK?'<button class="sec" id="mkfs" type="button">⛶ 全螢幕</button>':''}<button class="sec" id="mkset" type="button">⚙️ 咪</button><button class="sec" id="quit" type="button">結束模擬試</button></span></div>
- <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm" title="Time left">10:00</span><span class="nm">${esc(name)} · ${ZH?'模擬考官（虛構）':'Mock examiner (fictional)'}</span></div>
+ <div class="vc" id="vc"><div class="face">${FACE}</div><span class="rec">● 模擬 · 非 Trinity</span><span class="tm" id="tm" title="Time left">${PM?'05:00':'10:00'}</span><span class="nm">${esc(name)} · ${ZH?'模擬考官（虛構）':'Mock examiner (fictional)'}</span></div>
  <div class="mkinfo"><div class="sub nocap" id="sub" aria-hidden="true"></div><div class="heard" id="out"></div><div class="mute cchint">${ZH?'同真試一樣，畫面唔會出考官講嘅字：聽清楚就答。聽唔到就講 <b>Sorry, could you say that again?</b>':'Just like the real test, there\'s nothing to read: listen and answer. If you miss a question, just say <b>Sorry, could you say that again?</b>'}</div></div>
  <div class="row"><button class="mic" id="mic" disabled>🎤 回答</button></div></div>`;
  document.body.classList.add('mocking');fitMock();requestAnimationFrame(fitMock);setTimeout(fitMock,300);{const mk=$('#mk'),dk=document.getElementById('dock');if(mk)MOCKOBS.observe(mk,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});if(dk)MOCKOBS.observe(dk,{subtree:true,childList:true,characterData:true})}
@@ -1371,7 +1387,7 @@ function mockRun(){
  /* Part 2 is split in half between the two subjects, from the time actually left when it starts. */
  /* A complete mock needs at least 9 active minutes (Jamie 23 Dec); the server checks the same with MOCK_MIN_SECS. */
  const MOCK_MIN_SECS=window.__mockMinSecs!=null?window.__mockMinSecs:540;
- let p2Len=300;let pausedAt=0,clockOn=false;const T_ALL=600,T_P1=300,left=()=>clockOn?T_ALL-Math.floor(((pausedAt||Date.now())-t0)/1000):T_ALL,left0=()=>left()<=20;
+ let p2Len=300;let pausedAt=0,clockOn=false;const T_ALL=PM?300:600,T_P1=300,left=()=>clockOn?T_ALL-Math.floor(((pausedAt||Date.now())-t0)/1000):T_ALL,left0=()=>left()<=20;
  /* The 10 minutes start when the examiner starts speaking, not when the screen opens (Jaemi 29 Dec). */
  /* Time up while the learner is talking: their answer ends at the next natural pause, then the examiner closes the test. */
  window.__mockOver=()=>clockOn&&left()<=0;
@@ -1431,9 +1447,9 @@ function mockRun(){
   if(left()<=0){finished||examinerSays(END_LINE,()=>done(false,'time'));return}
   if(cur.part===1&&!cur.intro&&!cur.end&&Date.now()-t0>=T_P1*1000){const k=plan.findIndex((x,n)=>n>i&&x.part===2);if(k>0){i=k;step();return}}
   /* Questions ran out but Part 2 still has time: add fresh questions instead of ending early (Jamie 23 Dec). */
-  if(cur.end){if(cur.part===2&&left()>30){const k=refill(2,i);if(k>=0){step();return}}
+  if(cur.end){if((cur.part===2||PM==='topic')&&left()>30){const k=refill(cur.part,i);if(k>=0){step();return}}
    /* The test always closes in the examiner's voice (Jamie 00:02 matrix: closing line), unless it has just been said. */
-   if(cur.part===2&&!plan.slice(i+1).some(x=>x.q||x.say)&&!/end of the test/i.test((hist.filter(h=>h.r==='e').slice(-1)[0]||{}).t||'')){examinerSays(END_LINE,()=>done());return}
+   if((cur.part===2||PM)&&!plan.slice(i+1).some(x=>x.q||x.say)&&!/end of the test/i.test((hist.filter(h=>h.r==='e').slice(-1)[0]||{}).t||'')){examinerSays(END_LINE,()=>done());return}
    i++;step();return}
   if(cur.part===2&&!cur.t0Set){cur.t0Set=1;if(!plan.slice(0,i).some(x=>x.part===2&&x.q)){phaseT0=Date.now();p2Len=Math.max(0,left())}}
   /* Both Conversation subjects get time (Jamie 22 Dec): after half of Part 2, move on to the second subject. */
@@ -1497,7 +1513,7 @@ function mockRun(){
   /* Free AI (26 Dec, Jaemi: free costs £0): a plain, on-topic answer to a planned move-on needs no AI. The examiner
      acknowledges and asks the next planned question; anything the code can't be sure about still goes to the AI. */
   const localTurn=MOCK_STATUS.tier!=='paid'&&follow===false&&j>=0&&plainAnswer(t,cur.q,[T.topic,sub,...hist.filter(h=>h.r==='c').slice(-3,-1).map(h=>h.t)].join(' '),(hist.filter(h=>h.r==='c').slice(-2,-1)[0]||{}).t);
-  trackFill(localTurn,(localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):inTime(postRetry('/examiner/turn',{course:'b1',ex:w,turn_id:tid,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t},1,{until:askT+(window.__TURN_MS||4000),alive:()=>!finished&&myAsk===askSeq}),turnLeft(askT)))).then(r=>{
+  trackFill(localTurn,(localTurn?Promise.resolve({say:['Thank you.','OK.','Right.','I see.'][(++ovN)%4]+' '+plan[j].q,action:'next_question',asked:'planned',relevance:'on_topic',issue:'',asked_examiner:false,local:true}):inTime(aiPost('/examiner/turn',{course:'b1',ex:w,turn_id:tid,...(PM?{part:true}:{}),...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow,history:hist.slice(0,-1),said:t},1,{until:askT+(window.__TURN_MS||4000),alive:()=>!finished&&myAsk===askSeq}),turnLeft(askT)))).then(r=>{
    if(finished||myAsk!==askSeq)return;aiFails=0;if(r.concern){concernStop();return}entry.ai=r.relevance;entry.issue=r.issue;exAsked=!!(r.asked_examiner||askedBack(t));
    /* Asking to repeat is not the learner's own question (Jamie 22 Dec). */
    if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
@@ -1552,7 +1568,7 @@ function mockRun(){
     if(j<0){askId='';askPending=false;examinerSays(String(say||'').replace(/[^.?!]*\?/g,'').trim()||'Thank you.',()=>{i=plan.findIndex((x,n)=>n>i&&(x.end||(x.intro&&x.part===part)));if(i<0)i=plan.length;step()});return}
     say=String(say||'').trim();if(!say.includes(plan[j].q))say=(say.replace(/[^.?!]*\?/g,'').trim()+' '+plan[j].q).trim();
     askId=plan[j].id||'';askPending=true;i=j;cur=plan[i];cur.aiAsked=true;examinerSays(say,()=>{busy=false;step()},false,{planned:true})};
-   (turnLeft(askT)<1500?Promise.reject({code:'slow'}):inTime(new Promise(r=>setTimeout(r,300)).then(()=>finished?Promise.reject({code:'gone'}):postRetry('/examiner/turn',{course:'b1',ex:w,turn_id:tid,again:1,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow:false,history:hist.slice(0,-1),said:t},1,{until:askT+(window.__TURN_MS||4000),alive:()=>!finished&&myAsk===askSeq})),turnLeft(askT))).then(r=>{
+   (turnLeft(askT)<1500?Promise.reject({code:'slow'}):inTime(new Promise(r=>setTimeout(r,300)).then(()=>finished?Promise.reject({code:'gone'}):aiPost('/examiner/turn',{course:'b1',ex:w,turn_id:tid,...(PM?{part:true}:{}),again:1,...(UKB()?{home:'uk'}:{}),phase:part,point:ptIx,style:fk,topic:T.topic,points:T.pts,subjects:pair.map(p=>p.t),subject:sub,secs:(Date.now()-phaseT0)/1000,warnings,next:j>=0?plan[j].q:'',follow:false,history:hist.slice(0,-1),said:t},1,{until:askT+(window.__TURN_MS||4000),alive:()=>!finished&&myAsk===askSeq})),turnLeft(askT))).then(r=>{
     if(finished||myAsk!==askSeq)return;back();aiFails=0;if(r.concern){concernStop();return}entry.ai=r.relevance;entry.issue=r.issue;
     if((r.asked_examiner||askedBack(t))&&!(RE.rescue.test(S(t))&&norm(t).length<=10))asked[part]=true;
     moveOn(r.action==='end_exam'||r.action==='end_phase'?'':r.say)
@@ -1562,7 +1578,7 @@ function mockRun(){
        is answered and counted first (Jamie 29 Dec 14:59): our slow service never costs them the credit for asking. */
     const lq=askedBack(t)&&!(RE.rescue.test(S(t))&&norm(t).length<=10);if(lq){asked[part]=true;exAsked=true;moveOn(askAnswer(t,cur.q));return}
     moveOn(['Thank you.','OK.','Right.','I see.'][(++ovN)%4])})})};
- let AI_OFF=!AI;
+ let AI_OFF=!AI,aiN=0;const aiPost=(...a)=>{aiN++;return postRetry(...a)};
  const heardAns=(t,alts,conf)=>{if(busy||!cur||cur.intro||cur.end)return;busy=true;mic.disabled=true;window.__ansAt=Date.now();exAsked=askedBack(t);exAi=AIQ.test(String(t));
   /* The name answer is never kept (Jamie 30 Dec 20:17): not in the examiner/marking history, report, retry storage or sync. */
   if(cur.warm&&cur.name){hist.push({r:'c',p:1,t:'(name not kept)',name:1});examinerSays(SWEAR.test(t)?'Please keep your language polite in the exam.':cur.reply,()=>{i++;setTimeout(step,300)});return}
@@ -1572,6 +1588,7 @@ function mockRun(){
   QA.push({at:Date.now(),id:lastQId||cur.id||'',part:cur.part,sub:cur.sub||'',q:lastQ||cur.q,a:t,kind:repair?'repair':'answer',conf:+conf||0,alts:(alts||[]).slice(0,3).map(x=>String(x).slice(0,400))});
   /* "Sorry, could you say that again?" gets the same question again, word for word, on every path (Jamie 23 Dec). */
   if(repair&&!AI_OFF){const lq=qFull(lastQ)||qFull(cur.q);if(lq){hist.push({r:'c',p:cur.part,t});log.push({part:cur.part,rescue:true,hard:!!cur.plain});examinerSays('Of course. '+lq,()=>{busy=false;mic.disabled=false},true,{replay:lastQAudio});return}}
+  if(PM&&aiN>=6)AI_OFF=true;
   if(!AI_OFF&&!cur.end){aiTurn(t,conf);return}
   const n=norm(t).length;
   const bad=SWEAR.test(t)?'rude':VIOL.test(t)&&!VCTX.test(t)?'violent':isRepeat(t)?'repeated':null;
@@ -1594,6 +1611,9 @@ function mockRun(){
   /* Connection lost (Jamie 26 Dec 20:50): a cancel sent offline never arrives and would end the pass for nothing, so it waits
      for the connection to come back, then asks for the attempt back (reason "reload": once per learner per UK day). */
   if(why==='service'){const back=navigator.onLine===false?offlineBack():serviceBack();serviceScreen(log,back,asked);return}
+  if(PM&&why!=='conduct'){let er=null;try{er=window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.end&&JaemiPay.mock.end()}catch(e){}partScreen(PM,log,asked);
+   /* The server says how many part runs are left today (Payments PR 255): none left = lead on to the drills, never a limit message. */
+   Promise.resolve(er).then(x=>{if(x&&x.part_left_today!=null&&MOCK_STATUS.part){MOCK_STATUS.part.left_today=x.part_left_today;const a=$('#again');if(x.part_left_today===0&&a){const r=a.closest('.row');if(r)r.outerHTML=partDrill()}}}).catch(()=>{});return}
   if(early&&realN()<=3&&why!=='conduct'&&why!=='ended'){const back=stopBack('');incompleteScreen(log,back,asked);return}
   if(why==='conduct'||why==='ended'){endPass();stoppedScreen({fk,pair,secs});return}
   /* AI dropped out midway (Jamie 22 Dec): no grade from half the evidence. Every answer is kept and shown, practice only. */
