@@ -34,6 +34,13 @@
     "WAI_UNITS_PER_MOCK": "420",
     "WAI_MOCK_FINISH_BUFFER": "600",
     "FREE_AI_MOCKS_PER_DAY": "25",
+    // Part practice (B1 31 Dec): "on" = tester-link accounts only can practise one part; off for everyone until measured.
+    "PART_PRACTICE": "off",
+    "PART_UNITS": "150",
+    "PART_VOICE_CHARS": "500",
+    "PART_PER_LEARNER_DAY": "3",
+    "PART_PER_DAY": "20",
+    "PART_AI_TURNS": "6",
     // B1 opens free-only: every learner with access, reviewers and the owner too, is on the free-place route (guard.js learnerTier).
     "FREE_ONLY_COURSES": "b1",
     // TEMPORARY, before the free places open: reviewers, tester-link accounts and the owner get 3 mocks a day (guard.js

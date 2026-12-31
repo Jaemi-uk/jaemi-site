@@ -566,6 +566,9 @@ export class Ledger {
     }
     const u = a.units && a.units.amount > 0 ? a.units : null, ku = u ? `waiu:mock:${u.day}` : null, ka = u ? `waiu:all:${u.day}` : null;
     if (u && (this.peek({ key: ku }).n + u.amount > u.poolLimit - (u.buffer || 0) || this.peek({ key: ka }).n + u.amount > u.dayLimit)) return no("free_ai");
+    // Part practice (B1 design 31 Dec): places first. A part run starts only if the mock pool still holds a full mock's
+    // units for every place-holder who hasn't had today's full mock (a.unitReserve, worked out by the caller).
+    if (a.part && u && this.peek({ key: ku }).n + u.amount + (a.unitReserve || 0) > u.poolLimit - (u.buffer || 0)) return no("part_reserve");
     const big = 1e12, ttl = a.ttl_s, mk = a.mk;
     if (a.faim) { this.take({ key: "faim:" + a.d, limit: big, ttl_s: 172800 }); this.take({ key: "msfree:" + mk, limit: 1, ttl_s: ttl }); }
     if (v) {
@@ -588,6 +591,7 @@ export class Ledger {
     this.take({ key: "pown:" + a.passKey, limit: 1, ttl_s: keep });
     this.take({ key: "ms:" + mk, amount: (Date.parse(a.d + "T00:00:00Z") / 86400000) * 10 + (a.kIp ? 1 : 0), limit: big, ttl_s: keep });
     this.take({ key: "mst:" + mk, amount: a.now_s, limit: big, ttl_s: ttl });
+    if (a.part) this.take({ key: "mpart:" + mk, limit: 1, ttl_s: keep }); // a part run: its own counters, no full-mock give-back rules
     if (vr) this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", "mockrun|" + mk, vnow);
     const out = { ok: true, voice: v ? v.chars : 0 };
     if (idk) this.run("INSERT INTO mock_admit (id, pass, out, exp) VALUES (?,?,?,?)", idk, a.pass, JSON.stringify(out), iso(this.now() + 600000));
@@ -620,6 +624,7 @@ export class Ledger {
   }
   settleMockUnits(a) {
     const back = a.booked - a.real;
+    if (a.real > 0) this.take({ key: "mu:" + a.mk, amount: a.real, limit: 1e12, ttl_s: 86400 }); // measured units per mock
     // A mock that has already ended (report or cancel while this call was running): its over-booking goes straight
     // back to the day's pool, never to the ended mock (Jamie 26 Dec 16:00).
     const ended = this.peek({ key: "mend:" + a.mk }).n > 0;
@@ -727,12 +732,24 @@ export class Ledger {
     this.releaseVoice({ mk, uid: a.uid });
     this.releaseUnits({ mk });
     let reload = false, serv = false;
-    if (st && !reported && turns > a.maxTurns && !service && (a.why === "reload" || a.why === "service")) {
+    if (st && !reported && turns > a.maxTurns && !service && (a.why === "reload" || a.why === "service") && !this.peek({ key: "mpart:" + mk }).n) {
       reload = this.take({ key: `mreload:${a.uid}:${a.ukDay}`, limit: 1, ttl_s: 2 * 86400 }).ok;
       if (!reload && a.why === "service") serv = reload = this.take({ key: `mserv:${a.uid}:${String(a.ukDay).slice(0, 7)}`, limit: 1, ttl_s: 40 * 86400 }).ok;
     }
     const refunded = !!(st && !reported && (turns <= a.maxTurns || service || reload) && this.refundMock({ mk, uid: a.uid }).ok);
     return { first: true, refunded, turns, reported: !!reported, service, reload, serv };
+  }
+  // A part run that ran to its end: settled once (voice and unused units back, pass closed, never given back later).
+  partEnd(a) {
+    const mk = String(a.mk || "");
+    if (!mk || !this.peek({ key: "mpart:" + mk }).n) return { ok: false, not_part: true };
+    if (!this.take({ key: "mpe:" + mk, limit: 1, ttl_s: 172800 }).ok || this.peek({ key: "mcx:" + mk }).n) return { ok: true, first: false };
+    this.take({ key: "mr:" + mk, limit: 1e9, ttl_s: 86400 });
+    this.run("DELETE FROM mock_fail WHERE mk = ?", mk); this.run("DELETE FROM mock_open WHERE mk = ?", mk);
+    if (a.passKey) this.give({ key: a.passKey });
+    this.releaseVoice({ mk, uid: a.uid });
+    this.releaseUnits({ mk });
+    return { ok: true, first: true, turns: this.peek({ key: "mt:" + mk }).n };
   }
   // A cancel settles the mock once: true the first time, false after (the page may retry a saved cancel).
   settleCancel(a) {
@@ -787,6 +804,10 @@ export class Ledger {
     const mk = String(a.mk || ""), st = this.peek({ key: "ms:" + mk }).n;
     if (!mk || !st) return { ok: false };
     const d = new Date(Math.floor(st / 10) * 86400000).toISOString().slice(0, 10);
+    if (this.peek({ key: "mpart:" + mk }).n) { // a part run gives back its own counts, never a full mock's
+      this.give({ key: `part:day:${a.uid}:${d}` }); this.give({ key: `part:all:${d}` }); this.give({ key: "ms:" + mk, amount: st });
+      return { ok: true, part: true };
+    }
     this.give({ key: `mock:day:${a.uid}:${d}` });
     this.give({ key: `mock:mon:${a.uid}:${d.slice(0, 7)}` });
     if (st % 10 === 1) { const r = this.one("SELECT k FROM counters WHERE k LIKE ? AND exp > ? LIMIT 1", "msip:" + mk + "|%", this.t()); if (r) this.give({ key: r.k.split("|")[1] }); }

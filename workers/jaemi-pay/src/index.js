@@ -13,7 +13,7 @@ import { thankYouEmail, sendEmail } from "./email.js";
 // Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { isTestAccount, testReserveFull, guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { partOn, partLeft, mockKeyOf, isTestAccount, testReserveFull, guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
 import { lessonHelp, lessonCheck } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
@@ -131,6 +131,12 @@ async function route(req, env, url, ctx) {
     await guardCheck(env, req, user);
     b._mk = mockKey(req);
     if (b._mk) await ledger(env).touchRun({ mk: b._mk }).catch(() => {}); // the mock is still running: keep its voice place
+    // Part practice runs: no AI report (the page writes the practice note), and at most PART_AI_TURNS AI turns (then the
+    // page uses recorded lines). Neither is a service failure.
+    if (b._mk && (await ledger(env).peek({ key: "mpart:" + b._mk })).n) {
+      if (kind === "report") throw err(400, "part_no_report", "Part practice has no report.");
+      if ((await ledger(env).peek({ key: "mt:" + b._mk })).n >= +(env.PART_AI_TURNS || 6)) throw err(429, "part_turns_used", "That's all the follow-up questions for this practice.");
+    }
     // One turn per turn id and one report per mock: a duplicate gets the first answer, never a second AI call or settlement.
     // A duplicate = same answers, same server turn count and same server mock start, so a real re-mark still runs.
     const mtNow = b._mk && kind === "report" ? (await ledger(env).peek({ key: "mt:" + b._mk })).n : 0;
@@ -193,6 +199,15 @@ async function route(req, env, url, ctx) {
   if ((p === "/v1/mock/status" && m === "GET") || (p === "/v1/mock/start" && m === "POST")) await ledger(env).settleFailedMocks({ uid: user.uid, quiet_ms: +(env.MOCK_FAIL_QUIET_MS || 300000), open_quiet_ms: +(env.MOCK_OPEN_QUIET_MS || 1200000) }).catch((e) => console.error("settleFailedMocks", e.message));
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
   if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"), b.reason === "service" || b.reason === "reload" ? b.reason : "")); }
+  // A part practice run that reached its end: settles it once and records what it measured (kind "part").
+  if (p === "/v1/mock/part-end" && m === "POST") {
+    const pass = req.headers.get("x-jaemi-mock-pass") || "", pk = `pass:${user.uid}:${sha256hex(pass)}`, L = ledger(env);
+    if (!pass || pass.length > 128 || !((await L.peek({ key: pk })).n || (await L.peek({ key: "pown:" + pk })).n)) throw err(403, "mock_pass_needed", "Please start again.");
+    const mk = mockKeyOf(pass), r = await L.partEnd({ mk, uid: user.uid, passKey: pk });
+    if (r.not_part) throw err(400, "not_part", "This isn't a part practice run.");
+    if (r.first) await mockMeasured(env, user, mk, false, "part");
+    return json({ ok: true, settled: true, part_left_today: await partLeft(env, user) });
+  }
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);
@@ -467,6 +482,7 @@ async function mockStatus(env, req, user, courseQ) {
   const voice_ready = voice_chars_left >= Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid));
   return { ai, tts, voice_chars_left, voice_ready, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
     reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
+    part: { on: await partOn(env, user), left_today: (await partOn(env, user)) ? await partLeft(env, user) : 0 },
     can_start, why_not, test_account: !!user._test, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
 }
 
@@ -474,7 +490,7 @@ async function mockStatus(env, req, user, courseQ) {
    Every examiner call adds its cost to mc:<mock> and every new voice clip its characters to mv:<mock> (the mock is
    identified by a hash of its mock pass). When the report is made, the totals are written to the audit log
    (mock.measured) and added to this month's counters, so admin > APIs shows the real average per finished mock. */
-async function mockMeasured(env, user, mk, paid) {
+async function mockMeasured(env, user, mk, paid, kind = "full") {
   if (!mk) return;
   try {
     const L = ledger(env), m = new Date().toISOString().slice(0, 7);
@@ -482,7 +498,8 @@ async function mockMeasured(env, user, mk, paid) {
     await L.take({ key: `mstat:n:${m}`, limit: 1e12, ttl_s: 400 * 86400 });
     if (usd) await L.take({ key: `mstat:usd:${m}`, amount: usd, limit: 1e15, ttl_s: 400 * 86400 });
     if (chars) await L.take({ key: `mstat:chars:${m}`, amount: chars, limit: 1e15, ttl_s: 400 * 86400 });
-    await L.log({ actor: "user:" + user.uid, type: "mock.measured", target: user.uid, data: { tier: paid ? "paid" : "free", ai_usd: +(usd / 1e6).toFixed(4), voice_chars: chars } });
+    const units = (await L.peek({ key: "mu:" + mk })).n, turns = (await L.peek({ key: "mt:" + mk })).n;
+    await L.log({ actor: "user:" + user.uid, type: "mock.measured", target: user.uid, data: { kind, tier: paid ? "paid" : "free", ai_usd: +(usd / 1e6).toFixed(4), voice_chars: chars, units, turns } });
   } catch (e) { console.error("mockMeasured", e.message); }
 }
 

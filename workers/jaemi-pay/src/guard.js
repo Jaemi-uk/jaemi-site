@@ -159,6 +159,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
   // Count the mock: per account per day and per month, (free) per network per day, the day's free-AI booking and the
   // whole mock's examiner voice, in ONE ledger step (Jamie 26 Dec 14:59: two Starts at once both got through). The
   // page sends a start id; a retry with it gets the same mock pass and counts nothing more.
+  if (b.part !== undefined) return startPart(env, req, user, b, cfg);
   const c = await testLimits(env, user, cfg.mocks[tier]), d = today(), m = month();
   const kDay = `mock:day:${user.uid}:${d}`, kMon = `mock:mon:${user.uid}:${m}`, kIp = `mock:ip:${g.ip}:${d}`;
   const useIp = !paid && g.ip !== "none";
@@ -187,6 +188,43 @@ export async function startMock(env, req, user, b, paidOrTier) {
   const pass = r.pass;
   const left = await mockAllowance(env, req, user, tier, cfg);
   return { mock_pass: pass, expires_at: new Date(Date.now() + ttl * 1000).toISOString(), mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
+}
+
+/* Part practice (B1 design 31 Dec, coordinator's go): one part of the mock (Topic or one Conversation subject).
+   Switched on only by PART_PRACTICE "on" AND a tester-link account. Its own counts (PART_PER_LEARNER_DAY a learner a
+   day, PART_PER_DAY for everyone), never one of the learner's full mocks. Free AI and free voice only: a small booking
+   (PART_UNITS, PART_VOICE_CHARS), unused part given back, and places first: the mock pool must still hold a full
+   mock's booking for every place-holder who hasn't had today's full mock (up to PART_RESERVE_MAX of them). */
+export const partOn = async (env, user) => String(env.PART_PRACTICE || "") === "on" && !!(env.JPAY && (await env.JPAY.get("tester:" + user.uid)));
+export const partLimits = (env) => ({ learner: +(env.PART_PER_LEARNER_DAY || 3), all: +(env.PART_PER_DAY || 20) });
+export async function partLeft(env, user) {
+  const L = ledger(env), d = today(), p = partLimits(env);
+  const mine = (await L.peek({ key: `part:day:${user.uid}:${d}` })).n, all = (await L.peek({ key: `part:all:${d}` })).n;
+  return Math.max(0, Math.min(p.learner - mine, p.all - all));
+}
+async function startPart(env, req, user, b, cfg) {
+  const part = b.part === "topic" || b.part === "conv" ? b.part : null;
+  if (!part || !(await partOn(env, user))) throw fail(403, "part_off", "Part practice isn't available yet.");
+  const L = ledger(env), d = today(), p = partLimits(env);
+  const id = /^[A-Za-z0-9_-]{8,64}$/.test(String(b.start_id || "")) ? String(b.start_id) : null;
+  const ttl = cfg.pass_hours * 3600, fresh = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, "");
+  const courses = String(env.OPEN_PLACES || "b1").split(",").map((x) => x.trim()).filter(Boolean);
+  const owed = (await L.placeReserve({ courses, places: 0, perDay: 1, perMonth: 1e6, d, m: month() })).day;
+  const unitReserve = Math.min(owed, +(env.PART_RESERVE_MAX || 10)) * unitsPerMock(env);
+  const v = voiceReservation(env, user, false);
+  const r = await L.admitMock({
+    id, uid: user.uid, pass: fresh, mk: mockKeyOf(fresh), passKey: `pass:${user.uid}:${sha256hex(fresh)}`, d, ttl_s: ttl, now_s: Math.floor(Date.now() / 1000),
+    kMon: `part:all:${d}`, kDay: `part:day:${user.uid}:${d}`, kIp: null, mon: p.all, day: p.learner, ip: 0, faim: null, part: true, unitReserve,
+    voice: v ? { ...v, chars: Math.min(+(env.PART_VOICE_CHARS || 500), v.chars) } : null, vrun: voiceRun(env),
+    units: { amount: +(env.PART_UNITS || 150), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
+  });
+  if (!r.ok) {
+    if (r.why === "blocked") throw blocked();
+    if (r.why === "voice_busy") { const mins = Math.max(1, Math.round((r.wait_s || 120) / 60)); throw Object.assign(fail(503, "voice_busy", `A lot of people are practising right now. Please try again in about ${mins} minute${mins === 1 ? "" : "s"}.`), { retry_after_s: r.wait_s || 120 }); }
+    throw fail(429, "part_full_today", "Part practice is full for today. Your full mock is still there.");
+  }
+  await L.log({ actor: "user:" + user.uid, type: "mock.part_started", target: user.uid, data: { part } });
+  return { mock_pass: r.pass, expires_at: new Date(Date.now() + ttl * 1000).toISOString(), part, part_left_today: await partLeft(env, user) };
 }
 
 // Before every examiner / tts / simli call: bot check, block, and the mock pass.

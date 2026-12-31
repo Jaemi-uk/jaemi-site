@@ -33,7 +33,7 @@
   const testGone = () => { try { return sessionStorage.getItem("jpay_test_gone") === "1"; } catch (e) { return false; } };
   // The mock pass, also kept in this tab's sessionStorage (B1 thread, Jamie 19:59), so that after a reload a failed marking
   // can be tried again. Same tab only; cleared by end() and cancel(); ignored once expired or if another account is signed in.
-  const MOCK = { pass: null, until: 0, uid: null }, MKEY = "jp_mock";
+  const MOCK = { pass: null, until: 0, uid: null, part: null }, MKEY = "jp_mock";
   let startSeq = 0, startPend = null; // the Start still waiting for its answer (its id is reused by the next press)
   const mockSave = () => { try { if (MOCK.pass) sessionStorage.setItem(MKEY, JSON.stringify(MOCK)); else sessionStorage.removeItem(MKEY); } catch (e) {} };
   try { const m = JSON.parse(sessionStorage.getItem(MKEY) || "null"); if (m && m.pass && m.until > Date.now()) Object.assign(MOCK, m); else sessionStorage.removeItem(MKEY); } catch (e) {}
@@ -181,9 +181,11 @@
         const seq = ++startSeq;
         const st = await call("/mock/status?course=" + encodeURIComponent(course), { signal: o.signal, timeout: o.timeout || 20000 });
         const turnstile = st.robot_check && st.turnstile_site_key ? await robotCheck(st.turnstile_site_key) : undefined;
-        if (!startPend || startPend.course !== course || Date.now() - startPend.at > 540000) startPend = { id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, ""), course, at: Date.now() };
+        // o.part = "topic" | "conv": practise one part (tester accounts only while PART_PRACTICE is off for learners).
+        const part = o.part === "topic" || o.part === "conv" ? o.part : undefined;
+        if (!startPend || startPend.course !== course || startPend.part !== part || Date.now() - startPend.at > 540000) startPend = { id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, ""), course, part, at: Date.now() };
         const pend = startPend, start_id = pend.id;
-        const go = () => call("/mock/start", { method: "POST", body: { course, turnstile, start_id }, signal: o.signal, timeout: o.timeout || 20000 });
+        const go = () => call("/mock/start", { method: "POST", body: { course, turnstile, start_id, ...(part ? { part } : {}) }, signal: o.signal, timeout: o.timeout || 20000 });
         // Retried once, only when no answer came back at all (never after a time limit or a cancel: the next press reuses the id).
         let r;
         try { r = await go().catch((e) => (e && (e.status || e.code === "timeout" || e.code === "aborted") ? Promise.reject(e) : go())); }
@@ -195,12 +197,19 @@
           return { ok: false, superseded: true };
         }
         if (seq !== startSeq && mockLive()) return { ok: true, expires_at: new Date(MOCK.until).toISOString(), again: true };
-        MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0; MOCK.uid = uid; mockSave();
+        MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0; MOCK.uid = uid; MOCK.part = part || null; mockSave();
+        if (part) return { ok: true, part, expires_at: r.expires_at, part_left_today: r.part_left_today };
         return { ok: true, expires_at: r.expires_at, mocks_left_today: r.mocks_left_today, mocks_left_month: r.mocks_left_month };
       },
       active() { return mockLive(); },
       tts(text, voice = "m", rate = "0", o = {}) { return call("/mock/tts", { method: "POST", body: { text, voice, rate }, raw: true, as: "blob", signal: o.signal, timeout: o.timeout }); },
-      end() { MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); },
+      // Ends the mock in this page. A part practice run that reached its end is also settled on the server (its unused
+      // voice and units back, and what it used measured); returns that answer, or undefined for a full mock.
+      end() {
+        const pass = MOCK.pass, part = MOCK.part;
+        MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; MOCK.part = null; mockSave();
+        if (part && pass) return call("/mock/part-end", { method: "POST", body: {}, headers: { "x-jaemi-mock-pass": pass }, timeout: 15000 }).catch((e) => ({ ok: false, error: e.code || "error" }));
+      },
       // Leaving a mock before any report: closes the pass; with 3 turns or fewer the mock is given back. keepalive so it survives the page closing.
       // why "service": the page stopped the mock because our service failed; the server gives it back whatever the turn
       // count, but only if it recorded that failure itself. why "reload": the page is being reloaded or closed mid-mock;
