@@ -1072,7 +1072,10 @@ function askParts(t){t=String(t||'');const p=(t.match(/[^.?!]+[.?!]?/g)||[]).map
 function sameAsk(a,b){const P=askParts(a),Q=askParts(b);if(P.length>1||Q.length>1||P[0]!==String(a||'')||Q[0]!==String(b||''))return P.some(x=>Q.some(y=>sameAsk1(x,y)));return sameAsk1(a,b)}
 function sameAsk1(a,b){const A=qKey(a),B=qKey(b);const n=x=>String(x||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();if(!A.w.length||!B.w.length)return n(a).split(' ').length>=3&&n(a)===n(b);
  /* A Topic point ("A normal day") has no question form: compared on what it is about only. */
- if(A.kind&&B.kind){if(A.kind!==B.kind&&!(/^(what|yn)$/.test(A.kind)&&/^(what|yn)$/.test(B.kind)&&A.it===B.it&&A.it))return false;if(A.it!==B.it)return false}
+ /* A Topic Form label ("A normal day", "How I started") is no question: same only if all its words are in the question. */
+ const lab=t=>!/\?/.test(t)&&!/^\s*(?:(?:ok|okay|right|i see|thank you|good)[.,!]\s*)?(tell me|describe|can you|could you)\b/i.test(String(t||''));const la=lab(a),lb=lab(b);
+ if(la!==lb){const L=la?A:B,Q=la?B:A;return L.w.length>=1&&L.w.every(x=>Q.w.includes(x))}
+ if(!la&&A.kind&&B.kind){if(A.kind!==B.kind&&!(/^(what|yn)$/.test(A.kind)&&/^(what|yn)$/.test(B.kind)&&A.it===B.it&&A.it))return false;if(A.it!==B.it)return false}
  const sb=new Set(B.w);let c=0;A.w.forEach(x=>sb.has(x)&&c++);const lo=Math.min(A.w.length,B.w.length),hi=Math.max(A.w.length,B.w.length);
  return lo>=2?(c===lo||c/(A.w.length+B.w.length-c)>=0.67):(c===1&&hi===1)}
 function pointQ(p){let raw=String(p||'').trim().replace(/[.!?:;,]+$/,'').replace(/\s+/g,' ');
@@ -1450,9 +1453,9 @@ function mockRun(){
     and "a normal day" came back after the learner had talked about it). Compares content words with every examiner line so far and the Topic points. */
  const QSTOP=new Set('what when where which while would could should have your about there their them they this that with from like does tell more much many been some into just very really think make made back other than then also only well'.split(' '));
  const cw=t=>String(t||'').toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!QSTOP.has(w));
- const seenQ=q=>{const w=[...new Set(cw(q))];if(!w.length)return false;const need=Math.min(2,w.length);
-  const prev=hist.filter(h=>h.r==='e'&&/\?/.test(h.t)).map(h=>h.t).concat(T.pts||[]);
-  return prev.some(t=>sameAsk(q,t)||(()=>{const v=new Set(cw(t));let c=0;w.forEach(x=>v.has(x)&&c++);return c>=need})())};
+ /* Jamie 31 Dec 15:02: the old shared-word match skipped valid questions ("What do you do at work?" / "What do you like about work?").
+    Only a real duplicate counts: the same question in any wording (sameAsk) as one already asked, or as a Topic Form point. */
+ const seenQ=q=>{const prev=hist.filter(h=>h.r==='e'&&/\?/.test(h.t)).map(h=>h.t).concat(T.pts||[]);return prev.some(t=>sameAsk(q,t))};
  /* Already asked in this mock, in any wording (Jaemi 31 Dec): every examiner question said so far. */
  /* The answers (by id) to earlier questions that asked the same thing as q, in any wording (Jamie 31 Dec 13:00: asked is not answered). */
  const coverIds=q=>QA.filter(a=>a.kind==='answer'&&a.id&&(String(a.q||'').match(/[^.?!]*\?/g)||[String(a.q||'')]).some(x=>sameAsk(q,x))).map(a=>a.id);
