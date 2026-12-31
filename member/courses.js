@@ -72,7 +72,8 @@
         const L = window.LESSONS || [];
         const name = (l) => l ? (ZH ? (l.zh || l.t) : (l.t || l.zh)) : "";
         const passed = (id) => { const r = d.lessons[id]; return !!(r && r.v === 2 && r.passed === true); };
-        const mockDone = (m) => { if (!m) return false; if (typeof m.completed === "boolean") return m.completed; return !!m.verdict && !/^(unfinished|unfinished_c|practice|typed|reading)$/.test(m.verdict) && !m.stopped && !m.typed && !m.silent && !m.reading; };
+        // Jamie 30 Dec 10:05: an old record counts only with a positively known completed verdict and no flag against it.
+        const mockDone = (m) => { if (!m || typeof m !== "object") return false; const clean = !m.stopped && !m.typed && !m.silent && !m.reading; if (typeof m.completed === "boolean") return m.completed === true && clean; return typeof m.verdict === "string" && /^(checked|ready|near|notyet)$/.test(m.verdict) && clean; };
         const ids = L.length ? L.map((l) => l.id) : ["l1", "l2", "l3", "l4", "l5", "l6", "c1", "c2", "c3", "c4", "c5", "c6"];
         const lessonN = ids.filter(passed).length, mockOK = d.mocks.some(mockDone);
         const total = ids.length + 2, done = lessonN + (d.topic ? 1 : 0) + (mockOK ? 1 : 0);
