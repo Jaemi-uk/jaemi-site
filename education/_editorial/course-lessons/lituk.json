@@ -1,0 +1,49 @@
+{
+ "_read_me": "Readable lesson pages for the Life in the UK course (Jaemi 31 Dec 2026: course content must work for SEO/GEO). Lessons 1-2 are free without an account, so their pages carry the full lesson. Lessons 3-10 need a free account: the overview page shows only 3 key points and 2 questions each (Jaemi: 'cannot disclose much'). Story text, memory hooks, extra facts and questions come from the course itself at build time; only the page copy and the English story wording below live here. Built by build_course_lessons.py after the four editorial builders.",
+ "modified": "2026-12-31",
+ "published": "2026-12-31",
+ "course_en": "/education/life-in-the-uk/",
+ "course_zh": "/education/zh/life-in-the-uk/",
+ "guide_en": "/education/topics/settling-in-the-uk/life-in-the-uk-test/",
+ "guide_zh": "/education/zh/topics/settling-in-the-uk/life-in-the-uk-test/",
+ "questions_shown": 10,
+ "overview": {
+  "en": {"title": "Life in the UK test lessons: what each one covers", "h1": "Life in the UK test: what each of the 10 lessons covers",
+         "description": "All 10 Life in the UK test lessons at a glance: the key facts each one teaches, with sample practice questions and answers. Lessons 1 and 2 are free to read.",
+         "lead": "Our Life in the UK course has 10 short story lessons that follow the official handbook, from British values and history to Parliament, the law and everyday life. Lessons 1 and 2 are open to everyone. Lessons 3 to 10 are free too: you just need a Jaemi account to open them."},
+  "zh": {"title": "Life in the UK 考試 10 堂：每堂教咩", "h1": "Life in the UK 考試：10 堂課每堂教咩",
+         "description": "一次睇晒 Life in the UK 考試課程 10 堂嘅重點，每堂附練習題同答案。第 1、2 堂全文免費睇，其餘免費登記就上得。",
+         "lead": "我哋嘅 Life in the UK 課程有 10 堂故事課，跟足官方手冊，由英國價值觀、歷史，講到國會、法律同日常生活。第 1、2 堂人人都睇得；第 3 至 10 堂一樣免費，只要登記一個 Jaemi 帳戶就打開到。"}
+ },
+ "lessons": {
+  "1": {
+   "en": {"title": "Life in the UK test lesson 1: values and the UK", "h1": "Life in the UK test lesson 1: British values and what the UK is",
+          "description": "Free Life in the UK lesson 1: the five fundamental principles, your rights and responsibilities, the four nations and their capitals, with practice questions.",
+          "lead": "Lesson 1 covers chapters 1 and 2 of the official handbook: the five fundamental principles of British life, the responsibilities and freedoms of people living in the UK, which four nations make up the UK, their capitals, and why the Crown dependencies are not part of it.",
+          "story": [
+           "Imagine you have just moved into a new block of flats. The building manager hands you a residents' guide and says, \"Read this first. It matters.\" On the first page, in big letters, are five principles: democracy, the rule of law, individual liberty, tolerance of those with different faiths and beliefs, and participation in community life. These are the fundamental principles of British life, and the test asks about them often.",
+           "\"Living here comes with rights and responsibilities,\" the manager adds. Your responsibilities are to respect and obey the law, respect others, treat others fairly, look after yourself and your family, look after your area and the environment, and be polite. In return, everyone has freedoms: freedom of belief and religion, freedom of speech, freedom from unfair discrimination, the right to a fair trial, and the right to take part in elections.",
+           "The manager walks you to the window. \"There are four blocks here: England, Scotland, Wales and Northern Ireland. Together they are the United Kingdom of Great Britain and Northern Ireland.\" Then he lowers his voice. \"This is where people slip up: Great Britain is only England, Scotland and Wales. Northern Ireland isn't part of Great Britain.\"",
+           "\"And the small houses next door?\" you ask. \"Those are Jersey and Guernsey, the Channel Islands, and the Isle of Man. They are Crown dependencies: close to us, but not part of the UK. The Republic of Ireland across the water is a completely separate building.\""
+          ]},
+   "zh": {"title": "Life in the UK 第 1 堂：英國價值觀同四個地區", "h1": "Life in the UK 考試第 1 堂：英國價值觀，同埋 UK 係乜",
+          "description": "Life in the UK 第 1 堂免費全文：英國生活五大原則、權利同責任、組成 UK 嘅四個地區同首府，附練習題同答案。",
+          "lead": "第 1 堂對應官方手冊第 1、2 章：英國生活五大原則、喺英國生活嘅責任同自由、UK 由邊四個地區組成、各自嘅首府，同埋點解 Crown dependencies 唔屬於 UK。"}
+  },
+  "2": {
+   "en": {"title": "Life in the UK test lesson 2: early Britain to 1066", "h1": "Life in the UK test lesson 2: early Britain to 1066",
+          "description": "Free Life in the UK lesson 2: Stone Age Britain, the Romans, Anglo-Saxons, Vikings and the Norman Conquest of 1066, with the dates and practice questions.",
+          "lead": "Lesson 2 covers the first part of chapter 3 of the official handbook: the first people in Britain, the Romans, the Anglo-Saxons, the Vikings and the Norman Conquest of 1066, with the names and dates the test asks about most.",
+          "story": [
+           "Long ago, Britain was wild land with no houses at all. The first people were hunter-gatherers, who moved around following the animals they hunted. About 6,000 years ago the first farmers arrived. They built Stonehenge in Wiltshire, and on Orkney they left Skara Brae, a whole village of stone houses. Then came the Bronze Age, when people learned to work metal and were buried in round barrows, and the Iron Age, when people spoke Celtic languages and built hill forts.",
+           "Then the Romans arrived. Julius Caesar landed in 55 BC but failed to conquer Britain. In AD 43 Emperor Claudius came back and succeeded. Boudicca, queen of the Iceni tribe, fought back against the Romans; her statue stands next to Westminster Bridge today. In the north the Romans built Hadrian's Wall to keep out the Picts. They stayed for about 400 years and left in AD 410.",
+           "Once the Romans had gone, the Anglo-Saxons arrived: the Jutes, the Angles and the Saxons. At Sutton Hoo, archaeologists found the grave of a king buried with his ship and a hoard of treasure. St Augustine became the first Archbishop of Canterbury, and St Columba founded a monastery on the island of Iona, off the coast of Scotland.",
+           "In AD 789 the Vikings began raiding. King Alfred the Great of England fought them and defeated them, and the area the Vikings went on to rule was called the Danelaw. In the north, Kenneth MacAlpin united the people into what became Scotland."
+          ]},
+   "zh": {"title": "Life in the UK 第 2 堂：石器時代到 1066 年", "h1": "Life in the UK 考試第 2 堂：石器時代到 1066 年",
+          "description": "Life in the UK 第 2 堂免費全文：石器時代、羅馬人、撒克遜人、維京人同 1066 年諾曼征服，重點年份同練習題一次睇晒。",
+          "lead": "第 2 堂對應官方手冊第 3 章前半：英國最早嘅人、羅馬人、Anglo-Saxons、Vikings，同 1066 年諾曼征服，仲有考試最常問嘅人名同年份。"}
+  }
+ },
+ "overview_hooks": {"10": [0, 1, 2]}
+}
