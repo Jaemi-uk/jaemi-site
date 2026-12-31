@@ -514,6 +514,22 @@ export class Ledger {
      voice are all checked, then all counted, or nothing is. A retry with the same start id gets the same answer and
      counts nothing more. a = {id?, uid, pass, mk, passKey, d, ttl_s, now_s, kMon, kDay, kIp?, mon, day, ip,
      faim?: {limit}, voice?: {chars, dayKey, dayLimit, monKey, monLimit}} -> {ok, pass?} | {ok:false, why} */
+  /* What real free-place learners may still need (31 Dec, coordinator: test mocks must never squeeze real learners out):
+     every place (claimed or not yet) keeps today's mock and the rest of its month. {courses, places, perDay, perMonth, d,
+     m} -> {day: mocks still owed today, month: mocks still owed this month} */
+  placeReserve(a) {
+    let day = 0, month = 0;
+    for (const course of a.courses || []) {
+      const rows = this.all("SELECT DISTINCT uid FROM ents WHERE course = ? AND source LIKE 'place:%' AND revoked IS NULL", course);
+      for (const r of rows) {
+        day += Math.max(0, a.perDay - this.peek({ key: `mock:day:${r.uid}:${a.d}` }).n);
+        month += Math.max(0, a.perMonth - this.peek({ key: `mock:mon:${r.uid}:${a.m}` }).n);
+      }
+      const open = Math.max(0, a.places - rows.length);
+      day += open * a.perDay; month += open * a.perMonth;
+    }
+    return { day, month };
+  }
   admitMock(a) {
     const t = this.t(), idk = a.id ? `${a.uid}|${a.id}` : null;
     if (idk) {
@@ -529,6 +545,14 @@ export class Ledger {
     if (a.faim && this.peek({ key: "faim:" + a.d }).n + 1 > a.faim.limit) return no("free_ai");
     const v = a.voice && a.voice.chars > 0 ? a.voice : null;
     if (v && (this.peek({ key: v.dayKey }).n + v.chars > v.dayLimit || this.peek({ key: v.monKey }).n + v.chars > v.monLimit)) return no("voice");
+    // A test account's mock may use only what is left after every real free place keeps today's mock and its month's
+    // voice (a.reserve, test accounts only). Real learners never meet this check.
+    if (a.reserve) {
+      const rs = this.placeReserve(a.reserve);
+      if (a.faim && this.peek({ key: "faim:" + a.d }).n + 1 + rs.day > a.faim.limit) return no("test_reserve");
+      if (a.units && a.units.amount > 0 && this.peek({ key: `waiu:mock:${a.units.day}` }).n + a.units.amount * (1 + rs.day) > a.units.poolLimit - (a.units.buffer || 0)) return no("test_reserve");
+      if (v && this.peek({ key: v.monKey }).n + v.chars * (1 + rs.month) > v.monLimit) return no("test_reserve");
+    }
     // The whole mock's free-AI units (Jaemi 26 Dec 15:46: a started mock must never stop because the free allowance ran
     // out). New mocks may book only up to the pool minus a finish buffer; a mock already running may use that buffer.
     // Voice capacity (B1 thread, Jaemi 26 Dec 15:46): a spoken mock starts only when the examiner voice can keep up with
