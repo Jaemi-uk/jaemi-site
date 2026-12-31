@@ -195,7 +195,18 @@ export async function startMock(env, req, user, b, paidOrTier) {
    day, PART_PER_DAY for everyone), never one of the learner's full mocks. Free AI and free voice only: a small booking
    (PART_UNITS, PART_VOICE_CHARS), unused part given back, and places first: the mock pool must still hold a full
    mock's booking for every place-holder who hasn't had today's full mock (up to PART_RESERVE_MAX of them). */
-export const partOn = async (env, user) => String(env.PART_PRACTICE || "") === "on" && !!(env.JPAY && (await env.JPAY.get("tester:" + user.uid)));
+// PART_PRACTICE "test" (Jaemi 31 Dec 20:05: "let me try first"): test accounts only, meaning tester-link accounts,
+// reviewers and the owner's all-courses account. "on": every learner with access. Anything else: off.
+export async function partOn(env, user) {
+  const v = String(env.PART_PRACTICE || "");
+  if (v === "on") return true;
+  if (v !== "test") return false;
+  if (user._partTest !== undefined) return user._partTest;
+  const L = ledger(env);
+  user._partTest = !!((env.JPAY && (await env.JPAY.get("tester:" + user.uid))) || (await L.isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified }))
+    || (await L.access({ uid: user.uid, paid_only: true })).courses["*"]);
+  return user._partTest;
+}
 export const partLimits = (env) => ({ learner: +(env.PART_PER_LEARNER_DAY || 3), all: +(env.PART_PER_DAY || 20) });
 export async function partLeft(env, user) {
   const L = ledger(env), d = today(), p = partLimits(env);

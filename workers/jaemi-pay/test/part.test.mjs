@@ -12,18 +12,18 @@ async function setup(extra = {}) {
   return { env, call, L, t, d: new Date().toISOString().slice(0, 10) };
 }
 
-test("part practice is off unless PART_PRACTICE is on AND the account came through the tester link", async () => {
+test("part practice: off by default; \"test\" = tester-link, reviewer and owner accounts only; learners never", async () => {
   const a = await setup();
   const r = await a.call("POST", "/v1/mock/start", { auth: a.t, json: { course: "b1", part: "topic" }, headers: H() });
   assert.equal(r.status, 403); assert.equal(r.body.error, "part_off");
   assert.deepEqual((await a.call("GET", "/v1/mock/status?course=b1", { auth: a.t, headers: H() })).body.part, { on: false, left_today: 0 });
-  const b = await setup({ PART_PRACTICE: "on" }), lt = await token("pl1", "pl1@example.com"); b.L.grant({ uid: "pl1", courses: ["b1"], actor: "t" });
+  const b = await setup({ PART_PRACTICE: "test" }), lt = await token("pl1", "pl1@example.com"); b.L.grant({ uid: "pl1", courses: ["b1"], actor: "t" });
   const r2 = await b.call("POST", "/v1/mock/start", { auth: lt, json: { course: "b1", part: "conv" }, headers: H() });
   assert.equal(r2.body.error, "part_off", "a learner without the tester link");
 });
 
 test("a part run has its own counts (3 a learner a day), never uses a full mock, books small and settles at part-end", async () => {
-  const a = await setup({ PART_PRACTICE: "on" });
+  const a = await setup({ PART_PRACTICE: "test" });
   const st0 = (await a.call("GET", "/v1/mock/status?course=b1", { auth: a.t, headers: H() })).body;
   assert.deepEqual(st0.part, { on: true, left_today: 3 }); assert.equal(st0.mocks_left_today, 1);
   const s = await a.call("POST", "/v1/mock/start", { auth: a.t, json: { course: "b1", part: "topic" }, headers: H() });
@@ -56,7 +56,7 @@ test("a part run has its own counts (3 a learner a day), never uses a full mock,
 });
 
 test("a cancelled part run gives back its own count, never a full mock's; reload/service rules don't apply", async () => {
-  const a = await setup({ PART_PRACTICE: "on" });
+  const a = await setup({ PART_PRACTICE: "test" });
   a.L.take({ key: `mock:day:pt1:${a.d}`, limit: 1e9, ttl_s: 86400 }); // today's full mock already done
   const s = await a.call("POST", "/v1/mock/start", { auth: a.t, json: { course: "b1", part: "topic" }, headers: H() });
   const c = await a.call("POST", "/v1/mock/cancel", { auth: a.t, json: { course: "b1" }, headers: { ...H(), "x-jaemi-mock-pass": s.body.mock_pass } });
@@ -70,7 +70,7 @@ test("a cancelled part run gives back its own count, never a full mock's; reload
 });
 
 test("places first: a part run is refused when the pool must keep full mocks for place-holders who haven't had today's", async () => {
-  const a = await setup({ PART_PRACTICE: "on" });
+  const a = await setup({ PART_PRACTICE: "test" });
   for (let i = 0; i < 10; i++) a.L.claimPlace({ uid: "pl" + i, email: "pl" + i + "@example.com", course: "b1", limit: 20 });
   // 10 owed x 420 = 4,200 kept; pool 8,500 - 600 buffer = 7,900; fill to 3,600 used: 3,600 + 150 + 4,200 > 7,900
   a.L.take({ key: "waiu:mock:" + a.d, amount: 3600, limit: 1e12, ttl_s: 86400 }); a.L.take({ key: "waiu:all:" + a.d, amount: 3600, limit: 1e12, ttl_s: 86400 });
@@ -82,4 +82,15 @@ test("places first: a part run is refused when the pool must keep full mocks for
   // real learners' full mocks never meet this check
   const lt = await token("pl1", "pl1@example.com");
   assert.equal((await a.call("POST", "/v1/mock/start", { auth: lt, json: { course: "b1" }, headers: H("203.0.113.51") })).status, 200);
+});
+
+test("PART_PRACTICE test: the owner's all-courses account sees it; \"on\" opens it to learners", async () => {
+  const env = makeEnv({ ...LIVE, PART_PRACTICE: "test" }), call = caller(env), L = env._ledger.inst;
+  const own = await token("ownx", "ownx@example.com"); L.grant({ uid: "ownx", courses: ["*"], actor: "t" });
+  assert.deepEqual((await call("GET", "/v1/mock/status?course=b1", { auth: own, headers: H() })).body.part, { on: true, left_today: 3 });
+  assert.equal((await call("POST", "/v1/mock/start", { auth: own, json: { course: "b1", part: "topic" }, headers: H() })).status, 200);
+  const lt = await token("lx", "lx@example.com"); L.grant({ uid: "lx", courses: ["b1"], actor: "t" });
+  assert.equal((await call("GET", "/v1/mock/status?course=b1", { auth: lt, headers: H("203.0.113.60") })).body.part.on, false);
+  env.PART_PRACTICE = "on";
+  assert.equal((await call("GET", "/v1/mock/status?course=b1", { auth: lt, headers: H("203.0.113.60") })).body.part.on, true);
 });

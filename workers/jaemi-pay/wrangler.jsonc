@@ -34,8 +34,9 @@
     "WAI_UNITS_PER_MOCK": "420",
     "WAI_MOCK_FINISH_BUFFER": "600",
     "FREE_AI_MOCKS_PER_DAY": "25",
-    // Part practice (B1 31 Dec): "on" = tester-link accounts only can practise one part; off for everyone until measured.
-    "PART_PRACTICE": "off",
+    // Part practice (B1 31 Dec): "test" = test accounts only (tester link, reviewers, owner) so Jaemi can try it first;
+    // "on" = every learner (only after Jaemi's yes); anything else = off.
+    "PART_PRACTICE": "test",
     "PART_UNITS": "150",
     "PART_VOICE_CHARS": "500",
     "PART_PER_LEARNER_DAY": "3",
