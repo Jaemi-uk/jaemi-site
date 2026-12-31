@@ -1317,8 +1317,8 @@ const UNAV=()=>ZH?'有聲模擬試暫時未能開始，請稍後再試。':'The 
 const UNAV_CODES=/^(voice_unavailable|free_ai_full|ip_daily_limit|free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached)$/;
 const unavHTML=()=>`<div class="status" role="status">${UNAV()}</div><div class="row" data-stay><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div>`;
 const LIMIT_ZH={daily_limit:'你今日嘅有聲模擬試已經做咗。聽日（英國時間午夜之後）可以再做一次。',monthly_limit:'你今個月嘅有聲模擬試已經做晒。下個月 1 號可以再做。',ip_daily_limit:'有聲模擬試暫時未能開始，請稍後再試。',
- account_blocked:'你嘅帳戶暫時唔可以用 AI 考官，請聯絡我哋。',bot_blocked:'系統認為呢部機唔似真人，請重新載入再試。',robot_check_failed:'真人驗證唔成功，請再試一次。',robot_check_needed:'請先完成真人驗證。',mock_pass_needed:'請重新開始模擬試。'};
-const LIMIT_EN={daily_limit:'You\'ve already taken today\'s spoken mock exam. You can take the next one tomorrow (after midnight UK time).',monthly_limit:'You\'ve taken all of this month\'s spoken mock exams. You can take more from the 1st of next month.',ip_daily_limit:'The spoken mock exam can\'t start just now. Please try again a little later.',account_blocked:'Your account can\'t use the mock exam at the moment. Please contact us.',bot_blocked:'This device doesn\'t look like a person to our system. Please reload the page and try again.',robot_check_failed:'The quick robot check didn\'t work. Please try again.',robot_check_needed:'Please complete the quick robot check first.',mock_pass_needed:'Please start the mock again.'};
+ account_blocked:'你嘅帳戶暫時唔可以用 AI 考官，請聯絡我哋。',bot_blocked:'系統認為呢部機唔似真人，請重新載入再試。',robot_check_failed:'真人驗證唔成功，請再試一次。',robot_check_needed:'請先完成真人驗證。',mock_pass_needed:'請重新開始模擬試。',test_reserve:'測試帳戶：今日嘅模擬試名額要留俾學員，測試模擬試暫停，聽日再試。'};
+const LIMIT_EN={daily_limit:'You\'ve already taken today\'s spoken mock exam. You can take the next one tomorrow (after midnight UK time).',monthly_limit:'You\'ve taken all of this month\'s spoken mock exams. You can take more from the 1st of next month.',ip_daily_limit:'The spoken mock exam can\'t start just now. Please try again a little later.',account_blocked:'Your account can\'t use the mock exam at the moment. Please contact us.',bot_blocked:'This device doesn\'t look like a person to our system. Please reload the page and try again.',robot_check_failed:'The quick robot check didn\'t work. Please try again.',robot_check_needed:'Please complete the quick robot check first.',mock_pass_needed:'Please start the mock again.',test_reserve:'Test account: today\'s mock capacity is kept for learners, so test mocks are paused. Please try again tomorrow.'};
 const LIMIT_MSG=new Proxy(LIMIT_ZH,{get:(o,k)=>ZH?o[k]:LIMIT_EN[k]});
 async function aiCheck(){if(!window.JaemiPay)return AI_STATE='off';try{if(!(await JaemiPay.signedIn()))return AI_STATE='signin';
  if(!JaemiPay.mock||!JaemiPay.mock.status)return AI_STATE='off';
@@ -2008,12 +2008,17 @@ function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
   /* The payments sheet handles "places gone": sign-in if needed, one email when it goes on sale, can cancel. */
   const nb=$('#notify');if(nb)nb.onclick=()=>askNotify(h);
   if(!ENR.notified&&window.JaemiPay&&JaemiPay.notifyOn)JaemiPay.notifyOn('b1').then(on=>{if(on){ENR.notified='on';const n=$('#nfy');if(n)n.innerHTML=`<div class="fb good" role="status">${NOTE_ON()}</div>`}}).catch(()=>{});return}
- if(free){app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'免費攞成個課程':'Get the full course free'}</h1>
-  <div class="card">${jam(ZH?`${done2?'做得好，你已經做完兩課免費課堂！':'第 1、2 課人人免費。'}我哋而家將成個課程<b>免費</b>送俾頭 ${total} 位學員${left!==null?`，仲有 <b>${left} 個名額</b>`:''}。`:`${done2?"Well done, you've finished the two free lessons! ":'Lessons 1 and 2 are free for everyone. '}We're giving the full course <b>free</b> to our first ${total} learners${left!==null?`, and <b>${left} place${left===1?' is':'s are'} left</b>`:''}.`)}
-  ${incl}
-  <p style="margin:12px 0 0"><b>${ZH?'唔使俾卡，唔使付款。':'No card and nothing to pay.'}</b> ${ZH?'只要登入或者免費開個 Jaemi 帳戶，用嚟保留你嘅名額同進度。你喺第 1、2 課嘅進度會照樣保留。':'Just sign in, or create a free Jaemi account, so we can keep your place and your progress. Your progress in Lessons 1 and 2 is kept.'}</p>
+ /* Free-place offer, mock first (Jaemi 26 Dec 19:26 "this one better", Jamie's edits; Jaemi 19:38: don't push AI, it is said once
+    in the small print by the button; never suggest a real person). Shown only while places are open; closed and full have their own screens above. */
+ if(free){app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'未入試場，先同模擬考官對答一次。':'Meet your mock examiner before exam day.'}</h1>
+  <div class="card">${jam(ZH?'考官問，你開聲答。佢會跟住你講嘅嘢回應，再追問落去，好似真係考緊口試咁。':'They ask. You answer out loud. They respond to what you say and ask you more, like a real speaking test.')}
+  <p style="margin:12px 0 0">${ZH?'考完就睇到：邊度答得好、邊度要改、下一步練咩。':'Then see what went well, what to fix and what to practise next.'}</p>
+  <p style="margin:8px 0 0">${ZH?'仲有 12 課，一步一步帶你準備。':'Plus 12 step-by-step lessons to help you prepare.'}</p>
+  <p style="margin:12px 0 0"><b>${ZH?`首 ${total} 位免費，唔使信用卡。`:`The first ${total} places are free. No card needed.`}</b></p>
   ${err?`<div class="status" role="status" style="margin-top:12px">${esc(err)}</div>`:''}
-  ${indep}<div class="row"><button id="enrol">${ZH?'攞我嘅免費名額 ▶':'Get my free place ▶'}</button></div></div>`}
+  <div class="row"><button id="enrol">${ZH?'攞我嘅免費名額':'Get my free place'}</button></div>
+  <p class="mute" style="font-size:14px;margin:8px 0 0">${ZH?'模擬考官由 AI 扮演。需要免費 Jaemi 帳戶。每月最多 4 次模擬試，每日 1 次。練習回饋，唔係正式考試結果。':'The mock examiner is played by AI. Free Jaemi account needed. Up to 4 mock exams a month, 1 a day. Practice feedback, not an official result.'}</p>
+  ${indep}</div>`}
  else{app.innerHTML=`<div class="mute"><a href="#home">← ${ZH?'課程':'Course'}</a></div><h1>${ZH?'報名繼續學':'Enrol to carry on'}</h1>
   <div class="card">${jam(ZH?`你已經試咗頭兩課。${L?`「${esc(L.zh||L.t)}」`:h==='mock'?'模擬試':h==='topic'?'Topic 練習':'題庫'}同之後嘅課堂、Topic、題庫同模擬試，要<b>報名</b>先用得。`:`You've tried the first two lessons. <b>Enrol</b> to open the whole course: all 12 lessons, Topic practice, the question bank and mock exams.`)}
   ${incl}
