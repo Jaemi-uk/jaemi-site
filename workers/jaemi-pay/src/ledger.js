@@ -283,7 +283,7 @@ export class Ledger {
   }
   feedbackList(a) {
     const rows = this.all("SELECT course, kind, email, result, rating, text, consent_quote, consent_text, consent_at, lang, at FROM feedback" + (a.course ? " WHERE course = ?" : "") + " ORDER BY at DESC LIMIT 2000", ...(a.course ? [a.course] : []));
-    return { count: rows.length, items: rows.map((r) => ({ ...r, consent_quote: !!r.consent_quote })) };
+    return { count: rows.length, items: rows.map((r) => ({ ...r, rating_means: r.rating ? ({ mock: "Confidence for real test", exam: "Mock vs real test", l2: "Lessons 1-2 helpful" }[r.kind] || "Rating") : null, consent_quote: !!r.consent_quote })) };
   }
   /* ---------- HubSpot copy (Jaemi 31 Dec 20:46: all customer information goes through HubSpot) ----------
      The ledger stays the master. hsPlan() works out what each learner's HubSpot record should show (one note per
@@ -293,7 +293,7 @@ export class Ledger {
     const W = new Map(), C = (x) => ({ b1: "UK B1 speaking", driving: "Driving theory", b2: "UK B2 speaking" }[x] || x);
     for (const f of this.all("SELECT * FROM feedback WHERE at >= ?", since)) {
       const K = { exam: "Exam result", l2: "After Lesson 2", mock: "After a mock" }[f.kind] || f.kind, R = { passed: "Passed", not_yet: "Not passed yet", not_taken: "Not taken yet" };
-      W.set(`fb:${f.uid}:${f.course}:${f.kind}`, { email: f.email, ts: f.at, body: [`Feedback (${C(f.course)}): ${K}`, f.result && `Result: ${R[f.result] || f.result}`, f.rating && `Rating: ${f.rating}/5`, f.text && `Their words: "${f.text}"`,
+      W.set(`fb:${f.uid}:${f.course}:${f.kind}`, { email: f.email, ts: f.at, body: [`Feedback (${C(f.course)}): ${K}`, f.result && `Result: ${R[f.result] || f.result}`, f.rating && `${{ mock: "Confidence for real test", exam: "Mock vs real test", l2: "Lessons 1-2 helpful" }[f.kind] || "Rating"}: ${f.rating}/5`, f.text && `Their words: "${f.text}"`,
         f.consent_quote ? `May quote: YES (agreed ${String(f.consent_at || "").slice(0, 16).replace("T", " ")} UTC to: "${f.consent_text}")` : "May quote: NO", `Language: ${f.lang || "en"}`] });
     }
     for (const e of this.all("SELECT e.id, e.uid, e.course, e.granted, e.revoked, COALESCE(e.email, m.email) email FROM ents e LEFT JOIN members m ON m.uid = e.uid WHERE e.source LIKE 'place:%' AND e.granted >= ?", since))
