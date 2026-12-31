@@ -201,16 +201,16 @@ def hub(lang):
 
 
 # Runs before the card pictures start to turn: takes out films whose time is over or still to come, then, when the reader
-# gets near the cards, puts in the channel's newest films (our own API; seasonal titles are left out there). If the
+# gets near the cards, puts the channel's newest films in front of them (our own API; seasonal titles are left out there). If the
 # API does not answer, the films above stay.
 FILMS_JS = """<script>(function(){var t=Date.now(),one=function(r){if(!r.querySelector(".on")&&r.firstElementChild)r.firstElementChild.classList.add("on")};
 [].forEach.call(document.querySelectorAll(".rot [data-show-until]"),function(i){var r=i.parentNode;if(t<Date.parse(i.getAttribute("data-show-from"))||t>=Date.parse(i.getAttribute("data-show-until"))){r.removeChild(i);one(r)}});
 var w=document.querySelector(".eco");if(!w||!window.IntersectionObserver||!window.fetch)return;
 var o=new IntersectionObserver(function(s){if(!s.some(function(x){return x.isIntersecting}))return;o.disconnect();
 fetch("https://api.jaemispace.com/v1/videos",{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(d){[].forEach.call(w.querySelectorAll("a[href*='youtube.com/@']"),function(a){
-var r=a.querySelector(".rot"),k=a.getAttribute("href").split("/@")[1],v=(d&&d.videos||[]).filter(function(x){return x.channel===k&&!x.short}).slice(0,3);if(!r||v.length<2)return;
+var r=a.querySelector(".rot"),k=a.getAttribute("href").split("/@")[1],v=(d&&d.videos||[]).filter(function(x){return x.channel===k&&!x.short}).slice(0,3);if(!r||!v.length)return;
 var n=v.map(function(x){var i=new Image(640,360);i.alt=a.querySelector("b").textContent+": "+x.title;i.src=x.thumb;return i});
-Promise.all(n.map(function(i){return i.decode()})).then(function(){r.textContent="";n.forEach(function(i){r.appendChild(i)});one(r)}).catch(function(){})})}).catch(function(){})},{rootMargin:"600px"});o.observe(w)})()</script>"""
+Promise.all(n.map(function(i){return i.decode()})).then(function(){var old=[].slice.call(r.children,0,4-n.length);r.textContent="";n.concat(old).forEach(function(i,k){i.className=k?"":"on";r.appendChild(i)})}).catch(function(){})})}).catch(function(){})},{rootMargin:"600px"});o.observe(w)})()</script>"""
 
 
 def film_cards(h):

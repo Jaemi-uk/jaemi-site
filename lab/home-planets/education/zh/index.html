@@ -423,9 +423,9 @@ html:not([data-auth=in]) [data-acct=member]{display:none!important}html[data-aut
 var w=document.querySelector(".eco");if(!w||!window.IntersectionObserver||!window.fetch)return;
 var o=new IntersectionObserver(function(s){if(!s.some(function(x){return x.isIntersecting}))return;o.disconnect();
 fetch("https://api.jaemispace.com/v1/videos",{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(d){[].forEach.call(w.querySelectorAll("a[href*='youtube.com/@']"),function(a){
-var r=a.querySelector(".rot"),k=a.getAttribute("href").split("/@")[1],v=(d&&d.videos||[]).filter(function(x){return x.channel===k&&!x.short}).slice(0,3);if(!r||v.length<2)return;
+var r=a.querySelector(".rot"),k=a.getAttribute("href").split("/@")[1],v=(d&&d.videos||[]).filter(function(x){return x.channel===k&&!x.short}).slice(0,3);if(!r||!v.length)return;
 var n=v.map(function(x){var i=new Image(640,360);i.alt=a.querySelector("b").textContent+": "+x.title;i.src=x.thumb;return i});
-Promise.all(n.map(function(i){return i.decode()})).then(function(){r.textContent="";n.forEach(function(i){r.appendChild(i)});one(r)}).catch(function(){})})}).catch(function(){})},{rootMargin:"600px"});o.observe(w)})()</script>
+Promise.all(n.map(function(i){return i.decode()})).then(function(){var old=[].slice.call(r.children,0,4-n.length);r.textContent="";n.concat(old).forEach(function(i,k){i.className=k?"":"on";r.appendChild(i)})}).catch(function(){})})}).catch(function(){})},{rootMargin:"600px"});o.observe(w)})()</script>
 
 <footer class="ft"><div class="wrap">
  <div>
