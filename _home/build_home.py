@@ -329,7 +329,7 @@ def planet_promo(sp):
         kicker, badge, link, button, lead = w["pill"], w["pill"], w["link"], w["button"], lead
         c = next(c for c in courses.DATA["courses"] if c["id"] == p["course"])
         if courses.promoted(c):
-            price = f'<p class="offer-price" data-offer="{e(c["id"])}" data-when="open"><b>{e(c["offer"]["price"][1])}</b>{courses.left_badge(c, "en", "oleft")}</p>'
+            price = f'<p class="offer-price" data-offer="{e(c["id"])}" data-when="open"><b>{e(c["offer"]["price"][1])}</b></p>'
     bubble = f'<q>{e(p["bubble"])}</q>' if p.get("bubble") else ""
     where = ""
     if p.get("by_country"):

@@ -86,7 +86,6 @@ def offer_words(c, lang):
     return dict(
         title=both(o["title"][en], g["title"][en]), get=both(o["get"][en], g["get"][en]), button=both(o["button"][en], g["button"][en]),
         pill=both(o["pill"][en], c["tag"][en]),
-        left=f'<span {a} data-when="open"><span {a} data-left="{e(o["left"][en])}" data-one="{e(o["left_one"][en])}">{e(o["limited"][en])}</span></span>',
         link=f'href="{e(c["url"][lang] + o["to"])}" {a} data-gone-href="{e(c["url"][lang] + g["to"])}"')
 
 
@@ -98,12 +97,6 @@ def promoted(c):
     return o if (o.get("promote") or PREVIEW) and o.get("slide") else None
 
 
-def left_badge(c, lang, cls):
-    """Number of places really left. Empty until the live offer answers, and gone when the places are."""
-    o, en, a = c["offer"], lang == "en", f'data-offer="{e(c["id"])}"'
-    return f'<span class="{cls}" {a} data-when="open"><span {a} data-left="{e(o["left"][en])}" data-one="{e(o["left_one"][en])}">{e(o["limited"][en])}</span></span>'
-
-
 def offer_slide(c, lang):
     """The offer as one slide of the moving banner: the same style and size as the other slides."""
     o, en, w = promoted(c), lang == "en", offer_words(c, lang)
@@ -112,7 +105,7 @@ def offer_slide(c, lang):
   <span class="kick">{e(s["kick"][en])}</span>
   <p class="h1"><span {a} data-when="open">{s["title"][en]}</span><span {a} data-when="gone" hidden>{s["gone_title"][en]}</span></p>
   <p><b class="oprice" {a} data-when="open">{e(o["price"][en])}</b><span {a} data-when="open">{e(s["text"][en])}</span><span {a} data-when="gone" hidden>{e(g["get"][en])}</span></p>
-  <a class="cta" {w["link"]}>{w["button"]}<span aria-hidden="true">→</span></a>{left_badge(c, lang, "oleft")}
+  <a class="cta" {w["link"]}>{w["button"]}<span aria-hidden="true">→</span></a>
  </div><div class="art photo"><img src="{e(s["img"])}" alt="{e(s["alt"][en])}" width="960" height="720" fetchpriority="high"></div></div></div>
 
 ''')
@@ -161,9 +154,8 @@ CSS = """
 .top .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px 8px 12px;font:600 13px var(--body);color:var(--tink);text-decoration:none;white-space:nowrap}.top .back:hover{text-decoration:underline}.top .back:focus-visible{outline:3px solid #FFD400;outline-offset:3px}
 @media(max-width:430px){.top .back{font-size:12.5px;padding:8px 2px}}
 .hero .slides{display:grid;min-height:0}.hero .slide{position:relative;inset:auto;grid-area:1/1;min-width:0;display:grid}.hero .slide>.wrap{width:100%}.hero .art.photo{display:block}.art.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.hero p.h1{color:#fff}.oprice{display:block;margin:0 0 4px;color:#fff;font-size:18px}.slide .oleft{display:inline-block;margin-left:18px;font:700 15px var(--body);color:#FFD400}
-.oline{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;color:var(--navy);font-size:15px}.oline .oleft{color:#0B7A68;font-weight:700}
-@media(max-width:820px){.slide .oleft{display:block;margin:12px 0 0;text-align:center}}
+.hero p.h1{color:#fff}.oprice{display:block;margin:0 0 4px;color:#fff;font-size:18px}
+.oline{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;color:var(--navy);font-size:15px}
 @media(max-width:1000px){.gsec.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.course.row{grid-template-columns:200px 1fr;gap:12px 18px;align-items:start}.course.row .go{grid-column:2;justify-self:start}}
 @media(max-width:560px){.course.row{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.kv{aspect-ratio:16/10}.course.row .go{grid-column:1;justify-self:stretch}.gsec.sub{gap:10px}.gsec.sub a{flex-direction:column;gap:6px;padding:12px}.gsec.sub i{display:none}
@@ -181,7 +173,7 @@ def row(c, lang):
     if p:
         o, a = c["offer"], f'data-offer="{e(c["id"])}"'
         w["pill"] = f'<span {a} data-when="open">{e(p["hurry"][lang == "en"])}</span><span {a} data-when="gone" hidden>{two(c["tag"])}</span>'
-    line = f'<span class="oline" data-offer="{e(c["id"])}" data-when="open"><b>{e(p["price"][lang == "en"])}</b>{left_badge(c, lang, "oleft")}</span>' if p else ""
+    line = f'<span class="oline" data-offer="{e(c["id"])}" data-when="open"><b>{e(p["price"][lang == "en"])}</b></span>' if p else ""
     link = w["link"] if w else f'href="{e(c["url"][lang])}"'
     return (f'<li data-s="{e(c["subject"])}"><a class="course row" {link}><span class="kv"><img src="{e(c["img"])}" alt="{e(c["alt"][lang == "en"])}" width="960" height="720" loading="lazy" decoding="async"><q lang="en"{" class=up" if c.get("bubble_at") == "top" else ""}>{e(c["bubble"])}</q></span><span>'
             f'<span class="t">{two(c["name"])}<span class="pill{" new" if c.get("new") else ""}">{w["pill"] if w else two(c["tag"])}</span></span>'
