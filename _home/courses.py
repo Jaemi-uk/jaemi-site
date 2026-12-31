@@ -82,7 +82,7 @@ def offer_words(c, lang):
     both = lambda opened, gone: f'<span {a} data-when="open">{e(opened)}</span><span {a} data-when="gone" hidden>{e(gone)}</span>'
     return dict(
         title=both(o["title"][en], g["title"][en]), get=both(o["get"][en], g["get"][en]), button=both(o["button"][en], g["button"][en]),
-        pill=both(o["pill"][en], c["tag"][en]), why=f'<span {a} data-when="open">{e(o["why"][en])}</span>',
+        pill=both(o["pill"][en], c["tag"][en]),
         left=f'<span {a} data-when="open"><span {a} data-left="{e(o["left"][en])}" data-one="{e(o["left_one"][en])}">{e(o["limited"][en])}</span></span>',
         link=f'href="{e(c["url"][lang] + o["to"])}" {a} data-gone-href="{e(c["url"][lang] + g["to"])}"')
 
@@ -92,22 +92,8 @@ def offer_script():
     return f'<script src="/assets/course-offer.js?v={v}" defer></script>'
 
 
-def offer_band(cs, lang):
-    """The offer at the top of the Education home, seen without a click."""
-    for c in cs:
-        w = offer_words(c, lang)
-        if w:
-            return (f'<section class="oband" aria-label="{"免費名額" if lang == "zh" else "Free places"}"><div class="wrap"><div><h2>{w["title"]}</h2><p>{w["get"]}</p><p class="why">{w["why"]}</p></div>'
-                    f'<div class="oact"><a class="ob" {w["link"]}>{w["button"]}</a><b class="oleft">{w["left"]}</b></div></div></section>\n')
-    return ""
-
-
 CSS = """
-.oband{background:#FFD400;color:#0B1A4A}.oband .wrap{display:flex;gap:14px 32px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
-.oband h2{margin:0;font-size:clamp(21px,2.4vw,28px);line-height:1.2;color:#0B1A4A}.oband p{margin:4px 0 0;font-size:16px;font-weight:700;line-height:1.45;color:#0B1A4A}.oband .why{font-size:14.5px;font-weight:500}
-.oact{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}.ob{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:14px;background:#0B1A4A;color:#fff;font:800 17px var(--body);text-decoration:none}.ob:hover{background:#17307F}.ob:focus-visible{outline:3px solid #0B1A4A;outline-offset:3px}.oleft{font-size:14.5px}
 [data-offer][hidden]{display:none!important}
-@media(max-width:720px){.oband .wrap{flex-direction:column;align-items:stretch;gap:12px}}
 .cl{display:grid;gap:16px;margin:0;padding:0;list-style:none}.cl li[hidden]{display:none}
 .course.row{grid-template-columns:240px 1fr auto;gap:24px;padding:16px;border-color:var(--line);align-items:center;box-shadow:0 4px 16px rgba(11,26,74,.06)}
 .course.row:hover{border-color:var(--mint)}
@@ -125,12 +111,12 @@ CSS = """
 .gsec.sub{grid-template-columns:repeat(4,minmax(0,1fr))}.gsec.sub i{display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:3px}.gsec.sub b{font-size:16px}
 .top .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px 8px 12px;font:600 13px var(--body);color:var(--tink);text-decoration:none;white-space:nowrap}.top .back:hover{text-decoration:underline}.top .back:focus-visible{outline:3px solid #FFD400;outline-offset:3px}
 @media(max-width:430px){.top .back{font-size:12.5px;padding:8px 2px}}
-.hero.one .art.photo{display:block}.art.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.hero .slides{display:grid;min-height:0}.hero .slide{position:relative;inset:auto;grid-area:1/1;min-width:0;display:grid}.hero .slide>.wrap{width:100%}.hero .art.photo{display:block}.art.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 @media(max-width:1000px){.gsec.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.course.row{grid-template-columns:200px 1fr;gap:12px 18px;align-items:start}.course.row .go{grid-column:2;justify-self:start}}
 @media(max-width:560px){.course.row{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.kv{aspect-ratio:16/10}.course.row .go{grid-column:1;justify-self:stretch}.gsec.sub{gap:10px}.gsec.sub a{flex-direction:column;gap:6px;padding:12px}.gsec.sub i{display:none}
 .cl.many{gap:12px}.many .course.row{grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:start}.many .kv{aspect-ratio:1;grid-row:1/3}.many .kv q,.many .d{display:none}.many .t{font-size:18px}.many .can{font-size:14.5px;margin:4px 0 0}.many .course.row .go{grid-column:2;justify-self:start;padding:9px 16px;margin-top:6px}.course.row .go{min-width:0;max-width:100%;white-space:normal}}
-@media(max-width:820px){.hero.one .art.photo img{aspect-ratio:16/10;max-height:300px}}
+@media(max-width:820px){.hero .art.photo img{aspect-ratio:16/10;max-height:300px}}
 """
 
 JS = """<script>(function(){var l=document.getElementById("cl");if(!l)return;var r=[].slice.call(l.children),m=document.getElementById("cmore"),b=[].slice.call(document.querySelectorAll(".cf button")),all=false,s="";
@@ -180,9 +166,6 @@ def education_home(h, lang, courses=None):
     if h.count(beta) != 1:
         raise SystemExit("courses: header not found")
     h = h.replace(beta, beta + '<a class="back" href="/"><span aria-hidden="true">‹</span>&nbsp;Jaemi Space</a>\n')
-    band = offer_band(DATA["courses"] if courses is None else courses, lang)
-    if band:
-        if h.count("\n<main>\n") != 1:
-            raise SystemExit("courses: main not found")
-        h = h.replace("\n<main>\n", "\n<main>\n" + band).replace("</body>", offer_script() + "\n</body>", 1)
+    if any(c.get("offer") for c in (DATA["courses"] if courses is None else courses)):
+        h = h.replace("</body>", offer_script() + "\n</body>", 1)
     return h.replace("</style>", CSS + "</style>", 1)

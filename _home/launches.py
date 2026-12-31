@@ -168,16 +168,12 @@ def education_page(h, lang, ids):
     h = swap(h, "Step-by-step guides to AI, work skills, education and everyday tasks. Check the stated country and route for admissions, tests and qualifications. Free to read, no sign-up.",
              "Free to read, no sign-up. Check the stated country and route for admissions, tests and qualifications.")
     a = h.index(' <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 3"')
-    end = h.index('</div>\n<div class="ctrl">')
     cat = h[h.index('<svg class="bigcat"', a):]
     cat = cat[:cat.index("</svg>") + 6]
-    h = h[:a] + h[end:]
+    # The banner keeps its three moving slides (Jaemi 31 Dec 2026): never cut it to one still slide again.
     a = h.index('<div class="art"><div class="mcard"'); b = h.index("</div></div></div></div>", a) + len("</div></div></div></div>")
     b = h.index("\n", a)
     h = h[:a] + '<div class="art stage">' + cat + '<div class="bubble">' + two("你好，我係 Jamcat！", "Hi, I'm Jamcat!") + "</div></div></div></div>" + h[b:]
-    h = swap(h, '<section class="hero" aria-roledescription="carousel" aria-label="Highlights">', '<section class="hero one">')
-    h = swap(h, '<div class="slide on" role="group" aria-roledescription="slide" aria-label="1 / 3">', '<div class="slide on">')
-    h = swap(h, '<div class="ctrl">', '<div class="ctrl" hidden>')
     # course cards
     cards = ""
     for i in ids:

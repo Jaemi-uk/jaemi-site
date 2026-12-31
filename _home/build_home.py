@@ -325,7 +325,7 @@ def planet_promo(sp):
     w = p.get("offer")
     lead, link, button, badge = e(p["text"]), f'href="{e(p["href"])}"', e(p["button"]), e(p["badge"])
     if w:
-        kicker, badge, link, button, lead = w["pill"], w["pill"], w["link"], w["button"], lead + f' {w["why"]}'
+        kicker, badge, link, button, lead = w["pill"], w["pill"], w["link"], w["button"], lead
     bubble = f'<q>{e(p["bubble"])}</q>' if p.get("bubble") else ""
     where = ""
     if p.get("by_country"):
@@ -436,12 +436,8 @@ def tv_set():
 
 
 def cue():
-    """The first screen: a limited offer in full (free places), otherwise a small link that opens the planet with news."""
+    """A small link in the first screen to a planet with news: it only opens that planet, it is not a second promotion."""
     for i, p in PROMOS.items():
-        w = p and p.get("offer")
-        if w:
-            return (f'<div class="offer"><span class="offer-left">{w["left"]}</span><h2>{w["title"]}</h2><p>{w["get"]}</p>'
-                    f'<a class="btn offer-btn" {w["link"]}>{w["button"]}</a></div>')
         if p and p.get("cue"):
             return f'<a class="cue" href="#card-{e(i)}">{e(p["cue"])}<span aria-hidden="true"> ↓</span></a>'
     return ""

@@ -504,8 +504,4 @@ h1{font-size:clamp(2.3rem,5.6vw,4rem)}
 .where{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font:600 .85rem var(--body)}
 .where select{min-height:44px;max-width:11.5em;padding:4px 8px;border-radius:12px;border:1px solid var(--line2);background:#131B2C;color:var(--ink);font:600 .9rem var(--body)}
 .where select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.offer{margin-top:18px;max-width:520px;padding:18px 20px 20px;border-radius:20px;background:var(--yellow);color:#0B0F17}
-.offer h2{margin:8px 0 6px;font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.18;color:#0B0F17}.offer p{margin:0 0 14px;font-weight:600;line-height:1.45;color:#0B0F17}
-.offer-left{display:inline-block;padding:3px 11px;border-radius:999px;background:#0B0F17;color:var(--yellow);font:800 .85rem/1.4 var(--body)}.offer-left:has(>[hidden]){display:none}
-.offer-btn{background:#0B0F17;color:#fff}.offer-btn:hover{background:#26304A}.offer-btn:focus-visible{outline:3px solid #0B0F17;outline-offset:3px}
 [data-offer][hidden]{display:none!important}
