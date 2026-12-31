@@ -1,0 +1,202 @@
+{
+  "id": "lost-phone-lock-recovery-plan",
+  "category": "ai-and-tech",
+  "slug": "lost-phone-lock-recovery-plan",
+  "intent": "Lost or stolen phone in the UK: what to do first",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Phone gone? Lock it, call your network and bank, then report it, in that order. UK numbers, a call script and the mistakes that help thieves.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "lost-phone-lock-recovery-s1",
+      "title": "Protect your phone",
+      "url": "https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/",
+      "authority": "Police.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "lost-phone-lock-recovery-s2",
+      "title": "iCloud Find Devices",
+      "url": "https://www.icloud.com/find",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "lost-phone-lock-recovery-s3",
+      "title": "Find Hub",
+      "url": "https://www.android.com/find",
+      "authority": "Google",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "lost-phone-lock-recovery-s4",
+      "title": "159 Phone number",
+      "url": "https://stopscamsuk.org.uk/our-programmes/159-phone-number/",
+      "authority": "Stop Scams UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "lost-phone-lock-recovery-s5",
+      "title": "Find, secure or erase a lost Android device",
+      "url": "https://support.google.com/android/answer/6160491?hl=en-GB",
+      "authority": "Android Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "lost-phone-lock-recovery-s6",
+      "title": "How to find your lost iPhone or iPad",
+      "url": "https://support.apple.com/en-gb/101593",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "lost-phone-lock-recovery-s7",
+      "title": "Protect your personal data against theft",
+      "url": "https://support.google.com/android/answer/15146908?hl=en-GB",
+      "authority": "Android Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "lost-phone-lock-recovery-s8",
+      "title": "If your iPhone or iPad has been stolen",
+      "url": "https://support.apple.com/en-gb/120837",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "lost-phone-lock-recovery-s9",
+      "title": "Lost or stolen phone",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/mobile-phones/lost-or-stolen-phone",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "lost-phone-lock-recovery-s10",
+      "title": "About Stolen Device Protection for iPhone",
+      "url": "https://support.apple.com/en-gb/120340",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Lost or stolen phone in the UK: what to do first",
+      "description": "Phone gone? Lock it, call your network and bank, then report it, in that order. UK numbers, a call script and the mistakes that help thieves.",
+      "h1": "Lost or stolen phone in the UK: what to do first",
+      "lead": "Lock your phone first. On any other device, go to icloud.com/find for an iPhone or android.com/find for Android, and mark it as lost. Then call your network to block the SIM, call your bank, and change your email password. If it was stolen, report it to the police. Don't erase it yet.",
+      "body_html": "<h2>What to do in the first 15 minutes</h2><p>Borrow a phone, tablet or laptop. If you've just been robbed, get somewhere safe and <a href=\"https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/\">call 999</a> before anything else.</p><ol><li><strong>Lock it.</strong> For iPhone, go to <a href=\"https://www.icloud.com/find\">icloud.com/find</a>, pick the phone and choose Mark as Lost. For Android, go to <a href=\"https://www.android.com/find\">android.com/find</a>, pick the phone and choose Mark as lost.</li><li><strong>Call your network.</strong> Ask them to bar the SIM and block the handset.</li><li><strong>Call your bank.</strong> Use the number on your card or the bank's website. If you can't find it, <a href=\"https://stopscamsuk.org.uk/our-programmes/159-phone-number/\">159</a> connects to most UK banks.</li><li><strong>Change your email password.</strong> Whoever gets into your email can reset almost everything else.</li><li><strong>Report a theft.</strong> Use your police force's website, or call 101.</li></ol><p>If you think it's just down the sofa, play a sound first. Android phones <a href=\"https://support.google.com/android/answer/6160491?hl=en-GB\">ring at full volume for five minutes</a>, even on silent.</p><h2>I can't get the login code. How do I sign in?</h2><p>This is what trips most people up: the code goes to the phone you've lost.</p><ul><li><strong>iPhone:</strong> you <a href=\"https://support.apple.com/en-gb/101593\">don't need a verification code</a> for icloud.com/find. If it asks for one, choose the Find Devices button instead.</li><li><strong>Android with Remote Lock on:</strong> go to android.com/lock and enter your phone number. It <a href=\"https://support.google.com/android/answer/15146908?hl=en-GB\">only works if you turned Remote Lock on beforehand</a>.</li><li><strong>Android without it:</strong> use a friend's phone. In the Find Hub app, tap Sign in as guest. You may still need a second step, which is why <a href=\"/education/topics/ai-and-tech/google-backup-codes-recovery-drill/\">Google backup codes</a> are worth printing today.</li></ul><h2>Lost or stolen? It changes what you should do</h2><table><thead><tr><th></th><th>Probably lost</th><th>Probably stolen</th></tr></thead><tbody><tr><td>Message on the lock screen</td><td>Add a contact number, but not your own missing one</td><td><a href=\"https://support.apple.com/en-gb/120837\">Leave your contact details off</a>, as thieves use them for scams</td></tr><tr><td>It's on the map</td><td>Go and look, or ring the place</td><td>Don't go. Tell the police</td></tr><tr><td>Police</td><td>Usually no need</td><td>Yes. Have your IMEI number ready</td></tr><tr><td>Erase it</td><td>Wait</td><td>Once you've tried everything else</td></tr></tbody></table><p>A dot on the map is an estimate and can be old, so it doesn't prove who has your phone.</p><h2>Will I have to pay for calls the thief makes?</h2><p>You could, so ring the network quickly. Ofcom says that with Three, Virgin Mobile, Vodafone, EE or O2 you <a href=\"https://www.ofcom.org.uk/phones-and-broadband/mobile-phones/lost-or-stolen-phone\">should pay £100 at most</a> for use outside your allowance, if you report it within 24 hours. Miss that window with Vodafone but report within five days, and it's up to £500.</p><p>Example (fictional): a thief runs up £340 of calls on Dan's EE phone. Dan reports it after 6 hours, so he should pay no more than £100. The other £240 isn't his to pay. If he'd waited three days, he could have been asked for all £340.</p><p>When you get through, say this:</p><blockquote><p>My phone was [lost / stolen] at [time] on [date]. My number is [number].<br>Please bar the SIM and block the handset. The IMEI is [number].<br>Please confirm the time you've recorded this, and give me a reference.<br>How do I get a replacement SIM or eSIM with the same number, and will the old one stop working?</p></blockquote><p>The IMEI is on the box, and on Android you can <a href=\"https://support.google.com/android/answer/6160491?hl=en-GB\">find it in Find Hub</a>.</p><h2>Should I erase my phone remotely?</h2><p>Not first. Erasing can't be undone, and it changes what you can do next.</p><ul><li><strong>iPhone:</strong> on iOS 15 or later you can <a href=\"https://support.apple.com/en-gb/120837\">still find it after erasing</a>. But don't remove it from Find My. That switches off Activation Lock and makes it easy to resell.</li><li><strong>Android:</strong> after a factory reset it <a href=\"https://support.google.com/android/answer/6160491?hl=en-GB\">disappears from Find Hub</a>, and an SD card may not be wiped.</li><li><strong>Insured or a work phone:</strong> ask before you erase. With AppleCare+ with Theft and Loss, keep the phone in Find My until the claim is approved.</li></ul><p>If it's offline, an iPhone will start erasing when it next connects.</p><h2>Set this up today, while you've still got your phone</h2><ol class=\"checklist\"><li>Your phone shows up at icloud.com/find or android.com/find</li><li>iPhone: <a href=\"https://support.apple.com/en-gb/120340\">Stolen Device Protection</a> is on (Settings &gt; Face ID &amp; Passcode)</li><li>Android: <a href=\"https://support.google.com/android/answer/15146908?hl=en-GB\">Theft Detection Lock and Remote Lock</a> are on (Settings &gt; Google &gt; All services &gt; Theft protection)</li><li>You've dialled *#06# and written the IMEI on paper</li><li>Message previews are hidden on the lock screen</li><li>Your banking app has a different PIN from your phone</li><li>Your <a href=\"/education/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">photos are backed up</a></li><li>You can get into your email without this phone, using a <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">passkey or password manager</a> on another device</li></ol><p>Looking at the device list is enough of a test. Don't press Erase to practise.</p>",
+      "faqs": [
+        {
+          "q": "I got a text saying my iPhone has been found. Is it real?",
+          "a": "Treat it as a scam. Apple says it will never contact you to say your iPhone has been found. Don't tap the link or share your passcode. Go to icloud.com/find yourself. If money has already gone, follow our bank transfer scam steps.",
+          "a_html": "Treat it as a scam. Apple says it <a href=\"https://support.apple.com/en-gb/101593\">will never contact you</a> to say your iPhone has been found. Don't tap the link or share your passcode. Go to icloud.com/find yourself. If money has already gone, follow our <a href=\"/education/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">bank transfer scam steps</a>."
+        },
+        {
+          "q": "Can I track my phone if it's switched off?",
+          "a": "Sometimes. You may see the last known place, and some newer phones can still be found for a few hours after the battery dies. Mark it as lost anyway, and it'll lock when it's back online."
+        },
+        {
+          "q": "What if Find My was never turned on?",
+          "a": "Then you can't locate, lock or erase it from the web. Change your Apple Account password straight away, and call your network and your bank."
+        },
+        {
+          "q": "Does locking the phone protect my bank account?",
+          "a": "Not completely. Lost Mode on iPhone suspends cards in Apple Pay, but your bank still needs to know. Tell them your phone's gone, even if nothing's been taken."
+        },
+        {
+          "q": "Can I keep my phone number?",
+          "a": "Yes. Ofcom says you can ask for a replacement SIM with the same number, and it's usually free or cheap."
+        },
+        {
+          "q": "Should I go and get it if I can see where it is?",
+          "a": "Not if it's been stolen, or it's somewhere you don't recognise. Give the location to the police."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/google-backup-codes-recovery-drill/",
+          "label": "Google backup codes: get them and test them safely"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "Sent money to a scammer? How to get it back (UK)"
+        },
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "How to back up your photos before you upgrade your phone"
+        }
+      ]
+    },
+    "zh": {
+      "title": "唔見電話或者畀人偷咗點算？英國即刻要做嘅事",
+      "description": "電話唔見咗？跟次序鎖機、打畀電訊商同銀行，再報警。有英國電話號碼、英文對白、清除前要諗嘅嘢，仲有點樣避開假尋回短訊。",
+      "h1": "唔見電話或者畀人偷咗點算？英國即刻要做嘅事",
+      "lead": "第一步係鎖機。用另一部裝置，iPhone 去 icloud.com/find，Android 去 android.com/find，將手機標示為遺失。跟住打畀電訊商停 SIM 卡、打畀銀行，再改電郵密碼。如果係畀人偷，就報警。暫時唔好遙距清除部機住，因為清除咗就返唔到轉頭。",
+      "body_html": "<h2>頭 15 分鐘要做咩？</h2><p>問人借部手機、平板或者電腦。如果啱啱先畀人搶，去到安全地方，第一時間<a href=\"https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/\">打 999</a>。</p><ol><li><strong>鎖機。</strong> iPhone 去 <a href=\"https://www.icloud.com/find\">icloud.com/find</a>，揀部機，撳 Mark as Lost（標示為遺失）。Android 去 <a href=\"https://www.android.com/find\">android.com/find</a>，揀部機，撳 Mark as lost。</li><li><strong>打畀電訊商。</strong> 叫佢停用 SIM 卡，同埋封鎖部手機。</li><li><strong>打畀銀行。</strong> 打銀行卡背面或者銀行網站嘅電話。搵唔到嘅話，打 <a href=\"https://stopscamsuk.org.uk/our-programmes/159-phone-number/\">159</a> 可以接駁到大部分英國銀行。</li><li><strong>改電郵密碼。</strong> 人哋入到你電郵，就差唔多可以重設你所有其他帳戶。</li><li><strong>畀人偷就報警。</strong> 用當地警隊網站，或者打 101。</li></ol><p>如果覺得只係跌咗入梳化罅，可以先叫部機響。Android 會<a href=\"https://support.google.com/android/answer/6160491?hl=en-GB\">用最大聲響足五分鐘</a>，較咗靜音都一樣會響。</p><h2>收唔到驗證碼，點樣登入？</h2><p>最多人就係卡喺呢度：驗證碼正正傳咗去唔見咗嗰部機。</p><ul><li><strong>iPhone：</strong>入 icloud.com/find <a href=\"https://support.apple.com/en-gb/101593\">唔使驗證碼</a>。如果彈出嚟問你攞，就改為撳 Find Devices 掣。</li><li><strong>Android 開咗 Remote Lock（遙距鎖定）：</strong>去 android.com/lock 輸入電話號碼。不過要<a href=\"https://support.google.com/android/answer/15146908?hl=en-GB\">事先開咗呢個功能先用到</a>。</li><li><strong>Android 冇開：</strong>借朋友部手機，喺 Find Hub App 撳 Sign in as guest（以訪客身分登入）。你可能仍然要做第二重驗證，所以今日就值得印定 <a href=\"/education/zh/topics/ai-and-tech/google-backup-codes-recovery-drill/\">Google 備用碼</a>。</li></ul><h2>自己唔見定畀人偷？做法唔同</h2><table><thead><tr><th></th><th>多數係自己唔見咗</th><th>多數係畀人偷咗</th></tr></thead><tbody><tr><td>鎖機畫面留言</td><td>留個聯絡電話，但唔好留唔見咗嗰個號碼</td><td><a href=\"https://support.apple.com/en-gb/120837\">唔好留聯絡資料</a>，賊人會用嚟呃你</td></tr><tr><td>地圖見到部機</td><td>去搵，或者打電話去嗰度問</td><td>唔好自己去，話畀警察知</td></tr><tr><td>報警</td><td>通常唔使</td><td>要，準備好 IMEI 號碼</td></tr><tr><td>遙距清除</td><td>等等先</td><td>試晒其他方法先做</td></tr></tbody></table><p>地圖上面嗰點只係估計，仲可能係舊位置，證明唔到部機喺邊個手上。</p><h2>個賊打嘅電話，要唔要我畀錢？</h2><p>有可能要，所以要快啲打畀電訊商。Ofcom（英國通訊監管機構）話，用 Three、Virgin Mobile、Vodafone、EE 或者 O2，只要喺 24 小時內報失，月費計劃以外嘅用量<a href=\"https://www.ofcom.org.uk/phones-and-broadband/mobile-phones/lost-or-stolen-phone\">最多應該只需要畀 £100</a>。Vodafone 客戶過咗 24 小時但喺五日內報失，上限係 £500。</p><p>例子（虛構）：賊人用 Dan 部 EE 手機打咗 £340 電話。Dan 6 個鐘後報失，所以最多應該畀 £100，其餘 £240 唔使佢負責。如果等到三日後先報，就可能要畀足 £340。</p><p>打通之後，可以照讀呢段英文：</p><blockquote><p>My phone was [lost / stolen] at [time] on [date]. My number is [number].<br>Please bar the SIM and block the handset. The IMEI is [number].<br>Please confirm the time you've recorded this, and give me a reference.<br>How do I get a replacement SIM or eSIM with the same number, and will the old one stop working?</p></blockquote><p>意思係：講明幾時唔見或者被偷，叫佢停 SIM 同封機，問佢記錄咗幾點同攞個參考編號，再問點樣補領同一個號碼嘅 SIM／eSIM，同埋舊卡會唔會停用。</p><p>IMEI 印喺包裝盒上面，Android 亦可以<a href=\"https://support.google.com/android/answer/6160491?hl=en-GB\">喺 Find Hub 搵到</a>。</p><h2>應唔應該遙距清除部手機？</h2><p>唔好一開始就做。清除咗係返唔到轉頭，仲會影響你之後可以做嘅嘢。</p><ul><li><strong>iPhone：</strong>iOS 15 或以上，清除之後<a href=\"https://support.apple.com/en-gb/120837\">仍然可以搵到位置</a>。但唔好將部機由 Find My（尋找）移除，因為咁樣會熄咗 Activation Lock（啟用鎖定），賊人就好易轉賣。</li><li><strong>Android：</strong>恢復原廠設定之後，部機會<a href=\"https://support.google.com/android/answer/6160491?hl=en-GB\">喺 Find Hub 消失</a>，而 SD 卡未必會清到。</li><li><strong>有保險或者係公司機：</strong>清除之前問咗先。買咗 AppleCare+ with Theft and Loss 嘅話，索償批咗之前，部機要留喺 Find My。</li></ul><p>如果 iPhone 冇上網，佢下次連線嗰陣先會開始清除。</p><h2>趁部機仲喺手，今日就設定好</h2><ol class=\"checklist\"><li>喺 icloud.com/find 或者 android.com/find 見到自己部機</li><li>iPhone：開咗 <a href=\"https://support.apple.com/en-gb/120340\">Stolen Device Protection</a>（被盜裝置保護；設定 &gt; Face ID 與密碼）</li><li>Android：開咗 <a href=\"https://support.google.com/android/answer/15146908?hl=en-GB\">Theft Detection Lock 同 Remote Lock</a>（設定 &gt; Google &gt; 所有服務 &gt; 防盜保護）</li><li>打過 *#06#，將 IMEI 抄喺紙上</li><li>鎖機畫面唔會顯示訊息內容</li><li>銀行 App 嘅 PIN 同手機嘅唔同</li><li><a href=\"/education/zh/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">相片已經備份</a></li><li>冇咗呢部機都入到電郵，例如喺另一部裝置用 <a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">passkey 或者密碼管理器</a></li></ol><p>睇到裝置列表就已經係測試，唔好為咗練習而撳清除。</p>",
+      "faqs": [
+        {
+          "q": "收到短訊話搵返部 iPhone，係咪真？",
+          "a": "當係騙案處理。Apple 講明永遠唔會聯絡你話搵返部 iPhone。唔好撳條連結，亦唔好講密碼，自己去 icloud.com/find 睇。如果已經過咗數，跟轉帳被騙追回步驟做。",
+          "a_html": "當係騙案處理。Apple 講明<a href=\"https://support.apple.com/en-gb/101593\">永遠唔會聯絡你</a>話搵返部 iPhone。唔好撳條連結，亦唔好講密碼，自己去 icloud.com/find 睇。如果已經過咗數，跟<a href=\"/education/zh/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">轉帳被騙追回步驟</a>做。"
+        },
+        {
+          "q": "部機熄咗仲搵唔搵到？",
+          "a": "有時得。你可能會見到最後位置，而部分新款手機冇電之後幾個鐘內都仲搵到。無論點都標示為遺失，佢一上返網就會鎖。"
+        },
+        {
+          "q": "如果一直冇開過 Find My 呢？",
+          "a": "咁就冇辦法喺網上搵、鎖或者清除部機。即刻改 Apple 帳戶密碼，再打畀電訊商同銀行。"
+        },
+        {
+          "q": "鎖咗部機，銀行戶口係咪就安全？",
+          "a": "唔係百分百。iPhone 嘅遺失模式會暫停 Apple Pay 入面嘅卡，但銀行都要知道。就算未有損失，都要通知銀行部機唔見咗。"
+        },
+        {
+          "q": "可唔可以保留原本個電話號碼？",
+          "a": "可以。Ofcom 話你可以要求補領同一個號碼嘅 SIM 卡，通常免費或者好平。"
+        },
+        {
+          "q": "我見到部機喺邊，應唔應該自己去攞？",
+          "a": "如果係畀人偷，或者嗰度係你唔認識嘅地方，就唔好去。將位置話畀警察知。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/google-backup-codes-recovery-drill/",
+          "label": "Google 備用碼點樣攞？安全試一次，唔怕鎖死帳戶"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "過數畀騙徒點算？英國銀行轉帳追回步驟"
+        },
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "換手機前點樣備份相片？iCloud 同 Google 相簿檢查步驟"
+        }
+      ]
+    }
+  }
+}

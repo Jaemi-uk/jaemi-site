@@ -1,0 +1,183 @@
+{
+  "id": "road-collision-what-to-do-exchange-details",
+  "category": "driving",
+  "slug": "road-collision-what-to-do-exchange-details",
+  "intent": "Car accident: what to do and who to tell in the UK",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Stop, check for injuries, swap the right details, then tell police and your insurer on time. With a note template, phone scripts and the 24-hour rule.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "road-collision-what-to-d-s1",
+      "title": "The Highway Code: Breakdowns and incidents (275 to 287)",
+      "url": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "road-collision-what-to-d-s2",
+      "title": "Contact us",
+      "url": "https://www.police.uk/pu/contact-the-police/report-a-crime-incident/",
+      "authority": "Police.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "road-collision-what-to-d-s3",
+      "title": "What to do during and after a vehicle accident",
+      "url": "https://www.mib.org.uk/learn-about-insurance/what-to-do-after-an-accident/",
+      "authority": "MIB",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "road-collision-what-to-d-s4",
+      "title": "Breakdowns and incidents (274 to 287)",
+      "url": "https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "road-collision-what-to-d-s5",
+      "title": "Endorsement codes and penalty points",
+      "url": "https://www.gov.uk/penalty-points-endorsements/endorsement-codes-and-penalty-points",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "road-collision-what-to-d-s6",
+      "title": "Vehicle insurance: If you're in an accident",
+      "url": "https://www.gov.uk/vehicle-insurance/if-youre-in-an-accident",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "road-collision-what-to-d-s7",
+      "title": "Compensation for victims of uninsured or hit and run drivers",
+      "url": "https://www.gov.uk/compensation-victim-uninsured-driver",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Car accident: what to do and who to tell in the UK",
+      "description": "Stop, check for injuries, swap the right details, then tell police and your insurer on time. With a note template, phone scripts and the 24-hour rule.",
+      "h1": "Car accident: what to do and who to tell in the UK",
+      "lead": "Stop somewhere safe, put your hazard lights on and check whether anyone's hurt. Call 999 if there's an injury, danger or a blocked road. Swap names, addresses and registration numbers, and take photos if it's safe. If you couldn't swap details, tell the police. Then tell your insurer, even if you won't claim.",
+      "body_html": "<h2>What to do straight after a crash</h2><ol><li>Stop. If someone else is hurt, or their car, property or animal is damaged, <a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">you must stop</a>. Driving off is an offence, even after a small scrape.</li><li>Put your hazard lights on and turn the engine off. Ask others to do the same, and not to smoke.</li><li>Check yourself, your passengers and everyone else.</li><li>Call 999 if <a href=\"https://www.police.uk/pu/contact-the-police/report-a-crime-incident/\">life is at risk or the road is blocked</a>.</li><li>Move people who aren't hurt well away from traffic. Don't move an injured person unless they're in immediate danger, and leave a motorcyclist's helmet on.</li><li>Swap details, then take photos.</li></ol><p><strong>On a motorway</strong>, get out on the side away from traffic and wait behind the barrier if you can. If you can't get out safely, keep your seat belt and hazard lights on and call 999. Never put a warning triangle on a motorway. Our <a href=\"/education/topics/driving/motorway-breakdown-what-to-do/\">motorway breakdown steps</a> show where to stand.</p><h2>What details do you have to exchange?</h2><p>The law asks for less than most people think. Give these to anyone with a good reason to ask, such as the other driver:</p><ul><li>your name and address</li><li>the car's registration number</li><li>the owner's name and address, if it isn't your car</li></ul><p>If someone's injured, you should also show your insurance certificate. It's useful to swap phone numbers and insurer names too.</p><p>You don't need to hand over your passport, bank card or a photo of your driving licence. <a href=\"https://www.mib.org.uk/learn-about-insurance/what-to-do-after-an-accident/\">MIB's accident advice</a> is not to admit fault or guess the cause at the scene. You can still be kind: \"Are you OK?\" isn't an admission.</p><p>Nervous about what to say? Read this out:</p><blockquote><p>Is anyone hurt? Let's swap details. Could I have your name, address and registration number, please? Is the car yours? Who are you insured with?</p></blockquote><h2>Do you have to report a car accident to the police?</h2><p>Not always. If nobody's hurt and everyone swapped details, you usually don't have to. You do in these cases, and Northern Ireland is stricter on time.</p><table><thead><tr><th>What happened</th><th>England, Scotland, Wales</th><th>Northern Ireland</th></tr></thead><tbody><tr><td>You didn't give your name and address at the scene</td><td>As soon as you reasonably can, <a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">within 24 hours at the latest</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287\">Immediately</a></td></tr><tr><td>Someone else was hurt and you didn't show your insurance certificate</td><td>Report within 24 hours, then show the certificate within 7 days</td><td>Report immediately, then show it as soon as you reasonably can</td></tr></tbody></table><p>The 24 hours is a limit, not a waiting period. In Great Britain, failing to stop, or to give details or report, can bring <a href=\"https://www.gov.uk/penalty-points-endorsements/endorsement-codes-and-penalty-points\">5 to 10 penalty points</a>.</p><p>You should also tell the police if the other driver <a href=\"https://www.gov.uk/vehicle-insurance/if-youre-in-an-accident\">isn't insured</a>. If they drive away, note the registration and don't chase them.</p><p>For anything that isn't an emergency, call 101 or use your <a href=\"https://www.police.uk/pu/contact-the-police/report-a-crime-incident/\">local force's online form</a>. If English is hard for you on the phone, say your language and they can bring in an interpreter.</p><h2>What should you photograph and write down?</h2><p>Only do this once everyone's safe. Copy this into your phone's notes now, so it's ready:</p><blockquote><p>Date and time:<br>Road, junction or car park, and direction:<br>Other car: registration, make, colour:<br>Other driver: name, address, phone, insurer:<br>Owner, if different:<br>Anyone hurt:<br>Damage to each car:<br>Weather and light:<br>Witness name and number (if they agree):<br>999 or police reference:<br>Insurer reference:</p></blockquote><p>Take wide shots of both cars and the road layout, then close-ups of the damage. Get signs and road markings in too. Save the dashcam clip before it's recorded over.</p><p>Write what you saw, not who was to blame. \"Scratch on my front left door\" helps. \"He was reckless\" doesn't.</p><h2>When to tell your insurance company</h2><p>Tell them as soon as you can, <a href=\"https://www.gov.uk/vehicle-insurance/if-youre-in-an-accident\">even if you don't plan to claim</a>. Your policy may set its own deadline. Use the number on your policy, not one from a stranger who rings you or turns up offering a tow.</p><blockquote><p>I've been in an accident and I need to report it. I haven't decided whether to claim. My policy number is [number]. It happened on [date] at [place]. The other car's registration is [number].</p></blockquote><p>Before you agree to a repair or a hire car, ask what your excess is, who pays, and whether you must use their garage. Our guide to <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">no-claims and excess</a> explains how a claim can affect your price. Driving a rental? Ring the hire company as well, and check your <a href=\"/education/topics/driving/uk-hire-car-check-deposit-damage/\">hire car excess</a>.</p><h2>What if you hit a parked car and nobody's there?</h2><p>You still have to stop, and you still have to give your details or report it. A note under the wiper is polite, but it can blow away, so don't rely on it.</p><p><strong>Example (fictional):</strong> At 3pm on Saturday, Omar scrapes a parked car at a supermarket in Leeds. He asks customer services to call for the owner, but nobody comes. He leaves a note with his name, address and registration. He reports it to the police that evening, well before the 3pm Sunday limit, and saves the reference. Then he tells his insurer. In Belfast, he'd have to report it immediately.</p><ol class=\"checklist\"><li>Everyone checked, 999 called if needed</li><li>Details swapped, or police told</li><li>Photos and dashcam clip saved</li><li>Insurer told</li><li>All reference numbers kept together</li></ol>",
+      "faqs": [
+        {
+          "q": "What if there's no damage to my car?",
+          "a": "What counts is the other person, vehicle, animal or property. Stop, look properly and swap details, because damage isn't always obvious."
+        },
+        {
+          "q": "Can I report the accident when I get home?",
+          "a": "In Great Britain, yes, if you do it as soon as you reasonably can and within 24 hours. In Northern Ireland you must report immediately when the rule applies."
+        },
+        {
+          "q": "Do I have to tell my insurer if we agree to pay privately?",
+          "a": "Yes. GOV.UK says you must report the accident even if you're not planning to claim."
+        },
+        {
+          "q": "What if the other driver has no insurance or drives off?",
+          "a": "Tell the police and your insurer. You may be able to claim through the Motor Insurers' Bureau for injury or damage, but it isn't automatic.",
+          "a_html": "Tell the police and your insurer. You may be able to <a href=\"https://www.gov.uk/compensation-victim-uninsured-driver\">claim through the Motor Insurers' Bureau</a> for injury or damage, but it isn't automatic."
+        },
+        {
+          "q": "What if I feel fine but hurt the next day?",
+          "a": "See a GP or go to a minor injuries unit, and update your insurer. Adrenaline can hide an injury at first."
+        },
+        {
+          "q": "What if I hit a pothole, not a car?",
+          "a": "That's a different process, because you may be able to claim from whoever looks after the road. See our pothole damage guide.",
+          "a_html": "That's a different process, because you may be able to claim from whoever looks after the road. See our <a href=\"/education/topics/driving/pothole-vehicle-damage-report-claim-uk/\">pothole damage guide</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        },
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "Broken down on the motorway? What to do, step by step"
+        },
+        {
+          "path": "topics/driving/uk-hire-car-check-deposit-damage/",
+          "label": "Hire car deposit, excess and damage checks (UK)"
+        },
+        {
+          "path": "topics/driving/pothole-vehicle-damage-report-claim-uk/",
+          "label": "Pothole damage claim: who pays and how to claim"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國撞車點算？交換資料、報警同通知保險",
+      "description": "撞車後先停車睇有冇人受傷，再交換法例要求嘅資料。一次講清幾時要報警、24 小時限期、點通知保險公司，仲有現場紀錄表同英文講稿。",
+      "h1": "英國撞車點算？交換資料、報警同通知保險",
+      "lead": "撞車後先喺安全位置停低，開死火燈，睇有冇人受傷。有人傷、有危險或者條路塞死咗，就打 999。之後交換姓名、地址同車牌號碼，安全嘅話影相。交換唔到資料就要報警。最後通知保險公司，就算唔打算索償都要講。",
+      "body_html": "<h2>撞車後即刻要做咩？</h2><ol><li>停車。只要令其他人受傷，或者整壞人哋嘅車、財物或者動物，<a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">法例規定一定要停低</a>。就算係小小刮花，走咗去都係犯法。</li><li>開死火燈，熄匙。叫其他人都熄匙，唔好食煙。</li><li>睇吓自己、乘客同其他人有冇事。</li><li><a href=\"https://www.police.uk/pu/contact-the-police/report-a-crime-incident/\">有生命危險或者條路塞死咗</a>，就打 999。</li><li>帶冇受傷嘅人遠離車流。傷者除非有即時危險，否則唔好搬動；電單車司機嘅頭盔唔好除。</li><li>交換資料，之後先影相。</li></ol><p><strong>喺高速公路</strong>，由遠離車流嗰邊落車，可以嘅話企喺防撞欄後面等。如果落車唔安全，就扣好安全帶、開住死火燈，打 999。高速公路絕對唔好放三角牌。應該企邊度，睇<a href=\"/education/zh/topics/driving/motorway-breakdown-what-to-do/\">高速公路死火步驟</a>。</p><h2>一定要交換邊啲資料？</h2><p>法例要求其實冇大家諗得咁多。有合理理由問你嘅人，例如對方司機，你就要畀：</p><ul><li>你嘅姓名同地址</li><li>架車嘅車牌號碼</li><li>如果架車唔係你嘅，車主嘅姓名同地址</li></ul><p>有人受傷嘅話，仲應該出示保險證明書（insurance certificate）。順便交換電話同保險公司名，之後會方便好多。</p><p>護照、銀行卡同駕駛執照相都唔使畀。<a href=\"https://www.mib.org.uk/learn-about-insurance/what-to-do-after-an-accident/\">MIB 嘅意外建議</a>係唔好喺現場認錯，亦唔好估原因。關心人就冇問題，問句「你有冇事」唔等於認錯。</p><p>驚唔識講？照讀呢段，內容係問有冇人受傷、交換姓名地址同車牌、架車係咪佢嘅、買邊間保險：</p><blockquote><p>Is anyone hurt? Let's swap details. Could I have your name, address and registration number, please? Is the car yours? Who are you insured with?</p></blockquote><h2>撞車係咪一定要報警？</h2><p>唔一定。冇人受傷，大家又交換咗資料，通常唔使報。以下情況就一定要，而北愛爾蘭嘅時限更加緊。</p><table><thead><tr><th>情況</th><th>英格蘭、蘇格蘭、威爾斯</th><th>北愛爾蘭</th></tr></thead><tbody><tr><td>喺現場冇畀到自己姓名地址</td><td>盡快報，<a href=\"https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287\">最遲 24 小時內</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/breakdowns-and-incidents-274-287\">即刻報</a></td></tr><tr><td>有其他人受傷，而你冇出示保險證明書</td><td>24 小時內報，7 日內畀警方睇證明書</td><td>即刻報，之後盡快畀警方睇證明書</td></tr></tbody></table><p>24 小時係最後限期，唔係叫你等。喺大不列顛，撞車後唔停低，或者冇畀資料又冇報警，可以<a href=\"https://www.gov.uk/penalty-points-endorsements/endorsement-codes-and-penalty-points\">扣 5 至 10 分</a>。</p><p>對方<a href=\"https://www.gov.uk/vehicle-insurance/if-youre-in-an-accident\">冇保險</a>，你都應該通知警方。佢走咗去，就記低車牌，唔好追。</p><p>唔緊急嘅話，打 101 或者用<a href=\"https://www.police.uk/pu/contact-the-police/report-a-crime-incident/\">當區警方嘅網上表格</a>。講電話英文唔夠用，就講出你講咩語言，警方可以搵傳譯員。</p><h2>應該影啲咩、記低啲咩？</h2><p>大家安全咗先好做。而家就將呢個表抄入電話，到時直接填。入面有日期、地點、對方車同司機、車主、傷者、損毀、天氣、證人同各個編號：</p><blockquote><p>Date and time:<br>Road, junction or car park, and direction:<br>Other car: registration, make, colour:<br>Other driver: name, address, phone, insurer:<br>Owner, if different:<br>Anyone hurt:<br>Damage to each car:<br>Weather and light:<br>Witness name and number (if they agree):<br>999 or police reference:<br>Insurer reference:</p></blockquote><p>先遠影兩架車同路面情況，再近影損毀位置，路牌同地面標記都要影埋。車 cam 片要快手儲存，唔好等佢自動洗咗。</p><p>寫你見到嘅事實，唔好寫邊個錯。「我架車左前門有花痕」有用，「佢揸車好魯莽」就冇用。</p><h2>幾時要通知保險公司？</h2><p>越快越好，<a href=\"https://www.gov.uk/vehicle-insurance/if-youre-in-an-accident\">就算唔打算索償都要講</a>。保單可能有自己嘅限期。打保單上面嘅電話，唔好信突然打嚟或者走埋嚟話幫你拖車嘅陌生人。下面段英文係話你要報告意外、未決定索唔索償，再畀保單號碼、日期、地點同對方車牌：</p><blockquote><p>I've been in an accident and I need to report it. I haven't decided whether to claim. My policy number is [number]. It happened on [date] at [place]. The other car's registration is [number].</p></blockquote><p>答應整車或者租代用車之前，先問清楚自負額（excess）幾多、邊個畀錢、係咪一定要用佢哋指定車房。索償點影響保費，可以睇<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">無索償同自負額指南</a>。揸緊租車？仲要打畀租車公司，睇清楚<a href=\"/education/zh/topics/driving/uk-hire-car-check-deposit-damage/\">租車自負額</a>。</p><h2>撞到泊定嘅車，車主唔喺度點算？</h2><p>一樣要停低，亦一樣要留資料或者報警。喺水撥夾張紙係有禮貌，但紙會畀風吹走，唔好淨係靠佢。</p><p><strong>例子（虛構）：</strong> 星期六下晝 3 點，Omar 喺 Leeds 一間超市刮花咗架泊定嘅車。佢叫客戶服務部廣播搵車主，但冇人嚟。佢留低姓名、地址同車牌，當晚就報警，早過星期日下晝 3 點嘅限期，仲儲存咗編號，之後通知保險公司。如果喺 Belfast，佢就要即刻報警。</p><ol class=\"checklist\"><li>睇過所有人，有需要已經打 999</li><li>交換咗資料，或者已經報警</li><li>相同車 cam 片已經儲存</li><li>已經通知保險公司</li><li>所有編號放埋一齊</li></ol>",
+      "faqs": [
+        {
+          "q": "我架車冇花冇爛，使唔使停？",
+          "a": "要睇嘅係其他人、車、動物或者財物有冇事。停低睇清楚，交換資料，因為有啲損毀唔係一眼睇到。"
+        },
+        {
+          "q": "返到屋企先報警得唔得？",
+          "a": "喺大不列顛可以，但要盡快，最遲 24 小時內。喺北愛爾蘭，適用嘅情況就要即刻報。"
+        },
+        {
+          "q": "大家講好私下賠錢，仲使唔使通知保險公司？",
+          "a": "要。GOV.UK 講明，就算唔打算索償，都一定要報告意外。"
+        },
+        {
+          "q": "對方冇保險或者走咗去點算？",
+          "a": "通知警方同保險公司。受傷或者財物有損失，可能可以經 Motor Insurers' Bureau（MIB）索償，但唔係自動有得賠。",
+          "a_html": "通知警方同保險公司。受傷或者財物有損失，可能可以<a href=\"https://www.gov.uk/compensation-victim-uninsured-driver\">經 Motor Insurers' Bureau（MIB）索償</a>，但唔係自動有得賠。"
+        },
+        {
+          "q": "當時冇事，第二日先痛點算？",
+          "a": "去睇 GP 或者 minor injuries unit（輕傷診所），再通知返保險公司。腎上腺素會令你一開始唔覺痛。"
+        },
+        {
+          "q": "如果唔係撞車，係撞到路氹呢？",
+          "a": "程序唔同，你可能可以向負責條路嘅機構索償。睇路氹損毀索償指南。",
+          "a_html": "程序唔同，你可能可以向負責條路嘅機構索償。睇<a href=\"/education/zh/topics/driving/pothole-vehicle-damage-report-claim-uk/\">路氹損毀索償指南</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        },
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "高速公路死火點算？先保命再叫拖車"
+        },
+        {
+          "path": "topics/driving/uk-hire-car-check-deposit-damage/",
+          "label": "英國租車按金、自負額同驗車清單"
+        },
+        {
+          "path": "topics/driving/pothole-vehicle-damage-report-claim-uk/",
+          "label": "車撞到路氹整壞咗：點樣向 council 索償"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "google-backup-codes-recovery-drill",
+  "category": "ai-and-tech",
+  "slug": "google-backup-codes-recovery-drill",
+  "intent": "Google backup codes: get them and test them safely",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Lose your phone and you could lose your Gmail too. Print 10 Google backup codes, store them well and try a five-minute drill that can't lock you out.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "google-backup-codes-reco-s1",
+      "title": "Fix common issues with 2-Step Verification",
+      "url": "https://support.google.com/accounts/answer/185834?hl=en-GB",
+      "authority": "Google Account Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "google-backup-codes-reco-s2",
+      "title": "Sign in with backup codes",
+      "url": "https://support.google.com/accounts/answer/1187538?hl=en-GB",
+      "authority": "Google Account Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Google backup codes: get them and test them safely",
+      "description": "Lose your phone and you could lose your Gmail too. Print 10 Google backup codes, store them well and try a five-minute drill that can't lock you out.",
+      "h1": "Google backup codes: get them and test them safely",
+      "lead": "Google backup codes let you finish signing in when your phone is lost, broken or has no signal. Go to your Google Account, open Security & sign-in, then 2-Step Verification, then Backup codes. You get 10 codes and each works once. Print them, keep them away from your phone, and test one while you're still signed in.",
+      "body_html": "<h2>What are Google backup codes for?</h2><p>With 2-Step Verification on, your password is only the first step. Google then asks for something else, often a tap on your phone. No phone, no second step.</p><p>A backup code is a spare second step. It doesn't replace your password, so someone who finds the paper can't get in with the code alone. But together with your password it opens your account, so treat it like a door key.</p><p>Without any spare, you're left with account recovery. Google says that extra proof <a href=\"https://support.google.com/accounts/answer/185834?hl=en-GB\">can take 3 to 5 business days</a>. That's a long time without email.</p><h2>How to get your Google backup codes</h2><p>Use a phone or computer where you're already signed in.</p><ol><li>Go to myaccount.google.com and click <strong>Security &amp; sign-in</strong>.</li><li>Under \"How you sign in to Google\", click <strong>2-Step Verification</strong>. You may have to sign in again.</li><li>Under <strong>Backup codes</strong>, click <strong>Continue</strong>.</li><li>Click <strong>Get backup codes</strong>. You'll see 10 codes of 8 digits.</li><li>Click <strong>Print codes</strong>, or copy them neatly by hand.</li></ol><p>These are <a href=\"https://support.google.com/accounts/answer/1187538?hl=en-GB\">Google's own steps</a>. If you don't see backup codes, check that 2-Step Verification is on. People in Google's Advanced Protection Program can't download them. On a work or school account, ask your IT team.</p><h2>Where should I keep them?</h2><table><thead><tr><th>Place</th><th>If your phone is stolen</th><th>Verdict</th></tr></thead><tbody><tr><td>Paper at home, with your passport</td><td>You can still get it</td><td>Best for most people</td></tr><tr><td>Sealed envelope with someone you trust</td><td>You can still get it</td><td>Good second copy</td></tr><tr><td>Password manager you can open on another device</td><td>Works if you can sign in without the phone</td><td>Good, but check that first</td></tr><tr><td>Screenshot on the same phone</td><td>Gone with the phone</td><td>Don't</td></tr><tr><td>Email to yourself in Gmail</td><td>Locked inside the account</td><td>Don't</td></tr></tbody></table><p>If you clicked Download, there's now a file called something like <code>Backup-codes-username.txt</code> on that computer. Move it somewhere safe or delete it once you've printed it, especially on a shared computer. No printer set up on that computer? You can <a href=\"/education/topics/ai-and-tech/print-pdf-from-phone-home-printer/\">print from your phone</a>.</p><h2>The five-minute drill</h2><p>Do this on a computer, at home, when you're not in a hurry. It uses one code and leaves nine.</p><ol><li>Stay signed in to Google in your normal browser window and on your phone. That's your safety net.</li><li>Open a private or incognito window and go to accounts.google.com.</li><li>Enter your email address and password. If it offers a passkey or a phone prompt, click <strong>Try another way</strong>.</li><li>Choose <strong>Enter one of your 8-digit backup codes</strong> and type one from your paper.</li><li>When you're in, cross that code off. Close the private window.</li></ol><p>If something fails, stop. Close the private window, go back to the signed-in one and check your settings there. Don't turn off 2-Step Verification, and don't keep guessing.</p><p>Did you find the paper in under two minutes? Did you know your password without your phone filling it in? A \"no\" to either is exactly what the drill is for. Our guide to <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">passwords, passkeys and protecting your email</a> can fix the second one.</p><h2>Changing phones: what order to do it in</h2><p>Example (fictional): Ben collects a new phone on Saturday and wants to trade in the old one.</p><ol class=\"checklist\"><li>Friday: print a new set of codes and do the drill. Nine left</li><li>Saturday: sign in to Google on the new phone while the old one still works</li><li>Check that Google's prompt now appears on the new phone</li><li>Move <a href=\"/education/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">photos</a> and <a href=\"/education/topics/ai-and-tech/whatsapp-chat-transfer-new-phone/\">WhatsApp chats</a></li><li>Only then wipe the old phone and hand it over</li></ol><p>If the new phone won't sign in on Saturday, Ben still has the old phone and nine codes. If he'd wiped the old one first, he'd have had only the paper.</p><h2>Phone already lost or stolen?</h2><p>Try the spare routes <a href=\"https://support.google.com/accounts/answer/185834?hl=en-GB\">Google lists</a>: another phone signed in to your account, a second number you added, a saved backup code, a security key, or a passkey on another device. A computer where you ticked \"Don't ask again\" may also let you in.</p><p>Once you're in, sign out of the lost phone and change your password. Your mobile network can also move your number to a new SIM.</p>",
+      "faqs": [
+        {
+          "q": "Can I use the same backup code twice?",
+          "a": "No. Each code works once, so cross it off. When you're down to two or three, make a new set."
+        },
+        {
+          "q": "What happens to my old codes if I make new ones?",
+          "a": "The old set stops working straight away. Bin the old paper so you don't pick up the wrong list in a panic."
+        },
+        {
+          "q": "I've lost my backup codes. What now?",
+          "a": "Sign in the normal way, go back to Backup codes and click Refresh. You'll get 10 new ones, and the lost ones become useless."
+        },
+        {
+          "q": "Someone from Google is asking for my backup code. Is that real?",
+          "a": "No. Google never asks for a backup code except when you sign in. Hang up, make a new set and see our guide to spotting scams.",
+          "a_html": "No. Google <a href=\"https://support.google.com/accounts/answer/1187538?hl=en-GB\">never asks for a backup code except when you sign in</a>. Hang up, make a new set and see our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scams</a>."
+        },
+        {
+          "q": "Do backup codes work without internet or signal?",
+          "a": "The codes need no phone signal, because they're already on your paper. The device you're signing in on still needs to be online."
+        },
+        {
+          "q": "Do I need backup codes if I have a passkey?",
+          "a": "Yes, it's worth it. If your only passkey is on the phone you've lost, the paper is still at home."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "How to back up your photos before you upgrade your phone"
+        },
+        {
+          "path": "topics/ai-and-tech/whatsapp-chat-transfer-new-phone/",
+          "label": "How to move WhatsApp to a new phone, chats included"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Google 備用碼點樣攞？安全試一次，唔怕鎖死帳戶",
+      "description": "唔見手機，隨時連 Gmail 都入唔到。教你攞 10 個 Google 備用碼、收喺邊度最好，再用五分鐘安全演習一次，唔會鎖死自己。",
+      "h1": "Google 備用碼點樣攞？安全試一次，唔怕鎖死帳戶",
+      "lead": "手機唔見咗、壞咗或者冇訊號嗰陣，Google 備用碼 backup codes 可以幫你完成登入。去 Google 帳戶，開 Security & sign-in，再入 2-Step Verification，搵 Backup codes。每次有 10 個碼，每個用一次。印出嚟，唔好同手機放埋一齊，仲要趁仲登入緊先試用一個。",
+      "body_html": "<h2>Google 備用碼有咩用？</h2><p>開咗兩步驗證 2-Step Verification，密碼只係第一步。之後 Google 仲會要多一樣嘢，好多時係叫你喺手機撳一撳。冇手機，就過唔到第二步。</p><p>備用碼就係後備嘅第二步。佢代替唔到密碼，所以有人執到張紙，淨係得個碼係入唔到嘅。但有埋你個密碼就開到戶口，所以要當佢係門匙咁收好。</p><p>如果乜後備都冇，就只剩返帳戶救援。Google 話要額外證明身份，<a href=\"https://support.google.com/accounts/answer/185834?hl=en-GB\">可能要 3 至 5 個工作天</a>。咁多日冇電郵用，真係好麻煩。</p><h2>點樣攞 Google 備用碼？</h2><p>用一部已經登入咗嘅手機或者電腦做。</p><ol><li>去 myaccount.google.com，撳 <strong>Security &amp; sign-in</strong>（安全性同登入）。</li><li>喺「How you sign in to Google」下面撳 <strong>2-Step Verification</strong>，可能要再登入一次。</li><li>喺 <strong>Backup codes</strong> 下面撳 <strong>Continue</strong>。</li><li>撳 <strong>Get backup codes</strong>，就會見到 10 個 8 位數字嘅碼。</li><li>撳 <strong>Print codes</strong> 印出嚟，或者用手抄清楚。</li></ol><p>以上係 <a href=\"https://support.google.com/accounts/answer/1187538?hl=en-GB\">Google 官方步驟</a>。見唔到備用碼，就睇吓兩步驗證係咪開咗。用緊 Advanced Protection Program（進階保護計劃）嘅人下載唔到。公司或者學校帳戶就問 IT 部門。</p><h2>備用碼應該收喺邊？</h2><table><thead><tr><th>地方</th><th>手機畀人偷咗會點</th><th>評價</th></tr></thead><tbody><tr><td>印紙放屋企，同護照一齊</td><td>仲攞到</td><td>最適合大部分人</td></tr><tr><td>封好信封，交畀信得過嘅人</td><td>仲攞到</td><td>好嘅第二份</td></tr><tr><td>喺其他裝置都開到嘅密碼管理工具</td><td>唔靠手機都登入到就得</td><td>好，但要先試清楚</td></tr><tr><td>截圖存喺同一部手機</td><td>同手機一齊冇埋</td><td>唔好</td></tr><tr><td>用 Gmail 寄畀自己</td><td>鎖咗喺戶口入面</td><td>唔好</td></tr></tbody></table><p>如果你撳咗 Download，部電腦會多咗個檔案，名大約係 <code>Backup-codes-username.txt</code>。印完就搬去安全地方或者刪走，共用電腦就更加要記得。想用手機印，可以睇<a href=\"/education/zh/topics/ai-and-tech/print-pdf-from-phone-home-printer/\">手機列印教學</a>。</p><h2>五分鐘安全演習</h2><p>喺屋企用電腦做，揀個唔趕時間嘅時候。會用咗一個碼，剩返九個。</p><ol><li>平時用嘅瀏覽器視窗同手機都保持登入，呢個係你嘅安全網。</li><li>開一個私密或者無痕視窗，去 accounts.google.com。</li><li>輸入電郵同密碼。如果佢叫你用 passkey 或者手機提示，就撳 <strong>Try another way</strong>（試其他方法）。</li><li>揀 <strong>Enter one of your 8-digit backup codes</strong>，打紙上面其中一個碼。</li><li>入到之後，喺紙上劃走嗰個碼，再閂咗個私密視窗。</li></ol><p>中間有問題就停手。閂咗私密視窗，返去仲登入緊嗰邊睇設定。唔好熄兩步驗證，亦唔好不停亂試。</p><p>你兩分鐘之內搵唔搵到張紙？手機唔幫你填，你記唔記得密碼？任何一條答「唔」，就係演習要幫你搵出嚟嘅問題。第二條可以跟<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">密碼、Passkey 同電郵保護指南</a>搞掂。</p><h2>換新手機，次序應該點？</h2><p>例子（虛構）：Ben 星期六攞新手機，想將舊機交去換購。</p><ol class=\"checklist\"><li>星期五：印一組新碼，做一次演習，剩返九個</li><li>星期六：趁舊機仲用得，喺新機登入 Google</li><li>確認 Google 提示已經會喺新機彈出</li><li>搬埋<a href=\"/education/zh/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">相片</a>同 <a href=\"/education/zh/topics/ai-and-tech/whatsapp-chat-transfer-new-phone/\">WhatsApp 對話</a></li><li>最後先清除舊機，再交出去</li></ol><p>如果星期六新機登入唔到，Ben 仲有舊機同九個碼。如果佢一早清咗舊機，就只剩返張紙。</p><h2>手機已經唔見咗或者畀人偷咗？</h2><p>試吓 <a href=\"https://support.google.com/accounts/answer/185834?hl=en-GB\">Google 列出嘅後備方法</a>：另一部已登入嘅手機、你加過嘅第二個電話號碼、儲低嘅備用碼、安全金鑰，或者其他裝置上面嘅 passkey。以前剔過「Don't ask again」（唔好再問）嘅電腦，都可能入到。</p><p>入到之後，將唔見咗嗰部手機登出，再改密碼。電訊商亦可以將你個號碼轉去新 SIM 卡。</p>",
+      "faqs": [
+        {
+          "q": "同一個備用碼可唔可以用兩次？",
+          "a": "唔可以。每個碼用一次，用完就劃走。剩返兩三個，就整過一組新嘅。"
+        },
+        {
+          "q": "整咗新碼，舊碼仲用唔用到？",
+          "a": "即刻用唔到。舊嗰張紙記得銷毀，免得緊急嗰陣攞錯。"
+        },
+        {
+          "q": "唔見咗張備用碼點算？",
+          "a": "用平時嘅方法登入，返去 Backup codes 撳 Refresh（更新），就有 10 個新碼，唔見咗嗰啲即時作廢。"
+        },
+        {
+          "q": "有人話係 Google，問我攞備用碼，係咪真？",
+          "a": "假嘅。Google 講明除咗你登入嗰陣，永遠唔會問你攞備用碼。收線，整過一組新碼，再睇點樣認出詐騙。",
+          "a_html": "假嘅。Google 講明<a href=\"https://support.google.com/accounts/answer/1187538?hl=en-GB\">除咗你登入嗰陣，永遠唔會問你攞備用碼</a>。收線，整過一組新碼，再睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙</a>。"
+        },
+        {
+          "q": "冇網絡或者冇訊號，用唔用到備用碼？",
+          "a": "啲碼本身唔使手機訊號，因為已經喺張紙度。但你用嚟登入嗰部機，仍然要上到網。"
+        },
+        {
+          "q": "有咗 passkey，仲使唔使備用碼？",
+          "a": "都值得有。如果你唯一嘅 passkey 就喺唔見咗嗰部手機，張紙仲喺屋企。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "換手機前點樣備份相片？iCloud 同 Google 相簿檢查步驟"
+        },
+        {
+          "path": "topics/ai-and-tech/whatsapp-chat-transfer-new-phone/",
+          "label": "換新手機 WhatsApp 點搬？對話同相片唔使冇晒"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}

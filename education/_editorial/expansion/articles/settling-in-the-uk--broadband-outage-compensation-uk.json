@@ -1,0 +1,154 @@
+{
+  "id": "broadband-outage-compensation-uk",
+  "category": "settling-in-the-uk",
+  "slug": "broadband-outage-compensation-uk",
+  "intent": "Broadband down? How much compensation you can get",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Home broadband dead for days? See who pays automatically, what £10.34 a day adds up to, and the message to send if the credit never shows up.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "broadband-outage-compens-s1",
+      "title": "Automatic compensation: What you need to know",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "broadband-outage-compens-s2",
+      "title": "Automatic Compensation",
+      "url": "https://www.bt.com/help/account-and-billing/automatic-compensation",
+      "authority": "BT",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "broadband-outage-compens-s3",
+      "title": "Get help with broadband and Wi-Fi problems",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/service-quality/broadband-wifi-help",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "broadband-outage-compens-s4",
+      "title": "Making a complaint and using alternative dispute resolution (ADR) schemes",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/service-quality/adr-schemes",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "broadband-outage-compens-s5",
+      "title": "Broadband speeds: what you need to know",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/broadband-speeds-code-practice",
+      "authority": "Ofcom",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Broadband down? How much compensation you can get",
+      "description": "Home broadband dead for days? See who pays automatically, what £10.34 a day adds up to, and the message to send if the credit never shows up.",
+      "h1": "Broadband down? How much compensation you can get",
+      "lead": "If your home broadband has stopped completely and isn't fixed within two full working days of you reporting it, most big UK providers must pay you £10.34 a day. It should appear as a bill credit without you claiming. The clock starts when you report the fault, so do that first.",
+      "body_html": "<h2>How much compensation will I get?</h2><p>These are the <a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">Ofcom scheme rates</a> for problems that began on or after 1 April 2026. They go up with inflation each year.</p><table><thead><tr><th>What went wrong</th><th>What you get</th></tr></thead><tbody><tr><td>Service dead, not fixed after two full working days</td><td>£10.34 a day</td></tr><tr><td>Engineer didn't turn up, or cancelled with under 24 hours' notice</td><td>£32.31 each time</td></tr><tr><td>New service didn't start on the promised date</td><td>£6.46 a day</td></tr></tbody></table><p>Storms, strikes and damage by someone else don't let the provider off. If your landline and broadband die together, you get one payment, not two. In a very long outage, the provider can give notice after 30 days of payments and stop paying 30 days later.</p><h2>Does my provider pay automatically?</h2><p>The scheme is voluntary. In December 2026 <a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">Ofcom's list</a> had BT, EE, Hyperoptic, Plusnet, Sky (including NOW), TalkTalk, Utility Warehouse, Virgin Media, Vodafone and Zen Internet.</p><p>Two have limits. TalkTalk has restrictions if you're not on the Openreach network. Hyperoptic uses a different policy for new customers and people off its own network.</p><p>Not listed? Ask for a credit anyway, and check what your contract promises. The scheme covers home broadband and landlines, not mobile data or business lines.</p><h2>How are the days counted?</h2><p>Working days are Monday to Friday, not bank holidays. Once two full ones have passed, weekends count too. This follows <a href=\"https://www.bt.com/help/account-and-billing/automatic-compensation\">BT's own example</a>:</p><table><thead><tr><th>Day</th><th>What happens</th><th>Credit</th></tr></thead><tbody><tr><td>Monday</td><td>You report the fault</td><td>£0</td></tr><tr><td>Tuesday</td><td>Working day 1</td><td>£0</td></tr><tr><td>Wednesday</td><td>Working day 2</td><td>£0</td></tr><tr><td>Thursday to Sunday</td><td>Still dead, 4 days</td><td>£41.36</td></tr><tr><td>Monday</td><td>Fixed</td><td>£0</td></tr></tbody></table><p>That's 4 × £10.34 = £41.36. If an engineer also missed an appointment that week, add £32.31, which makes £73.67.</p><p>Reporting on Friday instead of Monday matters. Saturday and Sunday aren't working days, so your two days would be Monday and Tuesday.</p><h2>Is it the Wi-Fi or the line?</h2><p>Compensation is for a service that's stopped, so check this before you call.</p><table><thead><tr><th>What you see</th><th>Likely problem</th><th>What to do</th></tr></thead><tbody><tr><td>One phone won't connect</td><td>That phone</td><td>Restart it and check its Wi-Fi settings</td></tr><tr><td>Fine by the router, poor upstairs</td><td>Wi-Fi coverage</td><td>Move the router into the open</td></tr><tr><td>Nothing works, even by cable</td><td>Line, router or area outage</td><td>Check your provider's status page, then report it</td></tr><tr><td>Works, but slowly</td><td>Speed</td><td>See the slow broadband section below</td></tr><tr><td>Cuts in and out</td><td>Intermittent fault</td><td>Report it and log each drop</td></tr></tbody></table><p><a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/broadband-wifi-help\">Ofcom's fault checklist</a> suggests turning the router off for about 30 seconds. On full fibre, restart the small fibre box too. Don't press the factory reset button unless your provider tells you to, because it can wipe your settings.</p><p>Need to get online now? Here's how to <a href=\"/education/topics/ai-and-tech/phone-hotspot-home-broadband-backup/\">use your phone as a hotspot</a> without burning through your data.</p><h2>What should I do when it goes down?</h2><ol><li>Report it by phone or in the app, even if the outage is already on the status page.</li><li>Say it's a \"total loss of service\" if nothing works at all.</li><li>Save the fault reference, date and time.</li><li>Tell them if anyone relies on a care alarm or health device, or is vulnerable. You might get a priority repair.</li><li>Ask if an engineer visit could cost you anything, for example if the fault turns out to be your own kit.</li><li>Take the first appointment you can. Asking for a later one can stop your compensation.</li><li>When it's fixed, note the time and set a reminder for 30 days later.</li></ol><p>If your landline runs through your router, it'll be down as well. Keep a charged mobile handy for 999.</p><h2>What if the credit doesn't arrive?</h2><p>It should reach your account <a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">within 30 calendar days</a> of the repair, though it may show on a later bill. If it's missing, send this:</p><blockquote><p>Subject: Missing compensation, fault reference [number]<br>I reported a total loss of broadband on [date and time]. It was fixed on [date and time].<br>Under Ofcom's automatic compensation scheme I expected a credit of £[amount]: [number] days at £10.34.<br>Please confirm the days you've counted and when the credit will appear. If you think an exclusion applies, please tell me which one and why.<br>If you can't resolve this, please treat this message as a formal complaint.</p></blockquote><p>Keep paying your bill while you argue about the credit, so you don't build up a debt.</p><p>Still stuck after six weeks, or sent a \"deadlock\" letter? Go to your provider's <a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/adr-schemes\">free independent complaints scheme</a>. It's CISAS for Sky, NOW, TalkTalk, Virgin Media and Vodafone, and the Communications Ombudsman for BT, EE, Plusnet and Utility Warehouse. You have 12 months from the deadlock letter.</p><h2>Can I leave if my broadband is just slow?</h2><p>Maybe. Find the \"minimum guaranteed speed\" in your contract, then test with a cable at a few different times of day. If you're below it because of a problem on the provider's network, and they <a href=\"https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/broadband-speeds-code-practice\">can't fix it within 30 days</a>, providers signed up to the speeds code must let you leave without an exit fee.</p><p>Before you blame the line, it's worth <a href=\"/education/topics/ai-and-tech/guest-wifi-home-network-check/\">checking who else is on your Wi-Fi</a>.</p>",
+      "faqs": [
+        {
+          "q": "Do I have to claim the compensation?",
+          "a": "No, but you do have to report the fault. After that, a provider in the scheme should add the credit by itself. Check your bill, because mistakes happen."
+        },
+        {
+          "q": "Can I get compensation if my broadband keeps cutting out?",
+          "a": "Usually not from this scheme, which is for a total loss of service. Log the drops, report them and ask for a goodwill credit."
+        },
+        {
+          "q": "Does it count if there's an outage in my whole area?",
+          "a": "Yes. A wider fault or bad weather doesn't cancel the payment. Still report it yourself, so your start time is on record."
+        },
+        {
+          "q": "Why has my provider refused to pay?",
+          "a": "The usual reasons are a fault inside your home, broken contract terms, or a repair you delayed. Ask which one applies and what evidence they have."
+        },
+        {
+          "q": "Can I cancel my Direct Debit until it's fixed?",
+          "a": "It's a bad idea, because you'd still owe the bill. Ask for the credit instead. If the wrong amount is taken, see how to get a wrong Direct Debit refunded.",
+          "a_html": "It's a bad idea, because you'd still owe the bill. Ask for the credit instead. If the wrong amount is taken, see <a href=\"/education/topics/settling-in-the-uk/direct-debit-payment-error-uk/\">how to get a wrong Direct Debit refunded</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/phone-hotspot-home-broadband-backup/",
+          "label": "Broadband down? Use your phone as a hotspot"
+        },
+        {
+          "path": "topics/ai-and-tech/guest-wifi-home-network-check/",
+          "label": "How to set up guest Wi-Fi at home (and test it)"
+        },
+        {
+          "path": "topics/settling-in-the-uk/exit-mobile-contract-keep-number-uk/",
+          "label": "How to leave a mobile contract and keep your number"
+        },
+        {
+          "path": "topics/settling-in-the-uk/direct-debit-payment-error-uk/",
+          "label": "Wrong Direct Debit taken? How to get a refund"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國屋企斷網幾日，可以攞幾多賠償？",
+      "description": "寬頻完全斷線，報修後兩個工作天都未整好，有機會每日賠 £10.34。睇清楚邊啲公司會自動賠、點樣計日數，同埋冇入賬時用嘅英文追討範本。",
+      "h1": "英國屋企斷網幾日，可以攞幾多賠償？",
+      "lead": "屋企寬頻完全斷線，報修後過咗兩個完整工作天都未整好，英國大部分大型供應商要每日賠你 £10.34。筆錢應該自動入落賬單，唔使另外申請。不過日數係由你報修嗰刻開始計，所以第一件事係即刻報修。",
+      "body_html": "<h2>可以攞幾多賠償？</h2><p>以下係 <a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">Ofcom 自動賠償計劃</a>嘅金額，適用於 2026 年 4 月 1 日或之後發生嘅問題。每年會跟通脹加。</p><table><thead><tr><th>出咗咩事</th><th>賠幾多</th></tr></thead><tbody><tr><td>完全冇服務，兩個完整工作天後都未整好</td><td>每日 £10.34</td></tr><tr><td>工程師冇嚟，或者唔夠 24 小時前先取消</td><td>每次 £32.31</td></tr><tr><td>新裝服務過咗承諾日期都未開通</td><td>每日 £6.46</td></tr></tbody></table><p>就算係暴風雨、罷工或者第三者整壞，供應商一樣要賠。固網電話同寬頻一齊斷，只計一份，唔會計兩份。如果斷網拖得好耐，供應商賠滿 30 日之後可以發通知，再過 30 日就停止賠償。</p><h2>我間公司會唔會自動賠？</h2><p>呢個計劃係自願參加。2026 年 12 月，<a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">Ofcom 名單</a>有 BT、EE、Hyperoptic、Plusnet、Sky（包括 NOW）、TalkTalk、Utility Warehouse、Virgin Media、Vodafone 同 Zen Internet。</p><p>其中兩間有限制：TalkTalk 對唔係用 Openreach 網絡嘅客有限制；Hyperoptic 對新客，同埋唔係用佢自己網絡嘅客，用另一套賠償政策。</p><p>唔喺名單上面？照樣可以要求回贈，再睇下合約寫咗啲咩。計劃包住宅寬頻同固網電話，唔包手機數據同商業線路。</p><h2>日數點樣計？</h2><p>工作天即係星期一至五，唔計公眾假期。過咗兩個完整工作天之後，星期六日都照計錢。下面跟 <a href=\"https://www.bt.com/help/account-and-billing/automatic-compensation\">BT 官方例子</a>計：</p><table><thead><tr><th>日子</th><th>情況</th><th>賠償</th></tr></thead><tbody><tr><td>星期一</td><td>你報修</td><td>£0</td></tr><tr><td>星期二</td><td>第 1 個工作天</td><td>£0</td></tr><tr><td>星期三</td><td>第 2 個工作天</td><td>£0</td></tr><tr><td>星期四至日</td><td>仲未有網，共 4 日</td><td>£41.36</td></tr><tr><td>星期一</td><td>整好</td><td>£0</td></tr></tbody></table><p>即係 4 × £10.34 = £41.36。如果嗰個星期工程師仲爽咗一次約，再加 £32.31，一共 £73.67。</p><p>星期一報定星期五報，差好遠。星期五先報嘅話，星期六日唔算工作天，嗰兩日就要計下個星期一同星期二。</p><h2>係 Wi-Fi 問題定係條線壞咗？</h2><p>賠償只係畀完全冇服務嘅情況，所以打電話之前先分清楚。</p><table><thead><tr><th>你見到嘅情況</th><th>多數係咩問題</th><th>點做</th></tr></thead><tbody><tr><td>得一部手機上唔到</td><td>部手機</td><td>重開機，睇下 Wi-Fi 設定</td></tr><tr><td>路由器隔籬冇事，樓上好差</td><td>Wi-Fi 覆蓋</td><td>將路由器搬去開揚位置</td></tr><tr><td>插線都完全上唔到</td><td>線路、路由器或者成區故障</td><td>睇供應商故障頁，再報修</td></tr><tr><td>上到，但好慢</td><td>速度</td><td>睇下面慢速嗰部分</td></tr><tr><td>時有時冇</td><td>間歇故障</td><td>報修，記低每次斷線時間</td></tr></tbody></table><p><a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/broadband-wifi-help\">Ofcom 故障清單</a>建議熄咗路由器大約 30 秒再開。用全光纖嘅話，個細細個光纖盒都要重開。供應商冇叫你，就唔好㩒 factory reset（還原出廠設定），因為可能會洗走晒設定。</p><p>即刻要上網？可以<a href=\"/education/zh/topics/ai-and-tech/phone-hotspot-home-broadband-backup/\">用手機開熱點頂住先</a>，睇埋點樣慳數據。</p><h2>斷咗網應該點做？</h2><ol><li>打電話或者用 app 報修，就算故障頁已經寫住你嗰區有事都要報。</li><li>完全用唔到，就講明係「total loss of service」。</li><li>留低故障編號、日期同時間。</li><li>屋企有人用緊平安鐘、醫療裝置，或者有需要特別照顧嘅人，要講聲，可能會優先維修。</li><li>問清楚工程師上門會唔會收錢，例如最後發現係你自己部機壞。</li><li>揀最早嘅上門時間。自己要求推遲，可能會冇咗賠償。</li><li>整好之後記低時間，再設個 30 日後嘅提示。</li></ol><p>如果固網電話係經路由器打，斷網就連電話都用唔到。手機要充定電，有急事先打到 999。</p><h2>賠償冇入賬點算？</h2><p>整好之後 <a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know\">30 個曆日內</a>應該入到你個戶口，不過可能要下一張單先見到。見唔到就用下面呢封信，內容係列明報修同修復時間、你計到幾多錢，再要求對方解釋：</p><blockquote><p>Subject: Missing compensation, fault reference [number]<br>I reported a total loss of broadband on [date and time]. It was fixed on [date and time].<br>Under Ofcom's automatic compensation scheme I expected a credit of £[amount]: [number] days at £10.34.<br>Please confirm the days you've counted and when the credit will appear. If you think an exclusion applies, please tell me which one and why.<br>If you can't resolve this, please treat this message as a formal complaint.</p></blockquote><p>追緊賠償嘅時候，月費照交，費事變咗欠數。</p><p>過咗六個星期都未搞掂，或者收到「deadlock」信（即係公司話傾唔掂），就可以去<a href=\"https://www.ofcom.org.uk/phones-and-broadband/service-quality/adr-schemes\">免費獨立投訴機構</a>。Sky、NOW、TalkTalk、Virgin Media 同 Vodafone 係搵 CISAS；BT、EE、Plusnet 同 Utility Warehouse 係搵 Communications Ombudsman。收到 deadlock 信之後有 12 個月時間。</p><h2>淨係慢，可唔可以解約？</h2><p>有機會。喺合約搵「minimum guaranteed speed」（最低保證速度），再插線喺唔同時間測幾次。如果係供應商網絡問題令速度低過保證，而佢 <a href=\"https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/broadband-speeds-code-practice\">30 日內都整唔好</a>，有簽速度守則嘅公司就要畀你免解約費走。</p><p>怪條線之前，不如先<a href=\"/education/zh/topics/ai-and-tech/guest-wifi-home-network-check/\">睇下仲有邊個用緊你嘅 Wi-Fi</a>。</p>",
+      "faqs": [
+        {
+          "q": "要唔要自己申請賠償？",
+          "a": "唔使，但一定要報修。之後有參加計劃嘅公司應該自動入賬。記得睇單，因為都有機會計漏。"
+        },
+        {
+          "q": "寬頻時斷時續有冇得賠？",
+          "a": "通常唔包，因為計劃針對完全冇服務。記低每次斷線，報修，再要求公司酌情回贈。"
+        },
+        {
+          "q": "成區斷網都有得賠？",
+          "a": "有。大範圍故障或者惡劣天氣都唔會取消賠償。不過你要自己報一次，先有開始時間紀錄。"
+        },
+        {
+          "q": "點解公司唔肯賠？",
+          "a": "常見原因係問題出喺你屋企入面、你違反合約，或者係你拖延維修。問清楚係邊個原因，同埋有咩證據。"
+        },
+        {
+          "q": "未整好之前，可唔可以取消 Direct Debit？",
+          "a": "唔好，因為筆數你仲係欠佢。應該要求回贈。如果真係扣錯數，睇點樣追返扣錯嘅 Direct Debit。",
+          "a_html": "唔好，因為筆數你仲係欠佢。應該要求回贈。如果真係扣錯數，睇<a href=\"/education/zh/topics/settling-in-the-uk/direct-debit-payment-error-uk/\">點樣追返扣錯嘅 Direct Debit</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/phone-hotspot-home-broadband-backup/",
+          "label": "屋企寬頻斷咗？用手機熱點頂住先"
+        },
+        {
+          "path": "topics/ai-and-tech/guest-wifi-home-network-check/",
+          "label": "屋企訪客 Wi-Fi 點樣設定？唔使再畀主密碼"
+        },
+        {
+          "path": "topics/settling-in-the-uk/exit-mobile-contract-keep-number-uk/",
+          "label": "英國手機轉台點保留號碼？PAC 同解約費"
+        },
+        {
+          "path": "topics/settling-in-the-uk/direct-debit-payment-error-uk/",
+          "label": "Direct Debit 扣錯錢？點樣叫銀行退返"
+        }
+      ]
+    }
+  }
+}

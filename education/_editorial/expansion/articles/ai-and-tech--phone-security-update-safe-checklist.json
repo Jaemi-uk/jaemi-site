@@ -1,0 +1,198 @@
+{
+  "id": "phone-security-update-safe-checklist",
+  "category": "ai-and-tech",
+  "slug": "phone-security-update-safe-checklist",
+  "intent": "How to update your phone safely: a quick checklist",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Worried an update will wipe your phone or lock you out? Back up, check your logins, update iPhone or Android, and see if your phone still gets fixes.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "phone-security-update-sa-s1",
+      "title": "Back up or restore data on your Android device",
+      "url": "https://support.google.com/android/answer/2819582?hl=en-GB",
+      "authority": "Android Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-security-update-sa-s2",
+      "title": "Update your iPhone or iPad",
+      "url": "https://support.apple.com/en-gb/118575",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-security-update-sa-s3",
+      "title": "Update iOS on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph3e504502/ios",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-security-update-sa-s4",
+      "title": "Apple security releases",
+      "url": "https://support.apple.com/en-gb/100100",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-security-update-sa-s5",
+      "title": "Check and update your Android version",
+      "url": "https://support.google.com/android/answer/7680439?hl=en-GB",
+      "authority": "Android Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-security-update-sa-s6",
+      "title": "How to update your Samsung Galaxy phone or tablet",
+      "url": "https://www.samsung.com/uk/support/mobile-devices/how-to-update-your-samsung-galaxy-phone-or-tablet/",
+      "authority": "Samsung UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-security-update-sa-s7",
+      "title": "Learn when you'll get software updates on Google Pixel phones",
+      "url": "https://support.google.com/pixelphone/answer/4457705?hl=en-GB",
+      "authority": "Pixel Phone Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-security-update-sa-s8",
+      "title": "The UK Product Security and Telecommunications Infrastructure (Product Security) regime",
+      "url": "https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-security-update-sa-s9",
+      "title": "Top tips for staying secure online",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online",
+      "authority": "National Cyber Security Centre",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to update your phone safely: a quick checklist",
+      "description": "Worried an update will wipe your phone or lock you out? Back up, check your logins, update iPhone or Android, and see if your phone still gets fixes.",
+      "h1": "How to update your phone safely: a quick checklist",
+      "lead": "Back up your phone, make sure you know your passcode and main passwords, plug it in and connect to Wi-Fi. Then update from the phone's own Settings, never from a link in a message. A normal update keeps your photos, apps and settings, so the backup is just your safety net if something goes wrong.",
+      "body_html": "<h2>Before you update: a 10-minute checklist</h2><ol class=\"checklist\"><li>Back up, and check the date of the last backup. On Android, see <a href=\"https://support.google.com/android/answer/2819582?hl=en-GB\">Google's backup steps</a>.</li><li>Make sure your photos are included. Here's <a href=\"/education/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">how to check a photo backup</a>.</li><li>Know your passcode by heart. Your face or fingerprint may not be enough after a restart.</li><li>Check you can get back into your email and any login code app without this phone.</li><li>Charge it. Google says at least 75% for Android, and Apple says to plug an iPhone in.</li><li>Pick a quiet hour. Don't start before a journey, an interview or an important call.</li><li>Save any ticket you need today as a screenshot or on paper.</li></ol><p>Not every app is in your phone's main backup. Chats often have their own, so open WhatsApp or your chat app and look at its backup date too.</p><h2>How to update an iPhone</h2><ol><li>Open Settings, then General, then Software Update.</li><li>If there's an update, <a href=\"https://support.apple.com/en-gb/118575\">tap Download and Install</a> and follow the steps.</li><li>If it asks to remove apps for a while to make space, you can tap Continue. They're put back when it's finished.</li><li>On the same screen, tap Automatic Updates and turn on Automatically Install. It then runs overnight while the phone's charging on Wi-Fi.</li></ol><p>Apple says <a href=\"https://support.apple.com/en-gb/guide/iphone/iph3e504502/ios\">your data and settings stay the same</a> when you update. <a href=\"https://support.apple.com/en-gb/100100\">You can't go back to the older version</a> afterwards, though.</p><h2>How to update an Android phone</h2><ol><li>Open Settings, then System, then <a href=\"https://support.google.com/android/answer/7680439?hl=en-GB\">Software updates</a>. On a Samsung, go to <a href=\"https://www.samsung.com/uk/support/mobile-devices/how-to-update-your-samsung-galaxy-phone-or-tablet/\">Settings, Software update, Check for updates</a>.</li><li>Follow the steps on the screen.</li><li>Restart if it hasn't restarted by itself. On a Pixel, the update only starts working after a restart.</li><li>Go to Settings, About phone, Android version, and look at the \"Android security update\" date.</li></ol><p>That date tells you more than the Android number. It shows how recent your security fixes are.</p><h2>Is my phone too old for security updates?</h2><p>Your phone can miss out on the newest version and still get security fixes. This is how it looked at the end of December 2026:</p><table><thead><tr><th>Phone</th><th>Security updates?</th></tr></thead><tbody><tr><td>iPhone 11 and later</td><td>Yes, on <a href=\"https://support.apple.com/en-gb/100100\">iOS 27</a></td></tr><tr><td>iPhone XS, XS Max and XR</td><td>Yes, a fix for iOS 18 came out on 21 December 2026</td></tr><tr><td>Pixel 8 and later</td><td><a href=\"https://support.google.com/pixelphone/answer/4457705?hl=en-GB\">Seven years</a> from when it first went on sale in the US</td></tr><tr><td>Pixel 6a, 7, 7 Pro, 7a and Fold</td><td>Five years from when it first went on sale in the US</td></tr><tr><td>Pixel 6, 6 Pro and earlier</td><td>No longer updated</td></tr><tr><td>Other Android phones</td><td>Look up your exact model on the maker's site</td></tr></tbody></table><p>Buying one? In the UK, makers of smart products must <a href=\"https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime\">publish the minimum time they'll provide security updates, with an end date</a>. Check it before you pay, above all for a second-hand phone.</p><p><strong>Example (fictional):</strong> a phone first went on sale in March 2024 with five years of updates. They end in March 2029. If you buy it second-hand in January 2027, you get about two years and two months, not five years. A £220 phone would cost you about £8.50 for each month of updates left (£220 ÷ 26).</p><p>If your phone has stopped getting updates, move your banking and main email to a newer device first. Don't install unofficial software to force an update.</p><h2>After the update: check it worked</h2><ol class=\"checklist\"><li>Go back to the update screen. Does it show the new version?</li><li>Make a call and send a message.</li><li>Check that Wi-Fi and mobile data both work.</li><li>Open your bank app, your login code app and your travel app. You don't need to pay for anything, just get in.</li><li>Update your apps from the App Store or Google Play.</li></ol><p>If one app won't open, update that app and restart the phone first. Don't do a factory reset unless you're sure your backup is good, because a reset wipes the phone.</p>",
+      "faqs": [
+        {
+          "q": "Will updating my phone delete everything?",
+          "a": "It shouldn't. Updates are made to keep your data. Things can still go wrong now and then, which is why you back up first."
+        },
+        {
+          "q": "How soon should I install a security update?",
+          "a": "As soon as you can. The National Cyber Security Centre says to install updates as soon as they're available and turn on automatic updates. Waiting for a quiet evening is fine. Waiting for months isn't.",
+          "a_html": "As soon as you can. The <a href=\"https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online\">National Cyber Security Centre</a> says to install updates as soon as they're available and turn on automatic updates. Waiting for a quiet evening is fine. Waiting for months isn't."
+        },
+        {
+          "q": "I got a text telling me to update my phone. Is it real?",
+          "a": "Don't tap it. Open Settings and check there. If there's an update, you'll see it. Fake update links are a common scam.",
+          "a_html": "Don't tap it. Open Settings and check there. If there's an update, you'll see it. Fake update links are a common <a href=\"/education/topics/ai-and-tech/spot-scams/\">scam</a>."
+        },
+        {
+          "q": "Can I use my phone while it's updating?",
+          "a": "Usually while it's downloading, but not while it's installing and restarting. Leave it alone until the lock screen comes back."
+        },
+        {
+          "q": "What if my phone's my only way to log in to work or my bank?",
+          "a": "Sort out a second way in before you update, such as backup codes or another device. Our guide to passwords and passkeys starts with your email, which is the one that matters most.",
+          "a_html": "Sort out a second way in before you update, such as backup codes or another device. Our guide to <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">passwords and passkeys</a> starts with your email, which is the one that matters most."
+        },
+        {
+          "q": "Why can't I see an update my friend already has?",
+          "a": "Android updates arrive at different times depending on the model, the maker and the network. Check again in a few days. If you still see nothing, look up whether your model is still supported."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "How to back up your photos before you upgrade your phone"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/ai-and-tech/whatsapp-chat-transfer-new-phone/",
+          "label": "How to move WhatsApp to a new phone, chats included"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "手機更新之前要做咩？備份、登入同檢查清單",
+      "description": "驚更新完冇晒資料或者登入唔到？跟住清單備份、更新 iPhone 或 Android，再睇埋你部手機到而家仲有冇安全更新。",
+      "h1": "手機更新之前要做咩？備份、登入同檢查清單",
+      "lead": "先備份，確定記得開機密碼同主要帳戶密碼，插住電、連 Wi-Fi，再喺手機自己嘅設定度更新，千祈唔好撳訊息入面嘅連結。正常更新會保留你啲相、App 同設定，備份只係以防萬一出事，都有得補救。",
+      "body_html": "<h2>更新之前：10 分鐘清單</h2><ol class=\"checklist\"><li>做備份，再睇清楚上次備份嘅日期。Android 可以跟 <a href=\"https://support.google.com/android/answer/2819582?hl=en-GB\">Google 嘅備份步驟</a>。</li><li>確定啲相都有備份，睇<a href=\"/education/zh/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">點樣檢查相片備份</a>。</li><li>記熟開機密碼。重新開機之後，淨係靠樣或者指紋未必開到。</li><li>確定冇咗呢部手機，你都入得返電郵同驗證碼 App。</li><li>充電。Google 話 Android 至少要有 75%，Apple 就叫你插住電。</li><li>揀個得閒嘅時間，唔好喺出門、面試或者等重要電話之前做。</li><li>今日要用嘅車票，先截圖或者印出嚟。</li></ol><p>手機嘅主要備份唔一定包晒所有 App。對話紀錄好多時要另外備份，所以要開 WhatsApp 或者你用嘅通訊 App，睇埋佢嘅備份日期。</p><h2>iPhone 點樣更新？</h2><ol><li>開 Settings（設定）→ General（一般）→ Software Update（軟件更新）。</li><li>有更新就<a href=\"https://support.apple.com/en-gb/118575\">撳 Download and Install（下載並安裝）</a>，跟住畫面做。</li><li>如果話要暫時移除 App 騰空間，可以撳 Continue，更新完會自動裝返。</li><li>喺同一頁撳 Automatic Updates（自動更新），開 Automatically Install。之後夜晚充電又連住 Wi-Fi，就會自己更新。</li></ol><p>Apple 講明更新之後<a href=\"https://support.apple.com/en-gb/guide/iphone/iph3e504502/ios\">資料同設定都唔會變</a>。不過更新咗就<a href=\"https://support.apple.com/en-gb/100100\">返唔到舊版本</a>。</p><h2>Android 手機點樣更新？</h2><ol><li>開 Settings → System（系統）→ <a href=\"https://support.google.com/android/answer/7680439?hl=en-GB\">Software updates（軟件更新）</a>。Samsung 就去 <a href=\"https://www.samsung.com/uk/support/mobile-devices/how-to-update-your-samsung-galaxy-phone-or-tablet/\">Settings → Software update → Check for updates</a>。</li><li>跟住畫面做。</li><li>部機冇自己重新開機，就自己重開一次。Pixel 要重開之後，個更新先至生效。</li><li>去 Settings → About phone（關於手機）→ Android version，睇「Android security update」嘅日期。</li></ol><p>呢個日期比 Android 第幾版更有用，因為佢話你知啲保安修補有幾新。</p><h2>我部手機係咪舊到冇安全更新？</h2><p>部機升唔到最新版本，都可能仲收到保安修補。2026 年 12 月底嘅情況係咁：</p><table><thead><tr><th>手機</th><th>仲有冇安全更新？</th></tr></thead><tbody><tr><td>iPhone 11 或之後</td><td>有，用 <a href=\"https://support.apple.com/en-gb/100100\">iOS 27</a></td></tr><tr><td>iPhone XS、XS Max、XR</td><td>有，iOS 18 喺 2026 年 12 月 21 日出咗修補</td></tr><tr><td>Pixel 8 或之後</td><td>由美國開賣嗰日起計<a href=\"https://support.google.com/pixelphone/answer/4457705?hl=en-GB\">七年</a></td></tr><tr><td>Pixel 6a、7、7 Pro、7a、Fold</td><td>由美國開賣嗰日起計五年</td></tr><tr><td>Pixel 6、6 Pro 或更舊</td><td>已經冇更新</td></tr><tr><td>其他 Android 手機</td><td>去廠商網站查你嗰個型號</td></tr></tbody></table><p>準備買手機？喺英國，智能產品嘅廠商一定要<a href=\"https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime\">公開最少會提供安全更新幾耐，同埋講明完結日期</a>。畀錢之前查清楚，買二手機更加要查。</p><p><strong>例子（虛構）：</strong>有部手機 2024 年 3 月開賣，有五年更新，即係去到 2029 年 3 月完。你 2027 年 1 月買部二手，淨返大約兩年兩個月，唔係五年。如果賣 £220，即係每個月更新期大約 £8.50（£220 ÷ 26）。</p><p>部手機已經冇更新嘅話，先將銀行同主要電郵搬去新啲嘅裝置用。唔好為咗硬要更新，裝啲非官方軟件。</p><h2>更新完，點知搞掂咗？</h2><ol class=\"checklist\"><li>返去更新嗰頁，睇下係咪已經係新版本。</li><li>打個電話，傳個訊息。</li><li>試下 Wi-Fi 同流動數據用唔用到。</li><li>開銀行、驗證碼同交通 App，唔使真係畀錢，入到去就得。</li><li>去 App Store 或者 Google Play 更新埋啲 App。</li></ol><p>如果有個 App 開唔到，先更新嗰個 App，再重新開機。未確定備份冇問題，唔好還原原廠設定（factory reset），因為咁會清晒部機。</p>",
+      "faqs": [
+        {
+          "q": "更新手機會唔會刪晒啲嘢？",
+          "a": "正常唔會，更新本身會保留你嘅資料。不過間中都可能出錯，所以先要備份。"
+        },
+        {
+          "q": "安全更新出咗，要幾快裝？",
+          "a": "愈快愈好。英國國家網絡安全中心（NCSC）話更新一出就應該裝，仲要開自動更新。等到夜晚得閒先做冇問題，拖幾個月就唔好。",
+          "a_html": "愈快愈好。英國<a href=\"https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online\">國家網絡安全中心（NCSC）</a>話更新一出就應該裝，仲要開自動更新。等到夜晚得閒先做冇問題，拖幾個月就唔好。"
+        },
+        {
+          "q": "收到短訊叫我更新手機，係咪真？",
+          "a": "唔好撳。自己開設定睇，有更新嘅話嗰度一定見到。假更新連結係常見嘅詐騙。",
+          "a_html": "唔好撳。自己開設定睇，有更新嘅話嗰度一定見到。假更新連結係常見嘅<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">詐騙</a>。"
+        },
+        {
+          "q": "更新期間用唔用到手機？",
+          "a": "下載嗰陣通常用到，安裝同重新開機嗰陣就用唔到。等返鎖定畫面出現先好用。"
+        },
+        {
+          "q": "我淨係靠呢部手機登入公司或者銀行，點算？",
+          "a": "更新之前，先整定第二個登入方法，例如備用驗證碼或者另一部裝置。可以由密碼同 passkey 設定開始，入面會先搞掂最重要嘅電郵。",
+          "a_html": "更新之前，先整定第二個登入方法，例如備用驗證碼或者另一部裝置。可以由<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">密碼同 passkey 設定</a>開始，入面會先搞掂最重要嘅電郵。"
+        },
+        {
+          "q": "點解朋友有更新，我冇？",
+          "a": "Android 更新幾時到，要睇型號、廠商同電訊商。過幾日再查。仲係冇嘅話，就查下你嗰個型號仲有冇支援。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "換手機前點樣備份相片？iCloud 同 Google 相簿檢查步驟"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/ai-and-tech/whatsapp-chat-transfer-new-phone/",
+          "label": "換新手機 WhatsApp 點搬？對話同相片唔使冇晒"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}

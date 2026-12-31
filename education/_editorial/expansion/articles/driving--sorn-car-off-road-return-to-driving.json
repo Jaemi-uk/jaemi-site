@@ -1,0 +1,189 @@
+{
+  "id": "sorn-car-off-road-return-to-driving",
+  "category": "driving",
+  "slug": "sorn-car-off-road-return-to-driving",
+  "intent": "SORN a car: how it works and driving again",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Not using your car for a while? See how to declare SORN, when it starts, how much tax you get back and how to return to the road.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "sorn-car-off-road-return-s1",
+      "title": "When you need to make a SORN",
+      "url": "https://www.gov.uk/sorn-statutory-off-road-notification",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "sorn-car-off-road-return-s2",
+      "title": "Vehicle insurance: uninsured vehicles",
+      "url": "https://www.gov.uk/vehicle-insurance/uninsured-vehicles",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "sorn-car-off-road-return-s3",
+      "title": "Register your vehicle as off the road (SORN)",
+      "url": "https://www.gov.uk/make-a-sorn",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "sorn-car-off-road-return-s4",
+      "title": "Check if a vehicle is taxed",
+      "url": "https://www.gov.uk/check-vehicle-tax",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "sorn-car-off-road-return-s5",
+      "title": "Cancel your vehicle tax and get a refund",
+      "url": "https://www.gov.uk/vehicle-tax-refund",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "sorn-car-off-road-return-s6",
+      "title": "Vehicle tax rates",
+      "url": "https://www.gov.uk/vehicle-tax-rate-tables",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "sorn-car-off-road-return-s7",
+      "title": "Getting an MOT",
+      "url": "https://www.gov.uk/getting-an-mot",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "sorn-car-off-road-return-s8",
+      "title": "Tax your vehicle",
+      "url": "https://www.gov.uk/vehicle-tax",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "sorn-car-off-road-return-s9",
+      "title": "How the MOT scheme works",
+      "url": "https://www.nidirect.gov.uk/articles/how-mot-scheme-works",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "SORN a car: how it works and driving again",
+      "description": "Not using your car for a while? See how to declare SORN, when it starts, how much tax you get back and how to return to the road.",
+      "h1": "SORN a car: how it works and driving again",
+      "lead": "A SORN tells DVLA your car is off the road, so you can stop taxing it. Keep it in a garage, on a drive or on other private land, and don't drive it. You'll get back any full months of tax left. When you want to drive again, sort out insurance, MOT and tax first.",
+      "body_html": "<h2>When do you need a SORN?</h2><p>SORN stands for Statutory Off Road Notification. <a href=\"https://www.gov.uk/sorn-statutory-off-road-notification\">GOV.UK says you need one</a> if the car isn't taxed, isn't insured, or you're breaking it up for parts.</p><table><thead><tr><th>Your situation</th><th>What to do</th></tr></thead><tbody><tr><td>You still drive it now and then</td><td>Keep it taxed, insured and MOT'd</td></tr><tr><td>It'll sit on your drive or in a garage for months</td><td>SORN is worth a look</td></tr><tr><td>It has to stay parked on a public road</td><td>You can't SORN it. Move it first</td></tr><tr><td>You've bought a car that's already SORN</td><td>Make your own. The last owner's SORN doesn't pass to you</td></tr><tr><td>You've sold the car</td><td><a href=\"/education/topics/driving/sell-car-dvla-handover-checklist/\">Tell DVLA it's sold</a>. You don't need a SORN</td></tr></tbody></table><p>Using a shared car park? Ask the landowner whether it counts as private land and whether they allow untaxed cars.</p><p><strong>What happens if you do nothing?</strong> If a car has no tax and no SORN, there's an automatic £80 fine. In England, Scotland and Wales, there are also <a href=\"https://www.gov.uk/vehicle-insurance/uninsured-vehicles\">penalties for an uninsured car</a> that isn't SORN: a £100 fine, clamping, or up to £1,000 in court. Northern Ireland has different insurance rules.</p><h2>How to declare SORN</h2><p>DVLA handles this for the whole UK. There's no fee listed for making a SORN.</p><ol><li>Get the car onto private land while it's still legal to drive. If it isn't, have it moved by a recovery truck.</li><li>Check the address on your V5C log book is right, because your refund cheque goes there.</li><li>Find the 11-digit number on your V5C, or the 16-digit number on your tax reminder.</li><li><a href=\"https://www.gov.uk/make-a-sorn\">Apply on GOV.UK</a>, or call 0300 123 4321, any time of day.</li><li>Save the confirmation. Records can take 2 working days to update, then you can <a href=\"https://www.gov.uk/check-vehicle-tax\">look up the car's status</a>.</li></ol><p>If the car isn't in your name yet, or the address on your log book is wrong, apply by post instead. Send DVLA the right part of the log book with form V890. No log book? Send forms V62 and V890. A new log book costs £25.</p><h2>When does a SORN start?</h2><ul><li><strong>Your tax has already run out:</strong> straight away</li><li><strong>Your tax runs out this month:</strong> the first day of next month</li><li><strong>Your tax runs out in a later month:</strong> straight away</li></ul><p>You can't backdate it. So don't cancel your insurance until the day the SORN starts. After that, it lasts until you tax, sell, scrap or permanently export the car. There's nothing to renew.</p><h2>How much car tax will you get back?</h2><p>You get <a href=\"https://www.gov.uk/vehicle-tax-refund\">every full month that's left</a>, counted from the day DVLA gets your details. A part month isn't refunded, so applying a few days earlier can be worth a whole month. If you pay by Direct Debit, DVLA cancels it for you.</p><p><strong>Example (fictional):</strong> Priya paid <a href=\"https://www.gov.uk/vehicle-tax-rate-tables\">£200 for 12 months' tax</a>, and it runs until 30 June 2027. That's about £16.67 a month.</p><table><thead><tr><th></th><th>SORN on 28 January</th><th>SORN on 2 February</th></tr></thead><tbody><tr><td>Full months left</td><td>5 (February to June)</td><td>4 (March to June)</td></tr><tr><td>Rough refund</td><td>£83</td><td>£67</td></tr></tbody></table><p>Priya also gets £150 back from the insurer, minus a £30 cancellation fee. On the January date, that's £83 + £150 - £30 = £203. If Priya has to rent a garage at £25 a month for five months, take off £125, which leaves £78.</p><p>Your insurer's figures will be different, so ask before you cancel. SORN isn't insurance: if the car is stolen or catches fire with no cover, the loss is yours.</p><blockquote><p>Hello, I'm declaring my car SORN from [date]. Can I keep fire and theft cover while it's off the road? If I cancel instead, what fee will you charge and how much will I get back?</p></blockquote><h2>Can you drive a SORN car to an MOT?</h2><p>Yes, but only to or from a pre-booked MOT or other testing appointment. Use it on the road for anything else and you could face court and a fine of up to £2,500.</p><p>You still need insurance for the trip, and the car has to be safe to drive. If it isn't, get it transported.</p><h2>How to get a SORN car back on the road</h2><ol><li>Look it over. Check the battery, tyres, brakes, lights and fluids, or ask a mechanic to come to you.</li><li>Start your insurance.</li><li>Check the MOT. If it's run out, book a test. You <a href=\"https://www.gov.uk/getting-an-mot\">can't renew your tax without a valid MOT</a> if the car needs one.</li><li><a href=\"https://www.gov.uk/vehicle-tax\">Tax the car</a>. That cancels the SORN automatically.</li><li>Check the online record, then drive.</li></ol><p>It can take up to 2 days for a new MOT to show, so you may not be able to tax the car the minute it passes. Leave some slack if you need it for a set date.</p><p>Cars usually need their first MOT at three years old in Great Britain and <a href=\"https://www.nidirect.gov.uk/articles/how-mot-scheme-works\">four in Northern Ireland</a>. Our <a href=\"/education/topics/driving/mot-renewal-failed-expired/\">MOT guide</a> explains what to do if it fails.</p>",
+      "faqs": [
+        {
+          "q": "Can I park a SORN car on the street?",
+          "a": "No. It can't be kept or used on a public road, even if you never move it."
+        },
+        {
+          "q": "Does a SORN run out?",
+          "a": "No. It stays in place until you tax, sell, scrap or permanently export the car. The car also has to stay in the UK."
+        },
+        {
+          "q": "Can I drive a SORN car to a garage for repairs?",
+          "a": "Not under the SORN rule. It only covers a pre-booked MOT or other test. Get the garage to collect it, or tax and insure it first."
+        },
+        {
+          "q": "Where's my tax refund?",
+          "a": "DVLA sends a cheque to the name and address on your log book. If it hasn't come after 8 weeks, contact DVLA."
+        },
+        {
+          "q": "What if my tax lapsed because a payment failed?",
+          "a": "That's a different problem. See what to do when a car tax Direct Debit fails before you decide on a SORN.",
+          "a_html": "That's a different problem. See <a href=\"/education/topics/driving/vehicle-tax-direct-debit-failure/\">what to do when a car tax Direct Debit fails</a> before you decide on a SORN."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/mot-renewal-failed-expired/",
+          "label": "MOT renewal, expiry and failure: what to do"
+        },
+        {
+          "path": "topics/driving/vehicle-tax-direct-debit-failure/",
+          "label": "Car tax Direct Debit failed? What to do next"
+        },
+        {
+          "path": "topics/driving/sell-car-dvla-handover-checklist/",
+          "label": "Selling a car privately: DVLA and V5C checklist"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Buying a first car: tax, insurance and the V5C"
+        }
+      ]
+    },
+    "zh": {
+      "title": "架車暫時唔揸？SORN 點申報、點重新上路",
+      "description": "架車有排唔揸，可以申報 SORN 停交車稅。睇清幾時生效、退到幾多稅、可以泊喺邊，同埋再揸之前保險、MOT、車稅應該點排次序。",
+      "h1": "架車暫時唔揸？SORN 點申報、點重新上路",
+      "lead": "SORN 即係話畀 DVLA 知架車唔會上路，咁就可以停交車稅。架車要擺喺車房、自己車道或者其他私人地方，而且唔可以揸。車稅剩返幾多個足月就退幾多。想再揸，就要先搞掂保險、MOT 同車稅。",
+      "body_html": "<h2>咩情況要申報 SORN？</h2><p>SORN 全名係 Statutory Off Road Notification（法定停駛申報）。<a href=\"https://www.gov.uk/sorn-statutory-off-road-notification\">GOV.UK 話</a>，架車冇車稅、冇保險，或者你要拆件，就要申報。</p><table><thead><tr><th>你嘅情況</th><th>點做</th></tr></thead><tbody><tr><td>間中仲會揸</td><td>保持車稅、保險同 MOT 有效</td></tr><tr><td>會喺車道或者車房擺幾個月</td><td>可以考慮 SORN</td></tr><tr><td>一定要泊喺公共道路</td><td>唔可以 SORN，要先搬走架車</td></tr><tr><td>買咗架已經 SORN 嘅車</td><td>自己重新申報，上手車主嗰份唔會轉畀你</td></tr><tr><td>已經賣咗架車</td><td><a href=\"/education/zh/topics/driving/sell-car-dvla-handover-checklist/\">通知 DVLA 已經賣車</a>，唔使 SORN</td></tr></tbody></table><p>想擺喺共用停車場？問清楚業主嗰度算唔算私人地方，同埋畀唔畀冇車稅嘅車泊。</p><p><strong>乜都唔做會點？</strong> 冇車稅又冇 SORN，會自動罰 £80。喺英格蘭、蘇格蘭同威爾斯，冇 SORN 又<a href=\"https://www.gov.uk/vehicle-insurance/uninsured-vehicles\">冇保險嘅車</a>仲可能罰 £100、畀人鎖車，上到法庭最多罰 £1,000。北愛爾蘭嘅保險規定唔同。</p><h2>點樣申報 SORN？</h2><p>全英國都係由 DVLA 處理，官方頁面冇列出要收費。</p><ol><li>趁架車仲可以合法上路，先揸去私人地方。如果已經唔合法，就叫拖車運過去。</li><li>睇下 V5C（車輛登記文件）嘅地址啱唔啱，因為退稅支票會寄去嗰度。</li><li>搵出 V5C 上面嘅 11 位號碼，或者車稅通知嘅 16 位號碼。</li><li><a href=\"https://www.gov.uk/make-a-sorn\">上 GOV.UK 申報</a>，或者打 0300 123 4321，24 小時都得。</li><li>儲存確認。紀錄可能要 2 個工作天先更新，之後可以<a href=\"https://www.gov.uk/check-vehicle-tax\">查架車嘅狀態</a>。</li></ol><p>架車未轉到你名下，或者 V5C 地址唔啱，就要郵寄申報：將 V5C 相關部分連埋 V890 表格寄去 DVLA。冇 V5C 就寄 V62 同 V890，補領 V5C 收 £25。</p><h2>SORN 幾時生效？</h2><ul><li><strong>車稅已經過咗期：</strong> 即時</li><li><strong>車稅今個月到期：</strong> 下個月 1 號</li><li><strong>車稅之後嘅月份先到期：</strong> 即時</li></ul><p>唔可以追溯返之前嘅日期。所以未到 SORN 生效嗰日，唔好取消保險。生效之後會一直有效，直到你再交車稅、賣車、劏車或者永久出口，唔使續期。</p><h2>車稅可以退返幾多？</h2><p>由 DVLA 收到你資料嗰日計，<a href=\"https://www.gov.uk/vehicle-tax-refund\">剩低幾多個足月就退幾多</a>。唔夠一個月嘅唔退，所以早幾日申報，可能已經爭成個月。如果你用 Direct Debit（自動轉賬）交稅，DVLA 會幫你取消。</p><p><strong>例子（虛構）：</strong> Priya 畀咗 <a href=\"https://www.gov.uk/vehicle-tax-rate-tables\">£200 交 12 個月車稅</a>，去到 2027 年 6 月 30 日，即係每個月大約 £16.67。</p><table><thead><tr><th></th><th>1 月 28 日 SORN</th><th>2 月 2 日 SORN</th></tr></thead><tbody><tr><td>剩低足月</td><td>5 個月（2 至 6 月）</td><td>4 個月（3 至 6 月）</td></tr><tr><td>大約退稅</td><td>£83</td><td>£67</td></tr></tbody></table><p>保險公司退 £150 畀 Priya，但要扣 £30 取消費。如果 1 月申報，即係 £83 + £150 - £30 = £203。如果要租車房，每月 £25、租五個月，就要再減 £125，剩返 £78。</p><p>每間保險公司計法唔同，取消之前問清楚先。SORN 唔係保險，冇保障嘅話，架車畀人偷或者火燒，損失要自己孭。下面段英文可以寄去問保險公司，停駛期間可唔可以保留火險同失竊保障，同埋取消要收幾多、退幾多：</p><blockquote><p>Hello, I'm declaring my car SORN from [date]. Can I keep fire and theft cover while it's off the road? If I cancel instead, what fee will you charge and how much will I get back?</p></blockquote><h2>SORN 咗可唔可以揸去驗 MOT？</h2><p>可以，但只限往返預先約好嘅 MOT 或者其他車輛測試。為咗其他原因揸上路，可能要上法庭，最多罰 £2,500。</p><p>嗰程車一樣要有保險，架車亦要安全。如果唔安全，就搵車運過去。</p><h2>SORN 之後點樣重新上路？</h2><ol><li>檢查架車：電池、車胎、煞車、車燈同各種油水，或者叫師傅上門睇。</li><li>保險開始生效。</li><li>查 MOT。過咗期就約時間驗車。需要 MOT 嘅車，<a href=\"https://www.gov.uk/getting-an-mot\">冇有效 MOT 就續唔到車稅</a>。</li><li><a href=\"https://www.gov.uk/vehicle-tax\">交車稅</a>，SORN 就會自動取消。</li><li>上網核對紀錄，然後先開車。</li></ol><p>新 MOT 紀錄可能要兩日先更新到，所以啱啱合格嗰刻未必即時交到車稅。如果你某日一定要用車，就預鬆啲。</p><p>私家車喺大不列顛一般三年車齡就要第一次驗 MOT，<a href=\"https://www.nidirect.gov.uk/articles/how-mot-scheme-works\">北愛爾蘭就係四年</a>。驗唔過點算，可以睇我哋嘅 <a href=\"/education/zh/topics/driving/mot-renewal-failed-expired/\">MOT 攻略</a>。</p>",
+      "faqs": [
+        {
+          "q": "SORN 咗嘅車可唔可以泊街？",
+          "a": "唔可以。就算完全唔郁，都唔可以擺喺公共道路。"
+        },
+        {
+          "q": "SORN 會唔會過期？",
+          "a": "唔會。佢會一直有效，直到你再交車稅、賣車、劏車或者永久出口。架車亦要一直留喺英國。"
+        },
+        {
+          "q": "可唔可以揸 SORN 車去車房整？",
+          "a": "SORN 規定唔包呢樣，只包預先約好嘅 MOT 或者其他測試。叫車房嚟拖，或者先交車稅同買保險。"
+        },
+        {
+          "q": "退稅幾時收到？",
+          "a": "DVLA 會寄支票去 V5C 上面嘅姓名同地址。過咗 8 個星期都未收到，就聯絡 DVLA。"
+        },
+        {
+          "q": "如果係因為扣唔到錢，車稅先斷咗呢？",
+          "a": "嗰個係另一個問題。決定 SORN 之前，先睇車稅 Direct Debit 過唔到數點算。",
+          "a_html": "嗰個係另一個問題。決定 SORN 之前，先睇<a href=\"/education/zh/topics/driving/vehicle-tax-direct-debit-failure/\">車稅 Direct Debit 過唔到數點算</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/mot-renewal-failed-expired/",
+          "label": "MOT 幾時驗車？過期、肥佬同重驗點處理"
+        },
+        {
+          "path": "topics/driving/vehicle-tax-direct-debit-failure/",
+          "label": "車稅 Direct Debit 過唔到數點算好？"
+        },
+        {
+          "path": "topics/driving/sell-car-dvla-handover-checklist/",
+          "label": "英國私人賣車：V5C、DVLA 同交收清單"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "第一次買二手車：過戶、車稅、保險點做"
+        }
+      ]
+    }
+  }
+}

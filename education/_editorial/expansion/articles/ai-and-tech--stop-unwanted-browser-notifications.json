@@ -1,0 +1,190 @@
+{
+  "id": "stop-unwanted-browser-notifications",
+  "category": "ai-and-tech",
+  "slug": "stop-unwanted-browser-notifications",
+  "intent": "How to stop website notifications and fake virus alerts",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Fake virus alerts popping up on your screen? Block the website sending them in Chrome, Edge or Safari, and keep the reminders you want.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "stop-unwanted-browser-no-s1",
+      "title": "Manage website notifications in Microsoft Edge",
+      "url": "https://support.microsoft.com/en-gb/edge/manage-website-notifications-in-microsoft-edge",
+      "authority": "Microsoft Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stop-unwanted-browser-no-s2",
+      "title": "Use notifications to get alerts - Computer",
+      "url": "https://support.google.com/chrome/answer/3220216?hl=en-GB",
+      "authority": "Google Chrome Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stop-unwanted-browser-no-s3",
+      "title": "Use notifications to get alerts - Android phone and tablet",
+      "url": "https://support.google.com/chrome/answer/3220216?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Google Chrome Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stop-unwanted-browser-no-s4",
+      "title": "Customise website notifications in Safari on Mac",
+      "url": "https://support.apple.com/en-gb/guide/safari/sfri40734/mac",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stop-unwanted-browser-no-s5",
+      "title": "Change notification settings on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph7c3d96bab/ios",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stop-unwanted-browser-no-s6",
+      "title": "Block or allow pop-ups in Chrome - Computer",
+      "url": "https://support.google.com/chrome/answer/95472?hl=en-GB",
+      "authority": "Google Chrome Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stop-unwanted-browser-no-s7",
+      "title": "Block pop-ups in Microsoft Edge",
+      "url": "https://support.microsoft.com/en-us/edge/block-pop-ups-in-microsoft-edge",
+      "authority": "Microsoft Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "stop-unwanted-browser-no-s8",
+      "title": "Phishing scams: If you've shared sensitive information",
+      "url": "https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do",
+      "authority": "National Cyber Security Centre",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to stop website notifications and fake virus alerts | Jaemi",
+      "description": "Fake virus alerts popping up on your screen? Block the website sending them in Chrome, Edge or Safari, and keep the reminders you want.",
+      "h1": "How to stop website notifications and fake virus alerts",
+      "lead": "Don't click the alert. Open your browser yourself, go to its settings, find Notifications under site settings or site permissions, and block the website that's sending them. Many \"your computer is infected\" messages are just adverts from a website you once clicked Allow on. Blocking that one site stops them and leaves your useful reminders alone.",
+      "body_html": "<h2>Is the virus warning real or just a website notification?</h2><p>Look for a web address or a browser name on the message. A website notification comes from a site, however official the logo looks. It can also <a href=\"https://support.microsoft.com/en-gb/edge/manage-website-notifications-in-microsoft-edge\">turn up when the browser is closed</a>, which is why it feels like it's coming from the computer itself.</p><table><thead><tr><th>What you see</th><th>What it probably is</th><th>What to do</th></tr></thead><tbody><tr><td>Message in the corner of the screen with a web address</td><td>Website notification</td><td>Block that site</td></tr><tr><td>New tab or window opens by itself</td><td>Pop-up</td><td>Check pop-up settings</td></tr><tr><td>Box inside a web page</td><td>Advert</td><td>Close the tab</td></tr><tr><td>Warning from a security app you installed</td><td>Could be real</td><td>Open the app yourself and look</td></tr><tr><td>\"Pay now\" or \"call this number\" to remove a virus</td><td>Scam</td><td>Don't click, pay or call</td></tr></tbody></table><p>Still not sure? Close the message and open your security app from its own icon. If something's really wrong, it'll say so there.</p><h2>How to turn off website notifications in Chrome</h2><p>On a computer:</p><ol><li>Open Chrome and click the three dots at the top right, then Settings.</li><li>Go to Privacy and security, Site settings, then <a href=\"https://support.google.com/chrome/answer/3220216?hl=en-GB\">Notifications</a>.</li><li>Look at the list called \"Allowed to send notifications\". Find the address that was on the message.</li><li>Block it. If it isn't listed, click Add next to \"Not allowed to send notifications\" and type the site's address.</li></ol><p>On an Android phone, tap the three dots, Settings, Site settings, then <a href=\"https://support.google.com/chrome/answer/3220216?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Notifications</a>. The switch at the top stops notifications from every site. To stop just one, use Chrome's own Unsubscribe button on the notification, if your phone shows it.</p><p>Tired of every site asking? On the same page, choose \"Use quieter messaging\". Sites can still ask, but the question won't jump out at you.</p><h2>How to turn off website notifications in Edge</h2><ol><li>Click the three dots, then Settings.</li><li>Go to Privacy, search, and services, then Site permissions, then All sites.</li><li>Click the arrow next to the website and choose See more.</li><li>Next to Notifications, <a href=\"https://support.microsoft.com/en-gb/edge/manage-website-notifications-in-microsoft-edge\">choose Block</a>.</li></ol><h2>How to turn them off on a Mac or iPhone</h2><p><strong>Safari on a Mac:</strong> open System Settings, click Notifications, click the website's name, then <a href=\"https://support.apple.com/en-gb/guide/safari/sfri40734/mac\">turn off Allow Notifications</a>. To stop sites asking at all, open Safari's own settings, click Websites, then Notifications, and untick the box that lets websites ask.</p><p><strong>iPhone:</strong> go to Settings, then Notifications, tap the app or web app that's bothering you, and <a href=\"https://support.apple.com/en-gb/guide/iphone/iph7c3d96bab/ios\">turn off Allow Notifications</a>.</p><h2>Still getting pop-ups after blocking the site?</h2><p>Work down this list:</p><ol class=\"checklist\"><li>Do you use another browser? Check its list too.</li><li>Do you have <a href=\"/education/topics/ai-and-tech/chrome-separate-work-personal-profiles/\">more than one Chrome profile</a>? Each one has its own settings.</li><li>Is it a new tab, not a message? Check <a href=\"https://support.google.com/chrome/answer/95472?hl=en-GB\">Pop-ups and redirects in Chrome</a> or <a href=\"https://support.microsoft.com/en-us/edge/block-pop-ups-in-microsoft-edge\">in Edge</a>.</li><li>Is there a browser extension you don't recognise? Remove it.</li><li>Is there a program you didn't mean to install? Remove it and run a scan with your own security app.</li></ol><p>On a work computer, ask IT before you change anything.</p><h2>What if I already clicked or paid?</h2><p>Blocking the site isn't enough then. The <a href=\"https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do\">National Cyber Security Centre's advice</a> comes down to this:</p><table><thead><tr><th>What happened</th><th>Do this now</th></tr></thead><tbody><tr><td>You gave card or bank details</td><td>Contact your bank</td></tr><tr><td>You opened a link or installed something on a computer</td><td>Run a full scan with your antivirus</td></tr><tr><td>You gave a password</td><td>Change it everywhere you've used it</td></tr><tr><td>You lost money</td><td>Tell your bank, then Report Fraud (England, Wales, Northern Ireland) or Police Scotland</td></tr></tbody></table><p>If you sent money by bank transfer, our guide on <a href=\"/education/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">getting it back</a> takes you through the claim.</p><p><strong>Example (fictional):</strong> Mei clicks Allow on a recipe site to get to the recipe. An hour later she's told her \"security subscription\" has run out. She closes the message, opens Chrome's settings and finds the recipe site in the allowed list. She blocks it and keeps her calendar site. Then she opens her own security app, which shows no problems. Total cost: nothing.</p>",
+      "faqs": [
+        {
+          "q": "Does a virus notification mean my computer has a virus?",
+          "a": "Usually not by itself. Any website you've allowed can write what it likes in a notification. Check with your own security app, never through the message."
+        },
+        {
+          "q": "Is it safe to press Unsubscribe on the notification?",
+          "a": "It depends whose button it is. On some phones, Chrome adds its own Unsubscribe button, and that one's fine. A button or link written by the website isn't. If you can't tell which it is, use the browser's settings.",
+          "a_html": "It depends whose button it is. On some phones, <a href=\"https://support.google.com/chrome/answer/3220216?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Chrome adds its own Unsubscribe button</a>, and that one's fine. A button or link written by the website isn't. If you can't tell which it is, use the browser's settings."
+        },
+        {
+          "q": "Will blocking a site delete my bookmarks or log me out?",
+          "a": "No. It only stops the messages. Logging out happens when you clear a site's cookies, which is a different setting.",
+          "a_html": "No. It only stops the messages. Logging out happens when you <a href=\"/education/topics/ai-and-tech/fix-chrome-one-site-login-cookies/\">clear a site's cookies</a>, which is a different setting."
+        },
+        {
+          "q": "How do I keep delivery or calendar reminders?",
+          "a": "Leave those sites on the allowed list and block only the ones you don't want. That's better than turning off all notifications."
+        },
+        {
+          "q": "Why did a website I've blocked ask me again?",
+          "a": "It may be a different address that looks similar, or you may be in another browser or profile. Say no, then check the exact address in your settings."
+        },
+        {
+          "q": "How do I spot these scams next time?",
+          "a": "Rushing you, asking for payment and giving you a number to call are the big signs. Our guide to spotting scams covers texts, calls and emails too.",
+          "a_html": "Rushing you, asking for payment and giving you a number to call are the big signs. Our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scams</a> covers texts, calls and emails too."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/ai-and-tech/fix-chrome-one-site-login-cookies/",
+          "label": "Website keeps logging you out? Clear one site's cookies"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "Sent money to a scammer? How to get it back (UK)"
+        },
+        {
+          "path": "topics/ai-and-tech/chrome-separate-work-personal-profiles/",
+          "label": "Chrome profiles: keep work and personal separate"
+        }
+      ]
+    },
+    "zh": {
+      "title": "電腦成日彈假病毒通知？點樣熄網站通知",
+      "description": "個電腦不停話你中毒、叫你畀錢？多數係網站通知。教你喺 Chrome、Edge 同 Safari 熄咗佢，有用嘅提醒照樣留低。",
+      "h1": "電腦成日彈假病毒通知？點樣熄網站通知",
+      "lead": "唔好撳嗰個通知。自己開瀏覽器，入設定，喺網站設定或者網站權限度搵 Notifications（通知），再封鎖發通知嗰個網站。好多話你「中毒」嘅訊息，其實係你之前撳過 Allow（允許）嘅網站發出嚟嘅廣告。封鎖嗰一個網站就會停，有用嘅提醒唔受影響。",
+      "body_html": "<h2>個病毒警告係真定係網站通知？</h2><p>睇下個訊息上面有冇網址或者瀏覽器嘅名。有嘅話，就係網站發嘅，個標誌幾似官方都好。佢仲可以<a href=\"https://support.microsoft.com/en-gb/edge/manage-website-notifications-in-microsoft-edge\">喺瀏覽器閂咗嗰陣照彈</a>，所以先會覺得好似部電腦自己講嘢咁。</p><table><thead><tr><th>你見到乜</th><th>多數係</th><th>點做</th></tr></thead><tbody><tr><td>畫面角落彈訊息，寫住網址</td><td>網站通知</td><td>封鎖嗰個網站</td></tr><tr><td>自己開咗個新分頁或者視窗</td><td>彈出視窗（pop-up）</td><td>查彈出視窗設定</td></tr><tr><td>網頁入面有個框</td><td>廣告</td><td>閂咗個分頁</td></tr><tr><td>你自己裝嘅防毒軟件出警告</td><td>可能係真</td><td>自己開個軟件睇</td></tr><tr><td>叫你「即刻畀錢」或者「打呢個電話」除毒</td><td>詐騙</td><td>唔好撳、唔好畀錢、唔好打</td></tr></tbody></table><p>仲係唔肯定？閂咗個訊息，自己撳圖示開防毒軟件。真係有事，入面會寫明。</p><h2>Chrome 點樣熄網站通知？</h2><p>電腦版：</p><ol><li>開 Chrome，撳右上角三點，再撳 Settings（設定）。</li><li>去 Privacy and security（私隱和安全性）→ Site settings（網站設定）→ <a href=\"https://support.google.com/chrome/answer/3220216?hl=en-GB\">Notifications（通知）</a>。</li><li>睇「Allowed to send notifications」（可以發通知）嗰張名單，搵返訊息上面嗰個網址。</li><li>封鎖佢。名單上搵唔到，就喺「Not allowed to send notifications」（唔准發通知）隔籬撳 Add，打網址入去。</li></ol><p>Android 手機就撳三點 → Settings → Site settings → <a href=\"https://support.google.com/chrome/answer/3220216?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Notifications</a>。最頂嗰個掣可以熄晒所有網站嘅通知。淨係想停一個網站，就撳通知上面 Chrome 自己嗰粒 Unsubscribe（取消訂閱），不過唔係部部手機都有。</p><p>個個網站都問你好煩？喺同一頁揀「Use quieter messaging」。網站照樣可以問，但唔會再彈到你面前。</p><h2>Edge 點樣熄網站通知？</h2><ol><li>撳三點，再撳 Settings。</li><li>去 Privacy, search, and services（私隱、搜尋與服務）→ Site permissions（網站權限）→ All sites（所有網站）。</li><li>撳個網站隔籬嘅箭嘴，揀 See more。</li><li>喺 Notifications 隔籬<a href=\"https://support.microsoft.com/en-gb/edge/manage-website-notifications-in-microsoft-edge\">揀 Block（封鎖）</a>。</li></ol><h2>Mac 同 iPhone 點樣熄？</h2><p><strong>Mac 用 Safari：</strong>開 System Settings（系統設定），撳 Notifications，撳個網站名，再<a href=\"https://support.apple.com/en-gb/guide/safari/sfri40734/mac\">熄咗 Allow Notifications（允許通知）</a>。唔想網站再問，就入 Safari 自己嘅設定，撳 Websites → Notifications，取消剔選准許網站問你嗰格。</p><p><strong>iPhone：</strong>去 Settings → Notifications，撳搞到你好煩嗰個 App 或者網頁 App，再<a href=\"https://support.apple.com/en-gb/guide/iphone/iph7c3d96bab/ios\">熄咗 Allow Notifications</a>。</p><h2>封鎖咗仲係照彈？</h2><p>跟住呢張清單逐項查：</p><ol class=\"checklist\"><li>你有冇用第二個瀏覽器？嗰邊嘅名單都要查。</li><li>你係咪<a href=\"/education/zh/topics/ai-and-tech/chrome-separate-work-personal-profiles/\">有幾個 Chrome 設定檔（profile）</a>？每個都有自己嘅設定。</li><li>彈出嚟嘅係新分頁，唔係訊息？查 <a href=\"https://support.google.com/chrome/answer/95472?hl=en-GB\">Chrome 嘅 Pop-ups and redirects</a>或者 <a href=\"https://support.microsoft.com/en-us/edge/block-pop-ups-in-microsoft-edge\">Edge 嘅彈出視窗設定</a>。</li><li>有冇唔認得嘅瀏覽器擴充功能（extension）？移除佢。</li><li>有冇唔小心裝咗嘅程式？移除佢，再用自己嘅防毒軟件掃一次。</li></ol><p>公司電腦就先問 IT，唔好自己改。</p><h2>已經撳咗或者畀咗錢點算？</h2><p>咁淨係封鎖網站就唔夠。英國<a href=\"https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do\">國家網絡安全中心（NCSC）嘅建議</a>，簡單講係咁：</p><table><thead><tr><th>發生咗乜事</th><th>即刻做</th></tr></thead><tbody><tr><td>畀咗信用卡或者銀行資料</td><td>聯絡銀行</td></tr><tr><td>喺電腦開咗連結或者裝咗嘢</td><td>用防毒軟件做一次全面掃描</td></tr><tr><td>講咗密碼</td><td>所有用同一個密碼嘅帳戶都要改</td></tr><tr><td>冇咗錢</td><td>通知銀行，再向 Report Fraud（英格蘭、威爾斯、北愛爾蘭）或者 Police Scotland（蘇格蘭）報案</td></tr></tbody></table><p>如果係銀行轉帳畀咗騙徒，睇<a href=\"/education/zh/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">點樣攞返啲錢</a>，入面有申索步驟。</p><p><strong>例子（虛構）：</strong>阿美想睇食譜，喺網站撳咗 Allow。一個鐘後，有訊息話佢嘅「保安訂閱」過期。佢閂咗個訊息，自己入 Chrome 設定，喺允許名單搵到嗰個食譜網站，封鎖咗，日曆網站就留低。之後佢開自己嘅防毒軟件，顯示冇問題。總共使咗幾多錢？一蚊都冇。</p>",
+      "faqs": [
+        {
+          "q": "彈出病毒通知，係咪即係部電腦中毒？",
+          "a": "單憑呢個通知，通常唔係。你允許過嘅網站，喺通知寫乜都得。要查就用自己嘅防毒軟件，千祈唔好經嗰個訊息去查。"
+        },
+        {
+          "q": "通知上面嘅 Unsubscribe 撳唔撳得？",
+          "a": "睇下粒掣係邊個整嘅。部分 Android 手機上，Chrome 會自己加一粒 Unsubscribe（取消訂閱），嗰粒撳得。網站自己寫嘅掣或者連結就唔好撳。分唔到，就去瀏覽器設定度熄。",
+          "a_html": "睇下粒掣係邊個整嘅。部分 Android 手機上，<a href=\"https://support.google.com/chrome/answer/3220216?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Chrome 會自己加一粒 Unsubscribe（取消訂閱）</a>，嗰粒撳得。網站自己寫嘅掣或者連結就唔好撳。分唔到，就去瀏覽器設定度熄。"
+        },
+        {
+          "q": "封鎖網站會唔會冇咗書籤，或者登出帳戶？",
+          "a": "唔會，淨係停咗啲訊息。會令你登出嘅係清除網站 Cookie，嗰個係另一個設定。",
+          "a_html": "唔會，淨係停咗啲訊息。會令你登出嘅係<a href=\"/education/zh/topics/ai-and-tech/fix-chrome-one-site-login-cookies/\">清除網站 Cookie</a>，嗰個係另一個設定。"
+        },
+        {
+          "q": "想留低送貨或者日曆提醒點做？",
+          "a": "嗰啲網站留喺允許名單，淨係封鎖唔想要嘅，好過熄晒所有通知。"
+        },
+        {
+          "q": "點解封鎖咗嘅網站又再問我？",
+          "a": "可能係另一個好似樣嘅網址，又或者你用緊第二個瀏覽器或者設定檔。撳拒絕，再去設定睇清楚個網址。"
+        },
+        {
+          "q": "下次點樣認得出呢啲騙局？",
+          "a": "催你快手、叫你畀錢、畀個電話你打，就係最明顯嘅徵兆。短訊、電話同電郵嘅手法，可以睇點樣認詐騙。",
+          "a_html": "催你快手、叫你畀錢、畀個電話你打，就係最明顯嘅徵兆。短訊、電話同電郵嘅手法，可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認詐騙</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/ai-and-tech/fix-chrome-one-site-login-cookies/",
+          "label": "網站不停彈返登入頁？只清一個網站嘅 Cookie"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "過數畀騙徒點算？英國銀行轉帳追回步驟"
+        },
+        {
+          "path": "topics/ai-and-tech/chrome-separate-work-personal-profiles/",
+          "label": "Chrome 點樣分開工作同私人帳戶？唔再用錯電郵寄信"
+        }
+      ]
+    }
+  }
+}

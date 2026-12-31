@@ -1,0 +1,188 @@
+{
+  "id": "check-statutory-sick-pay-payslip",
+  "category": "settling-in-the-uk",
+  "slug": "check-statutory-sick-pay-payslip",
+  "intent": "Statutory Sick Pay: how much should I get?",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Off sick and the payslip looks low? Work out your SSP under the 2026 rules, count the right days, and copy a message to payroll if the number is wrong.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "check-statutory-sick-pay-s1",
+      "title": "Work out your employee's Statutory Sick Pay manually",
+      "url": "https://www.gov.uk/guidance/statutory-sick-pay-manually-calculate-your-employees-payments",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-statutory-sick-pay-s2",
+      "title": "Proposed benefit and pension rates 2027 to 2028",
+      "url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-statutory-sick-pay-s3",
+      "title": "Statutory Sick Pay (SSP): Eligibility",
+      "url": "https://www.gov.uk/statutory-sick-pay/eligibility",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-statutory-sick-pay-s4",
+      "title": "Statutory sick pay",
+      "url": "https://www.acas.org.uk/checking-sick-pay/statutory-sick-pay-ssp",
+      "authority": "Acas",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-statutory-sick-pay-s5",
+      "title": "Statutory Sick Pay",
+      "url": "https://www.nidirect.gov.uk/articles/statutory-sick-pay",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-statutory-sick-pay-s6",
+      "title": "Taking sick leave",
+      "url": "https://www.gov.uk/taking-sick-leave",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-statutory-sick-pay-s7",
+      "title": "Statutory Payment Dispute Team",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/statutory-payment-dispute-team",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-statutory-sick-pay-s8",
+      "title": "Statutory Sick Pay (SSP): What you'll get",
+      "url": "https://www.gov.uk/statutory-sick-pay/what-youll-get",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-statutory-sick-pay-s9",
+      "title": "Statutory Sick Pay (SSP): How to claim",
+      "url": "https://www.gov.uk/statutory-sick-pay/how-to-claim",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Statutory Sick Pay: how much should I get?",
+      "description": "Off sick and the payslip looks low? Work out your SSP under the 2026 rules, count the right days, and copy a message to payroll if the number is wrong.",
+      "h1": "Statutory Sick Pay: how much should I get?",
+      "lead": "Until 5 April 2027, Statutory Sick Pay (SSP) is £123.25 a week or 80% of your average weekly pay, whichever is lower. You're paid from your first full day off sick, but only for days you'd normally work. If you work five days a week, the most you'll get is £24.65 a day.",
+      "body_html": "<h2>How do I work out my sick pay?</h2><ol><li>Find your average weekly pay before tax. Payroll normally uses <a href=\"https://www.gov.uk/guidance/statutory-sick-pay-manually-calculate-your-employees-payments\">about eight weeks of pay before you got sick</a>.</li><li>Multiply it by 0.8.</li><li>Take the lower figure: that, or £123.25. That's your weekly SSP.</li><li>Divide it by the number of days you normally work in a week.</li><li>Multiply by the full working days you were off.</li></ol><p>As a shortcut, if you average about £154 a week or more, you get the full £123.25.</p><table><thead><tr><th>You normally work</th><th>Most you can get per day off</th></tr></thead><tbody><tr><td>5 days a week</td><td>£24.65</td></tr><tr><td>4 days a week</td><td>£30.81</td></tr><tr><td>3 days a week</td><td>£41.08</td></tr></tbody></table><p>These are the 2026/27 figures. The government has published a <a href=\"https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028\">proposed rate of £127.55 a week for 2027/28</a>, so check the new figure if you're off sick from 6 April 2027.</p><h2>Example: two people, two payslips</h2><p>Example (fictional): Sam works Monday to Friday and averages £480 a week. Lee works Monday, Wednesday and Friday and earns £600 a month.</p><table><thead><tr><th></th><th>Sam</th><th>Lee</th></tr></thead><tbody><tr><td>Average weekly pay</td><td>£480</td><td>£600 × 12 ÷ 52 = £138.46</td></tr><tr><td>80% of that</td><td>£384</td><td>£110.77</td></tr><tr><td>Weekly SSP (the lower one)</td><td>£123.25</td><td>£110.77</td></tr><tr><td>Daily SSP</td><td>£123.25 ÷ 5 = £24.65</td><td>£110.77 ÷ 3 = £36.92</td></tr><tr><td>Off sick</td><td>Thursday to Monday</td><td>Wednesday to Friday</td></tr><tr><td>Working days in that time</td><td>3 (Thu, Fri, Mon)</td><td>2 (Wed, Fri)</td></tr><tr><td>SSP before tax</td><td>£73.95</td><td>£73.84</td></tr></tbody></table><p>Sam was ill for five days, but the weekend doesn't count because Sam doesn't work then. Three normal days would have paid £288, so the payslip is £214.05 lower before tax. That's a shock, but it isn't a mistake.</p><p>Payroll may round differently, so a penny or two isn't worth chasing.</p><h2>Do I qualify for SSP?</h2><p>You need to <a href=\"https://www.gov.uk/statutory-sick-pay/eligibility\">be an employee, have done some work for your employer and have been ill for at least one full working day</a>. Some agency workers and people on zero-hours contracts qualify too.</p><p>The rules got better on 6 April 2026:</p><table><thead><tr><th></th><th>Before</th><th>Now</th></tr></thead><tbody><tr><td>First three days off</td><td>Not paid</td><td><a href=\"https://www.acas.org.uk/checking-sick-pay/statutory-sick-pay-ssp\">Paid from the first full day</a></td></tr><tr><td>Low earners</td><td>Needed a minimum wage level</td><td>No minimum</td></tr><tr><td>Rate</td><td>Flat</td><td>Lower of the flat rate or 80% of your pay</td></tr></tbody></table><p>You can still qualify if you've only just started. You won't if you're getting Statutory Maternity Pay, or have already had the maximum 28 weeks.</p><p>Your contract might give you more than SSP, such as full pay for a few weeks. Check it first, because then your payslip should show the higher amount. It's also worth <a href=\"/education/topics/career-change/compare-job-offers-pay-hours/\">comparing sick pay between job offers</a>.</p><p>SSP works the same way in Northern Ireland, and <a href=\"https://www.nidirect.gov.uk/articles/statutory-sick-pay\">nidirect</a> explains the local help.</p><h2>What do I have to tell my employer?</h2><p>Tell them by the deadline they set, or <a href=\"https://www.gov.uk/statutory-sick-pay/eligibility\">within seven days</a> if they haven't set one. If you're late, you could lose some of your SSP. You could send this:</p><blockquote><p>Hi [manager], I'm not well and can't work my shift on [date].<br>I'll update you by [day and time].<br>Please let me know if you need me to fill in a form. Thanks, [name]</p></blockquote><p>For seven days or less, you don't need a doctor's note. Your employer can ask you to <a href=\"https://www.gov.uk/taking-sick-leave\">confirm you were ill yourself</a>. After more than seven days in a row, you need a fit note, and weekends count towards those seven.</p><h2>What should I check on my payslip?</h2><p>Look for \"SSP\", \"Statutory Sick Pay\", \"OSP\" (occupational sick pay) or \"company sick pay\". Then check:</p><ol class=\"checklist\"><li>The number of sick days matches the working days you missed</li><li>The first day off is paid</li><li>The daily rate matches your sum</li><li>The days are in this pay period, not next month's</li><li>The days you did work are paid as normal</li></ol><p>SSP is taxed like wages, so compare the figure before tax, not what lands in your bank. Our guide to <a href=\"/education/topics/settling-in-the-uk/check-payslip-tax-code/\">payslips and tax codes</a> covers the other lines.</p><h2>What if my sick pay is wrong?</h2><p>Ask payroll to show you the sum:</p><blockquote><p>Hi [name],<br>I was off sick from [date] to [date], which was [number] of my normal working days.<br>By my calculation, SSP should be £[amount]. My payslip shows £[amount].<br>Please tell me the average weekly earnings, daily rate and number of days you used.<br>If it needs correcting, when will I be paid the difference?<br>Thanks, [your name]</p></blockquote><p>If that doesn't sort it out, call <a href=\"https://www.gov.uk/government/organisations/hm-revenue-customs/contact/statutory-payment-dispute-team\">HMRC's Statutory Payment Dispute Team</a> on 0300 322 9422, Monday to Friday, 8:30am to 5pm.</p><p>If your employer says you don't qualify, or your SSP is ending, ask for <a href=\"https://www.gov.uk/statutory-sick-pay/eligibility\">form SSP1</a>. You can use it to support a claim for Universal Credit or Employment and Support Allowance.</p>",
+      "faqs": [
+        {
+          "q": "Do I get paid for the first day off sick?",
+          "a": "Yes, if you qualify and miss a full working day. The old three unpaid \"waiting days\" ended on 6 April 2026."
+        },
+        {
+          "q": "Do weekends count for SSP?",
+          "a": "Only if you normally work them. They do count towards the seven days before you need a fit note."
+        },
+        {
+          "q": "What if I go home sick halfway through a shift?",
+          "a": "SSP covers full days off, so it doesn't cover a part day. Check your contract to see how your employer pays those hours."
+        },
+        {
+          "q": "I have two jobs. Can I get SSP from both?",
+          "a": "Yes, you may get it from each employer if you qualify in each job. Tell both of them that you're ill.",
+          "a_html": "Yes, you may get it from <a href=\"https://www.gov.uk/statutory-sick-pay/what-youll-get\">each employer</a> if you qualify in each job. Tell both of them that you're ill."
+        },
+        {
+          "q": "Can my employer make me use holiday instead?",
+          "a": "No, not if you're eligible for sick leave. You can choose to take holiday if you'd rather have holiday pay. You also keep building up holiday while you're off sick, which matters if you leave with unused days.",
+          "a_html": "No, not if you're eligible for sick leave. You can choose to take holiday if you'd rather have holiday pay. You also keep building up holiday while you're off sick, which matters if you <a href=\"/education/topics/settling-in-the-uk/check-holiday-pay-leaving-job-uk/\">leave with unused days</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-payslip-tax-code/",
+          "label": "First UK payslip: check your PAYE tax code"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-holiday-pay-leaving-job-uk/",
+          "label": "Leaving a job: how much holiday pay am I owed?"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-workplace-pension-payslip/",
+          "label": "Workplace pension on your payslip: how to check the deduction"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "Compare job offers: pay, hours and conditions"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國病假錢 SSP 點計？糧單教你核對",
+      "description": "病咗幾日，糧單少咗好多？用 2026 年新規定計清 SSP 每日有幾多、週末計唔計、第一日有冇錢，計錯就用英文範本問 payroll。",
+      "h1": "英國病假錢 SSP 點計？糧單教你核對",
+      "lead": "2027 年 4 月 5 日之前，英國法定病假錢 SSP 每星期係 £123.25，或者你平均週薪嘅 80%，邊個低就用邊個。由第一個全日病假開始有錢，但只計你平時要返工嘅日子。一星期返五日，每日最多 £24.65。",
+      "body_html": "<h2>病假錢點計？</h2><ol><li>搵返稅前平均週薪。公司通常用<a href=\"https://www.gov.uk/guidance/statutory-sick-pay-manually-calculate-your-employees-payments\">你病之前大約八個星期嘅人工</a>嚟計。</li><li>將佢乘 0.8。</li><li>同 £123.25 比，揀低嗰個，就係你每星期嘅 SSP。</li><li>除以你平時一星期返幾多日。</li><li>再乘你全日冇返工嘅工作日數。</li></ol><p>想快啲估，平均週薪大約 £154 或以上，就係用足 £123.25。</p><table><thead><tr><th>你平時返幾多日</th><th>每日最多有幾多</th></tr></thead><tbody><tr><td>一星期 5 日</td><td>£24.65</td></tr><tr><td>一星期 4 日</td><td>£30.81</td></tr><tr><td>一星期 3 日</td><td>£41.08</td></tr></tbody></table><p>以上係 2026/27 年嘅數。政府公布咗 <a href=\"https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028\">2027/28 年建議金額每星期 £127.55</a>，所以由 2027 年 4 月 6 日起病假，記得查返新數字。</p><h2>例子：兩個人，兩張糧單</h2><p>例子（虛構）：Sam 星期一至五返工，平均週薪 £480。Lee 逢星期一、三、五返工，月薪 £600。</p><table><thead><tr><th></th><th>Sam</th><th>Lee</th></tr></thead><tbody><tr><td>平均週薪</td><td>£480</td><td>£600 × 12 ÷ 52 = £138.46</td></tr><tr><td>80%</td><td>£384</td><td>£110.77</td></tr><tr><td>每星期 SSP（揀低嗰個）</td><td>£123.25</td><td>£110.77</td></tr><tr><td>每日 SSP</td><td>£123.25 ÷ 5 = £24.65</td><td>£110.77 ÷ 3 = £36.92</td></tr><tr><td>病假</td><td>星期四至下星期一</td><td>星期三至五</td></tr><tr><td>當中嘅工作日</td><td>3 日（四、五、一）</td><td>2 日（三、五）</td></tr><tr><td>稅前 SSP</td><td>£73.95</td><td>£73.84</td></tr></tbody></table><p>Sam 病咗五日，但週末平時唔使返工，所以唔計。平時三日人工係 £288，即係稅前少咗 £214.05。睇落好傷，但冇計錯。</p><p>公司捨入小數嘅方法可能唔同，差一兩個 penny 唔使追。</p><h2>我有冇資格攞 SSP？</h2><p>你要<a href=\"https://www.gov.uk/statutory-sick-pay/eligibility\">係僱員、已經為公司做過嘢，同埋病咗最少一個完整工作天</a>。部分中介員工同 zero-hours（零時工合約）員工都合資格。</p><p>2026 年 4 月 6 日起，規定好咗：</p><table><thead><tr><th></th><th>以前</th><th>而家</th></tr></thead><tbody><tr><td>頭三日病假</td><td>冇錢</td><td><a href=\"https://www.acas.org.uk/checking-sick-pay/statutory-sick-pay-ssp\">由第一個全日開始有</a></td></tr><tr><td>收入低</td><td>要賺到最低金額先有</td><td>冇最低金額</td></tr><tr><td>金額</td><td>固定</td><td>固定金額或者人工 80%，揀低嗰個</td></tr></tbody></table><p>啱啱入職都可以合資格。但如果攞緊 Statutory Maternity Pay（法定產假薪酬），或者已經攞滿 28 個星期，就冇得攞。</p><p>合約可能畀得多過 SSP，例如頭幾個星期全薪。先睇合約，因為咁嘅話糧單應該顯示較高嗰個數。揀工嗰陣，都值得<a href=\"/education/zh/topics/career-change/compare-job-offers-pay-hours/\">比較每份 offer 嘅病假錢</a>。</p><p>北愛爾蘭嘅 SSP 計法一樣，當地支援可以睇 <a href=\"https://www.nidirect.gov.uk/articles/statutory-sick-pay\">nidirect</a>。</p><h2>病咗要點通知公司？</h2><p>跟公司定嘅限期通知。公司冇定嘅話，就要喺<a href=\"https://www.gov.uk/statutory-sick-pay/eligibility\">七日內</a>講。遲咗可能會冇咗部分 SSP。可以傳呢段英文，講明邊日返唔到工、幾時再更新，同埋問使唔使填表：</p><blockquote><p>Hi [manager], I'm not well and can't work my shift on [date].<br>I'll update you by [day and time].<br>Please let me know if you need me to fill in a form. Thanks, [name]</p></blockquote><p>病七日或以下唔使醫生紙，公司可以叫你<a href=\"https://www.gov.uk/taking-sick-leave\">自己確認病咗</a>。連續病超過七日就要 fit note（醫生證明），呢七日係連週末計。</p><h2>糧單要對啲咩？</h2><p>搵「SSP」、「Statutory Sick Pay」、「OSP」（公司病假薪酬）或者「company sick pay」，然後核對：</p><ol class=\"checklist\"><li>病假日數同你冇返嘅工作日一樣</li><li>第一日有計錢</li><li>每日金額同自己計嘅一樣</li><li>嗰幾日係屬於今期糧，唔係下個月</li><li>有返工嘅日子照出正常人工</li></ol><p>SSP 同人工一樣要扣稅，所以要對稅前數字，唔好對銀行入數。其他項目可以睇<a href=\"/education/zh/topics/settling-in-the-uk/check-payslip-tax-code/\">糧單同稅碼指南</a>。</p><h2>病假錢計錯點算？</h2><p>請 payroll（出糧部門）畀條數你睇。下面段英文列出你病咗幾多個工作日、自己計到幾多，再問對方用咗咩數字、幾時補錢：</p><blockquote><p>Hi [name],<br>I was off sick from [date] to [date], which was [number] of my normal working days.<br>By my calculation, SSP should be £[amount]. My payslip shows £[amount].<br>Please tell me the average weekly earnings, daily rate and number of days you used.<br>If it needs correcting, when will I be paid the difference?<br>Thanks, [your name]</p></blockquote><p>仲未解決，就打 0300 322 9422 搵 <a href=\"https://www.gov.uk/government/organisations/hm-revenue-customs/contact/statutory-payment-dispute-team\">HMRC 法定薪酬爭議組</a>，星期一至五早上 8 時半至下晝 5 時。</p><p>如果公司話你唔合資格，或者 SSP 就嚟完，問佢攞 <a href=\"https://www.gov.uk/statutory-sick-pay/eligibility\">SSP1 表格</a>。申請 Universal Credit 或者 Employment and Support Allowance 嗰陣可以用嚟做證明。</p>",
+      "faqs": [
+        {
+          "q": "第一日病假有冇錢？",
+          "a": "合資格而又成日冇返工就有。以前頭三日冇錢嘅「waiting days」，2026 年 4 月 6 日已經取消。"
+        },
+        {
+          "q": "SSP 計唔計週末？",
+          "a": "你平時週末要返工先計。不過數夠唔夠七日要交 fit note 嗰陣，週末就要計埋。"
+        },
+        {
+          "q": "返到一半唔舒服走咗，有冇 SSP？",
+          "a": "SSP 只計全日病假，返咗半日就唔包。嗰幾個鐘點出糧，要睇合約。"
+        },
+        {
+          "q": "我有兩份工，可唔可以兩邊都攞？",
+          "a": "可以，兩份工都合資格嘅話，每個僱主都可能要畀。記得兩邊都要通知。",
+          "a_html": "可以，兩份工都合資格嘅話，<a href=\"https://www.gov.uk/statutory-sick-pay/what-youll-get\">每個僱主</a>都可能要畀。記得兩邊都要通知。"
+        },
+        {
+          "q": "公司可唔可以逼我用年假代替？",
+          "a": "你合資格放病假，公司就唔可以逼你用年假。如果你自己想收假期錢，可以選擇放年假。病假期間年假會繼續累積，將來離職仲有假未放就有用。",
+          "a_html": "你合資格放病假，公司就唔可以逼你用年假。如果你自己想收假期錢，可以選擇放年假。病假期間年假會繼續累積，將來<a href=\"/education/zh/topics/settling-in-the-uk/check-holiday-pay-leaving-job-uk/\">離職仲有假未放</a>就有用。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-payslip-tax-code/",
+          "label": "第一張英國糧單：點查 PAYE 稅碼同臨時扣稅？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-holiday-pay-leaving-job-uk/",
+          "label": "辭職未放嘅年假點計錢？查最後糧單"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-workplace-pension-payslip/",
+          "label": "英國糧單上嘅公司退休金扣款：點樣睇、點樣核對？"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "兩份 offer 點揀：對清薪酬、工時同條款"
+        }
+      ]
+    }
+  }
+}

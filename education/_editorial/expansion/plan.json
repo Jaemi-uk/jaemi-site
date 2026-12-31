@@ -29,10 +29,10 @@
       "轉行同職涯"
     ]
   },
-  "expected_topics": 262,
-  "expected_new_urls": 524,
-  "expected_total_urls": 632,
-  "expected_article_pages": 610,
+  "expected_topics": 330,
+  "expected_new_urls": 660,
+  "expected_total_urls": 768,
+  "expected_article_pages": 746,
   "minimum_unique_intents_per_category": 10,
   "articles": [
     {
@@ -2129,6 +2129,550 @@
       "urls": [
         "https://jaemispace.com/education/topics/english-tests/trinity-b1-talking-about-future-predictions/",
         "https://jaemispace.com/education/zh/topics/english-tests/trinity-b1-talking-about-future-predictions/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "11-plus-access-arrangements",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/11-plus-access-arrangements/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/11-plus-access-arrangements/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "ai-appliance-manual-evidence-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/ai-appliance-manual-evidence-check/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/ai-appliance-manual-evidence-check/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "apply-free-school-transport",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/apply-free-school-transport/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/apply-free-school-transport/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "audit-phone-app-permissions",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/audit-phone-app-permissions/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/audit-phone-app-permissions/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "automatic-to-manual-driving-licence-upgrade",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/automatic-to-manual-driving-licence-upgrade/",
+        "https://jaemispace.com/education/zh/topics/driving/automatic-to-manual-driving-licence-upgrade/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "blue-badge-apply-and-park",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/blue-badge-apply-and-park/",
+        "https://jaemispace.com/education/zh/topics/driving/blue-badge-apply-and-park/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "breakdown-cover-compare-exclusions",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/breakdown-cover-compare-exclusions/",
+        "https://jaemispace.com/education/zh/topics/driving/breakdown-cover-compare-exclusions/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "broadband-outage-compensation-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/broadband-outage-compensation-uk/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/broadband-outage-compensation-uk/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "building-maintenance-assistant-first-job",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/building-maintenance-assistant-first-job/",
+        "https://jaemispace.com/education/zh/topics/career-change/building-maintenance-assistant-first-job/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "car-trailer-towing-weight-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/car-trailer-towing-weight-check/",
+        "https://jaemispace.com/education/zh/topics/driving/car-trailer-towing-weight-check/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "car-tyre-tread-pressure-safety-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/car-tyre-tread-pressure-safety-check/",
+        "https://jaemispace.com/education/zh/topics/driving/car-tyre-tread-pressure-safety-check/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "check-statutory-sick-pay-payslip",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/check-statutory-sick-pay-payslip/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/check-statutory-sick-pay-payslip/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "check-travel-passport-before-booking",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/check-travel-passport-before-booking/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/check-travel-passport-before-booking/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "child-car-seat-family-journey-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/child-car-seat-family-journey-check/",
+        "https://jaemispace.com/education/zh/topics/driving/child-car-seat-family-journey-check/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "credit-report-error-correction-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/credit-report-error-correction-uk/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/credit-report-error-correction-uk/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "dental-receptionist-first-job",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/dental-receptionist-first-job/",
+        "https://jaemispace.com/education/zh/topics/career-change/dental-receptionist-first-job/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "direct-debit-payment-error-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/direct-debit-payment-error-uk/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/direct-debit-payment-error-uk/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "driving-eyesight-rules-and-reporting",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/driving-eyesight-rules-and-reporting/",
+        "https://jaemispace.com/education/zh/topics/driving/driving-eyesight-rules-and-reporting/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "driving-licence-points-and-expiry-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/driving-licence-points-and-expiry-check/",
+        "https://jaemispace.com/education/zh/topics/driving/driving-licence-points-and-expiry-check/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "driving-test-cancellation-scam-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/driving-test-cancellation-scam-check/",
+        "https://jaemispace.com/education/zh/topics/driving/driving-test-cancellation-scam-check/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "ehcp-annual-review-parent-checklist",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/ehcp-annual-review-parent-checklist/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/ehcp-annual-review-parent-checklist/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "excel-csv-preserve-identifiers",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/excel-csv-preserve-identifiers/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/excel-csv-preserve-identifiers/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "fibre-installation-engineer-first-job",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/fibre-installation-engineer-first-job/",
+        "https://jaemispace.com/education/zh/topics/career-change/fibre-installation-engineer-first-job/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "first-provisional-driving-licence-application",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/first-provisional-driving-licence-application/",
+        "https://jaemispace.com/education/zh/topics/driving/first-provisional-driving-licence-application/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "flat-car-battery-safe-next-steps",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/flat-car-battery-safe-next-steps/",
+        "https://jaemispace.com/education/zh/topics/driving/flat-car-battery-safe-next-steps/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "fog-driving-headlights-and-visibility",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/fog-driving-headlights-and-visibility/",
+        "https://jaemispace.com/education/zh/topics/driving/fog-driving-headlights-and-visibility/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "gmail-schedule-send-timezone-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/gmail-schedule-send-timezone-check/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/gmail-schedule-send-timezone-check/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "google-backup-codes-recovery-drill",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/google-backup-codes-recovery-drill/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/google-backup-codes-recovery-drill/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "google-maps-offline-travel-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/google-maps-offline-travel-check/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/google-maps-offline-travel-check/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "household-bill-calendar-spreadsheet",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/household-bill-calendar-spreadsheet/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/household-bill-calendar-spreadsheet/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-academic-task-one-process-diagram",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-academic-task-one-process-diagram/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-academic-task-one-process-diagram/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-listening-form-completion-corrections",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-listening-form-completion-corrections/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-listening-form-completion-corrections/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-listening-multiple-choice-distractors",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-listening-multiple-choice-distractors/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-listening-multiple-choice-distractors/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-reading-matching-headings",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-reading-matching-headings/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-reading-matching-headings/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-reading-matching-information-evidence",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-reading-matching-information-evidence/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-reading-matching-information-evidence/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "ielts-speaking-part-one-answer-patterns",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/ielts-speaking-part-one-answer-patterns/",
+        "https://jaemispace.com/education/zh/topics/english-tests/ielts-speaking-part-one-answer-patterns/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "junior-transport-planner-first-job",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/junior-transport-planner-first-job/",
+        "https://jaemispace.com/education/zh/topics/career-change/junior-transport-planner-first-job/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "lost-phone-lock-recovery-plan",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/lost-phone-lock-recovery-plan/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/lost-phone-lock-recovery-plan/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "make-phone-text-easier-to-read",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/make-phone-text-easier-to-read/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/make-phone-text-easier-to-read/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "mobile-roaming-cost-check-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/mobile-roaming-cost-check-uk/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/mobile-roaming-cost-check-uk/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "motorway-red-x-variable-speed-signs",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/motorway-red-x-variable-speed-signs/",
+        "https://jaemispace.com/education/zh/topics/driving/motorway-red-x-variable-speed-signs/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "moving-home-driving-licence-v5c-address",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/moving-home-driving-licence-v5c-address/",
+        "https://jaemispace.com/education/zh/topics/driving/moving-home-driving-licence-v5c-address/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "open-uk-bank-account-proof-of-address",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/open-uk-bank-account-proof-of-address/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/open-uk-bank-account-proof-of-address/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "passed-driving-test-first-week-checklist",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/passed-driving-test-first-week-checklist/",
+        "https://jaemispace.com/education/zh/topics/driving/passed-driving-test-first-week-checklist/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "phone-sat-nav-driving-safe-setup",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/phone-sat-nav-driving-safe-setup/",
+        "https://jaemispace.com/education/zh/topics/driving/phone-sat-nav-driving-safe-setup/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "phone-security-update-safe-checklist",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/phone-security-update-safe-checklist/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/phone-security-update-safe-checklist/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "report-rented-home-repairs-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/report-rented-home-repairs-uk/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/report-rented-home-repairs-uk/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "reverse-image-search-product-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/reverse-image-search-product-check/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/reverse-image-search-product-check/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "road-collision-what-to-do-exchange-details",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/road-collision-what-to-do-exchange-details/",
+        "https://jaemispace.com/education/zh/topics/driving/road-collision-what-to-do-exchange-details/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "royal-mail-redirection-moving-home",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/royal-mail-redirection-moving-home/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/royal-mail-redirection-moving-home/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "scan-paper-documents-phone-pdf",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/scan-paper-documents-phone-pdf/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/scan-paper-documents-phone-pdf/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "school-admissions-shared-address-siblings",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/school-admissions-shared-address-siblings/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/school-admissions-shared-address-siblings/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "school-complaint-parent-evidence",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/school-complaint-parent-evidence/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/school-complaint-parent-evidence/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "school-trip-charges-voluntary-payments",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/school-trip-charges-voluntary-payments/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/school-trip-charges-voluntary-payments/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "school-uniform-cost-grants",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/school-uniform-cost-grants/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/school-uniform-cost-grants/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "school-waiting-list-after-offer",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/school-waiting-list-after-offer/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/school-waiting-list-after-offer/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "sixth-form-college-bursary-costs",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/sixth-form-college-bursary-costs/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/sixth-form-college-bursary-costs/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "sorn-car-off-road-return-to-driving",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/sorn-car-off-road-return-to-driving/",
+        "https://jaemispace.com/education/zh/topics/driving/sorn-car-off-road-return-to-driving/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "speed-awareness-course-missed-or-change",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/speed-awareness-course-missed-or-change/",
+        "https://jaemispace.com/education/zh/topics/driving/speed-awareness-course-missed-or-change/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "split-train-ticket-validity-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/split-train-ticket-validity-check/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/split-train-ticket-validity-check/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "stop-unwanted-browser-notifications",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/stop-unwanted-browser-notifications/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/stop-unwanted-browser-notifications/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "tax-free-childcare-wraparound-costs",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/tax-free-childcare-wraparound-costs/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/tax-free-childcare-wraparound-costs/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "trinity-b1-since-for-duration-practice",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/trinity-b1-since-for-duration-practice/",
+        "https://jaemispace.com/education/zh/topics/english-tests/trinity-b1-since-for-duration-practice/"
+      ]
+    },
+    {
+      "category": "english-tests",
+      "slug": "trinity-b2-interactive-phase",
+      "urls": [
+        "https://jaemispace.com/education/topics/english-tests/trinity-b2-interactive-phase/",
+        "https://jaemispace.com/education/zh/topics/english-tests/trinity-b2-interactive-phase/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "uk-nhs-prescription-cost-help",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/uk-nhs-prescription-cost-help/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/uk-nhs-prescription-cost-help/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "urgent-health-help-gp-closed-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/urgent-health-help-gp-closed-uk/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/urgent-health-help-gp-closed-uk/"
+      ]
+    },
+    {
+      "category": "driving",
+      "slug": "vehicle-safety-recall-check-before-driving",
+      "urls": [
+        "https://jaemispace.com/education/topics/driving/vehicle-safety-recall-check-before-driving/",
+        "https://jaemispace.com/education/zh/topics/driving/vehicle-safety-recall-check-before-driving/"
+      ]
+    },
+    {
+      "category": "ai-and-tech",
+      "slug": "youtube-family-supervision-check",
+      "urls": [
+        "https://jaemispace.com/education/topics/ai-and-tech/youtube-family-supervision-check/",
+        "https://jaemispace.com/education/zh/topics/ai-and-tech/youtube-family-supervision-check/"
       ]
     }
   ]

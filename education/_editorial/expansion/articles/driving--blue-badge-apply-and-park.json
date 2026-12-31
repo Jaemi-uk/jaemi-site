@@ -1,0 +1,209 @@
+{
+  "id": "blue-badge-apply-and-park",
+  "category": "driving",
+  "slug": "blue-badge-apply-and-park",
+  "intent": "Blue Badge: who qualifies, how to apply, where to park",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Check who gets a Blue Badge automatically, what it costs, how long it takes and where you can park in England, Scotland, Wales and Northern Ireland.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "blue-badge-apply-and-par-s1",
+      "title": "Who can get a Blue Badge?",
+      "url": "https://www.gov.uk/government/publications/blue-badge-can-i-get-one/can-i-get-a-blue-badge",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s2",
+      "title": "Who automatically qualifies for a Blue Badge",
+      "url": "https://www.mygov.scot/apply-for-blue-badge/who-automatically-qualifies",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s3",
+      "title": "Blue Badges: eligibility",
+      "url": "https://www.gov.wales/blue-badges-eligibility-html",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s4",
+      "title": "Blue Badge eligibility criteria",
+      "url": "https://www.nidirect.gov.uk/articles/blue-badge-eligibility-criteria",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s5",
+      "title": "Apply for or renew a Blue Badge",
+      "url": "https://www.gov.uk/apply-blue-badge",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s6",
+      "title": "Apply for or renew a Blue Badge",
+      "url": "https://www.nidirect.gov.uk/articles/apply-or-renew-blue-badge",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s7",
+      "title": "The Blue Badge scheme: rights and responsibilities in England",
+      "url": "https://www.gov.uk/government/publications/the-blue-badge-scheme-rights-and-responsibilities-in-england/the-blue-badge-scheme-rights-and-responsibilities-in-england",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s8",
+      "title": "The Blue Badge Scheme: rights and responsibilities in Wales",
+      "url": "https://www.gov.wales/blue-badge-scheme-rights-and-responsibilities-wales-html",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s9",
+      "title": "Where you can park with a Blue Badge",
+      "url": "https://www.mygov.scot/how-to-use-blue-badge/where-you-can-park-with-blue-badge",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s10",
+      "title": "Rights and responsibilities of Blue Badge holders",
+      "url": "https://www.nidirect.gov.uk/articles/rights-and-responsibilities-blue-badge-holders",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "blue-badge-apply-and-par-s11",
+      "title": "Register for a Blue Badge exemption for Low Emission Zones",
+      "url": "https://www.mygov.scot/low-emission-zones-blue-badge-exemption",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Blue Badge: who qualifies, how to apply, where to park | Jaemi",
+      "description": "Check who gets a Blue Badge automatically, what it costs, how long it takes and where you can park in England, Scotland, Wales and Northern Ireland.",
+      "h1": "Blue Badge: who qualifies, how to apply, where to park",
+      "lead": "You can get a Blue Badge if walking or making journeys is very hard for you, whether you drive or travel as a passenger. Some benefits qualify you automatically. You apply on GOV.UK, or on nidirect in Northern Ireland. The badge lets you park closer to where you're going, but each UK nation has its own rules.",
+      "body_html": "<h2>Who qualifies for a Blue Badge?</h2><p>You don't have to use a wheelchair. There are two routes: automatic, or an assessment of how your condition affects you.</p><p>You usually qualify automatically if you get the higher rate mobility part of Disability Living Allowance, are registered as severely sight impaired (blind), or get a War Pensioners' Mobility Supplement. With Personal Independence Payment (PIP), the points matter, and they aren't the same everywhere:</p><table><thead><tr><th>Where you live</th><th>PIP \"moving around\"</th><th>PIP \"planning and following journeys\"</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/government/publications/blue-badge-can-i-get-one/can-i-get-a-blue-badge\">England</a></td><td>8 points or more</td><td>Exactly 10 points, for being unable to make any journey because of overwhelming distress</td></tr><tr><td><a href=\"https://www.mygov.scot/apply-for-blue-badge/who-automatically-qualifies\">Scotland</a></td><td>8 points or more</td><td>12 points</td></tr><tr><td><a href=\"https://www.gov.wales/blue-badges-eligibility-html\">Wales</a></td><td>8 points or more</td><td>12 points</td></tr><tr><td><a href=\"https://www.nidirect.gov.uk/articles/blue-badge-eligibility-criteria\">Northern Ireland</a></td><td>8 points or more</td><td>No automatic score listed, but you can be assessed</td></tr></tbody></table><p>In Scotland, the same scores count for Adult Disability Payment. In England, 12 points for journeys doesn't qualify you automatically. You can still apply and be assessed.</p><p>No qualifying benefit? You may still get a badge if you can't walk, find walking very difficult, or a hidden condition makes journeys dangerous or overwhelming. There are also routes for people with severe disability in both arms and for some children under three. Wales also offers a temporary 12-month badge for some serious illnesses and injuries.</p><h2>How much is it and how long does it take?</h2><p>These are the fees and guide times shown in December 2026.</p><table><thead><tr><th></th><th>Fee</th><th>Usual decision time</th><th>When to renew</th></tr></thead><tbody><tr><td>England</td><td>Up to £10</td><td>Within 12 weeks</td><td>Some weeks before it runs out</td></tr><tr><td>Scotland</td><td>Up to £20</td><td>Around 12 weeks</td><td>At least 12 weeks before</td></tr><tr><td>Wales</td><td>Free</td><td>Within 12 weeks</td><td>From 12 weeks before</td></tr><tr><td>Northern Ireland</td><td>£10</td><td>6 to 8 weeks</td><td>Up to 8 weeks before</td></tr></tbody></table><p>A badge usually lasts up to three years and doesn't renew itself, so put a reminder in your phone the day it arrives. Avoid websites that charge you to \"help\" you apply.</p><h2>How do I apply for a Blue Badge?</h2><ol><li>Take a clear photo of your head and shoulders.</li><li>Get proof of who you are, such as a passport, birth certificate or driving licence.</li><li>Get proof of address, such as a council tax bill.</li><li>Find your benefit letter, if you have one, including the pages with your scores. Have your National Insurance number ready too.</li><li>Apply on <a href=\"https://www.gov.uk/apply-blue-badge\">GOV.UK for England, Scotland or Wales</a>, or on <a href=\"https://www.nidirect.gov.uk/articles/apply-or-renew-blue-badge\">nidirect for Northern Ireland</a>. You can apply for someone else.</li><li>Save your reference and reply quickly if you're asked for more evidence.</li></ol><p>On GOV.UK you can save the form and come back. If you'd rather not do it online, Northern Ireland has a postal form, and councils in England, Scotland and Wales can tell you about other ways.</p><h3>What to write if you're being assessed</h3><p>Describe what really happens on an ordinary bad day, and how often. \"I struggle to walk\" tells the council very little. This says far more:</p><blockquote><p>Example (fictional): From the car park to the clinic is about 80 metres. I stop three times because of breathlessness and it takes me around 10 minutes. This happens on most trips, about four days a week. My daughter walks with me because I've fallen twice since June. I use an inhaler before and after.</p></blockquote><p>Cover distance, time, stops, pain, falls, help and what you do afterwards. Don't exaggerate. Add letters or prescriptions that back it up.</p><h2>Where can I park with a Blue Badge?</h2><p>Follow the rules of the place you're visiting, not those where you live. Signs always come first.</p><table><thead><tr><th></th><th>Yellow lines, if it's safe and there's no loading ban</th><th>Street meters and pay and display</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/government/publications/the-blue-badge-scheme-rights-and-responsibilities-in-england/the-blue-badge-scheme-rights-and-responsibilities-in-england\">England</a></td><td>Up to 3 hours, with the clock</td><td>Free, no time limit</td></tr><tr><td><a href=\"https://www.gov.wales/blue-badge-scheme-rights-and-responsibilities-wales-html\">Wales</a></td><td>Up to 3 hours, with the clock</td><td>Free in some areas only, so ask the council</td></tr><tr><td><a href=\"https://www.mygov.scot/how-to-use-blue-badge/where-you-can-park-with-blue-badge\">Scotland</a></td><td>Allowed, check signs for limits</td><td>Free</td></tr><tr><td><a href=\"https://www.nidirect.gov.uk/articles/rights-and-responsibilities-blue-badge-holders\">Northern Ireland</a></td><td>Up to 3 hours, not within 15 metres of a junction</td><td>Free, unless a local time limit applies</td></tr></tbody></table><p>Small yellow marks on the kerb mean loading is restricted, so don't park there. Parts of central London have their own rules too: Westminster, the City of London, Kensington and Chelsea, and part of Camden.</p><p>Car parks at hospitals, supermarkets and shopping centres set their own charges. Before an appointment, you could send this:</p><blockquote><p>Hello, I have a Blue Badge and I'm coming to [clinic] on [date]. Where are the nearest accessible bays, and how far is the walk? Do I need to pay, or register my number plate? Is there somewhere to be dropped off if the bays are full?</p></blockquote><p>If a ticket turns up anyway, check <a href=\"/education/topics/driving/parking-penalty-or-private-charge/\">whether it's a council fine or a private charge</a> before you pay.</p><h3>Example: using the clock</h3><p>Example (fictional): Sam parks on a yellow line in Leeds at 10:20. The clock shows the quarter hour you arrived in, so Sam sets it to 10:15 and leaves by 13:15. To park the same car in that road again that day, Sam has to wait at least an hour.</p><h2>Can someone else use my Blue Badge?</h2><p>Only when they're driving you, or picking you up or dropping you off under the local rules. It can't be used to collect your shopping or prescription without you, or so someone else can run errands while you wait in the car. Misuse can mean a fine of up to £1,000, and you could lose the badge.</p><p>Before you leave the car:</p><ol class=\"checklist\"><li>The badge is in date and easy to read</li><li>It's on the dashboard, front side up, photo side hidden</li><li>The clock is set, if the sign or the yellow lines need it</li><li>You've read the sign, including the small print about times</li></ol>",
+      "faqs": [
+        {
+          "q": "Can I get a Blue Badge if I don't drive?",
+          "a": "Yes. The badge belongs to you, not a car. You can use it in a friend's car or a taxi when you're travelling in it."
+        },
+        {
+          "q": "Does a Blue Badge mean free car tax?",
+          "a": "No, that's separate and depends on your benefits. See our guide to disabled car tax.",
+          "a_html": "No, that's separate and depends on your benefits. See our guide to <a href=\"/education/topics/driving/disability-vehicle-tax-exemption-reduction-uk/\">disabled car tax</a>."
+        },
+        {
+          "q": "Does it cover Clean Air Zones and ULEZ?",
+          "a": "Don't assume so. In Scotland, you can register for a Low Emission Zone exemption if your vehicle doesn't meet the emission standard. Do it before midnight on the day you travel. Elsewhere, check the charging zone rules first.",
+          "a_html": "Don't assume so. In Scotland, <a href=\"https://www.mygov.scot/low-emission-zones-blue-badge-exemption\">you can register for a Low Emission Zone exemption</a> if your vehicle doesn't meet the emission standard. Do it before midnight on the day you travel. Elsewhere, check the <a href=\"/education/topics/driving/clean-air-zone-check-before-driving/\">charging zone rules</a> first."
+        },
+        {
+          "q": "What if my application is refused?",
+          "a": "You should be told why. If something important was missed, send it and ask them to look again. You can also reapply if your condition gets worse. Northern Ireland refunds the fee if you're turned down."
+        },
+        {
+          "q": "Does having a condition mean I must tell DVLA?",
+          "a": "If you drive and your condition could affect your driving, yes, or DVA in Northern Ireland. If your worry is about tablets, read driving after taking medicine.",
+          "a_html": "If you drive and your condition could affect your driving, yes, or DVA in Northern Ireland. If your worry is about tablets, read <a href=\"/education/topics/driving/driving-prescription-otc-medicines-uk/\">driving after taking medicine</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/disability-vehicle-tax-exemption-reduction-uk/",
+          "label": "Disabled car tax: free or 50% off, how to claim"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "Parking ticket or private parking charge? How to check and appeal"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "Clean Air Zones and ULEZ: when to pay"
+        },
+        {
+          "path": "topics/driving/driving-prescription-otc-medicines-uk/",
+          "label": "Can I drive after taking medicine? UK rules"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國 Blue Badge 點申請？資格、費用同泊車規定",
+      "description": "唔坐輪椅都可以申請傷殘泊車證？睇清英格蘭、蘇格蘭、威爾斯同北愛爾蘭嘅資格、費用、等候時間，同埋邊度泊得、可以泊幾耐。附申請寫法。",
+      "h1": "英國 Blue Badge 點申請？資格、費用同泊車規定",
+      "lead": "行路或者出門對你嚟講好困難，就可能攞到 Blue Badge（傷殘泊車證），自己揸車定坐人哋車都得。領取某啲福利會自動合資格。喺 GOV.UK 申請，北愛爾蘭就用 nidirect。有證可以泊近目的地，但英國四個地區規定都唔同。",
+      "body_html": "<h2>邊個有資格申請 Blue Badge？</h2><p>唔一定要坐輪椅。有兩條路：自動合資格，或者評估你嘅情況點影響出行。</p><p>如果你攞緊 Disability Living Allowance 嘅高額行動部分、登記為嚴重視障（失明），或者攞 War Pensioners' Mobility Supplement，通常自動合資格。攞 PIP（Personal Independence Payment）就要睇分數，而且各地唔同：</p><table><thead><tr><th>住喺邊</th><th>PIP「moving around」（行動）</th><th>PIP「planning and following journeys」（計劃同跟住路程）</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/government/publications/blue-badge-can-i-get-one/can-i-get-a-blue-badge\">英格蘭</a></td><td>8 分或以上</td><td>啱啱好 10 分，原因係極度困擾而完全出唔到門</td></tr><tr><td><a href=\"https://www.mygov.scot/apply-for-blue-badge/who-automatically-qualifies\">蘇格蘭</a></td><td>8 分或以上</td><td>12 分</td></tr><tr><td><a href=\"https://www.gov.wales/blue-badges-eligibility-html\">威爾斯</a></td><td>8 分或以上</td><td>12 分</td></tr><tr><td><a href=\"https://www.nidirect.gov.uk/articles/blue-badge-eligibility-criteria\">北愛爾蘭</a></td><td>8 分或以上</td><td>冇列明自動合資格分數，但可以評估</td></tr></tbody></table><p>喺蘇格蘭，Adult Disability Payment 都係睇同樣分數。喺英格蘭，路程嗰項有 12 分反而唔會自動合資格，但仍然可以申請，再做評估。</p><p>冇攞呢啲福利？行唔到、行路好辛苦，或者有隱性病況令出門好危險、好難承受，都有機會批。雙手嚴重傷殘嘅人同部分 3 歲以下小朋友亦有另外嘅資格。威爾斯仲有 12 個月嘅臨時證，畀部分嚴重病患或者受傷嘅人。</p><h2>幾錢？要等幾耐？</h2><p>以下係 2026 年 12 月官方網站寫嘅費用同參考時間。</p><table><thead><tr><th></th><th>費用</th><th>一般幾耐有結果</th><th>幾時續證</th></tr></thead><tbody><tr><td>英格蘭</td><td>最多 £10</td><td>12 星期內</td><td>到期前幾個星期</td></tr><tr><td>蘇格蘭</td><td>最多 £20</td><td>大約 12 星期</td><td>到期前最少 12 星期</td></tr><tr><td>威爾斯</td><td>免費</td><td>12 星期內</td><td>到期前 12 星期起</td></tr><tr><td>北愛爾蘭</td><td>£10</td><td>6 至 8 星期</td><td>到期前 8 星期內</td></tr></tbody></table><p>證通常最長用三年，唔會自動續，收到嗰日就喺手機設定提醒。見到收錢「幫你申請」嘅網站，避開佢。</p><h2>Blue Badge 點申請？</h2><ol><li>影一張清楚嘅頭肩相。</li><li>準備身份證明，例如護照、出世紙或者車牌。</li><li>準備地址證明，例如 council tax 帳單。</li><li>有福利嘅話搵返封信，要有寫分數嗰幾頁。National Insurance number 都預備好。</li><li>英格蘭、蘇格蘭同威爾斯喺 <a href=\"https://www.gov.uk/apply-blue-badge\">GOV.UK 申請</a>，北愛爾蘭喺 <a href=\"https://www.nidirect.gov.uk/articles/apply-or-renew-blue-badge\">nidirect 申請</a>。可以幫人申請。</li><li>留低參考編號，叫你補文件就盡快回覆。</li></ol><p>GOV.UK 份表可以儲存，遲啲再填。唔想上網搞，北愛爾蘭有郵寄表格；英格蘭、蘇格蘭同威爾斯就問市議會（council）有咩其他方法。</p><h3>要評估嘅話點寫？</h3><p>寫真實情況：平時差嗰啲日子會點、幾耐發生一次。淨係寫「我行路辛苦」，council 好難判斷。好似下面咁寫就清楚好多，有距離、停幾多次、用幾耐、邊個幫手同跌過幾多次：</p><blockquote><p>Example (fictional): From the car park to the clinic is about 80 metres. I stop three times because of breathlessness and it takes me around 10 minutes. This happens on most trips, about four days a week. My daughter walks with me because I've fallen twice since June. I use an inhaler before and after.</p></blockquote><p>距離、時間、停幾多次、痛楚、跌倒、要咩幫助同之後點恢復都寫埋。唔好誇大，再附上支持嘅信或者藥單。</p><h2>有 Blue Badge 可以泊邊度？</h2><p>跟你去到嗰個地方嘅規定，唔係跟你住嗰度。路牌永遠行先。</p><table><thead><tr><th></th><th>黃線（安全，又冇禁止上落貨）</th><th>街邊咪錶同 pay and display</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/government/publications/the-blue-badge-scheme-rights-and-responsibilities-in-england/the-blue-badge-scheme-rights-and-responsibilities-in-england\">英格蘭</a></td><td>最多 3 個鐘，要放時間牌</td><td>免費，唔限時</td></tr><tr><td><a href=\"https://www.gov.wales/blue-badge-scheme-rights-and-responsibilities-wales-html\">威爾斯</a></td><td>最多 3 個鐘，要放時間牌</td><td>部分地區先免費，要問 council</td></tr><tr><td><a href=\"https://www.mygov.scot/how-to-use-blue-badge/where-you-can-park-with-blue-badge\">蘇格蘭</a></td><td>可以泊，時限睇路牌</td><td>免費</td></tr><tr><td><a href=\"https://www.nidirect.gov.uk/articles/rights-and-responsibilities-blue-badge-holders\">北愛爾蘭</a></td><td>最多 3 個鐘，路口 15 米內唔得</td><td>免費，除非當地有時限</td></tr></tbody></table><p>路邊石壆有細條黃色記號，即係限制上落貨，唔好泊。倫敦市中心部分地區有自己規定：Westminster、City of London、Kensington and Chelsea，同埋部分 Camden。</p><p>醫院、超市同商場嘅停車場自己定收費。覆診前可以咁樣問，內容係最近嘅傷殘車位喺邊、要行幾遠、使唔使畀錢或者登記車牌、滿咗有冇地方落客：</p><blockquote><p>Hello, I have a Blue Badge and I'm coming to [clinic] on [date]. Where are the nearest accessible bays, and how far is the walk? Do I need to pay, or register my number plate? Is there somewhere to be dropped off if the bays are full?</p></blockquote><p>都係收到告票？畀錢之前，先分清<a href=\"/education/zh/topics/driving/parking-penalty-or-private-charge/\">係 council 罰款定私人收費</a>。</p><h3>例子：時間牌點用</h3><p>例子（虛構）：Sam 10:20 喺 Leeds 泊黃線。時間牌要顯示你到達嗰個 15 分鐘時段，所以 Sam 較去 10:15，13:15 前走。同一日想再將同一架車泊返嗰條路，最少要隔一個鐘。</p><h2>可唔可以借畀屋企人用？</h2><p>只有佢車緊你，或者按當地規定接你、送你嗰陣先得。你唔喺度，佢唔可以用嚟幫你買餸、攞藥。你坐喺車度等，其他人去辦自己嘅事，都唔得。濫用最高可以罰 £1,000，張證亦可能畀人收返。</p><p>落車前睇一睇：</p><ol class=\"checklist\"><li>張證未過期，字睇得清</li><li>放喺錶板上，正面向上，相片嗰面唔好露出嚟</li><li>路牌或者黃線要用時間牌，就較好佢</li><li>睇完成塊路牌，包括時間細字</li></ol>",
+      "faqs": [
+        {
+          "q": "唔揸車可唔可以申請？",
+          "a": "可以。張證跟人，唔係跟車。你坐朋友車或者的士都用得。"
+        },
+        {
+          "q": "有 Blue Badge 係咪唔使交車稅？",
+          "a": "唔係，車稅係另一回事，要睇你攞咩福利。詳情睇傷殘人士車稅。",
+          "a_html": "唔係，車稅係另一回事，要睇你攞咩福利。詳情睇<a href=\"/education/zh/topics/driving/disability-vehicle-tax-exemption-reduction-uk/\">傷殘人士車稅</a>。"
+        },
+        {
+          "q": "入 Clean Air Zone 同 ULEZ 係咪免費？",
+          "a": "唔好假設係。喺蘇格蘭，架車達唔到排放標準嘅話，你可以登記豁免 Low Emission Zone，最遲要喺行程當日半夜 12 點前搞掂。其他地方先查收費區規定。",
+          "a_html": "唔好假設係。喺蘇格蘭，架車達唔到排放標準嘅話，你可以<a href=\"https://www.mygov.scot/low-emission-zones-blue-badge-exemption\">登記豁免 Low Emission Zone</a>，最遲要喺行程當日半夜 12 點前搞掂。其他地方先查<a href=\"/education/zh/topics/driving/clean-air-zone-check-before-driving/\">收費區規定</a>。"
+        },
+        {
+          "q": "申請唔批點算？",
+          "a": "對方應該話你知原因。有重要資料漏咗，就補交再叫佢哋重新考慮。情況差咗亦可以再申請。北愛爾蘭唔批會退返費用。"
+        },
+        {
+          "q": "有病係咪一定要話 DVLA 知？",
+          "a": "你有揸車，而病況可能影響駕駛，就要申報，北愛爾蘭係向 DVA 申報。擔心嘅係食藥，就睇食藥後揸車嘅規定。",
+          "a_html": "你有揸車，而病況可能影響駕駛，就要申報，北愛爾蘭係向 DVA 申報。擔心嘅係食藥，就睇<a href=\"/education/zh/topics/driving/driving-prescription-otc-medicines-uk/\">食藥後揸車嘅規定</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/disability-vehicle-tax-exemption-reduction-uk/",
+          "label": "傷殘人士車稅：免費定半價？點樣申請"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "收到泊車告票：市政府罰款定私人收費？"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "入城揸車要交錢？CAZ、ULEZ 付款限期"
+        },
+        {
+          "path": "topics/driving/driving-prescription-otc-medicines-uk/",
+          "label": "食咗藥可唔可以揸車？英國規定一次睇清"
+        }
+      ]
+    }
+  }
+}

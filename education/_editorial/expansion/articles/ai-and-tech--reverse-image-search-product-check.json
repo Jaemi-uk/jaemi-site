@@ -1,0 +1,166 @@
+{
+  "id": "reverse-image-search-product-check",
+  "category": "ai-and-tech",
+  "slug": "reverse-image-search-product-check",
+  "intent": "Reverse image search: check an item before you buy",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Is that bargain using someone else's photo? Run a two-minute Google Lens check, read the results properly and send the seller one simple message.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "reverse-image-search-pro-s1",
+      "title": "Search with an image on Google (Computer)",
+      "url": "https://support.google.com/websearch/answer/1325808?hl=en-GB",
+      "authority": "Google Search Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "reverse-image-search-pro-s2",
+      "title": "Search with an image on Google (Android)",
+      "url": "https://support.google.com/websearch/answer/1325808?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Google Search Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "reverse-image-search-pro-s3",
+      "title": "Search with an image on Google (iPhone & iPad)",
+      "url": "https://support.google.com/websearch/answer/1325808?co=GENIE.Platform%3DiOS&hl=en-GB",
+      "authority": "Google Search Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "reverse-image-search-pro-s4",
+      "title": "Citizens Advice warns buyers need to beware as thousands of people report being ripped off on online marketplaces",
+      "url": "https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/citizens-advice-warns-buyers-need-to-beware-as-thousands-of-people-report-being-ripped-off-on-online-marketplaces/",
+      "authority": "Citizens Advice",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "reverse-image-search-pro-s5",
+      "title": "Shopping and paying safely online",
+      "url": "https://www.ncsc.gov.uk/guidance/shopping-online-securely",
+      "authority": "National Cyber Security Centre",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Reverse image search: check an item before you buy",
+      "description": "Is that bargain using someone else's photo? Run a two-minute Google Lens check, read the results properly and send the seller one simple message.",
+      "h1": "Reverse image search: check an item before you buy",
+      "lead": "Save the product photo, upload it to Google Lens and see where else it appears. If the same photo sits in someone else's listing, or shows a different model from the one described, ask the seller for a new picture before you pay. A match doesn't prove a scam, and no match doesn't prove the item is real.",
+      "body_html": "<h2>How to reverse image search a product photo</h2><p><strong>On a computer</strong></p><ol><li>Go to google.com and click the <strong>Search by image</strong> camera icon.</li><li><a href=\"https://support.google.com/websearch/answer/1325808?hl=en-GB\">Upload the photo, drag it in or paste the image link</a>. In Chrome you can also right-click a photo on a web page and choose <strong>Search with Google Lens</strong>.</li><li>Type the model name in the \"Add to your search\" box to narrow things down.</li></ol><p><strong>On a phone</strong></p><ol><li>Open the Google app and tap the Lens icon in the search bar.</li><li>Pick the photo you saved. The exact taps are slightly different on <a href=\"https://support.google.com/websearch/answer/1325808?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android</a> and on <a href=\"https://support.google.com/websearch/answer/1325808?co=GENIE.Platform%3DiOS&amp;hl=en-GB\">iPhone or iPad</a>.</li><li>Drag the corners of the box around one detail, such as a label or a dock. Google says a smaller area gives more specific results.</li></ol><p>Search the whole photo first, then one detail. Open the pages it finds rather than trusting the little previews. If you're sending a screenshot, crop out your name, address and order number first. Our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist for uploads</a> shows what to hide.</p><h2>What do the results mean?</h2><table><thead><tr><th>What you find</th><th>What it tells you</th><th>What to do next</th></tr></thead><tbody><tr><td>The maker's own product photo</td><td>Normal for a shop. For a used item, you still haven't seen the real thing</td><td>Shop: check the model number. Used item: ask for a new photo</td></tr><tr><td>The same scratch, sofa or carpet in another person's listing</td><td>The photo may be borrowed</td><td>Ask for a new photo. Walk away if they won't send one</td></tr><tr><td>Something similar with a different model name</td><td>Models often share a design</td><td>Compare the model number and what's in the box</td></tr><tr><td>The same photo on a much older page</td><td>The picture is older than the listing</td><td>Open the page and check the date and the story</td></tr><tr><td>Nothing at all</td><td>Google didn't find a match, that's all</td><td>Carry on with the other checks below</td></tr></tbody></table><h2>Example: the £260 robot vacuum</h2><p>Example (fictional): Priya sees a used \"Model X Pro Ultra\" robot vacuum for £260. Shops sell it for £420, so it's £160 cheaper, about 38% off.</p><p>The photo shows a large dock with two water tanks. The description only says \"X Pro with charging station\". Lens finds the same photo on the maker's website, on the page for the Ultra. The maker's page for the plain X Pro shows a small dock with no tanks, and shops sell that one new for £250.</p><p>So if the item is really an X Pro, £260 isn't a bargain. It's £10 more than a new one. Priya hasn't proved anyone is lying, but she has found the question to ask, and she doesn't pay until it's answered.</p><h2>What to ask the seller</h2><blockquote><p>Hi, could you confirm the exact model number and what's included? The photo looks a bit different from the description. Could you also send a photo of the actual item today, next to a piece of paper with the date on it? Please cover the serial number. Thanks!</p></blockquote><p>The dated paper matters because an old or borrowed photo can't show it. Then run the new photo through Lens as well. A genuine seller may take a day to reply, and that's fine. Pressure to pay first isn't. Fake or edited pictures are possible too, so if it's expensive, go and see it working.</p><h2>Before you pay: a quick checklist</h2><ol class=\"checklist\"><li>The model number matches the maker's website</li><li>You know what's in the box, in writing</li><li>You've seen a recent photo of the real item, if it's used</li><li>You've looked at the seller's reviews and other listings</li><li>You've saved screenshots of the listing and messages</li><li>You know whether it's a business or a private person</li><li>You're paying in a way that gives you some protection</li></ol><p>That business or private question changes your rights. Citizens Advice says <a href=\"https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/citizens-advice-warns-buyers-need-to-beware-as-thousands-of-people-report-being-ripped-off-on-online-marketplaces/\">you have fewer rights with a private seller</a>. They can't describe the item wrongly, but they can leave a fault out. So ask \"Does everything work?\" and keep the answer.</p><p>In the UK, the National Cyber Security Centre's advice is to <a href=\"https://www.ncsc.gov.uk/guidance/shopping-online-securely\">use a credit card if you can and never pay by direct bank transfer</a>. A single item costing more than £100 and up to £30,000 may have extra protection on a credit card. If you've already sent a transfer, go straight to our guide on <a href=\"/education/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">getting money back from a scammer</a>.</p>",
+      "faqs": [
+        {
+          "q": "Can Google Lens tell if a product is fake?",
+          "a": "No. It finds matching and similar pictures. It can't inspect the item, so you still need the model number, the seller's answers and a safe way to pay."
+        },
+        {
+          "q": "Does a matching photo mean it's a scam?",
+          "a": "Not by itself. Lots of honest shops use the maker's photo. It's more worrying when a private seller uses a photo of somebody else's used item. Our guide to spotting scams covers the other warning signs.",
+          "a_html": "Not by itself. Lots of honest shops use the maker's photo. It's more worrying when a private seller uses a photo of somebody else's used item. Our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scams</a> covers the other warning signs."
+        },
+        {
+          "q": "Why does reverse image search find nothing?",
+          "a": "The photo may be new, edited, cropped or on a page Google can't see, such as a private group. Try a tighter crop or add the model name. \"No results\" isn't a safety stamp."
+        },
+        {
+          "q": "Does Google keep the pictures I search with?",
+          "a": "Google says it may store the image links you search to improve its services. Treat anything you upload as shared, and stick to public product photos.",
+          "a_html": "Google says it <a href=\"https://support.google.com/websearch/answer/1325808?hl=en-GB\">may store the image links you search</a> to improve its services. Treat anything you upload as shared, and stick to public product photos."
+        },
+        {
+          "q": "Will the seller know I searched their photo?",
+          "a": "No, a search on Google doesn't message the seller. They'll only know if you tell them."
+        },
+        {
+          "q": "What if the item arrives and it's not what I ordered?",
+          "a": "Keep the packaging, take photos and contact the seller quickly. If you bought from a business, see our guide to UK refund rights for online shopping.",
+          "a_html": "Keep the packaging, take photos and contact the seller quickly. If you bought from a business, see our guide to <a href=\"/education/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">UK refund rights for online shopping</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "Return a faulty item or change your mind: your UK refund rights"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "Sent money to a scammer? How to get it back (UK)"
+        },
+        {
+          "path": "topics/ai-and-tech/check-qr-code-before-opening/",
+          "label": "Is this QR code safe? How to check before you scan"
+        }
+      ]
+    },
+    "zh": {
+      "title": "以圖搜圖查貨品：網購畀錢前點樣核對？",
+      "description": "見到平貨，張相會唔會係偷返嚟？用 Google Lens 兩分鐘查出處，學識睇搜尋結果，仲有一段英文訊息可以直接問賣家。",
+      "h1": "以圖搜圖查貨品：網購畀錢前點樣核對？",
+      "lead": "儲低張貨品相，上載去 Google Lens，睇吓佢仲喺邊度出現過。如果同一張相出現喺第二個人嘅放售廣告，或者相入面嘅型號同描述唔夾，畀錢之前就叫賣家影過張新相。搵到同一張相唔等於一定係騙案，搵唔到亦都唔代表件貨係真。",
+      "body_html": "<h2>點樣用圖片搜尋一件貨？</h2><p><strong>用電腦</strong></p><ol><li>開 google.com，撳搜尋欄嘅相機圖示 <strong>Search by image</strong>（以圖搜尋）。</li><li><a href=\"https://support.google.com/websearch/answer/1325808?hl=en-GB\">上載張相、拖張相入去，或者貼上圖片網址</a>。用 Chrome 嘅話，亦可以喺網頁張相上面撳右掣，揀 <strong>Search with Google Lens</strong>。</li><li>喺「Add to your search」一欄加埋型號，收窄結果。</li></ol><p><strong>用手機</strong></p><ol><li>開 Google app，撳搜尋欄入面嘅 Lens 圖示。</li><li>揀返你儲低嗰張相。<a href=\"https://support.google.com/websearch/answer/1325808?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android</a> 同 <a href=\"https://support.google.com/websearch/answer/1325808?co=GENIE.Platform%3DiOS&amp;hl=en-GB\">iPhone 或 iPad</a> 撳嘅位置有少少分別。</li><li>拖個框嘅四角，淨係圈住一個細節，例如標籤或者充電座。Google 話圈得細啲，結果會更加準。</li></ol><p>先搜成張相，再搜一個細節。記住要撳入去睇原本個網頁，唔好淨係信預覽細圖。如果用截圖，就先裁走姓名、地址同訂單編號。唔肯定要遮啲乜，可以睇我哋嘅<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">上載前私隱清單</a>。</p><h2>搜尋結果點樣睇？</h2><table><thead><tr><th>搵到乜</th><th>代表乜</th><th>下一步</th></tr></thead><tbody><tr><td>廠方自己嘅產品相</td><td>商店用好正常；但二手貨嘅話，你仲未見過實物</td><td>商店就核對型號；二手就要求影新相</td></tr><tr><td>第二個人嘅廣告有同一條花痕、同一張梳化或者地毯</td><td>張相可能係借返嚟</td><td>要求新相，唔肯影就算數</td></tr><tr><td>外形似，但型號名唔同</td><td>唔同型號成日共用設計</td><td>對清楚型號同盒入面有乜</td></tr><tr><td>好舊嘅網頁有同一張相</td><td>張相早過個廣告</td><td>開個網頁睇日期同內容</td></tr><tr><td>乜都搵唔到</td><td>淨係代表 Google 冇搵到</td><td>繼續做下面其他檢查</td></tr></tbody></table><h2>例子：£260 嘅掃地機械人</h2><p>例子（虛構）：Priya 見到一部二手「Model X Pro Ultra」掃地機械人賣 £260，商店賣 £420，即係平咗 £160，大約平 38%。</p><p>相入面係一個大底座，有兩個水箱，但描述淨係寫「X Pro 連充電座」。Lens 喺廠方網站搵到同一張相，原來係 Ultra 嗰款嘅頁面。普通 X Pro 嘅頁面，底座細好多，冇水箱，而商店賣全新都只係 £250。</p><p>所以如果件貨其實係 X Pro，£260 一啲都唔平，仲貴過買新嘅 £10。Priya 未證明到有人講大話，但佢搵到應該問嘅問題，未有答案之前唔會畀錢。</p><h2>可以點樣問賣家？</h2><p>直接用呢段英文：</p><blockquote><p>Hi, could you confirm the exact model number and what's included? The photo looks a bit different from the description. Could you also send a photo of the actual item today, next to a piece of paper with the date on it? Please cover the serial number. Thanks!</p></blockquote><p>意思係：請對方確認準確型號同包啲乜，因為相同描述有啲唔同；再請佢今日影張實物相，隔籬放張寫住日期嘅紙，遮住序號。</p><p>要有日期張紙，係因為舊相或者借返嚟嘅相影唔到。收到新相，都用 Lens 搜多次。真心賣嘢嘅人可能要一日先覆，好正常；但催你先畀錢就唔正常。相亦都可以係改圖或者假圖，所以貴嘢最好親身去睇佢郁到。</p><h2>畀錢之前嘅快速清單</h2><ol class=\"checklist\"><li>型號同廠方網站吻合</li><li>盒入面有乜，有文字寫低</li><li>二手貨有睇過近期實物相</li><li>睇過賣家評價同佢其他廣告</li><li>將廣告同對話截圖留底</li><li>知道對方係商戶定私人賣家</li><li>用緊有保障嘅付款方法</li></ol><p>商戶定私人，會影響你嘅權利。Citizens Advice（英國公民諮詢機構）話，<a href=\"https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/citizens-advice-warns-buyers-need-to-beware-as-thousands-of-people-report-being-ripped-off-on-online-marketplaces/\">同私人賣家買嘢，你嘅權利會少啲</a>。佢哋唔可以亂寫描述，但可以唔主動講有壞。所以記得問「Does everything work?」（係咪樣樣都正常？），再留低答案。</p><p>喺英國，國家網絡安全中心 NCSC 建議<a href=\"https://www.ncsc.gov.uk/guidance/shopping-online-securely\">可以嘅話用信用卡，千祈唔好直接銀行過數</a>。單件貨品超過 £100、最多 £30,000，用信用卡畀可能有額外保障。如果已經過咗數，即刻睇<a href=\"/education/zh/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">過數畀騙徒點樣追返</a>。</p>",
+      "faqs": [
+        {
+          "q": "Google Lens 分唔分到真貨定假貨？",
+          "a": "分唔到。佢只係搵相同或者相似嘅圖片，冇得檢查件貨。你仲要靠型號、賣家嘅答案同安全嘅付款方法。"
+        },
+        {
+          "q": "搵到同一張相，係咪即係騙案？",
+          "a": "唔一定。好多正當商店都用廠方嘅相。如果私人賣家用咗第二個人件二手貨嘅相，就要小心啲。其他警號可以睇點樣認出詐騙。",
+          "a_html": "唔一定。好多正當商店都用廠方嘅相。如果私人賣家用咗第二個人件二手貨嘅相，就要小心啲。其他警號可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙</a>。"
+        },
+        {
+          "q": "點解以圖搜圖乜都搵唔到？",
+          "a": "張相可能好新、改過、裁過，或者喺 Google 睇唔到嘅地方，例如私人群組。試吓圈細啲，或者加埋型號。「冇結果」唔係安全認證。"
+        },
+        {
+          "q": "Google 會唔會儲低我搜尋嘅相？",
+          "a": "Google 話可能會儲存你搜尋過嘅圖片網址，用嚟改善服務。上載咗嘅嘢就當係分享咗出去，所以淨係用公開嘅貨品相。",
+          "a_html": "Google 話<a href=\"https://support.google.com/websearch/answer/1325808?hl=en-GB\">可能會儲存你搜尋過嘅圖片網址</a>，用嚟改善服務。上載咗嘅嘢就當係分享咗出去，所以淨係用公開嘅貨品相。"
+        },
+        {
+          "q": "賣家會唔會知我搜尋過佢張相？",
+          "a": "唔會，喺 Google 搜尋唔會通知賣家。除非你自己話佢知。"
+        },
+        {
+          "q": "收到貨先發現唔對辦，點算？",
+          "a": "留低包裝，影相，盡快聯絡賣家。如果係同商戶買，可以睇英國網購退貨同退款權利。",
+          "a_html": "留低包裝，影相，盡快聯絡賣家。如果係同商戶買，可以睇<a href=\"/education/zh/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">英國網購退貨同退款權利</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "英國退貨：壞貨同改變主意，退款權利點分？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "過數畀騙徒點算？英國銀行轉帳追回步驟"
+        },
+        {
+          "path": "topics/ai-and-tech/check-qr-code-before-opening/",
+          "label": "QR code 安唔安全？掃之前點樣檢查"
+        }
+      ]
+    }
+  }
+}

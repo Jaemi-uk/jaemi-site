@@ -1,0 +1,150 @@
+{
+  "id": "excel-csv-preserve-identifiers",
+  "category": "ai-and-tech",
+  "slug": "excel-csv-preserve-identifiers",
+  "intent": "How to keep leading zeros in Excel when opening a CSV",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Stop Excel turning 00123 into 123 or rounding long reference numbers. Import a CSV the safe way, then prove it worked with a four-row test.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "excel-csv-preserve-ident-s1",
+      "title": "Keeping leading zeros and large numbers",
+      "url": "https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers",
+      "authority": "Microsoft Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "excel-csv-preserve-ident-s2",
+      "title": "Data import and analysis options in Excel",
+      "url": "https://support.microsoft.com/en-gb/excel/data-import-and-analysis-options-in-excel",
+      "authority": "Microsoft Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "excel-csv-preserve-ident-s3",
+      "title": "Import data sets and spreadsheets",
+      "url": "https://support.google.com/docs/answer/40608?hl=en-GB",
+      "authority": "Google Docs Editors Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to keep leading zeros in Excel when opening a CSV | Jaemi",
+      "description": "Stop Excel turning 00123 into 123 or rounding long reference numbers. Import a CSV the safe way, then prove it worked with a four-row test.",
+      "h1": "How to keep leading zeros in Excel when opening a CSV",
+      "lead": "Don't double-click the CSV. Open a blank Excel workbook, go to Data > From Text/CSV, choose Transform Data, and set your ID column to Text before you load it. That keeps 00123 as 00123. It also stops Excel changing the last digits of any reference number longer than 15 digits.",
+      "body_html": "<h2>Why does Excel remove the zeros?</h2><p>A CSV is plain text. It holds the characters 00123, but nothing that says \"this is a code\". When you double-click it, Excel guesses. It sees digits, decides it's a number and <a href=\"https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers\">drops the zeros at the front</a>.</p><p>Long numbers are worse, because the damage is harder to spot. Excel keeps <a href=\"https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers\">15 significant digits</a>, and every digit after that becomes 0.</p><table><thead><tr><th>In the file</th><th>After a double-click</th><th>What you've lost</th></tr></thead><tbody><tr><td>00123</td><td>123</td><td>Now looks the same as a different code, 123</td></tr><tr><td>07700900123</td><td>7700900123</td><td>A phone number that won't dial</td></tr><tr><td>9000000000000001</td><td>9000000000000000</td><td>The last digit, for good</td></tr></tbody></table><p>A simple rule helps. If you'd never add it up, it's a label, so make it text. Phone numbers, order numbers, account numbers and barcodes are labels. Quantities and prices are numbers.</p><h2>How to import a CSV without losing zeros</h2><p>These steps are for Excel on Windows. Keep an untouched copy of the file first.</p><ol><li>Open a blank workbook, not the CSV.</li><li>Go to <strong>Data &gt; From Text/CSV</strong>, choose your file and click Import.</li><li>In the preview, click <strong>Transform Data</strong> (some versions say Edit).</li><li>Click the heading of your ID column. Hold Ctrl and click to pick more than one.</li><li>Go to <strong>Home &gt; Data Type &gt; Text</strong>.</li><li>If Excel asks, choose <strong>Replace Current</strong>. This matters: \"Add new step\" converts the number after the zeros have already gone.</li><li>Check the preview. Can you see the zeros?</li><li>Click <strong>Close &amp; Load</strong>, then save the workbook as .xlsx.</li></ol><h2>Can I turn this off for good?</h2><p>Yes, in Microsoft 365 and Excel 2024. On Windows, go to <a href=\"https://support.microsoft.com/en-gb/excel/data-import-and-analysis-options-in-excel\">File &gt; Options &gt; Data</a> and find Automatic data conversion. Untick these two:</p><ul><li>Remove leading zeros and convert to a number</li><li>Keep first 15 digits of long numbers and display in scientific notation</li></ul><p>It only changes your copy of Excel. A colleague who double-clicks the same file will still lose the zeros, so the import method is safer for anything you share.</p><h2>Try it with four rows first</h2><p>Paste this into Notepad and save it as test.csv. All the codes are made up.</p><blockquote><p>Reference,Item,Quantity,Date<br>00123,Blue folder,2,2027-01-04<br>123,Green folder,1,2027-01-04<br>9000000000000001,Red folder,3,2027-01-05<br>9000000000000002,Yellow folder,4,2027-01-05</p></blockquote><p>Import it with the steps above, so the references land in A2 to A5 and the quantities in C2 to C5. Then type these formulas in empty cells:</p><table><thead><tr><th>Formula</th><th>Right answer</th><th>If it's wrong</th></tr></thead><tbody><tr><td>=SUM(C2:C5)</td><td>10</td><td>Quantities came in as text, or a row is missing</td></tr><tr><td>=LEN(A2)</td><td>5</td><td>The zeros have gone (you'll see 3)</td></tr><tr><td>=LEN(A4)</td><td>16</td><td>Part of the reference is missing</td></tr><tr><td>=EXACT(A4,\"9000000000000001\")</td><td>TRUE</td><td>The last digit was changed</td></tr><tr><td>=EXACT(A4,A5)</td><td>FALSE</td><td>Two different codes have become the same</td></tr></tbody></table><p>Now double-click test.csv with the usual settings and run them again. Newer versions of Excel may <a href=\"https://support.microsoft.com/en-gb/excel/data-import-and-analysis-options-in-excel\">warn you before converting anything</a>. Let it convert, just for this test. The total is still 10 (2 + 1 + 3 + 4), so everything looks fine. But LEN(A2) is 3, and EXACT(A4,A5) is TRUE, because both long codes turned into 9000000000000000. That's why a matching total doesn't prove your IDs are safe. You'll still want to check totals too, and our guide to <a href=\"/education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">reconciling CSV totals</a> shows how.</p><p>On your real file, pick the longest code, one that starts with zero, and the last row. Compare all three with the original.</p><h2>The zeros have already gone. Can I get them back?</h2><p>It depends on what you know.</p><ul><li><strong>You still have the original file:</strong> import it again properly. This is always the best fix.</li><li><strong>Every code has the same known length:</strong> if they're all five digits, =TEXT(A2,\"00000\") turns 123 back into 00123.</li><li><strong>Lengths vary:</strong> don't guess. 123 could have been 0123 or 00123.</li><li><strong>A long number was rounded:</strong> those digits aren't in the file any more. Go back to the system it came from.</li></ul><p>Changing the cell format to Text afterwards <a href=\"https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers\">doesn't bring anything back</a>. If the damaged file has been uploaded somewhere, tell whoever runs that system before you upload another.</p>",
+      "faqs": [
+        {
+          "q": "Will the zeros survive if I save as CSV again?",
+          "a": "Yes, if the column is text. But the next person who double-clicks that CSV will lose them. To see what's really in the file, open it in Notepad rather than Excel."
+        },
+        {
+          "q": "How do I type a number with a zero in front?",
+          "a": "Type an apostrophe first, like '00123. Excel treats it as text. Or format the empty column as Text before you start typing."
+        },
+        {
+          "q": "Why does my long number show as 9E+15?",
+          "a": "That's scientific notation. Excel is treating your code as a number. If it has 16 digits or more, the end has probably been changed already, so import the file again as text."
+        },
+        {
+          "q": "Does this happen in Google Sheets?",
+          "a": "It can. Use File > Import instead of pasting, and look for an option about converting text to numbers. Switch it off, then run the same four-row test.",
+          "a_html": "It can. Use <a href=\"https://support.google.com/docs/answer/40608?hl=en-GB\">File &gt; Import</a> instead of pasting, and look for an option about converting text to numbers. Switch it off, then run the same four-row test."
+        },
+        {
+          "q": "How do I check for duplicate codes safely?",
+          "a": "Use a formula that compares every character. For the test file, =SUMPRODUCT(--EXACT(A2,$A$2:$A$5)) should give 1. A bigger number means a repeat. Try any new formula on three rows first.",
+          "a_html": "Use a formula that compares every character. For the test file, =SUMPRODUCT(--EXACT(A2,$A$2:$A$5)) should give 1. A bigger number means a repeat. Try any new formula <a href=\"/education/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">on three rows first</a>."
+        },
+        {
+          "q": "Can AI put the missing zeros back?",
+          "a": "Only if you can tell it the exact rule, such as \"all codes have five digits\". Otherwise it's guessing. Don't upload real customer data to find out: take out the personal details first.",
+          "a_html": "Only if you can tell it the exact rule, such as \"all codes have five digits\". Otherwise it's guessing. Don't upload real customer data to find out: <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">take out the personal details first</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "Test an AI spreadsheet formula on just three rows"
+        },
+        {
+          "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+          "label": "Find out why your spreadsheet total does not match, with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        },
+        {
+          "path": "topics/ai-and-tech/excel-print-spreadsheet-readable/",
+          "label": "How to fit an Excel sheet on a page you can read"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Excel 開 CSV 點樣保留前面個零？長編號唔走樣",
+      "description": "防止 Excel 將 00123 變成 123，或者將長編號尾數變做 0。跟步驟安全匯入 CSV，再用四行練習檔同公式，核對資料冇走樣。",
+      "h1": "Excel 開 CSV 點樣保留前面個零？長編號唔走樣",
+      "lead": "唔好雙擊個 CSV。開一個空白 Excel 活頁簿，去 Data > From Text/CSV，揀 Transform Data，載入之前將編號嗰欄設做 Text（文字）。咁樣 00123 就會保持係 00123，超過 15 個位嘅長編號，尾數亦唔會畀 Excel 改咗。",
+      "body_html": "<h2>點解 Excel 會食咗前面個零？</h2><p>CSV 係純文字檔，入面有 00123 呢幾個字，但冇講明「呢個係編號」。你一雙擊，Excel 就自己估：見到全部係數字，就當係數值，然後<a href=\"https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers\">刪走前面嘅零</a>。</p><p>長編號仲麻煩，因為好難察覺。Excel 只保留 <a href=\"https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers\">15 位有效數字</a>，之後每個位都會變做 0。</p><table><thead><tr><th>檔案入面</th><th>雙擊之後</th><th>冇咗啲乜</th></tr></thead><tbody><tr><td>00123</td><td>123</td><td>同另一個編號 123 撞埋一齊</td></tr><tr><td>07700900123</td><td>7700900123</td><td>電話號碼打唔通</td></tr><tr><td>9000000000000001</td><td>9000000000000000</td><td>最後一個位，永久冇咗</td></tr></tbody></table><p>有個簡單準則：你唔會攞嚟加數嘅，就係標籤，應該用文字。電話、訂單編號、戶口號碼、條碼都係標籤；數量同價錢先係數字。</p><h2>點樣匯入 CSV 又唔會冇咗個零？</h2><p>以下係 Windows 版 Excel 嘅步驟。開始之前，先留起一份冇郁過嘅原檔。</p><ol><li>開空白活頁簿，唔好直接開 CSV。</li><li>去 <strong>Data &gt; From Text/CSV</strong>（資料 &gt; 從文字／CSV），揀檔案，撳 Import。</li><li>喺預覽撳 <strong>Transform Data</strong>（轉換資料；有啲版本寫 Edit）。</li><li>撳編號嗰欄嘅標題。想揀多過一欄，就撳住 Ctrl 再撳。</li><li>去 <strong>Home &gt; Data Type &gt; Text</strong>（常用 &gt; 資料類型 &gt; 文字）。</li><li>如果 Excel 有問，揀 <strong>Replace Current</strong>（取代目前步驟）。呢步好重要：揀「加入新步驟」，就係個零冇咗之後先轉文字。</li><li>睇預覽，見唔見到啲零？</li><li>撳 <strong>Close &amp; Load</strong>（關閉並載入），再將活頁簿儲存做 .xlsx。</li></ol><h2>可唔可以一次過熄咗呢個功能？</h2><p>Microsoft 365 同 Excel 2024 可以。Windows 版去 <a href=\"https://support.microsoft.com/en-gb/excel/data-import-and-analysis-options-in-excel\">File &gt; Options &gt; Data</a>（檔案 &gt; 選項 &gt; 資料），搵 Automatic data conversion（自動資料轉換），取消剔選呢兩項：</p><ul><li>Remove leading zeros and convert to a number（移除前置零並轉做數字）</li><li>Keep first 15 digits of long numbers and display in scientific notation（長數字只保留頭 15 位，用科學記數法顯示）</li></ul><p>呢個設定只影響你自己部機嘅 Excel。同事雙擊同一個檔案，啲零照樣會冇咗。所以要同人共用嘅檔案，用匯入方法穩陣啲。</p><h2>先用四行試一次</h2><p>將下面內容貼入記事本（Notepad），儲存做 test.csv。全部編號都係虛構。</p><blockquote><p>Reference,Item,Quantity,Date<br>00123,Blue folder,2,2027-01-04<br>123,Green folder,1,2027-01-04<br>9000000000000001,Red folder,3,2027-01-05<br>9000000000000002,Yellow folder,4,2027-01-05</p></blockquote><p>跟上面步驟匯入，編號就會喺 A2 至 A5，數量喺 C2 至 C5。然後喺空白格輸入以下公式：</p><table><thead><tr><th>公式</th><th>正確答案</th><th>唔啱嘅話</th></tr></thead><tbody><tr><td>=SUM(C2:C5)</td><td>10</td><td>數量變咗文字，或者漏咗一行</td></tr><tr><td>=LEN(A2)</td><td>5</td><td>啲零冇咗（會見到 3）</td></tr><tr><td>=LEN(A4)</td><td>16</td><td>編號有部分唔見咗</td></tr><tr><td>=EXACT(A4,\"9000000000000001\")</td><td>TRUE</td><td>最後一個位畀人改咗</td></tr><tr><td>=EXACT(A4,A5)</td><td>FALSE</td><td>兩個唔同編號變咗一樣</td></tr></tbody></table><p>跟住用平時嘅設定雙擊 test.csv，再試多次。新版 Excel 可能會<a href=\"https://support.microsoft.com/en-gb/excel/data-import-and-analysis-options-in-excel\">轉換資料之前彈個提示</a>，淨係今次測試就由得佢轉。總數一樣係 10（2 + 1 + 3 + 4），睇落乜事都冇。但 LEN(A2) 變咗 3，而 EXACT(A4,A5) 變咗 TRUE，因為兩個長編號都變成 9000000000000000。所以總數啱，唔代表編號冇事。當然總數都要對，可以睇<a href=\"/education/zh/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">點樣核對 CSV 筆數同金額</a>。</p><p>到真正個檔案，揀最長嗰個編號、一個由零開頭嘅編號，同埋最後一行，三樣都同原檔逐字對。</p><h2>啲零已經冇咗，仲救唔救得返？</h2><p>要睇你知道幾多。</p><ul><li><strong>仲有原檔：</strong>重新正確匯入，永遠係最好嘅方法。</li><li><strong>所有編號長度一樣，而你知道係幾多位：</strong>例如全部五個位，=TEXT(A2,\"00000\") 可以將 123 變返 00123。</li><li><strong>長度唔一：</strong>唔好估。123 原本可能係 0123，亦可能係 00123。</li><li><strong>長編號尾數變咗 0：</strong>嗰啲數字已經唔喺檔案入面，要返去原本個系統再攞。</li></ul><p>事後先將儲存格格式改做文字，<a href=\"https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers\">係救唔返嘅</a>。如果改壞咗嘅檔案已經上載去其他系統，先通知負責人，唔好急住再上載另一份。</p>",
+      "faqs": [
+        {
+          "q": "再儲存做 CSV，啲零仲喺唔喺度？",
+          "a": "如果嗰欄係文字，就仲喺度。但下一個人雙擊個 CSV，又會冇咗。想知檔案入面真正係乜，用記事本開，唔好用 Excel。"
+        },
+        {
+          "q": "點樣直接輸入前面有零嘅編號？",
+          "a": "先打一個單引號，例如 '00123，Excel 就會當文字。或者未打字之前，先將空白嗰欄設做文字格式。"
+        },
+        {
+          "q": "點解個長編號變咗 9E+15？",
+          "a": "呢個係科學記數法，即係 Excel 當咗你個編號係數值。如果有 16 個位或以上，尾數好可能已經改咗，要用文字格式重新匯入。"
+        },
+        {
+          "q": "Google Sheets 會唔會有同樣問題？",
+          "a": "有可能。用 File > Import（檔案 > 匯入），唔好直接貼上；見到將文字轉做數字嘅選項就熄咗佢，再用上面四行測試。",
+          "a_html": "有可能。用 <a href=\"https://support.google.com/docs/answer/40608?hl=en-GB\">File &gt; Import</a>（檔案 &gt; 匯入），唔好直接貼上；見到將文字轉做數字嘅選項就熄咗佢，再用上面四行測試。"
+        },
+        {
+          "q": "點樣準確咁搵重複編號？",
+          "a": "用逐個字比較嘅公式。以練習檔為例，=SUMPRODUCT(--EXACT(A2,$A$2:$A$5)) 應該係 1，大過 1 就即係有重複。新公式都係先用三行試。",
+          "a_html": "用逐個字比較嘅公式。以練習檔為例，=SUMPRODUCT(--EXACT(A2,$A$2:$A$5)) 應該係 1，大過 1 就即係有重複。新公式都係<a href=\"/education/zh/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">先用三行試</a>。"
+        },
+        {
+          "q": "AI 可唔可以補返啲零？",
+          "a": "除非你講得出準確規則，例如「所有編號都係五個位」，否則佢只係靠估。唔好為咗試就上載真實客戶資料，先遮走個人資料。",
+          "a_html": "除非你講得出準確規則，例如「所有編號都係五個位」，否則佢只係靠估。唔好為咗試就上載真實客戶資料，<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">先遮走個人資料</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "用 AI 寫試算表公式：先用三行實測"
+        },
+        {
+          "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+          "label": "用 ChatGPT 搵出試算表總數對唔到嘅原因"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        },
+        {
+          "path": "topics/ai-and-tech/excel-print-spreadsheet-readable/",
+          "label": "Excel 點樣打印先唔會字細、唔會截欄？"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "direct-debit-payment-error-uk",
+  "category": "settling-in-the-uk",
+  "slug": "direct-debit-payment-error-uk",
+  "intent": "Wrong Direct Debit taken? How to get a refund",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Charged twice, too much or after you cancelled? See when your bank must refund a Direct Debit in full, what you'll still owe, and what to say.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "direct-debit-payment-err-s1",
+      "title": "How to complain",
+      "url": "https://www.directdebit.co.uk/help/how-to-complain/",
+      "authority": "Direct Debit (Pay.UK)",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "direct-debit-payment-err-s2",
+      "title": "Direct Debits, standing orders and recurring card payments",
+      "url": "https://www.moneyhelper.org.uk/en/everyday-money/banking/direct-debits-and-standing-orders",
+      "authority": "MoneyHelper",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "direct-debit-payment-err-s3",
+      "title": "Direct Debit Guarantee",
+      "url": "https://www.directdebit.co.uk/direct-debit-guarantee/",
+      "authority": "Direct Debit (Pay.UK)",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "direct-debit-payment-err-s4",
+      "title": "Cancelling a Direct Debit",
+      "url": "https://www.directdebit.co.uk/using-direct-debit/cancelling-a-direct-debit/",
+      "authority": "Direct Debit (Pay.UK)",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "direct-debit-payment-err-s5",
+      "title": "Time limits",
+      "url": "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/expect/time-limits",
+      "authority": "Financial Ombudsman Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Wrong Direct Debit taken? How to get a refund",
+      "description": "Charged twice, too much or after you cancelled? See when your bank must refund a Direct Debit in full, what you'll still owe, and what to say.",
+      "h1": "Wrong Direct Debit taken? How to get a refund",
+      "lead": "Contact your bank straight away and ask for a refund under the Direct Debit Guarantee. If a Direct Debit was taken by mistake, such as the wrong amount or the wrong date, your bank must refund the full payment immediately, even if the company caused the error. You'll still owe whatever the correct bill was.",
+      "body_html": "<h2>Is it my bank's problem or the company's?</h2><p>This is the bit people get wrong. The bank fixes mistakes in how the money was taken. The company fixes arguments about the bill itself.</p><table><thead><tr><th>What happened</th><th>Who to contact</th></tr></thead><tbody><tr><td>Taken twice</td><td>Bank</td></tr><tr><td>More was taken than the notice said</td><td>Bank</td></tr><tr><td>Taken on the wrong day</td><td>Bank</td></tr><tr><td>Taken after you cancelled the Direct Debit</td><td>Bank</td></tr><tr><td>You don't recognise the company</td><td>Bank, today</td></tr><tr><td>The amount matches the notice, but you think the bill is wrong</td><td>Company</td></tr><tr><td>The service was poor</td><td>Company</td></tr></tbody></table><p>The <a href=\"https://www.directdebit.co.uk/help/how-to-complain/\">official complaints page</a> says the same: if you disagree with the amount on the advance notice, talk to the company that bills you. Gas or electricity bill look too high? Here's <a href=\"/education/topics/settling-in-the-uk/challenge-estimated-energy-back-bill/\">how to challenge an estimated energy bill</a>.</p><h2>Was it definitely a Direct Debit?</h2><p>Check the payment in your banking app, because <a href=\"https://www.moneyhelper.org.uk/en/everyday-money/banking/direct-debits-and-standing-orders\">each type works differently</a>.</p><table><thead><tr><th>Type</th><th>How to spot it</th><th>What protects you</th></tr></thead><tbody><tr><td>Direct Debit</td><td>The company has your sort code and account number, and the amount can change</td><td>Direct Debit Guarantee</td></tr><tr><td>Standing order</td><td>You set it up, for a fixed amount</td><td>You change or cancel it yourself</td></tr><tr><td>Recurring card payment</td><td>The company has your card number, often for streaming or gyms</td><td>Your bank can stop it, and you may be able to dispute it</td></tr></tbody></table><p>If it was a card payment, the Guarantee doesn't apply. Look at <a href=\"/education/topics/settling-in-the-uk/chargeback-section75-card-purchases-uk/\">chargeback and Section 75</a> instead.</p><h2>Did they warn me about the new amount?</h2><p>A bigger payment isn't always a mistake. Companies can change the amount, date or frequency, but they have to tell you first, <a href=\"https://www.directdebit.co.uk/direct-debit-guarantee/\">normally 10 working days ahead</a>, or whatever notice you agreed.</p><p>So before you call the bank, search your email (including spam), post and online account for a bill or notice. Look for a price rise, a catch-up payment or a final bill. No notice at all? Tell the bank that.</p><h2>How do I ask for the refund?</h2><ol><li>Take a screenshot of the payment, showing the date, amount and reference.</li><li>Find the notice or bill that shows what should have been taken.</li><li>Contact your bank in its app, or ring the number on your card.</li><li>Say \"Direct Debit Guarantee\" and explain exactly what went wrong.</li><li>Ask when the refund will arrive, and write down the claim reference.</li><li>Ask whether the Direct Debit is still active, so it doesn't happen again next month.</li><li>Tell the company, and agree how you'll pay the correct amount.</li></ol><p>You can say or paste this:</p><blockquote><p>I'd like a refund under the Direct Debit Guarantee.<br>[Company] took £[amount] from my account on [date]. It should have been £[amount] on [date]. / I cancelled this Direct Debit on [date].<br>I have the notice and can send it. Please confirm the full refund, the claim reference, and whether the Direct Debit is still active.</p></blockquote><p>A real bank won't need your PIN, full password or a one-time code to do this. If someone calls you out of the blue about a refund, hang up and ring the number on your card. If you've already sent them money, here's <a href=\"/education/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">what to do next</a>.</p><h2>How much do I get back, and what do I still owe?</h2><p>Example (fictional): your broadband should cost £35, and the notice said £35. The company takes £65.</p><table><thead><tr><th>Step</th><th>Money</th><th>Running total</th></tr></thead><tbody><tr><td>Wrong payment taken</td><td>-£65</td><td>-£65</td></tr><tr><td>Bank refunds the full payment</td><td>+£65</td><td>£0</td></tr><tr><td>You pay the real bill</td><td>-£35</td><td>-£35</td></tr></tbody></table><p>You get £65 back, not just the extra £30. But don't spend it all, because £35 is still due. Ask the company whether it'll collect the £35 again or wants you to pay another way, so you don't pay twice or miss it.</p><p>If you're refunded by the bank for a payment that was actually right, <a href=\"https://www.directdebit.co.uk/direct-debit-guarantee/\">you have to pay it back</a> when the company asks.</p><h2>How do I cancel a Direct Debit properly?</h2><p>Cancel in your app or through your bank <a href=\"https://www.directdebit.co.uk/using-direct-debit/cancelling-a-direct-debit/\">at least a full day before</a> the payment is due. Then tell the company. If money still goes out after that, ask your bank for a refund.</p><p>Cancelling the payment doesn't cancel the contract. You'd still owe rent, insurance, a loan or a phone bill, and could face late fees. Sort out another way to pay first. Car tax has its own rules, so see <a href=\"/education/topics/driving/vehicle-tax-direct-debit-failure/\">what to do if a car tax Direct Debit fails</a>.</p><h2>What if the bank says no?</h2><p>Ask why it thinks the payment was correct, and get the answer in writing. Then make a formal complaint. The Financial Ombudsman Service says a bank has <a href=\"https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/expect/time-limits\">15 days to deal with a Direct Debit complaint</a>, not the eight weeks it gets for most others.</p><p>If you're not happy with the final response, or the time runs out, you can go to the ombudsman. You have six months from the date on the final response.</p>",
+      "faqs": [
+        {
+          "q": "How long does a Direct Debit refund take?",
+          "a": "The Guarantee promises a full and immediate refund when there's been an error. The bank may ask a few questions first. If it stalls, ask for the reason in writing."
+        },
+        {
+          "q": "Is there a time limit for claiming?",
+          "a": "The Guarantee wording doesn't give one, but don't wait. The sooner you call, the easier it is to show what went wrong."
+        },
+        {
+          "q": "Can I get a refund because I forgot to cancel a subscription?",
+          "a": "Not under the Guarantee if the payment was correct. Ask the company, and check whether you still have a cooling-off period."
+        },
+        {
+          "q": "Will a refund cancel my contract?",
+          "a": "No. Your deal with the company carries on, and so does any genuine bill."
+        },
+        {
+          "q": "Do I need to pay a claims company?",
+          "a": "No. You just ask your bank."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/chargeback-section75-card-purchases-uk/",
+          "label": "Chargeback or Section 75: which refund to claim?"
+        },
+        {
+          "path": "topics/settling-in-the-uk/challenge-estimated-energy-back-bill/",
+          "label": "Estimated energy bill too high? How to challenge it"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "Sent money to a scammer? How to get it back (UK)"
+        },
+        {
+          "path": "topics/driving/vehicle-tax-direct-debit-failure/",
+          "label": "Car tax Direct Debit failed? What to do next"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Direct Debit 扣錯錢？點樣叫銀行退返",
+      "description": "扣多咗、扣兩次，定係取消咗仲照扣？睇清楚幾時可以叫銀行全數退款、退完仲要唔要畀返張單，附英文對話同投訴步驟。",
+      "h1": "Direct Debit 扣錯錢？點樣叫銀行退返",
+      "lead": "即刻搵銀行，講明要用 Direct Debit Guarantee（直接扣賬保證）退款。如果係扣錯，例如金額唔啱或者日子唔啱，就算係商戶搞錯，銀行都要即時退返成筆錢畀你。不過張單本來應該畀幾多，你之後仍然要畀。",
+      "body_html": "<h2>應該搵銀行定搵公司？</h2><p>最多人搞錯就係呢度。扣款過程出錯，搵銀行；張單本身有爭議，搵收費公司。</p><table><thead><tr><th>出咗咩事</th><th>搵邊個</th></tr></thead><tbody><tr><td>扣咗兩次</td><td>銀行</td></tr><tr><td>扣得多過通知寫嘅金額</td><td>銀行</td></tr><tr><td>扣錯日子</td><td>銀行</td></tr><tr><td>取消咗 Direct Debit 仲照扣</td><td>銀行</td></tr><tr><td>唔識呢間公司</td><td>銀行，今日就搵</td></tr><tr><td>金額同通知一樣，但你覺得張單計錯</td><td>收費公司</td></tr><tr><td>服務差</td><td>收費公司</td></tr></tbody></table><p><a href=\"https://www.directdebit.co.uk/help/how-to-complain/\">官方投訴頁</a>都係咁講：唔同意預先通知上面嘅金額，就搵出單嗰間公司。覺得煤氣電費太貴？睇<a href=\"/education/zh/topics/settling-in-the-uk/challenge-estimated-energy-back-bill/\">點樣質疑估算能源單</a>。</p><h2>真係 Direct Debit 嚟㗎？</h2><p>喺銀行 app 撳開嗰筆數睇清楚，因為<a href=\"https://www.moneyhelper.org.uk/en/everyday-money/banking/direct-debits-and-standing-orders\">每種付款方式都唔同</a>。</p><table><thead><tr><th>種類</th><th>點認</th><th>有咩保障</th></tr></thead><tbody><tr><td>Direct Debit（直接扣賬）</td><td>公司有你嘅 sort code 同戶口號碼，金額可以變</td><td>Direct Debit Guarantee</td></tr><tr><td>Standing order（定期轉賬）</td><td>你自己設定，金額固定</td><td>自己改或者取消</td></tr><tr><td>Recurring card payment（定期碌卡）</td><td>公司有你張卡號碼，串流同健身房好常見</td><td>銀行可以幫你停，亦可能可以提出爭議</td></tr></tbody></table><p>如果係碌卡，就唔關 Guarantee 事，要睇 <a href=\"/education/zh/topics/settling-in-the-uk/chargeback-section75-card-purchases-uk/\">chargeback 同 Section 75</a>。</p><h2>加咗價，佢有冇通知我？</h2><p>扣多咗唔一定係錯。公司可以改金額、日期或者次數，不過要預先話你知，<a href=\"https://www.directdebit.co.uk/direct-debit-guarantee/\">通常係 10 個工作天前</a>，或者跟你哋講好嘅通知期。</p><p>所以打畀銀行之前，先搵下電郵（連垃圾郵件）、信同網上戶口，睇有冇賬單或者通知。留意係咪加價、補返之前少收嘅錢，或者係最後一張單。完全冇通知？就照直同銀行講。</p><h2>點樣要求退款？</h2><ol><li>截圖，影到日期、金額同參考編號。</li><li>搵返寫住正確金額嘅通知或者賬單。</li><li>用銀行 app，或者打卡背嗰個電話。</li><li>講明「Direct Debit Guarantee」，再講清楚邊度出錯。</li><li>問幾時退到錢，記低個案編號。</li><li>問個 Direct Debit 仲生唔生效，費事下個月又扣錯。</li><li>通知收費公司，講好點樣畀返正確金額。</li></ol><p>可以照讀或者貼呢段，意思係要求按 Guarantee 退款，講明扣錯幾多，或者你幾時已經取消咗：</p><blockquote><p>I'd like a refund under the Direct Debit Guarantee.<br>[Company] took £[amount] from my account on [date]. It should have been £[amount] on [date]. / I cancelled this Direct Debit on [date].<br>I have the notice and can send it. Please confirm the full refund, the claim reference, and whether the Direct Debit is still active.</p></blockquote><p>真銀行唔會因為咁問你攞 PIN、完整密碼或者一次性驗證碼。有人突然打嚟話幫你退款，就收線，自己打卡背電話。如果已經過咗數畀佢，睇<a href=\"/education/zh/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">下一步點做</a>。</p><h2>退幾多？仲欠幾多？</h2><p>例子（虛構）：寬頻月費應該係 £35，通知都寫 £35，但公司扣咗 £65。</p><table><thead><tr><th>步驟</th><th>金額</th><th>累計</th></tr></thead><tbody><tr><td>扣錯數</td><td>-£65</td><td>-£65</td></tr><tr><td>銀行全數退款</td><td>+£65</td><td>£0</td></tr><tr><td>畀返真正張單</td><td>-£35</td><td>-£35</td></tr></tbody></table><p>你攞返嘅係 £65，唔係淨係多扣嗰 £30。但唔好使晒佢，因為仲有 £35 要畀。問清楚公司會再扣 £35，定係要你用其他方法畀，咁就唔會畀多次或者漏咗。</p><p>如果原本冇扣錯，而銀行退咗錢畀你，公司追返嘅時候<a href=\"https://www.directdebit.co.uk/direct-debit-guarantee/\">你就要還</a>。</p><h2>點樣正確取消 Direct Debit？</h2><p>喺扣款日<a href=\"https://www.directdebit.co.uk/using-direct-debit/cancelling-a-direct-debit/\">最少一整日之前</a>，用 app 或者搵銀行取消，然後通知公司。之後仲扣到錢，就叫銀行退款。</p><p>取消付款唔等於取消合約。租金、保險、貸款同電話費照樣欠，仲可能有遲交費用，所以要先安排第二個畀錢方法。車稅有自己一套規矩，睇<a href=\"/education/zh/topics/driving/vehicle-tax-direct-debit-failure/\">車稅 Direct Debit 過唔到數點算</a>。</p><h2>銀行唔肯退點算？</h2><p>問佢點解認為冇扣錯，叫佢用文字答你，然後正式投訴。Financial Ombudsman Service（金融申訴專員）話，銀行有 <a href=\"https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/expect/time-limits\">15 日處理 Direct Debit 投訴</a>，唔係其他大部分投訴嗰八個星期。</p><p>唔滿意最終答覆，或者過咗期都未答，就可以搵申訴專員。由最終答覆上面嘅日期起計，你有六個月時間。</p>",
+      "faqs": [
+        {
+          "q": "Direct Debit 退款要等幾耐？",
+          "a": "真係扣錯嘅話，Guarantee 講明係全數即時退款。銀行可能會先問幾條問題。如果佢拖，就叫佢書面解釋。"
+        },
+        {
+          "q": "有冇申請限期？",
+          "a": "Guarantee 條文冇寫，但唔好等。越早搵銀行，越容易證明邊度出錯。"
+        },
+        {
+          "q": "唔記得取消訂閱，可唔可以退？",
+          "a": "如果冇扣錯，就唔可以用 Guarantee。直接問公司，睇下仲有冇冷靜期。"
+        },
+        {
+          "q": "退咗款，合約係咪即刻取消？",
+          "a": "唔係。你同公司嘅合約照舊，真正欠嘅數都要畀。"
+        },
+        {
+          "q": "要唔要畀錢搵中介幫手？",
+          "a": "唔使，自己同銀行講就得。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/chargeback-section75-card-purchases-uk/",
+          "label": "Chargeback 定 Section 75？英國碌卡追退款"
+        },
+        {
+          "path": "topics/settling-in-the-uk/challenge-estimated-energy-back-bill/",
+          "label": "英國電費煤氣費估高咗？教你核對、追數同投訴"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "過數畀騙徒點算？英國銀行轉帳追回步驟"
+        },
+        {
+          "path": "topics/driving/vehicle-tax-direct-debit-failure/",
+          "label": "車稅 Direct Debit 過唔到數點算好？"
+        }
+      ]
+    }
+  }
+}

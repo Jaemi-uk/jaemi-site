@@ -1,0 +1,188 @@
+{
+  "id": "split-train-ticket-validity-check",
+  "category": "settling-in-the-uk",
+  "slug": "split-train-ticket-validity-check",
+  "intent": "Split train tickets: are they legal and valid?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland"
+  ],
+  "goal": "Yes, split tickets are allowed, if your train stops where the tickets meet. Check the rule, the Railcard trap and delay rights before you buy.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "split-train-ticket-valid-s1",
+      "title": "Split Train Tickets",
+      "url": "https://www.nationalrail.co.uk/tickets-railcards-and-offers/buying-a-ticket/split-train-tickets/",
+      "authority": "National Rail",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "split-train-ticket-valid-s2",
+      "title": "National Rail Conditions of Travel: 14. Using a Combination of Tickets",
+      "url": "https://www.nationalrail.co.uk/condition-14/",
+      "authority": "National Rail",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "split-train-ticket-valid-s3",
+      "title": "National Rail Conditions of Travel: 9. Travelling Without a Valid Ticket",
+      "url": "https://www.nationalrail.co.uk/condition-9/",
+      "authority": "National Rail",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "split-train-ticket-valid-s4",
+      "title": "Ticket and Restriction Code Finder",
+      "url": "https://www.nationalrail.co.uk/ticket-types/ticket-validity-finder",
+      "authority": "National Rail",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "split-train-ticket-valid-s5",
+      "title": "16-25 Railcard terms and conditions",
+      "url": "https://www.railcard.co.uk/16-25-railcard/terms-and-conditions/",
+      "authority": "Railcard",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "split-train-ticket-valid-s6",
+      "title": "26-30 Railcard terms and conditions",
+      "url": "https://www.railcard.co.uk/26-30-railcard/terms-and-conditions/",
+      "authority": "Railcard",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "split-train-ticket-valid-s7",
+      "title": "Network Railcard terms and conditions",
+      "url": "https://www.railcard.co.uk/network-railcard/terms-and-conditions/",
+      "authority": "Railcard",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "split-train-ticket-valid-s8",
+      "title": "Advance Train Tickets",
+      "url": "https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/advance-tickets/",
+      "authority": "National Rail",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "split-train-ticket-valid-s9",
+      "title": "National Rail Conditions of Travel: 16. Break of Journey",
+      "url": "https://www.nationalrail.co.uk/condition-16/",
+      "authority": "National Rail",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "split-train-ticket-valid-s10",
+      "title": "National Rail Conditions of Travel: 30. Your Right to a Refund If Your Train Is Disrupted",
+      "url": "https://www.nationalrail.co.uk/condition-30/",
+      "authority": "National Rail",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Split train tickets: are they legal and valid?",
+      "description": "Yes, split tickets are allowed, if your train stops where the tickets meet. Check the rule, the Railcard trap and delay rights before you buy.",
+      "h1": "Split train tickets: are they legal and valid?",
+      "lead": "Split train tickets are allowed on National Rail in Great Britain. You buy two or more tickets that join up to cover your trip, and it's sometimes cheaper than one. The main rule is that your train must stop at the station where one ticket ends and the next begins. You usually don't have to get off.",
+      "body_html": "<h2>How do split train tickets work?</h2><p>Say you're going from A to C, and the train stops at B. You can buy one ticket from A to C, or one from A to B and another from B to C. National Rail's <a href=\"https://www.nationalrail.co.uk/tickets-railcards-and-offers/buying-a-ticket/split-train-tickets/\">split ticket page</a> says that's fine, but it won't always save you money.</p><blockquote><p>Example (fictional): the through ticket costs £60. A to B is £22 and B to C is £24, so the split costs £46. If the seller adds a £2 booking fee, you pay £48 and save £12.</p></blockquote><h2>When is a split ticket not valid?</h2><table><thead><tr><th>Your plan</th><th>Is it OK?</th></tr></thead><tbody><tr><td>Your train stops at B to let people on and off</td><td>Yes</td></tr><tr><td>Your train passes through B without stopping</td><td>No, with two ordinary tickets</td></tr><tr><td>It stops at B only to pick people up</td><td>No: your ticket to B isn't valid</td></tr><tr><td>It stops at B only to set people down</td><td>No: your ticket from B isn't valid</td></tr><tr><td>One ticket is a Season ticket, ranger or rover that's valid as far as B</td><td>Usually yes, even if the train doesn't stop</td></tr><tr><td>One ticket's terms say it can't be combined with others</td><td>No</td></tr><tr><td>You catch a different train from the one on your Advance ticket</td><td>No, unless a delay made you miss it</td></tr></tbody></table><p>These come from <a href=\"https://www.nationalrail.co.uk/condition-14/\">section 14 of the Conditions of Travel</a>. Every ticket still has to be right for the time, route and train company. Get it wrong and you can be <a href=\"https://www.nationalrail.co.uk/condition-9/\">charged the full undiscounted single fare or a Penalty Fare, or even prosecuted</a>.</p><h2>How to check a split before you buy</h2><ol><li>Find your train in a journey planner and open the full list of stops. A station on the map isn't always a stop.</li><li>Write down the price of the normal through ticket on that same train.</li><li>Pick a station where the train really stops, and price each part separately.</li><li>Look up each ticket's rules in National Rail's <a href=\"https://www.nationalrail.co.uk/ticket-types/ticket-validity-finder\">Ticket and Restriction Code Finder</a>.</li><li>Add up every ticket plus any booking fee, and compare like with like: same train, same flexibility, same Railcard.</li><li>Reserve a seat on each ticket if you can. You may have to swap seats at the split.</li></ol><h2>The Railcard trap with split tickets</h2><p>Some Railcards have a minimum fare, and it applies to each ticket. With a <a href=\"https://www.railcard.co.uk/16-25-railcard/terms-and-conditions/\">16-25 Railcard</a> or <a href=\"https://www.railcard.co.uk/26-30-railcard/terms-and-conditions/\">26-30 Railcard</a> it was £12 as of December 2026, between 4.30am and 10am, Monday to Friday. It doesn't apply to Advance tickets or on public holidays, or in July and August for the 16-25 card. The <a href=\"https://www.railcard.co.uk/network-railcard/terms-and-conditions/\">Network Railcard</a> has a £13 minimum on weekdays.</p><blockquote><p>Example (fictional): Alex has a 16-25 Railcard and travels at 8am on a Monday in March, without an Advance ticket.</p></blockquote><table><thead><tr><th>Ticket</th><th>Full price</th><th>A third off</th><th>What Alex pays</th></tr></thead><tbody><tr><td>Through: A to C</td><td>£36</td><td>£24</td><td>£24</td></tr><tr><td>Split: A to B</td><td>£14</td><td>£9.33</td><td>£12 (minimum fare)</td></tr><tr><td>Split: B to C</td><td>£18</td><td>£12</td><td>£12</td></tr></tbody></table><p>The split looks £4 cheaper at full price (£32 against £36). With the Railcard, both cost £24, so there's no saving at all.</p><h2>Is it worth splitting with Advance tickets?</h2><p>It can be, but you give up freedom. <a href=\"https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/advance-tickets/\">Advance tickets</a> only work on the train you booked, and you generally can't get a refund if you change your mind. Changing one can cost £10 plus any difference in fare. With two Advance tickets, that could be £20 before you've paid for a dearer train.</p><p>You also <a href=\"https://www.nationalrail.co.uk/condition-16/\">can't break your journey</a> on an Advance ticket, so don't plan to hop off early for lunch. If your meeting or appointment might overrun, a flexible ticket may be better value than a £12 saving. If there are several of you, compare a car too, but <a href=\"/education/topics/driving/uk-hire-car-check-deposit-damage/\">add the hire deposit and excess</a> before you decide.</p><h2>What if your train is late or cancelled?</h2><p>Your rights don't disappear because you split. National Rail says the <a href=\"https://www.nationalrail.co.uk/tickets-railcards-and-offers/buying-a-ticket/split-train-tickets/\">same delay and compensation rules apply</a> to journeys on several tickets.</p><ul><li><strong>You miss a booked train because an earlier one was late or cancelled:</strong> you can <a href=\"https://www.nationalrail.co.uk/condition-9/\">take the next train run by the same company</a> at no extra cost.</li><li><strong>You decide not to travel because of the disruption:</strong> you can <a href=\"https://www.nationalrail.co.uk/condition-30/\">get a full refund on your unused tickets</a> from whoever sold them.</li><li><strong>You arrive late:</strong> claim compensation from the train company, and send all your tickets. Our guide explains <a href=\"/education/topics/settling-in-the-uk/train-delay-repay-refund/\">refunds and Delay Repay</a>.</li></ul><p>Ask staff before you board a different train:</p><blockquote><p>Hi, I'm using two tickets that join at [station]. My first train was delayed and I've missed my booked connection. Which train can I take now, and could you note that on my ticket?</p></blockquote><h2>Checklist before you set off</h2><ol class=\"checklist\"><li>My train is due to stop where my tickets join</li><li>I have every ticket for the whole journey, not just the first</li><li>I have the Railcard I used, and my phone is charged</li><li>I've checked for changes to today's timetable</li><li>I know which seat I have for each part</li></ol>",
+      "faqs": [
+        {
+          "q": "Do I have to get off the train at the split station?",
+          "a": "No, not if the same train carries on. It has to stop there, but you can stay in your seat unless that seat is reserved for someone else on the next part."
+        },
+        {
+          "q": "Can I use a Railcard with split tickets?",
+          "a": "Yes. The discount can go on each ticket, as long as that ticket allows it. Watch out for minimum fares on weekday mornings, because they can wipe out the saving."
+        },
+        {
+          "q": "Where can I buy split tickets?",
+          "a": "You can buy the separate tickets yourself from a station or any train company's website. Some ticket sellers also search for splits for you. National Rail doesn't offer that service itself. Check for booking fees before you pay."
+        },
+        {
+          "q": "I'm splitting my trip to the airport. What if I'm late?",
+          "a": "Build in plenty of spare time, because train compensation is based on your train tickets, not the cost of a missed flight. If it's the flight that's late, that's a different set of rules: see what you can claim for flight delays.",
+          "a_html": "Build in plenty of spare time, because train compensation is based on your train tickets, not the cost of a missed flight. If it's the flight that's late, that's a different set of rules: see <a href=\"/education/topics/settling-in-the-uk/claim-flight-delay-cancellation-uk/\">what you can claim for flight delays</a>."
+        },
+        {
+          "q": "Can I split a journey into more than two tickets?",
+          "a": "Yes. National Rail says you can use any combination, where the ticket types allow it. The same rule applies at every join: the train has to stop there."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/train-delay-repay-refund/",
+          "label": "Train delayed or cancelled: refund or Delay Repay?"
+        },
+        {
+          "path": "topics/settling-in-the-uk/claim-flight-delay-cancellation-uk/",
+          "label": "Flight delayed or cancelled? What you can claim (UK)"
+        },
+        {
+          "path": "topics/driving/uk-hire-car-check-deposit-damage/",
+          "label": "Hire car deposit, excess and damage checks (UK)"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國火車分段買飛 split ticket 合唔合法？",
+      "description": "分段買火車飛係合規嘅，但架車一定要停分段嗰個站。睇清 Railcard 最低票價陷阱、Advance 飛限制，同埋延誤咗點算，先決定買唔買。",
+      "h1": "英國火車分段買飛 split ticket 合唔合法？",
+      "lead": "喺大不列顛坐 National Rail 火車，分段買飛（split ticket）係合規嘅。即係用兩張或以上嘅飛接駁成一程，有時會平過一張直達飛。最重要係架車一定要停兩張飛交接嗰個站。如果係同一班車，通常唔使落車。",
+      "body_html": "<h2>分段買飛點運作？</h2><p>假設你由 A 去 C，架車中途停 B。你可以買一張 A 去 C，或者買 A 去 B 再加 B 去 C。National Rail 嘅<a href=\"https://www.nationalrail.co.uk/tickets-railcards-and-offers/buying-a-ticket/split-train-tickets/\">分段飛專頁</a>講明可以咁做，但唔保證一定平啲。</p><blockquote><p>例子（虛構）：直達飛 £60。A 去 B £22，B 去 C £24，分段共 £46。如果賣飛平台收 £2 手續費，就係 £48，慳到 £12。</p></blockquote><h2>咩情況下分段飛無效？</h2><table><thead><tr><th>你嘅計劃</th><th>得唔得？</th></tr></thead><tbody><tr><td>架車喺 B 停站，畀人上車同落車</td><td>得</td></tr><tr><td>架車經過 B 但唔停</td><td>兩張普通飛就唔得</td></tr><tr><td>喺 B 只准上客</td><td>唔得：去 B 嗰張飛無效</td></tr><tr><td>喺 B 只准落客</td><td>唔得：由 B 出發嗰張飛無效</td></tr><tr><td>其中一張係 Season ticket、ranger 或 rover，有效範圍去到 B</td><td>通常得，架車唔停都可以</td></tr><tr><td>其中一張飛條款寫明唔可以同其他飛合用</td><td>唔得</td></tr><tr><td>坐咗另一班車，唔係 Advance 飛指定嗰班</td><td>唔得，除非係因為延誤而錯過</td></tr></tbody></table><p>以上來自<a href=\"https://www.nationalrail.co.uk/condition-14/\">乘車條款第 14 條</a>。每張飛嘅時間、路線同鐵路公司都要啱。搞錯咗，可能要<a href=\"https://www.nationalrail.co.uk/condition-9/\">補全價單程飛、交罰款車費 Penalty Fare，甚至被檢控</a>。</p><h2>買之前點樣檢查？</h2><ol><li>用行程查詢搵到你嗰班車，打開完整停站表。地圖上有嘅站，架車未必會停。</li><li>記低同一班車嘅普通直達票價。</li><li>揀一個架車真係會停嘅站，分開查每段票價。</li><li>用 National Rail 嘅 <a href=\"https://www.nationalrail.co.uk/ticket-types/ticket-validity-finder\">Ticket and Restriction Code Finder（車票條款查詢）</a>查每張飛嘅限制。</li><li>將所有飛同手續費加埋，再用同一班車、同樣彈性、同一張 Railcard 嚟比較。</li><li>可以劃位嘅話，每張飛都要劃。去到分段站，你可能要換位。</li></ol><h2>用 Railcard 分段買飛嘅陷阱</h2><p>有啲 Railcard（火車優惠卡）設有最低票價，而且係逐張飛計。截至 2026 年 12 月，<a href=\"https://www.railcard.co.uk/16-25-railcard/terms-and-conditions/\">16-25 Railcard</a> 同 <a href=\"https://www.railcard.co.uk/26-30-railcard/terms-and-conditions/\">26-30 Railcard</a> 喺星期一至五凌晨 4:30 至朝早 10:00，最低票價係 £12。Advance 飛同公眾假期唔受限，16-25 卡喺 7 月同 8 月都唔受限。<a href=\"https://www.railcard.co.uk/network-railcard/terms-and-conditions/\">Network Railcard</a> 平日最低票價就係 £13。</p><blockquote><p>例子（虛構）：Alex 有 16-25 Railcard，3 月某個星期一朝早 8 點搭車，買嘅唔係 Advance 飛。</p></blockquote><table><thead><tr><th>車票</th><th>原價</th><th>減三分一</th><th>Alex 實際畀</th></tr></thead><tbody><tr><td>直達：A 去 C</td><td>£36</td><td>£24</td><td>£24</td></tr><tr><td>分段：A 去 B</td><td>£14</td><td>£9.33</td><td>£12（最低票價）</td></tr><tr><td>分段：B 去 C</td><td>£18</td><td>£12</td><td>£12</td></tr></tbody></table><p>原價計，分段好似平 £4（£32 對 £36）。用咗 Railcard 之後，兩邊都係 £24，一蚊都慳唔到。</p><h2>用 Advance 飛分段抵唔抵？</h2><p>可以抵，但冇咁自由。<a href=\"https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/advance-tickets/\">Advance 飛</a>只可以搭指定嗰班車，改變主意一般冇得退錢。改一張可能收 £10，再加票價差額。有兩張 Advance 飛，未計貴咗嘅車費，都可能要 £20。</p><p>Advance 飛亦<a href=\"https://www.nationalrail.co.uk/condition-16/\">唔准中途離站再上車</a>，所以唔好諗住中途落車食個 lunch。如果開會或者覆診可能會拖長，有彈性嘅飛或者好過慳嗰 £12。如果幾個人一齊去，可以同租車比較，不過要<a href=\"/education/zh/topics/driving/uk-hire-car-check-deposit-damage/\">計埋租車按金同自負額</a>。</p><h2>火車遲到或者取消點算？</h2><p>唔會因為分段買飛就冇咗權利。National Rail 講明，用多張飛嘅行程，<a href=\"https://www.nationalrail.co.uk/tickets-railcards-and-offers/buying-a-ticket/split-train-tickets/\">延誤同賠償規則一樣適用</a>。</p><ul><li><strong>前一班車遲到或者取消，令你錯過指定班次：</strong>可以<a href=\"https://www.nationalrail.co.uk/condition-9/\">搭同一間公司嘅下一班車</a>，唔使補錢。</li><li><strong>因為服務受阻而決定唔去：</strong>未用嘅飛可以<a href=\"https://www.nationalrail.co.uk/condition-30/\">問賣飛嗰間攞返全數</a>。</li><li><strong>遲咗到目的地：</strong>向鐵路公司申請賠償，記得交齊所有車票。詳情睇<a href=\"/education/zh/topics/settling-in-the-uk/train-delay-repay-refund/\">退款同 Delay Repay</a>。</li></ul><p>上另一班車之前，先用以下英文問職員可以搭邊班，請佢喺車票上面註明：</p><blockquote><p>Hi, I'm using two tickets that join at [station]. My first train was delayed and I've missed my booked connection. Which train can I take now, and could you note that on my ticket?</p></blockquote><h2>出門前 checklist</h2><ol class=\"checklist\"><li>架車預定會停兩張飛交接嘅站</li><li>全程每一張飛都帶齊，唔係淨係第一張</li><li>帶咗買飛時用嘅 Railcard，手機夠電</li><li>查咗今日班次有冇改動</li><li>知道每一段坐邊個位</li></ol>",
+      "faqs": [
+        {
+          "q": "係咪一定要喺分段站落車？",
+          "a": "同一班車繼續行就唔使。架車一定要停嗰個站，但你可以繼續坐，除非下一段個位有人劃咗。"
+        },
+        {
+          "q": "分段飛用唔用得 Railcard？",
+          "a": "用得。只要嗰種飛適用，每張都可以有折扣。不過要小心平日朝早嘅最低票價，隨時將慳到嘅錢抵銷晒。"
+        },
+        {
+          "q": "喺邊度買分段飛？",
+          "a": "你可以自己喺車站或者任何鐵路公司網站分開買。有啲賣飛平台會幫你搵分段組合，National Rail 自己就冇呢項服務。畀錢之前睇清楚有冇手續費。"
+        },
+        {
+          "q": "去機場用分段飛，遲到點算？",
+          "a": "預多啲時間，因為火車賠償係按火車票計，唔係按你錯過嘅機票計。如果係航班延誤，就係另一套規則，可以睇航班延誤可以索償啲咩。",
+          "a_html": "預多啲時間，因為火車賠償係按火車票計，唔係按你錯過嘅機票計。如果係航班延誤，就係另一套規則，可以睇<a href=\"/education/zh/topics/settling-in-the-uk/claim-flight-delay-cancellation-uk/\">航班延誤可以索償啲咩</a>。"
+        },
+        {
+          "q": "可唔可以分多過兩段？",
+          "a": "可以。National Rail 講明，只要票種准許，點樣組合都得。每個交接站都係同一條規則：架車一定要停。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/train-delay-repay-refund/",
+          "label": "英國火車取消或延誤：退款定 Delay Repay？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/claim-flight-delay-cancellation-uk/",
+          "label": "航班延誤或取消：英國可以索償啲咩？"
+        },
+        {
+          "path": "topics/driving/uk-hire-car-check-deposit-damage/",
+          "label": "英國租車按金、自負額同驗車清單"
+        }
+      ]
+    }
+  }
+}

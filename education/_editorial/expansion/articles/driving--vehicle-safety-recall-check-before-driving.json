@@ -1,0 +1,165 @@
+{
+  "id": "vehicle-safety-recall-check-before-driving",
+  "category": "driving",
+  "slug": "vehicle-safety-recall-check-before-driving",
+  "intent": "Car recall check UK: is my car safe to drive?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Check your car for an open safety recall free with the number plate, find out whether you can still drive it, and get the repair done without paying.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "vehicle-safety-recall-ch-s1",
+      "title": "Check if a vehicle, part or accessory has been recalled",
+      "url": "https://www.gov.uk/check-vehicle-recall",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-safety-recall-ch-s2",
+      "title": "Check the MOT history of a vehicle",
+      "url": "https://www.gov.uk/check-mot-history",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-safety-recall-ch-s3",
+      "title": "If a vehicle, part or accessory has been recalled",
+      "url": "https://www.nidirect.gov.uk/advice-for-vehicle-keepers",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-safety-recall-ch-s4",
+      "title": "Recalled vehicles, parts and accessories",
+      "url": "https://www.gov.uk/vehicle-recalls-and-faults/recalled-vehicles-parts-accessories",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-safety-recall-ch-s5",
+      "title": "Check a used vehicle you're buying",
+      "url": "https://www.gov.uk/checks-when-buying-a-used-car",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "vehicle-safety-recall-ch-s6",
+      "title": "Report a serious safety defect",
+      "url": "https://www.gov.uk/vehicle-recalls-and-faults/report-a-serious-safety-defect",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Car recall check UK: is my car safe to drive?",
+      "description": "Check your car for an open safety recall free with the number plate, find out whether you can still drive it, and get the repair done without paying.",
+      "h1": "Car recall check UK: is my car safe to drive?",
+      "lead": "Type your number plate into the free recall check on GOV.UK to see if your car has a safety recall that hasn't been fixed. If the maker says the fault is serious, don't drive it, not even to the garage. Call them and ask for it to be collected. You won't usually pay for the repair.",
+      "body_html": "<h2>How do I check if my car has been recalled?</h2><ol><li>Go to <a href=\"https://www.gov.uk/check-vehicle-recall\">GOV.UK's recall check</a>. It's free.</li><li>Enter the registration. You'll see safety recalls that haven't been checked or fixed, plus the car's <a href=\"https://www.gov.uk/check-mot-history\">MOT history</a>.</li><li>No number plate? Search by make, model and year instead. Use this for motorbikes, caravans, lorries and horse boxes too.</li><li>Ring the manufacturer's customer line, or a main dealer, and give them the VIN (the car's own ID number). It's in the V5C log book.</li></ol><p>Don't skip step 4 if you searched by model. That search shows recalls for that type of car, not whether yours is affected or already repaired. Asking also helps if a recall is very new. The maker tells you directly about recalls that aren't for safety.</p><p>Living in Northern Ireland? <a href=\"https://www.nidirect.gov.uk/advice-for-vehicle-keepers\">nidirect gives the same advice</a>: get it fixed by the manufacturer, usually for free.</p><h2>Can I drive a car with a safety recall?</h2><p>Read exactly what the letter says.</p><table><thead><tr><th>What the maker says</th><th>What to do</th></tr></thead><tbody><tr><td>\"Do not drive\", \"stop driving\" or a serious safety defect</td><td>Leave it parked. Ask for collection or a repair where it is, and whether they'll lend you a car</td></tr><tr><td>\"Book a repair\", with no clear advice on driving</td><td>Ring first and ask: \"Is it safe to drive until then?\" Leave it parked until you know</td></tr><tr><td>\"Drive with limits\", such as not using a certain seat</td><td>Follow the limit every trip, and book the first slot you can</td></tr></tbody></table><p><a href=\"https://www.gov.uk/vehicle-recalls-and-faults/recalled-vehicles-parts-accessories\">You're legally responsible</a> for keeping your car safe. Driving one in a dangerous condition can mean a fine of up to £2,500, three points and a driving ban in England, Scotland and Wales. Ignoring a recall could also affect an insurance claim.</p><h2>Does an MOT show a recall?</h2><p>It might, but a pass doesn't mean there's no recall. They're three different checks:</p><table><thead><tr><th></th><th>What it tells you</th><th>What it doesn't</th></tr></thead><tbody><tr><td>MOT</td><td>The car met the minimum standard on the test day</td><td>Whether every recall has been fixed</td></tr><tr><td>Service</td><td>Parts were checked or changed to keep it running</td><td>Whether every recall has been fixed</td></tr><tr><td>Safety recall</td><td>The maker found a dangerous fault in that model or batch</td><td>Anything about general wear</td></tr></tbody></table><p><a href=\"https://www.gov.uk/vehicle-recalls-and-faults/recalled-vehicles-parts-accessories\">An MOT certificate in England, Scotland or Wales may mention a recall</a>, but that depends on the manufacturer. If your test has run out too, sort the recall and read <a href=\"/education/topics/driving/mot-renewal-failed-expired/\">what to do about an expired or failed MOT</a>.</p><h2>Is my recall letter real?</h2><p>A recall normally arrives by post from the manufacturer. It should say why the car is being recalled, what to do next and who to contact. With a text or email, be more careful:</p><ul><li>Don't tap the link. Run the GOV.UK check yourself.</li><li>Find the maker's number on its own website, not in the message.</li><li>Be suspicious if they want card details. Safety recall repairs are usually free.</li><li>If it looks fake, follow our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting and reporting scams</a>.</li></ul><p>No letter doesn't mean no recall. It may have gone to the last keeper or your old address. After a move, <a href=\"/education/topics/driving/moving-home-driving-licence-v5c-address/\">update your V5C address</a>.</p><h2>How do I book the repair?</h2><p>Send this to the manufacturer or a main dealer:</p><blockquote><p>Hi, please can you check whether my car has any open safety recalls? Registration: [ ]. VIN: [ ]. If it does, what is the recall number, and is the car safe to drive before it's fixed? How soon can you do the repair, and is all of it free? If I can't drive it, can you collect it and lend me a car? Please confirm by email.</p></blockquote><p>Then keep a note of:</p><ol class=\"checklist\"><li>Recall number and who you spoke to</li><li>The advice on driving, in writing</li><li>Appointment date, and whether parts are in stock</li><li>Repair paperwork showing the recall number and your VIN</li><li>A second GOV.UK check a week or two later</li></ol><p>If the garage suggests other work, ask for a separate price. You can say no to it and still have the recall done.</p><h2>Example: buying a used car with an open recall</h2><p>Example (fictional): Marek finds a 2019 hatchback for £8,400 with ten months left on its MOT. The registration check shows a recall that hasn't been fixed. The seller says, \"It's nothing, you can sort it later.\"</p><p>Marek calls the manufacturer with the VIN. The recall is real, the repair is free, and the next slot is in 12 days. He tells the seller he'll buy it once the work is done and he's seen the paperwork. He doesn't pay a deposit. Twelve days' wait costs him nothing, and he isn't left with a car he can't drive home.</p><p>GOV.UK includes a recall check in its <a href=\"https://www.gov.uk/checks-when-buying-a-used-car\">steps before you buy a used car</a>. Do it alongside the <a href=\"/education/topics/driving/read-a-used-car-mot-history/\">MOT history</a>, and see our <a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">first car guide</a> for the paperwork.</p><h2>Check your child's car seat and tyres too</h2><p>Recalls also cover child car seats, tyres, seat belts and other parts. Search by manufacturer and model on the <a href=\"https://www.gov.uk/check-vehicle-recall\">same GOV.UK page</a>. This matters most for anything second-hand or never registered, because the maker has no way to write to you.</p>",
+      "faqs": [
+        {
+          "q": "Do I have to pay for a recall repair?",
+          "a": "Not usually, if it's a safety recall. That covers the repair and the parts. Other faults found on the day are separate."
+        },
+        {
+          "q": "Can I check a recall by VIN?",
+          "a": "GOV.UK's check uses the number plate, or make, model and year. The manufacturer can check your exact VIN."
+        },
+        {
+          "q": "Do recalls expire?",
+          "a": "Don't assume so, even if the car is old or you're the third owner. Ask the manufacturer."
+        },
+        {
+          "q": "What if the manufacturer won't help?",
+          "a": "If you've found a serious safety defect and you're not happy with how they're dealing with it, report it to DVSA. It can investigate.",
+          "a_html": "If you've found a serious safety defect and you're not happy with how they're dealing with it, <a href=\"https://www.gov.uk/vehicle-recalls-and-faults/report-a-serious-safety-defect\">report it to DVSA</a>. It can investigate."
+        },
+        {
+          "q": "My warning light is on. Is that a recall?",
+          "a": "Probably not, and a clear recall check doesn't mean the car is fine. Get the warning looked at."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/read-a-used-car-mot-history/",
+          "label": "Read a used car’s MOT history before you pay"
+        },
+        {
+          "path": "topics/driving/mot-renewal-failed-expired/",
+          "label": "MOT renewal, expiry and failure: what to do"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Buying a first car: tax, insurance and the V5C"
+        },
+        {
+          "path": "topics/driving/moving-home-driving-licence-v5c-address/",
+          "label": "Moving house: change your licence and V5C address"
+        }
+      ]
+    },
+    "zh": {
+      "title": "架車有冇被召回？英國免費查法同維修",
+      "description": "用車牌免費查安全召回（safety recall），睇清仲揸唔揸得、維修使唔使錢，同埋點分召回信真假。附買二手車例子同英文訊息。",
+      "h1": "架車有冇被召回？英國免費查法同維修",
+      "lead": "喺 GOV.UK 輸入車牌，就可以免費查到架車有冇未處理嘅安全召回（safety recall）。車廠話問題嚴重，就唔好再揸，去車房嗰程都唔好。打電話叫佢哋嚟攞車。安全召回嘅維修通常唔使你畀錢。",
+      "body_html": "<h2>點查架車有冇被召回？</h2><ol><li>去 <a href=\"https://www.gov.uk/check-vehicle-recall\">GOV.UK 召回查詢</a>，免費。</li><li>輸入車牌，會見到未檢查或者未整好嘅安全召回，仲有 <a href=\"https://www.gov.uk/check-mot-history\">MOT 紀錄</a>。</li><li>冇車牌號碼？可以用車廠、型號同年份查。電單車、旅行屋、貨車同運馬車都係咁查。</li><li>打去車廠客服或者品牌代理（main dealer），畀 VIN 佢哋查。VIN 係每架車自己嘅識別號碼，V5C 登記證上面有。</li></ol><p>用型號查嘅話，第 4 步唔好慳。型號結果淨係話你知嗰款車有召回，唔代表你架車有份，亦唔知整咗未。召回好新嘅話，問車廠都穩陣啲。唔關安全事嘅召回，車廠會直接通知你。</p><p>住北愛爾蘭？<a href=\"https://www.nidirect.gov.uk/advice-for-vehicle-keepers\">nidirect 嘅建議一樣</a>：搵車廠整返好，通常免費。</p><h2>有安全召回仲揸唔揸得？</h2><p>睇清楚封信點寫。</p><table><thead><tr><th>車廠點講</th><th>你要點做</th></tr></thead><tbody><tr><td>「Do not drive」、「stop driving」或者嚴重安全缺陷</td><td>停喺度唔好郁。問可唔可以嚟攞車或者上門整，有冇車借</td></tr><tr><td>叫你預約維修，但冇講揸唔揸得</td><td>先打去問：\"Is it safe to drive until then?\"（整好之前揸唔揸得？）未知答案之前唔好揸</td></tr><tr><td>有限制咁揸，例如唔好坐某個位</td><td>每次都跟足限制，預約最早嘅時間</td></tr></tbody></table><p><a href=\"https://www.gov.uk/vehicle-recalls-and-faults/recalled-vehicles-parts-accessories\">法律上你有責任</a>令架車保持安全。喺英格蘭、蘇格蘭同威爾斯，揸狀況危險嘅車最高可以罰 £2,500、扣 3 分同停牌。唔理召回，仲可能影響保險索償。</p><h2>MOT 會唔會顯示召回？</h2><p>有機會，但 MOT 合格唔代表冇召回。呢三樣係唔同嘅檢查：</p><table><thead><tr><th></th><th>話到你知</th><th>話唔到你知</th></tr></thead><tbody><tr><td>MOT（年度驗車）</td><td>驗車嗰日達到最低標準</td><td>係咪所有召回都整好</td></tr><tr><td>Service（保養）</td><td>檢查或者換咗零件，等架車行得順</td><td>係咪所有召回都整好</td></tr><tr><td>Safety recall（安全召回）</td><td>車廠發現嗰款或者嗰批車有危險問題</td><td>平時損耗嘅情況</td></tr></tbody></table><p><a href=\"https://www.gov.uk/vehicle-recalls-and-faults/recalled-vehicles-parts-accessories\">英格蘭、蘇格蘭同威爾斯嘅 MOT 證書可能會寫召回</a>，不過要睇車廠。如果 MOT 都過埋期，搞召回之餘，睇埋<a href=\"/education/zh/topics/driving/mot-renewal-failed-expired/\">MOT 過期或者肥佬點處理</a>。</p><h2>召回信係真定假？</h2><p>召回通常由車廠寄信通知，會寫點解召回、下一步做咩同搵邊個。收到短訊或者電郵就要小心啲：</p><ul><li>唔好撳條連結，自己去 GOV.UK 查。</li><li>喺車廠官方網站搵電話，唔好用訊息入面嗰個。</li><li>問你攞信用卡資料就要起疑心，安全召回維修通常免費。</li><li>覺得係假，就跟我哋嘅<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">認詐騙同舉報方法</a>。</li></ul><p>冇收過信唔代表冇召回，可能寄咗畀上手車主或者你舊地址。搬咗屋記得<a href=\"/education/zh/topics/driving/moving-home-driving-licence-v5c-address/\">更新 V5C 地址</a>。</p><h2>點預約維修？</h2><p>將下面嘅訊息傳畀車廠或者代理。內容係問有冇未處理嘅召回、召回編號、整好之前揸唔揸得、幾時有得整、係咪全免，同埋可唔可以嚟攞車同借車：</p><blockquote><p>Hi, please can you check whether my car has any open safety recalls? Registration: [ ]. VIN: [ ]. If it does, what is the recall number, and is the car safe to drive before it's fixed? How soon can you do the repair, and is all of it free? If I can't drive it, can you collect it and lend me a car? Please confirm by email.</p></blockquote><p>之後記低：</p><ol class=\"checklist\"><li>召回編號，同邊個傾過</li><li>揸唔揸得嘅書面答覆</li><li>預約日期，有冇零件</li><li>維修單有寫召回編號同你架車嘅 VIN</li><li>一兩個星期後再去 GOV.UK 查多次</li></ol><p>車房順便建議整其他嘢，就叫佢分開報價。你可以唔做嗰啲，召回照樣要幫你整。</p><h2>例子：想買嘅二手車有召回未整</h2><p>例子（虛構）：Marek 睇中一架 2019 年嘅掀背車，£8,400，MOT 仲有十個月。用車牌一查，有個召回未整。賣家話：「小事啫，之後先搞啦。」</p><p>Marek 攞住 VIN 打去車廠。召回係真，維修免費，最快 12 日後有位。佢話畀賣家知，整好兼睇到維修單先買，亦冇畀訂金。等 12 日唔使佢多出一毫子，又唔會買咗架揸唔到返屋企嘅車。</p><p>GOV.UK 都將查召回列入<a href=\"https://www.gov.uk/checks-when-buying-a-used-car\">買二手車前嘅檢查</a>。同 <a href=\"/education/zh/topics/driving/read-a-used-car-mot-history/\">MOT 紀錄</a>一齊查，文件手續就睇<a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">第一次買車指南</a>。</p><h2>兒童座椅同車胎都要查</h2><p>召回仲包括兒童安全座椅、車胎、安全帶同其他零件。喺<a href=\"https://www.gov.uk/check-vehicle-recall\">同一個 GOV.UK 頁面</a>用品牌同型號查。二手或者從來冇登記過嘅，就更加要查，因為廠方冇辦法寫信通知你。</p>",
+      "faqs": [
+        {
+          "q": "召回維修要唔要畀錢？",
+          "a": "安全召回通常唔使，零件同維修都包。當日發現嘅其他問題就另計。"
+        },
+        {
+          "q": "可唔可以用 VIN 查？",
+          "a": "GOV.UK 係用車牌，或者車廠、型號同年份查。想用 VIN 查自己嗰架，就問車廠。"
+        },
+        {
+          "q": "召回會唔會過期？",
+          "a": "唔好假設會，就算架車好舊，或者你係第三手車主，都問車廠。"
+        },
+        {
+          "q": "車廠唔肯處理點算？",
+          "a": "你發現嚴重安全缺陷，又唔滿意車廠嘅處理，可以向 DVSA 舉報，佢哋可以調查。",
+          "a_html": "你發現嚴重安全缺陷，又唔滿意車廠嘅處理，可以<a href=\"https://www.gov.uk/vehicle-recalls-and-faults/report-a-serious-safety-defect\">向 DVSA 舉報</a>，佢哋可以調查。"
+        },
+        {
+          "q": "著咗警告燈，係咪召回？",
+          "a": "多數唔係。查到冇召回，亦唔代表架車冇事，要搵人睇下盞燈。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/read-a-used-car-mot-history/",
+          "label": "買二手車前，點樣睇 MOT 紀錄"
+        },
+        {
+          "path": "topics/driving/mot-renewal-failed-expired/",
+          "label": "MOT 幾時驗車？過期、肥佬同重驗點處理"
+        },
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "第一次買二手車：過戶、車稅、保險點做"
+        },
+        {
+          "path": "topics/driving/moving-home-driving-licence-v5c-address/",
+          "label": "搬屋點改車牌同 V5C 地址？次序同費用"
+        }
+      ]
+    }
+  }
+}

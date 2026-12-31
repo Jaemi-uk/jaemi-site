@@ -1,0 +1,213 @@
+{
+  "id": "first-provisional-driving-licence-application",
+  "category": "driving",
+  "slug": "first-provisional-driving-licence-application",
+  "intent": "How to apply for your first provisional licence",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Your first provisional costs £34 online in Great Britain or £62.50 in Northern Ireland. See when to apply, what to have ready and the total to a pass.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "first-provisional-drivin-s1",
+      "title": "Apply for your first provisional driving licence",
+      "url": "https://www.gov.uk/apply-first-provisional-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s2",
+      "title": "Apply for a provisional driving licence online",
+      "url": "https://www.nidirect.gov.uk/services/apply-provisional-driving-licence-online",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s3",
+      "title": "Applying for a provisional driving licence",
+      "url": "https://www.nidirect.gov.uk/articles/applying-provisional-driving-licence",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s4",
+      "title": "Minimum ages and rules for learner drivers and riders",
+      "url": "https://www.nidirect.gov.uk/articles/minimum-ages-and-rules-learner-drivers-and-riders",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s5",
+      "title": "Driving eyesight rules",
+      "url": "https://www.gov.uk/driving-eyesight-rules",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s6",
+      "title": "Book your theory test",
+      "url": "https://www.gov.uk/book-theory-test",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s7",
+      "title": "The Programme of Training and Logbook",
+      "url": "https://www.nidirect.gov.uk/articles/programme-training-and-logbook",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s8",
+      "title": "Driving test costs",
+      "url": "https://www.gov.uk/driving-test-cost",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s9",
+      "title": "Driving test fees",
+      "url": "https://www.nidirect.gov.uk/articles/driving-test-fees",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s10",
+      "title": "What Graduated Driver Licensing means for learner drivers",
+      "url": "https://www.nidirect.gov.uk/articles/what-graduated-driver-licensing-means-learner-drivers",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s11",
+      "title": "About the driving theory test",
+      "url": "https://www.nidirect.gov.uk/articles/about-driving-theory-test",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "first-provisional-drivin-s12",
+      "title": "Driving lessons and learning to drive",
+      "url": "https://www.gov.uk/driving-lessons-learning-to-drive",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to apply for your first provisional licence",
+      "description": "Your first provisional costs £34 online in Great Britain or £62.50 in Northern Ireland. See when to apply, what to have ready and the total to a pass.",
+      "h1": "How to apply for your first provisional licence",
+      "lead": "If you live in England, Scotland or Wales, apply to DVLA on GOV.UK. It costs £34 online, and you can apply from 15 years and 9 months. In Northern Ireland, apply to DVA through nidirect for £62.50. You can't drive until you have the licence, and most people have to be 17 to drive a car.",
+      "body_html": "<h2>Which provisional licence do you need?</h2><p>Go by where you live. Great Britain (GB) and Northern Ireland have separate agencies, forms and prices.</p><table><thead><tr><th></th><th>England, Scotland, Wales</th><th>Northern Ireland</th></tr></thead><tbody><tr><td>Apply to</td><td><a href=\"https://www.gov.uk/apply-first-provisional-driving-licence\">DVLA</a></td><td><a href=\"https://www.nidirect.gov.uk/services/apply-provisional-driving-licence-online\">DVA</a></td></tr><tr><td>Online fee (December 2026)</td><td>£34</td><td>£62.50</td></tr><tr><td>Postal form and fee</td><td>D1, £43</td><td><a href=\"https://www.nidirect.gov.uk/articles/applying-provisional-driving-licence\">DL1, £62.50</a></td></tr><tr><td>Earliest you can apply for a car</td><td>15 years 9 months</td><td><a href=\"https://www.nidirect.gov.uk/articles/minimum-ages-and-rules-learner-drivers-and-riders\">2 months before you turn 17</a></td></tr><tr><td>Usual age to start driving a car</td><td>17</td><td>17</td></tr></tbody></table><p>The age rules are different if you have a disability or long-term health condition. In Northern Ireland, for example, you can apply 3 months before you turn 16 if you get the enhanced rate of Personal Independence Payment.</p><p>Already have a full licence from another country? Don't pay for a provisional yet. You may be able to drive on it for a while or swap it, so check <a href=\"/education/topics/driving/exchange-foreign-driving-licence/\">the rules for non-GB licences</a> first.</p><h2>Can you apply in Great Britain?</h2><p>As well as being old enough, you need to:</p><ul><li>have permission to live in Great Britain for at least 185 days</li><li>be able to read a number plate from 20 metres away, about <a href=\"https://www.gov.uk/driving-eyesight-rules\">the length of 5 parked cars</a></li></ul><p>Glasses or contact lenses are fine for the number plate check. If you need them to pass it, you have to wear them every time you drive.</p><p>There's a separate rule for tests. To <a href=\"https://www.gov.uk/book-theory-test\">take a theory or driving test</a>, you must have lived in England, Wales or Scotland for at least 185 days in the last 12 months. So if you've just moved here, you might get the licence before you're allowed to take a test.</p><h2>How to apply for a provisional licence online</h2><ol><li>Start from the GOV.UK or nidirect page in the table above. Other sites may charge extra for passing on your details.</li><li>Have your ID ready. DVLA tells you when you sign in if you need to prove who you are, usually with photo ID such as a passport.</li><li>Fill in your name exactly as it appears on your ID, and an address where you'll get post.</li><li>Pay by card and keep the confirmation email.</li><li>When the licence arrives, check your name, date of birth, address and the date you can start driving a car.</li></ol><p>DVLA says an online licence should arrive within a week, or longer if it needs to do extra checks. Don't pay for lessons you can't move until the card is in your hand.</p><p><strong>Applying in Northern Ireland?</strong> You'll need a few more things for DVA:</p><ol class=\"checklist\"><li>A nidirect account with your identity verified</li><li>A digital photo or photo code</li><li>Your identity document, ready to upload</li><li>Your signature, ready to upload</li><li>The email address of someone allowed to certify your photo (tell them first)</li><li>A credit or debit card</li></ol><h2>How much does it cost to get a full licence?</h2><p>Here are the official fees in December 2026 if you pass everything first time on a weekday. Lessons, insurance and the car are extra.</p><table><thead><tr><th>Official fee</th><th>GB</th><th>Northern Ireland</th></tr></thead><tbody><tr><td>First provisional, online</td><td>£34</td><td>£62.50</td></tr><tr><td>Learner training account</td><td>None</td><td><a href=\"https://www.nidirect.gov.uk/articles/programme-training-and-logbook\">£17</a></td></tr><tr><td>Car theory test</td><td>£23</td><td>£23</td></tr><tr><td>Car driving test, weekday</td><td><a href=\"https://www.gov.uk/driving-test-cost\">£62</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/driving-test-fees\">£65</a></td></tr><tr><td>Total</td><td><strong>£119</strong></td><td><strong>£167.50</strong></td></tr></tbody></table><p>Evening, weekend and bank holiday driving tests cost more: £75 in GB. In Northern Ireland, evenings and weekends are £95.</p><h2>New learner rules in Northern Ireland</h2><p>If your provisional entitlement starts on or after 1 October 2026, you're in the <a href=\"https://www.nidirect.gov.uk/articles/what-graduated-driver-licensing-means-learner-drivers\">Graduated Driver Licensing scheme</a>. Before your car driving test you must:</p><ul><li>wait six months from the date your car entitlement starts (you're exempt if you can prove you're entitled to Carer's Allowance)</li><li>finish the training programme and have your logbook signed off</li><li>pass your theory test</li></ul><p><strong>Example (fictional):</strong> Sam in Belfast turns 17 on 20 March 2027. Sam can apply from 20 January, and the car entitlement starts on 20 March. The earliest driving test is 20 September 2027.</p><p>If your entitlement started before 1 October 2026, you've got until 31 March 2027 to pass under the old rules.</p><p>Also, a GB provisional <a href=\"https://www.nidirect.gov.uk/articles/about-driving-theory-test\">no longer works for car or motorbike tests in Northern Ireland</a>. You need a Northern Ireland one.</p><h2>Before your first driving lesson</h2><ol class=\"checklist\"><li>Your licence has arrived and you're old enough to drive a car</li><li>You can read a number plate at 20 metres</li><li>You've <a href=\"/education/topics/driving/compare-driving-lesson-quotes/\">compared a few instructors' prices</a> and read the cancellation terms</li><li>If family or friends are helping, you've checked <a href=\"/education/topics/driving/private-driving-practice-with-family/\">who can supervise you and how insurance works</a></li><li>The car has L plates on the front and back (D plates are fine in Wales)</li></ol><p>You can start studying while you wait. Our <a href=\"/education/topics/driving/theory-test/\">theory test guide</a> covers the pass marks and how it works.</p>",
+      "faqs": [
+        {
+          "q": "Can I drive as soon as I've paid?",
+          "a": "No. You need the licence itself, and you must be old enough. After that you still need L plates, insurance and someone qualified beside you."
+        },
+        {
+          "q": "Can I apply for a provisional at 16?",
+          "a": "In Great Britain, yes. You can apply from 15 years and 9 months, but you usually can't drive a car until 17. In Northern Ireland, most people apply up to 2 months before their 17th birthday."
+        },
+        {
+          "q": "How long does a provisional licence take to arrive?",
+          "a": "DVLA says within a week if you apply online, unless it has more checks to do. DVA says applying online is much quicker than by post."
+        },
+        {
+          "q": "Can I use my GB provisional to learn in Northern Ireland?",
+          "a": "You can learn on a GB or Northern Ireland provisional in either place. But since 1 October 2026 you need a Northern Ireland provisional to take a car or motorbike test there.",
+          "a_html": "You can <a href=\"https://www.gov.uk/driving-lessons-learning-to-drive\">learn on a GB or Northern Ireland provisional</a> in either place. But since 1 October 2026 you need a Northern Ireland provisional to take a car or motorbike test there."
+        },
+        {
+          "q": "Do I need a provisional before I book my theory test?",
+          "a": "Yes. You need your licence number to book. In Great Britain, the car theory test costs £23."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/theory-test/",
+          "label": "The UK driving theory test, explained"
+        },
+        {
+          "path": "topics/driving/compare-driving-lesson-quotes/",
+          "label": "Driving lesson prices: how to compare instructors before you pay"
+        },
+        {
+          "path": "topics/driving/private-driving-practice-with-family/",
+          "label": "Can my family supervise my driving practice in Great Britain?"
+        },
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "Driving on a non-GB licence, and exchanging it"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國點樣申請第一張學車牌？費用同年齡",
+      "description": "第一張學車牌，大不列顛網上申請收 £34，北愛爾蘭收 £62.50。睇清幾多歲可以申請、要準備咩文件，同埋由申請到考到牌要畀幾多官方費用。",
+      "h1": "英國點樣申請第一張學車牌？費用同年齡",
+      "lead": "你住喺英格蘭、蘇格蘭或者威爾斯，就上 GOV.UK 向 DVLA 申請，網上收 £34，滿 15 歲 9 個月就可以遞。住北愛爾蘭就經 nidirect 向 DVA 申請，收 £62.50。未收到牌唔可以揸車，而多數人要滿 17 歲先揸得私家車。",
+      "body_html": "<h2>應該申請邊一種學車牌？</h2><p>學車牌（provisional licence）睇你住喺邊。大不列顛（GB）同北愛爾蘭嘅機構、表格同收費都唔同。</p><table><thead><tr><th></th><th>英格蘭、蘇格蘭、威爾斯</th><th>北愛爾蘭</th></tr></thead><tbody><tr><td>向邊個申請</td><td><a href=\"https://www.gov.uk/apply-first-provisional-driving-licence\">DVLA</a></td><td><a href=\"https://www.nidirect.gov.uk/services/apply-provisional-driving-licence-online\">DVA</a></td></tr><tr><td>網上收費（2026 年 12 月）</td><td>£34</td><td>£62.50</td></tr><tr><td>郵寄表格同收費</td><td>D1，£43</td><td><a href=\"https://www.nidirect.gov.uk/articles/applying-provisional-driving-licence\">DL1，£62.50</a></td></tr><tr><td>私家車最早幾時可以申請</td><td>15 歲 9 個月</td><td><a href=\"https://www.nidirect.gov.uk/articles/minimum-ages-and-rules-learner-drivers-and-riders\">17 歲生日前 2 個月</a></td></tr><tr><td>一般幾多歲開始揸私家車</td><td>17 歲</td><td>17 歲</td></tr></tbody></table><p>如果你有殘疾或者長期健康問題，年齡規定會唔同。例如喺北愛爾蘭，攞緊個人自立補助金（Personal Independence Payment）嘅 enhanced rate，16 歲生日前 3 個月就可以申請。</p><p>已經有其他國家嘅正式車牌？唔好住畀錢申請學車牌。你可能可以用住嗰張牌揸一段時間，或者直接換牌，先睇下<a href=\"/education/zh/topics/driving/exchange-foreign-driving-licence/\">外地車牌嘅規定</a>。</p><h2>喺大不列顛申請要符合咩條件？</h2><p>除咗夠歲數，你仲要：</p><ul><li>獲准喺大不列顛住最少 185 日</li><li>喺 20 米外睇到車牌號碼，大約係 <a href=\"https://www.gov.uk/driving-eyesight-rules\">5 架泊咗嘅車咁長</a></li></ul><p>睇車牌嗰陣可以戴眼鏡或者隱形眼鏡。如果要戴先睇到，以後每次揸車都要戴。</p><p>考試又有另一條規定。<a href=\"https://www.gov.uk/book-theory-test\">考理論試或者路試</a>之前 12 個月內，你要喺英格蘭、威爾斯或者蘇格蘭住滿最少 185 日。所以啱啱搬嚟嘅話，可能有咗學車牌都未考得試。</p><h2>網上點樣申請學車牌？</h2><ol><li>由上面個表嘅 GOV.UK 或者 nidirect 頁面開始。其他網站可能只係幫你轉交資料，就收多筆錢。</li><li>準備身份證明。DVLA 會喺你登入時話你知使唔使核實身份，通常係用護照呢類有相證件。</li><li>姓名要同證件一模一樣，地址就填你收到信嘅地方。</li><li>用卡畀錢，留返確認電郵。</li><li>收到牌之後，核對姓名、出生日期、地址，同埋邊日開始可以揸私家車。</li></ol><p>DVLA 話網上申請一般一星期內寄到，如果要做多啲審查就會耐啲。未收到張牌之前，唔好畀錢買改唔到期嘅堂。</p><p><strong>喺北愛爾蘭申請？</strong> DVA 要你準備多幾樣嘢：</p><ol class=\"checklist\"><li>已經核實身份嘅 nidirect 帳戶</li><li>數碼相片或者相片代碼</li><li>準備好上載嘅身份證明文件</li><li>準備好上載嘅簽名</li><li>合資格幫你證明相片嗰個人嘅電郵（要預先同佢講聲）</li><li>信用卡或者扣賬卡</li></ol><h2>由申請到考到正式牌要幾多錢？</h2><p>下面係 2026 年 12 月嘅官方收費，假設你平日考試，而且全部一次過合格。學車堂、保險同架車要另外計。</p><table><thead><tr><th>官方費用</th><th>GB</th><th>北愛爾蘭</th></tr></thead><tbody><tr><td>第一張學車牌（網上）</td><td>£34</td><td>£62.50</td></tr><tr><td>學車培訓帳戶</td><td>冇</td><td><a href=\"https://www.nidirect.gov.uk/articles/programme-training-and-logbook\">£17</a></td></tr><tr><td>私家車理論試</td><td>£23</td><td>£23</td></tr><tr><td>私家車路試（平日）</td><td><a href=\"https://www.gov.uk/driving-test-cost\">£62</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/driving-test-fees\">£65</a></td></tr><tr><td>總數</td><td><strong>£119</strong></td><td><strong>£167.50</strong></td></tr></tbody></table><p>GB 夜晚、週末同公眾假期嘅路試貴啲，收 £75。北愛爾蘭夜晚同週末就收 £95。</p><h2>北愛爾蘭學車新規定</h2><p>如果你嘅學車資格係 2026 年 10 月 1 日或之後開始，就要跟<a href=\"https://www.nidirect.gov.uk/articles/what-graduated-driver-licensing-means-learner-drivers\">分階段駕駛制度（Graduated Driver Licensing）</a>。考私家車路試之前，你要：</p><ul><li>由私家車學車資格開始嗰日計，等滿六個月（證明到有資格攞 Carer's Allowance 照顧者津貼就豁免）</li><li>完成培訓課程，logbook（學車紀錄）有人簽齊</li><li>理論試合格</li></ul><p><strong>例子（虛構）：</strong> Sam 住 Belfast，2027 年 3 月 20 日滿 17 歲。佢 1 月 20 日起可以申請，私家車學車資格 3 月 20 日開始，最早 2027 年 9 月 20 日先可以考路試。</p><p>如果你嘅資格喺 2026 年 10 月 1 日之前已經開始，2027 年 3 月 31 日或之前合格，就仲可以跟舊制。</p><p>另外，GB 學車牌<a href=\"https://www.nidirect.gov.uk/articles/about-driving-theory-test\">而家唔可以用嚟考北愛爾蘭嘅私家車或者電單車試</a>，要有北愛爾蘭學車牌先得。</p><h2>上第一堂車之前</h2><ol class=\"checklist\"><li>收到張牌，而且夠歲數揸私家車</li><li>20 米外睇到車牌號碼</li><li><a href=\"/education/zh/topics/driving/compare-driving-lesson-quotes/\">格過幾個師傅嘅收費</a>，睇埋取消條款</li><li>如果搵親友陪練，查清楚<a href=\"/education/zh/topics/driving/private-driving-practice-with-family/\">邊個可以陪你、保險點買</a></li><li>車頭車尾都有 L 牌（威爾斯可以用 D 牌）</li></ol><p>等牌嗰陣已經可以開始溫書。合格分數同考試點樣進行，可以睇我哋嘅<a href=\"/education/zh/topics/driving/theory-test/\">理論試攻略</a>。</p>",
+      "faqs": [
+        {
+          "q": "畀咗錢係咪即刻揸得？",
+          "a": "唔得。你要收到張牌，而且夠歲數。之後仲要有 L 牌、保險，同埋合資格嘅人坐喺隔籬。"
+        },
+        {
+          "q": "16 歲可唔可以申請學車牌？",
+          "a": "喺大不列顛可以，滿 15 歲 9 個月就申請得，不過一般要等到 17 歲先揸得私家車。北愛爾蘭多數人係 17 歲生日前 2 個月內申請。"
+        },
+        {
+          "q": "學車牌幾耐會寄到？",
+          "a": "DVLA 話網上申請一星期內寄到，除非要做多啲審查。DVA 話網上申請會比郵寄快好多。"
+        },
+        {
+          "q": "GB 學車牌可唔可以喺北愛爾蘭用？",
+          "a": "GB 同北愛爾蘭嘅學車牌，喺兩邊都可以用嚟學車。不過由 2026 年 10 月 1 日起，喺北愛爾蘭考私家車或者電單車試，就一定要有當地學車牌。",
+          "a_html": "<a href=\"https://www.gov.uk/driving-lessons-learning-to-drive\">GB 同北愛爾蘭嘅學車牌</a>，喺兩邊都可以用嚟學車。不過由 2026 年 10 月 1 日起，喺北愛爾蘭考私家車或者電單車試，就一定要有當地學車牌。"
+        },
+        {
+          "q": "報理論試之前係咪要有學車牌？",
+          "a": "係，報名要用車牌號碼。喺大不列顛，私家車理論試收 £23。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/theory-test/",
+          "label": "英國駕駛理論試全攻略"
+        },
+        {
+          "path": "topics/driving/compare-driving-lesson-quotes/",
+          "label": "英國學車點格價？比較教車師傅收費先俾錢"
+        },
+        {
+          "path": "topics/driving/private-driving-practice-with-family/",
+          "label": "親友可以陪我學車嗎？英國私人練車實用指南"
+        },
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "用外地車牌喺英國揸車同換牌"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "id": "moving-home-driving-licence-v5c-address",
+  "category": "driving",
+  "slug": "moving-home-driving-licence-v5c-address",
+  "intent": "Moving house: change your licence and V5C address",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Changing your driving licence address doesn't update your car's log book. See what to change, in what order, what it costs and what to ask your insurer.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "moving-home-driving-lice-s1",
+      "title": "Change the address on your driving licence",
+      "url": "https://www.gov.uk/change-address-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s2",
+      "title": "Change your address on your vehicle log book (V5C)",
+      "url": "https://www.gov.uk/change-address-v5c",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s3",
+      "title": "Vehicle tax Direct Debit payments: change your address, email or name",
+      "url": "https://www.gov.uk/vehicle-tax-direct-debit/change-address-name",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s4",
+      "title": "Private (personalised) number plates: change your name or address",
+      "url": "https://www.gov.uk/personalised-vehicle-registration-numbers/change-your-name-and-address",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s5",
+      "title": "Tell DVLA you've changed address: step by step",
+      "url": "https://www.gov.uk/tell-dvla-changed-address",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s6",
+      "title": "Change the address on your driving licence: apply by post",
+      "url": "https://www.gov.uk/change-address-driving-licence/apply-by-post",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s7",
+      "title": "Change address on your driving licence online",
+      "url": "https://www.nidirect.gov.uk/services/change-address-your-driving-licence-online",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s8",
+      "title": "The cost of a driving licence",
+      "url": "https://www.nidirect.gov.uk/articles/cost-driving-licence",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s9",
+      "title": "Keeping your driving licence up-to-date",
+      "url": "https://www.nidirect.gov.uk/articles/keeping-your-driving-licence-date",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s10",
+      "title": "Driving in NI on a GB or EEA licence",
+      "url": "https://www.nidirect.gov.uk/articles/driving-ni-gb-or-eea-licence",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "moving-home-driving-lice-s11",
+      "title": "Driving licence fees",
+      "url": "https://www.gov.uk/driving-licence-fees",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Moving house: change your licence and V5C address",
+      "description": "Changing your driving licence address doesn't update your car's log book. See what to change, in what order, what it costs and what to ask your insurer.",
+      "h1": "Moving house: change your licence and V5C address",
+      "lead": "You need to update your driving licence and your car's V5C log book separately, because changing one doesn't change the other. Both are usually free, and you can do both online. If you pay car tax by Direct Debit, tell DVLA about that too. Then tell your insurer where the car will be kept.",
+      "body_html": "<h2>What do you need to change?</h2><p>Every driver does their own licence. Every car needs its own V5C change.</p><table><thead><tr><th>What</th><th>Who does it</th><th>Cost</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/change-address-driving-licence\">Driving licence, full or provisional</a></td><td>Each licence holder</td><td>Free</td></tr><tr><td><a href=\"https://www.gov.uk/change-address-v5c\">V5C log book</a></td><td>The registered keeper, for each car</td><td>Usually free</td></tr><tr><td><a href=\"https://www.gov.uk/vehicle-tax-direct-debit/change-address-name\">Car tax Direct Debit</a></td><td>Whoever pays it. Phone DVLA</td><td>No fee listed</td></tr><tr><td><a href=\"https://www.gov.uk/personalised-vehicle-registration-numbers/change-your-name-and-address\">V750 or V778</a> for a private number that isn't on a car</td><td>Whoever holds the document</td><td>No fee listed</td></tr><tr><td>Car insurance</td><td>The policyholder</td><td>Ask your insurer</td></tr></tbody></table><p>You can be fined up to £1,000 if you don't tell DVLA about a new address. Moving away for a while, say for university? You <a href=\"https://www.gov.uk/tell-dvla-changed-address\">don't need to tell DVLA</a> if it can still reach you at your permanent address.</p><h2>Update your address in this order</h2><ol><li><strong>Before you move, call your insurer.</strong> Agree the date the new address starts.</li><li><strong>Check when your car tax is due.</strong> If it's due in the next 4 weeks, tax the car online with your current V5C before you change the address.</li><li><strong>Change your driving licence.</strong> The online version should arrive within a week. By <a href=\"https://www.gov.uk/change-address-driving-licence/apply-by-post\">post</a>, it's usually 3 weeks.</li><li><strong>Change the V5C.</strong> You'll need the number plate and the log book reference number.</li><li><strong>Phone DVLA about the Direct Debit,</strong> if you use one.</li><li><strong>Do the rest:</strong> resident's parking permit, breakdown cover, toll and Clean Air Zone accounts.</li></ol><p>You can keep driving while you wait for your new licence and log book.</p><p>For everything that isn't about the car, use our <a href=\"/education/topics/settling-in-the-uk/uk-address-change-checklist/\">address-change checklist</a>.</p><h2>When you can't change the V5C online</h2><p>You'll need a different route if:</p><ul><li><strong>Your name has changed too.</strong> Do it by post, with proof such as a copy of your marriage certificate or deed poll. The licence also has to go by post if you're changing your name.</li><li><strong>You've lost the log book.</strong> You'll need a new one, which usually costs £25.</li><li><strong>The car is leased or a company car.</strong> Ask the leasing company or your employer who the registered keeper is. Only the keeper can change the V5C.</li><li><strong>You've just bought or sold the car.</strong> That's a change of keeper, not a change of address.</li></ul><p>New V5C not here after 4 weeks? Contact DVLA. If you leave it past 6 weeks without telling them, you'll have to pay £25 for a replacement.</p><h2>What to tell your car insurer</h2><p>Tell them where the car really spends the night, even if the answer costs you more. The wrong address could cause problems when you claim. If you're moving over a few weeks and the car will be in both places, say so.</p><blockquote><p>Hello, I'm moving on [date]. My new address is [address], and the car will be kept overnight [on the drive / on the street / in a garage]. Please confirm when the change starts, any change in price, any admin fee, and send me the updated documents.</p></blockquote><p>If the price jumps, our guide to <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">named drivers, no-claims and excess</a> can help you compare quotes.</p><h2>Northern Ireland: what's different?</h2><p>DVLA looks after the V5C across the UK, but Northern Ireland licences come from DVA. To <a href=\"https://www.nidirect.gov.uk/services/change-address-your-driving-licence-online\">change the address with DVA</a>, you'll need:</p><ol class=\"checklist\"><li>Your licence number (field 5) and expiry date (field 4b)</li><li>An email address and a printer</li><li>Both the photocard and the paper counterpart, to send back</li></ol><p>It's free if you return both parts. If you can't, you'll pay for a replacement, which is <a href=\"https://www.nidirect.gov.uk/articles/cost-driving-licence\">£30</a> in December 2026. If your licence has expired or has less than 2 months left, renew it instead. <a href=\"https://www.nidirect.gov.uk/articles/keeping-your-driving-licence-date\">Allow at least six weeks</a> for the new one.</p><p><strong>Moving from Great Britain to Northern Ireland:</strong> you can <a href=\"https://www.nidirect.gov.uk/articles/driving-ni-gb-or-eea-licence\">keep driving on a valid GB car licence</a>, or swap it for a Northern Ireland one to show your new details.</p><p><strong>Moving the other way:</strong> a DVA licence can't show an address outside Northern Ireland. You can <a href=\"https://www.gov.uk/driving-licence-fees\">exchange a full one for a GB licence</a> for free by post.</p><p><strong>Moving abroad:</strong> you can't put a foreign address on a UK licence. Contact the licensing authority in your new country.</p><h2>Example: two drivers, one car</h2><p><strong>Example (fictional):</strong> Alex and Jo move from Bristol to Cardiff on 5 March 2027. Both have GB licences. Jo is the registered keeper, and the car tax is due at the end of March.</p><table><thead><tr><th>When</th><th>Job</th><th>Who</th></tr></thead><tbody><tr><td>20 February</td><td>Agree the new address and price with the insurer</td><td>Jo</td></tr><tr><td>5 March</td><td>Tax the car online with the old V5C, as it's due within 4 weeks</td><td>Jo</td></tr><tr><td>6 March</td><td>Change two licences</td><td>Alex and Jo</td></tr><tr><td>After the tax is done</td><td>Change one V5C, then phone about the Direct Debit</td><td>Jo</td></tr><tr><td>20 March</td><td>Check both licences have arrived</td><td>Alex and Jo</td></tr></tbody></table><p>That's five address changes for one couple and one car: the insurance, two licences, the V5C and the Direct Debit.</p>",
+      "faqs": [
+        {
+          "q": "Does changing my licence address update my V5C?",
+          "a": "No. They're separate records. You'll need to do the V5C for each car you're the registered keeper of."
+        },
+        {
+          "q": "Is it free to change my address on my driving licence?",
+          "a": "Yes, with DVLA. A new photo at the same time costs £14 online or £17 by post. In Northern Ireland it's free if you send back both parts of your licence."
+        },
+        {
+          "q": "Can I drive while I wait for my new licence?",
+          "a": "Yes. GOV.UK says you can still drive while you wait, as long as you're otherwise allowed to. You can't use the service if you're banned from driving."
+        },
+        {
+          "q": "I've lost my licence and I've moved. What do I do?",
+          "a": "Sort out the lost card and the address together. Our lost licence guide explains the replacement routes and costs.",
+          "a_html": "Sort out the lost card and the address together. Our <a href=\"/education/topics/driving/replace-lost-driving-licence-uk/\">lost licence guide</a> explains the replacement routes and costs."
+        },
+        {
+          "q": "What if DVLA sends letters to my old house?",
+          "a": "Set up post redirection before you move, and ask the new residents to forward anything that slips through. Then check your licence, V5C and Direct Debit again."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        },
+        {
+          "path": "topics/driving/vehicle-tax-direct-debit-failure/",
+          "label": "Car tax Direct Debit failed? What to do next"
+        },
+        {
+          "path": "topics/driving/replace-lost-driving-licence-uk/",
+          "label": "Lost driving licence: how to replace it in the UK"
+        }
+      ]
+    },
+    "zh": {
+      "title": "搬屋點改車牌同 V5C 地址？次序同費用",
+      "description": "改咗駕駛執照地址，V5C 係唔會自動跟住改。睇清車牌、V5C、車稅同保險應該點排次序、使唔使錢，同埋搬去北愛爾蘭或者外國點做。",
+      "h1": "搬屋點改車牌同 V5C 地址？次序同費用",
+      "lead": "駕駛執照同架車嘅 V5C（車輛登記文件）要分開改地址，改咗一樣，另一樣唔會跟住變。兩樣通常都免費，亦可以網上搞。如果你用 Direct Debit（自動轉賬）交車稅，都要通知 DVLA。最後記得話畀保險公司知，架車以後泊喺邊。",
+      "body_html": "<h2>搬屋要改邊幾樣？</h2><p>每個司機改自己嗰張牌，每架車改自己嗰份 V5C。</p><table><thead><tr><th>項目</th><th>邊個負責</th><th>費用</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/change-address-driving-licence\">駕駛執照（正式或者學車牌）</a></td><td>每個持牌人</td><td>免費</td></tr><tr><td><a href=\"https://www.gov.uk/change-address-v5c\">V5C</a></td><td>每架車嘅登記車主（registered keeper）</td><td>通常免費</td></tr><tr><td><a href=\"https://www.gov.uk/vehicle-tax-direct-debit/change-address-name\">車稅 Direct Debit</a></td><td>畀錢嗰個，打電話去 DVLA</td><td>官方冇列出收費</td></tr><tr><td>自訂車牌未裝上車嘅 <a href=\"https://www.gov.uk/personalised-vehicle-registration-numbers/change-your-name-and-address\">V750 或者 V778</a></td><td>文件持有人</td><td>官方冇列出收費</td></tr><tr><td>汽車保險</td><td>保單持有人</td><td>問保險公司</td></tr></tbody></table><p>搬咗屋唔通知 DVLA，最多可以罰 £1,000。如果只係暫時搬開，例如去外地讀大學，而 DVLA 仲可以喺你嘅固定地址搵到你，就<a href=\"https://www.gov.uk/tell-dvla-changed-address\">唔使通知</a>。</p><h2>跟呢個次序改地址</h2><ol><li><strong>搬之前先打去保險公司。</strong> 講好新地址由邊日開始。</li><li><strong>睇下車稅幾時到期。</strong> 如果 4 個星期內到期，就用而家份 V5C 上網交咗車稅先，之後先改地址。</li><li><strong>改駕駛執照。</strong> 網上申請一般一星期內寄到，<a href=\"https://www.gov.uk/change-address-driving-licence/apply-by-post\">郵寄</a>通常要 3 個星期。</li><li><strong>改 V5C。</strong> 準備車牌號碼同 V5C 上面嘅參考編號。</li><li><strong>有用 Direct Debit 交車稅，</strong> 就打去 DVLA 改。</li><li><strong>處理埋其他：</strong> 居民泊車證、道路救援、過路費同 Clean Air Zone 帳戶。</li></ol><p>等新執照同 V5C 嗰陣，可以繼續揸車。</p><p>同架車無關嘅地址，可以跟我哋嘅<a href=\"/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/\">搬屋改地址清單</a>逐樣做。</p><h2>邊啲情況唔可以網上改 V5C？</h2><p>以下情況要用其他方法：</p><ul><li><strong>連名都改埋。</strong> 要郵寄，附上證明，例如結婚證書或者改名契（deed poll）嘅副本。執照要改名，一樣要郵寄。</li><li><strong>唔見咗 V5C。</strong> 要補領，通常收 £25。</li><li><strong>架車係租賃或者公司車。</strong> 問租賃公司或者僱主邊個係登記車主，只有登記車主先可以改 V5C。</li><li><strong>啱啱買咗或者賣咗架車。</strong> 呢個係轉車主，唔係改地址。</li></ul><p>過咗 4 個星期都未收到新 V5C，就聯絡 DVLA。如果拖過 6 個星期都冇通知佢哋，就要畀 £25 補領。</p><h2>點同保險公司講？</h2><p>照直講架車晚晚泊喺邊，就算會貴咗都要講。報錯地址，索償時可能會有麻煩。如果你分幾個星期搬，架車兩邊都會泊，都要講明。下面段英文可以直接寄畀保險公司，問幾時生效、保費變幾多、有冇行政費：</p><blockquote><p>Hello, I'm moving on [date]. My new address is [address], and the car will be kept overnight [on the drive / on the street / in a garage]. Please confirm when the change starts, any change in price, any admin fee, and send me the updated documents.</p></blockquote><p>如果保費突然貴咗好多，格價之前可以睇下<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">附加司機、無索償同自負額點計</a>。</p><h2>北愛爾蘭有咩唔同？</h2><p>全英國嘅 V5C 都係 DVLA 管，但北愛爾蘭嘅駕駛執照由 DVA 發出。<a href=\"https://www.nidirect.gov.uk/services/change-address-your-driving-licence-online\">向 DVA 改地址</a>要準備：</p><ol class=\"checklist\"><li>執照號碼（第 5 欄）同到期日（第 4b 欄）</li><li>電郵同打印機</li><li>相片卡同紙本 counterpart，兩樣都要寄返去</li></ol><p>交齊兩部分就免費。交唔齊就要畀補領費，2026 年 12 月係 <a href=\"https://www.nidirect.gov.uk/articles/cost-driving-licence\">£30</a>。執照過咗期，或者剩返唔夠 2 個月，就要改為續期。新執照<a href=\"https://www.nidirect.gov.uk/articles/keeping-your-driving-licence-date\">預最少六個星期</a>先收到。</p><p><strong>由大不列顛搬去北愛爾蘭：</strong> 有效嘅 GB 私家車執照<a href=\"https://www.nidirect.gov.uk/articles/driving-ni-gb-or-eea-licence\">可以繼續用</a>，亦可以換一張北愛爾蘭執照，顯示新資料。</p><p><strong>由北愛爾蘭搬去大不列顛：</strong> DVA 執照唔可以寫北愛爾蘭以外嘅地址。你可以郵寄申請，免費將正式執照<a href=\"https://www.gov.uk/driving-licence-fees\">換成 GB 執照</a>。</p><p><strong>搬去外國：</strong> 英國執照唔可以寫外國地址，要聯絡新居住地嘅發牌機構。</p><h2>例子：兩個司機、一架車</h2><p><strong>例子（虛構）：</strong> Alex 同 Jo 2027 年 3 月 5 日由 Bristol 搬去 Cardiff。兩個都有 GB 執照，Jo 係登記車主，車稅 3 月底到期。</p><table><thead><tr><th>幾時</th><th>做咩</th><th>邊個做</th></tr></thead><tbody><tr><td>2 月 20 日</td><td>同保險公司講好新地址同保費</td><td>Jo</td></tr><tr><td>3 月 5 日</td><td>車稅 4 個星期內到期，用舊 V5C 上網交咗先</td><td>Jo</td></tr><tr><td>3 月 6 日</td><td>改兩張執照</td><td>Alex 同 Jo</td></tr><tr><td>交完車稅之後</td><td>改一份 V5C，再打電話改 Direct Debit</td><td>Jo</td></tr><tr><td>3 月 20 日</td><td>睇下兩張執照到咗未</td><td>Alex 同 Jo</td></tr></tbody></table><p>即係兩個人、一架車，總共要改五次地址：保險、兩張執照、V5C 同 Direct Debit。</p>",
+      "faqs": [
+        {
+          "q": "改咗執照地址，V5C 會唔會自動更新？",
+          "a": "唔會，係兩份獨立紀錄。你係邊架車嘅登記車主，就要逐架改 V5C。"
+        },
+        {
+          "q": "改駕駛執照地址使唔使錢？",
+          "a": "向 DVLA 改係免費。如果同時換相，網上收 £14，郵寄收 £17。北愛爾蘭交齊執照兩部分都係免費。"
+        },
+        {
+          "q": "等新執照期間可唔可以揸車？",
+          "a": "可以。GOV.UK 話等緊嗰陣仲可以揸，前提係你本身有資格揸。停緊牌嘅人用唔到呢個服務。"
+        },
+        {
+          "q": "搬咗屋，又唔見咗張牌點算？",
+          "a": "補領同改地址一齊處理。補領方法同收費，可以睇唔見駕駛執照點算。",
+          "a_html": "補領同改地址一齊處理。補領方法同收費，可以睇<a href=\"/education/zh/topics/driving/replace-lost-driving-licence-uk/\">唔見駕駛執照點算</a>。"
+        },
+        {
+          "q": "DVLA 啲信寄咗去舊屋點算？",
+          "a": "搬之前先申請郵件轉寄，再拜託新住客幫手轉交漏網嘅信。之後再核對多次執照、V5C 同 Direct Debit。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        },
+        {
+          "path": "topics/driving/vehicle-tax-direct-debit-failure/",
+          "label": "車稅 Direct Debit 過唔到數點算好？"
+        },
+        {
+          "path": "topics/driving/replace-lost-driving-licence-uk/",
+          "label": "英國駕駛執照唔見咗點補領？費用同時間"
+        }
+      ]
+    }
+  }
+}

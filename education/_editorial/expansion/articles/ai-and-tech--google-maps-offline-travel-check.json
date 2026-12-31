@@ -1,0 +1,148 @@
+{
+  "id": "google-maps-offline-travel-check",
+  "category": "ai-and-tech",
+  "slug": "google-maps-offline-travel-check",
+  "intent": "How to download Google Maps offline before a trip",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Download Google Maps for a trip with no signal, test it at home in five minutes and see what offline maps can't do, with a travel card to copy.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "google-maps-offline-trav-s1",
+      "title": "Download areas and navigate offline in Google Maps - Android phone and tablet",
+      "url": "https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Google Maps Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "google-maps-offline-trav-s2",
+      "title": "Download areas and navigate offline in Google Maps - iPhone and iPad",
+      "url": "https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&hl=en-GB",
+      "authority": "Google Maps Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "google-maps-offline-trav-s3",
+      "title": "Using a phone, sat nav or other device when driving",
+      "url": "https://www.gov.uk/using-mobile-phones-when-driving-the-law",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to download Google Maps offline before a trip",
+      "description": "Download Google Maps for a trip with no signal, test it at home in five minutes and see what offline maps can't do, with a travel card to copy.",
+      "h1": "How to download Google Maps offline before a trip",
+      "lead": "To use Google Maps without signal, open the app on Wi-Fi, tap your profile picture, then Offline maps, then Select your own map. Stretch the box over your whole route, not just the destination, and tap Download. You'll get driving directions offline, but no walking, cycling or public transport directions.",
+      "body_html": "<h2>How do I download a map in Google Maps?</h2><p>The steps are the same on <a href=\"https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android</a> and <a href=\"https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&amp;hl=en-GB\">iPhone or iPad</a>. Do it on Wi-Fi, the day before if you can.</p><ol><li>Open Google Maps. On Android, check you're signed in. On iPhone, check you're not in Incognito mode.</li><li>Tap your profile picture or initial, then <strong>Offline maps</strong>.</li><li>Tap <strong>Select your own map</strong>.</li><li>Move and zoom until the box covers where you start, where you're going and all the road in between.</li><li>Tap <strong>Download</strong> and wait until the map shows in your Offline maps list.</li><li>Tap the map, then <strong>Edit</strong>, and give it a name you'll recognise, such as \"Lakes weekend\".</li></ol><p>Some countries and regions can't be downloaded at all, so check this before you're at the airport.</p><h2>What works offline and what doesn't?</h2><p>This is where people get caught out. The map looks normal, then the directions you need aren't there.</p><table><thead><tr><th>You want</th><th>Works offline?</th><th>What to save instead</th></tr></thead><tbody><tr><td>Driving directions</td><td>Yes, if the whole route is inside the map</td><td>The address, written down</td></tr><tr><td>Walking or cycling directions</td><td>No</td><td>A screenshot of the route</td></tr><tr><td>Bus, train or metro directions</td><td>No</td><td>A screenshot of the journey and the last service home</td></tr><tr><td>Live traffic</td><td>No</td><td>Check just before you leave</td></tr><tr><td>A different route round a closure</td><td>No</td><td>A second route, noted in advance</td></tr></tbody></table><p>Google's wording matters here: offline maps can guide you <a href=\"https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">as long as the entire route is within the offline map</a>. So if you can fit the trip in one box, do. If it's too long and you need two, overlap them and test a route that crosses the join.</p><h2>Test it at home in five minutes</h2><p>A download you haven't tested is only a guess. Do this on the sofa, never at the wheel.</p><ol><li>Turn on flight mode, and check Wi-Fi is off too. Leave Location on.</li><li>Search for the exact address you're going to and ask for driving directions.</li><li>Do the same for your rest stop and the way home.</li><li>If a route won't load, go back online, make the box bigger and try again.</li><li>Turn flight mode off when you've finished.</li></ol><p>If your trip starts somewhere else, such as an airport, type that in as the starting point.</p><h2>Save the bits a map can't tell you</h2><p>The door code is in an email, the parking note is in a PDF and the pin is in a chat. With no signal, you might not be able to open any of them. Copy this into your notes app, make sure it opens in flight mode, and print it if someone's relying on you.</p><blockquote><p>Going to: [full address and postcode]<br>Way in: [entrance, car park, which side of the building]<br>Phone: [number with country code]<br>Booking name: [name only, no door code]<br>Halfway stop: [place and address]<br>If we can't get there: [safe backup place]<br>Way home: [last train or bus, or the road we're taking]</p></blockquote><p>Example (fictional): Priya and Sam are driving to a holiday cottage. The postcode covers a mile of lane, so Priya saves a photo of the gate and the owner's directions. She downloads one map from home to the cottage. In flight mode, the route home loads but the walk to the pub doesn't. She screenshots the walk before they leave. That's the kind of gap you want to find at home.</p><p>Meeting other people there? <a href=\"/education/topics/ai-and-tech/google-maps-static-pin-location-sharing/\">Send them a Google Maps pin</a> while you've still got signal.</p><h2>Before you set off</h2><ol class=\"checklist\"><li>The map covers the whole route, both ways</li><li>It isn't about to expire</li><li>It worked in flight mode</li><li>Addresses, tickets and screenshots open offline</li><li>I've checked live traffic, closures and any <a href=\"/education/topics/driving/clean-air-zone-check-before-driving/\">clean air zone charge</a></li><li>The phone's charged and the car cable works</li><li>Someone else has a copy of the travel card</li></ol><p>Set the route before you move. In England, Scotland and Wales it's <a href=\"https://www.gov.uk/using-mobile-phones-when-driving-the-law\">illegal to hold and use a phone while driving, even offline or in flight mode</a>. You can get 6 points and a £200 fine. Use a holder, or let a passenger do it. If the trip includes your first motorway, our <a href=\"/education/topics/driving/first-motorway-drive-checklist/\">motorway checklist</a> covers joining, lanes and exits.</p><p>Offline maps get old. If a road sign says something different from your phone, trust the sign.</p>",
+      "faqs": [
+        {
+          "q": "Do offline Google Maps expire?",
+          "a": "Yes, unless they're updated. When a map has 15 days or less left and you're on Wi-Fi, Google Maps tries to update it by itself. To be sure, open Offline maps, tap the map and tap Update.",
+          "a_html": "Yes, unless they're updated. When a map has 15 days or less left and you're on Wi-Fi, Google Maps <a href=\"https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">tries to update it by itself</a>. To be sure, open Offline maps, tap the map and tap Update."
+        },
+        {
+          "q": "Does saving a place download the map?",
+          "a": "No. A saved place is only a bookmark. If the area isn't in your Offline maps list, you haven't downloaded it."
+        },
+        {
+          "q": "Does GPS work without mobile data?",
+          "a": "Usually, yes. Your phone can find its position from satellites, so the blue dot still moves on a downloaded map. It's often less accurate indoors, underground or between tall buildings."
+        },
+        {
+          "q": "Can I download a whole country?",
+          "a": "Don't count on it. Big areas take up a lot of storage, and some places can't be downloaded. Cover the route you'll really drive, plus the area where you're staying."
+        },
+        {
+          "q": "Will offline maps save me money abroad?",
+          "a": "They cut down how much data Maps uses, but other apps carry on using it. Check your network's prices first with our guide to roaming charges.",
+          "a_html": "They cut down how much data Maps uses, but other apps carry on using it. Check your network's prices first with our guide to <a href=\"/education/topics/settling-in-the-uk/mobile-roaming-cost-check-uk/\">roaming charges</a>."
+        },
+        {
+          "q": "Where are offline maps stored?",
+          "a": "On your phone's own storage. On Android you can choose an SD card instead in Offline maps settings, but you'll have to download the map again after switching."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/google-maps-static-pin-location-sharing/",
+          "label": "How to send a pin on Google Maps, not live location"
+        },
+        {
+          "path": "topics/settling-in-the-uk/mobile-roaming-cost-check-uk/",
+          "label": "Roaming charges abroad: how to avoid a big bill"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "First time driving on a motorway: a practical checklist"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "Clean Air Zones and ULEZ: when to pay"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Google Maps 離線地圖點樣下載？出門前測試好",
+      "description": "去冇訊號嘅地方之前，喺 Google Maps 下載離線地圖，再用五分鐘喺屋企測試。睇清楚離線時邊啲功能用唔到，附行程資料卡可以抄。",
+      "h1": "Google Maps 離線地圖點樣下載？出門前測試好",
+      "lead": "想冇訊號都用到 Google Maps，就趁有 Wi-Fi 嗰陣開 App，撳個人頭像，再撳 Offline maps（離線地圖）同 Select your own map，將個框拉到包晒成條路線，唔好淨係得目的地，然後下載。離線可以導航揸車，但係冇步行、單車同公共交通路線。",
+      "body_html": "<h2>Google Maps 離線地圖點樣下載？</h2><p><a href=\"https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android</a> 同 <a href=\"https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&amp;hl=en-GB\">iPhone／iPad</a> 嘅步驟一樣。最好出發前一日喺 Wi-Fi 下面搞掂。</p><ol><li>開 Google Maps。Android 要登入咗帳戶；iPhone 就唔可以用緊無痕模式（Incognito）。</li><li>撳你個人頭像，再撳 <strong>Offline maps</strong>（離線地圖）。</li><li>撳 <strong>Select your own map</strong>（自行選擇地圖）。</li><li>移動同縮放，直到個框包住起點、目的地同中間成條路。</li><li>撳 <strong>Download</strong>（下載），等到張地圖出現喺離線地圖列表先算完成。</li><li>撳入張地圖，再撳 <strong>Edit</strong>，改個一睇就知嘅名，例如「湖區週末」。</li></ol><p>有啲國家同地區係完全下載唔到，所以唔好等到去到機場先試。</p><h2>離線時邊啲用到、邊啲用唔到？</h2><p>好多人就係喺呢度中招：張地圖睇落正常，但你要嘅路線就係出唔到。</p><table><thead><tr><th>你想要</th><th>離線用唔用到？</th><th>改為預先儲存</th></tr></thead><tbody><tr><td>揸車導航</td><td>用到，但成條路線都要喺地圖範圍入面</td><td>寫低地址</td></tr><tr><td>步行或者踩單車路線</td><td>用唔到</td><td>路線截圖</td></tr><tr><td>巴士、火車、地鐵路線</td><td>用唔到</td><td>行程截圖，加埋尾班車時間</td></tr><tr><td>即時交通</td><td>用唔到</td><td>臨出門先查</td></tr><tr><td>封路時嘅替代路線</td><td>用唔到</td><td>預先記低第二條路</td></tr></tbody></table><p>Google 講得好清楚：<a href=\"https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">成條路線都喺離線地圖入面</a>，先可以帶你去到。所以一個框裝得晒就用一個框。條路太長、要分兩張嘅話，兩張要有重疊，仲要試一條橫跨兩張地圖嘅路線。</p><h2>出門前五分鐘，喺屋企試一次</h2><p>下載咗但冇試過，其實只係靠估。坐喺梳化試，千祈唔好揸緊車先試。</p><ol><li>開飛行模式，睇埋 Wi-Fi 係咪都熄咗。定位（Location）就保持開住。</li><li>搜尋你真正要去嘅地址，叫佢畀揸車路線。</li><li>中途休息站同返程路線都試一次。</li><li>如果路線出唔到，連返上網，將個框拉大，再試過。</li><li>試完熄返飛行模式。</li></ol><p>如果旅程喺第二度開始，例如機場，就將嗰度輸入做起點。</p><h2>有啲資料，地圖係唔會話你知</h2><p>門口密碼喺電郵、泊車指示喺 PDF、集合位置喺聊天記錄。一冇訊號，可能一樣都開唔到。將下面張卡抄入手機記事簿，喺飛行模式試吓開唔開到。如果有人要靠你帶路，就印多份。英文版方便你畀當地人或者同行朋友睇：</p><blockquote><p>Going to: [full address and postcode]<br>Way in: [entrance, car park, which side of the building]<br>Phone: [number with country code]<br>Booking name: [name only, no door code]<br>Halfway stop: [place and address]<br>If we can't get there: [safe backup place]<br>Way home: [last train or bus, or the road we're taking]</p></blockquote><p>意思係：目的地地址、點樣入去、電話（連國家區號）、訂房人名（唔好寫門口密碼）、中途站、去唔到時嘅後備地方，同埋點樣返屋企。</p><p>例子（虛構）：Priya 同 Sam 揸車去度假小屋。嗰個郵政編碼涵蓋成英里長嘅小路，所以 Priya 儲存咗閘口相片同屋主嘅指示，再下載一張由屋企去到小屋嘅地圖。開飛行模式一試，返程路線出到，但行路去酒吧嗰段就出唔到，於是佢出門前影低條步行路線。呢啲漏洞，喺屋企發現好過喺路上先發現。</p><p>約咗其他人喺嗰邊等？趁仲有訊號，<a href=\"/education/zh/topics/ai-and-tech/google-maps-static-pin-location-sharing/\">傳個 Google Maps 圖釘畀佢哋</a>。</p><h2>出發前清單</h2><ol class=\"checklist\"><li>地圖包晒成條路線，去程同返程都有</li><li>地圖唔係就快過期</li><li>喺飛行模式試過，用到</li><li>地址、車票同截圖冇網絡都開到</li><li>查咗即時交通、封路同<a href=\"/education/zh/topics/driving/clean-air-zone-check-before-driving/\">清潔空氣區收費</a></li><li>手機充滿電，車上條充電線用得</li><li>另一個人都有份行程資料卡</li></ol><p>開車之前校好路線。喺英格蘭、蘇格蘭同威爾斯，<a href=\"https://www.gov.uk/using-mobile-phones-when-driving-the-law\">揸車時手持使用手機係犯法，離線或者開咗飛行模式都一樣</a>，可以扣 6 分兼罰 £200。用手機架，或者交畀乘客處理。如果今次係你第一次上高速公路，睇埋<a href=\"/education/zh/topics/driving/first-motorway-drive-checklist/\">高速公路清單</a>，入線、行線同出口都有講。</p><p>離線地圖會過時。路牌同手機講嘅唔同，就信路牌。</p>",
+      "faqs": [
+        {
+          "q": "Google Maps 離線地圖會唔會過期？",
+          "a": "會，除非有更新。張地圖剩返 15 日或以下，而你又連住 Wi-Fi，Google Maps 會試吓自動更新。想穩陣啲，就入離線地圖，撳嗰張地圖，再撳 Update。",
+          "a_html": "會，除非有更新。張地圖剩返 15 日或以下，而你又連住 Wi-Fi，Google Maps 會<a href=\"https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">試吓自動更新</a>。想穩陣啲，就入離線地圖，撳嗰張地圖，再撳 Update。"
+        },
+        {
+          "q": "收藏咗個地點，係咪等於下載咗地圖？",
+          "a": "唔係，收藏只係書籤。離線地圖列表入面冇嗰個地區，就即係未下載。"
+        },
+        {
+          "q": "冇流動數據，GPS 仲用唔用到？",
+          "a": "通常用到。手機可以靠衛星定位，所以藍點喺已下載嘅地圖上面仍然會郁。不過喺室內、地底或者高樓大廈之間，通常會冇咁準。"
+        },
+        {
+          "q": "可唔可以下載成個國家？",
+          "a": "唔好預咗得。範圍愈大就愈食手機空間，亦有啲地方根本下載唔到。包住你真係會行嘅路，再加住宿附近就夠。"
+        },
+        {
+          "q": "去外地用離線地圖慳唔慳到錢？",
+          "a": "Maps 會用少啲數據，但其他 App 照樣會用。出發前睇吓英國手機漫遊收費，查清楚你個台點計錢。",
+          "a_html": "Maps 會用少啲數據，但其他 App 照樣會用。出發前睇吓<a href=\"/education/zh/topics/settling-in-the-uk/mobile-roaming-cost-check-uk/\">英國手機漫遊收費</a>，查清楚你個台點計錢。"
+        },
+        {
+          "q": "離線地圖儲存喺邊？",
+          "a": "儲存喺手機本身。Android 可以喺離線地圖設定改為用 SD 卡，但改完要重新下載張地圖。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/google-maps-static-pin-location-sharing/",
+          "label": "Google Maps 點樣傳送定位？唔使開即時位置"
+        },
+        {
+          "path": "topics/settling-in-the-uk/mobile-roaming-cost-check-uk/",
+          "label": "英國手機出國漫遊點收費？點樣避免天價帳單"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "第一次揸高速公路：路線、入線同出口實用清單"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "入城揸車要交錢？CAZ、ULEZ 付款限期"
+        }
+      ]
+    }
+  }
+}

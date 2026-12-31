@@ -1,0 +1,225 @@
+{
+  "id": "report-rented-home-repairs-uk",
+  "category": "settling-in-the-uk",
+  "slug": "report-rented-home-repairs-uk",
+  "intent": "Landlord won't fix repairs or mould? What to do",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Leak, mould or no heating? Copy a repair email, see Scotland's new mould deadlines, and find who can force your landlord to act where you live.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "report-rented-home-repai-s1",
+      "title": "Domestic gas: frequently asked questions",
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "authority": "Health and Safety Executive",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s2",
+      "title": "Energy, power supply and utilities",
+      "url": "https://www.nidirect.gov.uk/articles/energy-power-supply-and-utilities",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s3",
+      "title": "Private renting: Repairs",
+      "url": "https://www.gov.uk/private-renting/repairs",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s4",
+      "title": "Awaab's Law: guidance for tenants in Scotland",
+      "url": "https://www.gov.scot/publications/awaabs-law-guidance-tenants-scotland/",
+      "authority": "Scottish Government",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s5",
+      "title": "Help for Tenants (Contract-holders) to secure repairs to their home",
+      "url": "https://rentsmart.gov.wales/en/tenant/reportingrepairs/",
+      "authority": "Rent Smart Wales",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s6",
+      "title": "Extending Awaab's Law to private rented tenancies and to licences",
+      "url": "https://www.gov.uk/government/consultations/extending-awaabs-law-to-private-rented-tenancies-and-to-licences",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s7",
+      "title": "Check how to get repairs done in your rented home",
+      "url": "https://check-how-to-get-repairs-done-in-your-rented-home.form.service.justice.gov.uk/",
+      "authority": "Ministry of Justice",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s8",
+      "title": "Repairs",
+      "url": "https://www.housingandpropertychamber.scot/apply-tribunal/repairs",
+      "authority": "Housing and Property Chamber",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s9",
+      "title": "Repairing your home: private tenants",
+      "url": "https://www.nidirect.gov.uk/articles/repairing-your-home-private-tenants",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s10",
+      "title": "Getting help with problems in private rented housing",
+      "url": "https://www.nidirect.gov.uk/articles/getting-help-problems-private-rented-housing",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s11",
+      "title": "Private renting: Your rights and responsibilities",
+      "url": "https://www.gov.uk/private-renting/your-rights-and-responsibilities",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s12",
+      "title": "Fitness for human habitation: guidance for tenants (contract holders)",
+      "url": "https://www.gov.wales/fitness-human-habitation-guidance-tenants-contract-holders-html",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "report-rented-home-repai-s13",
+      "title": "Repossessing your privately rented property after 1 May 2026",
+      "url": "https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Landlord won't fix repairs or mould? What to do",
+      "description": "Leak, mould or no heating? Copy a repair email, see Scotland's new mould deadlines, and find who can force your landlord to act where you live.",
+      "h1": "Landlord won't fix repairs or mould? What to do",
+      "lead": "Report the problem to your landlord or letting agent in writing, with photos and a date you'd like a reply by. Keep paying your rent. If nothing happens, your council can step in for England, Wales and Northern Ireland, and in Scotland you can apply free to a housing tribunal that can order the repair.",
+      "body_html": "<h2>Is it an emergency?</h2><p>Get safe first, and report it to your landlord afterwards.</p><ul><li><strong>Smell gas?</strong> Open doors and windows and turn the gas off at the meter if you know how. Call <a href=\"https://www.hse.gov.uk/gas/domestic/faqs.htm\">0800 111 999 in England, Scotland and Wales</a>, or <a href=\"https://www.nidirect.gov.uk/articles/energy-power-supply-and-utilities\">0800 002 001 in Northern Ireland</a>. Don't touch light switches.</li><li><strong>Fire, or someone in danger?</strong> Leave and call 999.</li><li><strong>Water near electrics?</strong> Stay away from it. Don't touch sockets, switches or fittings.</li></ul><p>For no heating, a bad leak or a front door that won't lock, ring the landlord's emergency number, then send the email below as your record.</p><h2>Which repairs does my landlord have to do?</h2><p>If you rent privately in England, your landlord is <a href=\"https://www.gov.uk/private-renting/repairs\">always responsible</a> for the structure and outside of the building, heating and hot water, sinks, baths, toilets, pipes and drains, gas appliances, wiring and fire safety. The basics are much the same across the UK, but check your agreement.</p><p>You're responsible for damage caused by you, your family or your friends. Don't do or pay for big repairs yourself unless your agreement allows it.</p><p>Not sure if mould is \"your fault\"? Report it anyway. A leaking roof or gutter is normally the landlord's to fix. Scottish guidance also says landlords <a href=\"https://www.gov.scot/publications/awaabs-law-guidance-tenants-scotland/\">shouldn't blame you</a> for ordinary cooking, washing and drying clothes.</p><h2>What should I send my landlord?</h2><p>Even if you've already phoned, put it in writing so there's a date on it.</p><blockquote><p>Subject: Repair needed at [address]: [problem]<br>Hi [name],<br>On [date] I noticed [problem] in [room]. It's [getting worse / the same], and it means [we can't use the bedroom / there's no hot water].<br>Photos from [date] are attached.<br>Please reply by [date] to tell me when someone can look at it. I can give access on [days and times].<br>[A baby / an older person / someone with asthma] lives here, so please treat this as urgent.<br>Thanks, [name]</p></blockquote><p>Delete the \"urgent\" line if it doesn't apply. You don't need to send medical records.</p><p>Keep these together in one folder:</p><ol class=\"checklist\"><li>One photo of the whole wall or room, and one close-up</li><li>The date you first noticed it, and each time it came back</li><li>Every message, call, visit and promise, with dates</li><li>A list of anything ruined, with photos and receipts</li></ol><p>Your landlord's insurance is unlikely to cover your own things, so it's worth knowing <a href=\"/education/topics/settling-in-the-uk/renters-contents-insurance-checklist/\">what renters' contents insurance does</a>.</p><h2>How long does a landlord have to fix it?</h2><p>It depends where you live.</p><table><thead><tr><th>Where</th><th>Time limit</th></tr></thead><tbody><tr><td>Scotland, damp and mould</td><td><a href=\"https://www.gov.scot/publications/awaabs-law-guidance-tenants-scotland/\">Fixed deadlines</a> for problems reported from 6 October 2026</td></tr><tr><td>Scotland, other repairs</td><td>No set number of days in that guidance</td></tr><tr><td>Wales</td><td>A \"reasonable time\". Rent Smart Wales says to <a href=\"https://rentsmart.gov.wales/en/tenant/reportingrepairs/\">get help if you're unhappy after 14 days</a></td></tr><tr><td>England</td><td>No fixed number of days for private renters yet. The landlord should <a href=\"https://www.gov.uk/private-renting/repairs\">tell you when to expect it</a></td></tr><tr><td>Northern Ireland</td><td>No set number of days in the official guidance</td></tr></tbody></table><p>In Scotland the landlord has 10 working days to investigate damp or mould, 3 working days after that to send you a written summary, and must start any needed repairs within 5 working days of finishing the investigation. A private landlord has no fixed finish date, but must complete the work as soon as they can.</p><p>Example (fictional): you report mould on Monday 11 January 2027. Counting from the next working day, the investigation should be done by Monday 25 January. If it finishes that day, you should be sent the summary by Thursday 28 January, and work should start by Monday 1 February.</p><p>England plans to bring in something similar. A <a href=\"https://www.gov.uk/government/consultations/extending-awaabs-law-to-private-rented-tenancies-and-to-licences\">consultation on mould deadlines for private renters</a> ran until 31 December 2026, so this could change.</p><h2>Who can force my landlord to do the repair?</h2><ol><li><strong>Chase once.</strong> Reply to your first email, say the problem is still there and set a new date.</li><li><strong>England:</strong> use the <a href=\"https://check-how-to-get-repairs-done-in-your-rented-home.form.service.justice.gov.uk/\">official repairs checker</a>, then contact your council's environmental health team. The council <a href=\"https://www.gov.uk/private-renting/repairs\">must act</a> if it finds a serious hazard.</li><li><strong>Wales:</strong> contact <a href=\"https://rentsmart.gov.wales/en/tenant/reportingrepairs/\">Rent Smart Wales or your council</a>. Your home has to be fit to live in.</li><li><strong>Scotland:</strong> apply to the <a href=\"https://www.housingandpropertychamber.scot/apply-tribunal/repairs\">Housing and Property Chamber</a>. It's free, and it can order the work, but it can't award you compensation. You'll need a copy of your message to the landlord.</li><li><strong>Northern Ireland:</strong> check <a href=\"https://www.nidirect.gov.uk/articles/repairing-your-home-private-tenants\">who's responsible for what</a>, then ask your <a href=\"https://www.nidirect.gov.uk/articles/getting-help-problems-private-rented-housing\">council's environmental health department</a>.</li></ol><p>If someone came but the problem's back, don't start again. Reply on the same email:</p><blockquote><p>The leak came back on [date], after your contractor's visit on [date]. Please find the cause this time and tell me when someone can come.</p></blockquote><h2>Can I stop paying rent until it's fixed?</h2><p>Don't. In England you must pay <a href=\"https://www.gov.uk/private-renting/your-rights-and-responsibilities\">even if repairs are needed</a>, and falling behind could cost you your home. Welsh contracts usually say no rent is due for days a home is unfit to live in, but a court may not agree that yours is. <a href=\"https://www.gov.wales/fitness-human-habitation-guidance-tenants-contract-holders-html\">Welsh Government guidance</a> warns you could end up in arrears. Speak to Shelter or Citizens Advice before you hold back a penny.</p>",
+      "faqs": [
+        {
+          "q": "Can my landlord evict me for complaining?",
+          "a": "In England, landlords can't use no-fault section 21 notices any more, since 1 May 2026. They need a legal reason. Scottish guidance says you can't be evicted for reporting repairs. In Wales or Northern Ireland, get advice from Shelter Cymru or Housing Rights before you act on any notice.",
+          "a_html": "In England, landlords <a href=\"https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026\">can't use no-fault section 21 notices</a> any more, since 1 May 2026. They need a legal reason. Scottish guidance says you can't be evicted for reporting repairs. In Wales or Northern Ireland, get advice from Shelter Cymru or Housing Rights before you act on any notice."
+        },
+        {
+          "q": "Can the landlord just turn up to do repairs?",
+          "a": "In England they have to give at least 24 hours' notice and come at a reasonable time, unless it's an emergency. Do let them in, because refusing can hold up the repair."
+        },
+        {
+          "q": "Can they take the repair out of my deposit?",
+          "a": "Not for something that was theirs to fix. Your dated photos and emails help prove it. See how to get your deposit back in England.",
+          "a_html": "Not for something that was theirs to fix. Your dated photos and emails help prove it. See <a href=\"/education/topics/settling-in-the-uk/check-tenancy-deposit-return/\">how to get your deposit back in England</a>."
+        },
+        {
+          "q": "Can my landlord put the rent up after a repair?",
+          "a": "They still have to follow the normal rules. Here's how to check a rent increase notice.",
+          "a_html": "They still have to follow the normal rules. Here's <a href=\"/education/topics/settling-in-the-uk/check-rent-increase-notice-uk/\">how to check a rent increase notice</a>."
+        },
+        {
+          "q": "What if I rent from the council or a housing association?",
+          "a": "Report it to them the same way, then use their complaints process. Scotland's mould deadlines cover those homes too, but the tribunal route above is for private tenants."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-tenancy-deposit-return/",
+          "label": "Get your rental deposit back in England"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-rent-increase-notice-uk/",
+          "label": "Rent increase notice: is it valid and can I fight it?"
+        },
+        {
+          "path": "topics/settling-in-the-uk/renters-contents-insurance-checklist/",
+          "label": "Contents insurance for renters: do you need it?"
+        },
+        {
+          "path": "topics/settling-in-the-uk/rented-home-checkout-handover-uk/",
+          "label": "Moving out of a rented home: UK checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "業主唔肯維修、屋企發霉點算？英國租客指南",
+      "description": "漏水、發霉、冇暖氣，業主又唔理？附英文報修電郵、證據清單、蘇格蘭發霉新限期，同埋英格蘭、威爾斯、蘇格蘭、北愛邊個可以逼業主整。",
+      "h1": "業主唔肯維修、屋企發霉點算？英國租客指南",
+      "lead": "用文字通知業主或者租務代理，附埋相，寫明想幾時收到回覆，租金就照交。如果冇人理，英格蘭、威爾斯同北愛爾蘭可以搵市議會 council 介入；蘇格蘭就可以免費向房屋審裁處申請，由佢命令業主維修。",
+      "body_html": "<h2>係咪緊急情況？</h2><p>先確保安全，之後先通知業主。</p><ul><li><strong>聞到煤氣味？</strong> 打開門窗，識得熄就熄咗錶位嘅煤氣掣。<a href=\"https://www.hse.gov.uk/gas/domestic/faqs.htm\">英格蘭、蘇格蘭同威爾斯打 0800 111 999</a>，<a href=\"https://www.nidirect.gov.uk/articles/energy-power-supply-and-utilities\">北愛爾蘭打 0800 002 001</a>。唔好掂燈掣。</li><li><strong>火警，或者有人有危險？</strong> 即刻離開，打 999。</li><li><strong>水漏近電器或者電掣？</strong> 行開，唔好掂插座、掣同燈具。</li></ul><p>冇暖氣、漏水好嚴重，或者大門鎖唔到，就打業主嘅緊急電話，再補返下面封電郵做紀錄。</p><h2>邊啲維修係業主責任？</h2><p>喺英格蘭私人租屋，業主<a href=\"https://www.gov.uk/private-renting/repairs\">一定要負責</a>：樓宇結構同外牆、暖氣同熱水、洗手盆、浴缸、廁所、水管同渠、煤氣爐具、電線，同埋消防安全。英國其他地方大致差唔多，不過要睇返租約。</p><p>你、屋企人或者朋友整爛嘅，就要自己負責。租約冇寫可以，就唔好自己做大工程或者先畀錢。</p><p>唔肯定發霉係咪「你嘅錯」？照報。屋頂或者雨水渠漏水，通常係業主要整。蘇格蘭官方指引仲寫明，平時煮飯、沖涼、晾衫，業主<a href=\"https://www.gov.scot/publications/awaabs-law-guidance-tenants-scotland/\">唔應該賴你</a>。</p><h2>點樣寫報修電郵？</h2><p>就算打咗電話，都要補返文字，咁先有日期證明。下面封信講明邊度壞、幾時發現、有咩影響，同埋你幾時可以開門：</p><blockquote><p>Subject: Repair needed at [address]: [problem]<br>Hi [name],<br>On [date] I noticed [problem] in [room]. It's [getting worse / the same], and it means [we can't use the bedroom / there's no hot water].<br>Photos from [date] are attached.<br>Please reply by [date] to tell me when someone can look at it. I can give access on [days and times].<br>[A baby / an older person / someone with asthma] lives here, so please treat this as urgent.<br>Thanks, [name]</p></blockquote><p>最後「urgent」嗰句係講屋企有嬰兒、長者或者哮喘病人，唔適用就刪咗佢。唔使畀醫療紀錄。</p><p>以下嘢放埋一個資料夾：</p><ol class=\"checklist\"><li>一張影到成幅牆或者成間房，一張近鏡</li><li>第一次發現嘅日期，同埋之後每次復發</li><li>每次訊息、電話、上門同承諾，連日期</li><li>整壞咗嘅物品清單，連相同單據</li></ol><p>業主嘅保險多數唔包你自己啲嘢，可以睇下<a href=\"/education/zh/topics/settling-in-the-uk/renters-contents-insurance-checklist/\">租客家居保險包啲咩</a>。</p><h2>業主要幾耐之內整好？</h2><p>要睇你住邊度。</p><table><thead><tr><th>地區</th><th>限期</th></tr></thead><tbody><tr><td>蘇格蘭，潮濕同發霉</td><td>2026 年 10 月 6 日起報嘅個案有<a href=\"https://www.gov.scot/publications/awaabs-law-guidance-tenants-scotland/\">指定限期</a></td></tr><tr><td>蘇格蘭，其他維修</td><td>嗰份指引冇寫日數</td></tr><tr><td>威爾斯</td><td>「合理時間」。Rent Smart Wales 話 <a href=\"https://rentsmart.gov.wales/en/tenant/reportingrepairs/\">14 日後仲唔滿意就搵人幫</a></td></tr><tr><td>英格蘭</td><td>私人租客暫時冇指定日數，業主應該<a href=\"https://www.gov.uk/private-renting/repairs\">話你知幾時會整</a></td></tr><tr><td>北愛爾蘭</td><td>官方指引冇寫日數</td></tr></tbody></table><p>喺蘇格蘭，業主要喺 10 個工作天內調查潮濕或者發霉，查完之後 3 個工作天內寄書面摘要畀你。需要維修嘅話，查完之後 5 個工作天內要開工。私人業主冇指定完工日期，但要盡快整好。</p><p>例子（虛構）：你 2027 年 1 月 11 日星期一報發霉。由下一個工作天開始計，1 月 25 日星期一前應該查完。如果當日查完，1 月 28 日星期四前要寄出摘要，2 月 1 日星期一前要開工。</p><p>英格蘭都打算推行類似規定，<a href=\"https://www.gov.uk/government/consultations/extending-awaabs-law-to-private-rented-tenancies-and-to-licences\">私人租屋發霉限期諮詢</a>收意見收到 2026 年 12 月 31 日，所以之後可能會變。</p><h2>邊個可以逼業主整？</h2><ol><li><strong>先追一次。</strong> 覆返第一封電郵，講問題仲喺度，再畀個新日期。</li><li><strong>英格蘭：</strong> 用<a href=\"https://check-how-to-get-repairs-done-in-your-rented-home.form.service.justice.gov.uk/\">官方維修查詢工具</a>，再搵 council 嘅環境衞生部門 environmental health。如果發現有嚴重危險，council <a href=\"https://www.gov.uk/private-renting/repairs\">一定要處理</a>。</li><li><strong>威爾斯：</strong> 搵 <a href=\"https://rentsmart.gov.wales/en/tenant/reportingrepairs/\">Rent Smart Wales 或者 council</a>。間屋一定要適合人住。</li><li><strong>蘇格蘭：</strong> 向 <a href=\"https://www.housingandpropertychamber.scot/apply-tribunal/repairs\">Housing and Property Chamber</a>（房屋審裁處）申請。免費，可以命令業主維修，但唔可以判賠償。你要附埋通知業主嗰封信。</li><li><strong>北愛爾蘭：</strong> 先睇<a href=\"https://www.nidirect.gov.uk/articles/repairing-your-home-private-tenants\">邊啲維修歸邊個</a>，再搵 <a href=\"https://www.nidirect.gov.uk/articles/getting-help-problems-private-rented-housing\">council 環境衞生部門</a>。</li></ol><p>有人嚟整過，但問題又返嚟？唔使由頭報過，喺同一封電郵覆，講明幾時復發，叫佢今次搵出原因：</p><blockquote><p>The leak came back on [date], after your contractor's visit on [date]. Please find the cause this time and tell me when someone can come.</p></blockquote><h2>未整好可唔可以唔交租？</h2><p>唔好。英格蘭租客<a href=\"https://www.gov.uk/private-renting/your-rights-and-responsibilities\">就算等緊維修都要交租</a>，欠租隨時連屋都冇得住。威爾斯合約通常寫明，間屋唔適合人住嗰啲日子唔使交租，但法庭未必同意你間屋屬於呢種情況，<a href=\"https://www.gov.wales/fitness-human-habitation-guidance-tenants-contract-holders-html\">威爾斯政府指引</a>都提醒你可能變咗欠租。想扣租，一定要先問 Shelter 或者 Citizens Advice。</p>",
+      "faqs": [
+        {
+          "q": "投訴會唔會畀業主趕走？",
+          "a": "英格蘭由 2026 年 5 月 1 日起，業主唔可以再用 section 21 無理由趕人，要有法定理由。蘇格蘭指引寫明唔可以因為你報修而趕你走。喺威爾斯或者北愛爾蘭收到通知，就先問 Shelter Cymru 或者 Housing Rights，唔好急住搬。",
+          "a_html": "英格蘭由 2026 年 5 月 1 日起，業主<a href=\"https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026\">唔可以再用 section 21 無理由趕人</a>，要有法定理由。蘇格蘭指引寫明唔可以因為你報修而趕你走。喺威爾斯或者北愛爾蘭收到通知，就先問 Shelter Cymru 或者 Housing Rights，唔好急住搬。"
+        },
+        {
+          "q": "業主可唔可以突然上門整？",
+          "a": "英格蘭要最少 24 小時前通知，兼且揀合理時間，緊急情況例外。記得畀佢入嚟，唔係會拖慢維修。"
+        },
+        {
+          "q": "業主可唔可以喺按金扣維修費？",
+          "a": "本來係佢責任嘅就唔可以。你啲有日期嘅相同電郵可以做證據。睇英格蘭按金點攞返。",
+          "a_html": "本來係佢責任嘅就唔可以。你啲有日期嘅相同電郵可以做證據。睇<a href=\"/education/zh/topics/settling-in-the-uk/check-tenancy-deposit-return/\">英格蘭按金點攞返</a>。"
+        },
+        {
+          "q": "整完之後可唔可以加租？",
+          "a": "佢一樣要跟返正常加租規矩。睇點樣查加租通知有冇效。",
+          "a_html": "佢一樣要跟返正常加租規矩。睇<a href=\"/education/zh/topics/settling-in-the-uk/check-rent-increase-notice-uk/\">點樣查加租通知有冇效</a>。"
+        },
+        {
+          "q": "租政府屋或者房屋協會點算？",
+          "a": "一樣用文字報畀佢哋，唔掂就跟佢哋嘅投訴程序。蘇格蘭發霉限期都包呢類屋，不過上面講嘅審裁處係畀私人租客用。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-tenancy-deposit-return/",
+          "label": "英格蘭租屋按金點攞返？由入住到退租實用指南"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-rent-increase-notice-uk/",
+          "label": "收到加租通知點算？有冇效、點樣反對"
+        },
+        {
+          "path": "topics/settling-in-the-uk/renters-contents-insurance-checklist/",
+          "label": "英國租客家居財物保險：要唔要買、點樣格價？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/rented-home-checkout-handover-uk/",
+          "label": "英國退租搬走要做啲咩？交樓清單"
+        }
+      ]
+    }
+  }
+}

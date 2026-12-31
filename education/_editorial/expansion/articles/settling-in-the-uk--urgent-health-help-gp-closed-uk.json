@@ -1,0 +1,247 @@
+{
+  "id": "urgent-health-help-gp-closed-uk",
+  "category": "settling-in-the-uk",
+  "slug": "urgent-health-help-gp-closed-uk",
+  "intent": "GP closed? Who to call: 111, pharmacy or 999",
+  "jurisdiction": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Ill at night or on a bank holiday? See who to call in each UK nation, how to ask for an interpreter, and what to do if your medicine runs out.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "urgent-health-help-gp-cl-s1",
+      "title": "When to phone 111",
+      "url": "https://www.nhs24.scot/111/",
+      "authority": "NHS 24",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s2",
+      "title": "Urgent and emergency care services",
+      "url": "https://www.nidirect.gov.uk/articles/urgent-and-emergency-care-services",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s3",
+      "title": "When to call 999",
+      "url": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s4",
+      "title": "When to use NHS 111 online or call 111",
+      "url": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s5",
+      "title": "Contact Us",
+      "url": "https://111.wales.nhs.uk/contactus/",
+      "authority": "NHS 111 Wales",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s6",
+      "title": "GP out of hours service",
+      "url": "https://www.nidirect.gov.uk/articles/gp-out-hours-service",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s7",
+      "title": "How pharmacies can help",
+      "url": "https://www.nhs.uk/nhs-services/pharmacies/how-pharmacies-can-help/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s8",
+      "title": "When to go to an urgent treatment centre (UTC)",
+      "url": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-visit-an-urgent-treatment-centre-walk-in-or-minor-injury-unit/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s9",
+      "title": "Emergency prescriptions",
+      "url": "https://www.nhs.uk/nhs-services/prescriptions/emergency-prescriptions/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s10",
+      "title": "Prescriptions",
+      "url": "https://www.nhsinform.scot/tests-and-treatments/medicines-and-medical-aids/prescriptions/",
+      "authority": "NHS inform",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s11",
+      "title": "What to do out of hours",
+      "url": "https://111.wales.nhs.uk/OutOfHours.aspx",
+      "authority": "NHS 111 Wales",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s12",
+      "title": "Community pharmacists",
+      "url": "https://www.nidirect.gov.uk/articles/community-pharmacists",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s13",
+      "title": "Where to get urgent help for mental health",
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s14",
+      "title": "NHS 111 Press 2",
+      "url": "https://www.gov.wales/nhs-111-press-2",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s15",
+      "title": "Mental health emergency - if you're in crisis or despair",
+      "url": "https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "urgent-health-help-gp-cl-s16",
+      "title": "NHS 111",
+      "url": "https://www.england.nhs.uk/urgent-emergency-care/nhs-111/",
+      "authority": "NHS England",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "GP closed? Who to call: 111, pharmacy or 999",
+      "description": "Ill at night or on a bank holiday? See who to call in each UK nation, how to ask for an interpreter, and what to do if your medicine runs out.",
+      "h1": "GP closed? Who to call: 111, pharmacy or 999",
+      "lead": "Call 999 if someone's life is in danger. If it's urgent but not life-threatening and your GP is closed, call 111 in England, Scotland or Wales. In Northern Ireland, ring the GP out-of-hours number for your area. For minor illnesses or medicine questions, try a pharmacy, as many open in the evening or at weekends.",
+      "body_html": "<h2>When should I call 999?</h2><p>Call 999 straight away for things like:</p><ul><li>chest pain that could be a heart attack, or signs of a stroke</li><li>serious trouble breathing</li><li>heavy bleeding, or a serious injury or burn</li><li>a seizure, or someone who can't be woken</li><li>a severe allergic reaction</li><li>someone who's tried to end their life</li></ul><p>These come from the official <a href=\"https://www.nhs24.scot/111/\">NHS 24</a> and <a href=\"https://www.nidirect.gov.uk/articles/urgent-and-emergency-care-services\">nidirect</a> lists, but they don't cover everything. Can't decide between 999 and 111? If you think a life may be at risk, call 999. <a href=\"https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/\">Give your location first</a>: a postcode or landmark is fine.</p><h2>Who do I call when my GP is closed?</h2><p>Go by where you are right now, not where your GP is.</p><table><thead><tr><th>Where you are</th><th>Who to contact</th><th>Good to know</th></tr></thead><tbody><tr><td>England</td><td><a href=\"https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/\">111 by phone, online or in the NHS App</a></td><td>Always phone for a child under 5</td></tr><tr><td>Scotland</td><td><a href=\"https://www.nhs24.scot/111/\">111 (NHS 24)</a></td><td>Busiest 6pm to 9pm on weekdays, and 9am to midday at weekends</td></tr><tr><td>Wales</td><td><a href=\"https://111.wales.nhs.uk/contactus/\">111 (NHS 111 Wales)</a></td><td>Free from landlines and mobiles</td></tr><tr><td>Northern Ireland</td><td><a href=\"https://www.nidirect.gov.uk/articles/gp-out-hours-service\">Your area's GP out-of-hours number</a></td><td>From 6pm on weekdays, and all day at weekends and on public holidays</td></tr></tbody></table><p>In Northern Ireland, always phone before you go:</p><table><thead><tr><th>Area</th><th>GP out of hours</th></tr></thead><tbody><tr><td>North and West Belfast</td><td>028 9074 4447</td></tr><tr><td>South and East Belfast</td><td>028 9079 6220</td></tr><tr><td>Ards and North Down</td><td>028 9182 2344</td></tr><tr><td>Lisburn and Downpatrick</td><td>028 9260 2204</td></tr><tr><td>Northern area (Antrim, Ballymena, Coleraine and nearby)</td><td>028 2566 3500</td></tr><tr><td>Southern area (Armagh, Craigavon, Newry and nearby)</td><td>028 3839 9201</td></tr><tr><td>Western area (Derry/Londonderry, Omagh, Enniskillen and nearby)</td><td>028 7186 5195</td></tr></tbody></table><h2>Pharmacy, 111, urgent treatment centre or A&amp;E?</h2><table><thead><tr><th>Go to</th><th>For</th></tr></thead><tbody><tr><td>Pharmacy</td><td>Coughs, colds, sore throats, aches and medicine questions</td></tr><tr><td>111 or GP out of hours</td><td>You need help now and can't wait for your GP to open</td></tr><tr><td>Urgent treatment centre or minor injuries unit</td><td>Sprains, possible broken bones, cuts, minor burns</td></tr><tr><td>999 or A&amp;E</td><td>Life-threatening problems</td></tr></tbody></table><p>In England, most pharmacies can also give <a href=\"https://www.nhs.uk/nhs-services/pharmacies/how-pharmacies-can-help/\">prescription medicine for some conditions</a> without a GP. That includes a sore throat from age 5, earache from 1 to 17, and urine infections in women aged 16 to 64. Ring first, as not every pharmacy covers everything. Scotland and Northern Ireland have their own Pharmacy First services.</p><p>An <a href=\"https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-visit-an-urgent-treatment-centre-walk-in-or-minor-injury-unit/\">urgent treatment centre in England</a> will see you even if you're not registered with a GP. Toothache? 111 can help in England and Scotland, and our guide covers <a href=\"/education/topics/settling-in-the-uk/find-nhs-dentist-england/\">finding an NHS dentist in England</a>.</p><h2>What do I say when I call 111?</h2><ol><li>Have the person's age, your exact address, their medicines and any allergies ready.</li><li>Stay with the person you're calling about, so they can answer questions.</li><li>Start with the main problem and when it began. Your own words are fine.</li><li>Before you hang up, ask what to do if it gets worse.</li><li>Write down where to go, when, and who'll call back.</li></ol><blockquote><p>Hello. I need medical advice and our GP is closed.<br>I'm calling about [me / my son, who is 3]. We're at [address and postcode].<br>The main problem is [what's happening]. It started [when], and it's [getting worse / the same].<br>They take [medicines] and they're allergic to [allergies / nothing we know of].<br>What should we do now, and what should we do if it gets worse?</p></blockquote><p><strong>Need an interpreter?</strong> 111 can arrange one. In England, just ask: \"Can I have a [language] interpreter, please?\" In Wales, say your language in English and stay on the line. In Scotland, press 9, then 1, then choose your language, or 8 for one that isn't listed. For text relay, call 18001 111.</p><h2>What if I've run out of my medicine?</h2><p>Never take someone else's medicine. If you could be in danger without yours, tell 111 or 999 that first.</p><ul><li><strong>England:</strong> use the <a href=\"https://www.nhs.uk/nhs-services/prescriptions/emergency-prescriptions/\">111 online emergency prescription service</a> if it's on repeat and you've run out. It can send you to a pharmacy for a limited supply. You can also ask a pharmacy directly, but you may have to pay.</li><li><strong>Scotland:</strong> ask any <a href=\"https://www.nhsinform.scot/tests-and-treatments/medicines-and-medical-aids/prescriptions/\">community pharmacist</a>. They may be able to give you what you urgently need.</li><li><strong>Wales:</strong> take your old packaging or repeat slip to a pharmacy. The pharmacist may give <a href=\"https://111.wales.nhs.uk/OutOfHours.aspx\">up to 30 days' supply</a> of most medicines, with some exceptions.</li><li><strong>Northern Ireland:</strong> ask a <a href=\"https://www.nidirect.gov.uk/articles/community-pharmacists\">community pharmacist</a>. The GP out-of-hours service <a href=\"https://www.nidirect.gov.uk/articles/gp-out-hours-service\">isn't for repeat prescriptions</a>.</li></ul><p>Pharmacists have to check it's safe first, and strong controlled medicines such as morphine often can't be supplied this way. Order repeats about a week before you need them, and earlier before a bank holiday.</p><h2>What if I'm waiting for a call back?</h2><p>Keep your phone charged, with the sound on. In England the most serious cases are called first, and a nurse will <a href=\"https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/\">try up to three times</a>. Miss them all and you'll have to start again. If things get worse, don't wait: contact 111 or your out-of-hours service again, or call 999 if it's now life-threatening.</p><p>It also helps to <a href=\"/education/topics/ai-and-tech/phone-emergency-contact-lock-screen/\">put your medical details on your phone's lock screen</a>, so other people can help you.</p>",
+      "faqs": [
+        {
+          "q": "Is calling 111 free?",
+          "a": "Yes, from mobiles and landlines. You don't need to pay to speak to anyone on 111."
+        },
+        {
+          "q": "Can I use 111 if I'm not registered with a GP?",
+          "a": "Yes, call and ask for advice. It's worth registering when you're better, and here's how to register with a GP in England.",
+          "a_html": "Yes, call and ask for advice. It's worth registering when you're better, and here's <a href=\"/education/topics/settling-in-the-uk/register-with-a-gp-in-england/\">how to register with a GP in England</a>."
+        },
+        {
+          "q": "Will 111 get me a GP appointment?",
+          "a": "Sometimes. In England you may be offered an evening or weekend GP, but you could also be sent to a pharmacy or an urgent treatment centre, or told how to look after yourself."
+        },
+        {
+          "q": "Who can I call in a mental health crisis?",
+          "a": "In England, call 111 and choose the mental health option. In Wales, call 111 and press option 2, day or night. Scotland's 111 helps with mental distress too. In Northern Ireland, call Lifeline on 0808 808 8000, any time. You can ring Samaritans on 116 123 from anywhere in the UK. If a life is at risk, call 999.",
+          "a_html": "In England, call 111 and <a href=\"https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/\">choose the mental health option</a>. In Wales, call 111 and <a href=\"https://www.gov.wales/nhs-111-press-2\">press option 2</a>, day or night. Scotland's 111 helps with mental distress too. In Northern Ireland, call <a href=\"https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair\">Lifeline on 0808 808 8000</a>, any time. You can ring Samaritans on 116 123 from anywhere in the UK. If a life is at risk, call 999."
+        },
+        {
+          "q": "Can I ask an AI chatbot instead?",
+          "a": "Not to decide if something is serious. It can't examine you or send help. Use it to translate your symptoms before you call, if that helps."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/register-with-a-gp-in-england/",
+          "label": "How to register with a GP in England"
+        },
+        {
+          "path": "topics/settling-in-the-uk/find-nhs-dentist-england/",
+          "label": "Find an NHS dentist in England: costs & tips"
+        },
+        {
+          "path": "topics/ai-and-tech/phone-emergency-contact-lock-screen/",
+          "label": "Add emergency contacts to your phone's lock screen"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "GP 收咗工點算？111、藥房定 999，搵邊個好",
+      "description": "夜晚或者假期唔舒服，GP 又閂咗門？睇清楚英格蘭、蘇格蘭、威爾斯同北愛各自打咩電話、點樣要傳譯，同埋藥食晒點算，附英文對話。",
+      "h1": "GP 收咗工點算？111、藥房定 999，搵邊個好",
+      "lead": "有生命危險就打 999。唔係攞命但好急，GP（家庭醫生）又閂咗門，喺英格蘭、蘇格蘭同威爾斯打 111，喺北愛爾蘭就打你嗰區嘅 GP 非辦公時間電話。小病或者藥物問題，可以先問藥房，好多夜晚或者週末都開。",
+      "body_html": "<h2>幾時要打 999？</h2><p>有以下情況即刻打 999：</p><ul><li>心口痛懷疑心臟病發，或者有中風徵狀</li><li>呼吸好困難</li><li>大量出血、嚴重受傷或者燒傷</li><li>抽搐，或者叫極都唔醒</li><li>嚴重過敏反應</li><li>有人企圖自殺</li></ul><p>以上係綜合 <a href=\"https://www.nhs24.scot/111/\">NHS 24</a> 同 <a href=\"https://www.nidirect.gov.uk/articles/urgent-and-emergency-care-services\">nidirect</a> 嘅官方清單，但唔係全部情況。唔知打 999 定 111？覺得可能有生命危險，就打 999。<a href=\"https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/\">先講你喺邊</a>，郵編或者附近地標都得。</p><h2>GP 閂咗門，打去邊？</h2><p>睇你而家人喺邊，唔係睇你 GP 喺邊。</p><table><thead><tr><th>你喺邊</th><th>搵邊個</th><th>留意</th></tr></thead><tbody><tr><td>英格蘭</td><td><a href=\"https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/\">111，可以打電話、上網或者用 NHS App</a></td><td>未夠 5 歲一定要打電話</td></tr><tr><td>蘇格蘭</td><td><a href=\"https://www.nhs24.scot/111/\">111（NHS 24）</a></td><td>平日夜晚 6 至 9 點、週末朝早 9 點至中午最多人打</td></tr><tr><td>威爾斯</td><td><a href=\"https://111.wales.nhs.uk/contactus/\">111（NHS 111 Wales）</a></td><td>固網同手機打都免費</td></tr><tr><td>北愛爾蘭</td><td><a href=\"https://www.nidirect.gov.uk/articles/gp-out-hours-service\">你嗰區嘅 GP 非辦公時間電話</a></td><td>平日夜晚 6 點起，週末同公眾假期全日</td></tr></tbody></table><p>喺北愛爾蘭，一定要打咗電話先好去：</p><table><thead><tr><th>地區</th><th>GP 非辦公時間電話</th></tr></thead><tbody><tr><td>North and West Belfast</td><td>028 9074 4447</td></tr><tr><td>South and East Belfast</td><td>028 9079 6220</td></tr><tr><td>Ards and North Down</td><td>028 9182 2344</td></tr><tr><td>Lisburn and Downpatrick</td><td>028 9260 2204</td></tr><tr><td>北部（Antrim、Ballymena、Coleraine 一帶）</td><td>028 2566 3500</td></tr><tr><td>南部（Armagh、Craigavon、Newry 一帶）</td><td>028 3839 9201</td></tr><tr><td>西部（Derry/Londonderry、Omagh、Enniskillen 一帶）</td><td>028 7186 5195</td></tr></tbody></table><h2>藥房、111、緊急治療中心定急症室？</h2><table><thead><tr><th>去邊</th><th>適合咩情況</th></tr></thead><tbody><tr><td>藥房</td><td>咳、傷風、喉嚨痛、周身痛，同埋藥物問題</td></tr><tr><td>111 或者 GP 非辦公時間服務</td><td>而家就要人幫，等唔到 GP 開門</td></tr><tr><td>Urgent treatment centre（緊急治療中心）或者 minor injuries unit（輕傷部）</td><td>扭傷、懷疑骨折、割傷、輕微燙傷</td></tr><tr><td>999 或者急症室 A&amp;E</td><td>有生命危險</td></tr></tbody></table><p>喺英格蘭，大部分藥房仲可以就<a href=\"https://www.nhs.uk/nhs-services/pharmacies/how-pharmacies-can-help/\">某啲病直接畀處方藥</a>，唔使見 GP，例如 5 歲或以上喉嚨痛、1 至 17 歲耳仔痛，同 16 至 64 歲女士嘅尿道炎。去之前打個電話，因為唔係間間都做晒。蘇格蘭同北愛爾蘭都有自己嘅 Pharmacy First 服務。</p><p><a href=\"https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-visit-an-urgent-treatment-centre-walk-in-or-minor-injury-unit/\">英格蘭嘅緊急治療中心</a>，未登記 GP 都可以去。牙痛？英格蘭同蘇格蘭嘅 111 都幫到手，亦可以睇<a href=\"/education/zh/topics/settling-in-the-uk/find-nhs-dentist-england/\">英格蘭點搵 NHS 牙醫</a>。</p><h2>打 111 要講啲咩？</h2><ol><li>準備好病人年齡、你哋嘅準確地址、食緊咩藥、有咩敏感。</li><li>幫人打電話，就留喺病人身邊，方便答問題。</li><li>先講最主要嘅問題同幾時開始，用自己嘅說話就得。</li><li>收線前，問清楚如果差咗要點做。</li><li>寫低要去邊、幾點，同邊個會打返嚟。</li></ol><p>下面係對話範本，意思係 GP 閂咗門，講明邊個唔舒服、喺邊、咩問題、食緊咩藥，再問而家同轉差時點做：</p><blockquote><p>Hello. I need medical advice and our GP is closed.<br>I'm calling about [me / my son, who is 3]. We're at [address and postcode].<br>The main problem is [what's happening]. It started [when], and it's [getting worse / the same].<br>They take [medicines] and they're allergic to [allergies / nothing we know of].<br>What should we do now, and what should we do if it gets worse?</p></blockquote><p><strong>要傳譯？</strong> 111 可以幫你搵傳譯。英格蘭直接講「Can I have a [language] interpreter, please?」。威爾斯就用英文講你要嘅語言，唔好收線。蘇格蘭撳 9，再撳 1，然後揀語言，冇列出嘅就撳 8。要用文字轉駁服務，打 18001 111。</p><h2>啲藥食晒點算？</h2><p>千祈唔好食人哋嘅藥。冇咗啲藥可能有危險嘅話，打 111 或者 999 時第一句就要講。</p><ul><li><strong>英格蘭：</strong> 如果係重複處方 repeat prescription，而且已經食晒，用 <a href=\"https://www.nhs.uk/nhs-services/prescriptions/emergency-prescriptions/\">111 網上緊急處方服務</a>，佢可以轉介你去藥房攞少量藥。亦可以直接問藥房，但可能要畀錢。</li><li><strong>蘇格蘭：</strong> 問任何一間<a href=\"https://www.nhsinform.scot/tests-and-treatments/medicines-and-medical-aids/prescriptions/\">社區藥房嘅藥劑師</a>，佢可能可以畀你急需嘅藥。</li><li><strong>威爾斯：</strong> 帶舊藥盒或者處方紙去藥房。大部分藥，藥劑師最多可以畀 <a href=\"https://111.wales.nhs.uk/OutOfHours.aspx\">30 日份量</a>，有啲藥例外。</li><li><strong>北愛爾蘭：</strong> 問<a href=\"https://www.nidirect.gov.uk/articles/community-pharmacists\">社區藥劑師</a>。GP 非辦公時間服務<a href=\"https://www.nidirect.gov.uk/articles/gp-out-hours-service\">唔處理重複處方</a>。</li></ul><p>藥劑師要先確認安全，而嗎啡之類嘅強效管制藥，好多時唔可以咁樣攞。平時最好早一個星期左右續藥，撞正公眾假期就再早啲。</p><h2>等緊回電要點做？</h2><p>手機充夠電，開聲。英格蘭會先打畀最嚴重嘅病人，護士<a href=\"https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/\">最多打三次</a>，全部接唔到就要由頭嚟過。如果差咗，唔好等：再搵 111 或者當區非辦公時間服務；有生命危險就打 999。</p><p>你亦可以<a href=\"/education/zh/topics/ai-and-tech/phone-emergency-contact-lock-screen/\">將醫療資料放喺手機鎖定畫面</a>，方便其他人幫你。</p>",
+      "faqs": [
+        {
+          "q": "打 111 使唔使錢？",
+          "a": "唔使，手機同固網都免費，同邊個傾都唔使畀錢。"
+        },
+        {
+          "q": "未登記 GP 可唔可以打 111？",
+          "a": "可以，照打去問。好返之後最好登記返，睇英格蘭點樣登記 GP。",
+          "a_html": "可以，照打去問。好返之後最好登記返，睇<a href=\"/education/zh/topics/settling-in-the-uk/register-with-a-gp-in-england/\">英格蘭點樣登記 GP</a>。"
+        },
+        {
+          "q": "111 會唔會幫我約到 GP？",
+          "a": "有時會。英格蘭可能安排你見夜晚或者週末嘅 GP，但亦可能叫你去藥房、緊急治療中心，或者教你自己喺屋企點處理。"
+        },
+        {
+          "q": "精神健康危機可以打去邊？",
+          "a": "英格蘭打 111，揀精神健康選項。威爾斯打 111 再撳 2，日夜都得。蘇格蘭嘅 111 一樣幫到手。北愛爾蘭任何時間都可以打 Lifeline 0808 808 8000。全英國都可以打 Samaritans 116 123。有生命危險就打 999。",
+          "a_html": "英格蘭打 111，<a href=\"https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/\">揀精神健康選項</a>。威爾斯打 111 再<a href=\"https://www.gov.wales/nhs-111-press-2\">撳 2</a>，日夜都得。蘇格蘭嘅 111 一樣幫到手。北愛爾蘭任何時間都可以打 <a href=\"https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair\">Lifeline 0808 808 8000</a>。全英國都可以打 Samaritans 116 123。有生命危險就打 999。"
+        },
+        {
+          "q": "可唔可以問 AI 算數？",
+          "a": "判斷嚴唔嚴重就唔好靠佢，佢檢查唔到你，亦叫唔到人嚟幫手。不過打電話之前，可以用佢幫你將病徵譯做英文。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/register-with-a-gp-in-england/",
+          "label": "喺英格蘭點樣登記 GP 家庭醫生"
+        },
+        {
+          "path": "topics/settling-in-the-uk/find-nhs-dentist-england/",
+          "label": "英格蘭 NHS 牙醫點搵？收費及預約攻略"
+        },
+        {
+          "path": "topics/ai-and-tech/phone-emergency-contact-lock-screen/",
+          "label": "手機鎖屏點樣加緊急聯絡人同醫療資料？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        }
+      ]
+    }
+  }
+}
