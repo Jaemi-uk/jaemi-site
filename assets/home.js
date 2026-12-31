@@ -439,7 +439,7 @@
         { objectTypeId: "0-1", name: "signup_source", value: "contact form · " + topic }
       ],
       context: { pageUri: location.href.slice(0, 500), pageName: ("Contact: " + topic).slice(0, 200) },
-      legalConsentOptions: { consent: { consentToProcess: true, text: "I agree to Jaemi Space storing my details to reply to this message." } }
+      legalConsentOptions: { consent: { consentToProcess: true, text: "I agree to Jaemi Space Ltd storing my details to reply to this message." } }
     };
     var btn = form.querySelector("[type=submit]");
     btn.disabled = true; btn.textContent = "Sending…";
