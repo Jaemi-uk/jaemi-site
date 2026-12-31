@@ -299,7 +299,9 @@ async function seeOffer(env, course, user, offs, tokArg) {
   // Opening by a reviewed release (Jaemi 26 Dec 04:21: "if all tests are passed, can launch"): OPEN_PLACES naming the
   // course opens 20 free places to everyone while the admin offer is closed or unset. Any other admin choice (paid,
   // free places with another number) wins. To stop: admin sets the offer, or this line is reverted.
-  if (String(env.OPEN_PLACES || "").split(",").map((x) => x.trim()).includes(course) && (!o || o.mode === "closed"))
+  // "Closed" means closed to an ordinary visitor: a paid offer open only to a private preview list counts as closed, so
+  // previewers get the free places too and no paid sale can open alongside (31 Dec: live showed the B1 offer as such).
+  if (String(env.OPEN_PLACES || "").split(",").map((x) => x.trim()).includes(course) && (!o || offerFor(o, null).mode === "closed"))
     return { o: { mode: "free_places", places: 20, name: (o && o.name) || (u && u.name) || nameFor(course), start: (u && u.start) || (o && o.start) }, st: { mode: "free_places", beta_until: null }, uat: null, test: false };
   if (u && env.STRIPE_TEST_SECRET_KEY && (!o || offerFor(o, user).mode === "closed") && (await inTestGroup(env, user, tok)))
     return { o: { mode: "paid", product: u.product || "course_" + course.replace(/-/g, "_"), name: (o && o.name) || u.name || course, includes: (o && o.includes) || u.includes, includes_zh: (o && o.includes_zh) || u.includes_zh, image: (o && o.image) || u.image, start: (o && o.start) || u.start, start_label: (o && o.start_label) || u.start_label, start_label_zh: (o && o.start_label_zh) || u.start_label_zh }, st: { mode: "paid", beta_until: null, preview: true }, uat: u, test: true, cart_code: o && o.cart_code };

@@ -167,6 +167,10 @@ test("OPEN_PLACES opens 20 free places to everyone while the admin offer is clos
   assert.equal(r.status, 200); assert.equal(r.body.places_left, 19);
   await call("POST", "/v1/enrol", { auth: await token("opt", "opt@example.com"), json: { course: "b1", want: "free_places" }, headers: { "x-jaemi-tester": TOK } });
   assert.equal((await call("GET", "/v1/offer/b1")).body.places_left, 19, "tester didn't use a place");
+  // a paid offer open only to a private preview list is closed to visitors: places stay open, for previewers too
+  await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "paid", product: "course_b1", preview: ["pv@example.com"] } } });
+  assert.equal((await call("GET", "/v1/offer/b1")).body.mode, "free_places", "preview-only paid offer: places open");
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: await token("pv1", "pv@example.com") })).body.mode, "free_places", "previewer sees the free places, not a paid sale");
   await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "paid", product: "course_b1" } } });
   assert.equal((await call("GET", "/v1/offer/b1")).body.mode, "paid", "admin choice wins");
 });
