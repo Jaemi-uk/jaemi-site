@@ -49,6 +49,7 @@ a{color:var(--mint)}
 .exprev{display:flex;gap:14px;align-items:center}.exart{flex:0 0 96px;height:96px;border-radius:18px;overflow:hidden;background:linear-gradient(#EAF0F8,#D8E2EF)}.exart svg{width:100%;height:100%;display:block}
 .mksteps{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mksteps li{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center}.mksteps span{font-size:22px}.mksteps b{font-size:15px;margin-top:2px}.mksteps small{font-size:12.5px;color:var(--mute)}
 .mkmore{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.mkmore summary{cursor:pointer;font-weight:700;color:var(--mint);padding:6px 0}
+.fbk{margin-top:14px;padding:14px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}.fbk h3{margin:0 0 4px;font-size:18px}.fbk .stars{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.fbk .stars{flex-wrap:nowrap}.fbk .stars button{flex:1 1 0;min-width:0;padding:8px 4px;font-size:17px}.fbk .stars button.on{background:var(--mint);border-color:var(--mint);color:#fff}.fbk textarea{width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;min-height:80px}.fbk .cons{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:15px}.fbk .cons input{margin-top:3px;width:20px;height:20px;flex:none}.fbk .pv{font-size:13px;margin:8px 0 0}.fbk .res button.on{background:var(--mint);border-color:var(--mint);color:#fff}
 .hero2{background:linear-gradient(135deg,#F4F7FF,#E8F8F4);border-color:#CFE3EE}.hero2 h1{margin:0;font-size:clamp(22px,4.6vw,30px)}
 .hrow{display:flex;gap:14px;align-items:center}.hcat{flex:0 0 64px;height:64px;border-radius:50%;background:#0F2240;display:grid;place-items:center;overflow:hidden}.hcat svg{width:54px;height:54px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}.stats>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -717,6 +718,43 @@ function b1Summary(){const done=LESSONS.filter(l=>lessonDone(l.id)).length+(P.to
 let VIEW='';
 const LICON={l1:'⏳',l2:'🕰️',l3:'🔮',l4:'⚖️',l5:'🔢',l6:'🙋',c1:'🎆',c2:'🚌',c3:'🎂',c4:'🎬',c5:'🎵',c6:'📸'};
 function lessonItems(l){return l.n||((l.qa||[]).length+(l.ask||[]).length+(l.own||[]).length)||9}
+/* Learner feedback (Jaemi 31 Dec 20:05: "collect more customer verbatim, very important"). Short and skippable: after Lesson 2,
+   after a mock report, and the exam result later. Words are shown on the site only with the separate, unticked consent box.
+   Stored by Payments (/v1/feedback, JaemiPay.feedback); nothing shows if the library has no feedback helper or nobody is signed in. */
+const FB_CONSENT=()=>ZH?'你可以喺 Jaemi Space 顯示我寫嘅嘢，用我嘅名同姓氏第一個字母。':'You can show my words on Jaemi Space with my first name and the first letter of my surname.';
+const fbSeen=k=>(LS('fb')||{})[k],fbMark=(k,v)=>{const o=LS('fb')||{};o[k]=v;LS('fb',o)};
+const fbOK=()=>!!(window.JaemiPay&&JaemiPay.feedback&&JaemiPay.feedback.save);
+const FBQ={l2:{h:()=>ZH?'問你一條快問題（可以跳過）':'One quick question (you can skip it)',q:()=>ZH?'第 1、2 課對你有幾大幫助？':'How helpful were Lessons 1 and 2?',t:()=>ZH?'邊樣最幫到你？有咩可以做得更好？（自選）':'What helped you most? What could be better? (optional)'},
+ mock:{h:()=>ZH?'問你一條快問題（可以跳過）':'One quick question (you can skip it)',q:()=>ZH?'而家你對考真正嘅口試有幾大信心？':'How confident do you feel about speaking in the real test now?',t:()=>ZH?'邊樣最幫到你？有咩可以做得更好？（自選）':'What helped you most? What could be better? (optional)'},
+ exam:{h:()=>ZH?'你考口試考成點？':'How did your speaking test go?',q:()=>ZH?'如果你考咗 B1 口試，話我哋知。咁樣可以幫我哋為之後嘅學員改善課程。':'If you have taken your B1 speaking test, tell us. It helps us make the course better for the next learners.',t:()=>ZH?'有冇嘢想同啱啱開始嘅人講？（自選）':'Anything you would tell someone starting the course? (optional)',c:()=>ZH?'我哋嘅模擬試同真試有幾接近？':'How close was our mock to the real test?'}};
+const fbStars=lab=>`<div class="stars" role="group" aria-label="${lab}">${[1,2,3,4,5].map(n=>`<button class="sec" type="button" data-n="${n}" aria-label="${n} / 5">★ ${n}</button>`).join('')}</div>`;
+function fbCard(kind){const Q=FBQ[kind],res=kind==='exam';
+ return `<div class="fbk" id="fb-${kind}" data-stay><h3>${Q.h()}</h3><p class="mute" style="margin:0">${Q.q()}</p>
+ ${res?`<div class="row res" data-stay style="gap:8px;margin-top:8px">${[['passed',ZH?'我合格咗':'I passed'],['not_yet',ZH?'今次未合格':'Not this time'],['not_taken',ZH?'仲未考':"Not taken it yet"]].map(([v,l])=>`<button class="sec" type="button" data-r="${v}">${l}</button>`).join('')}</div><div class="close" hidden><p class="mute" style="margin:10px 0 0">${Q.c()}</p>${fbStars(Q.c())}</div>`
+  :fbStars(Q.q())}
+  <label style="display:block;margin-top:8px;font-size:15px">${Q.t()}<textarea maxlength="600"></textarea></label>
+ <label class="cons"><input type="checkbox"><span>${FB_CONSENT()}</span></label>
+ <div class="row" data-stay style="gap:8px"><button type="button" class="fbsend">${ZH?'送出':'Send'}</button><button type="button" class="sec fbskip">${res?(ZH?'遲啲先':'Not now'):(ZH?'跳過':'Skip')}</button></div>
+ <p class="mute pv">${ZH?'除非你剔咗上面個格，你寫嘅嘢只會用嚟改善課程。你可以隨時改變主意。':'Unless you tick the box, what you write is only used to improve the course. You can change your mind at any time.'} <a href="${JACCT.privacy}" target="_blank" rel="noopener">${ZH?'私隱':'Privacy'}</a></p></div>`}
+function fbWire(kind){const box=$('#fb-'+kind);if(!box)return;let rating=null,result=null;
+ box.addEventListener('click',e=>{if(e.target.closest('[data-n],[data-r]')){const st=box.querySelector('.fbst');if(st)st.textContent=''}});
+ box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{rating=+b.dataset.n;box.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',+x.dataset.n<=rating))});
+ box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{result=b.dataset.r;box.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));const c=box.querySelector('.close');if(c){const sh=result!=='not_taken';c.hidden=!sh;if(!sh){rating=null;box.querySelectorAll('[data-n]').forEach(x=>x.classList.remove('on'))}}});
+ box.querySelector('.fbskip').onclick=()=>{fbMark(kind,kind==='exam'?'later:'+Date.now():'skip');box.remove()};
+ box.querySelector('.fbsend').onclick=async()=>{const text=box.querySelector('textarea').value.trim(),cons=box.querySelector('.cons input').checked;
+  const st=box.querySelector('.fbst')||box.appendChild(Object.assign(document.createElement('div'),{className:'status fbst'}));st.setAttribute('role','status');
+  if(!text&&rating==null&&result==null){st.textContent=ZH?'揀一個答案，或者寫低幾句，先撳送出。':'Choose an answer or write a few words, then press Send.';return}
+  const b=box.querySelector('.fbsend');b.disabled=true;
+  try{await JaemiPay.feedback.save({course:'b1',kind,...(result?{result}:{}),...(rating!=null?{rating}:{}),...(text?{text}:{}),consent_quote:cons,...(cons?{consent_text:FB_CONSENT()}:{}),lang:ZH?'zh':'en'});
+   fbMark(kind,'sent');box.innerHTML=`<h3>${ZH?'多謝你！':'Thank you!'}</h3><p class="mute" style="margin:0">${ZH?'收到。你嘅說話會幫我哋改善課程。':'Got it. Your words help us make the course better.'}${cons?(ZH?' 你同意咗我哋用你嘅名同姓氏第一個字母顯示。':' You agreed we may show them with your first name and surname initial.'):''}</p><p class="pv"><a href="#" class="fbdel">${ZH?'改變主意：刪除我送出嘅嘢':'Changed your mind? Delete what I sent'}</a></p>`;
+   const d=box.querySelector('.fbdel');if(d)d.onclick=async e=>{e.preventDefault();try{await JaemiPay.feedback.remove('b1',kind);box.innerHTML=`<p class="mute" style="margin:0">${ZH?'已經刪除。':'Deleted.'}</p>`}catch(x){d.textContent=ZH?'刪除唔到，請再試。':"That didn't delete. Please try again."}}}
+  catch(e){b.disabled=false;st.textContent=e&&e.code==='too_fast'?(ZH?'請等一分鐘再送出。':'Please wait a minute, then send again.'):(ZH?'送唔到，請再試一次。':"That didn't send. Please try again.")}}}
+/* Shows the card in a container once per kind, only when signed in and the library can store it. */
+function fbMount(kind,where){if(!fbOK()||(fbSeen(kind)&&!/^later:/.test(fbSeen(kind)||'')))return;
+ if(kind==='exam'&&/^later:/.test(fbSeen(kind)||'')&&Date.now()-+fbSeen(kind).slice(6)<7*864e5)return;
+ Promise.resolve(JaemiPay.signedIn?JaemiPay.signedIn():true).then(ok=>{if(!ok)return;const host=typeof where==='string'?$(where):where;if(!host||$('#fb-'+kind))return;host.insertAdjacentHTML('beforeend',fbCard(kind));fbWire(kind)}).catch(()=>{})}
+/* The exam card is due after the 4th full mock, or 3 weeks after the first lesson. */
+const fbExamDue=()=>{if(!ENR.has)return false;const done=(P.mocks||[]).filter(m=>mockDone(m)).length;const first=Math.min(...Object.values(P.lessons||{}).map(r=>r&&r.at||Infinity));return done>=4||(isFinite(first)&&Date.now()-first>21*864e5)};
 function home(){VIEW='home';
  const sk=skippedAll(),last=P.mocks[P.mocks.length-1];
  const next=LESSONS.find(l=>!lessonDone(l.id))||null;
@@ -737,7 +775,7 @@ function home(){VIEW='home';
  ${rnote}${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lesson${sk.length>1?'s':''}</b> still ${sk.length>1?'have':'has'} speaking to do. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
  <div class="row" data-stay>${cta}</div>
  <div class="hlisten"><a class="btn sec" id="hintro" href="#tour">▶ ${ZH?'課程介紹（44 秒）':'Course introduction (43 s)'}</a></div>
- <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · <a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · <a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a></p><p class="mute indep" style="font-size:12.5px;margin:8px 0 0;text-align:center">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p></div>
+ <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · <a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · <a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a>${ENR.has&&fbOK()?` · <a href="#" id="hfb">💬 ${ZH?'話我哋知你考成點':'Tell us how your exam went'}</a>`:''}</p><p class="mute indep" style="font-size:12.5px;margin:8px 0 0;text-align:center">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p></div>
  ${grp(ZH?'1 · 基本功：考官最常問嘅句式':'1 · Basics: the patterns examiners use most',LESSONS.filter(l=>l.id[0]==='l'))}
  ${grp(ZH?'2 · 六大 Conversation 題目':'2 · The six Conversation subjects',LESSONS.filter(l=>l.id[0]==='c'),`<a class="lt" href="#bank"><span class="li" aria-hidden="true">🎲</span><span class="lx"><span class="ln">${ZH?'隨時練':'Any time'}</span><b>${ZH?'題庫隨機練':'Random question practice'}</b><span class="ls">${ZH?`${bankN} 條考官問題 · 每次抽唔同`:`${bankN} examiner questions · different every time`}</span></span><span class="lst"></span></a>`)}
  <section class="lg"><h2 class="lgh">${ZH?'3 · 考試前':'3 · Before the exam'}</h2><div class="ltiles">
@@ -746,6 +784,7 @@ function home(){VIEW='home';
  ${P.mocks.length?`<a class="lt" href="#history"><span class="li" aria-hidden="true">📈</span><span class="lx"><span class="ln">${ZH?`做過 ${P.mocks.length} 次`:`${P.mocks.length} taken`}</span><b>${ZH?'我嘅模擬試紀錄':'My mock results'}</b><span class="ls">${ZH?'每次成績同要改善嘅地方':'Every grade and what to improve'}</span></span><span class="lst"></span></a>`:''}
  </div></section>`;
  const hs=$('#hset');if(hs)hs.onclick=e=>{e.preventDefault();settingsSheet()};
+ if(fbExamDue())fbMount('exam','.hero2');{const fl=$('#hfb');if(fl)fl.onclick=e=>{e.preventDefault();const o=LS('fb')||{};delete o.exam;LS('fb',o);fbMount('exam','.hero2');setTimeout(()=>{const c=$('#fb-exam');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},200)}}
 }
 
 /* ---------- course introduction player (Jaemi 23 Dec): one Play runs it; slides move with the voice ----------
@@ -1065,6 +1104,7 @@ function lesson(L){
   <div class="row">${nx?`<a class="btn" href="#${nx.id}">${ZH?'下一課：':'Next lesson: '}${esc(ZH?(nx.zh||nx.t):nx.t)} ▶</a>`:`<a class="btn" href="#topic">${ZH?'下一步：準備 Topic':'Next: prepare your Topic'} ▶</a>`}<button class="sec" id="again">${ZH?'由頭再練':'Start again'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;
   const r=$('#redo');if(r)r.onclick=()=>{quiet=false;queue=[...left];skipped=[];next()};
   $('#again').onclick=()=>lesson(L);scrollTo(0,0);
+  if(L.id==='l2'&&complete)fbMount('l2','#app .card');
  }
  if(!RS&&prev&&prev.skipped&&prev.skipped.length&&canMic()){
   app.innerHTML=head()+`<div class="card">${jam(`歡迎返嚟！上次呢課你有 <b>${prev.skipped.length} 題未開口講</b>。而家方便講嗎？`)}<div class="row"><button id="redo">而家講埋佢 ▶</button><button class="sec" id="fresh">由頭開始</button></div></div>`;
@@ -1919,7 +1959,7 @@ function aiReport(r,c,re){const r0=re?null:JSON.parse(JSON.stringify(r));const F
  <div class="card"><h2>${ZH?'真試點計分':'How the real exam is marked'}</h2><p>${CODE?(ZH?'真試入面，考官會俾 Topic 同 Conversation 各一個 A 至 D 嘅等級，Trinity 再將兩個等級合成 Distinction、Merit、Pass 或者 Fail。':'In the real exam, the examiner gives Topic and Conversation a grade each, from A to D, and Trinity combines them into Distinction, Merit, Pass or Fail.'):ZH?'Topic 同 Conversation 各一個 A–D。<b>兩部分都係 D 先唔合格</b>：AA/AB = Distinction，AC/BB/BC = Merit，AD/BD/CC/CD = Pass，DD = Fail。我哋要你做完<b>完整</b>模擬試、攞到 Merit 或以上、冇 D，先叫「可以報考」。':'Topic and Conversation each get one grade, A–D. <b>You only fail if both parts are D</b>: AA/AB = Distinction, AC/BB/BC = Merit, AD/BD/CC/CD = Pass, DD = Fail. We only say "ready to book" after a <b>full</b> mock with Merit or better and no D.'}${CODE&&!U?' '+(ZH?'呢份練習回饋唔俾成績：發音同流利程度要真人先判斷到。':'This practice feedback gives no grade: pronunciation and fluency need a person to judge.'):''}</p></div>
  <div class="card">${jam(CODE?(ZH?'下次模擬試會換題目、換考法，考官都係你揀嗰位。我會陪你練到識為止！':'Next mock will have different questions and a different style, with the same examiner you chose. I\'ll practise with you until you get it!'):twoReady?'連續兩次「可以報考」！練習結果顯示你可以考慮報名（唔係正式保證）。':'下次模擬試會換題目、換考法，考官都係你揀嗰位。<b>連續兩次「可以報考」</b>係一個好嘅練習指標（唔係正式保證）。我會陪你練到識為止！')}
  <div class="row"><button id="again">${ZH?'再做一次（唔同題目）':'Try again (different questions)'}</button><a class="btn sec" href="#history">${ZH?'我嘅模擬試紀錄':'My mock history'}</a><a class="btn sec" href="#home">${ZH?'返課程':'Back to the course'}</a></div></div>`;
- $('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0)}
+ $('#again').onclick=()=>{mockIntro();scrollTo(0,0)};scrollTo(0,0);{const r=$('#again').closest('.row');if(r){r.insertAdjacentHTML('beforebegin','<div id="fbmock"></div>');fbMount('mock','#fbmock')}}}
 
 /* ---------- Question bank practice: random questions from the pool, open answers scored ---------- */
 function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
