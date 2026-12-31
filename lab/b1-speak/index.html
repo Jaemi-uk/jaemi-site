@@ -389,7 +389,7 @@ let ALTN=0;
 function recUrls(t,who,pc){const whole=recorded(t,who,pc||'normal');if(whole)return whole;const sg=voiceSegs(t,who,pc||'normal');return sg.length&&sg.every(x=>x.rec)?[].concat(...sg.map(x=>x.rec)):null}
 function recoveryLine(txt,who,o){o=o||{};const pc='normal';o.sameQ=true;if(o.alt&&recUrls(o.alt,who,pc))return o.alt;
  const ss=(String(txt).match(/[^.?!]+[.?!]+["')]*|[^.?!]+$/g)||[String(txt)]).map(x=>x.trim()).filter(Boolean);
- const qs=[...ss].reverse().find(x=>/\?/.test(x))||'';const recent=o.recent||[];const used=t=>recent.some(r=>r.includes(t));
+ const qs=[...ss].reverse().find(x=>/\?/.test(x))||'';const recent=o.said||o.recent||[];const used=t=>recent.some(r=>r.includes(t));
  if(!qs){if(/end of the test/i.test(txt))return END_LINE;
   if(/let's talk about/i.test(txt))return /^thank you/i.test(txt)?"Thank you. Now let's talk about something different.":"Now let's talk about something different.";
   if(/end of (this|the first) part/i.test(txt))return 'Thank you.';
@@ -397,7 +397,12 @@ function recoveryLine(txt,who,o){o=o||{};const pc='normal';o.sameQ=true;if(o.alt
   if(!o.expect){const kept=ss.filter(x=>recorded(x,who,pc));return kept.length?kept.join(' '):'Thank you.'}}
  const head=o.aiQ?REC_AI:o.asked?REC_NOTSURE:REC_ACK[(ALTN++)%REC_ACK.length];let tail;
  if(recorded(qs,who,pc))tail=qs;else if(o.topicStart)tail='So, can you tell me a little about your topic?';
- else{o.sameQ=false;for(let k=0;k<REC_FOLLOW.length;k++){tail=REC_FOLLOW[(ALTN+k)%REC_FOLLOW.length];if(!used(tail))break}ALTN++}
+ else{o.sameQ=false;tail=null;for(let k=0;k<REC_FOLLOW.length;k++){const t=REC_FOLLOW[(ALTN+k)%REC_FOLLOW.length];if(!used(t)){tail=t;break}}ALTN++;
+  /* Long voice outage (Jamie 31 Dec 14:05): each back-up question at most once a mock. Then a recorded question from the plan
+     that hasn't been asked yet. When none is left, a recorded "Thank you." and the mock ends as incomplete with the attempt given
+     back (o.endOut is acted on only if this line is really said). Pure apart from o and ALTN: it is worked out for every live line. */
+  if(!tail&&o.said)tail=(o.spare||[]).find(q=>!used(q)&&recUrls(head+' '+q,who,pc))||null;
+  if(!tail){o.endOut=true;return recUrls('Thank you.',who,pc)?'Thank you.':null}}
  const line=head+' '+tail;return recUrls(line,who,pc)?line:(recUrls(tail,who,pc)?tail:null)}
 const ACK_RX=/^\s*(thank you( very much)?|thanks|ok(ay)?|right|i see|good|great|lovely|fine|alright|all right)\s*[.!,]+\s*/i;
 function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=pc||'normal';o=o||{};const gen=++SAYGEN;
@@ -412,7 +417,7 @@ function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=
   if(window.__ackP){const ap=window.__ackP;ap.then(()=>playLine(t,urls,how));return}
   /* An acknowledgement was said while this line was loading: drop the line's own leading "Right./I see." if it can be dropped. */
   if(window.__ackLive){window.__ackLive=false;window.__ackSaid=false;window.__fillP=null;const st=String(t).replace(ACK_RX,'');
-   if(st!==String(t)){if(!st.trim()){window.__lastSay=Date.now();setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},0);return}
+   if(st!==String(t)){if(!st.trim()){if(how==='recovery'&&o.endOut)o.outSaid=true;window.__lastSay=Date.now();setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},0);return}
     const u2=how==='live'&&urls.__segs?urls.__segs:recUrls(st,who,pc);if(u2&&u2.length){t=st;urls=u2}}}
   window.__lastSay=Date.now();commit(t,how,urls);playUrls(urls,cb,gen,()=>{const a=how==='recovery'||how==='replay'?'':altLine(),u=a&&recUrls(a,who,pc);if(!u){noSound();return true}
   preload(u).then(()=>{if(gen===SAYGEN)playLine(a,u,'recovery')});return true})};
@@ -1062,7 +1067,10 @@ function qKey(t){let s=' '+String(t||'').toLowerCase().replace(/[’']/g,"'")+' 
  for(const [re,v] of QSYN)s=s.replace(re,v);
  const w=[...new Set(s.replace(/'s\b/g,'').replace(/[^a-z' ]/g,' ').split(/\s+/).filter(x=>x.length>=3&&!QSTOP2.has(x)&&!/^(why|how|when|where|who|which|long|often|last|next|ago|yesterday|future|plan)$/.test(x)).map(x=>x.length>4&&/[^s]s$/.test(x)?x.slice(0,-1):x))];
  return {kind,it:[...it].sort().join(','),w}}
-function sameAsk(a,b){const A=qKey(a),B=qKey(b);const n=x=>String(x||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();if(!A.w.length||!B.w.length)return n(a).split(' ').length>=3&&n(a)===n(b);
+/* Compare every question inside each line ("Have you been to a wedding? Tell me about it." then "Have you ever been to a wedding in the UK?" was missed on 31 Dec). */
+function askParts(t){t=String(t||'');const p=(t.match(/[^.?!]+[.?!]?/g)||[]).map(x=>x.trim()).filter(x=>/\?$/.test(x)||/^(tell me|describe|can you tell)\b/i.test(x));return p.length?p:[t]}
+function sameAsk(a,b){const P=askParts(a),Q=askParts(b);if(P.length>1||Q.length>1||P[0]!==String(a||'')||Q[0]!==String(b||''))return P.some(x=>Q.some(y=>sameAsk1(x,y)));return sameAsk1(a,b)}
+function sameAsk1(a,b){const A=qKey(a),B=qKey(b);const n=x=>String(x||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();if(!A.w.length||!B.w.length)return n(a).split(' ').length>=3&&n(a)===n(b);
  /* A Topic point ("A normal day") has no question form: compared on what it is about only. */
  if(A.kind&&B.kind){if(A.kind!==B.kind&&!(/^(what|yn)$/.test(A.kind)&&/^(what|yn)$/.test(B.kind)&&A.it===B.it&&A.it))return false;if(A.it!==B.it)return false}
  const sb=new Set(B.w);let c=0;A.w.forEach(x=>sb.has(x)&&c++);const lo=Math.min(A.w.length,B.w.length),hi=Math.max(A.w.length,B.w.length);
@@ -1389,9 +1397,13 @@ function mockRun(){
     shared between the points still to come: once the current point has had its share, the examiner moves on to the next
     point instead of asking a follow-up. Long answers are fine and never a fault: they just get fewer follow-ups. */
  const ptOver=()=>{if(!cur||cur.part!==1||!ptT0)return false;const rest=plan.filter((x,n)=>n>i&&x.part===1&&x.pt&&!x.aiAsked).length;if(!rest)return false;const p1Left=T_P1*1000-30000-(Date.now()-t0);return Date.now()-ptT0>=Math.max(30000,p1Left/(rest+1))};
+ /* Recorded questions not yet asked in this part, for a long voice outage (no side effects: worked out for every line). */
+ const spareQs=()=>{try{if(!cur||!cur.part)return [];const fromPlan=plan.slice(i+1).filter(x=>x.q&&x.part===cur.part&&!x.intro&&!x.end&&!x.warm&&!x.skip).map(x=>x.q);
+  const pool=cur.part===1?[...tq,...TFALL]:cur.sub?subjectPool(cur.sub).map(x=>x.q):[];
+  return [...new Set([...fromPlan,...pool].map(q=>String(q).replace(/[{}]/g,'')))].filter(q=>/\?/.test(q)&&!askedQ(q))}catch(e){return []}};
  const examinerSays=(txt,cb,keepQ,o)=>{if(finished||!$('#sub'))return;if(window.__fillP){const fp=window.__fillP;window.__fillP=null;fp.then(()=>examinerSays(txt,cb,keepQ,o));return}if(window.__ackSaid){window.__ackSaid=false;window.__ackLive=false;const st=String(txt).replace(ACK_RE,'');if(st.trim())txt=st;else if(cb){setTimeout(cb,0);return}}txt=dedupeSay(txt);window.__exTurn=(window.__exTurn||0)+1;{const ti=$('#tin');if(introDraft&&ti)ti.value='';introDraft=!!(cur&&(cur.intro||cur.warm))} /* a draft typed during the ID or greeting never carries into the Topic (Jamie 23 Dec 07:35) */if(o&&o.planned&&cur&&cur.pt)ptT0=Date.now();const ent={r:'e',p:cur&&cur.part||1,t:txt};hist.push(ent);const setQ=!keepQ&&(askPending||/\?/.test(txt))&&!(cur&&(cur.intro||cur.warm));if(setQ){lastQ=txt;lastQId=askId||(cur&&cur.id)||'';askPending=false;if(lastQId&&cur&&cur.part&&!QASK.some(x=>x.id===lastQId))QASK.push({id:lastQId,part:cur.part,at:Date.now()})}const sb=$('#sub');sb.textContent=txt;
   /* The line really said, recorded or live, is what the examiner remembers and what the report shows (Jamie 00:02). */
-  const so={asked:exAsked,aiQ:exAi,...(o||{}),recent:hist.filter(h=>h.r==='e').slice(-5,-1).map(h=>h.t),topicStart:!!(cur&&cur.id==='t0'&&!cur.aiAsked),expect:setQ||!!(cur&&cur.q&&!cur.intro&&!cur.end&&!cur.warm),onSpoken:(said,how,urls,same)=>{if(said!==txt){ent.t=said;ent.meant=txt;if(setQ&&lastQ===txt)lastQ=said;const e=$('#sub');if(e)e.textContent=said}ent.how=how;
+  const so={asked:exAsked,aiQ:exAi,...(o||{}),recent:hist.filter(h=>h.r==='e').slice(-5,-1).map(h=>h.t),said:hist.filter(h=>h.r==='e').slice(0,-1).map(h=>h.t),spare:spareQs(),topicStart:!!(cur&&cur.id==='t0'&&!cur.aiAsked),expect:setQ||!!(cur&&cur.q&&!cur.intro&&!cur.end&&!cur.warm),onSpoken:(said,how,urls,same)=>{if(said!==txt){ent.t=said;ent.meant=txt;if(setQ&&lastQ===txt)lastQ=said;const e=$('#sub');if(e)e.textContent=said}ent.how=how;if(how==='recovery'&&so.endOut)so.outSaid=true;
    if(setQ&&urls){const qs=(String(said).match(/[^.?!]+[.?!]+/g)||[]).map(x=>x.trim()).reverse().find(x=>/\?/.test(x)),qr=qs&&recorded(qs,w,PC);lastQAudio=qr?{text:qs,urls:qr}:{text:said,urls}}
    /* A recorded line that asks a DIFFERENT question (Jamie 02:57): the answer is paired with the question really asked, and a planned
       question or Topic point that was not asked is put back to be asked later (once), so it is never counted as covered. */
@@ -1406,7 +1418,7 @@ function mockRun(){
   const onT=e=>{if(fired)return;if(e.detail){reveal();
    /* The learner never loses exam time to a slow examiner (Jamie 00:02): waiting beyond 2 s after their answer goes back on the clock. */
    if(window.__ansAt){const d=Date.now()-window.__ansAt-2000;window.__ansAt=0;if(d>0){t0+=d;phaseT0+=d;window.__timeBack=(window.__timeBack||0)+d}}arm(20000+txt.length*120)}};document.addEventListener('talk',onT);document.addEventListener('mocksilent',reveal,{once:true});setTimeout(reveal,2500);
-  const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;startClock();window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC,so);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
+  const go=()=>{if(fired||myTurn!==window.__exTurn)return;fired=true;if(so.outSaid){window.__outEnd=(window.__outEnd||0)+1;setTimeout(()=>done(true,'service'),0);return}startClock();window.__lastAct=Date.now();clearTimeout(safety);document.removeEventListener('talk',onT);reveal();if(!cb&&!(cur&&(cur.intro||cur.end)))mic.disabled=false;cb&&cb()};mockSay(txt,w,go,USE_TTS,PC,so);arm(30000+txt.length*120);const nq=plan[i+1],nt=nq&&(nq.q||nq.say);if(USE_TTS&&!TTS.off&&nt&&!recorded(String(nt).replace(/[{}]/g,''),w,PC))voiceSegs(String(nt).replace(/[{}]/g,''),w,PC).forEach(x=>{if(!x.rec)ttsBlob(x.t,w,PC).catch(()=>{})})};
  /* Shown just above the mic while the examiner asks for the learner's name. */
  const nameNote=on=>{let n=document.getElementById('mnote');if(!on){if(n)n.remove();return}if(!n){n=document.createElement('p');n.id='mnote';n.className='mnote';n.style.cssText='margin:.4em 0;font-size:.95em;color:#334;background:#f2f6ff;border-radius:8px;padding:.5em .7em';mic.parentNode.insertBefore(n,mic)}
   n.textContent=ZH?'呢度係模擬口試，講一個虛構嘅全名就得，唔使講真名。🪪 練習嚟㗎：唔好攞任何真身份證明出嚟。':'Use a made-up full name for this practice. You don\u2019t need to give your real name. 🪪 This is practice, so please don\u2019t show any real ID.'};

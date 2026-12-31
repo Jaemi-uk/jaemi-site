@@ -31,13 +31,13 @@ PAGES = {
 TEXT = {
     "en": {
         "title": "UK B1 English speaking test course (GESE Grade 5) | Jaemi Education",
-        "desc": "Practise for the B1 English speaking and listening test out loud: 12 short lessons with instant scores and an AI examiner mock test. Lessons 1 and 2 are free.",
+        "desc": "Practise for the B1 English speaking and listening test out loud: 12 short lessons with instant scores and a full mock speaking test. Lessons 1 and 2 are free.",
         "crumb": ("UK B1 speaking", "UK B1"),
         "exit": "✕ Exit",
     },
     "zh": {
         "title": "英國 B1 英語口試課程（Trinity GESE Grade 5）| Jaemi Education",
-        "desc": "準備 Trinity GESE Grade 5（B1）英語口試：用咪開口練習，12 課短課逐題即刻評分，再加 AI 考官模擬試，提供練習評估同改善建議。第 1、2 課免費。",
+        "desc": "準備 Trinity GESE Grade 5（B1）英語口試：用咪開口練習，12 課短課逐題即刻評分，再加完整模擬口試，提供練習評估同改善建議。第 1、2 課免費。",
         "crumb": ("英國 B1 口試", "英國 B1"),
         "exit": "✕ 離開",
     },
@@ -48,6 +48,10 @@ def lessons():
     js = "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify((window.LESSONS||[]).map(l=>({id:l.id,t:l.t,zh:l.zh}))))"
     out = subprocess.run(["node", "-e", js, str(ROOT / "lab/b1-speak/lessons.js")], capture_output=True, text=True, check=True).stdout
     return json.loads(out)
+
+
+FREE_EN = " For a limited time, the first 20 learners can get the full course free: no card and nothing to pay. You just sign in, or create a free Jaemi account, to keep your place and progress." if LIVE else ""
+FREE_ZH = "限時：頭 20 位學員可以免費攞成個課程，唔使俾卡，唔使付款。只要登入或者免費開個 Jaemi 帳戶，用嚟保留你嘅名額同進度。" if LIVE else ""
 
 
 def summary(lang, ls):
@@ -68,10 +72,10 @@ def summary(lang, ls):
 <p>Six lessons on the Conversation subjects: {sj}. Plus help preparing your own Topic, and a question bank of examiner questions for each subject.</p>
 <h2>How each question works</h2>
 <p>You see what the question means, answer choices from easy to top score with examples you can listen to, and a sentence pattern with useful words. Then you say your answer and get a score at once. If now is not a good time to speak, you can listen first and come back to say it later.</p>
-<h2>AI examiner mock test</h2>
-<p>When you are ready, take a full mock test with an AI examiner. At the end you get a grade from A to D for each part, like the real test, an estimate of how you are doing, and what to work on next.</p>
+<h2>Mock speaking test</h2>
+<p>When you are ready, take a full mock test that feels like the real one: the same two parts, the same timing, one examiner voice. At the end you get practice feedback on each part and what to work on next. The mock examiner is played by AI; it is practice feedback, not an official result.</p>
 <h2>Free to start</h2>
-<p>Lessons 1 and 2 are free for everyone. For a limited time, the first 20 learners can get the full course free: no card and nothing to pay. You just sign in, or create a free Jaemi account, to keep your place and progress.</p>
+<p>Lessons 1 and 2 are free for everyone.{FREE_EN}</p>
 <p>The course works on a phone, tablet or computer with a microphone, in a recent version of Chrome, Edge or Safari.</p>
 <p class="mute">Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.</p>
 <p><a class="btn" href="#l1">Start Lesson 1 free</a></p>
@@ -89,10 +93,10 @@ def summary(lang, ls):
 <p>六課 Conversation 題目：{sj}。另外教你準備自己嘅 Topic，每個題目仲有考官問題題庫。</p>
 <h2>每條問題點練</h2>
 <p>你會睇到問題嘅意思、由淺到深嘅答案選擇（有中文解釋，可以聽示範），同埋句式同有用詞語。然後你開口答，即刻有分。如果暫時唔方便講，可以先聽，遲啲返嚟講埋。</p>
-<h2>AI 考官模擬試</h2>
-<p>準備好就可以做完整嘅 AI 考官模擬試。做完會有每部分 A 至 D 嘅等級（同真考試一樣）、練習用嘅成績估算，同埋下一步要練咩。</p>
+<h2>模擬口試</h2>
+<p>準備好就可以做一次完整模擬試，感覺同真考試一樣：一樣兩部分、一樣時間、由頭到尾同一把考官聲。做完會有每部分嘅練習評估，同埋下一步要練咩。模擬考官由 AI 扮演；結果係練習評估，唔係正式成績。</p>
 <h2>免費開始</h2>
-<p>第 1、2 課人人免費。限時：頭 20 位學員可以免費攞成個課程，唔使俾卡，唔使付款。只要登入或者免費開個 Jaemi 帳戶，用嚟保留你嘅名額同進度。</p>
+<p>第 1、2 課人人免費。{FREE_ZH}</p>
 <p>手機、平板或者電腦都用得，要有咪，用新版 Chrome、Edge 或者 Safari。</p>
 <p class="mute">Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。</p>
 <p><a class="btn" href="#l1">免費開始第 1 課</a></p>
