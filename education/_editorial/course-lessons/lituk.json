@@ -8,42 +8,151 @@
  "guide_zh": "/education/zh/topics/settling-in-the-uk/life-in-the-uk-test/",
  "questions_shown": 10,
  "overview": {
-  "en": {"title": "Life in the UK test lessons: what each one covers", "h1": "Life in the UK test: what each of the 10 lessons covers",
-         "description": "All 10 Life in the UK test lessons at a glance: the key facts each one teaches, with sample practice questions and answers. Lessons 1 and 2 are free to read.",
-         "lead": "Our Life in the UK course has 10 short story lessons that follow the official handbook, from British values and history to Parliament, the law and everyday life. Lessons 1 and 2 are open to everyone. Lessons 3 to 10 are free too: you just need a Jaemi account to open them."},
-  "zh": {"title": "Life in the UK 考試 10 堂：每堂教咩", "h1": "Life in the UK 考試：10 堂課每堂教咩",
-         "description": "一次睇晒 Life in the UK 考試課程 10 堂嘅重點，每堂附練習題同答案。第 1、2 堂全文免費睇，其餘免費登記就上得。",
-         "lead": "我哋嘅 Life in the UK 課程有 10 堂故事課，跟足官方手冊，由英國價值觀、歷史，講到國會、法律同日常生活。第 1、2 堂人人都睇得；第 3 至 10 堂一樣免費，只要登記一個 Jaemi 帳戶就打開到。"}
+  "en": {
+   "title": "Life in the UK test lessons: what each one covers",
+   "h1": "Life in the UK test: what each of the 10 lessons covers",
+   "description": "All 10 Life in the UK test lessons at a glance, with sample questions and answers. Lessons 1-2 are free to read; 3-10 are free with a Jaemi account.",
+   "lead": "Our Life in the UK course has 10 short story lessons that follow the official handbook, from British values and history to Parliament, the law and everyday life. Lessons 1 and 2 are open to everyone. Lessons 3 to 10 are free too: you just need a Jaemi account to open them."
+  },
+  "zh": {
+   "title": "Life in the UK 考試 10 堂：每堂教咩",
+   "h1": "Life in the UK 考試：10 堂課每堂教咩",
+   "description": "一次睇晒 Life in the UK 考試課程 10 堂嘅重點，每堂附練習題同答案。第 1、2 堂全文免費睇，其餘免費登記就上得。",
+   "lead": "我哋嘅 Life in the UK 課程有 10 堂故事課，跟足官方手冊，由英國價值觀、歷史，講到國會、法律同日常生活。第 1、2 堂人人都睇得；第 3 至 10 堂一樣免費，只要登記一個 Jaemi 帳戶就打開到。"
+  }
  },
  "lessons": {
   "1": {
-   "en": {"title": "Life in the UK test lesson 1: values and the UK", "h1": "Life in the UK test lesson 1: British values and what the UK is",
-          "description": "Free Life in the UK lesson 1: the five fundamental principles, your rights and responsibilities, the four nations and their capitals, with practice questions.",
-          "lead": "Lesson 1 covers chapters 1 and 2 of the official handbook: the five fundamental principles of British life, the responsibilities and freedoms of people living in the UK, which four nations make up the UK, their capitals, and why the Crown dependencies are not part of it.",
-          "story": [
-           "Imagine you have just moved into a new block of flats. The building manager hands you a residents' guide and says, \"Read this first. It matters.\" On the first page, in big letters, are five principles: democracy, the rule of law, individual liberty, tolerance of those with different faiths and beliefs, and participation in community life. These are the fundamental principles of British life, and the test asks about them often.",
-           "\"Living here comes with rights and responsibilities,\" the manager adds. Your responsibilities are to respect and obey the law, respect others, treat others fairly, look after yourself and your family, look after your area and the environment, and be polite. In return, everyone has freedoms: freedom of belief and religion, freedom of speech, freedom from unfair discrimination, the right to a fair trial, and the right to take part in elections.",
-           "The manager walks you to the window. \"There are four blocks here: England, Scotland, Wales and Northern Ireland. Together they are the United Kingdom of Great Britain and Northern Ireland.\" Then he lowers his voice. \"This is where people slip up: Great Britain is only England, Scotland and Wales. Northern Ireland isn't part of Great Britain.\"",
-           "\"And the small houses next door?\" you ask. \"Those are Jersey and Guernsey, the Channel Islands, and the Isle of Man. They are Crown dependencies: close to us, but not part of the UK. The Republic of Ireland across the water is a completely separate building.\""
-          ]},
-   "zh": {"title": "Life in the UK 第 1 堂：英國價值觀同四個地區", "h1": "Life in the UK 考試第 1 堂：英國價值觀，同埋 UK 係乜",
-          "description": "Life in the UK 第 1 堂免費全文：英國生活五大原則、權利同責任、組成 UK 嘅四個地區同首府，附練習題同答案。",
-          "lead": "第 1 堂對應官方手冊第 1、2 章：英國生活五大原則、喺英國生活嘅責任同自由、UK 由邊四個地區組成、各自嘅首府，同埋點解 Crown dependencies 唔屬於 UK。"}
+   "en": {
+    "title": "Life in the UK test lesson 1: values and the UK",
+    "h1": "Life in the UK test lesson 1: British values and what the UK is",
+    "description": "Free Life in the UK lesson 1: the five fundamental principles, your rights and responsibilities, the four nations and their capitals, with practice questions.",
+    "lead": "Lesson 1 covers chapters 1 and 2 of the official handbook: the five fundamental principles of British life, the responsibilities and freedoms of people living in the UK, which four nations make up the UK, their capitals, and why the Crown dependencies are not part of it.",
+    "story": [
+     "Imagine you have just moved into a new block of flats. The building manager hands you a residents' guide and says, \"Read this first. It matters.\" On the first page, in big letters, are five principles: democracy, the rule of law, individual liberty, tolerance of those with different faiths and beliefs, and participation in community life. These are the fundamental principles of British life.",
+     "\"Living here comes with rights and responsibilities,\" the manager adds. Your responsibilities are to respect and obey the law, respect others, treat others fairly, look after yourself and your family, and look after your area and the environment. In return, everyone has freedoms: freedom of belief and religion, freedom of speech, freedom from unfair discrimination, the right to a fair trial, and the right to take part in elections.",
+     "The manager walks you to the window. \"There are four blocks here: England, Scotland, Wales and Northern Ireland. Together they are the United Kingdom of Great Britain and Northern Ireland.\" Then he lowers his voice. \"This is where people slip up: Great Britain is only England, Scotland and Wales. Northern Ireland isn't part of Great Britain.\"",
+     "\"And the small houses next door?\" you ask. \"Those are Jersey and Guernsey, the Channel Islands, and the Isle of Man. They are Crown dependencies: close to us, but not part of the UK. The Republic of Ireland, right next door, is a completely separate building.\""
+    ]
+   },
+   "zh": {
+    "title": "Life in the UK 第 1 堂：英國價值觀同四個地區",
+    "h1": "Life in the UK 考試第 1 堂：英國價值觀，同埋 UK 係乜",
+    "description": "Life in the UK 第 1 堂免費全文：英國生活五大原則、權利同責任、組成 UK 嘅四個地區同首府，附練習題同答案。",
+    "lead": "第 1 堂對應官方手冊第 1、2 章：英國生活五大原則、喺英國生活嘅責任同自由、UK 由邊四個地區組成、各自嘅首府，同埋點解 Crown dependencies 唔屬於 UK。"
+   }
   },
   "2": {
-   "en": {"title": "Life in the UK test lesson 2: early Britain to 1066", "h1": "Life in the UK test lesson 2: early Britain to 1066",
-          "description": "Free Life in the UK lesson 2: Stone Age Britain, the Romans, Anglo-Saxons, Vikings and the Norman Conquest of 1066, with the dates and practice questions.",
-          "lead": "Lesson 2 covers the first part of chapter 3 of the official handbook: the first people in Britain, the Romans, the Anglo-Saxons, the Vikings and the Norman Conquest of 1066, with the names and dates the test asks about most.",
-          "story": [
-           "Long ago, Britain was wild land with no houses at all. The first people were hunter-gatherers, who moved around following the animals they hunted. About 6,000 years ago the first farmers arrived. They built Stonehenge in Wiltshire, and on Orkney they left Skara Brae, a whole village of stone houses. Then came the Bronze Age, when people learned to work metal and were buried in round barrows, and the Iron Age, when people spoke Celtic languages and built hill forts.",
-           "Then the Romans arrived. Julius Caesar landed in 55 BC but failed to conquer Britain. In AD 43 Emperor Claudius came back and succeeded. Boudicca, queen of the Iceni tribe, fought back against the Romans; her statue stands next to Westminster Bridge today. In the north the Romans built Hadrian's Wall to keep out the Picts. They stayed for about 400 years and left in AD 410.",
-           "Once the Romans had gone, the Anglo-Saxons arrived: the Jutes, the Angles and the Saxons. At Sutton Hoo, archaeologists found the grave of a king buried with his ship and a hoard of treasure. St Augustine became the first Archbishop of Canterbury, and St Columba founded a monastery on the island of Iona, off the coast of Scotland.",
-           "In AD 789 the Vikings began raiding. King Alfred the Great of England fought them and defeated them, and the area the Vikings went on to rule was called the Danelaw. In the north, Kenneth MacAlpin united the people into what became Scotland."
-          ]},
-   "zh": {"title": "Life in the UK 第 2 堂：石器時代到 1066 年", "h1": "Life in the UK 考試第 2 堂：石器時代到 1066 年",
-          "description": "Life in the UK 第 2 堂免費全文：石器時代、羅馬人、撒克遜人、維京人同 1066 年諾曼征服，重點年份同練習題一次睇晒。",
-          "lead": "第 2 堂對應官方手冊第 3 章前半：英國最早嘅人、羅馬人、Anglo-Saxons、Vikings，同 1066 年諾曼征服，仲有考試最常問嘅人名同年份。"}
+   "en": {
+    "title": "Life in the UK test lesson 2: early Britain to 1066",
+    "h1": "Life in the UK test lesson 2: early Britain to 1066",
+    "description": "Free Life in the UK lesson 2: Stone Age Britain, the Romans, Anglo-Saxons, Vikings and the Norman Conquest of 1066, with the dates and practice questions.",
+    "lead": "Lesson 2 covers the first part of chapter 3 of the official handbook: the first people in Britain, the Romans, the Anglo-Saxons, the Vikings and the Norman Conquest of 1066 and the key names and dates to remember.",
+    "story": [
+     "Long ago, Britain was wild land with no houses at all. The first people were hunter-gatherers, who moved around following the animals they hunted. About 6,000 years ago the first farmers arrived. They built Stonehenge in Wiltshire, and on Orkney they left Skara Brae, a whole village of stone houses. Then came the Bronze Age, when people learned to work metal and were buried in round barrows, and the Iron Age, when people spoke Celtic languages and built hill forts.",
+     "Then the Romans arrived. Julius Caesar landed in 55 BC but failed to conquer Britain. In AD 43 the Romans returned under Emperor Claudius and succeeded. Boudicca, queen of the Iceni tribe, fought back against the Romans; her statue stands next to Westminster Bridge today. In the north the Romans built Hadrian's Wall to keep out the Picts. They stayed for about 400 years and left in AD 410.",
+     "Once the Romans had gone, the Anglo-Saxons arrived: the Jutes, the Angles and the Saxons. At Sutton Hoo, archaeologists found the grave of a king buried with his ship and a hoard of treasure. St Augustine became the first Archbishop of Canterbury, and St Columba founded a monastery on the island of Iona, off the coast of Scotland.",
+     "In AD 789 the Vikings began raiding. Alfred the Great, who united the Anglo-Saxon kingdoms in England, fought them and defeated them, and the area the Vikings went on to rule was called the Danelaw. In the north, Kenneth MacAlpin united the people into what became Scotland."
+    ]
+   },
+   "zh": {
+    "title": "Life in the UK 第 2 堂：石器時代到 1066 年",
+    "h1": "Life in the UK 考試第 2 堂：石器時代到 1066 年",
+    "description": "Life in the UK 第 2 堂免費全文：石器時代、羅馬人、撒克遜人、維京人同 1066 年諾曼征服，重點年份同練習題一次睇晒。",
+    "lead": "第 2 堂對應官方手冊第 3 章前半：英國最早嘅人、羅馬人、Anglo-Saxons、Vikings，同 1066 年諾曼征服，同埋要記住嘅人名同年份。"
+   }
   }
  },
- "overview_hooks": {"10": [0, 1, 2]}
+ "overview_hooks": {
+  "10": [
+   0,
+   1,
+   2
+  ]
+ },
+ "fixes": {
+  "_read_me": "Corrections on these pages to text that comes from the course (second reader, 31 Dec 2026). The course itself still needs the same fixes: see /mnt/project-files/website/course-lessons-31dec/course-fixes.md.",
+  "story_zh": {
+   "1": [
+    [
+     "愛護周圍環境，見人要有禮貌。",
+     "愛護周圍環境。"
+    ]
+   ],
+   "2": [
+    [
+     "好彩英格蘭有個 King Alfred the Great，頂住咗，仲打贏佢哋。",
+     "好彩統一咗英格蘭各個 Anglo-Saxon 王國嘅 Alfred the Great 頂住咗，仲打贏佢哋。"
+    ],
+    [
+     "法國 Normandy",
+     "今日法國嘅 Normandy"
+    ]
+   ]
+  },
+  "x": {
+   "1": {
+    "5": [
+     "想永久定居或者入籍，手冊講要尊重英國嘅法律、價值同傳統，識講同讀英文，對英國生活有好嘅認識；18 至 64 歲通常要考 Life in the UK test。截至 2026 年 12 月：申請入籍一般要通過 Life in the UK 考試，同埋證明你嘅英文（或者威爾斯語、蘇格蘭蓋爾語）聽講能力夠水準。用認可英文考試嘅話，聽講要 B1 或以上，亦有其他證明方法。65 歲或以上一般兩樣都豁免；如果長期身體或精神狀況令你做唔到其中一樣或者兩樣，可以申請豁免，表格要由評估時見過你嘅註冊醫生填。申請永居嘅要求視乎你嘅簽證類別同申請日期，請上 GOV.UK 睇返自己情況。",
+     "What the handbook says: to settle or become a citizen you must respect the UK's laws, values and traditions, speak and read English, and have a good understanding of life in the UK, and people aged 18 to 64 usually must pass the Life in the UK test. As of December 2026: to apply for British citizenship (naturalisation), you generally need to pass the Life in the UK test and show sufficient speaking and listening in English, Welsh or Scottish Gaelic. An approved English test must be at B1 or above in speaking and listening, and other evidence can also count. People aged 65 or over are generally exempt from both. If a long-term physical or mental condition prevents you from meeting either or both requirements, you can ask for an exemption: the form must be completed by a registered medical practitioner who has met you as part of their assessment. Settlement rules depend on your visa route and application date, so check GOV.UK for your own case."
+    ]
+   }
+  },
+  "qs": {
+   "1": {
+    "39": {
+     "q": [
+      "Which body is the UK Parliament?",
+      "英國國會是指以下哪一個？"
+     ]
+    }
+   },
+   "2": {
+    "26": {
+     "e": [
+      "The Bayeux Tapestry is normally kept in Bayeux, France. It is on loan to the British Museum in London until July 2027.",
+      "貝葉掛毯平時放喺法國 Bayeux，而家借咗畀倫敦大英博物館展出，直到 2027 年 7 月。"
+     ]
+    }
+   }
+  },
+  "hooks": {
+   "7": {
+    "2": [
+     "國教：英格蘭有國教，君主係最高領袖；蘇格蘭有全國教會 Church of Scotland（長老會）；威爾斯同北愛冇",
+     "Church: England has an established church, with the monarch as its head; Scotland has a national church, the Church of Scotland (Presbyterian); Wales and Northern Ireland have none"
+    ]
+   },
+   "9": {
+    "0": [
+     "三個數字：650 個選區、最遲 5 年一選、英國大選 18 歲投票（蘇格蘭同威爾斯議會選舉 16 歲）",
+     "Numbers: 650 seats, an election at least every 5 years, vote at 18 in UK general elections (16 in Scottish and Welsh elections)"
+    ],
+    "1": [
+     "Lords 大部分係委任，Commons 係選出嚟",
+     "Lords mostly appointed, Commons elected"
+    ]
+   },
+   "6": {
+    "0": [
+     "故仔鏈：1942 Beveridge → 1944 英格蘭同威爾斯免費中學 → 1945 Attlee → 1948 NHS",
+     "Chain: 1942 Beveridge → 1944 Education Act (England and Wales) → 1945 Attlee → 1948 NHS"
+    ]
+   }
+  }
+ },
+ "gov_links": {
+  "en": [
+   [
+    "How the Life in the UK test works on GOV.UK",
+    "https://www.gov.uk/life-in-the-uk-test"
+   ]
+  ],
+  "zh": [
+   [
+    "GOV.UK：Life in the UK 考試（英文）",
+    "https://www.gov.uk/life-in-the-uk-test"
+   ]
+  ]
+ }
 }

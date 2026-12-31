@@ -32,6 +32,28 @@ L = course_lessons()
 assert len(L) == 10, "the course should have 10 lessons"
 
 
+def apply_fixes():
+    """Second-reader corrections to course text (fail loudly if the course text moved, so nothing is silently skipped)."""
+    F = C.get("fixes", {})
+    for n, pairs in F.get("story_zh", {}).items():
+        for old, new in pairs:
+            hits = [i for i, part in enumerate(L[int(n)]["s"]) if old in part[0]]
+            assert len(hits) == 1, ("story fix not found once", n, old)
+            L[int(n)]["s"][hits[0]][0] = L[int(n)]["s"][hits[0]][0].replace(old, new)
+    for n, items in F.get("x", {}).items():
+        for i, v in items.items():
+            L[int(n)]["x"][int(i)] = v
+    for n, items in F.get("qs", {}).items():
+        for i, v in items.items():
+            L[int(n)]["qs"][int(i)].update(v)
+    for n, items in F.get("hooks", {}).items():
+        for i, v in items.items():
+            L[int(n)]["h"][int(i)] = v
+
+
+apply_fixes()
+
+
 def path(lang, slug):
     return ("/education/zh/life-in-the-uk/" if lang == "zh" else "/education/life-in-the-uk/") + slug
 
@@ -82,7 +104,7 @@ def question_html(q, i, lang):
     t = T[lang]
     en_q, zh_q = q["q"]
     colon = "：" if lang == "zh" else ":"
-    head = f"<p class=\"lq-q\"><b>{e(t['qn'].format(i=i))}{colon}</b> {e(en_q)}"
+    head = f"<p class=\"lq-q\"><b>{e(t['qn'].format(i=i))}{colon}</b>{'' if lang == 'zh' else ' '}{e(en_q)}"
     if lang == "zh":
         head += f"<br><span class=\"lq-zh\">{e(zh_q)}</span>"
     head += "</p>"
@@ -91,6 +113,8 @@ def question_html(q, i, lang):
         for k, o in enumerate(q["o"]))
     right = t["and"].join(f"{LETTERS[a]} ({q['o'][a][0]})" for a in q["a"])
     why = q["e"][1] if lang == "zh" else q["e"][0]
+    if lang == "en" and len(q["a"]) == 1 and why.startswith(q["o"][q["a"][0]][0] + "."):
+        right = LETTERS[q["a"][0]]  # the explanation already starts with the answer ("False. ...")
     return (f"<div class=\"lq\">{head}<ol class=\"lq-o\">{opts}</ol>"
             f"<details><summary>{e(t['answer'])}</summary><p><b>{e(t['ans'])}{colon}</b> {e(right)}{'。' if lang == 'zh' else '.'} {e(why)}</p></details></div>")
 
@@ -157,6 +181,8 @@ def page(lang, slug, title, desc, h1, lead, crumbs, main_html, graph_extra):
     shell_other = "/" + SHELL[other].removesuffix("index.html")
     body_top = body_top.replace(f'href="{shell_other}"', f'href="{path(other, slug)}"')
     body_top = body_top.replace(quote(ORIGIN + shell_path, safe=""), quote(ORIGIN + path(lang, slug), safe=""))
+    foot = foot.replace(quote(ORIGIN + shell_path, safe=""), quote(ORIGIN + path(lang, slug), safe=""))
+    assert quote(shell_path, safe="") not in foot, "shell address left in the footer"
     assert shell_path not in body_top and quote(shell_path, safe="") not in body_top, "shell address left in the header"
     crumb_html = " <span aria-hidden=\"true\">›</span> ".join(
         [f'<a href="{h}">{e(n)}</a>' for n, h in crumbs[:-1]] + [f'<span aria-current="page">{e(crumbs[-1][0])}</span>'])
@@ -165,7 +191,7 @@ def page(lang, slug, title, desc, h1, lead, crumbs, main_html, graph_extra):
     main = (f'<main class="wrap kh lp">\n<nav class="crumb" aria-label="Breadcrumb">{crumb_html}</nav>\n'
             f'<header class="uh"><div class="ut"><h1>{e(h1)}</h1><p class="ul">{e(lead)}</p>'
             f'<div class="um"><span class="article-byline">{e(t["byline"])}</span>{upd}</div></div></header>\n'
-            f'<div class="abody">{main_html}<p class="lnote">{e(t["note"])}</p></div>\n</main>')
+            f'<div class="abody">{main_html}<p class="lnote">{e(t["note"])} ' + " ".join(f'<a href="{u}">{e(lbl)}</a>' for lbl, u in C["gov_links"][lang]) + '</p></div>\n</main>')
     out = head + styles + EXTRA_CSS + "\n</head>\n" + body_top + main + foot
     dest = ROOT / path(lang, slug).lstrip("/") / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
