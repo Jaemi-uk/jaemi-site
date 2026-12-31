@@ -87,6 +87,52 @@ def offer_words(c, lang):
         link=f'href="{e(c["url"][lang] + o["to"])}" {a} data-gone-href="{e(c["url"][lang] + g["to"])}"')
 
 
+PREVIEW = False   # build_planets_preview.py turns this on: the private pages show promotions that wait for a yes
+
+
+def promoted(c):
+    o = c.get("offer") or {}
+    return o if (o.get("promote") or PREVIEW) and o.get("slide") else None
+
+
+def left_badge(c, lang, cls):
+    """Number of places really left. Empty until the live offer answers, and gone when the places are."""
+    o, en, a = c["offer"], lang == "en", f'data-offer="{e(c["id"])}"'
+    return f'<span class="{cls}" {a} data-when="open"><span {a} data-left="{e(o["left"][en])}" data-one="{e(o["left_one"][en])}">{e(o["limited"][en])}</span></span>'
+
+
+def offer_slide(c, lang):
+    """The offer as one slide of the moving banner: the same style and size as the other slides."""
+    o, en, w = promoted(c), lang == "en", offer_words(c, lang)
+    s, g, a = o["slide"], o["gone"], f'data-offer="{e(c["id"])}"'
+    return (f''' <div class="slide" role="group" aria-roledescription="slide" aria-label="1"><div class="wrap"><div>
+  <span class="kick">{e(s["kick"][en])}</span>
+  <p class="h1"><span {a} data-when="open">{s["title"][en]}</span><span {a} data-when="gone" hidden>{s["gone_title"][en]}</span></p>
+  <p><b class="oprice" {a} data-when="open">{e(o["price"][en])}</b><span {a} data-when="open">{e(s["text"][en])}</span><span {a} data-when="gone" hidden>{e(g["get"][en])}</span></p>
+  <a class="cta" {w["link"]}>{w["button"]}<span aria-hidden="true">→</span></a>{left_badge(c, lang, "oleft")}
+ </div><div class="art photo"><img src="{e(s["img"])}" alt="{e(s["alt"][en])}" width="960" height="720" fetchpriority="high"></div></div></div>
+
+''')
+
+
+def strip():
+    """One slim line above the homepage header, for one promotion at a time. It scrolls away with the page, can be closed,
+    and shows only in the countries the promotion is for. No promotion = nothing there."""
+    c = next((c for c in public_courses() if promoted(c) and promoted(c).get("strip")), None)
+    if not c:
+        return ""
+    w, s, a = offer_words(c, "en"), c["offer"]["strip"], f'data-offer="{e(c["id"])}"'
+    return (f'''<div class="strip" id="strip" hidden data-for="{e(" ".join(s["countries"]))}" data-id="{e(c["id"])}-free-places" role="region" aria-label="Offer"><div class="wrap" {a} data-when="open">
+  <p><b><span class="lg">{e(s["name"])}</span><span class="sm">{e(s["name_short"])}</span></b> <span class="lg">{e(s["long"])}</span><span class="sm">{e(s["short"])}</span></p>
+  <a {w["link"]}><span class="lg">{e(s["button"])}</span><span class="sm">{e(s["button_short"])}</span></a>
+  <button type="button" id="strip-x" aria-label="Close this offer">×</button>
+</div></div>
+<script>(function(){{var s=document.getElementById("strip"),z="",m="",x="",v=window.JAEMI_VIEW;try{{z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";m=localStorage.getItem("jrg-market")||"";x=localStorage.getItem("jaemi-strip")||""}}catch(e){{}}
+var c=v||(m==="UK"||(!m||m==="all")&&/^Europe\\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/.test(z)?"UK":"");if(x!==s.getAttribute("data-id")&&s.getAttribute("data-for").split(" ").indexOf(c)>-1){{s.hidden=false;document.documentElement.classList.add("has-strip")}}
+document.getElementById("strip-x").onclick=function(){{s.hidden=true;document.documentElement.classList.remove("has-strip");try{{localStorage.setItem("jaemi-strip",s.getAttribute("data-id"))}}catch(e){{}}}}}})()</script>
+''')
+
+
 def offer_script():
     v = hashlib.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "course-offer.js"), "rb").read()).hexdigest()[:8]
     return f'<script src="/assets/course-offer.js?v={v}" defer></script>'
@@ -112,6 +158,9 @@ CSS = """
 .top .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px 8px 12px;font:600 13px var(--body);color:var(--tink);text-decoration:none;white-space:nowrap}.top .back:hover{text-decoration:underline}.top .back:focus-visible{outline:3px solid #FFD400;outline-offset:3px}
 @media(max-width:430px){.top .back{font-size:12.5px;padding:8px 2px}}
 .hero .slides{display:grid;min-height:0}.hero .slide{position:relative;inset:auto;grid-area:1/1;min-width:0;display:grid}.hero .slide>.wrap{width:100%}.hero .art.photo{display:block}.art.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.hero p.h1{color:#fff}.oprice{display:block;margin:0 0 4px;color:#fff;font-size:18px}.slide .oleft{display:inline-block;margin-left:18px;font:700 15px var(--body);color:#FFD400}
+.oline{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;color:var(--navy);font-size:15px}.oline .oleft{color:#0B7A68;font-weight:700}
+@media(max-width:820px){.slide .oleft{display:block;margin:12px 0 0;text-align:center}}
 @media(max-width:1000px){.gsec.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.course.row{grid-template-columns:200px 1fr;gap:12px 18px;align-items:start}.course.row .go{grid-column:2;justify-self:start}}
 @media(max-width:560px){.course.row{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.kv{aspect-ratio:16/10}.course.row .go{grid-column:1;justify-self:stretch}.gsec.sub{gap:10px}.gsec.sub a{flex-direction:column;gap:6px;padding:12px}.gsec.sub i{display:none}
@@ -125,11 +174,15 @@ b.forEach(function(x){x.onclick=function(){s=x.value;draw()}});if(m)m.onclick=fu
 
 
 def row(c, lang):
-    w = offer_words(c, lang)
+    w, p = offer_words(c, lang), promoted(c)
+    if p:
+        o, a = c["offer"], f'data-offer="{e(c["id"])}"'
+        w["pill"] = f'<span {a} data-when="open">{e(p["hurry"][lang == "en"])}</span><span {a} data-when="gone" hidden>{two(c["tag"])}</span>'
+    line = f'<span class="oline" data-offer="{e(c["id"])}" data-when="open"><b>{e(p["price"][lang == "en"])}</b>{left_badge(c, lang, "oleft")}</span>' if p else ""
     link = w["link"] if w else f'href="{e(c["url"][lang])}"'
     return (f'<li data-s="{e(c["subject"])}"><a class="course row" {link}><span class="kv"><img src="{e(c["img"])}" alt="{e(c["alt"][lang == "en"])}" width="960" height="720" loading="lazy" decoding="async"><q lang="en"{" class=up" if c.get("bubble_at") == "top" else ""}>{e(c["bubble"])}</q></span><span>'
             f'<span class="t">{two(c["name"])}<span class="pill{" new" if c.get("new") else ""}">{w["pill"] if w else two(c["tag"])}</span></span>'
-            f'<span class="can"><small>{two(("你會練習", "You’ll practise"))}</small>{two(c["can"])}</span><span class="d">{two(c["how"])}</span>'
+            f'<span class="can"><small>{two(("你會練習", "You’ll practise"))}</small>{two(c["can"])}</span><span class="d">{two(c["how"])}</span>{line}'
             f'</span><span class="go">{w["button"] + " →" if w else two(("免費試 →", "Try free →"))}</span></a></li>\n')
 
 
@@ -166,6 +219,9 @@ def education_home(h, lang, courses=None):
     if h.count(beta) != 1:
         raise SystemExit("courses: header not found")
     h = h.replace(beta, beta + '<a class="back" href="/"><span aria-hidden="true">‹</span>&nbsp;Jaemi Space</a>\n')
+    for c in reversed(DATA["courses"] if courses is None else courses):
+        if promoted(c):
+            h = h.replace(' <div class="slide on"', offer_slide(c, lang).replace('<div class="slide"', '<div class="slide on"', 1) + ' <div class="slide"', 1)
     if any(c.get("offer") for c in (DATA["courses"] if courses is None else courses)):
         h = h.replace("</body>", offer_script() + "\n</body>", 1)
     return h.replace("</style>", CSS + "</style>", 1)

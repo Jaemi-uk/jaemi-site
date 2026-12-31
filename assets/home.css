@@ -505,3 +505,12 @@ h1{font-size:clamp(2.3rem,5.6vw,4rem)}
 .where select{min-height:44px;max-width:11.5em;padding:4px 8px;border-radius:12px;border:1px solid var(--line2);background:#131B2C;color:var(--ink);font:600 .9rem var(--body)}
 .where select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 [data-offer][hidden]{display:none!important}
+.strip{background:#121A28;border-bottom:1px solid var(--line);font-size:.92rem}.strip[hidden]{display:none}
+.strip .wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;min-height:44px;padding-right:52px}.strip .wrap[hidden]{display:none}
+.strip p{margin:0;color:var(--muted);line-height:1.3}.strip b{color:var(--ink);margin-right:6px}.strip .sm{display:none}
+.strip a{flex:none;display:inline-flex;align-items:center;min-height:30px;padding:2px 14px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);font-weight:700;font-size:.86rem;text-decoration:none;position:relative}.strip a::after{content:"";position:absolute;inset:-7px 0}.strip a:hover{background:var(--cyan);color:#0B0F17}
+.strip button{position:absolute;right:8px;top:0;width:44px;height:44px;border:0;background:none;color:var(--dim);font-size:1.25rem;cursor:pointer}.strip button:hover{color:var(--ink)}
+.strip a:focus-visible,.strip button:focus-visible{outline:3px solid var(--yellow);outline-offset:-2px}.menu-open .strip{display:none}.has-strip .cue{display:none}
+.offer-price{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;color:var(--ink)}.offer-price .oleft{color:var(--yellow);font-weight:700}
+@media (max-width:700px){.strip .lg{display:none}.strip .sm{display:inline}.strip .wrap{justify-content:flex-start;gap:12px}.strip p{font-size:.88rem}.strip b{margin-right:0}.strip a{margin-left:auto}}
+.strip:has(>.wrap[hidden]){display:none}

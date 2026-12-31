@@ -38,7 +38,8 @@ try{if(!localStorage.getItem(K))set()}catch(e){}
 
 
 def main():
-    B.PROMOS = B.PLANETS["promos"]
+    courses.PREVIEW = True
+    B.PROMOS = courses.public_promos(B.PLANETS)
     for path, h in {"": B.home(), "education/": education("en"), "education/zh/": education("zh")}.items():
         B.write((BASE + path).strip("/") + "/index.html", private(h))
     print("test pages built:", BASE)
