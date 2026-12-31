@@ -727,7 +727,9 @@ def main():
 - [Jamie's Jazz Rooms on YouTube](https://www.youtube.com/@JamiesJazzRooms): jazz, bossa nova and café ambience.
 
 ## Jaemi Education (beta)
-- [Jaemi Education]({ORIGIN}/education/): online learning. Live in beta. First course: the Life in the UK test in 10 story lessons with practice questions, all free (study material only, not immigration advice).
+- [Jaemi Education]({ORIGIN}/education/): online learning in English and Cantonese (beta). Practical guides for life, work, school and English tests, mostly UK-focused, each stating where it applies; written by Jaemi N. with official sources. Study material only, not immigration or legal advice.
+- [Life in the UK test course]({ORIGIN}/education/life-in-the-uk/): 10 story lessons with practice questions; lessons 1 and 2 are open to everyone and can also be read as web pages ([all lessons]({ORIGIN}/education/life-in-the-uk/lessons/)).
+- [Full Education index for AI assistants]({ORIGIN}/education/llms.txt) ([Cantonese]({ORIGIN}/education/zh/llms.txt))
 
 ## Coming next
 - Jaemi Shop.

@@ -365,6 +365,14 @@ def build_expansion():
    docs+=['## '+('Courses'if lang=='en'else'課程')]
    docs+=['- ['+('Life in the UK test'if lang=='en'else'Life in the UK 考試')+'](https://jaemispace.com/education/'+('zh/'if lang=='zh'else'')+'life-in-the-uk/): '+('Ten stories, one a day, each with a quiz and review. Free.'if lang=='en'else'10 個故事，每日一堂，每堂有小測同溫習。免費。')]
    docs+=['- ['+c['name'][lang=='en']+'](https://jaemispace.com'+urls[lang]+'): '+c['how'][lang=='en']+' '+c['can'][lang=='en']for c,urls in open_courses()]+['']
+  if lesson_pages():
+   docs+=['## '+('Free course lessons to read'if lang=='en'else'免費課堂（網頁版）')]
+   for urls in lesson_pages():
+    f=ROOT/urls[lang].strip('/')/'index.html';page=f.read_text()
+    t=html.unescape(re.search(r'<title>(.*?)</title>',page,re.S).group(1)).split(' | ')[0].strip()
+    d=html.unescape((re.search(r'<meta name="description" content="([^"]*)"',page)or[None,''])[1])
+    docs.append('- ['+t+'](https://jaemispace.com'+urls[lang]+')'+(': '+d if d else''))
+   docs.append('')
   for category in plan['categories']:
    from hub_ux import CAREER
    docs+=['## '+(CAREER[lang] if category=='career-change' else plan['categories'][category][1 if lang=='zh'else 0])]
