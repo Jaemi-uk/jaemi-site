@@ -21,7 +21,7 @@ def lesson_pages():
  return out
 def course_urls():return {'https://jaemispace.com'+u for _,urls in open_courses()for u in urls.values()}|{'https://jaemispace.com'+u for urls in lesson_pages()for u in urls.values()}
 BASELINE_SHA='c4b956e29c1c2dfee7c59f9e68da1d466ed38213b3233ce1e4e97cd7dc7086ec'
-PLAN_SHA='cacf3cbf17207cd36ff7f16acf5d8c92b127a0e35656005ea03c14c589ca402c'
+PLAN_SHA='0ef2ce5756c1a898981c26412069d55b3b94a015469655e06afa07dcae7ee0fc'
 ORIGIN='https://jaemispace.com/'
 def read(p):return json.loads(p.read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -209,6 +209,8 @@ def article_html(a,lang,claims,shell):
  if 'class="guide-fig"'in body or'class="checklist"'in body:
   css='\n/* Guide pictures scale to the text column; checklists show tick boxes instead of raw [ ] marks. */\n.abody .guide-fig{margin:20px 0;max-width:100%}.abody .guide-fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid #d3dbf0;border-radius:12px;background:#fff}.abody .guide-fig figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:#4a5878}.abody ol.checklist{list-style:none;padding-left:0}.abody ol.checklist li{position:relative;padding-left:32px;margin:8px 0}.abody ol.checklist li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border:2px solid #0b2a4a;border-radius:4px;background:#fff}\n'
   page=page.replace('</style>',css+'</style>',1)
+ if a.get('published','')>='2026-12-26':
+  page=page.replace('</style>','\n/* Long words in a title must fit the narrowest phones. */\n@media(max-width:800px){.uh{grid-template-columns:minmax(0,1fr)}.uh h1{overflow-wrap:anywhere}}@media(max-width:400px){.uh h1{font-size:27px}}\n</style>',1)
  if a.get('published','')>='2026-12-26' and '<table' in body:
   page=page.replace('</style>','\n/* Link words in table cells stay whole on phones; the table scrolls instead. */\n.abody td a,.abody th a{overflow-wrap:normal;word-break:normal}\n</style>',1)
  if a['slug']=='find-jobs-official-portals':

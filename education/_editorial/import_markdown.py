@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; DATA = HERE / 'expansion'
 SITE = 'https://jaemispace.com'
 KEYS = ['slug', 'category', 'jurisdiction', 'title_en', 'h1_en', 'desc_en', 'title_zh', 'h1_zh', 'desc_zh', 'related']
-TEAM = re.compile(r'\[CHECK|Source log|Editorial|編輯|資料核對|Proposed (EN|HK|slug)|Meta description|meta:|Status:|v3\.\d|Jamie|Kenny|Clara|Sources? checked|Opened \d|資料查閱|ACCEPT|REVISE|search volume', re.I)
+TEAM = re.compile(r"(?-i:\[CHECK|ACCEPT|REVISE|Status:)|Source log|Editorial|編輯|資料核對|Proposed (EN|HK|slug)|Meta description|meta:|v3\.\d|Jamie|Kenny|Clara|Sources? checked|Opened \d|資料查閱|search volume", re.I)
 HK = re.compile(r'Hong ?Kong|\bHK\b|香港')
 STIFF_ZH = re.compile(r'[您妳]')
 

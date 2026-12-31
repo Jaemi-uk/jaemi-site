@@ -1,0 +1,201 @@
+{
+  "id": "ipaf-pal-card-expiry-renewal",
+  "category": "work-cards",
+  "slug": "ipaf-pal-card-expiry-renewal",
+  "intent": "IPAF card expired or expiring? How to renew it",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Renewing an IPAF PAL Card takes half a day if you're in time and have 60 logbook entries. See what to do if you're short, or already out of date.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "ipaf-pal-card-expiry-ren-s1",
+      "title": "The PAL Card",
+      "url": "https://www.ipaf.org/en-gb/pal-card",
+      "authority": "IPAF",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ipaf-pal-card-expiry-ren-s2",
+      "title": "IPAF Operator Renewal Training",
+      "url": "https://www.ipaf.org/en-gb/training-courses/ipaf-operator-renewal-training",
+      "authority": "IPAF",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ipaf-pal-card-expiry-ren-s3",
+      "title": "What should be done to renew the PAL Card if it is already expired?",
+      "url": "https://www.ipaf.org/en-gb/faqs/what-should-be-done-renew-pal-card-if-it-already-expired",
+      "authority": "IPAF",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ipaf-pal-card-expiry-ren-s4",
+      "title": "MEWP Operator Training",
+      "url": "https://www.ipaf.org/en-gb/training-courses/mewp-operator-training",
+      "authority": "IPAF",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ipaf-pal-card-expiry-ren-s5",
+      "title": "How do I renew my PAL Card when it expires?",
+      "url": "https://www.ipaf.org/en-gb/faqs/how-do-i-renew-my-pal-card-when-it-expires-nb-pal-cards-are-valid-5-years",
+      "authority": "IPAF",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ipaf-pal-card-expiry-ren-s6",
+      "title": "IPAF ePAL app",
+      "url": "https://www.ipaf.org/en-gb/ipaf-epal-app",
+      "authority": "IPAF",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ipaf-pal-card-expiry-ren-s7",
+      "title": "FAQs",
+      "url": "https://www.ipaf.org/en-gb/faqs",
+      "authority": "IPAF",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ipaf-pal-card-expiry-ren-s8",
+      "title": "PAL+ Advanced MEWP Operator Training",
+      "url": "https://www.ipaf.org/en-gb/training-courses/pal-advanced-mewp-operator-training",
+      "authority": "IPAF",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ipaf-pal-card-expiry-ren-s9",
+      "title": "Verify PAL Card",
+      "url": "https://www.ipaf.org/en-gb/verify-pal-card",
+      "authority": "IPAF",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "IPAF card expired or expiring? How to renew it",
+      "description": "Renewing an IPAF PAL Card takes half a day if you're in time and have 60 logbook entries. See what to do if you're short, or already out of date.",
+      "h1": "IPAF card expired or expiring? How to renew it",
+      "lead": "You can renew an IPAF PAL Card with a half-day course, but only if you finish before the expiry date and can show at least 60 logbook entries from the past five years. Once an operator card has expired, even by a day, you have to take the full operator course and tests again.",
+      "body_html": "<h2>Can you renew your IPAF card or do you need the full course?</h2><p>A UK PAL Card lasts <a href=\"https://www.ipaf.org/en-gb/pal-card\">five years from the first day of your training course</a>. Check the date on the card or in the ePAL app, then find your row.</p><table><thead><tr><th>Your situation</th><th>What you'll need</th></tr></thead><tbody><tr><td>In date, 60 or more entries</td><td><a href=\"https://www.ipaf.org/en-gb/training-courses/ipaf-operator-renewal-training\">Operator renewal course</a>, half a day</td></tr><tr><td>In date, fewer than 60 entries</td><td>More genuine entries before expiry, or the full course</td></tr><tr><td>Expired</td><td><a href=\"https://www.ipaf.org/en-gb/faqs/what-should-be-done-renew-pal-card-if-it-already-expired\">Full retraining and testing</a></td></tr><tr><td>In date, but you need a new type of machine</td><td>Training for that category too</td></tr></tbody></table><p>The <a href=\"https://www.ipaf.org/en-gb/training-courses/mewp-operator-training\">full operator course</a> takes one to three days, depending on your experience and how many machine categories you choose. Miss the date and a morning's training could turn into days off work.</p><p>Not sure IPAF is the right scheme for your equipment? See <a href=\"/education/topics/work-cards/pasma-or-ipaf-access-training/\">PASMA or IPAF</a>.</p><h2>How many logbook entries do you need?</h2><p>For a five-year card, <a href=\"https://www.ipaf.org/en-gb/faqs/how-do-i-renew-my-pal-card-when-it-expires-nb-pal-cards-are-valid-5-years\">at least 60 entries over five years</a>. That's been the rule since 1 January 2026. Paper and digital logbooks both count.</p><p>Sixty over five years is 12 a year, or one a month. Here's a quick check:</p><blockquote><p>60 − entries you have now = entries you still need</p></blockquote><blockquote><p>Entries you still need ÷ weeks left = entries a week</p></blockquote><p>Example (fictional): Sam's card expires on 15 February 2027. On 4 January, six weeks earlier, Sam counts 48 entries. That's 12 short, so two a week. Sam's on a job that uses a scissor lift every day, so it's doable. If Sam only used one now and then, booking the full course would be the realistic choice.</p><p>Don't fill gaps with made-up entries. You'd be claiming experience you haven't got on a machine that can kill you. If you did the work but never logged it, ask the training centre whether employer records could count.</p><h2>How to log your work in the ePAL app</h2><p>The free <a href=\"https://www.ipaf.org/en-gb/ipaf-epal-app\">ePAL app</a> holds your digital card and logbook, and it warns you when your licence is due to expire.</p><ol><li>Create an IPAF ID and claim your licence by typing in the licence number.</li><li>Create the machine. You do this once for <a href=\"https://www.ipaf.org/en-gb/faqs\">each new machine you use</a>.</li><li>Add a manual work log entry and fill in the details.</li><li>Do it the same day, so you're not rebuilding six months from memory.</li></ol><h2>How to renew an IPAF card step by step</h2><ol><li>Check your expiry date and categories, such as 3A for scissor lifts or 3B for mobile booms.</li><li>Count your entries.</li><li>Message two approved training centres at least two or three months ahead.</li><li>Ask for written confirmation that you qualify for renewal, not the full course.</li><li>Finish the course and test before the expiry date.</li><li>Check the new expiry date and every category once the card shows up.</li></ol><p>Copy this message:</p><blockquote><p>Hi, my IPAF PAL Card expires on [date]. My categories are [3A, 3B] and I have [number] logbook entries. Do I qualify for the operator renewal course? What's the total price including VAT, the test and any retest? Will all my categories be renewed, and when would my new expiry date be?</p></blockquote><p>That last question matters because the five years count from the first day of training. If you renew months early, ask whether you'd lose the time left on your current card.</p><h2>Should you do PAL+ instead?</h2><p><a href=\"https://www.ipaf.org/en-gb/training-courses/pal-advanced-mewp-operator-training\">PAL+</a> is an optional extra day for people working in riskier or more awkward places, like steelwork or tight overhead spaces. You need a valid card in the same category to take it, and it can renew that category at the same time. If your site hasn't asked for it, the ordinary renewal is normally enough.</p><p>Already got PAL+? You renew it by taking the PAL+ course again before it expires. You still need 60 logbook entries over five years, and 10 of them should be from the final year.</p><h2>Before you pay</h2><ol class=\"checklist\"><li>Expiry date and categories checked</li><li>Logbook entries counted</li><li>Course finishes before the card expires</li><li>Every category you need is in the quote</li><li>VAT, test, retest and cancellation terms confirmed</li><li>Your employer knows the date, and you've asked if they'll pay</li></ol><p>If you're renewing other site cards too, the rules are different for <a href=\"/education/topics/work-cards/cscs-card-renew-replace/\">CSCS cards</a> and <a href=\"/education/topics/work-cards/npors-construction-plant-operator-card/\">NPORS plant cards</a>.</p>",
+      "faqs": [
+        {
+          "q": "Is there a grace period after an IPAF card expires?",
+          "a": "No. IPAF says an expired operator or demonstrator card can't be renewed. Tell your supervisor and book the full course.",
+          "a_html": "No. IPAF says an <a href=\"https://www.ipaf.org/en-gb/faqs/what-should-be-done-renew-pal-card-if-it-already-expired\">expired operator or demonstrator card can't be renewed</a>. Tell your supervisor and book the full course."
+        },
+        {
+          "q": "Do I need a plastic IPAF card?",
+          "a": "Not usually. Since June 2021, UK and Ireland cards have been issued digitally. You can still get a printed one, so ask your training centre how and what it costs. Ask your site if it wants to see one."
+        },
+        {
+          "q": "How can an employer check my IPAF card?",
+          "a": "They can use IPAF's verification page with your licence number and date of birth. It shows your categories too.",
+          "a_html": "They can use IPAF's <a href=\"https://www.ipaf.org/en-gb/verify-pal-card\">verification page</a> with your licence number and date of birth. It shows your categories too."
+        },
+        {
+          "q": "Can I add another machine category when I renew?",
+          "a": "You can train for one, but ask how the date works. IPAF says a category added to an existing licence is backdated to the original training date, so it won't get a fresh five years.",
+          "a_html": "You can train for one, but ask how the date works. IPAF says a category added to an existing licence is <a href=\"https://www.ipaf.org/en-gb/faqs\">backdated to the original training date</a>, so it won't get a fresh five years."
+        },
+        {
+          "q": "Who has to remember the expiry date?",
+          "a": "You or your employer, depending on how you're employed. Training centres often send reminders, but don't rely on it."
+        },
+        {
+          "q": "Does an IPAF card let me use any lift on site?",
+          "a": "No. It covers the categories shown on it. You still need to be familiar with the actual machine and have your employer's go-ahead."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/pasma-or-ipaf-access-training/",
+          "label": "PASMA or IPAF: which access training do you need?"
+        },
+        {
+          "path": "topics/work-cards/npors-construction-plant-operator-card/",
+          "label": "Which NPORS card do I need for a construction plant job?"
+        },
+        {
+          "path": "topics/work-cards/cscs-card-renew-replace/",
+          "label": "Renew or replace your CSCS card"
+        },
+        {
+          "path": "topics/work-cards/forklift-certificate-new-employer/",
+          "label": "Can you use your forklift certificate at a new job?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "IPAF 證過期或者就到期？點樣續證",
+      "description": "IPAF PAL Card 未到期，又有 60 項操作紀錄，半日就續到。紀錄唔夠或者已經過期點算？睇清楚要讀邊個課程、點計紀錄同點問價。",
+      "h1": "IPAF 證過期或者就到期？點樣續證",
+      "lead": "IPAF PAL Card 可以讀半日續證課程搞掂，不過要喺到期日之前完成，仲要有過去五年最少 60 項操作紀錄。操作員證一過期，就算只係遲咗一日，都要由頭讀返完整課程同考試。",
+      "body_html": "<h2>我可以續證，定係要重新讀過？</h2><p>英國嘅 PAL Card 有效期係<a href=\"https://www.ipaf.org/en-gb/pal-card\">由培訓第一日起計五年</a>。先睇張證或者 ePAL app 上面嘅日期，再對照下表。</p><table><thead><tr><th>你嘅情況</th><th>要做啲乜</th></tr></thead><tbody><tr><td>未到期，有 60 項或以上紀錄</td><td><a href=\"https://www.ipaf.org/en-gb/training-courses/ipaf-operator-renewal-training\">操作員續證課程</a>，半日</td></tr><tr><td>未到期，但唔夠 60 項</td><td>到期前儲多啲真實紀錄，或者讀完整課程</td></tr><tr><td>已經過期</td><td><a href=\"https://www.ipaf.org/en-gb/faqs/what-should-be-done-renew-pal-card-if-it-already-expired\">重新接受完整培訓同考試</a></td></tr><tr><td>未到期，但要用另一類機</td><td>仲要加讀嗰個機種類別</td></tr></tbody></table><p><a href=\"https://www.ipaf.org/en-gb/training-courses/mewp-operator-training\">完整操作員課程</a>要一至三日，視乎你嘅經驗同揀幾多個機種。過咗期，本來半日搞掂嘅事，可能要請幾日假。</p><p>未肯定你用嘅設備係咪要 IPAF？可以睇<a href=\"/education/zh/topics/work-cards/pasma-or-ipaf-access-training/\">PASMA 定 IPAF</a>。</p><h2>要有幾多項操作紀錄？</h2><p>五年有效嘅證，要有<a href=\"https://www.ipaf.org/en-gb/faqs/how-do-i-renew-my-pal-card-when-it-expires-nb-pal-cards-are-valid-5-years\">五年內最少 60 項紀錄</a>，呢個數由 2026 年 1 月 1 日開始實行。紙本同電子 logbook（操作紀錄簿）都計。</p><p>五年 60 項，即係一年 12 項、一個月一項。你可以咁樣計：</p><blockquote><p>60 − 而家有嘅紀錄 = 仲差幾多項</p></blockquote><blockquote><p>仲差嘅項數 ÷ 剩返幾多個星期 = 每星期要做幾多項</p></blockquote><p>例子（虛構）：Sam 張證 2027 年 2 月 15 日到期。1 月 4 日，即係六個星期前，Sam 數到有 48 項，仲差 12 項，即係每星期兩項。Sam 份工日日都用剪刀式升降台，所以趕得切。如果只係間中用一次，就實際啲，直接預算讀完整課程。</p><p>唔好作紀錄嚟填數。呢啲機出事可以死人，你等於話自己有啲冇嘅經驗。如果真係做過但冇記低，就問培訓中心僱主嘅紀錄計唔計。</p><h2>點樣用 ePAL app 記錄？</h2><p>免費嘅 <a href=\"https://www.ipaf.org/en-gb/ipaf-epal-app\">ePAL app</a> 可以放電子證同操作紀錄，證就到期嗰陣亦會通知你。</p><ol><li>開一個 IPAF ID，輸入證號，將張證連結落去。</li><li>新增機械。<a href=\"https://www.ipaf.org/en-gb/faqs\">每部新用嘅機</a>要加一次。</li><li>加一項人手工作紀錄，填好資料。</li><li>用完機即日記低，費事半年後先慢慢諗返。</li></ol><h2>IPAF 續證步驟</h2><ol><li>睇清楚到期日同機種類別，例如 3A 係剪刀式升降台，3B 係自走式吊臂。</li><li>數下有幾多項紀錄。</li><li>最少提早兩三個月問兩間認可培訓中心。</li><li>叫對方書面確認你可以讀續證課程，唔使讀完整課程。</li><li>喺到期日之前完成課程同考試。</li><li>收到新證之後，核對新到期日同每個機種。</li></ol><p>可以將呢段英文傳畀培訓中心，問清楚資格、總價、機種同新到期日：</p><blockquote><p>Hi, my IPAF PAL Card expires on [date]. My categories are [3A, 3B] and I have [number] logbook entries. Do I qualify for the operator renewal course? What's the total price including VAT, the test and any retest? Will all my categories be renewed, and when would my new expiry date be?</p></blockquote><p>最後嗰條問題好重要，因為五年係由培訓第一日起計。如果你早幾個月續，要問清楚舊證剩返嘅時間會唔會冇咗。</p><h2>使唔使改考 PAL+？</h2><p><a href=\"https://www.ipaf.org/en-gb/training-courses/pal-advanced-mewp-operator-training\">PAL+</a> 係額外一日嘅進階課程，適合喺高風險或者難做嘅環境開工嘅人，例如鋼結構或者頭頂空間好窄嘅地方。你要有同一機種嘅有效證先可以讀，考到亦可以順便續埋嗰個機種。如果地盤冇要求，普通續證通常已經夠。</p><p>已經有 PAL+？續證就要喺到期之前再讀一次 PAL+ 課程。一樣要五年內有 60 項紀錄，而且其中 10 項應該係最後一年做嘅。</p><h2>畀錢之前</h2><ol class=\"checklist\"><li>核對咗到期日同機種</li><li>數清楚操作紀錄</li><li>課程會喺到期之前完成</li><li>報價包齊你要嘅機種</li><li>問清楚 VAT、考試、補考同取消條款</li><li>同僱主講咗日期，亦問咗佢會唔會畀錢</li></ol><p>如果你仲要續其他地盤證，<a href=\"/education/zh/topics/work-cards/cscs-card-renew-replace/\">CSCS 卡</a>同 <a href=\"/education/zh/topics/work-cards/npors-construction-plant-operator-card/\">NPORS 機械操作證</a>嘅規則都唔同。</p>",
+      "faqs": [
+        {
+          "q": "IPAF 證過期之後有冇寬限期？",
+          "a": "冇。IPAF 講明過期嘅操作員證或者示範員證唔可以續。通知主管，再報完整課程。",
+          "a_html": "冇。IPAF 講明<a href=\"https://www.ipaf.org/en-gb/faqs/what-should-be-done-renew-pal-card-if-it-already-expired\">過期嘅操作員證或者示範員證唔可以續</a>。通知主管，再報完整課程。"
+        },
+        {
+          "q": "一定要有實體卡嗎？",
+          "a": "通常唔使。由 2021 年 6 月起，英國同愛爾蘭都係發電子證。想要實體卡都仲有，可以問培訓中心點攞同要幾錢。入場之前問下地盤使唔使睇實體卡。"
+        },
+        {
+          "q": "僱主點樣查我張證？",
+          "a": "可以用 IPAF 嘅查證網頁，輸入你嘅證號同出生日期，會見到你有邊啲機種。",
+          "a_html": "可以用 IPAF 嘅<a href=\"https://www.ipaf.org/en-gb/verify-pal-card\">查證網頁</a>，輸入你嘅證號同出生日期，會見到你有邊啲機種。"
+        },
+        {
+          "q": "續證嗰陣可唔可以加機種？",
+          "a": "可以另外受訓，但要問清楚日期點計。IPAF 話，加落現有證嘅機種會追溯到原本嘅培訓日期，唔會重新計五年。",
+          "a_html": "可以另外受訓，但要問清楚日期點計。IPAF 話，加落現有證嘅機種會<a href=\"https://www.ipaf.org/en-gb/faqs\">追溯到原本嘅培訓日期</a>，唔會重新計五年。"
+        },
+        {
+          "q": "邊個負責記住到期日？",
+          "a": "你自己或者僱主，要睇你哋嘅僱用關係。培訓中心好多時會提你，但唔好靠晒佢。"
+        },
+        {
+          "q": "有 IPAF 證係咪地盤咩升降台都用得？",
+          "a": "唔係，淨係包證上面寫嘅機種。你仲要熟習實際用嗰部機，亦要僱主批准。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/pasma-or-ipaf-access-training/",
+          "label": "PASMA 定 IPAF？高空工作訓練點揀"
+        },
+        {
+          "path": "topics/work-cards/npors-construction-plant-operator-card/",
+          "label": "NPORS 紅卡定藍卡？地盤機械操作員考證前先做呢幾步"
+        },
+        {
+          "path": "topics/work-cards/cscs-card-renew-replace/",
+          "label": "CSCS卡到期、遺失或轉工種：點續期同補領？"
+        },
+        {
+          "path": "topics/work-cards/forklift-certificate-new-employer/",
+          "label": "轉工之後，舊鏟車證書仲用唔用得？"
+        }
+      ]
+    }
+  }
+}

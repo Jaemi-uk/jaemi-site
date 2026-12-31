@@ -209,6 +209,9 @@ html:not([data-auth=in]) [data-acct=member]{display:none!important}html[data-aut
 /* Guide pictures scale to the text column; checklists show tick boxes instead of raw [ ] marks. */
 .abody .guide-fig{margin:20px 0;max-width:100%}.abody .guide-fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid #d3dbf0;border-radius:12px;background:#fff}.abody .guide-fig figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:#4a5878}.abody ol.checklist{list-style:none;padding-left:0}.abody ol.checklist li{position:relative;padding-left:32px;margin:8px 0}.abody ol.checklist li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border:2px solid #0b2a4a;border-radius:4px;background:#fff}
 
+/* Long words in a title must fit the narrowest phones. */
+@media(max-width:800px){.uh{grid-template-columns:minmax(0,1fr)}.uh h1{overflow-wrap:anywhere}}@media(max-width:400px){.uh h1{font-size:27px}}
+
 /* Link words in table cells stay whole on phones; the table scrolls instead. */
 .abody td a,.abody th a{overflow-wrap:normal;word-break:normal}
 </style>

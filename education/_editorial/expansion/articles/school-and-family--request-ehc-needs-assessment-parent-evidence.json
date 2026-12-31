@@ -1,0 +1,214 @@
+{
+  "id": "request-ehc-needs-assessment-parent-evidence",
+  "category": "school-and-family",
+  "slug": "request-ehc-needs-assessment-parent-evidence",
+  "intent": "How to request an EHC needs assessment yourself",
+  "jurisdiction": [
+    "England"
+  ],
+  "goal": "You don't need the school's permission. Copy our request letter, see what evidence to send, work out your 6, 16 and 20-week dates and handle a refusal.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "request-ehc-needs-assess-s1",
+      "title": "Children with special educational needs and disabilities (SEND): Extra help",
+      "url": "https://www.gov.uk/children-with-special-educational-needs/extra-SEN-help",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s2",
+      "title": "Children and Families Act 2014, section 36",
+      "url": "https://www.legislation.gov.uk/ukpga/2014/6/section/36",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s3",
+      "title": "Asking for an EHC needs assessment",
+      "url": "https://www.ipsea.org.uk/asking-for-an-ehc-needs-assessment",
+      "authority": "IPSEA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s4",
+      "title": "The Special Educational Needs and Disability Regulations 2014, regulation 5",
+      "url": "https://www.legislation.gov.uk/uksi/2014/1530/regulation/5",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s5",
+      "title": "The Special Educational Needs and Disability Regulations 2014, regulation 13",
+      "url": "https://www.legislation.gov.uk/uksi/2014/1530/regulation/13",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s6",
+      "title": "The Information, Advice and Support Services Network",
+      "url": "https://councilfordisabledchildren.org.uk/about-us-0/networks/information-advice-and-support-services-network",
+      "authority": "Council for Disabled Children",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s7",
+      "title": "The Special Educational Needs and Disability Regulations 2014, regulation 33",
+      "url": "https://www.legislation.gov.uk/uksi/2014/1530/regulation/33",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s8",
+      "title": "Appeal an EHC plan decision: Before you appeal",
+      "url": "https://www.gov.uk/appeal-ehc-plan-decision/before-you-appeal",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s9",
+      "title": "Appeal an EHC plan decision: Appeal on behalf of a child or young person",
+      "url": "https://www.gov.uk/appeal-ehc-plan-decision/appeal-as-a-parent",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s10",
+      "title": "The Schools White Paper 2026: Special Educational Needs and Disability (SEND) Reform",
+      "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10550/",
+      "authority": "House of Commons Library",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "request-ehc-needs-assess-s11",
+      "title": "Appeal an education, health and care (EHC) plan decision",
+      "url": "https://www.gov.uk/appeal-ehc-plan-decision",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to request an EHC needs assessment yourself",
+      "description": "You don't need the school's permission. Copy our request letter, see what evidence to send, work out your 6, 16 and 20-week dates and handle a refusal.",
+      "h1": "How to request an EHC needs assessment yourself",
+      "lead": "In England, write to your local council and ask for an EHC needs assessment. You can do this yourself, without the school's permission or a diagnosis. The council normally has six weeks to say yes or no. If it assesses your child and agrees a plan is needed, the final plan is due within 20 weeks of your request.",
+      "body_html": "<h2>What is an EHC needs assessment?</h2><p>It's how the council works out whether your child needs an education, health and care (EHC) plan. That's a legal document for <a href=\"https://www.gov.uk/children-with-special-educational-needs/extra-SEN-help\">children and young people up to 25 who need more help than SEN support gives</a>. SEN support is the ordinary special educational needs help a school provides.</p><p>If you haven't yet sat down with the school about that help, start with our guide to <a href=\"/education/topics/school-and-family/school-send-support-first-meeting/\">your first SENCO meeting</a>. It's often the quickest way to get something in place, and it gives you evidence.</p><p>An assessment isn't a promise of a plan. The council makes two separate decisions: whether to assess, then whether to issue a plan.</p><h2>When does the council have to say yes?</h2><p>The law sets a two-part test. The council must assess if, in its view, your child <a href=\"https://www.legislation.gov.uk/ukpga/2014/6/section/36\">has or may have special educational needs, and may need support through an EHC plan</a>. Notice the word \"may\". You're not asked to prove everything at this stage.</p><p>IPSEA, a charity that specialises in this law, says councils sometimes ask for more. It says <a href=\"https://www.ipsea.org.uk/asking-for-an-ehc-needs-assessment\">you can't lawfully be refused just because</a>:</p><ul><li>the school hasn't spent a set amount, often quoted as £6,000 a year</li><li>your child isn't a certain number of years behind</li><li>no educational psychologist has seen them</li><li>you wrote a letter instead of using the council's form</li></ul><p>Has your child been assessed in the last six months? The council doesn't have to repeat it that soon.</p><h2>What evidence should I send?</h2><p>Send what you've got. Don't wait months for a perfect folder. For each item, ask yourself what it shows.</p><table><thead><tr><th>Evidence</th><th>What it should show</th></tr></thead><tbody><tr><td>School support plans and reviews</td><td>What's been tried, how often, and the result</td></tr><tr><td>Reports and test results</td><td>Slow progress, or progress only with lots of help</td></tr><tr><td>Two or three pieces of work</td><td>The same task with and without help</td></tr><tr><td>Your own diary, two weeks is plenty</td><td>What happens, when, and how long it lasts</td></tr><tr><td>Your child's own words</td><td>What's hard and what helps</td></tr><tr><td>Any professional reports</td><td>Needs and recommendations</td></tr></tbody></table><p>Be specific. \"Needs help with writing\" is weak. \"Writes one line in 20 minutes alone, or six lines when the steps are on picture cards\" shows both the need and what works.</p><p>Missing paperwork? You can <a href=\"/education/topics/school-and-family/school-educational-record-request-uk/\">ask for your child's school records</a>.</p><h2>EHC needs assessment request letter</h2><p>Send it to the council where you live, even if the school is in another area. Look for \"SEND Local Offer\" on its website to find the address or portal. Keep a copy.</p><blockquote><p>Subject: Request for an EHC needs assessment: [child's name, date of birth]</p><p>I'm asking for an EHC needs assessment for my child under section 36 of the Children and Families Act 2014.<br>[Name] goes to [school] and is in [year]. I believe they have special educational needs because [two or three examples].<br>The school has provided [support] since [date]. Even so, [what's still going wrong].<br>I believe they may need support through an EHC plan because [reason].<br>I attach: [numbered list].<br>Please confirm the date you received this request and tell me your decision within six weeks.</p></blockquote><h2>The 6, 16 and 20-week timeline, with real dates</h2><p>All three clocks start on the day the council gets your request. Don't add them together. Say it arrives on Monday 18 January 2027:</p><table><thead><tr><th>Deadline</th><th>Date</th><th>What you should have</th></tr></thead><tbody><tr><td><a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/5\">6 weeks</a></td><td>1 March 2027</td><td>A decision on whether to assess</td></tr><tr><td><a href=\"https://www.gov.uk/children-with-special-educational-needs/extra-SEN-help\">16 weeks</a></td><td>10 May 2027</td><td>A decision on whether to make a plan</td></tr><tr><td><a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/13\">20 weeks</a></td><td>7 June 2027</td><td>The final plan, if there is one</td></tr></tbody></table><p>Adding 6, 16 and 20 would give you November. That's wrong by five months.</p><p>If there's a plan, you'll get a draft first, with <a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/13\">at least 15 days to comment</a> and name the school you want. Those are calendar days, and the day you're given the draft counts as day one. Swap vague lines such as \"access to support as needed\" for who, what and how often.</p><p>There are a few legal exceptions, such as <a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/5\">when a school the council needs advice from is closed for at least four weeks</a>. If you're told one applies, ask which one, in writing.</p><h2>What if the council refuses?</h2><ol><li>Read the letter for the reasons, the deadline and the mediation contact.</li><li>Get free help from your local SEND information and advice service (often called SENDIASS). <a href=\"https://councilfordisabledchildren.org.uk/about-us-0/networks/information-advice-and-support-services-network\">Find yours here</a>.</li><li><a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/33\">Contact the mediation adviser within two months</a> of the decision being sent. You can say no to mediation, but <a href=\"https://www.gov.uk/appeal-ehc-plan-decision/before-you-appeal\">you still need the certificate</a> to appeal.</li><li>Appeal to the SEND Tribunal. It must get your appeal within <a href=\"https://www.gov.uk/appeal-ehc-plan-decision/appeal-as-a-parent\">two months of the date on the decision letter, or one month of the date on the certificate, whichever is later</a>.</li></ol><p>For example, if the letter is dated 1 March 2027 and the certificate 20 April 2027, the two dates are 1 May and 20 May. You'd have until 20 May. If the council refused to assess at all, use form SEND35A, not the online service.</p><p>A friendly phone call with the council doesn't stop the clock.</p><h2>Example (fictional): Ava's request</h2><p>Ava is 8. She reads well one to one but freezes when the class gets four instructions at once. School has used picture cards for two terms. Her parents send eight pages: the support reviews, one task done with cards and one without, a two-week diary and Ava's own line: \"I forget and then I feel sick.\"</p><p>The council gets it on 18 January. They put 1 March, 10 May and 7 June in the calendar and ask the school to keep the picture cards going. Asking for an assessment is no reason for current help to stop.</p><h2>Checklist before you send it</h2><ol class=\"checklist\"><li>I've got the right council, the one where we live.</li><li>The letter says \"EHC needs assessment\".</li><li>I've explained what's been tried and what's still not working.</li><li>My evidence is numbered and dated.</li><li>I've kept a copy and asked for the date it was received.</li></ol>",
+      "faqs": [
+        {
+          "q": "Do I need a diagnosis to get an EHC plan?",
+          "a": "No. The test is about your child's needs and the support they may require. A diagnosis can help explain those needs, but it doesn't guarantee a plan."
+        },
+        {
+          "q": "Can the school stop me from asking?",
+          "a": "No. A parent can ask directly, even if the school disagrees. It still helps to tell the SENCO, because the council will ask the school for information."
+        },
+        {
+          "q": "Who makes the request for someone over 16?",
+          "a": "Once they're over compulsory school age, a young person can ask for themselves, up to 25. If they can't make that decision, a parent or carer can usually act for them."
+        },
+        {
+          "q": "Are EHC plans being abolished?",
+          "a": "Not now. The government set out big changes in February 2026, but the new system isn't expected before September 2029, and it has said support through existing plans won't change before at least September 2030. Until then the current rules apply.",
+          "a_html": "Not now. The government set out big changes in February 2026, but <a href=\"https://commonslibrary.parliament.uk/research-briefings/cbp-10550/\">the new system isn't expected before September 2029</a>, and it has said support through existing plans won't change before at least September 2030. Until then the current rules apply."
+        },
+        {
+          "q": "Does an EHC plan cover exam extra time?",
+          "a": "Exam help has its own process and deadlines. See our guide to GCSE access arrangements.",
+          "a_html": "Exam help has its own process and deadlines. See our guide to <a href=\"/education/topics/school-and-family/gcse-exam-access-arrangements/\">GCSE access arrangements</a>."
+        },
+        {
+          "q": "Is it the same in Scotland, Wales and Northern Ireland?",
+          "a": "No. Each has its own system and names. GOV.UK links to all three.",
+          "a_html": "No. Each has its own system and names. GOV.UK <a href=\"https://www.gov.uk/appeal-ehc-plan-decision\">links to all three</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/school-send-support-first-meeting/",
+          "label": "Your first SENCO meeting: what to prepare"
+        },
+        {
+          "path": "topics/school-and-family/school-educational-record-request-uk/",
+          "label": "How to get your child's school records in the UK"
+        },
+        {
+          "path": "topics/school-and-family/school-allergy-healthcare-plan/",
+          "label": "School food allergy plan: what to agree with your child's school"
+        },
+        {
+          "path": "topics/school-and-family/gcse-exam-access-arrangements/",
+          "label": "GCSE extra time and access arrangements: how to ask"
+        }
+      ]
+    },
+    "zh": {
+      "title": "點樣自己申請 EHC needs assessment？信件同限期",
+      "description": "唔使學校批准，家長都可以自己申請 EHC 需要評估。有英文申請信範本、證據清單、6／16／20 星期限期計法，仲有 council 拒絕之後嘅上訴步驟。",
+      "h1": "點樣自己申請 EHC needs assessment？信件同限期",
+      "lead": "喺英格蘭，寫信去自己住嗰區嘅 council，要求做 EHC needs assessment（教育、健康及照顧需要評估）就得。家長可以自己申請，唔使學校批准，亦唔使有診斷。Council 通常六個星期內答你做唔做；如果最後決定出計劃，由收到申請起計 20 個星期內要完成。",
+      "body_html": "<h2>EHC needs assessment 係咩？</h2><p>即係 council 用嚟決定小朋友需唔需要 EHC plan 嘅評估。EHC plan 係有法律效力嘅文件，畀<a href=\"https://www.gov.uk/children-with-special-educational-needs/extra-SEN-help\">25 歲或以下、需要多過 SEN support 嘅兒童同青年</a>。SEN support 就係學校平時提供嘅特殊教育需要支援。</p><p>如果你未同學校坐低傾過支援，可以先睇<a href=\"/education/zh/topics/school-and-family/school-send-support-first-meeting/\">第一次同 SENCO 開會點準備</a>。呢步好多時最快有幫助，亦會留低證據。</p><p>做評估唔等於一定有計劃。Council 要做兩個獨立決定：先決定評唔評估，再決定出唔出計劃。</p><h2>Council 咩情況下一定要做評估？</h2><p>法律上有兩個條件：council 認為小朋友<a href=\"https://www.legislation.gov.uk/ukpga/2014/6/section/36\">有或者可能有特殊教育需要，而且可能需要經 EHC plan 提供支援</a>，就一定要評估。留意「可能」（may）呢個字，呢個階段唔係要你證明晒所有嘢。</p><p>專做呢方面法律嘅慈善機構 IPSEA 指出，有啲 council 會要求多過法律所講。佢話，<a href=\"https://www.ipsea.org.uk/asking-for-an-ehc-needs-assessment\">council 唔可以單單因為以下原因就拒絕你</a>：</p><ul><li>學校未使夠某個金額，成日聽到嘅係每年 £6,000</li><li>小朋友未落後夠幾多年</li><li>未見過教育心理學家</li><li>你用信申請，冇用 council 張表</li></ul><p>小朋友過去六個月內評估過？咁快再申請，council 就未必要重做。</p><h2>要交咩證據？</h2><p>有咩就交咩，唔好為咗儲齊完美文件而等幾個月。每份文件都問自己：佢證明到啲咩？</p><table><thead><tr><th>證據</th><th>應該睇得出</th></tr></thead><tbody><tr><td>學校支援計劃同檢討紀錄</td><td>試過咩、幾密、效果點</td></tr><tr><td>成績表同測驗結果</td><td>進步慢，或者要好多幫助先有進步</td></tr><tr><td>兩三份功課</td><td>同一類功課，有幫手同冇幫手嘅分別</td></tr><tr><td>你自己嘅日記，兩個星期就夠</td><td>幾時發生、發生咩事、維持幾耐</td></tr><tr><td>小朋友自己嘅說話</td><td>咩最難、咩幫到手</td></tr><tr><td>專業人士報告</td><td>需要同建議</td></tr></tbody></table><p>寫得越具體越好。「寫作要人幫」好弱；「自己寫 20 分鐘得一行，用圖卡列出步驟就寫到六行」，就同時講到困難同有效方法。</p><p>爭文件？可以<a href=\"/education/zh/topics/school-and-family/school-educational-record-request-uk/\">向學校攞小朋友嘅紀錄</a>。</p><h2>英文申請信範本</h2><p>寄去你住嗰區嘅 council，就算學校喺第二區都一樣。喺 council 網站搵「SEND Local Offer」，就見到地址或者網上系統。自己留返一份。封信講明根據邊條法例申請、小朋友有咩困難、學校試過咩、點解仲未夠，再要求對方確認收件日期：</p><blockquote><p>Subject: Request for an EHC needs assessment: [child's name, date of birth]</p><p>I'm asking for an EHC needs assessment for my child under section 36 of the Children and Families Act 2014.<br>[Name] goes to [school] and is in [year]. I believe they have special educational needs because [two or three examples].<br>The school has provided [support] since [date]. Even so, [what's still going wrong].<br>I believe they may need support through an EHC plan because [reason].<br>I attach: [numbered list].<br>Please confirm the date you received this request and tell me your decision within six weeks.</p></blockquote><h2>6、16、20 星期點計？用真日期睇一次</h2><p>三個限期都係由 council 收到申請嗰日開始計，唔好加埋一齊。假設 2027 年 1 月 18 日（星期一）收到：</p><table><thead><tr><th>限期</th><th>日期</th><th>你應該收到</th></tr></thead><tbody><tr><td><a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/5\">6 個星期</a></td><td>2027 年 3 月 1 日</td><td>做唔做評估嘅決定</td></tr><tr><td><a href=\"https://www.gov.uk/children-with-special-educational-needs/extra-SEN-help\">16 個星期</a></td><td>2027 年 5 月 10 日</td><td>出唔出計劃嘅決定</td></tr><tr><td><a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/13\">20 個星期</a></td><td>2027 年 6 月 7 日</td><td>最終計劃（如果有）</td></tr></tbody></table><p>將 6、16、20 加埋就會計到 11 月，足足錯咗五個月。</p><p>如果會出計劃，你會先收到草稿，有<a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/13\">最少 15 日畀意見</a>，亦可以提出想入邊間學校。呢 15 日係連埋週末計，收到草稿嗰日已經係第一日。見到「access to support as needed」（有需要時提供支援）呢類含糊字眼，就要求寫清楚邊個做、做咩、幾密。</p><p>法例有少數例外，例如 <a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/5\">council 要向學校攞意見，但學校連續停課最少四個星期</a>。對方話有例外嘅話，請佢用文字講明係邊一項。</p><h2>Council 拒絕點算？</h2><ol><li>睇清楚信上嘅原因、限期同調解聯絡方法。</li><li>搵當地免費嘅 SEND 資訊同支援服務（好多地方叫 SENDIASS）。可以喺<a href=\"https://councilfordisabledchildren.org.uk/about-us-0/networks/information-advice-and-support-services-network\">呢個網絡搵你嗰區嘅服務</a>。</li><li>由發出決定起計，<a href=\"https://www.legislation.gov.uk/uksi/2014/1530/regulation/33\">兩個月內聯絡調解顧問</a>。你可以唔參加調解，但係<a href=\"https://www.gov.uk/appeal-ehc-plan-decision/before-you-appeal\">上訴一樣要有張調解證書</a>。</li><li>向 SEND Tribunal（特殊教育需要審裁處）上訴。審裁處要喺<a href=\"https://www.gov.uk/appeal-ehc-plan-decision/appeal-as-a-parent\">決定信日期起計兩個月內，或者調解證書日期起計一個月內收到，以較遲嗰個為準</a>。</li></ol><p>例如決定信日期係 2027 年 3 月 1 日，證書係 4 月 20 日，兩個限期就係 5 月 1 日同 5 月 20 日，你可以用 5 月 20 日嗰個。如果 council 連評估都拒絕做，要用 SEND35A 表格，唔可以網上上訴。</p><p>同 council 通過電話、傾得好好，都唔會令限期停低。</p><h2>例子（虛構）：Ava 嘅申請</h2><p>Ava 八歲，一對一讀書冇問題，但係全班一次過聽四個指示，佢就會呆咗。學校用圖卡幫咗兩個學期。爸爸媽媽交咗八頁紙：支援檢討紀錄、有圖卡同冇圖卡嘅功課各一份、兩個星期日記，仲有 Ava 自己講嘅一句：「I forget and then I feel sick.」（我唔記得咗，跟住就想嘔。）</p><p>Council 1 月 18 日收到。佢哋將 3 月 1 日、5 月 10 日同 6 月 7 日寫入行事曆，亦請學校繼續用圖卡。申請評估唔係停止現有支援嘅理由。</p><h2>寄出之前核對清單</h2><ol class=\"checklist\"><li>我寄去嘅係自己住嗰區嘅 council。</li><li>封信有寫明「EHC needs assessment」。</li><li>我講咗試過咩，同埋仲有咩未解決。</li><li>證據有編號同日期。</li><li>我留咗副本，亦要求對方確認收件日期。</li></ol>",
+      "faqs": [
+        {
+          "q": "冇診斷，可唔可以攞 EHC plan？",
+          "a": "可以。重點係小朋友有咩需要、可能要咩支援。診斷可以幫手解釋，但唔保證有計劃。"
+        },
+        {
+          "q": "學校可唔可以唔准我申請？",
+          "a": "唔可以。就算學校唔同意，家長都可以直接申請。不過最好同 SENCO 講聲，因為 council 會向學校攞資料。"
+        },
+        {
+          "q": "過咗 16 歲由邊個申請？",
+          "a": "過咗義務教育年齡，青年人可以自己申請，直到 25 歲。如果佢自己做唔到決定，通常可以由家長或者照顧者代辦。"
+        },
+        {
+          "q": "EHC plan 係咪會取消？",
+          "a": "而家唔會。政府喺 2026 年 2 月提出大改革，但係新制度預計最早 2029 年 9 月先實施，亦講明現有計劃嘅支援最少到 2030 年 9 月先會有改變。喺嗰之前，照用而家嘅規則。",
+          "a_html": "而家唔會。政府喺 2026 年 2 月提出大改革，但係<a href=\"https://commonslibrary.parliament.uk/research-briefings/cbp-10550/\">新制度預計最早 2029 年 9 月先實施</a>，亦講明現有計劃嘅支援最少到 2030 年 9 月先會有改變。喺嗰之前，照用而家嘅規則。"
+        },
+        {
+          "q": "有 EHC plan 係咪自動有考試加時？",
+          "a": "考試調適有自己嘅程序同限期，可以睇GCSE 加時同考試調適。",
+          "a_html": "考試調適有自己嘅程序同限期，可以睇<a href=\"/education/zh/topics/school-and-family/gcse-exam-access-arrangements/\">GCSE 加時同考試調適</a>。"
+        },
+        {
+          "q": "蘇格蘭、威爾斯同北愛爾蘭係咪一樣？",
+          "a": "唔係，三個地區各有制度同名稱。GOV.UK 有連結去三地嘅資料。",
+          "a_html": "唔係，三個地區各有制度同名稱。GOV.UK 有<a href=\"https://www.gov.uk/appeal-ehc-plan-decision\">連結去三地嘅資料</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/school-send-support-first-meeting/",
+          "label": "小朋友返學需要額外支援？第一次同 SENCO 開會點準備"
+        },
+        {
+          "path": "topics/school-and-family/school-educational-record-request-uk/",
+          "label": "點樣攞小朋友嘅學校紀錄？英國四地申請方法"
+        },
+        {
+          "path": "topics/school-and-family/school-allergy-healthcare-plan/",
+          "label": "小朋友有食物過敏：開學前同學校要傾清楚嘅安全安排"
+        },
+        {
+          "path": "topics/school-and-family/gcse-exam-access-arrangements/",
+          "label": "GCSE 加時同考試調適：點樣申請？"
+        }
+      ]
+    }
+  }
+}

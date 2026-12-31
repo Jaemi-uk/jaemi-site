@@ -1,0 +1,173 @@
+{
+  "id": "scaffold-inspection-competent-person",
+  "category": "work-cards",
+  "slug": "scaffold-inspection-competent-person",
+  "intent": "Scaffold inspection: who can do it and how often?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Asked to sign off a scaffold? See who counts as competent, when the 7-day clock resets, what the report must say and which CISRS course fits you.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "scaffold-inspection-comp-s1",
+      "title": "Scaffolds",
+      "url": "https://www.hse.gov.uk/construction/safetytopics/scaffoldinginfo.htm",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "scaffold-inspection-comp-s2",
+      "title": "Scaffolding",
+      "url": "https://www.hse.gov.uk/construction/faq-scaffold.htm",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "scaffold-inspection-comp-s3",
+      "title": "The Work at Height Regulations 2005, regulation 12",
+      "url": "https://www.legislation.gov.uk/uksi/2005/735/regulation/12",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "scaffold-inspection-comp-s4",
+      "title": "The Work at Height Regulations 2005, Schedule 7",
+      "url": "https://www.legislation.gov.uk/uksi/2005/735/schedule/7",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "scaffold-inspection-comp-s5",
+      "title": "Basic Scaffold Inspection",
+      "url": "https://cisrs.org.uk/training/cisrs-cards/basic-scaffold-inspection.html",
+      "authority": "CISRS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "scaffold-inspection-comp-s6",
+      "title": "Advanced Scaffold Inspection",
+      "url": "https://cisrs.org.uk/training/cisrs-cards/advanced-scaffold-inspection.html",
+      "authority": "CISRS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "scaffold-inspection-comp-s7",
+      "title": "The Work at Height Regulations (Northern Ireland) 2005, regulation 12",
+      "url": "https://www.legislation.gov.uk/nisr/2005/279/regulation/12",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Scaffold inspection: who can do it and how often?",
+      "description": "Asked to sign off a scaffold? See who counts as competent, when the 7-day clock resets, what the report must say and which CISRS course fits you.",
+      "h1": "Scaffold inspection: who can do it and how often?",
+      "lead": "A scaffold must be inspected by a competent person, meaning someone with the right knowledge, training and experience for that type of scaffold. It's checked before first use, then at least every seven days, and again after anything that could make it unsafe, like high winds. You don't have to be a scaffolder, but a job title alone isn't enough.",
+      "body_html": "<h2>Who can inspect a scaffold?</h2><p><a href=\"https://www.hse.gov.uk/construction/safetytopics/scaffoldinginfo.htm\">HSE says</a> the person's knowledge, training and experience must suit the type and complexity of the scaffold. A site manager who's been on a scaffold inspection course could be competent for a basic one.</p><table><thead><tr><th>Who's being asked</th><th>Could they sign?</th></tr></thead><tbody><tr><td>Site manager with an inspection course and site experience</td><td>Possibly, for a basic scaffold</td></tr><tr><td>The same manager, for a complex or specially designed scaffold</td><td>Not on basic training alone</td></tr><tr><td>Someone trained by a supplier to inspect one scaffold system</td><td>For that system, if their experience fits</td></tr><tr><td>Supervisor with only general safety training</td><td>No</td></tr><tr><td>Anyone \"just covering\" for the usual inspector</td><td>Only if they're competent themselves</td></tr></tbody></table><p>It's up to the scaffold's users or hirers to make sure inspections happen. Paying a scaffolding firm to put it up doesn't change that.</p><h2>How often does a scaffold need inspecting?</h2><ol><li>After it's installed, before anyone uses it.</li><li>No more than seven days after the last inspection.</li><li>After anything likely to affect its safety, such as high winds.</li><li><a href=\"https://www.hse.gov.uk/construction/faq-scaffold.htm\">Always after it's been modified</a>.</li></ol><p>Your risk assessment might call for more frequent checks. The law's seven-day rule covers <a href=\"https://www.legislation.gov.uk/uksi/2005/735/regulation/12\">construction platforms someone could fall 2 metres or more from</a>. That doesn't let lower ones off: if safety depends on how something was put together, it needs inspecting before use too.</p><p>Example (fictional): Jay looks after a site with one basic scaffold.</p><table><thead><tr><th>Date</th><th>What happens</th><th>Next inspection due</th></tr></thead><tbody><tr><td>Mon 1 March 2027</td><td>Routine inspection passes</td><td>By Mon 8 March</td></tr><tr><td>Thu 4 March</td><td>Gales overnight. Jay stops access until it's inspected again</td><td>Before anyone goes back up</td></tr><tr><td>Fri 5 March</td><td>Inspected and passed</td><td>By Fri 12 March</td></tr></tbody></table><p>The Monday report was only three days old, but it was no use after the storm.</p><h2>What must a scaffold inspection report include?</h2><p>The <a href=\"https://www.legislation.gov.uk/uksi/2005/735/schedule/7\">report has to cover</a>:</p><ol class=\"checklist\"><li>Name and address of the person it was done for</li><li>Where the scaffold is</li><li>A description of it</li><li>Date and time of the inspection</li><li>Anything that could put someone at risk</li><li>What was done about it</li><li>Any further action needed</li><li>Name and position of the person making the report</li></ol><p>Write down faults even if they were fixed on the spot. HSE wants them noted because they show up problems that keep coming back.</p><p>The inspector has to <a href=\"https://www.legislation.gov.uk/uksi/2005/735/regulation/12\">write the report before the end of that working period</a> and hand over a copy within 24 hours. It stays on site until the construction work is finished, then in an office for another three months.</p><h2>Is a green scaffold tag enough?</h2><p>No. <a href=\"https://www.hse.gov.uk/construction/faq-scaffold.htm\">Tags aren't a legal requirement</a>. They're a handy way to show people a scaffold's been checked, but the inspection and the report are what the law asks for. If a tag looks fine and nobody can find the report, ask before you climb.</p><h2>Which scaffold inspection course do you need?</h2><p>CISRS runs the scaffolding industry's card scheme. Its two inspection courses aren't for complete beginners.</p><table><thead><tr><th>Course</th><th>Length</th><th>Who can get on it</th></tr></thead><tbody><tr><td><a href=\"https://cisrs.org.uk/training/cisrs-cards/basic-scaffold-inspection.html\">Basic Scaffold Inspection</a></td><td>3 days</td><td>CISRS scaffolders, or people whose employer confirms at least two years' awareness and experience of scaffolding</td></tr><tr><td><a href=\"https://cisrs.org.uk/training/cisrs-cards/advanced-scaffold-inspection.html\">Advanced Scaffold Inspection</a></td><td>2 days</td><td>People with extensive experience who've had the Basic card for two years, plus Advanced card holders and scaffolders who've had their card for two years</td></tr></tbody></table><p>For the CISRS card you'll also need a CITB health, safety and environment test from the past two years, unless you're exempt. It's the one we explain in our <a href=\"/education/topics/work-cards/cscs-card-hse-test/\">CSCS card and test guide</a>.</p><p>If you're looking at a course from another provider, ask what scaffold types the course covers and leaves out, whether there's a practical assessment, and what the certificate says you can inspect. Then get your employer to agree it fits your site.</p><p>If you're working from a mobile tower or a powered lift instead, you want <a href=\"/education/topics/work-cards/pasma-or-ipaf-access-training/\">PASMA or IPAF training</a>.</p><h2>What if your boss asks you to sign and you're not sure?</h2><p>Don't sign for a scaffold you can't judge. If the usual inspector's off, keep people off it once the inspection is due and get a competent replacement. You could send this:</p><blockquote><p>Hi [name], I can't sign the inspection for the scaffold at [location]. I haven't been trained or assessed as competent for this type. The last inspection was on [date], so the next is due by [date]. Can you arrange a competent inspector? I'll keep access closed from then until we have the report.</p></blockquote><p>Safety certificates often allow less than people think. It's the same with <a href=\"/education/topics/work-cards/asbestos-awareness-training-limits/\">asbestos awareness training</a>.</p>",
+      "faqs": [
+        {
+          "q": "Can a site manager inspect a scaffold?",
+          "a": "Yes, if they're competent for that scaffold. HSE gives a site manager who's done an inspection course as an example of someone who could inspect a basic structure."
+        },
+        {
+          "q": "Do you need a CISRS card to inspect scaffolding?",
+          "a": "Not by law. HSE says competence may have been assessed under CISRS, or come from a manufacturer's or supplier's training on a particular system. A client can still insist on the card."
+        },
+        {
+          "q": "Does a scaffold need inspecting if nobody used it this week?",
+          "a": "The rule is that a platform can't be used unless it's been inspected in the past seven days. If it's been standing idle, get it inspected before anyone goes back on."
+        },
+        {
+          "q": "Does an inspection course let me put up scaffolding?",
+          "a": "No. Putting up, changing and taking down scaffolding needs its own training, with a competent supervisor in charge."
+        },
+        {
+          "q": "Are the rules the same in Northern Ireland?",
+          "a": "The inspection rules match: seven days, a report the same working period and a copy within 24 hours. The difference is that they come from Northern Ireland's own regulations.",
+          "a_html": "The inspection rules match: <a href=\"https://www.legislation.gov.uk/nisr/2005/279/regulation/12\">seven days, a report the same working period and a copy within 24 hours</a>. The difference is that they come from Northern Ireland's own regulations."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/pasma-or-ipaf-access-training/",
+          "label": "PASMA or IPAF: which access training do you need?"
+        },
+        {
+          "path": "topics/work-cards/cscs-card-hse-test/",
+          "label": "CSCS card and the HS&E test, explained"
+        },
+        {
+          "path": "topics/work-cards/asbestos-awareness-training-limits/",
+          "label": "Asbestos awareness: what training allows you to do"
+        },
+        {
+          "path": "topics/work-cards/npors-construction-plant-operator-card/",
+          "label": "Which NPORS card do I need for a construction plant job?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "棚架檢查：邊個可以做？幾耐查一次？",
+      "description": "主管叫你簽棚架檢查報告？先睇邊個先算勝任人員、七日點樣計、報告要寫啲乜，同埋 CISRS 基本同進階檢查課程要咩經驗先讀得。",
+      "h1": "棚架檢查：邊個可以做？幾耐查一次？",
+      "lead": "棚架一定要由勝任人員（competent person）檢查，即係對嗰類棚架有足夠知識、訓練同經驗嘅人。首次使用之前要查，之後最多每七日查一次，遇到大風等可能影響安全嘅情況又要再查。唔一定要係搭棚師傅，但單憑職銜並唔夠。",
+      "body_html": "<h2>邊個可以檢查棚架？</h2><p><a href=\"https://www.hse.gov.uk/construction/safetytopics/scaffoldinginfo.htm\">英國職安局 HSE 話</a>，檢查嘅人要有同棚架種類、複雜程度相稱嘅知識、訓練同經驗。地盤經理讀過棚架檢查課程，有機會勝任檢查基本棚架。</p><table><thead><tr><th>叫邊個簽</th><th>簽唔簽得？</th></tr></thead><tbody><tr><td>讀過檢查課程、有地盤經驗嘅地盤經理</td><td>基本棚架有機會可以</td></tr><tr><td>同一位經理，但係複雜或者特別設計嘅棚架</td><td>淨係得基本訓練就唔得</td></tr><tr><td>受過供應商訓練，識檢查某一個棚架系統</td><td>如果經驗夠，可以查嗰個系統</td></tr><tr><td>淨係讀過一般安全課程嘅主管</td><td>唔得</td></tr><tr><td>「頂住先」代替平時檢查員嘅人</td><td>自己本身都勝任先得</td></tr></tbody></table><p>確保有做檢查，係使用或者租用棚架嗰方嘅責任。畀錢請棚架公司搭，都唔會改變呢點。</p><h2>棚架幾耐要檢查一次？</h2><ol><li>搭好之後、未有人用之前。</li><li>同上次檢查最多相隔七日。</li><li>發生可能影響安全嘅事之後，例如大風。</li><li><a href=\"https://www.hse.gov.uk/construction/faq-scaffold.htm\">改動過之後一定要查</a>。</li></ol><p>風險評估可能會要求查得更密。法例嘅七日規定，係針對<a href=\"https://www.legislation.gov.uk/uksi/2005/735/regulation/12\">有機會由 2 米或以上跌落嚟嘅建築工作平台</a>。低過 2 米都唔係完全唔使理：只要安全取決於點樣裝嵌，用之前一樣要查。</p><p>例子（虛構）：Jay 負責一個有基本棚架嘅地盤。</p><table><thead><tr><th>日期</th><th>發生咩事</th><th>下次幾時要查</th></tr></thead><tbody><tr><td>2027 年 3 月 1 日（星期一）</td><td>例行檢查合格</td><td>3 月 8 日（星期一）或之前</td></tr><tr><td>3 月 4 日（星期四）</td><td>夜晚打大風，Jay 封咗個棚等再檢查</td><td>有人再上去之前</td></tr><tr><td>3 月 5 日（星期五）</td><td>檢查合格</td><td>3 月 12 日（星期五）或之前</td></tr></tbody></table><p>星期一份報告先得三日，但打完大風已經唔作準。</p><h2>檢查報告要寫啲乜？</h2><p><a href=\"https://www.legislation.gov.uk/uksi/2005/735/schedule/7\">報告要有齊以下資料</a>：</p><ol class=\"checklist\"><li>係幫邊個做檢查，佢嘅姓名同地址</li><li>棚架位置</li><li>棚架描述</li><li>檢查日期同時間</li><li>有咩問題可能令人有危險</li><li>已經點樣處理</li><li>仲要跟進啲乜</li><li>寫報告嘅人嘅姓名同職位</li></ol><p>就算即場整好咗，都要寫低個問題。HSE 要求記錄，因為咁先睇得出邊啲問題成日翻發。</p><p>檢查員要<a href=\"https://www.legislation.gov.uk/uksi/2005/735/regulation/12\">喺嗰個工作時段完結之前寫好報告</a>，24 小時內交副本。報告要留喺地盤直到工程完成，之後喺辦公室再留三個月。</p><h2>有綠色牌係咪就得？</h2><p>唔係。<a href=\"https://www.hse.gov.uk/construction/faq-scaffold.htm\">法例冇規定要掛牌</a>。掛牌係方便大家知道個棚查過，但法例要嘅係檢查同報告。如果塊牌冇問題，但冇人搵到份報告，上去之前就要問清楚。</p><h2>應該讀邊個棚架檢查課程？</h2><p>CISRS 係棚架業嘅發卡計劃，佢兩個檢查課程都唔係畀完全新手讀。</p><table><thead><tr><th>課程</th><th>日數</th><th>邊個可以讀</th></tr></thead><tbody><tr><td><a href=\"https://cisrs.org.uk/training/cisrs-cards/basic-scaffold-inspection.html\">Basic Scaffold Inspection（基本）</a></td><td>3 日</td><td>CISRS 搭棚師傅，或者由僱主證明最少有兩年棚架認識同經驗嘅人</td></tr><tr><td><a href=\"https://cisrs.org.uk/training/cisrs-cards/advanced-scaffold-inspection.html\">Advanced Scaffold Inspection（進階）</a></td><td>2 日</td><td>經驗豐富、持有基本檢查卡滿兩年嘅人，另外進階卡持有人同持卡滿兩年嘅搭棚師傅都得</td></tr></tbody></table><p>想攞 CISRS 卡，仲要有兩年內嘅 CITB 健康、安全及環境考試合格成績，獲豁免就唔使。考試內容可以睇<a href=\"/education/zh/topics/work-cards/cscs-card-hse-test/\">CSCS 卡同考試指南</a>。</p><p>想讀其他機構嘅課程，報名前問清楚包邊類棚架、唔包邊類、有冇實操評核，張證書又寫明你可以查啲乜。之後再同僱主確認啱唔啱你個地盤用。</p><p>如果你用嘅係流動棚塔或者電動升降台，就應該睇<a href=\"/education/zh/topics/work-cards/pasma-or-ipaf-access-training/\">PASMA 定 IPAF 訓練</a>。</p><h2>老闆叫你簽，但你冇把握點算？</h2><p>判斷唔到就唔好簽。平時嗰位檢查員放假，到咗檢查期限就要封住個棚，搵另一位勝任嘅人。可以傳呢段英文，講明你未受過相關訓練，請對方安排檢查員：</p><blockquote><p>Hi [name], I can't sign the inspection for the scaffold at [location]. I haven't been trained or assessed as competent for this type. The last inspection was on [date], so the next is due by [date]. Can you arrange a competent inspector? I'll keep access closed from then until we have the report.</p></blockquote><p>安全證書容許你做嘅嘢，好多時少過大家想像，<a href=\"/education/zh/topics/work-cards/asbestos-awareness-training-limits/\">石棉認知訓練</a>都係一樣道理。</p>",
+      "faqs": [
+        {
+          "q": "地盤經理可唔可以檢查棚架？",
+          "a": "可以，前提係佢勝任檢查嗰個棚。HSE 舉嘅例子，就係讀過檢查課程嘅地盤經理，可能勝任檢查基本棚架。"
+        },
+        {
+          "q": "檢查棚架係咪一定要有 CISRS 卡？",
+          "a": "法例冇咁規定。HSE 話，能力可以經 CISRS 評核，亦可以係製造商或者供應商就某個系統提供嘅訓練。不過客戶可以自己要求要有卡。"
+        },
+        {
+          "q": "今個星期冇人用過個棚，使唔使查？",
+          "a": "規定係七日內冇檢查過就唔可以用。如果個棚閒置咗，有人再上去之前就要查。"
+        },
+        {
+          "q": "讀完檢查課程可唔可以搭棚？",
+          "a": "唔可以。搭棚、改棚同拆棚要另外受訓，仲要由勝任嘅主管指揮。"
+        },
+        {
+          "q": "北愛爾蘭嘅規定係咪一樣？",
+          "a": "檢查規定一樣：七日一次、同一工作時段內寫好報告、24 小時內交副本。分別係用北愛爾蘭自己嘅規例。",
+          "a_html": "檢查規定一樣：<a href=\"https://www.legislation.gov.uk/nisr/2005/279/regulation/12\">七日一次、同一工作時段內寫好報告、24 小時內交副本</a>。分別係用北愛爾蘭自己嘅規例。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/pasma-or-ipaf-access-training/",
+          "label": "PASMA 定 IPAF？高空工作訓練點揀"
+        },
+        {
+          "path": "topics/work-cards/cscs-card-hse-test/",
+          "label": "CSCS 地盤卡同 HS&E 考試全攻略"
+        },
+        {
+          "path": "topics/work-cards/asbestos-awareness-training-limits/",
+          "label": "石棉認知訓練：有證書可以做啲乜？"
+        },
+        {
+          "path": "topics/work-cards/npors-construction-plant-operator-card/",
+          "label": "NPORS 紅卡定藍卡？地盤機械操作員考證前先做呢幾步"
+        }
+      ]
+    }
+  }
+}

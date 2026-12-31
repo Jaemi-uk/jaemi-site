@@ -1,0 +1,205 @@
+{
+  "id": "school-safeguarding-concern-reporting",
+  "category": "school-and-family",
+  "slug": "school-safeguarding-concern-reporting",
+  "intent": "Worried a child is being harmed? How to report it",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Who to call if you think a child is being abused or neglected, at school or at home, what to say, what to write down and what happens after you report.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "school-safeguarding-conc-s1",
+      "title": "Report child abuse to a local council",
+      "url": "https://www.gov.uk/report-child-abuse-to-local-council",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s2",
+      "title": "Contacting Childline",
+      "url": "https://www.childline.org.uk/get-support/contacting-childline/",
+      "authority": "Childline",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s3",
+      "title": "NSPCC Helpline",
+      "url": "https://www.nspcc.org.uk/about-us/our-services/nspcc-helpline/",
+      "authority": "NSPCC",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s4",
+      "title": "Report child abuse",
+      "url": "https://www.gov.uk/report-child-abuse",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s5",
+      "title": "Keeping children safe in education 2026: part one – overview for all staff",
+      "url": "https://www.gov.uk/government/publications/keeping-children-safe-in-education--2/part-one-overview-for-all-staff",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s6",
+      "title": "Keeping children safe in education",
+      "url": "https://www.gov.uk/government/publications/keeping-children-safe-in-education--2",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s7",
+      "title": "Complain about a school",
+      "url": "https://www.gov.uk/complain-about-school",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s8",
+      "title": "Using after-school clubs, tuition and community activities",
+      "url": "https://www.gov.uk/government/publications/guidance-for-parents-and-carers-on-safeguarding-children-in-out-of-school-settings/using-after-school-clubs-tuition-and-community-activities",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s9",
+      "title": "What to do if a child reveals abuse",
+      "url": "https://www.nspcc.org.uk/keeping-children-safe/reporting-abuse/what-to-do-child-reveals-abuse/",
+      "authority": "NSPCC",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s10",
+      "title": "Report suspected abuse, neglect or harm of a child or young person",
+      "url": "https://www.gov.wales/report-suspected-abuse-neglect-or-harm-child-or-young-person",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s11",
+      "title": "Child protection: report a concern and support",
+      "url": "https://www.mygov.scot/report-child-protection-concern",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-safeguarding-conc-s12",
+      "title": "Reporting child abuse and neglect",
+      "url": "https://www.nidirect.gov.uk/articles/reporting-child-abuse-and-neglect",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Worried a child is being harmed? How to report it",
+      "description": "Who to call if you think a child is being abused or neglected, at school or at home, what to say, what to write down and what happens after you report.",
+      "h1": "Worried a child is being harmed? How to report it",
+      "lead": "If a child is in immediate danger, call 999. If not, contact the children's social care team at the council where the child lives, and tell the school's safeguarding lead if it involves school. You don't need proof, you don't need the school's permission, and you can choose not to give your name.",
+      "body_html": "<h2>Who should I call?</h2><table><thead><tr><th>What's happening</th><th>Who to contact</th></tr></thead><tbody><tr><td>A child is in danger right now</td><td>999</td></tr><tr><td>You suspect abuse or neglect, but it isn't an emergency</td><td><a href=\"https://www.gov.uk/report-child-abuse-to-local-council\">Children's social care at the child's council</a> (England postcode search)</td></tr><tr><td>It involves school, or school may have seen signs</td><td>The school's safeguarding lead, as well as the council if you suspect abuse</td></tr><tr><td>A crime may have happened, but it isn't an emergency</td><td>Police on 101</td></tr><tr><td>It happened in a school, and you want to talk it through first</td><td>NSPCC Report Abuse in Education, 0800 136 663</td></tr><tr><td>You're an adult who isn't sure what to do</td><td>NSPCC Helpline, 0808 800 5000</td></tr><tr><td>You're under 18 and want to talk</td><td><a href=\"https://www.childline.org.uk/get-support/contacting-childline/\">Childline</a>, 0800 1111, free, day and night</td></tr></tbody></table><p>The NSPCC Helpline's phone line is open <a href=\"https://www.nspcc.org.uk/about-us/our-services/nspcc-helpline/\">10am to 4pm, Monday to Friday</a>. Outside those hours, don't wait for it if you're worried now. Use the council or the police. Calls to <a href=\"https://www.gov.uk/report-child-abuse\">999 and 101 are free</a>.</p><p>Don't know where the child lives? Contact your own council's team, the NSPCC or the police, and tell them what you do know.</p><h2>Do I need proof before I report?</h2><p>No. GOV.UK says <a href=\"https://www.gov.uk/report-child-abuse\">it's OK to report a suspicion</a>. Working out what happened is the professionals' job. Abuse can be physical, sexual or emotional, and neglect counts too.</p><p>You'll be asked for your details, but you can choose not to share them.</p><h2>How do I report a concern to a school in England?</h2><p>Every school has a designated safeguarding lead (DSL) and usually a deputy. Look for \"safeguarding\" or \"child protection\" on the school website, or ring the office and ask for that person by role.</p><p>School staff are told to <a href=\"https://www.gov.uk/government/publications/keeping-children-safe-in-education--2/part-one-overview-for-all-staff\">pass on concerns without delay</a>. If your worry is about a member of staff, ask for the headteacher, who has to <a href=\"https://www.gov.uk/government/publications/keeping-children-safe-in-education--2\">decide whether the council's officer for these allegations needs to be told</a>. If it's about the headteacher, contact the chair of governors, or the owner at a private school. You can go straight to the council in either case, and do that if you don't trust the response.</p><p>This isn't the same as a <a href=\"https://www.gov.uk/complain-about-school\">school complaint</a>. Nobody can make you finish a complaints process before you report a child at risk. If it's between pupils and you're not sure how serious it is, our guide on <a href=\"/education/topics/school-and-family/school-bullying-report-action-plan/\">what to do about bullying</a> covers the everyday side, but harm or threats still belong here.</p><p>For a club, coach or private tutor in England, you can also ask your council for the <a href=\"https://www.gov.uk/government/publications/guidance-for-parents-and-carers-on-safeguarding-children-in-out-of-school-settings/using-after-school-clubs-tuition-and-community-activities\">local authority designated officer</a>, who deals with allegations against people working with children.</p><h2>What should I say if a child tells me something?</h2><p>The NSPCC's advice on <a href=\"https://www.nspcc.org.uk/keeping-children-safe/reporting-abuse/what-to-do-child-reveals-abuse/\">what to do if a child reveals abuse</a> comes down to a few things: listen, stay calm, tell them it isn't their fault, and explain what you'll do next.</p><table><thead><tr><th>Say this</th><th>Not this</th></tr></thead><tbody><tr><td>\"I'm glad you told me.\"</td><td>\"Are you sure?\"</td></tr><tr><td>\"It isn't your fault.\"</td><td>\"Why didn't you say before?\"</td></tr><tr><td>\"Tell me what happened, if you want to.\"</td><td>\"Was it Mr Smith? Did he hit you?\"</td></tr><tr><td>\"I need to tell someone whose job is to help.\"</td><td>\"I promise I won't tell anyone.\"</td></tr></tbody></table><p>Don't make the child repeat it to several relatives, and don't confront the person they've named. That could make things worse for the child.</p><h2>What to write down and what to say</h2><ol><li>Write the date, time and place, and who was there.</li><li>Put down the child's own words as closely as you can remember.</li><li>Note what you saw yourself. Keep guesses separate and label them as guesses.</li><li>Make the call. Don't hold it up to perfect your notes.</li><li>Write down who you spoke to, when, and what they said would happen.</li></ol><blockquote><p>I'm worried about a child's safety. On [date] I saw [what you saw]. The child told me, \"[their words]\". I'm most worried about [what could happen next, and when]. The child's name is [name], and they go to [school]. What should I do now, and who do I call if things change?</p></blockquote><p>Say clearly if there's a time problem, for example \"she's due to be collected by him at 3.30 today\".</p><p>Don't photograph intimate injuries, and don't copy or forward sexual images of a child, even as evidence. Ask the police what to do with the device. Keep it all out of parent chat groups.</p><p><strong>Example (fictional):</strong> Priya's son says a helper at an after-school club told him to \"keep a secret\", and now he won't go. She thanks him, doesn't guess what the secret is, and writes down his words at 5.40pm. She rings the council's children's team that evening, keeps him home from the club, and tells the school's safeguarding lead first thing next morning. She doesn't message other parents.</p><h2>What happens after I report?</h2><p>The person who takes your call decides what to do. They might <a href=\"https://www.gov.uk/report-child-abuse\">gather more information, ask a social worker to look into it, or contact the police</a>.</p><p>You'll be told what happens next, but not anything confidential. So silence doesn't always mean nothing's being done. If something new happens, call again. If the danger becomes immediate, it's 999.</p><h2>Reporting in Wales, Scotland and Northern Ireland</h2><p>999 for immediate danger is the same everywhere. For everything else:</p><ul><li>Wales: contact <a href=\"https://www.gov.wales/report-suspected-abuse-neglect-or-harm-child-or-young-person\">local social services</a>, found through your safeguarding board, or call 101.</li><li>Scotland: contact the <a href=\"https://www.mygov.scot/report-child-protection-concern\">child's local council</a> or call 101.</li><li>Northern Ireland: contact the <a href=\"https://www.nidirect.gov.uk/articles/reporting-child-abuse-and-neglect\">Gateway Services team</a> for the Health and Social Care Trust where the child lives.</li></ul>",
+      "faqs": [
+        {
+          "q": "What if I'm wrong?",
+          "a": "You're sharing a worry, not accusing anyone in court. Stick to what you saw and heard, and let trained people check it."
+        },
+        {
+          "q": "Will the family find out it was me?",
+          "a": "You can report without giving your name. If you do give it, ask the person taking the call how it will be used before you go into detail."
+        },
+        {
+          "q": "Should I tell the parents first?",
+          "a": "Not if they might be involved, or if telling them could put the child at more risk. Ask the council or NSPCC first."
+        },
+        {
+          "q": "The school says it's dealing with it. Can I still call the council?",
+          "a": "Yes. If you still think a child is at risk, call. You don't need the school to agree."
+        },
+        {
+          "q": "What if the problem is online?",
+          "a": "The same routes apply. Use 999 if a child is in danger now, for example about to meet someone. Save account names and times, but don't share sexual images. Once your child is safe, you can tighten things up with our screen time and app limits guide, and agree how you'll reach each other during the school day.",
+          "a_html": "The same routes apply. Use 999 if a child is in danger now, for example about to meet someone. Save account names and times, but don't share sexual images. Once your child is safe, you can tighten things up with our <a href=\"/education/topics/ai-and-tech/child-screen-time-family-device-plan/\">screen time and app limits guide</a>, and agree <a href=\"/education/topics/school-and-family/school-mobile-phone-policy-emergency-contact/\">how you'll reach each other during the school day</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/school-bullying-report-action-plan/",
+          "label": "My child is being bullied at school: what to do"
+        },
+        {
+          "path": "topics/school-and-family/school-mobile-phone-policy-emergency-contact/",
+          "label": "School phone bans: how to reach your child"
+        },
+        {
+          "path": "topics/ai-and-tech/child-screen-time-family-device-plan/",
+          "label": "How to set screen time limits on a child's phone"
+        }
+      ]
+    },
+    "zh": {
+      "title": "懷疑小朋友被虐待或者疏忽照顧？點樣舉報",
+      "description": "懷疑小朋友喺學校或者屋企受傷害，應該打去邊度、點開口、要記低啲咩？列出英國四地嘅舉報途徑同電話，仲有小朋友主動講出嚟時你可以點回應。",
+      "h1": "懷疑小朋友被虐待或者疏忽照顧？點樣舉報",
+      "lead": "小朋友有即時危險，打 999。唔係緊急嘅話，聯絡小朋友住嗰區市議會 council 嘅兒童社會服務組（children's social care）；同學校有關，就同時通知學校嘅兒童保障負責人。你唔使有證據，唔使學校批准，亦可以唔講自己個名。",
+      "body_html": "<h2>應該打去邊度？</h2><table><thead><tr><th>情況</th><th>搵邊個</th></tr></thead><tbody><tr><td>小朋友而家有危險</td><td>999</td></tr><tr><td>懷疑虐待或者疏忽照顧，但唔緊急</td><td><a href=\"https://www.gov.uk/report-child-abuse-to-local-council\">小朋友所屬 council 嘅兒童社會服務組</a>（英格蘭用郵區搵）</td></tr><tr><td>同學校有關，或者學校可能見到跡象</td><td>學校嘅兒童保障負責人；懷疑虐待就同時搵 council</td></tr><tr><td>可能涉及罪案，但唔緊急</td><td>警察 101</td></tr><tr><td>事件喺學校發生，想先搵人傾吓</td><td>NSPCC Report Abuse in Education，0800 136 663</td></tr><tr><td>你係成年人，唔肯定點做</td><td>NSPCC Helpline，0808 800 5000</td></tr><tr><td>你未滿 18 歲，想搵人傾</td><td><a href=\"https://www.childline.org.uk/get-support/contacting-childline/\">Childline</a>，0800 1111，免費，日夜都有人聽</td></tr></tbody></table><p>NSPCC Helpline 嘅電話服務係<a href=\"https://www.nspcc.org.uk/about-us/our-services/nspcc-helpline/\">星期一至五，朝早 10 點到下晝 4 點</a>。其他時間如果你而家就擔心，唔好等佢開，直接搵 council 或者警察。<a href=\"https://www.gov.uk/report-child-abuse\">999 同 101 都係免費</a>。</p><p>唔知小朋友住邊？搵你自己嗰區 council 嘅兒童組、NSPCC 或者警察，將你知道嘅講畀佢哋聽。</p><h2>舉報之前使唔使有證據？</h2><p>唔使。GOV.UK 講明<a href=\"https://www.gov.uk/report-child-abuse\">有懷疑就可以舉報</a>。查清發生咩事係專業人員嘅工作。虐待可以係身體、性或者情緒上嘅，疏忽照顧都計。</p><p>對方會問你嘅資料，但你可以選擇唔講。</p><h2>喺英格蘭點樣同學校舉報？</h2><p>每間學校都有一位兒童保障負責人（designated safeguarding lead，簡稱 DSL），通常仲有副手。喺學校網站搵 \"safeguarding\" 或者 \"child protection\"，或者打去校務處，話要搵呢個職位嘅人。</p><p>學校職員收到嘅指示係<a href=\"https://www.gov.uk/government/publications/keeping-children-safe-in-education--2/part-one-overview-for-all-staff\">有疑慮就要即刻上報</a>。如果你擔心嘅係職員，就搵校長，校長要<a href=\"https://www.gov.uk/government/publications/keeping-children-safe-in-education--2\">決定使唔使通知 council 專責處理呢類指控嘅人員</a>。如果係校長本人，就搵校董會主席（chair of governors），私立學校就搵校主。兩種情況你都可以直接搵 council；信唔過學校嘅處理，就更加應該咁做。</p><p>呢樣同<a href=\"https://www.gov.uk/complain-about-school\">投訴學校</a>係兩回事。冇人可以要你行完投訴程序先舉報小朋友有危險。如果係同學之間嘅事，又唔肯定有幾嚴重，可以睇<a href=\"/education/zh/topics/school-and-family/school-bullying-report-action-plan/\">小朋友喺學校被欺凌點算</a>；但涉及傷害或者恐嚇，就要用返呢度嘅途徑。</p><p>如果係英格蘭嘅興趣班、教練或者私人補習老師，你亦可以叫 council 幫你搵 <a href=\"https://www.gov.uk/government/publications/guidance-for-parents-and-carers-on-safeguarding-children-in-out-of-school-settings/using-after-school-clubs-tuition-and-community-activities\">local authority designated officer</a>，即係專責處理兒童工作者指控嘅人員。</p><h2>小朋友同我講咗，應該點回應？</h2><p>NSPCC 講<a href=\"https://www.nspcc.org.uk/keeping-children-safe/reporting-abuse/what-to-do-child-reveals-abuse/\">小朋友透露受虐時點做</a>，重點好簡單：專心聽、保持冷靜、話佢知唔係佢嘅錯，再解釋你下一步會做咩。</p><table><thead><tr><th>可以咁講</th><th>唔好咁講</th></tr></thead><tbody><tr><td>「多謝你肯話我知。」</td><td>「你肯定係咁？」</td></tr><tr><td>「唔係你嘅錯。」</td><td>「點解你唔早啲講？」</td></tr><tr><td>「如果你想講，可以話我知發生咩事。」</td><td>「係咪 Smith 老師？佢係咪打你？」</td></tr><tr><td>「我要話畀一個專門幫手嘅人知。」</td><td>「我應承你唔會同人講。」</td></tr></tbody></table><p>唔好要小朋友向幾個親戚重複講，亦唔好走去同佢講出嚟嗰個人對質，咁樣可能會令小朋友處境更差。</p><h2>要記低啲咩，打電話點講？</h2><ol><li>寫低日期、時間、地點，同埋有邊個在場。</li><li>盡量用返小朋友原本嘅講法。</li><li>寫低你親眼見到嘅嘢。估嘅部分要分開，寫明係估。</li><li>打電話。唔好為咗執靚啲筆記而拖住。</li><li>記低你同邊個講過、幾時講，同埋佢話之後會點。</li></ol><p>電話入面可以照住下面讀：講你擔心咩、幾時見到咩、小朋友點講、最怕跟住會發生咩事。</p><blockquote><p>I'm worried about a child's safety. On [date] I saw [what you saw]. The child told me, \"[their words]\". I'm most worried about [what could happen next, and when]. The child's name is [name], and they go to [school]. What should I do now, and who do I call if things change?</p></blockquote><p>如果時間緊迫，要講明，例如 \"she's due to be collected by him at 3.30 today\"（佢今日 3 點半就會畀嗰個人接走）。</p><p>唔好影私密部位嘅傷，亦唔好複製或者轉發小朋友嘅性影像，就算係當證據都唔得，問警察部手機應該點處理。所有嘢都唔好擺上家長群組。</p><p><strong>例子（虛構）：</strong> Priya 個仔話，課外活動有個幫手叫佢「守住個秘密」，而家佢唔肯再去。Priya 多謝佢肯講，冇亂估個秘密係咩，下晝 5 點 40 分寫低佢嘅原話。當晚佢打去 council 嘅兒童組，冇再畀個仔去嗰個活動，第二朝一早就通知學校嘅兒童保障負責人。佢冇發訊息畀其他家長。</p><h2>舉報之後會點？</h2><p>接電話嘅人會決定下一步，可能會<a href=\"https://www.gov.uk/report-child-abuse\">再了解多啲、搵社工跟進，或者聯絡警察</a>。</p><p>佢哋會話你知跟住會點，但唔會透露保密資料，所以冇消息唔一定代表冇人做嘢。有新情況就再打。變成即時危險就打 999。</p><h2>威爾斯、蘇格蘭同北愛爾蘭點舉報？</h2><p>即時危險，四地一樣打 999。其他情況：</p><ul><li>威爾斯：透過當地 safeguarding board 搵<a href=\"https://www.gov.wales/report-suspected-abuse-neglect-or-harm-child-or-young-person\">地方社會服務</a>，或者打 101。</li><li>蘇格蘭：聯絡<a href=\"https://www.mygov.scot/report-child-protection-concern\">小朋友所屬嘅 council</a>，或者打 101。</li><li>北愛爾蘭：聯絡小朋友住嗰區 Health and Social Care Trust 嘅 <a href=\"https://www.nidirect.gov.uk/articles/reporting-child-abuse-and-neglect\">Gateway Services team</a>。</li></ul>",
+      "faqs": [
+        {
+          "q": "如果我搞錯咗點算？",
+          "a": "你係講出擔心，唔係喺法庭指控人。講返你見到同聽到嘅，等受過訓練嘅人去查。"
+        },
+        {
+          "q": "對方屋企會唔會知道係我？",
+          "a": "你可以唔講個名。如果你肯講，詳細講之前，先問接電話嗰位會點用你嘅資料。"
+        },
+        {
+          "q": "應唔應該先同佢父母講？",
+          "a": "如果父母可能有份，或者講咗會令小朋友更危險，就唔好。先問 council 或者 NSPCC。"
+        },
+        {
+          "q": "學校話跟進緊，我仲可唔可以打去 council？",
+          "a": "可以。你仍然覺得小朋友有危險就打，唔使學校同意。"
+        },
+        {
+          "q": "如果事情喺網上發生呢？",
+          "a": "用返同一套途徑。小朋友而家有危險，例如就快去見陌生人，就打 999。記低帳戶名同時間，但唔好轉發性影像。小朋友安全之後，可以用手機使用時間同 app 限制收緊設定，亦傾定上學期間點樣搵到對方。",
+          "a_html": "用返同一套途徑。小朋友而家有危險，例如就快去見陌生人，就打 999。記低帳戶名同時間，但唔好轉發性影像。小朋友安全之後，可以用<a href=\"/education/zh/topics/ai-and-tech/child-screen-time-family-device-plan/\">手機使用時間同 app 限制</a>收緊設定，亦傾定<a href=\"/education/zh/topics/school-and-family/school-mobile-phone-policy-emergency-contact/\">上學期間點樣搵到對方</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/school-bullying-report-action-plan/",
+          "label": "小朋友喺學校被欺凌，家長可以點做？"
+        },
+        {
+          "path": "topics/school-and-family/school-mobile-phone-policy-emergency-contact/",
+          "label": "英國學校禁用手機：家長點搵到小朋友？"
+        },
+        {
+          "path": "topics/ai-and-tech/child-screen-time-family-device-plan/",
+          "label": "點限制小朋友手機使用時間？iPhone 同 Android 設定"
+        }
+      ]
+    }
+  }
+}

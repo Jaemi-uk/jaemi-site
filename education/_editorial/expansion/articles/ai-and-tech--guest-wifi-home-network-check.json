@@ -1,0 +1,154 @@
+{
+  "id": "guest-wifi-home-network-check",
+  "category": "ai-and-tech",
+  "slug": "guest-wifi-home-network-check",
+  "intent": "How to set up guest Wi-Fi at home (and test it)",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Stop handing out your main Wi-Fi password. Steps for Virgin Media, EE, BT Whole Home and Google Nest, plus a five-minute test before guests arrive.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "guest-wifi-home-network--s1",
+      "title": "What is a guest network and how do I set it up?",
+      "url": "https://www.virginmedia.com/help/broadband/how-to-set-up-a-guest-network",
+      "authority": "Virgin Media",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "guest-wifi-home-network--s2",
+      "title": "Guest access to your EE WiFi",
+      "url": "https://ee.co.uk/help/broadband/manage-use/guest-wifi",
+      "authority": "EE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "guest-wifi-home-network--s3",
+      "title": "What is Guest Network and how do I set it up?",
+      "url": "https://www.bt.com/help/user-guides/bt-whole-home-wi-fi/what-is-guest-network-and-how-do-i-set-it-up-",
+      "authority": "BT",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "guest-wifi-home-network--s4",
+      "title": "Create, edit and share a Guest Wi-Fi network",
+      "url": "https://support.google.com/googlehome/answer/6327302?hl=en-GB",
+      "authority": "Google Home Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to set up guest Wi-Fi at home (and test it)",
+      "description": "Stop handing out your main Wi-Fi password. Steps for Virgin Media, EE, BT Whole Home and Google Nest, plus a five-minute test before guests arrive.",
+      "h1": "How to set up guest Wi-Fi at home (and test it)",
+      "lead": "Open your broadband provider's app or your router's settings page, look for Guest Wi-Fi, turn it on and give it its own name and password. Visitors can get online without your main password, and you can change or switch off their network later without touching your own devices. Not every router has it, so check yours first.",
+      "body_html": "<h2>Is guest Wi-Fi worth it?</h2><p>Yes, if people often ask for your password. When someone joins your main Wi-Fi, their phone may be able to see shared folders, printers and other gadgets. Virgin Media describes a guest network as one where visitors get online but have <a href=\"https://www.virginmedia.com/help/broadband/how-to-set-up-a-guest-network\">limited or no access to the rest of your home network</a>. It's not a complete shield against viruses or hackers, but it cuts down who can reach what.</p><p>It saves work too. Example (fictional): the Okafors have 14 devices on their main Wi-Fi and want to change the password after a party. At about 3 minutes each, that's 14 × 3 = 42 minutes of reconnecting TVs, doorbells and a printer. With guest Wi-Fi, they change one guest password in 2 minutes and nothing at home needs setting up again.</p><h2>How to turn on guest Wi-Fi</h2><table><thead><tr><th>What you have</th><th>Where to look</th></tr></thead><tbody><tr><td><a href=\"https://www.virginmedia.com/help/broadband/how-to-set-up-a-guest-network\">Virgin Media Hub</a></td><td>Virgin Media Connect app, or type 192.168.0.1 in your browser</td></tr><tr><td><a href=\"https://ee.co.uk/help/broadband/manage-use/guest-wifi\">EE broadband</a></td><td>EE app: Manage, Broadband, Guest WiFi</td></tr><tr><td><a href=\"https://www.bt.com/help/user-guides/bt-whole-home-wi-fi/what-is-guest-network-and-how-do-i-set-it-up-\">BT Whole Home Wi-Fi discs</a></td><td>Whole Home Wi-Fi app: Guest Wi-Fi tab</td></tr><tr><td><a href=\"https://support.google.com/googlehome/answer/6327302?hl=en-GB\">Google Nest or Google Wifi</a></td><td>Google Home app: Favourites, Wi-Fi, Network settings, Guest network</td></tr><tr><td>Another router</td><td>Search the exact model name plus \"guest network\" on the maker's site</td></tr></tbody></table><p>Then it's much the same everywhere:</p><ol><li>Turn on the guest network.</li><li>Give it a clear name, such as <code>Okafor-Guest</code>. Don't use your flat number.</li><li>Set a password you don't use anywhere else. Three or four random words are easy to read out.</li><li>Keep password protection on. Don't leave it open.</li><li>If it asks about shared devices, start with none.</li><li>Save, and wait. On EE, your Wi-Fi drops for about a minute, so don't do it during a video call.</li></ol><p>The router's admin password is a different thing. It controls every setting, so never give that one to guests.</p><h2>Test it before your guests arrive</h2><p>Use your own phone. It takes five minutes.</p><ol class=\"checklist\"><li>Join the guest network and turn off mobile data</li><li>Open a website. If it loads, the guest Wi-Fi works</li><li>Try to cast to your TV or find your printer. If you didn't share them, they shouldn't appear</li><li>Go back to your main Wi-Fi and turn mobile data on again</li><li>Check that the TV, doorbell and printer still work as normal</li></ol><p>If a private device does show up, switch the guest network off and look at its settings, or ask your provider. This checks the basics. It isn't a full security test.</p><h2>Can guests use my TV or printer?</h2><p>Often not, and that's the point. It depends on the system. Google's lets you <a href=\"https://support.google.com/googlehome/answer/6327302?hl=en-GB\">choose which devices guests can use</a>, such as a TV, speaker or printer. On others there may be no such choice.</p><p>If a guest needs one page printed, it's easier to have them send it to you and <a href=\"/education/topics/ai-and-tech/print-pdf-from-phone-home-printer/\">print it from your own phone</a>.</p><h2>How to share the password</h2><p>Send this before they arrive:</p><blockquote><p>Hi! Our Wi-Fi for guests is called [Okafor-Guest] and the password is [password]. Choose that exact name, as there are a few similar ones nearby. See you soon!</p></blockquote><p>EE's app can also show a QR code for guests to scan. A printed one on the fridge is fine, just don't put it in a window or online. For codes out in public, use our <a href=\"/education/topics/ai-and-tech/check-qr-code-before-opening/\">QR code safety check</a>.</p><p>After they leave, turn the network off or change its password. Virgin Media lets you choose how long the guest network lasts, and BT Whole Home lets you set a schedule.</p><h2>What if my router doesn't have guest Wi-Fi?</h2><ul><li>Ask your provider if your hub supports it, or if a newer one does.</li><li>For one or two visitors, share your <a href=\"/education/topics/ai-and-tech/phone-hotspot-home-broadband-backup/\">phone's hotspot</a> instead. Watch your data allowance.</li><li>If you give out the main password, change it afterwards when it suits you.</li><li>Seeing \"2.4 GHz\" and \"5 GHz\" names doesn't mean you have a guest network. They're usually two doors into the same house.</li><li>In a shared house or rented room, ask whoever looks after the router. Don't change it yourself.</li></ul><p>Don't factory-reset the router just to look for the option. You could wipe your broadband settings.</p>",
+      "faqs": [
+        {
+          "q": "Is guest Wi-Fi slower?",
+          "a": "Usually not. Virgin Media says a guest network typically runs at the same speed as your normal one, though you may be able to limit it. Everyone still shares one broadband line, so six people streaming will slow it down."
+        },
+        {
+          "q": "Can guests see what I do online?",
+          "a": "Not simply by joining your guest Wi-Fi. Keeping them on a separate network makes it harder for their devices to reach yours."
+        },
+        {
+          "q": "Can I see what my guests are doing?",
+          "a": "You can usually see that a device is connected. EE's app, for example, lists guest devices as \"Online (Guest)\". Don't promise guests that it's private or anonymous, because it isn't a VPN."
+        },
+        {
+          "q": "Should I put smart plugs and cameras on the guest network?",
+          "a": "Some people do, and Virgin Media suggests it for smart gadgets. The catch is that your phone may not find them from the main network. Move one first and see if it still works."
+        },
+        {
+          "q": "Can I use the same password for both networks?",
+          "a": "Please don't. Guests would then know your main one too. Google tells you to choose a different name and password. A password manager can remember both.",
+          "a_html": "Please don't. Guests would then know your main one too. Google tells you to choose a different name and password. A <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">password manager</a> can remember both."
+        },
+        {
+          "q": "How do I kick someone off my guest Wi-Fi?",
+          "a": "Change the guest password. On EE, for example, those devices can't rejoin without the new one. Your Wi-Fi drops for about a minute, then your own devices carry on with the same password as before."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/phone-hotspot-home-broadband-backup/",
+          "label": "Broadband down? Use your phone as a hotspot"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/ai-and-tech/print-pdf-from-phone-home-printer/",
+          "label": "How to print a PDF from your phone, no computer"
+        },
+        {
+          "path": "topics/ai-and-tech/check-qr-code-before-opening/",
+          "label": "Is this QR code safe? How to check before you scan"
+        }
+      ]
+    },
+    "zh": {
+      "title": "屋企訪客 Wi-Fi 點樣設定？唔使再畀主密碼",
+      "description": "親友上嚟唔使再畀主 Wi-Fi 密碼。Virgin Media、EE、BT Whole Home 同 Google Nest 設定步驟，仲有五分鐘測試同英文訊息範本。",
+      "h1": "屋企訪客 Wi-Fi 點樣設定？唔使再畀主密碼",
+      "lead": "開你寬頻公司嘅 App 或者路由器設定頁，搵 Guest Wi-Fi（訪客 Wi-Fi），開咗佢，再設定獨立名同密碼。客人唔使知你主密碼都上到網，之後你想改密碼或者熄咗佢，自己啲裝置都唔受影響。唔係部部路由器都有，所以要先查清楚。",
+      "body_html": "<h2>訪客 Wi-Fi 值唔值得整？</h2><p>成日有人問你攞密碼，就值得。人哋連咗你嘅主 Wi-Fi，部手機可能會見到共享資料夾、打印機同其他裝置。Virgin Media 形容，訪客網絡畀客人上到網，但<a href=\"https://www.virginmedia.com/help/broadband/how-to-set-up-a-guest-network\">掂唔到，或者只係掂到少少你屋企網絡入面其他嘢</a>。佢唔可以完全擋住病毒同黑客，但可以令客人部機冇咁易掂到你啲嘢。</p><p>仲慳返功夫。例子（虛構）：Okafor 一家嘅主 Wi-Fi 連住 14 件裝置，開完派對想改密碼。每件大約 3 分鐘，14 × 3 = 42 分鐘，逐樣重新連返電視、門鐘同打印機。有訪客 Wi-Fi 嘅話，改一個訪客密碼 2 分鐘搞掂，屋企啲裝置一件都唔使重新設定。</p><h2>點樣開訪客 Wi-Fi？</h2><table><thead><tr><th>你用緊乜</th><th>去邊度搵</th></tr></thead><tbody><tr><td><a href=\"https://www.virginmedia.com/help/broadband/how-to-set-up-a-guest-network\">Virgin Media Hub</a></td><td>Virgin Media Connect App，或者喺瀏覽器打 192.168.0.1</td></tr><tr><td><a href=\"https://ee.co.uk/help/broadband/manage-use/guest-wifi\">EE 寬頻</a></td><td>EE App：Manage、Broadband、Guest WiFi</td></tr><tr><td><a href=\"https://www.bt.com/help/user-guides/bt-whole-home-wi-fi/what-is-guest-network-and-how-do-i-set-it-up-\">BT Whole Home Wi-Fi 圓碟</a></td><td>Whole Home Wi-Fi App：Guest Wi-Fi 分頁</td></tr><tr><td><a href=\"https://support.google.com/googlehome/answer/6327302?hl=en-GB\">Google Nest 或者 Google Wifi</a></td><td>Google Home App：Favourites、Wi-Fi、Network settings、Guest network</td></tr><tr><td>其他路由器</td><td>去廠方網站搜尋準確型號加「guest network」</td></tr></tbody></table><p>之後各款都差唔多：</p><ol><li>開訪客網絡。</li><li>改個清楚嘅名，例如 <code>Okafor-Guest</code>，唔好用你嘅門牌號碼。</li><li>設定一個其他地方冇用過嘅密碼。三四個隨機英文字，讀畀人聽都易。</li><li>一定要保留密碼保護，唔好開放畀人免密碼連。</li><li>如果問你想分享邊啲裝置，一開始就乜都唔好揀。</li><li>儲存，等一陣。EE 嘅 Wi-Fi 會斷大約一分鐘，所以唔好喺視像會議中途做。</li></ol><p>路由器嘅管理員密碼（admin password）係另一回事，佢控制晒所有設定，千祈唔好畀客人。</p><h2>客人嚟之前，自己試一次</h2><p>用自己部手機，五分鐘就得。</p><ol class=\"checklist\"><li>連去訪客網絡，熄咗流動數據</li><li>開一個網站，開到就代表訪客 Wi-Fi 用得</li><li>試吓投放去電視，或者搵打印機。冇分享過嘅話，應該見唔到</li><li>轉返主 Wi-Fi，開返流動數據</li><li>睇吓電視、門鐘同打印機係咪仲正常</li></ol><p>如果見到私人裝置，就熄咗訪客網絡，再睇設定或者問寬頻公司。呢個只係基本檢查，唔係完整保安測試。</p><h2>客人用唔用到我部電視或者打印機？</h2><p>好多時用唔到，而呢個正正就係目的。要睇系統。Google 嗰款可以<a href=\"https://support.google.com/googlehome/answer/6327302?hl=en-GB\">自己揀邊啲裝置畀客人用</a>，例如電視、喇叭或者打印機；其他牌子未必有得揀。</p><p>如果客人只係想印一頁紙，叫佢傳畀你，<a href=\"/education/zh/topics/ai-and-tech/print-pdf-from-phone-home-printer/\">用你自己部手機印</a>仲快。</p><h2>點樣將密碼畀客人？</h2><p>佢哋嚟之前，可以傳呢段英文：</p><blockquote><p>Hi! Our Wi-Fi for guests is called [Okafor-Guest] and the password is [password]. Choose that exact name, as there are a few similar ones nearby. See you soon!</p></blockquote><p>意思係：講低訪客 Wi-Fi 嘅名同密碼，提佢揀返一模一樣嘅名，因為附近有幾個好似嘅。</p><p>EE 嘅 App 仲可以顯示 QR code 畀客人掃。印出嚟貼雪櫃冇問題，但唔好貼窗或者放上網。喺街見到嘅碼，就用我哋嘅 <a href=\"/education/zh/topics/ai-and-tech/check-qr-code-before-opening/\">QR code 安全檢查</a>。</p><p>客人走咗，就熄咗個網絡或者改密碼。Virgin Media 可以揀訪客網絡開幾耐，BT Whole Home 可以設定時間表。</p><h2>路由器冇訪客 Wi-Fi 點算？</h2><ul><li>問寬頻公司你部 hub 支唔支援，或者新款有冇。</li><li>得一兩個客人，可以分享你部<a href=\"/education/zh/topics/ai-and-tech/phone-hotspot-home-broadband-backup/\">手機熱點</a>，不過要留意數據用量。</li><li>如果畀咗主密碼，之後得閒就改返。</li><li>見到「2.4 GHz」同「5 GHz」兩個名，唔等於有訪客網絡，通常只係同一間屋嘅兩道門。</li><li>合租或者租房，就問負責路由器嗰個人，唔好自己改。</li></ul><p>唔好為咗搵呢個功能就將路由器還原出廠設定，可能會連寬頻設定都洗走埋。</p>",
+      "faqs": [
+        {
+          "q": "訪客 Wi-Fi 會唔會慢啲？",
+          "a": "通常唔會。Virgin Media 話，訪客網絡一般同平時嘅網絡一樣快，不過你可能設定到上限。大家始終共用一條寬頻線，六個人一齊睇片就會慢。"
+        },
+        {
+          "q": "客人睇唔睇到我上網做乜？",
+          "a": "淨係連咗訪客 Wi-Fi 係睇唔到嘅。分開網絡，佢哋啲裝置亦都冇咁易掂到你嘅裝置。"
+        },
+        {
+          "q": "我睇唔睇到客人上網做乜？",
+          "a": "通常見到有部機連住。例如 EE 嘅 App 會標明「Online (Guest)」。唔好同客人講係私密或者匿名，因為佢唔係 VPN。"
+        },
+        {
+          "q": "智能插座同鏡頭應唔應該放喺訪客網絡？",
+          "a": "有人會咁做，Virgin Media 亦建議智能裝置可以用。問題係你部手機喺主網絡可能搵唔到佢哋。先搬一件，睇吓仲用唔用得。"
+        },
+        {
+          "q": "兩個網絡用同一個密碼得唔得？",
+          "a": "唔好。咁客人就連你主密碼都知埋。Google 都叫你揀唔同嘅名同密碼。用密碼管理工具就兩個都唔使記。",
+          "a_html": "唔好。咁客人就連你主密碼都知埋。Google 都叫你揀唔同嘅名同密碼。用<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">密碼管理工具</a>就兩個都唔使記。"
+        },
+        {
+          "q": "點樣踢走連住訪客 Wi-Fi 嘅人？",
+          "a": "改訪客密碼就得。例如 EE，冇新密碼嘅裝置就連唔返。Wi-Fi 會斷大約一分鐘，之後你自己啲裝置照用原本嘅密碼，唔使改。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/phone-hotspot-home-broadband-backup/",
+          "label": "屋企寬頻斷咗？用手機熱點頂住先"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/ai-and-tech/print-pdf-from-phone-home-printer/",
+          "label": "手機點樣直接列印 PDF？iPhone 同 Android 教學"
+        },
+        {
+          "path": "topics/ai-and-tech/check-qr-code-before-opening/",
+          "label": "QR code 安唔安全？掃之前點樣檢查"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "phone-emergency-contact-lock-screen",
+  "category": "ai-and-tech",
+  "slug": "phone-emergency-contact-lock-screen",
+  "intent": "Add emergency contacts to your phone's lock screen",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Let someone reach your family without your passcode. Steps for iPhone, Samsung and Pixel, what to leave out, and a test that won't call 999.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "phone-emergency-contact--s1",
+      "title": "Set up your Medical ID in the Health app on your iPhone",
+      "url": "https://support.apple.com/en-gb/105072",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-emergency-contact--s2",
+      "title": "Set up and view your Medical ID (iPhone User Guide)",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph08022b192/ios",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-emergency-contact--s3",
+      "title": "How to add emergency contact & medical info on phone lock screen",
+      "url": "https://www.samsung.com/uk/support/mobile-devices/how-to-use-galaxy-device-in-an-emergency-to-contact-emergency-contacts-and-view-important-medical-information/",
+      "authority": "Samsung UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-emergency-contact--s4",
+      "title": "Get help during an emergency with your Android phone",
+      "url": "https://support.google.com/android/answer/9319337?hl=en-GB",
+      "authority": "Android Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-emergency-contact--s5",
+      "title": "Silent 999 calls: Please don't just hang up – tell us you are safe",
+      "url": "https://news.devon-cornwall.police.uk/news-article/e92c4c2c-660f-ee11-9d57-6045bdd24049",
+      "authority": "Devon & Cornwall Police",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Add emergency contacts to your phone's lock screen",
+      "description": "Let someone reach your family without your passcode. Steps for iPhone, Samsung and Pixel, what to leave out, and a test that won't call 999.",
+      "h1": "Add emergency contacts to your phone's lock screen",
+      "lead": "On an iPhone, add your emergency contact to Medical ID in the Health app and turn on Show When Locked. On a Samsung, go to Settings, then Safety and emergency. On a Pixel and some other Android phones, use the Safety app. Someone helping you can then see it without your passcode. So can anyone else holding your phone.",
+      "body_html": "<h2>How to add emergency contacts on an iPhone</h2><p>These are <a href=\"https://support.apple.com/en-gb/105072\">Apple's steps for Medical ID</a>:</p><ol><li>Open the <strong>Health</strong> app.</li><li>On the <strong>Summary</strong> tab, tap your picture in the top corner. On iPhones with Apple Intelligence and iOS 27.3 or later, tap <strong>Browse</strong>, then <strong>Profile</strong>.</li><li>Tap <strong>Medical ID</strong>, then <strong>Edit</strong>.</li><li>Tap <strong>Add Emergency Contact</strong>, choose the person and say how you know them.</li><li>Add any allergies, conditions or medicines you want people to see.</li><li>Turn on <strong>Show When Locked</strong>, then tap <strong>Done</strong>.</li></ol><p>There's a side effect to tell your contact about. After an emergency call from your iPhone ends, it <a href=\"https://support.apple.com/en-gb/guide/iphone/iph08022b192/ios\">texts your emergency contacts with your location</a>, if it has one, unless you cancel.</p><h2>How to add emergency contacts on Samsung or Android</h2><p><strong>Samsung Galaxy</strong>, from <a href=\"https://www.samsung.com/uk/support/mobile-devices/how-to-use-galaxy-device-in-an-emergency-to-contact-emergency-contacts-and-view-important-medical-information/\">Samsung UK's instructions</a>:</p><ol><li>Open <strong>Settings</strong>, then <strong>Safety and emergency</strong>.</li><li>Tap <strong>Emergency contacts</strong>, then <strong>Add member</strong>, and pick someone.</li><li>Turn on <strong>Show on Lock screen</strong>.</li><li>Go back, tap <strong>Medical info</strong>, fill it in and save. Turn on <strong>Show on Lock screen</strong> there too.</li></ol><p><strong>Pixel and other phones with Google's Safety app</strong>, from <a href=\"https://support.google.com/android/answer/9319337?hl=en-GB\">Google's guide</a>:</p><ol><li>Open <strong>Safety</strong> and tap <strong>Your info</strong>.</li><li>Fill in <strong>Medical information</strong> and <strong>Emergency contacts</strong>.</li><li>Tap <strong>Emergency info access</strong> and turn on <strong>Show when locked</strong>.</li></ol><p>Can't find either? Type \"emergency\" in the search box at the top of Settings. You don't need to download an app from a company you've never heard of.</p><h2>What should I put on my lock screen?</h2><table><thead><tr><th>Put it in</th><th>Leave it out</th></tr></thead><tbody><tr><td>One or two people who've agreed and usually answer</td><td>Your full home address</td></tr><tr><td>Serious allergies, such as penicillin</td><td>Passport or bank details</td></tr><tr><td>Conditions and medicines a paramedic should know about</td><td>Passwords or door codes</td></tr><tr><td>The language you speak best, if there's space for notes</td><td>Anything you're guessing, such as your blood type</td></tr></tbody></table><p>Save numbers in full international form, such as +44 7700 900123, so they work from any country. Ask the person first:</p><blockquote><p>Hi! I'd like to put you down as the emergency contact on my phone. If something happened to me, a paramedic or a passer-by might call you, or my phone might text you where I am. Is that OK? You'd only need to know: [my allergy / who has my spare keys / who to call at work].</p></blockquote><h2>How to test it without calling 999</h2><p>Lock your phone, then look but don't dial.</p><ol class=\"checklist\"><li><strong>iPhone with Face ID:</strong> swipe up, tap <strong>Emergency</strong>, then <strong>Medical ID</strong>. On an iPhone SE, press the Home button first</li><li><strong>Samsung:</strong> wake the phone, tap <strong>Emergency call</strong>, then <strong>View medical info</strong>. The green dial icon lists your contacts</li><li><strong>Other Android:</strong> look for <strong>Emergency</strong> on the unlock screen, then your emergency information</li><li>Is every phone number right?</li><li>Is there anything you wouldn't want a stranger to read?</li><li>Press back, and lock the phone again</li></ol><p>Don't press the power button quickly five times as a test. On many phones that starts an emergency call.</p><p>If you do call 999 by accident, don't hang up. Police ask you to <a href=\"https://news.devon-cornwall.police.uk/news-article/e92c4c2c-660f-ee11-9d57-6045bdd24049\">stay on the line and say it was a mistake</a>. A silent call can mean officers spend time trying to reach you.</p><h2>Will 999 see my Medical ID?</h2><p>Don't count on it. Apple has a <strong>Share During Emergency Call</strong> switch, but says it isn't available in every country, and its iPhone guide says automatic sharing during a call is <a href=\"https://support.apple.com/en-gb/guide/iphone/iph08022b192/ios\">for the US and Canada only</a>. In the UK, tell the call handler about your allergy or condition yourself.</p><p>Example (fictional): Ivy cycles to work and is allergic to penicillin. She adds the allergy, plus her brother with his number starting +44. When she tests it, she spots his old number, still there from two years ago. Fixing it takes 30 seconds. She also writes the same two lines on a card in her wallet, in case the phone is smashed or flat.</p><p>Set a reminder to check it twice a year, and whenever someone changes their number or you change medicine.</p>",
+      "faqs": [
+        {
+          "q": "Can anyone see my emergency contact when my phone is locked?",
+          "a": "Yes, once you turn on the lock screen option. Google's guide says plainly that anyone who picks up your phone can find it. The rest of your phone stays locked.",
+          "a_html": "Yes, once you turn on the lock screen option. Google's guide says plainly that <a href=\"https://support.google.com/android/answer/9319337?hl=en-GB\">anyone who picks up your phone can find it</a>. The rest of your phone stays locked."
+        },
+        {
+          "q": "Will my phone tell my family where I am?",
+          "a": "It can after an emergency call or SOS, depending on your phone and settings. For an ordinary \"I'm here\", send a pin on Google Maps instead.",
+          "a_html": "It can after an emergency call or SOS, depending on your phone and settings. For an ordinary \"I'm here\", <a href=\"/education/topics/ai-and-tech/google-maps-static-pin-location-sharing/\">send a pin on Google Maps</a> instead."
+        },
+        {
+          "q": "Should I set this up on my child's phone?",
+          "a": "Yes, if they carry one. Put yourself and one other adult. You can do it when you set their screen time limits. In school hours, phones may be put away, so check how to reach your child at school too.",
+          "a_html": "Yes, if they carry one. Put yourself and one other adult. You can do it when you <a href=\"/education/topics/ai-and-tech/child-screen-time-family-device-plan/\">set their screen time limits</a>. In school hours, phones may be put away, so check <a href=\"/education/topics/school-and-family/school-mobile-phone-policy-emergency-contact/\">how to reach your child at school</a> too."
+        },
+        {
+          "q": "Do I still need \"ICE\" in my contacts list?",
+          "a": "It does no harm, but nobody can open your contacts while the phone is locked. The lock screen version is the one that helps."
+        },
+        {
+          "q": "What if my phone doesn't have this feature?",
+          "a": "Add a short message to your lock screen, such as \"Emergency: call Sam +44...\", or keep a card in your wallet. A card also works when the battery's flat."
+        },
+        {
+          "q": "Is Medical ID the same as a medical bracelet?",
+          "a": "No. If your doctor has told you to wear a bracelet or carry a card, keep doing that and use the phone as an extra."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/google-maps-static-pin-location-sharing/",
+          "label": "How to send a pin on Google Maps, not live location"
+        },
+        {
+          "path": "topics/ai-and-tech/child-screen-time-family-device-plan/",
+          "label": "How to set screen time limits on a child's phone"
+        },
+        {
+          "path": "topics/school-and-family/school-mobile-phone-policy-emergency-contact/",
+          "label": "School phone bans: how to reach your child"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        }
+      ]
+    },
+    "zh": {
+      "title": "手機鎖屏點樣加緊急聯絡人同醫療資料？",
+      "description": "出事嗰陣，人哋唔使密碼都搵到你屋企人。iPhone、Samsung、Pixel 設定步驟，邊啲資料唔好寫，仲有唔會打錯 999 嘅測試方法。",
+      "h1": "手機鎖屏點樣加緊急聯絡人同醫療資料？",
+      "lead": "iPhone 喺「健康」App 嘅醫療卡 Medical ID 加緊急聯絡人，再開 Show When Locked。Samsung 去「設定」入面嘅 Safety and emergency。Pixel 同部分 Android 手機就用 Safety App。咁樣幫你嘅人唔使密碼都睇到，但其他攞住你部機嘅人一樣睇到。",
+      "body_html": "<h2>iPhone 點樣加緊急聯絡人？</h2><p>以下係 <a href=\"https://support.apple.com/en-gb/105072\">Apple 嘅 Medical ID 步驟</a>：</p><ol><li>開「健康」<strong>Health</strong> App。</li><li>喺 <strong>Summary</strong>（摘要）撳右上角你張相。如果部 iPhone 支援 Apple Intelligence，又用緊 iOS 27.3 或以上，就撳 <strong>Browse</strong>，再撳 <strong>Profile</strong>。</li><li>撳 <strong>Medical ID</strong>（醫療卡），再撳 <strong>Edit</strong>（修改）。</li><li>撳 <strong>Add Emergency Contact</strong>，揀個人，再揀你哋嘅關係。</li><li>加入你願意畀人睇到嘅敏感、病況或者藥物。</li><li>開 <strong>Show When Locked</strong>（鎖定時顯示），再撳 <strong>Done</strong>。</li></ol><p>有件事要同聯絡人講聲：用 iPhone 打完緊急電話之後，部機會<a href=\"https://support.apple.com/en-gb/guide/iphone/iph08022b192/ios\">傳短訊通知緊急聯絡人，有位置嘅話會連埋位置</a>，除非你取消。</p><h2>Samsung 或者其他 Android 點樣設定？</h2><p><strong>Samsung Galaxy</strong>，跟 <a href=\"https://www.samsung.com/uk/support/mobile-devices/how-to-use-galaxy-device-in-an-emergency-to-contact-emergency-contacts-and-view-important-medical-information/\">Samsung 英國官方教學</a>：</p><ol><li>開 <strong>Settings</strong>（設定），入 <strong>Safety and emergency</strong>（安全同緊急）。</li><li>撳 <strong>Emergency contacts</strong>，再撳 <strong>Add member</strong> 揀人。</li><li>開 <strong>Show on Lock screen</strong>（喺鎖屏顯示）。</li><li>返上一頁，撳 <strong>Medical info</strong>（醫療資料），填好儲存，嗰度都要開 <strong>Show on Lock screen</strong>。</li></ol><p><strong>Pixel 同其他有 Google Safety App 嘅手機</strong>，跟 <a href=\"https://support.google.com/android/answer/9319337?hl=en-GB\">Google 指南</a>：</p><ol><li>開 <strong>Safety</strong>，撳 <strong>Your info</strong>。</li><li>填 <strong>Medical information</strong> 同 <strong>Emergency contacts</strong>。</li><li>撳 <strong>Emergency info access</strong>，開 <strong>Show when locked</strong>。</li></ol><p>兩樣都搵唔到？喺「設定」最上面嘅搜尋欄打「emergency」。唔使下載冇聽過嘅公司出嘅 App。</p><h2>鎖屏應該寫啲乜？</h2><table><thead><tr><th>可以寫</th><th>唔好寫</th></tr></thead><tbody><tr><td>一兩個應承咗你、通常會聽電話嘅人</td><td>完整住址</td></tr><tr><td>嚴重敏感，例如盤尼西林 penicillin</td><td>護照或者銀行資料</td></tr><tr><td>救護員需要知道嘅病況同藥物</td><td>密碼或者大門密碼</td></tr><tr><td>有備註位嘅話，寫你講得最好嘅語言</td><td>任何估出嚟嘅嘢，例如血型</td></tr></tbody></table><p>電話用完整國際格式儲存，例如 +44 7700 900123，喺邊個國家都打到。記得先問過對方，可以用呢段英文：</p><blockquote><p>Hi! I'd like to put you down as the emergency contact on my phone. If something happened to me, a paramedic or a passer-by might call you, or my phone might text you where I am. Is that OK? You'd only need to know: [my allergy / who has my spare keys / who to call at work].</p></blockquote><p>意思係：想將對方設做手機緊急聯絡人；如果你有事，救護員或者路人可能會打畀佢，部機亦可能會傳你嘅位置畀佢；問佢得唔得，再講低佢需要知嘅幾件事。</p><h2>點樣測試，又唔會打咗去 999？</h2><p>鎖咗部機，淨係睇，唔好撥號。</p><ol class=\"checklist\"><li><strong>有 Face ID 嘅 iPhone：</strong> 向上掃，撳 <strong>Emergency</strong>，再撳 <strong>Medical ID</strong>。iPhone SE 就先撳主畫面掣</li><li><strong>Samsung：</strong> 撳着個芒，撳 <strong>Emergency call</strong>，再撳 <strong>View medical info</strong>。綠色撥號圖示入面有你嘅聯絡人</li><li><strong>其他 Android：</strong> 喺解鎖畫面搵 <strong>Emergency</strong>，再搵緊急資料</li><li>每個電話號碼都啱？</li><li>有冇嘢唔想陌生人睇到？</li><li>撳返回，再鎖返部機</li></ol><p>唔好連續快撳五下電源掣嚟試，好多手機會即刻開始打緊急電話。</p><p>如果真係唔小心打咗 999，唔好收線。警方請你<a href=\"https://news.devon-cornwall.police.uk/news-article/e92c4c2c-660f-ee11-9d57-6045bdd24049\">留喺線上，講聲打錯咗</a>。冇聲嘅來電，會令佢哋要花時間試返搵你。</p><h2>打 999，對方會唔會見到我嘅醫療資料？</h2><p>唔好指望。Apple 有個 <strong>Share During Emergency Call</strong>（緊急通話時分享）開關，但講明唔係個個國家都有；iPhone 使用手冊仲寫住，通話期間自動分享<a href=\"https://support.apple.com/en-gb/guide/iphone/iph08022b192/ios\">只限美國同加拿大</a>。喺英國，要自己同接線員講你有咩敏感或者病況。</p><p>例子（虛構）：Ivy 踩單車返工，對盤尼西林敏感。佢填咗敏感，再加哥哥做聯絡人，號碼用 +44 開頭。測試嗰陣先發現係兩年前嘅舊號碼，30 秒就改好。佢仲將同樣兩行字寫喺一張卡，放喺銀包，萬一手機跌爛或者冇電都有得睇。</p><p>設個提示，每年檢查兩次；有人換電話號碼，或者你換藥，都要更新。</p>",
+      "faqs": [
+        {
+          "q": "手機鎖咗，係咪任何人都睇到我嘅緊急聯絡人？",
+          "a": "開咗鎖屏顯示就係。Google 指南講得好清楚，任何人執起你部手機都搵到。手機其他內容就仍然鎖住。",
+          "a_html": "開咗鎖屏顯示就係。Google 指南講得好清楚，<a href=\"https://support.google.com/android/answer/9319337?hl=en-GB\">任何人執起你部手機都搵到</a>。手機其他內容就仍然鎖住。"
+        },
+        {
+          "q": "手機會唔會話畀屋企人知我喺邊？",
+          "a": "打完緊急電話或者用咗 SOS 之後有可能，要睇你部機同設定。平時想講「我喺呢度」，就用 Google Maps 傳個定位。",
+          "a_html": "打完緊急電話或者用咗 SOS 之後有可能，要睇你部機同設定。平時想講「我喺呢度」，就<a href=\"/education/zh/topics/ai-and-tech/google-maps-static-pin-location-sharing/\">用 Google Maps 傳個定位</a>。"
+        },
+        {
+          "q": "小朋友部手機使唔使設定？",
+          "a": "有帶手機出街就要。寫你自己同另一個大人。可以喺設定佢嘅手機使用時間嗰陣一齊做。返學時間手機可能要收埋，所以都要知道點樣喺學校搵到小朋友。",
+          "a_html": "有帶手機出街就要。寫你自己同另一個大人。可以喺<a href=\"/education/zh/topics/ai-and-tech/child-screen-time-family-device-plan/\">設定佢嘅手機使用時間</a>嗰陣一齊做。返學時間手機可能要收埋，所以都要知道<a href=\"/education/zh/topics/school-and-family/school-mobile-phone-policy-emergency-contact/\">點樣喺學校搵到小朋友</a>。"
+        },
+        {
+          "q": "仲使唔使喺通訊錄儲「ICE」（In Case of Emergency，緊急聯絡人）？",
+          "a": "儲咗冇壞，但部機鎖住嗰陣，冇人開到你本通訊錄。真正幫到手嘅係鎖屏嗰個版本。"
+        },
+        {
+          "q": "我部手機冇呢個功能點算？",
+          "a": "喺鎖屏加一句短訊息，例如「Emergency: call Sam +44...」，或者放張卡喺銀包。張卡喺手機冇電嗰陣一樣有用。"
+        },
+        {
+          "q": "Medical ID 可唔可以代替醫療手鐲？",
+          "a": "唔可以。如果醫生叫你戴手鐲或者帶卡，就繼續，手機當係多一重準備。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/google-maps-static-pin-location-sharing/",
+          "label": "Google Maps 點樣傳送定位？唔使開即時位置"
+        },
+        {
+          "path": "topics/ai-and-tech/child-screen-time-family-device-plan/",
+          "label": "點限制小朋友手機使用時間？iPhone 同 Android 設定"
+        },
+        {
+          "path": "topics/school-and-family/school-mobile-phone-policy-emergency-contact/",
+          "label": "英國學校禁用手機：家長點搵到小朋友？"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        }
+      ]
+    }
+  }
+}

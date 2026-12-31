@@ -1,0 +1,181 @@
+{
+  "id": "overseas-parcel-customs-charges-uk",
+  "category": "settling-in-the-uk",
+  "slug": "overseas-parcel-customs-charges-uk",
+  "intent": "UK customs charges on parcels: what will you pay?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Ordering from abroad? See what £39 and £135 mean, work out VAT, duty and the courier's fee before you buy, and check a customs bill is real.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "overseas-parcel-customs--s1",
+      "title": "Tax and customs for goods sent from abroad: Tax and duty",
+      "url": "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "overseas-parcel-customs--s2",
+      "title": "VAT and overseas goods sold directly to customers in the UK",
+      "url": "https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "overseas-parcel-customs--s3",
+      "title": "Pay a fee",
+      "url": "https://www.royalmail.com/receiving-mail/pay-a-fee",
+      "authority": "Royal Mail",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "overseas-parcel-customs--s4",
+      "title": "Paying VAT on imports from outside the UK to Great Britain and from outside the EU to Northern Ireland",
+      "url": "https://www.gov.uk/guidance/vat-imports-acquisitions-and-purchases-from-abroad",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "overseas-parcel-customs--s5",
+      "title": "VAT rates",
+      "url": "https://www.gov.uk/vat-rates",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "overseas-parcel-customs--s6",
+      "title": "Duties and import VAT on gifts",
+      "url": "https://www.gov.uk/guidance/import-vat-and-customs-duty-on-gifts",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "overseas-parcel-customs--s7",
+      "title": "Typical online scams to look out for",
+      "url": "https://www.royalmail.com/help/scam-examples",
+      "authority": "Royal Mail",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "overseas-parcel-customs--s8",
+      "title": "Report incorrect Customs Duty or VAT on items imported by post (BOR286)",
+      "url": "https://www.gov.uk/government/publications/report-incorrect-customs-duty-or-vat-on-items-imported-by-post-bor286",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "overseas-parcel-customs--s9",
+      "title": "How to claim a repayment of import duty and VAT if you've overpaid",
+      "url": "https://www.gov.uk/guidance/how-to-claim-a-repayment-of-import-duty-and-vat-if-youve-overpaid",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "UK customs charges on parcels: what will you pay?",
+      "description": "Ordering from abroad? See what £39 and £135 mean, work out VAT, duty and the courier's fee before you buy, and check a customs bill is real.",
+      "h1": "UK customs charges on parcels: what will you pay?",
+      "lead": "For most things you buy from abroad for £135 or less, the seller adds UK VAT at checkout and there's no customs duty in Great Britain. Over £135, you'll pay import VAT and maybe duty before delivery, plus the courier's handling fee. Real gifts worth £39 or less are free of VAT. Northern Ireland has some extra rules.",
+      "body_html": "<h2>Will you have to pay customs charges?</h2><p>This table is for parcels sent to England, Scotland or Wales from outside the UK. It's based on <a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">GOV.UK's tax and duty rules</a>.</p><table><thead><tr><th>What's in the parcel</th><th>VAT</th><th>Customs duty</th></tr></thead><tbody><tr><td>Something you bought, total £135 or less</td><td>Included in the price you paid</td><td>None</td></tr><tr><td>Something you bought, total over £135</td><td>Paid to the courier</td><td>Depends on the item and where it's from</td></tr><tr><td>A real gift worth £39 or less</td><td>None</td><td>None</td></tr><tr><td>A real gift, over £39 and up to £135</td><td>Paid to the courier</td><td>None</td></tr><tr><td>A real gift over £135</td><td>Paid to the courier</td><td>Depends on the item and where it's from</td></tr><tr><td>Alcohol, tobacco or vapes</td><td>Different rules</td><td>Excise Duty too, even on gifts</td></tr></tbody></table><p>The £135 is for <a href=\"https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk\">the whole consignment, not each item</a>. It's the price of the goods, without postage or insurance if those are shown separately. So three £50 jumpers sent together count as £150.</p><h2>How much will the courier charge on top?</h2><p>The company that brings your parcel through customs can add its own fee. Royal Mail Group's <a href=\"https://www.royalmail.com/receiving-mail/pay-a-fee\">customs handling fees</a>, as listed in December 2026, are:</p><ul><li>£8 for a Royal Mail item</li><li>£12 for a Parcelforce item</li><li>£25 if the goods are worth more than £900</li></ul><p>Other couriers set their own fees, so ask the seller who delivers and look up the price before you buy.</p><h2>How to work out the total cost</h2><p>Over £135, <a href=\"https://www.gov.uk/guidance/vat-imports-acquisitions-and-purchases-from-abroad\">import VAT is charged on more than the item</a>. It covers the goods, postage, insurance and any duty. The <a href=\"https://www.gov.uk/vat-rates\">standard VAT rate is 20%</a>, though some goods are lower.</p><blockquote><p>Example (fictional): Robin in Leeds orders a £180 lamp with £20 postage, and the shop hasn't charged UK VAT. Let's say the duty rate is 10% (made up for this sum) and Royal Mail delivers it.</p></blockquote><table><thead><tr><th>Step</th><th>Sum</th><th>Amount</th></tr></thead><tbody><tr><td>Lamp and postage</td><td>£180 + £20</td><td>£200</td></tr><tr><td>Customs duty</td><td>£200 × 10%</td><td>£20</td></tr><tr><td>Import VAT</td><td>(£200 + £20) × 20%</td><td>£44</td></tr><tr><td>Royal Mail fee</td><td>Fixed</td><td>£8</td></tr><tr><td>Real cost</td><td>£200 + £20 + £44 + £8</td><td>£272</td></tr></tbody></table><p>That \"£180\" lamp costs £272. If a UK shop sells it for £250, the UK shop is cheaper and easier to return things to. For your own item, use the Trade Tariff link on <a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">GOV.UK's duty page</a> to look up the real rate.</p><p>Before you pay for anything over £135, ask the seller:</p><blockquote><p>Hello, please could you confirm the total delivered price to [postcode], UK? Does it include UK VAT and import duty? Which courier will you use, will they charge me a clearance fee, and who pays the postage if I return the item?</p></blockquote><h2>What counts as a gift for customs?</h2><p>Writing \"gift\" on the box isn't enough. <a href=\"https://www.gov.uk/guidance/import-vat-and-customs-duty-on-gifts\">HMRC's gift rules</a> say it must be:</p><ul><li>sent by a private person outside the UK to a private person here</li><li>for an occasion, such as a birthday</li><li>not paid for, directly or indirectly, by anyone in the UK</li><li>declared properly on the customs form</li></ul><p>So a present you order online and send straight to a friend isn't a customs gift. It's just a purchase.</p><p>One box with presents for several people can get £39 of relief per person. Each present needs to be wrapped, addressed to its own person, and listed separately with its price. You can't split one £50 item between two people.</p><h2>What's different in Northern Ireland?</h2><p>Parcels from Great Britain or the EU don't fall under these import VAT rules. If your parcel comes from outside both the UK and the EU, the courier will tell you if it's treated as <a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">\"at risk\" of moving into the EU</a>. If it is, and you're not a business, you'll pay:</p><table><thead><tr><th>Value of the goods</th><th>Duty</th><th>Handling fee</th></tr></thead><tbody><tr><td>£135 or less</td><td>€3 per item</td><td>€2 per item</td></tr><tr><td>Over £135</td><td>The EU duty rate</td><td>€2 per item</td></tr></tbody></table><p>You're charged in pounds. For example, two at-risk items worth £40 in total would cost €10: 2 × (€3 + €2). If the goods aren't at risk, there's no handling fee and no duty up to £135. Alcohol, tobacco and vapes have their own rules.</p><h2>Got a customs charge text? Check it's real</h2><ol><li>Ask yourself if you're expecting something from abroad. Match it to your order and tracking number.</li><li>Don't tap the link. <a href=\"https://www.royalmail.com/help/scam-examples\">Go to the courier's website yourself</a> and enter the tracking or card number there.</li><li>Look for a bill that shows VAT, duty and the courier's fee separately.</li><li>If you already paid UK VAT at checkout, send the courier your receipt before you pay again.</li><li>Pay or query it quickly. Parcels are <a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">normally held for about three weeks</a>, then sent back.</li></ol><p>Our guide shows <a href=\"/education/topics/ai-and-tech/spot-scams/\">how to spot and report scam messages</a>. If you've already sent money to a fake courier, <a href=\"/education/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">act on it straight away with your bank</a>.</p><h2>How to get customs charges back</h2><p>Use this if you were charged too much or sent the goods back:</p><table><thead><tr><th>Who delivered it</th><th>Form</th></tr></thead><tbody><tr><td>Royal Mail or Parcelforce</td><td><a href=\"https://www.gov.uk/government/publications/report-incorrect-customs-duty-or-vat-on-items-imported-by-post-bor286\">BOR286</a></td></tr><tr><td>Any other courier</td><td><a href=\"https://www.gov.uk/guidance/how-to-claim-a-repayment-of-import-duty-and-vat-if-youve-overpaid\">C285</a></td></tr></tbody></table><p>With C285, you have three years to claim if you overpaid, or one year if you rejected the goods. Keep the packaging, the bill and proof of the price. These forms cover VAT and duty, not the courier's own fee. The refund for the item itself comes from the seller, so check <a href=\"/education/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">your rights when you return online shopping</a>.</p>",
+      "faqs": [
+        {
+          "q": "I bought a £25 present online from abroad. Is it tax-free?",
+          "a": "No. A shop sent it, so it isn't a customs gift. The seller should include UK VAT in the price, and there's no customs duty in Great Britain at that value."
+        },
+        {
+          "q": "Can I ask the seller to write a lower value?",
+          "a": "Don't. Goods have to be declared correctly, and if they aren't they can be seized and you could be fined or prosecuted. It also leaves you with weak proof of the price if you need a refund."
+        },
+        {
+          "q": "Does no customs duty mean no VAT?",
+          "a": "No. They're two different taxes. An item can have a 0% duty rate and still have 20% VAT added."
+        },
+        {
+          "q": "Do I pay on parcels from the EU?",
+          "a": "In Great Britain, yes. The EU counts as outside the UK, so the same £135 and £39 rules apply. In Northern Ireland, these import charges apply to parcels from outside both the UK and the EU."
+        },
+        {
+          "q": "What happens if I don't pay the customs charge?",
+          "a": "You won't get the parcel. It's normally held for about three weeks and then returned to the sender. If you think the charge is wrong, query it before that deadline.",
+          "a_html": "You won't get the parcel. It's normally held for about three weeks and then <a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">returned to the sender</a>. If you think the charge is wrong, query it before that deadline."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "Return a faulty item or change your mind: your UK refund rights"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "Sent money to a scammer? How to get it back (UK)"
+        }
+      ]
+    },
+    "zh": {
+      "title": "海外寄包裹入英國，關稅同 VAT 點計？",
+      "description": "海外網購或者收禮物，£39 同 £135 有咩分別？跟住實例計 VAT、關稅同 Royal Mail 手續費，再睇點樣分真假收費通知同申請退稅。",
+      "h1": "海外寄包裹入英國，關稅同 VAT 點計？",
+      "lead": "喺海外買嘢寄嚟英國，總值 £135 或以下，賣家多數喺結帳時已經收埋 VAT，寄去大不列顛亦唔使交關稅。超過 £135，就要先畀進口 VAT，可能仲有關稅同速遞公司手續費，先收到貨。真正嘅私人禮物，£39 或以下免 VAT。北愛爾蘭另外有啲規則。",
+      "body_html": "<h2>我個包裹要唔要交稅？</h2><p>呢個表適用於由英國以外寄去英格蘭、蘇格蘭或者威爾斯嘅包裹，根據 <a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">GOV.UK 嘅稅項規則</a>：</p><table><thead><tr><th>包裹入面係咩</th><th>VAT</th><th>關稅</th></tr></thead><tbody><tr><td>自己買，總值 £135 或以下</td><td>已經包喺你畀咗嘅價錢入面</td><td>冇</td></tr><tr><td>自己買，總值超過 £135</td><td>畀速遞公司</td><td>睇貨品種類同來源地</td></tr><tr><td>真正禮物，£39 或以下</td><td>冇</td><td>冇</td></tr><tr><td>真正禮物，超過 £39 至 £135</td><td>畀速遞公司</td><td>冇</td></tr><tr><td>真正禮物，超過 £135</td><td>畀速遞公司</td><td>睇貨品種類同來源地</td></tr><tr><td>酒、煙草或者電子煙</td><td>另有規則</td><td>仲有消費稅 Excise Duty，禮物都要</td></tr></tbody></table><p>£135 係計<a href=\"https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk\">成批貨嘅總值，唔係逐件計</a>。計嘅係貨價，如果運費同保險有分開列明就唔計入。所以三件 £50 嘅毛衣一齊寄，就當 £150。</p><h2>速遞公司會收幾多手續費？</h2><p>幫你清關嘅公司可以另外收費。Royal Mail 集團喺 2026 年 12 月列出嘅<a href=\"https://www.royalmail.com/receiving-mail/pay-a-fee\">清關手續費</a>係：</p><ul><li>Royal Mail 郵件：£8</li><li>Parcelforce 包裹：£12</li><li>貨值超過 £900：£25</li></ul><p>其他速遞公司自己定價，所以買之前問賣家用邊間，再查定收費。</p><h2>總共要畀幾多？點樣計？</h2><p>超過 £135 嘅貨，<a href=\"https://www.gov.uk/guidance/vat-imports-acquisitions-and-purchases-from-abroad\">進口 VAT 唔係淨係計貨價</a>，仲會計埋運費、保險同關稅。<a href=\"https://www.gov.uk/vat-rates\">標準 VAT 稅率係 20%</a>，有啲貨品會低啲。</p><blockquote><p>例子（虛構）：Robin 住 Leeds，買咗盞 £180 嘅燈，運費 £20，間舖冇收英國 VAT。假設關稅率係 10%（純粹為咗計數而作），由 Royal Mail 派送。</p></blockquote><table><thead><tr><th>步驟</th><th>算式</th><th>金額</th></tr></thead><tbody><tr><td>燈加運費</td><td>£180 + £20</td><td>£200</td></tr><tr><td>關稅</td><td>£200 × 10%</td><td>£20</td></tr><tr><td>進口 VAT</td><td>(£200 + £20) × 20%</td><td>£44</td></tr><tr><td>Royal Mail 手續費</td><td>固定</td><td>£8</td></tr><tr><td>實際成本</td><td>£200 + £20 + £44 + £8</td><td>£272</td></tr></tbody></table><p>「£180」嘅燈，到手其實係 £272。如果英國有舖頭賣 £250，喺英國買仲平，退貨都方便啲。想計自己件貨，可以用 <a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">GOV.UK 關稅頁</a>上面嘅 Trade Tariff 連結查真正稅率。</p><p>買超過 £135 嘅嘢之前，用以下訊息問賣家：到手總價幾多、包唔包 VAT 同關稅、用邊間速遞、有冇清關費、退貨運費邊個畀：</p><blockquote><p>Hello, please could you confirm the total delivered price to [postcode], UK? Does it include UK VAT and import duty? Which courier will you use, will they charge me a clearance fee, and who pays the postage if I return the item?</p></blockquote><h2>點先算係「禮物」？</h2><p>淨係喺盒面寫 gift 係唔夠嘅。<a href=\"https://www.gov.uk/guidance/import-vat-and-customs-duty-on-gifts\">HMRC 嘅禮物規則</a>要求：</p><ul><li>由英國以外嘅私人，寄畀英國嘅私人</li><li>係為咗生日之類嘅特別日子</li><li>冇任何英國嘅人直接或者間接畀過錢</li><li>報關表有如實填好</li></ul><p>所以你上網買份禮物，叫舖頭直接寄畀朋友，唔算報關上嘅禮物，只係普通購物。</p><p>一箱入面有幾個人嘅禮物，可以每人計 £39 免稅額。每份要獨立包好、寫明畀邊個，報關表亦要逐份列出價錢。一件 £50 嘅嘢就唔可以拆開當兩個人收。</p><h2>北愛爾蘭有咩唔同？</h2><p>由大不列顛或者歐盟寄去嘅包裹，唔使跟呢套進口 VAT 規則。如果係由英國同歐盟以外寄去，速遞公司會話你知件貨係咪當作<a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">「at risk」，即係有機會流入歐盟</a>。如果係，而你唔係商業收件人，就要交：</p><table><thead><tr><th>貨值</th><th>關稅</th><th>手續費</th></tr></thead><tbody><tr><td>£135 或以下</td><td>每件 €3</td><td>每件 €2</td></tr><tr><td>超過 £135</td><td>歐盟關稅率</td><td>每件 €2</td></tr></tbody></table><p>實際會用英鎊收。例如兩件 at risk 貨品總值 £40，就係 €10：2 × (€3 + €2)。如果唔係 at risk，就冇手續費，£135 或以下亦冇關稅。酒、煙草同電子煙另有規則。</p><h2>收到清關收費短訊，點知真定假？</h2><ol><li>諗下自己係咪等緊海外包裹，同訂單、追蹤號碼對一對。</li><li>唔好撳連結。<a href=\"https://www.royalmail.com/help/scam-examples\">自己去速遞公司官網</a>，喺嗰度輸入追蹤號碼或者通知卡號碼。</li><li>睇下張單有冇分開列明 VAT、關稅同速遞公司手續費。</li><li>如果結帳嗰陣已經畀咗英國 VAT，先將收據傳畀速遞公司，唔好急住再畀多次。</li><li>盡快畀錢或者查詢。包裹<a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">一般保留大約三星期</a>，之後就退返寄件人。</li></ol><p>想知多啲，可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出同舉報詐騙訊息</a>。如果已經過咗數畀假速遞，就<a href=\"/education/zh/topics/settling-in-the-uk/report-bank-transfer-scam-uk/\">即刻搵銀行處理</a>。</p><h2>收多咗稅或者退咗貨，點攞返錢？</h2><table><thead><tr><th>邊個派送</th><th>用邊份表格</th></tr></thead><tbody><tr><td>Royal Mail 或者 Parcelforce</td><td><a href=\"https://www.gov.uk/government/publications/report-incorrect-customs-duty-or-vat-on-items-imported-by-post-bor286\">BOR286</a></td></tr><tr><td>其他速遞公司</td><td><a href=\"https://www.gov.uk/guidance/how-to-claim-a-repayment-of-import-duty-and-vat-if-youve-overpaid\">C285</a></td></tr></tbody></table><p>用 C285 嘅話，多交咗稅有三年時間申請，拒收貨品就有一年。留返包裝、帳單同價錢證明。呢啲表格只處理 VAT 同關稅，唔包速遞公司自己收嘅手續費。貨款就要問賣家攞返，可以睇<a href=\"/education/zh/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">網購退貨嘅權利</a>。</p>",
+      "faqs": [
+        {
+          "q": "喺海外網站買咗份 £25 禮物，係咪免稅？",
+          "a": "唔係。由舖頭寄出，就唔算報關上嘅禮物。賣家應該將英國 VAT 計入售價，而呢個價錢寄去大不列顛唔使交關稅。"
+        },
+        {
+          "q": "可唔可以叫賣家報低啲價錢？",
+          "a": "唔好。貨品一定要如實申報，否則可能被充公，你仲可能被罰款或者檢控。將來要退款，亦好難證明真正價錢。"
+        },
+        {
+          "q": "關稅係零，即係冇 VAT？",
+          "a": "唔係，呢兩樣係唔同嘅稅。一件貨可以零關稅，但照收 20% VAT。"
+        },
+        {
+          "q": "由歐盟寄嚟要唔要交？",
+          "a": "寄去大不列顛就要。歐盟都算英國以外，所以一樣跟 £135 同 £39 規則。寄去北愛爾蘭嘅話，只有英國同歐盟以外寄嚟嘅包裹先有呢啲進口收費。"
+        },
+        {
+          "q": "唔畀清關費會點？",
+          "a": "你就收唔到包裹。一般保留大約三星期，之後退返畀寄件人。如果覺得收錯，要喺期限之前查詢。",
+          "a_html": "你就收唔到包裹。一般保留大約三星期，之後<a href=\"https://www.gov.uk/goods-sent-from-abroad/tax-and-duty\">退返畀寄件人</a>。如果覺得收錯，要喺期限之前查詢。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "英國退貨：壞貨同改變主意，退款權利點分？"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/settling-in-the-uk/report-bank-transfer-scam-uk/",
+          "label": "過數畀騙徒點算？英國銀行轉帳追回步驟"
+        }
+      ]
+    }
+  }
+}

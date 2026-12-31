@@ -1,0 +1,199 @@
+{
+  "id": "council-tax-single-person-discount-check",
+  "category": "settling-in-the-uk",
+  "slug": "council-tax-single-person-discount-check",
+  "intent": "Council Tax single person discount: who gets 25% off?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Live alone, with your kids or with a student? See who counts as an adult for Council Tax, how to claim 25% off, and how to check your new bill.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "council-tax-single-perso-s1",
+      "title": "How Council Tax works: Who has to pay",
+      "url": "https://www.gov.uk/council-tax/who-has-to-pay",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-single-perso-s2",
+      "title": "Council Tax discounts, disregards, exemptions and reductions",
+      "url": "https://www.gov.wales/council-tax-discounts-disregards-exemptions-and-reductions",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-single-perso-s3",
+      "title": "Council Tax discounts, exemptions and reductions",
+      "url": "https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-single-perso-s4",
+      "title": "How Council Tax works: Discounts for full-time students",
+      "url": "https://www.gov.uk/council-tax/discounts-for-full-time-students",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-single-perso-s5",
+      "title": "Apply for a Council Tax discount",
+      "url": "https://www.gov.uk/apply-for-council-tax-discount",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-single-perso-s6",
+      "title": "Check if you can pay less council tax",
+      "url": "https://www.citizensadvice.org.uk/housing/council-tax/check-if-you-can-pay-less-council-tax/",
+      "authority": "Citizens Advice",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-single-perso-s7",
+      "title": "How Council Tax works: Paying your bill",
+      "url": "https://www.gov.uk/council-tax/paying-your-bill",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-single-perso-s8",
+      "title": "Unmetered Charges 2026-27",
+      "url": "https://www.scottishwater.co.uk/your-home/your-charges/your-charges-2026-2027/unmetered-charges-2026-2027",
+      "authority": "Scottish Water",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-single-perso-s9",
+      "title": "Lone Pensioner Allowance",
+      "url": "https://www.nidirect.gov.uk/articles/lone-pensioner-allowance",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "council-tax-single-perso-s10",
+      "title": "Appeal a Council Tax bill or fine",
+      "url": "https://www.gov.uk/council-tax-appeals",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Council Tax single person discount: who gets 25% off? | Jaemi",
+      "description": "Live alone, with your kids or with a student? See who counts as an adult for Council Tax, how to claim 25% off, and how to check your new bill.",
+      "h1": "Council Tax single person discount: who gets 25% off?",
+      "lead": "You can get 25% off your Council Tax if you're the only adult who counts in your home. That includes living alone, but also living with children under 18 or with a full-time student, because they aren't counted. It doesn't depend on your income. You usually need to ask your council for it.",
+      "body_html": "<h2>Who counts as an adult for Council Tax?</h2><p>A full bill assumes at least two adults. Some people are \"disregarded\", which just means the council leaves them out of the headcount. In England, <a href=\"https://www.gov.uk/council-tax/who-has-to-pay\">the people who aren't counted</a> include:</p><ul><li>anyone under 18</li><li>people aged 18 or 19 in full-time education</li><li>full-time college and university students, and student nurses</li><li>some apprentices, if they earn £195 a week or less and the training leads to a recognised qualification</li><li>people who are severely mentally impaired</li><li>live-in carers, unless they're caring for a partner, spouse or their own child under 18</li></ul><p>Being out of work isn't on the list. Neither is having your name left off the bill or the tenancy. The council looks at who really lives there.</p><p>The lists for <a href=\"https://www.gov.wales/council-tax-discounts-disregards-exemptions-and-reductions\">Wales</a> and <a href=\"https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions\">Scotland</a> are similar but not identical. Scotland, for example, doesn't count care leavers under 26.</p><h2>Do you get 25% off, 50% off or nothing to pay?</h2><table><thead><tr><th>Who lives there (England)</th><th>What to ask for</th></tr></thead><tbody><tr><td>You, on your own</td><td>25% off</td></tr><tr><td>You and your children under 18</td><td>25% off</td></tr><tr><td>You (working) and one full-time student</td><td>25% off</td></tr><tr><td>You (working) and a friend who's unemployed</td><td>No discount: you both count</td></tr><tr><td>Everyone is disregarded, but for a mix of other reasons</td><td>Usually 50% off</td></tr><tr><td>Everyone is a full-time student or severely mentally impaired</td><td><a href=\"https://www.gov.uk/council-tax/discounts-for-full-time-students\">Exemption, so nothing to pay</a></td></tr></tbody></table><p>A student ID card may not be enough. In England the course normally has to last at least a year with at least 21 hours of study a week, so ask the college or university for a Council Tax letter.</p><p>On a low income too? The 25% discount ignores what you earn, so look at <a href=\"/education/topics/settling-in-the-uk/council-tax-reduction-low-income-uk/\">Council Tax Reduction</a> as well. That's a separate application.</p><h2>How to apply for the single person discount</h2><ol><li>List everyone whose main home is your address, with their age and whether they study, care for someone or do an apprenticeship.</li><li>Write down the exact date you became the only counted adult.</li><li>In England or Wales, <a href=\"https://www.gov.uk/apply-for-council-tax-discount\">enter your postcode on GOV.UK</a> to reach your council. In Scotland, pick your council on <a href=\"https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions\">mygov.scot</a>.</li><li>Fill in the single person (or single adult) discount form. Have your account number ready.</li><li>Save the confirmation, and keep paying your current bill until a new one arrives.</li></ol><p>Just moved? Sort out <a href=\"/education/topics/settling-in-the-uk/council-tax-when-you-move/\">the final bill at your old home</a> at the same time. If the form doesn't fit your situation, send this:</p><blockquote><p>Subject: Council Tax account [number]: single person discount</p><p>Hello, I've been the only adult counted for Council Tax at [address] since [date]. [Name/relationship] also lives here and is [a full-time student / under 18 / other]. Please could you tell me which discount to apply for, what proof you need, and the date it will start from?</p></blockquote><h2>Can the discount be backdated?</h2><p>Often, yes. In England, if someone moved out, <a href=\"https://www.citizensadvice.org.uk/housing/council-tax/check-if-you-can-pay-less-council-tax/\">you're entitled to the discount from the day they left</a>, even if you only told the council later. So give the real date and dig out some proof, such as a new tenancy agreement or a message confirming the move.</p><h2>How much will you save? A worked example</h2><blockquote><p>Example (fictional): Sam's full bill for April 2026 to March 2027 is £2,040, paid in ten instalments of £204. A housemate moves out and Sam is the only counted adult from 1 November 2026. Sam applies at the end of December, after nine payments.</p></blockquote><table><thead><tr><th>Step</th><th>Sum</th><th>Amount</th></tr></thead><tbody><tr><td>25% for a whole year</td><td>£2,040 × 0.25</td><td>£510</td></tr><tr><td>Days that qualify</td><td>1 November to 31 March</td><td>151 of 365</td></tr><tr><td>Sam's discount</td><td>£510 × 151 ÷ 365</td><td>£210.99</td></tr><tr><td>New bill for the year</td><td>£2,040 − £210.99</td><td>£1,829.01</td></tr><tr><td>Already paid</td><td>9 × £204</td><td>£1,836</td></tr><tr><td>Overpaid</td><td>£1,836 − £1,829.01</td><td>£6.99</td></tr></tbody></table><p>So Sam's January payment should disappear and £6.99 is owed back. If you've paid too much and no refund turns up, <a href=\"https://www.gov.uk/council-tax/paying-your-bill\">contact the council</a>. Check these on your new bill:</p><ol class=\"checklist\"><li>The discount is called single person, single adult or 25%</li><li>The start date matches the one you gave</li><li>Every payment you've made is listed</li><li>The remaining instalments match your Direct Debit</li></ol><h2>What about Scotland and Northern Ireland?</h2><p>In Scotland, your bill also carries water and waste charges. <a href=\"https://www.scottishwater.co.uk/your-home/your-charges/your-charges-2026-2027/unmetered-charges-2026-2027\">Household discounts usually apply to those too</a>, so check both parts went down. Elsewhere water is billed separately, and our guide explains <a href=\"/education/topics/settling-in-the-uk/water-bill-meter-moving-home/\">who pays the water bill when you move</a>.</p><p>Northern Ireland has rates, not Council Tax, so there's no general 25% discount. If you're 70 or over and live alone, you can apply for <a href=\"https://www.nidirect.gov.uk/articles/lone-pensioner-allowance\">Lone Pensioner Allowance</a>, which takes 20% off your rates whatever your income.</p><h2>When do you have to tell the council?</h2><p>Tell it as soon as another adult moves in, a student finishes their course or your child turns 18. In England you should report a discount you shouldn't have <a href=\"https://www.citizensadvice.org.uk/housing/council-tax/check-if-you-can-pay-less-council-tax/\">within 21 days, or you could get a £70 penalty</a>. You may have to pay the discount back as well.</p>",
+      "faqs": [
+        {
+          "q": "My name is the only one on the bill. Do I get the discount?",
+          "a": "Not because of that. What matters is how many counted adults live in the home, not whose name is printed on the bill."
+        },
+        {
+          "q": "My partner is working abroad for three months. Can I claim?",
+          "a": "Don't assume so. A short work trip isn't on GOV.UK's list of people who aren't counted. Give your council the dates and ask whether your home is still your partner's main home.",
+          "a_html": "Don't assume so. A short work trip isn't on <a href=\"https://www.gov.uk/council-tax/who-has-to-pay\">GOV.UK's list of people who aren't counted</a>. Give your council the dates and ask whether your home is still your partner's main home."
+        },
+        {
+          "q": "Does my child turning 18 end the discount?",
+          "a": "Not always. An 18 or 19-year-old in full-time education still isn't counted in England, and neither is a full-time university student. Tell the council what they're doing and send proof."
+        },
+        {
+          "q": "I'm a full-time student living alone. Is it 25% off?",
+          "a": "No, it's better than that. If everyone in the home is a qualifying full-time student, you don't pay Council Tax at all. Ask for a student exemption instead."
+        },
+        {
+          "q": "What if the council refuses?",
+          "a": "In England, write and explain why you think the bill is wrong. It has two months to reply. After that you can appeal to the Valuation Tribunal for free. Keep paying the original bill until it's changed.",
+          "a_html": "In England, <a href=\"https://www.gov.uk/council-tax-appeals\">write and explain why you think the bill is wrong</a>. It has two months to reply. After that you can appeal to the Valuation Tribunal for free. Keep paying the original bill until it's changed."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax when you move home"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-reduction-low-income-uk/",
+          "label": "Council Tax Reduction: how to apply on a low income"
+        },
+        {
+          "path": "topics/settling-in-the-uk/water-bill-meter-moving-home/",
+          "label": "Water bill when you move home: meter readings and who pays"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "一個人住 Council Tax 減 25%：邊個計、點申請？",
+      "description": "自己住、同小朋友住或者同學生住，Council Tax 可能減 25%。睇清邊個計入人數、點樣申請、可唔可以追溯，同埋新帳單點核對。",
+      "h1": "一個人住 Council Tax 減 25%：邊個計、點申請？",
+      "lead": "如果屋企只有你一個成人計入人數，Council Tax 就可以減 25%。唔一定要自己一個人住：同未滿 18 歲嘅子女或者全日制學生一齊住都得，因為佢哋唔計入人數。同你收入幾多無關，不過通常要自己向市議會 council 申請。",
+      "body_html": "<h2>Council Tax 邊個計、邊個唔計？</h2><p>全額帳單假設屋企最少有兩個成人。有啲人會被 disregarded，即係計人數嗰陣唔計佢。喺英格蘭，<a href=\"https://www.gov.uk/council-tax/who-has-to-pay\">唔計入嘅人</a>包括：</p><ul><li>未滿 18 歲嘅人</li><li>18 或 19 歲、讀緊全日制課程嘅人</li><li>全日制大專同大學生，同埋護士學生</li><li>部分學徒：週薪唔超過 £195，而且訓練可以攞到認可資格</li><li>有嚴重精神障礙（severely mentally impaired）嘅人</li><li>同住照顧者，但照顧緊伴侶、配偶或者自己未滿 18 歲子女就唔算</li></ul><p>失業唔喺名單入面。帳單或者租約冇寫名都唔代表唔計，council 睇嘅係實際上邊個住喺度。</p><p><a href=\"https://www.gov.wales/council-tax-discounts-disregards-exemptions-and-reductions\">威爾斯</a>同<a href=\"https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions\">蘇格蘭</a>嘅名單差唔多，但唔係完全一樣。例如蘇格蘭唔計 26 歲以下、曾經由政府照顧嘅年輕人（care leaver）。</p><h2>減 25%、減 50%，定係完全唔使交？</h2><table><thead><tr><th>屋企住咗邊個（英格蘭）</th><th>應該申請咩</th></tr></thead><tbody><tr><td>得你一個</td><td>減 25%</td></tr><tr><td>你同未滿 18 歲嘅子女</td><td>減 25%</td></tr><tr><td>你（返工）同一個全日制學生</td><td>減 25%</td></tr><tr><td>你（返工）同一個失業嘅朋友</td><td>冇折扣，兩個都計</td></tr><tr><td>全部人都唔計入，但係因為其他唔同原因</td><td>通常減 50%</td></tr><tr><td>全部人都係全日制學生，或者有嚴重精神障礙</td><td><a href=\"https://www.gov.uk/council-tax/discounts-for-full-time-students\">申請豁免，一蚊都唔使交</a></td></tr></tbody></table><p>淨係得學生證未必夠。喺英格蘭，課程一般要讀最少一年、每星期最少 21 個鐘，所以最好問學校攞一封 Council Tax 證明信。</p><p>收入都低？25% 折扣唔睇收入，所以可以同時睇埋 <a href=\"/education/zh/topics/settling-in-the-uk/council-tax-reduction-low-income-uk/\">Council Tax Reduction 低收入減免</a>，嗰個要另外申請。</p><h2>單人折扣點樣申請？</h2><ol><li>寫低所有以呢度做主要居所嘅人、年齡，同埋佢哋係咪讀緊書、照顧緊人或者做緊學徒。</li><li>記低由邊一日開始，屋企只剩你一個計入嘅成人。</li><li>英格蘭或者威爾斯：<a href=\"https://www.gov.uk/apply-for-council-tax-discount\">喺 GOV.UK 輸入郵編</a>搵你嘅 council。蘇格蘭：喺 <a href=\"https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions\">mygov.scot</a> 揀你嘅 council。</li><li>填 single person discount（或者 single adult discount）表格，準備好戶口號碼。</li><li>儲低確認紀錄。未收到新帳單之前，照原本張單交錢。</li></ol><p>啱啱搬屋？順便搞掂<a href=\"/education/zh/topics/settling-in-the-uk/council-tax-when-you-move/\">舊屋嗰張最後帳單</a>。如果表格唔啱你嘅情況，可以發以下電郵，問 council 應該申請邊種折扣、要咩證明、由邊日開始計：</p><blockquote><p>Subject: Council Tax account [number]: single person discount</p><p>Hello, I've been the only adult counted for Council Tax at [address] since [date]. [Name/relationship] also lives here and is [a full-time student / under 18 / other]. Please could you tell me which discount to apply for, what proof you need, and the date it will start from?</p></blockquote><h2>折扣可唔可以追溯？</h2><p>好多時都可以。喺英格蘭，如果有人搬走咗，<a href=\"https://www.citizensadvice.org.uk/housing/council-tax/check-if-you-can-pay-less-council-tax/\">你由佢搬走嗰日開始就有權攞折扣</a>，遲咗通知 council 都一樣。所以要報真實日期，再搵返啲證明，例如對方嘅新租約，或者確認搬走嘅訊息。</p><h2>可以慳幾多？計一次你睇</h2><blockquote><p>例子（虛構）：Sam 由 2026 年 4 月到 2027 年 3 月嘅全額帳單係 £2,040，分十期，每期 £204。室友搬走，由 2026 年 11 月 1 日開始只剩 Sam 一個計入嘅成人。Sam 喺 12 月底申請，嗰陣已經交咗九期。</p></blockquote><table><thead><tr><th>步驟</th><th>算式</th><th>結果</th></tr></thead><tbody><tr><td>全年 25%</td><td>£2,040 × 0.25</td><td>£510</td></tr><tr><td>合資格日數</td><td>11 月 1 日至 3 月 31 日</td><td>365 日入面嘅 151 日</td></tr><tr><td>Sam 嘅折扣</td><td>£510 × 151 ÷ 365</td><td>£210.99</td></tr><tr><td>全年新帳單</td><td>£2,040 − £210.99</td><td>£1,829.01</td></tr><tr><td>已經交咗</td><td>9 × £204</td><td>£1,836</td></tr><tr><td>多交咗</td><td>£1,836 − £1,829.01</td><td>£6.99</td></tr></tbody></table><p>即係話，1 月嗰期應該唔使再交，仲有 £6.99 要退返畀 Sam。如果你多交咗但一直未收到退款，就<a href=\"https://www.gov.uk/council-tax/paying-your-bill\">聯絡 council</a>。收到新帳單之後核對：</p><ol class=\"checklist\"><li>有寫明 single person、single adult 或者 25% 折扣</li><li>開始日期同你報嘅一樣</li><li>你交過嘅每一期都有計入</li><li>剩低嘅分期同 Direct Debit 銀碼夾得返</li></ol><h2>蘇格蘭同北愛爾蘭點計？</h2><p>蘇格蘭嘅帳單會連埋食水同污水費。<a href=\"https://www.scottishwater.co.uk/your-home/your-charges/your-charges-2026-2027/unmetered-charges-2026-2027\">家庭折扣通常都適用於水費</a>，所以兩部分都要睇下有冇減到。其他地區水費係另外出單，可以睇<a href=\"/education/zh/topics/settling-in-the-uk/water-bill-meter-moving-home/\">搬屋水費邊個交</a>。</p><p>北愛爾蘭交嘅係 rates（物業稅），唔係 Council Tax，所以冇呢個一般嘅 25% 折扣。不過如果你 70 歲或以上而且自己住，可以申請 <a href=\"https://www.nidirect.gov.uk/articles/lone-pensioner-allowance\">Lone Pensioner Allowance（獨居長者減免）</a>，rates 減 20%，唔使審查收入。</p><h2>咩時候要通知 council？</h2><p>有另一個成人搬入、同住學生讀完書，或者子女滿 18 歲，就要盡快講。喺英格蘭，如果攞咗唔應該有嘅折扣，<a href=\"https://www.citizensadvice.org.uk/housing/council-tax/check-if-you-can-pay-less-council-tax/\">要喺 21 日內通知，否則可能罰 £70</a>，仲可能要退返之前減咗嘅錢。</p>",
+      "faqs": [
+        {
+          "q": "張單得我一個名，係咪就有折扣？",
+          "a": "唔係。重點係屋企有幾多個計入嘅成人，唔係帳單印咗邊個名。"
+        },
+        {
+          "q": "伴侶去外國做嘢三個月，我可唔可以申請？",
+          "a": "唔好當一定得。短期出差唔喺 GOV.UK 嘅唔計入名單入面。將日期話畀 council 知，問清楚呢度仲算唔算係佢嘅主要居所。",
+          "a_html": "唔好當一定得。短期出差唔喺 <a href=\"https://www.gov.uk/council-tax/who-has-to-pay\">GOV.UK 嘅唔計入名單</a>入面。將日期話畀 council 知，問清楚呢度仲算唔算係佢嘅主要居所。"
+        },
+        {
+          "q": "子女滿 18 歲，係咪即刻冇咗折扣？",
+          "a": "唔一定。喺英格蘭，18 或 19 歲仲讀緊全日制課程嘅人唔計入，全日制大學生都唔計。話畀 council 知佢而家做緊乜，再交證明就得。"
+        },
+        {
+          "q": "我係全日制學生，自己一個住，係咪減 25%？",
+          "a": "唔係，仲好過減 25%。如果全屋都係合資格嘅全日制學生，就完全唔使交 Council Tax。要申請嘅係學生豁免（student exemption）。"
+        },
+        {
+          "q": "Council 唔批點算？",
+          "a": "喺英格蘭，先寫信解釋點解你覺得張單有錯，council 有兩個月時間回覆。之後可以免費向 Valuation Tribunal（估價審裁處）上訴。未改單之前，照交原本嘅金額。",
+          "a_html": "喺英格蘭，先<a href=\"https://www.gov.uk/council-tax-appeals\">寫信解釋點解你覺得張單有錯</a>，council 有兩個月時間回覆。之後可以免費向 Valuation Tribunal（估價審裁處）上訴。未改單之前，照交原本嘅金額。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "搬屋之後 Council Tax 點處理"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-reduction-low-income-uk/",
+          "label": "收入低點申請 Council Tax Reduction？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/water-bill-meter-moving-home/",
+          "label": "英國搬屋水費點計？水錶讀數、供應商同第一張單"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        }
+      ]
+    }
+  }
+}

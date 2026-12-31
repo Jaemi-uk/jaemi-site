@@ -1,0 +1,243 @@
+{
+  "id": "register-to-vote-after-moving-uk",
+  "category": "settling-in-the-uk",
+  "slug": "register-to-vote-after-moving-uk",
+  "intent": "Moved house? How to register to vote again (UK)",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Your vote doesn't follow you when you move. Register again in about 5 minutes, check which elections you can vote in, and keep your address private.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "register-to-vote-after-m-s1",
+      "title": "Register to vote",
+      "url": "https://www.gov.uk/register-to-vote",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s2",
+      "title": "Register to vote",
+      "url": "https://www.electoralcommission.org.uk/voting-and-elections/register-vote",
+      "authority": "Electoral Commission",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s3",
+      "title": "Electoral Registration",
+      "url": "https://www.eoni.org.uk/register-to-vote/electoral-registration/",
+      "authority": "Electoral Office for Northern Ireland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s4",
+      "title": "Types of election, referendums, and who can vote: General election",
+      "url": "https://www.gov.uk/elections-in-the-uk/general-election",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s5",
+      "title": "Types of election, referendums, and who can vote: Local government",
+      "url": "https://www.gov.uk/elections-in-the-uk/local-government",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s6",
+      "title": "Contact your electoral registration office",
+      "url": "https://www.gov.uk/contact-electoral-registration-office",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s7",
+      "title": "Am I Registered",
+      "url": "https://www.eoni.org.uk/register-to-vote/am-i-registered/",
+      "authority": "Electoral Office for Northern Ireland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s8",
+      "title": "Opt out of the 'open register'",
+      "url": "https://www.gov.uk/electoral-register/opt-out-of-the-open-register",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s9",
+      "title": "Register to vote anonymously",
+      "url": "https://www.electoralcommission.org.uk/voting-and-elections/register-vote/register-vote-anonymously",
+      "authority": "Electoral Commission",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s10",
+      "title": "Combined Northern Ireland Assembly and Local Council Elections 2027",
+      "url": "https://www.eoni.org.uk/elections/combined-northern-ireland-assembly-and-local-council-elections-2027/",
+      "authority": "Electoral Office for Northern Ireland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s11",
+      "title": "Elections in your area",
+      "url": "https://www.electoralcommission.org.uk/i-am-a/voter/your-election-information",
+      "authority": "Electoral Commission",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s12",
+      "title": "How to vote: Voting by post",
+      "url": "https://www.gov.uk/how-to-vote/postal-voting",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s13",
+      "title": "Voter ID",
+      "url": "https://www.electoralcommission.org.uk/voting-and-elections/voter-id",
+      "authority": "Electoral Commission",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s14",
+      "title": "What Photo ID do I need to vote?",
+      "url": "https://www.eoni.org.uk/voting/what-photo-id-do-i-need-to-vote/",
+      "authority": "Electoral Office for Northern Ireland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "register-to-vote-after-m-s15",
+      "title": "The electoral register and the 'open register'",
+      "url": "https://www.gov.uk/electoral-register",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Moved house? How to register to vote again (UK)",
+      "description": "Your vote doesn't follow you when you move. Register again in about 5 minutes, check which elections you can vote in, and keep your address private.",
+      "h1": "Moved house? How to register to vote again (UK)",
+      "lead": "If you've moved within the UK, register to vote again with your new address. It's free on GOV.UK, takes about five minutes and works in all four nations. Paying Council Tax or telling your bank usually won't do it for you. Then check with your local electoral office that you're on the register before the next election.",
+      "body_html": "<h2>Do you need to register again after moving?</h2><p>Yes. <a href=\"https://www.gov.uk/register-to-vote\">You register again when your address, name or nationality changes</a>, but not before every election. If your nationality has just changed, our guide to <a href=\"/education/topics/settling-in-the-uk/british-citizenship/\">becoming a British citizen</a> covers what else that affects.</p><p>Wales is the one place where it can happen for you. Welsh councils can now <a href=\"https://www.electoralcommission.org.uk/voting-and-elections/register-vote\">add people automatically</a> using records such as Council Tax, and they'll write to tell you. It only covers council and Senedd elections, not UK general elections. If you've moved and haven't had a letter with your correct details, register yourself.</p><h2>Who can register to vote in the UK?</h2><p>You don't have to be a British citizen, and the rules depend on where you live:</p><table><thead><tr><th>Where you live</th><th>Age to register</th><th>Who can register</th></tr></thead><tbody><tr><td>England</td><td>16</td><td>British, Irish, qualifying Commonwealth and some EU citizens</td></tr><tr><td>Northern Ireland</td><td><a href=\"https://www.eoni.org.uk/register-to-vote/electoral-registration/\">16, if you'll be 17 by the next 30 November</a></td><td>British, Irish, qualifying Commonwealth and some EU citizens</td></tr><tr><td>Scotland and Wales</td><td>14</td><td>British and Irish citizens, plus any nationality with permission to be in the UK (or who doesn't need it)</td></tr></tbody></table><p>\"Qualifying\" means you have permission to enter or stay in the UK, or don't need it. In England and Northern Ireland, citizens of Denmark, Luxembourg, Poland, Portugal and Spain can register on that basis. Other EU citizens generally need to have been here with permission since 31 December 2020. Cyprus and Malta count as Commonwealth. The <a href=\"https://www.gov.uk/register-to-vote\">full rules are on GOV.UK</a>.</p><h2>Which elections can you vote in?</h2><p>Being on the register doesn't mean you can vote in everything.</p><table><thead><tr><th>Election</th><th>Who can vote</th><th>Minimum age</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/elections-in-the-uk/general-election\">UK general election</a></td><td>British, Irish and qualifying Commonwealth citizens</td><td>18</td></tr><tr><td><a href=\"https://www.gov.uk/elections-in-the-uk/local-government\">Local elections in England and Northern Ireland</a></td><td>The same, plus eligible EU citizens</td><td>18</td></tr><tr><td><a href=\"https://www.gov.uk/elections-in-the-uk/local-government\">Local elections in Scotland and Wales</a></td><td>The same, plus other nationalities with permission to be in the UK</td><td>16</td></tr></tbody></table><h2>How to register at your new address</h2><ol><li>Go to <a href=\"https://www.gov.uk/register-to-vote\">Register to vote on GOV.UK</a>. Type the address yourself rather than using a link from a text.</li><li>Have your new address, old address, date of birth and nationality ready.</li><li>Enter your National Insurance number if you have one. <a href=\"https://www.gov.uk/register-to-vote\">You can still register without it</a>. Need one for work anyway? See <a href=\"/education/topics/settling-in-the-uk/apply-national-insurance-number/\">how to apply for a National Insurance number</a>.</li><li>Choose whether to be on the open register (more on that below).</li><li>Save the confirmation and answer any letter or email asking for proof.</li></ol><p>If you'd rather use paper, there are separate forms for Great Britain and Northern Ireland on the same page.</p><h2>How do you check you're registered?</h2><p>In England, Scotland and Wales, <a href=\"https://www.gov.uk/contact-electoral-registration-office\">contact your electoral registration office</a>. In Northern Ireland, use <a href=\"https://www.eoni.org.uk/register-to-vote/am-i-registered/\">Am I Registered</a>, and allow up to 10 days after applying.</p><blockquote><p>Subject: Am I registered at my new address?</p><p>Hello, I moved to [new address] on [date] and applied to register to vote on [date]. Please could you confirm whether I'm on the register at this address, and whether you need anything else from me? My full name is [name].</p></blockquote><h2>How do you keep your address off the open register?</h2><p>There are two lists. The full register is for elections, crime prevention and checking credit applications, and you can't normally opt out of it. The open register can be bought by anyone. <a href=\"https://www.gov.uk/electoral-register/opt-out-of-the-open-register\">Opting out of the open register</a> doesn't affect your right to vote. In Northern Ireland it's called the edited register.</p><p>If having your name and address on the register could put you or someone at home at risk, don't use the normal form. You can <a href=\"https://www.electoralcommission.org.uk/voting-and-elections/register-vote/register-vote-anonymously\">register anonymously</a> with a court document or a signed statement from someone such as a doctor or senior police officer. You renew it every year.</p><h2>What else do you need before election day?</h2><p>Local elections are due in Scotland and Wales in May 2027, and Northern Ireland votes on <a href=\"https://www.eoni.org.uk/elections/combined-northern-ireland-assembly-and-local-council-elections-2027/\">6 May 2027</a>. For the Welsh council elections, <a href=\"https://www.electoralcommission.org.uk/voting-and-elections/register-vote\">apply to register by 19 April 2027</a>. Anywhere else, <a href=\"https://www.electoralcommission.org.uk/i-am-a/voter/your-election-information\">enter your postcode</a> to see what's coming up.</p><ol class=\"checklist\"><li>I've registered at my new address and had it confirmed</li><li>I've made a <a href=\"https://www.gov.uk/how-to-vote/postal-voting\">new postal vote application</a> if I vote by post, because the old one was for my old address</li><li>I know whether to take photo ID. <a href=\"https://www.electoralcommission.org.uk/voting-and-elections/voter-id\">England requires it at every election</a>, and <a href=\"https://www.eoni.org.uk/voting/what-photo-id-do-i-need-to-vote/\">so does Northern Ireland</a>. Scotland and Wales don't for council elections</li><li>I've worked through the rest of my <a href=\"/education/topics/settling-in-the-uk/uk-address-change-checklist/\">address-change checklist</a></li></ol>",
+      "faqs": [
+        {
+          "q": "Does paying Council Tax put me on the electoral roll?",
+          "a": "Not normally. They're separate, so sort out Council Tax at your new home and voter registration one by one. Wales is the exception, where councils can use Council Tax records to add you.",
+          "a_html": "Not normally. They're separate, so sort out <a href=\"/education/topics/settling-in-the-uk/council-tax-when-you-move/\">Council Tax at your new home</a> and voter registration one by one. Wales is the exception, where councils can use Council Tax records to add you."
+        },
+        {
+          "q": "Can I be fined for not registering?",
+          "a": "Yes, if you've been asked to register, you meet the conditions and you don't do it. The fine can be up to £1,000. You won't be fined if you have a valid reason, such as a long hospital stay.",
+          "a_html": "Yes, if you've been asked to register, you meet the conditions and you don't do it. The fine can be <a href=\"https://www.gov.uk/electoral-register\">up to £1,000</a>. You won't be fined if you have a valid reason, such as a long hospital stay."
+        },
+        {
+          "q": "Can students register at home and at their term-time address?",
+          "a": "Often, yes. You may be able to register at both, but you can only vote once in any one election, such as a general election. If the two addresses are in different council areas, you may be able to vote in both sets of local elections.",
+          "a_html": "Often, yes. You may be able to <a href=\"https://www.gov.uk/electoral-register\">register at both</a>, but you can only vote once in any one election, such as a general election. If the two addresses are in different council areas, you may be able to vote in both sets of local elections."
+        },
+        {
+          "q": "Will registering help my credit score?",
+          "a": "Lenders' checks can use the full register when you apply for a loan or credit, so having your current address on it helps them confirm who you are. It doesn't guarantee a yes."
+        },
+        {
+          "q": "Do I have to cancel my old registration?",
+          "a": "There's no separate cancellation step on GOV.UK's form. In Northern Ireland, the electoral office removes you from your old address when you apply at the new one. Anywhere else, give your previous address and ask the office to confirm if you're unsure.",
+          "a_html": "There's no separate cancellation step on GOV.UK's form. In Northern Ireland, the electoral office <a href=\"https://www.eoni.org.uk/register-to-vote/electoral-registration/\">removes you from your old address</a> when you apply at the new one. Anywhere else, give your previous address and ask the office to confirm if you're unsure."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "Council Tax when you move home"
+        },
+        {
+          "path": "topics/settling-in-the-uk/apply-national-insurance-number/",
+          "label": "Apply for your first National Insurance number"
+        },
+        {
+          "path": "topics/settling-in-the-uk/british-citizenship/",
+          "label": "Becoming British after ILR or settled status"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國搬屋後點樣重新登記做選民？",
+      "description": "搬咗屋要重新登記選民，網上大約五分鐘搞掂。睇清英國四地邊個可以登記、邊種選舉投得、點樣唔好公開地址，同埋點查登記成功未。",
+      "h1": "英國搬屋後點樣重新登記做選民？",
+      "lead": "喺英國境內搬咗屋，就要用新地址重新登記做選民。喺 GOV.UK 免費搞，大約五分鐘，英國四地都用得。交 Council Tax 或者通知銀行，通常都唔會自動幫你更新。登記完，記得喺下次選舉之前問返選舉登記處，確認自己已經喺名冊上面。",
+      "body_html": "<h2>搬屋後係咪一定要重新登記？</h2><p>係。<a href=\"https://www.gov.uk/register-to-vote\">地址、姓名或者國籍有變，就要重新登記</a>，但唔使每次選舉都登記。如果你啱啱改咗國籍，可以睇埋<a href=\"/education/zh/topics/settling-in-the-uk/british-citizenship/\">入籍英國</a>之後仲有咩要處理。</p><p>唯一有可能自動幫你搞嘅係威爾斯。威爾斯嘅 council 而家可以用 Council Tax 等紀錄<a href=\"https://www.electoralcommission.org.uk/voting-and-elections/register-vote\">自動將人加入名冊</a>，並會寄信通知你。不過只限地方議會同威爾斯議會（Senedd）選舉，唔包英國國會大選。搬咗屋又未收到資料正確嘅信，就要自己登記。</p><h2>邊個可以喺英國登記做選民？</h2><p>唔一定要係英國公民，要睇你住邊度：</p><table><thead><tr><th>你住邊度</th><th>幾歲可以登記</th><th>邊個可以登記</th></tr></thead><tbody><tr><td>英格蘭</td><td>16 歲</td><td>英國、愛爾蘭、合資格英聯邦公民，同部分歐盟公民</td></tr><tr><td>北愛爾蘭</td><td><a href=\"https://www.eoni.org.uk/register-to-vote/electoral-registration/\">16 歲，而且下一個 11 月 30 日或之前滿 17 歲</a></td><td>英國、愛爾蘭、合資格英聯邦公民，同部分歐盟公民</td></tr><tr><td>蘇格蘭同威爾斯</td><td>14 歲</td><td>英國同愛爾蘭公民，加上有英國居留許可（或者唔需要許可）嘅任何國籍人士</td></tr></tbody></table><p>「合資格」即係你有入境或者居留許可，或者本身唔需要許可。喺英格蘭同北愛爾蘭，丹麥、盧森堡、波蘭、葡萄牙同西班牙公民符合呢點就可以登記；其他歐盟公民一般要由 2020 年 12 月 31 日或之前起一直有許可。塞浦路斯同馬耳他當英聯邦計。<a href=\"https://www.gov.uk/register-to-vote\">完整規則喺 GOV.UK</a>。</p><h2>登記咗可以投邊種選舉？</h2><p>喺名冊上面，唔等於每種選舉都投得。</p><table><thead><tr><th>選舉</th><th>邊個投得</th><th>最低年齡</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/elections-in-the-uk/general-election\">英國國會大選</a></td><td>英國、愛爾蘭同合資格英聯邦公民</td><td>18 歲</td></tr><tr><td><a href=\"https://www.gov.uk/elections-in-the-uk/local-government\">英格蘭同北愛爾蘭地方選舉</a></td><td>以上人士，加上合資格歐盟公民</td><td>18 歲</td></tr><tr><td><a href=\"https://www.gov.uk/elections-in-the-uk/local-government\">蘇格蘭同威爾斯地方選舉</a></td><td>以上人士，加上有英國居留許可嘅其他國籍人士</td><td>16 歲</td></tr></tbody></table><h2>用新地址登記嘅步驟</h2><ol><li>去 <a href=\"https://www.gov.uk/register-to-vote\">GOV.UK 嘅 Register to vote</a>。自己打網址，唔好撳短訊入面嘅連結。</li><li>準備好新地址、舊地址、出生日期同國籍。</li><li>有 National Insurance number（國民保險號碼）就填，<a href=\"https://www.gov.uk/register-to-vote\">冇都可以登記</a>。如果返工都要用，可以睇<a href=\"/education/zh/topics/settling-in-the-uk/apply-national-insurance-number/\">點樣申請 National Insurance number</a>。</li><li>揀想唔想出現喺公開名冊（下面會講）。</li><li>儲低確認紀錄。如果收到信或者電郵要你補證明，記得回覆。</li></ol><p>想用紙本表格，同一頁都有，大不列顛同北愛爾蘭用唔同嘅表格。</p><h2>點樣查登記成功未？</h2><p>英格蘭、蘇格蘭同威爾斯：<a href=\"https://www.gov.uk/contact-electoral-registration-office\">聯絡當地選舉登記處</a>。北愛爾蘭：用 <a href=\"https://www.eoni.org.uk/register-to-vote/am-i-registered/\">Am I Registered</a> 網上查，申請後最多等 10 日先查到。可以用以下電郵，問新地址登記成功未、仲使唔使補資料：</p><blockquote><p>Subject: Am I registered at my new address?</p><p>Hello, I moved to [new address] on [date] and applied to register to vote on [date]. Please could you confirm whether I'm on the register at this address, and whether you need anything else from me? My full name is [name].</p></blockquote><h2>點樣唔好畀人買到你個地址？</h2><p>名冊有兩份。完整名冊（full register）用嚟搞選舉、防止罪案同審核信貸申請，一般唔可以退出。公開名冊（open register）就任何人都買得。<a href=\"https://www.gov.uk/electoral-register/opt-out-of-the-open-register\">退出公開名冊</a>唔會影響你投票。北愛爾蘭叫佢做 edited register。</p><p>如果姓名地址出現喺名冊，會令你或者屋企人有危險，就唔好填普通表格。你可以<a href=\"https://www.electoralcommission.org.uk/voting-and-elections/register-vote/register-vote-anonymously\">匿名登記</a>，要交法庭文件，或者由醫生、高級警務人員等指定人士簽署嘅證明，每年要再申請一次。</p><h2>投票日之前仲要準備咩？</h2><p>蘇格蘭同威爾斯喺 2027 年 5 月有地方選舉，北愛爾蘭就喺 <a href=\"https://www.eoni.org.uk/elections/combined-northern-ireland-assembly-and-local-council-elections-2027/\">2027 年 5 月 6 日</a>投票。威爾斯地方選舉要<a href=\"https://www.electoralcommission.org.uk/voting-and-elections/register-vote\">喺 2027 年 4 月 19 日或之前申請登記</a>。其他地方可以<a href=\"https://www.electoralcommission.org.uk/i-am-a/voter/your-election-information\">輸入郵編</a>，睇下你區有咩選舉。</p><ol class=\"checklist\"><li>我已經用新地址登記，而且確認咗</li><li>如果用郵寄投票，我已經<a href=\"https://www.gov.uk/how-to-vote/postal-voting\">重新申請 postal vote</a>，因為舊申請係跟舊地址</li><li>我知道使唔使帶有相證件。<a href=\"https://www.electoralcommission.org.uk/voting-and-elections/voter-id\">英格蘭每次選舉都要</a>，<a href=\"https://www.eoni.org.uk/voting/what-photo-id-do-i-need-to-vote/\">北愛爾蘭都要</a>；蘇格蘭同威爾斯嘅地方選舉唔使</li><li>我已經跟住<a href=\"/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/\">搬屋改地址清單</a>處理埋其他嘢</li></ol>",
+      "faqs": [
+        {
+          "q": "交咗 Council Tax，係咪自動成為選民？",
+          "a": "一般唔係。兩樣係分開嘅，新屋嘅 Council Tax 同選民登記要逐樣搞。威爾斯係例外，council 可以用 Council Tax 紀錄將你加入名冊。",
+          "a_html": "一般唔係。兩樣係分開嘅，<a href=\"/education/zh/topics/settling-in-the-uk/council-tax-when-you-move/\">新屋嘅 Council Tax</a> 同選民登記要逐樣搞。威爾斯係例外，council 可以用 Council Tax 紀錄將你加入名冊。"
+        },
+        {
+          "q": "唔登記會唔會罰錢？",
+          "a": "如果你符合資格，又收到要求叫你登記但一直唔做，最多可以罰 £1,000。有合理原因就唔會罰，例如長期住院。",
+          "a_html": "如果你符合資格，又收到要求叫你登記但一直唔做，<a href=\"https://www.gov.uk/electoral-register\">最多可以罰 £1,000</a>。有合理原因就唔會罰，例如長期住院。"
+        },
+        {
+          "q": "學生可唔可以喺屋企同學校地址都登記？",
+          "a": "好多時都可以。你可能可以兩個地址都登記，但同一場選舉只可以投一次，例如國會大選。如果兩個地址屬於唔同 council，就有機會兩邊嘅地方選舉都投得。",
+          "a_html": "好多時都可以。你可能可以<a href=\"https://www.gov.uk/electoral-register\">兩個地址都登記</a>，但同一場選舉只可以投一次，例如國會大選。如果兩個地址屬於唔同 council，就有機會兩邊嘅地方選舉都投得。"
+        },
+        {
+          "q": "登記做選民對信貸評分有冇幫助？",
+          "a": "你申請貸款或者信用卡嗰陣，審核可以用到完整名冊，所以名冊上面係你現時地址，會方便對方核實身份。但唔代表一定批。"
+        },
+        {
+          "q": "使唔使取消舊地址嘅登記？",
+          "a": "GOV.UK 嘅表格冇另外一個取消步驟。北愛爾蘭會喺你用新地址申請嗰陣，將你由舊地址名冊剔除。其他地方就填清楚舊地址，唔放心可以叫登記處確認。",
+          "a_html": "GOV.UK 嘅表格冇另外一個取消步驟。北愛爾蘭會喺你用新地址申請嗰陣，<a href=\"https://www.eoni.org.uk/register-to-vote/electoral-registration/\">將你由舊地址名冊剔除</a>。其他地方就填清楚舊地址，唔放心可以叫登記處確認。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        },
+        {
+          "path": "topics/settling-in-the-uk/council-tax-when-you-move/",
+          "label": "搬屋之後 Council Tax 點處理"
+        },
+        {
+          "path": "topics/settling-in-the-uk/apply-national-insurance-number/",
+          "label": "第一次申請National Insurance number：由查舊號碼到收信"
+        },
+        {
+          "path": "topics/settling-in-the-uk/british-citizenship/",
+          "label": "永居或 settled status 之後申請入籍"
+        }
+      ]
+    }
+  }
+}
