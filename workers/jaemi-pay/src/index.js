@@ -530,11 +530,18 @@ export async function hubspotSync(env) {
   for (const x of plan.up) {
     try {
       const props = { hs_timestamp: new Date(x.ts).toISOString(), hs_note_body: x.body.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>") };
+      // Email changed: delete our old note (known to be ours by its id), then always look the person up by the current email.
+      if (x.old_note) await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(x.old_note)}`, { method: "DELETE", ok: [404] });
       const contact = x.contact_id || (await hsContact(env, x.email));
       let id = x.note_id;
       if (id) { const u = await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(id)}`, { method: "PATCH", body: { properties: props }, ok: [404] }); if (u.status === 404) id = null; }
-      if (!id) id = (await hsFetch(env, "/crm/v3/objects/notes", { method: "POST", body: { properties: props, associations: [{ to: { id: contact }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 }] }] } })).j.id;
-      await L.hsDone({ ref: x.ref, note_id: id, contact_id: contact, hash: x.hash }); out.up++;
+      if (!id && x.creating) { // the last create may have worked without us hearing back: find it on that same contact by its ref line
+        const mark = x.body.split("\n").pop(), as = await hsFetch(env, `/crm/v4/objects/contacts/${encodeURIComponent(contact)}/associations/notes?limit=500`);
+        const ids = (as.j.results || []).map((r) => String(r.toObjectId)).slice(0, 100);
+        if (ids.length) { const br = await hsFetch(env, "/crm/v3/objects/notes/batch/read", { method: "POST", body: { properties: ["hs_note_body"], inputs: ids.map((i) => ({ id: i })) } }); const f = (br.j.results || []).find((n) => String((n.properties || {}).hs_note_body || "").includes(mark)); if (f) { id = String(f.id); await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(id)}`, { method: "PATCH", body: { properties: props } }); } }
+      }
+      if (!id) { await L.hsMark({ ref: x.ref, contact_id: contact, email: x.email }); id = (await hsFetch(env, "/crm/v3/objects/notes", { method: "POST", body: { properties: props, associations: [{ to: { id: contact }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 }] }] } })).j.id; }
+      await L.hsDone({ ref: x.ref, note_id: id, contact_id: contact, hash: x.hash, email: x.email }); out.up++;
     } catch (e) { out.failed++; await L.hsFail({ ref: x.ref, err: e.message }); if (e.status === 429 || e.status === 401) return { ...out, stopped: e.status }; }
   }
   return out;
@@ -555,7 +562,9 @@ async function saveFeedback(env, req, user, b) {
   if (!result && !rating && !text) throw err(400, "empty", "Nothing to save.");
   const L = ledger(env);
   if (!(await L.rateTake({ key: "fb|" + user.uid, limit: 1, window_ms: 60000 })).ok) throw err(429, "too_fast", b.lang === "zh" ? "請等一分鐘再試。" : "Please wait a minute and try again.");
-  return L.feedbackSet({ uid: user.uid, email: user.email || null, course, kind, result, rating, text, consent_quote: consent, consent_text: ctext, lang: b.lang === "zh" ? "zh" : "en", ip: req.headers.get("cf-connecting-ip") || "" });
+  // Test, reviewer and owner accounts are marked at saving time and never copied to HubSpot (Jamie 31 Dec 21:06).
+  const testPerson = !!((env.JPAY && (await env.JPAY.get("tester:" + user.uid))) || (await L.isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified })) || (await L.access({ uid: user.uid, paid_only: true })).courses["*"]);
+  return L.feedbackSet({ uid: user.uid, email: user.email && user.verified ? user.email : null, test: testPerson, course, kind, result, rating, text, consent_quote: consent, consent_text: ctext, lang: b.lang === "zh" ? "zh" : "en", ip: req.headers.get("cf-connecting-ip") || "" });
 }
 
 async function mockMeasured(env, user, mk, paid, kind = "full") {

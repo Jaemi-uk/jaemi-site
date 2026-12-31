@@ -12,7 +12,9 @@ function fakeHub() {
     let x;
     if ((x = u.pathname.match(/^\/crm\/v3\/objects\/contacts\/(.+)$/)) && m === "GET") { const id = H.contacts.get(decodeURIComponent(x[1])); return id ? new Response(JSON.stringify({ id })) : new Response("{}", { status: 404 }); }
     if (u.pathname === "/crm/v3/objects/contacts" && m === "POST") { const id = String(H.n++); H.contacts.set(b.properties.email, id); return new Response(JSON.stringify({ id }), { status: 201 }); }
-    if (u.pathname === "/crm/v3/objects/notes" && m === "POST") { const id = String(H.n++); H.notes.set(id, { ...b.properties, contact: b.associations[0].to.id, type: b.associations[0].types[0].associationTypeId }); return new Response(JSON.stringify({ id }), { status: 201 }); }
+    if (u.pathname === "/crm/v3/objects/notes" && m === "POST") { const id = String(H.n++); H.notes.set(id, { ...b.properties, contact: b.associations[0].to.id, type: b.associations[0].types[0].associationTypeId }); if (H.loseCreate) { H.loseCreate--; return new Response('{"message":"timeout"}', { status: 504 }); } return new Response(JSON.stringify({ id }), { status: 201 }); }
+    if ((x = u.pathname.match(/^\/crm\/v4\/objects\/contacts\/(\d+)\/associations\/notes$/))) return new Response(JSON.stringify({ results: [...H.notes].filter(([, n]) => n.contact === x[1]).map(([id]) => ({ toObjectId: +id })) }));
+    if (u.pathname === "/crm/v3/objects/notes/batch/read") return new Response(JSON.stringify({ results: b.inputs.filter((i) => H.notes.has(i.id)).map((i) => ({ id: i.id, properties: { hs_note_body: H.notes.get(i.id).hs_note_body } })) }));
     if ((x = u.pathname.match(/^\/crm\/v3\/objects\/notes\/(\d+)$/))) {
       if (!H.notes.has(x[1])) return new Response("{}", { status: 404 });
       if (m === "PATCH") { Object.assign(H.notes.get(x[1]), b.properties); return new Response("{}"); }
@@ -67,4 +69,43 @@ test("HubSpot: only records from HUBSPOT_SINCE; older ones are counted, not copi
   const waits = []; await worker.scheduled({ cron: HS_CRON, scheduledTime: Date.now() }, env, { waitUntil: (p) => waits.push(p) }); await Promise.all(waits);
   assert.equal(waits.length, 1, "the 5-minute beat runs only the HubSpot copy");
   assert.deepEqual([...H.contacts.keys()], ["new@example.com"]);
+});
+
+const free = (L) => { L.sql.exec("DELETE FROM rate_hits"); L.sql.exec("UPDATE hs_sync SET next_at = NULL, lease_at = NULL"); };
+
+test("HubSpot (Jamie 21:06): test/reviewer/owner feedback and older unknown rows are never copied; genuine ones are", async () => {
+  const env = makeEnv({ FREE_ONLY_COURSES: "b1", HUBSPOT_SINCE: "2000-01-01T00:00:00Z", HUBSPOT_TOKEN: "pat-test" }), call = caller(env), L = env._ledger.inst, H = fakeHub();
+  const real = await token("r1", "r1@example.com"), own = await token("o1", "o1@example.com"), rev = await token("v1", "v1@example.com"), unv = await token("u1", "u1@example.com", { email_verified: false });
+  L.grant({ uid: "o1", courses: ["*"], actor: "t" });
+  await call("POST", "/v1/admin/reviewers", { auth: env.ADMIN_KEY, json: { email: "v1@example.com" } }).catch(() => {});
+  L.sql.exec("INSERT OR IGNORE INTO reviewers (k, uid, email, added) VALUES ('v1','v1','v1@example.com','2000')");
+  for (const [t, kind] of [[real, "l2"], [own, "l2"], [rev, "l2"], [unv, "l2"]]) assert.equal((await call("POST", "/v1/feedback", { auth: t, json: { course: "b1", kind, rating: 5, text: "fine" } })).status, 200);
+  L.sql.exec("INSERT INTO feedback (uid, course, kind, email, rating, consent_quote, lang, at, test) VALUES ('old','b1','l2','old@example.com',4,0,'en','2026-12-31T21:00:00Z',NULL)");
+  const r = await hubspotSync(env);
+  assert.equal(r.up, 1, JSON.stringify(r)); assert.deepEqual([...H.contacts.keys()], ["r1@example.com"], "only the genuine, verified member");
+  const st = (await call("GET", "/v1/admin/hubspot", { auth: env.ADMIN_KEY })).body; assert.equal(st.older_not_copied.feedback, 1); assert.ok(st.older_not_copied.test_feedback_never >= 2);
+});
+
+test("HubSpot (Jamie 21:06): same-email edit updates; changed email moves the note to the new person; delete; overlapping runs; lost create answer -> no duplicate", async () => {
+  const env = makeEnv({ FREE_ONLY_COURSES: "b1", HUBSPOT_SINCE: "2000-01-01T00:00:00Z", HUBSPOT_TOKEN: "pat-test" }), call = caller(env), L = env._ledger.inst, H = fakeHub();
+  L.grant({ uid: "m1", courses: ["b1"], actor: "t" });
+  const a = await token("m1", "first@example.com"), b = await token("m1", "second@example.com");
+  await call("POST", "/v1/feedback", { auth: a, json: { course: "b1", kind: "mock", rating: 3, text: "one" } });
+  // overlapping runs: the second run sees the record leased and does nothing
+  const p1 = L.hsPlan({ since: env.HUBSPOT_SINCE }), p2 = L.hsPlan({ since: env.HUBSPOT_SINCE });
+  assert.equal(p1.up.length, 1); assert.equal(p2.up.length, 0, "leased"); free(L);
+  // lost answer after create: the note exists in HubSpot, we never heard; next run finds it by its ref line
+  H.loseCreate = 1; let r = await hubspotSync(env); assert.equal(r.failed, 1); assert.equal(H.notes.size, 1); free(L);
+  r = await hubspotSync(env); assert.equal(r.up, 1); assert.equal(H.notes.size, 1, "no duplicate");
+  const firstContact = H.contacts.get("first@example.com"), [nid] = [...H.notes.keys()];
+  // same email edit: same note, same contact
+  free(L); await call("POST", "/v1/feedback", { auth: a, json: { course: "b1", kind: "mock", rating: 4, text: "two" } });
+  await hubspotSync(env); assert.deepEqual([...H.notes.keys()], [nid]); assert.ok(H.notes.get(nid).hs_note_body.includes("two"));
+  // changed email: old note deleted, new note on the new person's contact; nothing sent to the old contact
+  free(L); await call("POST", "/v1/feedback", { auth: b, json: { course: "b1", kind: "mock", rating: 5, text: "three" } });
+  H.calls.length = 0; r = await hubspotSync(env); assert.equal(r.up, 1);
+  assert.equal(H.notes.size, 1); const [n2] = [...H.notes.values()]; assert.equal(n2.contact, H.contacts.get("second@example.com")); assert.notEqual(n2.contact, firstContact);
+  assert.ok(!H.calls.some((c) => c.m === "PATCH"), "never patched the old contact's note"); assert.ok(n2.hs_note_body.includes("three"));
+  // delete
+  free(L); await call("DELETE", "/v1/feedback/mock?course=b1", { auth: b }); r = await hubspotSync(env); assert.equal(r.gone, 1); assert.equal(H.notes.size, 0);
 });

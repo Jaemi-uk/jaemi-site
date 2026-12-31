@@ -81,6 +81,9 @@ export class Ledger {
     // Added 23 Dec 2026 (Jamie): the refund policy in force at purchase, e.g. "cancel:14" or "promise:5:2:0".
     if (!this.sql.exec("PRAGMA table_info(orders)").toArray().some((c) => c.name === "policy")) this.sql.exec("ALTER TABLE orders ADD COLUMN policy TEXT");
     if (!this.sql.exec("PRAGMA table_info(notify)").toArray().some((c) => c.name === "test")) this.sql.exec("ALTER TABLE notify ADD COLUMN test INTEGER NOT NULL DEFAULT 0");
+    // Feedback saved before 31 Dec 22:00 has test = NULL (unknown) and is never copied to HubSpot (Jamie's review).
+    if (!this.sql.exec("PRAGMA table_info(feedback)").toArray().some((c) => c.name === "test")) this.sql.exec("ALTER TABLE feedback ADD COLUMN test INTEGER");
+    for (const c of ["email TEXT", "lease_at TEXT", "phase TEXT"]) if (!this.sql.exec("PRAGMA table_info(hs_sync)").toArray().some((x) => x.name === c.split(" ")[0])) this.sql.exec("ALTER TABLE hs_sync ADD COLUMN " + c);
     // Test requests live in their own table (Jamie 26 Dec 04:03): a tester request can never touch a real one. Move old ones once.
     this.sql.exec("INSERT OR IGNORE INTO notify_test (uid, email, course, lang, at) SELECT uid, email, course, lang, at FROM notify WHERE test = 1");
     this.sql.exec("DELETE FROM notify WHERE test = 1");
@@ -268,8 +271,8 @@ export class Ledger {
   feedbackSet(a) {
     const t = this.t(), had = this.one("SELECT consent_quote, consent_at FROM feedback WHERE uid = ? AND course = ? AND kind = ?", a.uid, a.course, a.kind);
     const cAt = a.consent_quote ? (had && had.consent_quote ? had.consent_at : t) : null;
-    this.run("INSERT OR REPLACE INTO feedback (uid, course, kind, email, result, rating, text, consent_quote, consent_text, consent_at, lang, at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-      a.uid, a.course, a.kind, a.email || null, a.result || null, a.rating || null, a.text || null, a.consent_quote ? 1 : 0, a.consent_quote ? a.consent_text : null, cAt, a.lang, t);
+    this.run("INSERT OR REPLACE INTO feedback (uid, course, kind, email, result, rating, text, consent_quote, consent_text, consent_at, lang, at, test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      a.uid, a.course, a.kind, a.email || null, a.result || null, a.rating || null, a.text || null, a.consent_quote ? 1 : 0, a.consent_quote ? a.consent_text : null, cAt, a.lang, t, a.test ? 1 : 0);
     this._log("user:" + a.uid, had ? "feedback.edited" : "feedback.added", a.uid, { course: a.course, kind: a.kind, consent_quote: !!a.consent_quote }, { ip: a.ip });
     return { ok: true, saved: this.feedbackMine(a).items.find((x) => x.kind === a.kind) };
   }
@@ -291,47 +294,58 @@ export class Ledger {
      Only records from `since` on. Test-link records and test orders are never copied. */
   _hsWanted(since) {
     const W = new Map(), C = (x) => ({ b1: "UK B1 speaking", driving: "Driving theory", b2: "UK B2 speaking" }[x] || x);
-    for (const f of this.all("SELECT * FROM feedback WHERE at >= ?", since)) {
+    for (const f of this.all("SELECT * FROM feedback WHERE at >= ? AND test = 0", since)) { // genuine members only; test/reviewer/unknown never
       const K = { exam: "Exam result", l2: "After Lesson 2", mock: "After a mock" }[f.kind] || f.kind, R = { passed: "Passed", not_yet: "Not passed yet", not_taken: "Not taken yet" };
       W.set(`fb:${f.uid}:${f.course}:${f.kind}`, { email: f.email, ts: f.at, body: [`Feedback (${C(f.course)}): ${K}`, f.result && `Result: ${R[f.result] || f.result}`, f.rating && `${{ mock: "Confidence for real test", exam: "Mock vs real test", l2: "Lessons 1-2 helpful" }[f.kind] || "Rating"}: ${f.rating}/5`, f.text && `Their words: "${f.text}"`,
         f.consent_quote ? `May quote: YES (agreed ${String(f.consent_at || "").slice(0, 16).replace("T", " ")} UTC to: "${f.consent_text}")` : "May quote: NO", `Language: ${f.lang || "en"}`] });
     }
     for (const e of this.all("SELECT e.id, e.uid, e.course, e.granted, e.revoked, COALESCE(e.email, m.email) email FROM ents e LEFT JOIN members m ON m.uid = e.uid WHERE e.source LIKE 'place:%' AND e.granted >= ?", since))
       W.set("place:" + e.id, { email: e.email, ts: e.granted, body: [`Free place: ${C(e.course)}`, `Claimed ${String(e.granted).slice(0, 16).replace("T", " ")} UTC`, e.revoked ? `Access removed ${String(e.revoked).slice(0, 10)}` : "Access: active"] });
-    for (const n of this.all("SELECT * FROM notify WHERE at >= ?", since))
+    for (const n of this.all("SELECT * FROM notify WHERE at >= ? AND COALESCE(test, 0) = 0", since))
       W.set(`notify:${n.uid}:${n.course}`, { email: n.email, ts: n.at, body: [`Asked: email me when ${C(n.course)} goes on sale`, `Language: ${n.lang || "en"}`, "One email when sales open, then the request is deleted."] });
     for (const o of this.all("SELECT * FROM orders WHERE created >= ? AND COALESCE(test, 0) = 0 AND COALESCE(livemode, 1) = 1", since)) {
       const m = (v) => (o.currency || "gbp").toUpperCase() + " " + ((v | 0) / 100).toFixed(2);
       W.set("order:" + o.id, { email: o.email, ts: o.created, body: [`Purchase: ${o.product || o.courses || ""}`, `Paid ${m(o.total)}` + (o.discount ? ` (discount ${m(o.discount)}${o.promo ? ", code " + o.promo : ""})` : ""), `Status: ${o.status}` + (o.refunded ? `, refunded ${m(o.refunded)}` : ""), `Order ${o.id}`] });
     }
-    for (const [k, v] of W) { if (!v.email) { W.delete(k); continue; } v.body = v.body.filter(Boolean).join("\n"); v.hash = sha256hex(String(v.email).toLowerCase() + "|" + v.body); }
+    for (const [k, v] of W) { if (!v.email) { W.delete(k); continue; } v.email = String(v.email).toLowerCase(); v.body.push("Jaemi ref: " + sha256hex(k).slice(0, 12)); v.body = v.body.filter(Boolean).join("\n"); v.hash = sha256hex(String(v.email).toLowerCase() + "|" + v.body); }
     return W;
   }
+  // Each planned item is leased for 4 minutes, so two overlapping runs never work on the same record.
+  // A saved contact or note id is reused only while the record's email is the one it was copied under; if the email
+  // changed, the old note (ours, by its id) is deleted and a new one goes to the contact of the current email.
   hsPlan(a) {
-    const since = String(a.since || "9999"), now = this.t(), W = this._hsWanted(since), up = [], gone = [];
-    const S = new Map(this.all("SELECT * FROM hs_sync").map((r) => [r.ref, r]));
-    for (const [ref, v] of W) { const s = S.get(ref); if (s && s.hash === v.hash && s.note_id) continue; if (s && s.next_at && s.next_at > now) continue; up.push({ ref, email: String(v.email).toLowerCase(), body: v.body, ts: v.ts, hash: v.hash, note_id: s ? s.note_id : null, contact_id: s ? s.contact_id : null }); }
-    for (const [ref, s] of S) if (!W.has(ref) && s.note_id && !(s.next_at && s.next_at > now)) gone.push({ ref, note_id: s.note_id });
-    for (const [ref, s] of S) if (!W.has(ref) && !s.note_id) this.run("DELETE FROM hs_sync WHERE ref = ?", ref);
-    const lim = Math.max(1, a.limit | 0 || 40);
-    return { up: up.slice(0, lim), gone: gone.slice(0, lim), waiting: up.length + gone.length };
+    const since = String(a.since || "9999"), now = this.t(), W = this._hsWanted(since), up = [], gone = [], lease = iso(this.now() + 4 * 60000);
+    const S = new Map(this.all("SELECT * FROM hs_sync").map((r) => [r.ref, r])), busy = (s) => s && ((s.next_at && s.next_at > now) || (s.lease_at && s.lease_at > now));
+    for (const [ref, v] of W) {
+      const s = S.get(ref); if (s && s.hash === v.hash && s.note_id && s.email === v.email) continue; if (busy(s)) continue;
+      const same = !!(s && s.email === v.email);
+      up.push({ ref, email: v.email, body: v.body, ts: v.ts, hash: v.hash, note_id: same ? s.note_id : null, contact_id: same ? s.contact_id : null, old_note: s && !same && s.note_id ? s.note_id : null, creating: !!(same && s.phase === "creating" && !s.note_id) });
+    }
+    for (const [ref, s] of S) if (!W.has(ref) && s.note_id && !busy(s)) gone.push({ ref, note_id: s.note_id });
+    for (const [ref, s] of S) if (!W.has(ref) && !s.note_id && !busy(s)) this.run("DELETE FROM hs_sync WHERE ref = ?", ref);
+    const lim = Math.max(1, a.limit | 0 || 40), out = { up: up.slice(0, lim), gone: gone.slice(0, lim), waiting: up.length + gone.length };
+    if (a.lease !== false) for (const x of [...out.up, ...out.gone]) this.run("INSERT INTO hs_sync (ref, lease_at, at) VALUES (?,?,?) ON CONFLICT(ref) DO UPDATE SET lease_at = excluded.lease_at", x.ref, lease, now);
+    return out;
   }
+  // Written just before a note is created: if the answer is lost (timeout), the next run looks for the note by its
+  // "Jaemi ref" line on that same contact before creating another, so there are no duplicates.
+  hsMark(a) { this.run("UPDATE hs_sync SET phase = 'creating', contact_id = ?, email = ?, note_id = NULL WHERE ref = ?", String(a.contact_id), a.email, a.ref); return { ok: true }; }
   hsDone(a) {
     if (a.gone) { this.run("DELETE FROM hs_sync WHERE ref = ?", a.ref); return { ok: true }; }
-    this.run("INSERT INTO hs_sync (ref, note_id, contact_id, hash, at, err, tries, next_at) VALUES (?,?,?,?,?,NULL,0,NULL) ON CONFLICT(ref) DO UPDATE SET note_id = excluded.note_id, contact_id = excluded.contact_id, hash = excluded.hash, at = excluded.at, err = NULL, tries = 0, next_at = NULL",
-      a.ref, String(a.note_id), a.contact_id ? String(a.contact_id) : null, a.hash, this.t());
+    this.run("INSERT INTO hs_sync (ref, note_id, contact_id, hash, at, err, tries, next_at, email, lease_at, phase) VALUES (?,?,?,?,?,NULL,0,NULL,?,NULL,NULL) ON CONFLICT(ref) DO UPDATE SET note_id = excluded.note_id, contact_id = excluded.contact_id, hash = excluded.hash, at = excluded.at, err = NULL, tries = 0, next_at = NULL, email = excluded.email, lease_at = NULL, phase = NULL",
+      a.ref, String(a.note_id), a.contact_id ? String(a.contact_id) : null, a.hash, this.t(), a.email || null);
     return { ok: true };
   }
   hsFail(a) {
     const s = this.one("SELECT tries FROM hs_sync WHERE ref = ?", a.ref), n = (s ? s.tries : 0) + 1, wait = Math.min(24 * 60, 5 * 2 ** Math.min(n, 9)) * 60000;
-    this.run("INSERT INTO hs_sync (ref, err, tries, next_at, at) VALUES (?,?,?,?,?) ON CONFLICT(ref) DO UPDATE SET err = excluded.err, tries = excluded.tries, next_at = excluded.next_at",
+    this.run("INSERT INTO hs_sync (ref, err, tries, next_at, at) VALUES (?,?,?,?,?) ON CONFLICT(ref) DO UPDATE SET err = excluded.err, tries = excluded.tries, next_at = excluded.next_at, lease_at = NULL",
       a.ref, String(a.err || "").slice(0, 300), n, iso(this.now() + wait), this.t());
     return { ok: true, tries: n };
   }
   hsStatus(a) {
-    const since = String(a.since || "9999"), W = this._hsWanted(since), p = this.hsPlan({ since, limit: 1 });
+    const since = String(a.since || "9999"), W = this._hsWanted(since), p = this.hsPlan({ since, limit: 1, lease: false });
     const failed = this.all("SELECT ref, err, tries, at FROM hs_sync WHERE err IS NOT NULL ORDER BY at DESC LIMIT 10");
-    const older = { feedback: this.one("SELECT COUNT(*) n FROM feedback WHERE at < ?", since).n, places: this.one("SELECT COUNT(*) n FROM ents WHERE source LIKE 'place:%' AND granted < ?", since).n,
+    const older = { feedback: this.one("SELECT COUNT(*) n FROM feedback WHERE at < ? OR test IS NULL", since).n, test_feedback_never: this.one("SELECT COUNT(*) n FROM feedback WHERE test = 1").n, places: this.one("SELECT COUNT(*) n FROM ents WHERE source LIKE 'place:%' AND granted < ?", since).n,
       notify: this.one("SELECT COUNT(*) n FROM notify WHERE at < ?", since).n, orders: this.one("SELECT COUNT(*) n FROM orders WHERE created < ? AND COALESCE(test, 0) = 0 AND COALESCE(livemode, 1) = 1", since).n };
     return { since, records: W.size, copied: this.one("SELECT COUNT(*) n FROM hs_sync WHERE note_id IS NOT NULL AND err IS NULL").n, waiting: p.waiting, failed, older_not_copied: older, last: (this.one("SELECT MAX(at) t FROM hs_sync WHERE err IS NULL") || {}).t || null };
   }
