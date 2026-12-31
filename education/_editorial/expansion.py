@@ -373,6 +373,15 @@ def build_expansion():
     d=html.unescape((re.search(r'<meta name="description" content="([^"]*)"',page)or[None,''])[1])
     docs.append('- ['+t+'](https://jaemispace.com'+urls[lang]+')'+(': '+d if d else''))
    docs.append('')
+  tools=[('education/'+('zh/'if lang=='zh'else'')+'topics/school-and-family/grammar-school-finder/index.html')]
+  tools=[t for t in tools if (ROOT/t).exists()]
+  if tools:
+   docs+=['## '+('Tools'if lang=='en'else'工具')]
+   for t in tools:
+    page=(ROOT/t).read_text();ti=html.unescape(re.search(r'<title>(.*?)</title>',page,re.S).group(1)).split(' | ')[0].strip()
+    d=html.unescape((re.search(r'<meta name="description" content="([^"]*)"',page)or[None,''])[1])
+    docs.append('- ['+ti+'](https://jaemispace.com/'+t.removesuffix('index.html')+')'+(': '+d if d else''))
+   docs.append('')
   for category in plan['categories']:
    from hub_ux import CAREER
    docs+=['## '+(CAREER[lang] if category=='career-change' else plan['categories'][category][1 if lang=='zh'else 0])]
