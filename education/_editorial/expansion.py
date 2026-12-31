@@ -10,7 +10,16 @@ def open_courses():
  if str(ROOT/'_home')not in sys.path:sys.path.append(str(ROOT/'_home'))
  import courses
  return courses.open_pages()
-def course_urls():return {'https://jaemispace.com'+u for _,urls in open_courses()for u in urls.values()}
+def lesson_pages():
+ """Readable lesson pages built by build_course_lessons.py (after this builder): [{lang: address}], only those that exist and are open to search engines."""
+ out=[]
+ for en in sorted((ROOT/'education').glob('*/lesson*/index.html')):
+  rel=en.parent.relative_to(ROOT).as_posix();zh=ROOT/rel.replace('education/','education/zh/',1)/'index.html'
+  if rel.split('/')[-1]!='lessons' and not re.fullmatch(r'lesson-\d+',rel.split('/')[-1]):continue
+  if all(f.exists()and not re.search(r'<meta name="robots" content="[^"]*noindex',f.read_text())for f in [en,zh]):
+   out.append({'en':'/'+rel+'/','zh':'/'+zh.parent.relative_to(ROOT).as_posix()+'/'})
+ return out
+def course_urls():return {'https://jaemispace.com'+u for _,urls in open_courses()for u in urls.values()}|{'https://jaemispace.com'+u for urls in lesson_pages()for u in urls.values()}
 BASELINE_SHA='c4b956e29c1c2dfee7c59f9e68da1d466ed38213b3233ce1e4e97cd7dc7086ec'
 PLAN_SHA='0858b35678846b6bbcb7894efea8b861326835559928b2543a78adc01e651544'
 ORIGIN='https://jaemispace.com/'
@@ -324,6 +333,9 @@ def build_expansion():
  for c,urls in open_courses():
   alternates=''.join('<xhtml:link rel="alternate" hreflang="'+language+'" href="https://jaemispace.com'+urls[locale]+'"/>'for language,locale in [('en','en'),('zh-HK','zh')])
   for u in urls.values():old['https://jaemispace.com'+u]='<loc>https://jaemispace.com'+u+'</loc><lastmod>'+c['opened']+'</lastmod>'+alternates
+ for urls in lesson_pages():
+  alternates=''.join('<xhtml:link rel="alternate" hreflang="'+language+'" href="https://jaemispace.com'+urls[locale]+'"/>'for language,locale in [('en','en'),('zh-HK','zh'),('x-default','en')])
+  for u in urls.values():old['https://jaemispace.com'+u]='<loc>https://jaemispace.com'+u+'</loc><lastmod>2000-01-01</lastmod>'+alternates
  assert set(old)==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|new_urls|course_urls(),'Unexpected sitemap additions'
  # One date source: every sitemap lastmod is the page's own declared JSON-LD dateModified
  # (which the generators also print as the visible Updated date). Pages without one keep their row.
