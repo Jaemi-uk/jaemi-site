@@ -36,7 +36,9 @@ a{color:var(--mint)}
 .exprev{display:flex;gap:14px;align-items:center}.exart{flex:0 0 96px;height:96px;border-radius:18px;overflow:hidden;background:linear-gradient(#EAF0F8,#D8E2EF)}.exart svg{width:100%;height:100%;display:block}
 .mksteps{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mksteps li{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center}.mksteps span{font-size:22px}.mksteps b{font-size:15px;margin-top:2px}.mksteps small{font-size:12.5px;color:var(--mute)}
 .mkmore{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.mkmore summary{cursor:pointer;font-weight:700;color:var(--mint);padding:6px 0}
-.hero2{background:linear-gradient(135deg,#F4F7FF,#E8F8F4);border-color:#CFE3EE}.hero2 h1{margin:0;font-size:clamp(22px,4.6vw,30px)}
+.hero2{background:linear-gradient(135deg,#F4F7FF,#E8F8F4);border-color:#CFE3EE}
+.hoff{margin:14px 0 0;padding:0}.hoff .big1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(26px,6.2vw,34px);line-height:1.15;color:var(--ink)}.hoff .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 0}.hoff .price{font-size:16px;color:var(--mute)}.hoff .price b{color:var(--ink)}.hoff .pl{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--mint);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}.hoff .ol{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--mute)}.hoff .row{margin-top:12px;gap:8px}.hoff .row>*{flex:1 1 200px;text-align:center;justify-content:center}.hoff .ofbtn{background:var(--mint);border-color:var(--mint);color:#fff;font-size:18px;font-weight:700}.hoff .ofbtn:hover{filter:brightness(1.07)}.hoff details{margin-top:8px;font-size:14.5px;color:var(--mute)}.hoff summary{cursor:pointer;color:var(--mint);font-weight:600}.hoff details p{margin:6px 0 0}.hoff.gone .ol{font-size:15px;color:var(--ink)}.nw{white-space:nowrap}
+.obar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:15px;color:var(--ink)}.obar .b1{font-family:var(--disp);font-weight:800;font-size:18px}.obar .pl{padding:2px 10px;border-radius:999px;background:var(--mint);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap}.obar button{margin-left:auto;padding:8px 16px;min-height:40px;font-size:15px;background:var(--mint);border-color:var(--mint);color:#fff}
 .hrow{display:flex;gap:14px;align-items:center}.hcat{flex:0 0 64px;height:64px;border-radius:50%;background:#0F2240;display:grid;place-items:center;overflow:hidden}.hcat svg{width:54px;height:54px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}.stats>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .stats span{font-size:20px;line-height:1}.stats b{font-size:18px;margin-top:4px}.stats small{color:var(--mute);font-size:13px}
@@ -697,11 +699,12 @@ function home(){VIEW='home';
  const grp=(t,ls,extra)=>`<section class="lg"><h2 class="lgh">${t}</h2><div class="ltiles">${ls.map(tile).join('')}${extra||''}</div></section>`;
  const RN=resetLessons(),rnote=RN.length&&!LS('v2ack')?`<div class="fb" id="v2note"><b>${ZH?'我哋改咗課堂點樣計過關':"We've changed how a lesson counts as passed"}</b><br>${ZH?`而家要<b>每一題都開口講過</b>，而且平均有 70% 或以上，先算過關。你之前嘅紀錄睇唔到係咪每題都講過，所以以下 ${RN.length} 課嘅 ✓ 拎走咗：${RN.map(l=>'第 '+(LESSONS.indexOf(l)+1)+' 課').join('、')}。由頭到尾再做一次，就會攞返個 ✓。你嘅 Topic 同模擬試紀錄冇改變。`:`A lesson now counts as passed only when you've <b>answered every question out loud</b> and your average is 70% or more. Your earlier results don't show whether every question was answered, so the tick has been removed from ${RN.length>1?'these lessons':'this lesson'}: ${RN.map(l=>'Lesson '+(LESSONS.indexOf(l)+1)).join(', ')}. Do ${RN.length>1?'each one':'it'} once more from start to finish to get the tick back. Your Topic and mock test results haven't changed.`}<div class="row" data-stay><button class="sec" id="v2ok" type="button">${ZH?'明白':'Got it'}</button></div></div>`:'';
  setTimeout(()=>{const b=$('#v2ok');if(b)b.onclick=()=>{LS('v2ack',1);const n=$('#v2note');if(n)n.remove()}},0);
+ const OFFER_ON=!ENR.has&&freeMode(ENR.offer)&&!placesGone(ENR.offer);
  const bankN=LESSONS.filter(l=>l.id[0]==='c').reduce((n,l)=>n+subjectPool(l.id).length,0);
- app.innerHTML=`<div class="card hero2"><div class="hrow"><div class="hcat">${CAT}</div><div><h1>英國 B1 英語口試：一步一步準備好</h1><p class="mute" style="margin:2px 0 0">Trinity GESE Grade 5 · ${ZH?'12 課 · 模擬考官模擬試':'12 lessons · mock exams with a mock examiner'}</p></div></div>
+ app.innerHTML=`<div class="card hero2"><div class="hrow"><div class="hcat">${CAT}</div><div><h1>英國 B1 英語口試：一步一步準備好</h1><p class="mute" style="margin:2px 0 0">Trinity GESE Grade 5 · ${ZH?'12 課 · 模擬考官模擬試':'12 lessons · mock exams with a mock examiner'}</p></div></div>${OFFER_ON?offerBox(0,started||resumeL?cta.replace('btn big','btn sec'):`<a class="btn sec" href="#${LESSONS[0].id}">${ZH?'先試第 1 課':'Try lesson 1 first'}</a>`):offerBox()}
  <div class="stats"><div><span>📚</span><b>${done}/${LESSONS.length}</b><small>${ZH?'課練好':'lessons done'}</small></div><div><span>📝</span><b>${P.topic&&P.topic.best>=70?'✓':P.topic?P.topic.best+'%':'—'}</b><small>Topic</small></div><div><span>🏆</span><b>${last?mockTag(last)[0]:'—'}</b><small>${ZH?'模擬試':'Mock'}</small></div></div>
  ${rnote}${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lesson${sk.length>1?'s':''}</b> still ${sk.length>1?'have':'has'} speaking to do. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
- <div class="row" data-stay>${cta}</div>
+ ${OFFER_ON?'':`<div class="row" data-stay>${cta}</div>`}
  <div class="hlisten"><a class="btn sec" id="hintro" href="#tour">▶ ${ZH?'課程介紹（44 秒）':'Course introduction (43 s)'}</a></div>
  <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · <a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · <a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a></p><p class="mute indep" style="font-size:12.5px;margin:8px 0 0;text-align:center">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p></div>
  ${grp(ZH?'1 · 基本功：考官最常問嘅句式':'1 · Basics: the patterns examiners use most',LESSONS.filter(l=>l.id[0]==='l'))}
@@ -711,7 +714,7 @@ function home(){VIEW='home';
  <a class="lt" href="#mock"><span class="li" aria-hidden="true">🏆</span><span class="lx"><span class="ln">${ZH?'約 10 分鐘':'About 10 min'}</span><b>${ZH?'全真模擬試':'Full mock test'}</b><span class="ls">${ZH?'模擬考官 · 每次題目唔同 · 練習評估同改善建議':'Mock examiner · new questions every time · practice feedback and what to fix'}</span></span><span class="lst">${last?`<span class="tag ${mockTag(last)[1]}">${mockTag(last)[0]}</span>`:''}</span></a>
  ${P.mocks.length?`<a class="lt" href="#history"><span class="li" aria-hidden="true">📈</span><span class="lx"><span class="ln">${ZH?`做過 ${P.mocks.length} 次`:`${P.mocks.length} taken`}</span><b>${ZH?'我嘅模擬試紀錄':'My mock results'}</b><span class="ls">${ZH?'每次成績同要改善嘅地方':'Every grade and what to improve'}</span></span><span class="lst"></span></a>`:''}
  </div></section>`;
- const hs=$('#hset');if(hs)hs.onclick=e=>{e.preventDefault();settingsSheet()};
+ const hs=$('#hset');if(hs)hs.onclick=e=>{e.preventDefault();settingsSheet()};offerWire();
 }
 
 /* ---------- course introduction player (Jaemi 23 Dec): one Play runs it; slides move with the voice ----------
@@ -733,7 +736,7 @@ function tour(){VIEW='tour';LS('introSeen',1);if(location.hash!=='#tour')history
  /* The recording is loaded whole (about 0.5 MB) so back/next can jump to any slide even where the server can't send parts of a file. */
  const ready=(TOUR_BLOB[SRC]||(TOUR_BLOB[SRC]=fetch(SRC).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>SRC))).then(u=>{A.src=u;A.dataset.src=SRC;return new Promise(res=>{if(A.readyState>=1)res();else{A.onloadedmetadata=()=>res();setTimeout(res,4000)}})});window.__tour={a:A,at:D.at};
  const save=()=>{try{sessionStorage.setItem('jb1_tour',JSON.stringify({i,started}))}catch(e){}};
- app.innerHTML=`<div class="tour card"><div class="steps">${SL.map((x,n)=>`<i data-n="${n}"></i>`).join('')}</div>
+ app.innerHTML=`${offerBox(1)}<div class="tour card"><div class="steps">${SL.map((x,n)=>`<i data-n="${n}"></i>`).join('')}</div>
  <div class="tstage" id="tst" aria-live="polite"></div><p class="tcap" id="tcap"></p>
  <div class="tbar" data-stay><button class="sec" id="tpv" type="button" aria-label="${ZH?'上一頁':'Back'}">◀</button><button id="tpp" type="button"></button><button class="sec" id="tnx" type="button" aria-label="${ZH?'下一頁':'Next'}">▶</button><button class="sec" id="tmu" type="button"></button></div>
  <p class="mute tskip"><a href="#home">${ZH?'跳過介紹':'Skip the introduction'}</a> · <a href="#intro">📖 ${ZH?'B1 考咩？（詳細）':'What is B1? (details)'}</a></p></div>`;
@@ -753,7 +756,7 @@ function tour(){VIEW='tour';LS('introSeen',1);if(location.hash!=='#tour')history
  pp.onclick=()=>{if(A.paused&&i===N-1&&(A.ended||A.currentTime>=D.dur-0.3)){go(0);if(muted)return;play(0.01);return}if(A.paused){const s=D.at[i],e=i<N-1?D.at[i+1]:D.dur;play(A.currentTime>=s-0.1&&A.currentTime<e?undefined:s+0.01)}else A.pause()};
  $('#tpv').onclick=()=>go(i-1);$('#tnx').onclick=()=>go(i+1);
  mu.onclick=()=>{muted=!muted;LS('tourMute',muted?1:0);if(muted)A.pause();else{started=true;play(D.at[i]+0.01)}label()};
- show(i);label();if(started&&!muted)play(D.at[i]+0.01)}
+ show(i);label();offerWire();if(started&&!muted)play(D.at[i]+0.01)}
 /* ---------- intro ---------- */
 let AUTO=false,autoT=null;
 /* Spoken course introduction (Jaemi OK'd the samples 23 Dec): English = Tamsin, Cantonese = Chloe Chan (ElevenLabs). Never autoplays. */
@@ -2012,6 +2015,36 @@ async function askNotify(h,again){const press=again&&NPRESS?NPRESS:(NPRESS=windo
  if(inn){try{await JaemiPay.notify('b1',true,press);NPRESS=null;ENR.notified='new';nfySet(`<div class="fb good" role="status">${NOTE_OK()}</div>`)}catch(e){if(e&&(e.code==='on_sale'||e.code==='offer_changed'||e.code==='places_open')){NPRESS=null;await freshOffer();route();return}if(e&&e.code==='tester_invalid'){NPRESS=null;nfyTester(e.message);return}if(e&&(e.code==='account_changed'||e.code==='test_mode_changed'||e.code==='press_missing')){NPRESS=null;nfyTester(e.message||(ZH?'自從你撳掣之後，登入帳戶或者測試設定已經改變。請重新載入呢一頁。':'Your sign-in or test settings changed after you pressed the button. Please reload this page.'));return}nfyFail(e&&e.code)}return}
  NPRESS=null;try{JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href,only:'free_places',intent:'notify',press}).then(r=>{if(r&&r.error==='offer_changed')route()}).catch(()=>{})}catch(e){}if(b&&b.isConnected)b.disabled=false}
 const NOTE_FAIL=c=>c==='verify_email'?(ZH?'請先喺 email 撳確認連結，然後再試。':'Please confirm your email address with the link we sent you, then try again.'):(ZH?'未能保存你嘅要求，請再試一次。':"We couldn't save your request. Please try again.");
+/* Free-place offer on the course's first screen (Jaemi 31 Dec: the offer must be clear before any click). Wording shared with the
+   homepage promotion. Shown only to learners without the course; switches itself to "Lessons 1 and 2 free" once the places are gone. */
+function offerBox(slim,cta){const off=ENR.offer;if(ENR.has||!off)return '';
+ if(placesGone(off)||offClosed(off)||!freeMode(off))return slim?'':`<div class="hoff gone"><p class="ol"><b>${ZH?'第 1、2 課免費':'Lessons 1 and 2 are free'}</b>${placesGone(off)?` · ${ZH?'成個課程嘅免費名額已經送晒。':'The free places for the full course have all gone.'}`:''}</p></div>`;
+ const left=placesLeft(off),total=off.places_total||20;
+ /* Price shown for value only (Jaemi 21 Dec price, 31 Dec wording): never crossed out, never called a discount, never offered for sale today. */
+ const pl='';
+ const big=ZH?`首 ${total} 位<span class="nw">免費！</span>`:`First ${total} learners <span class="nw">free!</span>`;
+ const price=ZH?'開賣後 <b>£19.99</b>':'<b>£19.99</b> when sales open';
+ const btn=`<button class="ofbtn" type="button">${ZH?'攞我嘅免費名額':'Get my free place'}</button>`;
+ if(slim)return `<div class="obar" data-stay><span class="b1">${big}</span><span class="mute">${price}</span>${pl}${btn}</div>`;
+ return `<div class="hoff"><p class="big1">${big}</p><div class="meta"><span class="price">${price}</span>${pl}</div>
+ <p class="ol">${ZH?'成個英國 B1 口試課程：全部 12 課，加有聲模擬試。唔使信用卡。':'The full UK B1 speaking course: all 12 lessons and spoken mock exams. No card needed.'}</p>
+ <div class="row" data-stay>${btn}${cta||''}</div>
+ <details><summary>${ZH?'包括咩、點攞':"What's included and how to claim"}</summary>
+ <p>${ZH?'包括：12 課開口練習同即時評分、六大 Conversation 題目、Topic 準備、題庫，同每月最多 4 次有聲模擬試（每日 1 次），考完有回饋。':'Included: 12 speaking lessons with instant scores, the six Conversation subjects, Topic practice, the question bank, and up to 4 spoken mock exams a month (1 a day) with feedback.'}</p>
+ <p>${ZH?'點攞：撳「攞我嘅免費名額」，登入或者免費開個 Jaemi 帳戶，名額就係你嘅。':'How to claim: press "Get my free place", then sign in or create a free Jaemi account, and the place is yours.'}</p>
+ <p>${ZH?'模擬考官由 AI 扮演。練習回饋，唔係正式考試結果。':'The mock examiner is played by AI. Practice feedback, not an official result.'}</p></details></div>`}
+/* The offer button claims straight away, with the same checks as the claim screen; anything unusual goes to that screen to explain. */
+function offerWire(){app.querySelectorAll('.ofbtn').forEach(b=>b.onclick=async()=>{const press=window.JaemiPay&&JaemiPay.press?JaemiPay.press():null;b.disabled=true;b.textContent=ZH?'處理緊…':'Just a moment…';
+ const toClaim=err=>{history.pushState(null,'','#l3');enrolPage('l3',err)};
+ const o=await freshOffer();if(!(freeMode(o)&&!placesGone(o))){toClaim();return}
+ try{const r=await JaemiPay.enrol('b1',{lang:ZH?'zh':'en',return:location.href.replace(/#.*$/,'')+'#l3',press,only:'free_places'});
+  if(r&&r.error==='offer_changed'){await freshOffer();toClaim();return}
+  if(r&&r.entitled){ENR.has=true;history.pushState(null,'','#l3');if(await loadPaid())route();else enrolPage('l3');return}
+  if(b.isConnected)route()}
+ catch(e){const c=e&&e.code||'';if(c==='cancelled'){if(b.isConnected)route();return}
+  if(/places?_(full|gone)|sold_out|no_places/.test(c)){ENR.offer={...(ENR.offer||{}),places_left:0};toClaim();return}
+  if(c==='press_missing'||c==='account_changed'||c==='test_mode_changed'||c==='tester_invalid'){toClaim(e.message||(ZH?'自從你撳掣之後，登入帳戶或者測試設定已經改變。請重新載入呢一頁。':'Your sign-in or test settings changed after you pressed the button. Please reload this page.'));return}
+  toClaim(ZH?'出咗少少問題，你嘅名額未攞到。請再試一次。':"Something went wrong and your place wasn't saved. Please try again.")}})}
 function enrolPage(h,err){const L=LESSONS.find(l=>l.id===h);
  const off=ENR.offer,beta=off&&off.mode==='free_beta',free=freeMode(off)&&!placesGone(off),gone=placesGone(off),left=placesLeft(off),total=off&&off.places_total||20;
  if(ENR.has&&!ENR.loaded){app.innerHTML=`<div class="card">${jam(ZH?'載入緊你嘅課堂…':'Loading your lessons…')}</div>`;loadPaid().then(ok=>{if(ok)route();else{app.innerHTML=`<div class="card">${jam(ZH?'課堂暫時載入唔到，請過一陣再試。':"Your lessons couldn't load just now. Please try again in a moment.")}<div class="row"><button id="rt">${ZH?'再試 ▶':'Try again ▶'}</button><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div></div>`;$('#rt')&&($('#rt').onclick=route)}});return}
@@ -2122,7 +2155,7 @@ document.getElementById('exitb').addEventListener('click',e=>{if(!window.__mockL
  sh.querySelector('#leave').onclick=()=>{close();window.__mockLeave&&window.__mockLeave();location.hash='#home'}});
 addEventListener('hashchange',()=>{window.__micHelp=null;unMock();route()});route();
 /* Check the enrolment once in the background so the course list shows what is open. */
-Promise.all([loadPaid(),window.JaemiPay&&JaemiPay.offer?JaemiPay.offer('b1').then(o=>{ENR.offer=o}).catch(()=>{}):0]).then(()=>{if(VIEW==='home')home()});
+Promise.all([loadPaid(),window.JaemiPay&&JaemiPay.offer?JaemiPay.offer('b1').then(o=>{ENR.offer=o}).catch(()=>{}):0]).then(()=>{if(VIEW==='home')home();else if(VIEW==='tour'&&!app.querySelector('.offer')){const t=app.querySelector('.tour');if(t){t.insertAdjacentHTML('beforebegin',offerBox(1));offerWire()}}});
 }
 </script>
 <button id="totop" type="button" aria-label="Back to top" title="Back to top">↑</button>
