@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS usage (uid TEXT NOT NULL, course TEXT NOT NULL, kind 
 CREATE TABLE IF NOT EXISTS notify (uid TEXT NOT NULL, email TEXT NOT NULL, course TEXT NOT NULL, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course));
 CREATE TABLE IF NOT EXISTS notify_test (uid TEXT NOT NULL, email TEXT NOT NULL, course TEXT NOT NULL, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course));
 CREATE TABLE IF NOT EXISTS reviewers (k TEXT PRIMARY KEY, uid TEXT, email TEXT, added TEXT NOT NULL, actor TEXT);
+CREATE TABLE IF NOT EXISTS feedback (uid TEXT NOT NULL, course TEXT NOT NULL, kind TEXT NOT NULL, email TEXT, result TEXT, rating INTEGER, text TEXT, consent_quote INTEGER NOT NULL DEFAULT 0, consent_text TEXT, consent_at TEXT, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course, kind));
 `;
 
 const iso = (t) => new Date(t).toISOString();
@@ -262,6 +263,27 @@ export class Ledger {
   }
   notifyOff(a) { const n = this.run(`DELETE FROM ${a.test ? "notify_test" : "notify"} WHERE uid = ? AND course = ?`, String(a.uid || ""), String(a.course || "")); if (n) this._log(a.actor || "user:" + a.uid, a.test ? "notify.off_test" : "notify.off", a.uid, { course: a.course }, { ip: a.ip }); return { ok: true, on: false }; }
   notifyGet(a) { return { on: !!this.one(`SELECT 1 x FROM ${a.test ? "notify_test" : "notify"} WHERE uid = ? AND course = ?`, String(a.uid || ""), String(a.course || "")) }; }
+  /* ---------- learner feedback (B1 31 Dec, Jaemi's yes): one per kind per learner, an edit replaces it ---------- */
+  feedbackSet(a) {
+    const t = this.t(), had = this.one("SELECT consent_quote, consent_at FROM feedback WHERE uid = ? AND course = ? AND kind = ?", a.uid, a.course, a.kind);
+    const cAt = a.consent_quote ? (had && had.consent_quote ? had.consent_at : t) : null;
+    this.run("INSERT OR REPLACE INTO feedback (uid, course, kind, email, result, rating, text, consent_quote, consent_text, consent_at, lang, at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+      a.uid, a.course, a.kind, a.email || null, a.result || null, a.rating || null, a.text || null, a.consent_quote ? 1 : 0, a.consent_quote ? a.consent_text : null, cAt, a.lang, t);
+    this._log("user:" + a.uid, had ? "feedback.edited" : "feedback.added", a.uid, { course: a.course, kind: a.kind, consent_quote: !!a.consent_quote }, { ip: a.ip });
+    return { ok: true, saved: this.feedbackMine(a).items.find((x) => x.kind === a.kind) };
+  }
+  feedbackDel(a) {
+    const n = this.run("DELETE FROM feedback WHERE uid = ? AND course = ? AND kind = ?", a.uid, a.course, a.kind);
+    if (n) this._log("user:" + a.uid, "feedback.deleted", a.uid, { course: a.course, kind: a.kind }, { ip: a.ip });
+    return { ok: true, deleted: n > 0 };
+  }
+  feedbackMine(a) {
+    return { items: this.all("SELECT kind, result, rating, text, consent_quote, consent_text, consent_at, lang, at FROM feedback WHERE uid = ? AND course = ? ORDER BY at DESC", a.uid, a.course).map((r) => ({ ...r, consent_quote: !!r.consent_quote })) };
+  }
+  feedbackList(a) {
+    const rows = this.all("SELECT course, kind, email, result, rating, text, consent_quote, consent_text, consent_at, lang, at FROM feedback" + (a.course ? " WHERE course = ?" : "") + " ORDER BY at DESC LIMIT 2000", ...(a.course ? [a.course] : []));
+    return { count: rows.length, items: rows.map((r) => ({ ...r, consent_quote: !!r.consent_quote })) };
+  }
   notifyList(a) {
     const rows = this.all("SELECT email, lang, at FROM notify WHERE course = ? ORDER BY at", String(a.course || ""));
     const tests = this.all("SELECT email, lang, at FROM notify_test WHERE course = ? ORDER BY at", String(a.course || ""));
@@ -566,6 +588,9 @@ export class Ledger {
     }
     const u = a.units && a.units.amount > 0 ? a.units : null, ku = u ? `waiu:mock:${u.day}` : null, ka = u ? `waiu:all:${u.day}` : null;
     if (u && (this.peek({ key: ku }).n + u.amount > u.poolLimit - (u.buffer || 0) || this.peek({ key: ka }).n + u.amount > u.dayLimit)) return no("free_ai");
+    // Part practice (B1 design 31 Dec): places first. A part run starts only if the mock pool still holds a full mock's
+    // units for every place-holder who hasn't had today's full mock (a.unitReserve, worked out by the caller).
+    if (a.part && u && this.peek({ key: ku }).n + u.amount + (a.unitReserve || 0) > u.poolLimit - (u.buffer || 0)) return no("part_reserve");
     const big = 1e12, ttl = a.ttl_s, mk = a.mk;
     if (a.faim) { this.take({ key: "faim:" + a.d, limit: big, ttl_s: 172800 }); this.take({ key: "msfree:" + mk, limit: 1, ttl_s: ttl }); }
     if (v) {
@@ -588,6 +613,7 @@ export class Ledger {
     this.take({ key: "pown:" + a.passKey, limit: 1, ttl_s: keep });
     this.take({ key: "ms:" + mk, amount: (Date.parse(a.d + "T00:00:00Z") / 86400000) * 10 + (a.kIp ? 1 : 0), limit: big, ttl_s: keep });
     this.take({ key: "mst:" + mk, amount: a.now_s, limit: big, ttl_s: ttl });
+    if (a.part) this.take({ key: "mpart:" + mk, limit: 1, ttl_s: keep }); // a part run: its own counters, no full-mock give-back rules
     if (vr) this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", "mockrun|" + mk, vnow);
     const out = { ok: true, voice: v ? v.chars : 0 };
     if (idk) this.run("INSERT INTO mock_admit (id, pass, out, exp) VALUES (?,?,?,?)", idk, a.pass, JSON.stringify(out), iso(this.now() + 600000));
@@ -620,6 +646,7 @@ export class Ledger {
   }
   settleMockUnits(a) {
     const back = a.booked - a.real;
+    if (a.real > 0) this.take({ key: "mu:" + a.mk, amount: a.real, limit: 1e12, ttl_s: 86400 }); // measured units per mock
     // A mock that has already ended (report or cancel while this call was running): its over-booking goes straight
     // back to the day's pool, never to the ended mock (Jamie 26 Dec 16:00).
     const ended = this.peek({ key: "mend:" + a.mk }).n > 0;
@@ -727,12 +754,24 @@ export class Ledger {
     this.releaseVoice({ mk, uid: a.uid });
     this.releaseUnits({ mk });
     let reload = false, serv = false;
-    if (st && !reported && turns > a.maxTurns && !service && (a.why === "reload" || a.why === "service")) {
+    if (st && !reported && turns > a.maxTurns && !service && (a.why === "reload" || a.why === "service") && !this.peek({ key: "mpart:" + mk }).n) {
       reload = this.take({ key: `mreload:${a.uid}:${a.ukDay}`, limit: 1, ttl_s: 2 * 86400 }).ok;
       if (!reload && a.why === "service") serv = reload = this.take({ key: `mserv:${a.uid}:${String(a.ukDay).slice(0, 7)}`, limit: 1, ttl_s: 40 * 86400 }).ok;
     }
     const refunded = !!(st && !reported && (turns <= a.maxTurns || service || reload) && this.refundMock({ mk, uid: a.uid }).ok);
     return { first: true, refunded, turns, reported: !!reported, service, reload, serv };
+  }
+  // A part run that ran to its end: settled once (voice and unused units back, pass closed, never given back later).
+  partEnd(a) {
+    const mk = String(a.mk || "");
+    if (!mk || !this.peek({ key: "mpart:" + mk }).n) return { ok: false, not_part: true };
+    if (!this.take({ key: "mpe:" + mk, limit: 1, ttl_s: 172800 }).ok || this.peek({ key: "mcx:" + mk }).n) return { ok: true, first: false };
+    this.take({ key: "mr:" + mk, limit: 1e9, ttl_s: 86400 });
+    this.run("DELETE FROM mock_fail WHERE mk = ?", mk); this.run("DELETE FROM mock_open WHERE mk = ?", mk);
+    if (a.passKey) this.give({ key: a.passKey });
+    this.releaseVoice({ mk, uid: a.uid });
+    this.releaseUnits({ mk });
+    return { ok: true, first: true, turns: this.peek({ key: "mt:" + mk }).n };
   }
   // A cancel settles the mock once: true the first time, false after (the page may retry a saved cancel).
   settleCancel(a) {
@@ -787,6 +826,10 @@ export class Ledger {
     const mk = String(a.mk || ""), st = this.peek({ key: "ms:" + mk }).n;
     if (!mk || !st) return { ok: false };
     const d = new Date(Math.floor(st / 10) * 86400000).toISOString().slice(0, 10);
+    if (this.peek({ key: "mpart:" + mk }).n) { // a part run gives back its own counts, never a full mock's
+      this.give({ key: `part:day:${a.uid}:${d}` }); this.give({ key: `part:all:${d}` }); this.give({ key: "ms:" + mk, amount: st });
+      return { ok: true, part: true };
+    }
     this.give({ key: `mock:day:${a.uid}:${d}` });
     this.give({ key: `mock:mon:${a.uid}:${d.slice(0, 7)}` });
     if (st % 10 === 1) { const r = this.one("SELECT k FROM counters WHERE k LIKE ? AND exp > ? LIMIT 1", "msip:" + mk + "|%", this.t()); if (r) this.give({ key: r.k.split("|")[1] }); }

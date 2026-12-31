@@ -428,7 +428,7 @@
       <div><label>Private preview emails</label><input name="pv" value="${esc((x.preview || []).join(", "))}" placeholder="empty = everyone" ${ed}></div></div>`;
     $("#ofCard").innerHTML = `<h2>What each course's Enrol button does</h2><p class="note">Free places: the first learners (20 by default) who press the button on the course page get the whole course for good, with no price, no code and no Stripe. Testers don't use up a place. When the places have gone, Lessons 1 and 2 stay free. Free beta: a signed-in member gets the course until the end date, with no card and no Stripe at all. Paid: the same button goes to Stripe Checkout. After the end date a free beta turns into paid by itself.</p>
       ${table([{ h: "Course", f: (x) => esc(x.name || courseName(x.k)) }, { h: "Now", f: (x) => statusPill(x.st.mode === "free_places" ? "free places" : x.st.mode === "free_beta" ? "free beta" : x.preview && x.preview.length && x.st.mode === "paid" ? "private preview" : x.st.mode) }, { h: "Free until / places", f: (x) => esc(x.mode === "free_beta" ? x.until : x.mode === "free_places" ? (r.places && r.places[x.k] != null ? r.places[x.k] + " of " : "") + (x.places || 20) + " taken" : "") }, { h: "Product", k: "product" }, { h: "Beta learners", num: 1, k: "n" }], rows)}
-      ${can("sell") ? `<p class="note" id="ofWait"></p>` : ""}
+      ${can("sell") ? `<p class="note" id="ofWait"></p><div id="fbBox"></div>` : ""}
       ${can("sell") ? `<form id="ofF"><div id="ofRows">${rows.map(line).join("")}</div><div class="btns"><button type="button" class="ghost" id="ofAdd">Add a course</button><button>Save offers</button></div><div class="msg" id="ofMsg"></div></form>` : ""}`;
     if (!can("sell")) return;
     // People who asked "Email me when it goes on sale" (after the free places went). One email each when sales open.
@@ -437,6 +437,14 @@
       el.innerHTML = `<b>${w.count}</b> ${w.count === 1 ? "person has" : "people have"} asked to be emailed when UK B1 goes on sale. ` + (w.count ? `<button type="button" class="ghost" id="ofWaitCsv">Download their emails (CSV)</button>` : "");
       if (w.test_count) { el.insertAdjacentHTML("beforeend", ` <span class="pill">TEST</span> ${w.test_count} test ${w.test_count === 1 ? "request" : "requests"} from the tester link (not on the real list). <button type="button" class="ghost" id="ofWaitClr">Clear test requests</button>`); $("#ofWaitClr").onclick = async () => { try { await call("POST", "/admin/notify/clear-test", {}); loadOffers(); } catch (e) { say("#ofMsg", e.message); } }; }
       const b = $("#ofWaitCsv"); if (b) b.onclick = () => { const csv = "email,language,asked\n" + w.people.map((x) => [x.email, x.lang, x.at].join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "b1-email-when-on-sale.csv"; a.click(); };
+    }).catch(() => {});
+    // Learner feedback (B1, 31 Dec): every comment, newest first, with whether the learner agreed to be quoted.
+    call("GET", "/admin/feedback?course=b1").then((f) => {
+      const el = $("#fbBox"); if (!el) return;
+      const K = { exam: "Exam result", l2: "After Lesson 2", mock: "After a mock" }, R = { passed: "Passed", not_yet: "Not yet", not_taken: "Not taken yet" };
+      el.innerHTML = `<h3>Learner feedback</h3><p class="note"><b>${f.count}</b> ${f.count === 1 ? "comment" : "comments"}. Quote on the site only when “May quote” says yes, and only after a person here has read it. ${f.count ? `<button type="button" class="ghost" id="fbCsv">Download all (CSV)</button>` : ""}</p>` +
+        (f.count ? table([{ h: "When", f: (x) => esc(String(x.at).slice(0, 16).replace("T", " ")) }, { h: "Kind", f: (x) => esc(K[x.kind] || x.kind) }, { h: "Result", f: (x) => esc(R[x.result] || "") }, { h: "Rating", f: (x) => esc(x.rating || "") }, { h: "Their words", f: (x) => esc(x.text || "") }, { h: "May quote", f: (x) => x.consent_quote ? statusPill("yes") : esc("no") }, { h: "Email", f: (x) => esc(x.email || "") }], f.items.slice(0, 50)) : "");
+      const b = $("#fbCsv"); if (b) b.onclick = () => download("/admin/feedback?course=b1&format=csv", "b1-learner-feedback.csv").catch((e) => say("#ofMsg", e.message));
     }).catch(() => {});
     $("#ofAdd").onclick = () => $("#ofRows").insertAdjacentHTML("beforeend", line({ mode: "free_beta" }));
     $("#ofF").onsubmit = busy($("#ofF button:not([type])"), async () => {

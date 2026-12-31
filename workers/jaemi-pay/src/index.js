@@ -13,7 +13,7 @@ import { thankYouEmail, sendEmail } from "./email.js";
 // Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { isTestAccount, testReserveFull, guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { partOn, partLeft, mockKeyOf, isTestAccount, testReserveFull, guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
 import { lessonHelp, lessonCheck } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
@@ -106,6 +106,11 @@ async function route(req, env, url, ctx) {
   if (p === "/v1/receipt" && m === "GET") return json(await receipt(env, user, url.searchParams.get("purchase")));
   if (p === "/v1/refund" && m === "POST") return json(await selfRefund(env, user, await body(req)));
   if (p === "/v1/usage" && m === "POST") return json(await recordUsage(env, user, await body(req)));
+  // Learner feedback (B1 31 Dec): the signed-in learner's own result, rating and words, with a separate quote consent.
+  if (p === "/v1/feedback/mine" && m === "GET") { const c = url.searchParams.get("course") || "b1"; if (!COURSE_RE.test(c)) throw err(400, "bad_course", "Which course?"); return json(await ledger(env).feedbackMine({ uid: user.uid, course: c })); }
+  const fbk = p.match(/^\/v1\/feedback\/(exam|l2|mock)$/);
+  if (fbk && m === "DELETE") { const c = url.searchParams.get("course") || "b1"; if (!COURSE_RE.test(c)) throw err(400, "bad_course", "Which course?"); return json(await ledger(env).feedbackDel({ uid: user.uid, course: c, kind: fbk[1], ip: req.headers.get("cf-connecting-ip") || "" })); }
+  if (p === "/v1/feedback" && m === "POST") return json(await saveFeedback(env, req, user, await body(req)));
   // "Email me when it goes on sale": only for the signed-in member, about one course, by their own press.
   if (p === "/v1/notify") {
     const b = m === "POST" ? await body(req) : {}, course = String(b.course || url.searchParams.get("course") || "").toLowerCase();
@@ -131,6 +136,12 @@ async function route(req, env, url, ctx) {
     await guardCheck(env, req, user);
     b._mk = mockKey(req);
     if (b._mk) await ledger(env).touchRun({ mk: b._mk }).catch(() => {}); // the mock is still running: keep its voice place
+    // Part practice runs: no AI report (the page writes the practice note), and at most PART_AI_TURNS AI turns (then the
+    // page uses recorded lines). Neither is a service failure.
+    if (b._mk && (await ledger(env).peek({ key: "mpart:" + b._mk })).n) {
+      if (kind === "report") throw err(400, "part_no_report", "Part practice has no report.");
+      if ((await ledger(env).peek({ key: "mt:" + b._mk })).n >= +(env.PART_AI_TURNS || 6)) throw err(429, "part_turns_used", "That's all the follow-up questions for this practice.");
+    }
     // One turn per turn id and one report per mock: a duplicate gets the first answer, never a second AI call or settlement.
     // A duplicate = same answers, same server turn count and same server mock start, so a real re-mark still runs.
     const mtNow = b._mk && kind === "report" ? (await ledger(env).peek({ key: "mt:" + b._mk })).n : 0;
@@ -193,6 +204,15 @@ async function route(req, env, url, ctx) {
   if ((p === "/v1/mock/status" && m === "GET") || (p === "/v1/mock/start" && m === "POST")) await ledger(env).settleFailedMocks({ uid: user.uid, quiet_ms: +(env.MOCK_FAIL_QUIET_MS || 300000), open_quiet_ms: +(env.MOCK_OPEN_QUIET_MS || 1200000) }).catch((e) => console.error("settleFailedMocks", e.message));
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
   if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"), b.reason === "service" || b.reason === "reload" ? b.reason : "")); }
+  // A part practice run that reached its end: settles it once and records what it measured (kind "part").
+  if (p === "/v1/mock/part-end" && m === "POST") {
+    const pass = req.headers.get("x-jaemi-mock-pass") || "", pk = `pass:${user.uid}:${sha256hex(pass)}`, L = ledger(env);
+    if (!pass || pass.length > 128 || !((await L.peek({ key: pk })).n || (await L.peek({ key: "pown:" + pk })).n)) throw err(403, "mock_pass_needed", "Please start again.");
+    const mk = mockKeyOf(pass), r = await L.partEnd({ mk, uid: user.uid, passKey: pk });
+    if (r.not_part) throw err(400, "not_part", "This isn't a part practice run.");
+    if (r.first) await mockMeasured(env, user, mk, false, "part");
+    return json({ ok: true, settled: true, part_left_today: await partLeft(env, user) });
+  }
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);
@@ -467,6 +487,7 @@ async function mockStatus(env, req, user, courseQ) {
   const voice_ready = voice_chars_left >= Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid));
   return { ai, tts, voice_chars_left, voice_ready, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
     reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
+    part: { on: await partOn(env, user), left_today: (await partOn(env, user)) ? await partLeft(env, user) : 0 },
     can_start, why_not, test_account: !!user._test, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
 }
 
@@ -474,7 +495,25 @@ async function mockStatus(env, req, user, courseQ) {
    Every examiner call adds its cost to mc:<mock> and every new voice clip its characters to mv:<mock> (the mock is
    identified by a hash of its mock pass). When the report is made, the totals are written to the audit log
    (mock.measured) and added to this month's counters, so admin > APIs shows the real average per finished mock. */
-async function mockMeasured(env, user, mk, paid) {
+async function saveFeedback(env, req, user, b) {
+  const course = String(b.course || "b1").toLowerCase(), kind = String(b.kind || "");
+  if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
+  if (!["exam", "l2", "mock"].includes(kind)) throw err(400, "bad_kind", "Which feedback?");
+  // Only people on the course (a place, a paid or granted account, a test account), so random accounts can't fill it.
+  // Lesson 2 feedback is open to every signed-in member (lessons 1 and 2 are free).
+  if (kind !== "l2" && (await learnerTier(env, user.uid, course)) === "free" && !(await isTestAccount(env, user))) throw err(403, "not_on_course", "Thanks! This is for learners on the course.");
+  const result = b.result == null ? null : ["passed", "not_yet", "not_taken"].includes(b.result) ? b.result : null;
+  const rating = b.rating == null ? null : Number.isInteger(+b.rating) && +b.rating >= 1 && +b.rating <= 5 ? +b.rating : null;
+  const text = b.text == null ? null : String(b.text).replace(/\s+/g, " ").trim().slice(0, 600) || null;
+  const consent = b.consent_quote === true, ctext = consent ? String(b.consent_text || "").trim().slice(0, 400) : "";
+  if (consent && !ctext) throw err(400, "consent_text_needed", "consent_text: the exact sentence shown.");
+  if (!result && !rating && !text) throw err(400, "empty", "Nothing to save.");
+  const L = ledger(env);
+  if (!(await L.rateTake({ key: "fb|" + user.uid, limit: 1, window_ms: 60000 })).ok) throw err(429, "too_fast", b.lang === "zh" ? "請等一分鐘再試。" : "Please wait a minute and try again.");
+  return L.feedbackSet({ uid: user.uid, email: user.email || null, course, kind, result, rating, text, consent_quote: consent, consent_text: ctext, lang: b.lang === "zh" ? "zh" : "en", ip: req.headers.get("cf-connecting-ip") || "" });
+}
+
+async function mockMeasured(env, user, mk, paid, kind = "full") {
   if (!mk) return;
   try {
     const L = ledger(env), m = new Date().toISOString().slice(0, 7);
@@ -482,7 +521,8 @@ async function mockMeasured(env, user, mk, paid) {
     await L.take({ key: `mstat:n:${m}`, limit: 1e12, ttl_s: 400 * 86400 });
     if (usd) await L.take({ key: `mstat:usd:${m}`, amount: usd, limit: 1e15, ttl_s: 400 * 86400 });
     if (chars) await L.take({ key: `mstat:chars:${m}`, amount: chars, limit: 1e15, ttl_s: 400 * 86400 });
-    await L.log({ actor: "user:" + user.uid, type: "mock.measured", target: user.uid, data: { tier: paid ? "paid" : "free", ai_usd: +(usd / 1e6).toFixed(4), voice_chars: chars } });
+    const units = (await L.peek({ key: "mu:" + mk })).n, turns = (await L.peek({ key: "mt:" + mk })).n;
+    await L.log({ actor: "user:" + user.uid, type: "mock.measured", target: user.uid, data: { kind, tier: paid ? "paid" : "free", ai_usd: +(usd / 1e6).toFixed(4), voice_chars: chars, units, turns } });
   } catch (e) { console.error("mockMeasured", e.message); }
 }
 
@@ -1407,6 +1447,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
   if (p === "grant" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.grant({ uid: b.uid, email: b.email, courses: b.courses, expires: b.expires || b.expires_at, note: b.note, reviewer: typeof b.reviewer === "boolean" ? b.reviewer : undefined, ...act })); }
   if (p === "reviewer" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.setReviewer({ uid: b.uid, email: b.email, on: !!b.on, ...act })); }
   if (p === "notify/clear-test" && m === "POST") { need(who, "sell"); return json(await L.notifyClearTest({ ...act })); }
+  if (p === "feedback" && m === "GET") { need(who, "sell"); x = await L.feedbackList({ course: COURSE_RE.test(q.course || "") ? q.course : null }); return q.format === "csv" ? csv(x.items, "jaemi-feedback") : json(x); }
   if (p === "notify" && m === "GET") { need(who, "sell"); return json(await L.notifyList({ course: COURSE_RE.test(q.course || "") ? q.course : "b1" })); }
   if (p === "uat/clear" && m === "POST") { // before launch: end all test access (test-order courses + tester-link members)
     need(who, "access"); const r = await L.clearTestAccess({ ...act }); let n = 0;
