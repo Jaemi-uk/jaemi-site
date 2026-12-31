@@ -1321,7 +1321,7 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,
   /* Jamie 23 Dec 09:05: a spoken mock starts only with enough examiner voice for the whole mock (~2,500 live characters);
      otherwise it is offered as reading practice, clearly labelled, and its result never says "Ready to book". */
-  lowVoice=ok==='on'&&(st.tts===false||(st.voice_ready!=null?st.voice_ready===false:(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED))),left=st.mocks_left_month!=null?(LANG==='zh'?`（今個月仲有 <b>${st.mocks_left_month}</b> 次模擬試${st.mocks_left_today!=null?`，今日 ${st.mocks_left_today} 次`:''}）`:` (<b>${st.mocks_left_month}</b> mocks left this month${st.mocks_left_today!=null?`, ${st.mocks_left_today} today`:''})`):'',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
+  lowVoice=ok==='on'&&(st.tts===false||(st.voice_ready!=null?st.voice_ready===false:(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED))),left='',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
    spoken=spokenN==null?'':(LANG==='zh'?`<br>🔊 考官聲音：今日夠做 <b>${spokenN}</b> 次完整有聲模擬試${spokenN<1?'（英國時間午夜重置）':''}。`:`<br>🔊 Examiner voice: enough for <b>${spokenN}</b> full spoken mock${spokenN===1?'':'s'} today${spokenN<1?' (resets at midnight UK time)':''}.`);
   const unav=(ok==='on'&&lowVoice)||ok==='off'||(ok==='limit'&&(UNAV_CODES.test(st.why_not||'')||!LIMIT_MSG[st.why_not]));
   if(unav){el.innerHTML=unavHTML();const g0=$('#go');if(g0){const r0=g0.closest('.row');(r0||g0).classList.add('hide')}return}
