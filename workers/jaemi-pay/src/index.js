@@ -78,7 +78,7 @@ export default {
 async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "") || "/";
   const m = req.method;
-  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay", setup: { ...setupFlags(env), ...(await testKeyCheck(env)) } });
+  if (p === "/" || p === "/v1") return json({ name: "Jaemi Pay API", version: VERSION, docs: "https://github.com/Jaemi-uk/jaemi-site/tree/main/workers/jaemi-pay", setup: { ...setupFlags(env), ...(await testKeyCheck(env)), ...(await hubspotPublic(env)) } });
   if (p === "/v1/catalog" && m === "GET") return json(await catalog(env, url.searchParams.get("fresh") === "1", url.searchParams.get("site")));
   if (p === "/v1/webhook" && m === "POST") return webhook(req, env);
   if (p.startsWith("/v1/admin/")) return admin(req, env, url, p.slice(10), m);
@@ -520,9 +520,23 @@ async function hsContact(env, email) {
   if (c.status === 409) { const m = String(c.j.message || "").match(/Existing ID:\s*(\d+)/); if (m) return m[1]; throw new Error("HubSpot 409 without an id"); }
   return String(c.j.id);
 }
+// Key check without making any record: PATCH on an id that can't exist answers 403 when the key lacks that permission,
+// 401 when the key is wrong, and 404 (or 400) when the permission is there. Runs every 6 hours (and right after the key
+// is added); the result (no secrets, no personal data) shows in /v1 setup.hubspot_check.
+export async function hubspotCheck(env, force) {
+  const L = ledger(env), was = await L.hsMetaGet();
+  if (!force && was && Date.now() - Date.parse(was.at) < 6 * 3600e3) return was;
+  const probe = async (path, method, body) => { try { const r = await hsFetch(env, path, { method, body, ok: [400, 401, 403, 404, 405, 409] }); return r.status === 401 ? "bad_key" : r.status === 403 ? "missing" : r.status < 300 || r.status === 404 || r.status === 400 || r.status === 409 ? "ok" : "http_" + r.status; } catch (e) { return "error_" + (e.status || "network"); } };
+  const v = { at: new Date().toISOString(), contacts_read: await probe("/crm/v3/objects/contacts?limit=1&properties=hs_object_id", "GET"), contacts_write: await probe("/crm/v3/objects/contacts/1", "PATCH", { properties: {} }),
+    notes_read: await probe("/crm/v3/objects/notes?limit=1&properties=hs_object_id", "GET"), notes_write: await probe("/crm/v3/objects/notes/1", "PATCH", { properties: {} }), assoc_read: await probe("/crm/v4/objects/contacts/1/associations/notes?limit=1", "GET") };
+  v.ok = ["contacts_read", "contacts_write", "notes_read", "notes_write", "assoc_read"].every((k) => v[k] === "ok");
+  await L.hsMetaSet({ v }); return v;
+}
 export async function hubspotSync(env) {
   if (!String(env.HUBSPOT_TOKEN || "").trim() || !env.HUBSPOT_SINCE) return { off: true };
-  const L = ledger(env), plan = await L.hsPlan({ since: env.HUBSPOT_SINCE, limit: 40 }), out = { up: 0, gone: 0, failed: 0 };
+  const L = ledger(env), check = await hubspotCheck(env);
+  if (!check.ok) return { off: true, check };
+  const plan = await L.hsPlan({ since: env.HUBSPOT_SINCE, limit: 40 }), out = { up: 0, gone: 0, failed: 0 };
   for (const x of plan.gone) {
     try { await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(x.note_id)}`, { method: "DELETE", ok: [404] }); await L.hsDone({ ref: x.ref, gone: true }); out.gone++; }
     catch (e) { out.failed++; await L.hsFail({ ref: x.ref, err: e.message }); if (e.status === 429 || e.status === 401) return { ...out, stopped: e.status }; }
@@ -609,6 +623,11 @@ async function apiHub(env, L) {
 }
 
 // Does the Stripe test key really work, and is it a sandbox key? One read-only call, remembered for 10 minutes.
+// What /v1 may say about the HubSpot copy: permission check results and counts only (no names, emails or errors).
+async function hubspotPublic(env) {
+  if (!String(env.HUBSPOT_TOKEN || "").trim() || !env.LEDGER) return {};
+  try { const L = ledger(env); return { hubspot_check: await L.hsMetaGet(), hubspot_copy: await L.hsCounts() }; } catch { return {}; }
+}
 async function testKeyCheck(env) {
   if (!env.STRIPE_TEST_SECRET_KEY || !env.JPAY) return {};
   const ck = "cache:testkey", hit = await env.JPAY.get(ck, "json");
@@ -1502,7 +1521,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
   if (p === "reviewer" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.setReviewer({ uid: b.uid, email: b.email, on: !!b.on, ...act })); }
   if (p === "notify/clear-test" && m === "POST") { need(who, "sell"); return json(await L.notifyClearTest({ ...act })); }
   if (p === "hubspot" && m === "GET") { need(who, "sell"); return json({ key: !!String(env.HUBSPOT_TOKEN || "").trim(), since: env.HUBSPOT_SINCE || null, ...(env.HUBSPOT_SINCE ? await L.hsStatus({ since: env.HUBSPOT_SINCE }) : {}) }); }
-  if (p === "hubspot/run" && m === "POST") { need(who, "settings"); return json(await hubspotSync(env)); }
+  if (p === "hubspot/run" && m === "POST") { need(who, "settings"); await hubspotCheck(env, true); return json(await hubspotSync(env)); }
   if (p === "feedback" && m === "GET") { need(who, "sell"); x = await L.feedbackList({ course: COURSE_RE.test(q.course || "") ? q.course : null }); return q.format === "csv" ? csv(x.items, "jaemi-feedback") : json(x); }
   if (p === "notify" && m === "GET") { need(who, "sell"); return json(await L.notifyList({ course: COURSE_RE.test(q.course || "") ? q.course : "b1" })); }
   if (p === "uat/clear" && m === "POST") { // before launch: end all test access (test-order courses + tester-link members)

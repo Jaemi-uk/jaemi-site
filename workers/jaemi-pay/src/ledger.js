@@ -342,6 +342,9 @@ export class Ledger {
       a.ref, String(a.err || "").slice(0, 300), n, iso(this.now() + wait), this.t());
     return { ok: true, tries: n };
   }
+  hsMetaGet() { const r = this.one("SELECT v FROM meta WHERE k = 'hs_check'"); return r ? JSON.parse(r.v) : null; }
+  hsMetaSet(a) { this.run("INSERT INTO meta (k, v) VALUES ('hs_check', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", JSON.stringify(a.v)); return { ok: true }; }
+  hsCounts() { return { copied: this.one("SELECT COUNT(*) n FROM hs_sync WHERE note_id IS NOT NULL AND err IS NULL").n, retrying: this.one("SELECT COUNT(*) n FROM hs_sync WHERE err IS NOT NULL").n }; }
   hsStatus(a) {
     const since = String(a.since || "9999"), W = this._hsWanted(since), p = this.hsPlan({ since, limit: 1, lease: false });
     const failed = this.all("SELECT ref, err, tries, at FROM hs_sync WHERE err IS NOT NULL ORDER BY at DESC LIMIT 10");

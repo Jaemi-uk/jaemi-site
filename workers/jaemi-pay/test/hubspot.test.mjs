@@ -8,6 +8,7 @@ function fakeHub() {
   const H = { contacts: new Map(), notes: new Map(), calls: [], n: 100, fail: 0 };
   globalThis.hsFake = async (url, init) => {
     const u = new URL(url), m = init.method || "GET", b = init.body ? JSON.parse(init.body) : null; H.calls.push({ m, path: u.pathname, b, auth: init.headers.authorization });
+    if (H.deny && H.deny.test(u.pathname)) return new Response('{"category":"MISSING_SCOPES"}', { status: 403 });
     if (H.fail) { H.fail--; return new Response('{"message":"down"}', { status: 503 }); }
     let x;
     if ((x = u.pathname.match(/^\/crm\/v3\/objects\/contacts\/(.+)$/)) && m === "GET") { const id = H.contacts.get(decodeURIComponent(x[1])); return id ? new Response(JSON.stringify({ id })) : new Response("{}", { status: 404 }); }
@@ -108,4 +109,16 @@ test("HubSpot (Jamie 21:06): same-email edit updates; changed email moves the no
   assert.ok(!H.calls.some((c) => c.m === "PATCH"), "never patched the old contact's note"); assert.ok(n2.hs_note_body.includes("three"));
   // delete
   free(L); await call("DELETE", "/v1/feedback/mock?course=b1", { auth: b }); r = await hubspotSync(env); assert.equal(r.gone, 1); assert.equal(H.notes.size, 0);
+});
+
+test("HubSpot key check: a missing permission stops the copy and shows in /v1 (no records made); fixed key works", async () => {
+  const env = makeEnv({ FREE_ONLY_COURSES: "b1", HUBSPOT_SINCE: "2000-01-01T00:00:00Z", HUBSPOT_TOKEN: "pat-test" }), call = caller(env), L = env._ledger.inst, H = fakeHub();
+  L.notifyOn({ uid: "k1", email: "k1@example.com", course: "b2" });
+  H.deny = /\/notes/;
+  let r = await hubspotSync(env); assert.equal(r.off, true); assert.equal(r.check.notes_write, "missing"); assert.equal(r.check.contacts_write, "ok");
+  assert.equal(H.contacts.size, 0); assert.equal(H.notes.size, 0);
+  assert.ok(!H.calls.some((c) => c.m === "POST" || c.m === "DELETE"), "the check makes nothing");
+  const v1 = (await call("GET", "/v1")).body.setup; assert.equal(v1.hubspot, true); assert.equal(v1.hubspot_check.ok, false); assert.deepEqual(v1.hubspot_copy, { copied: 0, retrying: 0 });
+  H.deny = null; r = await call("POST", "/v1/admin/hubspot/run", { auth: env.ADMIN_KEY }); assert.equal(r.body.up, 1);
+  assert.equal((await call("GET", "/v1")).body.setup.hubspot_check.ok, true);
 });
