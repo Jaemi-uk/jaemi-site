@@ -4,16 +4,16 @@ from pathlib import Path
 import json,re,html,hashlib
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit,parse_qs
-from expansion import ROOT,HERE,DATA,frozen_registry,load_topics,read,topic_path,url_for,validate_topic,validate_corpus,render,TOKEN,plain
+from expansion import course_urls,ROOT,HERE,DATA,frozen_registry,load_topics,read,topic_path,url_for,validate_topic,validate_corpus,render,TOKEN,plain
 baseline,plan=frozen_registry();topics=load_topics();claims=read(DATA/'claims.json')['claims'];validate_corpus(topics,plan,claims)
 planned={(a['category'],a['slug'])for a in plan['articles']};assert {(a['category'],a['slug'])for a in topics}==planned
 assert len({a['intent'].casefold().strip()for a in topics})==112
 counts={c:baseline['category_counts'][c]+sum(a['category']==c for a in topics)for c in plan['categories']};assert counts=={'settling-in-the-uk':19,'driving':21,'work-cards':21,'english-tests':21,'ai-and-tech':26,'school-and-family':20,'career-change':27} and sum(counts.values())==155
 urls={u for a in plan['articles']for u in a['urls']};assert len(urls)==224
-actual_sitemap=set(re.findall('<loc>(.*?)</loc>',(ROOT/'education/sitemap.xml').read_text()));assert actual_sitemap==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|urls and len([u for u in actual_sitemap if u.startswith('https://jaemispace.com/education/')])==332
+actual_sitemap=set(re.findall('<loc>(.*?)</loc>',(ROOT/'education/sitemap.xml').read_text()));assert actual_sitemap==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|urls|course_urls()and len([u for u in actual_sitemap-course_urls()if u.startswith('https://jaemispace.com/education/')])==332
 sitemap_tree=ET.parse(ROOT/'education/sitemap.xml');ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
 xml_rows={row.find('s:loc',ns).text:row for row in sitemap_tree.getroot().findall('s:url',ns)}
-assert len(sitemap_tree.getroot().findall('s:url',ns))==336 and set(xml_rows)==actual_sitemap and len(xml_rows)==336,'XML sitemap scope/namespace mismatch'
+assert len(sitemap_tree.getroot().findall('s:url',ns))==336+len(course_urls())and set(xml_rows)==actual_sitemap and len(xml_rows)==336+len(course_urls()),'XML sitemap scope/namespace mismatch'
 for topic in topics:
  expected_alternates={'en':url_for(topic_path(topic,'en')),'zh-HK':url_for(topic_path(topic,'zh')),'x-default':url_for(topic_path(topic,'en'))}
  for lang in ['en','zh']:

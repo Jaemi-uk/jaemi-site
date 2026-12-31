@@ -5,7 +5,8 @@ from html.parser import HTMLParser
 import html,json,re,subprocess,sys,urllib.parse
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];EDU=ROOT/'education'
 subprocess.run([sys.executable,str(HERE/'qa_fundamentals.py'),str(EDU)],check=True)
-urls=re.findall(r'<loc>(.*?)</loc>',(EDU/'sitemap.xml').read_text());urls=[u for u in urls if u.startswith('https://jaemispace.com/education/')];from expansion import frozen_registry
+urls=re.findall(r'<loc>(.*?)</loc>',(EDU/'sitemap.xml').read_text());urls=[u for u in urls if u.startswith('https://jaemispace.com/education/')];from expansion import frozen_registry,course_urls
+urls=[u for u in urls if u not in course_urls()] # course pages have their own checks (check_course_shell.py, check_course_text.py)
 baseline,plan=frozen_registry();expected_urls=set(baseline['indexable_urls'])|{u for a in plan['articles']for u in a['urls']}
 assert len(expected_urls)==332 and len(urls)==332 and len(set(urls))==332 and set(urls)==expected_urls,'Exact baseline108 plus explicit106 coverage required'
 plain=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',s))).strip();articles=0;faq_count=0;script_count=0

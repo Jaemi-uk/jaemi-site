@@ -3,7 +3,7 @@
 One row for each course, the same row for 2 courses or 20. From MANY courses on, subject buttons appear and the
 list opens with the first MANY rows. Every course stays in the HTML, so search engines and AI tools read them all.
 """
-import copy, html, json, os, sys
+import copy, html, json, os, re, sys
 
 DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "courses.json"), encoding="utf-8"))
 MANY = 6
@@ -12,6 +12,18 @@ MANY = 6
 def public_courses():
     """The courses on the public site, each with its public address."""
     return [dict(c, url=c.get("public_url", c["url"])) for c in DATA["courses"] if c["live"]]
+
+
+def open_pages():
+    """Course pages built outside the editorial builders that search engines may list: [(course, {lang: address})].
+    The page itself decides: while it says noindex it stays out of the sitemap and llms.txt."""
+    root, out = os.path.dirname(os.path.dirname(os.path.abspath(__file__))), []
+    for c in DATA["courses"]:
+        urls = c.get("public_url")
+        files = [os.path.join(root, u.strip("/"), "index.html") for u in (urls or {}).values()]
+        if files and all(os.path.exists(f) and not re.search(r'<meta name="robots" content="[^"]*noindex', open(f, encoding="utf-8").read()) for f in files):
+            out.append((c, urls))
+    return out
 
 
 def public_promos(planets):

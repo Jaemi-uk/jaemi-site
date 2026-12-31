@@ -4,6 +4,13 @@ from html.parser import HTMLParser
 import re,json,html,hashlib,datetime
 from urllib.parse import urlencode,urlsplit
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];DATA=HERE/'expansion'
+def open_courses():
+ """Course pages built elsewhere (_home/courses.json) that are open to search engines: they join the sitemap and llms.txt."""
+ import sys
+ if str(ROOT/'_home')not in sys.path:sys.path.append(str(ROOT/'_home'))
+ import courses
+ return courses.open_pages()
+def course_urls():return {'https://jaemispace.com'+u for _,urls in open_courses()for u in urls.values()}
 BASELINE_SHA='c4b956e29c1c2dfee7c59f9e68da1d466ed38213b3233ce1e4e97cd7dc7086ec'
 PLAN_SHA='0858b35678846b6bbcb7894efea8b861326835559928b2543a78adc01e651544'
 ORIGIN='https://jaemispace.com/'
@@ -312,7 +319,12 @@ def build_expansion():
    alternates=''.join('<xhtml:link rel="alternate" hreflang="'+language+'" href="'+url_for(topic_path(topic,locale))+'" />'for language,locale in [('en','en'),('zh-HK','zh'),('x-default','en')])
    old[u]='<loc>'+u+'</loc><lastmod>'+info['dateModified']+'</lastmod>'+alternates
   elif u in old:old[u]=re.sub(r'<lastmod>.*?</lastmod>','<lastmod>'+modified+'</lastmod>',old[u])
- assert set(old)==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|new_urls,'Unexpected sitemap additions'
+ # Open course pages: added, or taken out again, by what the page itself tells search engines.
+ for u in set(old)-set(baseline['indexable_urls'])-set(baseline['non_education_sitemap_urls'])-new_urls:del old[u]
+ for c,urls in open_courses():
+  alternates=''.join('<xhtml:link rel="alternate" hreflang="'+language+'" href="https://jaemispace.com'+urls[locale]+'"/>'for language,locale in [('en','en'),('zh-HK','zh')])
+  for u in urls.values():old['https://jaemispace.com'+u]='<loc>https://jaemispace.com'+u+'</loc><lastmod>'+c['opened']+'</lastmod>'+alternates
+ assert set(old)==set(baseline['indexable_urls'])|set(baseline['non_education_sitemap_urls'])|new_urls|course_urls(),'Unexpected sitemap additions'
  # One date source: every sitemap lastmod is the page's own declared JSON-LD dateModified
  # (which the generators also print as the visible Updated date). Pages without one keep their row.
  for u in list(old):
@@ -324,6 +336,10 @@ def build_expansion():
  staged['education/sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join('<url>'+old[u]+'</url>\n'for u in sorted(old))+'</urlset>\n';metadata['education/sitemap.xml']={'kind':'sitemap'}
  for lang in ['en','zh']:
   docs=['# Jaemi Education','',('Practical learning, work and education guides for readers worldwide. Language, country and learning goal are separate; each guide states its jurisdiction. Many current procedure guides cover the UK; global methods and regional branches remain explicitly scoped. Written by Jaemi N.; official guidance supports procedural claims.'if lang=='en'else'畀想學新技能、搵下一步嘅讀者。語言、國家／地區同學習目標分開；每篇會講適用範圍。現時好多程序專頁以英國為主，通用方法同其他地區分支會清楚標示。作者Jaemi N.，程序資料以官方指引為來源。'),'']
+  if open_courses():
+   docs+=['## '+('Courses'if lang=='en'else'課程')]
+   docs+=['- ['+('Life in the UK test'if lang=='en'else'Life in the UK 考試')+'](https://jaemispace.com/education/'+('zh/'if lang=='zh'else'')+'life-in-the-uk/): '+('Ten stories, one a day, each with a quiz and review. Free.'if lang=='en'else'10 個故事，每日一堂，每堂有小測同溫習。免費。')]
+   docs+=['- ['+c['name'][lang=='en']+'](https://jaemispace.com'+urls[lang]+'): '+c['how'][lang=='en']+' '+c['can'][lang=='en']for c,urls in open_courses()]+['']
   for category in plan['categories']:
    from hub_ux import CAREER
    docs+=['## '+(CAREER[lang] if category=='career-change' else plan['categories'][category][1 if lang=='zh'else 0])]

@@ -40,7 +40,8 @@ def iso(s):
 
 
 def live_now(item):
-    return iso(item["from"]) <= NOW < iso(item["until"])
+    # no date = always on, the same as home.js reads it
+    return iso(item.get("from") or "2000-01-01T00:00:00Z") <= NOW < iso(item.get("until") or "2099-01-01T00:00:00Z")
 
 
 def ext_attrs(href):
