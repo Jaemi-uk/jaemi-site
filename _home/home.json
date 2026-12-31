@@ -154,7 +154,8 @@
      "label": "Today's robot deals",
      "href": "/robots/guides/robot-deals/"
     }
-   ]
+   ],
+   "review": "2027-03-31"
   }
  ],
  "guides_title": "Popular in the Robot Guide",
@@ -224,45 +225,55 @@
    "videos": [
     {
      "id": "9hRxNoUcgJ8",
-     "title": "Lidl £64.99 robot vacuum vs Roborock Qrevo Edge 3 Pro"
+     "title": "Lidl £64.99 robot vacuum vs Roborock Qrevo Edge 3 Pro",
+     "review": "2027-03-31"
     },
     {
      "id": "JY92LB1qKY8",
-     "title": "Nobody's touching the mouse: ChatGPT is using this Mac"
+     "title": "Nobody's touching the mouse: ChatGPT is using this Mac",
+     "review": "2027-03-31"
     },
     {
      "id": "TbK-zULNW6s",
-     "title": "This £369 AI pet has feelings? Casio Moflin vs Eilik vs Loona"
+     "title": "This £369 AI pet has feelings? Casio Moflin vs Eilik vs Loona",
+     "review": "2027-03-31"
     },
     {
      "id": "R8payXcG9co",
-     "title": "AI note taker: Nothing Ear (note) vs PLAUD"
+     "title": "AI note taker: Nothing Ear (note) vs PLAUD",
+     "review": "2027-03-31"
     },
     {
      "id": "27kdfzGgNt8",
-     "title": "Humanoid robots 2026: meet Sprout"
+     "title": "Humanoid robots 2026: meet Sprout",
+     "review": "2027-03-31"
     },
     {
      "id": "aDicFlIoc1g",
      "title": "This robot dog plays ball and docks itself: Loona",
-     "thumb": "/assets/home-img/tv-mino-loona-2.webp"
+     "thumb": "/assets/home-img/tv-mino-loona-2.webp",
+     "review": "2027-03-31"
     },
     {
      "id": "7ObGtFv1IQY",
-     "title": "Eilik desk robot"
+     "title": "Eilik desk robot",
+     "review": "2027-03-31"
     },
     {
      "id": "XeEK0uCnGOA",
-     "title": "The robot that teaches kids to code: Ozobot Evo"
+     "title": "The robot that teaches kids to code: Ozobot Evo",
+     "review": "2027-03-31"
     },
     {
      "id": "_BSAYm_4FtY",
      "title": "XPENG IRON walked out alone",
-     "thumb": "/assets/home-img/tv-mino-xpeng.webp"
+     "thumb": "/assets/home-img/tv-mino-xpeng.webp",
+     "review": "2027-03-31"
     },
     {
      "id": "71_w-KbxrhA",
-     "title": "A robot vacuum that climbs your stairs: Roborock Saros Rover"
+     "title": "A robot vacuum that climbs your stairs: Roborock Saros Rover",
+     "review": "2027-03-31"
     }
    ],
    "short": "AI news",
@@ -286,16 +297,21 @@
     {
      "id": "e974s29byS8",
      "title": "4K Fireplace Jazz: Midnight Whisky by the Fire",
-     "thumb": "/assets/home-img/tv-fireplace-jazz.webp"
+     "thumb": "/assets/home-img/tv-fireplace-jazz.webp",
+     "from": "2026-10-01T00:00:00Z",
+     "until": "2027-04-01T00:00:00Z"
     },
     {
      "id": "SwMKCMTsS0c",
-     "title": "Winter Jazz by the Fire"
+     "title": "Winter Jazz by the Fire",
+     "from": "2026-12-01T00:00:00Z",
+     "until": "2027-03-01T00:00:00Z"
     },
     {
      "id": "vuNu74EPEi0",
      "title": "Come to Japan With Me: Mt. Fuji, cherry blossoms and café jazz",
-     "thumb": "/assets/home-img/tv-japan-jazz.webp"
+     "thumb": "/assets/home-img/tv-japan-jazz.webp",
+     "review": "2027-03-31"
     },
     {
      "id": "ufYYh3WS-kg",
@@ -305,24 +321,29 @@
     },
     {
      "id": "X-If0X2lHSQ",
-     "title": "Autumn Jazz: Tokyo jazz bar"
+     "title": "Autumn Jazz: Tokyo jazz bar",
+     "from": "2027-09-01T00:00:00Z",
+     "until": "2027-12-01T00:00:00Z"
     },
     {
      "id": "pAV_xVjtiqU",
-     "title": "Morning Coffee Jazz: bossa nova"
+     "title": "Morning Coffee Jazz: bossa nova",
+     "review": "2027-03-31"
     },
     {
      "id": "zLx29ig7UiQ",
-     "title": "Late Night Jazz: Manhattan sax"
+     "title": "Late Night Jazz: Manhattan sax",
+     "review": "2027-03-31"
     },
     {
      "id": "whsgHJdEXAw",
-     "title": "Rainy Day Jazz: cosy London jazz"
+     "title": "Rainy Day Jazz: cosy London jazz",
+     "review": "2027-03-31"
     }
    ],
    "short": "Jazz",
    "channel_id": "UCLVrNY6hcyhk12RdCiyIOCw",
-   "cover": "/assets/home-img/tv-fireplace-jazz.webp"
+   "cover": "/assets/home-img/tv-japan-jazz.webp"
   }
  ],
  "faq_title": "Questions about Jaemi Space",
@@ -839,7 +860,8 @@
     "href": "https://www.youtube.com/watch?v=vuNu74EPEi0"
    },
    "accent": "violet",
-   "thumb": "/assets/home-img/tv-japan-jazz.webp"
+   "thumb": "/assets/home-img/tv-japan-jazz.webp",
+   "review": "2027-03-31"
   },
   {
    "type": "custom",
@@ -867,7 +889,8 @@
      "h": 421,
      "alt": "LEGO Education SPIKE Prime set"
     }
-   ]
+   ],
+   "review": "2027-03-31"
   }
  ],
  "mission": {

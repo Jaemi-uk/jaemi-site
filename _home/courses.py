@@ -5,6 +5,9 @@ list opens with the first MANY rows. Every course stays in the HTML, so search e
 """
 import copy, datetime, hashlib, html, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dated
+
 DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "courses.json"), encoding="utf-8"))
 MANY = 6
 
@@ -205,18 +208,35 @@ def hub(lang):
         f'<a href="{base}{path}/"><span class="e" aria-hidden="true">{icon}</span><span><b>{two(name)}</b><i>{two(line)}</i></span></a>' for path, icon, name, line in DATA["hub"]) + "</div>"
 
 
+# Runs before the card pictures start to turn: takes out films whose time is over or still to come, then, when the reader
+# gets near the cards, puts in the channel's newest films (our own API; seasonal titles are left out there). If the
+# API does not answer, the films above stay.
+FILMS_JS = """<script>(function(){var t=Date.now(),one=function(r){if(!r.querySelector(".on")&&r.firstElementChild)r.firstElementChild.classList.add("on")};
+[].forEach.call(document.querySelectorAll(".rot [data-show-until]"),function(i){var r=i.parentNode;if(t<Date.parse(i.getAttribute("data-show-from"))||t>=Date.parse(i.getAttribute("data-show-until"))){r.removeChild(i);one(r)}});
+var w=document.querySelector(".eco");if(!w||!window.IntersectionObserver||!window.fetch)return;
+var o=new IntersectionObserver(function(s){if(!s.some(function(x){return x.isIntersecting}))return;o.disconnect();
+fetch("https://api.jaemispace.com/v1/videos",{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(d){[].forEach.call(w.querySelectorAll("a[href*='youtube.com/@']"),function(a){
+var r=a.querySelector(".rot"),k=a.getAttribute("href").split("/@")[1],v=(d&&d.videos||[]).filter(function(x){return x.channel===k&&!x.short}).slice(0,3);if(!r||v.length<2)return;
+var n=v.map(function(x){var i=new Image(640,360);i.alt=a.querySelector("b").textContent+": "+x.title;i.src=x.thumb;return i});
+Promise.all(n.map(function(i){return i.decode()})).then(function(){r.textContent="";n.forEach(function(i){r.appendChild(i)});one(r)}).catch(function(){})})}).catch(function(){})},{rootMargin:"600px"});o.observe(w)})()</script>"""
+
+
 def film_cards(h):
     """The pictures in the YouTube cards, from "films" in courses.json. A dated one shows only between its dates."""
-    now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     for channel, films in DATA["films"].items():
-        if sum(1 for f in films if not f.get("until")) < 2:
-            raise SystemExit(f"courses: {channel} needs two films without dates to fall back on")
-        shown = [f for f in films if f.get("from", "") <= now < f.get("until", "9")]
-        imgs = "".join(f'<img src="{e(f["img"])}" alt="{e(f["alt"])}" width="640" height="360" loading="lazy" decoding="async"{" class=on" if i == 0 else ""}>' for i, f in enumerate(shown))
+        bad = dated.problems(films, f"Education home films, {channel}", 2)
+        if bad:
+            raise SystemExit("courses:\n  " + "\n  ".join(bad))
+        first = next(f for f in films if dated.live(f))
+        kept = [f for f in films if not dated.ends(f) or dated.when(f["until"]) > datetime.datetime.now(datetime.timezone.utc)]   # over = out of the page; to come = in the page, kept back by FILMS_JS
+        imgs = "".join(f'<img src="{e(f["img"])}" alt="{e(f["alt"])}" width="640" height="360" loading="lazy" decoding="async"'
+                       + (f' data-show-from="{e(f["from"])}" data-show-until="{e(f["until"])}"' if dated.ends(f) else "") + (" class=on" if f is first else "") + ">" for f in kept)
         h, n = re.subn(r'(<a href="https://www\.youtube\.com/' + re.escape(channel) + r'"[^>]*><span class="rot">).*?(</span>)', lambda m: m.group(1) + imgs + m.group(2), h, count=1, flags=re.S)
         if n != 1:
             raise SystemExit(f"courses: card for {channel} not found")
-    return h
+    if h.count("</main>") != 1:
+        raise SystemExit("courses: </main> not found once")
+    return h.replace("</main>", "</main>\n" + FILMS_JS)
 
 
 def education_home(h, lang, courses=None):

@@ -299,6 +299,7 @@
       screen.innerHTML = '<button class="tv-start" type="button"><span class="tv-scan" aria-hidden="true"></span><span class="tv-cover" aria-hidden="true"></span><span class="tv-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg></span></button>';
       var st = screen.querySelector(".tv-start"); st.setAttribute("aria-label", "Play " + v.title);
       var im = document.createElement("img"); im.width = 960; im.height = 539; im.alt = v.title + ", on Jaemi TV";
+      im.onerror = function () { im.onerror = null; im.src = btn.getAttribute("data-cover") || ""; };
       im.src = v.thumb || ("https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg");
       st.insertBefore(im, st.firstChild);
     };
@@ -317,6 +318,26 @@
     tb("mute").addEventListener("click", function () { if (!ready) return; if (player.isMuted()) { player.unMute(); tb("mute").textContent = "🔊"; tb("mute").setAttribute("aria-label", "Mute"); } else { player.mute(); tb("mute").textContent = "🔇"; tb("mute").setAttribute("aria-label", "Unmute"); } });
     tb("full").addEventListener("click", function () { if (document.fullscreenElement) { document.exitFullscreen(); return; } var r = screen.requestFullscreen || screen.webkitRequestFullscreen; if (r) r.call(screen); });
     document.querySelectorAll(".ch").forEach(function (b) { b.addEventListener("click", function () { tune(b, true); }); });
+    // the channels' newest films go in front of the list by themselves (our own API; it leaves seasonal titles out).
+    // No answer = the list in the page stays. Never changes a film the reader has started.
+    if (window.IntersectionObserver && window.fetch) {
+      var near = new IntersectionObserver(function (seen) {
+        if (!seen.some(function (x) { return x.isIntersecting; })) return;
+        near.disconnect();
+        fetch("https://api.jaemispace.com/v1/videos", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d || !d.videos) return;
+          document.querySelectorAll(".ch[data-key]").forEach(function (b) {
+            var fresh = d.videos.filter(function (v) { return v.channel === b.getAttribute("data-key") && /^[\w-]{11}$/.test(v.id); }).slice(0, 6);
+            if (!fresh.length) return;
+            var ids = fresh.map(function (v) { return v.id; });
+            b.setAttribute("data-videos", JSON.stringify(fresh.map(function (v) { return { id: v.id, title: v.title, thumb: v.thumb }; })
+              .concat(liveVideos(b).filter(function (v) { return ids.indexOf(v.id) < 0; }))));
+            if (b === onBtn() && !nowVid && !player) cover(b);
+          });
+        }).catch(function () {});
+      }, { rootMargin: "600px" });
+      near.observe(screen);
+    }
     document.querySelectorAll("[data-tune]").forEach(function (a) {
       a.addEventListener("click", function (ev) {
         ev.preventDefault();

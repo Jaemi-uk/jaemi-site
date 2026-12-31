@@ -47,3 +47,10 @@ Only launch when the course is on its public address, sales are open and Jaemi h
 - The mission line follows "Making the future fun". `mission` in `launches.json` changes it on the homepage and About page at launch.
 
 Prices are never typed on these pages: the basket shows the current price and offer, so nothing goes out of date.
+
+## Dates for everything we promote (31 Dec 2026)
+
+Every advert, banner slide and featured film has either `from` and `until`, or a `review` date if it suits any time of year.
+The build stops without them, and also when a seasonal item has no end date. Rules: `_home/dated.py`, words: `_home/seasonal.json`.
+The daily check is `python3 .github/scripts/check_seasonal.py --live --pictures DIR`; look at the saved pictures too, because words
+inside a picture are not read by the script. The newest YouTube films come from `https://api.jaemispace.com/v1/videos` by themselves.

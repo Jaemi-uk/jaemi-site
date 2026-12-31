@@ -20,6 +20,7 @@ import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
 import { periodOf, runReport, runSchedules, toCsv, DEFAULT_SCHEDULES } from "./reports.js";
 import { sha256hex } from "./sha256.js";
+import { videos, videoPicture } from "./videos.js";
 import { mockTts, releaseVoice, ttsDayLimit, lessonVoice, simliSession, mediaUsage, onceAlert, nextMidnight, nextMonth, VOICE_RE, VOICES } from "./media.js";
 
 export { Ledger };
@@ -84,6 +85,8 @@ async function route(req, env, url, ctx) {
 
   const of = p.match(/^\/v1\/offer\/([a-z0-9-]{1,40})$/);
   if (of && m === "GET") return json(await offer(env, of[1], req.headers.get("authorization") ? await requireUser(req, env).catch(() => null) : null, testerArg(req), url.searchParams.has("code") ? url.searchParams.get("code") : undefined));
+  if (p === "/v1/videos" && m === "GET") return videos(req, env, ctx); // newest films of our two channels (public)
+  const vp = p.match(/^\/v1\/videos\/([\w-]{11})\.jpg$/); if (vp && m === "GET") return videoPicture(vp[1], ctx);
   if (p === "/v1/voice" && m === "GET") { botCheck(req); return lessonVoice(env, url); }
   // Back from Stripe: confirm by the session id alone, so the page needn't wait for sign-in to load (Jaemi waited
   // 15–20 s). The id is Stripe's unguessable one; the answer holds no personal details; access goes to the account

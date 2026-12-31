@@ -17,6 +17,8 @@ jobs:
           python-version: '3.12'
       - name: Every internal link, image, share image and sitemap page must exist
         run: python3 .github/scripts/check_site_links.py .
+      - name: Promoted items have dates, and nothing seasonal is shown without them (_home/dated.py)
+        run: python3 .github/scripts/check_seasonal.py
       - name: Course pages share one header, footer and branding (education/COURSE-STANDARD.md)
         run: python3 .github/scripts/check_course_shell.py
       - name: Public course pages must have readable text without JavaScript (AI crawlers)

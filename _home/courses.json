@@ -14,7 +14,7 @@
    "alt": ["一位戴耳筒嘅女士對住手提電腦講英文", "A woman wearing headphones speaks to her laptop"],
    "bubble": "Have you ever been to London?",
    "offer": {
-    "promote": true,
+    "promote": true, "review": "2027-01-31",
     "_read_me_promote": "true = the public pages also show the slide in the Education banner, the price line in the course list and the slim top strip on the homepage. false = only the private test pages do. Jaemi must see a picture and say yes before this turns true.",
     "slide": {
      "kick": ["新課程 · 英國 B1 英語口試", "New course · UK B1 speaking test"],
@@ -51,17 +51,17 @@
    "bubble": "Who was the first Tudor king?", "bubble_at": "top"
   }
  ],
- "_read_me_films": "The pictures in the channel cards at the foot of the Education home. A seasonal picture needs 'from' and 'until' and leaves by itself when its time is over; every channel must keep at least two without dates. Look at the picture itself: words inside it can be seasonal too.",
+ "_read_me_films": "The pictures in the channel cards at the foot of the Education home. Dates work as described in _home/dated.py: a seasonal picture needs 'from' and 'until' and leaves by itself; every channel keeps at least two for any time of year, each with a 'review' date. Look at the picture itself: words inside it can be seasonal too.",
  "films": {
   "@MinoAINews": [
-   {"img": "/education/img/mino-3.jpg", "alt": "Mino AI News: humanoid robots by 2030"},
-   {"img": "/education/img/mino-2.jpg", "alt": "Mino AI News: China's robot bodies, America's chips"},
-   {"img": "/education/img/mino-4.jpg", "alt": "Mino AI News: Starship caught from orbit"}
+   {"img": "/education/img/mino-3.jpg", "alt": "Mino AI News: humanoid robots by 2030", "review": "2027-03-31"},
+   {"img": "/education/img/mino-2.jpg", "alt": "Mino AI News: China's robot bodies, America's chips", "review": "2027-03-31"},
+   {"img": "/education/img/mino-4.jpg", "alt": "Mino AI News: Starship caught from orbit", "review": "2027-03-31"}
   ],
   "@JamiesJazzRooms": [
-   {"img": "/education/img/jazz-2.jpg", "alt": "Jamie's Jazz Rooms: Tokyo Jazz Bar"},
-   {"img": "/education/img/jazz-3.jpg", "alt": "Jamie's Jazz Rooms: Rainy Day Jazz"},
-   {"img": "/assets/home-img/tv-japan-jazz.webp", "alt": "Jamie's Jazz Rooms: Come to Japan With Me"}
+   {"img": "/education/img/jazz-2.jpg", "alt": "Jamie's Jazz Rooms: Tokyo Jazz Bar", "review": "2027-03-31"},
+   {"img": "/education/img/jazz-3.jpg", "alt": "Jamie's Jazz Rooms: Rainy Day Jazz", "review": "2027-03-31"},
+   {"img": "/assets/home-img/tv-japan-jazz.webp", "alt": "Jamie's Jazz Rooms: Come to Japan With Me", "review": "2027-03-31"}
   ]
  },
  "_read_me_hub": "The Knowledge hub on the Education home page: one tile for each subject. New guides go inside a subject, so this block stays the same size.",

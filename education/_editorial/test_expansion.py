@@ -46,7 +46,7 @@ class ExpansionTests(unittest.TestCase):
    self.assertGreaterEqual(page.count('MUTATED-FACT-'+lang),3);self.assertEqual(date,'2026-12-20');self.assertIn('data-last-updated="2026-12-20"',page)
  def test_output_graph_mutations_fail(self):
   with tempfile.TemporaryDirectory()as tmp:
-   root=Path(tmp);shutil.copytree(ex.ROOT/'education',root/'education',ignore=shutil.ignore_patterns('__pycache__'));(root/'_home').mkdir();[shutil.copy2(ex.ROOT/'_home'/f,root/'_home'/f)for f in ('courses.py','courses.json')];h=root/'education/_editorial';gate=h/'check_expansion.py';manifest=h/'expansion/build-manifest.json';original_manifest=manifest.read_text()
+   root=Path(tmp);shutil.copytree(ex.ROOT/'education',root/'education',ignore=shutil.ignore_patterns('__pycache__'));(root/'_home').mkdir();[shutil.copy2(ex.ROOT/'_home'/f,root/'_home'/f)for f in ('courses.py','courses.json','dated.py','seasonal.json')];h=root/'education/_editorial';gate=h/'check_expansion.py';manifest=h/'expansion/build-manifest.json';original_manifest=manifest.read_text()
    def run():return subprocess.run([sys.executable,str(gate)],capture_output=True,text=True)
    self.assertEqual(run().returncode,0,'Unmutated temporary baseline must pass')
    a=ex.load_topics()[0];article=Path(ex.topic_path(a,'en'));hub=Path('education/topics/index.html');sitemap=Path('education/sitemap.xml');url=ex.url_for(str(article));rel=url.removeprefix('https://jaemispace.com');baseurl=ex.frozen_registry()[0]['indexable_urls'][0]

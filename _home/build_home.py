@@ -16,8 +16,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.join(ROOT, "_home")
 sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
-import courses, launches
+import courses, dated, launches
 LAUNCHED = launches.live_ids()
+dated.check()
 D = launches.home_data(json.load(open(os.path.join(HERE, "home.json"), encoding="utf-8")), LAUNCHED)
 PLANETS = json.load(open(os.path.join(HERE, "planets.json"), encoding="utf-8"))   # what each planet promotes
 PROMOS = courses.public_promos(PLANETS)
@@ -407,7 +408,7 @@ def tv_set():
     for i, c in enumerate(chans):
         on = i == D.get("tv_default", 0)
         data_v = e(json.dumps([{"id": v["id"], "title": v["title"], "from": v.get("from", ""), "until": v.get("until", ""), "thumb": v.get("thumb", "")} for v in c.get("videos", [])]))
-        btns += (f'<button class="ch" type="button" data-ch="{i}" data-videos="{data_v}" data-cover="{e(c.get("cover", ""))}" data-name="{e(c["name"])}" data-href="{e(c["href"])}" data-sub="{e(c["sub"])}" aria-pressed="{"true" if on else "false"}" style="--accent:var(--{e(c["accent"])})">'
+        btns += (f'<button class="ch" type="button" data-ch="{i}" data-videos="{data_v}" data-cover="{e(c.get("cover", ""))}" data-key="{e(c["href"].split("/@")[-1])}" data-name="{e(c["name"])}" data-href="{e(c["href"])}" data-sub="{e(c["sub"])}" aria-pressed="{"true" if on else "false"}" style="--accent:var(--{e(c["accent"])})">'
                  f'<b>CH{i + 1}</b><span>{e(c["short"])}</span></button>')
         info += f'<li class="chan" style="--accent:var(--{e(c["accent"])})"><span class="chan-dot" aria-hidden="true">{icon("play", "ic")}</span><div><h3>{e(c["name"])}</h3><p>{e(c["text"])}</p></div><p class="chan-btns"><a class="btn btn-sm btn-ghost" href="{e(c["href"])}" data-tune="{i}" aria-label="Watch {e(c["name"])} on Jaemi TV">▶ Watch here</a><a class="btn btn-sm btn-sub" href="{e(c["sub"])}" target="_blank" rel="noopener" aria-label="Subscribe to {e(c["name"])} on YouTube">Subscribe</a></p></li>'
     first = chans[D.get("tv_default", 0)]

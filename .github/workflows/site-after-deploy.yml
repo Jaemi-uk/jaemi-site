@@ -27,3 +27,6 @@ jobs:
         run: sleep 600
       - name: Live sitemap pages return 200, then notify IndexNow of changed pages
         run: python3 .github/scripts/post_deploy.py ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Nothing out of date or out of season on the live homepage and Education homes
+        if: always()
+        run: python3 .github/scripts/check_seasonal.py --live
