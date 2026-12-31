@@ -4,13 +4,27 @@
   "pages": [
     {
       "path": "education/llms.txt",
-      "sha256": "0ef425454a549bcce476b78ad28541884ae74a1c1b5bc5c9d5eb630de0847028",
+      "sha256": "e812a46522202fa716d4397ae711c3ef17aad409d8b4275651dfbe87ea4b260f",
       "kind": "llms"
     },
     {
       "path": "education/sitemap.xml",
-      "sha256": "3789003da6a72f4ae0a2cde902f9a4781dc6e8be3ae235a00079cd89393eed64",
+      "sha256": "67d54b8a7bab66652a20325f54b967044cd8a848d5358b64edc9f4690a856007",
       "kind": "sitemap"
+    },
+    {
+      "path": "education/topics/ai-and-tech/ai-check-free-course-eligibility/index.html",
+      "sha256": "6dc7f05fb6832c4b51bd5e7128434b38f481d5eee0d556e7f62a8b9beb9505ab",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ai-check-free-course-eligibility"
+    },
+    {
+      "path": "education/topics/ai-and-tech/ai-electricity-meter-reading-usage-check/index.html",
+      "sha256": "1a6bd9b0ef93620977d1924aacf2ffd34d935f78be3b41292a6f658a42c62a5c",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ai-electricity-meter-reading-usage-check"
     },
     {
       "path": "education/topics/ai-and-tech/ai-meal-plan-grocery-budget/index.html",
@@ -41,6 +55,20 @@
       "topic_id": "back-up-photos-before-phone-upgrade"
     },
     {
+      "path": "education/topics/ai-and-tech/check-qr-code-before-opening/index.html",
+      "sha256": "ece0edac21bbf7d07ce3adcbd5152ad8d40f1ef87edf8568f8c46ed9ce6d29fd",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "check-qr-code-before-opening"
+    },
+    {
+      "path": "education/topics/ai-and-tech/chrome-separate-work-personal-profiles/index.html",
+      "sha256": "0fd0cdd0fb6d9cc47802194a0254ae7296892d4baeb4af68ceafac6c44f0d4f3",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "chrome-separate-work-personal-profiles"
+    },
+    {
       "path": "education/topics/ai-and-tech/compare-ai-assistants-same-task/index.html",
       "sha256": "3f25804ec60d7e99a3007fec831beb5b12cf61fcc584b2badb9d525631992f0c",
       "dateModified": "2026-12-26",
@@ -55,9 +83,44 @@
       "topic_id": "compare-mobile-plans-ai-switch"
     },
     {
+      "path": "education/topics/ai-and-tech/excel-print-spreadsheet-readable/index.html",
+      "sha256": "edc63188b0dfb37d619f28dd7e47f0e59d28669ce449d5f502ba69349dcbaee9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "excel-print-spreadsheet-readable"
+    },
+    {
+      "path": "education/topics/ai-and-tech/find-phone-downloads-and-save-documents/index.html",
+      "sha256": "c6e66518334e59ea519fb76da2a000f4bfe0034df8be1431867504b76feefa5a",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "find-phone-downloads-and-save-documents"
+    },
+    {
+      "path": "education/topics/ai-and-tech/fix-chrome-one-site-login-cookies/index.html",
+      "sha256": "f126694834838401efaa067a752ca59b863228e240713d749a10cf32d16c3c72",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "fix-chrome-one-site-login-cookies"
+    },
+    {
+      "path": "education/topics/ai-and-tech/google-drive-restricted-document-sharing/index.html",
+      "sha256": "6b9dab7bfbf32e16dcd333c3df8bc18ee99621f05e7e476dd331065018879db3",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "google-drive-restricted-document-sharing"
+    },
+    {
+      "path": "education/topics/ai-and-tech/google-maps-static-pin-location-sharing/index.html",
+      "sha256": "b0fac7abff0582b57079e7e34ced2657bb2582b4b70f3ecb6f6ead9c98083066",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "google-maps-static-pin-location-sharing"
+    },
+    {
       "path": "education/topics/ai-and-tech/index.html",
-      "sha256": "e2e5da852acc2494ba289cf61c48a69a4fa44f343e5df05d5be20878258e5139",
-      "dateModified": "2026-12-26",
+      "sha256": "d34439e1b27edb51a595822835f35c82a5cc95623c37dab41c24e803d5cc2cbf",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -89,6 +152,13 @@
       "topic_id": "shared-family-calendar-conflict-check"
     },
     {
+      "path": "education/topics/ai-and-tech/whatsapp-chat-transfer-new-phone/index.html",
+      "sha256": "fd73a56e4cd432838ed119c30d2a1617388561431c01afa03ff55de36075ae96",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "whatsapp-chat-transfer-new-phone"
+    },
+    {
       "path": "education/topics/ai-and-tech/write-better-ai-prompts-before-after/index.html",
       "sha256": "19d93b616c0636cf0030cf611bf8904a68e861494dd48ffd8301d51e45fe80d7",
       "dateModified": "2026-12-23",
@@ -101,6 +171,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "adult-functional-skills-english-maths"
+    },
+    {
+      "path": "education/topics/career-change/assistant-groundsperson-first-job-uk/index.html",
+      "sha256": "5db7e998302bf9ded6aaa78ec8f0ab7e04871b7caf7a54ffe6ffe29a1c26102f",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "assistant-groundsperson-first-job-uk"
     },
     {
       "path": "education/topics/career-change/become-bus-driver-training/index.html",
@@ -131,6 +208,20 @@
       "topic_id": "career.compare-job-offers-pay-hours"
     },
     {
+      "path": "education/topics/career-change/contact-centre-customer-adviser-first-job-uk/index.html",
+      "sha256": "e322f517a45ae679b2785f0add0c399b8af2531907dc26206ba80b182a61b442",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "contact-centre-customer-adviser-first-job-uk"
+    },
+    {
+      "path": "education/topics/career-change/court-usher-first-job/index.html",
+      "sha256": "9c616d6f2fc10a0fb27b425d141679373b169cce0767f002bd531dae61514874",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "court-usher-first-job"
+    },
+    {
       "path": "education/topics/career-change/entry-level-it-support-portfolio/index.html",
       "sha256": "77ef22a6d694adf4e1d7c2f7319a4492b18751a7b44ff4cbb4b025950523d22a",
       "dateModified": "2026-12-26",
@@ -152,9 +243,16 @@
       "topic_id": "first-project-support-role"
     },
     {
+      "path": "education/topics/career-change/funeral-arranger-assistant-first-job/index.html",
+      "sha256": "95b1a30d8a003b9bd65147543036c8cfeec0c8de507e5ff55733e7d40530bc7d",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "funeral-arranger-assistant-first-job"
+    },
+    {
       "path": "education/topics/career-change/index.html",
-      "sha256": "5a1955ecf10b5ccc78f928d54d3f39a466523c85ebea4af0e35fd8c0aef70761",
-      "dateModified": "2026-12-26",
+      "sha256": "f26a96655fca4a0dcfa3d7a55b526d4613168383957a6eca2fbdf01298158d10",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -207,6 +305,13 @@
       "topic_id": "return-to-work-after-career-break"
     },
     {
+      "path": "education/topics/career-change/school-catering-assistant-first-job-uk/index.html",
+      "sha256": "27bc609fec7d56c8ac4f600a6c466ffc04cc2dda59c2c9ecbfad7a9fd4da25b9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-catering-assistant-first-job-uk"
+    },
+    {
       "path": "education/topics/career-change/skills-bootcamp-free-course-check/index.html",
       "sha256": "063867778e8ce86368bf9ab873a52c9a8f5f1f9b373b977044b2dfdedef2ca0d",
       "dateModified": "2026-12-23",
@@ -235,6 +340,20 @@
       "topic_id": "teaching-assistant-first-job"
     },
     {
+      "path": "education/topics/career-change/trainee-cycle-mechanic-first-job-uk/index.html",
+      "sha256": "f1ea749aec3da5d3424b5f80f3b31e5860cb2733b370d94fcda35c6598eed475",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-cycle-mechanic-first-job-uk"
+    },
+    {
+      "path": "education/topics/career-change/trainee-florist-first-job/index.html",
+      "sha256": "8f3582aab70cd281b83a39d407a64e86a7bbd3fbbd2d39d5121c93702507bdd1",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-florist-first-job"
+    },
+    {
       "path": "education/topics/career-change/trainee-train-driver-career-route/index.html",
       "sha256": "2ad682f1f9e647a6ff7c999772cdcd5f925059c9ea41bbe248a44e202faa75c8",
       "dateModified": "2026-12-26",
@@ -242,11 +361,32 @@
       "topic_id": "trainee-train-driver-career-route"
     },
     {
+      "path": "education/topics/career-change/trainee-travel-agent-first-job/index.html",
+      "sha256": "6bb9d8f924bb67b17a86b951c3081c423f90500492cda77e75eff68abfe2c6f4",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-travel-agent-first-job"
+    },
+    {
+      "path": "education/topics/career-change/trainee-upholstery-worker-first-job-uk/index.html",
+      "sha256": "8006ddc85227d4c7a0ba0498b95a39efc0574cdf6b3fada93729eec9701dbcdc",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-upholstery-worker-first-job-uk"
+    },
+    {
       "path": "education/topics/career-change/uk-salary-cities-living-costs/index.html",
       "sha256": "c83dd4d77c22e37b5b0f90bedf8669198fb015a6487786b5e2980f66e35599d4",
       "dateModified": "2026-12-20",
       "kind": "article",
       "topic_id": "uk-salary-cities-living-costs"
+    },
+    {
+      "path": "education/topics/career-change/veterinary-care-assistant-first-job/index.html",
+      "sha256": "c6803a7237da21c0da617c021fc2844b965d40de1f9fe0241131b6e31a6f3285",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "veterinary-care-assistant-first-job"
     },
     {
       "path": "education/topics/career-change/warehouse-job-entry-uk/index.html",
@@ -284,6 +424,13 @@
       "topic_id": "buy-first-car-tax-insurance-v5c"
     },
     {
+      "path": "education/topics/driving/buying-category-s-n-written-off-car-uk/index.html",
+      "sha256": "404a6340b3566099c078220a4d30117acee3db8d114c12c78d5fefce91ff63a2",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "buying-category-s-n-written-off-car-uk"
+    },
+    {
       "path": "education/topics/driving/car-insurance-named-driver-no-claims/index.html",
       "sha256": "8ec3b24121ae4d7516c85c4ee273ff0fe5f93d3a5b04046e62572e856e11ca94",
       "dateModified": "2026-12-19",
@@ -319,6 +466,13 @@
       "topic_id": "compare-driving-lesson-quotes"
     },
     {
+      "path": "education/topics/driving/disability-vehicle-tax-exemption-reduction-uk/index.html",
+      "sha256": "e554f8217ea170289ccc885a19114a86593baff9a350021d63b03911757a28dc",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "disability-vehicle-tax-exemption-reduction-uk"
+    },
+    {
       "path": "education/topics/driving/driving-abroad-idp-checklist/index.html",
       "sha256": "e7f0430ae53d11493d3350530a11a0b0c61b92064cafe230d46a3e1296fb60df",
       "dateModified": "2026-12-23",
@@ -348,8 +502,8 @@
     },
     {
       "path": "education/topics/driving/index.html",
-      "sha256": "c5a94ca4f434b9879ef792fee6297336ae5d0b1615841c36f51e952c2ba4cd17",
-      "dateModified": "2026-12-26",
+      "sha256": "910961b94774d5fc99ed715eccf048a7990ba79e2f94faf221a062ef502eb0b6",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -358,6 +512,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "mot-renewal-failed-expired"
+    },
+    {
+      "path": "education/topics/driving/motorcycle-cbt-first-training-day-uk/index.html",
+      "sha256": "c2fd68f4be0546cb6bbb282f06022bb55b43da145f13b1f4b8aacfddc9bfef31",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "motorcycle-cbt-first-training-day-uk"
     },
     {
       "path": "education/topics/driving/motorway-breakdown-what-to-do/index.html",
@@ -374,11 +535,32 @@
       "topic_id": "parking-penalty-or-private-charge"
     },
     {
+      "path": "education/topics/driving/pothole-vehicle-damage-report-claim-uk/index.html",
+      "sha256": "d70856ea2e5615940ace9a19149670eafd96f31b4998f0f4aa7871e7fb1d3dc5",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pothole-vehicle-damage-report-claim-uk"
+    },
+    {
       "path": "education/topics/driving/private-driving-practice-with-family/index.html",
       "sha256": "482f907a7c9f35cd3e7bec47534a59e9d7ebf40832641d3cb20f7081a9e7f96f",
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "private-driving-practice-with-family"
+    },
+    {
+      "path": "education/topics/driving/replace-lost-driving-licence-uk/index.html",
+      "sha256": "8f36f8affe8b255961f0735af92882090aa3675eed2225893ee3d43e61ffe2dd",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "replace-lost-driving-licence-uk"
+    },
+    {
+      "path": "education/topics/driving/transfer-retain-private-number-plate-uk/index.html",
+      "sha256": "6f7a7ffb4175d79edaf7a1146a11f2fc67a9ec10488b8efb6fdb1dd744d58b23",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "transfer-retain-private-number-plate-uk"
     },
     {
       "path": "education/topics/driving/used-ev-battery-and-charging-check/index.html",
@@ -444,6 +626,13 @@
       "topic_id": "ielts-academic-writing-task-one-overview"
     },
     {
+      "path": "education/topics/english-tests/ielts-general-reading-short-answer-workplace/index.html",
+      "sha256": "e8d411e0aeb1a4855428c5277dae7643e2ebc70c865e12f1094e41acbdb69620",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-general-reading-short-answer-workplace"
+    },
+    {
       "path": "education/topics/english-tests/ielts-general-writing-task-one-letters/index.html",
       "sha256": "6443039eb589f137a159a02ec83214d1bc1f67cd2a0b459850897a5250cca7f5",
       "dateModified": "2026-12-23",
@@ -456,6 +645,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "ielts-listening-map-directions"
+    },
+    {
+      "path": "education/topics/english-tests/ielts-listening-sentence-completion-practice/index.html",
+      "sha256": "ee0a4c79722455e92550b7b2ec99280342c680d8d56c7d5a96b1c40a1affa3fe",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-listening-sentence-completion-practice"
     },
     {
       "path": "education/topics/english-tests/ielts-listening-word-limit-spelling/index.html",
@@ -472,11 +668,25 @@
       "topic_id": "english-ielts-one-skill-retake"
     },
     {
+      "path": "education/topics/english-tests/ielts-reading-multiple-choice-practice/index.html",
+      "sha256": "fbe3496d8a46b9bd742e07a61135de20dd6a76f31dcc2a2f2be0ef025ed967c2",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-reading-multiple-choice-practice"
+    },
+    {
       "path": "education/topics/english-tests/ielts-reading-true-false-not-given/index.html",
       "sha256": "debee530ebeb5986c6316af40fb62b1d0bff823275c8428894afadf3e2dcd78a",
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "ielts-reading-true-false-not-given"
+    },
+    {
+      "path": "education/topics/english-tests/ielts-reading-yes-no-not-given-writer-claims/index.html",
+      "sha256": "3d6b7b73852c327b5e4bfdcb48f7cb70773121b29cbf6e1424360c7590041b87",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-reading-yes-no-not-given-writer-claims"
     },
     {
       "path": "education/topics/english-tests/ielts-results-and-retake/index.html",
@@ -493,6 +703,20 @@
       "topic_id": "ielts-speaking-part-three-reason-example"
     },
     {
+      "path": "education/topics/english-tests/ielts-writing-task-two-advantages-outweigh/index.html",
+      "sha256": "7a768697cd6bd882c90269cbc878dfb569b3484bee2944d8ffb2042be3237b8d",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-writing-task-two-advantages-outweigh"
+    },
+    {
+      "path": "education/topics/english-tests/ielts-writing-task-two-discuss-both-views/index.html",
+      "sha256": "e6280e27f273f701b45ad4c1a73ea055f1ae1434b19e3fcb83de9b78e7b07d9f",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-writing-task-two-discuss-both-views"
+    },
+    {
       "path": "education/topics/english-tests/ielts-writing-task-two-essay-plan/index.html",
       "sha256": "c72acf1699f66754e8defdf37b4cdc135e193397000c0ec2432c7a55f81b1fe5",
       "dateModified": "2026-12-26",
@@ -501,9 +725,23 @@
     },
     {
       "path": "education/topics/english-tests/index.html",
-      "sha256": "e3912ae275ecc1099f3988c2f8891fec39d4fe8eec55a4d0a80b67949487a099",
-      "dateModified": "2026-12-26",
+      "sha256": "b6b29143aeea702731894d80da7fde84eb6ad2da82654fcd09b32154810c93d5",
+      "dateModified": "2026-12-31",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/english-tests/pte-home-b1-describe-image-practice/index.html",
+      "sha256": "f7459e16a119c09310fab53f16107e44c7f81015e3ce63ec3c26a1e367110db4",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pte-home-b1-describe-image-practice"
+    },
+    {
+      "path": "education/topics/english-tests/pte-home-b1-repeat-sentence-practice/index.html",
+      "sha256": "1a812a8c71d1e5f693f553adf9cec6a79488eb28a3d97cf06c7090f141ef2b17",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pte-home-b1-repeat-sentence-practice"
     },
     {
       "path": "education/topics/english-tests/pte-home-b1-test-practice/index.html",
@@ -520,6 +758,20 @@
       "topic_id": "trinity-b1-ask-examiner-questions"
     },
     {
+      "path": "education/topics/english-tests/trinity-b1-music-conversation-practice/index.html",
+      "sha256": "a400e162a918288239b77859edbc450e1a9dab0902ede90b077b19fae7167b9a",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trinity-b1-music-conversation-practice"
+    },
+    {
+      "path": "education/topics/english-tests/trinity-b1-special-occasions-conversation-practice/index.html",
+      "sha256": "4d1c0b310e040ca108f147d7710a5d4307baa81efa3853488f6453940bbfa7bb",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trinity-b1-special-occasions-conversation-practice"
+    },
+    {
       "path": "education/topics/english-tests/trinity-b1-topic-form-five-points/index.html",
       "sha256": "17e9dbe38e9de3985ba38c714edc5903c5751047e2de30fe96609d54cce6d8d6",
       "dateModified": "2026-12-23",
@@ -528,8 +780,8 @@
     },
     {
       "path": "education/topics/index.html",
-      "sha256": "62295349f8d3efe667b9a251b0015cdfc0df191a67663b0ed1ebc37de024f82b",
-      "dateModified": "2026-12-26",
+      "sha256": "699fd46a39c96789f3f251dd5640a5b915d6886beca25bcc34c8a01adf65dd9f",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -561,6 +813,13 @@
       "topic_id": "free-school-meals-eligibility-england"
     },
     {
+      "path": "education/topics/school-and-family/gcse-exam-access-arrangements/index.html",
+      "sha256": "242d122fed20334d473cf73402f0a9bb2586212651bfdb7450ec2332392609be",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "gcse-exam-access-arrangements"
+    },
+    {
       "path": "education/topics/school-and-family/grammar-school-commute-transport-check/index.html",
       "sha256": "28fc3920b3d0f181b37f8a2f5af5de9065c43b5e04011a3408b829b342770a4d",
       "dateModified": "2026-12-19",
@@ -569,9 +828,23 @@
     },
     {
       "path": "education/topics/school-and-family/index.html",
-      "sha256": "116234078bd8b739d64fa8a91697f6db22c5c162166af230ebbe8b92a4a62ab4",
-      "dateModified": "2026-12-26",
+      "sha256": "98eb4fdc709ba038762671277405d3dc3efbf83884e1a70ec7d5b7edbb007792",
+      "dateModified": "2026-12-31",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/school-and-family/phonics-screening-check-home-practice/index.html",
+      "sha256": "0d238ff0eb586c497bfe3092a48ac794f64a94972e95e1b4966aa56aaf4f17c0",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "phonics-screening-check-home-practice"
+    },
+    {
+      "path": "education/topics/school-and-family/primary-clock-reading-at-home/index.html",
+      "sha256": "30b6dd5db28330e40db56971d28a075ce0b1be3696741f1f8fee0b3750486d09",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "primary-clock-reading-at-home"
     },
     {
       "path": "education/topics/school-and-family/reception-primary-school-application/index.html",
@@ -579,6 +852,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "reception-primary-school-application"
+    },
+    {
+      "path": "education/topics/school-and-family/school-age-part-time-job-permit-hours-uk/index.html",
+      "sha256": "90315ba486a3926e2fb8a5632280a33b8e3f93113cb0fbf993ca0616ad93d0cc",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-age-part-time-job-permit-hours-uk"
     },
     {
       "path": "education/topics/school-and-family/school-allergy-healthcare-plan/index.html",
@@ -595,11 +875,46 @@
       "topic_id": "school-attendance-term-time-leave"
     },
     {
+      "path": "education/topics/school-and-family/school-bullying-report-action-plan/index.html",
+      "sha256": "7eb5cd1062126146bc696a8a5f1629aaa2ec0d48ee7e7510ac31c48701a65c10",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-bullying-report-action-plan"
+    },
+    {
+      "path": "education/topics/school-and-family/school-mobile-phone-policy-emergency-contact/index.html",
+      "sha256": "0fd0a3162456c7536f9e360ba072e74acc63fe4b6d1389fa6e3f907d764b4301",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-mobile-phone-policy-emergency-contact"
+    },
+    {
+      "path": "education/topics/school-and-family/school-parent-governor-apply-role-checklist/index.html",
+      "sha256": "e7912e491b66265631d71b0885cd1c7dc6fc5a1489015a682f4362a1cd0c2369",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-parent-governor-apply-role-checklist"
+    },
+    {
       "path": "education/topics/school-and-family/school-send-support-first-meeting/index.html",
       "sha256": "ff758255633628dc3b1f5054469c27c67fa019477894e7cd9ecdc8dfd14f5b33",
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "school-send-support-first-meeting"
+    },
+    {
+      "path": "education/topics/school-and-family/school-suspension-exclusion-parent-action-plan/index.html",
+      "sha256": "a3db1b86c44b20e2b580852ec44f4a365398840f59938cc8e355fca8136b8c30",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-suspension-exclusion-parent-action-plan"
+    },
+    {
+      "path": "education/topics/school-and-family/school-swimming-lessons-progress-water-safety/index.html",
+      "sha256": "0f174a08e55572baca9a061b1d846321003064dfc9d1af4924110f729d130785",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-swimming-lessons-progress-water-safety"
     },
     {
       "path": "education/topics/school-and-family/secondary-school-transition-year-seven/index.html",
@@ -623,11 +938,32 @@
       "topic_id": "university_college_apprenticeship_choose_route"
     },
     {
+      "path": "education/topics/school-and-family/year-four-times-tables-check-practice/index.html",
+      "sha256": "fa327bd4e3726c73a2e8f7f22098f85ef6adef068f829414f2f9f74b701df47a",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "year-four-times-tables-check-practice"
+    },
+    {
       "path": "education/topics/settling-in-the-uk/apply-national-insurance-number/index.html",
       "sha256": "cfb8ef39f6514b22fa0c75cda0f4ecb352446148f08948e9319714e81faaf809",
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "apply_national_insurance_number"
+    },
+    {
+      "path": "education/topics/settling-in-the-uk/book-bulky-waste-collection-uk/index.html",
+      "sha256": "1710ac54d46fe16abf83b7608d959d856236284811f6c8450ea5f80be2075cfc",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "book-bulky-waste-collection-uk"
+    },
+    {
+      "path": "education/topics/settling-in-the-uk/challenge-estimated-energy-back-bill/index.html",
+      "sha256": "acb7a7243f93d870360428d0107334d59f1550bbe1fdd6a927375beac444642a",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "challenge-estimated-energy-back-bill"
     },
     {
       "path": "education/topics/settling-in-the-uk/check-payslip-tax-code/index.html",
@@ -658,6 +994,13 @@
       "topic_id": "energy-bill-moving-home"
     },
     {
+      "path": "education/topics/settling-in-the-uk/find-lost-workplace-pension-uk/index.html",
+      "sha256": "c780f4cc4b4d0b54170628de5abd728971b5e2c1a7ee37450462aca3256dfb4b",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "find-lost-workplace-pension-uk"
+    },
+    {
       "path": "education/topics/settling-in-the-uk/find-nhs-dentist-england/index.html",
       "sha256": "e8115ee26ca9a842d9525350e9c6e234c06f75b149f5703c6f42594be649daa7",
       "dateModified": "2026-12-26",
@@ -665,9 +1008,16 @@
       "topic_id": "find-nhs-dentist-england"
     },
     {
+      "path": "education/topics/settling-in-the-uk/high-water-bill-leakage-allowance/index.html",
+      "sha256": "2459308986b889a43ebc26b492f8be2ce976c1579c0e4c4bd7594cfd386dabba",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "high-water-bill-leakage-allowance"
+    },
+    {
       "path": "education/topics/settling-in-the-uk/index.html",
-      "sha256": "97c6cc438ef11a184e6f417a5ece663c67fd9b11d6a81603aa6983cc01ffc5a4",
-      "dateModified": "2026-12-26",
+      "sha256": "a87c90bf82de2b09c4898d1867729206a06fca8742d840c2cfd74db4d8cc7b2a",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -676,6 +1026,13 @@
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "prove_right_to_rent_england"
+    },
+    {
+      "path": "education/topics/settling-in-the-uk/renters-contents-insurance-checklist/index.html",
+      "sha256": "e289709ed615f8f75a392f8195e26e893edd039923b51207c746a97d641be521",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "renters-contents-insurance-checklist"
     },
     {
       "path": "education/topics/settling-in-the-uk/return-faulty-online-shopping-uk/index.html",
@@ -706,11 +1063,32 @@
       "topic_id": "uk_address_change_checklist"
     },
     {
+      "path": "education/topics/settling-in-the-uk/uk-minimum-wage-hours-and-deductions/index.html",
+      "sha256": "8c85ca47f377f6b09d899ea4c90da6396b2efe7485ec705d59d04a83b30ff897",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "uk-minimum-wage-hours-and-deductions"
+    },
+    {
+      "path": "education/topics/settling-in-the-uk/uk-renting-holding-deposit-tenant-fees/index.html",
+      "sha256": "27426da43acf3ff819f907c5a50f14e91e8f1260a735f30fc644e90586444f43",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "uk-renting-holding-deposit-tenant-fees"
+    },
+    {
       "path": "education/topics/settling-in-the-uk/water-bill-meter-moving-home/index.html",
-      "sha256": "6358671131ccb2817d26849733b90d59f886c03a4f9101532cbc2ef2e4cd9dc0",
-      "dateModified": "2026-12-26",
+      "sha256": "6772c8a5183e8d5fa9e36615582e3e8649dfb477f969212611033a54bd2b6fc9",
+      "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "water-bill-meter-moving-home"
+    },
+    {
+      "path": "education/topics/work-cards/approved-driving-instructor-adi-qualification/index.html",
+      "sha256": "699212362daf305fd9075db6d6aa5d6f6cf0749cd88d38473eb036011a3c45de",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "approved-driving-instructor-adi-qualification"
     },
     {
       "path": "education/topics/work-cards/asbestos-awareness-training-limits/index.html",
@@ -732,6 +1110,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "dbs-check-job-basic-standard-enhanced"
+    },
+    {
+      "path": "education/topics/work-cards/digital-tachograph-driver-card-apply-renew/index.html",
+      "sha256": "011b6d9baf70cad248f82aae5bf9512fb7914ecc26bc5a4859f7db55923e1cd6",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "digital-tachograph-driver-card-apply-renew"
     },
     {
       "path": "education/topics/work-cards/electrician-qualification-ecs-card/index.html",
@@ -777,8 +1162,8 @@
     },
     {
       "path": "education/topics/work-cards/index.html",
-      "sha256": "064c13a4926667f10173bc1651966c2ff7616a387a7222105cc9f5730d33ec38",
-      "dateModified": "2026-12-26",
+      "sha256": "faa352e8fd62ed5690aa00a33766a4d79b41d3c6804e2c06f1785adafe5d3b77",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -787,6 +1172,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "npors-construction-plant-operator-card"
+    },
+    {
+      "path": "education/topics/work-cards/oftec-oil-heating-technician-registration/index.html",
+      "sha256": "4bfd4f8662709670a6dbddd658d202f586f27371187fc2f93a2cc80389fa3d32",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "oftec-oil-heating-technician-registration"
     },
     {
       "path": "education/topics/work-cards/overseas-qualification-comparison-uk-enic/index.html",
@@ -810,6 +1202,13 @@
       "topic_id": "personal-alcohol-licence-hospitality"
     },
     {
+      "path": "education/topics/work-cards/professional-pesticide-certificate-pa1-pa6/index.html",
+      "sha256": "debc74d66625596d269f24d80a1f08ce5c69b47a78901d138653d4bc63c23998",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "professional-pesticide-certificate-pa1-pa6"
+    },
+    {
       "path": "education/topics/work-cards/prove-right-to-work-share-code/index.html",
       "sha256": "491e1a5d758eb71f430b95c4d7457dd7e05bf843c17d3c00f3fa9bb292e9598d",
       "dateModified": "2026-12-19",
@@ -831,6 +1230,13 @@
       "topic_id": "sia-security-licence-apply"
     },
     {
+      "path": "education/topics/work-cards/social-care-worker-registration-uk/index.html",
+      "sha256": "557bdfd25f159057f067fe30c3530ac865fe1887c77c344e5463b6fbe13b6e42",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "social-care-worker-registration-uk"
+    },
+    {
       "path": "education/topics/work-cards/street-works-swqr-card/index.html",
       "sha256": "5f161c1bb05a49184053ee55b868ab5a7d23587e0fdeaee20183cd82b1b6e737",
       "dateModified": "2026-12-26",
@@ -845,9 +1251,30 @@
       "topic_id": "taxi-private-hire-driver-licence"
     },
     {
+      "path": "education/topics/work-cards/waste-carrier-registration-uk/index.html",
+      "sha256": "00a57417b9714a8d3343f4285119a2c58e67740732f9da8d46c12a36f13febdb",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "waste-carrier-registration-uk"
+    },
+    {
       "path": "education/zh/llms.txt",
-      "sha256": "06a6f86cf1a983a1289e66a60d489a5fe6c108696a3afc0d0cad8a628e8a471a",
+      "sha256": "32fda0fe3e99b14d922ff59d7a1aaf7f23fcb9bb095faef25e167370fcc1fb1f",
       "kind": "llms"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/ai-check-free-course-eligibility/index.html",
+      "sha256": "d0d71d7f8b70b890d2d752fec28f76c6ddcbf988da677c78fc9b39b2dfb17618",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ai-check-free-course-eligibility"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/ai-electricity-meter-reading-usage-check/index.html",
+      "sha256": "c87154280f78fa26750f69974a0f493d59f4e3a4c8f282cd2f0fb71e7da9e730",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ai-electricity-meter-reading-usage-check"
     },
     {
       "path": "education/zh/topics/ai-and-tech/ai-meal-plan-grocery-budget/index.html",
@@ -878,6 +1305,20 @@
       "topic_id": "back-up-photos-before-phone-upgrade"
     },
     {
+      "path": "education/zh/topics/ai-and-tech/check-qr-code-before-opening/index.html",
+      "sha256": "a594819084d8a072abc599d7af77b8124c3ea96e8493484ca492de319752097a",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "check-qr-code-before-opening"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/chrome-separate-work-personal-profiles/index.html",
+      "sha256": "735d2f58d8bf85ec61c391eec93928e27e2afed69d80cb0aabb81f05c04f4fa9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "chrome-separate-work-personal-profiles"
+    },
+    {
       "path": "education/zh/topics/ai-and-tech/compare-ai-assistants-same-task/index.html",
       "sha256": "9b87518b80d9f18e3472c03caec77d8e8080a4560f0a0eb4b04fabd0b3577ed1",
       "dateModified": "2026-12-26",
@@ -892,9 +1333,44 @@
       "topic_id": "compare-mobile-plans-ai-switch"
     },
     {
+      "path": "education/zh/topics/ai-and-tech/excel-print-spreadsheet-readable/index.html",
+      "sha256": "4efb7788f743fb8fb88a18527d6772212515d8358bc265d835fa4ef2f37bab2a",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "excel-print-spreadsheet-readable"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/find-phone-downloads-and-save-documents/index.html",
+      "sha256": "402638a9f5142c7a14db3546a2f1283f6e2e3fbfebbfd751e1ceb395afb0a93b",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "find-phone-downloads-and-save-documents"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/fix-chrome-one-site-login-cookies/index.html",
+      "sha256": "583c67092beaa852b449d07e165ca2678d4d7d7276dfdd6e02d23614b07656c3",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "fix-chrome-one-site-login-cookies"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/google-drive-restricted-document-sharing/index.html",
+      "sha256": "b1de76e8b8580ad9379c594ef52a313ce5170db189c1bd4e315fc03b9c97fa27",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "google-drive-restricted-document-sharing"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/google-maps-static-pin-location-sharing/index.html",
+      "sha256": "fa62307c0c77684c09673542fbb9a33ff5a9573a7619e02e6b89ba1ac6c59af9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "google-maps-static-pin-location-sharing"
+    },
+    {
       "path": "education/zh/topics/ai-and-tech/index.html",
-      "sha256": "fa12cf15422caef33b62e7a4655666d880bfdec93abc4fb833b9348e0946098d",
-      "dateModified": "2026-12-26",
+      "sha256": "5c23f29013fdcb89927df52e43b9baeb359eeec3d8801e126ea1b70a437dae6e",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -926,6 +1402,13 @@
       "topic_id": "shared-family-calendar-conflict-check"
     },
     {
+      "path": "education/zh/topics/ai-and-tech/whatsapp-chat-transfer-new-phone/index.html",
+      "sha256": "ee2b6ed01de24fc61424dec3a8a08db5cb3bc7aefa435f6e7c3a0cc0ce80b2d0",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "whatsapp-chat-transfer-new-phone"
+    },
+    {
       "path": "education/zh/topics/ai-and-tech/write-better-ai-prompts-before-after/index.html",
       "sha256": "922ff32f0d71b066a862715a363c0524e66ba2e784a6679a0a091d8c91e5e74a",
       "dateModified": "2026-12-23",
@@ -938,6 +1421,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "adult-functional-skills-english-maths"
+    },
+    {
+      "path": "education/zh/topics/career-change/assistant-groundsperson-first-job-uk/index.html",
+      "sha256": "8b8d3804fec8ded27122199777bd8f7ceb3c5a39a40c1b2a0fc1068b8253478d",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "assistant-groundsperson-first-job-uk"
     },
     {
       "path": "education/zh/topics/career-change/become-bus-driver-training/index.html",
@@ -968,6 +1458,20 @@
       "topic_id": "career.compare-job-offers-pay-hours"
     },
     {
+      "path": "education/zh/topics/career-change/contact-centre-customer-adviser-first-job-uk/index.html",
+      "sha256": "c74ae2ba2fd7c87f7bc888160ead3dd2400d3390366ee4100f369a0e21788758",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "contact-centre-customer-adviser-first-job-uk"
+    },
+    {
+      "path": "education/zh/topics/career-change/court-usher-first-job/index.html",
+      "sha256": "db3ebde76787e0293650d3336031fe82c173aac79ebb19d31f9a01efc9c003a7",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "court-usher-first-job"
+    },
+    {
       "path": "education/zh/topics/career-change/entry-level-it-support-portfolio/index.html",
       "sha256": "ecf4c4d1d61ddf303d8982159a3ba1028272ff0af5a853fc516a149cd865c73c",
       "dateModified": "2026-12-26",
@@ -989,9 +1493,16 @@
       "topic_id": "first-project-support-role"
     },
     {
+      "path": "education/zh/topics/career-change/funeral-arranger-assistant-first-job/index.html",
+      "sha256": "417a78cb6c3ea306b4c71e37d7a6df1538acc995a0d72771ef5d3f4a440b0af1",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "funeral-arranger-assistant-first-job"
+    },
+    {
       "path": "education/zh/topics/career-change/index.html",
-      "sha256": "fcdf730c74e8bd5053a8a48a0fd157749ea81aeb9b85bbca589e75629d314d62",
-      "dateModified": "2026-12-26",
+      "sha256": "87db7f475241e0449e6708bfd1a5db364ce1178fa11bab61603563266c5855c1",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -1044,6 +1555,13 @@
       "topic_id": "return-to-work-after-career-break"
     },
     {
+      "path": "education/zh/topics/career-change/school-catering-assistant-first-job-uk/index.html",
+      "sha256": "5a5e7795ceac104c248dcbe73156dfd09b871ec3e47c2f040775b5c338732039",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-catering-assistant-first-job-uk"
+    },
+    {
       "path": "education/zh/topics/career-change/skills-bootcamp-free-course-check/index.html",
       "sha256": "69dc956121f9beef839e3c97192538ab6a83706c4615ae7f7f92dbd389b0c563",
       "dateModified": "2026-12-23",
@@ -1072,6 +1590,20 @@
       "topic_id": "teaching-assistant-first-job"
     },
     {
+      "path": "education/zh/topics/career-change/trainee-cycle-mechanic-first-job-uk/index.html",
+      "sha256": "c0cc9bd9db5f3e6cd262f1e075325c5e0e4a10379a868855ab1f1ccacfdb187c",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-cycle-mechanic-first-job-uk"
+    },
+    {
+      "path": "education/zh/topics/career-change/trainee-florist-first-job/index.html",
+      "sha256": "3e52503a9a71959588d239376cab893108f1dbd93888fe7f89ccf9f28700d7a2",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-florist-first-job"
+    },
+    {
       "path": "education/zh/topics/career-change/trainee-train-driver-career-route/index.html",
       "sha256": "4f17c762a39650dedf33df5ac84ff5883ded370e008231943689d396d3f9690d",
       "dateModified": "2026-12-26",
@@ -1079,11 +1611,32 @@
       "topic_id": "trainee-train-driver-career-route"
     },
     {
+      "path": "education/zh/topics/career-change/trainee-travel-agent-first-job/index.html",
+      "sha256": "c1a063787efc5ebb910f479d6a4d0b8ffaf2b346232d931974995506c62970b9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-travel-agent-first-job"
+    },
+    {
+      "path": "education/zh/topics/career-change/trainee-upholstery-worker-first-job-uk/index.html",
+      "sha256": "14de0604c8717abd8e413e81e715b4eb60b82373154b1c929f0895af3f2bcc47",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-upholstery-worker-first-job-uk"
+    },
+    {
       "path": "education/zh/topics/career-change/uk-salary-cities-living-costs/index.html",
       "sha256": "6563f9feb65911aaadc8bdac215640f55db7ce389c24eb5dfca7ad360af973a7",
       "dateModified": "2026-12-20",
       "kind": "article",
       "topic_id": "uk-salary-cities-living-costs"
+    },
+    {
+      "path": "education/zh/topics/career-change/veterinary-care-assistant-first-job/index.html",
+      "sha256": "a8fc5a54268f95be5e7abac59265a280c1b28573cb9ef0556af35f7d9459d9c7",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "veterinary-care-assistant-first-job"
     },
     {
       "path": "education/zh/topics/career-change/warehouse-job-entry-uk/index.html",
@@ -1121,6 +1674,13 @@
       "topic_id": "buy-first-car-tax-insurance-v5c"
     },
     {
+      "path": "education/zh/topics/driving/buying-category-s-n-written-off-car-uk/index.html",
+      "sha256": "68f254fcc87c1e9e5bbc0ae088554b93f0a12b0562151b820608524a1a82e153",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "buying-category-s-n-written-off-car-uk"
+    },
+    {
       "path": "education/zh/topics/driving/car-insurance-named-driver-no-claims/index.html",
       "sha256": "465b801ffc75c9ead879762d18fe2243bf493e726a9f2d99cffb3f81af1432bb",
       "dateModified": "2026-12-19",
@@ -1156,6 +1716,13 @@
       "topic_id": "compare-driving-lesson-quotes"
     },
     {
+      "path": "education/zh/topics/driving/disability-vehicle-tax-exemption-reduction-uk/index.html",
+      "sha256": "e2b20cc39c5c7e6bb056c84678d28de48bbaf4a1e1247955441e05b7c1ffd42b",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "disability-vehicle-tax-exemption-reduction-uk"
+    },
+    {
       "path": "education/zh/topics/driving/driving-abroad-idp-checklist/index.html",
       "sha256": "64b2e1810f30a8ff1ec1f880508f41c3922adcdd596665f50b457d0dc7da6d1b",
       "dateModified": "2026-12-23",
@@ -1185,8 +1752,8 @@
     },
     {
       "path": "education/zh/topics/driving/index.html",
-      "sha256": "1c6cad7507232a89fa16789d23d3a38a615084cb65b6844b70efe9d5de4567e2",
-      "dateModified": "2026-12-26",
+      "sha256": "f41ef9b88f420efeb83f6ededc84239c7adad47eb39d1df29faa7caaa3b0b7f3",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -1195,6 +1762,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "mot-renewal-failed-expired"
+    },
+    {
+      "path": "education/zh/topics/driving/motorcycle-cbt-first-training-day-uk/index.html",
+      "sha256": "6a4388bd697d5a0a17451b21e83ee12453e533a4b59e9275373576a44dfc2529",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "motorcycle-cbt-first-training-day-uk"
     },
     {
       "path": "education/zh/topics/driving/motorway-breakdown-what-to-do/index.html",
@@ -1211,11 +1785,32 @@
       "topic_id": "parking-penalty-or-private-charge"
     },
     {
+      "path": "education/zh/topics/driving/pothole-vehicle-damage-report-claim-uk/index.html",
+      "sha256": "0a2030a7278885cd07044d7bd625391c4d0ca14eb48521baa5a5e1d2259ec4c8",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pothole-vehicle-damage-report-claim-uk"
+    },
+    {
       "path": "education/zh/topics/driving/private-driving-practice-with-family/index.html",
       "sha256": "bdf4f454c8e152797722f6e361def256b51e5fa699c695450a9c113cd22c5d8f",
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "private-driving-practice-with-family"
+    },
+    {
+      "path": "education/zh/topics/driving/replace-lost-driving-licence-uk/index.html",
+      "sha256": "9764d544dd9748cf6fcd30b5a3a7245f33cef3c97299f3510419117a1a09c1da",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "replace-lost-driving-licence-uk"
+    },
+    {
+      "path": "education/zh/topics/driving/transfer-retain-private-number-plate-uk/index.html",
+      "sha256": "6ac13ffbfcc07f57ba45ee5c68b31d948e4c337199ef0bc455dad642729d1603",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "transfer-retain-private-number-plate-uk"
     },
     {
       "path": "education/zh/topics/driving/used-ev-battery-and-charging-check/index.html",
@@ -1281,6 +1876,13 @@
       "topic_id": "ielts-academic-writing-task-one-overview"
     },
     {
+      "path": "education/zh/topics/english-tests/ielts-general-reading-short-answer-workplace/index.html",
+      "sha256": "251b0cff12c827c709ec122309442c6011b47ec8b7b2448c933524f127df2f84",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-general-reading-short-answer-workplace"
+    },
+    {
       "path": "education/zh/topics/english-tests/ielts-general-writing-task-one-letters/index.html",
       "sha256": "21637930f32b04cfab95432fd666b5ff9a969111528168281d117ac6a158e78a",
       "dateModified": "2026-12-23",
@@ -1293,6 +1895,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "ielts-listening-map-directions"
+    },
+    {
+      "path": "education/zh/topics/english-tests/ielts-listening-sentence-completion-practice/index.html",
+      "sha256": "6feba1b29f0d3cfab3e2d69023330789a0710f34a2d4aaee5ea85864131a0d9a",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-listening-sentence-completion-practice"
     },
     {
       "path": "education/zh/topics/english-tests/ielts-listening-word-limit-spelling/index.html",
@@ -1309,11 +1918,25 @@
       "topic_id": "english-ielts-one-skill-retake"
     },
     {
+      "path": "education/zh/topics/english-tests/ielts-reading-multiple-choice-practice/index.html",
+      "sha256": "a7da33c1f4cde58bf6ef4be69b8874d4b4e7a1f50d0c9f62c0e968f7a4519b3f",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-reading-multiple-choice-practice"
+    },
+    {
       "path": "education/zh/topics/english-tests/ielts-reading-true-false-not-given/index.html",
       "sha256": "0f65f9477ae87cdc5df33c700490ab23d105ae36c2c7e490fc3d7879adb17424",
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "ielts-reading-true-false-not-given"
+    },
+    {
+      "path": "education/zh/topics/english-tests/ielts-reading-yes-no-not-given-writer-claims/index.html",
+      "sha256": "2f9e4a6b16b10c79b400bcf386339031d57bae68b5698d220cce446128edd46b",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-reading-yes-no-not-given-writer-claims"
     },
     {
       "path": "education/zh/topics/english-tests/ielts-results-and-retake/index.html",
@@ -1330,6 +1953,20 @@
       "topic_id": "ielts-speaking-part-three-reason-example"
     },
     {
+      "path": "education/zh/topics/english-tests/ielts-writing-task-two-advantages-outweigh/index.html",
+      "sha256": "388c41dfc7083b72a9ccfd374465d89df193ec7350e5140cfabc63a358cc6bd9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-writing-task-two-advantages-outweigh"
+    },
+    {
+      "path": "education/zh/topics/english-tests/ielts-writing-task-two-discuss-both-views/index.html",
+      "sha256": "825b09139fefefb92b235f7f1c7db9f5f4a35efd6b529c762d93ed5e8892889f",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-writing-task-two-discuss-both-views"
+    },
+    {
       "path": "education/zh/topics/english-tests/ielts-writing-task-two-essay-plan/index.html",
       "sha256": "d2982feaa4cfabb814e5d164283627fb0165a99fecedf0710de50faed4c1b9f5",
       "dateModified": "2026-12-26",
@@ -1338,9 +1975,23 @@
     },
     {
       "path": "education/zh/topics/english-tests/index.html",
-      "sha256": "11965fd53d2df740b28b2553e94d9a16aacdeff57b3e91efc1b37a8efdb30804",
-      "dateModified": "2026-12-26",
+      "sha256": "2650251d81591afa15dd901ced7c9a5a5376a6db119c24a0fb804ce93eb56197",
+      "dateModified": "2026-12-31",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/english-tests/pte-home-b1-describe-image-practice/index.html",
+      "sha256": "2da7e70526a3cd1193939c755a59e024e7d0368f6e17db97d2f0fe8a84beefaf",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pte-home-b1-describe-image-practice"
+    },
+    {
+      "path": "education/zh/topics/english-tests/pte-home-b1-repeat-sentence-practice/index.html",
+      "sha256": "36fe4b046f4fa8bf4c13f9c7bd1e7acf65c77e71694f11d41386c4a391f034be",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pte-home-b1-repeat-sentence-practice"
     },
     {
       "path": "education/zh/topics/english-tests/pte-home-b1-test-practice/index.html",
@@ -1357,6 +2008,20 @@
       "topic_id": "trinity-b1-ask-examiner-questions"
     },
     {
+      "path": "education/zh/topics/english-tests/trinity-b1-music-conversation-practice/index.html",
+      "sha256": "e01cee2c9c8cc0f3e2117de2b79927527ee5c1f004c79ff0dc5db60b82d9b1fd",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trinity-b1-music-conversation-practice"
+    },
+    {
+      "path": "education/zh/topics/english-tests/trinity-b1-special-occasions-conversation-practice/index.html",
+      "sha256": "f09c532a93e6648c16202a7ff8e82bd32405df83a4f6a7c55cf1239c73a6602e",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trinity-b1-special-occasions-conversation-practice"
+    },
+    {
       "path": "education/zh/topics/english-tests/trinity-b1-topic-form-five-points/index.html",
       "sha256": "1db6d0159b48c96cdfe55e4f96074ebd697314d6a144d2d2ecab3261dd9adc8f",
       "dateModified": "2026-12-23",
@@ -1365,8 +2030,8 @@
     },
     {
       "path": "education/zh/topics/index.html",
-      "sha256": "dcded485e93ed4e0c3e2b9f5fb922decfeb513a19d307c3166859c6a58e936cd",
-      "dateModified": "2026-12-26",
+      "sha256": "ca1d4c40ef0f3d45706e687a0149716fb32f74cf1af5dde3d5198c2db1d7eecc",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -1398,6 +2063,13 @@
       "topic_id": "free-school-meals-eligibility-england"
     },
     {
+      "path": "education/zh/topics/school-and-family/gcse-exam-access-arrangements/index.html",
+      "sha256": "56de2a76c5d829ce3264dda3e13c8c2e509618146622c17fe7c80d8353899e88",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "gcse-exam-access-arrangements"
+    },
+    {
       "path": "education/zh/topics/school-and-family/grammar-school-commute-transport-check/index.html",
       "sha256": "310543ab4b6f71859e57f1d1d65924317b889cab873624b4c80fd94e3cb9e56c",
       "dateModified": "2026-12-19",
@@ -1406,9 +2078,23 @@
     },
     {
       "path": "education/zh/topics/school-and-family/index.html",
-      "sha256": "8c24196f9a77945e680cab2cd2d90f48cf3d6ed89a35ac7709ec1a56d74f31f7",
-      "dateModified": "2026-12-26",
+      "sha256": "e4c0708c501b42fa97a077adbb18ec532d1457c61d3f3ba4fc1f70638ef95bbc",
+      "dateModified": "2026-12-31",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/phonics-screening-check-home-practice/index.html",
+      "sha256": "986bb1fab41efc4a5a98ebf0113c7bfbd634e8d6986e9c4b8ff442e1d802320c",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "phonics-screening-check-home-practice"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/primary-clock-reading-at-home/index.html",
+      "sha256": "7a629533dd2acadf0a036e13b7ef0a63e25e7f819e9c3c225afda1451dde563c",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "primary-clock-reading-at-home"
     },
     {
       "path": "education/zh/topics/school-and-family/reception-primary-school-application/index.html",
@@ -1416,6 +2102,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "reception-primary-school-application"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/school-age-part-time-job-permit-hours-uk/index.html",
+      "sha256": "6e982c14fdb0173fe182fe16ac0ca10cfd735865388d566b852e5b6b83f5e3c5",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-age-part-time-job-permit-hours-uk"
     },
     {
       "path": "education/zh/topics/school-and-family/school-allergy-healthcare-plan/index.html",
@@ -1432,11 +2125,46 @@
       "topic_id": "school-attendance-term-time-leave"
     },
     {
+      "path": "education/zh/topics/school-and-family/school-bullying-report-action-plan/index.html",
+      "sha256": "b5a80b7448ac81477949bc2e8281444010081d962ce8fb0d71a29c1bf3d7c515",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-bullying-report-action-plan"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/school-mobile-phone-policy-emergency-contact/index.html",
+      "sha256": "0a26d6efd64b5f92bbdc50ea4be1716793b0c44a997c01d2a7a7a96e528edf71",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-mobile-phone-policy-emergency-contact"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/school-parent-governor-apply-role-checklist/index.html",
+      "sha256": "294c657c31b6849bec465784612b745244a113a12d0c39f26624eba68c4b1d41",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-parent-governor-apply-role-checklist"
+    },
+    {
       "path": "education/zh/topics/school-and-family/school-send-support-first-meeting/index.html",
       "sha256": "ea1748b9d9bbdeb23a7d81f555268c2db058c19810b886c579785341a2712245",
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "school-send-support-first-meeting"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/school-suspension-exclusion-parent-action-plan/index.html",
+      "sha256": "65c1a89b48f2942d2e9457131c30ca50705dd0288b9e1695cba7b73ef3aa3711",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-suspension-exclusion-parent-action-plan"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/school-swimming-lessons-progress-water-safety/index.html",
+      "sha256": "8f952e6e268fd8a8f72e9a8208f7b0bf6014fb6edeafdd1a91de06a68a3789d9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "school-swimming-lessons-progress-water-safety"
     },
     {
       "path": "education/zh/topics/school-and-family/secondary-school-transition-year-seven/index.html",
@@ -1460,11 +2188,32 @@
       "topic_id": "university_college_apprenticeship_choose_route"
     },
     {
+      "path": "education/zh/topics/school-and-family/year-four-times-tables-check-practice/index.html",
+      "sha256": "cb59b053baa1ff2e926a3736c370e2e9059dd466de957857f3bcdf791fa20514",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "year-four-times-tables-check-practice"
+    },
+    {
       "path": "education/zh/topics/settling-in-the-uk/apply-national-insurance-number/index.html",
       "sha256": "8be428ebcdbe1c59aef135d20f0edd2cea1dfff0baa947297ee6fcb5570f84e5",
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "apply_national_insurance_number"
+    },
+    {
+      "path": "education/zh/topics/settling-in-the-uk/book-bulky-waste-collection-uk/index.html",
+      "sha256": "9f8bb5f4523ff47497b9ce0a3098281498f66eb6d4a350450a333d70d30c1271",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "book-bulky-waste-collection-uk"
+    },
+    {
+      "path": "education/zh/topics/settling-in-the-uk/challenge-estimated-energy-back-bill/index.html",
+      "sha256": "0b842f946167080dcf85cb8d6e6f7097dfba70766481a6c0525197047f2f1fe0",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "challenge-estimated-energy-back-bill"
     },
     {
       "path": "education/zh/topics/settling-in-the-uk/check-payslip-tax-code/index.html",
@@ -1495,6 +2244,13 @@
       "topic_id": "energy-bill-moving-home"
     },
     {
+      "path": "education/zh/topics/settling-in-the-uk/find-lost-workplace-pension-uk/index.html",
+      "sha256": "86d365ba01cc2c0ce545f81de125b95080496d1d8df269a2c0dc43950190a802",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "find-lost-workplace-pension-uk"
+    },
+    {
       "path": "education/zh/topics/settling-in-the-uk/find-nhs-dentist-england/index.html",
       "sha256": "598a08b12a925e0ae4ed715f2060df7bdfe335651f839d9041e9e9ab69055359",
       "dateModified": "2026-12-26",
@@ -1502,9 +2258,16 @@
       "topic_id": "find-nhs-dentist-england"
     },
     {
+      "path": "education/zh/topics/settling-in-the-uk/high-water-bill-leakage-allowance/index.html",
+      "sha256": "c1e68886045b83ff5c62c2bab3f5718387b28a0c3c1ad5a781b77756cf3bf732",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "high-water-bill-leakage-allowance"
+    },
+    {
       "path": "education/zh/topics/settling-in-the-uk/index.html",
-      "sha256": "06a8e4945a8661a61371f2351bfa16904f9d21af59d766fbaaa0c01adc2730d1",
-      "dateModified": "2026-12-26",
+      "sha256": "4dc6ce038e3b1395db682890ec088c1766c7baac4fc54aba2b1249aafaeec26f",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -1513,6 +2276,13 @@
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "prove_right_to_rent_england"
+    },
+    {
+      "path": "education/zh/topics/settling-in-the-uk/renters-contents-insurance-checklist/index.html",
+      "sha256": "3584ff77a8a9047693b0422851a4d7135673c1f3ea4819c61ba4e23ef213117b",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "renters-contents-insurance-checklist"
     },
     {
       "path": "education/zh/topics/settling-in-the-uk/return-faulty-online-shopping-uk/index.html",
@@ -1543,11 +2313,32 @@
       "topic_id": "uk_address_change_checklist"
     },
     {
+      "path": "education/zh/topics/settling-in-the-uk/uk-minimum-wage-hours-and-deductions/index.html",
+      "sha256": "31e1da8a95eb12f316b36e4d08cb26e5daca6b9f806a37a42e61ce09f4f988da",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "uk-minimum-wage-hours-and-deductions"
+    },
+    {
+      "path": "education/zh/topics/settling-in-the-uk/uk-renting-holding-deposit-tenant-fees/index.html",
+      "sha256": "4247a6607caa5878809ef6286d237ee137e6aad20154449feb08ff96e03fbdd0",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "uk-renting-holding-deposit-tenant-fees"
+    },
+    {
       "path": "education/zh/topics/settling-in-the-uk/water-bill-meter-moving-home/index.html",
-      "sha256": "028bb5a17d650f244a080f011b0bb37b7358a5d5578a07d68998a59b8c78108b",
-      "dateModified": "2026-12-26",
+      "sha256": "a6e64cc9450ee3fcdc5cedefda5b29efa53cfd3ee0a48c8bf1c761d156fd2b40",
+      "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "water-bill-meter-moving-home"
+    },
+    {
+      "path": "education/zh/topics/work-cards/approved-driving-instructor-adi-qualification/index.html",
+      "sha256": "3ed38d0dcc81a748de6fc2641081e1337b37fad7c85bb574fd852ed89bc86f01",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "approved-driving-instructor-adi-qualification"
     },
     {
       "path": "education/zh/topics/work-cards/asbestos-awareness-training-limits/index.html",
@@ -1569,6 +2360,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "dbs-check-job-basic-standard-enhanced"
+    },
+    {
+      "path": "education/zh/topics/work-cards/digital-tachograph-driver-card-apply-renew/index.html",
+      "sha256": "b4a1d5dfd3e9d0dd020e5c7a1ebfd05e7e0c59ba270c5b5f278224d2d6752d84",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "digital-tachograph-driver-card-apply-renew"
     },
     {
       "path": "education/zh/topics/work-cards/electrician-qualification-ecs-card/index.html",
@@ -1614,8 +2412,8 @@
     },
     {
       "path": "education/zh/topics/work-cards/index.html",
-      "sha256": "18fcb2b327c4281d8ee3f66d183a6f077f4275b21fcfb3b898d577283ad7fee2",
-      "dateModified": "2026-12-26",
+      "sha256": "394c4f5d47994d6f0fccde25a3247f47944e72d32f54314c6504e505ec2ec68e",
+      "dateModified": "2026-12-31",
       "kind": "hub"
     },
     {
@@ -1624,6 +2422,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "npors-construction-plant-operator-card"
+    },
+    {
+      "path": "education/zh/topics/work-cards/oftec-oil-heating-technician-registration/index.html",
+      "sha256": "53c816fb370d117002882f11e074d42de04da70c7690293443d1d49b84455a7f",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "oftec-oil-heating-technician-registration"
     },
     {
       "path": "education/zh/topics/work-cards/overseas-qualification-comparison-uk-enic/index.html",
@@ -1647,6 +2452,13 @@
       "topic_id": "personal-alcohol-licence-hospitality"
     },
     {
+      "path": "education/zh/topics/work-cards/professional-pesticide-certificate-pa1-pa6/index.html",
+      "sha256": "4ab40ddbc38ae5bc80cf52e0c23a457c6cf706a0ef517065d757dfbc664f3310",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "professional-pesticide-certificate-pa1-pa6"
+    },
+    {
       "path": "education/zh/topics/work-cards/prove-right-to-work-share-code/index.html",
       "sha256": "e53279cbe255e5d1703e0a04121a3f46e30b3dc9a32b2cf94cdac75565f5f067",
       "dateModified": "2026-12-19",
@@ -1668,6 +2480,13 @@
       "topic_id": "sia-security-licence-apply"
     },
     {
+      "path": "education/zh/topics/work-cards/social-care-worker-registration-uk/index.html",
+      "sha256": "bcfedc93c3fd3017828fbce4f5bd3cf73094129665d3598383118e68a612f5c1",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "social-care-worker-registration-uk"
+    },
+    {
       "path": "education/zh/topics/work-cards/street-works-swqr-card/index.html",
       "sha256": "d3a53749d5dbf169b5b494ac766b17b7a5705aff1af71695821dc04e8dba7457",
       "dateModified": "2026-12-26",
@@ -1680,6 +2499,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "taxi-private-hire-driver-licence"
+    },
+    {
+      "path": "education/zh/topics/work-cards/waste-carrier-registration-uk/index.html",
+      "sha256": "bd2373ed31e7c412948045820fd524c802cfb9e43d99e99fbca08010c50333df",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "waste-carrier-registration-uk"
     }
   ]
 }

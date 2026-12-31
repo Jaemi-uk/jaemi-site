@@ -1,0 +1,158 @@
+{
+  "id": "ai-electricity-meter-reading-usage-check",
+  "category": "ai-and-tech",
+  "slug": "ai-electricity-meter-reading-usage-check",
+  "intent": "How much electricity do I use a day? Check with AI",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland"
+  ],
+  "goal": "Turn two meter readings into daily kWh and pounds, with the January 2027 price cap rates, a copy-ready AI prompt and a hand check for the answer.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "ai-electricity-meter-rea-s1",
+      "title": "How to read your smart electricity meter",
+      "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/your-energy-meter/how-to-read-your-smart-electricity-meter/",
+      "authority": "Citizens Advice",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-electricity-meter-rea-s2",
+      "title": "Data analysis with ChatGPT",
+      "url": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+      "authority": "OpenAI Help Center",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-electricity-meter-rea-s3",
+      "title": "Changes to energy price cap between 1 January and 31 March 2027",
+      "url": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027",
+      "authority": "Ofgem",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How much electricity do I use a day? Check with AI",
+      "description": "Turn two meter readings into daily kWh and pounds, with the January 2027 price cap rates, a copy-ready AI prompt and a hand check for the answer.",
+      "h1": "How much electricity do I use a day? Check with AI",
+      "lead": "Take two readings from your electricity meter a few days apart. Subtract the first from the second, then divide by the number of days. That's your daily use in kWh. Multiply it by your unit rate and add the daily standing charge to see the cost. AI can do the sums for you, but check one line by hand.",
+      "body_html": "<h2>How do I work out my daily electricity use?</h2><p>You only need three small sums.</p><table><thead><tr><th>You want</th><th>The sum</th><th>Example (fictional)</th></tr></thead><tbody><tr><td>Electricity used</td><td>Later reading − earlier reading</td><td>12,465 − 12,450 = 15 kWh</td></tr><tr><td>Daily use</td><td>kWh used ÷ days between readings</td><td>15 ÷ 3 = 5 kWh a day</td></tr><tr><td>Cost</td><td>(kWh × unit rate) + (days × standing charge)</td><td>See the worked example below</td></tr></tbody></table><p>The big number on the meter isn't what you used this month. It's everything counted since the meter started, like the mileage on a car. Only the gap between two readings tells you anything.</p><h2>How to take readings you can compare</h2><ol><li>Find the total import reading in <strong>kWh</strong>. On a smart meter you may need to press a button to reach it. Citizens Advice shows <a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/your-energy-meter/how-to-read-your-smart-electricity-meter/\">what to press on each type</a>. Look for \"IMP\" or \"import\", and read the meter itself, not the little in-home display.</li><li>Write down the date, the time and the number.</li><li>Do it again three to seven days later, at about the same time of day.</li><li>Take a third reading a few days after that, so you have two periods to compare.</li></ol><p>If you're on a day and night tariff such as Economy 7, you'll have two totals. Keep them apart: day minus day, night minus night. Not sure which is which? Read both in the morning and again later that day. The one that moved is the day rate. If you have solar panels, use the import figure (what you took from the grid), not export.</p><p>This method is for electricity only. Gas meters count volume, so they need an extra conversion.</p><h2>Copy this prompt into ChatGPT or another AI</h2><p>Type the numbers in yourself. You don't need to upload the bill, and a bill shows your name, address and account number. If you do want to share a page, use our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist</a> first.</p><blockquote><p>Act as a careful calculator. These are electricity meter readings in kWh, all from the same meter, taken at 08:00.<br>Date, reading<br>2027-01-04, 12450<br>2027-01-07, 12465<br>2027-01-11, 12489<br>Unit rate: 32.69p per kWh. Standing charge: 54.77p per day.<br>For each pair of readings next to each other, show the days between them, the kWh used and the kWh per day. Then show the total cost for the whole period, with the working.<br>If a reading is missing or goes down, tell me. Don't guess. Don't tell me which appliance caused a change.</p></blockquote><p>Swap in your own readings and rates. If you'd rather attach a spreadsheet, OpenAI suggests <a href=\"https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt\">clear headings in the first row and one row per record</a>.</p><h2>Worked example: what the answer should look like</h2><p>The readings are fictional. The rates are real: they're the <a href=\"https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027\">average price cap rates for people on a standard variable tariff who pay by direct debit</a> in England, Scotland and Wales from 1 January to 31 March 2027.</p><table><thead><tr><th>Period</th><th>Days</th><th>kWh used</th><th>kWh a day</th></tr></thead><tbody><tr><td>4 to 7 January</td><td>3</td><td>15</td><td>5</td></tr><tr><td>7 to 11 January</td><td>4</td><td>24</td><td>6</td></tr><tr><td>Whole period</td><td>7</td><td>39</td><td>5.57</td></tr></tbody></table><ul><li>Electricity: 39 × 32.69p = £12.75</li><li>Standing charge: 7 × 54.77p = £3.83</li><li>Total: £16.58, or about £2.37 a day</li></ul><p>Look at the last row of the table. The average is 39 ÷ 7 = 5.57, not the 5.5 you'd get halfway between 5 and 6, because the second period is longer. That's a classic place for a quick answer to go wrong, so check it first.</p><p>Using a spreadsheet instead? Put dates in A2 to A4 and readings in B2 to B4. The overall daily use is <code>=(B4-B2)/(A4-A2)</code>. Our guide to <a href=\"/education/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">testing an AI formula on three rows</a> shows how to catch a bad one.</p><h2>Where do I find my own unit rate?</h2><p>Look on your bill or in your supplier's app for \"unit rate\" and \"standing charge\". Yours will probably differ from the averages above, because rates depend on where you live, how you pay and your tariff. If you're on a fixed deal, use the rates in your deal. The price cap changes every three months, so check for new rates from 1 April 2027.</p><p>Don't add VAT to electricity for now. The government has <a href=\"https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027\">taken VAT off electricity bills from 1 October 2026 to 30 June 2027</a>. Gas still has 5%.</p><p>Don't use your monthly direct debit as the cost, either. Many direct debits are the same amount every month, so yours can be higher or lower than what you used.</p><h2>Try the overnight test: what's always on?</h2><p>This finds the electricity you use while everyone's asleep. Your meter needs to show decimals.</p><ol class=\"checklist\"><li>Take a reading just before bed</li><li>Take another as soon as you get up, before the kettle goes on</li><li>Divide the kWh by the hours in between</li></ol><p>Example (fictional): the meter goes up 0.8 kWh in 8 hours. That's 0.1 kWh an hour, or 2.4 kWh a day. Over a year it's 876 kWh, about £286 at 32.69p.</p><p>Some of that is your fridge, freezer and router doing their job. If the number looks high, switch off one thing the next night and measure again. If you change three things at once, you won't know which one mattered.</p>",
+      "faqs": [
+        {
+          "q": "Is my electricity use high?",
+          "a": "Compare it with yourself first: the same days last month, or the same month last year. A home with electric heating, an electric car or someone in all day will use far more than an empty flat, so a neighbour's number doesn't tell you much."
+        },
+        {
+          "q": "Can I send AI a photo of my meter?",
+          "a": "You can, but it may misread a digit or pick up the wrong display. Type the number in yourself, then read it back against the meter."
+        },
+        {
+          "q": "Why is my second reading lower than the first?",
+          "a": "You've probably mixed up two displays, such as day and night, or the meter has been replaced. Check the dates and the screen. Don't use a negative number."
+        },
+        {
+          "q": "AI and my spreadsheet give different totals. Which is right?",
+          "a": "Do the first line by hand, then the total. Our guide to finding out why totals don't match helps you find the row that's off.",
+          "a_html": "Do the first line by hand, then the total. Our guide to <a href=\"/education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">finding out why totals don't match</a> helps you find the row that's off."
+        },
+        {
+          "q": "Does this prove my bill is wrong?",
+          "a": "Not on its own. Check that your dates and rates match the bill, and look for the word \"estimated\" next to its readings. If they don't agree, send your supplier your dated readings and ask them to explain."
+        },
+        {
+          "q": "I've just moved in. Should I start today?",
+          "a": "Yes. Take a photo of the meter on day one, because that reading separates your bill from the last person's. See setting up gas and electricity when you move.",
+          "a_html": "Yes. Take a photo of the meter on day one, because that reading separates your bill from the last person's. See <a href=\"/education/topics/settling-in-the-uk/energy-bill-moving-home/\">setting up gas and electricity when you move</a>."
+        },
+        {
+          "q": "Does this work in Northern Ireland?",
+          "a": "The sums do, but not the rates here. The price cap averages above cover England, Scotland and Wales only, so use the rates on your own bill."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "Moving home: set up gas and electricity"
+        },
+        {
+          "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+          "label": "Find out why your spreadsheet total does not match, with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "Test an AI spreadsheet formula on just three rows"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "我一日用幾多度電？用電錶讀數同 AI 計出嚟",
+      "description": "兩個電錶讀數就計到每日用幾多 kWh、大約幾錢。有 2027 年 1 月英國電價上限、可以直接貼上嘅 AI 指令，同埋人手核對方法。",
+      "h1": "我一日用幾多度電？用電錶讀數同 AI 計出嚟",
+      "lead": "隔幾日抄兩次電錶，用後嗰個讀數減前嗰個，再除返日數，就係你每日用幾多 kWh（即係幾多度電）。用佢乘單位電價，再加每日固定收費，就知大約幾錢。條數可以叫 AI 計，但記住自己用手核對一行。",
+      "body_html": "<h2>點樣計每日用幾多電？</h2><p>得三條好簡單嘅數。</p><table><thead><tr><th>想知乜</th><th>點計</th><th>例子（虛構）</th></tr></thead><tbody><tr><td>用咗幾多電</td><td>後嗰個讀數 − 前嗰個讀數</td><td>12,465 − 12,450 = 15 kWh</td></tr><tr><td>每日用量</td><td>用咗嘅 kWh ÷ 相隔日數</td><td>15 ÷ 3 = 每日 5 kWh</td></tr><tr><td>費用</td><td>（kWh × 單位電價）+（日數 × 每日固定收費）</td><td>睇下面完整例子</td></tr></tbody></table><p>電錶上面嗰個大數，唔係你今個月用咗幾多。佢係由裝錶開始一路累積到而家，好似架車嘅里數咁。兩次讀數之間嘅差距，先至有用。</p><h2>點樣抄錶先可以比較？</h2><ol><li>搵總輸入讀數（import），單位要係 <strong>kWh</strong>。智能電錶可能要撳掣先見到，Citizens Advice 有講<a href=\"https://www.citizensadvice.org.uk/consumer/energy/energy-supply/your-energy-meter/how-to-read-your-smart-electricity-meter/\">每款電錶要撳邊個掣</a>。搵「IMP」或者「import」字樣，直接睇電錶本身，唔好睇屋企嗰個細螢幕。</li><li>記低日期、時間同讀數。</li><li>三至七日之後，喺差唔多嘅時間再抄一次。</li><li>再過幾日抄第三次，咁就有兩段時間可以比較。</li></ol><p>如果你用日夜電價（例如 Economy 7），就會有兩個總數。要分開計：日數減日數，夜數減夜數。分唔到邊個打邊個？朝早睇一次，當日夜啲再睇一次，有郁過嗰個就係日數。屋企有太陽能板嘅話，用 import（由電網攞嘅電），唔好用 export（輸出嘅電）。</p><p>呢個方法只適用於電。煤氣錶計嘅係體積，要多一步換算。</p><h2>將呢段指令貼入 ChatGPT 或者其他 AI</h2><p>讀數自己打入去就得，唔使上載張單。電費單上面有你嘅姓名、地址同戶口號碼。真係想畀其中一頁佢睇，就先跟我哋嘅<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">遮蓋個人資料清單</a>做。</p><blockquote><p>Act as a careful calculator. These are electricity meter readings in kWh, all from the same meter, taken at 08:00.<br>Date, reading<br>2027-01-04, 12450<br>2027-01-07, 12465<br>2027-01-11, 12489<br>Unit rate: 32.69p per kWh. Standing charge: 54.77p per day.<br>For each pair of readings next to each other, show the days between them, the kWh used and the kWh per day. Then show the total cost for the whole period, with the working.<br>If a reading is missing or goes down, tell me. Don't guess. Don't tell me which appliance caused a change.</p></blockquote><p>意思係：叫 AI 做一個小心嘅計數機，逐段計日數、用電量同每日平均，再列出總費用同計法；讀數有漏或者變細就要講，唔准估，亦唔好亂估係邊件電器。用嘅時候換返你自己嘅讀數同電價，想佢用中文答就加一句 \"Reply in Traditional Chinese\"。</p><p>想直接附試算表嘅話，OpenAI 建議<a href=\"https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt\">第一行寫清楚標題，每行只放一項紀錄</a>。</p><h2>完整例子：答案應該係點？</h2><p>讀數係虛構，但電價係真：呢個係英格蘭、蘇格蘭同威爾斯由 2027 年 1 月 1 日至 3 月 31 日，<a href=\"https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027\">用標準浮動價計劃、直接扣賬客戶嘅平均價格上限</a>。</p><table><thead><tr><th>時段</th><th>日數</th><th>用咗幾多 kWh</th><th>每日 kWh</th></tr></thead><tbody><tr><td>1 月 4 日至 7 日</td><td>3</td><td>15</td><td>5</td></tr><tr><td>1 月 7 日至 11 日</td><td>4</td><td>24</td><td>6</td></tr><tr><td>成段時間</td><td>7</td><td>39</td><td>5.57</td></tr></tbody></table><ul><li>電費：39 × 32.69p = £12.75</li><li>固定收費：7 × 54.77p = £3.83</li><li>總數：£16.58，即係每日大約 £2.37</li></ul><p>睇吓表入面最後一行。平均數係 39 ÷ 7 = 5.57，唔係 5 同 6 中間嘅 5.5，因為第二段時間長啲。貪快最容易就係喺呢度計錯，所以第一樣就核對佢。</p><p>想用試算表？日期放 A2 至 A4，讀數放 B2 至 B4，整體每日用量就係 <code>=(B4-B2)/(A4-A2)</code>。想知點樣捉到錯嘅公式，睇<a href=\"/education/zh/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">用三行資料測試 AI 公式</a>。</p><h2>去邊度搵自己嘅電價？</h2><p>喺電費單或者供應商 App 搵「unit rate」（單位電價）同「standing charge」（每日固定收費）。你嗰個數多數同上面嘅平均數有出入，因為要睇你住邊區、點樣畀錢同用邊個計劃。如果你簽咗固定價計劃，就用計劃入面嘅價。價格上限每三個月調整一次，所以 2027 年 4 月 1 日起要睇返新價。</p><p>而家計電費唔使加 VAT（增值稅）。政府<a href=\"https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027\">由 2026 年 10 月 1 日至 2027 年 6 月 30 日取消咗電費嘅 VAT</a>，煤氣就仍然收 5%。</p><p>另外，唔好將每月直接扣賬嘅金額當做電費。好多直接扣賬每個月都係同一個數，可以多過或者少過你實際用咗嘅。</p><h2>試吓瞓覺測試：有乜嘢一直開住？</h2><p>呢招可以搵出全家瞓咗之後仲用緊幾多電。你個電錶要顯示到小數位先得。</p><ol class=\"checklist\"><li>臨瞓前抄一次錶</li><li>一起身就再抄一次，未煲水之前</li><li>用差距嘅 kWh 除返中間嘅鐘數</li></ol><p>例子（虛構）：8 個鐘入面電錶行咗 0.8 kWh，即係每個鐘 0.1 kWh，一日 2.4 kWh。一年就係 876 kWh，以 32.69p 計大約 £286。</p><p>入面有啲係雪櫃、冰格同路由器，本來就要開住。如果個數偏高，第二晚熄一樣嘢再量過。一次過熄三樣，你就唔知係邊樣有分別。</p>",
+      "faqs": [
+        {
+          "q": "我用電算唔算多？",
+          "a": "先同自己比：上個月同樣日數，或者舊年同一個月。用電暖氣、有電動車，或者成日有人喺屋企，用電都會多好多，所以鄰居嘅數字參考價值唔大。"
+        },
+        {
+          "q": "可唔可以影張電錶相畀 AI 睇？",
+          "a": "可以，但佢有機會睇錯一個數字，或者睇錯另一個畫面。自己打讀數，再對返個錶一次就最穩陣。"
+        },
+        {
+          "q": "點解第二次讀數細過第一次？",
+          "a": "多數係溝亂咗兩個畫面，例如日數同夜數，又或者換過電錶。核對日期同畫面，唔好照用個負數。"
+        },
+        {
+          "q": "AI 同試算表計出嚟嘅總數唔同，信邊個？",
+          "a": "用手計第一行，再計總數。我哋嘅總數對唔到點樣搵原因可以幫你搵出邊行有問題。",
+          "a_html": "用手計第一行，再計總數。我哋嘅<a href=\"/education/zh/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">總數對唔到點樣搵原因</a>可以幫你搵出邊行有問題。"
+        },
+        {
+          "q": "咁係咪證明到張電費單計錯？",
+          "a": "淨係咁未夠。先睇日期同電價係咪同張單一樣，再睇讀數旁邊有冇寫「estimated」（估計）。如果真係對唔上，將有日期嘅讀數寄畀供應商，叫佢哋解釋。"
+        },
+        {
+          "q": "我啱啱搬入嚟，係咪今日就開始抄？",
+          "a": "係。第一日就影低個電錶，因為嗰個讀數會分開你同上一手住客嘅單。睇埋搬屋點樣開煤氣電力戶口。",
+          "a_html": "係。第一日就影低個電錶，因為嗰個讀數會分開你同上一手住客嘅單。睇埋<a href=\"/education/zh/topics/settling-in-the-uk/energy-bill-moving-home/\">搬屋點樣開煤氣電力戶口</a>。"
+        },
+        {
+          "q": "北愛爾蘭用唔用得？",
+          "a": "計法用得，但呢度嘅電價唔啱用。上面嘅價格上限平均數只包英格蘭、蘇格蘭同威爾斯，所以請用你自己張單上面嘅電價。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "搬屋點開煤氣電力戶口？唔好幫上一手住客交費"
+        },
+        {
+          "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+          "label": "用 ChatGPT 搵出試算表總數對唔到嘅原因"
+        },
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "用 AI 寫試算表公式：先用三行實測"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        }
+      ]
+    }
+  }
+}

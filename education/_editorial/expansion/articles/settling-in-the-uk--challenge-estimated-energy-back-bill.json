@@ -1,0 +1,151 @@
+{
+  "id": "challenge-estimated-energy-back-bill",
+  "category": "settling-in-the-uk",
+  "slug": "challenge-estimated-energy-back-bill",
+  "intent": "Estimated energy bill too high? How to challenge it",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Work out what an estimated energy bill should have been, see which old usage you don't have to pay for, and copy a message to your supplier.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "challenge-estimated-ener-s1",
+      "title": "What to do if you get a back bill",
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/what-do-if-you-get-back-bill",
+      "authority": "Ofgem",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "challenge-estimated-ener-s2",
+      "title": "Utility Regulator's back billing decision welcomed by the Consumer Council",
+      "url": "https://www.uregni.gov.uk/news-centre/utility-regulators-back-billing-decision-welcomed-by-consumer-council",
+      "authority": "Utility Regulator",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "challenge-estimated-ener-s3",
+      "title": "Complain about your energy supplier or network operator",
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/complain-about-your-energy-supplier-or-network-operator",
+      "authority": "Ofgem",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "challenge-estimated-ener-s4",
+      "title": "Fairer, faster redress in the energy market: consultation response",
+      "url": "https://www.gov.uk/government/consultations/fairer-faster-redress-in-the-energy-market/outcome/fairer-faster-redress-in-the-energy-market-consultation-response-accessible-webpage",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Estimated energy bill too high? How to challenge it",
+      "description": "Work out what an estimated energy bill should have been, see which old usage you don't have to pay for, and copy a message to your supplier.",
+      "h1": "Estimated energy bill too high? How to challenge it",
+      "lead": "If your energy bill is based on an estimate, read your meter, send the reading to your supplier and ask for a corrected bill. If it's charging you for energy you used more than 12 months ago, you may not have to pay that part in England, Scotland or Wales. Northern Ireland has a 13-month rule.",
+      "body_html": "<h2>Which problem do you have?</h2><p>A big bill usually comes down to one of these. Find yours first, because the fix is different.</p><table><thead><tr><th>What you see on the bill</th><th>What's probably going on</th><th>What to do</th></tr></thead><tbody><tr><td>Closing reading marked \"estimated\"</td><td>The supplier guessed your usage</td><td>Send a real reading and ask for a new bill</td></tr><tr><td>Your real reading is higher than the estimate</td><td>You've been undercharged, and a catch-up bill may follow</td><td>Send the reading now, before the gap grows</td></tr><tr><td>Charges for energy used long ago</td><td>This is a back bill</td><td>Check the 12 or 13-month rule below</td></tr><tr><td>A balance carried over from old bills</td><td>Older debt you may have been billed for correctly</td><td>Ask for the original bills before you dispute it</td></tr><tr><td>A meter serial number that isn't yours</td><td>Wrong meter or a mixed-up account</td><td>Send a photo of your meter and its serial number</td></tr></tbody></table><p>Your Direct Debit isn't the price of what you used. You can pay £100 a month without missing one and still owe money if you used £120 worth.</p><h2>How to check an estimated bill yourself</h2><ol><li>Find the opening and closing readings, and see whether each is actual, estimated or given by you.</li><li>Read your meter today and take a photo showing the reading and the serial number. Use the meter itself rather than the small display indoors.</li><li>Compare the two. If the estimate is higher than today's real reading, it's too high.</li><li>Send your reading through the supplier's app or website, and save the confirmation.</li><li>Ask for a corrected bill, as well as any change to your monthly payment.</li></ol><h3>Example (fictional): an estimate that's £75 too high</h3><p>This 60-day electricity bill uses made-up prices of 25p per kWh and 50p a day, with VAT included.</p><table><thead><tr><th></th><th>Estimated bill</th><th>Real reading</th></tr></thead><tbody><tr><td>Opening reading</td><td>12000</td><td>12000</td></tr><tr><td>Closing reading</td><td>13000</td><td>12700</td></tr><tr><td>Electricity used</td><td>1,000 kWh</td><td>700 kWh</td></tr><tr><td>Energy at 25p</td><td>£250</td><td>£175</td></tr><tr><td>Standing charge, 60 days at 50p</td><td>£30</td><td>£30</td></tr><tr><td>Total</td><td>£280</td><td>£205</td></tr></tbody></table><p>The bill is £75 too high. To check your own, swap in the readings, rates and dates printed on it. If the price changed partway through, work out each period separately. Gas needs one more step: the meter measures volume, so use the kWh conversion shown on your bill.</p><h2>Do I have to pay for energy from over a year ago?</h2><p>In England, Scotland and Wales, <a href=\"https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/what-do-if-you-get-back-bill\">Ofgem's back-billing rules</a> say households don't have to pay for energy used more than 12 months ago if:</p><ul><li>you hadn't had an accurate bill for it before</li><li>you hadn't been told what you owed in a statement of account</li><li>your Direct Debit had been set too low to cover it</li></ul><p>You can lose that protection if you acted unreasonably. Ofgem's examples are blocking access to your meter, ignoring requests for payment and stealing energy. So don't go quiet, even if you're sure the bill is wrong.</p><p>The rule doesn't wipe out old bills that were right when you got them.</p><h3>Example (fictional): a 15-month catch-up bill</h3><p>Sam's supplier sends a first accurate bill on 1 December 2026. It covers 1 September 2025 to 30 November 2026, and it's £900. To keep the sums easy, say Sam used £60 of energy each month.</p><ul><li>Used more than 12 months before the bill: September, October and November 2025. 3 x £60 = £180.</li><li>Used in the last 12 months: 12 x £60 = £720.</li></ul><p>Sam asks the supplier to take off £180 and offers to discuss paying the £720. A real bill won't split so evenly, because you use more in winter. Ask the supplier to show the usage for each period.</p><h3>What about Northern Ireland?</h3><p>Suppliers there can only go back <a href=\"https://www.uregni.gov.uk/news-centre/utility-regulators-back-billing-decision-welcomed-by-consumer-council\">13 months where the supplier was at fault</a>, and that often means a meter wasn't read and an estimate was used. It doesn't apply if there was unlawful activity, such as meter tampering, or if the supplier made all reasonable efforts to get a reading and couldn't.</p><h2>What to send your energy supplier</h2><p>Use the contact details on an earlier bill or in the official app. If the \"bill\" came by text with a payment link, <a href=\"/education/topics/ai-and-tech/spot-scams/\">make sure it isn't a scam</a> first.</p><blockquote><p>Subject: Query about bill [number], account [number]</p><p>Hello, I think my bill dated [date] is wrong. It uses an estimated reading of [number]. My actual reading on [date] was [number], and my meter serial number is [number]. I've attached a photo.</p><p>Please send me a corrected bill showing the readings, rates and dates used. If any charges are for energy used more than 12 months before the bill, please tell me which ones and whether you've applied the back-billing rules.</p><p>Please log this as a complaint and send me the reference. I'm happy to agree a payment for the part I don't dispute while you look into it.</p></blockquote><p>In Northern Ireland, change \"12 months\" to \"13 months\".</p><p>Before you send it, check you've got:</p><ol class=\"checklist\"><li>the disputed bill and the three before it</li><li>a dated photo of the meter reading and serial number</li><li>a list of what you've paid</li><li>your complaint reference, once they reply</li></ol><h2>What if the supplier won't fix it?</h2><p>In England, Scotland and Wales, <a href=\"https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/complain-about-your-energy-supplier-or-network-operator\">your supplier has 8 weeks to resolve a complaint</a>. After that, you can take it to the Energy Ombudsman. You can go sooner if you get a \"deadlock\" letter saying they can't do any more. Count from the day you complained: a complaint made on 4 January 2027 reaches 8 weeks on 1 March 2027.</p><p>This wait is due to get shorter. The government has said it will <a href=\"https://www.gov.uk/government/consultations/fairer-faster-redress-in-the-energy-market/outcome/fairer-faster-redress-in-the-energy-market-consultation-response-accessible-webpage\">cut it to 6 weeks</a>, but as of December 2026 that hadn't started, so check the current limit when you complain.</p><p>For free help along the way, try Citizens Advice in England and Wales, or Energyadvice.scot in Scotland. In Northern Ireland, call the Consumer Council on 0800 121 6022.</p>",
+      "faqs": [
+        {
+          "q": "Can I have an estimated bill with a smart meter?",
+          "a": "Yes. If the meter stops sending readings, your supplier may estimate. Look at how the readings are labelled on the bill, and send your own if they say \"estimated\"."
+        },
+        {
+          "q": "Should I cancel my Direct Debit while I complain?",
+          "a": "It's safer not to just stop paying. Ignoring requests for payment is one of the things that can cost you back-billing protection. Tell the supplier which part you dispute and agree what you'll pay for now."
+        },
+        {
+          "q": "My supplier already took money for old usage. Can I get it back?",
+          "a": "If the back-billing rules covered it, ask for a refund. Ofgem says to contact your supplier straight away if you think they haven't followed the rules."
+        },
+        {
+          "q": "The high bill arrived just after I moved in. What should I check?",
+          "a": "Check that the opening reading matches the one you took on the day you got the keys. If it doesn't, you could be paying for the last person's energy. Our guide to gas and electricity when you move home shows what to send.",
+          "a_html": "Check that the opening reading matches the one you took on the day you got the keys. If it doesn't, you could be paying for the last person's energy. Our guide to <a href=\"/education/topics/settling-in-the-uk/energy-bill-moving-home/\">gas and electricity when you move home</a> shows what to send."
+        },
+        {
+          "q": "Does the 12-month rule cover water bills too?",
+          "a": "No, these are energy rules. For water, start with how to check a water meter reading and bill.",
+          "a_html": "No, these are energy rules. For water, start with <a href=\"/education/topics/settling-in-the-uk/water-bill-meter-moving-home/\">how to check a water meter reading and bill</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "Moving home: set up gas and electricity"
+        },
+        {
+          "path": "topics/settling-in-the-uk/water-bill-meter-moving-home/",
+          "label": "Water bill when you move home: meter readings and who pays"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國電費煤氣費估高咗？教你核對、追數同投訴",
+      "description": "收到估高咗嘅能源單，或者突然追收舊數？跟住計返應付幾多，睇清12個月追收規則，再抄英文訊息畀供應商更正帳單。",
+      "h1": "英國電費煤氣費估高咗？教你核對、追數同投訴",
+      "lead": "如果張能源單係用估算讀數計，就自己讀錶，將實際讀數交畀供應商，要求出過張更正單。如果佢追收你12個月之前用嘅電或者煤氣，喺英格蘭、蘇格蘭同威爾斯，嗰部分你可能唔使畀。北愛爾蘭就係13個月規則。",
+      "body_html": "<h2>你張單係邊種問題？</h2><p>突然收到貴單，通常係以下其中一種情況。先搵啱原因，因為處理方法唔同。</p><table><thead><tr><th>張單寫乜</th><th>可能發生咩事</th><th>點做</th></tr></thead><tbody><tr><td>期末讀數寫住 estimated（估算）</td><td>供應商估你用咗幾多</td><td>交實際讀數，要求出過張單</td></tr><tr><td>實際讀數高過估算</td><td>之前收少咗，之後可能會追收</td><td>而家就交讀數，唔好等差額越滾越大</td></tr><tr><td>收好耐以前嘅用量</td><td>呢種叫 back bill（追收帳單）</td><td>睇下面12或13個月規則</td></tr><tr><td>由舊單帶落嚟嘅結餘</td><td>可能係以前已經正確出過單嘅舊數</td><td>爭議之前，先問攞返當時嘅單</td></tr><tr><td>電錶編號唔係你屋企嗰個</td><td>可能跟錯錶或者撈亂咗戶口</td><td>影低自己個錶同編號，傳畀佢</td></tr></tbody></table><p>Direct Debit（自動轉帳）每個月過幾多，唔等於你用咗幾多。你可以每月準時畀£100，但如果實際用咗£120，一樣會欠數。</p><h2>點樣自己核對估算帳單？</h2><ol><li>搵期初同期末讀數，睇清楚每個係實際、估算，定係你自己報。</li><li>今日去讀錶，影張相，要影到讀數同錶身編號。要睇電錶或者煤氣錶本身，唔好淨係睇屋入面個小顯示屏。</li><li>兩個數比一比。如果估算數高過今日嘅實際讀數，就係估高咗。</li><li>用供應商嘅 app 或者網站交讀數，留低確認。</li><li>要求更正張單，唔好淨係叫佢改每月扣款。</li></ol><h3>例子（虛構）：估多咗£75</h3><p>呢張60日電費單用虛構價錢：每度電（kWh）25p，每日固定費50p，已包 VAT。</p><table><thead><tr><th></th><th>估算帳單</th><th>實際讀數</th></tr></thead><tbody><tr><td>期初讀數</td><td>12000</td><td>12000</td></tr><tr><td>期末讀數</td><td>13000</td><td>12700</td></tr><tr><td>用電量</td><td>1,000 kWh</td><td>700 kWh</td></tr><tr><td>電費（每度25p）</td><td>£250</td><td>£175</td></tr><tr><td>固定費（60日，每日50p）</td><td>£30</td><td>£30</td></tr><tr><td>總數</td><td>£280</td><td>£205</td></tr></tbody></table><p>即係收多咗£75。計自己張單嗰陣，換上單上面嘅讀數、價錢同日期就得。如果中途改過價，就要分段計。煤氣要多做一步：個錶量嘅係體積，要跟張單顯示嘅方法換算做 kWh。</p><h2>一年前用嘅電同煤氣，仲使唔使畀？</h2><p>喺英格蘭、蘇格蘭同威爾斯，<a href=\"https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/what-do-if-you-get-back-bill\">Ofgem 追收帳單規則</a>話，如果有以下情況，住戶唔使畀12個月之前用嘅能源：</p><ul><li>之前未收過嗰段用量嘅正確帳單</li><li>之前冇戶口結單話你知要畀幾多</li><li>之前 Direct Debit 定得太低，唔夠畀實際用量</li></ul><p>但如果你做法唔合理，就可能冇咗呢個保障。Ofgem 舉嘅例子包括唔畀人讀錶、唔理追數通知，同埋偷電偷煤氣。所以就算你好肯定張單錯，都唔好唔出聲。</p><p>如果舊單當時已經計啱，呢條規則唔會幫你一筆勾銷。</p><h3>例子（虛構）：一次過追15個月</h3><p>Sam 嘅供應商喺2026年12月1日先出第一張正確帳單，計2025年9月1日至2026年11月30日，總數£900。為咗易計，當佢每個月都用£60。</p><ul><li>出單前超過12個月嘅用量：2025年9月、10月同11月，3 x £60 = £180。</li><li>最近12個月嘅用量：12 x £60 = £720。</li></ul><p>Sam 要求供應商減走£180，再傾點樣畀嗰£720。真實帳單唔會咁平均，因為冬天通常用多啲，所以要叫供應商列明每段時間嘅用量。</p><h3>北愛爾蘭點計？</h3><p>當地供應商如果自己出錯，最多只可以<a href=\"https://www.uregni.gov.uk/news-centre/utility-regulators-back-billing-decision-welcomed-by-consumer-council\">追收13個月</a>，常見情況就係冇讀錶、用咗估算。但如果有違法行為，例如干擾電錶，或者供應商已經合理盡力都攞唔到讀數，就唔適用。</p><h2>點樣寫畀能源供應商？</h2><p>用舊單或者官方 app 嘅聯絡方法。如果張「單」係短訊傳嚟，仲附埋付款連結，就要先<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">睇下係咪詐騙</a>。</p><p>下面封英文信會指出估算讀數有錯，要求更正帳單、講清楚有冇跟追收規則，再正式登記投訴：</p><blockquote><p>Subject: Query about bill [number], account [number]</p><p>Hello, I think my bill dated [date] is wrong. It uses an estimated reading of [number]. My actual reading on [date] was [number], and my meter serial number is [number]. I've attached a photo.</p><p>Please send me a corrected bill showing the readings, rates and dates used. If any charges are for energy used more than 12 months before the bill, please tell me which ones and whether you've applied the back-billing rules.</p><p>Please log this as a complaint and send me the reference. I'm happy to agree a payment for the part I don't dispute while you look into it.</p></blockquote><p>喺北愛爾蘭，將「12 months」改做「13 months」。</p><p>寄出之前，睇下齊唔齊：</p><ol class=\"checklist\"><li>有爭議嗰張單，同之前三張單</li><li>有日期嘅相，影到讀數同錶身編號</li><li>已經畀過嘅款項清單</li><li>對方回覆之後，記低投訴編號</li></ol><h2>供應商唔肯改點算？</h2><p>喺英格蘭、蘇格蘭同威爾斯，<a href=\"https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/complain-about-your-energy-supplier-or-network-operator\">供應商有8個星期處理投訴</a>。過咗期都未搞掂，就可以搵 Energy Ombudsman（能源申訴專員）。如果供應商早啲發出 deadlock letter（僵局信），表示冇其他辦法，你就唔使等夠8個星期。由投訴嗰日開始計：2027年1月4日投訴，到2027年3月1日就夠8個星期。</p><p>呢段等候時間之後會縮短。政府話會<a href=\"https://www.gov.uk/government/consultations/fairer-faster-redress-in-the-energy-market/outcome/fairer-faster-redress-in-the-energy-market-consultation-response-accessible-webpage\">減到6個星期</a>，不過去到2026年12月仲未實施，投訴嗰陣要再查當時嘅限期。</p><p>中途想搵免費幫手，英格蘭同威爾斯可以搵 Citizens Advice，蘇格蘭搵 Energyadvice.scot。北愛爾蘭就打畀 Consumer Council：0800 121 6022。</p>",
+      "faqs": [
+        {
+          "q": "有智能電錶，都會收到估算單？",
+          "a": "會。如果個錶傳唔到讀數，供應商可能會用估算。睇下張單點樣標示讀數，見到 estimated 就自己交實際讀數。"
+        },
+        {
+          "q": "投訴期間，應唔應該取消 Direct Debit？",
+          "a": "唔好自己話停就停會穩陣啲。唔理追數通知，可能會令你冇咗追收保障。話畀供應商聽你爭議邊部分，再傾好而家先畀幾多。"
+        },
+        {
+          "q": "供應商已經扣咗舊用量嘅錢，攞唔攞得返？",
+          "a": "如果嗰筆數受追收規則保障，就要求退款。Ofgem 話，如果你覺得供應商冇跟規則，要即刻聯絡佢。"
+        },
+        {
+          "q": "啱啱搬入嚟就收到貴單，要睇乜？",
+          "a": "睇下期初讀數係咪同你攞鎖匙嗰日影低嘅一樣。如果唔同，你可能幫緊上一手住客畀錢。搬屋時點處理煤氣同電力嗰篇有講要交啲乜。",
+          "a_html": "睇下期初讀數係咪同你攞鎖匙嗰日影低嘅一樣。如果唔同，你可能幫緊上一手住客畀錢。<a href=\"/education/zh/topics/settling-in-the-uk/energy-bill-moving-home/\">搬屋時點處理煤氣同電力</a>嗰篇有講要交啲乜。"
+        },
+        {
+          "q": "12個月規則包唔包水費？",
+          "a": "唔包，呢啲係能源規則。水費就由點樣核對水錶讀數同水費單開始睇。",
+          "a_html": "唔包，呢啲係能源規則。水費就由<a href=\"/education/zh/topics/settling-in-the-uk/water-bill-meter-moving-home/\">點樣核對水錶讀數同水費單</a>開始睇。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "搬屋點開煤氣電力戶口？唔好幫上一手住客交費"
+        },
+        {
+          "path": "topics/settling-in-the-uk/water-bill-meter-moving-home/",
+          "label": "英國搬屋水費點計？水錶讀數、供應商同第一張單"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        }
+      ]
+    }
+  }
+}

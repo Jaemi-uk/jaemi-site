@@ -3,7 +3,7 @@ import re,json,html
 from urllib.parse import urlsplit,parse_qs
 from expansion import ROOT,frozen_registry
 baseline,plan=frozen_registry();urls=[a['url']for a in baseline['articles']]+[u for a in plan['articles']for u in a['urls']]
-assert len(urls)==310 and len(set(urls))==310
+assert len(urls)==len(set(urls))==plan['expected_article_pages']
 for url in urls:
  p=ROOT/(url.removeprefix('https://jaemispace.com/')+'index.html');s=p.read_text();zh='/zh/'in url;graph=[]
  for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
@@ -18,4 +18,4 @@ for url in urls:
   href=html.unescape(re.search(r'href="([^"]+)"',attrs)[1]);u=urlsplit(href);assert u.path==('/member/zh/'if zh else'/member/')and parse_qs(u.query)=={'next':[url],'return':[url]},p
   assert u.fragment in {'','login'};found.append(u.fragment)
  assert len(found)==4 and found.count('login')==2,p
-print('ARTICLE IDENTITY PASS: all310 Person/visible-author/publisher +1240 generic current-article membership links')
+print('ARTICLE IDENTITY PASS: all %d Person/visible-author/publisher +%d generic current-article membership links'%(len(urls),4*len(urls)))

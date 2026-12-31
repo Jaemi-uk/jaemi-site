@@ -1,0 +1,138 @@
+{
+  "id": "find-phone-downloads-and-save-documents",
+  "category": "ai-and-tech",
+  "slug": "find-phone-downloads-and-save-documents",
+  "intent": "Where are my downloads? Find PDFs on your phone",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Downloaded a PDF and now it's vanished? See where iPhone and Android save files, how to name them so you can find them, and how to attach the right one.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "find-phone-downloads-and-s1",
+      "title": "Where to find downloads on your iPhone or iPad",
+      "url": "https://support.apple.com/en-us/102440",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "find-phone-downloads-and-s2",
+      "title": "Find & delete files on Android",
+      "url": "https://support.google.com/android/answer/9110661",
+      "authority": "Android Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "find-phone-downloads-and-s3",
+      "title": "Search for a file",
+      "url": "https://support.google.com/files/answer/9765316",
+      "authority": "Files by Google Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Where are my downloads? Find PDFs on your phone",
+      "description": "Downloaded a PDF and now it's vanished? See where iPhone and Android save files, how to name them so you can find them, and how to attach the right one.",
+      "h1": "Where are my downloads? Find PDFs on your phone",
+      "lead": "On an iPhone or iPad, open the Files app and look in Downloads inside iCloud Drive. On Android, open the app called Files, My Files or File Manager and look in Downloads. If the PDF isn't there, go back to the email, website or app it came from, because you may have previewed it without saving it.",
+      "body_html": "<h2>Where do downloaded PDFs go?</h2><table><thead><tr><th>How you got the PDF</th><th>Look here first</th></tr></thead><tbody><tr><td>Safari on iPhone or iPad</td><td>Safari's downloads list, then Files &gt; Downloads</td></tr><tr><td>Another browser on iPhone or iPad</td><td>That browser's own downloads list, then Files</td></tr><tr><td>A browser on Android</td><td>Files or File Manager &gt; Downloads</td></tr><tr><td>An email attachment</td><td>The email itself: open it, then save it</td></tr><tr><td>WhatsApp or another chat app</td><td>The chat where it was sent</td></tr><tr><td>A bank, travel or school app</td><td>That app's documents section</td></tr></tbody></table><p>PDFs don't normally show up with your photos. If you found one in your photo gallery, it's probably a screenshot of the page.</p><h2>How to find a PDF on an iPhone or iPad</h2><ol><li>Open the Files app. If you can't see it, swipe down on the Home Screen and search for \"Files\".</li><li>Tap Browse, then iCloud Drive, then <a href=\"https://support.apple.com/en-us/102440\">the Downloads folder</a>.</li><li>Nothing there? Go back and look under On My iPhone (or On My iPad) too.</li><li>Still stuck? Use the search box in Files and type part of the name, such as \"statement\".</li><li>When you find it, open it to make sure it's the right one.</li></ol><p>Used Safari? There's a quicker way: tap <a href=\"https://support.apple.com/en-us/102440\">the Downloads button next to the search field</a>, then tap Downloads.</p><h2>How to find a PDF on Android</h2><ol><li>Open your file app. The name depends on who made the phone, so search your apps for \"files\".</li><li>Open Downloads.</li><li>Sort by date so the newest file is at the top.</li><li>Not there? Search for part of the name, or for \"pdf\".</li><li>Open the file to check it.</li></ol><p><a href=\"https://support.google.com/android/answer/9110661\">Android's help page on files</a> is the place to check if your menus look different. If you use the Files by Google app, it has <a href=\"https://support.google.com/files/answer/9765316\">its own search instructions</a>.</p><h2>Still can't find it? Work through this list</h2><ol class=\"checklist\"><li>Did the download finish? Try again on Wi-Fi.</li><li>Is the phone's storage full?</li><li>Were you only looking at a preview? Look for a Download or Save to Files button.</li><li>Did you save it to a different cloud account?</li><li>Was it on another device, such as a tablet or work laptop?</li></ol><p>If it's a bill or a statement, it's usually quickest to sign in to the company's website or app and download it again. Don't install a \"file recovery\" app for this. And if a PDF arrives that you weren't expecting, check who sent it before you open it. Our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scam texts and emails</a> shows you how.</p><h2>What should you call the file so you can find it again?</h2><p>\"Statement (1).pdf\" won't help you in six months. Use this pattern:</p><p><strong>Year-month-day, who it's from, what it is</strong></p><table><thead><tr><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Statement (1).pdf</td><td>2026-12-15 ExampleEnergy bill.pdf</td></tr><tr><td>scan0042.pdf</td><td>2026-09-01 tenancy agreement signed.pdf</td></tr><tr><td>document-final-NEW.pdf</td><td>2026-11-30 CV.pdf</td></tr></tbody></table><p>Putting the year first keeps files in date order when you sort by name. To rename a file, press and hold it, then look for Rename. You may need to open a menu first.</p><p>Keep account numbers, dates of birth and National Insurance numbers out of the name, because everyone you send it to will see it. Then move the file into a folder you'll recognise, such as Home, Work or School.</p><h2>How to attach the right PDF and not the old one</h2><p><strong>Example (fictional):</strong> Aisha needs to send an energy bill. Downloads has Statement.pdf, Statement (1).pdf and a screenshot. She opens both PDFs. They have the same date, but the second one says \"corrected bill\" at the top. She renames it \"2026-12-15 ExampleEnergy bill corrected.pdf\", attaches that one and keeps the original.</p><p>Before you press send:</p><ol class=\"checklist\"><li>Open the attachment from inside the email or upload page.</li><li>Check the name, the date and the last page.</li><li>Attach only the file they asked for.</li><li>Check the recipient's address.</li><li>Save the confirmation email or reference number.</li></ol><p>Here's a message you can copy:</p><blockquote><p>Hi, I've attached the corrected bill dated 15 December 2026 as a PDF. Please let me know if you need a different version.</p></blockquote><p>If the file has details they don't need, ask whether you can send a copy with those parts covered. Drawing a black box in a photo editor doesn't always remove what's underneath. Our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist for uploading letters</a> shows what to take out.</p><p>Is it a letter with several dates in it? Check <a href=\"/education/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">which deadline really applies to you</a> before you file it away.</p>",
+      "faqs": [
+        {
+          "q": "Why can't I see my PDF in Photos?",
+          "a": "Photos is for pictures and videos. A PDF is a document, so look in Files or in the app it came from."
+        },
+        {
+          "q": "Can I open my iCloud Drive files without internet?",
+          "a": "Not always. A file can appear in the list before it's fully saved on your phone. Open it while you're online, and check it again in aeroplane mode if you'll need it on a trip."
+        },
+        {
+          "q": "Does renaming a PDF change what's in it?",
+          "a": "No. Only the name changes. Anything private inside the document is still there."
+        },
+        {
+          "q": "Why does searching for a word inside the PDF find nothing?",
+          "a": "Your phone may only be searching file names. Try the company, the date or \"pdf\" instead. On some Android phones, the Files by Google app can also search the text inside PDFs."
+        },
+        {
+          "q": "Will my downloads move to my new phone?",
+          "a": "Don't assume they will. Copy important files somewhere you can open from another device, and check a few of them. Pictures need their own check, which our guide to backing up photos before you upgrade walks you through.",
+          "a_html": "Don't assume they will. Copy important files somewhere you can open from another device, and check a few of them. Pictures need their own check, which our guide to <a href=\"/education/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">backing up photos before you upgrade</a> walks you through."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        },
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "Find the deadline that really applies to you, with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "How to back up your photos before you upgrade your phone"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "手機下載咗 PDF 去咗邊？iPhone 同 Android 搵檔案方法",
+      "description": "下載咗 PDF 又搵唔返？睇清楚 iPhone 同 Android 將檔案放喺邊、點樣改個一搜就到嘅名，交文件嗰陣唔再夾錯附件。",
+      "h1": "手機下載咗 PDF 去咗邊？iPhone 同 Android 搵檔案方法",
+      "lead": "iPhone 或者 iPad 就開「檔案」（Files）App，入 iCloud Drive 嘅「下載項目」搵。Android 就開叫 Files、My Files 或者 File Manager 嘅 App，再入 Downloads。搵唔到就返去原本嘅電郵、網站或者 App，因為你可能只係睇過預覽，根本未儲存到。",
+      "body_html": "<h2>下載咗嘅 PDF 會去咗邊？</h2><table><thead><tr><th>你點樣攞到 PDF</th><th>先去邊度搵</th></tr></thead><tbody><tr><td>用 iPhone 或 iPad 嘅 Safari</td><td>Safari 嘅下載清單，再去 Files &gt; Downloads</td></tr><tr><td>用 iPhone 或 iPad 嘅其他瀏覽器</td><td>嗰個瀏覽器自己嘅下載清單，再去 Files</td></tr><tr><td>用 Android 瀏覽器</td><td>Files 或 File Manager &gt; Downloads</td></tr><tr><td>電郵附件</td><td>返去嗰封電郵，開附件再儲存</td></tr><tr><td>WhatsApp 或者其他通訊 App</td><td>對方傳檔案嗰個對話</td></tr><tr><td>銀行、旅行或者學校 App</td><td>嗰個 App 嘅文件部分</td></tr></tbody></table><p>PDF 通常唔會同相片放埋一齊。如果喺相簿見到，嗰張多數係截圖。</p><h2>iPhone 或 iPad 點樣搵返 PDF？</h2><ol><li>開 Files（檔案）App。見唔到就喺主畫面向下掃，搜尋「Files」或者「檔案」。</li><li>撳 Browse（瀏覽），入 iCloud Drive，再開 <a href=\"https://support.apple.com/en-us/102440\">Downloads（下載項目）資料夾</a>。</li><li>冇？返轉頭，On My iPhone（或 On My iPad）都要睇埋。</li><li>仲係搵唔到，就用 Files 嘅搜尋格打部分檔名，例如「statement」。</li><li>搵到之後開嚟睇，確認係啱嗰份。</li></ol><p>用 Safari 下載嘅話仲快：撳<a href=\"https://support.apple.com/en-us/102440\">搜尋欄旁邊嘅下載掣</a>，再撳 Downloads。</p><h2>Android 點樣搵返 PDF？</h2><ol><li>開檔案 App。每個牌子叫法唔同，可以喺 App 清單搜尋「files」。</li><li>開 Downloads（下載）。</li><li>按日期排列，最新嗰份放最上面。</li><li>冇？搜尋部分檔名，或者直接打「pdf」。</li><li>開份文件確認。</li></ol><p>你部機嘅選單唔同，可以睇 <a href=\"https://support.google.com/android/answer/9110661\">Android 檔案教學</a>。用 Files by Google 嘅話，佢有<a href=\"https://support.google.com/files/answer/9765316\">自己嘅搜尋教學</a>。</p><h2>仲係搵唔到？逐樣檢查</h2><ol class=\"checklist\"><li>下載完成咗未？連 Wi-Fi 再試一次。</li><li>手機儲存空間係咪滿咗？</li><li>係咪淨係睇緊預覽？搵下有冇 Download 或 Save to Files 掣。</li><li>係咪存咗去另一個雲端帳戶？</li><li>係咪用平板或者公司電腦下載？</li></ol><p>如果係賬單或者月結單，通常最快係登入嗰間公司嘅網站或者 App 再下載一次。唔好為咗咁樣去裝「檔案救援」App。無端端收到 PDF，就先查清楚邊個寄先好開，可以跟<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙短訊同電郵</a>。</p><h2>檔案改咩名，之後先搵得返？</h2><p>「Statement (1).pdf」過半年冇人記得係乜。可以用呢個格式：</p><p><strong>年-月-日、邊個寄嚟、係咩文件</strong></p><table><thead><tr><th>之前</th><th>之後</th></tr></thead><tbody><tr><td>Statement (1).pdf</td><td>2026-12-15 ExampleEnergy bill.pdf</td></tr><tr><td>scan0042.pdf</td><td>2026-09-01 tenancy agreement signed.pdf</td></tr><tr><td>document-final-NEW.pdf</td><td>2026-11-30 CV.pdf</td></tr></tbody></table><p>年份放最前，用檔名排列就會自動跟日期次序。想改名，就長按個檔案，再搵 Rename（重新命名），有啲手機要先開選單。</p><p>唔好將帳戶號碼、出生日期或者 National Insurance number（國民保險號碼）放入檔名，因為收件人一眼就見到。改完就放入易認嘅資料夾，例如 Home、Work、School。</p><h2>點樣夾啱附件，唔會交錯舊版？</h2><p><strong>例子（虛構）：</strong> Aisha 要交一份能源賬單。Downloads 入面有 Statement.pdf、Statement (1).pdf 同一張截圖。佢兩份 PDF 都打開，日期一樣，但第二份最頂寫住「corrected bill」（更正賬單）。佢將嗰份改名做「2026-12-15 ExampleEnergy bill corrected.pdf」，用佢做附件，原本嗰份照留。</p><p>撳寄出之前：</p><ol class=\"checklist\"><li>喺電郵或者上載頁面直接打開附件。</li><li>睇檔名、日期同最後一頁。</li><li>只夾對方要嗰份。</li><li>核對收件人地址。</li><li>留低確認電郵或者參考編號。</li></ol><p>以下英文可以直接抄，意思係已附上更正咗嘅賬單，如果要其他版本請通知：</p><blockquote><p>Hi, I've attached the corrected bill dated 15 December 2026 as a PDF. Please let me know if you need a different version.</p></blockquote><p>如果文件有對方唔需要嘅資料，先問佢接唔接受遮住部分內容。用修圖 App 畫個黑格，未必真係刪走下面啲字。要拎走啲乜，可以跟<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">上載信件之前嘅私隱清單</a>。</p><p>封信有幾個日期？收埋佢之前，先搵出<a href=\"/education/zh/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">真正適用你嘅限期</a>。</p>",
+      "faqs": [
+        {
+          "q": "點解喺「相片」見唔到 PDF？",
+          "a": "「相片」係放相同片。PDF 係文件，要去 Files 或者原本嘅 App 搵。"
+        },
+        {
+          "q": "冇上網開唔開到 iCloud Drive 嘅檔案？",
+          "a": "唔一定。清單見到個檔案，唔代表已經完整存咗入手機。有網嗰陣先開一次，去旅行要用就開飛行模式再試。"
+        },
+        {
+          "q": "改檔名會唔會改咗 PDF 內容？",
+          "a": "唔會，只係個名變咗。文件入面嘅私人資料仍然喺度。"
+        },
+        {
+          "q": "點解搜 PDF 入面嘅字會冇結果？",
+          "a": "你部機可能淨係搜檔名。試下打公司名、日期或者「pdf」。有啲 Android 手機嘅 Files by Google App 亦搜到 PDF 入面嘅字。"
+        },
+        {
+          "q": "換新手機，下載嘅檔案會唔會跟過去？",
+          "a": "唔好當一定會。重要文件要抄去另一部裝置都開到嘅地方，再抽幾份試開。相片就要另外檢查，可以跟換手機前備份相片嘅步驟。",
+          "a_html": "唔好當一定會。重要文件要抄去另一部裝置都開到嘅地方，再抽幾份試開。相片就要另外檢查，可以跟<a href=\"/education/zh/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">換手機前備份相片嘅步驟</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        },
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "用 ChatGPT 搵出真正適用你嘅限期"
+        },
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "換手機前點樣備份相片？iCloud 同 Google 相簿檢查步驟"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}

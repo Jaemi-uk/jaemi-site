@@ -1,0 +1,160 @@
+{
+  "id": "disability-vehicle-tax-exemption-reduction-uk",
+  "category": "driving",
+  "slug": "disability-vehicle-tax-exemption-reduction-uk",
+  "intent": "Disabled car tax: free or 50% off, how to claim",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Get PIP, ADP, DLA or a similar benefit? Check in one table whether your car tax is free or half price, then see what to send and where to apply.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "disability-vehicle-tax-e-s1",
+      "title": "Financial help if you're disabled: Vehicles and transport",
+      "url": "https://www.gov.uk/financial-help-disabled/vehicles-and-transport",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "disability-vehicle-tax-e-s2",
+      "title": "Get a vehicle tax exemption (disability)",
+      "url": "https://www.gov.uk/get-vehicle-tax-exemption-disability",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "disability-vehicle-tax-e-s3",
+      "title": "INS216: How to apply for free disabled tax",
+      "url": "https://assets.publishing.service.gov.uk/media/67eb99310678ace40a7f27be/ins216-how-to-apply-for-free-disabled-tax.pdf",
+      "authority": "DVLA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "disability-vehicle-tax-e-s4",
+      "title": "Vehicle tax rates",
+      "url": "https://www.gov.uk/vehicle-tax-rate-tables",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "disability-vehicle-tax-e-s5",
+      "title": "Vehicles exempt from vehicle tax",
+      "url": "https://www.gov.uk/vehicle-exempt-from-vehicle-tax",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Disabled car tax: free or 50% off, how to claim",
+      "description": "Get PIP, ADP, DLA or a similar benefit? Check in one table whether your car tax is free or half price, then see what to send and where to apply.",
+      "h1": "Disabled car tax: free or 50% off, how to claim",
+      "lead": "Your car tax is free if you get the higher or enhanced mobility rate of a benefit such as PIP, ADP or DLA. It's half price if you get the standard mobility rate of PIP or ADP. You have to claim either one, for one vehicle at a time. A Blue Badge alone doesn't count.",
+      "body_html": "<h2>Do I get free car tax or 50% off?</h2><p>Find your award letter and look for the word \"mobility\". The daily living part doesn't affect car tax. These are the <a href=\"https://www.gov.uk/financial-help-disabled/vehicles-and-transport\">GOV.UK rules</a> for the whole UK:</p><table><thead><tr><th>What your letter says</th><th>Your car tax</th></tr></thead><tbody><tr><td>PIP: enhanced rate mobility</td><td>Free</td></tr><tr><td>Adult Disability Payment (ADP): enhanced rate mobility</td><td>Free</td></tr><tr><td>DLA: higher rate mobility</td><td>Free</td></tr><tr><td>Child Disability Payment: higher rate mobility</td><td>Free</td></tr><tr><td>Scottish Adult Disability Living Allowance: higher rate mobility</td><td>Free</td></tr><tr><td>War Pensioners' Mobility Supplement</td><td>Free</td></tr><tr><td>Armed Forces Independence Payment</td><td>Free</td></tr><tr><td>PIP or ADP: standard rate mobility</td><td>50% off</td></tr><tr><td>DLA: lower rate mobility</td><td>No discount</td></tr><tr><td>Blue Badge but none of the above</td><td>No discount</td></tr></tbody></table><p>ADP, Child Disability Payment and Scottish Adult DLA are Scottish benefits. PIP covers England, Wales and Northern Ireland.</p><h2>Who can the car belong to, and who can drive it?</h2><p>The car must be registered to you or to a driver you've nominated. For free tax, it has to be used for your personal needs. Your nominated driver can't use it for their own trips.</p><ul><li><strong>Fine:</strong> your daughter drives you to the hospital, or collects your shopping and prescriptions.</li><li><strong>Not fine:</strong> she also uses it for her own commute.</li></ul><p>If someone else is the registered keeper, include a signed letter from them. It should say how they know you and what the car will be used for:</p><blockquote><p>I am the registered keeper of [REG]. I am [name]'s [sister/friend/carer]. The vehicle will be used for [name]'s needs, such as medical appointments, shopping and collecting prescriptions. Signed, [name], [date].</p></blockquote><h2>How do I claim free car tax?</h2><p>For a used car, you make the first claim <a href=\"https://www.gov.uk/get-vehicle-tax-exemption-disability\">at a Post Office that deals with vehicle tax</a>, not online. DVLA's <a href=\"https://assets.publishing.service.gov.uk/media/67eb99310678ace40a7f27be/ins216-how-to-apply-for-free-disabled-tax.pdf\">leaflet on free disabled tax</a> says what to bring:</p><ol><li>Get your certificate of entitlement from the office that pays your benefit, and write the car's registration number in the top right corner.</li><li>Bring the V5C (log book). If you've just bought the car, bring the green new keeper slip and a completed V62 form.</li><li>Bring proof of a valid MOT if the car needs one. If it's about to run out, sort out the <a href=\"/education/topics/driving/mot-renewal-failed-expired/\">MOT renewal</a> first.</li><li>If the car is registered in Northern Ireland, bring an insurance certificate or cover note that's valid on the day the tax starts. A download is fine, but a photocopy isn't.</li><li>Ask the Post Office to change the tax class to disabled, and keep the receipt.</li></ol><p>Lost your certificate? DVLA's leaflet lists these numbers for a new one:</p><table><thead><tr><th>Benefit</th><th>Phone</th></tr></thead><tbody><tr><td>PIP in Great Britain, or Armed Forces Independence Payment</td><td>0800 121 4433</td></tr><tr><td>DLA in Great Britain</td><td>0800 121 4600</td></tr><tr><td>ADP, Child Disability Payment or Scottish Adult DLA</td><td>0800 182 2222</td></tr><tr><td>PIP in Northern Ireland</td><td>0800 587 0932</td></tr><tr><td>DLA in Northern Ireland</td><td>0800 587 0912</td></tr></tbody></table><p>Buying a brand new car? Take the certificate to the dealer, who can set up the free tax when they register it.</p><p>If you've already paid for tax on that car, you automatically get a refund for any full months left. It goes to the address DVLA has for you, so check your V5C is up to date.</p><h2>How do I claim the 50% reduction?</h2><p>You do this <a href=\"https://www.gov.uk/financial-help-disabled/vehicles-and-transport\">by post</a>, not at the Post Office counter or online. Put these in the envelope:</p><ol class=\"checklist\"><li>A letter showing your mobility rate and dates: from DWP for PIP, or your decision letter from Social Security Scotland for ADP</li><li>The V5C, or if the car isn't in your name yet, the green new keeper slip and a V62 form</li><li>A V10 form (application for vehicle tax)</li><li>Proof of a valid MOT, if the car needs one</li><li>A cheque or payable order for half the full yearly rate, made out to \"DVLA, Swansea\"</li><li>An insurance certificate or cover note, if you live in Northern Ireland</li></ol><p>Send it to DVLA, Swansea, SA99 1BF. Take photos of everything and get proof of posting. Don't send your PIP assessment or medical records, because DVLA doesn't need them.</p><p>Look up your car's rate first, because it depends on when it was registered and how much CO2 it produces. Rates often change in April, so check again if you're claiming from April 2027.</p><p><strong>Example (fictional):</strong> Nora gets standard rate mobility. Her car was registered in 2019, so the <a href=\"https://www.gov.uk/vehicle-tax-rate-tables\">standard yearly rate</a> is £200 as of December 2026. She sends £200 ÷ 2 = £100. Her brother gets the enhanced rate and has his own car. He pays £0, but he goes to the Post Office instead.</p><h2>What happens when I renew or change my car?</h2><ul><li><strong>Renewing free tax:</strong> you still have to tax the car every year, even though it costs nothing. You can renew online or by phone. The exception in DVLA's leaflet is Armed Forces Independence Payment, where you go to a Post Office.</li><li><strong>Changing car:</strong> the exemption doesn't move by itself. You have to claim again at a Post Office each time, and DVLA's leaflet says you need a new certificate of entitlement for the new car. Our <a href=\"/education/topics/driving/buy-first-car-tax-insurance-v5c/\">guide to buying a car</a> covers the new keeper paperwork.</li><li><strong>Your benefit changes:</strong> if you drop to a lower rate or it stops, go to a Post Office to change the tax class and pay the right tax. If you've moved to the standard rate of PIP or ADP, claim the 50% reduction by post instead.</li><li><strong>Someone else takes over the car:</strong> if a disabled person no longer uses it, take the <a href=\"https://www.gov.uk/vehicle-exempt-from-vehicle-tax\">exemption</a> off and tax it in the normal class at a Post Office.</li></ul><p>Free tax doesn't cover insurance or the MOT. Tell your insurer who really drives the car, especially if you have a nominated driver. Our guide to <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">main and named drivers</a> explains how.</p>",
+      "faqs": [
+        {
+          "q": "Does a Blue Badge give you free car tax?",
+          "a": "No. A Blue Badge is for parking. Car tax depends on the mobility part of your benefit, so check your award letter."
+        },
+        {
+          "q": "Can I get free car tax on two cars?",
+          "a": "No. You can use it on one vehicle at a time. If you have two, you choose which one is exempt and pay the normal tax on the other."
+        },
+        {
+          "q": "Do I qualify if I don't drive?",
+          "a": "Yes. A nominated driver can be the registered keeper and drive for you, as long as the car is used for your needs."
+        },
+        {
+          "q": "Does standard rate PIP mobility give free car tax?",
+          "a": "No, it gives you 50% off. You need the enhanced mobility rate for free tax. The daily living rate makes no difference."
+        },
+        {
+          "q": "Do I get a refund if I've already paid?",
+          "a": "Yes, if you move to free tax. DVLA refunds any full months left on the current tax automatically. Part months don't count."
+        },
+        {
+          "q": "Can I claim for my child?",
+          "a": "Yes, if your child gets the higher mobility rate of DLA or Child Disability Payment. The car must be used for your child's needs."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "Buying a first car: tax, insurance and the V5C"
+        },
+        {
+          "path": "topics/driving/mot-renewal-failed-expired/",
+          "label": "MOT renewal, expiry and failure: what to do"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "Parking ticket or private parking charge? How to check and appeal"
+        }
+      ]
+    },
+    "zh": {
+      "title": "傷殘人士車稅：免費定半價？點樣申請",
+      "description": "有 PIP、ADP 或者 DLA？用一個表睇清楚你架車可以免車稅定係減半，要帶咩文件去 Post Office、點樣寄信申請，同埋換車之後點做。",
+      "h1": "傷殘人士車稅：免費定半價？點樣申請",
+      "lead": "如果你攞緊 PIP、ADP 或者 DLA 等津貼，而行動能力（mobility）部分係較高級別，車稅全免。PIP 或者 ADP 嘅 mobility 係 standard rate，就減一半。兩樣都要自己申請，同一時間只限一架車。淨係有 Blue Badge 就唔算。",
+      "body_html": "<h2>我係免車稅定係半價？</h2><p>攞返封津貼批核信出嚟，搵「mobility」呢個字。Daily living（日常生活）嗰部分同車稅冇關係。以下係全英國適用嘅 <a href=\"https://www.gov.uk/financial-help-disabled/vehicles-and-transport\">GOV.UK 規定</a>：</p><table><thead><tr><th>封信寫咩</th><th>車稅</th></tr></thead><tbody><tr><td>PIP：enhanced rate mobility</td><td>全免</td></tr><tr><td>Adult Disability Payment（ADP）：enhanced rate mobility</td><td>全免</td></tr><tr><td>DLA：higher rate mobility</td><td>全免</td></tr><tr><td>Child Disability Payment：higher rate mobility</td><td>全免</td></tr><tr><td>Scottish Adult Disability Living Allowance：higher rate mobility</td><td>全免</td></tr><tr><td>War Pensioners' Mobility Supplement</td><td>全免</td></tr><tr><td>Armed Forces Independence Payment</td><td>全免</td></tr><tr><td>PIP 或者 ADP：standard rate mobility</td><td>減 50%</td></tr><tr><td>DLA：lower rate mobility</td><td>冇減</td></tr><tr><td>有 Blue Badge，但以上都冇</td><td>冇減</td></tr></tbody></table><p>ADP、Child Disability Payment 同 Scottish Adult DLA 係蘇格蘭嘅津貼；PIP 就係英格蘭、威爾斯同北愛爾蘭嘅。</p><h2>架車要登記喺邊個名？邊個可以揸？</h2><p>架車要登記喺你名，或者你指定嘅司機（nominated driver）名下。如果係免車稅，架車一定要用嚟照顧你嘅個人需要，指定司機唔可以攞嚟做自己嘢。</p><ul><li><strong>得：</strong> 個女車你去醫院，或者幫你買餸、攞藥。</li><li><strong>唔得：</strong> 佢平時仲揸嚟返工。</li></ul><p>如果登記保管人係其他人，就要附上對方簽名嘅信，寫明同你咩關係、架車用嚟做咩。可以用呢段英文：</p><blockquote><p>I am the registered keeper of [REG]. I am [name]'s [sister/friend/carer]. The vehicle will be used for [name]'s needs, such as medical appointments, shopping and collecting prescriptions. Signed, [name], [date].</p></blockquote><h2>點樣申請免車稅？</h2><p>二手車第一次申請，要親身去<a href=\"https://www.gov.uk/get-vehicle-tax-exemption-disability\">有做車稅嘅 Post Office</a>，唔可以上網搞。DVLA 嘅<a href=\"https://assets.publishing.service.gov.uk/media/67eb99310678ace40a7f27be/ins216-how-to-apply-for-free-disabled-tax.pdf\">免車稅單張</a>列明要帶咩：</p><ol><li>向發津貼畀你嘅部門攞 certificate of entitlement（資格證明書），喺右上角寫低車牌號碼。</li><li>帶 V5C（車輛登記文件）。啱啱買車嘅，就帶綠色 new keeper slip 同填好嘅 V62 表格。</li><li>架車需要 MOT 嘅話，帶有效證明。就快到期就先搞掂 <a href=\"/education/zh/topics/driving/mot-renewal-failed-expired/\">MOT 續期</a>。</li><li>架車喺北愛爾蘭登記，要帶車稅生效當日有效嘅保險證明或者 cover note，下載版本得，影印本就唔收。</li><li>叫 Post Office 將車稅類別改做 disabled，收據要留低。</li></ol><p>唔見咗資格證明書？DVLA 單張列出以下補領電話：</p><table><thead><tr><th>津貼</th><th>電話</th></tr></thead><tbody><tr><td>英格蘭、威爾斯、蘇格蘭嘅 PIP，或者 Armed Forces Independence Payment</td><td>0800 121 4433</td></tr><tr><td>英格蘭、威爾斯、蘇格蘭嘅 DLA</td><td>0800 121 4600</td></tr><tr><td>ADP、Child Disability Payment 或者 Scottish Adult DLA</td><td>0800 182 2222</td></tr><tr><td>北愛爾蘭 PIP</td><td>0800 587 0932</td></tr><tr><td>北愛爾蘭 DLA</td><td>0800 587 0912</td></tr></tbody></table><p>買全新車？將資格證明書交畀車行，佢哋登記新車嗰陣可以順便辦免車稅。</p><p>如果架車已經交咗車稅，剩低嘅完整月份會自動退返錢，寄去 DVLA 紀錄嘅地址，所以睇吓 V5C 嘅地址有冇更新。</p><h2>點樣申請減半？</h2><p>減半係<a href=\"https://www.gov.uk/financial-help-disabled/vehicles-and-transport\">用郵寄申請</a>，唔係去 Post Office 櫃位，亦唔係上網。信封入面要有：</p><ol class=\"checklist\"><li>寫明 mobility 級別同日期嘅信：PIP 用 DWP 發嘅信，ADP 用 Social Security Scotland 嘅決定信</li><li>V5C；架車仲未轉你名，就放綠色 new keeper slip 同 V62 表格</li><li>V10 表格（車稅申請表）</li><li>有效 MOT 證明（架車需要先要）</li><li>全年車稅一半嘅支票或者 payable order，抬頭寫 \"DVLA, Swansea\"</li><li>住喺北愛爾蘭嘅，加保險證明或者 cover note</li></ol><p>寄去 DVLA, Swansea, SA99 1BF。寄之前影低晒所有嘢，再攞寄件證明。唔使寄 PIP 評估報告或者病歷，DVLA 用唔著。</p><p>寄之前先查自己架車嘅稅額，因為要睇登記日期同二氧化碳排放量。稅額好多時四月會改，如果你係 2027 年 4 月或之後申請，記得再查一次。</p><p><strong>例子（虛構）：</strong> Nora 攞 standard rate mobility，佢架車 2019 年登記，以 2026 年 12 月計，<a href=\"https://www.gov.uk/vehicle-tax-rate-tables\">標準全年車稅</a>係 £200，所以寄 £200 ÷ 2 = £100。佢細佬攞 enhanced rate，有自己架車，車稅係 £0，不過佢要去 Post Office 辦。</p><h2>續期或者換車點做？</h2><ul><li><strong>免車稅續期：</strong> 雖然唔使錢，每年都一樣要辦車稅，可以上網或者打電話。按 DVLA 單張，攞 Armed Forces Independence Payment 嘅就例外，要去 Post Office。</li><li><strong>換車：</strong> 優惠唔會自動跟過去，每次換車都要去 Post Office 再申請，而且 DVLA 單張講明，新車要用一張新嘅資格證明書。新車主文件點搞，睇<a href=\"/education/zh/topics/driving/buy-first-car-tax-insurance-v5c/\">買車指南</a>。</li><li><strong>津貼有變：</strong> 級別低咗或者停咗，就要去 Post Office 改車稅類別，交返正確車稅。如果變成 PIP 或者 ADP 嘅 standard rate，就改為郵寄申請減半。</li><li><strong>架車轉咗畀其他人用：</strong> 傷殘人士唔再用架車，就要去 Post Office 取消<a href=\"https://www.gov.uk/vehicle-exempt-from-vehicle-tax\">豁免</a>，改返做普通車稅類別。</li></ul><p>免車稅唔包保險同 MOT。平時真正揸車嘅係邊個，要老實話畀保險公司知，有指定司機就更加要講。點樣分，睇<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">主駕駛同附加司機</a>。</p>",
+      "faqs": [
+        {
+          "q": "有 Blue Badge 係咪免車稅？",
+          "a": "唔係。Blue Badge 係用嚟泊車。車稅要睇你津貼嘅 mobility 部分，查返封批核信。"
+        },
+        {
+          "q": "可唔可以兩架車都免車稅？",
+          "a": "唔可以，同一時間只限一架。如果有兩架，就揀一架豁免，另一架照交。"
+        },
+        {
+          "q": "我唔揸車，申唔申請到？",
+          "a": "可以。指定司機可以做登記保管人，幫你揸車，但架車一定要用嚟照顧你嘅需要。"
+        },
+        {
+          "q": "PIP standard rate mobility 係咪免車稅？",
+          "a": "唔係，係減 50%。要 enhanced rate mobility 先全免。Daily living 係咩級別都唔影響。"
+        },
+        {
+          "q": "已經交咗車稅，有冇得退？",
+          "a": "轉做免車稅就有。DVLA 會自動退返剩低嘅完整月份，未夠一個月嘅日子就唔計。"
+        },
+        {
+          "q": "可唔可以幫小朋友申請？",
+          "a": "可以。小朋友要攞緊 DLA 或者 Child Disability Payment 嘅 higher rate mobility，而且架車要用嚟照顧佢嘅需要。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/buy-first-car-tax-insurance-v5c/",
+          "label": "第一次買二手車：過戶、車稅、保險點做"
+        },
+        {
+          "path": "topics/driving/mot-renewal-failed-expired/",
+          "label": "MOT 幾時驗車？過期、肥佬同重驗點處理"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "收到泊車告票：市政府罰款定私人收費？"
+        }
+      ]
+    }
+  }
+}

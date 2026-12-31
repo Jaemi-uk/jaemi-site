@@ -1,0 +1,235 @@
+{
+  "id": "motorcycle-cbt-first-training-day-uk",
+  "category": "driving",
+  "slug": "motorcycle-cbt-first-training-day-uk",
+  "intent": "Motorcycle CBT: what to bring, wear and expect",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Get ready for your CBT day: what to wear, how to compare school prices, what you can ride afterwards and why the cheapest quote can cost more.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "motorcycle-cbt-first-tra-s1",
+      "title": "CBT motorcycle and moped training",
+      "url": "https://www.gov.uk/motorcycle-cbt",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s2",
+      "title": "CBT: What to take to your course",
+      "url": "https://www.gov.uk/motorcycle-cbt/what-to-take",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s3",
+      "title": "The Highway Code: Annex 2. Motorcycle licence requirements",
+      "url": "https://www.gov.uk/guidance/the-highway-code/annex-2-motorcycle-licence-requirements",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s4",
+      "title": "The Highway Code: Motorways (253 to 273)",
+      "url": "https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s5",
+      "title": "CBT: If you have a car driving licence",
+      "url": "https://www.gov.uk/motorcycle-cbt/car-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s6",
+      "title": "CBT: Book your CBT course",
+      "url": "https://www.gov.uk/motorcycle-cbt/book-cbt-course",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s7",
+      "title": "Find a motorcycle or moped CBT course",
+      "url": "https://www.gov.uk/find-motorcycle-training",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s8",
+      "title": "CBT: Preparing for your CBT course",
+      "url": "https://www.gov.uk/motorcycle-cbt/prepare-cbt-course",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s9",
+      "title": "CBT: How the training works",
+      "url": "https://www.gov.uk/motorcycle-cbt/how-training-works",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s10",
+      "title": "About Compulsory Basic Training (CBT)",
+      "url": "https://www.nidirect.gov.uk/articles/about-compulsory-basic-training-cbt",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s11",
+      "title": "Motorcycle licence requirements",
+      "url": "https://www.nidirect.gov.uk/articles/motorcycle-licence-requirements",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s12",
+      "title": "Motorways (253 to 273)",
+      "url": "https://www.nidirect.gov.uk/articles/motorways-253-273",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s13",
+      "title": "Riding a motorcycle, moped or motor tricycle: bike categories, ages and licence requirements",
+      "url": "https://www.gov.uk/ride-motorcycle-moped/bike-categories-ages-and-licence-requirements",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "motorcycle-cbt-first-tra-s14",
+      "title": "Improving moped and motorcycle training, testing and licensing",
+      "url": "https://www.gov.uk/government/consultations/improving-moped-and-motorcycle-training-testing-and-licensing",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Motorcycle CBT: what to bring, wear and expect",
+      "description": "Get ready for your CBT day: what to wear, how to compare school prices, what you can ride afterwards and why the cheapest quote can cost more.",
+      "h1": "Motorcycle CBT: what to bring, wear and expect",
+      "lead": "CBT (compulsory basic training) is the course most new riders need before they ride a moped or motorcycle on the road alone. Bring your UK driving licence, wear sturdy boots, gloves, a jacket and heavy trousers, and know your Highway Code. There's no pass or fail, but you may need extra training before you get the certificate.",
+      "body_html": "<h2>What can I ride after CBT?</h2><p>It depends on your age and what your provisional licence covers. In England, Scotland and Wales, <a href=\"https://www.gov.uk/motorcycle-cbt\">CBT lets you ride</a>:</p><table><thead><tr><th>Your age</th><th>What you can ride alone, with L plates</th></tr></thead><tbody><tr><td>16</td><td>A moped</td></tr><tr><td>17 or over</td><td>A moped, or a motorcycle up to 125cc and 11kW</td></tr></tbody></table><p>Look at the power as well as the engine size. \"125cc\" in an advert doesn't tell you whether the bike is within 11kW, so check the V5C or the maker's spec first. In Wales you can use D plates instead of L plates.</p><p>You then have two years to pass your full moped or motorcycle test. If you don't, you must take CBT again or stop riding. Riding without a valid certificate can bring <a href=\"https://www.gov.uk/motorcycle-cbt/what-to-take\">a fine of up to £1,000 and up to 6 points</a>.</p><p>Even with the certificate, you're still a learner. You <a href=\"https://www.gov.uk/guidance/the-highway-code/annex-2-motorcycle-licence-requirements\">can't carry a passenger</a> or, in England, Scotland and Wales, <a href=\"https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273\">use a motorway</a> on a provisional motorcycle licence.</p><h2>Does a car licence let me skip CBT?</h2><p>Only for a moped, and only if you passed your car test long enough ago. These are the <a href=\"https://www.gov.uk/motorcycle-cbt/car-driving-licence\">Great Britain rules</a>:</p><ul><li><strong>Car test passed before 1 February 2001:</strong> you can ride a moped up to 50cc without CBT or L plates. You need CBT for anything bigger.</li><li><strong>Car test passed on or after 1 February 2001:</strong> take CBT and you get full moped entitlement for as long as your car licence lasts. It also works the other way round if you pass the car test within two years of your CBT.</li></ul><p>Neither route covers a 125cc bike beyond the usual two years. Not sure what your licence shows? You can <a href=\"/education/topics/driving/check-driving-licence-share-code/\">look up your entitlements online</a> before you book.</p><h2>How much does CBT cost, and how do I compare schools?</h2><p>There's no fixed fee. <a href=\"https://www.gov.uk/motorcycle-cbt/book-cbt-course\">Each school sets its own price</a>, and it changes with the area and whether you use your own bike. Find approved schools with the <a href=\"https://www.gov.uk/find-motorcycle-training\">official course finder</a>, then compare the full bill, not the headline.</p><p><strong>Example (fictional):</strong> Maya has never ridden before, so she allows for one extra session.</p><table><thead><tr><th>Cost</th><th>School A</th><th>School B</th></tr></thead><tbody><tr><td>Course with bike hire</td><td>£185</td><td>£210</td></tr><tr><td>Helmet</td><td>Included</td><td>Included</td></tr><tr><td>Jacket and glove hire</td><td>£15</td><td>Included</td></tr><tr><td>One extra session</td><td>£90</td><td>£60</td></tr><tr><td><strong>Total if she needs it</strong></td><td><strong>£290</strong></td><td><strong>£270</strong></td></tr></tbody></table><p>School A looks £25 cheaper, but it costs £20 more if she needs a second session. The same trick works when you <a href=\"/education/topics/driving/compare-driving-lesson-quotes/\">compare car driving lesson quotes</a>.</p><p>Here's a message you can send:</p><blockquote><p>Hi, I'm a complete beginner and I'd like to book a CBT on an automatic / a manual (geared) bike. Does the price include the bike, insurance, helmet, jacket and gloves? What do you charge if I need more training, and what happens if the weather is bad? Thanks.</p></blockquote><h2>What should I bring and wear?</h2><p>The school can stop the course and <a href=\"https://www.gov.uk/motorcycle-cbt/what-to-take\">charge you again</a> if your clothes aren't suitable. Trainers and thin jeans are a risky choice. Tick these off the night before:</p><ol class=\"checklist\"><li>UK driving licence, plus anything else the school asked for</li><li>A helmet that meets British safety standards, or confirmation that the school lends one in your size (Sikhs wearing a turban are exempt)</li><li>Motorcycle boots, or sturdy footwear that supports and protects your ankles</li><li>Textile or leather motorcycle trousers, or heavy denim ones</li><li>A motorcycle jacket, or a heavy denim jacket with several layers underneath</li><li>Motorcycle gloves</li><li>A lift or public transport there and back</li></ol><p>Don't ride your own bike to the course unless you already hold a valid CBT certificate.</p><p>Spend an evening on the Highway Code too. Your trainer <a href=\"https://www.gov.uk/motorcycle-cbt/prepare-cbt-course\">can stop the course</a> if you don't know the rules and signs well enough to ride safely, and you may have to pay again.</p><h2>What happens on the day?</h2><p>The <a href=\"https://www.gov.uk/motorcycle-cbt/how-training-works\">course has five parts</a>, and you only move on when the trainer is happy with the last one:</p><ol><li>An introduction and an eyesight check</li><li>On-site training: the controls and how the bike works</li><li>On-site riding: moving off, stopping and turning</li><li>On-road training: a talk about traffic, hazards and road position</li><li>On-road riding with the trainer, for at least two hours</li></ol><p>It usually takes a full day and can take longer, so keep your evening free. On the road, one trainer can have up to two learners.</p><p>When you've finished everything, you get a certificate called a DL196. If you need another session, that isn't a fail. It's better to find a wobble with a trainer behind you than alone in traffic.</p><h2>What's different in Northern Ireland?</h2><p>You train with a registered Approved Motorcycle Instructor, and the on-road part lasts <a href=\"https://www.nidirect.gov.uk/articles/about-compulsory-basic-training-cbt\">at least four hours</a>, so ask whether it's split over two days. The certificate also lasts two years. If you passed your car test before 21 February 2011 you <a href=\"https://www.nidirect.gov.uk/articles/motorcycle-licence-requirements\">can ride a moped without L plates</a>, though CBT is still recommended. If you passed after that, you need CBT.</p><p>The motorway rule is different too. A learner rider <a href=\"https://www.nidirect.gov.uk/articles/motorways-253-273\">can use a motorway</a> there, but only with an approved motorcycle instructor who's in radio contact. To check that an instructor or course is approved, contact the Driver &amp; Vehicle Agency (DVA), because the GOV.UK finder doesn't cover Northern Ireland.</p><h2>What should I do after CBT?</h2><ol><li>Put the certificate's expiry date in your phone, with a reminder six months earlier.</li><li>Get insured before you ride. Tell the insurer you hold a CBT certificate, and say if you'll commute or deliver food, because a basic policy may not cover it. Our guide to <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">excess and no-claims discounts</a> explains the terms you'll see.</li><li>Pick your <a href=\"https://www.gov.uk/ride-motorcycle-moped/bike-categories-ages-and-licence-requirements\">full licence category</a>. A1 starts at 17, A2 at 19, and an unrestricted A licence at 24, or at 21 if you've held A2 for two years.</li><li>Book the motorcycle theory test, then the practical tests. Our <a href=\"/education/topics/driving/theory-test/\">theory test guide</a> shows how to prepare.</li></ol><p>The rules may change. A government consultation on training and licensing in England, Scotland and Wales <a href=\"https://www.gov.uk/government/consultations/improving-moped-and-motorcycle-training-testing-and-licensing\">closed on 11 May 2026</a>, and no result had been published by mid-December 2026.</p>",
+      "faqs": [
+        {
+          "q": "Can you fail a CBT?",
+          "a": "No, there's no pass or fail. The trainer signs you off once you can do each part safely. If you can't yet, you'll need more training, so ask about the price of an extra session before you book."
+        },
+        {
+          "q": "Do I need to pass a theory test before CBT?",
+          "a": "No. As of December 2026 you can take CBT first. You do need to pass the motorcycle theory test before the practical tests for a full licence."
+        },
+        {
+          "q": "How long does a CBT certificate last?",
+          "a": "Two years. If you haven't passed your full test by then, take CBT again or stop riding."
+        },
+        {
+          "q": "Can I ride a 125cc on a car licence?",
+          "a": "Not on the car licence alone. You need CBT, and in Great Britain even drivers who passed before February 2001 need it for anything bigger than a 50cc moped."
+        },
+        {
+          "q": "Can I use my own bike for the CBT?",
+          "a": "Schools can charge a different price if you bring your own, so it may be possible. Ask first, and work out how to get it there, because you can't ride it to the course without a valid certificate."
+        },
+        {
+          "q": "Should I learn on an automatic or a manual?",
+          "a": "An automatic scooter is simpler because there's no clutch or gears to manage. If the bike you want to buy has gears, train on one with gears so the skills carry over."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/theory-test/",
+          "label": "The UK driving theory test, explained"
+        },
+        {
+          "path": "topics/driving/compare-driving-lesson-quotes/",
+          "label": "Driving lesson prices: how to compare instructors before you pay"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        },
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "DVLA check code: check and share your licence"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國電單車 CBT：要帶咩、著咩、點樣上堂",
+      "description": "第一次上 CBT 前要睇：著咩先唔會畀人叫停、點樣比較學校收費、上完可以揸邊款車，仲有報平咗反而貴咗嘅例子同報名清單。",
+      "h1": "英國電單車 CBT：要帶咩、著咩、點樣上堂",
+      "lead": "CBT（Compulsory Basic Training，強制基本訓練）係大部分電單車新手獨自上路之前要上嘅課程。當日要帶英國車牌，著護到腳踝嘅硬淨鞋、手套、外套同厚褲，仲要熟 Highway Code。CBT 冇分合格唔合格，但未夠安全就可能要加堂先攞到證書。",
+      "body_html": "<h2>上完 CBT 可以揸咩車？</h2><p>睇你幾多歲，同埋你張學牌（provisional licence）包咩類別。喺英格蘭、蘇格蘭同威爾斯，<a href=\"https://www.gov.uk/motorcycle-cbt\">CBT 之後可以揸</a>：</p><table><thead><tr><th>年齡</th><th>掛 L 牌獨自可以揸嘅車</th></tr></thead><tbody><tr><td>16 歲</td><td>綿羊仔（moped）</td></tr><tr><td>17 歲或以上</td><td>綿羊仔，或者唔超過 125cc 同 11kW 嘅電單車</td></tr></tbody></table><p>唔好淨係睇 cc，功率都要睇。廣告寫「125cc」唔代表功率喺 11kW 之內，買之前查清楚 V5C 或者廠方規格。喺威爾斯可以用 D 牌代替 L 牌。</p><p>跟住你有兩年時間考到正式綿羊仔牌或者電單車牌。考唔到，就要再上 CBT，或者停揸。冇有效證書照揸，最高可以<a href=\"https://www.gov.uk/motorcycle-cbt/what-to-take\">罰 £1,000 同扣 6 分</a>。</p><p>有咗證書，你都仲係學員。攞住電單車學牌，唔可以<a href=\"https://www.gov.uk/guidance/the-highway-code/annex-2-motorcycle-licence-requirements\">載人</a>，喺英格蘭、蘇格蘭同威爾斯亦唔可以<a href=\"https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273\">上高速公路</a>。</p><h2>有私家車牌，係咪唔使上 CBT？</h2><p>只限綿羊仔，而且要睇你幾時考到車牌。以下係<a href=\"https://www.gov.uk/motorcycle-cbt/car-driving-licence\">英格蘭、蘇格蘭同威爾斯嘅規定</a>：</p><ul><li><strong>2001 年 2 月 1 日之前考到車牌：</strong> 可以直接揸 50cc 或以下嘅綿羊仔，唔使 CBT，唔使掛 L 牌。再大嘅車就要上 CBT。</li><li><strong>2001 年 2 月 1 日或之後考到車牌：</strong> 上完 CBT 就有正式綿羊仔資格，車牌有效幾耐就用得幾耐。倒轉都得：先上 CBT，兩年內考到車牌。</li></ul><p>兩種情況都唔會令你可以長期揸 125cc，CBT 照樣得兩年。唔肯定自己張牌包咩？報名之前可以<a href=\"/education/zh/topics/driving/check-driving-licence-share-code/\">上網查車牌資格</a>。</p><h2>CBT 幾錢？點樣比較學校？</h2><p>冇統一收費。<a href=\"https://www.gov.uk/motorcycle-cbt/book-cbt-course\">價錢由學校自己定</a>，地區同你用唔用自己架車都有影響。先用<a href=\"https://www.gov.uk/find-motorcycle-training\">官方課程搜尋</a>搵認可學校，再比較埋晒單嘅總數，唔好淨係睇標價。</p><p><strong>例子（虛構）：</strong> Maya 從來未揸過電單車，所以預咗可能要加一堂。</p><table><thead><tr><th>費用</th><th>A 校</th><th>B 校</th></tr></thead><tbody><tr><td>課程連租車</td><td>£185</td><td>£210</td></tr><tr><td>頭盔</td><td>已包</td><td>已包</td></tr><tr><td>租外套同手套</td><td>£15</td><td>已包</td></tr><tr><td>加一堂</td><td>£90</td><td>£60</td></tr><tr><td><strong>要加堂嘅總數</strong></td><td><strong>£290</strong></td><td><strong>£270</strong></td></tr></tbody></table><p>A 校睇落平 £25，但一要加堂，反而貴 £20。<a href=\"/education/zh/topics/driving/compare-driving-lesson-quotes/\">比較學車報價</a>都係用同一招。</p><p>可以直接 send 呢段英文，問清楚包咩、加堂幾錢、天氣差點算：</p><blockquote><p>Hi, I'm a complete beginner and I'd like to book a CBT on an automatic / a manual (geared) bike. Does the price include the bike, insurance, helmet, jacket and gloves? What do you charge if I need more training, and what happens if the weather is bad? Thanks.</p></blockquote><h2>當日要帶咩、著咩？</h2><p>著得唔啱，學校可以叫停，<a href=\"https://www.gov.uk/motorcycle-cbt/what-to-take\">重新上堂要再收錢</a>。著波鞋同薄牛仔褲好博。前一晚逐樣剔：</p><ol class=\"checklist\"><li>英國車牌，同學校叫你帶嘅其他嘢</li><li>符合英國安全標準嘅頭盔，或者確認學校有你個碼借（戴頭巾嘅錫克教徒獲豁免）</li><li>電單車靴，或者托到又護到腳踝嘅硬淨鞋</li><li>電單車專用布褲或者皮褲，或者厚牛仔褲</li><li>電單車外套，或者厚牛仔褸入面著多幾層</li><li>電單車手套</li><li>安排好點樣去同點樣走：搵人車或者搭車</li></ol><p>除非你手上已經有有效 CBT 證書，否則唔好自己揸電單車去上堂。</p><p>仲要留一晚溫 Highway Code。你唔夠熟規則同路牌，教練覺得唔安全，<a href=\"https://www.gov.uk/motorcycle-cbt/prepare-cbt-course\">可以停你堂</a>，你可能要再畀錢。</p><h2>上堂當日會做咩？</h2><p><a href=\"https://www.gov.uk/motorcycle-cbt/how-training-works\">課程分五部分</a>，教練滿意咗一個部分，先會去下一個：</p><ol><li>介紹同視力檢查</li><li>場內講解：認識各個掣同架車點運作</li><li>場內練車：開車、停車、轉彎</li><li>上路前講解：交通、危險位同行車位置</li><li>同教練一齊上路，最少兩個鐘</li></ol><p>通常要成日，有時仲耐啲，夜晚唔好約人。上路嗰陣，一個教練最多帶兩個學員。</p><p>全部完成就會攞到一張叫 DL196 嘅證書。要加堂唔等於肥佬。有教練喺後面睇住嗰陣發現唔穩，好過自己一個喺車流入面先發現。</p><h2>北愛爾蘭有咩唔同？</h2><p>教練要係註冊嘅 Approved Motorcycle Instructor（認可電單車導師），上路部分<a href=\"https://www.nidirect.gov.uk/articles/about-compulsory-basic-training-cbt\">最少四個鐘</a>，記得問係咪分兩日上。證書一樣有效兩年。2011 年 2 月 21 日之前考到車牌，可以<a href=\"https://www.nidirect.gov.uk/articles/motorcycle-licence-requirements\">揸綿羊仔唔使掛 L 牌</a>，不過官方都建議先上 CBT；之後先考到就一定要上。</p><p>高速公路嘅規定都唔同。喺北愛爾蘭，電單車學員<a href=\"https://www.nidirect.gov.uk/articles/motorways-253-273\">可以上高速公路</a>，但一定要有認可電單車導師陪住，兼用無線電保持聯絡。想知教練或者課程係咪認可，就問 DVA（Driver &amp; Vehicle Agency），因為 GOV.UK 嗰個搜尋唔包北愛爾蘭。</p><h2>上完 CBT 之後做咩？</h2><ol><li>將證書到期日入落電話，再較早六個月設個提示。</li><li>上路之前買好保險。話畀保險公司聽你係用 CBT 證書揸，返工或者送外賣都要講明，因為基本保單未必包。<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">自負額同無索償折扣</a>係咩意思，可以睇我哋嘅指南。</li><li>揀定<a href=\"https://www.gov.uk/ride-motorcycle-moped/bike-categories-ages-and-licence-requirements\">正式車牌類別</a>。A1 要 17 歲，A2 要 19 歲，冇限制嘅 A 牌要 24 歲；如果揸咗 A2 兩年，21 歲就得。</li><li>先考電單車筆試，再考路試。點樣準備，睇<a href=\"/education/zh/topics/driving/theory-test/\">筆試攻略</a>。</li></ol><p>規則將來可能會改。政府就英格蘭、蘇格蘭同威爾斯嘅電單車訓練同考牌制度做嘅諮詢，已經喺 <a href=\"https://www.gov.uk/government/consultations/improving-moped-and-motorcycle-training-testing-and-licensing\">2026 年 5 月 11 日截止</a>，到 2026 年 12 月中仲未公布結果。</p>",
+      "faqs": [
+        {
+          "q": "CBT 會唔會肥佬？",
+          "a": "唔會，冇合格唔合格之分。每一部分你做到安全，教練就會簽。未做到就要加堂，所以報名前要問清楚加堂幾錢。"
+        },
+        {
+          "q": "上 CBT 之前要唔要先考筆試？",
+          "a": "唔使。以 2026 年 12 月計，可以先上 CBT。不過考正式車牌嘅路試之前，一定要先過電單車筆試。"
+        },
+        {
+          "q": "CBT 證書有效幾耐？",
+          "a": "兩年。到時未考到正式牌，就要再上 CBT 或者停揸。"
+        },
+        {
+          "q": "有私家車牌可唔可以揸 125cc？",
+          "a": "淨係得私家車牌就唔得，要上 CBT。喺英格蘭、蘇格蘭同威爾斯，就算你 2001 年 2 月前已經考到車牌，揸大過 50cc 綿羊仔嘅車都要上。"
+        },
+        {
+          "q": "可唔可以用自己架車上 CBT？",
+          "a": "有啲學校得，收費亦可能唔同，要先問。仲要諗好點樣運架車去，因為未有有效證書，唔可以自己揸過去。"
+        },
+        {
+          "q": "學自動波定棍波好？",
+          "a": "自動波綿羊仔易啲，唔使理離合器同轉波。如果你想買嘅車係有波嘅，就用有波嘅車學，學到嘅嘢先用得返。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/theory-test/",
+          "label": "英國駕駛理論試全攻略"
+        },
+        {
+          "path": "topics/driving/compare-driving-lesson-quotes/",
+          "label": "英國學車點格價？比較教車師傅收費先俾錢"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        },
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "查駕駛執照、扣分及 DVLA check code 攻略"
+        }
+      ]
+    }
+  }
+}

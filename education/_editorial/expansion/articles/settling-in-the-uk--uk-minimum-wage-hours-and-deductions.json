@@ -1,0 +1,230 @@
+{
+  "id": "uk-minimum-wage-hours-and-deductions",
+  "category": "settling-in-the-uk",
+  "slug": "uk-minimum-wage-hours-and-deductions",
+  "intent": "Am I getting minimum wage? Check hours and costs",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Unpaid minutes and a work shirt can push £13.20 an hour below the UK minimum wage. Check your own pay in four steps, with the 2026 and 2027 rates.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "uk-minimum-wage-hours-an-s1",
+      "title": "National Minimum Wage and National Living Wage rates",
+      "url": "https://www.gov.uk/national-minimum-wage-rates",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s2",
+      "title": "The National Minimum Wage and Living Wage",
+      "url": "https://www.nidirect.gov.uk/articles/national-minimum-wage-and-living-wage",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s3",
+      "title": "Calculating the minimum wage: Overview",
+      "url": "https://www.gov.uk/guidance/calculating-the-minimum-wage/overview",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s4",
+      "title": "Employers and the minimum wage",
+      "url": "https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s5",
+      "title": "Minimum wage calculator for workers",
+      "url": "https://www.gov.uk/am-i-getting-minimum-wage",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s6",
+      "title": "Working hours for which the minimum wage must be paid",
+      "url": "https://www.gov.uk/guidance/calculating-the-minimum-wage/working-hours-for-which-the-minimum-wage-must-be-paid",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s7",
+      "title": "Calculating the minimum wage",
+      "url": "https://www.gov.uk/guidance/calculating-the-minimum-wage/calculating-the-minimum-wage",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s8",
+      "title": "Worker disputes over minimum wage",
+      "url": "https://www.gov.uk/national-minimum-wage/worker-disputes-over-minimum-wage",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s9",
+      "title": "Pay and work rights complaints",
+      "url": "https://www.gov.uk/government/publications/pay-and-work-rights-complaints",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s10",
+      "title": "Make a claim to an employment tribunal: Before you make a claim",
+      "url": "https://www.gov.uk/employment-tribunals/before-you-make-a-claim",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s11",
+      "title": "Employment tribunal time limits",
+      "url": "https://www.acas.org.uk/employment-tribunal-time-limits",
+      "authority": "Acas",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s12",
+      "title": "How to resolve a problem at work",
+      "url": "https://www.nidirect.gov.uk/articles/how-resolve-problem-work",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-minimum-wage-hours-an-s13",
+      "title": "Who gets the minimum wage",
+      "url": "https://www.gov.uk/national-minimum-wage/who-gets-the-minimum-wage",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Am I getting minimum wage? Check hours and costs",
+      "description": "Unpaid minutes and a work shirt can push £13.20 an hour below the UK minimum wage. Check your own pay in four steps, with the 2026 and 2027 rates.",
+      "h1": "Am I getting minimum wage? Check hours and costs",
+      "lead": "To check you're getting the UK minimum wage, take your pay before tax for one pay period, subtract anything you had to buy for the job, then divide by every hour you actually worked, including unpaid setting up and closing. If the answer is below the rate for your age, you may be owed money.",
+      "body_html": "<h2>Minimum wage rates for 2026 and 2027</h2><p>These are the <a href=\"https://www.gov.uk/national-minimum-wage-rates\">official hourly rates</a>. They apply <a href=\"https://www.nidirect.gov.uk/articles/national-minimum-wage-and-living-wage\">wherever you work in the UK</a>:</p><table><thead><tr><th>Your age or status</th><th>From April 2026</th><th>From April 2027</th></tr></thead><tbody><tr><td>21 or over</td><td>£12.71</td><td>£13.21</td></tr><tr><td>18 to 20</td><td>£10.85</td><td>£11.27</td></tr><tr><td>Under 18 (past school leaving age)</td><td>£8.00</td><td>£8.31</td></tr><tr><td>Apprentice rate</td><td>£8.00</td><td>£8.31</td></tr></tbody></table><p>The apprentice rate is only for apprentices who are under 19, or in the first year of their apprenticeship. After that, you get the rate for your age. If you're weighing one up, see <a href=\"/education/topics/career-change/adult-apprenticeship-decision/\">whether you can afford to switch to an apprenticeship</a>.</p><p>A new rate doesn't always land on 1 April or your birthday. It applies from <a href=\"https://www.gov.uk/guidance/calculating-the-minimum-wage/overview\">the first pay period that starts on or after that day</a>. So if you're paid monthly from the 15th to the 14th, an April rise reaches you from 15 April.</p><h2>Step by step: work out your real hourly pay</h2><p>This works if you're paid by the hour. Salaried, piece-rate, on-call and sleep-in work have extra rules.</p><ol><li>Pick one pay period from your payslip. The minimum is checked as <a href=\"https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage\">an average over that period, which can't be longer than 31 days</a>, so one bad shift doesn't settle it.</li><li>Write down your pay before tax. Take off tips and any extra paid for overtime or unsocial hours.</li><li>Subtract things you had to buy for the job and weren't paid back for.</li><li>Add up all your working time, paid or not, and divide.</li></ol><p>Then put the same numbers into the <a href=\"https://www.gov.uk/am-i-getting-minimum-wage\">GOV.UK minimum wage calculator</a>.</p><h2>Which hours and deductions count?</h2><table><thead><tr><th>Item</th><th>What it does to the sum</th></tr></thead><tbody><tr><td>Setting up or closing when you're required to</td><td>Counts as working time</td></tr><tr><td>Training for the job</td><td>Counts as working time</td></tr><tr><td>Travel between customers or sites</td><td>Counts as working time</td></tr><tr><td>Travel from home to work</td><td>Usually doesn't count</td></tr><tr><td>Rest breaks you really take</td><td>Don't count, even if they're paid</td></tr><tr><td>Income Tax and National Insurance</td><td>Don't lower your minimum wage pay</td></tr><tr><td>Required uniform or tools you paid for</td><td>Lower it, unless you're paid back</td></tr><tr><td>Tips and service charges</td><td>Can't be used to top you up</td></tr></tbody></table><p>The details are in GOV.UK's pages on <a href=\"https://www.gov.uk/guidance/calculating-the-minimum-wage/working-hours-for-which-the-minimum-wage-must-be-paid\">working time</a> and <a href=\"https://www.gov.uk/guidance/calculating-the-minimum-wage/calculating-the-minimum-wage\">pay and deductions</a>.</p><p>This is why a small bank payment proves nothing by itself. It might be <a href=\"/education/topics/settling-in-the-uk/check-payslip-tax-code/\">an emergency tax code</a> or <a href=\"/education/topics/settling-in-the-uk/check-workplace-pension-payslip/\">your pension deduction</a> instead.</p><h2>Example: £13.20 an hour that isn't enough</h2><p>Example (fictional): Sasha is 24, works in a shop and is paid weekly in December 2026. The rota says 37.5 hours at £13.20. Sasha also has to open up for 10 minutes before each of five shifts and cash up for 10 minutes after, unpaid. That week Sasha buys a £10 work shirt the shop insists on.</p><table><thead><tr><th>Step</th><th>Sum</th><th>Result</th></tr></thead><tbody><tr><td>Pay before tax</td><td>37.5 × £13.20</td><td>£495.00</td></tr><tr><td>Minus the shirt</td><td>£495 − £10</td><td>£485.00</td></tr><tr><td>Real hours</td><td>37.5 + (5 × 20 ÷ 60)</td><td>39.17</td></tr><tr><td>Real hourly pay</td><td>£485 ÷ 39.17</td><td>£12.38</td></tr><tr><td>Minimum due</td><td>39.1667 × £12.71</td><td>£497.81</td></tr><tr><td>Possible shortfall</td><td>£497.81 − £485</td><td>£12.81</td></tr></tbody></table><p>Even without the shirt, Sasha gets about £12.64 an hour, still under £12.71.</p><p>Here's a handy shortcut. Divide your weekly pay by the minimum rate: £495 ÷ £12.71 is about 38.9 hours. That means £13.20 an hour only \"covers\" about 86 unpaid minutes a week before it breaks the minimum. Try it with your own pay, or when you <a href=\"/education/topics/career-change/compare-job-offers-pay-hours/\">compare job offers</a>.</p><h2>What to collect before you complain</h2><ol class=\"checklist\"><li>Payslips showing the pay period dates</li><li>Rotas, clock-in records or screenshots</li><li>Your own log: start, finish, breaks and what you did in the unpaid minutes</li><li>Messages asking you to come early or stay late</li><li>Receipts for uniform or tools, and any refund</li><li>Your age, and your apprenticeship start date if you have one</li></ol><p>\"Arrived 08:50, counted the till, unlocked the doors\" is much stronger than \"came in early\". Turning up early to eat breakfast isn't work.</p><h2>What to say to your employer</h2><p>Start by asking, because it could be a clocking mistake. Send this to your manager or payroll:</p><blockquote><p>Subject: Question about my pay for [dates]</p><p>Hi [name],<br>I've been checking my pay for [dates]. I was paid for [X] hours, but I worked [Y] hours, including [opening up / cashing up / training]. I also paid £[amount] for [item], which I need for work.<br>Could you show me how this was counted towards the minimum wage, and tell me when any underpayment will be paid?<br>Thanks, [your name]</p></blockquote><p>No luck? You can <a href=\"https://www.gov.uk/national-minimum-wage/worker-disputes-over-minimum-wage\">ask in writing to see your pay records</a>, take someone with you and make copies. After that you have two routes:</p><ul><li><strong>Complain to HMRC.</strong> Use the <a href=\"https://www.gov.uk/government/publications/pay-and-work-rights-complaints\">pay and work rights form</a>. HMRC can order your employer to pay what's owed plus a fine.</li><li><strong>Go to an employment tribunal.</strong> In England, Scotland and Wales, the <a href=\"https://www.gov.uk/employment-tribunals/before-you-make-a-claim\">time limit</a> is usually 6 months if the problem happened on or after 1 October 2026, and 3 months if it happened before. <a href=\"https://www.acas.org.uk/employment-tribunal-time-limits\">Acas counts it as one day less</a>, and you have to contact Acas before the time runs out.</li></ul><p>Choose before you file. HMRC can't take on your complaint if you've already started tribunal action about the same minimum wage issue. The Acas helpline can talk you through it. In Northern Ireland, the <a href=\"https://www.nidirect.gov.uk/articles/how-resolve-problem-work\">Labour Relations Agency</a> gives free, confidential advice, so ask it about tribunal deadlines there.</p>",
+      "faqs": [
+        {
+          "q": "Can I earn more than minimum wage and still be underpaid?",
+          "a": "Yes. Unpaid working time or things you must buy for the job can pull your average below the legal rate, even when your contract shows a higher figure."
+        },
+        {
+          "q": "Can my employer make me pay for my uniform?",
+          "a": "If you have to buy it and aren't paid back, the cost comes off your pay when the minimum wage is worked out. If that takes you below the rate for that pay period, your employer owes you the difference.",
+          "a_html": "If you have to buy it and aren't paid back, the cost comes off your pay when <a href=\"https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage\">the minimum wage is worked out</a>. If that takes you below the rate for that pay period, your employer owes you the difference."
+        },
+        {
+          "q": "Do tips count towards minimum wage?",
+          "a": "No. Tips, gratuities, service charges and cover charges are all extra. Your employer must reach the minimum without them."
+        },
+        {
+          "q": "Do self-employed people get minimum wage?",
+          "a": "Not if you're genuinely self-employed. Agency, casual and part-time workers do. If you're called self-employed but the company sets your hours and tasks, ask Acas or, in Northern Ireland, the Labour Relations Agency.",
+          "a_html": "Not if you're genuinely self-employed. <a href=\"https://www.gov.uk/national-minimum-wage/who-gets-the-minimum-wage\">Agency, casual and part-time workers do</a>. If you're called self-employed but the company sets your hours and tasks, ask Acas or, in Northern Ireland, the Labour Relations Agency."
+        },
+        {
+          "q": "Can I report a job I've already left?",
+          "a": "Yes. HMRC takes complaints about former employers, and someone else can complain for you if you give permission. Don't wait if you might want a tribunal instead, because its deadline keeps running.",
+          "a_html": "Yes. HMRC takes <a href=\"https://www.gov.uk/government/publications/pay-and-work-rights-complaints\">complaints about former employers</a>, and someone else can complain for you if you give permission. Don't wait if you might want a tribunal instead, because its deadline keeps running."
+        },
+        {
+          "q": "What if I agreed to work for less?",
+          "a": "It makes no difference. A contract for less than the minimum wage isn't legally binding, so you're still owed the full rate."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-payslip-tax-code/",
+          "label": "First UK payslip: check your PAYE tax code"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-workplace-pension-payslip/",
+          "label": "Workplace pension on your payslip: how to check the deduction"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "Compare job offers: pay, hours and conditions"
+        },
+        {
+          "path": "topics/career-change/adult-apprenticeship-decision/",
+          "label": "Can you afford to switch to an apprenticeship?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國最低工資點計？無薪工時同制服費逐步核對",
+      "description": "時薪寫住 £13.20，加埋無薪嘅開舖時間同自費制服，隨時低過法定最低工資。跟四步計真正時薪，附 2026 同 2027 年標準、英文電郵同投訴途徑。",
+      "h1": "英國最低工資點計？無薪工時同制服費逐步核對",
+      "lead": "想知自己有冇收足英國最低工資，就攞一個出糧期嘅稅前人工，減去返工一定要自費買嘅嘢，再除以你真正做咗嘅鐘數，連埋冇計錢嘅開舖同收舖時間。計出嚟低過你年齡嘅法定時薪，公司就可能爭你錢。",
+      "body_html": "<h2>2026 同 2027 年最低工資係幾多？</h2><p>以下係<a href=\"https://www.gov.uk/national-minimum-wage-rates\">法定時薪</a>，<a href=\"https://www.nidirect.gov.uk/articles/national-minimum-wage-and-living-wage\">喺英國邊度返工都適用</a>：</p><table><thead><tr><th>年齡或身份</th><th>2026 年 4 月起</th><th>2027 年 4 月起</th></tr></thead><tbody><tr><td>21 歲或以上</td><td>£12.71</td><td>£13.21</td></tr><tr><td>18 至 20 歲</td><td>£10.85</td><td>£11.27</td></tr><tr><td>未滿 18 歲（過咗法定離校年齡）</td><td>£8.00</td><td>£8.31</td></tr><tr><td>學徒 apprentice</td><td>£8.00</td><td>£8.31</td></tr></tbody></table><p>學徒價只適用於未滿 19 歲，或者仲喺學徒第一年嘅人。過咗之後，就跟返自己年齡嗰格。諗緊轉行做學徒，可以先睇<a href=\"/education/zh/topics/career-change/adult-apprenticeship-decision/\">負唔負擔得起轉做學徒</a>。</p><p>新時薪未必喺 4 月 1 日或者你生日當日即刻生效，而係由<a href=\"https://www.gov.uk/guidance/calculating-the-minimum-wage/overview\">嗰日或之後開始嘅第一個出糧期</a>計起。例如你每月由 15 號計到下個月 14 號，4 月加幅就由 4 月 15 日先開始。</p><h2>四步計出真正時薪</h2><p>呢個計法適合按鐘計人工嘅人。固定月薪、計件、候命同留宿工作另有規則。</p><ol><li>揀糧單上面一個出糧期。最低工資係睇<a href=\"https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage\">成段出糧期嘅平均，最長 31 日</a>，唔係淨係睇某一更。</li><li>寫低稅前人工，減走貼士，同埋加班或者夜更多畀嗰部分。</li><li>減去返工一定要買、公司又冇還返畀你嘅開支。</li><li>將所有工作時間加埋，有冇計錢都要計，然後相除。</li></ol><p>計完再將同一組數字放入 <a href=\"https://www.gov.uk/am-i-getting-minimum-wage\">GOV.UK 最低工資計算器</a>對一次。</p><h2>邊啲時間同扣款要計？</h2><table><thead><tr><th>項目</th><th>點樣影響計算</th></tr></thead><tbody><tr><td>公司要求嘅開舖、收舖</td><td>計入工作時間</td></tr><tr><td>工作培訓</td><td>計入工作時間</td></tr><tr><td>客戶或者工作地點之間嘅路程</td><td>計入工作時間</td></tr><tr><td>屋企去返工嘅路程</td><td>通常唔計</td></tr><tr><td>真正有休息嘅小休</td><td>唔計，就算有薪都一樣</td></tr><tr><td>入息稅同 National Insurance（國民保險）</td><td>唔會拉低最低工資嘅計算</td></tr><tr><td>一定要自費買嘅制服、工具</td><td>會拉低，公司還返錢就唔會</td></tr><tr><td>貼士同服務費</td><td>唔可以用嚟補夠最低工資</td></tr></tbody></table><p>詳細規則可以睇 GOV.UK 嘅<a href=\"https://www.gov.uk/guidance/calculating-the-minimum-wage/working-hours-for-which-the-minimum-wage-must-be-paid\">工作時間</a>同<a href=\"https://www.gov.uk/guidance/calculating-the-minimum-wage/calculating-the-minimum-wage\">人工及扣款</a>兩頁。</p><p>所以淨係見到銀行入數少，未證明到公司出少咗糧，可能只係<a href=\"/education/zh/topics/settling-in-the-uk/check-payslip-tax-code/\">用咗臨時稅碼</a>，或者扣咗<a href=\"/education/zh/topics/settling-in-the-uk/check-workplace-pension-payslip/\">公司退休金供款</a>。</p><h2>例子：時薪 £13.20 都可以唔夠</h2><p>例子（虛構）：Sasha 24 歲，喺舖頭返工，2026 年 12 月每星期出一次糧。更表寫 37.5 小時，時薪 £13.20。不過五更都要早 10 分鐘開舖、遲 10 分鐘埋數，全部冇錢。嗰個星期仲要自己畀 £10 買公司指定嘅恤衫。</p><table><thead><tr><th>步驟</th><th>算式</th><th>結果</th></tr></thead><tbody><tr><td>稅前人工</td><td>37.5 × £13.20</td><td>£495.00</td></tr><tr><td>減恤衫</td><td>£495 − £10</td><td>£485.00</td></tr><tr><td>真正工時</td><td>37.5 +（5 × 20 ÷ 60）</td><td>39.17 小時</td></tr><tr><td>真正時薪</td><td>£485 ÷ 39.17</td><td>£12.38</td></tr><tr><td>最少應收</td><td>39.1667 × £12.71</td><td>£497.81</td></tr><tr><td>可能爭你</td><td>£497.81 − £485</td><td>£12.81</td></tr></tbody></table><p>就算唔計恤衫，Sasha 平均時薪都係大約 £12.64，仍然低過 £12.71。</p><p>有個快速計法：用每星期人工除以法定時薪，£495 ÷ £12.71 大約係 38.9 小時。即係話，£13.20 嘅時薪每星期只係「頂得住」大約 86 分鐘無薪工作，再多就穿底。你可以用自己人工試下，<a href=\"/education/zh/topics/career-change/compare-job-offers-pay-hours/\">比較兩份 offer</a> 嗰陣都用得着。</p><h2>追問之前要儲咩證據？</h2><ol class=\"checklist\"><li>有寫出糧期日期嘅糧單</li><li>更表、打卡紀錄或者截圖</li><li>自己記低嘅開工、收工、小休時間，同無薪嗰段時間做咗乜</li><li>上司叫你早到或者留低嘅訊息</li><li>制服、工具嘅收據，同公司還錢紀錄</li><li>你嘅年齡；做學徒就加埋開始日期</li></ol><p>寫「08:50 到，數錢箱、開門」，有力過淨係寫「早咗返」好多。自己早到食早餐就唔算工作。</p><h2>點樣同公司開口？</h2><p>先問清楚，因為可能只係打卡出錯。下面呢封英文電郵可以傳畀上司或者 payroll（出糧部），意思係你計到嘅工時同糧單唔同，請公司解釋最低工資點計，同埋幾時補返差額：</p><blockquote><p>Subject: Question about my pay for [dates]</p><p>Hi [name],<br>I've been checking my pay for [dates]. I was paid for [X] hours, but I worked [Y] hours, including [opening up / cashing up / training]. I also paid £[amount] for [item], which I need for work.<br>Could you show me how this was counted towards the minimum wage, and tell me when any underpayment will be paid?<br>Thanks, [your name]</p></blockquote><p>公司唔理你，可以<a href=\"https://www.gov.uk/national-minimum-wage/worker-disputes-over-minimum-wage\">書面要求睇自己嘅出糧紀錄</a>，仲可以帶人陪同同埋影印。之後有兩條路：</p><ul><li><strong>向 HMRC 投訴。</strong> 填 <a href=\"https://www.gov.uk/government/publications/pay-and-work-rights-complaints\">pay and work rights 表格</a>。HMRC 可以命令公司補返欠薪，再加罰款。</li><li><strong>去僱傭審裁處（employment tribunal）。</strong> 喺英格蘭、蘇格蘭同威爾斯，2026 年 10 月 1 日或之後發生嘅問題，<a href=\"https://www.gov.uk/employment-tribunals/before-you-make-a-claim\">期限</a>通常係 6 個月；之前發生嘅就係 3 個月。<a href=\"https://www.acas.org.uk/employment-tribunal-time-limits\">Acas 計法係要減一日</a>，而且你要喺限期之前先聯絡 Acas。</li></ul><p>入表之前要揀定，因為你已經就同一個最低工資問題開始咗審裁程序，HMRC 就唔可以再跟進。唔知點揀，可以打 Acas 熱線問。北愛爾蘭就搵 <a href=\"https://www.nidirect.gov.uk/articles/how-resolve-problem-work\">Labour Relations Agency</a>，免費又保密，當地審裁期限都可以一次過問清楚。</p>",
+      "faqs": [
+        {
+          "q": "合約時薪高過最低工資，都會出少咗糧？",
+          "a": "會。無薪工作時間，或者返工一定要自費買嘅嘢，都可以將平均時薪拉低過法定水平。"
+        },
+        {
+          "q": "公司可唔可以要我自己畀錢買制服？",
+          "a": "如果係你一定要買，而公司又冇還錢，計最低工資嗰陣就要由人工減走呢筆。減完嗰個出糧期低過標準，公司就要補返差額。",
+          "a_html": "如果係你一定要買，而公司又冇還錢，<a href=\"https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage\">計最低工資</a>嗰陣就要由人工減走呢筆。減完嗰個出糧期低過標準，公司就要補返差額。"
+        },
+        {
+          "q": "貼士計唔計入最低工資？",
+          "a": "唔計。貼士、服務費同 cover charge（入座費）都係額外收入，公司要先自己畀夠最低工資。"
+        },
+        {
+          "q": "自僱人士有冇最低工資？",
+          "a": "真正自僱就冇。中介、臨時同兼職員工就有。如果公司話你自僱，但工時同工作都由佢話事，就問下 Acas；喺北愛爾蘭就問 Labour Relations Agency。",
+          "a_html": "真正自僱就冇。<a href=\"https://www.gov.uk/national-minimum-wage/who-gets-the-minimum-wage\">中介、臨時同兼職員工就有</a>。如果公司話你自僱，但工時同工作都由佢話事，就問下 Acas；喺北愛爾蘭就問 Labour Relations Agency。"
+        },
+        {
+          "q": "已經離職，仲可唔可以投訴？",
+          "a": "可以。HMRC 接受對舊僱主嘅投訴，你同意嘅話，其他人都可以代你投訴。如果你考慮去審裁處，就唔好等，因為期限一直計緊。",
+          "a_html": "可以。HMRC 接受<a href=\"https://www.gov.uk/government/publications/pay-and-work-rights-complaints\">對舊僱主嘅投訴</a>，你同意嘅話，其他人都可以代你投訴。如果你考慮去審裁處，就唔好等，因為期限一直計緊。"
+        },
+        {
+          "q": "我當初應承咗收少啲，仲追唔追得返？",
+          "a": "可以。低過最低工資嘅合約條款冇法律約束力，公司一樣要畀足法定時薪。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/check-payslip-tax-code/",
+          "label": "第一張英國糧單：點查 PAYE 稅碼同臨時扣稅？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/check-workplace-pension-payslip/",
+          "label": "英國糧單上嘅公司退休金扣款：點樣睇、點樣核對？"
+        },
+        {
+          "path": "topics/career-change/compare-job-offers-pay-hours/",
+          "label": "兩份 offer 點揀：對清薪酬、工時同條款"
+        },
+        {
+          "path": "topics/career-change/adult-apprenticeship-decision/",
+          "label": "成年人轉做學徒，負擔得起嗎？"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "google-drive-restricted-document-sharing",
+  "category": "ai-and-tech",
+  "slug": "google-drive-restricted-document-sharing",
+  "intent": "Share a Google Drive file with one person only",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Send a Google Drive file to one person without making it public. Which role to pick, how to fix \"You need access\", and how to switch access off after.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "google-drive-restricted--s1",
+      "title": "Share and manage access to files and folders in Google Drive - Computer",
+      "url": "https://support.google.com/drive/answer/2494822?hl=en-GB&co=GENIE.Platform%3DDesktop",
+      "authority": "Google Drive Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "google-drive-restricted--s2",
+      "title": "Learn more about access to Google files - Computer",
+      "url": "https://support.google.com/drive/answer/16722399?hl=en",
+      "authority": "Google Drive Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Share a Google Drive file with one person only",
+      "description": "Send a Google Drive file to one person without making it public. Which role to pick, how to fix \"You need access\", and how to switch access off after.",
+      "h1": "Share a Google Drive file with one person only",
+      "lead": "To share a Google Drive file with one person, open Share, type the email they use for Google, choose Viewer and send it. Leave General access on Restricted, so nobody else can open the link. If they see \"You need access\", they're usually signed in with a different email. You don't need to make the file public.",
+      "body_html": "<h2>How to share a Google Drive file with one person</h2><p>These steps are for a computer. On a phone, open the Drive app and look for Share in the file's three-dot menu. Labels may differ a little.</p><ol><li>Ask the person which email address they use for Google Drive. Many people have two.</li><li>Open Google Drive, select the file and choose <strong>Share</strong> (<a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">Google's full steps</a>).</li><li>Type the full email address. Don't rely on the name that pops up.</li><li>Choose a role: <strong>Viewer</strong>, <strong>Commenter</strong> or <strong>Editor</strong>.</li><li>Look at <strong>General access</strong>. It should say <strong>Restricted</strong>, not \"Anyone with the link\".</li><li>Select <strong>Send</strong>.</li></ol><p>A link is only a signpost. With Restricted on, the people you've added can open it, and everyone else is stopped at the door, even if the link gets forwarded.</p><h2>Viewer, Commenter or Editor: which should I choose?</h2><p>Give the smallest role that gets the job done. <a href=\"https://support.google.com/drive/answer/16722399?hl=en\">Google's guide to access</a> explains what each one can do.</p><table><thead><tr><th>They need to</th><th>Choose</th><th>What they can do</th></tr></thead><tbody><tr><td>Read a finished file</td><td>Viewer</td><td>Open it, but not change it or comment</td></tr><tr><td>Give feedback</td><td>Commenter</td><td>Comment and suggest changes, but not change the content</td></tr><tr><td>Write it with you</td><td>Editor</td><td>Change the content and, by default, share the file with others</td></tr><tr><td>Get a flyer meant for everyone</td><td>Anyone with the link, as Viewer</td><td>Anybody who has the link can open it</td></tr></tbody></table><p>Don't upgrade someone to Editor because their link didn't open. The role isn't the problem. The email address nearly always is. If you do add an Editor, open the Share settings and untick <a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">\"Allow editors to change permissions and share\"</a> so they can't invite anyone else.</p><h2>Check the file before you press Send</h2><p>People see the whole file, not only the page you had in mind.</p><ol class=\"checklist\"><li>I've looked at every page and every spreadsheet tab</li><li>There are no old comments or notes I'd be embarrassed by</li><li>Other people's names, addresses and numbers are gone</li><li>I'm sharing one file, not the folder it sits in</li><li>It isn't an ID or bank document that should go through an official upload page</li></ol><p>If only part of the file is for them, make a clean copy with just that part. Our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist for letters and documents</a> shows what to take out.</p><p>Example (fictional): Priya has a 12-page lesson plan. Pages 1 to 5 are the handout and pages 6 to 12 are notes about pupils. She saves pages 1 to 5 as a new PDF, shares that with the tutor as Viewer, and never shares the original. Five pages go out and seven stay private.</p><h2>They see \"You need access\": how to fix it</h2><p>The message means <a href=\"https://support.google.com/drive/answer/16722399?hl=en\">that account doesn't have permission to view the file</a>. Work down this list and stop when it opens.</p><ol><li>Ask which email they're signed in with. It's shown when they tap their profile picture.</li><li>Compare it, letter by letter, with the one you added in Share.</li><li>If it's different, they can switch account, or you can add the other address.</li><li>If they press \"Request access\", check the request comes from someone you know before you say yes.</li><li>If it's a work or school account, their organisation may block outside files. Ask what they'd like you to use instead.</li></ol><p>Whatever happens, don't switch to \"Anyone with the link\" for a private file. That fixes the error by letting everybody in.</p><p>You can send them this:</p><blockquote><p>Hi [name], I've shared \"[file name]\" with [their email address]. You can view it but not edit it.<br>Please open the link while signed in to that account. If it says \"You need access\", tell me which email is showing on your screen and I'll sort it out.</p></blockquote><p>Be careful in the other direction too. Fake \"a document has been shared with you\" emails are a common trick, so read <a href=\"/education/topics/ai-and-tech/spot-scams/\">how to spot scam messages</a> before you sign in from one.</p><h2>How to stop sharing when they've finished</h2><ol><li>Open the file's <strong>Share</strong> box again.</li><li>Find the person, open the menu next to their name and choose <strong>Remove access</strong>.</li><li>Check General access still says <strong>Restricted</strong>, then select <strong>Save</strong>.</li></ol><p>Two things catch people out. First, <a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">a file inherits the sharing of the folder it's in</a>, so check who has the folder as well. Second, removing access doesn't bring back anything they've already downloaded, copied or photographed. Decide what you're happy to hand over before you share, not after.</p>",
+      "faqs": [
+        {
+          "q": "Can someone open my file if they only have the link?",
+          "a": "Not while General access is Restricted and you haven't added them. If it's set to \"Anyone with the link\", then yes, and so can anyone they forward it to."
+        },
+        {
+          "q": "How do I know who can see my file?",
+          "a": "Open Share and read the whole box: the names listed, then General access underneath. For a second check, open the link in a private browser window where you aren't signed in. If the file appears, it's public."
+        },
+        {
+          "q": "Can a Viewer pass the file to someone else?",
+          "a": "A Viewer or Commenter can't share it directly from Drive. They can still download it unless you untick them under \"People who can download, copy, print\" in the Share settings, and nothing stops a screenshot.",
+          "a_html": "A Viewer or Commenter <a href=\"https://support.google.com/drive/answer/16722399?hl=en\">can't share it directly</a> from Drive. They can still download it unless you untick them under <a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">\"People who can download, copy, print\"</a> in the Share settings, and nothing stops a screenshot."
+        },
+        {
+          "q": "Is it safe to send my passport through Google Drive?",
+          "a": "Use the organisation's own secure upload page if there is one. If you must share a copy, give one named person Viewer access and remove it as soon as they've confirmed they've got it."
+        },
+        {
+          "q": "Can I share with someone who doesn't have a Google account?",
+          "a": "The simple way is \"Anyone with the link\", which opens without signing in. That's fine for a flyer, but not for anything private. For a private file, ask them which secure method they can use.",
+          "a_html": "The simple way is \"Anyone with the link\", which <a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">opens without signing in</a>. That's fine for a flyer, but not for anything private. For a private file, ask them which secure method they can use."
+        },
+        {
+          "q": "What if my own Google account gets hacked?",
+          "a": "Then every private file is exposed, whatever you set in Share. Protect the account itself with a strong password or passkey. Our first set-up guide takes you through it.",
+          "a_html": "Then every private file is exposed, whatever you set in Share. Protect the account itself with a strong password or passkey. Our <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">first set-up guide</a> takes you through it."
+        },
+        {
+          "q": "Is there a better way to share dates with my family?",
+          "a": "Yes. A shared calendar is easier to keep up to date than a document. See how to set up a shared family calendar.",
+          "a_html": "Yes. A shared calendar is easier to keep up to date than a document. See <a href=\"/education/topics/ai-and-tech/shared-family-calendar-conflict-check/\">how to set up a shared family calendar</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "How to set up a shared family calendar (and avoid clashes)"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Google Drive 文件點樣只分享畀一個人？",
+      "description": "唔使將文件公開，都可以喺 Google Drive 只畀一個人睇。教你揀 Viewer 定 Editor、解決「You need access」，用完點樣收返權限。",
+      "h1": "Google Drive 文件點樣只分享畀一個人？",
+      "lead": "想喺 Google Drive 只畀一個人睇文件，撳 Share，輸入對方用嚟登入 Google 嘅電郵，揀 Viewer 再寄出。General access 留喺 Restricted，其他人攞到連結都開唔到。如果對方見到「You need access」，多數係登入咗第二個電郵，唔使將文件公開。",
+      "body_html": "<h2>點樣喺 Google Drive 只分享畀一個人？</h2><p>以下係電腦版做法。用手機嘅話，開 Drive App，喺文件嘅三點選單搵 Share，選項名稱可能有少少出入。</p><ol><li>先問對方平時用邊個電郵入 Google Drive。好多人都有兩個。</li><li>開 Google Drive，揀份文件，再撳 <strong>Share</strong>（共用）（<a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">Google 官方完整步驟</a>）。</li><li>打齊成個電郵地址，唔好淨係信彈出嚟嗰個名。</li><li>揀角色：<strong>Viewer</strong>（檢視者）、<strong>Commenter</strong>（加註者）或者 <strong>Editor</strong>（可以改內容嘅人）。</li><li>睇吓 <strong>General access</strong>（一般存取權），應該係 <strong>Restricted</strong>（受限制），唔係「Anyone with the link」（知道連結嘅任何人）。</li><li>撳 <strong>Send</strong>（傳送）。</li></ol><p>連結只係一塊路牌。揀咗 Restricted，你加咗嘅人先入到；其他人就算收到轉寄嘅連結，都會畀人攔喺門口。</p><h2>Viewer、Commenter、Editor 揀邊個？</h2><p>夠用就得，唔好畀多。每個角色做到啲乜，可以睇 <a href=\"https://support.google.com/drive/answer/16722399?hl=en\">Google 嘅存取權說明</a>。</p><table><thead><tr><th>對方要做乜</th><th>揀</th><th>對方做到啲乜</th></tr></thead><tbody><tr><td>睇一份完成咗嘅文件</td><td>Viewer</td><td>開到，但改唔到，亦留唔到言</td></tr><tr><td>畀意見</td><td>Commenter</td><td>可以留言同建議修改，但改唔到內容</td></tr><tr><td>同你一齊寫</td><td>Editor</td><td>可以改內容，而且預設可以再分享畀其他人</td></tr><tr><td>攞一張本身就係公開嘅傳單</td><td>Anyone with the link，角色 Viewer</td><td>邊個有連結都開到</td></tr></tbody></table><p>對方開唔到連結，唔好因為咁就升佢做 Editor。問題唔喺角色，十居其九係電郵地址唔啱。如果真係要加 Editor，可以喺 Share 嘅設定取消剔選<a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">「Allow editors to change permissions and share」</a>，咁佢就唔可以再邀請其他人。</p><h2>撳 Send 之前，睇清楚份文件</h2><p>對方會見到成份文件，唔係得你想畀佢睇嗰頁。</p><ol class=\"checklist\"><li>每一頁、試算表每一個分頁都睇過</li><li>冇啲畀人見到會尷尬嘅舊留言或者筆記</li><li>其他人嘅姓名、地址同號碼已經刪走</li><li>我分享緊嘅係一份文件，唔係成個資料夾</li><li>呢份唔係應該經官方上載頁交嘅身份證明或者銀行文件</li></ol><p>如果對方只需要其中一部分，就另外整一份乾淨版本。要刪走啲乜，可以跟我哋嘅<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">信件同文件私隱清單</a>。</p><p>例子（虛構）：Priya 有份 12 頁嘅教案，第 1 至 5 頁係工作紙，第 6 至 12 頁係關於學生嘅筆記。佢將第 1 至 5 頁另存做新 PDF，用 Viewer 權限分享畀補習老師，原版就由頭到尾都冇分享過。即係畀咗 5 頁出去，7 頁留返自己睇。</p><h2>對方見到「You need access」點算？</h2><p>呢句嘅意思係<a href=\"https://support.google.com/drive/answer/16722399?hl=en\">對方嗰個帳戶冇權限睇份文件</a>。由上而下試，開到就停。</p><ol><li>問對方而家登入緊邊個電郵，撳個人頭像就見到。</li><li>同你喺 Share 加咗嗰個逐個字母對。</li><li>如果唔同，對方可以轉帳戶，或者你加返另一個電郵。</li><li>如果對方撳咗「Request access」（申請存取權），確認真係你識嘅人先好批准。</li><li>如果係公司或者學校帳戶，機構可能會封鎖外來文件，問對方想用咩方法收。</li></ol><p>無論點都好，私人文件唔好轉做「Anyone with the link」。錯誤訊息係冇咗，但等於大門打開，邊個都入得。</p><p>可以將呢段英文寄畀對方：</p><blockquote><p>Hi [name], I've shared \"[file name]\" with [their email address]. You can view it but not edit it.<br>Please open the link while signed in to that account. If it says \"You need access\", tell me which email is showing on your screen and I'll sort it out.</p></blockquote><p>意思係：文件已經分享咗去呢個電郵，可以睇但改唔到；請用嗰個帳戶開連結；如果仲係話冇權限，就話我知畫面顯示緊邊個電郵。</p><p>調返轉，你收到都要小心。扮「有人分享文件畀你」嘅假電郵好常見，由電郵登入之前，先睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙訊息</a>。</p><h2>用完之後點樣停止分享？</h2><ol><li>再開份文件嘅 <strong>Share</strong> 視窗。</li><li>搵返嗰個人，開佢個名旁邊嘅選單，揀 <strong>Remove access</strong>（移除存取權）。</li><li>睇吓 General access 仲係咪 <strong>Restricted</strong>，然後儲存。</li></ol><p>有兩樣嘢好多人會漏。第一，<a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">文件會跟埋所在資料夾嘅權限</a>，所以要睇埋邊個開到個資料夾。第二，移除權限之後，對方已經下載、複製或者影低嘅嘢，係收唔返㗎。所以分享之前就要諗清楚肯畀啲乜，唔好等分享完先諗。</p>",
+      "faqs": [
+        {
+          "q": "有條連結係咪就開到我份文件？",
+          "a": "如果 General access 係 Restricted，而你又冇加過佢，就開唔到。如果係「Anyone with the link」，就開到，佢轉寄畀邊個，邊個都開到。"
+        },
+        {
+          "q": "點知有邊個睇到我份文件？",
+          "a": "開 Share，由頭睇到尾：先睇名單，再睇下面嘅 General access。想再穩陣啲，就喺冇登入嘅私密視窗開條連結。如果見到份文件，即係公開咗。"
+        },
+        {
+          "q": "Viewer 可唔可以將文件轉畀其他人？",
+          "a": "Viewer 同 Commenter 唔可以直接分享份文件。不過除非你喺 Share 設定嘅「People who can download, copy, print」取消剔選佢哋，否則佢哋仍然可以下載。至於截圖，就點都防唔到。",
+          "a_html": "Viewer 同 Commenter <a href=\"https://support.google.com/drive/answer/16722399?hl=en\">唔可以直接分享份文件</a>。不過除非你喺 Share 設定嘅<a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">「People who can download, copy, print」</a>取消剔選佢哋，否則佢哋仍然可以下載。至於截圖，就點都防唔到。"
+        },
+        {
+          "q": "用 Google Drive 傳護照副本安唔安全？",
+          "a": "如果對方機構有自己嘅安全上載頁，就用嗰個。真係要分享副本，就只畀一個指定嘅人做 Viewer，對方確認收到就即刻移除權限。"
+        },
+        {
+          "q": "對方冇 Google 帳戶，可唔可以分享？",
+          "a": "最簡單係用「Anyone with the link」，唔使登入都開到。傳單就冇問題，但私人文件唔好咁做，問對方有咩安全方法收會好啲。",
+          "a_html": "最簡單係用「Anyone with the link」，<a href=\"https://support.google.com/drive/answer/2494822?hl=en-GB&amp;co=GENIE.Platform%3DDesktop\">唔使登入都開到</a>。傳單就冇問題，但私人文件唔好咁做，問對方有咩安全方法收會好啲。"
+        },
+        {
+          "q": "如果我個 Google 帳戶畀人入侵呢？",
+          "a": "咁無論 Share 點樣設定，所有私人文件都有危險。最緊要係用強密碼或者 Passkey 保護好個帳戶，可以跟我哋嘅第一次設定指南做。",
+          "a_html": "咁無論 Share 點樣設定，所有私人文件都有危險。最緊要係用強密碼或者 Passkey 保護好個帳戶，可以跟我哋嘅<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">第一次設定指南</a>做。"
+        },
+        {
+          "q": "想同屋企人分享日子同活動，有冇更好嘅方法？",
+          "a": "有。共用行事曆比文件容易更新得多，睇吓點樣整家庭共用行事曆。",
+          "a_html": "有。共用行事曆比文件容易更新得多，睇吓<a href=\"/education/zh/topics/ai-and-tech/shared-family-calendar-conflict-check/\">點樣整家庭共用行事曆</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "點樣整一個私人家庭共用行事曆？唔再撞期、唔再漏接放學"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}

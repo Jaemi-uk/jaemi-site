@@ -1,0 +1,174 @@
+{
+  "id": "fix-chrome-one-site-login-cookies",
+  "category": "ai-and-tech",
+  "slug": "fix-chrome-one-site-login-cookies",
+  "intent": "Website keeps logging you out? Clear one site's cookies",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Stuck in a login loop on one website? Delete cookies for that site only in Chrome or Safari, stay signed in everywhere else, and know when to stop.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "fix-chrome-one-site-logi-s1",
+      "title": "Delete, allow and manage cookies in Chrome - Computer",
+      "url": "https://support.google.com/chrome/answer/95647?hl=en-GB",
+      "authority": "Google Chrome Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-chrome-one-site-logi-s2",
+      "title": "Delete, allow and manage cookies in Chrome - Android phone and tablet",
+      "url": "https://support.google.com/chrome/answer/95647?hl=en-GB&co=GENIE.Platform%3DAndroid",
+      "authority": "Google Chrome Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-chrome-one-site-logi-s3",
+      "title": "Delete, allow and manage cookies in Chrome - iPhone and iPad",
+      "url": "https://support.google.com/chrome/answer/95647?hl=en-GB&co=GENIE.Platform%3DiOS",
+      "authority": "Google Chrome Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-chrome-one-site-logi-s4",
+      "title": "Clear your cache and cookies in Safari on Mac",
+      "url": "https://support.apple.com/en-gb/guide/safari/sfri11471/mac",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-chrome-one-site-logi-s5",
+      "title": "Delete your Safari history, cache and cookies on iPhone",
+      "url": "https://support.apple.com/en-gb/105082",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-chrome-one-site-logi-s6",
+      "title": "Browse in Incognito mode - Computer",
+      "url": "https://support.google.com/chrome/answer/95464?hl=en&co=GENIE.Platform%3DDesktop",
+      "authority": "Google Chrome Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Website keeps logging you out? Clear one site's cookies | Jaemi",
+      "description": "Stuck in a login loop on one website? Delete cookies for that site only in Chrome or Safari, stay signed in everywhere else, and know when to stop.",
+      "h1": "Website keeps logging you out? Clear one site's cookies",
+      "lead": "If one website keeps sending you back to its login page but everything else works, an old cookie may be stuck. Try the site in another browser first. If it works there, delete the cookies for that one site and sign in again. You'll stay signed in to your other sites, and you don't need to clear your whole browser.",
+      "body_html": "<h2>Why does a website keep asking me to log in?</h2><p>A cookie is a small note a website leaves in your browser so it remembers you. If that note is out of date or damaged, the site can take your password and then forget you a second later. That's the login loop.</p><p>It isn't always the cookie, though. Match what you see before you delete anything.</p><table><thead><tr><th>What you see</th><th>What to try first</th></tr></thead><tbody><tr><td>Only one site loops, and only in one browser</td><td>Clear that site's cookies (steps below)</td></tr><tr><td>The site loops in every browser and on your phone</td><td>Check the company's status or help page. It's probably their side</td></tr><tr><td>It says your password is wrong everywhere</td><td>Use the site's own \"forgot password\" link</td></tr><tr><td>The loop started halfway through a payment</td><td>Check your bank and the order page before you try again</td></tr><tr><td>The browser warns the site is dangerous</td><td>Stop and close it. Don't click past the warning</td></tr></tbody></table><p>If you reached the login page from a text or email, go back and type the address yourself. A fake page can also \"loop\" after it has taken your password. Our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scam texts and emails</a> shows what to look for.</p><h2>Before you delete anything</h2><p>Deleting cookies can <a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB\">sign you out and wipe saved preferences</a> for that site. Take one minute to check these:</p><ol class=\"checklist\"><li>I've copied any unsent message or half-finished form into a note</li><li>I've written down my order, booking or application number</li><li>I know my password, or it's saved in my password manager</li><li>I can still receive the login code, on the right phone or email</li><li>This isn't a work or school computer (if it is, ask IT first)</li></ol><p>Not sure where your passwords live? Sort that out first with our guide to <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">passwords and passkeys</a>.</p><h2>How to clear cookies for one site in Chrome on a computer</h2><p>These are <a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB\">Google's steps for a single site</a>, in the menus as they stood in December 2026.</p><ol><li>Open Chrome and select the three dots (More) at the top right, then <strong>Settings</strong>.</li><li>Select <strong>Privacy and security</strong>, then <strong>Third-party cookies</strong>.</li><li>Select <strong>See all site data and permissions</strong>.</li><li>Search for the website's name at the top right.</li><li>Check the address is exactly the site you mean, then select <strong>Delete</strong> next to it.</li><li>Confirm with <strong>Delete</strong>.</li><li>Close the site's tabs, type its address again and sign in once.</li></ol><p>Leave any \"delete all\" button alone. Be careful with big shared logins too. If you use \"Sign in with Google\", deleting Google's own cookies can sign you out of Gmail and more.</p><h2>How to clear one site on Android, iPhone or Mac</h2><p>The menus aren't the same everywhere, and iPhone is the awkward one.</p><table><thead><tr><th>Where</th><th>Can you clear just one site?</th><th>How</th></tr></thead><tbody><tr><td>Chrome on Android</td><td>Yes</td><td>Open the site, tap More, then <strong>Site controls</strong>, then <strong>Cookies</strong>, and tap Delete. See <a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">Google's Android steps</a></td></tr><tr><td>Chrome on iPhone or iPad</td><td>Not in Google's instructions</td><td>The <a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB&amp;co=GENIE.Platform%3DiOS\">iPhone steps</a> clear cookies for every site, so try another browser or the company's app first</td></tr><tr><td>Safari on Mac</td><td>Yes</td><td>Safari &gt; Settings &gt; Privacy &gt; <strong>Manage Website Data</strong>, pick the site, then Remove. See <a href=\"https://support.apple.com/en-gb/guide/safari/sfri11471/mac\">Apple's Mac steps</a></td></tr><tr><td>Safari on iPhone</td><td>Not in Apple's instructions</td><td><a href=\"https://support.apple.com/en-gb/105082\">Apple's iPhone steps</a> remove all website data. Deleting one site from your history is a different thing</td></tr></tbody></table><p>On an iPhone, clearing everything is the last resort, because you'll have to sign in to all your sites again.</p><h2>Still stuck? Read the result, then stop</h2><p>One clean try tells you a lot. Ten tries can get your account locked.</p><ul><li><strong>It works now:</strong> open the page you needed, check it's the right account, and carry on.</li><li><strong>It works in the other browser only:</strong> use that one for today. An extension or a cookie setting in your usual browser may be to blame.</li><li><strong>It fails everywhere:</strong> it's likely the account or the website. Contact support.</li></ul><p>Example (fictional): Sam's course site loops in Chrome. At 10:15 it opens fine in Firefox, so the account works. Sam copies the unsaved lesson notes, deletes only the course site's cookies and signs in again. The lesson opens. Email and banking were never touched.</p><h2>Message to send to support</h2><p>Fill in the brackets. Never include your password, a login code or your card number.</p><blockquote><p>Hello,<br>I can't stay signed in to [website]. After I enter my password, I'm sent back to the login page.<br>It happens in [Chrome on Windows 11]. It works / doesn't work in [other browser or phone].<br>I last tried at [time and date]. I've already deleted the cookies for your site and signed in again.<br>The message on screen says: \"[exact words]\".<br>Is there a problem with my account or your site, and what should I try next?</p></blockquote><p>If you add a screenshot, cover your name, email and account number first. The same <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist</a> we use for AI uploads works here too.</p>",
+      "faqs": [
+        {
+          "q": "Will deleting cookies delete my saved passwords?",
+          "a": "No. Deleting one site's cookies is separate from deleting saved passwords. If you use Chrome's full \"Delete browsing data\" box instead, check what's ticked before you confirm."
+        },
+        {
+          "q": "Will I be signed out of every website?",
+          "a": "Not if you delete one site only. You'll normally be signed out of that site, plus any others that share the same login if you delete the shared login's cookies."
+        },
+        {
+          "q": "Why does it work in Incognito but not in normal Chrome?",
+          "a": "Incognito starts without your usual sign-ins, so an old cookie is less likely to get in the way. It's a good clue, not proof. Chrome also blocks third-party cookies in Incognito by default, so some logins behave worse there.",
+          "a_html": "Incognito starts without your usual sign-ins, so an old cookie is less likely to get in the way. It's a good clue, not proof. Chrome also <a href=\"https://support.google.com/chrome/answer/95464?hl=en&amp;co=GENIE.Platform%3DDesktop\">blocks third-party cookies in Incognito by default</a>, so some logins behave worse there."
+        },
+        {
+          "q": "Should I allow all third-party cookies to fix it?",
+          "a": "No. If the company tells you its login needs them, Chrome lets you add just that site under \"Sites allowed to use third-party cookies\".",
+          "a_html": "No. If the company tells you its login needs them, Chrome lets you <a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB\">add just that site</a> under \"Sites allowed to use third-party cookies\"."
+        },
+        {
+          "q": "Does this help if I've forgotten my password?",
+          "a": "No. Use the site's own reset link. Then save the new password properly, as explained in our password manager and passkey guide.",
+          "a_html": "No. Use the site's own reset link. Then save the new password properly, as explained in our <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">password manager and passkey guide</a>."
+        },
+        {
+          "q": "Will clearing cookies delete my account?",
+          "a": "No. Your account sits with the company, not in your browser. You're only removing the note that says you're signed in."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        },
+        {
+          "path": "topics/ai-and-tech/phone-live-captions-setup/",
+          "label": "How to turn on Live Captions on iPhone and Android"
+        }
+      ]
+    },
+    "zh": {
+      "title": "網站不停彈返登入頁？只清一個網站嘅 Cookie",
+      "description": "密碼明明啱，但個網站一直叫你再登入？教你喺 Chrome 同 Safari 只刪嗰個網站嘅 Cookie，其他網站唔使重新登入，仲有客服英文範本。",
+      "h1": "網站不停彈返登入頁？只清一個網站嘅 Cookie",
+      "lead": "得一個網站不停彈你返登入頁，其他網站都正常，可能係舊 Cookie 卡住咗。先用另一個瀏覽器試吓，如果嗰邊入到，就只刪呢個網站嘅 Cookie，再登入一次。其他網站會照樣保持登入，唔使洗晒成個瀏覽器。",
+      "body_html": "<h2>點解個網站不停叫我再登入？</h2><p>Cookie 係網站放喺你瀏覽器入面嘅一張小字條，用嚟記住你係邊個。張字條過咗期或者壞咗，網站可以啱啱收咗你個密碼，下一秒又唔認得你，於是不停轉圈。</p><p>不過未必一定係 Cookie 搞鬼。刪嘢之前，先對吓你見到嘅情況。</p><table><thead><tr><th>你見到嘅情況</th><th>先試呢樣</th></tr></thead><tbody><tr><td>得一個網站，而且得一個瀏覽器有事</td><td>清嗰個網站嘅 Cookie（步驟喺下面）</td></tr><tr><td>每個瀏覽器同手機都係咁</td><td>睇公司嘅服務狀態或者求助頁，多數係佢哋嗰邊出事</td></tr><tr><td>去到邊都話你密碼錯</td><td>用網站自己嘅「忘記密碼」連結</td></tr><tr><td>畀錢畀到一半先開始彈</td><td>睇咗銀行紀錄同訂單先，唔好即刻再畀</td></tr><tr><td>瀏覽器警告個網站危險</td><td>停手，閂咗佢，唔好硬闖</td></tr></tbody></table><p>如果你係由短訊或者電郵撳入登入頁，就返轉頭自己打網址。假網站呃咗你個密碼之後，一樣可以扮到不停彈返登入頁。點樣分辨，睇我哋嘅<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">詐騙短訊同電郵指南</a>。</p><h2>刪之前，先檢查呢幾樣</h2><p>刪 Cookie 之後，你可能會<a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB\">喺嗰個網站登出，連偏好設定都冇埋</a>。用一分鐘睇吓：</p><ol class=\"checklist\"><li>未寄出嘅訊息、填咗一半嘅表格，已經抄低</li><li>已經記低訂單、預約或者申請編號</li><li>我記得密碼，或者密碼管理工具有記住</li><li>登入驗證碼會去嘅電話或者電郵，我仲用緊</li><li>呢部唔係公司或者學校電腦（如果係，先問 IT）</li></ol><p>唔肯定密碼儲咗喺邊？先跟<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">密碼同 Passkey 設定指南</a>執好佢。</p><h2>電腦版 Chrome：點樣只清一個網站嘅 Cookie</h2><p>以下係 <a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB\">Google 官方嘅單一網站步驟</a>，選單名稱以 2026 年 12 月為準。</p><ol><li>開 Chrome，撳右上角三點（More），再揀 <strong>Settings</strong>（設定）。</li><li>揀 <strong>Privacy and security</strong>（私隱和安全），再揀 <strong>Third-party cookies</strong>（第三方 Cookie）。</li><li>揀 <strong>See all site data and permissions</strong>（查看所有網站資料同權限）。</li><li>喺右上角搜尋網站名。</li><li>睇清楚網址真係你要搵嗰個，再撳旁邊嘅 <strong>Delete</strong>（刪除）。</li><li>再撳一次 <strong>Delete</strong> 確認。</li><li>閂晒嗰個網站嘅分頁，自己重新打網址，登入一次。</li></ol><p>見到「全部刪除」嗰類掣，唔好掂。幾個網站共用嘅登入都要小心：如果你係用「Sign in with Google」，刪埋 Google 自己嘅 Cookie，Gmail 等服務都可能會登出。</p><h2>Android、iPhone 同 Mac 點清一個網站？</h2><p>每部機嘅選單都唔同，最麻煩係 iPhone。</p><table><thead><tr><th>用緊乜</th><th>可唔可以只清一個網站？</th><th>做法</th></tr></thead><tbody><tr><td>Android 版 Chrome</td><td>可以</td><td>開住個網站，撳 More，再撳 <strong>Site controls</strong>、<strong>Cookies</strong>，然後 Delete。睇 <a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">Google 嘅 Android 步驟</a></td></tr><tr><td>iPhone／iPad 版 Chrome</td><td>官方步驟冇提供</td><td><a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB&amp;co=GENIE.Platform%3DiOS\">iPhone 版步驟</a>會清晒所有網站，所以先試另一個瀏覽器或者官方 App</td></tr><tr><td>Mac 版 Safari</td><td>可以</td><td>Safari &gt; Settings &gt; Privacy &gt; <strong>Manage Website Data</strong>，揀網站，再撳 Remove。睇 <a href=\"https://support.apple.com/en-gb/guide/safari/sfri11471/mac\">Apple 嘅 Mac 步驟</a></td></tr><tr><td>iPhone 版 Safari</td><td>官方步驟冇提供</td><td><a href=\"https://support.apple.com/en-gb/105082\">Apple 嘅 iPhone 步驟</a>係清晒所有網站資料；喺瀏覽紀錄刪走一個網站，係另一回事</td></tr></tbody></table><p>喺 iPhone 清晒全部係最後一招，因為之後每個網站都要重新登入。</p><h2>仲係唔得？睇吓結果，然後停手</h2><p>認真試一次，已經知道好多嘢。試十次，反而可能會鎖咗個戶口。</p><ul><li><strong>而家入到：</strong> 開返你要用嗰頁，核對係咪你個戶口，搞掂。</li><li><strong>得另一個瀏覽器入到：</strong> 今日先用嗰個。可能係你平時嗰個瀏覽器嘅擴充功能或者 Cookie 設定有事。</li><li><strong>去到邊都唔得：</strong> 多數係戶口或者網站嘅問題，搵客服。</li></ul><p>例子（虛構）：Sam 個網上課程喺 Chrome 不停彈返登入頁。10:15 佢用 Firefox 試，一入就得，即係戶口冇事。Sam 抄低未儲存嘅筆記，只刪課程網站嘅 Cookie，再登入，課堂就開到。電郵同網上銀行完全冇受影響。</p><h2>寫畀客服嘅英文範本</h2><p>填返括號入面嘅資料。千祈唔好寫密碼、驗證碼或者銀行卡資料。</p><blockquote><p>Hello,<br>I can't stay signed in to [website]. After I enter my password, I'm sent back to the login page.<br>It happens in [Chrome on Windows 11]. It works / doesn't work in [other browser or phone].<br>I last tried at [time and date]. I've already deleted the cookies for your site and signed in again.<br>The message on screen says: \"[exact words]\".<br>Is there a problem with my account or your site, and what should I try next?</p></blockquote><p>意思係：入完密碼就彈返登入頁；邊個瀏覽器有事、邊個冇事；幾時試過；已經清咗佢哋網站嘅 Cookie；想知係戶口定網站有問題。</p><p>要附截圖嘅話，先遮咗姓名、電郵同戶口號碼。可以跟我哋嘅<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">遮蓋個人資料清單</a>做，本身係寫畀上載去 AI 用，但呢度一樣啱用。</p>",
+      "faqs": [
+        {
+          "q": "刪 Cookie 會唔會連儲存咗嘅密碼都冇埋？",
+          "a": "唔會。刪一個網站嘅 Cookie，同刪除已儲存嘅密碼係兩件事。如果你用嘅係 Chrome 個「Delete browsing data」（刪除瀏覽資料）視窗，確認之前就要睇清楚剔咗啲乜。"
+        },
+        {
+          "q": "會唔會所有網站都登出晒？",
+          "a": "只刪一個網站就唔會。通常只有嗰個網站會登出；但如果你刪咗共用登入嘅 Cookie，用同一個登入嘅其他網站都可能受影響。"
+        },
+        {
+          "q": "點解無痕模式入到，平時嘅 Chrome 就唔得？",
+          "a": "無痕模式（Incognito）一開始唔會幫你登入平時嘅網站，舊 Cookie 冇咁容易阻住你。呢個係好線索，但未算證據。另外，Chrome 喺無痕模式預設會封鎖第三方 Cookie，有啲登入方式反而會更加唔順。",
+          "a_html": "無痕模式（Incognito）一開始唔會幫你登入平時嘅網站，舊 Cookie 冇咁容易阻住你。呢個係好線索，但未算證據。另外，Chrome 喺<a href=\"https://support.google.com/chrome/answer/95464?hl=en&amp;co=GENIE.Platform%3DDesktop\">無痕模式預設會封鎖第三方 Cookie</a>，有啲登入方式反而會更加唔順。"
+        },
+        {
+          "q": "開晒所有第三方 Cookie 會唔會好啲？",
+          "a": "唔好咁做。如果公司話佢個登入真係需要，Chrome 可以喺「Sites allowed to use third-party cookies」入面只加嗰一個網站。",
+          "a_html": "唔好咁做。如果公司話佢個登入真係需要，Chrome 可以喺「Sites allowed to use third-party cookies」入面<a href=\"https://support.google.com/chrome/answer/95647?hl=en-GB\">只加嗰一個網站</a>。"
+        },
+        {
+          "q": "我唔記得密碼，呢招有冇用？",
+          "a": "冇用。用網站自己嘅重設密碼連結，之後跟密碼管理工具同 Passkey 指南好好儲起新密碼。",
+          "a_html": "冇用。用網站自己嘅重設密碼連結，之後跟<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">密碼管理工具同 Passkey 指南</a>好好儲起新密碼。"
+        },
+        {
+          "q": "清 Cookie 會唔會刪咗我個戶口？",
+          "a": "唔會。戶口喺公司嗰邊，唔係喺你個瀏覽器入面。你刪走嘅，只係張寫住「呢個人已登入」嘅字條。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        },
+        {
+          "path": "topics/ai-and-tech/phone-live-captions-setup/",
+          "label": "點樣開手機即時字幕？iPhone 同 Android 設定教學"
+        }
+      ]
+    }
+  }
+}

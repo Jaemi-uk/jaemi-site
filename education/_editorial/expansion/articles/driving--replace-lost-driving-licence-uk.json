@@ -1,0 +1,213 @@
+{
+  "id": "replace-lost-driving-licence-uk",
+  "category": "driving",
+  "slug": "replace-lost-driving-licence-uk",
+  "intent": "Lost driving licence: how to replace it in the UK",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "A replacement licence costs £20 from DVLA or £30 in Northern Ireland. See how long it takes, when a £14 renewal fits better, and what to do before a test.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "replace-lost-driving-lic-s1",
+      "title": "Replace a lost, stolen, damaged or destroyed driving licence",
+      "url": "https://www.gov.uk/replace-a-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s2",
+      "title": "Renew your driving licence",
+      "url": "https://www.gov.uk/renew-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s3",
+      "title": "Replace your driving licence online",
+      "url": "https://www.nidirect.gov.uk/services/replace-your-driving-licence-online",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s4",
+      "title": "The cost of a driving licence",
+      "url": "https://www.nidirect.gov.uk/articles/cost-driving-licence",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s5",
+      "title": "View or share your driving licence information",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s6",
+      "title": "Replace a driving licence: apply by phone or by post",
+      "url": "https://www.gov.uk/replace-a-driving-licence/apply-by-phone-or-by-post",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s7",
+      "title": "Driving licence fees",
+      "url": "https://www.gov.uk/driving-licence-fees",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s8",
+      "title": "Replacing your driving licence",
+      "url": "https://www.nidirect.gov.uk/articles/replacing-your-driving-licence",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s9",
+      "title": "Stopped by the police while driving: your rights",
+      "url": "https://www.gov.uk/stopped-by-police-while-driving-your-rights",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s10",
+      "title": "Driving test: what to take to your test",
+      "url": "https://www.gov.uk/driving-test/what-to-take",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s11",
+      "title": "Theory test: what to take to your test",
+      "url": "https://www.gov.uk/theory-test/what-to-take",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "replace-lost-driving-lic-s12",
+      "title": "Change your driving test appointment",
+      "url": "https://www.gov.uk/change-driving-test",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Lost driving licence: how to replace it in the UK",
+      "description": "A replacement licence costs £20 from DVLA or £30 in Northern Ireland. See how long it takes, when a £14 renewal fits better, and what to do before a test.",
+      "h1": "Lost driving licence: how to replace it in the UK",
+      "lead": "If your licence was issued in England, Scotland or Wales, order a new one from DVLA on GOV.UK. It costs £20 and usually arrives within a week. For a Northern Ireland licence, use DVA's own service, which costs £30. That one can take six weeks. If it was stolen, tell the police too.",
+      "body_html": "<h2>Which replacement service do you need?</h2><p>Go by the licence you hold, and check it isn't really a renewal you need.</p><table><thead><tr><th>Your situation</th><th>What to do</th><th>Cost (December 2026)</th></tr></thead><tbody><tr><td>GB licence lost, stolen, damaged or destroyed</td><td><a href=\"https://www.gov.uk/replace-a-driving-licence\">Replace it with DVLA</a></td><td>£20</td></tr><tr><td>GB photocard expired or about to</td><td><a href=\"https://www.gov.uk/renew-driving-licence\">Renew it</a></td><td>£14 online, £17 by post, £21.50 at a Post Office</td></tr><tr><td>Northern Ireland licence lost or stolen</td><td><a href=\"https://www.nidirect.gov.uk/services/replace-your-driving-licence-online\">Replace it with DVA</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/cost-driving-licence\">£30</a></td></tr><tr><td>Northern Ireland licence expired, or within 2 months of expiry</td><td>Renew with DVA, not replace</td><td>£30</td></tr></tbody></table><p>GB photocards have to be renewed every 10 years. So before you pay £20, think about when yours runs out. If you're not sure, <a href=\"https://www.gov.uk/view-driving-licence\">your online DVLA record</a> shows what you're allowed to drive and any penalty points.</p><h2>How to replace a GB licence</h2><p>You can use DVLA's service for a full or provisional licence if you live in Great Britain and aren't disqualified.</p><ol><li>Start from <a href=\"https://www.gov.uk/replace-a-driving-licence\">the GOV.UK replacement page</a>. Other sites may charge extra just to pass on your details.</li><li>Have a debit or credit card ready. You may also need photo ID, such as a passport, to sign in.</li><li>Pay £20 and keep DVLA's confirmation email.</li><li>Watch the post. DVLA says an online order should arrive within a week.</li></ol><p>You don't need the old paper counterpart. If you last applied for a provisional before 1 March 1973, you'll have to apply for a first provisional licence instead.</p><p>Can't do it online? <a href=\"https://www.gov.uk/replace-a-driving-licence/apply-by-phone-or-by-post\">Phone or post</a> may work:</p><ul><li><strong>Phone:</strong> only if you have a photocard and none of your details have changed. It's not available if the card is damaged or has less than 56 days left (90 days if it's expiring for medical reasons).</li><li><strong>Post:</strong> use form D1 for a car or motorbike licence, or D2 for lorry or bus. Most Post Offices have them. Allow about 3 weeks.</li></ul><p>If your name has changed, go by post with original documents that prove the new name. If you've moved, sort that out as well: <a href=\"https://www.gov.uk/driving-licence-fees\">changing your address on a licence is free</a>. Our <a href=\"/education/topics/settling-in-the-uk/uk-address-change-checklist/\">moving home checklist</a> covers who else to tell.</p><h2>How to replace a Northern Ireland licence</h2><p>A Northern Ireland licence has two parts, the photocard and a paper counterpart. Lose either one and you need a replacement.</p><p>Use <a href=\"https://www.nidirect.gov.uk/services/replace-your-driving-licence-online\">DVA's online service</a> with a bank card and an email address. If you have a note of your licence number (field 5) and expiry date (field 4b), keep them handy. Check everything before you press submit, because you can't cancel afterwards.</p><p>If your licence runs out within 12 months, consider renewing instead. It costs the same. For a name change, you'll need paper form DL1 from a Post Office, or DL2 for lorry and bus licences.</p><p>DVA aims to deal with a complete application within 10 working days, but says to <a href=\"https://www.nidirect.gov.uk/articles/replacing-your-driving-licence\">allow at least six weeks</a> for the licence to arrive.</p><h2>Can you drive while you wait for the new card?</h2><p><strong>Northern Ireland:</strong> yes, in most cases. Once DVA has your valid application, <a href=\"https://www.nidirect.gov.uk/articles/replacing-your-driving-licence\">you can drive before the licence arrives</a> as long as you aren't disqualified, haven't been refused a licence for medical reasons, and keep to any conditions on it. That page lists the full conditions.</p><p><strong>England, Scotland and Wales:</strong> GOV.UK's replacement page doesn't answer this. For postal and Post Office renewals, it says <a href=\"https://www.gov.uk/renew-driving-licence\">you can keep driving while you wait</a>. If your licence has expired, been revoked or been taken away by a court, or you're not sure, ask DVLA before you drive.</p><p>If police stop you, they can ask for your licence. GOV.UK says that if you don't have it with you, <a href=\"https://www.gov.uk/stopped-by-police-while-driving-your-rights\">you've got 7 days to take it to a police station</a>. If you don't show it within the 7 days, you're breaking the law. So order the new card now, not after you've been stopped, and keep the confirmation email.</p><h2>Driving test or car hire coming up?</h2><p>Don't bank on \"within a week\". For both the <a href=\"https://www.gov.uk/driving-test/what-to-take\">practical test</a> and the <a href=\"https://www.gov.uk/theory-test/what-to-take\">theory test</a>, GOV.UK warns a replacement can take up to 15 days. Turn up without the right licence and the test is cancelled, with no refund.</p><p><strong>Example (fictional):</strong> Maya in Cardiff loses her card and orders a new one on Monday 4 January 2027.</p><table><thead><tr><th>Date</th><th>What it means for Maya</th></tr></thead><tbody><tr><td>Saturday 9 January</td><td>Hire car booked. The card may not be here, so she calls the company as soon as she orders it</td></tr><tr><td>Monday 11 January</td><td>One week: the usual arrival time</td></tr><tr><td>Tuesday 19 January</td><td>15 days: the safer date to plan around</td></tr></tbody></table><p>Her driving test is on 14 January, before that safer date. Moving a car test for free takes <a href=\"https://www.gov.uk/change-driving-test\">10 full working days' notice</a>, so she's already too late for that. If the card isn't here in time, she'll have to <a href=\"/education/topics/driving/change-driving-test-booking/\">move her test</a> and pay again. If her licence had been stolen, she could apply for a refund with the police crime number.</p><p>For car hire, a <a href=\"/education/topics/driving/check-driving-licence-share-code/\">DVLA check code</a> shows your driving record, but it may not replace the card at the desk. Send this before you travel:</p><blockquote><p>Hello, I have a booking on [date], reference [number]. My driving licence photocard has been lost and I've ordered a replacement. Can I collect the car with a DVLA check code and my passport if the new card hasn't arrived? If not, what's the last day I can change or cancel without a fee?</p></blockquote><h2>Lost licence checklist</h2><ol class=\"checklist\"><li>Search bags, coats and the car first</li><li>If it was stolen, tell the police and note any reference number</li><li>Check whether you need a replacement or a renewal</li><li>Order from DVLA or DVA and save the confirmation</li><li>Contact the test centre or hire firm if you need the card soon</li><li>Check the name, date of birth and vehicle categories on the new card</li><li>Be wary of texts or emails about your licence; our <a href=\"/education/topics/ai-and-tech/spot-scams/\">scam guide</a> shows the signs</li></ol>",
+      "faqs": [
+        {
+          "q": "What if I find my old licence after ordering a new one?",
+          "a": "For a GB licence, post the old one back to DVLA in Swansea, SA99 1AB, with a note explaining what happened. For a Northern Ireland licence, send it to DVA with a short note. Use the new one from then on."
+        },
+        {
+          "q": "How long does a replacement driving licence take?",
+          "a": "Plan on about a week if you order online from DVLA, and about 3 weeks by post. If you have a test coming up, allow the full 15 days that GOV.UK mentions. In Northern Ireland, allow at least six weeks."
+        },
+        {
+          "q": "Can I use a photo of my licence at my driving test?",
+          "a": "Don't count on it. You need the licence itself. Our test day checklist lists what to bring.",
+          "a_html": "Don't count on it. You need the licence itself. Our <a href=\"/education/topics/driving/driving-test-day-checklist/\">test day checklist</a> lists what to bring."
+        },
+        {
+          "q": "Can I replace just the paper part of a Northern Ireland licence?",
+          "a": "You use the same replacement service whether you've lost the card, the paper counterpart or both. Your new licence will show the same entitlement as the old one."
+        },
+        {
+          "q": "Is replacing a licence the same as renewing it?",
+          "a": "No. Replacing gives you a new copy of a licence that's still valid. Renewing is for a photocard that has expired or is about to. With DVLA, renewing online is £6 cheaper."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "DVLA check code: check and share your licence"
+        },
+        {
+          "path": "topics/driving/driving-test-day-checklist/",
+          "label": "Driving test day: documents, car and final checks"
+        },
+        {
+          "path": "topics/driving/change-driving-test-booking/",
+          "label": "Change or cancel a driving test booking in Great Britain"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "Moving home: your UK address-change checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國駕駛執照唔見咗點補領？費用同時間",
+      "description": "DVLA 補領收 £20，北愛爾蘭 DVA 收 £30。睇清幾耐收到、幾時應該續牌而唔係補領，同埋等新卡期間考試、租車要點安排。",
+      "h1": "英國駕駛執照唔見咗點補領？費用同時間",
+      "lead": "如果你張駕駛執照係英格蘭、蘇格蘭或者威爾斯發出，就上 GOV.UK 向 DVLA 補領，收 £20，一般一星期內寄到。北愛爾蘭執照就要用當地 DVA 嘅服務，收 £30，可能要等六個星期。如果係畀人偷咗，記得報警。",
+      "body_html": "<h2>應該用邊個補領服務？</h2><p>睇你手上係邊度發嘅執照，同時睇下你其實係咪要續期。</p><table><thead><tr><th>你嘅情況</th><th>點做</th><th>費用（2026 年 12 月）</th></tr></thead><tbody><tr><td>大不列顛（GB）執照遺失、被偷、損壞或者毀咗</td><td><a href=\"https://www.gov.uk/replace-a-driving-licence\">向 DVLA 補領</a></td><td>£20</td></tr><tr><td>GB 相片卡過咗期或者就快到期</td><td><a href=\"https://www.gov.uk/renew-driving-licence\">續期</a></td><td>網上 £14、郵寄 £17、Post Office £21.50</td></tr><tr><td>北愛爾蘭執照遺失或者被偷</td><td><a href=\"https://www.nidirect.gov.uk/services/replace-your-driving-licence-online\">向 DVA 補領</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/cost-driving-licence\">£30</a></td></tr><tr><td>北愛爾蘭執照過咗期，或者兩個月內到期</td><td>向 DVA 續期，唔係補領</td><td>£30</td></tr></tbody></table><p>GB 相片卡每 10 年要續一次。所以畀 £20 之前，諗下你張卡幾時到期。想知自己有咩揸車資格同扣分，可以睇 <a href=\"https://www.gov.uk/view-driving-licence\">DVLA 網上紀錄</a>。</p><h2>GB 執照點樣補領？</h2><p>正式同暫准執照（provisional licence）都用得 DVLA 呢個服務，不過你要住喺大不列顛，而且冇被取消駕駛資格。</p><ol><li>由 <a href=\"https://www.gov.uk/replace-a-driving-licence\">GOV.UK 補領頁面</a> 開始。其他網站可能只係幫你轉交資料，就收多筆錢。</li><li>準備扣賬卡或者信用卡。登入時可能要用有相嘅證件，例如護照。</li><li>畀 £20，留返 DVLA 嘅確認電郵。</li><li>留意信箱。DVLA 話網上申請一般一星期內寄到。</li></ol><p>舊式紙本 counterpart 唔使交。如果你上次申請暫准執照係 1973 年 3 月 1 日之前，就要改為申請第一張暫准執照。</p><p>唔方便上網，可以睇下<a href=\"https://www.gov.uk/replace-a-driving-licence/apply-by-phone-or-by-post\">電話或者郵寄</a>得唔得：</p><ul><li><strong>電話：</strong> 你要有相片卡，而且資料冇改過。張卡爛咗，或者剩返少過 56 日就到期，就唔用得；因醫療原因到期嘅，就係少過 90 日。</li><li><strong>郵寄：</strong> 私家車或者電單車執照用 D1 表格，貨車或者巴士用 D2，大部分 Post Office 都有。預約 3 個星期。</li></ul><p>改咗名就要郵寄申請，連埋證明新姓名嘅文件正本。搬咗屋都要處理埋，<a href=\"https://www.gov.uk/driving-licence-fees\">執照改地址係免費嘅</a>。仲有邊度要通知，可以跟我哋嘅<a href=\"/education/zh/topics/settling-in-the-uk/uk-address-change-checklist/\">搬屋改地址清單</a>。</p><h2>北愛爾蘭執照點樣補領？</h2><p>北愛爾蘭執照有兩部分：相片卡同紙本 counterpart。唔見咗其中一樣，都要補領。</p><p>用 <a href=\"https://www.nidirect.gov.uk/services/replace-your-driving-licence-online\">DVA 網上服務</a>，準備銀行卡同電郵。如果你有記低執照號碼（第 5 欄）同到期日（第 4b 欄），就擺埋喺手邊。交之前睇清楚，因為交咗就取消唔到。</p><p>如果 12 個月內到期，可以考慮直接續期，價錢一樣。改名就要用紙本表格：普通執照用 DL1，貨車或者巴士用 DL2，喺 Post Office 攞。</p><p>DVA 目標係 10 個工作天內處理好填齊嘅申請，不過官方叫你<a href=\"https://www.nidirect.gov.uk/articles/replacing-your-driving-licence\">預最少六個星期</a>先收到。</p><h2>等新卡嗰陣可唔可以揸車？</h2><p><strong>北愛爾蘭：</strong> 多數情況可以。DVA 收到你嘅有效申請之後，<a href=\"https://www.nidirect.gov.uk/articles/replacing-your-driving-licence\">未收到新執照都可以揸</a>，但你唔可以係停緊牌，亦冇因為健康理由被拒發牌，仲要跟足執照上面嘅條件。完整條件睇嗰一頁。</p><p><strong>英格蘭、蘇格蘭同威爾斯：</strong> GOV.UK 補領頁面冇講呢樣。佢只係喺郵寄同 Post Office 續期嗰部分寫明，<a href=\"https://www.gov.uk/renew-driving-licence\">等新執照期間可以繼續揸</a>。如果你張執照過咗期、被撤銷，或者法庭停咗你牌，又或者你唔肯定，就問清楚 DVLA 先好揸。</p><p>警察截停你，可以要求睇執照。GOV.UK 話如果你冇帶，<a href=\"https://www.gov.uk/stopped-by-police-while-driving-your-rights\">有 7 日時間攞去警署畀佢哋睇</a>。7 日內冇攞去，就係犯法。所以而家就補領，唔好等到畀人截停先做，仲要留返確認電郵。</p><h2>就快考車或者租車點算？</h2><p>唔好當「一星期內」係實數。<a href=\"https://www.gov.uk/driving-test/what-to-take\">路試</a>同<a href=\"https://www.gov.uk/theory-test/what-to-take\">理論試</a>嘅 GOV.UK 頁面都提醒，補領可能要等到 15 日。冇帶啱執照，考試會取消，錢亦唔會退。</p><p><strong>例子（虛構）：</strong> Maya 住 Cardiff，唔見咗張卡，2027 年 1 月 4 日星期一補領。</p><table><thead><tr><th>日期</th><th>對 Maya 有咩影響</th></tr></thead><tbody><tr><td>1 月 9 日星期六</td><td>約咗攞租車，張卡可能未到，所以一補領完就打去問</td></tr><tr><td>1 月 11 日星期一</td><td>啱啱一星期，一般會收到</td></tr><tr><td>1 月 19 日星期二</td><td>第 15 日，用呢日做預算穩陣啲</td></tr></tbody></table><p>佢 1 月 14 日要路試，早過嗰個穩陣日子。私家車路試要<a href=\"https://www.gov.uk/change-driving-test\">提前 10 個完整工作天</a>先可以免費改期，所以已經趕唔切。如果到時張卡未到，佢就要<a href=\"/education/zh/topics/driving/change-driving-test-booking/\">改路試日期</a>，再畀一次考試費。如果執照係被偷，就可以用警方嘅罪案編號申請退款。</p><p>租車方面，<a href=\"/education/zh/topics/driving/check-driving-licence-share-code/\">DVLA check code</a> 可以畀租車公司睇你嘅駕駛紀錄，但未必代替到張卡。出發前可以寄呢段英文，問對方收唔收 check code 加護照，同埋最遲幾時可以免費改期：</p><blockquote><p>Hello, I have a booking on [date], reference [number]. My driving licence photocard has been lost and I've ordered a replacement. Can I collect the car with a DVLA check code and my passport if the new card hasn't arrived? If not, what's the last day I can change or cancel without a fee?</p></blockquote><h2>唔見執照跟住做清單</h2><ol class=\"checklist\"><li>先搵清楚手袋、褸同車廂</li><li>如果係被偷，報警，記低檔案編號（如果有）</li><li>睇清楚要補領定續期</li><li>向 DVLA 或者 DVA 申請，儲存確認</li><li>就快要用張卡，就聯絡考試中心或者租車公司</li><li>收到新卡，核對姓名、出生日期同車種</li><li>小心自稱講執照嘅短訊同電郵，可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出騙案</a></li></ol>",
+      "faqs": [
+        {
+          "q": "補領之後搵返舊執照點算？",
+          "a": "GB 執照就將舊嗰張寄返去 DVLA，地址係 Swansea SA99 1AB，附張字條講明原因。北愛爾蘭執照就寄返去 DVA，一樣附張字條。之後用新嗰張。"
+        },
+        {
+          "q": "補領駕駛執照要幾耐？",
+          "a": "向 DVLA 網上申請大約一星期，郵寄大約 3 個星期。如果就快考試，就預足 GOV.UK 講嘅 15 日。北愛爾蘭就要預最少六個星期。"
+        },
+        {
+          "q": "考車嗰日用執照相片得唔得？",
+          "a": "唔好靠張相，要帶執照本身。要帶齊啲乜，可以睇路試當日清單。",
+          "a_html": "唔好靠張相，要帶執照本身。要帶齊啲乜，可以睇<a href=\"/education/zh/topics/driving/driving-test-day-checklist/\">路試當日清單</a>。"
+        },
+        {
+          "q": "北愛爾蘭執照淨係唔見咗紙本，可唔可以補？",
+          "a": "可以。唔見咗張卡、紙本，或者兩樣都冇咗，都係用同一個補領服務。新執照嘅揸車資格同舊嗰張一樣。"
+        },
+        {
+          "q": "補領同續期有咩分別？",
+          "a": "補領係攞返一張仲有效嘅執照。續期就係張相片卡過咗期或者就快到期。向 DVLA 網上續期會平 £6。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "查駕駛執照、扣分及 DVLA check code 攻略"
+        },
+        {
+          "path": "topics/driving/driving-test-day-checklist/",
+          "label": "路試當日清單：車牌、文件同考試用車"
+        },
+        {
+          "path": "topics/driving/change-driving-test-booking/",
+          "label": "英國路試點樣改期、搵早期或者取消"
+        },
+        {
+          "path": "topics/settling-in-the-uk/uk-address-change-checklist/",
+          "label": "英國搬屋改地址清單：先後次序同完成確認"
+        }
+      ]
+    }
+  }
+}

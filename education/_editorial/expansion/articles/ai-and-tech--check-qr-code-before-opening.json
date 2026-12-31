@@ -1,0 +1,159 @@
+{
+  "id": "check-qr-code-before-opening",
+  "category": "ai-and-tech",
+  "slug": "check-qr-code-before-opening",
+  "intent": "Is this QR code safe? How to check before you scan",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Fake QR codes turn up on parking signs and in emails. Learn the 20-second check, how to read the web address, and what to do if you've already paid.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "check-qr-code-before-ope-s1",
+      "title": "QR Codes - what's the real risk?",
+      "url": "https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk",
+      "authority": "National Cyber Security Centre",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-qr-code-before-ope-s2",
+      "title": "Stay safe from QR code scams and fake websites",
+      "url": "https://www.northwarks.gov.uk/news/article/124/stay-safe-from-qr-code-scams-and-fake-websites",
+      "authority": "North Warwickshire Borough Council",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-qr-code-before-ope-s3",
+      "title": "Avoid and report internet scams and phishing",
+      "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-qr-code-before-ope-s4",
+      "title": "Reporting Fraud",
+      "url": "https://www.psni.police.uk/safety-and-support/keeping-safe/scams-and-fraud/reporting-fraud",
+      "authority": "Police Service of Northern Ireland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Is this QR code safe? How to check before you scan",
+      "description": "Fake QR codes turn up on parking signs and in emails. Learn the 20-second check, how to read the web address, and what to do if you've already paid.",
+      "h1": "Is this QR code safe? How to check before you scan",
+      "lead": "You can't tell if a QR code is safe by looking at the pattern. Check where it is, then read the web address your camera shows before you tap. Cafe and pub menus are usually fine. Be much more careful with codes on parking signs or in unexpected emails, and never enter card details on a site you can't identify.",
+      "body_html": "<h2>Which QR codes are risky?</h2><p>The place tells you more than the code does. The National Cyber Security Centre says QR fraud is <a href=\"https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk\">small next to other online fraud</a>, and most of it happens in open spaces such as stations and car parks.</p><table><thead><tr><th>Where you see it</th><th>Risk</th><th>What to do</th></tr></thead><tbody><tr><td>Menu inside a cafe, pub or restaurant</td><td>Low</td><td>Scan it. If it asks for a login, ask the staff</td></tr><tr><td>Parking sign, station or street poster</td><td>Higher</td><td>Don't pay through the code. Use the app or number on the sign</td></tr><tr><td>Sticker placed over another code</td><td>High</td><td>Don't scan it. Tell the staff or the car park operator</td></tr><tr><td>Email telling you to scan or lose access</td><td>High</td><td>Don't scan it. Open the app or website you normally use</td></tr><tr><td>Code on a parcel you didn't order</td><td>High</td><td>Don't scan it. Check your orders in the shop's own app</td></tr></tbody></table><h2>The 20-second QR code check</h2><ol><li><strong>Look at the surface.</strong> Is it a sticker on top of something else? Feel or look for an edge.</li><li><strong>Use your phone's own camera.</strong> The NCSC says to <a href=\"https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk\">use the scanner that came with your phone</a>, not one from an app store.</li><li><strong>Read the address before you tap.</strong> Your camera normally shows it in a small box.</li><li><strong>Ask what it wants.</strong> A menu needs nothing from you. If it wants your card, a password or a download, stop.</li><li><strong>If money is involved, go another way.</strong> Type the address yourself or use the official app.</li></ol><h2>How do I read the web address?</h2><p>Find the first single slash after the name. The real owner is the part just before it. Read it from right to left.</p><table><thead><tr><th>What the preview shows (made-up examples)</th><th>Who really owns it</th><th>Verdict</th></tr></thead><tbody><tr><td><code>greenfield.gov.uk/parking</code></td><td><code>greenfield.gov.uk</code></td><td>Matches a council. Good sign</td></tr><tr><td><code>greenfield.gov.uk.pay-park.example/uk</code></td><td><code>pay-park.example</code></td><td>Not the council</td></tr><tr><td><code>greenfield-council-parking.example</code></td><td>Whoever bought that name</td><td>Can't tell. Don't pay</td></tr><tr><td><code>short.example/x7Kq</code></td><td>Hidden</td><td>Can't tell. Don't pay</td></tr></tbody></table><p>A padlock or \"https\" doesn't prove a site is honest. It only means the connection is private. A scammer can have a padlock too.</p><h2>Paying for parking when there's a QR code on the sign</h2><p>Some councils don't use payment QR codes at all. North Warwickshire, for one, said in June 2025 that it has none on its machines, and tells drivers to <a href=\"https://www.northwarks.gov.uk/news/article/124/stay-safe-from-qr-code-scams-and-fake-websites\">never scan a QR code to pay for parking there</a>. So the safest habit is to treat the code as decoration and pay another way.</p><ol class=\"checklist\"><li>Read the operator's name and the location number on the main sign</li><li>Open the parking app you already have, or get it from your phone's app store</li><li>Or pay at the machine, or ring the number printed on the main sign</li><li>Check the location, your registration and the end time</li><li>Take a screenshot of the receipt</li></ol><p>Example (fictional): Leila parks at Mill Street, location 4821. A shiny sticker beside the tariff says \"Scan to pay\". Her camera shows <code>quickpay-uk.example</code>, but the sign says the operator is the council. She doesn't tap. She opens the parking app, types 4821, sees \"Mill Street\" and pays £2.40 for two hours. Then she tells the council about the sticker.</p><p>A dodgy sticker doesn't cancel the parking charge, so do pay by a real route. If you get a ticket because you paid a fake site, keep your bank record and photos, and read our guide to <a href=\"/education/topics/driving/parking-penalty-or-private-charge/\">parking tickets and private parking charges</a>.</p><p>To report a sticker, you can send this:</p><blockquote><p>Hello, there's a QR code sticker at [car park name, location number] that may be fake. It's on [the machine / the tariff sign] and opens [web address shown]. I haven't removed it. I saw it at [time and date]. A photo is attached.</p></blockquote><h2>Why is there a QR code in my email?</h2><p>Because it can hide a link. Scammers put the web address in a picture, which is harder for email filters to spot, and it moves you onto your phone. The NCSC has seen <a href=\"https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk\">more of these \"quishing\" emails</a>.</p><p>Typical stories are \"your password expires today\", \"sign to see your payslip\" or \"confirm your bank details\". Don't scan. Open the real app or website and see if the same message is there.</p><p>There's one normal exception: when you've started the login yourself, on a site you opened yourself, and it shows a code to link your phone. Never send that kind of code to anyone. Scanning it could let them into your account.</p><h2>I scanned a fake QR code. What should I do?</h2><p>It depends how far you got. Do these in order.</p><ol><li><strong>Only opened the page:</strong> close it. Don't allow notifications or downloads. You're probably fine.</li><li><strong>Typed a password:</strong> change it now on the real site, and anywhere else you used it. Then <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">secure your email and turn on a passkey</a>.</li><li><strong>Entered card details or paid:</strong> call your bank straight away on the number on the back of your card. Ask them to stop the card and look at the payment.</li><li><strong>Installed an app:</strong> disconnect from the internet, delete the app and get help before you open your banking app again.</li></ol><p>Then report it. If you've lost money or been hacked, <a href=\"https://www.gov.uk/report-suspicious-emails-websites-phishing\">GOV.UK sends you</a> to Report Fraud on 0300 123 2040 in England and Wales, or to Police Scotland. In Northern Ireland, the <a href=\"https://www.psni.police.uk/safety-and-support/keeping-safe/scams-and-fraud/reporting-fraud\">PSNI also uses Report Fraud</a>, but call 101 if it's happening now or was in the last 24 hours, or 999 in an emergency. Forward a suspicious email to report@phishing.gov.uk and a suspicious text to 7726, which is free.</p>",
+      "faqs": [
+        {
+          "q": "Can scanning a QR code hack my phone?",
+          "a": "Just reading the code with your camera isn't usually the problem. The harm nearly always comes from what you do next: opening the page, typing details or installing something."
+        },
+        {
+          "q": "Are restaurant QR codes safe?",
+          "a": "Usually, yes. The NCSC says codes in pubs and restaurants are probably safe to scan. If one asks you to log in or looks stuck on top of another, ask for a paper menu.",
+          "a_html": "Usually, yes. The NCSC says codes in pubs and restaurants are <a href=\"https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk\">probably safe to scan</a>. If one asks you to log in or looks stuck on top of another, ask for a paper menu."
+        },
+        {
+          "q": "How can I see where a QR code goes without opening it?",
+          "a": "Point your phone's camera at it and wait. Most phones show the address first and only open it when you tap. If yours opens links straight away, look for a setting to turn that off."
+        },
+        {
+          "q": "Can I ask AI to check a QR code?",
+          "a": "AI can help you read a web address, but it can't promise a site is honest. Never upload a login or account-linking code. For other warning signs, see our guide to spotting scams, including AI fakes.",
+          "a_html": "AI can help you read a web address, but it can't promise a site is honest. Never upload a login or account-linking code. For other warning signs, see our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scams, including AI fakes</a>."
+        },
+        {
+          "q": "Should I peel off a fake QR sticker?",
+          "a": "Leave it, take a photo and tell the operator or the staff. They'll want to check the other signs too."
+        },
+        {
+          "q": "Will my bank refund me?",
+          "a": "It depends on how you paid and what happened, so call as soon as you notice. Keep the web address, the time, the amount and any screenshots, because the bank will ask."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "Parking ticket or private parking charge? How to check and appeal"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "Clean Air Zones and ULEZ: when to pay"
+        }
+      ]
+    },
+    "zh": {
+      "title": "QR code 安唔安全？掃之前點樣檢查",
+      "description": "停車場告示同電郵都可能有假 QR code。教你用 20 秒檢查、睇清楚網址真假，仲有掃咗、入咗密碼或者畀咗錢之後即刻要做乜。",
+      "h1": "QR code 安唔安全？掃之前點樣檢查",
+      "lead": "淨係睇個 QR code 圖案，分唔到真定假。先睇佢貼喺邊，再睇清楚相機顯示嘅網址，然後先好撳。餐廳餐牌嘅碼一般冇問題；停車場告示同突然收到嘅電郵入面嘅碼，就要小心好多。認唔出係邊個嘅網站，千祈唔好入銀行卡資料。",
+      "body_html": "<h2>邊啲 QR code 比較危險？</h2><p>睇佢出現喺邊度，比睇個碼本身更有用。英國國家網絡安全中心 NCSC 話，QR code 詐騙<a href=\"https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk\">同其他網上詐騙比，規模算細</a>，而且大部分喺車站、停車場呢啲開放地方發生。</p><table><thead><tr><th>喺邊度見到</th><th>風險</th><th>點做</th></tr></thead><tbody><tr><td>餐廳、酒吧、咖啡店入面嘅餐牌</td><td>低</td><td>可以掃；如果要你登入，問職員</td></tr><tr><td>停車場告示、車站、街上海報</td><td>較高</td><td>唔好用個碼畀錢，用告示上面寫嘅 App 或者電話</td></tr><tr><td>貼喺另一個碼上面嘅貼紙</td><td>高</td><td>唔好掃，話畀職員或者停車場營運商知</td></tr><tr><td>電郵話唔掃就會停用你戶口</td><td>高</td><td>唔好掃，開返你平時用嘅 App 或者網站</td></tr><tr><td>冇訂過嘅包裹上面個碼</td><td>高</td><td>唔好掃，喺商店自己嘅 App 查訂單</td></tr></tbody></table><h2>20 秒 QR code 檢查法</h2><ol><li><strong>睇表面。</strong> 係咪一張貼紙遮住咗其他嘢？睇吓或者摸吓有冇邊位。</li><li><strong>用手機本身嘅相機。</strong> NCSC 建議<a href=\"https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk\">用手機自帶嘅掃描功能</a>，唔好另外喺 App 商店下載掃碼 App。</li><li><strong>撳之前睇清楚網址。</strong> 相機通常會喺一個細框顯示出嚟。</li><li><strong>問吓佢想要乜。</strong> 睇餐牌唔使你畀任何資料。如果要銀行卡、密碼或者叫你下載嘢，就停手。</li><li><strong>涉及錢，就行另一條路。</strong> 自己打網址，或者用官方 App。</li></ol><h2>個網址應該點樣睇？</h2><p>搵網站名後面第一條單斜線「/」，緊貼喺斜線前面嗰部分，先係真正嘅主人。由右向左讀就啱。</p><table><thead><tr><th>預覽顯示（虛構例子）</th><th>真正主人</th><th>判斷</th></tr></thead><tbody><tr><td><code>greenfield.gov.uk/parking</code></td><td><code>greenfield.gov.uk</code></td><td>同市議會 council 吻合，係好現象</td></tr><tr><td><code>greenfield.gov.uk.pay-park.example/uk</code></td><td><code>pay-park.example</code></td><td>唔係市議會</td></tr><tr><td><code>greenfield-council-parking.example</code></td><td>邊個買咗呢個名就係邊個</td><td>分唔到，唔好畀錢</td></tr><tr><td><code>short.example/x7Kq</code></td><td>收埋咗</td><td>分唔到，唔好畀錢</td></tr></tbody></table><p>有個鎖頭或者「https」，唔代表網站老實，只係代表連線保密。騙徒嘅網站一樣可以有鎖頭。</p><h2>停車場告示有 QR code，點樣畀錢先安全？</h2><p>有啲市議會根本唔用 QR code 收費。例如 North Warwickshire 喺 2025 年 6 月講明所有收費機都冇 QR code，叫司機<a href=\"https://www.northwarks.gov.uk/news/article/124/stay-safe-from-qr-code-scams-and-fake-websites\">喺當地泊車千祈唔好掃碼畀錢</a>。所以最穩陣嘅習慣，係當個碼係裝飾，用其他方法畀錢。</p><ol class=\"checklist\"><li>睇主告示寫嘅營運商名同位置編號（location number）</li><li>開你本身已有嘅泊車 App，或者喺手機嘅 App 商店下載</li><li>又或者用現場收費機，或者打主告示印住嘅電話</li><li>核對位置、車牌同完結時間</li><li>將收據截圖</li></ol><p>例子（虛構）：Leila 泊喺 Mill Street，位置編號 4821。收費表隔籬有張好新嘅貼紙寫住「Scan to pay」（掃碼畀錢）。相機顯示 <code>quickpay-uk.example</code>，但告示寫明營運商係市議會。佢冇撳落去，而係開泊車 App，打 4821，見到「Mill Street」，畀咗 £2.40 泊兩個鐘，之後再通知市議會有張可疑貼紙。</p><p>有假貼紙，唔代表唔使畀泊車費，所以記得用真嘅方法畀。如果因為畀咗錢去假網站而收到告票，留低銀行紀錄同相片，再睇我哋嘅<a href=\"/education/zh/topics/driving/parking-penalty-or-private-charge/\">泊車告票同私人停車收費指南</a>。</p><p>想舉報貼紙，可以寄呢段英文：</p><blockquote><p>Hello, there's a QR code sticker at [car park name, location number] that may be fake. It's on [the machine / the tariff sign] and opens [web address shown]. I haven't removed it. I saw it at [time and date]. A photo is attached.</p></blockquote><p>意思係：某個停車場有張 QR code 貼紙可能係假；貼喺邊度、會開去咩網址；你冇撕走佢；幾時見到；附埋相片。</p><h2>點解電郵入面會有 QR code？</h2><p>因為可以收埋條連結。騙徒將網址放入一張圖，電郵過濾系統冇咁易發現，仲會引你轉用手機開。NCSC 話呢類叫「quishing」嘅<a href=\"https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk\">詐騙電郵越嚟越多</a>。</p><p>常見講法有「你個密碼今日到期」、「簽名先睇到糧單」、「確認銀行資料」。唔好掃，自己開返真嘅 App 或者網站，睇吓係咪有同一個通知。</p><p>有一個正常例外：你自己開網站、自己開始登入，網站顯示個碼畀你連結手機。呢種碼千祈唔好傳畀人，因為可能會畀到人入你個戶口。</p><h2>掃咗假 QR code，而家點算？</h2><p>睇你去到邊一步，跟次序做。</p><ol><li><strong>淨係開咗個頁面：</strong> 閂咗佢，唔好准許通知或者下載。多數冇事。</li><li><strong>入咗密碼：</strong> 即刻去真網站改，其他用同一個密碼嘅地方都要改。之後<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">保護好電郵，再開 Passkey</a>。</li><li><strong>入咗卡資料或者畀咗錢：</strong> 即刻打銀行卡背面嘅電話，叫銀行停卡同埋跟進筆錢。</li><li><strong>裝咗 App：</strong> 斷網，刪走個 App，搵人幫手檢查完，先好再開銀行 App。</li></ol><p>跟住要舉報。如果唔見咗錢或者畀人入侵，<a href=\"https://www.gov.uk/report-suspicious-emails-websites-phishing\">GOV.UK 嘅指引</a>係：英格蘭同威爾斯搵 Report Fraud（詐騙舉報中心），電話 0300 123 2040；蘇格蘭搵 Police Scotland（蘇格蘭警察）。北愛爾蘭<a href=\"https://www.psni.police.uk/safety-and-support/keeping-safe/scams-and-fraud/reporting-fraud\">警方 PSNI 都係用 Report Fraud</a>，但如果件事而家發生緊，或者係 24 小時之內發生，就打 101，緊急就打 999。可疑電郵轉寄去 report@phishing.gov.uk，可疑短訊轉寄去 7726，免費。</p>",
+      "faqs": [
+        {
+          "q": "掃一掃 QR code，手機會唔會即刻中招？",
+          "a": "淨係用相機讀個碼，通常唔係問題。出事多數係因為之後嗰步：開個頁面、打資料，或者裝嘢。"
+        },
+        {
+          "q": "餐廳嘅 QR code 安唔安全？",
+          "a": "通常安全。NCSC 話酒吧同餐廳嘅碼多數可以放心掃。如果要你登入，或者睇落似係貼住另一個碼，就問職員攞張紙本餐牌。",
+          "a_html": "通常安全。NCSC 話酒吧同餐廳嘅碼<a href=\"https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk\">多數可以放心掃</a>。如果要你登入，或者睇落似係貼住另一個碼，就問職員攞張紙本餐牌。"
+        },
+        {
+          "q": "點樣唔開網頁，都知個碼去邊？",
+          "a": "用手機相機對住佢，等一等。大部分手機會先顯示網址，你撳咗先會開。如果你部機會自動開連結，就去設定搵吓可唔可以熄咗佢。"
+        },
+        {
+          "q": "可唔可以叫 AI 幫我檢查 QR code？",
+          "a": "AI 可以幫你拆解網址，但保證唔到個網站老實。登入用或者連結戶口用嘅碼，千祈唔好上載。其他警號可以睇點樣認出詐騙，包括 AI 假冒。",
+          "a_html": "AI 可以幫你拆解網址，但保證唔到個網站老實。登入用或者連結戶口用嘅碼，千祈唔好上載。其他警號可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙，包括 AI 假冒</a>。"
+        },
+        {
+          "q": "見到假貼紙，應唔應該撕走佢？",
+          "a": "唔好撕，影低佢，再話畀營運商或者職員知。佢哋仲要檢查其他告示。"
+        },
+        {
+          "q": "銀行會唔會賠返畀我？",
+          "a": "要睇你點樣畀錢同發生咩事，所以一發現就要即刻打去。留低網址、時間、金額同截圖，銀行會問你攞。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "收到泊車告票：市政府罰款定私人收費？"
+        },
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "入城揸車要交錢？CAZ、ULEZ 付款限期"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "id": "waste-carrier-registration-uk",
+  "category": "work-cards",
+  "slug": "waste-carrier-registration-uk",
+  "intent": "Waste carrier licence: who needs one and the cost",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Taking away garden waste, rubble or old furniture for customers? See whether you need a waste carrier licence, what it costs and what's changing in 2027.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "waste-carrier-registrati-s1",
+      "title": "Deciding if you are a waste carrier, broker or dealer",
+      "url": "https://naturalresourceswales.gov.uk/permits-and-permissions/waste-permitting/deciding-if-you-are-a-waste-carrier-broker-or-dealer/?lang=en",
+      "authority": "Natural Resources Wales",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s2",
+      "title": "Register or renew as a waste carrier, broker or dealer (England)",
+      "url": "https://www.gov.uk/register-renew-waste-carrier-broker-dealer-england",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s3",
+      "title": "Register as a waste carrier, broker or dealer",
+      "url": "https://www.naturalresourceswales.gov.uk/permits-and-permissions/waste-permitting/register-as-a-waste-carrier-broker-or-dealer/?lang=en",
+      "authority": "Natural Resources Wales",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s4",
+      "title": "Registration of carriers and brokers",
+      "url": "https://www.daera-ni.gov.uk/articles/registration-carriers-and-brokers",
+      "authority": "DAERA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s5",
+      "title": "Transporting waste or acting as a broker or dealer of waste",
+      "url": "https://www.sepa.org.uk/regulation/authorisations/easr-authorisations/make-an-application/transporting-waste-or-acting-as-a-broker-or-dealer-of-waste/",
+      "authority": "SEPA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s6",
+      "title": "Transporting your own waste EASR-SC-034",
+      "url": "https://www.sepa.org.uk/regulation/authorisations/easr-authorisations/waste-activities/transporting-waste/transporting-your-own-waste-easr-sc-034",
+      "authority": "SEPA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s7",
+      "title": "Register as a waste carrier, broker or dealer at GOV.UK",
+      "url": "https://environmentagency.blog.gov.uk/2025/10/01/register-as-a-waste-carrier-broker-or-dealer-at-gov-uk/",
+      "authority": "Environment Agency",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s8",
+      "title": "Reforming the waste carrier broker and dealer system",
+      "url": "https://www.gov.uk/government/publications/reforming-the-waste-carrier-broker-and-dealer-system/reforming-the-waste-carrier-broker-and-dealer-system",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s9",
+      "title": "The Environmental Permitting (Waste Controlling or Transporting) and Relevant Functions of Primary Authorities (Amendment) (England) Regulations 2026",
+      "url": "https://www.legislation.gov.uk/uksi/2026/873/made",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s10",
+      "title": "Explanatory memorandum to SI 2026/873",
+      "url": "https://www.legislation.gov.uk/uksi/2026/873/pdfs/uksiem_20260873_en_001.pdf",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s11",
+      "title": "Developing the digital waste tracking service",
+      "url": "https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "waste-carrier-registrati-s12",
+      "title": "Waste duty of care: code of practice",
+      "url": "https://www.gov.uk/government/publications/waste-duty-of-care-code-of-practice/waste-duty-of-care-code-of-practice",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Waste carrier licence: who needs one and the cost",
+      "description": "Taking away garden waste, rubble or old furniture for customers? See whether you need a waste carrier licence, what it costs and what's changing in 2027.",
+      "h1": "Waste carrier licence: who needs one and the cost",
+      "lead": "If your business takes away customers' rubbish or carries building waste, you usually need to register as a waste carrier, even with one small van. In England that costs £191.02 for three years. Carrying only waste your own work creates is usually free, unless it's construction or demolition waste. Wales, Scotland and Northern Ireland have their own registers and fees.",
+      "body_html": "<h2>Do I need a waste carrier licence?</h2><p>People call it a licence, but it's officially a registration. It comes down to who made the waste and what it is. Here's how common jobs work out in England and Wales. The <a href=\"https://naturalresourceswales.gov.uk/permits-and-permissions/waste-permitting/deciding-if-you-are-a-waste-carrier-broker-or-dealer/?lang=en\">Welsh guidance spells out these examples</a> most clearly.</p><table><thead><tr><th>Job</th><th>What you'll normally need</th></tr></thead><tbody><tr><td>Gardener taking away hedge trimmings they cut</td><td>Lower tier (free)</td></tr><tr><td>Cleaner carrying only their own work rubbish</td><td>Lower tier (free)</td></tr><tr><td>Fitter taking away an old bath, sink or rubble</td><td>Upper tier (paid)</td></tr><tr><td>Van driver clearing someone's old sofa</td><td>Upper tier (paid)</td></tr><tr><td>Arranging for another firm to take the waste</td><td>Upper tier (paid), as a broker</td></tr></tbody></table><p>It's the customer's £30 \"could you take that wardrobe too?\" that catches people out. The wardrobe isn't waste from your work, so the free option doesn't cover it. In England you can get <a href=\"https://www.gov.uk/register-renew-waste-carrier-broker-dealer-england\">an unlimited fine if you don't register</a>.</p><p>Not sure whether other parts of your work need a permit? Try our <a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\">job licence checker guide</a>.</p><h2>Waste carrier licence cost in each UK nation</h2><p>These were the published fees in December 2026. Register where your business is mainly based.</p><table><thead><tr><th>Nation</th><th>Carrying only your own waste</th><th>Other people's or building waste</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/register-renew-waste-carrier-broker-dealer-england\">England</a></td><td>Usually free</td><td>£191.02, then £130.25 every three years</td></tr><tr><td><a href=\"https://www.naturalresourceswales.gov.uk/permits-and-permissions/waste-permitting/register-as-a-waste-carrier-broker-or-dealer/?lang=en\">Wales</a></td><td>Free</td><td>£184, then £126 every three years</td></tr><tr><td><a href=\"https://www.daera-ni.gov.uk/articles/registration-carriers-and-brokers\">Northern Ireland</a></td><td>Free if you qualify for lower tier</td><td>£191, then £96 to renew</td></tr><tr><td><a href=\"https://www.sepa.org.uk/regulation/authorisations/easr-authorisations/make-an-application/transporting-waste-or-acting-as-a-broker-or-dealer-of-waste/\">Scotland</a></td><td><a href=\"https://www.sepa.org.uk/regulation/authorisations/easr-authorisations/waste-activities/transporting-waste/transporting-your-own-waste-easr-sc-034\">No fee</a></td><td>£304.10 for three years, only if you carry other people's waste</td></tr></tbody></table><p>Scotland is different in a useful way. If the building waste comes from your own work, the \"transporting your own waste\" registration is enough. You only need the paid one once you carry other people's waste.</p><p>A registration in England, Wales or Scotland is <a href=\"https://www.sepa.org.uk/regulation/authorisations/easr-authorisations/make-an-application/transporting-waste-or-acting-as-a-broker-or-dealer-of-waste/\">valid in all three</a>. For trips between Scotland and Northern Ireland, you register with both SEPA and the Northern Ireland Environment Agency.</p><h2>How to register as a waste carrier</h2><ol><li>Decide who you're registering: you as a sole trader, a partnership or a limited company.</li><li>Get the names and dates of birth of the owners or directors, and details of any environmental offences. In Northern Ireland, you'll also need proof of address for an upper tier application.</li><li>Go through the official site for your nation, using the links in the table. Other websites that offer to do it <a href=\"https://environmentagency.blog.gov.uk/2025/10/01/register-as-a-waste-carrier-broker-or-dealer-at-gov-uk/\">aren't connected with the Environment Agency and may add a fee</a>. Our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scams</a> helps if a site looks off.</li><li>In Scotland, have every document ready first, because you can't save a half-finished form.</li><li>Check your entry on the public register, then set a renewal reminder. In Northern Ireland, missing the date means a new application, so £191 instead of £96.</li></ol><h2>What's changing in England in 2027</h2><p>England is <a href=\"https://www.gov.uk/government/publications/reforming-the-waste-carrier-broker-and-dealer-system/reforming-the-waste-carrier-broker-and-dealer-system\">replacing registration with environmental permits and registered exemptions</a>. The <a href=\"https://www.legislation.gov.uk/uksi/2026/873/made\">new rules were made on 22 July 2026 and the main part starts 12 months later</a>, so late July 2027. <a href=\"https://www.legislation.gov.uk/uksi/2026/873/pdfs/uksiem_20260873_en_001.pdf\">Wales keeps the current system</a>.</p><table><thead><tr><th>Your position in England</th><th>When you need the new permit or exemption</th></tr></thead><tbody><tr><td>Upper tier registration</td><td>The day after your current registration was due to run out</td></tr><tr><td>Lower tier registration</td><td>Within 12 months of the July 2027 start</td></tr><tr><td>Starting up after the new rules begin</td><td>Straight away</td></tr></tbody></table><p>Permit holders will also have to prove they're competent and show their permit number in adverts. If you've never needed to register because you only move your own waste now and then, check again before July 2027, as that gap is closing too.</p><p>Separately, <a href=\"https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service\">digital waste tracking becomes mandatory for waste collectors from October 2027</a>.</p><h2>What to do on every waste job</h2><p>Being registered lets you move waste. It doesn't let you store or sort it at a yard, or leave it anywhere you like.</p><ol class=\"checklist\"><li>Ask what the waste is. If it might be <a href=\"/education/topics/work-cards/asbestos-awareness-training-limits/\">asbestos</a> or another hazardous material, leave it where it is until you've had specialist advice</li><li>Check the site you're taking it to is authorised and takes business waste</li><li>For business waste in England and Wales, complete a <a href=\"https://www.gov.uk/government/publications/waste-duty-of-care-code-of-practice/waste-duty-of-care-code-of-practice\">waste transfer note</a> with both names, addresses and signatures, the waste type and code, amount, time and place</li><li>Keep the note for two years, or three for hazardous consignment notes</li><li>Save the tip receipt with the job</li></ol><p>Regular run, same waste and same people? If it's non-hazardous, one \"season ticket\" note can cover up to a year.</p><h2>What should you charge to take waste away?</h2><p>Example (fictional): Alex clears furniture in England, doing two jobs a week for 50 weeks a year. That's 300 jobs over a three-year registration.</p><table><thead><tr><th>Cost per job</th><th>Amount</th></tr></thead><tbody><tr><td>Disposal site charge</td><td>£24.00</td></tr><tr><td>Fuel and van</td><td>£11.00</td></tr><tr><td>Labour</td><td>£35.00</td></tr><tr><td>Registration (£191.02 ÷ 300)</td><td>£0.64</td></tr><tr><td>Total</td><td>£70.64</td></tr></tbody></table><p>So £30 for a \"quick trip\" wouldn't even cover the disposal and van costs of £35. The registration is the cheapest part of the job. If you're driving into a city, check <a href=\"/education/topics/driving/clean-air-zone-check-before-driving/\">Clean Air Zone charges</a> as well.</p><p>Here's a message you can use:</p><blockquote><p>I can take that away, but I have to use an authorised waste site, so there's a separate charge of £[amount]. I'm a registered waste carrier, number [number], and I can send you a receipt.</p></blockquote>",
+      "faqs": [
+        {
+          "q": "Do I need to register if I only carry waste now and then?",
+          "a": "If it's other people's waste, being occasional doesn't get you off. In Wales, the regulator says you must register if carrying waste is part of how you usually work, even if it's infrequent. Occasionally moving your own non-building waste is treated differently there. In Scotland, you must register even if it's occasional."
+        },
+        {
+          "q": "Can I use a friend's waste carrier number?",
+          "a": "Don't. The registration belongs to the person or company named on it. Register your own business instead."
+        },
+        {
+          "q": "Can I take customers' waste to the council tip?",
+          "a": "Don't assume so. Ask the council before you quote, because what you carry for work is business waste and the site may refuse it or charge you."
+        },
+        {
+          "q": "How can a customer check I'm registered?",
+          "a": "They can look you up on the regulator's public register. Put your number on quotes so it's easy to find."
+        },
+        {
+          "q": "Do I have to update my registration if my business changes?",
+          "a": "Yes. In England, report changes within 28 days. If you go from sole trader to limited company, or from lower to upper tier, you need a new registration at £191.02. Wales also asks for a new one when the legal business changes. Elsewhere, ask the regulator.",
+          "a_html": "Yes. In England, report changes <a href=\"https://environmentagency.blog.gov.uk/2025/10/01/register-as-a-waste-carrier-broker-or-dealer-at-gov-uk/\">within 28 days</a>. If you go from sole trader to limited company, or from lower to upper tier, you need <a href=\"https://www.gov.uk/register-renew-waste-carrier-broker-dealer-england\">a new registration at £191.02</a>. Wales also asks for a new one when the legal business changes. Elsewhere, ask the regulator."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Does this job really need a licence?"
+        },
+        {
+          "path": "topics/work-cards/asbestos-awareness-training-limits/",
+          "label": "Asbestos awareness: what training allows you to do"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "Clean Air Zones and ULEZ: when to pay"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Waste carrier licence：邊個要登記？幾錢？",
+      "description": "做園藝、裝修、清屋或者 van 仔搬運，幫客人車走垃圾之前，先睇你使唔使登記 waste carrier、英國四地收幾錢，同埋 2027 年會點改。",
+      "h1": "Waste carrier licence：邊個要登記？幾錢？",
+      "lead": "做生意幫客人車走垃圾，或者運建築廢料，就算得一架細 van，通常都要登記做 waste carrier（廢物運輸商）。英格蘭登記費係 £191.02，三年有效。淨係運自己開工整出嚟嘅廢物一般免費，但建築同拆卸廢料除外。威爾斯、蘇格蘭同北愛爾蘭就各有自己嘅登記同收費。",
+      "body_html": "<h2>我使唔使攞 waste carrier licence？</h2><p>大家叫佢做 licence，其實正式係「登記」。重點係啲廢物邊個整出嚟，同埋係乜嘢嚟。以下係英格蘭同威爾斯常見工作嘅情況，<a href=\"https://naturalresourceswales.gov.uk/permits-and-permissions/waste-permitting/deciding-if-you-are-a-waste-carrier-broker-or-dealer/?lang=en\">威爾斯嘅指引將呢啲例子</a>寫得最清楚。</p><table><thead><tr><th>工作</th><th>通常要邊種</th></tr></thead><tbody><tr><td>園丁車走自己剪落嚟嘅樹枝</td><td>Lower tier（免費）</td></tr><tr><td>清潔員淨係運自己開工整出嚟嘅垃圾</td><td>Lower tier（免費）</td></tr><tr><td>裝修師傅車走舊浴缸、洗手盆或者瓦礫</td><td>Upper tier（收費）</td></tr><tr><td>Van 仔司機幫人清走舊梳化</td><td>Upper tier（收費）</td></tr><tr><td>幫客人安排另一間公司收廢物</td><td>Upper tier（收費），身份係 broker（中介）</td></tr></tbody></table><p>最易中招嘅，係客人話加 £30，叫你「順手車埋個衣櫃走」。個衣櫃唔係你開工整出嚟嘅廢物，免費嗰級包唔到。喺英格蘭，<a href=\"https://www.gov.uk/register-renew-waste-carrier-broker-dealer-england\">唔登記可以被罰款，而且冇上限</a>。</p><p>如果唔肯定其他工作使唔使牌，可以睇<a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\">點樣查一份工要唔要牌照</a>。</p><h2>英國四地登記要幾錢？</h2><p>以下係 2026 年 12 月公布嘅收費。你盤生意主要喺邊度，就喺邊度登記。</p><table><thead><tr><th>地區</th><th>淨係運自己嘅廢物</th><th>運其他人嘅廢物或者建築廢料</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/register-renew-waste-carrier-broker-dealer-england\">英格蘭</a></td><td>通常免費</td><td>£191.02，之後每三年續期 £130.25</td></tr><tr><td><a href=\"https://www.naturalresourceswales.gov.uk/permits-and-permissions/waste-permitting/register-as-a-waste-carrier-broker-or-dealer/?lang=en\">威爾斯</a></td><td>免費</td><td>£184，之後每三年續期 £126</td></tr><tr><td><a href=\"https://www.daera-ni.gov.uk/articles/registration-carriers-and-brokers\">北愛爾蘭</a></td><td>符合 lower tier 條件就免費</td><td>£191，續期 £96</td></tr><tr><td><a href=\"https://www.sepa.org.uk/regulation/authorisations/easr-authorisations/make-an-application/transporting-waste-or-acting-as-a-broker-or-dealer-of-waste/\">蘇格蘭</a></td><td><a href=\"https://www.sepa.org.uk/regulation/authorisations/easr-authorisations/waste-activities/transporting-waste/transporting-your-own-waste-easr-sc-034\">唔收費</a></td><td>運其他人嘅廢物先要畀，三年 £304.10</td></tr></tbody></table><p>蘇格蘭有一點唔同：如果建築廢料係你自己開工整出嚟，登記「transporting your own waste」（運自己嘅廢物）就夠。要運其他人嘅廢物，先至要畀錢登記另一種。</p><p>喺英格蘭、威爾斯或者蘇格蘭登記咗，<a href=\"https://www.sepa.org.uk/regulation/authorisations/easr-authorisations/make-an-application/transporting-waste-or-acting-as-a-broker-or-dealer-of-waste/\">三地都有效</a>。來往蘇格蘭同北愛爾蘭，就要向 SEPA 同北愛爾蘭環境局兩邊登記。</p><h2>點樣登記做 waste carrier？</h2><ol><li>諗清楚用邊個身份登記：自僱、合夥定係有限公司。</li><li>準備東主或者董事嘅姓名同出生日期，仲有任何環境違規記錄。北愛爾蘭申請 upper tier 仲要地址證明。</li><li>用上面表格嘅連結入官方網站。其他話幫你代辦嘅網站<a href=\"https://environmentagency.blog.gov.uk/2025/10/01/register-as-a-waste-carrier-broker-or-dealer-at-gov-uk/\">同 Environment Agency 冇關係，仲可能收多筆費用</a>。覺得個網站怪怪哋，可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣識穿騙案</a>。</li><li>蘇格蘭嘅網上表格填到一半儲存唔到，所以要先備齊文件。</li><li>登記完，喺公開登記冊查返自己嘅資料，再較定續期提示。北愛爾蘭過咗期就要重新申請，即係 £191，而唔係 £96。</li></ol><h2>英格蘭 2027 年會點改？</h2><p>英格蘭會<a href=\"https://www.gov.uk/government/publications/reforming-the-waste-carrier-broker-and-dealer-system/reforming-the-waste-carrier-broker-and-dealer-system\">用環境許可證（permit）同登記豁免，取代而家嘅登記</a>。<a href=\"https://www.legislation.gov.uk/uksi/2026/873/made\">新規例喺 2026 年 7 月 22 日訂立，主要部分 12 個月後生效</a>，即係 2027 年 7 月下旬。<a href=\"https://www.legislation.gov.uk/uksi/2026/873/pdfs/uksiem_20260873_en_001.pdf\">威爾斯就繼續用現有制度</a>。</p><table><thead><tr><th>你喺英格蘭嘅情況</th><th>幾時要有新許可證或者豁免</th></tr></thead><tbody><tr><td>已有 upper tier 登記</td><td>現有登記原定到期嘅第二日</td></tr><tr><td>已有 lower tier 登記</td><td>2027 年 7 月開始起計 12 個月內</td></tr><tr><td>新制度開始之後先開業</td><td>即刻要有</td></tr></tbody></table><p>攞許可證嘅人仲要證明自己有能力做，賣廣告都要寫明許可證號碼。如果你一直只係偶然運自己嘅廢物，所以唔使登記，2027 年 7 月前都要再查一次，因為呢個空間都會收窄。</p><p>另外，<a href=\"https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service\">由 2027 年 10 月起，收集廢物嘅公司一定要用數碼廢物追蹤系統</a>。</p><h2>每次收廢物之前要做啲乜？</h2><p>登記咗只係可以運廢物，唔代表可以喺倉或者空地存放、分類，更加唔可以隨處掉。</p><ol class=\"checklist\"><li>問清楚係咩廢物。如果可能有<a href=\"/education/zh/topics/work-cards/asbestos-awareness-training-limits/\">石棉</a>或者其他危險物料，未問過專業意見之前唔好郁佢</li><li>查清楚收料場有冇授權，收唔收商業廢物</li><li>喺英格蘭同威爾斯運商業廢物，要填 <a href=\"https://www.gov.uk/government/publications/waste-duty-of-care-code-of-practice/waste-duty-of-care-code-of-practice\">waste transfer note（廢物轉移單）</a>，寫明雙方姓名、地址、簽名、廢物種類同編碼、數量、時間同地點</li><li>張單要留兩年；危險廢物嘅 consignment note 要留三年</li><li>將收料場收據同單工作記錄放埋一齊</li></ol><p>如果定期幫同一個客運同一種非危險廢物，可以用一張「season ticket」單，最長包一年。</p><h2>幫人清廢物應該收幾錢？</h2><p>例子（虛構）：Alex 喺英格蘭幫人清傢俬，一星期做兩單，一年做 50 個星期。登記有效三年，即係 300 單。</p><table><thead><tr><th>每單成本</th><th>金額</th></tr></thead><tbody><tr><td>收料場費用</td><td>£24.00</td></tr><tr><td>油費同架 van</td><td>£11.00</td></tr><tr><td>人工</td><td>£35.00</td></tr><tr><td>登記費（£191.02 ÷ 300）</td><td>£0.64</td></tr><tr><td>合計</td><td>£70.64</td></tr></tbody></table><p>所以「順手車走」收 £30，連收料場同架 van 合共 £35 嘅成本都未夠。登記費反而係成單嘢最平嘅部分。要揸入市區，仲要查下 <a href=\"/education/zh/topics/driving/clean-air-zone-check-before-driving/\">Clean Air Zone 收費</a>。</p><p>可以用呢段英文同客人解釋，點解清走廢物要另外收費：</p><blockquote><p>I can take that away, but I have to use an authorised waste site, so there's a separate charge of £[amount]. I'm a registered waste carrier, number [number], and I can send you a receipt.</p></blockquote>",
+      "faqs": [
+        {
+          "q": "我好耐先運一次，都要登記？",
+          "a": "如果係其他人嘅廢物，偶然做都唔係豁免理由。威爾斯監管機構話，只要運廢物係你平時做生意嘅一部分，就算次數少都要登記。偶然運自己嘅非建築廢物，威爾斯就有另外處理。喺蘇格蘭，就算偶然運都要登記。"
+        },
+        {
+          "q": "可唔可以用朋友個 waste carrier 號碼？",
+          "a": "唔好。登記只屬於上面寫明嘅人或者公司，你應該用自己盤生意登記。"
+        },
+        {
+          "q": "可唔可以將客人嘅廢物車去市議會垃圾站？",
+          "a": "唔好假設得。你開工運嘅係商業廢物，垃圾站可能唔收，或者要收費，所以報價前先問市議會 council。"
+        },
+        {
+          "q": "客人點樣查我有冇登記？",
+          "a": "佢可以喺監管機構嘅公開登記冊搵你。報價單寫埋登記號碼，客人就易查好多。"
+        },
+        {
+          "q": "公司資料改咗，使唔使更新？",
+          "a": "要。英格蘭要喺 28 日內通知。由自僱轉做有限公司，或者由 lower tier 升做 upper tier，就要重新登記，收 £191.02。威爾斯喺公司法律身份改變時，一樣要重新登記。其他地區就問監管機構。",
+          "a_html": "要。英格蘭要<a href=\"https://environmentagency.blog.gov.uk/2025/10/01/register-as-a-waste-carrier-broker-or-dealer-at-gov-uk/\">喺 28 日內通知</a>。由自僱轉做有限公司，或者由 lower tier 升做 upper tier，就要<a href=\"https://www.gov.uk/register-renew-waste-carrier-broker-dealer-england\">重新登記，收 £191.02</a>。威爾斯喺公司法律身份改變時，一樣要重新登記。其他地區就問監管機構。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "呢份工真係要牌照？"
+        },
+        {
+          "path": "topics/work-cards/asbestos-awareness-training-limits/",
+          "label": "石棉認知訓練：有證書可以做啲乜？"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "入城揸車要交錢？CAZ、ULEZ 付款限期"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}

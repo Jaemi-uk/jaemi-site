@@ -1,0 +1,128 @@
+{
+  "id": "excel-print-spreadsheet-readable",
+  "category": "ai-and-tech",
+  "slug": "excel-print-spreadsheet-readable",
+  "intent": "How to fit an Excel sheet on a page you can read",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Tiny text or a column stuck on its own page? Use one page wide with automatic height, repeat your headings, and check the PDF before you print it all.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "excel-print-spreadsheet--s1",
+      "title": "Set or clear a print area on a worksheet",
+      "url": "https://support.microsoft.com/en-us/excel/set-or-clear-a-print-area-on-a-worksheet",
+      "authority": "Microsoft Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "excel-print-spreadsheet--s2",
+      "title": "Scale a worksheet",
+      "url": "https://support.microsoft.com/en-us/excel/scale-a-worksheet",
+      "authority": "Microsoft Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "excel-print-spreadsheet--s3",
+      "title": "Repeat specific rows or columns on every printed page",
+      "url": "https://support.microsoft.com/en-us/excel/repeat-specific-rows-or-columns-on-every-printed-page",
+      "authority": "Microsoft Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to fit an Excel sheet on a page you can read",
+      "description": "Tiny text or a column stuck on its own page? Use one page wide with automatic height, repeat your headings, and check the PDF before you print it all.",
+      "h1": "How to fit an Excel sheet on a page you can read",
+      "lead": "To print an Excel sheet people can read, open the Page Layout tab, choose landscape, then set Width to 1 page and leave Height on Automatic. All your columns stay together and the rows run onto as many pages as they need. Avoid squeezing a long list onto a single page, because the text shrinks.",
+      "body_html": "<h2>What's wrong with your Excel printout?</h2><table><thead><tr><th>What you see</th><th>Try this</th></tr></thead><tbody><tr><td>The last column is on its own page</td><td>Landscape, then Width: 1 page</td></tr><tr><td>All of it fits, but the text is tiny</td><td>Height: Automatic</td></tr><tr><td>Only page 1 has headings</td><td>Print Titles</td></tr><tr><td>Blank or extra pages</td><td>Set a print area</td></tr><tr><td>The wrong tab prints</td><td>File &gt; Print, then choose the active sheet</td></tr></tbody></table><p>The steps below are for Excel on a Windows or Mac computer. If you can't find a setting in Excel in your browser, open the file in the desktop app.</p><h2>How to fit all columns on one page in Excel</h2><ol><li>Save a copy of the file, so your layout changes don't affect anyone else.</li><li>Select the cells you want on paper, headings and totals included.</li><li>Go to Page Layout &gt; Print Area &gt; <a href=\"https://support.microsoft.com/en-us/excel/set-or-clear-a-print-area-on-a-worksheet\">Set Print Area</a>.</li><li>Choose Size &gt; A4, or whatever paper is in the printer.</li><li>Choose Orientation &gt; Landscape if the table is wide.</li><li>Under Scale to Fit, <a href=\"https://support.microsoft.com/en-us/excel/scale-a-worksheet\">set Width to 1 page and Height to Automatic</a>.</li><li>Open File &gt; Print and look at every page of the preview.</li></ol><p>The print area is saved with the workbook. If you add rows later, set it again or the new ones may not print. Added page breaks by hand? <a href=\"https://support.microsoft.com/en-us/excel/scale-a-worksheet\">Excel ignores them</a> when you use the fit option.</p><h2>Why does \"Fit Sheet on One Page\" make the text so small?</h2><p>Because it has to shrink the whole list to the height of one page. Here's the sum.</p><p><strong>Example (made-up sheet):</strong> a stock list has 1 heading row and 59 items. It's 26cm wide, each row is 0.53cm high and the text is 11pt. The paper is A4 (21cm by 29.7cm), with 1.8cm margins at the sides and 1.9cm at the top and bottom.</p><table><thead><tr><th>Setting</th><th>The sum</th><th>Size of the text</th></tr></thead><tbody><tr><td>Portrait, 1 page wide</td><td>17.4cm of space ÷ 26cm = 67%</td><td>About 7pt</td></tr><tr><td>Landscape, whole sheet on 1 page</td><td>17.2cm of space ÷ 31.8cm of rows = 54%</td><td>About 6pt</td></tr><tr><td>Landscape, 1 page wide, automatic height</td><td>26.1cm of space, so 26cm fits at 100%</td><td>11pt</td></tr></tbody></table><p>The third option uses two pages instead of one, but you can read it from across a desk.</p><p>So look at the text size in the preview before you print. If it's still too small, print fewer columns, split the table in two, or use A3 paper if you have it.</p><h2>How to repeat the header row on every page</h2><ol><li>Go to Page Layout &gt; <a href=\"https://support.microsoft.com/en-us/excel/repeat-specific-rows-or-columns-on-every-printed-page\">Print Titles</a>.</li><li>Click in the box called \"Rows to repeat at top\".</li><li>Click your heading row in the sheet. For row 1, the box shows $1:$1.</li><li>Press OK, then check page 2 in the preview.</li></ol><p>In our example, 32 rows fit on a landscape page. Page 1 has the heading and 31 items. Page 2 repeats the heading and has the other 28. That's 31 + 28 = 59, so nothing is missing.</p><h2>Check the PDF before you print 30 copies</h2><p>Save the sheet as a PDF first, using Save As or the PDF option in the print window. Then open that PDF, not the spreadsheet, and check:</p><ol class=\"checklist\"><li>The first and last items match your sheet.</li><li>The number of items adds up across the pages.</li><li>The last column is there on every page.</li><li>No cell shows ##### instead of a number.</li><li>The total is the one you expect.</li><li>You can read it at normal size.</li></ol><p>If you see #####, the column is too narrow, so widen it and save again. If the total looks wrong, that isn't a printing problem. Our guide to <a href=\"/education/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">finding out why a spreadsheet total doesn't match</a> can help, and it's worth <a href=\"/education/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">testing any AI-written formula on three rows</a> first.</p><p>Then print one copy. If it comes out smaller than you expected, look for a \"fit to page\" or scaling option in the printer's own settings.</p><h2>Sharing the sheet? Don't rely on hidden columns</h2><p>If you email the spreadsheet itself, the other person can unhide a hidden column in seconds. Send the PDF instead, and check that it only shows what they need. Our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist</a> lists the details people often forget, and it's just as useful before you paste a sheet into an AI tool.</p><p>Here's a message to go with it:</p><blockquote><p>Hi, here's the stock list as a PDF. It's set up for A4 landscape and runs to two pages, with the headings repeated. Please print it at 100% so the text stays readable.</p></blockquote>",
+      "faqs": [
+        {
+          "q": "How do I get Excel to print on one page?",
+          "a": "Set both Width and Height to 1 page under Scale to Fit. It works well for a short table. For a long list, set only the width."
+        },
+        {
+          "q": "Why is Excel printing blank pages?",
+          "a": "Usually something is sitting outside your table, such as a stray space or an old border. Set a print area around the cells you want and check the preview again."
+        },
+        {
+          "q": "How do I print only part of a spreadsheet?",
+          "a": "Select the cells and set them as the print area. For a one-off, select them, open File > Print and choose the option to print the selection."
+        },
+        {
+          "q": "Will changing the print settings change my data or formulas?",
+          "a": "No. Print area, paper direction and scaling only change how the page looks. Deleting columns to make it fit does change your data, so don't do that."
+        },
+        {
+          "q": "Why does it look different on another printer?",
+          "a": "Printers have different margins and settings, so page breaks can move. Sending a PDF keeps the layout fixed, although the printer can still shrink it."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "Test an AI spreadsheet formula on just three rows"
+        },
+        {
+          "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+          "label": "Find out why your spreadsheet total does not match, with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Excel 點樣打印先唔會字細、唔會截欄？",
+      "description": "Excel 打印出嚟字細到睇唔到，或者最後一欄走咗去第二頁？設定一頁闊、高度自動，再重複標題列，出 PDF 檢查好先打印。",
+      "h1": "Excel 點樣打印先唔會字細、唔會截欄？",
+      "lead": "想 Excel 打印出嚟睇得清楚，就去 Page Layout（版面配置），揀橫向，將 Width（寬度）設做 1 page，Height（高度）留返 Automatic（自動）。咁所有欄會喺同一版，列數多就自動去下一頁。長清單唔好夾硬塞落一頁，因為字會縮到好細。",
+      "body_html": "<h2>你張 Excel 打印出嚟有咩問題？</h2><table><thead><tr><th>見到咩</th><th>試下咁做</th></tr></thead><tbody><tr><td>最後一欄自己走咗去第二頁</td><td>轉橫向，再設 Width: 1 page</td></tr><tr><td>全部塞到，但字好細</td><td>Height 改做 Automatic</td></tr><tr><td>只有第一頁有標題</td><td>用 Print Titles（列印標題）</td></tr><tr><td>有空白頁或者多咗頁</td><td>設定列印範圍</td></tr><tr><td>打印錯咗工作表</td><td>File &gt; Print，揀返使用中嘅工作表</td></tr></tbody></table><p>以下步驟適用於 Windows 或者 Mac 電腦版 Excel。如果喺瀏覽器版搵唔到某個設定，就用電腦版開個檔案。</p><h2>Excel 點樣將所有欄放喺同一頁？</h2><ol><li>先另存一份副本，咁改版面就唔會影響其他人。</li><li>揀好要打印嘅儲存格，標題同總數都要包埋。</li><li>去 Page Layout &gt; Print Area &gt; <a href=\"https://support.microsoft.com/en-us/excel/set-or-clear-a-print-area-on-a-worksheet\">Set Print Area（設定列印範圍）</a>。</li><li>去 Size 揀 A4，或者打印機入面實際放咗嘅紙。</li><li>表格闊就去 Orientation 揀 Landscape（橫向）。</li><li>喺 Scale to Fit 將 <a href=\"https://support.microsoft.com/en-us/excel/scale-a-worksheet\">Width 設做 1 page，Height 設做 Automatic</a>。</li><li>開 File &gt; Print，每一頁預覽都睇一次。</li></ol><p>列印範圍會同檔案一齊儲存。之後加咗新行，就要重新設定，否則新嗰幾行可能打印唔到。如果你自己加咗分頁線，用呢個一頁闊設定嗰陣，<a href=\"https://support.microsoft.com/en-us/excel/scale-a-worksheet\">Excel 唔會理嗰啲分頁線</a>。</p><h2>點解「Fit Sheet on One Page」啲字會咁細？</h2><p>因為佢要將成張清單縮到一頁紙咁高。計一次你就明。</p><p><strong>例子（虛構表格）：</strong> 一張存貨表有 1 行標題同 59 項貨品，闊 26cm，每行高 0.53cm，字體 11pt。用 A4 紙（21cm x 29.7cm），左右邊界各 1.8cm，上下各 1.9cm。</p><table><thead><tr><th>設定</th><th>點計</th><th>字有幾大</th></tr></thead><tbody><tr><td>直向，一頁闊</td><td>可用 17.4cm ÷ 26cm = 67%</td><td>大約 7pt</td></tr><tr><td>橫向，成張表塞落一頁</td><td>可用 17.2cm ÷ 全部行高 31.8cm = 54%</td><td>大約 6pt</td></tr><tr><td>橫向，一頁闊，高度自動</td><td>可用 26.1cm，26cm 用 100% 都放得落</td><td>11pt</td></tr></tbody></table><p>第三個做法用兩頁紙，但係放喺枱面隔遠都睇到。</p><p>所以打印之前，喺預覽睇下啲字有幾大。如果仲係太細，就打印少幾欄、將表格分做兩張，或者有 A3 紙就用 A3。</p><h2>點樣令每一頁都有標題列？</h2><ol><li>去 Page Layout &gt; <a href=\"https://support.microsoft.com/en-us/excel/repeat-specific-rows-or-columns-on-every-printed-page\">Print Titles（列印標題）</a>。</li><li>撳「Rows to repeat at top」（頂端重複列）嗰格。</li><li>喺工作表撳標題嗰行。第 1 行就會顯示 $1:$1。</li><li>撳 OK，再睇預覽第 2 頁有冇標題。</li></ol><p>用返上面個例子，橫向一頁放到 32 行。第 1 頁係標題加 31 項，第 2 頁重複標題，再放其餘 28 項。31 + 28 = 59，即係冇漏。</p><h2>打印 30 份之前，先檢查 PDF</h2><p>先用 Save As（另存新檔）或者打印視窗嘅 PDF 選項存做 PDF。然後開嗰份 PDF，唔係開返試算表，逐樣睇：</p><ol class=\"checklist\"><li>第一項同最後一項，同原表一樣。</li><li>每頁項目加埋，總數啱。</li><li>每一頁都見到最後一欄。</li><li>冇儲存格變咗 #####。</li><li>總額係你預期嗰個數。</li><li>用正常大細都睇到字。</li></ol><p>見到 ##### 即係欄太窄，拉闊佢再存一次。如果總數唔啱，就唔係打印問題，可以跟<a href=\"/education/zh/topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/\">搵出試算表總數對唔到嘅原因</a>逐步查。用 AI 寫嘅公式，亦最好<a href=\"/education/zh/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">先用三行實測</a>。</p><p>跟住先打印一份睇。如果出嚟細過預期，就睇下打印機自己嘅設定，有冇開咗「fit to page」或者縮放。</p><h2>要畀人睇張表？唔好靠隱藏欄</h2><p>如果直接寄試算表，對方幾秒就可以將隱藏欄顯示返。寄 PDF 會好啲，但都要確認入面只有對方需要嘅資料。<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">私隱檢查清單</a>列出咗大家成日漏咗嘅資料，將表格貼入 AI 之前都啱用。</p><p>以下英文可以同 PDF 一齊寄，內容係話用 A4 橫向、共兩頁、標題已重複，請對方用 100% 打印：</p><blockquote><p>Hi, here's the stock list as a PDF. It's set up for A4 landscape and runs to two pages, with the headings repeated. Please print it at 100% so the text stays readable.</p></blockquote>",
+      "faqs": [
+        {
+          "q": "點樣將 Excel 打印喺一頁？",
+          "a": "喺 Scale to Fit 將 Width 同 Height 都設做 1 page。短表格用呢個方法冇問題，長清單就只設寬度好啲。"
+        },
+        {
+          "q": "點解 Excel 會打印空白頁？",
+          "a": "多數係表格外面仲有嘢，例如一個空格或者舊框線。圍住你要嘅儲存格設定列印範圍，再睇一次預覽。"
+        },
+        {
+          "q": "點樣只打印試算表其中一部分？",
+          "a": "揀好儲存格，設做列印範圍。如果只係打印一次，揀好之後開 File > Print，再揀打印選取範圍。"
+        },
+        {
+          "q": "改打印設定會唔會改咗數據或者公式？",
+          "a": "唔會。列印範圍、紙張方向同縮放只會改變版面。但為咗塞落一頁而刪除欄，就真係會改咗數據，唔好咁做。"
+        },
+        {
+          "q": "點解用另一部打印機出嚟唔同樣？",
+          "a": "每部打印機嘅邊界同設定都唔同，分頁位置可能會郁。寄 PDF 可以固定版面，不過打印機仍然有可能縮細。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "用 AI 寫試算表公式：先用三行實測"
+        },
+        {
+          "path": "topics/ai-and-tech/reconcile-csv-totals-with-chatgpt/",
+          "label": "用 ChatGPT 搵出試算表總數對唔到嘅原因"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        }
+      ]
+    }
+  }
+}

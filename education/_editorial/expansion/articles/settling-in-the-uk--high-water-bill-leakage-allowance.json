@@ -1,0 +1,171 @@
+{
+  "id": "high-water-bill-leakage-allowance",
+  "category": "settling-in-the-uk",
+  "slug": "high-water-bill-leakage-allowance",
+  "intent": "Water bill suddenly high? Check for a leak and claim",
+  "jurisdiction": [
+    "England",
+    "Wales"
+  ],
+  "goal": "Compare your water use per day, run a simple meter test for leaks, then ask your water company for a leak allowance with a ready-made message.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "high-water-bill-leakage--s1",
+      "title": "Why is my water bill high?",
+      "url": "https://www.ccw.org.uk/faq/why-is-my-water-bill-high/",
+      "authority": "Consumer Council for Water",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "high-water-bill-leakage--s2",
+      "title": "How to do a leak test if you have a meter",
+      "url": "https://www.wessexwater.co.uk/your-water/metered-leak-test",
+      "authority": "Wessex Water",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "high-water-bill-leakage--s3",
+      "title": "Supply pipes",
+      "url": "https://www.ofwat.gov.uk/households/supply-and-standards/supply-pipes/",
+      "authority": "Ofwat",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "high-water-bill-leakage--s4",
+      "title": "Metered customers and applying for metered charges",
+      "url": "https://www.ofwat.gov.uk/households/your-water-bill/metering/",
+      "authority": "Ofwat",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "high-water-bill-leakage--s5",
+      "title": "How to claim for a leak allowance",
+      "url": "https://www.unitedutilities.com/leak-allowance",
+      "authority": "United Utilities",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "high-water-bill-leakage--s6",
+      "title": "Make a complaint",
+      "url": "https://www.ccw.org.uk/advice-and-support/make-a-complaint/",
+      "authority": "Consumer Council for Water",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Water bill suddenly high? Check for a leak and claim",
+      "description": "Compare your water use per day, run a simple meter test for leaks, then ask your water company for a leak allowance with a ready-made message.",
+      "h1": "Water bill suddenly high? Check for a leak and claim",
+      "lead": "If your metered water bill suddenly jumps, compare your use per day, then test for a leak by reading the meter before and after a few hours with no water running. If there's a leak, get it fixed quickly. In England and Wales, your water company may then credit you for the water you lost.",
+      "body_html": "<h2>Why is my water bill so high?</h2><p>It isn't always a leak. <a href=\"https://www.ccw.org.uk/faq/why-is-my-water-bill-high/\">The Consumer Council for Water (CCW)</a> lists some common causes, and you can check most of them in a few minutes:</p><ul><li>more people than usual staying with you</li><li>a new appliance that uses a lot of water</li><li>earlier bills based on estimates, so this one is catching up</li><li>building or decorating work</li><li>a leaking pipe, toilet, tap or appliance</li></ul><p>Next, compare the daily figures. Bills often cover different numbers of days, so the totals can fool you.</p><p>Example (fictional): Ravi's last bill covered 30 days and 9 cubic metres (m³). The new one covers 60 days and 48 m³. One cubic metre is 1,000 litres.</p><table><thead><tr><th></th><th>Old bill</th><th>New bill</th></tr></thead><tbody><tr><td>Days</td><td>30</td><td>60</td></tr><tr><td>Water used</td><td>9 m³</td><td>48 m³</td></tr><tr><td>Per day</td><td>9 ÷ 30 = 0.3 m³ (300 litres)</td><td>48 ÷ 60 = 0.8 m³ (800 litres)</td></tr></tbody></table><p>The total is more than five times higher, but daily use is about 2.7 times higher. That's still a big jump, and nobody new has moved in, so Ravi tests for a leak.</p><h2>How do you test for a water leak with your meter?</h2><ol><li>Look for the obvious: dripping taps, damp patches, and water trickling into the toilet when nobody has flushed.</li><li>Turn off every tap and anything that uses water, including the washing machine and dishwasher.</li><li>Write down the meter reading and the time, with all the digits.</li><li>Use no water for a few hours, toilets included. Overnight works well.</li><li>Read the meter again. If the number has gone up, you may have a leak.</li></ol><p>If your meter is outside, one more test helps you find where it is. Turn off your indoor stop tap and <a href=\"https://www.wessexwater.co.uk/your-water/metered-leak-test\">look at the meter again</a>. If it's still moving, the leak is probably outside, between the meter and the stop tap. If it stops, the leak is probably inside your home.</p><p>Can't reach the meter safely, or the stop tap won't turn? Don't force it. Ask your water company to help. If water is near sockets or wiring, keep away from it and get help straight away.</p><h2>Who pays to fix the leak?</h2><p>It depends where the leak is. <a href=\"https://www.ofwat.gov.uk/households/supply-and-standards/supply-pipes/\">Ofwat says</a> the property owner looks after the supply pipe that runs from the property boundary to the first fitting or stop tap inside. If one supply pipe serves several homes, their owners share the responsibility.</p><p>Before you pay a plumber, ask your water company whether it offers free or subsidised repairs. If you do need one, get more than one price and <a href=\"/education/topics/ai-and-tech/compare-quotes-with-chatgpt/\">compare the quotes</a> for what's included.</p><p>Renting? Tell your landlord or agent in writing the same day. Send them your two meter readings, and ask when the repair will happen. A slow repair could cost you the allowance.</p><h2>Can you get money back for a water leak?</h2><p>Often, if you have a meter. In England and Wales, <a href=\"https://www.ofwat.gov.uk/households/your-water-bill/metering/\">companies' licences require them to credit you</a> for water lost through a leak once it's repaired. They can refuse in some cases, such as when you didn't get it fixed in a reasonable time or your own carelessness caused it.</p><p>Each company has its own detailed rules, so read yours. As an example, here's what <a href=\"https://www.unitedutilities.com/leak-allowance\">United Utilities</a> said in December 2026:</p><ul><li>At each property, you can claim for one leak inside and one leak outside.</li><li>You need to repair the leak within 30 days of finding it, unless the company repairs it.</li><li>You read the meter after the repair and again 14 days later.</li><li>It can often adjust the sewerage part of the bill too.</li></ul><p>Don't assume yours is the same, especially for a leak inside your home. If the policy is long, you can use AI to <a href=\"/education/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">find the deadline that applies to you</a>, then check it against the original.</p><h3>How much could you get?</h3><p>Companies usually compare your use during the leak with your normal use. Carrying on with Ravi's example, using made-up prices:</p><ul><li>Normal use for 60 days: 0.3 x 60 = 18 m³</li><li>Water lost: 48 - 18 = 30 m³</li><li>Water at £2 per m³: 30 x £2 = £60</li><li>Sewerage at £2.50 per m³: 30 x £2.50 = £75</li></ul><p>Ravi could ask for £60, or £135 if the company also adjusts sewerage. The plumber's bill is separate, so a credit won't necessarily cover it.</p><h2>What should you send your water company?</h2><p>Get these together first:</p><ol class=\"checklist\"><li>The high bill and an earlier normal one</li><li>The date you found the leak</li><li>Meter readings and photos from before and after the repair</li><li>The plumber's invoice, or a note of who fixed it and when</li><li>Your meter serial number and account number</li></ol><blockquote><p>Subject: Leak allowance claim, account [number]</p><p>Hello, my metered bill for [dates] is much higher than usual. I found a leak on [date] at [place], and it was repaired on [date].</p><p>My meter serial number is [number]. The reading was [number] before the repair and [number] on [date] after it. I've attached photos and the invoice.</p><p>Please send me your leak allowance policy and claim form, and tell me the deadline. Will you adjust both the water and sewerage charges? Please also tell me how to manage the bill while you look at my claim.</p></blockquote><p>If the leak isn't fixed yet, send the message now anyway. Change the second sentence to \"I found a leak on [date] and the repair is booked for [date].\"</p><h2>What if they refuse your claim?</h2><p>Ask which rule they used and how they worked out the figures. Then <a href=\"https://www.ccw.org.uk/advice-and-support/make-a-complaint/\">make a complaint</a>:</p><ol><li>Tell the company what went wrong. It should reply within 10 working days.</li><li>Still unhappy? Ask for stage two, which should take another 10 working days.</li><li>Go to CCW once you have the final response, or if eight weeks have passed. It's free for customers in England and Wales.</li></ol><p>CCW's number is 0300 034 2222 in England and 0300 034 3333 in Wales.</p>",
+      "faqs": [
+        {
+          "q": "Can I claim a leak allowance without a water meter?",
+          "a": "A leak allowance is about metered use. Without a meter, your bill doesn't go up when more water runs through, but you should still report the leak and get it fixed."
+        },
+        {
+          "q": "Does a moving water meter always mean a leak?",
+          "a": "No. Something may be filling, such as a toilet cistern or water tank, or your meter may also serve another home. Turn everything off, test again, then ask the company."
+        },
+        {
+          "q": "Can I claim for a leaking toilet?",
+          "a": "It depends on your company. United Utilities says internal leaks can qualify, but others may turn them down. Ask before you assume either way, and fix the toilet now because it adds to your bill every day."
+        },
+        {
+          "q": "Should I stop paying my water bill while I claim?",
+          "a": "Don't just stop. Ask the company what to pay while it looks into your claim, and get the answer in writing."
+        },
+        {
+          "q": "What about Scotland and Northern Ireland?",
+          "a": "These rules are for England and Wales. In Scotland most homes pay for water along with Council Tax, and ordinary homes in Northern Ireland don't get a separate water bill. See how water is charged in each part of the UK.",
+          "a_html": "These rules are for England and Wales. In Scotland most homes pay for water along with Council Tax, and ordinary homes in Northern Ireland don't get a separate water bill. See <a href=\"/education/topics/settling-in-the-uk/water-bill-meter-moving-home/\">how water is charged in each part of the UK</a>."
+        },
+        {
+          "q": "I've just moved in and the bill is huge. Is it a leak?",
+          "a": "Check the opening reading first. If it's lower than the one you took on moving day, you may be paying for someone else's water."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/water-bill-meter-moving-home/",
+          "label": "Water bill when you move home: meter readings and who pays"
+        },
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "Compare quotes with AI and check the result"
+        },
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "Find the deadline that really applies to you, with ChatGPT"
+        },
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "Moving home: set up gas and electricity"
+        }
+      ]
+    },
+    "zh": {
+      "title": "水費突然貴咗？查漏水同申請減免",
+      "description": "英格蘭、威爾斯水費突然貴咗？先計每日用水量，再用水錶測試有冇漏水，之後跟步驟申請 leak allowance 漏水減免，附英文信。",
+      "h1": "水費突然貴咗？查漏水同申請減免",
+      "lead": "有水錶嘅水費突然貴咗，就先計每日用幾多水。之後熄晒所有用水嘅嘢，隔幾個鐘讀兩次錶，睇下有冇漏水。如果真係漏，就要快啲整好。喺英格蘭同威爾斯，水公司之後可能會減返漏走嗰部分水費。",
+      "body_html": "<h2>水費點解突然咁貴？</h2><p>唔一定係漏水。<a href=\"https://www.ccw.org.uk/faq/why-is-my-water-bill-high/\">Consumer Council for Water（CCW，水務消費者組織）</a>列出咗啲常見原因，大部分你幾分鐘就查到：</p><ul><li>屋企多咗人住</li><li>買咗部好用水嘅新電器</li><li>之前張單係估算，今次一次過追返</li><li>屋企裝修</li><li>水喉、廁所、水龍頭或者電器漏水</li></ul><p>之後比較每日用水量。每張單計嘅日數可能唔同，淨係睇總數好易睇錯。</p><p>例子（虛構）：Ravi 上一張單計30日，用咗9立方米（m³）。新單計60日，用咗48立方米。1立方米即係1,000公升。</p><table><thead><tr><th></th><th>舊單</th><th>新單</th></tr></thead><tbody><tr><td>日數</td><td>30</td><td>60</td></tr><tr><td>用水量</td><td>9 m³</td><td>48 m³</td></tr><tr><td>每日</td><td>9 ÷ 30 = 0.3 m³（300公升）</td><td>48 ÷ 60 = 0.8 m³（800公升）</td></tr></tbody></table><p>總數多咗五倍有突，但每日用量其實係之前嘅2.7倍左右。升幅都好大，屋企又冇多咗人，所以 Ravi 決定測試有冇漏水。</p><h2>點樣用水錶測試漏水？</h2><ol><li>先睇明顯嘅位：水龍頭滴水、有濕印，或者冇人沖廁都有水流入馬桶。</li><li>熄晒所有水龍頭同用水嘅電器，包括洗衣機同洗碗機。</li><li>記低水錶讀數同時間，每個數字都要寫。</li><li>幾個鐘唔好用水，廁所都唔好沖。瞓覺嗰段時間做就最方便。</li><li>再讀一次錶。如果個數大咗，就可能有漏水。</li></ol><p>如果水錶喺屋外，可以再做多一步，睇下漏水喺邊。閂咗屋入面個 stop tap（總水掣），<a href=\"https://www.wessexwater.co.uk/your-water/metered-leak-test\">再睇一次水錶</a>。如果個錶仲郁，多數係屋外、水錶同總水掣之間漏。如果停咗，多數係屋入面漏。</p><p>掂唔到水錶，或者總水掣扭唔郁？唔好夾硬嚟，搵水公司幫手。如果啲水近插座或者電線，就唔好掂，即刻搵人幫手。</p><h2>整漏水邊個畀錢？</h2><p>要睇邊度漏。<a href=\"https://www.ofwat.gov.uk/households/supply-and-standards/supply-pipes/\">Ofwat（英格蘭同威爾斯水務監管機構）講明</a>，由物業邊界去到屋入面第一個配件或者總水掣嗰段供水喉，由業主負責。如果幾戶共用一條供水喉，就由相關業主一齊負責。</p><p>畀錢請水喉師傅之前，先問水公司有冇免費或者資助維修。如果真係要自己搵人，就攞多過一個價，<a href=\"/education/zh/topics/ai-and-tech/compare-quotes-with-chatgpt/\">比較每份報價</a>包啲乜。</p><p>租屋住？當日就用文字通知業主或者中介，附上兩次水錶讀數，再問幾時會嚟整。拖得耐，可能會攞唔到減免。</p><h2>漏水可唔可以攞返錢？</h2><p>有水錶嘅話，好多時可以。喺英格蘭同威爾斯，<a href=\"https://www.ofwat.gov.uk/households/your-water-bill/metering/\">水公司嘅牌照要求佢哋</a>喺漏水整好之後，用帳單扣減嘅方式補返漏走嘅水費。不過有啲情況佢可以拒絕，例如你冇喺合理時間內整好，或者漏水係因為你自己疏忽。</p><p>每間公司嘅細則都唔同，要睇返自己嗰間。以 <a href=\"https://www.unitedutilities.com/leak-allowance\">United Utilities</a> 為例，2026年12月嘅規則係：</p><ul><li>每個物業可以就屋入面漏水申請一次，屋外漏水申請一次。</li><li>發現漏水之後30日內要整好，由公司負責整就例外。</li><li>整好之後讀一次錶，14日後再讀一次。</li><li>好多時亦可以調整污水費。</li></ul><p>唔好當自己嗰間一樣，尤其係屋入面漏水。如果份規則好長，可以用 AI <a href=\"/education/zh/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">搵出適用你嘅限期</a>，再對返原文。</p><h3>大約可以減幾多？</h3><p>公司通常會用漏水期間嘅用量，減返你平時嘅用量。繼續用 Ravi 個例子，價錢都係虛構：</p><ul><li>60日正常用量：0.3 x 60 = 18 m³</li><li>漏走嘅水：48 - 18 = 30 m³</li><li>水費每立方米£2：30 x £2 = £60</li><li>污水費每立方米£2.50：30 x £2.50 = £75</li></ul><p>Ravi 可以要求減£60；如果公司連污水費都調整，就係£135。水喉師傅嘅費用係另一回事，減免未必包得到。</p><h2>點樣寫畀水公司？</h2><p>先準備好：</p><ol class=\"checklist\"><li>今次張貴單，同之前一張正常單</li><li>發現漏水嘅日期</li><li>維修前後嘅水錶讀數同相</li><li>水喉師傅單據，或者記低邊個、幾時整好</li><li>水錶編號同戶口號碼</li></ol><p>下面封英文信講明幾時發現、幾時整好，再問減免規則、申請表、限期，同污水費會唔會一齊調整：</p><blockquote><p>Subject: Leak allowance claim, account [number]</p><p>Hello, my metered bill for [dates] is much higher than usual. I found a leak on [date] at [place], and it was repaired on [date].</p><p>My meter serial number is [number]. The reading was [number] before the repair and [number] on [date] after it. I've attached photos and the invoice.</p><p>Please send me your leak allowance policy and claim form, and tell me the deadline. Will you adjust both the water and sewerage charges? Please also tell me how to manage the bill while you look at my claim.</p></blockquote><p>如果仲未整好，都可以而家就寄。將第二句改做「I found a leak on [date] and the repair is booked for [date].」</p><h2>水公司拒絕減免點算？</h2><p>問佢用咗邊條規則，同埋啲數點計。之後可以<a href=\"https://www.ccw.org.uk/advice-and-support/make-a-complaint/\">正式投訴</a>：</p><ol><li>話畀水公司知有咩問題。佢應該喺10個工作日內回覆。</li><li>仲係唔滿意，就要求進入第二階段，應該要多10個工作日。</li><li>收到最終回覆，或者等咗八個星期，就可以搵 CCW。英格蘭同威爾斯客戶免費使用。</li></ol><p>CCW 電話：英格蘭 0300 034 2222，威爾斯 0300 034 3333。</p>",
+      "faqs": [
+        {
+          "q": "冇水錶可唔可以申請漏水減免？",
+          "a": "漏水減免係計水錶用量。冇水錶嘅話，用多咗水張單都唔會跟住加，但一樣要報告同整好漏水。"
+        },
+        {
+          "q": "水錶郁就一定係漏水？",
+          "a": "唔一定。可能係廁所水箱或者儲水缸入緊水，又或者個錶仲供水畀另一戶。熄晒再測試一次，之後問水公司。"
+        },
+        {
+          "q": "廁所漏水可唔可以申請？",
+          "a": "要睇邊間公司。United Utilities 話屋入面漏水都有機會合資格，但其他公司可能唔批。先問清楚，同時快啲整好，因為每日都計緊錢。"
+        },
+        {
+          "q": "申請期間可唔可以唔交水費？",
+          "a": "唔好自己話停就停。問水公司處理期間要畀幾多，最好有文字回覆。"
+        },
+        {
+          "q": "蘇格蘭同北愛爾蘭點計？",
+          "a": "呢啲規則適用於英格蘭同威爾斯。蘇格蘭大部分住戶嘅水費同 Council Tax（市政稅）一齊交，北愛爾蘭一般住戶就冇獨立水費單。詳情睇英國各地點樣收水費。",
+          "a_html": "呢啲規則適用於英格蘭同威爾斯。蘇格蘭大部分住戶嘅水費同 Council Tax（市政稅）一齊交，北愛爾蘭一般住戶就冇獨立水費單。詳情睇<a href=\"/education/zh/topics/settling-in-the-uk/water-bill-meter-moving-home/\">英國各地點樣收水費</a>。"
+        },
+        {
+          "q": "啱啱搬入嚟就收到好貴嘅水費單，係咪漏水？",
+          "a": "先睇期初讀數。如果低過你搬入嗰日影低嘅數，你可能幫緊其他人畀水費。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/water-bill-meter-moving-home/",
+          "label": "英國搬屋水費點計？水錶讀數、供應商同第一張單"
+        },
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "用 AI 比較報價：計清楚，仲要知有乜未問"
+        },
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "用 ChatGPT 搵出真正適用你嘅限期"
+        },
+        {
+          "path": "topics/settling-in-the-uk/energy-bill-moving-home/",
+          "label": "搬屋點開煤氣電力戶口？唔好幫上一手住客交費"
+        }
+      ]
+    }
+  }
+}

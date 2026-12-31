@@ -1,0 +1,136 @@
+{
+  "id": "ai-check-free-course-eligibility",
+  "category": "ai-and-tech",
+  "slug": "ai-check-free-course-eligibility",
+  "intent": "Is a free course really free? Check it with AI",
+  "jurisdiction": [
+    "England"
+  ],
+  "goal": "Seen a course for £0? Copy this AI prompt to spot hidden costs, funding rules, holiday gaps and vague certificates, then ask the provider three questions.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "ai-check-free-course-eli-s1",
+      "title": "Free courses for jobs",
+      "url": "https://www.gov.uk/guidance/free-courses-for-jobs",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-check-free-course-eli-s2",
+      "title": "Adult skills fund: funding and performance management rules 2026 to 2027",
+      "url": "https://www.gov.uk/government/publications/adult-skills-fund-funding-rules/adult-skills-fund-funding-and-performance-management-rules-2026-to-2027",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Is a free course really free? Check it with AI",
+      "description": "Seen a course for £0? Copy this AI prompt to spot hidden costs, funding rules, holiday gaps and vague certificates, then ask the provider three questions.",
+      "h1": "Is a free course really free? Check it with AI",
+      "lead": "A course listed at £0 is often free only if you meet the funding rules, and there may be other costs, such as travel. AI can read the listing and show you what's missing in a minute. It can't confirm you qualify or that there's a place, so ask the course provider before you sign up.",
+      "body_html": "<h2>Why does a \"free\" course sometimes cost money?</h2><p>\"Free\" usually means someone else pays the fee for certain people. Take the government's Free Courses for Jobs scheme in England. <a href=\"https://www.gov.uk/guidance/free-courses-for-jobs\">It offers certain level 2 and level 3 qualifications</a> to people aged 19 or over who are unemployed or on a lower income. For courses starting between 1 August 2026 and 31 July 2027, <a href=\"https://www.gov.uk/government/publications/adult-skills-fund-funding-rules/adult-skills-fund-funding-and-performance-management-rules-2026-to-2027\">you need to earn below £26,800 a year before tax</a>. In December 2026 the scheme's main page still showed last year's £25,750, so don't rule yourself out because of it. Some areas set their own limit, so check with your local training provider.</p><p>A £0 price can hide five separate questions:</p><table><thead><tr><th>Question</th><th>A clear answer looks like</th><th>A vague answer looks like</th></tr></thead><tbody><tr><td>Is the fee £0 for me?</td><td>A list of who's funded</td><td>\"Subject to funding\"</td></tr><tr><td>What else will I pay?</td><td>Exam, materials and kit costs listed</td><td>Nothing said</td></tr><tr><td>Is there a place?</td><td>A confirmed booking</td><td>\"Limited spaces\"</td></tr><tr><td>Which dates?</td><td>Every class date and break</td><td>\"10 weeks\"</td></tr><tr><td>What do I get at the end?</td><td>A named qualification and level</td><td>\"Certificate\"</td></tr></tbody></table><p>Not sure which type of course to look at? Compare <a href=\"/education/topics/career-change/skills-bootcamp-free-course-check/\">Skills Bootcamps and funded adult courses</a> first. If you need English or maths, start with <a href=\"/education/topics/career-change/adult-functional-skills-english-maths/\">Functional Skills for adults</a>.</p><h2>Copy this AI prompt to check a course</h2><p>Paste in the public course page and the provider's funding page. Copying the text usually works better than giving a link, because you know exactly what the AI has read.</p><blockquote><p>Use only the text I paste below. Make a table with these rows: fee; who gets it free; other costs I must pay; places left; application deadline; every class date and break; what I get at the end.<br>For each row, give the exact words from the text and say which page they came from.<br>If something isn't there, write \"Not stated\". Don't guess, and don't tell me whether I qualify.<br>If the two pages disagree, show me both versions.<br>Finish with the three most important questions to ask the provider.</p></blockquote><p>You can use it in any AI chat tool. To change it for something else, see <a href=\"/education/topics/ai-and-tech/write-better-ai-prompts-before-after/\">how to write a good AI prompt</a>.</p><p>Leave out your name, address, income, immigration status and ID. The AI doesn't need them, because it's checking the course and not you. If you want to upload a letter from the provider, <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">remove your personal details first</a>.</p><h2>Example: what a £0 course could really cost</h2><p><strong>This listing is fictional:</strong> \"Digital Basics. £0 subject to funding (full fee £180). Wednesdays from 3 February 2027, 12:30 to 14:30, 10 teaching weeks. Exam £35. Workbook £12. Certificate available. Limited spaces.\"</p><p>Say the bus costs £4.20 a day. Ten classes is 10 × £4.20 = £42.</p><table><thead><tr><th>Cost</th><th>If only the fee is covered</th><th>If nothing is covered</th></tr></thead><tbody><tr><td>Course fee</td><td>£0</td><td>£180</td></tr><tr><td>Exam</td><td>£35</td><td>£35</td></tr><tr><td>Workbook</td><td>£12</td><td>£12</td></tr><tr><td>Bus, 10 days</td><td>£42</td><td>£42</td></tr><tr><td><strong>Total</strong></td><td><strong>£89</strong></td><td><strong>£269</strong></td></tr></tbody></table><p>So \"free\" could still mean finding £89, and one funding rule makes a £180 difference.</p><p>There's a rule worth knowing here. If the government's adult skills fund is paying for your course in full, <a href=\"https://www.gov.uk/government/publications/adult-skills-fund-funding-rules/adult-skills-fund-funding-and-performance-management-rules-2026-to-2027\">the provider mustn't make you pay for things you need to complete it</a>, such as the exam or essential materials. In this example that would save you £35 + £12 = £47 and leave only the £42 bus fare. So ask, \"Is my place fully funded by the adult skills fund?\" Some areas and other schemes have their own rules.</p><p>Now the dates. Ten weeks in a row from 3 February would finish on 7 April. But if there's no class on 17 February, 31 March or 7 April, the tenth class is on 28 April. If you're booking time off work or childcare, that's three weeks longer than you'd planned.</p><p>A poor AI answer would say, \"This is a free ten-week course and you'll get a qualification.\" The listing doesn't promise any of that. The word \"certificate\" could just mean proof that you turned up.</p><h2>How to check the AI's answer</h2><ol><li>Pick the three facts that matter most to you, such as cost, dates and the certificate.</li><li>Find each one on the provider's page yourself.</li><li>Check that the page is for this year's course.</li><li>Treat every \"Not stated\" as a question for the provider.</li><li>If the AI gives you a fact with no exact words from the page, ignore it.</li></ol><p>Our guide on how to <a href=\"/education/topics/ai-and-tech/chatgpt-search-verify-live-information/\">verify an AI answer</a> goes further if the tool has searched the web for you.</p><h2>Email the course provider before you sign up</h2><p>Get the address from the provider's own website, not from the AI, which can make contact details up.</p><blockquote><p>Subject: Digital Basics, 3 February: three questions</p><p>Hi,<br>I'm interested in this course. Before I apply, could you tell me:<br>1. Who gets the £0 fee, what evidence you need, and any other costs such as exams or materials?<br>2. Is there a place left, and how do I confirm it?<br>3. What are all the class dates, and is the certificate a named qualification or proof of attendance?<br>Thank you.</p></blockquote><p>Keep the reply. If someone later asks for a payment nobody mentioned, you've got something in writing to point to.</p><h2>Ready to say yes? Check these first</h2><ol class=\"checklist\"><li>I know the total cost, including exams and travel.</li><li>The provider has told me I qualify.</li><li>I have a confirmed place, not just an application.</li><li>I can make every date on the timetable.</li><li>I know the exact name of what I'll get.</li><li>I know what happens if I drop out.</li></ol>",
+      "faqs": [
+        {
+          "q": "Can ChatGPT tell me if I qualify for a free course?",
+          "a": "No. It can show you the rules on the page, but only the provider can check your evidence and confirm your funding."
+        },
+        {
+          "q": "Is a certificate of attendance a qualification?",
+          "a": "No. It shows that you were there. If an employer or college wants a qualification, ask for its full name, its level and who awards it."
+        },
+        {
+          "q": "Does an application mean I have a place?",
+          "a": "Not on its own. Wait until the provider confirms your place in writing before you change your work hours or pay for travel."
+        },
+        {
+          "q": "Can I get a free course if I'm working?",
+          "a": "Sometimes. In England, Free Courses for Jobs is open to people aged 19 or over who earn below £26,800 a year before tax, for courses starting between 1 August 2026 and 31 July 2027. If you're 19 to 23 and don't have a full level 3 qualification yet, you may get your first one free whatever you earn. Some areas and other courses have their own rules."
+        },
+        {
+          "q": "Do the same rules apply in Scotland, Wales and Northern Ireland?",
+          "a": "No. Free Courses for Jobs covers England only. The prompt and the checks work anywhere, but use funding pages from the nation you live in."
+        },
+        {
+          "q": "Should I give the AI my payslip to check my income?",
+          "a": "No. Read the income limit yourself and compare it with your payslip. Only send evidence to the provider, through its official application process."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/skills-bootcamp-free-course-check/",
+          "label": "Free Skills Bootcamp or funded adult course?"
+        },
+        {
+          "path": "topics/career-change/adult-functional-skills-english-maths/",
+          "label": "Functional Skills English and maths for adults: where to start"
+        },
+        {
+          "path": "topics/ai-and-tech/chatgpt-search-verify-live-information/",
+          "label": "Check an AI answer before you use it"
+        },
+        {
+          "path": "topics/ai-and-tech/write-better-ai-prompts-before-after/",
+          "label": "How to write a good AI prompt: five steps"
+        }
+      ]
+    },
+    "zh": {
+      "title": "免費課程係咪真係免費？用 AI 查清楚先報名",
+      "description": "見到課程寫 £0？抄呢個 AI prompt，查清楚隱藏收費、資助資格、停課日子同證書類型，再用現成英文電郵問主辦方三條問題。",
+      "h1": "免費課程係咪真係免費？用 AI 查清楚先報名",
+      "lead": "寫住 £0 嘅課程，好多時要符合資助條件先真係免費，而且可能仲有車費之類嘅其他開支。AI 一分鐘就幫你睇到課程頁漏咗咩。但佢確認唔到你合唔合資格、有冇位，所以報名之前一定要問返主辦方。",
+      "body_html": "<h2>點解「免費」課程都可能要畀錢？</h2><p>「免費」通常即係有人幫某一類人畀學費。以英格蘭政府嘅 Free Courses for Jobs 做例子：<a href=\"https://www.gov.uk/guidance/free-courses-for-jobs\">佢提供指定嘅 level 2 同 level 3 資格課程</a>，畀年滿 19 歲、冇工作或者收入較低嘅人讀。2026 年 8 月 1 日至 2027 年 7 月 31 日期間開課嘅話，<a href=\"https://www.gov.uk/government/publications/adult-skills-fund-funding-rules/adult-skills-fund-funding-and-performance-management-rules-2026-to-2027\">稅前年收入要低過 £26,800</a>。2026 年 12 月，計劃主頁仍然寫住上個年度嘅 £25,750，所以唔好淨係睇嗰個數就以為自己唔合資格。有啲地區自己定上限，要問當地嘅培訓機構。</p><p>一個 £0，背後其實有五條問題：</p><table><thead><tr><th>問題</th><th>講得清楚係點</th><th>講得含糊係點</th></tr></thead><tbody><tr><td>我係咪真係 £0？</td><td>列明邊啲人有資助</td><td>「Subject to funding」（視乎資助）</td></tr><tr><td>仲要畀咩錢？</td><td>列出考試、教材、用具費</td><td>完全冇提</td></tr><tr><td>有冇位？</td><td>已確認留位</td><td>「Limited spaces」（名額有限）</td></tr><tr><td>邊幾日上堂？</td><td>每堂日期同停課日</td><td>「10 weeks」</td></tr><tr><td>讀完有咩？</td><td>寫明資格名稱同級別</td><td>「Certificate」（證書）</td></tr></tbody></table><p>未知揀邊類課程？可以先比較 <a href=\"/education/zh/topics/career-change/skills-bootcamp-free-course-check/\">Skills Bootcamp 同資助成人課程</a>。想補英文或者數學，就由<a href=\"/education/zh/topics/career-change/adult-functional-skills-english-maths/\">成人 Functional Skills</a> 開始睇。</p><h2>抄呢個 AI prompt 查課程</h2><p>將公開嘅課程頁同主辦方資助頁嘅文字貼入去。貼文字通常好過淨係畀連結，因為你會清楚知道 AI 睇過啲乜。課程頁多數係英文，所以 prompt 都用英文：</p><blockquote><p>Use only the text I paste below. Make a table with these rows: fee; who gets it free; other costs I must pay; places left; application deadline; every class date and break; what I get at the end.<br>For each row, give the exact words from the text and say which page they came from.<br>If something isn't there, write \"Not stated\". Don't guess, and don't tell me whether I qualify.<br>If the two pages disagree, show me both versions.<br>Finish with the three most important questions to ask the provider.</p></blockquote><p>意思係叫 AI 只用你貼嘅文字整表，逐項抄返原文，冇寫嘅就標明「Not stated」，唔好估，亦唔好判斷你合唔合資格。想佢用中文答，加多句「Reply in Traditional Chinese」就得。</p><p>任何 AI 聊天工具都用到。想改嚟做其他用途，可以睇<a href=\"/education/zh/topics/ai-and-tech/write-better-ai-prompts-before-after/\">點寫好 AI prompt</a>。</p><p>唔好貼你嘅姓名、地址、收入、移民身份或者證件。AI 係查個課程，唔係查你，用唔著呢啲資料。要上載主辦方寄嚟嘅信，就<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">先遮走個人資料</a>。</p><h2>例子：£0 課程實際要幾多錢？</h2><p><strong>以下課程係虛構：</strong>「Digital Basics. £0 subject to funding (full fee £180). Wednesdays from 3 February 2027, 12:30 to 14:30, 10 teaching weeks. Exam £35. Workbook £12. Certificate available. Limited spaces.」</p><p>假設每日巴士錢係 £4.20，上十堂就係 10 × £4.20 = £42。</p><table><thead><tr><th>費用</th><th>淨係學費有資助</th><th>完全冇資助</th></tr></thead><tbody><tr><td>學費</td><td>£0</td><td>£180</td></tr><tr><td>考試</td><td>£35</td><td>£35</td></tr><tr><td>練習簿</td><td>£12</td><td>£12</td></tr><tr><td>十日巴士錢</td><td>£42</td><td>£42</td></tr><tr><td><strong>總數</strong></td><td><strong>£89</strong></td><td><strong>£269</strong></td></tr></tbody></table><p>即係話「免費」都可能要預 £89，而合唔合資助條件，就差咗 £180。</p><p>有條規則好值得知：如果你個學位係由政府嘅 adult skills fund（成人技能基金）全額資助，<a href=\"https://www.gov.uk/government/publications/adult-skills-fund-funding-rules/adult-skills-fund-funding-and-performance-management-rules-2026-to-2027\">主辦方唔可以強制你畀完成課程必需嘅費用</a>，例如考試費同必要教材。用返呢個例子，就慳到 £35 + £12 = £47，淨返 £42 巴士錢。所以記得問：「Is my place fully funded by the adult skills fund?」（我個學位係咪由成人技能基金全額資助？）有啲地區同其他計劃會有自己嘅規則。</p><p>再睇日子。由 2 月 3 日起連續十個星期，應該 4 月 7 日讀完。但如果 2 月 17 日、3 月 31 日同 4 月 7 日停課，第十堂就係 4 月 28 日。你要請假或者安排人湊小朋友嘅話，就比預期長咗三個星期。</p><p>差嘅 AI 答案會話：「呢個係免費十星期課程，讀完有資格。」但課程頁冇承諾過呢啲嘢。「Certificate」可能只係證明你有出席。</p><h2>點樣核對 AI 嘅答案？</h2><ol><li>揀三項對你最重要嘅資料，例如費用、日期同證書。</li><li>自己喺主辦方網頁逐項搵返原文。</li><li>睇清楚嗰頁係咪講今年嘅課程。</li><li>每個「Not stated」都當係要問主辦方嘅問題。</li><li>AI 講到嘅資料如果冇附原文，就唔好信。</li></ol><p>如果 AI 係自己上網搵資料，可以跟<a href=\"/education/zh/topics/ai-and-tech/chatgpt-search-verify-live-information/\">核對 AI 答案嘅方法</a>再查深入啲。</p><h2>報名之前，寄封電郵問主辦方</h2><p>電郵地址要喺主辦方自己嘅網站搵，唔好用 AI 畀嘅，因為佢可能會作出嚟。以下英文問三件事：邊啲人免費同有冇其他收費、仲有冇位、全部上堂日期同證書類型。</p><blockquote><p>Subject: Digital Basics, 3 February: three questions</p><p>Hi,<br>I'm interested in this course. Before I apply, could you tell me:<br>1. Who gets the £0 fee, what evidence you need, and any other costs such as exams or materials?<br>2. Is there a place left, and how do I confirm it?<br>3. What are all the class dates, and is the certificate a named qualification or proof of attendance?<br>Thank you.</p></blockquote><p>留低對方嘅回覆。之後如果有人要你畀一筆冇提過嘅錢，你就有文字紀錄可以攞出嚟講。</p><h2>決定報名？先剔晒呢六項</h2><ol class=\"checklist\"><li>我知道總費用，包括考試同車費。</li><li>主辦方已經話我合資格。</li><li>我有確認咗嘅學位，唔係淨係交咗申請。</li><li>時間表上每一日我都去到。</li><li>我知道讀完會攞到嘅資格或者證書全名。</li><li>我知道中途退出會點。</li></ol>",
+      "faqs": [
+        {
+          "q": "ChatGPT 可唔可以話我知合唔合資格讀免費課程？",
+          "a": "唔可以。佢可以幫你列出網頁上嘅條件，但只有主辦方先可以睇你嘅證明，再確認資助。"
+        },
+        {
+          "q": "出席證書算唔算正式資格？",
+          "a": "唔算，只係證明你有去上堂。僱主或者學院要正式資格嘅話，就要問清楚全名、級別同由邊個機構頒發。"
+        },
+        {
+          "q": "交咗申請係咪即係有位？",
+          "a": "單靠申請唔算。等主辦方用文字確認咗學位，先好改返工時間或者買車票。"
+        },
+        {
+          "q": "有返工可唔可以讀免費課程？",
+          "a": "有時可以。喺英格蘭，Free Courses for Jobs 接受年滿 19 歲、稅前年收入低過 £26,800 嘅人，適用於 2026 年 8 月 1 日至 2027 年 7 月 31 日開課嘅課程。如果你 19 至 23 歲，又未有完整嘅 level 3 資格，第一個 level 3 可能唔理收入都免費。有啲地區同其他課程各有條件。"
+        },
+        {
+          "q": "蘇格蘭、威爾斯同北愛爾蘭係咪同一套規則？",
+          "a": "唔係。Free Courses for Jobs 只適用於英格蘭。個 prompt 同檢查方法邊度都用得，但資助條件要睇你住嗰個地區嘅網頁。"
+        },
+        {
+          "q": "可唔可以將糧單畀 AI 睇，幫我計收入？",
+          "a": "唔好。自己睇收入上限，再對返張糧單就得。證明文件只可以經主辦方嘅正式申請途徑交。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/skills-bootcamp-free-course-check/",
+          "label": "免費 Skills Bootcamp 定資助成人課程？報名前點揀"
+        },
+        {
+          "path": "topics/career-change/adult-functional-skills-english-maths/",
+          "label": "成人讀 Functional Skills 英文同數學：點揀、點開始？"
+        },
+        {
+          "path": "topics/ai-and-tech/chatgpt-search-verify-live-information/",
+          "label": "AI 答得好肯定？用之前，自己核對一次"
+        },
+        {
+          "path": "topics/ai-and-tech/write-better-ai-prompts-before-after/",
+          "label": "點寫好 AI Prompt？五格範本，即學即用"
+        }
+      ]
+    }
+  }
+}

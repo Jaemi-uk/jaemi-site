@@ -1,0 +1,166 @@
+{
+  "id": "google-maps-static-pin-location-sharing",
+  "category": "ai-and-tech",
+  "slug": "google-maps-static-pin-location-sharing",
+  "intent": "How to send a pin on Google Maps, not live location",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Send the exact door, car park or meeting point as a Google Maps pin, without live tracking. Steps, a message to copy and how to stop live sharing.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "google-maps-static-pin-l-s1",
+      "title": "Share, send or print directions from Google Maps - Android phone and tablet",
+      "url": "https://support.google.com/maps/answer/7101463?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Google Maps Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "google-maps-static-pin-l-s2",
+      "title": "Share, send or print directions from Google Maps - iPhone and iPad",
+      "url": "https://support.google.com/maps/answer/7101463?co=GENIE.Platform%3DiOS&hl=en-GB",
+      "authority": "Google Maps Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "google-maps-static-pin-l-s3",
+      "title": "Share your real-time location with others in Google Maps - Android phone & tablet",
+      "url": "https://support.google.com/maps/answer/15437054?co=GENIE.Platform%3DAndroid&hl=en",
+      "authority": "Google Maps Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "google-maps-static-pin-l-s4",
+      "title": "Using a phone, sat nav or other device when driving",
+      "url": "https://www.gov.uk/using-mobile-phones-when-driving-the-law",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "google-maps-static-pin-l-s5",
+      "title": "Find & share a location using Plus Codes - Android phone & tablet",
+      "url": "https://support.google.com/maps/answer/7047426?hl=en&co=GENIE.Platform%3DAndroid",
+      "authority": "Google Maps Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to send a pin on Google Maps, not live location",
+      "description": "Send the exact door, car park or meeting point as a Google Maps pin, without live tracking. Steps, a message to copy and how to stop live sharing.",
+      "h1": "How to send a pin on Google Maps, not live location",
+      "lead": "To send a pin in Google Maps, touch and hold the exact spot on the map until a pin drops. Tap the address at the bottom, tap Share, then choose the app to send it with. The link shows that one place and never moves, so nobody can follow you with it.",
+      "body_html": "<h2>How to drop a pin and send it</h2><p>These steps come from Google's help pages for <a href=\"https://support.google.com/maps/answer/7101463?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android</a> and <a href=\"https://support.google.com/maps/answer/7101463?co=GENIE.Platform%3DiOS&amp;hl=en-GB\">iPhone or iPad</a>.</p><ol><li>Open Google Maps and search for the place.</li><li>Zoom right in until you can see the door, gate or car park you mean.</li><li>Touch and hold that spot. A pin drops.</li><li>Tap the name or address at the bottom of the screen.</li><li>Tap <strong>Share</strong> and pick WhatsApp, Messages, email or another app.</li><li>Before you send, open the link yourself and check it lands on the right spot.</li></ol><p>You don't have to be there. You can send a pin for tomorrow's meeting from your sofa.</p><h2>Pin or live location: which one do I need?</h2><p>People mix these up because both involve pressing something called \"share\".</p><table><thead><tr><th>What you want</th><th>Send this</th><th>Does it follow you?</th></tr></thead><tbody><tr><td>Meet at one door or platform exit</td><td>A pin</td><td>No</td></tr><tr><td>Show someone how to get there</td><td>Directions (tap Directions, choose a route, then More &gt; Share directions)</td><td>No</td></tr><tr><td>Let a friend see you're nearly there</td><td>Share trip progress</td><td>Yes, until you arrive or stop navigation</td></tr><tr><td>Let someone you trust see where you are for a while</td><td>Location sharing</td><td>Yes, until the time runs out or you stop it</td></tr></tbody></table><p>If you only need to meet someone, a pin is enough. Live sharing also shows <a href=\"https://support.google.com/maps/answer/15437054?co=GENIE.Platform%3DAndroid&amp;hl=en\">your battery level and your phone's recent location</a>, even when you're not using Google apps.</p><h2>Why does my pin send people to the wrong entrance?</h2><p>Searching for a big place usually puts the marker in the middle of the building. Hospitals, stations, retail parks and schools can have several entrances, sometimes on different roads. The person arrives \"at the pin\" and still can't find you.</p><p>Fix it with this quick check:</p><ol class=\"checklist\"><li>The pin is on the door or bay, not the middle of the roof</li><li>People can walk or drive to it from a public road</li><li>Stopping there is allowed, if someone's picking you up</li><li>I've added a landmark they can see from the ground</li><li>I've written the address as well, in case the link won't open</li></ol><p>If someone needs a step-free route, ring the venue. A pin can't tell you about stairs.</p><h2>A message to send with your pin</h2><p>A pin without words leaves people guessing. Add the place, the time and one landmark.</p><blockquote><p>Meet me here: [paste pin]<br>It's [name of place], the [side street / north / visitor] entrance.<br>Time: [day and time]<br>Look for: [landmark, such as the blue sign next to the cash machine]<br>If the link doesn't open, the address is: [street and postcode]</p></blockquote><p>Example (fictional): Ana is meeting Tom at a hospital with three entrances. A search puts the marker on the main building, so she zooms in and drops a pin on the outpatients door. She adds: \"Outpatients entrance on Mill Lane, 2.15pm Tuesday, next to the bus shelter.\" Tom goes to the right door first time, and Ana's phone hasn't shared where she is at all.</p><p>For something regular, such as a weekly pick-up, put the pin in the calendar event. Our guide to <a href=\"/education/topics/ai-and-tech/shared-family-calendar-conflict-check/\">setting up a shared family calendar</a> shows how.</p><h2>How to stop sharing live location</h2><p>Not sure whether you left it on? Check now. It takes ten seconds.</p><ol><li>Open Google Maps and tap your profile picture.</li><li>Tap <strong>Location sharing</strong>.</li><li>Tap each person or link in the list.</li><li>Tap <strong>Stop</strong>.</li></ol><p>Closing the app isn't the same as stopping. If you chose \"Until you turn this off\", it carries on until you do. A share sent as a link works for <a href=\"https://support.google.com/maps/answer/15437054?co=GENIE.Platform%3DAndroid&amp;hl=en\">up to 24 hours</a>, and anyone who gets the link can open it, so don't post it in a big group.</p><p>If somebody else set up sharing on your phone and you don't feel safe, think before you switch it off, because they may notice. Talk to someone you trust, or a domestic abuse helpline, from a different phone.</p><h2>Sending a pin to someone who's driving</h2><p>Send it before they set off. In England, Scotland and Wales it's <a href=\"https://www.gov.uk/using-mobile-phones-when-driving-the-law\">illegal to hold and use a phone while driving</a>, even when stopped at traffic lights, and it can mean 6 points and a £200 fine. If plans change, call a passenger, or wait until the driver has parked.</p><p>Planning a longer trip? Agree the meeting point and the rest stops first, using our <a href=\"/education/topics/driving/first-motorway-drive-checklist/\">first motorway drive checklist</a>. If a car breaks down on the motorway, follow the <a href=\"/education/topics/driving/motorway-breakdown-what-to-do/\">motorway breakdown steps</a> before you worry about sending pins.</p>",
+      "faqs": [
+        {
+          "q": "Can someone track me from a pin I sent?",
+          "a": "No. A pin is one fixed place. It doesn't update when you move. They can keep it or forward it, though, so think twice before you send your home address to someone you've just met."
+        },
+        {
+          "q": "Does the other person need the Google Maps app?",
+          "a": "Usually not, because the link can open in a web browser. Add the written address as a backup."
+        },
+        {
+          "q": "How do I send a place that has no address, like a spot in a park?",
+          "a": "Drop a pin and send it the same way. You can also copy its Plus Code, a short code that works like an address. Tap the pin's panel, tap the code to copy it, and add the town name when you send it.",
+          "a_html": "Drop a pin and send it the same way. You can also copy its <a href=\"https://support.google.com/maps/answer/7047426?hl=en&amp;co=GENIE.Platform%3DAndroid\">Plus Code</a>, a short code that works like an address. Tap the pin's panel, tap the code to copy it, and add the town name when you send it."
+        },
+        {
+          "q": "How do I send my current location without live sharing?",
+          "a": "Tap the blue dot that shows where you are, or drop a pin on it, then share that place. It shows where you were at that moment and won't move."
+        },
+        {
+          "q": "Does sharing trip progress stop by itself?",
+          "a": "Yes. It ends when you arrive or stop navigation. Ordinary location sharing doesn't stop on arrival.",
+          "a_html": "Yes. It <a href=\"https://support.google.com/maps/answer/15437054?co=GENIE.Platform%3DAndroid&amp;hl=en\">ends when you arrive or stop navigation</a>. Ordinary location sharing doesn't stop on arrival."
+        },
+        {
+          "q": "A stranger sent me a map link. Is it safe to open?",
+          "a": "Be careful if you weren't expecting it. A real map link never needs your password or card number. If the page asks for either, close it and read how to spot scam messages.",
+          "a_html": "Be careful if you weren't expecting it. A real map link never needs your password or card number. If the page asks for either, close it and read <a href=\"/education/topics/ai-and-tech/spot-scams/\">how to spot scam messages</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "How to set up a shared family calendar (and avoid clashes)"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "First time driving on a motorway: a practical checklist"
+        },
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "Broken down on the motorway? What to do, step by step"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Google Maps 點樣傳送定位？唔使開即時位置",
+      "description": "用 Google Maps 圖釘傳送準確嘅門口、停車場或者集合點，唔會畀人一路跟住你。附步驟、可以抄嘅英文訊息，同埋點樣停止即時位置分享。",
+      "h1": "Google Maps 點樣傳送定位？唔使開即時位置",
+      "lead": "想用 Google Maps 傳送一個位置，喺地圖上面撳住嗰一點，直到有支圖釘跌落嚟。撳底部嘅地址，再撳 Share，揀用邊個 App 寄出就得。條連結只會顯示嗰一個地方，唔會郁，亦唔會畀人跟住你，同即時位置分享完全唔同。",
+      "body_html": "<h2>點樣放圖釘再傳送？</h2><p>以下步驟跟 Google 官方說明：<a href=\"https://support.google.com/maps/answer/7101463?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android 版</a>同 <a href=\"https://support.google.com/maps/answer/7101463?co=GENIE.Platform%3DiOS&amp;hl=en-GB\">iPhone／iPad 版</a>。</p><ol><li>開 Google Maps，搵嗰個地方。</li><li>放到好大，直到見到你講緊嗰個門口、閘口或者停車場。</li><li>撳住嗰一點，圖釘就會出現。</li><li>撳螢幕底部嘅名稱或者地址。</li><li>撳 <strong>Share</strong>（分享），揀 WhatsApp、短訊、電郵或者其他 App。</li><li>寄出之前，自己開一次條連結，睇吓係咪落喺啱嘅位置。</li></ol><p>你唔使身處嗰度。坐喺屋企梳化，都可以傳聽日個集合點。</p><h2>圖釘定即時位置，我應該用邊樣？</h2><p>兩樣都要撳「分享」，所以好多人會溝亂。</p><table><thead><tr><th>你想做乜</th><th>傳呢樣</th><th>會唔會跟住你？</th></tr></thead><tbody><tr><td>喺某個門口或者車站出口集合</td><td>圖釘</td><td>唔會</td></tr><tr><td>教人點樣去</td><td>路線（撳 Directions，揀好路線，再撳 More &gt; Share directions）</td><td>唔會</td></tr><tr><td>想朋友知你就快到</td><td>分享行程進度（trip progress）</td><td>會，直到你到埗或者停止導航</td></tr><tr><td>畀信得過嘅人睇住你一段時間</td><td>位置分享（Location sharing）</td><td>會，直到夠鐘或者你撳停</td></tr></tbody></table><p>淨係約人見面，圖釘已經夠用。即時分享仲會畀對方見到<a href=\"https://support.google.com/maps/answer/15437054?co=GENIE.Platform%3DAndroid&amp;hl=en\">你部手機嘅電量同最近位置</a>，就算你冇用緊 Google 嘅 App 都一樣。</p><h2>點解圖釘會帶人去錯門口？</h2><p>搜尋一個大地方，標記多數會落喺建築物正中間。醫院、車站、大型商場同學校可以有幾個入口，有時仲喺唔同嘅街。對方明明到咗「圖釘位置」，但就係搵你唔到。</p><p>傳之前快快手檢查：</p><ol class=\"checklist\"><li>圖釘喺門口或者上落客位，唔係喺屋頂正中間</li><li>由公眾道路行得到或者揸得到過去</li><li>如果有人車你，嗰度係准停車嘅</li><li>加咗一個喺地面見得到嘅地標</li><li>連地址都寫埋，防止條連結開唔到</li></ol><p>如果有人需要冇樓梯嘅路線，打電話問場地，因為圖釘唔會話你知有冇樓梯。</p><h2>同圖釘一齊寄嘅英文訊息</h2><p>得支圖釘冇文字，對方只可以估。加返地方、時間同一個地標。</p><blockquote><p>Meet me here: [paste pin]<br>It's [name of place], the [side street / north / visitor] entrance.<br>Time: [day and time]<br>Look for: [landmark, such as the blue sign next to the cash machine]<br>If the link doesn't open, the address is: [street and postcode]</p></blockquote><p>意思係：喺呢度等；係邊個地方、邊個入口；幾時；附近有咩地標；連結開唔到就用呢個地址。</p><p>例子（虛構）：Ana 約咗 Tom 喺一間有三個入口嘅醫院見面。搜尋醫院名，標記落咗喺主樓，所以佢放大地圖，將圖釘放喺門診部門口，再寫：「Outpatients entrance on Mill Lane, 2.15pm Tuesday, next to the bus shelter.」（門診入口喺 Mill Lane，星期二下晝 2 點 15 分，巴士站亭隔籬）Tom 一次就去啱門口，而 Ana 完全冇分享過自己喺邊。</p><p>如果係每星期都要接送嗰類固定安排，將圖釘放入行事曆活動就最方便，睇吓<a href=\"/education/zh/topics/ai-and-tech/shared-family-calendar-conflict-check/\">點樣整家庭共用行事曆</a>。</p><h2>點樣停止分享即時位置？</h2><p>唔記得有冇熄？而家就睇，十秒搞掂。</p><ol><li>開 Google Maps，撳你個頭像。</li><li>撳 <strong>Location sharing</strong>（位置分享）。</li><li>逐個撳名單入面嘅人或者連結。</li><li>撳 <strong>Stop</strong>（停止）。</li></ol><p>閂咗個 App 唔等於停咗分享。如果你當初揀咗「Until you turn this off」（直到你關閉為止），佢就會一直分享落去。用連結分享嘅位置，<a href=\"https://support.google.com/maps/answer/15437054?co=GENIE.Platform%3DAndroid&amp;hl=en\">最長 24 個鐘</a>內有效，邊個攞到條連結都開到，所以唔好放入多人群組。</p><p>如果係其他人喺你部手機開咗分享，而你覺得唔安全，熄之前要諗一諗，因為對方可能會發現。用另一部電話搵信得過嘅人，或者打畀家庭暴力求助熱線傾吓先。</p><h2>對方揸緊車，點樣傳圖釘？</h2><p>喺佢出發之前就傳。喺英格蘭、蘇格蘭同威爾斯，<a href=\"https://www.gov.uk/using-mobile-phones-when-driving-the-law\">揸車時攞住電話用係犯法</a>，停紅燈嗰陣都一樣，可以罰 £200 兼記 6 分。計劃有變，就打畀車上嘅乘客，或者等司機泊好車先。</p><p>想去遠啲？先傾好集合點同休息站，可以用我哋嘅<a href=\"/education/zh/topics/driving/first-motorway-drive-checklist/\">第一次上高速公路清單</a>。如果架車喺高速公路死火，先跟<a href=\"/education/zh/topics/driving/motorway-breakdown-what-to-do/\">高速公路壞車步驟</a>做，之後先諗傳圖釘。</p>",
+      "faqs": [
+        {
+          "q": "我傳咗圖釘，對方可唔可以追蹤我？",
+          "a": "唔可以。圖釘係一個固定地方，你行開咗佢都唔會更新。不過對方可以留低或者轉寄，所以唔好隨便將屋企地址傳畀啱啱識嘅人。"
+        },
+        {
+          "q": "對方要唔要裝 Google Maps？",
+          "a": "通常唔使，條連結可以喺瀏覽器開到。穩陣起見，連文字地址都寫埋。"
+        },
+        {
+          "q": "冇地址嘅地方，例如公園入面一點，點樣傳？",
+          "a": "一樣放圖釘再傳就得。你亦可以複製佢嘅 Plus Code，即係一串好似地址咁用嘅短代碼。撳圖釘下面嘅資料，再撳個代碼就複製到，寄出嗰陣加埋城鎮名。",
+          "a_html": "一樣放圖釘再傳就得。你亦可以複製佢嘅 <a href=\"https://support.google.com/maps/answer/7047426?hl=en&amp;co=GENIE.Platform%3DAndroid\">Plus Code</a>，即係一串好似地址咁用嘅短代碼。撳圖釘下面嘅資料，再撳個代碼就複製到，寄出嗰陣加埋城鎮名。"
+        },
+        {
+          "q": "想傳我而家嘅位置，但唔想開即時分享，得唔得？",
+          "a": "得。撳代表你位置嘅藍點，或者喺藍點上面放圖釘，再分享嗰個地方。佢只顯示你嗰一刻喺邊，唔會跟住你郁。"
+        },
+        {
+          "q": "分享行程進度會唔會自動停？",
+          "a": "會，到埗或者停止導航就會完。但普通嘅位置分享，唔會因為你到咗就停。",
+          "a_html": "會，<a href=\"https://support.google.com/maps/answer/15437054?co=GENIE.Platform%3DAndroid&amp;hl=en\">到埗或者停止導航就會完</a>。但普通嘅位置分享，唔會因為你到咗就停。"
+        },
+        {
+          "q": "有陌生人傳地圖連結畀我，開唔開得？",
+          "a": "如果你冇預咗會收到，就要小心。真嘅地圖連結唔會問你攞密碼或者銀行卡號碼。如果個頁面有問，即刻閂咗佢，再睇點樣認出詐騙訊息。",
+          "a_html": "如果你冇預咗會收到，就要小心。真嘅地圖連結唔會問你攞密碼或者銀行卡號碼。如果個頁面有問，即刻閂咗佢，再睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙訊息</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "點樣整一個私人家庭共用行事曆？唔再撞期、唔再漏接放學"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "第一次揸高速公路：路線、入線同出口實用清單"
+        },
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "高速公路死火點算？先保命再叫拖車"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}

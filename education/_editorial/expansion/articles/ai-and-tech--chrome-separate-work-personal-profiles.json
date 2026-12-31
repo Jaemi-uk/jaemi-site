@@ -1,0 +1,120 @@
+{
+  "id": "chrome-separate-work-personal-profiles",
+  "category": "ai-and-tech",
+  "slug": "chrome-separate-work-personal-profiles",
+  "intent": "Chrome profiles: keep work and personal separate",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Sent from the wrong Gmail again? Set up two colour-coded Chrome profiles on your computer, then use a 15-second check before you send or share.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "chrome-separate-work-per-s1",
+      "title": "Manage Chrome with multiple profiles",
+      "url": "https://support.google.com/chrome/answer/2364824",
+      "authority": "Google Chrome Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Chrome profiles: keep work and personal separate",
+      "description": "Sent from the wrong Gmail again? Set up two colour-coded Chrome profiles on your computer, then use a 15-second check before you send or share.",
+      "h1": "Chrome profiles: keep work and personal separate",
+      "lead": "To keep work and personal browsing apart in Chrome, create two profiles on your computer, one for each. Every profile opens in its own window with its own bookmarks, history and saved passwords. Give each one a different name and colour, then check which email address a website is using before you send or share anything.",
+      "body_html": "<h2>Why do I keep using the wrong Google account?</h2><p>Two Gmail tabs look almost the same. If both accounts are signed in within one window, a Drive link can open under the wrong one. You see \"You need access\", and it's tempting to ask for permission you already have on your other account.</p><p>A profile fixes most of that by giving each side of your life its own window. It doesn't fix everything, because you can still sign in to a personal account inside your work window. So you need two habits: the right window, then the right account.</p><h2>How to create a work and a personal Chrome profile</h2><p>These steps are for Chrome on a Windows or Mac computer. Phones work differently, and the wording can change slightly between versions. <a href=\"https://support.google.com/chrome/answer/2364824\">Google's guide to Chrome profiles</a> has the current steps.</p><ol><li>Open Chrome and click the profile icon at the top right.</li><li>Choose <strong>Add Chrome profile</strong>.</li><li>Sign in with the account for that profile, or carry on without one.</li><li>Name it WORK or HOME and choose a colour. If you signed in, Chrome uses your account name, so change it under <strong>Manage Chrome profiles</strong> &gt; <strong>More</strong> &gt; <strong>Edit</strong>.</li><li>Do the same for the second profile, with a very different colour.</li><li>In each window, sign in only to the accounts that belong there.</li><li>Open your email in each window and check the address shown.</li></ol><p>On a work computer, or with a work account, follow your employer's rules on browsers and saved passwords. Ask before you add your personal account to a device your employer manages.</p><h2>What should go in each profile?</h2><table><thead><tr><th></th><th>WORK window (blue)</th><th>HOME window (orange)</th></tr></thead><tbody><tr><td>Email</td><td>Work account only</td><td>Personal account only</td></tr><tr><td>Bookmarks</td><td>Work tools, team calendar</td><td>Bills, school, family calendar</td></tr><tr><td>Passwords</td><td>Wherever your employer says</td><td>Your own password manager</td></tr><tr><td>Extensions</td><td>Only ones work has approved</td><td>Only ones you trust and use</td></tr></tbody></table><p>If you're starting fresh, sort out your logins at the same time. Our guide to <a href=\"/education/topics/ai-and-tech/password-manager-passkey-first-setup/\">passwords and passkeys</a> starts with your email, which matters most. Family dates belong in the HOME window, and a <a href=\"/education/topics/ai-and-tech/shared-family-calendar-conflict-check/\">shared family calendar</a> saves you copying them into your work one.</p><h2>The 15-second check before you send or share</h2><ol class=\"checklist\"><li>Window: is it the right colour and name?</li><li>Account: what email address does the site's own account menu show?</li><li>From: is the sender address right?</li><li>To: is every recipient meant to be there?</li><li>File: have you opened it, and is it the right one?</li><li>Sharing: is it going to named people, or to anyone with the link?</li></ol><p>Pay extra attention to attachments. Both profiles may save to the same Downloads folder on your computer, so a personal bank statement can sit right next to a work report.</p><p><strong>Try it now:</strong> in your WORK window, start an email with the subject \"Test\" and no recipient. Check the From address, then delete the draft. Repeat in HOME. It takes a minute and shows you exactly where to look.</p><h2>What to do when a link says you need access</h2><p>Don't click \"Request access\" straight away. Try this first:</p><ol><li>Look at which account the page is using.</li><li>Copy the link.</li><li>Paste it into the window for the other account.</li><li>If it still won't open, message the file's owner.</li></ol><p><strong>Example (fictional):</strong> Priya clicks a rota link in a work email, but it opens in her HOME window and asks her to request access. She copies the link into WORK and it opens at once. Nobody had to change any permissions.</p><p>If you do need to ask, send this:</p><blockquote><p>Hi, I can't open the file you shared. Could you tell me which email address you gave access to? I want to check I'm using the right account before you change anything.</p></blockquote><p>If the link came out of the blue, don't sign in to see it. Fake \"shared document\" messages are a common trick, and our guide to <a href=\"/education/topics/ai-and-tech/spot-scams/\">spotting scam emails</a> shows what to look for.</p><p>Sent something from the wrong account already? If it holds work data or someone else's details, tell your manager or data protection contact quickly. Don't try to tidy it up quietly.</p><h2>Are Chrome profiles private from other people?</h2><p>No. A profile keeps things tidy, but it isn't a lock. <a href=\"https://support.google.com/chrome/answer/2364824\">Someone using your unlocked computer can switch to your other profile</a>. If you share a computer, give each person their own Windows or Mac user account, and lock the screen when you walk away.</p><p>A profile won't make it safe to paste private work into an AI tool either. Use our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist for uploading to AI</a> for that.</p><h2>Before you delete a Chrome profile</h2><p>Deleting a profile <a href=\"https://support.google.com/chrome/answer/2364824\">removes its bookmarks, history and saved passwords from that computer</a>. Before you do it, check that anything you need is saved somewhere else and that you can open it there. If the profiles are just hard to tell apart, change the name or colour instead.</p>",
+      "faqs": [
+        {
+          "q": "Do Chrome profiles cost anything?",
+          "a": "No. Profiles are part of Chrome, so you don't need to buy or install a second browser."
+        },
+        {
+          "q": "Do I need a Google account to make a Chrome profile?",
+          "a": "No. You can carry on without signing in. Your bookmarks and passwords then stay on that computer, so make sure you have another copy of anything important."
+        },
+        {
+          "q": "Can my employer see my personal Chrome profile?",
+          "a": "It depends on who controls the computer. On a work device, assume your employer may be able to monitor what you do, and keep personal browsing on your own device."
+        },
+        {
+          "q": "Is Incognito mode the same as a separate profile?",
+          "a": "No. Incognito is for a temporary session and doesn't keep your history when you close it. A profile stays set up, with its own bookmarks and logins, for you to use every day."
+        },
+        {
+          "q": "Can I have both Chrome profiles open at once?",
+          "a": "Yes. Each one has its own window, which is why different colours help so much."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Passwords or passkeys? Secure your email first"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "How to set up a shared family calendar (and avoid clashes)"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Chrome 點樣分開工作同私人帳戶？唔再用錯電郵寄信",
+      "description": "成日用錯 Gmail 寄信或者開唔到 Drive 文件？喺電腦版 Chrome 開兩個唔同顏色嘅 Profile，寄出之前再用 15 秒檢查一次。",
+      "h1": "Chrome 點樣分開工作同私人帳戶？唔再用錯電郵寄信",
+      "lead": "想喺 Chrome 分開工作同私人嘢，就喺電腦開兩個 Profile（個人檔案），一邊一個。每個 Profile 有自己嘅視窗、書籤、瀏覽紀錄同已儲存密碼。改唔同名同顏色，寄信或者分享文件之前，再睇清楚網站用緊邊個電郵。",
+      "body_html": "<h2>點解我成日用錯 Google 帳戶？</h2><p>兩個 Gmail 分頁個樣差唔多。如果同一個視窗登入咗兩個帳戶，開 Drive 連結嗰陣就可能用錯咗嗰個。畫面話你「需要存取權」，你好容易就去申請，但其實你另一個帳戶一早開到。</p><p>Profile 將兩邊分成兩個視窗，解決到大部分問題。但你仍然可以喺工作視窗登入私人帳戶，所以要養成兩個習慣：先睇啱視窗，再睇啱帳戶。</p><h2>點樣開工作同私人兩個 Chrome Profile？</h2><p>以下步驟適用於 Windows 或者 Mac 電腦版 Chrome。手機做法唔同，不同版本嘅字眼都可能有少少出入，最新步驟可以睇 <a href=\"https://support.google.com/chrome/answer/2364824\">Google 嘅 Chrome Profile 教學</a>。</p><ol><li>開 Chrome，撳右上角嘅 Profile 圖示。</li><li>揀 <strong>Add Chrome profile</strong>（新增 Chrome 個人檔案）。</li><li>登入屬於呢個 Profile 嘅帳戶，或者唔登入繼續。</li><li>改名做 WORK 或者 HOME，再揀顏色。如果登入咗，Chrome 會用你嘅帳戶名，可以去 <strong>Manage Chrome profiles</strong> &gt; <strong>More</strong> &gt; <strong>Edit</strong> 改。</li><li>第二個 Profile 照做，揀隻差好遠嘅顏色。</li><li>每個視窗只登入屬於嗰邊嘅帳戶。</li><li>喺兩個視窗各自開電郵，睇清楚顯示邊個地址。</li></ol><p>如果係公司電腦或者公司帳戶，瀏覽器同儲存密碼就要跟公司規矩。想喺公司管理嘅裝置加私人帳戶，要先問准。</p><h2>兩個 Profile 分別放啲咩？</h2><table><thead><tr><th></th><th>WORK 視窗（藍色）</th><th>HOME 視窗（橙色）</th></tr></thead><tbody><tr><td>電郵</td><td>只用公司帳戶</td><td>只用私人帳戶</td></tr><tr><td>書籤</td><td>公司系統、團隊日曆</td><td>賬單、學校、家庭日曆</td></tr><tr><td>密碼</td><td>跟公司指定做法</td><td>自己嘅密碼管理器</td></tr><tr><td>擴充功能</td><td>公司批准先裝</td><td>信得過又真係用到先裝</td></tr></tbody></table><p>既然重新執過，不如順手整理埋登入方式。<a href=\"/education/zh/topics/ai-and-tech/password-manager-passkey-first-setup/\">密碼同 Passkey 教學</a>會由最重要嘅電郵開始。屋企嘅日子放喺 HOME 視窗就得，用<a href=\"/education/zh/topics/ai-and-tech/shared-family-calendar-conflict-check/\">家庭共用行事曆</a>就唔使抄入公司日曆。</p><h2>寄出或者分享之前，用 15 秒檢查</h2><ol class=\"checklist\"><li>視窗：顏色同名啱唔啱？</li><li>帳戶：網站自己嘅帳戶選單顯示邊個電郵？</li><li>From（寄件人）：係咪正確地址？</li><li>To（收件人）：係咪每個都應該收到？</li><li>文件：有冇開過，係咪啱嗰份？</li><li>分享：係畀指定嘅人，定係任何有連結嘅人都睇到？</li></ol><p>附件要特別小心。兩個 Profile 可能會將檔案存去電腦同一個 Downloads（下載）資料夾，私人銀行月結單隨時就喺公司報告隔籬。</p><p><strong>即刻試下：</strong> 喺 WORK 視窗開一封新電郵，標題寫「Test」，唔填收件人。睇清楚 From 地址，然後刪除草稿，再喺 HOME 視窗做多次。一分鐘就知道以後要望邊度。</p><h2>開連結話冇權限，點算？</h2><p>唔好即刻撳「Request access」（要求存取權），先試以下幾步：</p><ol><li>睇下呢版用緊邊個帳戶。</li><li>複製條連結。</li><li>貼去另一個帳戶嘅視窗。</li><li>仲係開唔到，先搵文件擁有人。</li></ol><p><strong>例子（虛構）：</strong> Priya 喺公司電郵撳更表連結，點知喺 HOME 視窗打開，叫佢申請權限。佢將連結貼去 WORK 視窗，即刻開到，冇人需要改任何權限。</p><p>真係要問，可以寄以下英文，請對方講明開咗權限畀邊個電郵：</p><blockquote><p>Hi, I can't open the file you shared. Could you tell me which email address you gave access to? I want to check I'm using the right account before you change anything.</p></blockquote><p>如果條連結係無端端寄嚟，就唔好為咗睇內容而登入。假扮「分享文件」係常見手法，可以睇<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">點樣認出詐騙電郵</a>。</p><p>已經用錯帳戶寄咗出去？如果有公司資料或者其他人嘅個人資料，就快啲話畀上司或者負責資料保護嘅同事知，唔好自己靜靜雞處理。</p><h2>其他人會唔會睇到我嘅 Chrome Profile？</h2><p>會。Profile 幫你執得整齊，但唔係一把鎖。<a href=\"https://support.google.com/chrome/answer/2364824\">用到你部已解鎖電腦嘅人，可以轉去你另一個 Profile</a>。幾個人共用電腦，就每人開一個 Windows 或者 Mac 使用者帳戶，行開記得鎖螢幕。</p><p>開咗 Profile，亦唔代表可以放心將公司機密貼入 AI。要用之前，先跟<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">上載文件畀 AI 之前嘅檢查清單</a>做一次。</p><h2>刪除 Chrome Profile 之前要做咩？</h2><p>刪除 Profile 會<a href=\"https://support.google.com/chrome/answer/2364824\">喺嗰部電腦移除佢嘅書籤、瀏覽紀錄同已儲存密碼</a>。刪之前，確認要用嘅資料喺第二度有得搵，而且真係開到。如果只係分唔清邊個打邊個，改名或者轉色就得。</p>",
+      "faqs": [
+        {
+          "q": "開 Chrome Profile 要唔要錢？",
+          "a": "唔使。Profile 係 Chrome 本身嘅功能，唔使買或者裝多一個瀏覽器。"
+        },
+        {
+          "q": "冇 Google 帳戶可唔可以開 Profile？",
+          "a": "可以，揀唔登入繼續就得。不過書籤同密碼只會留喺嗰部電腦，重要資料記得另外存一份。"
+        },
+        {
+          "q": "公司會唔會睇到我嘅私人 Profile？",
+          "a": "要睇部電腦由邊個管理。用公司裝置，就當公司有可能監察到你做啲咩，私人嘢留返自己部機做。"
+        },
+        {
+          "q": "無痕模式（Incognito）同開 Profile 係咪一樣？",
+          "a": "唔一樣。無痕模式係臨時用，閂咗就唔會留低瀏覽紀錄。Profile 會一直保留自己嘅書籤同登入，適合日日用。"
+        },
+        {
+          "q": "兩個 Profile 可唔可以同時開？",
+          "a": "可以。每個都有自己嘅視窗，所以用唔同顏色先咁有用。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/password-manager-passkey-first-setup/",
+          "label": "Password 定 Passkey？先保障重要電郵"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "點樣整一個私人家庭共用行事曆？唔再撞期、唔再漏接放學"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        }
+      ]
+    }
+  }
+}
