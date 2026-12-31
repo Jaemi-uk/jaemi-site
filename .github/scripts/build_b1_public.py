@@ -14,7 +14,7 @@ The course scripts, recordings and pictures stay in /lab/b1-speak/ (the voice se
 other address. Each page also holds a plain summary of the course inside <main id="app"> for
 visitors and crawlers without JavaScript; the course replaces it as soon as it starts.
 
-LIVE = True keeps both pages out of search engines (noindex) until launch day. At launch set
+LIVE = False keeps both pages out of search engines (noindex) until launch day. At launch set
 LIVE = True, rebuild, and add the two addresses to the sitemap.
 """
 import hashlib, html, json, pathlib, re, subprocess, sys
