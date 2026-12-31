@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS usage (uid TEXT NOT NULL, course TEXT NOT NULL, kind 
 CREATE TABLE IF NOT EXISTS notify (uid TEXT NOT NULL, email TEXT NOT NULL, course TEXT NOT NULL, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course));
 CREATE TABLE IF NOT EXISTS notify_test (uid TEXT NOT NULL, email TEXT NOT NULL, course TEXT NOT NULL, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course));
 CREATE TABLE IF NOT EXISTS reviewers (k TEXT PRIMARY KEY, uid TEXT, email TEXT, added TEXT NOT NULL, actor TEXT);
+CREATE TABLE IF NOT EXISTS feedback (uid TEXT NOT NULL, course TEXT NOT NULL, kind TEXT NOT NULL, email TEXT, result TEXT, rating INTEGER, text TEXT, consent_quote INTEGER NOT NULL DEFAULT 0, consent_text TEXT, consent_at TEXT, lang TEXT, at TEXT NOT NULL, PRIMARY KEY (uid, course, kind));
 `;
 
 const iso = (t) => new Date(t).toISOString();
@@ -262,6 +263,27 @@ export class Ledger {
   }
   notifyOff(a) { const n = this.run(`DELETE FROM ${a.test ? "notify_test" : "notify"} WHERE uid = ? AND course = ?`, String(a.uid || ""), String(a.course || "")); if (n) this._log(a.actor || "user:" + a.uid, a.test ? "notify.off_test" : "notify.off", a.uid, { course: a.course }, { ip: a.ip }); return { ok: true, on: false }; }
   notifyGet(a) { return { on: !!this.one(`SELECT 1 x FROM ${a.test ? "notify_test" : "notify"} WHERE uid = ? AND course = ?`, String(a.uid || ""), String(a.course || "")) }; }
+  /* ---------- learner feedback (B1 31 Dec, Jaemi's yes): one per kind per learner, an edit replaces it ---------- */
+  feedbackSet(a) {
+    const t = this.t(), had = this.one("SELECT consent_quote, consent_at FROM feedback WHERE uid = ? AND course = ? AND kind = ?", a.uid, a.course, a.kind);
+    const cAt = a.consent_quote ? (had && had.consent_quote ? had.consent_at : t) : null;
+    this.run("INSERT OR REPLACE INTO feedback (uid, course, kind, email, result, rating, text, consent_quote, consent_text, consent_at, lang, at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+      a.uid, a.course, a.kind, a.email || null, a.result || null, a.rating || null, a.text || null, a.consent_quote ? 1 : 0, a.consent_quote ? a.consent_text : null, cAt, a.lang, t);
+    this._log("user:" + a.uid, had ? "feedback.edited" : "feedback.added", a.uid, { course: a.course, kind: a.kind, consent_quote: !!a.consent_quote }, { ip: a.ip });
+    return { ok: true, saved: this.feedbackMine(a).items.find((x) => x.kind === a.kind) };
+  }
+  feedbackDel(a) {
+    const n = this.run("DELETE FROM feedback WHERE uid = ? AND course = ? AND kind = ?", a.uid, a.course, a.kind);
+    if (n) this._log("user:" + a.uid, "feedback.deleted", a.uid, { course: a.course, kind: a.kind }, { ip: a.ip });
+    return { ok: true, deleted: n > 0 };
+  }
+  feedbackMine(a) {
+    return { items: this.all("SELECT kind, result, rating, text, consent_quote, consent_text, consent_at, lang, at FROM feedback WHERE uid = ? AND course = ? ORDER BY at DESC", a.uid, a.course).map((r) => ({ ...r, consent_quote: !!r.consent_quote })) };
+  }
+  feedbackList(a) {
+    const rows = this.all("SELECT course, kind, email, result, rating, text, consent_quote, consent_text, consent_at, lang, at FROM feedback" + (a.course ? " WHERE course = ?" : "") + " ORDER BY at DESC LIMIT 2000", ...(a.course ? [a.course] : []));
+    return { count: rows.length, items: rows.map((r) => ({ ...r, consent_quote: !!r.consent_quote })) };
+  }
   notifyList(a) {
     const rows = this.all("SELECT email, lang, at FROM notify WHERE course = ? ORDER BY at", String(a.course || ""));
     const tests = this.all("SELECT email, lang, at FROM notify_test WHERE course = ? ORDER BY at", String(a.course || ""));
