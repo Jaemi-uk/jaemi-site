@@ -102,7 +102,10 @@ export async function testReserve(env, user, aiPaid, d, m) {
   if (aiPaid || !courses.length || !(await isTestAccount(env, user))) return null;
   const c = (await guardConfig(env)).mocks.place;
   // TEST_RESERVE_UNCLAIMED "false" keeps room for claimed places only (test accounts then get more mocks until the places fill).
-  return { courses, places: String(env.TEST_RESERVE_UNCLAIMED || "true") === "false" ? 0 : +(env.PLACES_RESERVE || 20), perDay: c.day, perMonth: c.month, d, m };
+  // PLACES_RESERVE_OPEN caps how many not-yet-claimed places are reserved (coordinator 31 Dec: 5), so test accounts
+  // can test while claims are few; every claimed place always keeps its mock.
+  const cap = String(env.PLACES_RESERVE_OPEN ?? "").trim() === "" ? null : Math.max(0, +env.PLACES_RESERVE_OPEN || 0);
+  return { courses, places: String(env.TEST_RESERVE_UNCLAIMED || "true") === "false" ? 0 : +(env.PLACES_RESERVE || 20), openCap: cap, perDay: c.day, perMonth: c.month, d, m };
 }
 // For GET /v1/mock/status: would a test account's Start be refused by the reserve? (the same checks as admitMock)
 export async function testReserveFull(env, user, d, m) {

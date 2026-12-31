@@ -476,3 +476,22 @@ test("live settings + OPEN_PLACES: the owner's test mocks stop where real places
   const s = await call("POST", "/v1/mock/start", { auth: lrn, json: { course: "b1" }, headers: H("203.0.113.21") });
   assert.equal(s.status, 200, JSON.stringify(s.body));
 });
+
+test("PLACES_RESERVE_OPEN 5 with today's live numbers: the UAT account can do 9 more test mocks; claimed places always keep theirs", async () => {
+  const { makeEnv: mk3, caller, token } = await import("./harness.mjs");
+  const env = mk3(), call = caller(env), d = new Date().toISOString().slice(0, 10);
+  Object.assign(env, { FREE_ONLY_COURSES: "b1", OPEN_PLACES: "b1", PLACES_RESERVE_OPEN: "5", TEST_MOCKS_PER_DAY: "10", TEST_MOCKS_UNTIL: "2099-01-01", AZURE_SPEECH_KEY: "az-test",
+    FREE_AI_MOCKS_PER_DAY: "25", WAI_UNITS_MOCK: "7500", WAI_UNITS_DAY: "9000", WAI_UNITS_PER_MOCK: "300" });
+  const L = env._ledger.inst, own = await token("own5", "own5@example.com"); L.grant({ uid: "own5", courses: ["*"], actor: "t" });
+  // live at 18:00: one test mock done, 404 units used, 1 free mock booked
+  L.take({ key: "mock:day:own5:" + d, limit: 1e12, ttl_s: 86400 }); L.take({ key: "mock:mon:own5:" + d.slice(0, 7), limit: 1e12, ttl_s: 86400 });
+  L.take({ key: "faim:" + d, limit: 1e12, ttl_s: 86400 }); L.take({ key: "waiu:mock:" + d, amount: 404, limit: 1e12, ttl_s: 86400 }); L.take({ key: "waiu:all:" + d, amount: 404, limit: 1e12, ttl_s: 86400 });
+  const st = (await call("GET", "/v1/mock/status", { auth: own, headers: { "cf-connecting-ip": "203.0.113.40" } })).body;
+  assert.equal(st.can_start, true, JSON.stringify(st)); assert.equal(st.mocks_left_today, 9);
+  let ok = 0; for (let i = 0; i < 12; i++) { const s = await call("POST", "/v1/mock/start", { auth: own, json: {}, headers: { "cf-connecting-ip": "203.0.113.40" } }); if (s.status === 200) ok++; else { assert.equal(s.status, 429); break; } }
+  assert.equal(ok, 9, "9 more, then the account's 10 a day");
+  // 5 unclaimed still reserved: with 3 claimed, they and 5 more keep theirs
+  assert.deepEqual(L.placeReserve({ courses: ["b1"], places: 20, openCap: 5, perDay: 1, perMonth: 4, d, m: d.slice(0, 7) }), { day: 5, month: 20 });
+  for (const u of ["c1", "c2", "c3"]) L.claimPlace({ uid: u, email: u + "@example.com", course: "b1", limit: 20 });
+  assert.deepEqual(L.placeReserve({ courses: ["b1"], places: 20, openCap: 5, perDay: 1, perMonth: 4, d, m: d.slice(0, 7) }), { day: 8, month: 32 });
+});

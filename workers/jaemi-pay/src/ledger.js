@@ -515,8 +515,8 @@ export class Ledger {
      counts nothing more. a = {id?, uid, pass, mk, passKey, d, ttl_s, now_s, kMon, kDay, kIp?, mon, day, ip,
      faim?: {limit}, voice?: {chars, dayKey, dayLimit, monKey, monLimit}} -> {ok, pass?} | {ok:false, why} */
   /* What real free-place learners may still need (31 Dec, coordinator: test mocks must never squeeze real learners out):
-     every place (claimed or not yet) keeps today's mock and the rest of its month. {courses, places, perDay, perMonth, d,
-     m} -> {day: mocks still owed today, month: mocks still owed this month} */
+     every claimed place, and up to openCap places not yet claimed, keep today's mock and the rest of their month.
+     {courses, places, openCap?, perDay, perMonth, d, m} -> {day: mocks still owed today, month: mocks still owed this month} */
   placeReserve(a) {
     let day = 0, month = 0;
     for (const course of a.courses || []) {
@@ -525,7 +525,7 @@ export class Ledger {
         day += Math.max(0, a.perDay - this.peek({ key: `mock:day:${r.uid}:${a.d}` }).n);
         month += Math.max(0, a.perMonth - this.peek({ key: `mock:mon:${r.uid}:${a.m}` }).n);
       }
-      const open = Math.max(0, a.places - rows.length);
+      const open = Math.min(Math.max(0, a.places - rows.length), a.openCap == null ? Infinity : a.openCap);
       day += open * a.perDay; month += open * a.perMonth;
     }
     return { day, month };
