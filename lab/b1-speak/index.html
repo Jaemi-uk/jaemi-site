@@ -1889,12 +1889,30 @@ let REVIEWER=false;const reviewerCheck=fresh=>{try{if(!(window.JaemiPay&&JaemiPa
 reviewerCheck();addEventListener('jaemipay',()=>reviewerCheck(true));setTimeout(()=>reviewerCheck(true),2500);setTimeout(()=>reviewerCheck(true),8000);
 const PAID_ROUTES=['topic','mock','bank'];
 const needsEnrol=h=>{const L=LESSONS.find(l=>l.id===h);return !!(L&&L.locked)||PAID_ROUTES.includes(h)||h.startsWith('bank-')};
+/* Jamie 31 Dec 03:05: every item a lesson screen reads is checked against the paid file's own shape before anything unlocks. Returns the first problem (a path) or ''. */
+function pkgProblem(d,need){const S=x=>typeof x==='string'&&!!x.trim(),O=x=>!!x&&typeof x==='object'&&!Array.isArray(x),A=x=>Array.isArray(x)&&x.length>0;
+ const pair=p=>Array.isArray(p)&&p.length>=2&&S(p[0])&&typeof p[1]==='string';
+ const slot=s=>O(s)&&S(s.k)&&S(s.t)&&typeof s.en==='string'&&typeof s.zh==='string'&&A(s.w)&&s.w.every(pair)&&(s.to===undefined||typeof s.to==='string')&&(s.pre===undefined||typeof s.pre==='string');
+ const choice=c=>O(c)&&S(c.en)&&typeof c.zh==='string'&&typeof c.lv==='number'&&isFinite(c.lv)&&(c.honest===undefined||typeof c.honest==='boolean');
+ const F={who:x=>x==='m'||x==='f',slots:x=>A(x)&&x.every(slot),choices:x=>A(x)&&x.every(choice),samples:x=>A(x)&&x.every(choice),words:x=>O(x)&&S(x.t)&&A(x.w)&&x.w.every(pair),build:x=>O(x)&&S(x.t)&&O(x.def),alts:x=>Array.isArray(x)&&x.every(a=>O(a)&&S(a.en)&&typeof a.zh==='string')};
+ const field=(it,f)=>(F[f]||S)(it[f]);
+ const KIND={qa:{need:['who','q','qzh','tip','tip_en','pat','patzh','patzh_en','ans','zh','slots','choices'],opt:['build']},own:{need:['who','q','zh','model','pat','patzh','patzh_en','words','samples'],opt:['slots','build']},ask:{need:['who','zh','ans','reply','pat','patzh','patzh_en','alts'],opt:[]}};
+ const reOk=r=>{try{new RegExp(r,'i');return S(r)}catch(e){return false}};
+ if(!O(d)||!O(d.lessons))return 'package';
+ for(const id of need){const L=d.lessons[id];if(!O(L))return id;
+  if(!O(L.focus)||!reOk(L.focus.re)||!S(L.focus.good)||!S(L.focus.fix))return id+'.focus';
+  const T=L.teach;if(!O(T)||!S(T.h)||!S(T.b)||(T.rules!==undefined&&!(Array.isArray(T.rules)&&T.rules.every(r=>O(r)&&S(r.k)&&S(r.v))))||(T.ex!==undefined&&!(Array.isArray(T.ex)&&T.ex.every(e=>O(e)&&S(e.en)&&typeof e.zh==='string'))))return id+'.teach';
+  for(const k in KIND){const a=L[k];if(!A(a))return id+'.'+k;
+   for(let i=0;i<a.length;i++){const it=a[i],K=KIND[k],p=id+'.'+k+'['+i+']';if(!O(it))return p;
+    for(const f of K.need)if(!field(it,f))return p+'.'+f;
+    for(const f of K.opt)if(it[f]!==undefined&&!field(it,f))return p+'.'+f;
+    if(it.uk!==undefined){if(!O(it.uk))return p+'.uk';for(const f in it.uk)if(!field(it.uk,f))return p+'.uk.'+f}}}}
+ return ''}
 async function loadPaid(){if(!window.JaemiPay)return false;
  try{ENR.has=await JaemiPay.has('b1');ENR.checked=true;if(!ENR.has)return false;if(ENR.loaded)return true;
   const d=await JaemiPay.content('b1','lessons.json');
   /* Jamie 30 Dec 16:57: check the whole package first. An empty or partial one unlocks nothing and keeps the retry screen. */
-  const okQ=a=>Array.isArray(a)&&a.length>0&&a.every(q=>q&&typeof q.q==='string'&&q.q.trim());
-  const need=LESSONS.filter(L=>L.locked);if(!d||typeof d!=='object'||!d.lessons||need.some(L=>{const x=d.lessons[L.id];return !x||typeof x!=='object'||!okQ(x.qa)||!okQ(x.own)||!Array.isArray(x.ask)||!x.ask.length}))throw {code:'bad_package'};
+  const need=LESSONS.filter(L=>L.locked),bad=pkgProblem(d,need.map(L=>L.id));if(bad){try{console.warn('[b1 lessons] package check failed at',bad)}catch(e){}throw {code:'bad_package'}}
   if(d.i18n)i18nAdd(d.i18n[LANG]);for(const L of need){Object.assign(L,d.lessons[L.id]);delete L.locked}
   ENR.loaded=!LESSONS.some(l=>l.locked);return ENR.loaded}catch(e){ENR.checked=true;ENR.err=e;return false}}
 /* Free places (Jaemi 26 Dec, "way 2"): until paid sales open, the first learners get the full course free. No price, no basket:
