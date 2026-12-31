@@ -1,0 +1,229 @@
+{
+  "id": "driving-licence-points-and-expiry-check",
+  "category": "driving",
+  "slug": "driving-licence-points-and-expiry-check",
+  "intent": "How long do penalty points stay on your licence?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Points stay on your record for 4 or 11 years but count for less. See when yours expire, the 6-point new driver rule and your photocard renewal date.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "driving-licence-points-a-s1",
+      "title": "How long endorsements stay on your driving record",
+      "url": "https://www.gov.uk/penalty-points-endorsements/how-long-endorsements-stay-on-your-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s2",
+      "title": "Endorsement codes and penalty points",
+      "url": "https://www.gov.uk/penalty-points-endorsements/endorsement-codes-and-penalty-points",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s3",
+      "title": "Penalty points (endorsements)",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s4",
+      "title": "Driving disqualifications",
+      "url": "https://www.gov.uk/driving-disqualifications",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s5",
+      "title": "Penalty points: New drivers",
+      "url": "https://www.gov.uk/penalty-points-endorsements/new-drivers",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s6",
+      "title": "View or share your driving licence information",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s7",
+      "title": "Renew your driving licence",
+      "url": "https://www.gov.uk/renew-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s8",
+      "title": "Driving licence fees",
+      "url": "https://www.gov.uk/driving-licence-fees",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s9",
+      "title": "New drivers",
+      "url": "https://www.nidirect.gov.uk/articles/new-drivers",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s10",
+      "title": "Endorsements and penalty points",
+      "url": "https://www.nidirect.gov.uk/articles/endorsements-and-penalty-points",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s11",
+      "title": "Graduated Driver Licensing: FAQs",
+      "url": "https://www.infrastructure-ni.gov.uk/articles/graduated-driver-licensing-faqs",
+      "authority": "Department for Infrastructure",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s12",
+      "title": "The cost of a driving licence",
+      "url": "https://www.nidirect.gov.uk/articles/cost-driving-licence",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s13",
+      "title": "Renew your driving licence",
+      "url": "https://www.nidirect.gov.uk/articles/renew-your-driving-licence",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "driving-licence-points-a-s14",
+      "title": "Driving test costs",
+      "url": "https://www.gov.uk/driving-test-cost",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How long do penalty points stay on your licence?",
+      "description": "Points stay on your record for 4 or 11 years but count for less. See when yours expire, the 6-point new driver rule and your photocard renewal date.",
+      "h1": "How long do penalty points stay on your licence?",
+      "lead": "Most penalty points stay on your driving record for 4 years, but they only count towards a 12-point ban for the first 3. Points for drink or drug driving stay for 11 years. Your photocard has its own expiry date, and renewing it doesn't clear your points. New drivers lose their licence at 6 points.",
+      "body_html": "<h2>How long do points stay on your licence?</h2><p>It depends on the offence. These are the rules for <a href=\"https://www.gov.uk/penalty-points-endorsements/how-long-endorsements-stay-on-your-driving-licence\">England, Scotland and Wales</a>.</p><table><thead><tr><th>Offence</th><th>Stays on record</th><th>Counts from</th><th>\"Valid\" for</th></tr></thead><tbody><tr><td>Most offences, such as speeding (SP30), no insurance (IN10) or using a phone (CU80)</td><td>4 years</td><td>Date of the offence</td><td>First 3 years</td></tr><tr><td>Dangerous driving, or anything that led to a ban</td><td>4 years</td><td>Date you were convicted</td><td>First 3 years</td></tr><tr><td>Drink or drug driving (such as DR10), or causing death by careless driving under the influence</td><td>11 years</td><td>Date you were convicted</td><td>First 10 years</td></tr></tbody></table><p>\"Valid\" is the important word. If you commit another offence while the points are valid, the court can take them into account. For the last year they're usually just sitting on your record.</p><p>Insurers and employers may still see them, though. That's any time in the 4 years, or in the first 5 years of an 11-year endorsement.</p><h2>When will my points expire? A worked example</h2><p><strong>Example (fictional):</strong> Jo was caught speeding on 15 February 2024 and got 3 points.</p><ul><li>Valid until: 15 February 2027 (offence date plus 3 years)</li><li>Off the record: 15 February 2028 (offence date plus 4 years)</li></ul><p>If Jo gets 3 more points for speeding on 10 January 2027, both lots count, so that's 6 points towards 12. If the new offence is on 10 March 2027 instead, only the new 3 count.</p><p>Notice that Jo used the date of the offence, not the date the letter arrived or the fine was paid. If you're not sure which date applies, look up <a href=\"https://www.gov.uk/penalty-points-endorsements/endorsement-codes-and-penalty-points\">your offence code</a>.</p><h2>How many points before you lose your licence?</h2><p>It's normally <a href=\"https://www.gov.uk/penalty-points-endorsements\">12 within 3 years</a>. The usual ban is <a href=\"https://www.gov.uk/driving-disqualifications\">6 months, then 12 months for a second one within 3 years, and 2 years for a third</a>. A court can also ban you for a single serious offence.</p><p><strong>New drivers have half that.</strong> Your licence is <a href=\"https://www.gov.uk/penalty-points-endorsements/new-drivers\">cancelled at 6 points within 2 years</a> of passing your first test. Points still valid from your provisional licence count too. Passing a test for another type of vehicle doesn't start a new 2 years.</p><p>The rule also covers you if you swap a foreign licence for a British one and then pass another driving test in Great Britain.</p><p><strong>Example (fictional):</strong> Lee had 3 points as a learner and passed on 1 December 2026. Three more for speeding in June 2027 would make 6, so Lee would lose the licence. To get it back, Lee would have to go back to being a learner and pass both tests again.</p><table><thead><tr><th>Cost of starting again in Great Britain (December 2026 fees)</th><th>Amount</th></tr></thead><tbody><tr><td>Licence after being revoked as a new driver</td><td>£50</td></tr><tr><td>Theory test</td><td>£23</td></tr><tr><td>Practical car test, cheapest slot</td><td>£62</td></tr><tr><td>Total before lessons and insurance</td><td>£135</td></tr></tbody></table><p>Just passed? Our <a href=\"/education/topics/driving/passed-driving-test-first-week-checklist/\">first week checklist</a> covers this and what else to sort out.</p><h2>How to check your points</h2><ol><li>Go to <a href=\"https://www.gov.uk/view-driving-licence\">View or share your driving licence</a> on GOV.UK. It's for licences from England, Scotland and Wales.</li><li>Have your licence number, National Insurance number and the postcode on your licence ready.</li><li>Open the section that shows penalty points and disqualifications.</li><li>Write down the code, the points, the offence date and the date they'll be removed.</li><li>If something's wrong, contact the court that convicted you.</li></ol><p>Need to show an employer or a hire company? Don't send screenshots. Give them a check code, using our <a href=\"/education/topics/driving/check-driving-licence-share-code/\">DVLA check code guide</a>.</p><blockquote><p>Endorsement code:<br>Points:<br>Offence date:<br>Conviction date (if there was one):<br>Stops being valid:<br>Comes off my record:<br>Photocard expires (4b):</p></blockquote><h2>When does your photocard expire?</h2><p>Look at <strong>4b</strong> on the front of the card. That date has nothing to do with points. An ordinary photocard lasts 10 years.</p><p>In Great Britain, <a href=\"https://www.gov.uk/renew-driving-licence\">renewing</a> costs <a href=\"https://www.gov.uk/driving-licence-fees\">£14 online, £17 by post or £21.50 at a Post Office</a> (December 2026 fees). It's free from age 70. The new card runs from the day your application is approved, so you don't gain extra time by renewing very early.</p><p>DVLA sends a reminder, but it goes to the address it has for you. Moved recently? <a href=\"/education/topics/driving/moving-home-driving-licence-v5c-address/\">Update your licence address</a> first.</p><ol class=\"checklist\"><li>Check 4b today and set a phone reminder for two months before</li><li>Check the dates next to each vehicle type on the back</li><li>Renew only on GOV.UK or nidirect, not on a site that adds a fee</li></ol><h2>What's different in Northern Ireland?</h2><p>The 4 and 11 years, the 12-point limit and the <a href=\"https://www.nidirect.gov.uk/articles/new-drivers\">6-point rule for new drivers</a> all work in a similar way. These parts don't:</p><ul><li>Points are written on <a href=\"https://www.nidirect.gov.uk/articles/endorsements-and-penalty-points\">your paper licence or the paper counterpart</a> of your photocard. To check them another way, ring DVA on 0300 200 7861.</li><li>New rules for learners and new drivers began on 1 October 2026. The 6-point limit stayed the same, but <a href=\"https://www.infrastructure-ni.gov.uk/articles/graduated-driver-licensing-faqs\">breaking the R plate or passenger rules</a> can now mean 3 points and a fine of up to £1,000.</li><li>Getting a licence reissued after it's been revoked costs <a href=\"https://www.nidirect.gov.uk/articles/cost-driving-licence\">£80</a>, not £50 (December 2026).</li><li>Offence codes are different, such as 50 08 201 for dangerous driving.</li><li>Expired points come off when you renew or update your licence. To remove them sooner, you apply for a replacement, which costs <a href=\"https://www.nidirect.gov.uk/articles/cost-driving-licence\">£30</a>.</li><li>Renewing an expired car licence also costs £30 (December 2026). You can apply <a href=\"https://www.nidirect.gov.uk/articles/renew-your-driving-licence\">up to two months before it runs out</a>.</li></ul>",
+      "faqs": [
+        {
+          "q": "Do points come off automatically?",
+          "a": "In Great Britain, your online record shows the date they'll be removed. In Northern Ireland, they come off the licence itself when it's renewed, updated or replaced."
+        },
+        {
+          "q": "Do I have to tell my insurer about points older than 3 years?",
+          "a": "Answer exactly what the insurer asks, for the exact period it asks about. A wrong answer could affect a claim. Insurers may be able to see an ordinary endorsement for the full 4 years."
+        },
+        {
+          "q": "Does a speed awareness course give you points?",
+          "a": "No. If you're offered a course and finish it, you don't get the points for that offence. If you can't make the date, see how to change your course.",
+          "a_html": "No. If you're offered a course and finish it, you don't get the points for that offence. If you can't make the date, see <a href=\"/education/topics/driving/speed-awareness-course-missed-or-change/\">how to change your course</a>."
+        },
+        {
+          "q": "Can I drive while my photocard renewal is being processed?",
+          "a": "In Great Britain, GOV.UK says you can keep driving while you wait for the new licence, but not if you're disqualified. In Northern Ireland you can once DVA has your valid application, if you meet its conditions, such as not being banned or refused on medical grounds."
+        },
+        {
+          "q": "Is a cancelled licence the same as a ban?",
+          "a": "No. A new driver at 6 points has their licence revoked, so they can drive again as a learner once they have a new provisional. A banned driver can't drive at all until the ban ends."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "DVLA check code: check and share your licence"
+        },
+        {
+          "path": "topics/driving/passed-driving-test-first-week-checklist/",
+          "label": "Passed your driving test? What to do next"
+        },
+        {
+          "path": "topics/driving/speed-awareness-course-missed-or-change/",
+          "label": "Missed your speed awareness course? What to do"
+        },
+        {
+          "path": "topics/driving/renew-driving-licence-at-70-uk/",
+          "label": "How to renew your driving licence at 70"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國車牌扣分幾耐先冇？4 年、11 年同續期",
+      "description": "扣分會留喺紀錄 4 年或 11 年，但計入停牌嘅時間短啲。教你計自己幾時到期、新司機 6 分點樣冇咗個牌，仲有車牌相片卡幾時要續。",
+      "h1": "英國車牌扣分幾耐先冇？4 年、11 年同續期",
+      "lead": "大部分扣分會留喺駕駛紀錄 4 年，但只有頭 3 年會計入 12 分停牌。酒後或者藥後駕駛就會留 11 年。車牌相片卡有自己嘅到期日，續卡唔會清走扣分。新司機就要特別小心，夠 6 分就會冇咗個牌。",
+      "body_html": "<h2>扣分會喺車牌留幾耐？</h2><p>要睇犯咗咩事。以下係<a href=\"https://www.gov.uk/penalty-points-endorsements/how-long-endorsements-stay-on-your-driving-licence\">英格蘭、蘇格蘭同威爾斯</a>嘅規定。</p><table><thead><tr><th>違例</th><th>紀錄留幾耐</th><th>由邊日計</th><th>幾耐「有效」</th></tr></thead><tbody><tr><td>大部分違例，例如超速（SP30）、冇保險（IN10）、揸車用電話（CU80）</td><td>4 年</td><td>違例嗰日</td><td>頭 3 年</td></tr><tr><td>危險駕駛，或者搞到停牌嘅違例</td><td>4 年</td><td>定罪嗰日</td><td>頭 3 年</td></tr><tr><td>酒後或者藥後駕駛（例如 DR10），或者喺酒精、藥物影響下不小心駕駛致人死亡</td><td>11 年</td><td>定罪嗰日</td><td>頭 10 年</td></tr></tbody></table><p>重點係「有效」（valid）。喺有效期內再犯，法庭可以計埋舊嗰次。最後嗰一年，通常只係留喺紀錄度。</p><p>不過保險公司同僱主仍然有機會見到：4 年嘅紀錄全程都得，11 年嘅就係頭 5 年。</p><h2>我嘅扣分幾時到期？計一次畀你睇</h2><p><strong>例子（虛構）：</strong> Jo 喺 2024 年 2 月 15 日超速，扣咗 3 分。</p><ul><li>有效到：2027 年 2 月 15 日（違例日加 3 年）</li><li>喺紀錄消失：2028 年 2 月 15 日（違例日加 4 年）</li></ul><p>如果 Jo 喺 2027 年 1 月 10 日又超速扣 3 分，兩次都計，即係 12 分入面有 6 分。如果新嗰次係 2027 年 3 月 10 日，就只計新嘅 3 分。</p><p>留意 Jo 用嘅係違例日期，唔係收信或者交罰款嗰日。唔肯定用邊個日期，就查<a href=\"https://www.gov.uk/penalty-points-endorsements/endorsement-codes-and-penalty-points\">你嘅違例代碼</a>。</p><h2>扣幾多分會冇咗個牌？</h2><p>一般係 <a href=\"https://www.gov.uk/penalty-points-endorsements\">3 年內 12 分</a>。通常<a href=\"https://www.gov.uk/driving-disqualifications\">第一次停 6 個月，3 年內第二次停 12 個月，第三次停 2 年</a>。只係一次嚴重違例，法庭都可以停你牌。</p><p><strong>新司機得一半。</strong> 第一次考到牌之後<a href=\"https://www.gov.uk/penalty-points-endorsements/new-drivers\">2 年內夠 6 分，個牌就會取消</a>。學牌時期仲有效嘅扣分都會計埋。再考多種車，唔會重新計過 2 年。</p><p>如果你用外地車牌換咗英國牌，之後喺大不列顛再考到另一個駕駛試，都要跟呢條規則。</p><p><strong>例子（虛構）：</strong> Lee 學車時有 3 分，2026 年 12 月 1 日考到牌。如果 2027 年 6 月超速再扣 3 分，就夠 6 分，個牌會冇咗。想攞返，就要由學牌重新開始，再考過理論試同路試。</p><table><thead><tr><th>喺大不列顛重新嚟過要幾錢（2026 年 12 月收費）</th><th>金額</th></tr></thead><tbody><tr><td>新司機被吊銷後重新攞牌</td><td>£50</td></tr><tr><td>理論試</td><td>£23</td></tr><tr><td>私家車路試，最平時段</td><td>£62</td></tr><tr><td>總數，未計學車同保險</td><td>£135</td></tr></tbody></table><p>啱啱考到牌？<a href=\"/education/zh/topics/driving/passed-driving-test-first-week-checklist/\">第一星期清單</a>有講呢條規則同其他要做嘅事。</p><h2>點樣查自己扣咗幾多分？</h2><ol><li>去 GOV.UK 嘅 <a href=\"https://www.gov.uk/view-driving-licence\">View or share your driving licence</a>（查看或分享駕駛執照）。英格蘭、蘇格蘭同威爾斯發嘅牌先用到。</li><li>準備車牌號碼、National Insurance number（國民保險號碼）同車牌上面嘅 postcode。</li><li>打開顯示扣分同停牌紀錄嗰部分。</li><li>記低代碼、分數、違例日期同移除日期。</li><li>有錯就聯絡判你有罪嘅法庭。</li></ol><p>要畀僱主或者租車公司睇？唔好 send 截圖，跟 <a href=\"/education/zh/topics/driving/check-driving-licence-share-code/\">DVLA check code 指南</a>畀個查核碼佢。</p><p>下面係自己用嘅記錄表，順序係違例代碼、分數、違例日、定罪日、幾時唔再有效、幾時喺紀錄消失，同埋相片卡到期日：</p><blockquote><p>Endorsement code:<br>Points:<br>Offence date:<br>Conviction date (if there was one):<br>Stops being valid:<br>Comes off my record:<br>Photocard expires (4b):</p></blockquote><h2>車牌相片卡幾時到期？</h2><p>睇卡面 <strong>4b</strong> 嗰項，呢個日期同扣分冇關係。普通相片卡有效 10 年。</p><p>喺大不列顛，<a href=\"https://www.gov.uk/renew-driving-licence\">續期</a><a href=\"https://www.gov.uk/driving-licence-fees\">上網 £14、郵寄 £17、去郵局 £21.50</a>（2026 年 12 月收費），70 歲起免費。新卡由批准申請嗰日開始計，所以太早續唔會賺到時間。</p><p>DVLA 會寄提示信，但只會寄去佢手上嗰個地址。啱啱搬屋？先<a href=\"/education/zh/topics/driving/moving-home-driving-licence-v5c-address/\">更新車牌地址</a>。</p><ol class=\"checklist\"><li>今日就睇 4b，電話設定提早兩個月提自己</li><li>睇卡背每種車類旁邊嘅日期</li><li>只喺 GOV.UK 或者 nidirect 續，唔好用收附加費嘅網站</li></ol><h2>北愛爾蘭有咩唔同？</h2><p>4 年、11 年、12 分上限同<a href=\"https://www.nidirect.gov.uk/articles/new-drivers\">新司機 6 分規則</a>都差唔多，以下就唔同：</p><ul><li>扣分會寫喺<a href=\"https://www.nidirect.gov.uk/articles/endorsements-and-penalty-points\">紙本車牌，或者相片卡嘅紙本副頁（counterpart）</a>。想用其他方法查，就打 0300 200 7861 畀 DVA。</li><li>2026 年 10 月 1 日起，學車同新司機有新規定。6 分上限冇變，但<a href=\"https://www.infrastructure-ni.gov.uk/articles/graduated-driver-licensing-faqs\">違反 R 牌或者載客規定</a>，可以扣 3 分，罰款最高 £1,000。</li><li>車牌被吊銷後重新發牌要 <a href=\"https://www.nidirect.gov.uk/articles/cost-driving-licence\">£80</a>，唔係 £50（2026 年 12 月）。</li><li>違例代碼唔同，例如危險駕駛係 50 08 201。</li><li>過咗期嘅扣分，會喺你續牌或者更新車牌時移除。想早啲清走，就要申請補發新牌，收費 <a href=\"https://www.nidirect.gov.uk/articles/cost-driving-licence\">£30</a>。</li><li>普通車牌到期續期都係 £30（2026 年 12 月），<a href=\"https://www.nidirect.gov.uk/articles/renew-your-driving-licence\">最早到期前兩個月</a>可以申請。</li></ul>",
+      "faqs": [
+        {
+          "q": "扣分會唔會自動消失？",
+          "a": "喺大不列顛，網上紀錄會顯示幾時移除。喺北愛爾蘭，要等車牌續期、更新或者補發，先會喺車牌上面移除。"
+        },
+        {
+          "q": "超過 3 年嘅扣分，使唔使話畀保險公司知？",
+          "a": "佢問咩、問邊段時間，就老實答返，答錯可能影響索償。普通 4 年紀錄，保險公司全程都有機會見到。"
+        },
+        {
+          "q": "上超速課程會唔會扣分？",
+          "a": "唔會。有得上課而又完成咗，嗰次違例就唔會扣分。去唔到嗰日，睇點樣改課程日期。",
+          "a_html": "唔會。有得上課而又完成咗，嗰次違例就唔會扣分。去唔到嗰日，睇<a href=\"/education/zh/topics/driving/speed-awareness-course-missed-or-change/\">點樣改課程日期</a>。"
+        },
+        {
+          "q": "等緊新相片卡，可唔可以揸車？",
+          "a": "喺大不列顛，GOV.UK 話等新牌期間可以繼續揸，但停緊牌就唔可以。喺北愛爾蘭，DVA 收到有效申請之後，只要符合條件就可以，例如冇停牌，亦冇因為健康原因被拒。"
+        },
+        {
+          "q": "吊銷車牌同停牌係咪一樣？",
+          "a": "唔係。新司機夠 6 分係吊銷（revoked），攞到新學牌之後可以用學車身份再揸。停牌（banned）就要等到期滿，期間完全唔可以揸。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "查駕駛執照、扣分及 DVLA check code 攻略"
+        },
+        {
+          "path": "topics/driving/passed-driving-test-first-week-checklist/",
+          "label": "考到車牌之後做咩？第一星期清單"
+        },
+        {
+          "path": "topics/driving/speed-awareness-course-missed-or-change/",
+          "label": "超速課程 speed awareness course 缺席或改期點算？"
+        },
+        {
+          "path": "topics/driving/renew-driving-licence-at-70-uk/",
+          "label": "英國 70 歲點樣續車牌？時間、視力同健康申報"
+        }
+      ]
+    }
+  }
+}

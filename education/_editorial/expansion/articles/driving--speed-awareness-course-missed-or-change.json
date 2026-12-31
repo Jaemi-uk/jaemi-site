@@ -1,0 +1,208 @@
+{
+  "id": "speed-awareness-course-missed-or-change",
+  "category": "driving",
+  "slug": "speed-awareness-course-missed-or-change",
+  "intent": "Missed your speed awareness course? What to do",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "goal": "Missed your course or need a new date? See which deadline matters, what rebooking can cost, who to ring first and a message you can copy.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "speed-awareness-course-m-s1",
+      "title": "Speeding penalties",
+      "url": "https://www.gov.uk/speeding-penalties",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "speed-awareness-course-m-s2",
+      "title": "Do I have to Take a Course Where I Committed the Offence?",
+      "url": "https://www.ukroed.org.uk/faqs/i-have-course-offer-from-a-police-force-but-want-to-do-the-course-elsewhere-how-can-i-see-where-else-these-courses-are-available/",
+      "authority": "UKROEd",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "speed-awareness-course-m-s3",
+      "title": "Terms & Conditions: National NDORS Courses",
+      "url": "https://drivetech.co.uk/national-ndors-terms-conditions/",
+      "authority": "Drivetech",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "speed-awareness-course-m-s4",
+      "title": "Speed Awareness Course FAQs: What You Need to Know",
+      "url": "https://drivetech.co.uk/police-referred-courses/user-guides/frequently-asked-questions/",
+      "authority": "Drivetech",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "speed-awareness-course-m-s5",
+      "title": "I have Missed my Deadline to Book a Course",
+      "url": "https://www.ukroed.org.uk/faqs/i-have-missed-the-date-of-28-days-in-order-to-book-course-online-this-is-due-to-illness-i-would-like-to-know-what-i-must-do-as-a-result-of-this/",
+      "authority": "UKROEd",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "speed-awareness-course-m-s6",
+      "title": "Speed limits and penalties for breaking them",
+      "url": "https://www.nidirect.gov.uk/articles/speed-limits-and-penalties-breaking-them",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "speed-awareness-course-m-s7",
+      "title": "ID Requirements for Courses",
+      "url": "https://www.ukroed.org.uk/faqs/i-see-you-have-to-prove-identity-using-a-photographic-card-i-e-driving-licence-but-can-the-trainer-ask-for-further-details-such-as-signature-or-place-of-work-etc/",
+      "authority": "UKROEd",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "speed-awareness-course-m-s8",
+      "title": "If I take the Course do I still have to Pay a Fine and have Points on my Licence?",
+      "url": "https://www.ukroed.org.uk/faqs/if-i-take-the-course-do-i-still-have-to-pay-the-fine-and-will-the-points-still-go-on-my-licence/",
+      "authority": "UKROEd",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "speed-awareness-course-m-s9",
+      "title": "Will the Course Attendance Affect my Insurance?",
+      "url": "https://www.ukroed.org.uk/faqs/how-will-attendence-on-an-ndors-course-affect-my-insurance/",
+      "authority": "UKROEd",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "speed-awareness-course-m-s10",
+      "title": "My Driving Licence was Issued Outside GB, Can i Still Have a Course?",
+      "url": "https://www.ukroed.org.uk/faqs/my-driving-licence-was-issued-outside-of-gb-can-i-still-have-a-course/",
+      "authority": "UKROEd",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Missed your speed awareness course? What to do",
+      "description": "Missed your course or need a new date? See which deadline matters, what rebooking can cost, who to ring first and a message you can copy.",
+      "h1": "Missed your speed awareness course? What to do",
+      "lead": "Contact your course provider today and ask for a new date before the police deadline in your offer. You can often rebook, though you may pay again unless you had a serious reason, such as illness. If the deadline has already passed, ring the police force that sent the offer, because only they can decide what happens next.",
+      "body_html": "<h2>Which deadline matters most?</h2><p>There are up to four dates, and people mix them up all the time. Find your police letter and your booking email, then write these down.</p><table><thead><tr><th>Date</th><th>Who sets it</th><th>What it means</th></tr></thead><tbody><tr><td>Naming the driver</td><td>Police</td><td>You must <a href=\"https://www.gov.uk/speeding-penalties\">return the Section 172 notice within 28 days</a></td></tr><tr><td>Booking deadline</td><td>Police</td><td>Last day to book a course</td></tr><tr><td>Completion deadline</td><td>Police</td><td>Last day to finish the course</td></tr><tr><td>Change cut-off</td><td>Course provider</td><td>Last moment to move your booking free or at the lower fee</td></tr></tbody></table><p>The completion deadline beats everything else. A \"flexible\" booking lets you move the date, but it doesn't give you extra time from the police.</p><h2>How do I change my course date?</h2><ol><li>Open the booking email from your provider and use its own link.</li><li>Look for dates before your police completion deadline. Check online and classroom courses.</li><li>Check the fee before you confirm.</li><li>Wait for the new confirmation. Don't assume the change worked until you have it.</li></ol><p>If your provider has nothing in time, ring them before you cancel. If you haven't booked yet, you can <a href=\"https://www.ukroed.org.uk/faqs/i-have-course-offer-from-a-police-force-but-want-to-do-the-course-elsewhere-how-can-i-see-where-else-these-courses-are-available/\">pick any provider in the UK for an online course</a>, so it's worth looking at more than one.</p><h2>How much does it cost to rebook?</h2><p>Each provider sets its own terms. These are <a href=\"https://drivetech.co.uk/national-ndors-terms-conditions/\">Drivetech's</a>, as shown in December 2026:</p><table><thead><tr><th>Your situation</th><th>Extra to pay</th></tr></thead><tbody><tr><td>Flexible booking (£5 when you book), changed by 6pm the day before</td><td>£0</td></tr><tr><td>Standard booking, changed 14 days or more before</td><td>£25</td></tr><tr><td>Standard booking, changed less than 14 days before</td><td>Course fee minus £66</td></tr><tr><td>You didn't turn up, or arrived late</td><td>Course fee minus £66</td></tr><tr><td>Serious reason that Drivetech agrees to</td><td>£0</td></tr></tbody></table><p>Phone lines close earlier than 6pm at weekends, so <a href=\"https://drivetech.co.uk/police-referred-courses/user-guides/frequently-asked-questions/\">change it online or ring by 3pm</a>.</p><p><strong>Example (fictional):</strong> Rosa paid £95 for a standard booking on 20 March. If she moves it on 1 March, that's 19 days before, so she pays £25. If she moves it on 15 March, she pays £95 − £66 = £29. With the £5 flexible option, both changes would have been free, as long as a new date was available before her police deadline.</p><h2>What if I've already missed it?</h2><p>Ring or message the provider the same day. Drivetech's examples of a serious reason include bereavement, a medical problem, a sick child or dependant, and a car or train breaking down on the way. Keep something that shows it, like a doctor's note, a train alert or a screenshot of the error message. Don't record the course itself, as that's banned.</p><p>You can copy this:</p><blockquote><p>Subject: Missed course, reference [number]<br>I missed my speed awareness course on [date and time] because [short reason]. I can send evidence. My police completion deadline is [date]. Please tell me: 1) can I rebook before that date, 2) what the total fee is, and 3) have you told the police I didn't attend?</p></blockquote><p>Without a new booking, <a href=\"https://drivetech.co.uk/national-ndors-terms-conditions/\">the police may withdraw the offer</a>. You could then get a fixed penalty or have to go to court. In England and Wales, the minimum for speeding is <a href=\"https://www.gov.uk/speeding-penalties\">a £100 fine and 3 points</a>.</p><h2>What if the police deadline has passed?</h2><p>Contact the police force that sent the offer. <a href=\"https://www.ukroed.org.uk/faqs/i-have-missed-the-date-of-28-days-in-order-to-book-course-online-this-is-due-to-illness-i-would-like-to-know-what-i-must-do-as-a-result-of-this/\">UKROEd, which runs the scheme for the police</a>, says to use the details on your letter, the force's website, or 101 and ask for the team that deals with fixed penalty notices. You'll probably need evidence, and it's up to the force whether you get another offer.</p><p>Keep opening your post. If you get a court letter, don't wait for a reply about the course before you deal with it. Get legal advice if you disagree with the allegation.</p><h2>What's different in Northern Ireland?</h2><p><a href=\"https://www.nidirect.gov.uk/articles/speed-limits-and-penalties-breaking-them\">nidirect</a> says you must return the police notice within the time it gives you. If you're offered a course, you must book within 14 days of the offer and finish within 90 days of the date you were detected. The course costs £84.70 there, but this varies by provider. If you're not eligible, the usual offer is £60 and 3 points, plus a £5 levy if you're 18 or over.</p><p>It also says you can book courses across the UK except in Scotland. If you were caught in Scotland, follow the letter you were sent rather than this guide.</p><h2>Checklist for the new date</h2><ol class=\"checklist\"><li>New date is before the police deadline</li><li>New confirmation email saved</li><li><a href=\"https://www.ukroed.org.uk/faqs/i-see-you-have-to-prove-identity-using-a-photographic-card-i-e-driving-licence-but-can-the-trainer-ask-for-further-details-such-as-signature-or-place-of-work-etc/\">Original photo ID</a> ready. A photo of it on your phone won't do</li><li>For online: camera, microphone, charger and a private room with nobody else in it</li><li>Ready 10 minutes early. Drivetech won't let you in after the start time</li></ol>",
+      "faqs": [
+        {
+          "q": "Will I get points straight away if I miss the course?",
+          "a": "No. Missing it doesn't add points by itself. But the police can go back to the fine and points, or court, so act quickly."
+        },
+        {
+          "q": "Can I just pay the fine instead?",
+          "a": "You can choose not to take the course. But once you've paid the penalty, you can't have the course. Points can hurt more if you passed your test recently: 6 or more within 2 years means your licence is cancelled. You can see your points online with this licence check guide.",
+          "a_html": "You can choose not to take the course. But <a href=\"https://www.ukroed.org.uk/faqs/if-i-take-the-course-do-i-still-have-to-pay-the-fine-and-will-the-points-still-go-on-my-licence/\">once you've paid the penalty, you can't have the course</a>. Points can hurt more if you passed your test recently: 6 or more within 2 years means your licence is cancelled. You can see your points online with <a href=\"/education/topics/driving/check-driving-licence-share-code/\">this licence check guide</a>."
+        },
+        {
+          "q": "Do I have to tell my insurer about the course?",
+          "a": "Only if they ask. UKROEd says a course isn't a conviction and it doesn't share data with insurers. If the question is on the form, answer it honestly. Our car insurance guide explains what else affects your price.",
+          "a_html": "Only if they ask. <a href=\"https://www.ukroed.org.uk/faqs/how-will-attendence-on-an-ndors-course-affect-my-insurance/\">UKROEd says</a> a course isn't a conviction and it doesn't share data with insurers. If the question is on the form, answer it honestly. Our <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">car insurance guide</a> explains what else affects your price."
+        },
+        {
+          "q": "Can I take the course with a non-UK licence?",
+          "a": "Yes, if the police offer it and your licence covers the vehicle you were driving. Not sure it does? Check how long you can drive on a non-GB licence.",
+          "a_html": "Yes, if the police offer it and <a href=\"https://www.ukroed.org.uk/faqs/my-driving-licence-was-issued-outside-of-gb-can-i-still-have-a-course/\">your licence covers the vehicle you were driving</a>. Not sure it does? Check <a href=\"/education/topics/driving/exchange-foreign-driving-licence/\">how long you can drive on a non-GB licence</a>."
+        },
+        {
+          "q": "My English isn't strong. Can someone help me?",
+          "a": "Ask the provider before the day. Drivetech lets a friend or relative aged 16 or over translate for you, but you must give their details in advance and they need original photo ID."
+        },
+        {
+          "q": "What if my internet drops during the course?",
+          "a": "Rejoin with the same link, then contact the provider. You may have to repeat the whole course, and Drivetech decides any fee case by case."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "DVLA check code: check and share your licence"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "Parking ticket or private parking charge? How to check and appeal"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        },
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "Driving on a non-GB licence, and exchanging it"
+        }
+      ]
+    },
+    "zh": {
+      "title": "超速課程 speed awareness course 缺席或改期點算？",
+      "description": "錯過咗超速課程，或者想改日子？睇清邊個限期最緊要、改期要幾錢、過咗警方限期應該搵邊個，仲有英文訊息可以直接抄去問課程公司。",
+      "h1": "超速課程 speed awareness course 缺席或改期點算？",
+      "lead": "今日就搵課程公司，叫佢幫你改去警方限期之前嘅日子。通常都可以再報，不過除非你有病咗呢類嚴重原因，否則可能要再畀錢。如果警方限期已經過咗，就要打去發信畀你嗰個警隊，因為之後點處理，只有佢哋先話得事。",
+      "body_html": "<h2>邊個限期最緊要？</h2><p>最多會有四個日期，好多人都會撈亂。搵返警方封信同訂課程嘅電郵，逐個寫低。</p><table><thead><tr><th>日期</th><th>邊個定</th><th>即係咩</th></tr></thead><tbody><tr><td>申報邊個揸車</td><td>警方</td><td><a href=\"https://www.gov.uk/speeding-penalties\">28 日內要交返 Section 172 通知</a></td></tr><tr><td>報名限期</td><td>警方</td><td>最遲邊日要訂好課程</td></tr><tr><td>完成限期</td><td>警方</td><td>最遲邊日要上完堂</td></tr><tr><td>改期截止時間</td><td>課程公司</td><td>最遲幾時可以免費或者用較平嘅收費改期</td></tr></tbody></table><p>完成限期大過晒。買咗「flexible」彈性預約，只係方便你改日子，警方唔會因此畀多啲時間你。</p><h2>點樣改上堂日期？</h2><ol><li>打開課程公司嘅確認電郵，用入面條連結。</li><li>搵警方完成限期之前嘅日子，網上堂同實體堂都睇埋。</li><li>確認之前先睇清楚收幾錢。</li><li>等到收到新嘅確認電郵先算數，唔好以為撳完就改咗。</li></ol><p>如果間公司喺限期前冇位，取消之前打去問清楚先。未報名嘅話，<a href=\"https://www.ukroed.org.uk/faqs/i-have-course-offer-from-a-police-force-but-want-to-do-the-course-elsewhere-how-can-i-see-where-else-these-courses-are-available/\">網上堂可以揀全英國任何一間公司</a>，所以值得睇多幾間。</p><h2>改期或者再報要幾錢？</h2><p>每間公司條款唔同。以下係 <a href=\"https://drivetech.co.uk/national-ndors-terms-conditions/\">Drivetech</a> 2026 年 12 月嘅收費：</p><table><thead><tr><th>你嘅情況</th><th>要再畀幾錢</th></tr></thead><tbody><tr><td>彈性預約（報名時加 £5），上堂前一日下晝 6 點前改</td><td>£0</td></tr><tr><td>普通預約，14 日或更早之前改</td><td>£25</td></tr><tr><td>普通預約，少過 14 日先改</td><td>課程費減 £66</td></tr><tr><td>冇出席或者遲到</td><td>課程費減 £66</td></tr><tr><td>有嚴重原因而 Drivetech 接受</td><td>£0</td></tr></tbody></table><p>週末電話熱線早收工，所以要<a href=\"https://drivetech.co.uk/police-referred-courses/user-guides/frequently-asked-questions/\">上網改，或者下晝 3 點前打去</a>。</p><p><strong>例子（虛構）：</strong> Rosa 畀咗 £95，普通預約，3 月 20 日上堂。3 月 1 日改期，即係早咗 19 日，要畀 £25。如果 3 月 15 日先改，就要畀 £95 − £66 = £29。當初加 £5 買彈性預約嘅話，兩次都唔使再畀，前提係警方限期之前仲有位。</p><h2>已經錯過咗堂，點算？</h2><p>當日就打電話或者 send 訊息畀課程公司。Drivetech 舉嘅嚴重原因，包括親人過身、健康問題、小朋友或者你照顧嘅人病咗、去上堂途中架車或者火車壞咗。留低證明，例如醫生紙、火車延誤通知，或者錯誤畫面截圖。唔好錄影課堂，呢樣係禁止嘅。</p><p>可以抄呢段英文，內容係交代缺席原因，再問可唔可以限期前再報、總共幾錢，同埋佢哋通知咗警方未：</p><blockquote><p>Subject: Missed course, reference [number]<br>I missed my speed awareness course on [date and time] because [short reason]. I can send evidence. My police completion deadline is [date]. Please tell me: 1) can I rebook before that date, 2) what the total fee is, and 3) have you told the police I didn't attend?</p></blockquote><p>如果你唔再報，<a href=\"https://drivetech.co.uk/national-ndors-terms-conditions/\">警方可能會收回上堂嘅機會</a>，之後你可能會收到定額罰款，或者要上法庭。喺英格蘭同威爾斯，超速最少係<a href=\"https://www.gov.uk/speeding-penalties\">罰 £100 加 3 分</a>。</p><h2>警方限期已經過咗呢？</h2><p>搵返發信嗰個警隊。<a href=\"https://www.ukroed.org.uk/faqs/i-have-missed-the-date-of-28-days-in-order-to-book-course-online-this-is-due-to-illness-i-would-like-to-know-what-i-must-do-as-a-result-of-this/\">幫警方管理呢個計劃嘅 UKROEd</a> 話，可以用信上面嘅聯絡方法、警隊網站，或者打 101，搵負責 fixed penalty notice（定額罰款通知）嘅部門。佢哋多數會要證明，而畀唔畀多次機會，完全由警方決定。</p><p>記住繼續拆信。收到法庭信就要即刻處理，唔好等課程嗰邊覆咗先。唔同意指控嘅話，搵法律意見。</p><h2>北愛爾蘭有咩唔同？</h2><p><a href=\"https://www.nidirect.gov.uk/articles/speed-limits-and-penalties-breaking-them\">nidirect</a> 話，警方通知要喺上面寫明嘅時限內交返。如果有得上堂，收到邀請後 14 日內要報名，由被發現超速嗰日起計 90 日內要上完。當地收費 £84.70，不過唔同公司會有出入。唔合資格上堂嘅話，一般係罰 £60 加 3 分，18 歲或以上再加 £5 徵費。</p><p>佢亦講明，課程可以喺全英國報，但唔包蘇格蘭。喺蘇格蘭超速嘅話，跟你收到嗰封信做，唔好跟呢篇。</p><h2>新日期上堂前清單</h2><ol class=\"checklist\"><li>新日期早過警方限期</li><li>新確認電郵已經儲存</li><li>準備好<a href=\"https://www.ukroed.org.uk/faqs/i-see-you-have-to-prove-identity-using-a-photographic-card-i-e-driving-licence-but-can-the-trainer-ask-for-further-details-such-as-signature-or-place-of-work-etc/\">有相嘅身份證明正本</a>，電話影低嗰張唔收</li><li>網上堂：鏡頭、咪、充電器，同埋一間得你一個人嘅房</li><li>早 10 分鐘準備好，Drivetech 開咗堂就唔畀入</li></ol>",
+      "faqs": [
+        {
+          "q": "缺席係咪即刻記分？",
+          "a": "唔係，缺席本身唔會加分。但警方可以返去用罰款加分，或者上法庭，所以要快手處理。"
+        },
+        {
+          "q": "可唔可以直接交罰款算數？",
+          "a": "可以揀唔上堂。但一交咗罰款，就冇得再上堂。啱啱考到車牌嘅人要特別小心：兩年內儲到 6 分或以上，車牌就會被取消。你可以上網查自己有幾多分。",
+          "a_html": "可以揀唔上堂。但<a href=\"https://www.ukroed.org.uk/faqs/if-i-take-the-course-do-i-still-have-to-pay-the-fine-and-will-the-points-still-go-on-my-licence/\">一交咗罰款，就冇得再上堂</a>。啱啱考到車牌嘅人要特別小心：兩年內儲到 6 分或以上，車牌就會被取消。你可以<a href=\"/education/zh/topics/driving/check-driving-licence-share-code/\">上網查自己有幾多分</a>。"
+        },
+        {
+          "q": "使唔使話畀保險公司知？",
+          "a": "佢問先要講。UKROEd 話上堂唔算定罪，亦唔會將資料交畀保險公司。如果表格有問，就要照實答。仲有咩影響保費，可以睇汽車保險指南。",
+          "a_html": "佢問先要講。<a href=\"https://www.ukroed.org.uk/faqs/how-will-attendence-on-an-ndors-course-affect-my-insurance/\">UKROEd 話</a>上堂唔算定罪，亦唔會將資料交畀保險公司。如果表格有問，就要照實答。仲有咩影響保費，可以睇<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">汽車保險指南</a>。"
+        },
+        {
+          "q": "揸外地車牌可唔可以上堂？",
+          "a": "可以，只要警方有邀請你，而你個車牌包到當時揸嗰種車。唔肯定？睇吓外地車牌喺英國可以揸幾耐。",
+          "a_html": "可以，只要警方有邀請你，而<a href=\"https://www.ukroed.org.uk/faqs/my-driving-licence-was-issued-outside-of-gb-can-i-still-have-a-course/\">你個車牌包到當時揸嗰種車</a>。唔肯定？睇吓<a href=\"/education/zh/topics/driving/exchange-foreign-driving-licence/\">外地車牌喺英國可以揸幾耐</a>。"
+        },
+        {
+          "q": "英文唔好，可唔可以搵人幫手？",
+          "a": "上堂前問課程公司。Drivetech 容許 16 歲或以上嘅親友幫你翻譯，但要預先交佢資料，佢亦要帶有相嘅身份證明正本。"
+        },
+        {
+          "q": "上堂途中斷網點算？",
+          "a": "用返同一條連結再入，然後聯絡課程公司。你可能要成堂重新上過，收唔收費 Drivetech 會逐個個案決定。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "查駕駛執照、扣分及 DVLA check code 攻略"
+        },
+        {
+          "path": "topics/driving/parking-penalty-or-private-charge/",
+          "label": "收到泊車告票：市政府罰款定私人收費？"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        },
+        {
+          "path": "topics/driving/exchange-foreign-driving-licence/",
+          "label": "用外地車牌喺英國揸車同換牌"
+        }
+      ]
+    }
+  }
+}

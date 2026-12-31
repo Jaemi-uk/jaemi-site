@@ -1,0 +1,216 @@
+{
+  "_read_me": "Readable lesson pages for the UK B1 speaking course (Trinity GESE Grade 5). Jaemi 31 Dec 2026: course content must work for SEO/GEO, but 'cannot disclose much'. Lessons 1-2 are free, so their pages carry the full lesson text (explanations, examiner questions, sample answers). Lessons 3-12 are paid: the overview shows only the topic and what you learn, never their content. Lesson text comes from lab/b1-speak/lessons.js at build time; only page copy lives here. Built by build_b1_lessons.py after build_course_lessons.py.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "course_en": "/education/uk-b1-speaking/",
+  "course_zh": "/education/zh/uk-b1-speaking/",
+  "course_name": {
+    "en": "UK B1 English speaking test course (GESE Grade 5)",
+    "zh": "英國 B1 英語口試課程（Trinity GESE Grade 5）"
+  },
+  "gov_links": {
+    "en": [
+      [
+        "Trinity GESE Grade 5 (B1) SELT",
+        "https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5"
+      ],
+      [
+        "Approved English tests on GOV.UK",
+        "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt"
+      ]
+    ],
+    "zh": [
+      [
+        "Trinity GESE Grade 5（B1）SELT（英文）",
+        "https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5"
+      ],
+      [
+        "GOV.UK：認可英文考試（英文）",
+        "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt"
+      ]
+    ]
+  },
+  "overview": {
+    "en": {
+      "title": "UK B1 speaking test lessons: what each one covers",
+      "h1": "UK B1 speaking test (GESE Grade 5): what the 12 lessons cover",
+      "description": "The 12 lessons of our UK B1 speaking course at a glance: grammar for answers, rescue phrases and the six conversation subjects. Lessons 1 and 2 are free to read.",
+      "lead": "Our UK B1 speaking course prepares you for Trinity GESE Grade 5, the B1 speaking and listening test many people take for UK settlement or citizenship. Six lessons build the core skills examiners listen for, and six cover the conversation subjects. Lessons 1 and 2 are free, and you can read them in full here. The test itself takes about 10 minutes with one examiner by video, in two parts: Topic and Conversation."
+    },
+    "zh": {
+      "title": "英國 B1 英語口試 12 課：每課教咩",
+      "h1": "英國 B1 英語口試（GESE Grade 5）：12 課每課教咩",
+      "description": "一次睇晒英國 B1 英語口試課程 12 課：答題用嘅文法、聽唔明點救，同六大 Conversation 題目。第 1、2 課全文免費睇。",
+      "lead": "我哋嘅英國 B1 英語口試課程幫你準備 Trinity GESE Grade 5，即係好多人申請英國永居或入籍要考嘅 B1 聽講試。頭 6 課練考官最留意嘅基本功，後 6 課練 Conversation 題目。第 1、2 課免費，喺呢度可以睇晒全文。考試大約 10 分鐘，一位考官經視像同你對話，分 Topic 同 Conversation 兩部分。"
+    }
+  },
+  "groups": {
+    "基本功": {
+      "en": "Core skills",
+      "zh": "基本功"
+    },
+    "Conversation 題目": {
+      "en": "Conversation subjects",
+      "zh": "Conversation 題目"
+    }
+  },
+  "learn": {
+    "l1": {
+      "t": "How long have you…?",
+      "en": "Say how long you have done something with I've + past participle + for or since.",
+      "zh": "用 I've + 過去分詞 + for / since，講你做咗一樣嘢幾耐。"
+    },
+    "l2": {
+      "t": "What did you do…?",
+      "en": "Talk about things that happened, using the past tense: visited, went, had.",
+      "zh": "用過去式講以前發生嘅事：visited、went、had。"
+    },
+    "l3": {
+      "t": "What are you going to do?",
+      "en": "Talk about plans and predictions with going to and will.",
+      "zh": "用 going to 同 will 講計劃同估計。"
+    },
+    "l4": {
+      "t": "Why? Which do you prefer?",
+      "en": "Give reasons and preferences with because, I prefer and I'd rather.",
+      "zh": "用 because、I prefer、I'd rather 講原因同喜好。"
+    },
+    "l5": {
+      "t": "How much? How many?",
+      "en": "Talk about amounts with many, much, a lot of and a few.",
+      "zh": "用 many、much、a lot of、a few 講數量。"
+    },
+    "l6": {
+      "t": "Sorry, could you say that again?",
+      "en": "What to say when you don't understand, how to check, and how to ask the examiner questions.",
+      "zh": "聽唔明點樣講、點樣確認意思，同埋點樣問考官問題。"
+    },
+    "c1": {
+      "t": "Festivals",
+      "en": "One of the six conversation subjects: festivals and how people celebrate them.",
+      "zh": "六大 Conversation 題目之一：節日同大家點慶祝。"
+    },
+    "c2": {
+      "t": "Means of transport",
+      "en": "One of the six conversation subjects: how you travel and getting around.",
+      "zh": "六大 Conversation 題目之一：你平時點樣出街、搭咩交通工具。"
+    },
+    "c3": {
+      "t": "Special occasions",
+      "en": "One of the six conversation subjects: birthdays, weddings and other special days.",
+      "zh": "六大 Conversation 題目之一：生日、婚禮同其他特別日子。"
+    },
+    "c4": {
+      "t": "Entertainment",
+      "en": "One of the six conversation subjects: films, TV, sport and free time.",
+      "zh": "六大 Conversation 題目之一：電影、電視、運動同休閒。"
+    },
+    "c5": {
+      "t": "Music",
+      "en": "One of the six conversation subjects: the music you like and why.",
+      "zh": "六大 Conversation 題目之一：你鍾意嘅音樂同點解。"
+    },
+    "c6": {
+      "t": "Recent personal experiences",
+      "en": "One of the six conversation subjects: something that happened to you recently.",
+      "zh": "六大 Conversation 題目之一：你最近經歷過嘅事。"
+    }
+  },
+  "lessons": {
+    "1": {
+      "en": {
+        "title": "UK B1 speaking lesson 1: How long have you…?",
+        "h1": "B1 speaking lesson 1: answer “How long have you…?”",
+        "description": "Free UK B1 speaking lesson (GESE Grade 5): answer How long have you…? with I've + for or since, with examiner questions and sample answers.",
+        "lead": "In the B1 speaking test the examiner often asks how long you have done something. This free lesson teaches the pattern to use: I've + past participle + for or since. Then you practise with questions like the ones examiners ask, with sample answers at different levels."
+      },
+      "zh": {
+        "title": "英國 B1 口試第 1 課：How long have you…?",
+        "h1": "B1 口試第 1 課：點答「How long have you…?」",
+        "description": "英國 B1 英語口試（GESE Grade 5）免費第 1 課：用 I've + for / since 答 How long have you…?，附考官問題同唔同程度嘅答案例子。",
+        "lead": "B1 口試考官成日問你做咗一樣嘢幾耐。呢課免費教你一條公式：I've + 過去分詞 + for / since，再用考官式問題同唔同程度嘅答案例子，教你點樣用自己嘅說話答。"
+      }
+    },
+    "2": {
+      "en": {
+        "title": "UK B1 speaking lesson 2: What did you do…?",
+        "h1": "B1 speaking lesson 2: talk about what happened",
+        "description": "Free UK B1 speaking lesson (GESE Grade 5): answer What did you do…? in the past tense, with examiner questions and sample answers.",
+        "lead": "When the examiner asks What did you…? or When did you…?, they want to hear the past tense. This free lesson shows how to change the verb, the common irregular ones, and sample answers to questions like the ones examiners ask."
+      },
+      "zh": {
+        "title": "英國 B1 口試第 2 課：What did you do…?",
+        "h1": "B1 口試第 2 課：講過去發生嘅事",
+        "description": "英國 B1 英語口試（GESE Grade 5）免費第 2 課：用過去式答 What did you do…?，附考官問題同唔同程度嘅答案例子。",
+        "lead": "考官問 What did you…? 或者 When did you…?，即係想聽你用過去式。呢課免費教你點樣轉動詞、常見嘅特別過去式，同埋點樣答考官常問嗰類問題。"
+      }
+    }
+  },
+  "level": "Intermediate (CEFR B1)",
+  "zh_names": {
+    "l6": "聽唔明點算，同點樣問考官"
+  },
+  "fixes": {
+    "_read_me": "Second-reader corrections (31 Dec) applied to the course text on these pages only; each old text must occur. The same corrections were sent to the B1 thread for the course itself.",
+    "both": [
+      [
+        "Have you ever been to …? (for example Scotland)",
+        "Have you ever been to + place…? (for example Scotland)"
+      ],
+      [
+        "\"pat\": \"Where did you go…?\"",
+        "\"pat\": \"Where did you go + time? (for example on your last holiday / last summer)\""
+      ],
+      [
+        "I've looked after my children for three years.",
+        "I've been at home with my children for three years."
+      ],
+      [
+        "我而家冇返工。我照顧咗我啲仔女三年。",
+        "我而家冇返工，喺屋企湊仔女湊咗三年。"
+      ],
+      [
+        "你喺度住咗好耐未？",
+        "你係咪喺度住咗好耐？"
+      ],
+      [
+        "我舊年去咗威爾斯。我哋喺度住咗一個星期。",
+        "我舊年去咗威爾斯，喺嗰度住咗一個星期。"
+      ],
+      [
+        "我上次生日成日返工，不過朋友俾咗個蛋糕我。",
+        "我上次生日返咗成日工，不過朋友送咗個蛋糕俾我。"
+      ],
+      [
+        "上次放假我帶咗啲仔女去公園，我哋仲去咗野餐。",
+        "上次放假我帶咗啲仔女去公園野餐。"
+      ],
+      [
+        "我去咗海邊行咗好耐。",
+        "我喺海邊行咗好耐。"
+      ],
+      [
+        "I like it because it's simple and hot.",
+        "I like it because it's tasty and filling."
+      ],
+      [
+        "我鍾意因為佢簡單又熱辣辣。",
+        "我鍾意，因為又好食又飽肚。"
+      ],
+      [
+        "咁你喺你而家住嗰個地方住咗幾耐？",
+        "咁你喺而家住嗰個城鎮住咗幾耐？"
+      ],
+      [
+        "你有冇遊覽過蘇格蘭？",
+        "你有冇去過蘇格蘭玩？"
+      ]
+    ],
+    "en": [
+      [
+        "{\"en\": \"Yes, I have.\", \"zh\": \"有，試過。（答 Have you ever…? 用）\"}",
+        "{\"en\": \"Yes, I have. (to answer Have you ever…?)\", \"zh\": \"\"}"
+      ]
+    ]
+  }
+}

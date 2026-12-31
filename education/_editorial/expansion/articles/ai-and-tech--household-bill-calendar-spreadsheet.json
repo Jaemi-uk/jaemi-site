@@ -1,0 +1,146 @@
+{
+  "id": "household-bill-calendar-spreadsheet",
+  "category": "ai-and-tech",
+  "slug": "household-bill-calendar-spreadsheet",
+  "intent": "How to make a bill calendar in Google Sheets",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "A monthly budget can look fine and still run dry before payday. Build a free bill calendar in Google Sheets that shows your lowest day, formulas included.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "household-bill-calendar--s1",
+      "title": "Set a spreadsheet's location & calculation settings",
+      "url": "https://support.google.com/docs/answer/58515?hl=en",
+      "authority": "Google Docs Editors Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "household-bill-calendar--s2",
+      "title": "SUMIFS function",
+      "url": "https://support.google.com/docs/answer/3238496?hl=en",
+      "authority": "Google Docs Editors Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "household-bill-calendar--s3",
+      "title": "Share and manage access to files and folders in Google Drive",
+      "url": "https://support.google.com/drive/answer/7166529?hl=en",
+      "authority": "Google Drive Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to make a bill calendar in Google Sheets",
+      "description": "A monthly budget can look fine and still run dry before payday. Build a free bill calendar in Google Sheets that shows your lowest day, formulas included.",
+      "h1": "How to make a bill calendar in Google Sheets",
+      "lead": "Open a new Google Sheet and give every bill and every payday its own row, in date order. Type in what's in your account today, then add one formula that works out what's left after each row. The lowest number tells you which day you could run short, so you can sort it out before then.",
+      "body_html": "<h2>Why a monthly budget isn't enough</h2><p>A budget adds up the whole month. Your bank account lives day by day. If rent goes out on the 1st and your wages land on the 10th, you can be fine \"for the month\" and still be short on the 8th. A bill calendar shows you that gap.</p><h2>Set up the sheet</h2><ol><li>Open Google Sheets on a computer and start a blank spreadsheet. You can check it on your phone later.</li><li>Go to File, then Settings, and <a href=\"https://support.google.com/docs/answer/58515?hl=en\">pick your country under Locale</a>. That sets the currency and date format for everyone using the sheet.</li><li>Type these headings in row 1: Date, Bill, Money in, Money out, Who, Status, Balance.</li><li>In cell I1 type \"Balance today\". In I2 type the money in your account right now. Don't count an overdraft or credit card limit.</li><li>Add one row per bill and one per payday, using the real payment date.</li><li>Type plain numbers for money. \"About 90\" breaks the sums.</li></ol><p>Check dates on your latest bill or in your bank app, not from memory. If a payment falls on a weekend or a bank holiday, ask the company which day it'll actually leave your account.</p><h2>Example: a month that looks fine but isn't</h2><p>Example (fictional): a shared home starts February 2027 with £900.</p><table><thead><tr><th>Date</th><th>Bill</th><th>Money in</th><th>Money out</th><th>Who</th><th>Status</th><th>Balance</th></tr></thead><tbody><tr><td>1 Feb 2027</td><td>Rent</td><td>0</td><td>850</td><td>A</td><td>Planned</td><td>50</td></tr><tr><td>4 Feb 2027</td><td>Broadband</td><td>0</td><td>30</td><td>B</td><td>Planned</td><td>20</td></tr><tr><td>8 Feb 2027</td><td>Energy</td><td>0</td><td>90</td><td>A</td><td>Planned</td><td>-70</td></tr><tr><td>10 Feb 2027</td><td>Wages</td><td>1200</td><td>0</td><td>A</td><td>Planned</td><td>1130</td></tr><tr><td>15 Feb 2027</td><td>Food shop</td><td>0</td><td>160</td><td>B</td><td>Planned</td><td>970</td></tr><tr><td>19 Feb 2027</td><td>Water</td><td>0</td><td>25</td><td>B</td><td>Planned</td><td>945</td></tr></tbody></table><p>They end with £945, which looks healthy. But on 8 February they're £70 short.</p><p>Now say the energy company agrees to take the £90 on 12 February instead. The balance goes 50, 20, 1,220, 1,130, 970, 945. The bills are the same and so is the final total, but the lowest point is now £20 instead of minus £70.</p><h2>The formulas to copy</h2><p>Your first entry is in row 2, so paste these as they are. For more rows, change the 7s to your last row number.</p><table><thead><tr><th>What you want</th><th>Where</th><th>Formula</th></tr></thead><tbody><tr><td>Balance after each row</td><td>G2, then drag down</td><td><code>=$I$2+SUM(C$2:C2)-SUM(D$2:D2)</code></td></tr><tr><td>Your lowest point</td><td>I4</td><td><code>=MIN(G2:G7)</code></td></tr><tr><td>Bills not paid yet</td><td>I6</td><td><code>=SUMIFS(D2:D7,F2:F7,\"&lt;&gt;Paid\")</code></td></tr></tbody></table><p><a href=\"https://support.google.com/docs/answer/3238496?hl=en\">SUMIFS adds up only the rows that match a rule</a>. Here the rule is \"not marked Paid\". In the example it shows £1,155. Change the rent row to Paid and it should drop to £305. If it doesn't, look for a spelling slip in the Status column. If you get an error and your country writes decimals with a comma (1,50), try semicolons instead of the commas in this formula.</p><p>New to formulas? <a href=\"/education/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">Try them on three rows first</a>, so you can check the answer in your head.</p><h2>Use the same few status words</h2><ul><li><strong>Planned:</strong> you expect it, but nothing's set up.</li><li><strong>Scheduled:</strong> a Direct Debit, standing order or payment is set up.</li><li><strong>Estimate:</strong> you don't know the exact amount or date yet.</li><li><strong>Paid:</strong> you've seen it leave your account.</li></ul><p>Scheduled isn't the same as paid. Only write Paid once you've seen it in your bank app.</p><p>For an estimate, test a bad month. If energy came to £120 instead of £90, the low point in the example would be minus £100 and the month would end on £915.</p><h2>What to do if you see a minus number</h2><p>Act before the date, not after it. Move a food shop or anything optional first. Then contact the company and ask for a later payment date or smaller instalments. You could send this:</p><blockquote><p>Hello, my payment of £[amount] is due on [date], but I'm paid on [date]. Could you move it to [new date], and confirm the new date and amount in writing? My account reference is [reference]. Thank you.</p></blockquote><p>If the energy figure looks wrong, check whether it's <a href=\"/education/topics/settling-in-the-uk/challenge-estimated-energy-back-bill/\">an estimated bill you can challenge</a>. Paying for apps you don't use? <a href=\"/education/topics/ai-and-tech/audit-app-subscriptions-before-renewal/\">Cancel them before they renew</a>.</p><h2>Your five-minute weekly check</h2><ol class=\"checklist\"><li>Compare the sheet with your real bank balance.</li><li>Mark what's actually gone out as Paid.</li><li>Look at the next seven days.</li><li>Update any estimates that now have a real figure.</li><li>Check the lowest point again.</li></ol><p>At the start of a new month, duplicate the tab, put in the new balance and change the dates.</p><h2>Sharing it with your household</h2><p>Share it with named people, and make someone a Viewer if they only need to look. Watch the folder too: <a href=\"https://support.google.com/drive/answer/7166529?hl=en\">files inside a shared folder pick up that folder's sharing</a>. Our guide shows how to <a href=\"/education/topics/ai-and-tech/google-drive-restricted-document-sharing/\">share a Drive file with one person only</a>.</p><p>Leave out passwords, card numbers and full account numbers. If someone would rather not show their wages, just enter what each person puts into the shared pot.</p>",
+      "faqs": [
+        {
+          "q": "How do I add a bill I pay once a year?",
+          "a": "Put the full amount on the date it's due. If you're saving up for it, add a monthly row for the amount you move into savings, and move that money back in when the bill arrives."
+        },
+        {
+          "q": "Should I include credit card spending?",
+          "a": "Only list the credit card payment that leaves your bank account. If you list each purchase as well, you'll count the same money twice."
+        },
+        {
+          "q": "Does a minus balance mean my payment will bounce?",
+          "a": "Not always. It depends on your account and any overdraft. It does mean your plan is short on that day, so check with your bank or move something."
+        },
+        {
+          "q": "Why did my balances go strange after I sorted the rows?",
+          "a": "The balance depends on the order of the rows. Sort the whole table by date, not just one column, then drag the formula down from G2 again."
+        },
+        {
+          "q": "Can I get a reminder before each bill?",
+          "a": "The sheet won't remind you by itself. Add the due dates to a calendar you already use. A shared family calendar works well if more than one person pays the bills.",
+          "a_html": "The sheet won't remind you by itself. Add the due dates to a calendar you already use. A <a href=\"/education/topics/ai-and-tech/shared-family-calendar-conflict-check/\">shared family calendar</a> works well if more than one person pays the bills."
+        },
+        {
+          "q": "Does this work in Excel?",
+          "a": "Yes. The same table and all three formulas work in Excel too. Only the menus and sharing steps are different."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "Test an AI spreadsheet formula on just three rows"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "How to set up a shared family calendar (and avoid clashes)"
+        },
+        {
+          "path": "topics/ai-and-tech/google-drive-restricted-document-sharing/",
+          "label": "Share a Google Drive file with one person only"
+        },
+        {
+          "path": "topics/ai-and-tech/audit-app-subscriptions-before-renewal/",
+          "label": "How to cancel app subscriptions before they renew"
+        }
+      ]
+    },
+    "zh": {
+      "title": "點用 Google Sheets 整交費日曆？邊日唔夠錢一眼睇到",
+      "description": "成個月計落夠使，出糧前嗰幾日都可能唔夠錢交費。跟住例子同公式，用 Google Sheets 免費整一個交費日曆，即刻睇到邊日最緊。",
+      "h1": "點用 Google Sheets 整交費日曆？邊日唔夠錢一眼睇到",
+      "lead": "開一個新嘅 Google Sheet，每張單、每次出糧各佔一行，按日期排好。填低戶口而家有幾多錢，再加一條公式，計每次收支之後仲剩幾多。最低嗰個數，就話你知邊日可能唔夠錢，可以早啲安排，唔使臨時先頭痛。",
+      "body_html": "<h2>點解淨係做每月預算唔夠？</h2><p>預算計嘅係成個月，但戶口啲錢係逐日出入。租金 1 號扣，人工 10 號先到，成個月計落夠使，8 號嗰日都可以唔夠錢。交費日曆就係幫你搵呢個窿出嚟。</p><h2>點樣開個表？</h2><ol><li>用電腦開 Google Sheets，開一張空白試算表。之後用手機睇都得。</li><li>去 File → Settings，喺 <a href=\"https://support.google.com/docs/answer/58515?hl=en\">Locale 揀返你身處嘅國家</a>。貨幣同日期格式會跟住轉，一齊用張表嘅人都會係同一個格式。</li><li>第一行打標題：日期、項目、收入、支出、負責人、狀態、結餘。</li><li>I1 打「而家結餘」，I2 填戶口而家有幾多錢。透支額同信用卡額唔好計落去。</li><li>每張單一行，每次出糧一行，用真正過數嗰日。</li><li>銀碼淨係打數字。打「大約 90」嘅話，公式就計唔到。</li></ol><p>日期要睇最新張單或者銀行 App，唔好靠記性。撞正週末或者公眾假期，就問清楚間公司實際邊日扣錢。</p><h2>例子：睇落夠錢，其實有一日唔夠</h2><p>例子（虛構）：一個合租屋企，2027 年 2 月開始時戶口有 £900。</p><table><thead><tr><th>日期</th><th>項目</th><th>收入</th><th>支出</th><th>負責人</th><th>狀態</th><th>結餘</th></tr></thead><tbody><tr><td>1 Feb 2027</td><td>租金</td><td>0</td><td>850</td><td>A</td><td>Planned</td><td>50</td></tr><tr><td>4 Feb 2027</td><td>寬頻</td><td>0</td><td>30</td><td>B</td><td>Planned</td><td>20</td></tr><tr><td>8 Feb 2027</td><td>電費煤氣</td><td>0</td><td>90</td><td>A</td><td>Planned</td><td>-70</td></tr><tr><td>10 Feb 2027</td><td>人工</td><td>1200</td><td>0</td><td>A</td><td>Planned</td><td>1130</td></tr><tr><td>15 Feb 2027</td><td>買餸</td><td>0</td><td>160</td><td>B</td><td>Planned</td><td>970</td></tr><tr><td>19 Feb 2027</td><td>水費</td><td>0</td><td>25</td><td>B</td><td>Planned</td><td>945</td></tr></tbody></table><p>最後剩 £945，好似好鬆動。但係 2 月 8 號嗰日，其實爭 £70。</p><p>如果能源公司肯改到 2 月 12 號先收嗰 £90，結餘就變成 50、20、1,220、1,130、970、945。要交嘅錢一樣，最後剩嘅錢都一樣，但最低嗰日由負 £70 變成仲有 £20。</p><h2>直接抄呢三條公式</h2><p>第一筆資料喺第 2 行，照抄就得。如果多過六筆，將公式入面嘅 7 改做你最後一行嘅行數。</p><table><thead><tr><th>想計乜</th><th>放喺邊</th><th>公式</th></tr></thead><tbody><tr><td>每行之後嘅結餘</td><td>G2，再向下拉</td><td><code>=$I$2+SUM(C$2:C2)-SUM(D$2:D2)</code></td></tr><tr><td>最低結餘</td><td>I4</td><td><code>=MIN(G2:G7)</code></td></tr><tr><td>仲有幾多未交</td><td>I6</td><td><code>=SUMIFS(D2:D7,F2:F7,\"&lt;&gt;Paid\")</code></td></tr></tbody></table><p><a href=\"https://support.google.com/docs/answer/3238496?hl=en\">SUMIFS 淨係加埋符合條件嗰啲行</a>，呢度嘅條件係「未標做 Paid」。例子會顯示 £1,155；將租金改做 Paid，就應該跌到 £305。如果冇變，睇下狀態欄係咪串錯字。如果出現錯誤，而你身處嘅國家係用逗號做小數點（例如 1,50），就試下將呢條公式入面嘅逗號改做分號（;）。</p><p>未用過公式？可以<a href=\"/education/zh/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">先用三行試下</a>，心算都對到答案。</p><h2>狀態用返固定幾個字</h2><ul><li><strong>Planned（預計）：</strong>估計要交，但未安排。</li><li><strong>Scheduled（已安排）：</strong>已經設定咗 Direct Debit（自動扣數）、standing order（定期轉帳）或者預約付款。</li><li><strong>Estimate（估計）：</strong>銀碼或者日期未確定。</li><li><strong>Paid（已交）：</strong>親眼見到錢已經扣咗。</li></ul><p>已安排唔等於已經交咗。喺銀行 App 見到扣咗數，先好改做 Paid。</p><p>估計嘅數，試下計差啲嘅情況。例子入面，如果電費煤氣唔係 £90 而係 £120，最低嗰日就係負 £100，月尾剩 £915。</p><h2>見到負數可以點做？</h2><p>喺嗰日之前處理，唔好等到過咗先算。先將買餸或者唔急嘅開支推遲，再搵間公司，問可唔可以改期或者分細啲畀。下面呢段英文可以直接用，意思係：我出糧日遲過交費日，想改期，請用書面確認新日期同銀碼。</p><blockquote><p>Hello, my payment of £[amount] is due on [date], but I'm paid on [date]. Could you move it to [new date], and confirm the new date and amount in writing? My account reference is [reference]. Thank you.</p></blockquote><p>覺得電費煤氣個數唔對路，睇下係咪<a href=\"/education/zh/topics/settling-in-the-uk/challenge-estimated-energy-back-bill/\">可以追討嘅估算帳單</a>。有啲 App 冇用但仲畀緊錢？<a href=\"/education/zh/topics/ai-and-tech/audit-app-subscriptions-before-renewal/\">喺續費之前取消</a>。</p><h2>每星期五分鐘檢查</h2><ol class=\"checklist\"><li>同銀行戶口嘅真實結餘對一對。</li><li>真係扣咗數嘅，改做 Paid。</li><li>睇下未來七日有乜要交。</li><li>估計嘅銀碼，有實數就更新。</li><li>再睇一次最低結餘。</li></ol><p>新一個月，複製成個分頁，填新嘅結餘，再改日期就得。</p><h2>點樣同屋企人一齊用？</h2><p>逐個人加，淨係睇嘅人畀 Viewer（檢視者）權限就夠。亦要留意個資料夾：<a href=\"https://support.google.com/drive/answer/7166529?hl=en\">擺喺共享資料夾入面嘅檔案，會跟埋資料夾嘅分享設定</a>。詳細步驟可以睇<a href=\"/education/zh/topics/ai-and-tech/google-drive-restricted-document-sharing/\">點樣將 Drive 文件淨係分享畀一個人</a>。</p><p>密碼、卡號同完整戶口號碼唔好寫落去。有人唔想公開人工，就淨係寫佢每個月夾幾多入公家數。</p>",
+      "faqs": [
+        {
+          "q": "一年先交一次嘅單點計？",
+          "a": "喺真正要交嗰日寫全數。如果想逐個月儲定，就加一行每月轉去儲蓄嘅錢，到要交嗰陣再寫返一筆收入轉返入嚟。"
+        },
+        {
+          "q": "碌信用卡嘅錢使唔使寫？",
+          "a": "淨係寫由銀行戶口還卡數嗰筆。如果連每次碌卡都寫，同一筆錢就計咗兩次。"
+        },
+        {
+          "q": "出現負數係咪一定過唔到數？",
+          "a": "唔一定，要睇你個戶口同有冇透支額。但即係話嗰日個計劃唔夠錢，最好問下銀行，或者改期。"
+        },
+        {
+          "q": "點解排序之後結餘亂晒？",
+          "a": "結餘係跟行嘅次序計嘅。要揀晒成個表按日期排，唔好淨係排一欄，之後再由 G2 將公式拉落嚟一次。"
+        },
+        {
+          "q": "可唔可以喺交費前提醒我？",
+          "a": "張表自己唔識提你。將交費日加落你平時用嘅日曆就得。如果唔止一個人負責交費，用家庭共用行事曆就最方便。",
+          "a_html": "張表自己唔識提你。將交費日加落你平時用嘅日曆就得。如果唔止一個人負責交費，用<a href=\"/education/zh/topics/ai-and-tech/shared-family-calendar-conflict-check/\">家庭共用行事曆</a>就最方便。"
+        },
+        {
+          "q": "用 Excel 得唔得？",
+          "a": "得。同一個表、三條公式喺 Excel 都用到，淨係選單同分享步驟唔同。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "用 AI 寫試算表公式：先用三行實測"
+        },
+        {
+          "path": "topics/ai-and-tech/shared-family-calendar-conflict-check/",
+          "label": "點樣整一個私人家庭共用行事曆？唔再撞期、唔再漏接放學"
+        },
+        {
+          "path": "topics/ai-and-tech/google-drive-restricted-document-sharing/",
+          "label": "Google Drive 文件點樣只分享畀一個人？"
+        },
+        {
+          "path": "topics/ai-and-tech/audit-app-subscriptions-before-renewal/",
+          "label": "App 訂閱點樣喺續費前取消？刪 App 唔等於停收費"
+        }
+      ]
+    }
+  }
+}

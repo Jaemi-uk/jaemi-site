@@ -1,0 +1,173 @@
+{
+  "id": "phone-sat-nav-driving-safe-setup",
+  "category": "driving",
+  "slug": "phone-sat-nav-driving-safe-setup",
+  "intent": "Can I use my phone as a sat nav while driving? UK law",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Yes, in a holder and hands-free. See what gets you 6 points and £200, why red lights count, and how to set up iPhone or Android before you drive.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "phone-sat-nav-driving-sa-s1",
+      "title": "Using a phone, sat nav or other device when driving",
+      "url": "https://www.gov.uk/using-mobile-phones-when-driving-the-law",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-sat-nav-driving-sa-s2",
+      "title": "Using your mobile phone while driving",
+      "url": "https://www.nidirect.gov.uk/articles/using-your-mobile-phone-while-driving",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-sat-nav-driving-sa-s3",
+      "title": "Minister Kimmins to bring forward legislation to strengthen law on using handheld mobile phones while driving",
+      "url": "https://www.infrastructure-ni.gov.uk/news/minister-kimmins-bring-forward-legislation-strengthen-law-using-handheld-mobile-phones-while-driving",
+      "authority": "Department for Infrastructure",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-sat-nav-driving-sa-s4",
+      "title": "Stay focused while driving with iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iphae754533b/ios",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-sat-nav-driving-sa-s5",
+      "title": "Limit interruptions with modes and Do Not Disturb on Android",
+      "url": "https://support.google.com/android/answer/9069335?hl=en-GB",
+      "authority": "Google",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-sat-nav-driving-sa-s6",
+      "title": "Use navigation in Google Maps",
+      "url": "https://support.google.com/maps/answer/3273406?hl=en-GB&co=GENIE.Platform%3DAndroid",
+      "authority": "Google Maps Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "phone-sat-nav-driving-sa-s7",
+      "title": "Download areas and navigate offline in Google Maps",
+      "url": "https://support.google.com/maps/answer/6291838?hl=en-GB&co=GENIE.Platform%3DAndroid",
+      "authority": "Google Maps Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Can I use my phone as a sat nav while driving? UK law | Jaemi",
+      "description": "Yes, in a holder and hands-free. See what gets you 6 points and £200, why red lights count, and how to set up iPhone or Android before you drive.",
+      "h1": "Can I use my phone as a sat nav while driving? UK law",
+      "lead": "Yes, you can use your phone as a sat nav in the UK, as long as it sits in a holder, doesn't block your view and you never hold it. Set the route before you move. Picking the phone up, even at a red light, can cost you £200 and six penalty points. New drivers can lose their licence.",
+      "body_html": "<h2>What does UK law say about phones and sat navs?</h2><p>In <a href=\"https://www.gov.uk/using-mobile-phones-when-driving-the-law\">England, Scotland and Wales</a>, it's illegal to hold and use a phone, sat nav, tablet or anything else that can send or receive data while you're driving. It doesn't matter if it's offline or in flight mode.</p><table><thead><tr><th>Situation</th><th>Allowed in England, Scotland and Wales?</th></tr></thead><tbody><tr><td>Phone in a holder, following directions by voice</td><td>Yes, if you stay in full control</td></tr><tr><td>Holding it at a red light to check the map</td><td>No</td></tr><tr><td>Holding it in a traffic jam to skip a song</td><td>No</td></tr><tr><td>Holding it while your engine has cut out at the lights (stop-start)</td><td>No</td></tr><tr><td>Holding it while supervising a learner</td><td>No</td></tr><tr><td>Holding it when safely parked</td><td>Yes</td></tr><tr><td>Calling 999 or 112 when it's unsafe or impractical to stop</td><td>Yes</td></tr><tr><td>Paying by phone at a drive-through, with the car stopped</td><td>Yes</td></tr></tbody></table><p>The penalty is £200 and six points. You can also get three points if you can't see the road properly or aren't in proper control, even if you never touched the phone. If you passed your test in the last two years, six points means you lose your licence. Our <a href=\"/education/topics/driving/passed-driving-test-first-week-checklist/\">first week after passing</a> guide explains the new driver rule.</p><h2>Is it different in Northern Ireland?</h2><p>A little, for now. <a href=\"https://www.nidirect.gov.uk/articles/using-your-mobile-phone-while-driving\">Handheld phones are banned there too</a>, including at lights, in queues and when supervising a learner. The penalty is the same: £200 and six points.</p><p>The difference is paying by phone. The nidirect page doesn't list drive-through payments as an exception. In November 2026 the Department for Infrastructure <a href=\"https://www.infrastructure-ni.gov.uk/news/minister-kimmins-bring-forward-legislation-strengthen-law-using-handheld-mobile-phones-while-driving\">said it would change the law</a> to ban every handheld use and allow contactless payment in certain situations. When we wrote this in late December 2026, that was a plan, not the law. Use a card at the window until it changes.</p><h2>Where should I put my phone holder?</h2><p>Sit in your normal driving position while parked, then check:</p><ol class=\"checklist\"><li>You can see the whole road, all your mirrors and the dashboard</li><li>You can glance at the screen without dropping your chin to your lap</li><li>The holder doesn't sit over an airbag</li><li>The cable can't catch the gear stick, wheel or pedals</li><li>The phone doesn't wobble when you press on it</li></ol><p>Low on the windscreen or on the dashboard usually works. If nothing fits, use the car's own screen, or let the voice directions guide you with the phone put away.</p><h2>How do I set up my phone before I drive?</h2><p>Do this once at home. It takes about five minutes.</p><ol><li><strong>iPhone:</strong> open Settings, tap Focus, then Driving. If it isn't there, tap the plus button to add it. Under Turn On Automatically, <a href=\"https://support.apple.com/en-gb/guide/iphone/iphae754533b/ios\">tap While Driving and choose when it starts</a>. Auto-Reply can tell people you're driving.</li><li><strong>Android:</strong> open Settings, tap Modes, then Driving, and <a href=\"https://support.google.com/android/answer/9069335?hl=en-GB\">set it to turn on while driving</a>. Menus vary by phone, and older versions may look different.</li><li><strong>Google Maps volume:</strong> tap your profile picture, then Settings, Navigation and Guidance volume. <a href=\"https://support.google.com/maps/answer/3273406?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">Choose Softer, Normal or Louder</a>.</li><li><strong>Poor signal?</strong> <a href=\"https://support.google.com/maps/answer/6291838?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">Download the area for offline use</a>. The whole route must be inside the area you save, and you won't get live traffic.</li></ol><p>Before each trip:</p><ol class=\"checklist\"><li>Full postcode entered, and the town name checked</li><li>Route looked over for tolls and <a href=\"/education/topics/driving/clean-air-zone-check-before-driving/\">charging zones</a></li><li>Bluetooth, music and charger sorted</li><li>One place chosen where you could stop and change the route</li></ol><h2>What if I need to change the route?</h2><p><strong>You miss a turning.</strong> Keep going. The app will find another way. Never swerve or brake suddenly for it, and never stop on a motorway hard shoulder to look at a map. Our <a href=\"/education/topics/driving/first-motorway-drive-checklist/\">first motorway drive checklist</a> shows how to plan for exits.</p><p><strong>You have a passenger.</strong> Let them do it, as long as they don't distract you or block your view.</p><p><strong>You're alone.</strong> Use a voice command if it's quick and the road is calm. Otherwise, park somewhere safe and legal first. A red light isn't parked.</p><p><strong>The phone falls.</strong> Leave it there until you've parked.</p><h2>Example: the address changes halfway</h2><p>Example (fictional): Rosa has three deliveries. At 2:10pm, stopped at a red light, her phone buzzes with a new address. She leaves it. Four minutes later she turns into a supermarket car park, parks in a bay, updates the map and texts the customer. The stop takes three minutes, so she's about seven minutes behind the buzz, with no points on her licence.</p><p>If people expect quick replies from you, send this before you set off:</p><blockquote><p>I'm driving now and won't see messages until I've parked. If the address or time changes, text me and I'll reply at my next stop.</p></blockquote><p>Employers should know that in Northern Ireland they can be prosecuted for asking staff to make or take calls while driving.</p>",
+      "faqs": [
+        {
+          "q": "Can I touch my phone while it's in a holder?",
+          "a": "The handheld ban is about holding it. But you must stay in full control, and you can be prosecuted if you're distracted. Set everything up first and use your voice."
+        },
+        {
+          "q": "Can I change the music on my phone at traffic lights?",
+          "a": "Not if you hold it. Waiting at lights still counts as driving. Use the car's controls, or leave it."
+        },
+        {
+          "q": "Can I use my phone when I'm pulled over with the engine running?",
+          "a": "You need to be safely parked. Pull into a legal space, put the handbrake on and switch off. That way there's no argument about it."
+        },
+        {
+          "q": "Can I use my phone if I break down on the motorway?",
+          "a": "Yes, once you're out of danger and no longer driving. Follow the steps in what to do if you break down.",
+          "a_html": "Yes, once you're out of danger and no longer driving. Follow the steps in <a href=\"/education/topics/driving/motorway-breakdown-what-to-do/\">what to do if you break down</a>."
+        },
+        {
+          "q": "Does a smartwatch count?",
+          "a": "Don't risk it. In England, Scotland and Wales the law covers any device that sends or receives data if you hold and use it. Reading messages on your wrist can also mean you're not in proper control."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/passed-driving-test-first-week-checklist/",
+          "label": "Passed your driving test? What to do next"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "First time driving on a motorway: a practical checklist"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "Clean Air Zones and ULEZ: when to pay"
+        },
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "Broken down on the motorway? What to do, step by step"
+        }
+      ]
+    },
+    "zh": {
+      "title": "揸車可唔可以用手機導航？英國法例同設定",
+      "description": "手機放喺支架、唔拎上手就可以。紅燈、塞車、Drive-through 付款又點計？附 iPhone 同 Android 設定，避開 £200 罰款同 6 分。",
+      "h1": "揸車可唔可以用手機導航？英國法例同設定",
+      "lead": "可以。手機放喺支架、唔遮住視線，而且全程唔拎上手，就可以用嚟導航。開車前先設定好路線。就算停紅燈，一拎起部電話用，都可能罰 £200 同扣 6 分。啱啱考到牌嘅話，仲可能連車牌都冇埋。",
+      "body_html": "<h2>英國法例點講手機同導航？</h2><p>喺<a href=\"https://www.gov.uk/using-mobile-phones-when-driving-the-law\">英格蘭、蘇格蘭同威爾斯</a>，揸車時手持使用手機、導航機、平板，或者任何可以收發數據嘅裝置，都係犯法。離線或者飛行模式都一樣。</p><table><thead><tr><th>情況</th><th>英格蘭、蘇格蘭同威爾斯得唔得？</th></tr></thead><tbody><tr><td>手機放支架，跟語音導航</td><td>得，但要完全控制到架車</td></tr><tr><td>停紅燈時拎起睇地圖</td><td>唔得</td></tr><tr><td>塞車時拎起轉歌</td><td>唔得</td></tr><tr><td>停燈時引擎自動熄咗（stop-start），拎起嚟用</td><td>唔得</td></tr><tr><td>陪人學車時拎起嚟用</td><td>唔得</td></tr><tr><td>安全泊好車之後拎起</td><td>得</td></tr><tr><td>停車唔安全或者唔可行，要打 999 或 112</td><td>得</td></tr><tr><td>喺 drive-through 停定車用手機付款</td><td>得</td></tr></tbody></table><p>罰則係 £200 同 6 分。就算冇掂過手機，如果睇唔清楚前面條路，或者控制唔到架車，都可以扣 3 分。考到牌未夠兩年，扣 6 分就會冇咗個車牌。新牌規定睇<a href=\"/education/zh/topics/driving/passed-driving-test-first-week-checklist/\">考到牌後第一星期清單</a>。</p><h2>北愛爾蘭有冇唔同？</h2><p>暫時有少少。<a href=\"https://www.nidirect.gov.uk/articles/using-your-mobile-phone-while-driving\">嗰邊一樣禁止手持手機</a>，紅燈、塞車同陪人學車都包括。罰則亦一樣：£200 同 6 分。</p><p>唔同嘅係用手機付款。nidirect 冇將 drive-through 付款列做例外。2026 年 11 月，北愛基建部<a href=\"https://www.infrastructure-ni.gov.uk/news/minister-kimmins-bring-forward-legislation-strengthen-law-using-handheld-mobile-phones-while-driving\">話會修改法例</a>，禁止所有手持使用，同時容許喺指定情況下用手機付款。我哋喺 2026 年 12 月底寫呢篇嗰陣，仲係計劃，未係法例。未改之前，去到窗口用實體卡啦。</p><h2>手機支架放邊好？</h2><p>泊定車，坐喺平時揸車嘅位置，再睇：</p><ol class=\"checklist\"><li>成條路、所有鏡同錶板都睇到</li><li>望一望就見到個芒，唔使擰低頭望大髀</li><li>支架冇擋住安全氣袋</li><li>條線唔會纏住波棍、軚盤或者腳踏</li><li>撳落去部電話唔會震</li></ol><p>通常放擋風玻璃低位或者錶板上就得。點放都唔啱，就用車嘅屏幕，或者收埋手機淨係聽語音。</p><h2>開車前點設定手機？</h2><p>喺屋企搞一次，大約五分鐘。</p><ol><li><strong>iPhone：</strong> 開 Settings（設定），撳 Focus（專注模式），再撳 Driving（駕駛）。搵唔到就撳加號加入。喺 Turn On Automatically 下面，<a href=\"https://support.apple.com/en-gb/guide/iphone/iphae754533b/ios\">撳 While Driving 揀幾時啟動</a>。Auto-Reply 可以自動話人知你揸緊車。</li><li><strong>Android：</strong> 開 Settings，撳 Modes（模式），再撳 Driving，<a href=\"https://support.google.com/android/answer/9069335?hl=en-GB\">設定揸車時自動開</a>。唔同手機選單會唔同，舊版本亦可能唔一樣。</li><li><strong>Google Maps 音量：</strong> 撳個人頭像，再撳 Settings、Navigation、Guidance volume，<a href=\"https://support.google.com/maps/answer/3273406?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">揀 Softer、Normal 或者 Louder</a>。</li><li><strong>收得唔好？</strong> <a href=\"https://support.google.com/maps/answer/6291838?hl=en-GB&amp;co=GENIE.Platform%3DAndroid\">先下載離線地圖</a>。成條路線都要喺下載範圍之內，而且唔會有即時路況。</li></ol><p>每次出車前：</p><ol class=\"checklist\"><li>輸入完整 postcode，再核對地方名</li><li>睇下條路有冇過路費同<a href=\"/education/zh/topics/driving/clean-air-zone-check-before-driving/\">收費區</a></li><li>藍牙、音樂同充電搞掂</li><li>揀定一個可以停低改路線嘅地方</li></ol><h2>中途要改路線點算？</h2><p><strong>行錯咗出口。</strong> 繼續行，個 app 會再搵路。唔好為咗佢急扭軚或者急煞，更加唔好停喺高速公路路肩（hard shoulder）睇地圖。點樣預備出口，可以睇<a href=\"/education/zh/topics/driving/first-motorway-drive-checklist/\">第一次揸高速公路清單</a>。</p><p><strong>車上有乘客。</strong> 等佢幫你改，但唔好令你分心，亦唔好遮住視線。</p><p><strong>得你一個。</strong> 路況平穩，可以快快用語音指令。唔得就先搵個安全合法嘅地方泊低。停紅燈唔算泊車。</p><p><strong>部電話跌咗。</strong> 由得佢，泊好車先執。</p><h2>例子：送到一半改地址</h2><p>例子（虛構）：Rosa 要送三個地方。2:10pm 停紅燈時，手機震，原來客人改地址。佢冇理。四分鐘後轉入超市停車場，泊好車位，更新地圖再覆客人，用咗三分鐘。即係收到訊息後大約七分鐘搞掂，車牌一分都冇扣。</p><p>如果成日有人等你覆，出發前可以傳呢個訊息，意思係你揸緊車，泊低先睇到，有改動就留言：</p><blockquote><p>I'm driving now and won't see messages until I've parked. If the address or time changes, text me and I'll reply at my next stop.</p></blockquote><p>僱主要留意，喺北愛爾蘭，叫員工揸車時打電話或者聽電話，公司可以畀人檢控。</p>",
+      "faqs": [
+        {
+          "q": "手機放咗喺支架，可唔可以掂？",
+          "a": "手持禁令講嘅係拎住部機。不過你一定要完全控制到架車，分心一樣可以畀人告。最好預先設定，再用語音。"
+        },
+        {
+          "q": "停紅燈可唔可以用手機轉歌？",
+          "a": "拎上手就唔得，等燈都當揸緊車。用車上面嘅掣，或者由得佢。"
+        },
+        {
+          "q": "停埋一邊但未熄匙，用唔用得手機？",
+          "a": "要安全泊好車先得。泊入合法車位，拉手掣，熄匙，就冇拗撬。"
+        },
+        {
+          "q": "喺高速公路死火可唔可以用手機？",
+          "a": "可以，但要離開咗危險位置，亦唔係揸緊車。跟高速公路死火嘅步驟做。",
+          "a_html": "可以，但要離開咗危險位置，亦唔係揸緊車。跟<a href=\"/education/zh/topics/driving/motorway-breakdown-what-to-do/\">高速公路死火嘅步驟</a>做。"
+        },
+        {
+          "q": "智能手錶計唔計？",
+          "a": "唔好博。喺英格蘭、蘇格蘭同威爾斯，法例包括任何可以收發數據、而你拎住嚟用嘅裝置。望手錶睇訊息，亦可能當你冇好好控制架車。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/passed-driving-test-first-week-checklist/",
+          "label": "考到車牌之後做咩？第一星期清單"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "第一次揸高速公路：路線、入線同出口實用清單"
+        },
+        {
+          "path": "topics/driving/clean-air-zone-check-before-driving/",
+          "label": "入城揸車要交錢？CAZ、ULEZ 付款限期"
+        },
+        {
+          "path": "topics/driving/motorway-breakdown-what-to-do/",
+          "label": "高速公路死火點算？先保命再叫拖車"
+        }
+      ]
+    }
+  }
+}

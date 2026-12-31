@@ -1,0 +1,220 @@
+{
+  "id": "uk-nhs-prescription-cost-help",
+  "category": "settling-in-the-uk",
+  "slug": "uk-nhs-prescription-cost-help",
+  "intent": "NHS prescription charges: free or cheaper?",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "Paying £9.90 an item in England? Check if yours should be free, see when a prepayment certificate beats paying each time, and which form gets a refund.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "uk-nhs-prescription-cost-s1",
+      "title": "Help with NHS prescription costs",
+      "url": "https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs",
+      "authority": "NHSBSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s2",
+      "title": "Prescription charges and exemptions",
+      "url": "https://www.nhsinform.scot/care-support-and-rights/nhs-services/pharmacy/prescription-charges-and-exemptions/",
+      "authority": "NHS inform",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s3",
+      "title": "Free prescriptions",
+      "url": "https://www.gov.wales/free-prescriptions",
+      "authority": "Welsh Government",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s4",
+      "title": "Help with health costs",
+      "url": "https://www.nidirect.gov.uk/articles/help-health-costs",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s5",
+      "title": "Free NHS prescriptions",
+      "url": "https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/free-nhs-prescriptions",
+      "authority": "NHSBSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s6",
+      "title": "Maternity exemption certificates",
+      "url": "https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/maternity-exemption-certificates",
+      "authority": "NHSBSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s7",
+      "title": "Medical exemption certificates",
+      "url": "https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/medical-exemption-certificates",
+      "authority": "NHSBSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s8",
+      "title": "Help with health costs for people getting Universal Credit",
+      "url": "https://www.nhs.uk/nhs-services/help-with-health-costs/help-with-health-costs-for-people-getting-universal-credit/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s9",
+      "title": "What is an HC2 and HC3 certificate?",
+      "url": "https://faq.nhsbsa.nhs.uk/knowledgebase/article/KA-04096",
+      "authority": "NHSBSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s10",
+      "title": "When you need to pay towards NHS care",
+      "url": "https://www.nhs.uk/nhs-services/help-with-health-costs/when-you-need-to-pay-towards-nhs-care/",
+      "authority": "NHS",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s11",
+      "title": "NHS Prescription Prepayment Certificate (PPC)",
+      "url": "https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-prescription-prepayment-certificate-ppc",
+      "authority": "NHSBSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s12",
+      "title": "NHS Hormone Replacement Therapy Prescription Prepayment Certificate (HRT PPC)",
+      "url": "https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-hormone-replacement-therapy-prescription-prepayment-certificate-hrt-ppc",
+      "authority": "NHSBSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "uk-nhs-prescription-cost-s13",
+      "title": "Terms and conditions for buying an NHS Prescription Prepayment Certificate (PPC)",
+      "url": "https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-prescription-prepayment-certificate-ppc/terms-and-conditions",
+      "authority": "NHSBSA",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "NHS prescription charges: free or cheaper?",
+      "description": "Paying £9.90 an item in England? Check if yours should be free, see when a prepayment certificate beats paying each time, and which form gets a refund.",
+      "h1": "NHS prescription charges: free or cheaper?",
+      "lead": "NHS prescriptions are free in Scotland, Wales and Northern Ireland. In England you pay £9.90 an item (December 2026 price) unless you're exempt, for example because of your age, pregnancy, certain conditions or low income. If you do pay, a prepayment certificate saves money from four items in three months, or 12 in a year.",
+      "body_html": "<h2>Do I have to pay for prescriptions?</h2><p>It depends on where you are in the UK.</p><table><thead><tr><th>Where you collect</th><th>What you pay</th></tr></thead><tbody><tr><td>England</td><td><a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs\">£9.90 for each item</a> unless you're exempt</td></tr><tr><td>Scotland</td><td>Free, but <a href=\"https://www.nhsinform.scot/care-support-and-rights/nhs-services/pharmacy/prescription-charges-and-exemptions/\">a prescription form from England costs £9.90 an item</a> unless you're exempt in England</td></tr><tr><td>Wales</td><td><a href=\"https://www.gov.wales/free-prescriptions\">Free if your GP is in Wales</a>. If you live in Wales but your GP is in England, show your entitlement card</td></tr><tr><td>Northern Ireland</td><td><a href=\"https://www.nidirect.gov.uk/articles/help-health-costs\">Free for everything dispensed there</a></td></tr></tbody></table><p>In England the charge is per item, not per prescription. Three medicines on one prescription cost 3 × £9.90 = £29.70.</p><p>The rest of this guide is about England.</p><h2>Who gets free prescriptions in England?</h2><p>You don't pay if you're <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/free-nhs-prescriptions\">under 16, aged 16 to 18 in full-time education, or 60 or over</a>. Contraceptives are always free. You may also qualify in one of these ways:</p><table><thead><tr><th>Your situation</th><th>What you need</th></tr></thead><tbody><tr><td>Pregnant, or had a baby in the last 12 months</td><td>A <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/maternity-exemption-certificates\">maternity exemption certificate</a>. Ask your midwife, doctor or health visitor</td></tr><tr><td>Conditions such as diabetes treated with medicine, epilepsy needing regular medicine, an underactive thyroid needing hormone replacement, or cancer treatment</td><td>A <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/medical-exemption-certificates\">medical exemption certificate</a>. Ask your GP for the form</td></tr><tr><td>Universal Credit</td><td>Take-home pay of <a href=\"https://www.nhs.uk/nhs-services/help-with-health-costs/help-with-health-costs-for-people-getting-universal-credit/\">£435 or less in your last assessment period</a>, or £935 or less if your claim includes a child or limited capability for work</td></tr><tr><td>Pension Credit</td><td>You or your partner get the Guarantee Credit part</td></tr><tr><td>Low income without those benefits</td><td>An <a href=\"https://faq.nhsbsa.nhs.uk/knowledgebase/article/KA-04096\">HC2 certificate</a> from the NHS Low Income Scheme</td></tr></tbody></table><p>Two easy mistakes: many long-term conditions aren't on the medical list (asthma, for example), and an HC3 certificate doesn't cover prescriptions, only HC2 does.</p><p>With pregnancy and medical conditions, it's the certificate that makes your prescriptions free, not the condition itself. If you tick the wrong box, you may have to pay the charge plus <a href=\"https://www.nhs.uk/nhs-services/help-with-health-costs/when-you-need-to-pay-towards-nhs-care/\">a penalty of up to £100</a>.</p><h2>Is a prepayment certificate worth it?</h2><p>A <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-prescription-prepayment-certificate-ppc\">prescription prepayment certificate (PPC)</a> covers all your NHS prescriptions for a set price. It costs £32.05 for three months or £114.50 for 12 months at December 2026 prices.</p><table><thead><tr><th>Items you'd pay for</th><th>Paying each time</th><th>PPC</th><th>Cheaper option</th></tr></thead><tbody><tr><td>3 in 3 months</td><td>£29.70</td><td>£32.05</td><td>Pay each time, by £2.35</td></tr><tr><td>4 in 3 months</td><td>£39.60</td><td>£32.05</td><td>PPC, by £7.55</td></tr><tr><td>11 in 12 months</td><td>£108.90</td><td>£114.50</td><td>Pay each time, by £5.60</td></tr><tr><td>12 in 12 months</td><td>£118.80</td><td>£114.50</td><td>PPC, by £4.30</td></tr><tr><td>24 in 12 months</td><td>£237.60</td><td>£114.50</td><td>PPC, by £123.10</td></tr></tbody></table><p>Four three-month certificates would cost £128.20, so if you'll need one all year, the 12-month one saves you £13.70. You can spread it over 10 monthly Direct Debits.</p><p>Only take hormone replacement therapy (HRT)? A separate <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-hormone-replacement-therapy-prescription-prepayment-certificate-hrt-ppc\">HRT certificate is £19.80 for 12 months</a>. It pays off from the third item, but it doesn't cover every HRT medicine, so check the list first.</p><h2>How do I buy a PPC?</h2><ol><li>Use the NHS eligibility checker on the <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/free-nhs-prescriptions\">free prescriptions page</a> first. Don't pay if you're exempt.</li><li>Count the items you expect to pay for. Your pharmacist can tell you how many charges are on your repeat prescription.</li><li>Buy it from the <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-prescription-prepayment-certificate-ppc\">official PPC page</a>, by phone on 0300 330 1341, or at some pharmacies.</li><li>Pick your start date. It can be <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-prescription-prepayment-certificate-ppc/terms-and-conditions\">up to one month before or after the day you buy</a>.</li><li>Put the end date in your calendar. A certificate you paid for in full won't renew itself. A Direct Debit one normally will.</li></ol><p>You must live in England to buy one, and it only covers you, not your family.</p><h2>How do I get a refund on a prescription?</h2><p>Ask for an FP57 form when you pay. That's the refund receipt, and <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs\">you can't get one later</a>. A card receipt won't do. You could say:</p><blockquote><p>I'm waiting to hear if I'm exempt. Can I have an FP57 refund form, please?</p></blockquote><p>You then have three months from the day you paid to take the FP57 and your proof to any community pharmacy.</p><p>This also works with a PPC. Example (fictional): Mei pays £29.70 for three items on 8 February 2027 and asks for an FP57. On 20 February she realises she'll need medicine all year. She buys a 12-month PPC and starts it on 8 February, so she can claim the £29.70 back.</p>",
+      "faqs": [
+        {
+          "q": "Can I get free prescriptions if I'm on Universal Credit?",
+          "a": "Not automatically. It depends on your take-home pay in your last assessment period. For a couple, the limit applies to both your wages together."
+        },
+        {
+          "q": "Can my partner use my PPC?",
+          "a": "No. Each certificate covers one named person. Work out each person's items separately."
+        },
+        {
+          "q": "Does a PPC cover dental treatment?",
+          "a": "No. It covers medicine prescribed on an NHS prescription, including one from an NHS dentist, but not the treatment. Here's what NHS dental care costs in England. Eye care has its own rules, so check who gets free NHS eye tests.",
+          "a_html": "No. It covers medicine prescribed on an NHS prescription, including one from an NHS dentist, but not the treatment. Here's <a href=\"/education/topics/settling-in-the-uk/find-nhs-dentist-england/\">what NHS dental care costs in England</a>. Eye care has its own rules, so check <a href=\"/education/topics/settling-in-the-uk/nhs-eye-tests-glasses-eligibility-uk/\">who gets free NHS eye tests</a>."
+        },
+        {
+          "q": "What if I become exempt after buying a PPC?",
+          "a": "You may get some or all of your money back. Apply within three months of becoming entitled to free prescriptions."
+        },
+        {
+          "q": "I can't afford all my medicines today. What should I do?",
+          "a": "Tell the pharmacist before you leave anything behind. Ask what you need most urgently and what help there is with the cost. Don't stop or skip a medicine to save money without asking. If you don't have a GP yet, you can register for free in England.",
+          "a_html": "Tell the pharmacist before you leave anything behind. Ask what you need most urgently and what help there is with the cost. Don't stop or skip a medicine to save money without asking. If you don't have a GP yet, you can <a href=\"/education/topics/settling-in-the-uk/register-with-a-gp-in-england/\">register for free in England</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/register-with-a-gp-in-england/",
+          "label": "How to register with a GP in England"
+        },
+        {
+          "path": "topics/settling-in-the-uk/find-nhs-dentist-england/",
+          "label": "Find an NHS dentist in England: costs & tips"
+        },
+        {
+          "path": "topics/settling-in-the-uk/nhs-eye-tests-glasses-eligibility-uk/",
+          "label": "Free NHS eye test and glasses: who qualifies?"
+        },
+        {
+          "path": "topics/driving/driving-prescription-otc-medicines-uk/",
+          "label": "Can I drive after taking medicine? UK rules"
+        }
+      ]
+    },
+    "zh": {
+      "title": "英國處方藥費：點樣免費或者慳錢？",
+      "description": "英格蘭 NHS 處方藥每項 £9.90。睇清邊個免費、預繳證書 PPC 幾多項先抵買、付款時要攞邊張表先退到錢，仲有跨區攞藥嘅收費。",
+      "h1": "英國處方藥費：點樣免費或者慳錢？",
+      "lead": "NHS 處方藥喺蘇格蘭、威爾斯同北愛爾蘭免費。英格蘭每項收 £9.90（2026 年 12 月價錢），但按年齡、懷孕、指定病症或者低收入可以免費。如果要畀錢，三個月有四項，或者一年有 12 項，買預繳證書就開始抵。",
+      "body_html": "<h2>我使唔使畀處方藥費？</h2><p>要睇你喺英國邊度攞藥。</p><table><thead><tr><th>喺邊度攞藥</th><th>收幾多</th></tr></thead><tbody><tr><td>英格蘭</td><td>除非獲豁免，否則<a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs\">每項 £9.90</a></td></tr><tr><td>蘇格蘭</td><td>免費，但<a href=\"https://www.nhsinform.scot/care-support-and-rights/nhs-services/pharmacy/prescription-charges-and-exemptions/\">英格蘭開嘅處方每項收 £9.90</a>，除非你喺英格蘭已經獲豁免</td></tr><tr><td>威爾斯</td><td><a href=\"https://www.gov.wales/free-prescriptions\">GP 喺威爾斯就免費</a>。住威爾斯但 GP 喺英格蘭，就要出示 entitlement card（資格卡）</td></tr><tr><td>北愛爾蘭</td><td><a href=\"https://www.nidirect.gov.uk/articles/help-health-costs\">喺當地配嘅處方藥全部免費</a></td></tr></tbody></table><p>英格蘭係逐項收，唔係逐張處方收。一張處方有三隻藥，就係 3 × £9.90 = £29.70。</p><p>下面講嘅都係英格蘭規定。</p><h2>英格蘭邊個可以免費？</h2><p><a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/free-nhs-prescriptions\">未滿 16 歲、16 至 18 歲而全日制讀書，或者 60 歲或以上</a>，都唔使畀錢。避孕藥物一律免費。以下情況亦可能合資格：</p><table><thead><tr><th>你嘅情況</th><th>需要咩</th></tr></thead><tbody><tr><td>懷孕，或者過去 12 個月生過 BB</td><td><a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/maternity-exemption-certificates\">Maternity exemption certificate</a>（懷孕豁免證書），搵助產士、醫生或者 health visitor 辦</td></tr><tr><td>指定病症，例如要用藥嘅糖尿病、要長期食藥嘅腦癇、要補充荷爾蒙嘅甲狀腺功能減退，或者癌症治療</td><td><a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/medical-exemption-certificates\">Medical exemption certificate</a>（醫療豁免證書），問 GP 攞表</td></tr><tr><td>攞 Universal Credit</td><td><a href=\"https://www.nhs.uk/nhs-services/help-with-health-costs/help-with-health-costs-for-people-getting-universal-credit/\">上個評估期實收人工 £435 或以下</a>；如果申領包括小朋友，或者工作能力受限，就係 £935 或以下</td></tr><tr><td>攞 Pension Credit</td><td>你或者伴侶攞緊 Guarantee Credit 嗰部分</td></tr><tr><td>收入低，但冇攞以上福利</td><td>NHS Low Income Scheme 發出嘅 <a href=\"https://faq.nhsbsa.nhs.uk/knowledgebase/article/KA-04096\">HC2 證書</a></td></tr></tbody></table><p>有兩樣好易搞錯：好多長期病（例如哮喘）唔喺醫療豁免名單；另外 HC3 證書唔包處方藥，HC2 先包。</p><p>懷孕同指定病症，係張證書令你免費，唔係個情況本身。剔錯格嘅話，可能要補返藥費，再加<a href=\"https://www.nhs.uk/nhs-services/help-with-health-costs/when-you-need-to-pay-towards-nhs-care/\">最多 £100 罰款</a>。</p><h2>預繳證書 PPC 抵唔抵買？</h2><p><a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-prescription-prepayment-certificate-ppc\">Prescription prepayment certificate（PPC，處方預繳證書）</a>係畀一個固定價，包晒你所有 NHS 處方。2026 年 12 月價錢係三個月 £32.05，12 個月 £114.50。</p><table><thead><tr><th>要畀錢嘅項數</th><th>逐次畀</th><th>PPC</th><th>邊樣平</th></tr></thead><tbody><tr><td>3 個月 3 項</td><td>£29.70</td><td>£32.05</td><td>逐次畀，平 £2.35</td></tr><tr><td>3 個月 4 項</td><td>£39.60</td><td>£32.05</td><td>PPC，平 £7.55</td></tr><tr><td>12 個月 11 項</td><td>£108.90</td><td>£114.50</td><td>逐次畀，平 £5.60</td></tr><tr><td>12 個月 12 項</td><td>£118.80</td><td>£114.50</td><td>PPC，平 £4.30</td></tr><tr><td>12 個月 24 項</td><td>£237.60</td><td>£114.50</td><td>PPC，平 £123.10</td></tr></tbody></table><p>買四張三個月證書要 £128.20，所以全年都要用嘅話，12 個月嗰張平 £13.70。可以用 Direct Debit 分 10 個月畀。</p><p>只係食荷爾蒙補充治療（HRT）藥？另外有 <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-hormone-replacement-therapy-prescription-prepayment-certificate-hrt-ppc\">HRT 專用證書，12 個月 £19.80</a>，由第三項開始抵。不過唔係每隻 HRT 藥都包，買之前要查名單。</p><h2>點樣買 PPC？</h2><ol><li>先用<a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/free-nhs-prescriptions\">免費處方頁</a>上面嘅 NHS 資格查詢工具，本身免費就唔好買。</li><li>數吓預計要畀錢嘅項數。藥劑師可以話你知，你嘅重複處方會收幾多項錢。</li><li>喺 <a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-prescription-prepayment-certificate-ppc\">PPC 官方頁</a>買，或者打 0300 330 1341，有啲藥房都有得買。</li><li>揀開始日期，可以係<a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs/nhs-prescription-prepayment-certificate-ppc/terms-and-conditions\">購買日前後一個月之內</a>。</li><li>將到期日記入日曆。一次過畀清嘅證書唔會自動續，用 Direct Debit 嘅通常會。</li></ol><p>住喺英格蘭先買得，而且只包你自己，唔包家人。</p><h2>處方藥費點樣退錢？</h2><p>畀錢嗰陣就要問藥房攞 FP57。呢張係退款收據，<a href=\"https://www.nhsbsa.nhs.uk/help-nhs-prescription-costs\">之後補唔到</a>，碌卡單代替唔到。可以咁講，意思係你等緊豁免結果，想要張退款表：</p><blockquote><p>I'm waiting to hear if I'm exempt. Can I have an FP57 refund form, please?</p></blockquote><p>之後由畀錢當日起計三個月內，帶 FP57 同證明去任何一間社區藥房退錢。</p><p>PPC 都用到呢招。例子（虛構）：Mei 喺 2027 年 2 月 8 日攞三項藥，畀咗 £29.70，同時攞咗 FP57。2 月 20 日發現全年都要食藥，於是買 12 個月 PPC，開始日期揀 2 月 8 日，就可以攞返嗰 £29.70。</p>",
+      "faqs": [
+        {
+          "q": "攞 Universal Credit 係咪一定免費？",
+          "a": "唔係，要睇上個評估期實收幾多人工。如果係伴侶一齊申領，就用兩個人嘅人工加埋計。"
+        },
+        {
+          "q": "伴侶可唔可以用我張 PPC？",
+          "a": "唔可以。一張證書只包一個人，每人要分開計自己有幾多項。"
+        },
+        {
+          "q": "PPC 包唔包睇牙？",
+          "a": "唔包治療。佢只包 NHS 處方開嘅藥，NHS 牙醫開嘅處方都包。治療收費可以睇英格蘭 NHS 牙醫費用。眼科有另一套規定，可以查邊個有免費 NHS 驗眼。",
+          "a_html": "唔包治療。佢只包 NHS 處方開嘅藥，NHS 牙醫開嘅處方都包。治療收費可以睇<a href=\"/education/zh/topics/settling-in-the-uk/find-nhs-dentist-england/\">英格蘭 NHS 牙醫費用</a>。眼科有另一套規定，可以查<a href=\"/education/zh/topics/settling-in-the-uk/nhs-eye-tests-glasses-eligibility-uk/\">邊個有免費 NHS 驗眼</a>。"
+        },
+        {
+          "q": "買咗 PPC 之後先變成免費，可唔可以退錢？",
+          "a": "可能退到部分或者全部。要喺合資格免費攞藥之後三個月內申請。"
+        },
+        {
+          "q": "今日唔夠錢買晒啲藥點算？",
+          "a": "未走之前同藥劑師講，問清楚邊隻最急，同埋藥費有咩幫助。唔好為咗慳錢自己停藥或者食漏。如果未有 GP，喺英格蘭可以免費登記。",
+          "a_html": "未走之前同藥劑師講，問清楚邊隻最急，同埋藥費有咩幫助。唔好為咗慳錢自己停藥或者食漏。如果未有 GP，喺英格蘭可以<a href=\"/education/zh/topics/settling-in-the-uk/register-with-a-gp-in-england/\">免費登記</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/register-with-a-gp-in-england/",
+          "label": "喺英格蘭點樣登記 GP 家庭醫生"
+        },
+        {
+          "path": "topics/settling-in-the-uk/find-nhs-dentist-england/",
+          "label": "英格蘭 NHS 牙醫點搵？收費及預約攻略"
+        },
+        {
+          "path": "topics/settling-in-the-uk/nhs-eye-tests-glasses-eligibility-uk/",
+          "label": "免費 NHS 驗眼同眼鏡資助：邊個有資格？"
+        },
+        {
+          "path": "topics/driving/driving-prescription-otc-medicines-uk/",
+          "label": "食咗藥可唔可以揸車？英國規定一次睇清"
+        }
+      ]
+    }
+  }
+}

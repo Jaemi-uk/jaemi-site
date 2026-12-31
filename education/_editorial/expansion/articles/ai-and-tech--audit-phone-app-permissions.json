@@ -1,0 +1,164 @@
+{
+  "id": "audit-phone-app-permissions",
+  "category": "ai-and-tech",
+  "slug": "audit-phone-app-permissions",
+  "intent": "How to check app permissions on iPhone and Android",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "See which apps can use your camera, microphone, location and contacts, switch off what they don't need, and test that everything still works.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "audit-phone-app-permissi-s1",
+      "title": "Control access to hardware features on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph168c4bbd5/ios",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "audit-phone-app-permissi-s2",
+      "title": "Control the location information you share on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph3dd5f9be/ios",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "audit-phone-app-permissi-s3",
+      "title": "Control access to your contacts on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph9536aa9a5/27/ios/27",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "audit-phone-app-permissi-s4",
+      "title": "Control access to information in apps on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph251e92810/ios",
+      "authority": "Apple Support",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "audit-phone-app-permissi-s5",
+      "title": "Change app permissions on your Android phone",
+      "url": "https://support.google.com/android/answer/9431959?hl=en-GB",
+      "authority": "Android Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to check app permissions on iPhone and Android",
+      "description": "See which apps can use your camera, microphone, location and contacts, switch off what they don't need, and test that everything still works.",
+      "h1": "How to check app permissions on iPhone and Android",
+      "lead": "On an iPhone, open Settings, then Privacy & Security, and tap Camera, Microphone, Contacts or Location Services to see which apps have asked for access. On Android, open Settings, then Apps, choose an app and tap Permissions. Switch off anything the app doesn't need for the job you use it for, then test it.",
+      "body_html": "<h2>Which app permissions should I turn off?</h2><p>Ask one question: what do I use this app for? If the permission doesn't help with that, turn it off. You can always turn it back on.</p><table><thead><tr><th>Permission</th><th>Good reason to allow it</th><th>Try this first</th></tr></thead><tbody><tr><td>Camera</td><td>Video calls, scanning a receipt</td><td>Allow it only while you use the app</td></tr><tr><td>Microphone</td><td>Calls and voice notes</td><td>Allow it only while you use the app</td></tr><tr><td>Location</td><td>Live directions</td><td>Type your town or postcode instead</td></tr><tr><td>Photos</td><td>Sharing a picture</td><td>Share a few chosen photos if the app lets you</td></tr><tr><td>Contacts</td><td>Finding friends in a chat app</td><td>Type the name or number yourself</td></tr><tr><td>Nearby devices or Bluetooth</td><td>Headphones, a watch, a printer</td><td>Allow it only for apps that go with a device</td></tr></tbody></table><p>A puzzle game that wants your contacts is an easy no. A map app that wants your location is an easy yes.</p><h2>How to check app permissions on an iPhone</h2><ol><li>Open Settings and tap Privacy &amp; Security.</li><li>Tap a feature such as Camera, Microphone or Bluetooth. You'll see <a href=\"https://support.apple.com/en-gb/guide/iphone/iph168c4bbd5/ios\">every app that has asked for it</a>, with a switch for each one.</li><li>Go back and tap Location Services, then tap an app to change its access.</li><li>If the app only needs your rough area, such as a weather app, <a href=\"https://support.apple.com/en-gb/guide/iphone/iph3dd5f9be/ios\">turn off Precise Location</a>.</li><li>Go back and tap Contacts, then an app. You can pick <a href=\"https://support.apple.com/en-gb/guide/iphone/iph9536aa9a5/27/ios/27\">Limited Access and choose individual people</a> instead of sharing the whole list.</li></ol><p>Leave the main Location Services switch on. Turning it off stops many iPhone features working, so change apps one by one.</p><p>Want to see what apps have been doing? In Privacy &amp; Security, tap <a href=\"https://support.apple.com/en-gb/guide/iphone/iph251e92810/ios\">App Privacy Report</a>. It shows how apps use the permissions you gave them.</p><h2>How to check app permissions on Android</h2><ol><li>Open Settings and tap Apps. If your app isn't listed, tap See all apps.</li><li>Choose the app, then tap Permissions.</li><li>Tap a permission and <a href=\"https://support.google.com/android/answer/9431959?hl=en-GB\">choose a setting</a>.</li></ol><p>To compare every app at once, go to Settings, Security and privacy, Privacy, then Permission manager. Phone makers move these menus around, so search Settings for \"permission manager\" if yours looks different.</p><table><thead><tr><th>Android choice</th><th>What it means</th></tr></thead><tbody><tr><td>All the time</td><td>Location only. The app can check even when you're not using it</td></tr><tr><td>Allow only while using the app</td><td>Works when you're in the app</td></tr><tr><td>Ask every time</td><td>The app asks again each time you open it</td></tr><tr><td>Don't allow</td><td>No access at all</td></tr></tbody></table><p>Got apps you rarely open? In the app's settings, look for \"Pause app activity if unused\". Android can then remove their permissions for you.</p><h2>What do the green and orange dots on my iPhone mean?</h2><p>Green means an app is using the camera, with or without the microphone. Orange means <a href=\"https://support.apple.com/en-gb/guide/iphone/iph168c4bbd5/ios\">the microphone is on without the camera</a>. That's normal during a call.</p><p>If you weren't expecting a dot, open Control Centre. A message at the top tells you which app used the camera or microphone recently. Close that app and check its access.</p><h2>A 15-minute check for five apps</h2><ol class=\"checklist\"><li>Pick five apps you use every week, including a shop, a chat app and a map.</li><li>Write down the one main job each app does for you.</li><li>Turn off one or two permissions that don't help with that job.</li><li>Try the job: search for a shop by town, or make a short test call.</li><li>If something breaks, turn back on only the permission it needs.</li><li>Delete apps you no longer want, after checking for tickets, files or login codes inside them.</li></ol><p>Deleting an app doesn't always stop the payments, so <a href=\"/education/topics/ai-and-tech/audit-app-subscriptions-before-renewal/\">look for a subscription first</a>.</p><p><strong>Example (fictional):</strong> Sam's supermarket app has location, contacts and notifications. Sam only uses it for points and finding a branch.</p><table><thead><tr><th>App</th><th>Change</th><th>Test</th></tr></thead><tbody><tr><td>Supermarket</td><td>Location and contacts off</td><td>Typed the town, found the branch, points card still opens</td></tr><tr><td>Video calls</td><td>Camera and microphone kept</td><td>Test call worked</td></tr><tr><td>Maps</td><td>Location only while using</td><td>Directions worked</td></tr><tr><td>Puzzle game</td><td>Contacts off</td><td>Game still opens</td></tr></tbody></table><h2>What turning off a permission won't do</h2><p>It doesn't delete what the company already has. Your address, old uploads and order history stay in your account until you delete them there. It also doesn't cancel a subscription.</p><p>And nobody needs your passcode, a login code or remote access to your phone to \"check your permissions\". If someone asks, it's a <a href=\"/education/topics/ai-and-tech/spot-scams/\">scam</a>.</p>",
+      "faqs": [
+        {
+          "q": "Do I need a cleaner or privacy app to do this?",
+          "a": "No. The controls are already in your phone's settings, and they're free."
+        },
+        {
+          "q": "Will the app stop working if I deny a permission?",
+          "a": "Only the part that needs it. A chat app without the camera can still send messages, but it can't show your face on a video call."
+        },
+        {
+          "q": "Why has an app asked me for permission again?",
+          "a": "You may have chosen \"Ask every time\", or Android may have removed the permission because you hadn't used the app for a while. Say yes only if it makes sense for what you're doing right then."
+        },
+        {
+          "q": "If I turn off location, can the app still know where I am?",
+          "a": "It might. An address you typed, a delivery order or a post you tagged can all give it away. If you just want to tell a friend where to meet, send a fixed pin instead of your live location.",
+          "a_html": "It might. An address you typed, a delivery order or a post you tagged can all give it away. If you just want to tell a friend where to meet, <a href=\"/education/topics/ai-and-tech/google-maps-static-pin-location-sharing/\">send a fixed pin instead of your live location</a>."
+        },
+        {
+          "q": "Can I do this on my child's phone?",
+          "a": "Yes, and it's a good thing to do together. If you want limits on apps as well, see how to set screen time limits.",
+          "a_html": "Yes, and it's a good thing to do together. If you want limits on apps as well, see <a href=\"/education/topics/ai-and-tech/child-screen-time-family-device-plan/\">how to set screen time limits</a>."
+        },
+        {
+          "q": "Why can't I change a permission on my work phone?",
+          "a": "Your employer may manage it. Ask your IT team instead of trying to get round it."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/audit-app-subscriptions-before-renewal/",
+          "label": "How to cancel app subscriptions before they renew"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "Spot scam texts, emails and calls, including AI fakes"
+        },
+        {
+          "path": "topics/ai-and-tech/google-maps-static-pin-location-sharing/",
+          "label": "How to send a pin on Google Maps, not live location"
+        },
+        {
+          "path": "topics/ai-and-tech/child-screen-time-family-device-plan/",
+          "label": "How to set screen time limits on a child's phone"
+        }
+      ]
+    },
+    "zh": {
+      "title": "手機 App 權限點樣檢查？iPhone 同 Android 設定",
+      "description": "邊個 App 用緊你個鏡頭、咪同位置？跟住 iPhone 同 Android 設定逐個睇，熄咗唔需要嘅權限，再試返 App 仲用唔用到。",
+      "h1": "手機 App 權限點樣檢查？iPhone 同 Android 設定",
+      "lead": "iPhone 喺設定入「私隱與保安」，撳相機、咪高峰、聯絡人或者定位服務，就睇到邊啲 App 問過你攞權限。Android 喺設定入 Apps，揀個 App 再撳 Permissions（權限）。App 做嘢唔需要嘅權限就熄咗佢，再試返用唔用到。",
+      "body_html": "<h2>邊啲 App 權限應該熄？</h2><p>問自己一句：我用呢個 App 做乜？權限幫唔到手嘅，就熄。之後隨時開得返。</p><table><thead><tr><th>權限</th><th>合理原因</th><th>可以先試</th></tr></thead><tbody><tr><td>相機</td><td>視像通話、影收據</td><td>只限用緊 App 嗰陣先准</td></tr><tr><td>咪高峰</td><td>打電話、錄語音訊息</td><td>只限用緊 App 嗰陣先准</td></tr><tr><td>位置</td><td>即時導航</td><td>自己打地區名或者 postcode</td></tr><tr><td>相片</td><td>傳相畀人</td><td>App 畀揀嘅話，只分享揀咗嗰幾張</td></tr><tr><td>聯絡人</td><td>喺通訊 App 搵朋友</td><td>自己打名或者電話號碼</td></tr><tr><td>附近裝置或藍牙</td><td>耳機、手錶、打印機</td><td>只准真係要配裝置嘅 App</td></tr></tbody></table><p>砌圖遊戲想睇你聯絡人？唔使諗，拒絕。地圖想知你喺邊？好合理。</p><h2>iPhone 點樣檢查 App 權限？</h2><ol><li>開 Settings（設定），撳 Privacy &amp; Security（私隱與保安）。</li><li>撳其中一項，例如 Camera（相機）、Microphone（咪高峰）或者 Bluetooth（藍牙），就會見到<a href=\"https://support.apple.com/en-gb/guide/iphone/iph168c4bbd5/ios\">所有問過你攞呢項權限嘅 App</a>，每個都有開關。</li><li>返轉頭撳 Location Services（定位服務），再揀 App 改設定。</li><li>有啲 App 知道大概地區就夠，例如睇天氣，可以<a href=\"https://support.apple.com/en-gb/guide/iphone/iph3dd5f9be/ios\">熄咗 Precise Location（準確位置）</a>。</li><li>返轉頭撳 Contacts（聯絡人）再揀 App。可以揀 <a href=\"https://support.apple.com/en-gb/guide/iphone/iph9536aa9a5/27/ios/27\">Limited Access，逐個人揀</a>，唔使成個電話簿畀晒佢。</li></ol><p>Location Services 個總掣就唔好熄，熄咗好多 iPhone 功能都會用唔到，逐個 App 改就得。</p><p>想知 App 平時做過啲乜？喺 Privacy &amp; Security 入面撳 <a href=\"https://support.apple.com/en-gb/guide/iphone/iph251e92810/ios\">App Privacy Report（App 私隱報告）</a>，就睇到佢哋點用你畀嘅權限。</p><h2>Android 點樣檢查 App 權限？</h2><ol><li>開 Settings，撳 Apps。見唔到想搵嗰個，就撳 See all apps。</li><li>揀個 App，撳 Permissions。</li><li>撳其中一項權限，<a href=\"https://support.google.com/android/answer/9431959?hl=en-GB\">揀你想要嘅設定</a>。</li></ol><p>想一次過比較晒所有 App，可以去 Settings → Security and privacy → Privacy → Permission manager（權限管理員）。每個牌子嘅選單擺位都唔同，搵唔到就喺設定度搜尋「permission manager」。</p><table><thead><tr><th>Android 選項</th><th>即係點</th></tr></thead><tbody><tr><td>All the time</td><td>得位置先有。你冇用緊個 App，佢都查到</td></tr><tr><td>Allow only while using the app</td><td>你用緊個 App 嗰陣先用到</td></tr><tr><td>Ask every time</td><td>每次開 App 都會再問你</td></tr><tr><td>Don't allow</td><td>完全唔准</td></tr></tbody></table><p>有啲 App 好少開？去嗰個 App 嘅設定搵「Pause app activity if unused」，開咗之後 Android 可以自動收返佢啲權限。</p><h2>iPhone 上面嗰粒綠點同橙點係咩意思？</h2><p>綠色即係有 App 用緊鏡頭，可能連埋個咪。橙色即係<a href=\"https://support.apple.com/en-gb/guide/iphone/iph168c4bbd5/ios\">淨係用緊個咪，冇用鏡頭</a>。傾緊電話見到好正常。</p><p>如果無端端見到，就拉開 Control Centre（控制中心），最頂會寫住邊個 App 啱啱用過鏡頭或者個咪。閂咗佢，再查返佢嘅權限。</p><h2>15 分鐘檢查五個 App</h2><ol class=\"checklist\"><li>揀五個每個禮拜都用嘅 App，包括買嘢、通訊同地圖。</li><li>寫低每個 App 最主要幫你做乜。</li><li>熄一兩項幫唔到手嘅權限。</li><li>真係試一次：打地區名搵分店，或者打個短電話。</li><li>有嘢用唔到，就淨係開返需要嗰項。</li><li>唔要嘅 App 可以刪，但刪之前睇清楚入面有冇車票、文件或者登入驗證碼。</li></ol><p>刪咗 App 唔一定會停收費，所以<a href=\"/education/zh/topics/ai-and-tech/audit-app-subscriptions-before-renewal/\">刪之前睇埋有冇訂閱</a>。</p><p><strong>例子（虛構）：</strong>阿森個超市 App 有位置、聯絡人同通知權限，但佢淨係用嚟儲分同搵分店。</p><table><thead><tr><th>App</th><th>改咗乜</th><th>試完點</th></tr></thead><tbody><tr><td>超市</td><td>熄位置同聯絡人</td><td>自己打地區名搵到分店，會員卡照開到</td></tr><tr><td>視像通話</td><td>保留相機同咪</td><td>試打冇問題</td></tr><tr><td>地圖</td><td>位置只限使用期間</td><td>導航正常</td></tr><tr><td>砌圖遊戲</td><td>熄聯絡人</td><td>遊戲照開到</td></tr></tbody></table><h2>熄咗權限，有啲嘢係唔會變嘅</h2><p>公司手上已經有嘅資料唔會因此消失。你嘅地址、上載過嘅相同訂單紀錄，都仲喺個帳戶入面，要喺嗰度刪。熄權限亦都唔等於取消訂閱。</p><p>仲有，冇人需要你嘅開機密碼、登入驗證碼或者遙距控制你部手機，先可以「幫你查權限」。有人咁樣問，就係<a href=\"/education/zh/topics/ai-and-tech/spot-scams/\">詐騙</a>。</p>",
+      "faqs": [
+        {
+          "q": "使唔使裝清理 App 或者私隱 App？",
+          "a": "唔使。手機設定本身已經有晒，而且免費。"
+        },
+        {
+          "q": "拒絕咗權限，個 App 會唔會用唔到？",
+          "a": "淨係需要嗰項權限嘅功能用唔到。例如通訊 App 冇咗相機權限，照樣傳到訊息，但視像通話就影唔到你個樣。"
+        },
+        {
+          "q": "點解個 App 又再問我攞權限？",
+          "a": "可能你揀咗「Ask every time」，又或者你好耐冇用，Android 收返咗權限。同你嗰刻做緊嘅嘢有關先好准。"
+        },
+        {
+          "q": "熄咗位置，個 App 係咪就唔知我喺邊？",
+          "a": "唔一定。你打過嘅地址、外賣訂單、或者標過地點嘅帖文，都可以透露到。如果只係想話畀朋友知喺邊度等，可以傳一個固定定位，唔使開即時位置。",
+          "a_html": "唔一定。你打過嘅地址、外賣訂單、或者標過地點嘅帖文，都可以透露到。如果只係想話畀朋友知喺邊度等，可以<a href=\"/education/zh/topics/ai-and-tech/google-maps-static-pin-location-sharing/\">傳一個固定定位，唔使開即時位置</a>。"
+        },
+        {
+          "q": "可唔可以幫小朋友部手機做？",
+          "a": "可以，最好同佢一齊做。想連 App 使用時間都限埋，睇點樣設定手機使用時間。",
+          "a_html": "可以，最好同佢一齊做。想連 App 使用時間都限埋，睇<a href=\"/education/zh/topics/ai-and-tech/child-screen-time-family-device-plan/\">點樣設定手機使用時間</a>。"
+        },
+        {
+          "q": "點解公司部手機改唔到權限？",
+          "a": "可能係公司管理緊。問 IT 部門，唔好自己諗辦法繞過去。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/audit-app-subscriptions-before-renewal/",
+          "label": "App 訂閱點樣喺續費前取消？刪 App 唔等於停收費"
+        },
+        {
+          "path": "topics/ai-and-tech/spot-scams/",
+          "label": "點樣認出詐騙短訊、電郵同電話（包括 AI 假冒）"
+        },
+        {
+          "path": "topics/ai-and-tech/google-maps-static-pin-location-sharing/",
+          "label": "Google Maps 點樣傳送定位？唔使開即時位置"
+        },
+        {
+          "path": "topics/ai-and-tech/child-screen-time-family-device-plan/",
+          "label": "點限制小朋友手機使用時間？iPhone 同 Android 設定"
+        }
+      ]
+    }
+  }
+}

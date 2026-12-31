@@ -1,0 +1,226 @@
+{
+  "id": "check-travel-passport-before-booking",
+  "category": "settling-in-the-uk",
+  "slug": "check-travel-passport-before-booking",
+  "intent": "Is my passport valid for travel? Check before booking",
+  "jurisdiction": [
+    "United Kingdom"
+  ],
+  "goal": "An unexpired passport can still get you turned away. Test yours with the 10-year and 3-month rules, real dates and a checklist for the family.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "check-travel-passport-be-s1",
+      "title": "France: Entry requirements",
+      "url": "https://www.gov.uk/foreign-travel-advice/france/entry-requirements",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s2",
+      "title": "Turkey: Entry requirements",
+      "url": "https://www.gov.uk/foreign-travel-advice/turkey/entry-requirements",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s3",
+      "title": "Thailand: Entry requirements",
+      "url": "https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s4",
+      "title": "USA: Entry requirements",
+      "url": "https://www.gov.uk/foreign-travel-advice/usa/entry-requirements",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s5",
+      "title": "Ireland: Entry requirements",
+      "url": "https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s6",
+      "title": "Foreign travel advice",
+      "url": "https://www.gov.uk/foreign-travel-advice",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s7",
+      "title": "EU Entry/Exit System",
+      "url": "https://www.gov.uk/guidance/eu-entryexit-system",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s8",
+      "title": "Get a passport for your child",
+      "url": "https://www.gov.uk/get-a-child-passport",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s9",
+      "title": "Get permission to take a child abroad",
+      "url": "https://www.gov.uk/permission-take-child-abroad",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s10",
+      "title": "Dual citizenship",
+      "url": "https://www.gov.uk/dual-citizenship",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s11",
+      "title": "Update your details in your UKVI account",
+      "url": "https://www.gov.uk/update-uk-visas-immigration-account-details",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s12",
+      "title": "About our services",
+      "url": "https://www.gov.uk/government/organisations/hm-passport-office/about-our-services",
+      "authority": "HM Passport Office",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s13",
+      "title": "Get a passport urgently",
+      "url": "https://www.gov.uk/get-a-passport-urgently",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "check-travel-passport-be-s14",
+      "title": "Foreign travel checklist",
+      "url": "https://www.gov.uk/guidance/foreign-travel-checklist",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Is my passport valid for travel? Check before booking | Jaemi",
+      "description": "An unexpired passport can still get you turned away. Test yours with the 10-year and 3-month rules, real dates and a checklist for the family.",
+      "h1": "Is my passport valid for travel? Check before booking",
+      "lead": "Check the issue date as well as the expiry date, because every country sets its own rule. For most of Europe, a British passport must be under 10 years old on the day you arrive and have at least three months left after you leave. Look up your destination's rule for your nationality before you pay.",
+      "body_html": "<h2>How long does my passport need to be valid?</h2><p>There's no single \"six-month rule\". These examples are for people travelling on a full British citizen passport, as shown on GOV.UK in December 2026.</p><table><thead><tr><th>Destination</th><th>What your passport needs</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/france/entry-requirements\">France</a> and the rest of the Schengen area</td><td>Issued less than 10 years before you arrive, and 3 months left after you leave</td></tr><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/turkey/entry-requirements\">Turkey</a></td><td>150 days left from the day you arrive, and a blank page</td></tr><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements\">Thailand</a></td><td>6 months left from the day you arrive, and a blank page</td></tr><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/usa/entry-requirements\">USA</a></td><td>Valid for your whole stay</td></tr><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements\">Ireland</a></td><td>No passport legally needed for British citizens, but some airlines and ferries insist on one</td></tr></tbody></table><p>Going somewhere else? Find it in <a href=\"https://www.gov.uk/foreign-travel-advice\">GOV.UK's travel advice</a> and open \"Entry requirements\".</p><p><strong>Not travelling on a British passport?</strong> Those pages aren't written for you. Use the destination's embassy or official immigration site, and check the visa rules for your exact nationality. Living in the UK doesn't change them.</p><h2>How do I work out the 10-year and 3-month rules?</h2><p>They're two separate tests, and you have to pass both. Say you land in France on 10 July 2027 and leave the Schengen area on 20 July 2027. Your passport must be issued after 10 July 2017 and expire on or after 20 October 2027.</p><table><thead><tr><th>Passport (fictional)</th><th>Issued</th><th>Expires</th><th>Result</th></tr></thead><tbody><tr><td>Adult A</td><td>15 July 2017</td><td>15 November 2027</td><td>Passes both, but only just</td></tr><tr><td>Adult B</td><td>1 June 2017</td><td>1 December 2027</td><td>Fails: over 10 years old on arrival</td></tr><tr><td>Child C</td><td>19 October 2022</td><td>19 October 2027</td><td>Fails: one day short of three months</td></tr></tbody></table><p>Why would a passport last more than 10 years? British passports renewed before 1 October 2018 could have extra months added from the old one. Those months count towards the expiry date, but not the 10-year test.</p><p><strong>Visiting two countries?</strong> Use the day you leave the whole Schengen area. If the same family takes a train from France to Italy and flies home on 25 July, they need passports valid until at least 25 October 2027.</p><h2>Do I need a visa or anything else for Europe?</h2><p>British citizens can visit the Schengen area without a visa for <a href=\"https://www.gov.uk/foreign-travel-advice/france/entry-requirements\">up to 90 days in any 180</a>. All your Schengen trips count together, not 90 days per country.</p><ul><li><strong>EES:</strong> you may have your fingerprints and photo taken at the border. It's free and there's nothing to do beforehand. Allow extra time.</li><li><strong>ETIAS:</strong> this paid travel permission is <a href=\"https://www.gov.uk/guidance/eu-entryexit-system\">expected in 2027</a>, but no start date has been announced. Any website selling it now is a scam.</li></ul><p>Changing planes elsewhere? Check that country too, above all if you'll collect bags, change airport or stay overnight. The USA wants an ESTA or a visa even if you're only passing through.</p><h2>What do children need?</h2><p>Each child needs their own check. A British child's passport <a href=\"https://www.gov.uk/get-a-child-passport\">lasts five years</a>, so it runs out sooner than you'd think.</p><p>If you're taking a child abroad without someone who shares parental responsibility, <a href=\"https://www.gov.uk/permission-take-child-abroad\">you need their permission</a>. A signed letter with their contact details and the trip details is usually enough. Bring a birth certificate too, especially if your surnames differ. This GOV.UK guidance is mainly about the law for leaving the UK, so also ask the destination's embassy if it wants anything more.</p><h2>What do I need to get back into the UK?</h2><ul><li><strong>British citizens, including dual nationals:</strong> carry a valid British passport, or a valid passport with a certificate of entitlement. An Irish passport works too. You can't get an ETA instead. There are <a href=\"https://www.gov.uk/dual-citizenship\">a few exceptions</a>, such as for people who became British after settling under the EU Settlement Scheme.</li><li><strong>People with a visa or settled status:</strong> check that the passport you'll carry is <a href=\"https://www.gov.uk/update-uk-visas-immigration-account-details\">the one in your UKVI account</a>. Got a new one? Add it before you fly. Our <a href=\"/education/topics/settling-in-the-uk/evisa/\">eVisa guide</a> shows how.</li></ul><p>A British partner or parent doesn't cover you. Everyone needs their own proof.</p><h2>What if my passport is too old or running out?</h2><p>Don't book yet. A UK renewal <a href=\"https://www.gov.uk/government/organisations/hm-passport-office/about-our-services\">usually takes up to three weeks</a>, sometimes longer, and your new passport will have a different number. In a hurry? There are <a href=\"https://www.gov.uk/get-a-passport-urgently\">faster paid services</a>. If your passport is from another country, ask its embassy how long renewal takes.</p><h2>Checklist before you pay</h2><ol class=\"checklist\"><li>Issue and expiry dates read from the actual passport, for every traveller</li><li>Rule checked for each country, including stopovers</li><li>Visa or travel permission checked for each person's nationality</li><li>Name on the booking matches the passport</li><li>Child permission letter sorted</li><li>Way back into the UK sorted</li><li>Travel insurance ready to start as soon as you book (a GHIC card <a href=\"https://www.gov.uk/guidance/foreign-travel-checklist\">isn't a substitute</a>)</li></ol><p>Check the entry rules again a week or so before you go, because they do change. Driving there? See <a href=\"/education/topics/driving/driving-abroad-idp-checklist/\">if you need an International Driving Permit</a>. Using your phone there? <a href=\"/education/topics/settling-in-the-uk/mobile-roaming-cost-check-uk/\">Check your roaming charges</a>.</p>",
+      "faqs": [
+        {
+          "q": "Do I always need six months left on my passport?",
+          "a": "No. Some countries ask for it, such as Thailand. Others want three months, or just enough to cover your stay."
+        },
+        {
+          "q": "Can I use a burgundy or \"European Union\" British passport?",
+          "a": "Yes, as long as it meets the date rules for where you're going. The colour doesn't matter."
+        },
+        {
+          "q": "My passport is exactly 10 years old on the day I arrive. Is that OK?",
+          "a": "No. For the Schengen area it has to be less than 10 years old on arrival. Renew it or change your dates."
+        },
+        {
+          "q": "Can I travel while my passport is being renewed?",
+          "a": "Not on the application receipt. Wait until the new passport is in your hands before you book."
+        },
+        {
+          "q": "Will the airline refund me if my passport isn't valid?",
+          "a": "Don't count on it. Having the right documents is up to you, and flight cancellation rights cover the airline's problems, not this one.",
+          "a_html": "Don't count on it. Having the right documents is up to you, and <a href=\"/education/topics/settling-in-the-uk/claim-flight-delay-cancellation-uk/\">flight cancellation rights</a> cover the airline's problems, not this one."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "eVisas explained: your UK status online"
+        },
+        {
+          "path": "topics/driving/driving-abroad-idp-checklist/",
+          "label": "Driving abroad: do you need an IDP?"
+        },
+        {
+          "path": "topics/settling-in-the-uk/claim-flight-delay-cancellation-uk/",
+          "label": "Flight delayed or cancelled? What you can claim (UK)"
+        },
+        {
+          "path": "topics/settling-in-the-uk/mobile-roaming-cost-check-uk/",
+          "label": "Roaming charges abroad: how to avoid a big bill"
+        }
+      ]
+    },
+    "zh": {
+      "title": "本護照仲去唔去得？訂機票前點樣查有效期",
+      "description": "護照未過期都可能上唔到機。用真實日期教你計歐洲「10 年」同「3 個月」規則，睇埋其他國家要求、小朋友同返英國要帶嘅文件。",
+      "h1": "本護照仲去唔去得？訂機票前點樣查有效期",
+      "lead": "除咗到期日，仲要睇簽發日，因為每個國家規矩都唔同。去歐洲大部分地方，英國護照喺入境嗰日要未滿 10 年，而且離開之後最少仲有三個月有效期。未畀錢之前，先按自己國籍查清楚目的地要求。",
+      "body_html": "<h2>護照要仲有幾耐有效期？</h2><p>冇一條全世界通用嘅「六個月規則」。以下例子係畀用英國公民護照嘅人，資料係 GOV.UK 2026 年 12 月所列。</p><table><thead><tr><th>目的地</th><th>護照要求</th></tr></thead><tbody><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/france/entry-requirements\">法國</a>同其他申根國家</td><td>入境時簽發未滿 10 年，離開後仲有 3 個月</td></tr><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/turkey/entry-requirements\">土耳其</a></td><td>由入境日起計仲有 150 日，同埋一頁空白頁</td></tr><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements\">泰國</a></td><td>由入境日起計仲有 6 個月，同埋一頁空白頁</td></tr><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/usa/entry-requirements\">美國</a></td><td>成個逗留期間都有效</td></tr><tr><td><a href=\"https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements\">愛爾蘭</a></td><td>法律上英國公民唔使護照，但部分航空同渡輪公司一定要睇</td></tr></tbody></table><p>去其他地方？喺 <a href=\"https://www.gov.uk/foreign-travel-advice\">GOV.UK 外遊資訊</a>搵嗰個國家，再撳「Entry requirements」。</p><p><strong>唔係用英國護照？</strong> 上面啲頁面唔係寫畀你。要睇目的地大使館或者官方入境網站，按你本護照嘅國籍查簽證。住喺英國唔會改變呢啲要求。</p><h2>「10 年」同「3 個月」點樣計？</h2><p>係兩個分開嘅測試，兩個都要過。假設你 2027 年 7 月 10 日到法國，7 月 20 日離開申根區。本護照就要喺 2017 年 7 月 10 日之後簽發，而且到期日係 2027 年 10 月 20 日或之後。</p><table><thead><tr><th>護照（虛構）</th><th>簽發日</th><th>到期日</th><th>結果</th></tr></thead><tbody><tr><td>大人 A</td><td>2017 年 7 月 15 日</td><td>2027 年 11 月 15 日</td><td>兩樣都過，不過好險</td></tr><tr><td>大人 B</td><td>2017 年 6 月 1 日</td><td>2027 年 12 月 1 日</td><td>唔過：入境時超過 10 年</td></tr><tr><td>小朋友 C</td><td>2022 年 10 月 19 日</td><td>2027 年 10 月 19 日</td><td>唔過：爭一日先夠三個月</td></tr></tbody></table><p>點解護照會長過 10 年？因為 2018 年 10 月 1 日之前續期嘅英國護照，可以將舊護照剩低嘅月份加埋落去。嗰幾個月計入到期日，但唔會幫到你過「10 年」嗰關。</p><p><strong>去兩個國家？</strong> 要用離開成個申根區嗰日嚟計。如果同一家人由法國搭火車去意大利，7 月 25 日先飛返屋企，護照就要最少有效到 2027 年 10 月 25 日。</p><h2>去歐洲仲要唔要簽證或者其他嘢？</h2><p>英國公民去申根區免簽，<a href=\"https://www.gov.uk/foreign-travel-advice/france/entry-requirements\">任何 180 日入面最多 90 日</a>。所有申根行程加埋計，唔係每個國家各有 90 日。</p><ul><li><strong>EES（出入境系統）：</strong> 過關時可能要打指模同影相。免費，唔使預先做嘢，但要預多啲時間。</li><li><strong>ETIAS（旅行許可）：</strong> 要收費，<a href=\"https://www.gov.uk/guidance/eu-entryexit-system\">預計 2027 年推出</a>，但未公布邊日開始。而家有網站賣，就係呃人。</li></ul><p>要喺第三個地方轉機？嗰個國家都要查，尤其係要攞行李、轉機場或者過夜。去美國，就算只係轉機，都要有 ESTA 或者簽證。</p><h2>小朋友要準備啲咩？</h2><p>每個小朋友都要獨立查。英國兒童護照<a href=\"https://www.gov.uk/get-a-child-passport\">得五年有效期</a>，過期快過你想像。</p><p>如果另一位有 parental responsibility（父母責任）嘅人冇同行，你帶小朋友出國就<a href=\"https://www.gov.uk/permission-take-child-abroad\">要得到佢同意</a>。通常有封簽咗名嘅信，寫明佢嘅聯絡方法同行程就得。最好帶埋出世紙，尤其係你同小朋友唔同姓。GOV.UK 呢份指引主要講離開英國嘅法律，所以都要問下目的地大使館仲要唔要其他文件。</p><h2>返英國要帶咩？</h2><ul><li><strong>英國公民，包括雙重國籍：</strong> 帶有效英國護照，或者有效護照加 certificate of entitlement（居留權證明書）。愛爾蘭護照都得。唔可以用 ETA 代替。有<a href=\"https://www.gov.uk/dual-citizenship\">少數例外</a>，例如經 EU Settlement Scheme 定居之後入籍嘅人。</li><li><strong>有簽證或者定居身份：</strong> 確認你帶嗰本護照，就係 <a href=\"https://www.gov.uk/update-uk-visas-immigration-account-details\">UKVI 帳戶入面嗰本</a>。換咗新護照，上機前就要更新。睇<a href=\"/education/zh/topics/settling-in-the-uk/evisa/\">eVisa 指南</a>跟住做。</li></ul><p>伴侶或者父母係英國人，唔代表你可以跟住入境。每個人都要有自己嘅證明。</p><h2>護照太舊或者就快到期點算？</h2><p>唔好訂住。英國護照續期<a href=\"https://www.gov.uk/government/organisations/hm-passport-office/about-our-services\">通常三個星期內</a>有，有時會耐啲，而且新護照號碼會唔同。趕時間嘅話，有<a href=\"https://www.gov.uk/get-a-passport-urgently\">收費嘅加急服務</a>。如果係其他國家嘅護照，就問返嗰國大使館要幾耐。</p><h2>畀錢前檢查清單</h2><ol class=\"checklist\"><li>逐個人攞本護照出嚟，睇清楚簽發日同到期日</li><li>每個國家都查咗，包括轉機地點</li><li>按每個人嘅國籍查咗簽證或者旅行許可</li><li>訂票個名同護照一樣</li><li>小朋友同意信搞掂</li><li>返英國嘅文件搞掂</li><li>一訂好就有旅遊保險（GHIC 卡<a href=\"https://www.gov.uk/guidance/foreign-travel-checklist\">代替唔到保險</a>）</li></ol><p>出發前一個星期左右再查一次，因為規矩真係會變。會喺當地揸車？睇<a href=\"/education/zh/topics/driving/driving-abroad-idp-checklist/\">使唔使國際駕駛許可證 IDP</a>。會用手機？先<a href=\"/education/zh/topics/settling-in-the-uk/mobile-roaming-cost-check-uk/\">查清楚漫遊收費</a>。</p>",
+      "faqs": [
+        {
+          "q": "護照係咪一定要剩返六個月？",
+          "a": "唔係。有啲國家要，例如泰國。有啲要三個月，有啲夠你逗留期間用就得。"
+        },
+        {
+          "q": "酒紅色、寫住「European Union」嘅英國護照仲用唔用得？",
+          "a": "用得，只要符合目的地嘅日期要求。咩色都冇關係。"
+        },
+        {
+          "q": "入境嗰日護照啱啱好 10 年，得唔得？",
+          "a": "唔得。申根區要求入境時未滿 10 年。要續期或者改日子。"
+        },
+        {
+          "q": "護照續緊期，可唔可以去旅行？",
+          "a": "淨係得張申請收據就唔得。等新護照到手先好訂。"
+        },
+        {
+          "q": "護照唔合規格，航空公司會唔會退錢？",
+          "a": "唔好預會。準備啱文件係你自己責任，航班取消嘅權利係管航空公司出問題，唔包呢種情況。",
+          "a_html": "唔好預會。準備啱文件係你自己責任，<a href=\"/education/zh/topics/settling-in-the-uk/claim-flight-delay-cancellation-uk/\">航班取消嘅權利</a>係管航空公司出問題，唔包呢種情況。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/settling-in-the-uk/evisa/",
+          "label": "eVisa 點用：網上證明你嘅英國身份"
+        },
+        {
+          "path": "topics/driving/driving-abroad-idp-checklist/",
+          "label": "英國車牌去外國揸車：要唔要國際車牌 IDP？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/claim-flight-delay-cancellation-uk/",
+          "label": "航班延誤或取消：英國可以索償啲咩？"
+        },
+        {
+          "path": "topics/settling-in-the-uk/mobile-roaming-cost-check-uk/",
+          "label": "英國手機出國漫遊點收費？點樣避免天價帳單"
+        }
+      ]
+    }
+  }
+}

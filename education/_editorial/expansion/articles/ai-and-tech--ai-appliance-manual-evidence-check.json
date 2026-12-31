@@ -1,0 +1,162 @@
+{
+  "id": "ai-appliance-manual-evidence-check",
+  "category": "ai-and-tech",
+  "slug": "ai-appliance-manual-evidence-check",
+  "intent": "Use AI to read an appliance manual without guesswork",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Can't face a 60-page manual? Copy a prompt that makes ChatGPT answer only from your manual, with page numbers, and check it in two minutes.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "ai-appliance-manual-evid-s1",
+      "title": "Uploading files, audio, and videos to ChatGPT",
+      "url": "https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt",
+      "authority": "OpenAI Help Center",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-appliance-manual-evid-s2",
+      "title": "Data controls in ChatGPT",
+      "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+      "authority": "OpenAI Help Center",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-appliance-manual-evid-s3",
+      "title": "Does ChatGPT tell the truth?",
+      "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+      "authority": "OpenAI Help Center",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-appliance-manual-evid-s4",
+      "title": "Emergency Contacts",
+      "url": "https://www.nationalgas.com/emergency-contacts",
+      "authority": "National Gas",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-appliance-manual-evid-s5",
+      "title": "Energy, power supply and utilities",
+      "url": "https://www.nidirect.gov.uk/articles/energy-power-supply-and-utilities",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-appliance-manual-evid-s6",
+      "title": "Product Recalls and Alerts",
+      "url": "https://www.gov.uk/guidance/product-recalls-and-alerts",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Use AI to read an appliance manual without guesswork",
+      "description": "Can't face a 60-page manual? Copy a prompt that makes ChatGPT answer only from your manual, with page numbers, and check it in two minutes.",
+      "h1": "Use AI to read an appliance manual without guesswork",
+      "lead": "Download the manual for your exact model from the maker's website, upload the PDF to an AI chat, and tell it to answer only from that manual and give the page number. Then open that page and read it yourself. AI is good at finding and explaining things in a manual, but not at diagnosing faults.",
+      "body_html": "<h2>Step 1: Get the right manual</h2><p>The name on the front is often a range, not a model. Two machines that look the same can have different filters and programmes.</p><ol><li>Find the full model number on the label or the paperwork. It's often inside the door, or on the back or base. Don't drag a heavy machine out to look.</li><li>Go to the maker's own website and search for that number.</li><li>Download the manual and check that the model number is printed inside it.</li></ol><p>Can't find it? Ask the maker's support team. Skip the random \"free manual\" sites.</p><h2>Step 2: Upload it, or paste one page</h2><p>ChatGPT's free plan takes PDFs, <a href=\"https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt\">up to three uploads a day</a> as of the end of December 2026. Other assistants have their own limits. If you've run out, copy the one page you need and paste it in.</p><p>Leave out your serial number, receipt and address, because AI doesn't need them. If the file has personal details in it, use our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist</a> first. In ChatGPT you can also turn off \"Improve the model for everyone\" <a href=\"https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt\">under Data controls</a>.</p><h2>Step 3: Copy this prompt</h2><blockquote><p>This is the maker's manual for my [appliance, exact model].<br>My question: [one everyday question].<br>Answer only from this manual. Don't use what you know about other models.<br>Give me:<br>1. A short answer in plain English.<br>2. The page number and the exact words that support it.<br>3. Any warnings or limits on that page.<br>4. Anything the manual doesn't answer. Write \"not in the manual\". Don't guess.<br>Keep button names and numbers exactly as printed.<br>Don't suggest repairs, spare parts or cleaning products the manual doesn't mention.</p></blockquote><p>Want the answer in another language? Add: \"Explain it in [language], but keep the button names in English.\" For more ways to get clear answers, see <a href=\"/education/topics/ai-and-tech/write-better-ai-prompts-before-after/\">how to write a good prompt</a>.</p><h2>What should I ask?</h2><table><thead><tr><th>Instead of this</th><th>Ask this</th></tr></thead><tbody><tr><td>\"My washing machine's making a noise, how do I fix it?\"</td><td>\"What does the manual say to check when it's noisy, and on which page?\"</td></tr><tr><td>\"What's E18?\"</td><td>\"Is code E18 in this manual? Quote the line.\"</td></tr><tr><td>\"Which programme is best?\"</td><td>\"Which programmes are for wool, and what's the maximum load for each?\"</td></tr><tr><td>\"How do I clean it?\"</td><td>\"List the cleaning jobs, how often to do them, and the page for each.\"</td></tr></tbody></table><h2>What does a good answer look like?</h2><p><strong>Example (fictional):</strong> you give AI just page 6 of the manual for a made-up kettle, the KG-Fiction 100. It says: \"Keep the outer casing dry. The light comes on while heating. Use only for boiling water. See page 8 for cleaning.\"</p><table><thead><tr><th>Your question</th><th>Good answer</th><th>Warning sign</th></tr></thead><tbody><tr><td>What does the light mean?</td><td>It's heating (p.6)</td><td>\"It's faulty\"</td></tr><tr><td>Can I heat milk in it?</td><td>No, water only (p.6)</td><td>\"Yes, on low\"</td></tr><tr><td>How do I clean it?</td><td>Not on this page, see p.8</td><td>A vinegar recipe</td></tr><tr><td>Can I put it in the sink?</td><td>It says to keep the casing dry (p.6)</td><td>\"Yes, if it's unplugged\"</td></tr></tbody></table><p>The vinegar recipe is the one to watch for. It sounds helpful, but it came from somewhere else.</p><h2>Step 4: Check the answer in two minutes</h2><p>ChatGPT's own help page says it can <a href=\"https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth\">sound confident even when it's wrong</a>, and that it can make up quotes. So before you press anything:</p><ol class=\"checklist\"><li>Open the page it named. Does that page exist? The number printed on it may not match the PDF viewer's.</li><li>Search the PDF for the words it quoted. No match? Don't trust it.</li><li>Compare every number, temperature and time.</li><li>Look at the diagram yourself. AI can misread small icons.</li><li>Check \"may\" hasn't turned into \"must\", or the other way round.</li></ol><p>The same habit helps <a href=\"/education/topics/ai-and-tech/chatgpt-search-verify-live-information/\">whenever you check an AI answer</a>.</p><h2>When to stop asking AI</h2><p>If there's smoke, a burning smell or a damaged cable, stop using the appliance. Turn it off at the wall if that's safe, and call the maker or a qualified engineer. If there's a fire, get out and call 999.</p><p>If you smell gas, don't switch anything electrical on or off. Call <a href=\"https://www.nationalgas.com/emergency-contacts\">0800 111 999</a> in England, Scotland or Wales, or <a href=\"https://www.nidirect.gov.uk/articles/energy-power-supply-and-utilities\">0800 002 001</a> in Northern Ireland.</p><p>It's worth looking up your model on the <a href=\"https://www.gov.uk/guidance/product-recalls-and-alerts\">GOV.UK list of recalls</a> too. In December 2026 it included a fire warning about some heat pump tumble dryers, with brands such as Candy, Haier and Hoover. If yours is affected, stop using it and contact the maker to get it modified.</p>",
+      "faqs": [
+        {
+          "q": "Can AI tell me what an error code means?",
+          "a": "It can find the code in your manual. If the code isn't there, ask the maker. The same code can mean something different on another brand."
+        },
+        {
+          "q": "Can I use the manual for a similar model?",
+          "a": "Only if the maker says it covers yours. Many manuals list several model numbers on the first page, so check there."
+        },
+        {
+          "q": "Can I just send AI a photo of the control panel?",
+          "a": "Yes, for finding out what a symbol might mean. Then check it in the manual, because symbols differ between makers."
+        },
+        {
+          "q": "Do I have to pay for this?",
+          "a": "No. Free plans usually allow a few uploads, and pasting text works too."
+        },
+        {
+          "q": "The appliance is new and still doesn't work. What now?",
+          "a": "Stop troubleshooting and contact the shop. You may be able to get a repair, a replacement or your money back. See your UK refund rights.",
+          "a_html": "Stop troubleshooting and contact the shop. You may be able to get a repair, a replacement or your money back. See <a href=\"/education/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">your UK refund rights</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/write-better-ai-prompts-before-after/",
+          "label": "How to write a good AI prompt: five steps"
+        },
+        {
+          "path": "topics/ai-and-tech/chatgpt-search-verify-live-information/",
+          "label": "Check an AI answer before you use it"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "Return a faulty item or change your mind: your UK refund rights"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "家電說明書太長？點樣叫 AI 幫你睇又唔亂估",
+      "description": "唔想睇成本幾十頁嘅說明書？複製呢段 prompt，叫 AI 淨係跟說明書答，仲要寫明頁數，你兩分鐘就核對到，唔使驚佢亂作。",
+      "h1": "家電說明書太長？點樣叫 AI 幫你睇又唔亂估",
+      "lead": "去廠商官網下載你嗰個型號嘅說明書，將 PDF 上載畀 AI，叫佢淨係根據呢份說明書答，仲要寫明第幾頁。之後自己開嗰頁睇一次。AI 好叻喺說明書搵嘢同解釋，但唔好靠佢判斷部機壞咗邊度。",
+      "body_html": "<h2>第一步：搵啱說明書</h2><p>機面嗰個名好多時係系列名，唔係型號。兩部睇落一樣嘅機，隔塵網同程式都可以唔同。</p><ol><li>喺標籤或者文件上面搵完整型號，通常喺機門入面、機背或者機底。部機重嘅話，唔好為咗睇個標籤硬拉佢出嚟。</li><li>去廠商官網搜尋呢個型號。</li><li>下載說明書，睇清楚入面有冇印住你個型號。</li></ol><p>搵唔到就問廠商客服。唔知邊個開嘅「免費說明書」網站就算喇。</p><h2>第二步：上載成份，或者貼一頁</h2><p>喺 2026 年 12 月底，ChatGPT 免費版都<a href=\"https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt\">可以上載 PDF，每日限三個檔案</a>。其他 AI 各有自己嘅限制。用晒就將需要嗰頁嘅文字抄出嚟貼上去。</p><p>機身序號、收據同地址唔使畀，AI 用唔著。檔案入面有個人資料嘅話，先跟<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">私隱檢查清單</a>刪走。用 ChatGPT 仲可以喺 <a href=\"https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt\">Data controls（資料控制）</a>熄咗「Improve the model for everyone」。</p><h2>第三步：複製呢段 prompt</h2><blockquote><p>呢份係我部 [家電名、完整型號] 嘅原廠說明書。<br>我想問：[一條日常使用問題]。<br>只可以根據呢份說明書答，唔好用你對其他型號嘅認識。<br>請畀我：<br>1. 簡短嘅廣東話答案。<br>2. 頁數，同埋支持答案嘅原文。<br>3. 嗰頁寫明嘅警告或者限制。<br>4. 說明書冇答到嘅，就寫「說明書冇講」，唔好估。<br>按鈕名同數字要同原文一模一樣。<br>說明書冇提過嘅維修方法、零件同清潔用品，唔好建議。</p></blockquote><p>屋企有人睇其他語言？加一句，叫佢用嗰種語言解釋，但按鈕名保留英文。想問得再準啲，可以睇<a href=\"/education/zh/topics/ai-and-tech/write-better-ai-prompts-before-after/\">點寫好 prompt</a>。</p><h2>應該點問？</h2><table><thead><tr><th>唔好咁問</th><th>改為咁問</th></tr></thead><tbody><tr><td>「洗衣機有怪聲，點整？」</td><td>「說明書話有噪音嗰陣要檢查乜？喺第幾頁？」</td></tr><tr><td>「E18 係乜？」</td><td>「呢份說明書有冇 E18？抄嗰句原文出嚟。」</td></tr><tr><td>「邊個程式最好？」</td><td>「邊啲程式洗得羊毛？每個最多可以放幾多公斤？」</td></tr><tr><td>「點樣清潔？」</td><td>「列出所有清潔工作、幾耐做一次、各自喺第幾頁。」</td></tr></tbody></table><h2>點先算係好答案？</h2><p><strong>例子（虛構）：</strong>有個唔存在嘅電熱水煲叫 KG-Fiction 100，你淨係畀咗說明書第 6 頁 AI 睇。上面寫：「外殼要保持乾爽。加熱時指示燈會著。只可用嚟煲水。清潔方法見第 8 頁。」</p><table><thead><tr><th>你問</th><th>好答案</th><th>有問題嘅答案</th></tr></thead><tbody><tr><td>著燈代表乜？</td><td>加熱緊（第 6 頁）</td><td>「部機壞咗」</td></tr><tr><td>可唔可以煲奶？</td><td>唔得，只可以煲水（第 6 頁）</td><td>「可以，用細火」</td></tr><tr><td>點清潔？</td><td>呢頁冇講，要睇第 8 頁</td><td>畀你一條白醋配方</td></tr><tr><td>可唔可以放入鋅盤洗？</td><td>說明書話外殼要保持乾爽（第 6 頁）</td><td>「拔咗插頭就得」</td></tr></tbody></table><p>最要小心嗰條白醋配方。聽落好有用，但其實係喺第二度嚟嘅。</p><h2>第四步：兩分鐘核對答案</h2><p>ChatGPT 自己嘅說明頁都講，佢可以<a href=\"https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth\">答錯咗都講到好肯定</a>，連引文都可能係作出嚟。所以撳任何掣之前：</p><ol class=\"checklist\"><li>開佢講嗰頁，睇下係咪真係有。印喺紙上嘅頁數，同 PDF 顯示嘅頁數未必一樣。</li><li>喺 PDF 搜尋佢引用嗰句。搵唔到就唔好信。</li><li>逐個數字、溫度同時間對一次。</li><li>自己睇圖。細圖示 AI 有機會睇錯。</li><li>睇下「可以」有冇變咗做「一定要」，或者倒轉。</li></ol><p>同一套方法，用嚟<a href=\"/education/zh/topics/ai-and-tech/chatgpt-search-verify-live-information/\">核對其他 AI 答案</a>都得。</p><h2>幾時唔好再問 AI？</h2><p>見到煙、聞到燶味，或者電線爛咗，就唔好再用部機。安全嘅話喺牆身熄掣，再搵廠商或者合資格技工。著火就即刻離開，打 999。</p><p>聞到煤氣味，唔好開或者熄任何電器。英格蘭、蘇格蘭同威爾斯打 <a href=\"https://www.nationalgas.com/emergency-contacts\">0800 111 999</a>，北愛爾蘭打 <a href=\"https://www.nidirect.gov.uk/articles/energy-power-supply-and-utilities\">0800 002 001</a>。</p><p>順手查埋你個型號有冇喺 <a href=\"https://www.gov.uk/guidance/product-recalls-and-alerts\">GOV.UK 嘅產品回收名單</a>上面。2026 年 12 月，名單有提到部分熱泵式乾衣機有火警風險，涉及 Candy、Haier、Hoover 等牌子。如果你部機受影響，就唔好再用，聯絡廠商安排改裝。</p>",
+      "faqs": [
+        {
+          "q": "AI 可唔可以話我知故障碼係咩意思？",
+          "a": "佢可以幫你喺說明書搵嗰個碼。說明書冇寫就問廠商，因為同一個碼喺第二個牌子可以係另一個意思。"
+        },
+        {
+          "q": "用差唔多型號嘅說明書得唔得？",
+          "a": "要廠商寫明包你嗰部先得。好多說明書第一頁會列出幾個型號，喺嗰度查。"
+        },
+        {
+          "q": "影張控制面板嘅相畀 AI 得唔得？",
+          "a": "得，可以用嚟估個符號大概係乜。不過之後要對返說明書，因為每個牌子嘅符號都唔同。"
+        },
+        {
+          "q": "使唔使畀錢？",
+          "a": "唔使。免費版通常可以上載幾個檔案，貼文字都得。"
+        },
+        {
+          "q": "部機係新買，但係用唔到，點算？",
+          "a": "唔好再自己試，直接搵返間舖。你可能有權要求維修、換貨或者退錢，睇英國退貨同退款權利。",
+          "a_html": "唔好再自己試，直接搵返間舖。你可能有權要求維修、換貨或者退錢，睇<a href=\"/education/zh/topics/settling-in-the-uk/return-faulty-online-shopping-uk/\">英國退貨同退款權利</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/write-better-ai-prompts-before-after/",
+          "label": "點寫好 AI Prompt？五格範本，即學即用"
+        },
+        {
+          "path": "topics/ai-and-tech/chatgpt-search-verify-live-information/",
+          "label": "AI 答得好肯定？用之前，自己核對一次"
+        },
+        {
+          "path": "topics/settling-in-the-uk/return-faulty-online-shopping-uk/",
+          "label": "英國退貨：壞貨同改變主意，退款權利點分？"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        }
+      ]
+    }
+  }
+}

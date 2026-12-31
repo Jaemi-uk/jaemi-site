@@ -1,0 +1,214 @@
+{
+  "id": "school-admissions-shared-address-siblings",
+  "category": "school-and-family",
+  "slug": "school-admissions-shared-address-siblings",
+  "intent": "Two homes: which address for a school application?",
+  "jurisdiction": [
+    "England"
+  ],
+  "goal": "Child lives with both parents after a split? See how councils pick one address, what happens at 50/50, and when a step or half sibling counts.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "school-admissions-shared-s1",
+      "title": "School admissions code",
+      "url": "https://www.gov.uk/government/publications/school-admissions-code--2",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s2",
+      "title": "If your child lives with parents or carers with shared parental responsibility",
+      "url": "https://www.eastsussex.gov.uk/education-learning/schools/apply-for-a-school-place/read-our-policies/rules/two-addresses",
+      "authority": "East Sussex County Council",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s3",
+      "title": "Which address to use when applying for a school place",
+      "url": "https://www.northyorks.gov.uk/education-and-learning/school-admissions/guiding-you-through-admissions-process/which-address-use-when-applying-school-place",
+      "authority": "North Yorkshire Council",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s4",
+      "title": "Address information for school places",
+      "url": "https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/address-information-for-school-places/",
+      "authority": "West Sussex County Council",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s5",
+      "title": "Siblings",
+      "url": "https://www.eastsussex.gov.uk/education-learning/schools/apply-for-a-school-place/read-our-policies/rules/siblings",
+      "authority": "East Sussex County Council",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s6",
+      "title": "Parental responsibility, disputes and access to information",
+      "url": "https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/parental-responsibility-disputes-and-access-to-information/",
+      "authority": "West Sussex County Council",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s7",
+      "title": "School admissions: How to apply",
+      "url": "https://www.gov.uk/schools-admissions/how-to-apply",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s8",
+      "title": "School admissions and appeals: frequently asked questions",
+      "url": "https://www.gov.wales/school-admissions-and-appeals-frequently-asked-questions-html",
+      "authority": "GOV.WALES",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s9",
+      "title": "Choosing a school for your child",
+      "url": "https://www.mygov.scot/choose-school-for-child",
+      "authority": "mygov.scot",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s10",
+      "title": "Applying for a Post Primary Year 8 Place",
+      "url": "https://www.eani.org.uk/parents/admissions/post-primary-admissions-guide?char=D",
+      "authority": "Education Authority Northern Ireland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-admissions-shared-s11",
+      "title": "School admissions: Admission criteria",
+      "url": "https://www.gov.uk/schools-admissions/admissions-criteria",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Two homes: which address for a school application?",
+      "description": "Child lives with both parents after a split? See how councils pick one address, what happens at 50/50, and when a step or half sibling counts.",
+      "h1": "Two homes: which address for a school application?",
+      "lead": "Use the address where your child really lives for most of the school week. In England you can't pick the parent who's closer to the school, and councils use only one address per child. If time is split exactly in half, many councils look at who gets Child Benefit. Each council writes its own rule, so check yours first.",
+      "body_html": "<h2>Which address do I use if my child has two homes?</h2><p>There's no single national answer. England's <a href=\"https://www.gov.uk/government/publications/school-admissions-code--2\">School Admissions Code</a> tells each admission authority to explain how it decides a child's home address, including when a child lives part of the week with each parent. Here's how three councils do it.</p><table><thead><tr><th>Council</th><th>Main rule</th><th>If it isn't clear</th></tr></thead><tbody><tr><td><a href=\"https://www.eastsussex.gov.uk/education-learning/schools/apply-for-a-school-place/read-our-policies/rules/two-addresses\">East Sussex</a></td><td>Most weekday nights in term time, counted Sunday to Thursday</td><td>The council picks one address and may ask for proof</td></tr><tr><td><a href=\"https://www.northyorks.gov.uk/education-and-learning/school-admissions/guiding-you-through-admissions-process/which-address-use-when-applying-school-place\">North Yorkshire</a></td><td>Most of the school week</td><td>Equal split: the parent who gets Child Benefit. If nobody claims it, the address at the child's GP</td></tr><tr><td><a href=\"https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/address-information-for-school-places/\">West Sussex</a></td><td>You give both addresses and say which is the main one and why</td><td>The admissions team decides</td></tr></tbody></table><p>Academies, faith schools and grammar schools can set their own rules. Check the school's own admissions policy as well as the council's, and make sure it's for the year your child starts.</p><h2>How to count the nights: a worked example</h2><p>Example (fictional). Noah spends Monday and Tuesday nights with his mum, Wednesday and Thursday nights with his dad, and weekends (Friday to Sunday nights) with each parent in turn.</p><p>Count Sunday to Thursday nights over two weeks, so 10 school nights:</p><ul><li><strong>Mum:</strong> Monday and Tuesday twice (4) plus one Sunday (1) = 5</li><li><strong>Dad:</strong> Wednesday and Thursday twice (4) plus one Sunday (1) = 5</li></ul><p>It's a tie. In North Yorkshire, the parent who gets Child Benefit would settle it. In East Sussex, the council would choose.</p><p>Now say Noah stays with his dad every Sunday. Dad has 6 nights and Mum has 4, so Dad's address is the main one under East Sussex's rule. One night can change the answer, so write down what really happens rather than guess.</p><h2>What proof will the council want?</h2><p>It varies. West Sussex says it may ask for <a href=\"https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/address-information-for-school-places/\">Council Tax, NHS registration, utility bills, bank statements or Child Benefit letters</a>, plus any court papers about where your child lives.</p><p>Dates matter too. West Sussex uses the child's address <a href=\"https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/address-information-for-school-places/\">on the day applications close</a>, even if you're about to move. Thinking of moving to get closer to a school? Read our <a href=\"/education/topics/school-and-family/grammar-school-catchment-moving-checklist/\">pre-move checks</a> before you sign anything.</p><p>Never use a grandparent's address or invent overnight stays. A place won with <a href=\"https://www.gov.uk/government/publications/school-admissions-code--2\">a fraudulent or intentionally misleading application can be taken away</a>.</p><h2>Do step and half siblings count?</h2><p>It depends on the school. The Code says each one must <a href=\"https://www.gov.uk/government/publications/school-admissions-code--2\">spell out what it means by \"sibling\"</a>. In schools East Sussex controls, <a href=\"https://www.eastsussex.gov.uk/education-learning/schools/apply-for-a-school-place/read-our-policies/rules/siblings\">half, adopted and foster siblings count if they live in the same household, but step-siblings don't</a>. Other schools may be more generous.</p><p>Look for four things in the policy:</p><ul><li>Does it include step, half, adopted and foster siblings?</li><li>Do they have to live at the same address?</li><li>Must the older child still be at the school when the younger one starts?</li><li>Does a sibling in the sixth form, or at a linked infant or junior school, count?</li></ul><p>Sibling priority isn't a guaranteed place. For a grammar school, your younger child will usually still need to pass the entrance test.</p><h2>What if we can't agree on a school?</h2><p>Only one application counts. If a council gets two, it won't referee. West Sussex says it <a href=\"https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/parental-responsibility-disputes-and-access-to-information/\">picks one to process, usually by looking at Child Benefit first</a>, and that parents who can't agree may need the family court.</p><p>So talk early. If you can agree on the list, even if you agree on little else, your child won't be stuck in the middle. If sharing an address would put you or your child at risk, phone the admissions team before you fill in the form and ask how they'll keep it private.</p><h2>Before you apply</h2><ol><li>Find the admissions policy for the right year, for the council and for each school.</li><li>Search it for \"address\", \"shared\" and \"sibling\". Save those lines.</li><li>Count school nights over a normal two weeks.</li><li>Agree on one application and who'll send it.</li><li>If anything's unclear, email the council before the deadline. In England that's <a href=\"https://www.gov.uk/schools-admissions/how-to-apply\">31 October for secondary and 15 January for primary</a>, or the next working day some years.</li><li>Apply through the council where your child's main home is, then save the confirmation.</li></ol><p>If this is their first school, our <a href=\"/education/topics/school-and-family/reception-primary-school-application/\">Reception application guide</a> covers the rest of the form.</p><h2>Email to the admissions team</h2><blockquote><p>Subject: Which address to use for a [Reception / Year 7] application</p><p>Hello, my child lives with both parents in separate homes. In a normal two weeks they spend [number] school nights at [postcode 1] and [number] at [postcode 2]. Which address should we use, what proof do you need and by what date? Also, their [half / step] [brother / sister] goes to [school] and will still be there in September [year]. Does that count as a sibling under your policy? Thank you.</p></blockquote>",
+      "faqs": [
+        {
+          "q": "Can both parents apply to different councils to get more choices?",
+          "a": "No. Each child gets one application and one offer. Sending two can hold things up while the council works out which one to use."
+        },
+        {
+          "q": "Does it matter who pays Council Tax or owns the home?",
+          "a": "It can help as proof, but it isn't the main question. What counts is where your child actually sleeps on school nights, under the policy you're applying to."
+        },
+        {
+          "q": "Do weekends at the other parent's home count?",
+          "a": "Under East Sussex's rule, Friday and Saturday nights don't count but Sunday does, because your child leaves for school from there on Monday. Your council may count differently."
+        },
+        {
+          "q": "What if our arrangement changes after we apply?",
+          "a": "Tell the admissions team straight away and ask if it affects this round. If your child has already started school, you'd use the mid-year application route instead.",
+          "a_html": "Tell the admissions team straight away and ask if it affects this round. If your child has already started school, you'd use the <a href=\"/education/topics/school-and-family/apply-for-school-place-mid-year/\">mid-year application route</a> instead."
+        },
+        {
+          "q": "Can I appeal if the council used the wrong address?",
+          "a": "Yes, if your child was refused a place you can appeal. Bring the policy wording and your proof. Here's how a school appeal works.",
+          "a_html": "Yes, if your child was refused a place you can appeal. Bring the policy wording and your proof. Here's <a href=\"/education/topics/school-and-family/appeal-school-admission-refusal/\">how a school appeal works</a>."
+        },
+        {
+          "q": "Is it the same in Scotland, Wales and Northern Ireland?",
+          "a": "No. In Wales, distance and siblings may count, but each admission authority sets its own list. In Scotland, your child usually gets a place at the local catchment school. In Northern Ireland, each school publishes its own criteria. In all three, ask the school or council how it treats two homes.",
+          "a_html": "No. In Wales, <a href=\"https://www.gov.wales/school-admissions-and-appeals-frequently-asked-questions-html\">distance and siblings may count, but each admission authority sets its own list</a>. In Scotland, your child usually gets a place at the <a href=\"https://www.mygov.scot/choose-school-for-child\">local catchment school</a>. In Northern Ireland, <a href=\"https://www.eani.org.uk/parents/admissions/post-primary-admissions-guide?char=D\">each school publishes its own criteria</a>. In all three, ask the school or council how it treats two homes."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/reception-primary-school-application/",
+          "label": "How to apply for a Reception school place in England"
+        },
+        {
+          "path": "topics/school-and-family/grammar-school-catchment-moving-checklist/",
+          "label": "Moving for a grammar school? Check the rules first"
+        },
+        {
+          "path": "topics/school-and-family/apply-for-school-place-mid-year/",
+          "label": "Moving mid-year: how to apply for a school place"
+        },
+        {
+          "path": "topics/school-and-family/appeal-school-admission-refusal/",
+          "label": "School place refused? How to appeal in England"
+        }
+      ]
+    },
+    "zh": {
+      "title": "父母分開住：報學校填邊個地址？",
+      "description": "小朋友兩邊住，報學校只可以用一個地址。睇吓英格蘭 council 點樣計返學日嘅晚數、一半一半點算，同埋繼兄弟姊妹計唔計優先。",
+      "h1": "父母分開住：報學校填邊個地址？",
+      "lead": "填小朋友返學日大部分時間真正住嗰邊嘅地址。喺英格蘭，唔可以因為邊個家長近學校就填邊個，而且每個小朋友只可以用一個地址。如果兩邊時間啱啱一半一半，好多 council 會睇邊個收 Child Benefit。每區規則唔同，要先查自己嗰區。",
+      "body_html": "<h2>小朋友有兩個屋企，報學校填邊個？</h2><p>全國冇統一答案。英格蘭嘅 <a href=\"https://www.gov.uk/government/publications/school-admissions-code--2\">School Admissions Code（收生守則）</a>要求收生機構講清楚點樣決定小朋友嘅住址，包括一星期內兩邊父母輪住嘅情況。睇吓三個 council 點做：</p><table><thead><tr><th>Council</th><th>主要規則</th><th>分唔到點算</th></tr></thead><tbody><tr><td><a href=\"https://www.eastsussex.gov.uk/education-learning/schools/apply-for-a-school-place/read-our-policies/rules/two-addresses\">East Sussex</a></td><td>學期內返學日前一晚，邊度瞓得多就計邊度（星期日至四）</td><td>Council 揀一個地址，可能要你交證明</td></tr><tr><td><a href=\"https://www.northyorks.gov.uk/education-and-learning/school-admissions/guiding-you-through-admissions-process/which-address-use-when-applying-school-place\">North Yorkshire</a></td><td>上學週大部分時間住邊度</td><td>啱啱一半一半，就用收 Child Benefit 嗰位家長嘅地址；冇人申領就用 GP（家庭醫生）登記地址</td></tr><tr><td><a href=\"https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/address-information-for-school-places/\">West Sussex</a></td><td>兩個地址都要報，講明邊個係主要住址同原因</td><td>由收生部門決定</td></tr></tbody></table><p>Academy、宗教學校同文法學校可以有自己一套規則。所以 council 同學校兩邊嘅收生政策都要睇，仲要睇啱小朋友入學嗰年嘅版本。</p><h2>點樣計晚數：實際例子</h2><p>例子（虛構）：Noah 星期一、二晚住媽媽度，星期三、四晚住爸爸度，週末（星期五至日晚）兩邊輪流。</p><p>用兩個星期計，淨係計星期日至四，一共 10 晚：</p><ul><li><strong>媽媽：</strong> 星期一、二各兩次（4 晚），加一個星期日（1 晚）＝ 5 晚</li><li><strong>爸爸：</strong> 星期三、四各兩次（4 晚），加一個星期日（1 晚）＝ 5 晚</li></ul><p>打和。喺 North Yorkshire，就睇邊個收 Child Benefit；喺 East Sussex，就由 council 揀。</p><p>如果改成逢星期日都住爸爸度，爸爸有 6 晚，媽媽 4 晚，跟 East Sussex 嘅規則就用爸爸地址。差一晚都可以改變結果，所以要照實際情況記低，唔好靠估。</p><h2>Council 會要咩證明？</h2><p>每區唔同。West Sussex 話可能會要 <a href=\"https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/address-information-for-school-places/\">Council Tax 單、NHS 登記、水電煤單、銀行月結單或者 Child Benefit 文件</a>，有法庭文件講明小朋友住邊，都要交埋。</p><p>日期都好重要。West Sussex 用<a href=\"https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/address-information-for-school-places/\">截止報名嗰日</a>嘅地址，就算你就快搬都係。想搬近啲學校？簽約之前睇咗<a href=\"/education/zh/topics/school-and-family/grammar-school-catchment-moving-checklist/\">搬屋前要查嘅規則</a>先。</p><p>千祈唔好填公公婆婆嘅地址，或者作啲冇發生過嘅過夜安排。用<a href=\"https://www.gov.uk/government/publications/school-admissions-code--2\">欺詐或者刻意誤導嘅申請攞到學位，可以被收回</a>。</p><h2>繼兄弟姊妹、同父異母計唔計 sibling？</h2><p>要睇學校。守則要求每間學校<a href=\"https://www.gov.uk/government/publications/school-admissions-code--2\">寫清楚 sibling 指邊啲人</a>。以 East Sussex council 管理嘅學校為例，<a href=\"https://www.eastsussex.gov.uk/education-learning/schools/apply-for-a-school-place/read-our-policies/rules/siblings\">同父異母或同母異父、領養同寄養嘅兄弟姊妹，住同一屋企就計，但繼兄弟姊妹唔計</a>。其他學校可能鬆啲。</p><p>睇政策嗰陣搵四樣嘢：</p><ul><li>包唔包繼兄弟姊妹、半血緣、領養同寄養？</li><li>係咪一定要住同一個地址？</li><li>細嗰個入學時，大嗰個係咪仲要喺度讀？</li><li>讀緊 sixth form，或者讀緊有聯繫嘅 infant／junior school，計唔計？</li></ul><p>有 sibling 優先都唔係包有位。如果係文法學校，細嗰個通常一樣要考到入學試。</p><h2>兩個家長傾唔掂揀邊間學校？</h2><p>只有一份申請會計。Council 收到兩份都唔會做公親。West Sussex 話會<a href=\"https://www.westsussex.gov.uk/education-children-and-families/schools-and-colleges/school-places/guidance/parental-responsibility-disputes-and-access-to-information/\">揀其中一份處理，通常先睇 Child Benefit</a>，真係傾唔到，就可能要去家事法庭。</p><p>所以早啲傾。就算其他嘢唔夾，都盡量夾好張學校名單，唔好等小朋友夾喺中間。如果公開地址會令你或者小朋友有危險，填表之前先打去收生部門，問佢哋點保密。</p><h2>報名之前做齊呢幾步</h2><ol><li>搵啱年份嘅收生政策，council 同每間學校都要。</li><li>喺入面搜尋「address」、「shared」同「sibling」，儲低嗰幾段。</li><li>揀正常嘅兩個星期，數返學日嘅晚數。</li><li>夾好只交一份，由邊個交。</li><li>有唔清楚就喺截止前寫電郵問 council。英格蘭<a href=\"https://www.gov.uk/schools-admissions/how-to-apply\">中學係 10 月 31 日，小學係 1 月 15 日</a>，有啲年份會順延到下一個工作日。</li><li>經小朋友主要住址嗰區嘅 council 報名，儲低確認。</li></ol><p>如果係第一次入學，表格其他部分可以睇 <a href=\"/education/zh/topics/school-and-family/reception-primary-school-application/\">Reception 報名指南</a>。</p><h2>寄畀收生部門嘅電郵</h2><p>呢封英文電郵講明兩邊各住幾多晚，問用邊個地址、要咩證明，同埋兄弟姊妹計唔計優先：</p><blockquote><p>Subject: Which address to use for a [Reception / Year 7] application</p><p>Hello, my child lives with both parents in separate homes. In a normal two weeks they spend [number] school nights at [postcode 1] and [number] at [postcode 2]. Which address should we use, what proof do you need and by what date? Also, their [half / step] [brother / sister] goes to [school] and will still be there in September [year]. Does that count as a sibling under your policy? Thank you.</p></blockquote>",
+      "faqs": [
+        {
+          "q": "兩個家長可唔可以各自向唔同 council 報，揀多幾間？",
+          "a": "唔可以。每個小朋友只有一份申請、一個 offer。交兩份反而會拖慢，因為 council 要先搞清楚用邊份。"
+        },
+        {
+          "q": "邊個交 Council Tax 或者邊個係業主，重唔重要？",
+          "a": "可以做證明，但唔係重點。重點係跟你報嗰間學校嘅政策，小朋友返學日實際瞓喺邊度。"
+        },
+        {
+          "q": "週末住另一邊計唔計？",
+          "a": "跟 East Sussex 嘅規則，星期五、六晚唔計，但星期日晚計，因為星期一係由嗰度返學。你嗰區計法可能唔同。"
+        },
+        {
+          "q": "報咗名之後，居住安排改咗點算？",
+          "a": "即刻通知收生部門，問會唔會影響今輪派位。如果小朋友已經開學，就要行學年中途轉校嗰條路。",
+          "a_html": "即刻通知收生部門，問會唔會影響今輪派位。如果小朋友已經開學，就要行<a href=\"/education/zh/topics/school-and-family/apply-for-school-place-mid-year/\">學年中途轉校</a>嗰條路。"
+        },
+        {
+          "q": "Council 用錯地址，可唔可以上訴？",
+          "a": "如果小朋友因此被拒，可以。帶埋政策原文同證明去。步驟可以睇學位被拒點上訴。",
+          "a_html": "如果小朋友因此被拒，可以。帶埋政策原文同證明去。步驟可以睇<a href=\"/education/zh/topics/school-and-family/appeal-school-admission-refusal/\">學位被拒點上訴</a>。"
+        },
+        {
+          "q": "蘇格蘭、威爾斯同北愛爾蘭係咪一樣？",
+          "a": "唔係。威爾斯可能會計距離同兄弟姊妹，但每個收生機構有自己嘅準則；蘇格蘭通常派去住址所屬校網嘅學校；北愛爾蘭就每間學校自己公布準則。三個地方都要直接問學校或者 council，兩個屋企會點處理。",
+          "a_html": "唔係。威爾斯<a href=\"https://www.gov.wales/school-admissions-and-appeals-frequently-asked-questions-html\">可能會計距離同兄弟姊妹，但每個收生機構有自己嘅準則</a>；蘇格蘭通常派去<a href=\"https://www.mygov.scot/choose-school-for-child\">住址所屬校網嘅學校</a>；北愛爾蘭就<a href=\"https://www.eani.org.uk/parents/admissions/post-primary-admissions-guide?char=D\">每間學校自己公布準則</a>。三個地方都要直接問學校或者 council，兩個屋企會點處理。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/reception-primary-school-application/",
+          "label": "英格蘭小學 Reception 點樣申請？2027 年 9 月入學限期同步驟"
+        },
+        {
+          "path": "topics/school-and-family/grammar-school-catchment-moving-checklist/",
+          "label": "想搬屋讀文法學校？先查清楚規則"
+        },
+        {
+          "path": "topics/school-and-family/apply-for-school-place-mid-year/",
+          "label": "學年中途搬屋：點樣申請學位"
+        },
+        {
+          "path": "topics/school-and-family/appeal-school-admission-refusal/",
+          "label": "英格蘭學位被拒點樣上訴？限期、準則同證據準備"
+        }
+      ]
+    }
+  }
+}

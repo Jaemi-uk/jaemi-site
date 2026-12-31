@@ -1,0 +1,187 @@
+{
+  "id": "car-trailer-towing-weight-check",
+  "category": "driving",
+  "slug": "car-trailer-towing-weight-check",
+  "intent": "What can I tow with my car? Licence and weight check",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Check your licence, your car's towing limit and the loaded trailer before you hire. Includes a worked weight sum, UK towing speeds and a hire message.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "car-trailer-towing-weigh-s1",
+      "title": "Towing with a car: What you can tow",
+      "url": "https://www.gov.uk/towing-with-car/what-you-can-tow",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "car-trailer-towing-weigh-s2",
+      "title": "Cars towing trailers or caravans",
+      "url": "https://www.nidirect.gov.uk/articles/cars-towing-trailers-or-caravans",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "car-trailer-towing-weigh-s3",
+      "title": "View or share your driving licence information",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "car-trailer-towing-weigh-s4",
+      "title": "Tow a trailer or caravan with a car: safety checks",
+      "url": "https://www.gov.uk/guidance/tow-a-trailer-with-a-car-safety-checks",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "car-trailer-towing-weigh-s5",
+      "title": "Towing weight and width limits",
+      "url": "https://www.gov.uk/towing-with-car/weight-and-width-limits",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "car-trailer-towing-weigh-s6",
+      "title": "Trailers, caravans and towing equipment",
+      "url": "https://www.gov.uk/towing-with-car/trailer-and-towing-equipment",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "car-trailer-towing-weigh-s7",
+      "title": "Towing safety information",
+      "url": "https://www.nidirect.gov.uk/articles/towing-safety-information",
+      "authority": "nidirect",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "car-trailer-towing-weigh-s8",
+      "title": "Speed limits",
+      "url": "https://www.gov.uk/speed-limits",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "car-trailer-towing-weigh-s9",
+      "title": "The Highway Code: Motorways (253 to 273)",
+      "url": "https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "What can I tow with my car? Licence and weight check",
+      "description": "Check your licence, your car's towing limit and the loaded trailer before you hire. Includes a worked weight sum, UK towing speeds and a hire message.",
+      "h1": "What can I tow with my car? Licence and weight check",
+      "lead": "You can tow a trailer if three things all say yes: your licence, your car's own limits and the trailer's loaded weight. In England, Scotland and Wales, a normal car licence covers trailers up to 3,500kg. In Northern Ireland the limit is often much lower. Many cars can pull less than your licence allows, so check the handbook.",
+      "body_html": "<h2>What can I tow on my licence?</h2><p>Licence rules use MAM, the maximum authorised mass. That's the most a vehicle or trailer is allowed to weigh fully loaded. You'll find it on the plate or in the manual. An empty trailer keeps the same MAM.</p><table><thead><tr><th>When you got your car licence</th><th>England, Scotland, Wales</th><th>Northern Ireland</th></tr></thead><tbody><tr><td>Before 1 January 1997</td><td>Usually car and trailer up to 8,250kg MAM together</td><td>Usually the same</td></tr><tr><td>From 1 January 1997</td><td><a href=\"https://www.gov.uk/towing-with-car/what-you-can-tow\">Trailer up to 3,500kg MAM</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/cars-towing-trailers-or-caravans\">Trailer up to 750kg MAM, or a heavier one if car and trailer total 3,500kg MAM or less</a></td></tr></tbody></table><p>In Northern Ireland, a trailer of 750kg or less can take the total to 4,250kg MAM. For anything heavier, you need to pass the car and trailer (B+E) test there. England, Scotland and Wales no longer ask for that test.</p><p>Your card may not show \"BE\" yet, because DVLA adds it when you renew. <a href=\"https://www.gov.uk/view-driving-licence\">Look at your record online</a> if your licence was issued in England, Scotland or Wales. The hire company may want a <a href=\"/education/topics/driving/check-driving-licence-share-code/\">licence check code</a> too.</p><h2>How much can my car tow?</h2><p>Look in the handbook for your exact model and engine. Then find the manufacturer's plate on the car, which <a href=\"https://www.gov.uk/guidance/tow-a-trailer-with-a-car-safety-checks\">normally lists four weights</a>:</p><ol><li>The most the car can weigh on its own</li><li>The most the car and trailer can weigh together</li><li>The limit for the front axle</li><li>The limit for the rear axle</li></ol><p>People, fuel and luggage all count. From the handbook, you also need the braked and unbraked towing limits and the most the tow ball can take pressing down (the nose weight). Check the label on the tow bar as well. If the plate shows no combined car and trailer weight, <a href=\"https://www.gov.uk/towing-with-car/weight-and-width-limits\">GOV.UK says you shouldn't tow with that car</a>.</p><p><strong>No brakes on the trailer?</strong> Loaded, it must not weigh more than 750kg. In England, Scotland and Wales, the advice is also to stay under half your car's weight. So behind a 1,400kg car, aim for 700kg or less.</p><p><strong>Towing a caravan?</strong> nidirect mentions a common guideline of no more than 85% of the car's unladen weight. For that same 1,400kg car, it's 1,400 × 0.85 = 1,190kg. It isn't law, but it helps with stability.</p><h2>Example: can this car tow this trailer?</h2><p>Example (fictional). The car has a braked towing limit of 1,300kg.</p><table><thead><tr><th></th><th>Maximum allowed</th><th>Loaded for the trip</th></tr></thead><tbody><tr><td>Car</td><td>2,200kg</td><td>1,950kg</td></tr><tr><td>Trailer with brakes</td><td>1,500kg</td><td>1,200kg</td></tr><tr><td>Car and trailer together</td><td>3,700kg</td><td>3,150kg</td></tr></tbody></table><p><strong>Is it too heavy?</strong> No. 1,950 + 1,200 = 3,150kg, which is under 3,700kg. The trailer is under its own 1,500kg and the car's 1,300kg limit.</p><p><strong>Is the licence OK?</strong> Add the maximums, not today's weights: 2,200 + 1,500 = 3,700kg MAM. That's fine in England, Scotland and Wales. In Northern Ireland, someone who passed from 1997 without B+E can't tow it, because 3,700kg is over 3,500kg. Leaving the trailer half empty doesn't change that.</p><p><strong>What if you add 250kg of paving slabs?</strong> The trailer becomes 1,450kg. It's still under its own limit, but 150kg over what the car can tow. Take two trips or use a bigger vehicle.</p><p><strong>How much can you load?</strong> If the empty trailer weighs 350kg, then 1,300 − 350 = 950kg. If you're close to any limit, get the loaded car and trailer weighed at a public weighbridge.</p><h2>What should I check before setting off?</h2><ol class=\"checklist\"><li>Trailer locked onto the tow ball, at the right height</li><li>Breakaway cable or secondary coupling attached, and not dragging</li><li>Lights, brake lights and indicators working (ask someone to stand behind)</li><li>Tyres in good shape, with at least 1.6mm of tread and the right pressure for the load</li><li>Heavy items over the axle, everything tied down, nose weight within the limit</li><li>Same number plate on the trailer as on the car</li><li><a href=\"https://www.gov.uk/towing-with-car/trailer-and-towing-equipment\">Towing mirrors fitted if the trailer is wider than the car</a></li><li>Brakes working. They're required if the loaded trailer is over 750kg</li></ol><p>No towing mirrors when you need them can mean three points and a fine of up to £1,000. nidirect's <a href=\"https://www.nidirect.gov.uk/articles/towing-safety-information\">towing safety page</a> covers Northern Ireland, and adds one to remember: nobody rides in the caravan.</p><h2>What speed can I drive with a trailer?</h2><p>Towing <a href=\"https://www.gov.uk/speed-limits\">lowers the limit by 10mph</a> on faster roads, unless signs show something lower.</p><table><thead><tr><th>Road</th><th>Car</th><th>Car with a trailer</th></tr></thead><tbody><tr><td>Single carriageway</td><td>60mph</td><td>50mph</td></tr><tr><td>Dual carriageway</td><td>70mph</td><td>60mph</td></tr><tr><td>Motorway</td><td>70mph</td><td>60mph</td></tr></tbody></table><p>On a motorway with three or more lanes, <a href=\"https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273\">stay out of the right-hand lane</a>. If motorways are new to you, do our <a href=\"/education/topics/driving/first-motorway-drive-checklist/\">first motorway drive checklist</a> without a trailer first.</p><p>If the trailer starts to sway, ease off the accelerator and slow down gently. Don't brake hard, steer sharply or speed up to \"pull it straight\".</p><h2>Message to send the hire company</h2><blockquote><p>Hi, I'd like to hire a trailer on [date]. Please could you tell me its MAM, its empty weight, whether it has brakes, the nose weight and the electrical plug type? My car is a [make, model, year, engine] with a braked towing limit of [X]kg. Is the trailer covered by your insurance, and what would I pay if it's damaged or stolen?</p></blockquote><p>Then ask your own insurer whether your policy covers you while towing. Our <a href=\"/education/topics/driving/car-insurance-named-driver-no-claims/\">car insurance guide</a> helps you compare policies on the same terms. Ask your breakdown company about the trailer too, since <a href=\"/education/topics/driving/breakdown-cover-compare-exclusions/\">what's covered varies</a>.</p>",
+      "faqs": [
+        {
+          "q": "Do I need to take a test to tow a caravan?",
+          "a": "Not in England, Scotland or Wales if you have a normal car licence and the caravan is 3,500kg MAM or less. In Northern Ireland you may need the B+E test if you passed your car test from 1 January 1997."
+        },
+        {
+          "q": "Can any car tow a 750kg trailer?",
+          "a": "No. Some cars have a lower limit, and some shouldn't tow at all. Check the handbook and the manufacturer's plate."
+        },
+        {
+          "q": "Is the advertised towing capacity enough to go on?",
+          "a": "No. It may be for a different engine. You also have to stay within the combined weight, axle, tow bar and nose weight limits."
+        },
+        {
+          "q": "What happens if I overload a trailer?",
+          "a": "You can be fined up to £2,500, banned and given three points for using a vehicle in a dangerous condition in England, Scotland and Wales."
+        },
+        {
+          "q": "Can I practise towing first?",
+          "a": "Yes, and it's worth it. GOV.UK's towing page lists training organisations. Practise reversing somewhere empty before your first real trip."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "DVLA check code: check and share your licence"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "First time driving on a motorway: a practical checklist"
+        },
+        {
+          "path": "topics/driving/breakdown-cover-compare-exclusions/",
+          "label": "Breakdown cover: which type do you need?"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "Car insurance: named drivers, no-claims and excess"
+        }
+      ]
+    },
+    "zh": {
+      "title": "架車拖唔拖得郁？英國拖車牌照同重量計法",
+      "description": "租拖車或者拖旅行屋（caravan）之前，先查車牌資格、架車嘅拖重上限同裝滿之後幾重。有齊計數例子、英國拖車車速同租車英文訊息。",
+      "h1": "架車拖唔拖得郁？英國拖車牌照同重量計法",
+      "lead": "拖唔拖得，要三樣嘢都過關：你嘅車牌、架車本身嘅上限，同拖車裝滿之後嘅重量。喺英格蘭、蘇格蘭同威爾斯，普通私家車牌可以拖最高 3,500 公斤嘅拖車，北愛爾蘭好多時低好多。好多車拖得嘅重量細過車牌容許嘅，租之前先睇說明書。",
+      "body_html": "<h2>我個車牌可以拖幾重？</h2><p>車牌規定睇 MAM（maximum authorised mass），即係車或者拖車裝滿時容許嘅最高重量，寫喺車身銘牌或者說明書。拖車空住，MAM 都唔會變。</p><table><thead><tr><th>幾時攞私家車牌</th><th>英格蘭、蘇格蘭、威爾斯</th><th>北愛爾蘭</th></tr></thead><tbody><tr><td>1997 年 1 月 1 日前</td><td>通常車加拖車合共最高 8,250 公斤 MAM</td><td>通常一樣</td></tr><tr><td>1997 年 1 月 1 日起</td><td><a href=\"https://www.gov.uk/towing-with-car/what-you-can-tow\">拖車最高 3,500 公斤 MAM</a></td><td><a href=\"https://www.nidirect.gov.uk/articles/cars-towing-trailers-or-caravans\">拖車最高 750 公斤 MAM；重過呢個數，車加拖車就要喺 3,500 公斤 MAM 之內</a></td></tr></tbody></table><p>喺北愛爾蘭，拖車唔超過 750 公斤，合共可以去到 4,250 公斤 MAM。再重就要考當地嘅私家車加拖車（B+E）試。英格蘭、蘇格蘭同威爾斯已經唔使考呢個試。</p><p>你張實體牌可能未印 BE，因為 DVLA 會等你續牌先加。如果車牌喺英格蘭、蘇格蘭或者威爾斯發出，可以<a href=\"https://www.gov.uk/view-driving-licence\">上網睇自己嘅紀錄</a>。租車公司亦可能會問你攞<a href=\"/education/zh/topics/driving/check-driving-licence-share-code/\">駕照 check code</a>。</p><h2>我架車拖得幾重？</h2><p>先睇說明書，要對準型號同引擎。再搵車身上嘅廠方銘牌，<a href=\"https://www.gov.uk/guidance/tow-a-trailer-with-a-car-safety-checks\">通常有四個重量</a>：</p><ol><li>架車自己最重幾多</li><li>車加拖車合共最重幾多</li><li>前軸上限</li><li>後軸上限</li></ol><p>人、油同行李全部要計。說明書仲要搵有煞車同冇煞車拖車嘅上限，同埋拖波可以承受幾多向下嘅重量（nose weight）。拖鈎（tow bar）上面嘅標籤都要睇。如果銘牌冇寫車加拖車嘅總重，<a href=\"https://www.gov.uk/towing-with-car/weight-and-width-limits\">GOV.UK 話唔應該用嗰架車拖嘢</a>。</p><p><strong>拖車冇煞車？</strong> 連貨唔可以超過 750 公斤。喺英格蘭、蘇格蘭同威爾斯，官方仲建議唔好重過架車嘅一半。即係 1,400 公斤嘅車，拖 700 公斤或以下就好。</p><p><strong>拖旅行屋（caravan）？</strong> nidirect 提到一個常用指引，係唔好超過架車空車重量嘅 85%。同一架 1,400 公斤嘅車，即係 1,400 × 0.85 = 1,190 公斤。唔係法例，但會穩陣啲。</p><h2>例子：呢架車拖唔拖得呢架拖車？</h2><p>例子（虛構）。架車拖有煞車嘅拖車，上限係 1,300 公斤。</p><table><thead><tr><th></th><th>容許上限</th><th>今次實際重量</th></tr></thead><tbody><tr><td>車</td><td>2,200 公斤</td><td>1,950 公斤</td></tr><tr><td>有煞車嘅拖車</td><td>1,500 公斤</td><td>1,200 公斤</td></tr><tr><td>車加拖車</td><td>3,700 公斤</td><td>3,150 公斤</td></tr></tbody></table><p><strong>會唔會過重？</strong> 唔會。1,950 + 1,200 = 3,150 公斤，低過 3,700。拖車亦低過自己嘅 1,500 同架車嘅 1,300 公斤上限。</p><p><strong>車牌得唔得？</strong> 要加上限，唔係加今日嘅重量：2,200 + 1,500 = 3,700 公斤 MAM。英格蘭、蘇格蘭同威爾斯冇問題。喺北愛爾蘭，1997 年起先考到牌又冇 B+E 嘅人就唔可以拖，因為 3,700 超過 3,500。拖車裝少啲都改變唔到。</p><p><strong>再加 250 公斤石磚呢？</strong> 拖車變成 1,450 公斤。未過佢自己嘅上限，但超出架車拖得嘅重量 150 公斤。要分兩轉，或者用大啲嘅車。</p><p><strong>最多可以裝幾多？</strong> 如果空拖車重 350 公斤，就係 1,300 − 350 = 950 公斤。貼近任何一個上限，就去公眾地磅（weighbridge）連車連貨磅一磅。</p><h2>出發前檢查啲乜？</h2><ol class=\"checklist\"><li>拖車鎖實喺拖波上，高度啱</li><li>脫鈎保險繩（breakaway cable）或者副連接裝好，冇拖地</li><li>車燈、煞車燈同指揮燈都著（搵人企喺後面睇）</li><li>車胎冇損壞，胎紋最少 1.6 毫米，氣壓啱今次載重</li><li>重嘢放車軸上面，全部綁好，nose weight 冇超標</li><li>拖車掛同架車一樣嘅車牌號碼</li><li><a href=\"https://www.gov.uk/towing-with-car/trailer-and-towing-equipment\">拖車闊過架車就要裝拖車鏡</a></li><li>煞車正常。連貨超過 750 公斤嘅拖車一定要有煞車</li></ol><p>要裝拖車鏡但冇裝，可以扣 3 分，罰款最高 £1,000。北愛爾蘭可以睇 nidirect 嘅<a href=\"https://www.nidirect.gov.uk/articles/towing-safety-information\">拖車安全頁</a>，入面仲提你：旅行屋行駛時唔可以坐人。</p><h2>拖車可以揸幾快？</h2><p>喺快啲嘅路，拖車嘅<a href=\"https://www.gov.uk/speed-limits\">車速上限低 10mph</a>，路牌寫得更低就跟路牌。</p><table><thead><tr><th>道路</th><th>私家車</th><th>私家車拖車</th></tr></thead><tbody><tr><td>中間冇分隔嘅路（single carriageway）</td><td>60mph</td><td>50mph</td></tr><tr><td>中間有分隔嘅路（dual carriageway）</td><td>70mph</td><td>60mph</td></tr><tr><td>高速公路</td><td>70mph</td><td>60mph</td></tr></tbody></table><p>三條線或以上嘅高速公路，<a href=\"https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273\">唔可以用最右線</a>。未揸慣高速公路，就先跟<a href=\"/education/zh/topics/driving/first-motorway-drive-checklist/\">第一次揸高速公路清單</a>，唔好即刻拖車上去。</p><p>拖車開始左右擺，就鬆油，慢慢減速。唔好急煞、急扭軚，亦唔好諗住加速拉直佢。</p><h2>問租車公司嘅訊息</h2><p>內容係問拖車嘅 MAM、空車重量、有冇煞車、nose weight 同電線插頭，再問保險同損壞、失竊要賠幾多：</p><blockquote><p>Hi, I'd like to hire a trailer on [date]. Please could you tell me its MAM, its empty weight, whether it has brakes, the nose weight and the electrical plug type? My car is a [make, model, year, engine] with a braked towing limit of [X]kg. Is the trailer covered by your insurance, and what would I pay if it's damaged or stolen?</p></blockquote><p>之後問返自己間保險公司，拖車嗰陣有冇保障。<a href=\"/education/zh/topics/driving/car-insurance-named-driver-no-claims/\">汽車保險指南</a>教你用同一標準比較保單。道路救援包唔包拖車都要問，因為<a href=\"/education/zh/topics/driving/breakdown-cover-compare-exclusions/\">每份計劃唔同</a>。</p>",
+      "faqs": [
+        {
+          "q": "拖旅行屋使唔使考試？",
+          "a": "喺英格蘭、蘇格蘭同威爾斯，有普通私家車牌，旅行屋唔超過 3,500 公斤 MAM 就唔使。喺北愛爾蘭，1997 年 1 月 1 日起先考到牌嘅人，可能要考 B+E。"
+        },
+        {
+          "q": "係咪所有車都拖得 750 公斤？",
+          "a": "唔係。有啲車上限更低，有啲根本唔應該拖車，要睇說明書同車身銘牌。"
+        },
+        {
+          "q": "廣告寫嘅拖重夠唔夠做準？",
+          "a": "唔夠。嗰個數可能係另一款引擎嘅。車加拖車總重、車軸、拖鈎同 nose weight 全部都要過關。"
+        },
+        {
+          "q": "拖車超重會點？",
+          "a": "喺英格蘭、蘇格蘭同威爾斯，使用狀況危險嘅車輛可以罰最高 £2,500、停牌同扣 3 分。"
+        },
+        {
+          "q": "可唔可以練咗先？",
+          "a": "可以，亦值得。GOV.UK 嘅拖車頁有培訓機構名單。第一次正式出發前，先搵個空曠地方練倒車。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/driving/check-driving-licence-share-code/",
+          "label": "查駕駛執照、扣分及 DVLA check code 攻略"
+        },
+        {
+          "path": "topics/driving/first-motorway-drive-checklist/",
+          "label": "第一次揸高速公路：路線、入線同出口實用清單"
+        },
+        {
+          "path": "topics/driving/breakdown-cover-compare-exclusions/",
+          "label": "英國道路救援 breakdown cover 點揀？"
+        },
+        {
+          "path": "topics/driving/car-insurance-named-driver-no-claims/",
+          "label": "汽車保險：主駕駛、附加司機同無索償點分"
+        }
+      ]
+    }
+  }
+}

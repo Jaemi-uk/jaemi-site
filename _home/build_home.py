@@ -21,6 +21,7 @@ LAUNCHED = launches.live_ids()
 D = launches.home_data(json.load(open(os.path.join(HERE, "home.json"), encoding="utf-8")), LAUNCHED)
 PLANETS = json.load(open(os.path.join(HERE, "planets.json"), encoding="utf-8"))   # what each planet promotes
 PROMOS = courses.public_promos(PLANETS)
+OFFER_JS = "\n" + courses.offer_script() if any(p and p.get("offer") for p in PROMOS.values()) else ""
 S = D["site"]
 ORIGIN = S["origin"]
 NOW = datetime.now(timezone.utc)
@@ -163,7 +164,7 @@ def shell(path, title, desc, body, graph, page_class=""):
 </main>
 {footer()}
 {jamcat_widget()}
-<script src="/assets/home.js?v={VER}" defer></script>
+<script src="/assets/home.js?v={VER}" defer></script>{OFFER_JS}
 </body>
 </html>
 """
@@ -313,7 +314,7 @@ def planet_promo(sp):
     p = PROMOS.get(sp["id"])
     if not p:
         return None
-    attrs, price, kicker = "", "", p["badge"]
+    attrs, price, kicker = "", "", e(p["badge"])
     if p.get("by_country"):
         # Without a known country the card shows the 'other' robot and no price; home.js swaps in the visitor's own.
         R = launches.ROBOTS
@@ -321,6 +322,10 @@ def planet_promo(sp):
         p = dict(p, title=r["title"], text=r["text"], href=r["url"], img=r["img"], w=r["w"], h=r["h"], img_alt=r["img_alt"])
         data = json.dumps({k: R[k] for k in ("names", "items", "picks", "other")}, ensure_ascii=False, separators=(",", ":"))
         attrs, price = f' id="robot-pick" data-robots="{e(data)}"', '<p class="slide-price" data-r="price" hidden></p>'
+    w = p.get("offer")
+    lead, link, button, badge = e(p["text"]), f'href="{e(p["href"])}"', e(p["button"]), e(p["badge"])
+    if w:
+        kicker, badge, link, button, lead = w["pill"], w["pill"], w["link"], w["button"], lead
     bubble = f'<q>{e(p["bubble"])}</q>' if p.get("bubble") else ""
     where = ""
     if p.get("by_country"):
@@ -329,9 +334,9 @@ def planet_promo(sp):
         where = f'<label class="where" for="country">Shops in <select id="country" autocomplete="off">{opts}<option value="EU">Elsewhere in Europe</option><option value="XX" selected>Somewhere else</option></select></label>'
     also = "".join(f'<li><a href="{e(a["href"])}">{e(a["label"])}{" <span class=mk>" + e(a["tag"]) + "</span>" if a.get("tag") else ""}</a></li>' for a in p.get("also", []))
     cls = "pcard-photo promo" + (" cover" if p["w"] > p["h"] else "")
-    return dict(attrs=attrs, badge=p["badge"], also=also, body=f'''<div class="{cls}"><img data-r="img" src="{e(p["img"])}" alt="{e(p["img_alt"])}" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async">{bubble}</div>
-            <div class="promo-row"><span class="promo-tag" data-r="kicker">{e(kicker)}</span>{where}</div><h3 data-r="title">{e(p["title"])}</h3><p class="pcard-lead" data-r="text">{e(p["text"])}</p>{price}''',
-                cta=f'''<p class="pcard-go"><a class="btn btn-primary" data-r="link" href="{e(p["href"])}">{e(p["button"])}</a><a class="btn btn-ghost" href="{e(sp["href"])}">{e(p["home_button"])}</a></p>''')
+    return dict(attrs=attrs, badge=badge, also=also, body=f'''<div class="{cls}"><img data-r="img" src="{e(p["img"])}" alt="{e(p["img_alt"])}" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async">{bubble}</div>
+            <div class="promo-row"><span class="promo-tag" data-r="kicker">{kicker}</span>{where}</div><h3 data-r="title">{e(p["title"])}</h3><p class="pcard-lead" data-r="text">{lead}</p>{price}''',
+                cta=f'''<p class="pcard-go"><a class="btn btn-primary" data-r="link" {link}>{button}</a><a class="btn btn-ghost" href="{e(sp["href"])}">{e(p["home_button"])}</a></p>''')
 
 
 def universe():
@@ -341,7 +346,7 @@ def universe():
     for i, sp in enumerate(D["spaces"]):
         promo = planet_promo(sp)
         on = sp["id"] == PLANETS["open"] if PROMOS.get(PLANETS["open"]) else i == 0
-        badge = f'<span class="planet-new">{e(promo["badge"])}</span>' if promo else f'<small>{e(sp["status"])}</small>'
+        badge = f'<span class="planet-new">{promo["badge"]}</span>' if promo else f'<small>{e(sp["status"])}</small>'
         planets += (f'<button class="planet planet-{e(sp["id"])}" type="button" data-planet="{e(sp["id"])}" aria-controls="card-{e(sp["id"])}" aria-pressed="{"true" if on else "false"}" style="--accent:var(--{e(sp["accent"])})">'
                     f'<span class="planet-ball">{icon(sp["icon"], "ic planet-ic")}</span>'
                     f'<span class="planet-label">{e(sp["name"].replace("Jaemi ", ""))}{badge}</span></button>')

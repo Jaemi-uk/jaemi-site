@@ -1,0 +1,188 @@
+{
+  "id": "school-trip-charges-voluntary-payments",
+  "category": "school-and-family",
+  "slug": "school-trip-charges-voluntary-payments",
+  "intent": "Do I have to pay for a school trip? (England)",
+  "jurisdiction": [
+    "England"
+  ],
+  "goal": "See which school trip costs are voluntary, what schools in England can charge for, who gets residentials cheaper, and what to email the office.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "school-trip-charges-volu-s1",
+      "title": "Charging for school activities (PDF)",
+      "url": "https://assets.publishing.service.gov.uk/media/5af99c8ae5274a25e78bbe30/Charging_for_school_activities.pdf",
+      "authority": "Department for Education",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-trip-charges-volu-s2",
+      "title": "Education Act 1996, section 451: Prohibition of charges for provision of education",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/56/section/451",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-trip-charges-volu-s3",
+      "title": "Education Act 1996, section 454: Prohibition of incidental charges",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/56/section/454",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-trip-charges-volu-s4",
+      "title": "Education Act 1996, section 456: Regulation of permitted charges",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/56/section/456",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-trip-charges-volu-s5",
+      "title": "Education Act 1996, section 455: Permitted charges",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/56/section/455",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-trip-charges-volu-s6",
+      "title": "Education Act 1996, section 460: Contributions and charges unaffected by Chapter III",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/56/section/460",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-trip-charges-volu-s7",
+      "title": "Education Act 1996, section 452: Education provided partly during and partly outside school hours",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/56/section/452",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-trip-charges-volu-s8",
+      "title": "Education Act 1996, section 457: Charges and remissions policies",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/56/section/457",
+      "authority": "legislation.gov.uk",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "school-trip-charges-volu-s9",
+      "title": "Charging for school activities",
+      "url": "https://www.gov.uk/government/publications/charging-for-school-activities",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Do I have to pay for a school trip? (England)",
+      "description": "See which school trip costs are voluntary, what schools in England can charge for, who gets residentials cheaper, and what to email the office.",
+      "h1": "Do I have to pay for a school trip? (England)",
+      "lead": "In England, you usually don't have to pay for a state school trip that happens in school time. The school can ask for a voluntary contribution, but your child can't be left out because you didn't pay. Schools can charge for beds and meals on overnight trips, and for optional activities outside school hours.",
+      "body_html": "<h2>What can a school charge you for?</h2><p>These rules cover council-run (maintained) schools. <a href=\"https://assets.publishing.service.gov.uk/media/5af99c8ae5274a25e78bbe30/Charging_for_school_activities.pdf\">Academies and free schools have to follow them too</a>, through their funding agreements. Private schools set their own terms.</p><table><thead><tr><th>What's on the letter</th><th>Do you have to pay?</th></tr></thead><tbody><tr><td>Museum visit in school time</td><td>No. <a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/451\">Education in school hours is free</a></td></tr><tr><td>The coach for that visit</td><td>No. <a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/454\">Transport for it can't be charged</a></td></tr><tr><td>\"Voluntary contribution\"</td><td>No. It's your choice</td></tr><tr><td>Bed and meals on an overnight trip</td><td><a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/456\">Yes, up to the actual cost</a>, unless you qualify for help</td></tr><tr><td>Optional Saturday theme park trip</td><td>Yes, <a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/455\">if you agree to it</a></td></tr><tr><td>Weekend trip that's needed for the national curriculum or an exam course</td><td><a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/451\">No charge for the teaching</a>, but beds and meals can be charged</td></tr></tbody></table><p>For optional trips, the price can't be more than the real cost. Your share can't be bumped up to cover families who haven't paid.</p><p>One catch: these rules cover charges made by the school or council. If an outside company runs the trip and <a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/460\">charges you directly</a>, check its own terms before you book.</p><h2>What does \"voluntary contribution\" really mean?</h2><p>It means you can pay all of it, some of it or nothing. The law says the request must make clear that <a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/460\">you don't have to pay and that pupils won't be treated differently</a> either way.</p><p>The school can cancel the whole trip if it can't raise enough money. What it can't do is run the trip and leave your child behind because you didn't pay. If you can manage part of the amount, that still helps.</p><h2>Do you have to pay for a residential trip?</h2><p>Usually you can be charged for board and lodging, meaning the bed and food. Whether the rest is free depends on how much of the trip is in school time. <a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/452\">The rule</a> compares school sessions missed with half days away. A half day is 12 hours, ending at noon or midnight, and it only counts if your child is away for at least half of it.</p><table><thead><tr><th>Example (fictional)</th><th>School sessions</th><th>Half days away</th><th>Counts as</th></tr></thead><tbody><tr><td>Monday 9am to Wednesday 5pm</td><td>6</td><td>4</td><td>School time</td></tr><tr><td>Friday 4pm to Sunday 4pm</td><td>0</td><td>4</td><td>Outside school time</td></tr></tbody></table><p>If sessions are at least 50% of the half days, the trip counts as school time. So on the first trip, the school can charge for beds and meals, but not for the teaching or the travel to it. It can still ask for a voluntary contribution towards those.</p><p><strong>Who gets the bed and meals free?</strong> On trips where the education has to be free, the school <a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/457\">must drop the whole board and lodging charge</a> if you get Income Support, income-based Jobseeker's Allowance or income-related Employment and Support Allowance. Universal Credit and some other benefits count too, but only in certain circumstances. Free school meals opened up to <a href=\"/education/topics/school-and-family/free-school-meals-eligibility-england/\">every family on Universal Credit</a> in September 2026. Don't assume that makes the residential free as well. Ask the school which income limit it uses.</p><h2>Work out what you really owe</h2><p>Example (fictional): three letters come home in one week, adding up to £237.</p><table><thead><tr><th>Trip</th><th>On the letter</th><th>What it is</th></tr></thead><tbody><tr><td>Museum in school time</td><td>£12</td><td>Voluntary</td></tr><tr><td>Saturday activity day</td><td>£25</td><td>Optional, only if you say yes</td></tr><tr><td>Residential in school time</td><td>£200</td><td>£120 bed and meals, £80 voluntary</td></tr></tbody></table><p>What this family must pay: £120, if their child goes on the residential. If they qualify for help with board and lodging, it's £0. The other £117 is their choice: £12, £25 and £80.</p><p>Most letters don't split the price like this. That's why it's worth asking.</p><h2>What to do before you pay</h2><ol><li>Read the letter, not just the amount in the payment app. An app can show a voluntary amount as if it's a bill.</li><li>Find the school's <strong>charging and remissions policy</strong> on its website. \"Remissions\" means reductions.</li><li>Email the office before the deposit is due. Use the message below.</li><li>Send the consent form back on time, even if you're still asking about money.</li><li>Ask if you'd get your money back if you cancel or your child is ill.</li><li>Give the school your child's medical and <a href=\"/education/topics/school-and-family/school-allergy-healthcare-plan/\">allergy details</a>.</li></ol><blockquote><p>Hello, thank you for the details about [trip]. We'd like [child's name] to go. Could you tell me which part of the cost is voluntary and how much is for board and lodging? Please send me the charging and remissions policy, and tell me who I can speak to privately about help with the cost or paying in instalments. I'll send the consent form separately. Thank you.</p></blockquote><p>You don't need to explain your finances to the class teacher or other parents. If the school says a voluntary payment is a condition of going, send it the <a href=\"https://www.gov.uk/government/publications/charging-for-school-activities\">Department for Education guidance</a> and ask it to check.</p>",
+      "faqs": [
+        {
+          "q": "Can my child miss a trip because I can't pay?",
+          "a": "Not if it's a voluntary contribution and the trip goes ahead. It's different for optional trips that can be charged for. There, a place can depend on you agreeing to pay."
+        },
+        {
+          "q": "Can the school chase me for a voluntary contribution?",
+          "a": "It can send a reminder, but it should be clear that you don't have to pay. If the messages feel like pressure, reply: \"Please note I won't be making a voluntary contribution this time.\""
+        },
+        {
+          "q": "Can a school cancel a trip because parents didn't pay?",
+          "a": "Yes. If contributions and the school's own money don't cover it, the trip can be cancelled for everyone. Ask when you'll get back anything you've paid."
+        },
+        {
+          "q": "Do free school meals mean free school trips?",
+          "a": "Not automatically. Some schools offer extra help to those families, so look in the remissions policy. In the holidays, your child may also be able to get a free HAF holiday club place.",
+          "a_html": "Not automatically. Some schools offer extra help to those families, so look in the remissions policy. In the holidays, your child may also be able to get <a href=\"/education/topics/school-and-family/holiday-activities-food-haf-eligibility-book/\">a free HAF holiday club place</a>."
+        },
+        {
+          "q": "How can I find out about trip costs before choosing a school?",
+          "a": "Ask on the open day what a typical year of trips costs, and what help there is. Our school visit scorecard gives you somewhere to write down the answers.",
+          "a_html": "Ask on the open day what a typical year of trips costs, and what help there is. Our <a href=\"/education/topics/school-and-family/compare-schools-visit-scorecard/\">school visit scorecard</a> gives you somewhere to write down the answers."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/free-school-meals-eligibility-england/",
+          "label": "Free school meals: who qualifies in 2026/27?"
+        },
+        {
+          "path": "topics/school-and-family/compare-schools-visit-scorecard/",
+          "label": "Compare two schools with a simple scorecard"
+        },
+        {
+          "path": "topics/school-and-family/holiday-activities-food-haf-eligibility-book/",
+          "label": "Free holiday clubs (HAF): who qualifies and how to book"
+        },
+        {
+          "path": "topics/school-and-family/school-allergy-healthcare-plan/",
+          "label": "School food allergy plan: what to agree with your child's school"
+        }
+      ]
+    },
+    "zh": {
+      "title": "學校旅行要唔要俾錢？自願捐款點分",
+      "description": "學校旅行信寫 voluntary contribution，唔俾錢小朋友都去得。睇清邊啲可以收費、過夜旅行邊個減免，附計法例子同英文電郵。適用於英格蘭。",
+      "h1": "學校旅行要唔要俾錢？自願捐款點分",
+      "lead": "喺英格蘭，公立學校喺上課時間去旅行，通常唔使一定俾錢。學校可以邀請你自願捐款（voluntary contribution），但唔可以因為你冇俾，就唔畀小朋友去。過夜旅行嘅住宿同膳食，同埋課餘嘅自選活動，學校就可以收費。",
+      "body_html": "<h2>學校旅行有咩可以收費？</h2><p>呢啲規則適用於 council 管理嘅學校（maintained school）。<a href=\"https://assets.publishing.service.gov.uk/media/5af99c8ae5274a25e78bbe30/Charging_for_school_activities.pdf\">Academy 同 free school 都要跟</a>，因為佢哋嘅撥款協議有寫。私立學校就自己定條款。</p><table><thead><tr><th>信上寫咩</th><th>係咪一定要俾？</th></tr></thead><tbody><tr><td>上課時間去博物館</td><td>唔使，<a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/451\">上課時間嘅教育係免費</a></td></tr><tr><td>去博物館嘅旅遊巴</td><td>唔使，<a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/454\">呢類交通唔可以收費</a></td></tr><tr><td>「Voluntary contribution」</td><td>唔使，由你決定</td></tr><tr><td>過夜旅行嘅住宿同膳食</td><td><a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/456\">要，但唔可以超過實際成本</a>，合資格可以減免</td></tr><tr><td>星期六自選去主題公園</td><td>要，<a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/455\">你同意參加先收</a></td></tr><tr><td>週末旅行，但係國家課程或考試課程需要</td><td><a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/451\">教學部分唔可以收費</a>，住宿膳食就可以</td></tr></tbody></table><p>自選活動嘅收費唔可以高過真實成本，亦唔可以將冇俾錢嗰啲家庭嘅份加落你度。</p><p>有一點要留意：呢啲規則只管學校或者 council 收嘅錢。如果係外面公司搞，並且<a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/460\">直接向你收費</a>，報名前就要睇清楚間公司嘅條款。</p><h2>Voluntary contribution 即係點？</h2><p>即係你可以俾足、俾一部分，或者唔俾。法例要求學校講清楚：<a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/460\">你冇責任俾錢，而且俾唔俾，學生嘅待遇都一樣</a>。</p><p>如果籌唔夠錢，學校可以取消成個旅行。但係唔可以照去，淨係留低你小朋友。你負擔到一部分嘅話，都幫到手。</p><h2>過夜旅行一定要俾錢？</h2><p>通常可以收 board and lodging，即係住宿同膳食。其他部分免唔免費，就睇旅行有幾多係上課時間。<a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/452\">計法</a>係將用咗嘅上課節數，同離開咗幾多個「半日」比較。一個半日係 12 個鐘，到中午或者半夜完；要去咗最少一半時間先計數。</p><table><thead><tr><th>例子（虛構）</th><th>上課節數</th><th>半日數目</th><th>當作</th></tr></thead><tbody><tr><td>星期一朝早 9 點至星期三下晝 5 點</td><td>6</td><td>4</td><td>上課時間</td></tr><tr><td>星期五下晝 4 點至星期日下晝 4 點</td><td>0</td><td>4</td><td>課餘時間</td></tr></tbody></table><p>上課節數去到半日數目嘅 50% 或以上，就當係上課時間。所以第一個旅行，學校可以收住宿膳食費，但唔可以收教學同去程交通費。呢兩樣，佢只可以邀請你自願捐款。</p><p><strong>邊個可以免住宿膳食費？</strong> 如果旅行嘅教育部分必須免費，而你攞緊 Income Support、income-based Jobseeker's Allowance 或者 income-related Employment and Support Allowance，學校就<a href=\"https://www.legislation.gov.uk/ukpga/1996/56/section/457\">一定要全數免除住宿膳食費</a>。Universal Credit 同某啲其他福利都計，不過要符合特定情況。2026 年 9 月起，<a href=\"/education/zh/topics/school-and-family/free-school-meals-eligibility-england/\">所有攞 Universal Credit 嘅家庭都有免費學校午餐</a>，但唔好當過夜旅行都一齊免費。問清楚學校用邊條收入線。</p><h2>計吓你實際要俾幾多</h2><p>例子（虛構）：一星期內收到三封信，總數 £237。</p><table><thead><tr><th>旅行</th><th>信上金額</th><th>性質</th></tr></thead><tbody><tr><td>上課時間去博物館</td><td>£12</td><td>自願</td></tr><tr><td>星期六活動日</td><td>£25</td><td>自選，參加先俾</td></tr><tr><td>上課時間嘅過夜旅行</td><td>£200</td><td>£120 住宿膳食，£80 自願</td></tr></tbody></table><p>小朋友去過夜旅行嘅話，呢家人一定要俾嘅係 £120。如果符合住宿膳食減免，就係 £0。其餘 £117（£12、£25 同 £80）由佢哋自己決定。</p><p>大部分信都唔會拆到咁清楚，所以值得問一問。</p><h2>俾錢之前做咩好？</h2><ol><li>睇清楚封信，唔好淨係睇付款 app 個銀碼。自願嘅錢，喺 app 入面都可能似張帳單。</li><li>喺學校網站搵 <strong>charging and remissions policy</strong>（收費同減免政策）。</li><li>交訂金限期之前，send 電郵問校務處。用下面段英文。</li><li>同意書（consent form）準時交，就算仲問緊錢嘅事都要交。</li><li>問清楚，如果取消或者小朋友病咗，有冇錢退。</li><li>話畀學校知小朋友嘅病歷同<a href=\"/education/zh/topics/school-and-family/school-allergy-healthcare-plan/\">食物過敏安排</a>。</li></ol><p>呢段電郵問：邊部分係自願、住宿膳食佔幾多、可唔可以攞收費政策，同埋私下搵邊個傾資助或者分期：</p><blockquote><p>Hello, thank you for the details about [trip]. We'd like [child's name] to go. Could you tell me which part of the cost is voluntary and how much is for board and lodging? Please send me the charging and remissions policy, and tell me who I can speak to privately about help with the cost or paying in instalments. I'll send the consent form separately. Thank you.</p></blockquote><p>你唔使向班主任或者其他家長交代屋企經濟。如果學校話要俾咗自願捐款先去得，就將<a href=\"https://www.gov.uk/government/publications/charging-for-school-activities\">教育部指引</a> send 畀佢，請佢查清楚。</p>",
+      "faqs": [
+        {
+          "q": "俾唔起錢，小朋友係咪去唔到？",
+          "a": "如果係自願捐款，而旅行照去，就唔可以因為咁唔畀佢去。可以收費嘅自選活動就唔同，可能要你同意俾錢先有位。"
+        },
+        {
+          "q": "學校可唔可以追我俾自願捐款？",
+          "a": "可以提一提你，但要講明唔係一定要俾。覺得有壓力，可以覆：「Please note I won't be making a voluntary contribution this time.」即係話今次唔捐。"
+        },
+        {
+          "q": "家長唔俾錢，學校可唔可以取消旅行？",
+          "a": "可以。捐款加學校自己嘅錢都唔夠，就可以為所有人取消。記得問已經俾咗嘅錢幾時退返。"
+        },
+        {
+          "q": "有免費學校午餐，係咪旅行都免費？",
+          "a": "唔會自動免費。有啲學校會額外幫呢啲家庭，睇吓減免政策有冇寫。放假期間，小朋友亦可能有免費 HAF 假期活動參加。",
+          "a_html": "唔會自動免費。有啲學校會額外幫呢啲家庭，睇吓減免政策有冇寫。放假期間，小朋友亦可能有<a href=\"/education/zh/topics/school-and-family/holiday-activities-food-haf-eligibility-book/\">免費 HAF 假期活動</a>參加。"
+        },
+        {
+          "q": "揀學校之前，點知旅行要使幾多？",
+          "a": "開放日可以問，一年嘅旅行大約幾錢、有咩資助。用參觀學校記錄表記低答案，方便比較。",
+          "a_html": "開放日可以問，一年嘅旅行大約幾錢、有咩資助。用<a href=\"/education/zh/topics/school-and-family/compare-schools-visit-scorecard/\">參觀學校記錄表</a>記低答案，方便比較。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/school-and-family/free-school-meals-eligibility-england/",
+          "label": "免費學校午餐 2026/27：英國家長點查資格"
+        },
+        {
+          "path": "topics/school-and-family/compare-schools-visit-scorecard/",
+          "label": "用一張表比較兩間學校"
+        },
+        {
+          "path": "topics/school-and-family/holiday-activities-food-haf-eligibility-book/",
+          "label": "英格蘭免費假期活動 HAF：邊個合資格？點報名？"
+        },
+        {
+          "path": "topics/school-and-family/school-allergy-healthcare-plan/",
+          "label": "小朋友有食物過敏：開學前同學校要傾清楚嘅安全安排"
+        }
+      ]
+    }
+  }
+}

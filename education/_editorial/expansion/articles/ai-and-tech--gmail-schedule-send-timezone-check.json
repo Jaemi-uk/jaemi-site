@@ -1,0 +1,154 @@
+{
+  "id": "gmail-schedule-send-timezone-check",
+  "category": "ai-and-tech",
+  "slug": "gmail-schedule-send-timezone-check",
+  "intent": "How to schedule an email in Gmail across time zones",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Schedule a Gmail email for the right hour in another country. Includes time-zone examples, the two March weeks that catch people out, and how to cancel.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "gmail-schedule-send-time-s1",
+      "title": "Schedule emails to send - Computer",
+      "url": "https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DDesktop&hl=en-GB",
+      "authority": "Gmail Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "gmail-schedule-send-time-s2",
+      "title": "Schedule emails to send - Android phone and tablet",
+      "url": "https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Gmail Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "gmail-schedule-send-time-s3",
+      "title": "Daylight Saving Time Rules",
+      "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst",
+      "authority": "NIST",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "gmail-schedule-send-time-s4",
+      "title": "When do the clocks change?",
+      "url": "https://www.gov.uk/when-do-the-clocks-change",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "gmail-schedule-send-time-s5",
+      "title": "Send or unsend Gmail messages",
+      "url": "https://support.google.com/mail/answer/2819488?hl=en-GB",
+      "authority": "Gmail Help",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to schedule an email in Gmail across time zones",
+      "description": "Schedule a Gmail email for the right hour in another country. Includes time-zone examples, the two March weeks that catch people out, and how to cancel.",
+      "h1": "How to schedule an email in Gmail across time zones",
+      "lead": "Write your email in Gmail, click the arrow next to Send, choose Schedule send and pick a date and time. Gmail uses your own time zone, not the other person's, so convert their time to yours first. You can cancel or edit it until it goes, and it may leave a few minutes late.",
+      "body_html": "<h2>How to schedule an email in Gmail</h2><p><strong>On a computer</strong> (<a href=\"https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DDesktop&amp;hl=en-GB\">Google's steps</a>):</p><ol><li>Click Compose and write your email.</li><li>Click the down arrow next to <strong>Send</strong>.</li><li>Click <strong>Schedule send</strong>.</li><li>Pick a suggested time, or choose your own date and time.</li><li>Open <strong>Scheduled</strong> in the left-hand menu and check the date and time shown.</li></ol><p><strong>In the app</strong> (<a href=\"https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android</a>, and iPhone works the same way): write the email, tap More (the three dots at the top right), then Schedule send. To check it, tap Menu, then Scheduled.</p><p>You can have up to 100 emails waiting at once.</p><h2>Which time zone does Gmail use?</h2><p>Yours. Google says emails go out <a href=\"https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DDesktop&amp;hl=en-GB\">based on the time zone you schedule them in</a>. There's no box for the other person's city, so do the sum before you open the calendar.</p><p>Here's 9am in London on Monday 4 January 2027:</p><table><thead><tr><th>City</th><th>Local time</th><th>Difference from London</th></tr></thead><tbody><tr><td>New York</td><td>4am Monday</td><td>5 hours behind</td></tr><tr><td>London</td><td>9am Monday</td><td>None</td></tr><tr><td>Delhi</td><td>2.30pm Monday</td><td>5½ hours ahead</td></tr><tr><td>Sydney</td><td>8pm Monday</td><td>11 hours ahead</td></tr></tbody></table><p>So if you're in London and want to reach someone in Sydney at 9am on Tuesday, go back 11 hours. Schedule it for <strong>10pm on Monday</strong>.</p><h2>The two weeks in March when the sums go wrong</h2><p>The UK and the US change their clocks on different dates. In 2027, the US moves forward on 14 March (<a href=\"https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst\">the second Sunday</a>) and the UK on <a href=\"https://www.gov.uk/when-do-the-clocks-change\">28 March</a>. In between, New York is only 4 hours behind London, not 5.</p><p>Example (fictional): Leo's in London. His application to a New York college is due at noon there on Monday 22 March 2027.</p><ul><li>He adds the usual 5 hours, gets 5pm UK time, and schedules the email for 4.45pm.</li><li>But the gap is 4 hours that week, so noon in New York is <strong>4pm</strong> in London.</li><li>His email would leave at 12.45pm New York time, 45 minutes late.</li></ul><p>It happens again in autumn 2027. The UK changes on 31 October and the US on 7 November, so there's another week with a 4-hour gap. Many countries never change their clocks, so check the exact date you're sending, not today's difference. Searching \"time in New York\" only tells you about now.</p><h2>Check these five things before you schedule</h2><ol class=\"checklist\"><li><strong>Who:</strong> the address is right, not just the name Gmail filled in</li><li><strong>From:</strong> you're in the right account (easy to mix up without <a href=\"/education/topics/ai-and-tech/chrome-separate-work-personal-profiles/\">separate Chrome profiles</a>)</li><li><strong>What:</strong> you've opened the attachment itself, and it's the latest version</li><li><strong>When:</strong> you've written down both times, theirs and yours</li><li><strong>Wording:</strong> \"today\" and \"this morning\" will still make sense when they read it</li></ol><p>Put the time zone in the email too. It saves a round of \"whose 3pm?\":</p><blockquote><p>Could you send your comments by 3pm London time (10am New York) on Monday 4 January?</p></blockquote><p>Not sure what the real cut-off is? Use our method to <a href=\"/education/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">find the hidden deadline in a document</a> first.</p><h2>How do I cancel or change a scheduled email?</h2><ol><li>Open <strong>Scheduled</strong>.</li><li>Open the email and click <strong>Cancel send</strong>.</li><li>It turns back into a draft. Make your changes.</li><li>Choose <strong>Schedule send</strong> again and pick the time. It won't go unless you do this.</li></ol><p>Don't write a fresh copy and forget the old one, or they'll get both.</p><p>Once it's gone, there's very little you can do. <strong>Undo</strong> only works for <a href=\"https://support.google.com/mail/answer/2819488?hl=en-GB\">5, 10, 20 or 30 seconds</a> after sending. Set it to 30 seconds on a computer: Settings &gt; See all settings &gt; Undo send &gt; Save changes.</p><h2>Should I schedule an email for a deadline?</h2><p>Not for the last minute. Google says scheduled emails <a href=\"https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DDesktop&amp;hl=en-GB\">may be sent a few minutes late</a>, and a wrong address or a bounced email needs time to fix. For anything that matters, send it the day before and check <strong>Sent</strong> to see that it left. If they want it through a form or portal, an email probably won't count.</p>",
+      "faqs": [
+        {
+          "q": "Will it send if my laptop is off?",
+          "a": "It should. The email waits in your Gmail account, not on your laptop, which is why you can see it under Scheduled on your phone too. Check Sent afterwards if it's important."
+        },
+        {
+          "q": "I'm travelling. Will the send time change?",
+          "a": "It's based on the time zone you were in when you scheduled it. If you set 9am in London and fly to Delhi, it still goes at 9am London time, which is 2.30pm in Delhi in January."
+        },
+        {
+          "q": "Can I edit a scheduled email without cancelling it?",
+          "a": "No. Cancel the send, edit the draft, then schedule it again."
+        },
+        {
+          "q": "Where do I find my scheduled emails?",
+          "a": "On a computer, look for Scheduled in the left-hand menu. On a phone, tap Menu, then Scheduled."
+        },
+        {
+          "q": "Can I get AI to check my email first?",
+          "a": "Yes, to compare the subject, the message and the attachment names, or to translate a business message. Swap real names and reference numbers for placeholders, and check the time yourself.",
+          "a_html": "Yes, to compare the subject, the message and the attachment names, or to <a href=\"/education/topics/ai-and-tech/translate-business-message-with-chatgpt/\">translate a business message</a>. Swap real names and reference numbers for placeholders, and check the time yourself."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "Find the deadline that really applies to you, with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/chrome-separate-work-personal-profiles/",
+          "label": "Chrome profiles: keep work and personal separate"
+        },
+        {
+          "path": "topics/ai-and-tech/translate-business-message-with-chatgpt/",
+          "label": "Translate a business message with ChatGPT without changing the deal"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Gmail 點樣預約寄信？跨時區唔會計錯鐘數",
+      "description": "用 Gmail 預約寄信去另一個國家，教你計啱對方嘅時間、避開三月轉夏令時間嘅陷阱，同埋寄出之前點樣取消或者修改。",
+      "h1": "Gmail 點樣預約寄信？跨時區唔會計錯鐘數",
+      "lead": "喺 Gmail 寫好封信，撳 Send（傳送）隔籬個箭嘴，揀 Schedule send（預約傳送），再揀日期同時間。Gmail 用嘅係你自己嘅時區，唔係對方嗰個，所以要先將對方時間換算做你嘅時間。未寄出之前都可以取消或者修改，不過可能會遲幾分鐘先寄。",
+      "body_html": "<h2>Gmail 點樣預約寄信？</h2><p><strong>用電腦</strong>（<a href=\"https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DDesktop&amp;hl=en-GB\">Google 官方步驟</a>）：</p><ol><li>撳 Compose（撰寫），寫好封信。</li><li>撳 <strong>Send</strong> 隔籬個向下箭嘴。</li><li>撳 <strong>Schedule send</strong>（預約傳送）。</li><li>揀系統建議嘅時間，或者自己揀日期同時間。</li><li>去左邊選單撳 <strong>Scheduled</strong>（已預約），睇清楚顯示嘅日期同時間。</li></ol><p><strong>用手機 App</strong>（<a href=\"https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android</a>，iPhone 做法一樣）：寫好封信，撳右上角三點（More），再撳 Schedule send。想睇返，就撳 Menu（選單），再撳 Scheduled。</p><p>最多可以同時有 100 封信排緊隊。</p><h2>Gmail 用邊個時區？</h2><p>用你嗰個。Google 講明，信會<a href=\"https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DDesktop&amp;hl=en-GB\">按你預約嗰陣嘅時區寄出</a>。介面冇得揀對方嘅城市，所以揀日期之前要自己計好。</p><p>以倫敦 2027 年 1 月 4 日星期一朝早 9 點為例：</p><table><thead><tr><th>城市</th><th>當地時間</th><th>同倫敦相差</th></tr></thead><tbody><tr><td>紐約</td><td>星期一凌晨 4 點</td><td>慢 5 個鐘</td></tr><tr><td>倫敦</td><td>星期一朝早 9 點</td><td>冇</td></tr><tr><td>德里</td><td>星期一下晝 2 點半</td><td>快 5 個半鐘</td></tr><tr><td>悉尼</td><td>星期一夜晚 8 點</td><td>快 11 個鐘</td></tr></tbody></table><p>即係話，你喺倫敦，想悉尼嗰位朋友星期二朝早 9 點收到，就要倒推 11 個鐘，預約喺<strong>星期一夜晚 10 點</strong>。</p><h2>三月有兩個星期特別易計錯</h2><p>英國同美國轉夏令時間嘅日子唔同。2027 年，美國喺 3 月 14 日（<a href=\"https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst\">三月第二個星期日</a>）撥快一個鐘，英國就係 <a href=\"https://www.gov.uk/when-do-the-clocks-change\">3 月 28 日</a>。中間嗰段時間，紐約只係慢過倫敦 4 個鐘，唔係 5 個。</p><p>例子（虛構）：Leo 喺倫敦，要交申請畀紐約一間學院，截止時間係當地 2027 年 3 月 22 日星期一中午 12 點。</p><ul><li>佢照平時加 5 個鐘，計到係英國下晝 5 點，於是預約 4 點 45 分寄。</li><li>但嗰個星期只差 4 個鐘，紐約中午其實係倫敦<strong>下晝 4 點</strong>。</li><li>封信寄出嗰陣，紐約已經係 12 點 45 分，遲咗 45 分鐘。</li></ul><p>2027 年秋天又會嚟多次：英國 10 月 31 日轉鐘，美國 11 月 7 日先轉，中間嗰個星期又係差 4 個鐘。好多國家全年都唔轉鐘，所以要查寄信嗰日嘅時差，唔好用今日嘅。上網搜尋「紐約時間」，只會話你知而家幾點。</p><h2>預約之前，核對呢五樣</h2><ol class=\"checklist\"><li><strong>寄畀邊個：</strong>電郵地址啱，唔係淨係睇 Gmail 自動填嘅名</li><li><strong>用邊個帳戶寄：</strong>帳戶冇揀錯（冇<a href=\"/education/zh/topics/ai-and-tech/chrome-separate-work-personal-profiles/\">分開 Chrome 設定檔</a>好易撈亂）</li><li><strong>內容：</strong>親自打開過附件，確認係最新版本</li><li><strong>時間：</strong>對方同你嘅時間都寫低咗</li><li><strong>字眼：</strong>「today」、「this morning」去到對方睇嗰陣仲講得通</li></ol><p>封信入面都要寫明時區，費事對方問你「邊個三點？」。可以咁寫：</p><blockquote><p>Could you send your comments by 3pm London time (10am New York) on Monday 4 January?</p></blockquote><p>意思係：請喺 1 月 4 日星期一倫敦時間下晝 3 點（紐約朝早 10 點）之前回覆意見。</p><p>唔肯定真正截止時間？先用呢個方法<a href=\"/education/zh/topics/ai-and-tech/find-hidden-deadline-with-chatgpt/\">喺文件搵出隱藏限期</a>。</p><h2>預約咗嘅信點樣取消或者修改？</h2><ol><li>打開 <strong>Scheduled</strong>（已預約）。</li><li>開嗰封信，撳 <strong>Cancel send</strong>（取消傳送）。</li><li>佢會變返草稿，改你要改嘅嘢。</li><li>再撳 <strong>Schedule send</strong> 揀時間。唔做呢步，封信就唔會寄。</li></ol><p>唔好另外寫過封新嘅，又唔記得取消舊嗰封，唔係對方會收到兩封。</p><p>寄咗出去就冇乜可以做。<strong>Undo</strong>（復原）只係寄出後 <a href=\"https://support.google.com/mail/answer/2819488?hl=en-GB\">5、10、20 或 30 秒</a>內有效。可以用電腦設定做 30 秒：Settings &gt; See all settings &gt; Undo send &gt; Save changes。</p><h2>趕截止時間，用唔用得預約寄信？</h2><p>唔好掐住最後一刻。Google 話預約嘅信<a href=\"https://support.google.com/mail/answer/9214606?co=GENIE.Platform%3DDesktop&amp;hl=en-GB\">可能會遲幾分鐘先寄</a>，萬一地址錯或者退信，你都要時間補救。重要嘅嘢早一日寄，之後去 <strong>Sent</strong>（寄件備份）睇吓係咪真係寄咗。如果對方要你用表格或者網上系統交，寄電郵好可能唔算數。</p>",
+      "faqs": [
+        {
+          "q": "熄咗手提電腦，封信仲會唔會寄？",
+          "a": "應該會。封信係喺你 Gmail 帳戶度等，唔係喺電腦入面，所以你用手機都喺 Scheduled 見到佢。重要嘅信，過後去 Sent 睇返。"
+        },
+        {
+          "q": "我去緊旅行，寄信時間會唔會變？",
+          "a": "會跟你預約嗰陣嘅時區。你喺倫敦設定朝早 9 點，之後飛咗去德里，封信都係倫敦時間 9 點寄，即係一月嘅德里下晝 2 點半。"
+        },
+        {
+          "q": "可唔可以唔取消就直接改？",
+          "a": "唔得。要先取消，改好草稿，再預約過。"
+        },
+        {
+          "q": "去邊度搵返已預約嘅信？",
+          "a": "電腦睇左邊選單嘅 Scheduled；手機就撳 Menu，再撳 Scheduled。"
+        },
+        {
+          "q": "可唔可以叫 AI 幫手檢查封信？",
+          "a": "可以，叫佢對吓標題、內文同附件名有冇矛盾，或者幫你翻譯商務訊息。真名同參考編號先用代號代替，時間就要自己核對。",
+          "a_html": "可以，叫佢對吓標題、內文同附件名有冇矛盾，或者幫你<a href=\"/education/zh/topics/ai-and-tech/translate-business-message-with-chatgpt/\">翻譯商務訊息</a>。真名同參考編號先用代號代替，時間就要自己核對。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/find-hidden-deadline-with-chatgpt/",
+          "label": "用 ChatGPT 搵出真正適用你嘅限期"
+        },
+        {
+          "path": "topics/ai-and-tech/chrome-separate-work-personal-profiles/",
+          "label": "Chrome 點樣分開工作同私人帳戶？唔再用錯電郵寄信"
+        },
+        {
+          "path": "topics/ai-and-tech/translate-business-message-with-chatgpt/",
+          "label": "用 ChatGPT 翻譯商務訊息，價錢同條件唔走樣"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        }
+      ]
+    }
+  }
+}
