@@ -606,6 +606,7 @@ window.LESSONS = [
     "ans": "How long have you lived here?",
     "who": "f",
     "reply": "I've lived here for about ten years. I really like it.",
+    "replyzh": "我喺度住咗大概十年，我好鍾意呢度。",
     "pat": "How long have you + past participle (lived / worked / known)…?",
     "patzh_en": "To ask how long: How long have you, then the past participle: lived, worked, known.",
     "patzh": "問「你…咗幾耐？」：How long have you，後面跟過去分詞：lived、worked、known。",
@@ -629,6 +630,7 @@ window.LESSONS = [
     "ans": "Have you ever been to Scotland?",
     "who": "m",
     "reply": "Yes, I have. I went to Edinburgh last year. It was beautiful.",
+    "replyzh": "有，去過。我舊年去咗愛丁堡，好靚。",
     "pat": "Have you ever been to …? (for example Scotland)",
     "patzh_en": "To ask if someone has been somewhere: Have you ever been to, then the place.",
     "patzh": "問「你有冇去過…？」：Have you ever been to，再講地方。",
@@ -655,6 +657,7 @@ window.LESSONS = [
      "q": "How long have you lived in your town, and why do you live there?",
      "zh": "你喺而家住嘅地方住咗幾耐？點解住喺度？",
      "model": "I've lived in Leeds all my life. I live here because my family and friends are here.",
+     "modelzh": "我一出世就住喺 Leeds。我住喺度因為我屋企人同朋友都喺度。",
      "pat": "I've lived in my town for ___. I live there because ___.",
      "slots": [
       {
@@ -784,6 +787,7 @@ window.LESSONS = [
     "q": "How long have you lived in the UK, and why did you come here?",
     "zh": "你喺英國住咗幾耐？點解嚟？",
     "model": "I've lived in the UK for five years. I came here because I wanted a better future for my children.",
+    "modelzh": "我喺英國住咗五年。我嚟係因為想俾我啲仔女一個更好嘅將來。",
     "pat": "I've lived in the UK for ___. I came here because ___.",
     "patzh_en": "Two sentences are enough: first how long, then why, with because.",
     "patzh": "兩句就夠：第一句講幾耐，第二句用 because 講原因。",
@@ -918,6 +922,7 @@ window.LESSONS = [
      "q": "What have you learned since you left school?",
      "zh": "離開學校之後你學識咗啲咩？",
      "model": "I've learned to drive. I've also made some good friends at work.",
+     "modelzh": "我學識咗揸車。我喺公司亦都識咗幾個好朋友。",
      "words": {
       "t": "I've learned to ___.",
       "w": [
@@ -964,6 +969,7 @@ window.LESSONS = [
     "q": "What have you learned since you moved here?",
     "zh": "你搬嚟之後學識咗啲咩？",
     "model": "I've learned to use the buses and trains. I've also made some good friends at work.",
+    "modelzh": "我學識咗搭巴士同火車。我喺公司亦都識咗幾個好朋友。",
     "pat": "I've learned to ___. I've also ___.",
     "patzh_en": "Use I've learned to + verb for something you can do now, then add one more with I've also.",
     "patzh": "用 I've learned to + 動詞，講你學識咗嘅嘢，再用 I've also 加多一樣。",
@@ -1016,6 +1022,7 @@ window.LESSONS = [
      "q": "Have you ever tried food from another country?",
      "zh": "你有冇試過其他國家嘅嘢食？",
      "model": "Yes, I have. I've tried Indian food many times. I like it because it's spicy and full of flavour.",
+     "modelzh": "有呀，我食過好多次印度菜。我鍾意因為佢夠辣又好有味道。",
      "words": {
       "t": "Yes, I have. I've tried ___.",
       "w": [
@@ -1062,6 +1069,7 @@ window.LESSONS = [
     "q": "Have you ever tried any British food?",
     "zh": "你有冇試過英國嘢食？",
     "model": "Yes, I have. I've tried fish and chips many times. I like it because it's simple and hot.",
+    "modelzh": "有呀，我食過好多次炸魚薯條。我鍾意因為佢簡單又熱辣辣。",
     "pat": "Yes, I have. I've tried ___. I like it because ___.",
     "patzh_en": "Say Yes, I have, say what you tried, then say if you liked it and why, with because.",
     "patzh": "先答 Yes, I have，講你試過咩，再用 because 講你鍾唔鍾意、點解。",
@@ -1603,6 +1611,7 @@ window.LESSONS = [
     "ans": "What did you do last weekend?",
     "who": "f",
     "reply": "I went for a long walk by the sea. It was cold but lovely.",
+    "replyzh": "我去咗海邊行咗好耐。雖然凍，但係好舒服。",
     "pat": "What did you do + time?",
     "patzh": "問過去：What did you do，再加時間。",
     "patzh_en": "To ask about the past: What did you do, then a time.",
@@ -1626,6 +1635,7 @@ window.LESSONS = [
     "ans": "Where did you go on your last holiday?",
     "who": "m",
     "reply": "I went to Portugal in October. The food was wonderful.",
+    "replyzh": "我十月去咗葡萄牙，啲嘢食好好味。",
     "pat": "Where did you go…?",
     "patzh": "用 Where did you go… 開頭，例如 Where did you go on your last holiday?",
     "patzh_en": "Start with Where did you go…, for example Where did you go on your last holiday?",
@@ -1651,6 +1661,7 @@ window.LESSONS = [
     "q": "Tell me about a good day you had recently.",
     "zh": "講吓最近過得開心嘅一日。",
     "model": "Last Sunday was a good day. We went to the park and had a picnic because the weather was sunny.",
+    "modelzh": "上個星期日好開心。我哋去咗公園野餐，因為天氣好好。",
     "pat": "Last ___ was a good day. I ___ because ___.",
     "patzh": "講係邊日，做咗咩（過去式），再用 because 講點解開心。",
     "patzh_en": "Say which day, what you did (past tense), then why it was good, with because.",
@@ -1702,6 +1713,7 @@ window.LESSONS = [
     "q": "What did you do on your last birthday?",
     "zh": "你上次生日做咗咩？",
     "model": "On my last birthday I went out for dinner with my family. My son gave me a lovely card.",
+    "modelzh": "我上次生日同屋企人出去食飯。我個仔俾咗張好靚嘅卡我。",
     "pat": "On my last birthday I ___.",
     "patzh": "On my last birthday I + 過去式，再講多一句。",
     "patzh_en": "On my last birthday I + past tense, then one more sentence.",
@@ -1754,6 +1766,7 @@ window.LESSONS = [
      "q": "Tell me about your first week at a new job or school.",
      "zh": "講吓你喺新工或者新學校嘅第一個星期。",
      "model": "My first week was difficult because everything was new. But my teacher helped me and I met some nice classmates.",
+     "modelzh": "我第一個星期過得幾艱難，因為樣樣都好新。不過老師幫咗我，我亦識咗啲好好嘅同學。",
      "words": {
       "t": "My first week was ___.",
       "w": [
@@ -1805,6 +1818,7 @@ window.LESSONS = [
     "q": "Tell me about your first week in the UK.",
     "zh": "講吓你嚟英國第一個星期。",
     "model": "My first week was difficult because it rained every day. But I found a nice flat and I met my neighbours.",
+    "modelzh": "我第一個星期過得幾艱難，因為日日落雨。不過我搵到間好屋，又識咗啲鄰居。",
     "pat": "My first week was ___ because ___.",
     "patzh": "講第一個星期點（easy / difficult / exciting），再用 because 同過去式講發生咩事。",
     "patzh_en": "Say how your first week was (easy, difficult, exciting), then what happened, with because and the past tense.",
