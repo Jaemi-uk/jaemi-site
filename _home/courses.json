@@ -12,7 +12,21 @@
    "public_url": {"zh": "/education/zh/uk-b1-speaking/", "en": "/education/uk-b1-speaking/"}, "opened": "2026-12-31",
    "img": "/assets/course-img/uk-b1-speaking.webp",
    "alt": ["一位戴耳筒嘅女士對住手提電腦講英文", "A woman wearing headphones speaks to her laptop"],
-   "bubble": "Have you ever been to London?"
+   "bubble": "Have you ever been to London?",
+   "offer": {
+    "_read_me": "Free places (Jaemi 31 Dec: say it plainly, no click needed). assets/course-offer.js reads the real number left and shows the 'gone' words by itself when the places have gone. Remove this block when the offer ends for good. The same words are on the course page.",
+    "pill": ["首 20 位免費", "Free for first 20"],
+    "title": ["首 20 位學員：成個英國 B1 口試課程免費", "First 20 learners: the full UK B1 speaking course, free"],
+    "get": ["全部 12 課，加有聲模擬試。唔使信用卡。", "All 12 lessons and spoken mock exams. No card needed."],
+    "why": ["點解得 20 位？每個名額都包有聲模擬試，所以我哋先由一小班開始。", "Why only 20? Every place includes spoken mock exams, so we’re starting with a small group."],
+    "limited": ["限量名額", "Limited places"], "left": ["仲剩 {n} 個名額", "{n} places left"], "left_one": ["仲剩 1 個名額", "1 place left"],
+    "button": ["攞我嘅免費名額", "Get my free place"], "to": "#l3",
+    "gone": {
+     "title": ["英國 B1 口試課程：第 1、2 課免費", "UK B1 speaking course: Lessons 1 and 2 are free"],
+     "get": ["開聲答考官問題，即時有評語。唔使信用卡。", "Answer an examiner’s questions out loud and get instant feedback. No card needed."],
+     "button": ["免費開始第 1 課", "Start Lesson 1 free"], "to": "#l1"
+    }
+   }
   },
   {
    "id": "lituk", "live": true, "subject": "uk-life",

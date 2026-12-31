@@ -3,7 +3,7 @@
 One row for each course, the same row for 2 courses or 20. From MANY courses on, subject buttons appear and the
 list opens with the first MANY rows. Every course stays in the HTML, so search engines and AI tools read them all.
 """
-import copy, html, json, os, re, sys
+import copy, hashlib, html, json, os, re, sys
 
 DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "courses.json"), encoding="utf-8"))
 MANY = 6
@@ -34,7 +34,7 @@ def public_promos(planets):
     for i, p in planets["promos"].items():
         if p and p.get("course"):
             c = live.get(p["course"])
-            p = dict(p, href=c["url"]["en"], selling=c.get("selling")) if c else None
+            p = dict(p, href=c["url"]["en"], selling=c.get("selling"), offer=offer_words(c, "en")) if c else None
         out[i] = p
     return out
 
@@ -73,7 +73,41 @@ def two(pair):
     return f'<span data-l="zh">{e(pair[0])}</span><span data-l="en">{e(pair[1])}</span>'
 
 
+def offer_words(c, lang):
+    """The free-places offer of one course as ready HTML pieces, or None. Each piece holds both states: places open and places gone."""
+    o = c.get("offer")
+    if not o:
+        return None
+    en, g, a = lang == "en", o["gone"], f'data-offer="{e(c["id"])}"'
+    both = lambda opened, gone: f'<span {a} data-when="open">{e(opened)}</span><span {a} data-when="gone" hidden>{e(gone)}</span>'
+    return dict(
+        title=both(o["title"][en], g["title"][en]), get=both(o["get"][en], g["get"][en]), button=both(o["button"][en], g["button"][en]),
+        pill=both(o["pill"][en], c["tag"][en]), why=f'<span {a} data-when="open">{e(o["why"][en])}</span>',
+        left=f'<span {a} data-when="open"><span {a} data-left="{e(o["left"][en])}" data-one="{e(o["left_one"][en])}">{e(o["limited"][en])}</span></span>',
+        link=f'href="{e(c["url"][lang] + o["to"])}" {a} data-gone-href="{e(c["url"][lang] + g["to"])}"')
+
+
+def offer_script():
+    v = hashlib.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "course-offer.js"), "rb").read()).hexdigest()[:8]
+    return f'<script src="/assets/course-offer.js?v={v}" defer></script>'
+
+
+def offer_band(cs, lang):
+    """The offer at the top of the Education home, seen without a click."""
+    for c in cs:
+        w = offer_words(c, lang)
+        if w:
+            return (f'<section class="oband" aria-label="{"免費名額" if lang == "zh" else "Free places"}"><div class="wrap"><div><h2>{w["title"]}</h2><p>{w["get"]}</p><p class="why">{w["why"]}</p></div>'
+                    f'<div class="oact"><a class="ob" {w["link"]}>{w["button"]}</a><b class="oleft">{w["left"]}</b></div></div></section>\n')
+    return ""
+
+
 CSS = """
+.oband{background:#FFD400;color:#0B1A4A}.oband .wrap{display:flex;gap:14px 32px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.oband h2{margin:0;font-size:clamp(21px,2.4vw,28px);line-height:1.2;color:#0B1A4A}.oband p{margin:4px 0 0;font-size:16px;font-weight:700;line-height:1.45;color:#0B1A4A}.oband .why{font-size:14.5px;font-weight:500}
+.oact{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}.ob{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:14px;background:#0B1A4A;color:#fff;font:800 17px var(--body);text-decoration:none}.ob:hover{background:#17307F}.ob:focus-visible{outline:3px solid #0B1A4A;outline-offset:3px}.oleft{font-size:14.5px}
+[data-offer][hidden]{display:none!important}
+@media(max-width:720px){.oband .wrap{flex-direction:column;align-items:stretch;gap:12px}}
 .cl{display:grid;gap:16px;margin:0;padding:0;list-style:none}.cl li[hidden]{display:none}
 .course.row{grid-template-columns:240px 1fr auto;gap:24px;padding:16px;border-color:var(--line);align-items:center;box-shadow:0 4px 16px rgba(11,26,74,.06)}
 .course.row:hover{border-color:var(--mint)}
@@ -105,10 +139,12 @@ b.forEach(function(x){x.onclick=function(){s=x.value;draw()}});if(m)m.onclick=fu
 
 
 def row(c, lang):
-    return (f'<li data-s="{e(c["subject"])}"><a class="course row" href="{e(c["url"][lang])}"><span class="kv"><img src="{e(c["img"])}" alt="{e(c["alt"][lang == "en"])}" width="960" height="720" loading="lazy" decoding="async"><q lang="en"{" class=up" if c.get("bubble_at") == "top" else ""}>{e(c["bubble"])}</q></span><span>'
-            f'<span class="t">{two(c["name"])}<span class="pill{" new" if c.get("new") else ""}">{two(c["tag"])}</span></span>'
+    w = offer_words(c, lang)
+    link = w["link"] if w else f'href="{e(c["url"][lang])}"'
+    return (f'<li data-s="{e(c["subject"])}"><a class="course row" {link}><span class="kv"><img src="{e(c["img"])}" alt="{e(c["alt"][lang == "en"])}" width="960" height="720" loading="lazy" decoding="async"><q lang="en"{" class=up" if c.get("bubble_at") == "top" else ""}>{e(c["bubble"])}</q></span><span>'
+            f'<span class="t">{two(c["name"])}<span class="pill{" new" if c.get("new") else ""}">{w["pill"] if w else two(c["tag"])}</span></span>'
             f'<span class="can"><small>{two(("你會練習", "You’ll practise"))}</small>{two(c["can"])}</span><span class="d">{two(c["how"])}</span>'
-            f'</span><span class="go">{two(("免費試 →", "Try free →"))}</span></a></li>\n')
+            f'</span><span class="go">{w["button"] + " →" if w else two(("免費試 →", "Try free →"))}</span></a></li>\n')
 
 
 def course_list(lang, courses=None):
@@ -144,4 +180,9 @@ def education_home(h, lang, courses=None):
     if h.count(beta) != 1:
         raise SystemExit("courses: header not found")
     h = h.replace(beta, beta + '<a class="back" href="/"><span aria-hidden="true">‹</span>&nbsp;Jaemi Space</a>\n')
+    band = offer_band(DATA["courses"] if courses is None else courses, lang)
+    if band:
+        if h.count("\n<main>\n") != 1:
+            raise SystemExit("courses: main not found")
+        h = h.replace("\n<main>\n", "\n<main>\n" + band).replace("</body>", offer_script() + "\n</body>", 1)
     return h.replace("</style>", CSS + "</style>", 1)
