@@ -40,7 +40,8 @@ def iso(s):
 
 
 def live_now(item):
-    return iso(item["from"]) <= NOW < iso(item["until"])
+    # an item without dates is always on (films that aren't seasonal)
+    return iso(item.get("from", "2000-01-01T00:00:00Z")) <= NOW < iso(item.get("until", "2999-01-01T00:00:00Z"))
 
 
 def ext_attrs(href):
@@ -82,6 +83,7 @@ def org():
         "@type": "Organization",
         "@id": ORIGIN + "/#org",
         "name": S["name"],
+        "legalName": D["company"].get("legal_name") or S["name"],
         "alternateName": ["JaemiSpace", "Jaemispace", "jaemispace.com"],
         "url": ORIGIN + "/",
         "logo": ORIGIN + "/robots/assets/icon-512.png",
@@ -195,7 +197,7 @@ def footer():
     co = D["company"]
     courses = "".join(f'<li><a href="{e(c["href"])}">{e(c["label"])}</a></li>' for c in D.get("footer_courses", []))
     ch = "".join(f'<li><a href="{e(c["href"])}" target="_blank" rel="noopener">{e(c["name"])}</a></li>' for c in D["channels"])
-    legal = f'{e(co["legal_name"])}, registered in England and Wales, company number {e(co["number"])}. Registered office: {e(co["office"])}.' if co.get("number") else ""
+    # The company number is shown only in small print on /company/ (Jaemi, 31 Dec 2026), never in the footer.
     return f"""<footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-about">
@@ -211,15 +213,14 @@ def footer():
       <li><a href="/education/">Jaemi Education</a></li>{courses}<li><a href="/#tv">Jaemi TV</a></li></ul></div>
     <div><h2 class="foot-h">Legal</h2><ul>
       <li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of use</a></li>
-      <li><a href="/about/#how-we-make-money">Affiliate disclosure</a></li><li><a href="/about/#company-information">Company information</a></li></ul></div>
+      <li><a href="/about/#how-we-make-money">Affiliate disclosure</a></li><li><a href="/company/">Company information</a></li></ul></div>
     <div><h2 class="foot-h">Follow</h2><ul>{ch}
       <li><a href="https://www.tiktok.com/@minoainews" target="_blank" rel="noopener">TikTok</a></li>
       <li><a href="https://www.pinterest.com/jaemirobotguide/" target="_blank" rel="noopener">Pinterest</a></li></ul></div>
   </div>
   <div class="wrap foot-base">
     <div>
-      <p>© {NOW.year} Jaemi Space. {e(D.get('footer_copy', 'All rights reserved.'))}</p>
-      {f"<p>{legal}</p>" if legal else ""}
+      <p>© {NOW.year} {e(co.get("legal_name") or S["name"])}. {e(D.get('footer_copy', 'All rights reserved.'))}</p>
       <p>Some shop links are affiliate links: if you buy, we may earn a small commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. {'' if LAUNCHED else e(S['meaning']) + ' '}Jamcat is an original character. All other trademarks belong to their owners.</p>
     </div>
     <button class="totop" type="button" data-top>↑ Top</button>
@@ -603,6 +604,64 @@ def contact_page():
     return shell("/contact/", P["title"], P["description"], body, [org(), website(), pg, crumbs("Contact", "/contact/")])
 
 
+# ---------------------------------------------------------------- company information (noindex, not in any sitemap)
+COMPANY_TEXT = {
+    "en": {"lang": "en-GB", "path": "/company/", "alt": "/company/zh/", "alt_label": "中文", "alt_lang": "zh-HK",
+           "title": "Company information | Jaemi Space", "h1": "Company information", "home": "Jaemi Space home",
+           "intro": "Jaemi Space and its websites, including Jaemi Education and Jaemi Member, are run by Jaemi Space Ltd.",
+           "rows": [("Company name", "legal_name"), ("Company type", "type_en"), ("Registered in", "reg_en"), ("Registered office", "office")],
+           "contact": "Contact", "number": "Company number", "top": "Back to top"},
+    "zh": {"lang": "zh-HK", "path": "/company/zh/", "alt": "/company/", "alt_label": "English", "alt_lang": "en",
+           "title": "公司資料 | Jaemi Space", "h1": "公司資料", "home": "Jaemi Space 主頁",
+           "intro": "Jaemi Space 同旗下網站，包括 Jaemi Education 同 Jaemi 會員，由 Jaemi Space Ltd 營運。",
+           "rows": [("公司名稱", "legal_name"), ("公司類型", "type_zh"), ("註冊地", "reg_zh"), ("註冊辦事處", "office")],
+           "contact": "聯絡", "number": "公司編號", "top": "返回頂部"},
+}
+
+
+def company_page(lang):
+    T, co = COMPANY_TEXT[lang], D["company"]
+    vals = {"legal_name": co["legal_name"], "office": co["office"], "type_en": "Private limited company", "type_zh": "私人股份有限公司",
+            "reg_en": "England and Wales", "reg_zh": "英格蘭及威爾斯"}
+    rows = "".join(f"<dt>{e(k)}</dt><dd>{e(vals[v])}</dd>" for k, v in T["rows"])
+    return f"""<!doctype html>
+<html lang="{T['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(T['title'])}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{ORIGIN}{T['path']}">
+<link rel="alternate" hreflang="{T['alt_lang']}" href="{ORIGIN}{T['alt']}">
+<meta name="theme-color" content="#0B0F17">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+body{{margin:0;font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"PingFang HK","Noto Sans HK",sans-serif;color:#0B1A4A;background:#fff}}
+.top{{background:#0B0F17}}.top div{{max-width:760px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}}
+.top a{{color:#EEF3FA;text-decoration:none;display:inline-block;padding:14px 0}}.top .home{{font:800 18px Poppins,system-ui,sans-serif}}.top i{{font-style:normal;color:#5BE49B}}.top .alt{{font-size:15px;padding:12px 4px}}
+main{{max-width:760px;margin:0 auto;padding:0 20px 24px}}h1{{font:800 30px/1.2 Poppins,system-ui,sans-serif;margin:32px 0 10px}}a{{color:#0B8F79}}
+dl{{margin:22px 0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}}dt{{font-weight:700}}dd{{margin:0;overflow-wrap:anywhere}}
+@media(max-width:560px){{dl{{grid-template-columns:minmax(0,1fr);gap:2px}}dd{{margin-bottom:12px}}}}
+.small{{margin-top:40px;padding-top:14px;border-top:1px solid #E3E8F4;font-size:13px;color:#5E6A8C}}
+.fab-top{{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:85;width:48px;height:48px;border-radius:999px;border:2px solid #5BE49B;background:#0B0F17;color:#5BE49B;font:800 22px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}}.fab-top.on{{opacity:1;visibility:visible}}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="home" href="/">Jaemi <i>Space</i></a><a class="alt" href="{T['alt']}" hreflang="{T['alt_lang']}" lang="{T['alt_lang']}">{T['alt_label']}</a></div></header>
+<main>
+<h1>{e(T['h1'])}</h1>
+<p>{e(T['intro'])}</p>
+<dl>{rows}<dt>{e(T['contact'])}</dt><dd><a href="mailto:{e(S['email'])}">{e(S['email'])}</a></dd></dl>
+<p><a href="/">{e(T['home'])}</a></p>
+<p class="small">{e(T['number'])} {e(co['number'])}</p>
+</main>
+<button type="button" class="fab-top" aria-label="{e(T['top'])}">↑</button>
+<script>(function(){{var t=document.querySelector(".fab-top");t.onclick=function(){{scrollTo({{top:0,behavior:"smooth"}})}};function u(){{t.classList.toggle("on",scrollY>300)}}addEventListener("scroll",u,{{passive:true}});u()}})()</script>
+</body>
+</html>
+"""
+
+
 # ---------------------------------------------------------------- write, with honest lastmod
 def write(rel, text):
     p = os.path.join(ROOT, rel)
@@ -635,6 +694,9 @@ def main():
             lm[path] = {"hash": h, "lastmod": today}
         write(rel, text)
     write("_home/lastmod.json", json.dumps(lm, indent=1))
+    # Company information: noindex and kept out of sitemap.xml on purpose.
+    write("company/index.html", company_page("en"))
+    write("company/zh/index.html", company_page("zh"))
 
     urls = "".join(f"<url><loc>{ORIGIN}{p}</loc><lastmod>{lm[p]['lastmod']}</lastmod></url>" for p in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')

@@ -451,8 +451,12 @@
    {
     "h": "Company information",
     "p": [
-     "Jaemi Space is based in the United Kingdom. Email: hello@jaemispace.com."
-    ]
+     "Jaemi Space is run by Jaemi Space Ltd, a private limited company registered in England and Wales. Email: hello@jaemispace.com."
+    ],
+    "link": {
+     "label": "Company information",
+     "href": "/company/"
+    }
    }
   ]
  },
@@ -514,13 +518,17 @@
   "title": "Privacy at Jaemi Space: what we collect and why",
   "description": "What Jaemi Space collects, why, and your rights: contact messages, deals emails, analytics with your consent, YouTube videos and affiliate shop links.",
   "h1": "Privacy",
-  "updated": "17 December 2026",
+  "updated": "31 December 2026",
   "sections": [
    {
     "h": "Who we are",
     "p": [
-     "Jaemi Space (jaemispace.com) is run by Jaemi N. in the United Kingdom. Contact: hello@jaemispace.com."
-    ]
+     "Jaemi Space (jaemispace.com) is run by Jaemi Space Ltd, a company registered in England and Wales. Contact: hello@jaemispace.com."
+    ],
+    "link": {
+     "label": "Company information",
+     "href": "/company/"
+    }
    },
    {
     "h": "Messages you send us",
@@ -574,7 +582,7 @@
   "title": "Terms of use for Jaemi Space",
   "description": "The terms for using jaemispace.com: information only, prices that can change, affiliate links, links to other sites, our content and the law that applies.",
   "h1": "Terms of use",
-  "updated": "17 December 2026",
+  "updated": "31 December 2026",
   "sections": [
    {
     "h": "Using this website",
@@ -609,7 +617,7 @@
    {
     "h": "Our content",
     "p": [
-     "The words, data, design and the Jamcat character on this site belong to Jaemi Space unless stated otherwise. You may quote short parts with a link to the page. Brand names and product photos belong to their owners."
+     "The words, data, design and the Jamcat character on this site belong to Jaemi Space Ltd unless stated otherwise. You may quote short parts with a link to the page. Brand names and product photos belong to their owners."
     ]
    },
    {
@@ -926,10 +934,13 @@
  "company": {
   "brand": "Jaemi Space",
   "country": "United Kingdom",
-  "legal_name": "",
-  "number": "",
-  "office": "",
-  "status_text": ""
+  "legal_name": "Jaemi Space Ltd",
+  "number": "17655006",
+  "office": "71-75 Shelton Street, Covent Garden, London, United Kingdom, WC2H 9JQ",
+  "status_text": "",
+  "type": "Private limited company",
+  "registered_in": "England and Wales",
+  "_read_me": "The company number appears ONLY in small print at the bottom of /company/ (Jaemi 31 Dec 2026). Never in footers, headings or other pages. /company/ is noindex and not in any sitemap."
  },
  "header_cta": {
   "label": "Contact us",
