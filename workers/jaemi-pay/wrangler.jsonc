@@ -38,6 +38,8 @@
     // testLimits; ends by itself after this UTC date). Remove both lines before opening.
     "TEST_MOCKS_PER_DAY": "10",
     "TEST_MOCKS_UNTIL": "2027-01-10",
+    // Public /v1/proof (no personal data) for the B1 opening checks; off after this date.
+    "PROOF_UNTIL": "2027-01-15",
     "FIREBASE_PROJECT": "jaemi-member",
     "ALLOWED_ORIGINS": "https://jaemispace.com,https://www.jaemispace.com,https://jaemi.uk,https://www.jaemi.uk",
     "RETURN_HOSTS": "jaemispace.com,www.jaemispace.com,jaemi.uk,www.jaemi.uk",

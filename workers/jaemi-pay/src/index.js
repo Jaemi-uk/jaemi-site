@@ -87,6 +87,10 @@ async function route(req, env, url, ctx) {
   // 15–20 s). The id is Stripe's unguessable one; the answer holds no personal details; access goes to the account
   // that paid (client_reference_id), never to the caller.
   // Who sells: for the small print at the foot of the course terms (the name is kept out of the public repo).
+  // Proof for the B1 opening checks (coordinator 31 Dec): the lesson file being served (size, hash, lesson ids, never
+  // the content), today's AI calls by provider, paid-AI money booked, free pools, voice used, and test accounts' mocks
+  // today, with no names, emails or ids (each test account shows as a short hash). Off after PROOF_UNTIL.
+  if (p === "/v1/proof" && m === "GET") { botCheck(req); return json(await proof(env)); }
   if (p === "/v1/seller" && m === "GET") return json(await seller(env, url.searchParams.get("lane") === "test"));
   // One sample thank-you email to the owner's own warning address (admin Setup), to check delivery before real sales
   // (Jaemi 24 Dec). Takes no address from the caller, so it can only ever reach the owner; at most once per 10 minutes.
@@ -1306,6 +1310,58 @@ async function admin(req, env, url, p, m) {
   return res;
 }
 
+// Read-only check of a stored file: size, full SHA-256, when uploaded and by whom, and for JSON its version and lesson ids.
+async function fileCheck(env, course, file) {
+  const k = "c:" + course + "/" + file;
+  const g = await env.JPAY.getWithMetadata(k, { type: "arrayBuffer" });
+  if (!g || !g.value) throw err(404, "no_file", "No file with that name.");
+  const buf = g.value, md = g.metadata || {}, out = { path: course + "/" + file, bytes: buf.byteLength, sha256: hex(await crypto.subtle.digest("SHA-256", buf)), type: md.type || null, uploaded_at: md.at || null, by: md.by || null };
+  if (/json/.test(out.type || "") || /\.json$/i.test(file)) {
+    try {
+      const j = JSON.parse(new TextDecoder().decode(buf)), top = Array.isArray(j) ? null : j;
+      out.valid_json = true; out.version = top ? (top.version ?? top.v ?? top.updated ?? top.updated_at ?? null) : null;
+      // Lessons/episodes as a list, as an object keyed by id (B1: lessons.l3...), or as top-level keys (driving: ep3...).
+      const box = Array.isArray(j) ? j : ["lessons", "episodes", "eps", "items"].map((n) => top[n]).find((v) => v && typeof v === "object");
+      const ID = /^(l|ep|lesson|episode)[-_]?\d{1,3}$/i;
+      let ids = null;
+      if (Array.isArray(box)) ids = box.map((x, i) => String((x && (x.id || x.key)) || i + 1));
+      else if (box) ids = Object.keys(box);
+      else if (top) { const k = Object.keys(top).filter((x) => ID.test(x)); if (k.length) ids = k; }
+      const num = (x) => parseInt(String(x).replace(/\D/g, ""), 10) || 0;
+      if (ids) ids = ids.slice().sort((a, b) => num(a) - num(b) || String(a).localeCompare(String(b)));
+      out.items = ids ? ids.length : null; out.item_ids = ids ? ids.slice(0, 60) : null; out.top_keys = top ? Object.keys(top).slice(0, 20) : null;
+    } catch { out.valid_json = false; }
+  }
+  return out;
+}
+
+async function proof(env) {
+  const until = String(env.PROOF_UNTIL || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || new Date().toISOString().slice(0, 10) > until) throw err(404, "not_found", "Not found.");
+  const L = ledger(env), d = new Date().toISOString().slice(0, 10), mo = d.slice(0, 7), n = async (k) => (await L.peek({ key: k })).n;
+  let content = null;
+  try { const c = await fileCheck(env, "b1", "lessons.json"); delete c.by; content = c; } catch (e) { content = { error: e.code || "error" }; }
+  const ai = await L.aiStats({ from: d, to: new Date(Date.parse(d) + 86400000).toISOString().slice(0, 10) }).catch(() => null);
+  const aiMon = {}; for (const pr of ["anthropic", "groq", "workers-ai"]) aiMon[pr] = await L.aiMonth({ provider: pr });
+  const ev = (await L.events({ type: "mock.*", from: d + "T00:00:00", limit: 500 })).events, kv = env.JPAY;
+  const tag = (uid) => sha256hex("proof|" + uid).slice(0, 6), seen = new Map();
+  for (const e of ev) {
+    const uid = String(e.actor || "").replace(/^user:/, ""); if (!uid || seen.has(uid)) continue;
+    const t = !!((kv && (await kv.get("tester:" + uid))) || (await L.access({ uid, paid_only: true })).courses["*"] || (await L.isReviewer({ uid, email: "", verified: false })));
+    seen.set(uid, t);
+  }
+  const tests = [...seen].filter(([, t]) => t).map(([u]) => u), place = (await guardConfig(env)).mocks.place;
+  return { at: new Date().toISOString(), lessons_b1: content,
+    ai_today: ai ? ai.by_model : null, ai_month_by_provider: aiMon,
+    paid_ai_gbp_booked_this_month: (await n("paidgbp:" + mo)) / 1e6, paid_cap_gbp: env.PAID_CAP_GBP ?? null,
+    free_ai_today: { mocks_booked: await n("faim:" + d), mocks_per_day: freeAiMocksPerDay(env), units_mock: await n("waiu:mock:" + d), units_all: await n("waiu:all:" + d) },
+    voice_this_month: { chars: await n("tts:all:" + mo), cap: +(env.TTS_CHARS_PER_MONTH || 300000) },
+    places: { taken: (await L.placesUsed({ course: "b1" })).n },
+    test_accounts: await Promise.all(tests.map(async (u) => ({ acct: tag(u), mocks_today: await n(`mock:day:${u}:${d}`), mocks_month: await n(`mock:mon:${u}:${mo}`), voice_today: await n(`tts:${u}:${d}`),
+      learner_limits: place, test_per_day: +(env.TEST_MOCKS_PER_DAY || 0) || null }))),
+    test_mock_events_today: ev.filter((e) => tests.includes(String(e.actor || "").replace(/^user:/, ""))).map((e) => ({ at: e.at, type: e.type, acct: tag(String(e.actor).replace(/^user:/, "")), data: e.data })).reverse() };
+}
+
 async function adminRoute(req, env, url, p, m, who, L) {
   const q = Object.fromEntries(url.searchParams);
   const act = { actor: who.actor, ip: who.ip };
@@ -1391,26 +1447,7 @@ async function adminRoute(req, env, url, p, m, who, L) {
     // Read-only check of a stored file (Jamie 23 Dec): name, size, full SHA-256, when and by whom, and for JSON its
     // version and how many lessons/episodes it holds. Never returns the content itself.
     if (m === "GET") {
-      const g = await env.JPAY.getWithMetadata(k, { type: "arrayBuffer" });
-      if (!g || !g.value) throw err(404, "no_file", "No file with that name.");
-      const buf = g.value, md = g.metadata || {}, out = { path: course + "/" + file, bytes: buf.byteLength, sha256: hex(await crypto.subtle.digest("SHA-256", buf)), type: md.type || null, uploaded_at: md.at || null, by: md.by || null };
-      if (/json/.test(out.type || "") || /\.json$/i.test(file)) {
-        try {
-          const j = JSON.parse(new TextDecoder().decode(buf)), top = Array.isArray(j) ? null : j;
-          out.valid_json = true; out.version = top ? (top.version ?? top.v ?? top.updated ?? top.updated_at ?? null) : null;
-          // Lessons/episodes as a list, as an object keyed by id (B1: lessons.l3...), or as top-level keys (driving: ep3...).
-          const box = Array.isArray(j) ? j : ["lessons", "episodes", "eps", "items"].map((n) => top[n]).find((v) => v && typeof v === "object");
-          const ID = /^(l|ep|lesson|episode)[-_]?\d{1,3}$/i;
-          let ids = null;
-          if (Array.isArray(box)) ids = box.map((x, i) => String((x && (x.id || x.key)) || i + 1));
-          else if (box) ids = Object.keys(box);
-          else if (top) { const k = Object.keys(top).filter((x) => ID.test(x)); if (k.length) ids = k; }
-          const num = (x) => parseInt(String(x).replace(/\D/g, ""), 10) || 0;
-          if (ids) ids = ids.slice().sort((a, b) => num(a) - num(b) || String(a).localeCompare(String(b)));
-          out.items = ids ? ids.length : null; out.item_ids = ids ? ids.slice(0, 60) : null; out.top_keys = top ? Object.keys(top).slice(0, 20) : null;
-        } catch { out.valid_json = false; }
-      }
-      return json(out);
+      return json(await fileCheck(env, course, file));
     }
     if (m === "DELETE") { await env.JPAY.delete(k); await L.log({ ...act, type: "content.deleted", target: course + "/" + file, data: {} }); return json({ ok: true }); }
   }

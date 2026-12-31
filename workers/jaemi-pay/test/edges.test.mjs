@@ -405,3 +405,25 @@ test("UAT test account (all-courses owner) gets 10 spoken mocks a day with voice
   const sl = (await call("GET", "/v1/mock/status", { auth: lrn, headers: { "cf-connecting-ip": "203.0.113.10" } })).body;
   assert.equal(sl.test_account, false); assert.equal(sl.mocks_left_today, 1);
 });
+
+test("/v1/proof: lesson file check without content, AI by provider, no personal data; off without PROOF_UNTIL", async () => {
+  const { makeEnv: mk3, caller, token } = await import("./harness.mjs");
+  const env = mk3(), call = caller(env);
+  assert.equal((await call("GET", "/v1/proof")).status, 404);
+  env.PROOF_UNTIL = "2099-01-01";
+  const lessons = JSON.stringify({ version: "v9", lessons: Object.fromEntries(Array.from({ length: 10 }, (_, i) => ["l" + (i + 3), { secret: "lesson text" }])) });
+  await env.JPAY.put("c:b1/lessons.json", new TextEncoder().encode(lessons).buffer, { metadata: { type: "application/json", at: "2026-12-31T10:00:00Z", by: "owner" } });
+  env.FREE_ONLY_COURSES = "b1"; env.TEST_MOCKS_PER_DAY = "10"; env.TEST_MOCKS_UNTIL = "2099-01-01";
+  const L = env._ledger.inst, own = await token("ownp", "ownp@example.com"); L.grant({ uid: "ownp", courses: ["*"], actor: "t" });
+  const s = await call("POST", "/v1/mock/start", { auth: own, json: {}, headers: { "cf-connecting-ip": "203.0.113.30" } });
+  assert.equal(s.status, 200);
+  await call("POST", "/v1/mock/cancel", { auth: own, json: { why: "user" }, headers: { "cf-connecting-ip": "203.0.113.30", "x-jaemi-mock-pass": s.body.mock_pass } });
+  const r = await call("GET", "/v1/proof");
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const txt = JSON.stringify(r.body);
+  assert.equal(r.body.lessons_b1.items, 10); assert.equal(r.body.lessons_b1.item_ids[0], "l3"); assert.equal(r.body.lessons_b1.version, "v9");
+  assert.equal(r.body.lessons_b1.by, undefined);
+  assert.ok(!txt.includes("lesson text") && !txt.includes("ownp") && !txt.includes("@"), "no content, ids or emails");
+  assert.equal(r.body.test_accounts.length, 1); assert.equal(r.body.test_mock_events_today.length >= 1, true);
+  assert.equal(r.body.paid_ai_gbp_booked_this_month, 0);
+});
