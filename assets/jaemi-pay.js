@@ -166,6 +166,12 @@
     notify(course, on = true, press) { const p = press || {}, g = { uid: p.uid, tester: p.tester }; return on ? call("/notify", { method: "POST", body: { course, lang: ZH() ? "zh" : "en" }, ...g }) : call("/notify?course=" + encodeURIComponent(course), { method: "DELETE", ...g }); },
     // The account and test mode at this moment, taken without waiting. uid null = signed out, undefined = not known yet.
     press() { return { uid: curUid, tester: testerTok(), at: Date.now() }; },
+    // Learner feedback (B1): save(body) adds or replaces one per kind; mine(course) lists their own; remove(course, kind) deletes it for good.
+    feedback: {
+      save(b) { return call("/feedback", { method: "POST", body: { course: "b1", lang: ZH() ? "zh" : "en", ...(b || {}) } }); },
+      mine(course = "b1") { return call("/feedback/mine?course=" + encodeURIComponent(course)); },
+      remove(course = "b1", kind) { return call("/feedback/" + encodeURIComponent(kind) + "?course=" + encodeURIComponent(course), { method: "DELETE" }); },
+    },
     notifyOn(course) { return call("/notify?course=" + encodeURIComponent(course)).then((r) => !!r.on).catch(() => false); },
     enrol(course, o = {}) { return sheet(course, o); },
     orders(box) { return ordersInto(box); }, // account area only: "Orders and payments" (never in the buying path)
