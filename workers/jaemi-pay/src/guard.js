@@ -17,7 +17,7 @@
 
 import { ledger } from "./ledger.js";
 import { sha256hex } from "./sha256.js";
-import { onceAlert, voiceReservation, releaseVoice } from "./media.js";
+import { onceAlert, voiceReservation, releaseVoice, voiceRun } from "./media.js";
 import { unitsPerMock, unitsFor, mockFinishBuffer } from "./ai.js";
 
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
@@ -80,11 +80,32 @@ export const ipHash = (env, req) => {
 const turnstileOn = (env, cfg) => !!env.TURNSTILE_SECRET_KEY && cfg.turnstile;
 const blocked = () => fail(403, "account_blocked", "This account can't use the mock exam right now. If you think this is a mistake, please contact us.");
 
+// Test accounts before opening (coordinator 26 Dec 18:41): reviewers, private tester-link accounts and the owner's
+// all-courses account get TEST_MOCKS_PER_DAY mocks a day (month raised to match) until TEST_MOCKS_UNTIL (UTC date),
+// everything else exactly as a learner. After that date, or with the values removed, they are back to the normal limits.
+// Test accounts (reviewers, tester-link accounts, all-courses owner accounts) while TEST_MOCKS_UNTIL lasts (UAT only;
+// removed before opening). Sets user._test so the per-account examiner voice day allowance scales the same way.
+export async function isTestAccount(env, user) {
+  const until = String(env.TEST_MOCKS_UNTIL || ""), per = +(env.TEST_MOCKS_PER_DAY || 0);
+  if (!per || !/^\d{4}-\d{2}-\d{2}$/.test(until) || today() > until) return false;
+  if (user._test !== undefined) return user._test;
+  const L = ledger(env);
+  user._test = !!((await L.isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified }))
+    || (env.JPAY && !!(await env.JPAY.get("tester:" + user.uid)))
+    || !!(await L.access({ uid: user.uid, paid_only: true })).courses["*"]);
+  return user._test;
+}
+async function testLimits(env, user, c) {
+  const per = +(env.TEST_MOCKS_PER_DAY || 0);
+  if (!(await isTestAccount(env, user))) return c;
+  return { ...c, day: Math.max(c.day, per), month: Math.max(c.month, c.month + per * 31) };
+}
+
 // What is left for this learner (used by GET /v1/mock/status and POST /v1/mock/start).
 export async function mockAllowance(env, req, user, paidOrTier, cfg) {
   cfg = cfg || (await guardConfig(env));
   const tier = tierOf(paidOrTier), paid = tier !== "free";
-  const L = ledger(env), c = cfg.mocks[tier], ip = ipHash(env, req);
+  const L = ledger(env), c = await testLimits(env, user, cfg.mocks[tier]), ip = ipHash(env, req);
   const day = (await L.peek({ key: `mock:day:${user.uid}:${today()}` })).n, mon = (await L.peek({ key: `mock:mon:${user.uid}:${month()}` })).n;
   const ipUsed = paid || ip === "none" ? 0 : (await L.peek({ key: `mock:ip:${ip}:${today()}` })).n;
   return { mocks_left_today: Math.max(0, Math.min(c.day - day, c.month - mon)), mocks_left_month: Math.max(0, c.month - mon), mocks_per_day: c.day, mocks_per_month: c.month,
@@ -116,7 +137,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
   // Count the mock: per account per day and per month, (free) per network per day, the day's free-AI booking and the
   // whole mock's examiner voice, in ONE ledger step (Jamie 26 Dec 14:59: two Starts at once both got through). The
   // page sends a start id; a retry with it gets the same mock pass and counts nothing more.
-  const c = cfg.mocks[tier], d = today(), m = month();
+  const c = await testLimits(env, user, cfg.mocks[tier]), d = today(), m = month();
   const kDay = `mock:day:${user.uid}:${d}`, kMon = `mock:mon:${user.uid}:${m}`, kIp = `mock:ip:${g.ip}:${d}`;
   const useIp = !paid && g.ip !== "none";
   const id = /^[A-Za-z0-9_-]{8,64}$/.test(String(b.start_id || "")) ? String(b.start_id) : null;
@@ -126,7 +147,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
   const r = await L.admitMock({
     id, uid: user.uid, pass: fresh, mk: mockKeyOf(fresh), passKey: `pass:${user.uid}:${sha256hex(fresh)}`, d, ttl_s: ttl, now_s: Math.floor(Date.now() / 1000),
     kMon, kDay, kIp: useIp ? kIp : null, mon: c.month, day: c.day, ip: cfg.ip_mocks_per_day,
-    faim: aiPaid ? null : { limit: freeAiMocksPerDay(env) }, voice: voiceReservation(env, user, aiPaid),
+    faim: aiPaid ? null : { limit: freeAiMocksPerDay(env) }, voice: voiceReservation(env, user, aiPaid), vrun: voiceRun(env),
     units: aiPaid ? null : { amount: unitsPerMock(env), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
   });
   if (!r.ok) {
@@ -134,7 +155,9 @@ export async function startMock(env, req, user, b, paidOrTier) {
     if (r.why === "month") { await capHit(env, g, user, "mock", "month"); throw fail(429, "monthly_limit", paid ? "This month's AI mock exams are used up. They reset on the 1st." : `Free members get ${c.month} AI mock exams a month, and they're used up. Join the course for more.`); }
     if (r.why === "day") { await capHit(env, g, user, "mock", "day"); throw fail(429, "daily_limit", paid ? `You've done today's ${c.day} AI mock exams. More tomorrow!` : "You've done today's free AI mock exam. More tomorrow!"); }
     if (r.why === "ip") { await capHit(env, g, user, "mock", "ip"); throw fail(429, "ip_daily_limit", "Too many free mock exams from this network today. Please try again tomorrow."); }
-    throw fail(503, r.why === "voice" ? "voice_unavailable" : "free_ai_full", "Spoken mock exams are temporarily unavailable. You can practise with written questions instead, or try again later.");
+    // The voice is busy with other mocks right now: a friendly wait before Start, never a technical reason (Jaemi 15:46).
+    if (r.why === "voice_busy") { const mins = Math.max(1, Math.round((r.wait_s || 120) / 60)); throw Object.assign(fail(503, "voice_busy", `A lot of people are taking a mock exam right now. Please try again in about ${mins} minute${mins === 1 ? "" : "s"}.`), { retry_after_s: r.wait_s || 120 }); }
+    throw fail(503, r.why === "voice" ? "voice_unavailable" : "free_ai_full", "Spoken mock exams aren't available right now. Please try again later: no mock has been used.");
   }
   const pass = r.pass;
   const left = await mockAllowance(env, req, user, tier, cfg);
@@ -149,7 +172,12 @@ export const freeAiMocksPerDay = (env) => +(env.FREE_AI_MOCKS_PER_DAY || 5);
 export const tierOf = (x) => (x === "paid" || x === "place" || x === "free" ? x : x ? "paid" : "free");
 export async function learnerTier(env, uid, course) {
   const x = await ledger(env).access({ uid, paid_only: true }), row = x.courses[course] || x.courses["*"];
-  return !row ? "free" : /^place/.test(String(row.source || "")) ? "place" : "paid";
+  if (!row) return "free";
+  // A course that is open free-only (FREE_ONLY_COURSES, B1 from 26 Dec): everyone with access, reviewers, testers and
+  // the owner included, gets exactly what a free-place learner gets (free AI only, the same limits), so test runs show
+  // what a new learner sees and nothing can reach paid AI (coordinator 26 Dec 18:37).
+  if (String(env.FREE_ONLY_COURSES || "").split(",").map((x) => x.trim()).includes(course)) return "place";
+  return /^place/.test(String(row.source || "")) ? "place" : "paid";
 }
 export const mockKeyOf = (pass) => sha256hex("mock|" + pass).slice(0, 24);
 export const mockKey = (req) => { const p = req.headers.get("x-jaemi-mock-pass") || ""; return p && p.length <= 128 ? mockKeyOf(p) : null; };
@@ -171,16 +199,18 @@ export async function serviceFailed(env, mk) {
 // but only if the server recorded that failure (Jamie 26 Dec 12:59: a learner never loses a mock to our failure).
 export async function cancelMock(env, req, user, paid, why) {
   const L = ledger(env), pass = req.headers.get("x-jaemi-mock-pass") || "";
-  if (!pass || pass.length > 128 || !(await L.peek({ key: `pass:${user.uid}:${sha256hex(pass)}` })).n) throw fail(403, "mock_pass_needed", "Please start the mock again.");
-  const mk = mockKeyOf(pass), st = (await L.peek({ key: "ms:" + mk })).n;
-  const turns = (await L.peek({ key: "mt:" + mk })).n, reported = (await L.peek({ key: "mr:" + mk })).n;
-  await L.give({ key: `pass:${user.uid}:${sha256hex(pass)}` }); // the pass ends either way
-  await releaseVoice(env, user, mk);
-  await L.releaseUnits({ mk }); // the free-AI units it didn't use go back to the day's pool
-  const service = why === "service" && (await serviceFailed(env, mk));
-  let refunded = false;
-  if (st && !reported && (turns <= CANCEL_MAX_TURNS || service)) refunded = await giveBackMock(env, req, user, mk);
-  await L.log({ actor: "user:" + user.uid, type: refunded ? "mock.not_counted" : "mock.ended", target: user.uid, data: { turns, reported: !!reported, ...(service ? { reason: "service" } : why === "service" ? { reason: "service_not_seen" } : {}) } });
+  const pk = `pass:${user.uid}:${sha256hex(pass)}`;
+  // A live pass, or (for a cancel the page saved and sends again after a reload) a pass this account owned in the last 2 days.
+  if (!pass || pass.length > 128 || !((await L.peek({ key: pk })).n || (await L.peek({ key: "pown:" + pk })).n)) throw fail(403, "mock_pass_needed", "Please start the mock again.");
+  const mk = mockKeyOf(pass);
+  const left0 = async () => { const l = await mockAllowance(env, req, user, paid); return { refunded: false, settled: true, mocks_left_today: l.mocks_left_today, mocks_left_month: l.mocks_left_month }; };
+  const ukDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  // One ledger step (a page reload or closed tab mid-mock gives back once a UK day, a no-sound stop the server didn't see
+  // one more a month, a server-seen failure always, 3 turns or fewer always; see ledger.cancelSettle).
+  const c = await L.cancelSettle({ mk, uid: user.uid, passKey: pk, why, maxTurns: CANCEL_MAX_TURNS, ukDay });
+  if (!c.first) return left0(); // already settled by an earlier cancel: same answer, no second give-back
+  const { refunded, turns, reported, service, reload } = c;
+  await L.log({ actor: "user:" + user.uid, type: refunded ? "mock.not_counted" : "mock.ended", target: user.uid, data: { turns, reported: !!reported, ...(reload ? { reason: "reload" } : service ? { reason: "service" } : why === "service" ? { reason: "service_not_seen" } : {}) } });
   const left = await mockAllowance(env, req, user, paid);
   return { refunded, turns, mocks_left_today: left.mocks_left_today, mocks_left_month: left.mocks_left_month };
 }

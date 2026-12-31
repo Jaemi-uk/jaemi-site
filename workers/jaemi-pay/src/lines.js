@@ -1,6 +1,7 @@
 // Recorded examiner lines (B1 mock). The AI picks these by id, so the page can play recordings of the exact words
 // and only the short "own" part of a turn needs live voice. Every text here is recorded in both voices
 // (lab/b1-speak/audio/{m,f}, AUDIO map); change a text = record it again.
+import { personaAnswer, personaSure, realAnswer, askedPart, NOT_SURE } from "./persona.js";
 export const OPEN = {
   o1: "I see.", o2: "OK.", o3: "Right.", o4: "Thank you.", o5: "Good.", o6: "Interesting.",
   o7: "That sounds lovely.", o8: "That sounds interesting.", o9: "That sounds like fun.", o10: "That sounds difficult.",
@@ -74,6 +75,22 @@ export function dedupeSay(t) {
   return kept.join(" ");
 }
 
+// The examiner's answer to the learner's question comes from ONE fictional persona per examiner (persona.js, Jamie 26 Dec
+// 19:59), so it fits the kind of question and never changes or contradicts itself. Kept under the old names for callers.
+export function quickAnswer(t, ex, prev) { return personaAnswer(t, ex, prev); }
+export function answersQuestion(own, q) { return realAnswer(own, q); }
+
+const KIND = [/\b(sorry|apologies)\b.{0,25}\b(didn'?t|did not|don'?t|do not)\b.{0,10}\b(catch|follow|understand|hear|get)\b/i, /\bsorry to hear\b/i, /^(thank you|thanks)\b/i, /^(of course|sure|no problem|certainly)\b/i, /^(take your time|no rush)\b/i];
+const sent = (t) => String(t || "").split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+export function oneOfEach(open, own, line) {
+  let ss = sent(own);
+  if (/\?/.test(line || "")) ss = ss.filter((x) => !/\?/.test(x));
+  else { const q = ss.filter((x) => /\?/.test(x)); if (q.length > 1) { const keep = q[q.length - 1]; ss = ss.filter((x) => !/\?/.test(x) || x === keep); } }
+  const kindOf = (x) => KIND.findIndex((re) => re.test(x));
+  const seen = new Set(); if (open && kindOf(open) >= 0) seen.add(kindOf(open));
+  ss = ss.filter((x) => { const k = kindOf(x); if (k < 0 || /\?/.test(x)) return true; if (seen.has(k)) return false; seen.add(k); return true; });
+  return { open, own: ss.join(" ") };
+}
 export function composeSay(out, b, hist) {
   if (!out || typeof out !== "object" || !("line" in out || "open" in out)) return out;
   const ending = out.action === "end_phase" || out.action === "end_exam";
@@ -83,16 +100,37 @@ export function composeSay(out, b, hist) {
   // Never the same opener twice in a row.
   // Not the same opener as in any of the last three turns.
   if (open && exLines.slice(-3).some((t) => t.startsWith(open) || t.includes(" " + open))) open = "";
-  const own = String(out.own || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 25).join(" ");
+  let own = String(out.own || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 25).join(" ");
   // Two reactions in a row sound robotic ("Lovely. Ha, that's nice."): when "own" already opens with one, drop the opener.
   if (open && /^(ha\b|oh\b|ah\b|wow\b|lovely|great|nice|good|right|ok\b|okay|i see|interesting|that's|that sounds|how nice|thank you|thanks|of course|sure\b|no problem|anyway|sorry|let me|take your time|fair enough|i understand)/i.test(own)) open = "";
   let lineId = out.line === "c3" ? "planned" : out.line;
+  // An off-topic or nonsense answer is brought back to the question, never followed (test 4: football -> "Do you watch football on TV?").
+  if (/^(off_topic|nonsense)$/.test(out.relevance || "") && out.action !== "answered_question" && !ending && lastQuestion(hist, b.next)) {
+    lineId = "last"; own = own.split(/(?<=[.!?])\s+/).filter((x) => !/\?/.test(x)).join(" ").trim();
+  }
   // A learner who grew up in the UK (page sends home:"uk") is never asked about "your country" (Jamie 26 Dec 02:46).
   if (b.home === "uk" && UK_AWAY.has(lineId)) lineId = b.next ? "planned" : "f3";
   // A recorded follow-up already asked in this exam is replaced by the planned question (no repeats).
   if (FOLLOW[lineId] && exLines.some((t) => t.includes(FOLLOW[lineId])) && b.next) lineId = "planned";
+  // After answering the learner's question, "Can you tell me more?" has nothing to point at: ask the planned question.
+  if (out.action === "answered_question" && lineId === "f32" && b.next && !exLines.some((t) => t.includes(String(b.next).trim()))) lineId = "planned";
   let line = lineId === "planned" ? String(b.next || "").trim() : lineId === "last" ? lastQuestion(hist, b.next) : FOLLOW[lineId] || CLOSE[lineId] || "";
   let asked = lineId === "planned" && line ? "planned" : lineId === "last" ? "last" : FOLLOW[lineId] ? "follow" : "";
+  // Jamie 26 Dec 19:59: the answer is the persona's whenever the question is about something the persona has facts for (or is
+  // private), so it is always the same person; otherwise the model's words stay only if they really answer that kind of
+  // question; if not, a natural "I'm not sure" and the exam moves on. Never "Good question" or "I understand" alone.
+  if (out.action === "answered_question") {
+    const lastC = hist.length && hist[hist.length - 1].r === "c" ? String(hist[hist.length - 1].t) : "";
+    const said = askedPart(String(b.said || lastC)), prev = lastQuestion(hist, "");
+    const stmts = own.split(/(?<=[.!?])\s+/).filter((x) => !/\?/.test(x)).join(" ").trim();
+    // The model's own question stays when no recorded line asks one, so the turn still ends with a fresh question.
+    const q1 = (own.match(/[^.?!]*\?/g) || [])[0];
+    // Jamie 26 Dec 22:51: the persona's answer only when it surely fits (same action, time frame, amount and polarity);
+    // otherwise the model's own words if they really answer; otherwise a brief honest "not sure".
+    const sure = personaSure(said, b.ex, prev);
+    if (sure || !answersQuestion(stmts, said)) own = ((sure || NOT_SURE) + (q1 && (!lineId || lineId === "none") ? " " + q1.trim() : "")).trim();
+    if (open === OPEN.o32 || open === OPEN.o15) open = "";
+  }
   // Every turn that doesn't close the phase or exam ends with a question, so the candidate is never left waiting.
   // A planned Topic prompt can be a statement ("Tell me about your job."): that is a clear move too.
   if (!ending && !(asked === "planned" && line) && !/\?\s*$/.test([own, line].filter(Boolean).join(" "))) {
@@ -100,10 +138,14 @@ export function composeSay(out, b, hist) {
     else if (!line) { line = lastQuestion(hist, "") || FOLLOW.f32; asked = line === FOLLOW.f32 ? "follow" : "last"; }
   }
   if (!asked && /\?\s*$/.test(own)) asked = "own";
-  // Answering the candidate's question with only an opener ("Thank you.") is not an answer.
-  if (out.action === "answered_question" && !own) open = OPEN.o32;
+  // The learner's question always gets a real answer before anything else (Jamie 26 Dec 19:01): when the model's "own"
+  // has none, an ordinary short answer to that kind of question goes first. Never "Good question" alone.
   // "Thank you. Thank you. That's the end of the test.": the opener is dropped when the line already starts with it.
   if (open && !own && line && line.toLowerCase().startsWith(open.toLowerCase().replace(/[.!]$/, ""))) open = "";
+  // ONE question per turn, and never the same kind of sentence twice (free-AI test 4: "Sorry, I didn't quite follow that.
+  // I'm sorry, I didn't quite catch that. What do you want to learn next? What do you want to learn to cook next?"):
+  // when our line asks the question, the model's own questions go; two apologies or two "sorry to hear that" become one.
+  ({ open, own } = oneOfEach(open, own, line));
   const parts = [open, own, line].filter(Boolean);
   let say = dedupeSay(parts.join(" ")) || (ending ? OPEN.o4 : "Could you tell me a bit more?");
   // The same whole turn twice in a row sounds broken: drop the opener, or ask the planned question instead.

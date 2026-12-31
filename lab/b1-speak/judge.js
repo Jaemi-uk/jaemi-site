@@ -389,8 +389,17 @@
     }
     const PT = / (yesterday|last (week|weekend|month|year|night|summer|winter|time|christmas)|ago) /;
     if (["ok", "part", "unsure"].includes(J.v) && (PT.test(s) || (PT.test(N(q)) || / did you /.test(N(q))) && !/ (usually|always|every|often|sometimes|normally) /.test(s))) {
-      const m = s.match(new RegExp(" (i|we) (" + Object.keys(PASTOF).join("|") + ") "));
-      if (m) J.tenseFix = { from: m[2], to: PASTOF[m[2]] };
+      // Walk 29 Dec: look sentence by sentence, never at "Yes, I have." / present perfect (I have lived) / "I have a few friends"
+      // without a finished time in that same sentence.
+      const PP = /^(been|had|got|done|seen|made|known|met|lived|worked|tried|learned|learnt|visited|stayed|travelled|gone|eaten|taken|come|bought|watched|played|cooked|walked|never|always|just|already|ever|not)$/;
+      for (const raw of String(said || "").split(/[.!?;]+/)) {
+        const t = N(raw), m = t.match(new RegExp(" (i|we) (" + Object.keys(PASTOF).join("|") + ")( |$)"));
+        if (!m) continue;
+        const after = t.slice(t.indexOf(m[0]) + m[0].length).trim().split(" ")[0] || "";
+        if (m[2] === "have" && (!after || PP.test(after) || /ed$/.test(after) || !PT.test(t))) continue;
+        if (!PT.test(t) && !(PT.test(N(q)) || / did you /.test(N(q)))) continue;
+        J.tenseFix = { from: m[2], to: PASTOF[m[2]] }; break;
+      }
     }
     return J;
   }
@@ -420,9 +429,15 @@
     // "My English is not good": not wrong, not a pass; the page gives a supportive next step and the pattern (Jamie 14:11)
     if (/ my english (is not|isnt|is no) (very |so |really )?good | my english is (bad|poor|not very good) | i (do not|can not|cannot) (speak|understand) (much |good |very good )?english /.test(s) && n <= 12) return { v: "unsure", struggle: true, missing: [], missingQ: [], sp };
     // an honest "I haven't decided yet" answers a plans / future question (Jamie 14:11)
-    if (/ (have not|havent) (decided|made (any )?plans?|got (any )?plans?|thought about it)| not decided| no plans| not sure yet| do not know yet| (do not|dont) have (any )?plans? /.test(s) && n <= 12 && / (going to|will|plan|plans|next|this (year|summer|weekend|christmas)|future|would like) /.test(sp.q)) return { v: "ok", honest: true, missing: [], missingQ: [], sp };
+    if (/ (have not|havent) (decided|made (any )?plans?|got (any )?plans?|thought about it)| not decided| no plans| not sure yet| do not know yet| (do not|dont) have (any )?plans? |^ (i am|i m|im|we are) not going to do (anything|much)( special)?|^ (i|we) (will not|wont) do (anything|much)( special)?|^ nothing (special|much)/.test(s) && n <= 16 && !contra(said, sp) && / (going to|will|plan|plans|next|this (year|summer|weekend|christmas)|future|would like) /.test(sp.q)) return { v: "ok", honest: true, missing: [], missingQ: [], sp };
     if (/ (do not know|not sure|no idea|hard to say) /.test(s) && n <= 8) return / (think|will|going to|plans|would) /.test(sp.q) ? { v: "ok", missing: [], missingQ: [], sp } : { v: "clarify", missing: [], missingQ: [], sp };
     if (contra(said, sp)) return { v: "contra", missing: [], sp };
+    // honest negative or "none" answers are complete answers (Jamie 14:03: "I don't normally listen to music", "There isn't one", "Not much")
+    {
+      const none = /^ (not (much|really|many|a lot)|nothing( (much|special|really|stood out|in particular))?|none|no one|nobody|it is (alright|all right|ok|okay|fine)|it was (alright|all right|ok|okay|fine)|it has not (changed|really changed)|it hasnt changed|there (is|are|was|were) not (one|any|really one)|i do not have (a favourite|one|any)|i have not got (a favourite|one|any)) /.test(s);
+      const negDo = /^ (no )?(i|we) (do not|did not|have not|have never|am not|was not|never) /.test(s) && content(s).some(w => content(sp.q).some(x => x.slice(0, 4) === w.slice(0, 4)));
+      if ((none || negDo) && n <= 9 && clauses(said).length <= 1 && sp.P.length === 1 && sp.P[0].kind !== "dur" && !/ how long /.test(sp.q)) return { v: "ok", honest: true, missing: [], missingQ: [], sp };
+    }
     const res = sp.P.map((p, i) => {
       if (p.kind === "dur") return partDur(s, n, p);
       if (p.kind === "why" && i > 0) return WHY.test(s) || TYPE.why.test(s) || clauses(said).slice(1).some(c => famHit(N(c), p)) || / (is|are|was) (very |quite |too |really |so |not )?(small|big|close|near|far|cheap|expensive|easy|fast|quick|slow|busy|quiet|convenient|healthy|free|safe|fun|beautiful|lovely|friendly|interesting) /.test(s) ? "ok" : "why";

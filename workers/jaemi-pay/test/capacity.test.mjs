@@ -60,31 +60,35 @@ test("20 free-place learners: one full spoken mock each on the same day, then a 
   } finally { globalThis.fetch = real; delete env.AZURE_SPEECH_KEY; delete env.TTS_PER_MINUTE; delete env.TTS_PER_10S; }
 });
 
-test("Azure busy: one retry voices the line; a line over the pace waits for a slot and plays, never silent", async () => {
+test("Azure busy: one retry voices the line; a line over the pace waits for a slot; no slot = no Azure call", async () => {
   let n = 0; const seen = [];
   globalThis.fetch = async (url, init) => { if (!String(url).includes(".tts.speech.microsoft.com/")) return real(url, init); n++; seen.push(Date.now()); return n === 1 ? new Response("busy", { status: 429 }) : new Response(Buffer.from("ID3fake"), { headers: { "content-type": "audio/mpeg" } }); };
   env.AZURE_SPEECH_KEY = "az-test"; env.TTS_RETRY_MS = "10"; env.TTS_PER_MINUTE = "1000"; env.TTS_PER_10S = "1000";
-  L.db.prepare("DELETE FROM counters WHERE k LIKE 'tts:%'").run();
+  L.db.prepare("DELETE FROM counters WHERE k LIKE 'tts:%'").run(); L.db.prepare("DELETE FROM rate_hits").run();
   try {
     await A("POST", "/v1/admin/grant", { uid: "busy1", courses: ["b1"] }); const t = await token("busy1", "busy1@example.com");
     const s = await call("POST", "/v1/mock/start", { auth: t, json: {} }); assert.equal(s.status, 200, JSON.stringify(s.body));
     const r = await call("POST", "/v1/mock/tts", { auth: t, json: { text: "A busy moment.", voice: "m" }, headers: { "x-jaemi-mock-pass": s.body.mock_pass } });
-    assert.equal(r.status, 200); assert.equal(n, 2);
-    // pacing (Jaemi 15:46): a line over the limit waits for the next free slot and then plays; it never drops to silence.
-    // With 1 per 10 s and a short wait allowed, the 2nd line waits for the next 10-second slot, then plays.
+    assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(n, 2);
+    // pacing (Jaemi 15:46, Jamie 16:00): a rolling 60 s window. A line over it waits for a slot; if none comes in time
+    // NO request goes to Azure (Jamie 16:25 B): 503 tts_busy, counted as paced; the page tries the line again quietly.
     const tts = (x) => call("POST", "/v1/mock/tts", { auth: t, json: { text: "Pace " + x, voice: "m" }, headers: { "x-jaemi-mock-pass": s.body.mock_pass } });
-    L.db.prepare("DELETE FROM counters WHERE k LIKE 'tts:r%'").run();
-    env.TTS_PER_MINUTE = "1000"; env.TTS_PER_10S = "1"; env.TTS_PACE_MAX_MS = "11000"; n = 1; seen.length = 0;
-    const t0 = Date.now();
-    assert.equal((await tts("one")).status, 200); assert.equal((await tts("two")).status, 200);
-    assert.ok(seen[1] - t0 >= 0 && Math.floor(seen[1] / 10000) > Math.floor(seen[0] / 10000), "the 2nd call went out in the same full 10 s slot");
-    // No slot in time: still sent (never silent), and counted as paced.
-    env.TTS_PACE_MAX_MS = "0";
-    assert.equal((await tts("three")).status, 200); assert.equal((await tts("four")).status, 200);
+    L.db.prepare("DELETE FROM rate_hits").run(); L.db.prepare("DELETE FROM counters WHERE k LIKE 'tts:paced:%'").run();
+    env.TTS_PER_MINUTE = "1"; env.TTS_PACE_MAX_MS = "0"; n = 1; seen.length = 0;
+    assert.equal((await tts("one")).status, 200); const two = await tts("two");
+    assert.equal(two.status, 503); assert.equal(two.body.error, "tts_busy");
+    assert.equal(seen.length, 1, "a refused slot makes no outbound call");
+    assert.equal(L.db.prepare("SELECT n FROM counters WHERE k LIKE 'tts:paced:%'").get().n, 1);
+    // A short wait: the window frees a slot within the allowed wait, so the line waits and plays.
+    L.db.prepare("DELETE FROM rate_hits").run();
+    L.db.prepare("INSERT INTO rate_hits (k, t) VALUES ('tts:roll', ?)").run(Date.now() - 59700);
+    env.TTS_PACE_MAX_MS = "3000"; const t0 = Date.now();
+    assert.equal((await tts("three")).status, 200);
+    assert.ok(Date.now() - t0 >= 200, "it waited for the oldest call to leave the window");
   } finally { globalThis.fetch = real; for (const k of ["AZURE_SPEECH_KEY", "TTS_RETRY_MS", "TTS_PER_MINUTE", "TTS_PER_10S", "TTS_PACE_MAX_MS"]) delete env[k]; }
 });
 
-test("free place: free AI only (examiner, report, helper), 4 mocks a month and 1 a day; a paying learner keeps Claude", async () => {
+test("free place: free AI only (examiner, helper), report built by our code, 4 mocks a month and 1 a day; a paying learner keeps Claude", async () => {
   const { lastAI } = await import("./harness.mjs");
   L.db.prepare("DELETE FROM settings WHERE k = 'guard'").run();
   L.db.prepare("INSERT INTO ents (uid, email, course, source, granted) VALUES (?,?,?,?,?)").run("pl1", "pl1@example.com", "b1", "place:pl1", new Date().toISOString());
@@ -94,9 +98,10 @@ test("free place: free AI only (examiner, report, helper), 4 mocks a month and 1
   const s = await call("POST", "/v1/mock/start", { auth: t, json: {} }); assert.equal(s.status, 200, JSON.stringify(s.body));
   const pass = { "x-jaemi-mock-pass": s.body.mock_pass };
   assert.equal((await call("POST", "/v1/examiner/turn", { auth: t, json: { said: "I live in Leeds." }, headers: pass })).status, 200);
-  assert.equal((await call("POST", "/v1/examiner/report", { auth: t, json: { history: [{ r: "c", p: 1, t: "I live in Leeds." }] }, headers: pass })).status, 200);
+  const rp = await call("POST", "/v1/examiner/report", { auth: t, json: { history: [{ r: "c", p: 1, t: "I live in Leeds." }] }, headers: pass });
+  assert.equal(rp.status, 200); assert.equal(rp.body.source, "code", "a free place's report is built by our code, with no AI call");
   assert.equal((await call("POST", "/v1/lesson/help", { auth: t, json: { course: "b1", lesson: "l1", ask: "How do I say I like tea?", lang: "en" } })).status, 200);
-  assert.equal(lastAI.length, n, "no Claude call for a free place"); assert.ok(env.AI.calls.length >= g + 3);
+  assert.equal(lastAI.length, n, "no Claude call for a free place"); assert.ok(env.AI.calls.length >= g + 2); // the turn and the helper; the report makes no AI call
   assert.equal((await call("POST", "/v1/mock/start", { auth: t, json: {} })).body.error, "daily_limit", "1 a day");
   // even if admin points the free slots at Claude, a free place never reaches it
   await A("PUT", "/v1/admin/ai-config", { free: { turn: "anthropic:claude-haiku-5-5" } });

@@ -43,7 +43,7 @@ window.INTRO = [
  {
   "ic": "💬",
   "t": "Part 1 · Topic",
-  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⭐</span><b>自己揀一個熟悉嘅題目</b><span>例如 My work as a baker、Growing vegetables in my garden</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✏️</span><b>寫 5 個短點</b><span>寫喺 Topic Form</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">❓</span><b>考官通常問最少 4 點</b><span>次序唔一定</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚫</span><b>唔好揀呢啲</b><span>唔好揀六個 Conversation 題目；Trinity 亦建議唔好揀家庭。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🗣️</span><b>唔好背稿</b><span>考官會打斷你問新嘢</span></div></div>",
+  "b": "<div class=\"tiles\"><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">⭐</span><b>自己揀一個熟悉嘅題目</b><span>例如 My work as a baker、Growing vegetables in my garden</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">✏️</span><b>寫 5 個短點</b><span>寫喺 Topic Form</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">❓</span><b>考官會問最少 4 點</b><span>次序唔一定</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🚫</span><b>唔好揀呢啲</b><span>唔好揀六個 Conversation 題目；Trinity 亦建議唔好揀家庭。</span></div><div class=\"tile\"><span class=\"e\" aria-hidden=\"true\">🗣️</span><b>唔好背稿</b><span>考官會打斷你問新嘢</span></div></div>",
   "tip": "揀你真係識、真係鍾意講嘅嘢，講起嚟自然啲。"
  },
  {
@@ -89,7 +89,7 @@ window.LESSONS = [
   "teach": {
    "h_en": "This lesson: say how long you have done something",
    "h": "今課學：講你做咗一樣嘢幾耐",
-   "b_en": "Examiners love asking <b>How long have you…?</b> The answer usually uses one pattern: <b>I've + past participle + for / since</b>, for example lived, worked, been. I've means I have. It means you started in the past and you still do it now.",
+   "b_en": "Examiners love asking <b>How long have you…?</b> The answer usually uses one pattern: <b>I've + past participle + for / since</b>, for example lived, worked, been. I've = I have. Use it for something that started in the past and is still true now.",
    "b": "考官好鍾意問「你…咗幾耐？」。答案通常用呢條公式：<b>I've + 過去分詞 + for / since</b>，例如 lived、worked、been。I've 即係 I have，意思係「由以前做到而家，仲做緊」。",
    "ex": [
     {
@@ -101,8 +101,12 @@ window.LESSONS = [
      "zh": "我由 2021 年開始喺度做，做到而家。"
     },
     {
-     "en": "Yes, I have. / No, I haven't.",
-     "zh": "有呀，試過。／未試過。（答 Have you ever…? 用）"
+     "en": "Yes, I have.",
+     "zh": "有，試過。（答 Have you ever…? 用）"
+    },
+    {
+     "en": "No, I haven't.",
+     "zh": "冇，未試過。"
     }
    ],
    "rules": [
@@ -123,8 +127,8 @@ window.LESSONS = [
     "who": "f",
     "q": "How long have you lived in the UK?",
     "qzh": "你喺英國住咗幾耐？",
-    "tip_en": "The examiner wants to know how long you have lived in the UK. Say <b>I've lived in the UK for…</b> (how long) or <b>since…</b> (when it started).",
-    "tip": "考官想知你喺英國住咗幾耐。用 <b>I've lived in the UK for…</b>（住咗幾耐）或者 <b>since…</b>（由幾時開始）。",
+    "tip_en": "Say <b>I've lived in the UK for…</b> (how long) or <b>since…</b> (when it started).",
+    "tip": "用 <b>I've lived in the UK for…</b>（住咗幾耐）或者 <b>since…</b>（由幾時開始）。",
     "pat": "I've lived in the UK for / since ___.",
     "patzh_en": "Pick for or since, then pick a time, to build your own answer.",
     "patzh": "揀 for 或者 since，再揀一個時間，砌你自己嘅答案。",
@@ -181,7 +185,7 @@ window.LESSONS = [
        ],
        [
         "last summer",
-        "舊年夏天"
+        "上個夏天"
        ]
       ]
      }
@@ -284,7 +288,7 @@ window.LESSONS = [
        ],
        [
         "last summer",
-        "舊年夏天"
+        "上個夏天"
        ],
        [
         "January",
@@ -340,7 +344,13 @@ window.LESSONS = [
      {
       "lv": 2,
       "en": "I've lived in a small town near Bristol since last summer. It's very quiet.",
-      "zh": "我由舊年夏天開始住喺布里斯托附近一個細鎮。嗰度好靜。"
+      "zh": "我由上個夏天開始住喺布里斯托附近一個細鎮。嗰度好靜。"
+     },
+     {
+      "lv": 1,
+      "en": "I've lived here all my life.",
+      "zh": "我一直都住喺度。",
+      "honest": true
      },
      {
       "lv": 3,
@@ -488,6 +498,7 @@ window.LESSONS = [
      },
      {
       "lv": 3,
+      "honest": true,
       "en": "I don't work at the moment. I've looked after my children for three years.",
       "zh": "我而家冇返工。我照顧咗我啲仔女三年。"
      }
@@ -513,7 +524,7 @@ window.LESSONS = [
       "w": [
        [
         "last summer",
-        "舊年夏天"
+        "上個夏天"
        ],
        [
         "last month",
@@ -526,19 +537,48 @@ window.LESSONS = [
        [
         "two years ago",
         "兩年前"
+       ]
+      ]
+     },
+     {
+      "k": "who",
+      "t": "Yes, I have. I went there with ___.",
+      "zh": "同邊個",
+      "en": "who with",
+      "w": [
+       [
+        "my family",
+        "屋企人"
        ],
        [
-        "with my family",
-        "同屋企人一齊"
+        "friends",
+        "朋友"
+       ],
+       [
+        "my children",
+        "仔女"
        ]
       ]
      }
     ],
+    "build": {
+     "t": "Yes, I have. I went there {when} with {who}.",
+     "def": {
+      "when": "last summer",
+      "who": "my family"
+     }
+    },
     "choices": [
      {
       "lv": 1,
       "en": "Yes, I have. I went there last summer.",
-      "zh": "有呀，我舊年夏天去過。"
+      "zh": "有呀，我上個夏天去過。"
+     },
+     {
+      "lv": 1,
+      "en": "No, I haven't.",
+      "zh": "未去過。",
+      "honest": true
      },
      {
       "lv": 1,
@@ -566,9 +606,9 @@ window.LESSONS = [
     "ans": "How long have you lived here?",
     "who": "f",
     "reply": "I've lived here for about ten years. I really like it.",
-    "pat": "How long have you + verb…?",
-    "patzh_en": "To ask how long: put How long have you first, then the verb.",
-    "patzh": "問「你…咗幾耐？」：How long have you 放最前，後面跟住動詞。",
+    "pat": "How long have you + past participle (lived / worked / known)…?",
+    "patzh_en": "To ask how long: How long have you, then the past participle: lived, worked, known.",
+    "patzh": "問「你…咗幾耐？」：How long have you，後面跟過去分詞：lived、worked、known。",
     "alts": [
      {
       "en": "How long have you lived here?",
@@ -589,7 +629,7 @@ window.LESSONS = [
     "ans": "Have you ever been to Scotland?",
     "who": "m",
     "reply": "Yes, I have. I went to Edinburgh last year. It was beautiful.",
-    "pat": "Have you ever been to + [place]?",
+    "pat": "Have you ever been to …? (for example Scotland)",
     "patzh_en": "To ask if someone has been somewhere: Have you ever been to, then the place.",
     "patzh": "問「你有冇去過…？」：Have you ever been to，再講地方。",
     "alts": [
@@ -640,6 +680,10 @@ window.LESSONS = [
         [
          "a long time",
          "好耐"
+        ],
+        [
+         "all my life",
+         "成世人"
         ]
        ]
       },
@@ -664,38 +708,34 @@ window.LESSONS = [
       {
        "k": "why",
        "to": "why",
-       "t": "I came here ___.",
-       "zh": "點解嚟",
-       "en": "why you came",
+       "t": "I live here ___.",
+       "zh": "點解住喺度",
+       "en": "why you live here",
        "w": [
         [
-         "to work",
-         "嚟工作"
+         "because my family is here",
+         "因為屋企人喺度"
         ],
         [
-         "to study",
-         "嚟讀書"
+         "because I work here",
+         "因為我喺度做嘢"
         ],
         [
-         "to join my family",
-         "同屋企人團聚"
+         "because I grew up here",
+         "因為我喺度長大"
         ],
         [
-         "for a safer life",
-         "想生活安全啲"
-        ],
-        [
-         "for my children's future",
-         "為咗仔女嘅將來"
+         "because it's quiet",
+         "因為呢度靜"
         ]
        ]
       }
      ],
      "build": {
-      "t": "I've lived in my town {time}. I came here {why}.",
+      "t": "I've lived in my town {time}. I live here {why}.",
       "def": {
        "time": "for two years",
-       "why": "to work"
+       "why": "because my family is here"
       }
      },
      "words": {
@@ -862,7 +902,7 @@ window.LESSONS = [
      },
      {
       "lv": 2,
-      "en": "I've lived here since 2021. I came here because my husband got a job here.",
+      "en": "I've lived here since 2021. I came here because my husband got a job in the UK.",
       "zh": "我由 2021 年開始住喺度。我嚟係因為我老公喺度搵到工。"
      },
      {
@@ -1053,6 +1093,12 @@ window.LESSONS = [
     "samples": [
      {
       "lv": 1,
+      "en": "No, I haven't. I usually eat food I cook at home.",
+      "zh": "未試過。我通常食自己喺屋企煮嘅嘢。",
+      "honest": true
+     },
+     {
+      "lv": 1,
       "en": "Yes, I have. I like fish and chips.",
       "zh": "有呀，我鍾意炸魚薯條。"
      },
@@ -1084,8 +1130,8 @@ window.LESSONS = [
   "teach": {
    "h": "今課學：講過去發生咗嘅事",
    "h_en": "This lesson: talk about things that happened",
-   "b": "考官問 <b>What did you…?</b> 或者 <b>When did you…?</b>，即係問已經發生咗嘅事。答嗰陣動詞要轉做<b>過去式</b>，肯定句唔好再加 did（講 I went，唔係 I did go）。",
-   "b_en": "When the examiner asks <b>What did you…?</b> or <b>When did you…?</b>, it is about the past. In your answer, change the verb to the <b>past tense</b>. In a positive answer, don't add did: say I went, not I did go.",
+   "b": "考官問 <b>What did you…?</b> 或者 <b>When did you…?</b>，即係問已經發生咗嘅事。答嗰陣動詞要轉做<b>過去式</b>，平時肯定句唔使加 did（講 I went；I did go 係特別強調先用）。",
+   "b_en": "When the examiner asks <b>What did you…?</b> or <b>When did you…?</b>, it is about the past. In your answer, change the verb to the <b>past tense</b>. In a normal answer you don't need did: say I went.",
    "ex": [
     {
      "en": "I visited my friend.",
@@ -1228,7 +1274,7 @@ window.LESSONS = [
       "w": [
        [
         "last summer",
-        "舊年夏天"
+        "上個夏天"
        ],
        [
         "last year",
@@ -1245,11 +1291,18 @@ window.LESSONS = [
       ]
      }
     ],
+    "build": {
+     "t": "I went to {place} {when}.",
+     "def": {
+      "place": "Spain",
+      "when": "last summer"
+     }
+    },
     "choices": [
      {
       "lv": 1,
       "en": "I went to Spain last summer.",
-      "zh": "我舊年夏天去咗西班牙。"
+      "zh": "我上個夏天去咗西班牙。"
      },
      {
       "lv": 1,
@@ -1264,12 +1317,12 @@ window.LESSONS = [
      {
       "lv": 3,
       "en": "I went back to my home country last summer, because I wanted to see my parents.",
-      "zh": "我舊年夏天返咗自己國家，因為我想見我爸媽。"
+      "zh": "我上個夏天返咗自己國家，因為我想見我爸媽。"
      },
      {
       "lv": 2,
       "en": "I haven't had a holiday for a long time, but last summer I went to the beach for a day.",
-      "zh": "我好耐冇放假去旅行，不過舊年夏天去咗海邊玩一日。",
+      "zh": "我好耐冇放假去旅行，不過上個夏天去咗海邊玩一日。",
       "honest": true
      }
     ],
@@ -1345,8 +1398,8 @@ window.LESSONS = [
     },
     "q": "When did you come to the UK?",
     "qzh": "你幾時嚟英國㗎？",
-    "tip": "come 嘅過去式係 <b>came</b>。用 <b>in + 年份</b>。",
-    "tip_en": "The past of come is <b>came</b>. Use <b>in + year</b>.",
+    "tip": "come 嘅過去式係 <b>came</b>。用 <b>in + 年份</b>（in 2021）或者 <b>… ago</b>（two years ago）。",
+    "tip_en": "The past of come is <b>came</b>. Use <b>in + year</b> (in 2021) or <b>… ago</b> (two years ago).",
     "pat": "I came to the UK in ___.",
     "patzh": "I came to the UK，再講年份或者月份。",
     "patzh_en": "Say I came to the UK, then the year or month.",
@@ -1409,43 +1462,43 @@ window.LESSONS = [
    },
    {
     "who": "m",
-    "q": "What were you doing at this time yesterday?",
-    "qzh": "尋日呢個時間你做緊咩？",
-    "tip": "What were you doing…? 問<b>嗰陣做緊咩</b>。用 <b>I was + 動詞-ing</b>。",
-    "tip_en": "What were you doing…? asks what you were in the middle of. Use <b>I was + verb-ing</b>.",
-    "pat": "At this time yesterday I was ___.",
-    "patzh": "I was 後面放一個 -ing 動詞。",
-    "patzh_en": "After I was, put a verb with -ing.",
+    "q": "What did you do on your last day off?",
+    "qzh": "你上一次放假嗰日做咗咩？",
+    "tip": "講已經過咗嘅一日，用過去式：<b>I stayed…</b>、<b>I went…</b>。",
+    "tip_en": "It's a finished day, so use the past: <b>I stayed…</b>, <b>I went…</b>.",
+    "pat": "On my last day off I ___.",
+    "patzh": "On my last day off I + 過去式。",
+    "patzh_en": "On my last day off I, then a past verb.",
     "slots": [
      {
       "k": "doing",
-      "t": "At this time yesterday I was ___.",
-      "zh": "做緊咩",
-      "en": "what you were doing",
+      "t": "On my last day off I ___.",
+      "zh": "做咗咩",
+      "en": "what you did",
       "w": [
        [
-        "working",
-        "返緊工"
+        "stayed at home",
+        "留喺屋企"
        ],
        [
-        "cooking dinner",
-        "煮緊晚飯"
+        "went shopping",
+        "去咗買嘢"
        ],
        [
-        "shopping",
-        "買緊嘢"
+        "visited my sister",
+        "探咗我家姐"
        ],
        [
-        "studying English",
-        "讀緊英文"
+        "cleaned the house",
+        "執咗屋"
        ],
        [
-        "watching TV",
-        "睇緊電視"
+        "went to the park",
+        "去咗公園"
        ],
        [
-        "driving home",
-        "揸緊車返屋企"
+        "watched a film",
+        "睇咗套戲"
        ]
       ]
      }
@@ -1453,27 +1506,27 @@ window.LESSONS = [
     "choices": [
      {
       "lv": 1,
-      "en": "I was working.",
-      "zh": "我返緊工。"
+      "en": "I stayed at home.",
+      "zh": "我留咗喺屋企。"
      },
      {
       "lv": 1,
-      "en": "At this time yesterday I was cooking dinner.",
-      "zh": "尋日呢個時間我煮緊晚飯。"
+      "en": "On my last day off I went shopping.",
+      "zh": "上次放假我去咗買嘢。"
      },
      {
       "lv": 2,
-      "en": "I was studying English at home. I had a lesson online.",
-      "zh": "我喺屋企讀緊英文，我上緊網上堂。"
+      "en": "I visited my sister. We had lunch together.",
+      "zh": "我去探我家姐，我哋一齊食咗晏晝。"
      },
      {
       "lv": 3,
-      "en": "At this time yesterday I was driving home from work, and the traffic was terrible.",
-      "zh": "尋日呢個時間我揸緊車放工返屋企，塞車塞到好犀利。"
+      "en": "On my last day off I took my children to the park, and we had a picnic.",
+      "zh": "上次放假我帶咗啲仔女去公園，我哋仲去咗野餐。"
      }
     ],
-    "ans": "At this time yesterday I was {working} at {the hospital}.",
-    "zh": "I was + -ing（嗰陣做緊）"
+    "ans": "On my last day off I {went} to {the park}.",
+    "zh": "On my last day off I + 過去式"
    },
    {
     "who": "m",
@@ -1573,9 +1626,9 @@ window.LESSONS = [
     "ans": "Where did you go on your last holiday?",
     "who": "m",
     "reply": "I went to Portugal in October. The food was wonderful.",
-    "pat": "Where did you go + …?",
-    "patzh": "問去咗邊：Where did you go，再加 on your last holiday。",
-    "patzh_en": "To ask where: Where did you go, then on your last holiday.",
+    "pat": "Where did you go…?",
+    "patzh": "用 Where did you go… 開頭，例如 Where did you go on your last holiday?",
+    "patzh_en": "Start with Where did you go…, for example Where did you go on your last holiday?",
     "alts": [
      {
       "en": "Where did you go on your last holiday?",
@@ -1700,7 +1753,7 @@ window.LESSONS = [
     "uk": {
      "q": "Tell me about your first week at a new job or school.",
      "zh": "講吓你喺新工或者新學校嘅第一個星期。",
-     "model": "My first week was difficult because everything was new. But my manager helped me and I met some nice people.",
+     "model": "My first week was difficult because everything was new. But my teacher helped me and I met some nice classmates.",
      "words": {
       "t": "My first week was ___.",
       "w": [
@@ -1739,8 +1792,13 @@ window.LESSONS = [
       },
       {
        "lv": 3,
-       "en": "My first week was difficult because everything was new. But my manager helped me and I met some nice people.",
-       "zh": "我第一個星期好難，因為樣樣都好新。不過我經理幫咗我，我亦識咗啲好好人。"
+       "en": "My first week was difficult because everything was new. But my teacher helped me and I met some nice classmates.",
+       "zh": "我第一個星期過得幾艱難，因為樣樣都好新。不過老師幫咗我，我亦識咗啲好好嘅同學。"
+      },
+      {
+       "lv": 3,
+       "en": "My first week at work was difficult, but my manager helped me and my colleagues were kind.",
+       "zh": "我返工第一個星期過得幾艱難，不過經理幫咗我，同事都好好人。"
       }
      ]
     },
@@ -1789,7 +1847,7 @@ window.LESSONS = [
      {
       "lv": 3,
       "en": "My first week was difficult because it rained every day. But I found a nice flat and I met my neighbours.",
-      "zh": "我第一個星期好難過，因為日日落雨。不過我搵到間好屋，又識咗啲鄰居。"
+      "zh": "我第一個星期過得幾艱難，因為日日落雨。不過我搵到間好屋，又識咗啲鄰居。"
      }
     ]
    }

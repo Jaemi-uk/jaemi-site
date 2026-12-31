@@ -13,7 +13,7 @@ import { thankYouEmail, sendEmail } from "./email.js";
 // Bindings: KV JPAY, Durable Object LEDGER, AI (Workers AI), optional send_email REPORT_EMAIL.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_KEY, AI keys (see ai.js), optional REPORT_WEBHOOK_URL.
 
-import { guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
+import { isTestAccount, guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
 import { lessonHelp, lessonCheck } from "./helper.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
@@ -62,7 +62,7 @@ export default {
     } catch (e) {
       const status = e.status || 500;
       if (status >= 500) console.error(e && e.stack || e);
-      return json({ error: e.code || "server_error", message: status >= 500 && !e.code ? "Something went wrong. Please try again." : e.message, ...(e.mode ? { mode: e.mode } : {}) }, status, cors);
+      return json({ error: e.code || "server_error", message: status >= 500 && !e.code ? "Something went wrong. Please try again." : e.message, ...(e.mode ? { mode: e.mode } : {}), ...(e.retry_after_s ? { retry_after_s: e.retry_after_s } : {}) }, status, cors);
     }
   },
   // Cron (wrangler.jsonc "triggers"): scheduled reports and the nightly check against Stripe.
@@ -126,27 +126,50 @@ async function route(req, env, url, ctx) {
     const tier = await learnerTier(env, user.uid, course), paid = tier === "paid";
     await guardCheck(env, req, user);
     b._mk = mockKey(req);
+    if (b._mk) await ledger(env).touchRun({ mk: b._mk }).catch(() => {}); // the mock is still running: keep its voice place
+    // One turn per turn id and one report per mock: a duplicate gets the first answer, never a second AI call or settlement.
+    // A duplicate = same answers, same server turn count and same server mock start, so a real re-mark still runs.
+    const mtNow = b._mk && kind === "report" ? (await ledger(env).peek({ key: "mt:" + b._mk })).n : 0;
+    const mstNow = b._mk && kind === "report" ? (await ledger(env).peek({ key: "mst:" + b._mk })).n : 0;
+    const fxNow = b._mk && kind === "report" ? [(await ledger(env).peek({ key: "mfx:" + b._mk })).n > 0, (await ledger(env).peek({ key: "mvx:" + b._mk })).n > 0] : 0;
+    const onceK = b._mk ? (kind === "report" ? "r:" + b._mk + ":" + sha256hex(JSON.stringify([{ ...b, _mk: undefined }, mtNow, mstNow, fxNow])).slice(0, 16) : /^[A-Za-z0-9_-]{6,64}$/.test(String(b.turn_id || "")) ? "t:" + b._mk + ":" + b.turn_id : null) : null;
+    if (onceK) {
+      const L = ledger(env), stale = +(env.ONCE_STALE_MS || 90000), until = Date.now() + +(env.ONCE_WAIT_MS ?? 8000);
+      for (;;) {
+        const o = await L.onceBegin({ k: onceK, stale_ms: stale });
+        if (o.state === "done") { const { mock_given_back, ...first } = o.out; return json({ ...first, repeat: true }); } // given back only in the first answer
+        if (o.state === "new") break;
+        if (Date.now() >= until) throw Object.assign(new Error("Still working on that. Please wait a moment."), { status: 409, code: kind === "report" ? "report_busy" : "turn_busy" });
+        await new Promise((r) => setTimeout(r, 300));
+      }
+    }
     try {
       await spendGuard(env, user, kind, tier === "place" ? "place" : paid);
-      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b, out); return json(out); }
+      if (kind === "turn") { const out = await examinerTurn(env, user, b, paid); if (b._mk) await coverTurn(env, b, out); if (onceK) await ledger(env).onceEnd({ k: onceK, out }); return json(out); }
       const rep = await examinerReport(env, user, b, paid);
       if (b._mk) await ledger(env).take({ key: "mr:" + b._mk, limit: 1e9, ttl_s: 86400 });
       if (b._mk) await releaseVoice(env, user, b._mk);
       if (b._mk) await ledger(env).releaseUnits({ mk: b._mk });
       await mockMeasured(env, user, b._mk, paid);
-      // Our service failed somewhere in this mock (AI call or examiner voice): it doesn't count against the learner.
-      if (b._mk && (await serviceFailed(env, b._mk)) && (await giveBackMock(env, req, user, b._mk))) {
+      // Our AI examiner or report failed in this mock: it doesn't count against the learner. A live voice failure alone
+      // doesn't: the page then plays a recorded line and the mock carries on, so a mock with a report counts (B1 thread 27 Dec 00:29).
+      if (b._mk && (await ledger(env).peek({ key: "mfx:" + b._mk })).n > 0 && (await giveBackMock(env, req, user, b._mk))) {
         rep.mock_given_back = true;
         await ledger(env).log({ actor: "user:" + user.uid, type: "mock.not_counted", target: user.uid, data: { reason: "service", reported: true } });
       }
+      if (onceK) await ledger(env).onceEnd({ k: onceK, out: rep });
       // Only a complete mock counts against the money-back promise (agreed with the B1 thread, 23 Dec 2026).
       if (paid && (await mockCompleteServer(env, b))) await ledger(env).useRecord({ uid: user.uid, course, kind: "mock", item: b._mk || new Date().toISOString() }).catch((e) => console.error("usage", e.message));
       return json(rep);
     } catch (e) {
+      if (onceK) await ledger(env).onceDrop({ k: onceK }).catch(() => {}); // failed: a retry may run it again
       // The page falls back to the simple (non-AI) examiner on these: tell the owner the first time each day.
       if (e.code === "daily_limit") await capHit(env, null, user, kind, "day");
       // Recorded per mock, so a mock stopped by our failure is given back (cancel with reason "service", or at report).
-      if (b._mk && (e.status >= 500 || SERVICE_CODES.includes(e.code))) await ledger(env).take({ key: "mfx:" + b._mk, limit: 1e9, ttl_s: 86400 }).catch(() => {});
+      if (b._mk && (e.status >= 500 || SERVICE_CODES.includes(e.code))) {
+        await ledger(env).take({ key: "mfx:" + b._mk, limit: 1e9, ttl_s: 86400 }).catch(() => {});
+        await ledger(env).noteMockFail({ mk: b._mk, uid: user.uid, passKey: "pass:" + user.uid + ":" + sha256hex(req.headers.get("x-jaemi-mock-pass") || "") }).catch(() => {});
+      }
       if (SIMPLE_CODES.includes(e.code)) {
         await ledger(env).take({ key: "simple:" + new Date().toISOString().slice(0, 10), limit: 1e9, ttl_s: 40 * 86400 });
         await onceAlert(env, "simple", "day", "Jaemi Pay: a learner got the simple examiner today", `A ${paid ? "paying" : "free"} learner was given the simple (non-AI) examiner today (reason: ${e.code}). This alert is sent once a day.`, { reason: e.code, paid });
@@ -162,14 +185,19 @@ async function route(req, env, url, ctx) {
     const b = await body(req);
     return json(await lessonHelp(env, req, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
   }
+  // A mock our service failed and that was then left (tab closed) is given back before the learner's next status/start.
+  if ((p === "/v1/mock/status" && m === "GET") || (p === "/v1/mock/start" && m === "POST")) await ledger(env).settleFailedMocks({ uid: user.uid, quiet_ms: +(env.MOCK_FAIL_QUIET_MS || 300000), open_quiet_ms: +(env.MOCK_OPEN_QUIET_MS || 1200000) }).catch((e) => console.error("settleFailedMocks", e.message));
   if (p === "/v1/mock/status" && m === "GET") return json(await mockStatus(env, req, user, url.searchParams.get("course")));
-  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"), b.reason === "service" ? "service" : "")); }
+  if (p === "/v1/mock/cancel" && m === "POST") { const b = await body(req); return json(await cancelMock(env, req, user, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"), b.reason === "service" || b.reason === "reload" ? b.reason : "")); }
   if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);
     const b = await body(req);
     try {
       b._mk = mockKey(req);
+      if (b._mk) b._passKey = "pass:" + user.uid + ":" + sha256hex(req.headers.get("x-jaemi-mock-pass") || ""); // for the give-back if the voice fails
+      if (b._mk) await ledger(env).touchRun({ mk: b._mk }).catch(() => {});
+      await isTestAccount(env, user);
       if (p === "/v1/mock/tts") return await mockTts(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid");
       return json(await simliSession(env, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
     } catch (e) { if (/_daily_limit$/.test(e.code || "")) await capHit(env, null, user, p.endsWith("tts") ? "tts" : "simli", "day"); throw e; }
@@ -396,6 +424,7 @@ const SIMPLE_CODES = ["free_ai_used_up", "ai_off", "ai_not_configured", "ai_cap_
 // Before a mock starts: which examiner the learner will get, so the page can say so up front.
 // ai: "full" (first choice AI), "limited" (a fallback AI, e.g. Gemma), "simple" (no AI); resets_at: when it gets better.
 async function mockStatus(env, req, user, courseQ) {
+  await isTestAccount(env, user); // UAT test accounts: their voice day allowance scales with their test mocks
   const L = ledger(env), course = COURSE_RE.test(courseQ || "") ? courseQ : "b1", today = new Date().toISOString().slice(0, 10), month = today.slice(0, 7);
   const ltier = await learnerTier(env, user.uid, course), paid = ltier === "paid", cfg = await aiConfig(env), limits = await aiLimits(env);
   const tier = paid ? "paid" : "free", resets = [];
@@ -418,7 +447,7 @@ async function mockStatus(env, req, user, courseQ) {
     if (ai === "simple" && !reason) reason = "no_ai_available";
   }
   const ttsDay = (await L.peek({ key: `tts:${user.uid}:${today}` })).n, ttsMonth = (await L.peek({ key: `tts:all:${month}` })).n;
-  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < ttsDayLimit(env, paid) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
+  const tts = !!env.AZURE_SPEECH_KEY && ttsDay < ttsDayLimit(env, paid, user) - 200 && ttsMonth < +(env.TTS_CHARS_PER_MONTH || 300000) - 400;
   const g = await mockAllowance(env, req, user, ltier);
   let can_start = true, why_not = "";
   if (g.blocked) { can_start = false; why_not = "account_blocked"; }
@@ -426,12 +455,12 @@ async function mockStatus(env, req, user, courseQ) {
   else if (g.mocks_left_today <= 0) { can_start = false; why_not = "daily_limit"; resets.push(nextMidnight()); }
   else if (g.ip_full) { can_start = false; why_not = "ip_daily_limit"; resets.push(nextMidnight()); }
   else if (!paid && (await L.peek({ key: "faim:" + today })).n >= freeAiMocksPerDay(env)) { can_start = false; why_not = "free_ai_full"; resets.push(nextMidnight()); }
-  const voice_chars_left = env.AZURE_SPEECH_KEY ? Math.max(0, Math.min(ttsDayLimit(env, paid) - ttsDay, +(env.TTS_CHARS_PER_MONTH || 300000) - ttsMonth)) : 0;
+  const voice_chars_left = env.AZURE_SPEECH_KEY ? Math.max(0, Math.min(ttsDayLimit(env, paid, user) - ttsDay, +(env.TTS_CHARS_PER_MONTH || 300000) - ttsMonth)) : 0;
   // Start reserves a whole mock's voice (ledger admitMock, media.js voiceReservation): voice_ready says whether that reservation would succeed.
   const voice_ready = voice_chars_left >= Math.min(+(env.VOICE_RESERVE_CHARS || 3500), ttsDayLimit(env, paid));
   return { ai, tts, voice_chars_left, voice_ready, resets_at: ai === "full" && can_start ? null : resets.sort()[0] || null, reason: ai === "full" ? "" : reason, tier,
     reports_left: Math.max(0, dailyLimit(env, "report", paid) - reports), turns_left: Math.max(0, dailyLimit(env, "turn", paid) - turns),
-    can_start, why_not, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
+    can_start, why_not, test_account: !!user._test, mocks_left_today: g.mocks_left_today, mocks_left_month: g.mocks_left_month, robot_check: g.robot_check, turnstile_site_key: g.turnstile_site_key };
 }
 
 /* ---------------- measured cost of each mock ----------------
@@ -468,7 +497,7 @@ async function apiHub(env, L) {
     g("examiner", "AI examiner", f.anthropic || f.workers_ai, "Live examiner turns and the final report, any of 13 AI providers with fallback.", ["POST /examiner/turn", "POST /examiner/report"],
       [["AI calls this month", sum((r) => r.tier !== "mock").calls], ["Errors", sum((r) => r.tier !== "mock").errors], ["Cost this month", "$" + (sum((r) => r.tier !== "mock").cost_micros / 1e6).toFixed(2)], ["Simple examiner days", await peek("simple:" + day) ? "today: yes" : "today: no"],
        ["Measured per finished mock (this month)", await (async () => { const n = await peek("mstat:n:" + month); return n ? "$" + ((await peek("mstat:usd:" + month)) / 1e6 / n).toFixed(3) + " AI, " + Math.round((await peek("mstat:chars:" + month)) / n).toLocaleString("en-GB") + " voice characters (" + n + " mocks)" : "no finished mocks yet"; })()]], ["ANTHROPIC_API_KEY or Cloudflare AI"]),
-    g("voice", "Examiner voice (Azure Speech)", !!env.AZURE_SPEECH_KEY, "British examiner voices, cached; device voice when over the cap.", ["POST /mock/tts"],
+    g("voice", "Examiner voice (Azure Speech)", !!env.AZURE_SPEECH_KEY, "British examiner voices (Ryan and Sonia), cached; never the device voice.", ["POST /mock/tts"],
       [["Characters this month", media.tts.used.toLocaleString("en-GB") + " / " + media.tts.cap.toLocaleString("en-GB") + " (" + media.tts.pct + "%)"]], ["AZURE_SPEECH_KEY"]),
     g("video", "Examiner video (Simli)", f.simli && (await L.getSetting({ k: "simli_enabled" })) === true, "Lip-synced examiner face. Off until payments start.", ["POST /mock/simli-session"],
       [["Sessions this month", media.simli.used + " / " + media.simli.cap]], ["SIMLI_API_KEY, SIMLI_FACE_M, SIMLI_FACE_F", "switch on in Setup"]),

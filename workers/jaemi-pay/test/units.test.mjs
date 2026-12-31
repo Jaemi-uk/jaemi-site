@@ -54,9 +54,9 @@ test("Gemma 4's chat-completion answers: content is used; empty content (all tok
   env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: '{"say":"Hello there."}' }, finish_reason: "stop" }], usage: { prompt_tokens: 100, completion_tokens: 10 } });
   assert.deepEqual(await runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 100, "low"), { say: "Hello there." });
   env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: "", reasoning_content: "thinking..." }, finish_reason: "length" }], usage: { prompt_tokens: 40, completion_tokens: 200 } });
-  await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => e.code === "ai_error");
+  await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => /^ai_(error|max_tokens)$/.test(e.code));
   env.AI.run = async () => ({ object: "chat.completion", choices: [{ message: { content: null, reasoning: "x" }, finish_reason: "length" }] });
-  await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => e.code === "ai_error");
+  await assert.rejects(runChain(env, G, { tier: "free", kind: "turn" }, "s", "u", SCHEMA, 200, "low"), (e) => /^ai_(error|max_tokens)$/.test(e.code));
 });
 
 test("the booking is a safe upper bound: the real Gemma prompts of the 26 Dec run fit inside it; Chinese counts high", () => {

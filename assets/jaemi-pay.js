@@ -31,8 +31,35 @@
   // Test only: ?places=gone (with the tester link) shows the "free places have gone" view; ?places=open goes back.
   try { const q = new URLSearchParams(location.search), pv = q.get("places"); if (pv === "gone" || pv === "open") { pv === "gone" ? sessionStorage.setItem("jpay_test_gone", "1") : sessionStorage.removeItem("jpay_test_gone"); q.delete("places"); history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } } catch (e) {}
   const testGone = () => { try { return sessionStorage.getItem("jpay_test_gone") === "1"; } catch (e) { return false; } };
-  const MOCK = { pass: null, until: 0 };
+  // The mock pass, also kept in this tab's sessionStorage (B1 thread, Jamie 19:59), so that after a reload a failed marking
+  // can be tried again. Same tab only; cleared by end() and cancel(); ignored once expired or if another account is signed in.
+  const MOCK = { pass: null, until: 0, uid: null }, MKEY = "jp_mock";
+  let startSeq = 0, startPend = null; // the Start still waiting for its answer (its id is reused by the next press)
+  const mockSave = () => { try { if (MOCK.pass) sessionStorage.setItem(MKEY, JSON.stringify(MOCK)); else sessionStorage.removeItem(MKEY); } catch (e) {} };
+  try { const m = JSON.parse(sessionStorage.getItem(MKEY) || "null"); if (m && m.pass && m.until > Date.now()) Object.assign(MOCK, m); else sessionStorage.removeItem(MKEY); } catch (e) {}
+  // A cancel the page couldn't get to the server (offline, token, closed tab) is kept per account in localStorage until the
+  // server has settled it, and sent again by mock.settle() on the next load, 'online' or a new tab (Jamie 27 Dec 02:57).
+  const CKEY = "jp_cancel";
+  // Per account, one record per pass, so a new mock never overwrites a cancel that hasn't been settled (Jamie 27 Dec 04:56).
+  const pendAll = () => { try { const a = JSON.parse(localStorage.getItem(CKEY) || "{}") || {}; for (const u of Object.keys(a)) if (a[u] && a[u].pass) a[u] = { [a[u].pass]: a[u] }; return a; } catch (e) { return {}; } };
+  const pendSet = (uid, pass, rec) => { try { const a = pendAll(), now = Date.now(); a[uid] = a[uid] || {}; if (rec) a[uid][pass] = rec; else delete a[uid][pass];
+    for (const u of Object.keys(a)) { for (const k of Object.keys(a[u] || {})) if (!a[u][k] || !a[u][k].pass || now - (a[u][k].at || 0) > 172800000) delete a[u][k]; if (!a[u] || !Object.keys(a[u]).length) delete a[u]; }
+    Object.keys(a).length ? localStorage.setItem(CKEY, JSON.stringify(a)) : localStorage.removeItem(CKEY); } catch (e) {} };
+  // The last cancel the server settled, per account (kept 2 days), so "nothing pending" can be checked against what happened.
+  const LKEY = "jp_cancel_last";
+  const lastGet = (uid) => { try { const l = (JSON.parse(localStorage.getItem(LKEY) || "{}") || {})[uid]; return l && Date.now() - l.at < 172800000 ? l : null; } catch (e) { return null; } };
+  const lastSet = (uid, v) => { try { const a = JSON.parse(localStorage.getItem(LKEY) || "{}") || {}; a[uid] = v; localStorage.setItem(LKEY, JSON.stringify(a)); } catch (e) {} };
+  const mockLive = () => { if (MOCK.pass && (Date.now() >= MOCK.until || (MOCK.uid && curUid && curUid !== MOCK.uid))) { MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); } return !!MOCK.pass; };
 
+  async function sendCancel(uid, rec) {
+    const t = await idToken().catch(() => null); if (!t) return { ok: false, pending: true };
+    const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": rec.pass }, body: JSON.stringify({ course: rec.course || "b1", ...(rec.why ? { reason: rec.why } : {}) }) }).catch(() => null);
+    if (!r) return { ok: false, pending: true };
+    const done = (j) => { pendSet(uid, rec.pass, null); lastSet(uid === "?" ? (curUid || "?") : uid, { pass: rec.pass, why: rec.why, refunded: !!j.refunded, settled: !!j.settled, at: Date.now() }); return { ...j, ok: true }; };
+    if (r.ok) return done(await r.json().catch(() => ({})));
+    if (r.status === 403 || r.status === 409) return done({ settled: true, refunded: false }); // already ended or settled
+    return { ok: false, pending: true };
+  }
   function auth() {
     if (!authP) authP = (async () => {
       const appM = await import(G + "firebase-app.js"), Au = await import(G + "firebase-auth.js");
@@ -63,12 +90,34 @@
     const h = { ...(opt.headers || {}) }; if (t) h.authorization = "Bearer " + t; if (opt.body) h["content-type"] = "application/json";
     if (tk && /^\/(offer|enrol|notify)/.test(path)) { h["x-jaemi-tester"] = tk; if (testGone()) h["x-jaemi-test-gone"] = "1"; }
     if (/^\/(enrol|notify)/.test(path)) { if (opt.body) opt.body = { ...opt.body, test: !!tk }; else path += (path.includes("?") ? "&" : "?") + "test=" + (tk ? 1 : 0); }
-    if (MOCK.pass && /^\/(examiner|mock\/(tts|simli|cancel))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
-    const r = await fetch(API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
-    if (opt.raw && r.ok) return r;
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(j.message || "Request failed"), { code: j.error || "error", status: r.status, mode: j.mode });
-    return j;
+    if (mockLive() && /^\/(examiner|mock\/(tts|simli|cancel))/.test(path)) h["x-jaemi-mock-pass"] = MOCK.pass;
+    // Every request has a time limit and can be cancelled (Jamie 29 Dec 14:59: a request that never settled hung a real mock
+    // for 7 minutes). opt.timeout (ms) overrides the default for the path; opt.signal (an AbortSignal) cancels it. Either way
+    // the promise rejects with code "timeout" or "aborted" (status 0), body reading included. Nothing is retried here: a
+    // checkout, place claim or "Email me" that timed out is not sent again (and the server never makes a second one).
+    const ac = new AbortController(), ms = +(opt.timeout || timeoutFor(path));
+    let why = "";
+    const timer = setTimeout(() => { why = "timeout"; ac.abort(); }, ms);
+    const onAbort = () => { why = why || "aborted"; ac.abort(); };
+    if (opt.signal) { if (opt.signal.aborted) onAbort(); else opt.signal.addEventListener("abort", onAbort, { once: true }); }
+    const stopped = () => Object.assign(new Error(why === "timeout" ? T("暫時連唔到，請再試一次。", "That took too long. Please try again.") : T("已取消。", "Cancelled.")), { code: why || "aborted", status: 0 });
+    try {
+      let r;
+      try { r = await fetch(API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, signal: ac.signal }); }
+      catch (e) { if (ac.signal.aborted) throw stopped(); throw e; }
+      if (opt.raw && r.ok) { try { const as = opt.as || "blob"; return await (as === "json" ? r.json() : as === "text" ? r.text() : r.blob()); } catch (e) { if (ac.signal.aborted) throw stopped(); throw e; } }
+      const j = await r.json().catch(() => { if (ac.signal.aborted) throw stopped(); return {}; });
+      if (!r.ok) throw Object.assign(new Error(j.message || "Request failed"), { code: j.error || "error", status: r.status, mode: j.mode });
+      return j;
+    } finally { clearTimeout(timer); if (opt.signal) opt.signal.removeEventListener("abort", onAbort); }
+  }
+  // Default time limits: an examiner turn must answer quickly (the page then uses its own fallback); a report may take longer.
+  function timeoutFor(path) {
+    if (/^\/examiner\/turn/.test(path)) return 15000;
+    if (/^\/examiner\/report/.test(path)) return 45000;
+    if (/^\/mock\/(tts|simli)/.test(path)) return 12000;
+    if (/^\/content\//.test(path)) return 60000;
+    return 30000;
   }
   const ZH = () => /^zh/i.test(document.documentElement.lang || "");
   const T = (zh, en) => (ZH() ? zh : en);
@@ -100,13 +149,13 @@
       location.href = r.url;
     },
     async content(course, file, as = "json") {
-      const r = await call("/content/" + encodeURIComponent(course) + "/" + file.split("/").map(encodeURIComponent).join("/"), { raw: true });
-      return as === "json" ? r.json() : as === "text" ? r.text() : r.blob();
+      return call("/content/" + encodeURIComponent(course) + "/" + file.split("/").map(encodeURIComponent).join("/"), { raw: true, as });
     },
-    // Any signed-in API call, e.g. JaemiPay.post('/examiner/turn', {...})
-    post(path, body) { return call(path, { method: "POST", body }); },
+    // Any signed-in API call, e.g. JaemiPay.post('/examiner/turn', {...}, { signal, timeout }). For examiner turns, send a
+    // turn_id (the same one on every retry of that turn): the server answers a repeat with the first answer, no second AI call.
+    post(path, body, o = {}) { return call(path, { method: "POST", body, signal: o.signal, timeout: o.timeout }); },
     // Signed-in POST that returns a Blob (e.g. examiner audio from /mock/tts).
-    async postBlob(path, body) { return (await call(path, { method: "POST", body, raw: true })).blob(); },
+    postBlob(path, body, o = {}) { return call(path, { method: "POST", body, raw: true, as: "blob", signal: o.signal, timeout: o.timeout }); },
     async signedIn() { return !!(await idToken()); },
     signInURL,
     offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true, ifSignedIn: true }); },
@@ -122,30 +171,65 @@
     orders(box) { return ordersInto(box); }, // account area only: "Orders and payments" (never in the buying path)
     mock: {
       status(course = "b1") { return call("/mock/status?course=" + encodeURIComponent(course)); },
-      async start(course = "b1") {
-        const st = await call("/mock/status?course=" + encodeURIComponent(course));
+      // Start. o = { signal, timeout } (default 20 s). Pressing Start again after a Start that got no answer (timeout,
+      // cancelled, offline) REUSES that start's id, so the server answers with the same mock and counts nothing more:
+      // a late first answer can never swap, orphan or count a second mock (Jamie 29 Dec 19:05). A late answer that
+      // still differs from the mock running in this page never touches it: that mock is cancelled (given back) and the
+      // answer is { ok: false, superseded: true }. The server also gives back, after 20 quiet minutes, a mock whose
+      // Start answer never reached the page.
+      async start(course = "b1", o = {}) {
+        const seq = ++startSeq;
+        const st = await call("/mock/status?course=" + encodeURIComponent(course), { signal: o.signal, timeout: o.timeout || 20000 });
         const turnstile = st.robot_check && st.turnstile_site_key ? await robotCheck(st.turnstile_site_key) : undefined;
-        // One start id per press: if the answer is lost and we ask again, the server gives the same mock and counts
-        // nothing more (Jamie 26 Dec 14:59). Retried once, only when no answer came back at all.
-        const start_id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "");
-        const go = () => call("/mock/start", { method: "POST", body: { course, turnstile, start_id } });
-        const r = await go().catch((e) => (e && e.status ? Promise.reject(e) : go()));
-        MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0;
+        if (!startPend || startPend.course !== course || Date.now() - startPend.at > 540000) startPend = { id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, ""), course, at: Date.now() };
+        const pend = startPend, start_id = pend.id;
+        const go = () => call("/mock/start", { method: "POST", body: { course, turnstile, start_id }, signal: o.signal, timeout: o.timeout || 20000 });
+        // Retried once, only when no answer came back at all (never after a time limit or a cancel: the next press reuses the id).
+        let r;
+        try { r = await go().catch((e) => (e && (e.status || e.code === "timeout" || e.code === "aborted") ? Promise.reject(e) : go())); }
+        catch (e) { if (e && e.status && startPend === pend) startPend = null; throw e; } // a real answer (e.g. today's mock used): a new press is a new start
+        if (startPend === pend) startPend = null;
+        const uid = ((await auth()).currentUser || {}).uid || null;
+        if (mockLive() && MOCK.pass !== r.mock_pass) { // an older start answering after another mock began here
+          sendCancel(uid || "?", { pass: r.mock_pass, why: "service", course, at: Date.now() }).catch(() => {});
+          return { ok: false, superseded: true };
+        }
+        if (seq !== startSeq && mockLive()) return { ok: true, expires_at: new Date(MOCK.until).toISOString(), again: true };
+        MOCK.pass = r.mock_pass; MOCK.until = Date.parse(r.expires_at) || 0; MOCK.uid = uid; mockSave();
         return { ok: true, expires_at: r.expires_at, mocks_left_today: r.mocks_left_today, mocks_left_month: r.mocks_left_month };
       },
-      active() { return !!MOCK.pass && Date.now() < MOCK.until; },
-      async tts(text, voice = "m", rate = "0") { return (await call("/mock/tts", { method: "POST", body: { text, voice, rate }, raw: true })).blob(); },
-      end() { MOCK.pass = null; MOCK.until = 0; },
+      active() { return mockLive(); },
+      tts(text, voice = "m", rate = "0", o = {}) { return call("/mock/tts", { method: "POST", body: { text, voice, rate }, raw: true, as: "blob", signal: o.signal, timeout: o.timeout }); },
+      end() { MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); },
       // Leaving a mock before any report: closes the pass; with 3 turns or fewer the mock is given back. keepalive so it survives the page closing.
       // why "service": the page stopped the mock because our service failed; the server gives it back whatever the turn
-      // count, but only if it recorded that failure itself. The answer says refunded true/false.
+      // count, but only if it recorded that failure itself. why "reload": the page is being reloaded or closed mid-mock;
+      // given back once per learner per UK day if no report yet. The answer says refunded true/false.
+      // Kept until the server settles it: on a network or sign-in failure the answer is { ok: false, pending: true } and
+      // mock.settle() sends it again later. A repeat never counts twice (the server answers settled: true).
       async cancel(course = "b1", why) {
-        if (!MOCK.pass) return { ok: false };
-        const pass = MOCK.pass; MOCK.pass = null; MOCK.until = 0;
-        const t = await idToken().catch(() => null); if (!t) return { ok: false };
-        const r = await fetch(API + "/mock/cancel", { method: "POST", keepalive: true, headers: { authorization: "Bearer " + t, "content-type": "application/json", "x-jaemi-mock-pass": pass }, body: JSON.stringify({ course, ...(why === "service" ? { reason: "service" } : {}) }) }).catch(() => null);
-        return r && r.ok ? r.json().catch(() => ({ ok: true })) : { ok: false };
+        if (!mockLive()) return this.settle();
+        const uid = MOCK.uid || curUid || "?", rec = this.stage(course, why);
+        return sendCancel(uid, rec);
       },
+      // Saves the cancel for the live pass with its reason, with no network call (offline), and ends the pass in this page.
+      stage(course = "b1", why) {
+        if (!mockLive()) return null;
+        const uid = MOCK.uid || curUid || "?", rec = { pass: MOCK.pass, why: why === "service" || why === "reload" ? why : "", course, at: Date.now() };
+        pendSet(uid, rec.pass, rec); MOCK.pass = null; MOCK.until = 0; MOCK.uid = null; mockSave(); // no more examiner calls with it
+        return rec;
+      },
+      // Sends every saved cancel of the signed-in account. Nothing saved: { ok: true, none: true, active, last } where active
+      // says a mock pass is still live (so nothing has been settled) and last is the last cancel the server settled.
+      async settle() {
+        await auth().catch(() => null);
+        const a = pendAll(), uids = [curUid, "?"].filter((u) => u && a[u] && Object.keys(a[u]).length);
+        if (!uids.length) return { ok: true, none: true, active: mockLive(), last: lastGet(curUid || "?") };
+        let out = null;
+        for (const u of uids) for (const rec of Object.values(a[u]).filter((x) => x && x.pass)) { const r = await sendCancel(u, rec); if (!r.ok) return r; out = r; }
+        return out;
+      },
+      pending() { const a = pendAll(); return !!((curUid && a[curUid]) || a["?"]); },
     },
   };
 

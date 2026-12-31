@@ -45,6 +45,9 @@ CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp
 CREATE TABLE IF NOT EXISTS mock_admit (id TEXT PRIMARY KEY, pass TEXT NOT NULL, out TEXT NOT NULL, exp TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS mock_pin (mk TEXT PRIMARY KEY, spec TEXT NOT NULL, exp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS req_once (k TEXT PRIMARY KEY, state TEXT NOT NULL, out TEXT, t INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mock_open (mk TEXT PRIMARY KEY, uid TEXT NOT NULL, pass_key TEXT, t INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mock_fail (mk TEXT PRIMARY KEY, uid TEXT NOT NULL, pass_key TEXT, t INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS rate_hits_k ON rate_hits (k, t);
 CREATE TABLE IF NOT EXISTS ai_calls (day TEXT, tier TEXT, kind TEXT, provider TEXT, model TEXT, ok INTEGER, calls INTEGER, tok_in INTEGER, tok_out INTEGER, cost_micros INTEGER, ms INTEGER,
   PRIMARY KEY(day, tier, kind, provider, model, ok));
@@ -528,6 +531,15 @@ export class Ledger {
     if (v && (this.peek({ key: v.dayKey }).n + v.chars > v.dayLimit || this.peek({ key: v.monKey }).n + v.chars > v.monLimit)) return no("voice");
     // The whole mock's free-AI units (Jaemi 26 Dec 15:46: a started mock must never stop because the free allowance ran
     // out). New mocks may book only up to the pool minus a finish buffer; a mock already running may use that buffer.
+    // Voice capacity (B1 thread, Jaemi 26 Dec 15:46): a spoken mock starts only when the examiner voice can keep up with
+    // every mock already running (rows mockrun|<mk> in rate_hits, removed when the mock ends; a mock left open drops out
+    // after window_ms). Otherwise the page shows a friendly wait before Start, with when to try again.
+    const vr = v && a.vrun && a.vrun.limit > 0 ? a.vrun : null, vnow = vr ? (a.vrun.now_ms == null ? Date.now() : a.vrun.now_ms) : 0;
+    if (vr) {
+      this.sql.exec("DELETE FROM rate_hits WHERE k LIKE 'mockrun|%' AND t <= ?", vnow - vr.window_ms);
+      const run = this.sql.exec("SELECT t FROM rate_hits WHERE k LIKE 'mockrun|%' ORDER BY t").toArray();
+      if (run.length >= vr.limit) { const frees = run[run.length - vr.limit].t + (vr.est_ms || 720000); return { ok: false, why: "voice_busy", wait_s: Math.max(30, Math.min(900, Math.ceil((frees - vnow) / 1000))), running: run.length }; }
+    }
     const u = a.units && a.units.amount > 0 ? a.units : null, ku = u ? `waiu:mock:${u.day}` : null, ka = u ? `waiu:all:${u.day}` : null;
     if (u && (this.peek({ key: ku }).n + u.amount > u.poolLimit - (u.buffer || 0) || this.peek({ key: ka }).n + u.amount > u.dayLimit)) return no("free_ai");
     const big = 1e12, ttl = a.ttl_s, mk = a.mk;
@@ -544,12 +556,20 @@ export class Ledger {
     }
     this.take({ key: a.kMon, limit: big, ttl_s: 40 * 86400 });
     this.take({ key: a.kDay, limit: big, ttl_s: 172800 });
-    if (a.kIp) { this.take({ key: a.kIp, limit: big, ttl_s: 172800 }); this.take({ key: "msip:" + mk + "|" + a.kIp, limit: 1, ttl_s: ttl }); }
+    // What a give-back needs (ms, msip) and who owns the pass (pown) are kept 2 days, longer than the pass itself, so a
+    // cancel the page saved and retries later, or the 5-minute recovery, still works after the pass expired (Jamie 27 Dec 02:57).
+    const keep = Math.max(ttl, 172800);
+    if (a.kIp) { this.take({ key: a.kIp, limit: big, ttl_s: 172800 }); this.take({ key: "msip:" + mk + "|" + a.kIp, limit: 1, ttl_s: keep }); }
     this.take({ key: a.passKey, limit: 1, ttl_s: ttl });
-    this.take({ key: "ms:" + mk, amount: (Date.parse(a.d + "T00:00:00Z") / 86400000) * 10 + (a.kIp ? 1 : 0), limit: big, ttl_s: ttl });
+    this.take({ key: "pown:" + a.passKey, limit: 1, ttl_s: keep });
+    this.take({ key: "ms:" + mk, amount: (Date.parse(a.d + "T00:00:00Z") / 86400000) * 10 + (a.kIp ? 1 : 0), limit: big, ttl_s: keep });
     this.take({ key: "mst:" + mk, amount: a.now_s, limit: big, ttl_s: ttl });
+    if (vr) this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", "mockrun|" + mk, vnow);
     const out = { ok: true, voice: v ? v.chars : 0 };
     if (idk) this.run("INSERT INTO mock_admit (id, pass, out, exp) VALUES (?,?,?,?)", idk, a.pass, JSON.stringify(out), iso(this.now() + 600000));
+    // Every new mock is watched until it has more than a few turns or a report (Jamie 29 Dec 19:05): one whose Start
+    // answer never reached the page, or that was left at once without a cancel, is given back like a cancel would.
+    this.run("INSERT OR REPLACE INTO mock_open (mk, uid, pass_key, t) VALUES (?,?,?,?)", mk, a.uid, a.passKey, Date.now());
     return { ...out, pass: a.pass };
   }
   /* A mock's free-AI units, in ONE step each. drawUnits books a call from the mock's own reservation first, then (only
@@ -627,6 +647,10 @@ export class Ledger {
   }
   // Rolling window (B1 thread, Jamie 26 Dec 16:00): a slot only if fewer than `limit` were taken in the last window_ms;
   // otherwise wait_ms says when the oldest one leaves the window. One step, so two callers never take the same slot.
+  mocksRunning(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms;
+    return { n: this.sql.exec("SELECT COUNT(*) n FROM rate_hits WHERE k LIKE 'mockrun|%' AND t > ?", now - Math.max(1, a.window_ms | 0)).toArray()[0].n };
+  }
   rateTake(a) {
     const now = a.now_ms == null ? Date.now() : a.now_ms, win = Math.max(1, a.window_ms | 0), lim = Math.max(1, a.limit | 0);
     this.sql.exec("DELETE FROM rate_hits WHERE k = ? AND t <= ?", a.key, now - win);
@@ -635,7 +659,93 @@ export class Ledger {
     this.sql.exec("INSERT INTO rate_hits (k, t) VALUES (?, ?)", a.key, now);
     return { ok: true, used: rows.length + 1 };
   }
+  // A running spoken mock says it is still alive on every request it makes (Jaemi Pay review of PR 213): its place is
+  // kept while it is in use, and a mock that has gone quiet for the window drops out by itself.
+  touchRun(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms;
+    this.sql.exec("UPDATE rate_hits SET t = ? WHERE k = ?", now, "mockrun|" + a.mk);
+    this.sql.exec("UPDATE mock_fail SET t = ? WHERE mk = ?", now, a.mk); // still in use after a failure: not abandoned
+    this.sql.exec("UPDATE mock_open SET t = ? WHERE mk = ?", now, a.mk);
+    return { ok: true };
+  }
+  // One examiner turn per turn id, one report per mock (Jamie 29 Dec 14:59): a retry or a late duplicate never runs the
+  // AI (or settles the mock) a second time. onceBegin -> "new" (go ahead), "busy" (the first is still running) or "done"
+  // with its stored answer. A "busy" row older than stale_ms is taken over (the first Worker died); a failed run is dropped.
+  onceBegin(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms;
+    this.run("DELETE FROM req_once WHERE t < ?", now - 86400000);
+    const r = this.one("SELECT state, out, t FROM req_once WHERE k = ?", a.k);
+    if (r && r.state === "done") return { state: "done", out: JSON.parse(r.out) };
+    if (r && now - r.t < (a.stale_ms || 90000)) return { state: "busy" };
+    this.run("INSERT OR REPLACE INTO req_once (k, state, out, t) VALUES (?, 'busy', NULL, ?)", a.k, now);
+    return { state: "new" };
+  }
+  onceEnd(a) { this.run("UPDATE req_once SET state = 'done', out = ?, t = ? WHERE k = ?", JSON.stringify(a.out), Date.now(), a.k); return true; }
+  onceDrop(a) { this.run("DELETE FROM req_once WHERE k = ? AND state = 'busy'", a.k); return true; }
+  // A mock our service failed (an examiner or report call, mfx:) and that never got a report, then left without a
+  // cancel (tab closed): given back by the learner's next mock status or start, once it has been quiet for quiet_ms
+  // (B1 thread 26 Dec 20:38). Its pass ends, its units and voice go back. refundMock gives back only once.
+  noteMockFail(a) {
+    // A late failure (e.g. a voice request still in flight) after the mock was settled by a cancel or a report changes nothing.
+    if (this.peek({ key: "mcx:" + a.mk }).n || this.peek({ key: "mr:" + a.mk }).n) return false;
+    this.run("INSERT OR REPLACE INTO mock_fail (mk, uid, pass_key, t) VALUES (?,?,?,?)", a.mk, a.uid, a.passKey || null, a.now_ms == null ? Date.now() : a.now_ms); return true; }
+  // The whole cancel in ONE ledger step (Jamie 27 Dec 04:56): marking it settled, ending the pass, releasing voice and
+  // units, and any give-back happen together or not at all, so an interrupted Worker can't leave it "settled" half-done.
+  // A repeat answers first: false and changes nothing.
+  cancelSettle(a) {
+    const mk = String(a.mk || "");
+    if (!mk || this.peek({ key: "mcx:" + mk }).n) return { first: false };
+    const st = this.peek({ key: "ms:" + mk }).n, turns = this.peek({ key: "mt:" + mk }).n, reported = this.peek({ key: "mr:" + mk }).n;
+    const service = a.why === "service" && (this.peek({ key: "mfx:" + mk }).n > 0 || this.peek({ key: "mvx:" + mk }).n > 0);
+    this.take({ key: "mcx:" + mk, limit: 1, ttl_s: 172800 });
+    this.run("DELETE FROM mock_fail WHERE mk = ?", mk);
+    if (a.passKey) this.give({ key: a.passKey });
+    this.releaseVoice({ mk, uid: a.uid });
+    this.releaseUnits({ mk });
+    let reload = false, serv = false;
+    if (st && !reported && turns > a.maxTurns && !service && (a.why === "reload" || a.why === "service")) {
+      reload = this.take({ key: `mreload:${a.uid}:${a.ukDay}`, limit: 1, ttl_s: 2 * 86400 }).ok;
+      if (!reload && a.why === "service") serv = reload = this.take({ key: `mserv:${a.uid}:${String(a.ukDay).slice(0, 7)}`, limit: 1, ttl_s: 40 * 86400 }).ok;
+    }
+    const refunded = !!(st && !reported && (turns <= a.maxTurns || service || reload) && this.refundMock({ mk, uid: a.uid }).ok);
+    return { first: true, refunded, turns, reported: !!reported, service, reload, serv };
+  }
+  // A cancel settles the mock once: true the first time, false after (the page may retry a saved cancel).
+  settleCancel(a) {
+    const mk = String(a.mk || "");
+    if (!this.take({ key: "mcx:" + mk, limit: 1, ttl_s: 172800 }).ok) return { first: false };
+    this.run("DELETE FROM mock_fail WHERE mk = ?", mk);
+    return { first: true };
+  }
+  settleFailedMocks(a) {
+    const now = a.now_ms == null ? Date.now() : a.now_ms, out = [];
+    for (const r of this.sql.exec("SELECT mk, pass_key, t FROM mock_fail WHERE uid = ?", a.uid).toArray()) {
+      if (this.peek({ key: "mr:" + r.mk }).n || this.peek({ key: "mcx:" + r.mk }).n) { this.run("DELETE FROM mock_fail WHERE mk = ?", r.mk); continue; } // reported or cancelled: settled
+      if (now - r.t < (a.quiet_ms || 300000)) continue; // may still be running
+      const done = this.refundMock({ mk: r.mk, uid: a.uid }).ok;
+      if (r.pass_key) this.give({ key: r.pass_key });
+      this.releaseUnits({ mk: r.mk }); this.releaseVoice({ mk: r.mk, uid: a.uid });
+      this.run("DELETE FROM mock_fail WHERE mk = ?", r.mk);
+      if (done) out.push(r.mk);
+    }
+    // Mocks left with 3 turns or fewer (or never reached the page) and no report or cancel: given back once quiet; a mock
+    // that went further is a real attempt and stays counted (its row is just dropped).
+    for (const r of this.sql.exec("SELECT mk, pass_key, t FROM mock_open WHERE uid = ?", a.uid).toArray()) {
+      const turns = this.peek({ key: "mt:" + r.mk }).n;
+      const settled = this.peek({ key: "mr:" + r.mk }).n || this.peek({ key: "mcx:" + r.mk }).n;
+      if (settled || turns > (a.max_turns ?? 3)) { this.run("DELETE FROM mock_open WHERE mk = ?", r.mk); continue; }
+      if (now - r.t < (a.open_quiet_ms || 1200000)) continue; // 20 quiet minutes: well past any real start
+      this.take({ key: "mcx:" + r.mk, limit: 1, ttl_s: 172800 }); // settled now: a later cancel answers "settled"
+      const done = this.refundMock({ mk: r.mk, uid: a.uid }).ok;
+      if (r.pass_key) this.give({ key: r.pass_key });
+      this.releaseUnits({ mk: r.mk }); this.releaseVoice({ mk: r.mk, uid: a.uid });
+      this.run("DELETE FROM mock_open WHERE mk = ?", r.mk);
+      if (done) out.push(r.mk);
+    }
+    return { given_back: out.length };
+  }
   releaseVoice(a) {
+    this.sql.exec("DELETE FROM rate_hits WHERE k = ?", "mockrun|" + a.mk); // the mock no longer needs live voice
     this.take({ key: "vend:" + a.mk, limit: 1, ttl_s: 86400 });
     const left = this.peek({ key: "vres:" + a.mk }).n, dn = this.peek({ key: "vresd:" + a.mk }).n;
     if (!(left > 0 && dn)) return { left: 0 };

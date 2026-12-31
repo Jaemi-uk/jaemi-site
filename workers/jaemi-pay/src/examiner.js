@@ -1,6 +1,7 @@
 import { checkReport } from "./reportcheck.js";
 import { injected, INJECT_NOTE } from "./inject.js";
-import { OPEN, FOLLOW, CLOSE, LINE_MENU, composeSay } from "./lines.js";
+import { OPEN, FOLLOW, CLOSE, LINE_MENU, composeSay, lastQuestion } from "./lines.js";
+import { codeReport, evidence, mayMishear } from "./codereport.js";
 // AI examiner for the B1 (Trinity GESE Grade 5) speaking mock.
 // POST /v1/examiner/turn   -> what the examiner says next, reacting to what the learner actually said
 // POST /v1/examiner/report -> A–D per phase with reasons, quotes, corrections and fixes (in the learner's language + English)
@@ -112,7 +113,7 @@ Task fulfilment comes first. Judge every candidate answer first on whether it re
 - Violence in a real answer is fine (a crime film they liked, a news story, history, a sport): judge that answer normally.
 
 Rules:
-- The transcript comes from speech recognition: ignore spelling, capitals and punctuation, and allow small recognition errors.
+- The transcript comes from speech recognition, which often mishears words: ignore spelling, capitals and punctuation. Never correct or mark down a single odd word, a missing small word or an ending (-s, -ed) that could be a mishearing, or anything in an answer marked (unclear audio). Correct a grammar point only when the same kind of mistake shows in two or more answers, or the whole sentence structure is clearly wrong in a way no mishearing explains.
 - Nonsense, random words, swearing or rudeness are not communication and cannot score above D for that phase. Not asking the examiner any question in a phase stops that phase from getting A or B. Grade 5 needs ONE relevant question from the candidate in each phase: never tell the learner to ask two or more.
 - Be honest and specific. Quote the learner's own words (short quotes) and give the corrected English.
 - Assess ONLY the question-and-answer pairs listed under "Questions actually asked". Quote questions word for word from that list. Never mention, mark or invent a question that is not on it, and never judge an answer against a different question from the one it answered.
@@ -167,7 +168,7 @@ export async function examinerTurn(env, user, b, paid) {
   if (injected(last)) return composeSay({ open: "o21", own: "", line: "last", action: "redirect", relevance: "off_topic", concern: false, issue: "instructions instead of an answer", asked_examiner: false, injected: true }, b, hist);
   const lines = [
     `Phase: ${b.phase === 2 ? "Conversation" : "Topic"}. Exam style: ${b.style === "fast" ? "real pressure (harder wording)" : b.style === "fu" ? "lots of follow-up questions" : "standard"}.`,
-    b.phase === 2 ? `Conversation subjects for this exam: ${(b.subjects || []).slice(0, 2).join(" and ")}. Current subject: ${b.subject || ""}.` : `Candidate's topic: "${clip(b.topic, 120)}". Points on the Topic Form: ${(b.points || []).slice(0, 5).map((p) => `"${clip(p, 80)}"`).join(", ")}.`,
+    b.phase === 2 ? `Conversation subjects for this exam: ${(b.subjects || []).slice(0, 2).join(" and ")}. Current subject: ${b.subject || ""}.` : `Candidate's topic: "${clip(b.topic, 120)}". Points on the Topic Form: ${(b.points || []).slice(0, 5).map((p) => `"${clip(p, 80)}"`).join(", ")}. Ask about what these points are about, as a real examiner does ("What's the hardest part?"); never mention the form and never quote a point back word for word.`,
     `Seconds used in this phase: ${Math.round(+b.secs || 0)} of 300.${+b.secs > 250 ? " Time is nearly up." : ""}`,
     `Warnings already given for rude language: ${+b.warnings || 0}.`,
     `Your planned next question (line "planned" asks it word for word): ${b.next ? `"${clip(b.next, 200)}"` : "none left in this phase: close the phase."}`,
@@ -188,7 +189,11 @@ export async function examinerTurn(env, user, b, paid) {
   if (theyAsked) lines.push("", `THE CANDIDATE JUST ASKED YOU A QUESTION: "${clip(last, 200)}". Start "own" with a short, direct answer to it (at most 12 words, an ordinary personal answer), then ask ONE simple question. Action "answered_question".`);
   const cfg = (await aiConfig(env))[paid ? "paid" : "free"].turn;
   const SYS = paid ? TURN_SYSTEM : TURN_SYSTEM_LITE, SCH = paid ? TURN_SCHEMA : TURN_SCHEMA_LITE;
-  let out = await aiChain(env, cfg, paid, "turn", b._mk || null, SYS, lines.join("\n"), SCH, paid ? 600 : 200, "low");
+  let out = cleanTurn(await aiChain(env, cfg, paid, "turn", b._mk || null, SYS, lines.join("\n"), SCH, paid ? 600 : 300, "low"));
+  // A reply in the wrong shape (the free AI's "object" mode doesn't enforce the schema) is never spoken as it is.
+  if (!out) out = safeTurn({}, b, hist, theyAsked, last);
+  // The learner asked something: the persona answers it in composeSay (Jamie 26 Dec 19:59), whatever action the model chose.
+  if (theyAsked && !/^(repeat|end_phase|end_exam)$/.test(out.action)) out = { ...out, action: "answered_question" };
   // Checked in code, not only by instruction: an ignored question, or a question already asked in other words, gets ONE retry.
   // The FINAL composed line is checked (Jamie 09:05: "own" + planned line could make two questions).
   out = fixRepeated(out, b, hist, last);
@@ -200,6 +205,21 @@ export async function examinerTurn(env, user, b, paid) {
     out = again && !turnProblem(again, b, hist, theyAsked, last) ? again : safeTurn(again || out, b, hist, theyAsked, last);
   }
   return composeSay(out, b, hist);
+}
+
+// The model's turn, checked in code (Jamie 26 Dec 19:01): the right types and known values, and no cut-off or leaked text
+// in what the examiner says. A cut-off "own" keeps only its complete sentences. Anything else unusable -> null (safe fallback).
+const ACTIONS = new Set(["follow_up", "next_question", "redirect", "repeat", "warn", "answered_question", "end_phase", "end_exam"]);
+const LEAK = /[{}\[\]<>"]|\bnote\b\s*:|here is|json|\bown\b\s*:|\baction\b\s*:/i;
+export function cleanTurn(out) {
+  if (!out || typeof out !== "object" || Array.isArray(out)) return null;
+  if (typeof out.action !== "string" || !ACTIONS.has(out.action)) return null;
+  for (const k of ["own", "line", "open", "relevance"]) if (out[k] != null && typeof out[k] !== "string") return null;
+  if (out.line != null && !/^(planned|last|none|c3|[foc]\d{1,2})$/.test(out.line)) return null;
+  let own = String(out.own || "").replace(/\s+/g, " ").trim();
+  if (LEAK.test(own)) own = "";
+  if (own && !/[.!?]$/.test(own)) { const m = own.match(/^.*[.!?](?=\s|$)/); own = m ? m[0].trim() : ""; }
+  return { ...out, own };
 }
 
 // "repeated" is checked in code (test 2, 26 Dec: both models called a plain first answer "repeated"): it stands only when
@@ -242,26 +262,17 @@ export function safeTurn(out, b, hist, theyAsked, last) {
   const own = String(out.own || "");
   const reaction = own.split(/(?<=[.!])\s+/).filter((x) => !/\?/.test(x)).join(" ").trim();
   const asked = askedList(hist);
-  let ownNew = theyAsked ? (answersQuestion(reaction, last) ? reaction : quickAnswer(last)) : reaction;
+  const sure = theyAsked ? personaSure(last, b.ex, lastQuestion(hist, "")) : null;
+  let ownNew = theyAsked ? (sure || (answersQuestion(reaction, last) ? reaction : NOT_SURE)) : reaction;
   // Keep the draft's own question only if it is the one problem-free question.
   const q = (own.match(/[^.?!]*\?/g) || []).map((x) => x.trim());
   const planOk = b.next && !repeatOf(String(b.next), asked);
   if (q.length && !repeatOf(q[0], asked) && !planOk) return { ...out, own: (ownNew + " " + q[0]).trim(), line: "none", action: theyAsked ? "answered_question" : out.action };
   return { ...out, own: ownNew, line: planOk ? "planned" : "f32", action: theyAsked ? "answered_question" : out.action };
 }
-// A short, neutral examiner answer, by the kind of question (only used when the AI failed twice).
-export function quickAnswer(t) {
-  const s = String(t || "").toLowerCase();
-  const m = s.match(/\b(do|did|are|have|can|would|is|were) you\b/);
-  if (m && !/\b(what|where|which|who|how|why|when)\b/.test(s.slice(0, s.indexOf(m[0])))) return { do: "Yes, I do, actually.", did: "Yes, I did.", are: "Yes, I am.", have: "Yes, I have.", can: "Yes, I can.", would: "Yes, I think I would.", is: "Yes, I think so.", were: "Yes, I was." }[m[1]];
-  if (/\b(and you|what about you|how about you)\b/.test(s)) return "I'm much the same, actually.";
-  return "Good question. For me, it really depends.";
-}
-// Does the non-question part of "own" answer the learner? It needs a personal answer word ("I", "my", "yes", "no"...).
-export function answersQuestion(own, last) {
-  const plain = String(own || "").split(/(?<=[.!?])\s+/).filter((x) => !/\?/.test(x)).join(" ");
-  return /\b(i|i'm|i've|i'd|i'll|my|me|mine|yes|yeah|no|not really|personally|for me|we|our)\b/i.test(plain);
-}
+export { quickAnswer, answersQuestion } from "./lines.js";
+import { quickAnswer, answersQuestion } from "./lines.js";
+import { personaSure, NOT_SURE } from "./persona.js";
 
 // A question from the learner (speech recognition often drops the "?").
 export function learnerAsked(t) {
@@ -289,10 +300,12 @@ export function repeatOf(q, asked) {
 export function turnProblem(out, b, hist, theyAsked, last) {
   if (!out || typeof out !== "object") return "";
   if (out.action === "end_phase" || out.action === "end_exam") return "";
-  if (theyAsked && out.action !== "repeat" && !answersQuestion(out.own, last)) return "you did not answer the candidate's question. Start \"own\" with a short personal answer to it (\"Yes, I do. I like ...\").";
+  // An unanswered learner question is no longer a reason for a second draft: composeSay gives the persona's answer.
   if (out.action === "repeat" || out.action === "redirect" || out.line === "last") return "";
   // The line the learner will actually hear.
   const say = String((composeSay(out, b, hist) || {}).say || ""), qs = say.match(/[^.?!]*\?/g) || [];
+  // A real examiner asks about the content, never about the Topic Form (Jaemi 30 Dec 19:22: "Why did you put … on your form?").
+  if (/\b(your|the|topic) form\b|\bon (your|the) form\b|\byou(?:'ve)? (?:written|wrote|put)\b/i.test(String(out.own || ""))) return "you mentioned the Topic Form or what the candidate wrote. Ask about the content itself, e.g. \"What's the hardest part?\", never about the form.";
   if (qs.length > 1) return "your turn has two questions. Ask only ONE short question (in \"own\" OR line \"planned\", not both).";
   const q = qs.length ? qs[0].trim() : out.line === "planned" ? String(b.next || "") : "";
   const prev = q ? repeatOf(q, askedList(hist)) : "";
@@ -308,6 +321,9 @@ export function sameEnglish(a, b) {
   return x === y || y.includes(x) && y.length - x.length <= 1;
 }
 export async function examinerReport(env, user, b, paid) {
+  // Free learners and free places (26 Dec, after free-AI test 4: no free-AI report was fit for a learner): the report is
+  // built by our own code from what it can prove, with no AI call. It costs nothing and can't invent facts or fail.
+  if (!paid) return codeReport(b);
   const hist = cleanHistory(b.history, 120).map((h) => h.r === "c" && injected(h.t) ? { ...h, t: INJECT_NOTE, inj: true } : h);
   const lines = [
     `Learner's language for all explanations: ${langName(b.lang)}.`,
@@ -317,20 +333,25 @@ export async function examinerReport(env, user, b, paid) {
     b.typed ? "The candidate TYPED the answers (test mode), so you have NOT heard them speak. Never comment on speaking, pronunciation, accent, fluency, hesitation, pauses or speaking clearly, and never use the P flag; say \"your answers\" or \"your written answers\", never \"you spoke\"." : "",
     b.complete === false ? `This mock is INCOMPLETE (${clip(b.incomplete_why || "not all parts covered", 160)}): practice feedback only.` : "",
     ...(Array.isArray(b.pairs) && b.pairs.length ? ["", "Questions actually asked (id | phase | examiner's question as shown | candidate's answer):",
-      ...b.pairs.slice(0, 40).map((x) => `${clip(x.id, 12)} | ${+x.part === 2 ? 2 : 1} | ${clip(x.q, 200)} | ${injected(String(x.a || "")) ? INJECT_NOTE : clip(x.a, 400)}`)] : []),
+      ...b.pairs.slice(0, 40).map((x) => `${clip(x.id, 12)} | ${+x.part === 2 ? 2 : 1} | ${clip(x.q, 200)} | ${injected(String(x.a || "")) ? INJECT_NOTE : clip(x.a, 400)}${!(+x.conf >= 0.7) ? " (unclear audio)" : ""}`)] : []),
     "", "Transcript (E = examiner, C = candidate; [1] = Topic phase, [2] = Conversation phase):",
     ...hist.map((h) => `[${h.p === 2 ? 2 : 1}] ${h.r === "e" ? "E" : "C"}: ${h.t}`),
   ];
+  // Complete or not is decided here in code, never by the model (Jamie 26 Dec 16:25 A): the page's own check, an early end,
+  // or fewer than 2 answers in either phase = incomplete, practice feedback only, no award.
+  const cN = (ph) => hist.filter((h) => h.r === "c" && h.p === ph).length;
+  const incomplete = !evidence(b).complete;
+  const ctx = { incomplete, hist };
   const cfgR = (await aiConfig(env))[paid ? "paid" : "free"].report;
   let r = await aiChain(env, cfgR, paid, "report", b._mk || null, REPORT_SYSTEM, lines.join("\n"), REPORT_SCHEMA, 4000, "medium");
   // A report is checked before anything is shown (Jamie 26 Dec 15:58/16:00): wrong language in the learner's fields, notes the
   // model wrote to itself, model-answer lead-ins or raw data mean it is NOT trimmed and shown: it gets ONE new draft, and if
   // that is still wrong the report counts as our service failure (the mock is given back, the learner sees the fixed wording).
-  let bad = reportProblem(r, b.lang);
+  let bad = reportProblem(r, b.lang, ctx);
   if (bad) {
     let again = null;
     try { again = await aiChain(env, cfgR, paid, "report", b._mk || null, REPORT_SYSTEM, lines.concat(["", "YOUR LAST DRAFT WAS NOT USABLE: " + bad + " Write every field again, cleanly."]).join("\n"), REPORT_SCHEMA, 4000, "medium"); } catch (e) { again = null; }
-    bad = again ? reportProblem(again, b.lang) : "no second draft";
+    bad = again ? reportProblem(again, b.lang, ctx) : "no second draft";
     if (bad) { console.error("report rejected", bad); throw Object.assign(new Error("The report isn't available just now."), { status: 503, code: "report_unusable" }); }
     r = again;
   }
@@ -342,10 +363,15 @@ export async function examinerReport(env, user, b, paid) {
     else if (bad && /[AB]/.test(r[key].grade)) r[key].grade = "C";
   }
   const k2 = [r.topic.grade, r.conversation.grade].sort().join("");
-  r.award = k2 === "DD" ? "Fail" : /^A[AB]$/.test(k2) ? "Distinction" : /^(AC|BB|BC)$/.test(k2) ? "Merit" : "Pass";
+  r.award = incomplete ? null : awardOf(r.topic.grade, r.conversation.grade);
+  r.complete = !incomplete; if (incomplete) r.status = "incomplete";
   if (hist.some((h) => h.inj)) r.injected = true;
   // A "correction" that only swaps an accepted variant, or changes nothing, is not a mistake (Jamie 23 Dec: "talking with my friends").
   if (Array.isArray(r.corrections)) r.corrections = r.corrections.filter((c) => !sameEnglish(c && c.said, c && c.better));
+  // The same mishearing guard as the code report, in code, not left to the prompt (Jamie 29 Dec 14:59): a correction stands
+  // only when the sentence it quotes is in an answer that was clearly heard (confidence 0.7+) and every whole-utterance
+  // alternative reading of that answer has the same words. Unknown confidence or a different reading = no correction.
+  if (Array.isArray(r.corrections)) r.corrections = r.corrections.filter((c) => clearlyHeard(c && c.said, b.pairs));
   // Notes the model writes to itself never reach the learner (test 2: "[Note: …" inside corrections[].why_zh).
   stripNotes(r);
   // Grammar and facts checked in code before anything is shown (Jamie 26 Dec 12:14).
@@ -356,6 +382,16 @@ export async function examinerReport(env, user, b, paid) {
 
 // Removes "[Note: …]" / "(Note: …)" asides, an unclosed "[Note: …" to the end, and "Here is a model answer:" lead-ins,
 // in every string of the report. A field left empty by this is dropped where it can be (a correction) or kept empty.
+const normW = (t) => String(t || "").toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+export function clearlyHeard(said, pairs) {
+  const q = normW(said);
+  if (!q) return false;
+  const p = (Array.isArray(pairs) ? pairs : []).find((x) => normW(x && x.a).includes(q));
+  if (!p || !((+p.conf || 0) >= 0.7)) return false;
+  const n = normW(p.a).split(" ").length;
+  const alts = (Array.isArray(p.alts) ? p.alts : []).map(normW).filter((a) => { const m = a.split(" ").length; return a && m >= n * 0.7 && m <= n * 1.3; });
+  return alts.every((a) => a.includes(q));
+}
 export function cleanNote(t) {
   let s = String(t == null ? "" : t);
   s = s.replace(/\s*[\[(]\s*(note|nb|n\.b\.|editor'?s? note|internal note|comment)\b[^\])]*[\])]/gi, "");
@@ -365,7 +401,9 @@ export function cleanNote(t) {
 }
 // What makes a report unusable. Fields ending in _zh are in the learner's language (named by lang).
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/g;
-export function reportProblem(r, lang) {
+export const awardOf = (a, b) => { const k = [a, b].sort().join(""); return k === "DD" ? "Fail" : /^A[AB]$/.test(k) ? "Distinction" : /^(AC|BB|BC)$/.test(k) ? "Merit" : "Pass"; };
+const AWARD_WORD = { Distinction: /\bdistinction\b|優異/i, Merit: /\bmerit\b|良好/i, Fail: /\b(a )?fail(ed)?\b(?! to)|不合格/i };
+export function reportProblem(r, lang, ctx) {
   if (!r || typeof r !== "object" || !r.topic || !r.conversation || !/^[ABCD]$/.test(r.topic.grade) || !/^[ABCD]$/.test(r.conversation.grade)) return "missing grades.";
   const strings = [], learner = [];
   const walk = (v, k) => { if (Array.isArray(v)) v.forEach((x) => walk(x, k)); else if (v && typeof v === "object") for (const [kk, x] of Object.entries(v)) walk(x, kk); else if (typeof v === "string") { strings.push(v); if (/_zh$/.test(k || "")) learner.push(v); } };
@@ -374,6 +412,17 @@ export function reportProblem(r, lang) {
     if (/[\[(]\s*(note|nb|n\.b\.|editor'?s? note|internal note|comment)\b/i.test(t)) return "a note to yourself is in the text.";
     if (/\b(here is|here's) (a|the|an) (model|better|sample|example) answer\b/i.test(t)) return "a 'here is a model answer' phrase is in the text.";
     if (/```|\{\s*"|"\s*:\s*["{\[]|"(said|better|why_zh|title_zh|how_zh|model_answers|grade|flags)"\s*:/.test(t)) return "raw data is in the text.";
+  }
+  // The words must agree with the result the code gives (Jamie 26 Dec 16:25 A: a report said complete and incomplete, Merit and Pass).
+  if (ctx) {
+    const said = learner.concat([r.summary_zh, r.summary].filter((x) => typeof x === "string")).join(" \n ");
+    const aw = awardOf(r.topic.grade, r.conversation.grade);
+    if (ctx.incomplete) {
+      if (/\b(distinction|merit)\b|優異|良好|(你|呢次|今次|整體)[^。，,.]{0,6}(合格|不合格|及格)|\byou (passed|failed)\b|\b(overall|your) (result|award|grade) (is|was)\b/i.test(said)) return "the mock is INCOMPLETE: give no award, grade or pass/fail verdict anywhere.";
+    } else {
+      for (const [k, re] of Object.entries(AWARD_WORD)) if (k !== aw && re.test(said)) return `the grades give ${aw}, but the text names ${k}.`;
+      if (/\bincomplete\b|not a (full|complete) (exam|mock)|未完成|唔係完整|不完整/i.test(said)) return "the mock is complete: don't call it incomplete.";
+    }
   }
   const zh = /^zh/.test(String(lang || "zh-HK")) || !lang;
   for (const t of learner) {

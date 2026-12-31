@@ -28,14 +28,12 @@ window.POOL = {
   ["What's your earliest memory of a festival?", "你記得最早嘅過節回憶係咩？", "", "past"],
   ["How much money do you usually spend on presents at festival time?", "過節嗰陣，你通常用幾多錢買禮物？", "", "cost"],
   ["Have you ever worked during a festival?", "你有冇試過過節都要返工？", "", "exp"],
-  ["How many people usually celebrate your main celebration of the year with you?", "你一年入面最主要嘅慶祝，通常有幾多人同你一齊？", "", "qty"],
   ["Do you do anything on Bonfire Night?", "煙花節（Bonfire Night）你會唔會做啲咩？", "", "yn"],
   ["Is there a festival that you don't enjoy? Why not?", "有冇一個節日你唔鍾意？點解？", "", "yn"],
   ["Have you ever received a special present at a festival?", "你有冇試過喺節日收到特別嘅禮物？", "", "exp"],
   ["How do people in your town celebrate the end of the year?", "你住嘅地方點樣慶祝年尾？", "", "habit"],
   ["Do you think festivals bring people together? Why?", "你覺得節日會唔會令大家更團結？點解？", "", "opinion"],
   ["What festival are you looking forward to next?", "你期待緊下一個邊個節日？", "", "future"],
-  ["Have you ever explained a festival to a friend?", "你有冇試過同朋友解釋一個節日？", "", "exp"],
   ["What sort of celebrations do you go in for when there's a festival?", "過節你會搞啲咩慶祝？", "How do you usually celebrate festivals?", "habit"],
   ["Is there a festival that holds a lot of meaning for you?", "有冇一個節日對你特別有意義？", "Which festival is very important to you?", "yn"],
   ["What do you reckon people enjoy most about festivals?", "你估大家最鍾意過節嘅咩？", "What do people like most about festivals?", "opinion"],
@@ -45,7 +43,6 @@ window.POOL = {
   ["How did you travel here today?", "你今日點樣嚟呢度？", "", "past"],
   ["How long does it take you to get to the shops?", "你去買嘢要幾耐？", "", "durtake"],
   ["Have you got a driving licence?", "你有冇車牌？", "", "poss"],
-  ["What's the cheapest way to travel in the UK?", "喺英國出行，邊種交通工具最平？", "", "opinion"],
   ["How many times a week do you use public transport?", "你一個禮拜用幾多次公共交通？", "", "freq"],
   ["Have you ever missed a train or a bus? What happened?", "你有冇試過趕唔切火車或者巴士？發生咩事？", "", "exp"],
   ["Is it easy to park where you live?", "你住嘅地方易唔易泊車？", "", "yn"],
@@ -104,7 +101,6 @@ window.POOL = {
   ["Tell me about a special meal you've had recently.", "講吓最近食過嘅一餐特別嘅飯。", "", "describe"],
   ["What are you going to do for your next big birthday?", "下一個大生日你打算點過？", "", "future"],
   ["Does your family celebrate special occasions differently from other families you know?", "你屋企慶祝特別日子嘅方式，同你識嘅其他家庭有冇唔同？", "", "yn"],
-  ["How long have you known the friend you've known the longest?", "你識得最耐嘅朋友，識咗幾耐？", "", "durpp"],
   ["Have you ever forgotten someone's birthday? What happened?", "你有冇試過唔記得人哋生日？之後點？", "", "exp"],
   ["What's the most important day in your family's year?", "一年入面對你屋企最重要嘅係邊日？", "", "habit"],
   ["How much do people usually spend on a wedding present where you live?", "喺你住嘅地方，大家送結婚禮物通常使幾多錢？", "", "cost"],
@@ -126,7 +122,6 @@ window.POOL = {
   ["What did you do for fun when you were a child?", "你細個玩咩？", "", "past"],
   ["What do young people do for fun in your town?", "你住嘅地方啲後生仔做咩消遣？", "", "habit"],
   ["Do you watch TV programmes in English?", "你有冇睇英文電視節目？", "", "yn"],
-  ["What helps you learn English?", "咩嘢幫到你學英文？", "", "habit"],
   ["What's a good place for a day out near your home?", "你屋企附近有咩好地方玩一日？", "", "habit"],
   ["Would you rather go to a museum or a park? Why?", "你寧願去博物館定公園？點解？", "", "pref"],
   ["Have you been to any museums in the UK?", "你有冇去過英國嘅博物館？", "", "exp"],
@@ -137,9 +132,7 @@ window.POOL = {
   ["Do you prefer to go out or stay in at the weekend?", "週末你鍾意出街定留喺屋企？", "", "pref"],
   ["How do you choose a film to watch?", "你點揀睇邊套戲？", "", "habit"],
   ["What was the last film you watched with your family?", "你上次同屋企人睇嘅係邊套戲？", "", "past"],
-  ["How long have you been interested in your favourite hobby?", "你最鍾意嘅興趣玩咗幾耐？", "", "durpp"],
   ["What do you usually do on a rainy day?", "落雨天你通常做咩？", "", "habit"],
-  ["Have you tried any new hobbies in the last year?", "過去一年，你有冇試過新嘅興趣？", "", "recentpp"],
   ["Which is better, a film or the book it is based on? Why?", "電影定原著小說好啲？點解？", "", "pref"],
   ["How much time do you spend on social media?", "你用幾多時間喺社交媒體？", "", "qty"],
   ["What would you like to see at the theatre?", "你想去劇院睇啲咩？", "", "would"],
@@ -166,7 +159,6 @@ window.POOL = {
   ["Has your taste in music changed since you were young?", "你嘅音樂口味由細到大有冇變？", "", "change"],
   ["What music do you play at parties?", "派對你會播咩歌？", "", "habit"],
   ["How many concerts have you been to?", "你去過幾多次音樂會？", "", "qty"],
-  ["How much do concert tickets cost in the UK, do you think?", "你覺得喺英國，音樂會飛要幾多錢？", "", "cost"],
   ["Is music important at the weddings you've been to?", "你去過嘅婚禮，音樂重唔重要？", "", "yn"],
   ["What kind of music don't you like? Why not?", "你唔鍾意咩音樂？點解？", "", "habit"],
   ["Have you ever listened to British music from the 1960s, like the Beatles?", "你有冇聽過六十年代英國音樂，例如 The Beatles？", "", "exp"],
@@ -190,7 +182,6 @@ window.POOL = {
   ["Have you been anywhere interesting this month?", "今個月你有冇去過有趣嘅地方？", "", "recentpp"],
   ["Have you met anyone new recently?", "最近有冇識到新嘅人？", "", "recentpp"],
   ["What's the last thing you bought?", "你最近買嘅一樣嘢係咩？", "", "past"],
-  ["Have you read any good news recently?", "你最近有冇睇到好消息？", "", "recentpp"],
   ["What did you have for breakfast today?", "你今日早餐食咗咩？", "", "past"],
   ["Have you cooked anything new recently?", "你最近有冇煮過新嘢？", "", "recentpp"],
   ["What was the weather like last weekend?", "上個週末天氣點？", "", "past"],
@@ -200,7 +191,6 @@ window.POOL = {
   ["How many times have you cooked at home this week?", "今個禮拜你喺屋企煮咗幾多次飯？", "", "ppcount"],
   ["Did you do any exercise last week?", "你上個星期有冇做運動？", "", "past"],
   ["How much did you spend on food shopping last week?", "上個禮拜你買餸用咗幾多錢？", "", "cost"],
-  ["Have you been ill recently? What happened?", "你最近有冇病過？發生咩事？", "", "recentpp"],
   ["What did you do to prepare for this exam?", "你點樣準備今次考試？", "", "past"],
   ["Have you had a busy week? Why?", "你今個星期忙唔忙？點解？", "", "recentpp"],
   ["What was the last thing that made you laugh?", "上一次令你笑嘅係咩？", "", "past"],
@@ -219,19 +209,14 @@ window.POOL = {
   ["What have you been up to lately?", "你最近忙緊啲咩？", "What have you done recently?", "recentpp"],
   ["Has anything out of the ordinary happened to you this week?", "今個星期有冇發生過啲唔尋常嘅事？", "Has anything unusual happened to you this week?", "recentpp"],
   ["How did you spend the last bank holiday?", "英國公眾假期（bank holiday）你點過？", "What did you do on the last public holiday?", "past"],
-  ["What were you doing when you heard about this exam?", "你知道有呢個考試嗰陣做緊咩？", "", "pastcont"]
  ]
 };
 
-/* Extra Topic-phase question wordings. {p} = the learner's point in examiner voice, {o} = exactly as written on the form. */
+/* Extra Topic-phase question wordings. {p} = the learner's point in examiner voice. Every wording asks about the content of the
+   point, never about the form (no "Why did you put … on your form?"), and reads well with any point ("how you started"). */
 window.TQ_MORE = [
- "Your next point is '{o}'. Go ahead.",
- "Why did you put '{o}' on your form?",
- "What's the most important thing about {p}?",
- "How do you feel about {p}?",
- "I see you've written '{o}'. What do you mean by that?",
- "Let's move on to {p}.",
- "Tell me more about {p}, please."
+ "Could you tell me about {p}, please?",
+ "Let's move on to {p}. Can you tell me about that?"
 ];
 
 /* Extra examiner follow-ups, like the real examiner reacting to an answer. */
@@ -239,7 +224,6 @@ window.FOLLOW_MORE = [
  "And how do you feel about that?",
  "Why is that important to you?",
  "What do you like most about it?",
- "Is that common in your country?",
  "Do you think that will change in the future?"
 ];
 /* Follow-ups that only make sense after the learner has talked about a past event. */
@@ -253,7 +237,5 @@ window.FOLLOW_PAST = [
 
 /* More things the examiner may say after the learner asks a question. */
 window.ASKREPLY_MORE = [
- "That's a good question! Let me think... yes, I think so.",
- "Hmm, not really, to be honest. But thanks for asking.",
  "Oh, interesting question. Sometimes, yes."
 ];

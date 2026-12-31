@@ -34,6 +34,7 @@ const SYSTEM = `You help adult learners preparing for the Trinity GESE Grade 5 (
 The learner writes what they want to say in the exam, in any language, or asks how to say something in English.
 Reply with:
 - en: ONE natural spoken British English answer at B1 level, 1-2 short sentences, max 30 words, that a candidate could say to the examiner.
+  Complete and ready to say aloud: never ___, blanks, brackets or placeholders.
 - zh: the same answer in the learner's language (named below), short and natural.
 - pattern: the reusable sentence pattern with slots, e.g. "I've been ___ing for ___ years." (max 12 words).
 - tip: one short tip (max 20 words) in the learner's language on using it in the exam.
@@ -48,7 +49,8 @@ Reply with:
 - en: ONE natural spoken British English answer at B1 level, 1-2 short sentences, max 30 words, that answers the question.
   Keep the learner's own facts and meaning exactly (e.g. "Since March" about work -> "I've worked here since March."). Never add facts,
   numbers, places or names they didn't say. If the attempt has no usable facts (empty, nonsense, another subject, or "My English is not good"),
-  write a model answer with ___ where their own detail goes (e.g. "I usually go to work by ___ because ___.").
+  write a complete model answer with an ordinary example detail they can change (e.g. "I usually go to work by bus because it's cheap.").
+  Never use ___, blanks, brackets or placeholders in en or zh: every answer must be ready to say aloud as it is.
   An honest answer counts ("I haven't decided yet", "I don't celebrate it"): keep it and add a short reason.
 - zh: the same answer in the learner's language (named below), short and natural.
 - pattern: the reusable sentence pattern with slots (max 12 words).
@@ -64,6 +66,25 @@ export const HELP_PV = pv(SYSTEM, SCHEMA), ANSWER_PV = pv(ANSWER_SYSTEM, SCHEMA)
 const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").replace(/[\s.!?。！？,，]+$/u, "").trim();
 const today = () => new Date().toISOString().slice(0, 10), month = () => new Date().toISOString().slice(0, 7);
 const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
+
+// What the helper and the check send back is checked in code (Jamie 26 Dec 19:01): the free AI's "object" mode doesn't
+// enforce the shape, and a cut-off or leaked answer must never reach a learner.
+const LEAKED = /[{}<>]|\[note|here is|json|\b(en|zh|tip|pattern|verdict|note)\s*["']?\s*:/i;
+const CJK = /[\u3400-\u9fff]/g;
+const inLang = (t, lang) => !/^zh/.test(lang) || ((String(t).match(CJK) || []).length / Math.max(1, String(t).replace(/\s/g, "").length)) >= 0.3;
+const giveBack = (L, mineKey, allTaken) => async () => {
+  await Promise.resolve(L.give({ key: mineKey, amount: 1 })).catch(() => {});
+  if (allTaken) await Promise.resolve(L.give({ key: "help:all:" + month(), amount: 1 })).catch(() => {});
+};
+export function helpUsable(out, r, lang) {
+  if (!out || typeof out !== "object" || Array.isArray(out)) return false;
+  for (const k of ["en", "zh", "pattern", "tip"]) if (typeof out[k] !== "string") return false;
+  if (!r.en || !r.zh || LEAKED.test(r.en + " " + r.zh + " " + r.pattern + " " + r.tip)) return false;
+  if (/_{2,}|＿|\[[^\]]*\]/.test(r.en + " " + r.zh)) return false; // a gap is never shown or read aloud as an answer (Jaemi 29 Dec 22:15)
+  if (!/[.!?]$/.test(r.en)) return false; // cut off mid-sentence
+  if (!inLang(r.zh, lang) || (r.tip && !inLang(r.tip, lang))) return false;
+  return true;
+}
 
 export async function lessonHelp(env, req, user, b, paid) {
   const L = ledger(env), cfg = await guardConfig(env);
@@ -83,10 +104,13 @@ export async function lessonHelp(env, req, user, b, paid) {
   if (!validSlot(lim.model)) throw fail(503, "help_off", "The helper is resting. Please use the hints in the lesson.");
   const closed = () => fail(429, "help_monthly_limit", "The helper is resting this month. Please use the hints in the lesson.");
   if ((await L.peek({ key: "help:all:" + month() })).n >= lim.month) throw closed(); // don't use up a learner's daily question
-  const mine = await L.take({ key: `help:${user.uid}:${today()}`, limit: paid ? lim.paid : lim.free, ttl_s: 172800 });
+  const mineKey = `help:${user.uid}:${today()}`;
+  const mine = await L.take({ key: mineKey, limit: paid ? lim.paid : lim.free, ttl_s: 172800 });
   if (!mine.ok) throw fail(429, "help_daily_limit", paid ? "You've used today's questions. Come back tomorrow." : "You've used today's free questions. Enrol to ask more each day.");
   const all = await L.take({ key: "help:all:" + month(), limit: lim.month, ttl_s: 40 * 86400 });
-  if (!all.ok) throw closed();
+  // A learner never loses a question because the service failed (Jamie 26 Dec 19:01): every failure after the takes gives them back.
+  const back = giveBack(L, mineKey, all.ok);
+  if (!all.ok) { await back(); throw closed(); }
 
   let out;
   try {
@@ -95,12 +119,13 @@ export async function lessonHelp(env, req, user, b, paid) {
       answerMode ? `Learner's language: ${langName(lang)}\nExaminer's question:\n<<<${q}>>>\nLearner's last attempt:\n<<<${ask || "(nothing yet)"}>>>`
         : `Learner's language: ${langName(lang)}\nCourse: ${course}, lesson: ${lesson}\nLearner's text:\n<<<${ask}>>>`, SCHEMA, HELP_MAX_TOKENS, "low");
   } catch (e) {
+    await back();
     if (e.status === 429 || e.code === "free_ai_used_up" || e.code === "ai_cap_reached") throw fail(429, "help_ai_cap", "The helper is resting. Please use the hints in the lesson.");
     throw fail(503, "help_unavailable", "The helper isn't available just now. Please use the hints in the lesson.");
   }
   const r = out && out.refuse === true ? { refuse: true }
     : { en: clip(out && out.en, 300), zh: clip(out && out.zh, 300), pattern: clip(out && out.pattern, 120), tip: clip(out && out.tip, 200) };
-  if (!r.refuse && !r.en) throw fail(503, "help_unavailable", "The helper isn't available just now. Please use the hints in the lesson.");
+  if (!r.refuse && !helpUsable(out, r, lang)) { await back(); throw fail(503, "help_unavailable", "The helper isn't available just now. Please use the hints in the lesson."); }
   await cachePut(env, key, r, 30 * 86400);
   return r;
 }
@@ -147,22 +172,28 @@ export async function lessonCheck(env, req, user, b, paid) {
   if (!validSlot(lim.model)) throw fail(503, "check_off", "The answer check is resting.");
   const closed = () => fail(429, "check_monthly_limit", "The answer check is resting this month.");
   if ((await L.peek({ key: "help:all:" + month() })).n >= lim.month) throw closed();
-  const mine = await L.take({ key: `check:${user.uid}:${today()}`, limit: paid ? cl.paid : cl.free, ttl_s: 172800 });
+  const mineKey = `check:${user.uid}:${today()}`;
+  const mine = await L.take({ key: mineKey, limit: paid ? cl.paid : cl.free, ttl_s: 172800 });
   if (!mine.ok) throw fail(429, "check_daily_limit", "Today's answer checks are used up.");
   const all = await L.take({ key: "help:all:" + month(), limit: lim.month, ttl_s: 40 * 86400 });
-  if (!all.ok) throw closed();
+  const back = giveBack(L, mineKey, all.ok);
+  if (!all.ok) { await back(); throw closed(); }
 
   let out;
   try {
     out = await runChain(env, paid ? lim.model : lim.freeModel, { tier: paid ? "paid" : "free", kind: "check", overflowLimit: (await aiConfig(env)).overflow_calls_per_month },
       CHECK_SYSTEM, `Learner's language: ${langName(lang)}\nExaminer's question:\n<<<${q}>>>\nLearner's answer:\n<<<${said}>>>`, CHECK_SCHEMA, CHECK_MAX_TOKENS, "low");
   } catch (e) {
+    await back();
     if (e.status === 429 || e.code === "free_ai_used_up" || e.code === "ai_cap_reached") throw fail(429, "check_ai_cap", "The answer check is resting.");
     throw fail(503, "check_unavailable", "The answer check isn't available just now.");
   }
-  const v = out && ["ok", "part", "off"].includes(out.verdict) ? out.verdict : null;
-  if (!v) throw fail(503, "check_unavailable", "The answer check isn't available just now.");
-  const r = { verdict: v, missing: v === "part" ? clip(out.missing, 80) : "", note: v === "ok" ? "" : clip(out.note, 160) };
+  const v = out && typeof out === "object" && ["ok", "part", "off"].includes(out.verdict) ? out.verdict : null;
+  if (!v || (out.missing != null && typeof out.missing !== "string") || (out.note != null && typeof out.note !== "string")) { await back(); throw fail(503, "check_unavailable", "The answer check isn't available just now."); }
+  // A cut-off, leaked or wrong-language note is left out rather than shown; the verdict still stands.
+  let note = v === "ok" ? "" : clip(out.note, 160);
+  if (note && (LEAKED.test(note) || !inLang(note, lang))) note = "";
+  const r = { verdict: v, missing: v === "part" && !LEAKED.test(String(out.missing || "")) ? clip(out.missing, 80) : "", note };
   await cachePut(env, key, r, 30 * 86400);
   return r;
 }

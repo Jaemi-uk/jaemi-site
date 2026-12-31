@@ -1,3 +1,4 @@
+import { composeSay } from "../src/lines.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { learnerAsked, repeatOf, turnProblem } from "../src/examiner.js";
@@ -17,20 +18,21 @@ test("the same question in other words is a repeat (Jamie 23 Dec 07:35)", () => 
 
 test("a draft that ignores the learner's question, asks two things or repeats gets a retry", () => {
   const hist = [{ r: "e", t: "What do you do?" }, { r: "c", t: "I'm a care worker. Do you like your job?" }];
-  assert.match(turnProblem({ own: "", line: "planned", action: "next_question" }, { next: "Tell me about your family." }, hist, true), /did not answer/);
-  assert.match(turnProblem({ own: "What music do you like? And who is your favourite singer?", line: "none", action: "follow_up" }, {}, hist, false), /two questions/);
+  // Since 26 Dec 19:59 an ignored question needs no second draft: composeSay gives the persona's answer.
+  assert.match(composeSay({ own: "", line: "planned", action: "answered_question" }, { next: "Tell me about your family.", said: "I'm a care worker. Do you like your job?" }, hist).say, /^Yes, I do\. Most days, anyway! Tell me about your family\.$/);
+  // Since 26 Dec the composed line keeps only ONE question (lines.js oneOfEach), so a two-question draft can't reach the learner.
+  assert.equal((composeSay({ own: "What music do you like? And who is your favourite singer?", line: "none", action: "follow_up" }, {}, hist).say.match(/\?/g) || []).length, 1);
   assert.match(turnProblem({ own: "What is your job?", line: "none", action: "follow_up" }, {}, hist, false), /repeats/);
   assert.equal(turnProblem({ own: "Yes, I love it. Where do you work?", line: "none", action: "answered_question" }, {}, hist, true), "");
 });
 
 // Jamie 23 Dec 09:05 fixtures
 import { safeTurn } from "../src/examiner.js";
-import { composeSay } from "../src/lines.js";
 test("Jamie 09:05: a reaction alone doesn't answer; own + planned question is two questions; fallback is safe", () => {
   const hist = [{ r: "e", t: "What kind of music do you like?" }, { r: "c", t: "I like jazz. Do you like jazz?" }];
   const last = "I like jazz. Do you like jazz?", b = { next: "How often do you go to concerts?" };
-  assert.match(turnProblem({ own: "Lovely. What music do you listen to?", line: "none", action: "follow_up" }, {}, hist, true, last), /did not answer/);
-  assert.match(turnProblem({ own: "Where do you listen to it?", line: "planned", action: "follow_up" }, b, hist, false, ""), /two questions/);
+  assert.equal(turnProblem({ own: "Lovely. What music do you listen to?", line: "none", action: "follow_up" }, {}, hist, true, last), "");
+  assert.equal(composeSay({ own: "Where do you listen to it?", line: "planned", action: "follow_up" }, b, hist).say, "How often do you go to concerts?");
   const say = composeSay(safeTurn({ own: "Lovely. What music do you listen to?", line: "planned" }, b, hist, true, last), b, hist).say;
   assert.match(say, /^.*Yes, I do/);
   assert.equal((say.match(/\?/g) || []).length, 1);

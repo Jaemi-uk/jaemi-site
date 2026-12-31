@@ -99,7 +99,8 @@ export async function runChain(env, slot, ctx, system, user, schema, maxTokens, 
     if (s.provider === "off") { last = Object.assign(new Error("AI examiner is switched off."), { status: 503, code: "ai_off" }); break; }
     // Free learners, free places, visitors and lesson helpers for them never reach a provider that costs money,
     // whatever the admin settings say (Jaemi 26 Dec: free must cost £0). Only paying customers and tests do.
-    if (ctx.tier !== "paid" && ctx.tier !== "test" && !s.p.free) { last = last || aiErr("free_ai_used_up"); continue; }
+    // (env._aisample is set only inside the one-off locked test route, never from settings: it lets that run try Groq.)
+    if (ctx.tier !== "paid" && ctx.tier !== "test" && !s.p.free && !(env._aisample && s.provider === "groq")) { last = last || aiErr("free_ai_used_up"); continue; }
     if (s.p.key && !env[s.p.key]) { last = aiErr("ai_not_configured"); continue; }
     if (s.provider === "workers-ai" && !env.AI) { last = aiErr("ai_not_configured"); continue; }
     // Money (Jamie 26 Dec 16:25, Jaemi 16:15 "must cap at 5 pounds per month"): every attempt at a provider that costs
@@ -205,7 +206,8 @@ async function settleSpend(env, L, spend, usage, refused) {
 }
 
 // Fallback prices ($ per million tokens, in, out) so costs are measured even before admin sets prices.
-export const DEFAULT_PRICES = { "anthropic:claude-haiku-5-5": [0.1, 0.5], "anthropic:claude-sonnet-5-5": [2, 10] };
+// Groq gpt-oss-120b: its paid list price, so it is booked against the pound cap even though the free plan charges nothing.
+export const DEFAULT_PRICES = { "anthropic:claude-haiku-5-5": [0.1, 0.5], "anthropic:claude-sonnet-5-5": [2, 10], "groq:openai/gpt-oss-120b": [0.15, 0.75] };
 async function logCall(env, ctx, s, ok, usage, ms, limits) {
   const price = (limits.prices && limits.prices[s.provider + ":" + s.model]) || DEFAULT_PRICES[s.provider + ":" + s.model];
   const cost = price ? Math.round(((usage.in || 0) * price[0] + (usage.out || 0) * price[1])) : 0; // $/Mtok * tokens = micro-dollars
@@ -242,10 +244,13 @@ async function openaiLike(env, s, limits, system, user, schema, maxTokens) {
   const sys = s.p.json === "object" ? system + "\n\nReply with ONLY a JSON object matching this JSON Schema:\n" + JSON.stringify(schema) : system;
   const body = { model: s.model, max_tokens: maxTokens, messages: [{ role: "system", content: sys }, { role: "user", content: user }],
     response_format: s.p.json === "object" ? { type: "json_object" } : { type: "json_schema", json_schema: { name: "answer", strict: true, schema } } };
-  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + String(env[s.p.key]).trim() }, body: JSON.stringify(body) });
+  // gpt-oss on Groq is a reasoning model: low effort and its reasoning left out of the reply, so short answers aren't cut off.
+  if (s.provider === "groq" && /gpt-oss/.test(s.model)) Object.assign(body, { reasoning_effort: "low", include_reasoning: false });
+  const r = await (env._fetch || fetch)(url, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + String(env[s.p.key]).trim() }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { console.error(s.provider, r.status, JSON.stringify(j).slice(0, 400)); throw httpErr(r.status); }
   const c = (j.choices || [])[0] || {};
+  if (c.finish_reason === "length") throw Object.assign(aiErr("ai_error"), { code: "ai_max_tokens", usage: { in: j.usage && j.usage.prompt_tokens, out: j.usage && j.usage.completion_tokens } });
   return { out: parseAi((c.message && c.message.content) || ""), usage: { in: j.usage && j.usage.prompt_tokens, out: j.usage && j.usage.completion_tokens } };
 }
 
@@ -280,14 +285,21 @@ async function workersAi(env, s, system, user, schema, maxTokens, fmt = "strict"
     response_format: fmt === "object" ? { type: "json_object" } : { type: "json_schema", json_schema: { name: "answer", schema, strict: fmt === "strict" } }, max_tokens: maxTokens };
   // Gemma 4 and GLM 4.7 Flash take the OpenAI-style format {name, schema, strict} (their Cloudflare model pages, 26 Dec).
   if (WAI_NO_THINK.has(s.model)) input.chat_template_kwargs = { enable_thinking: false };
-  try { out = await env.AI.run(s.model, input); }
+  // A call that never answers would hold the learner's turn forever (29 Dec: a real mock froze for 7 minutes): give up
+  // after AI_TIMEOUT_MS (default 20 s) as a service failure, so the mock is recorded as ours (mfx) and given back.
+  const tmo = +(env.AI_TIMEOUT_MS || 20000);
+  let timer;
+  try { out = await Promise.race([env.AI.run(s.model, input), new Promise((_, rej) => { timer = setTimeout(() => rej(new Error("ai timeout after " + tmo + " ms")), tmo); })]); }
   catch (e) { const msg = String((e && e.message) || e).slice(0, 300); console.error("workers-ai", msg); throw Object.assign(aiErr(/limit|quota|neuron/i.test(msg) ? "free_ai_used_up" : "ai_error"), { cf: msg }); }
+  finally { clearTimeout(timer); }
   const usage = { in: out && out.usage && out.usage.prompt_tokens, out: out && out.usage && out.usage.completion_tokens };
   // Two answer shapes: {response} (older models) or an OpenAI-style chat completion (Gemma 4, seen in the real run on
   // 26 Dec). A reasoning model can spend every token thinking and give empty content (finish "length"): that is a
   // failure, never an answer, so the page gets the honest "temporarily unavailable" and the mock is given back.
   let res = out && out.response !== undefined ? out.response : undefined;
   if (res === undefined && out && Array.isArray(out.choices)) res = ((out.choices[0] || {}).message || {}).content;
+  // Cut off at max_tokens (Jamie 26 Dec 19:59): a failure even if what came back happens to parse, as on the Groq path.
+  if (out && Array.isArray(out.choices) && (out.choices[0] || {}).finish_reason === "length") throw Object.assign(aiErr("ai_error"), { status: 502, code: "ai_max_tokens", usage });
   if (res === undefined || res === null || res === "") throw Object.assign(aiErr("ai_error"), { status: 502, usage });
   const parsed = typeof res === "string" ? parseAi(res) : res;
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw Object.assign(aiErr("ai_error"), { status: 502, usage });
@@ -296,7 +308,8 @@ async function workersAi(env, s, system, user, schema, maxTokens, fmt = "strict"
 
 // 429 and 5xx move on to the next model in the chain; other errors stop.
 // e.refused: the provider answered with an error, so nothing was generated
-function httpErr(status) { const e = aiErr("ai_error"); e.refused = true; e.status = status === 429 ? 429 : status >= 500 ? 502 : 400; e.code = status === 429 ? "ai_rate_limited" : "ai_error"; return e; }
+// refused: a 4xx means nothing was generated; a 5xx may still have been billed, so its booking stays (Jamie 16:59)
+function httpErr(status) { const e = aiErr("ai_error"); e.refused = status >= 400 && status < 500; e.status = status === 429 ? 429 : status >= 500 ? 502 : 400; e.code = status === 429 ? "ai_rate_limited" : "ai_error"; return e; }
 export function aiErr(code) {
   if (code === "ai_cap_reached") return Object.assign(new Error("The AI examiner has reached this month's limit. Please try again later."), { status: 429, code });
   const msg = code === "free_ai_used_up" ? "今日免費 AI 考官用完，聽日再試，或者報名課程用全日 AI 考官。" : code === "ai_not_configured" ? "AI examiner is not switched on yet." : "The AI examiner is busy. Please try again.";
