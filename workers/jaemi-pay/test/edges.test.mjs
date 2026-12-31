@@ -427,3 +427,52 @@ test("/v1/proof: lesson file check without content, AI by provider, no personal 
   assert.equal(r.body.test_accounts.length, 1); assert.equal(r.body.test_mock_events_today.length >= 1, true);
   assert.equal(r.body.paid_ai_gbp_booked_this_month, 0);
 });
+
+test("once places are open, a test account's mock leaves room for every real free place: today's mock and the month's voice", async () => {
+  const env = makeEnv(); const L = env._ledger.inst;
+  const R = (places) => ({ courses: ["b1"], places, perDay: 1, perMonth: 4, d: D1, m: D1.slice(0, 7) });
+  const go = (i, reserve, extra = {}) => L.admitMock({ uid: "t" + i, pass: "pt" + i, mk: "mt" + i, passKey: "pass:t:" + i, d: D1, ttl_s: 3600, now_s: 1, kMon: "mock:mon:t" + i + ":" + D1.slice(0, 7), kDay: "mock:day:t" + i + ":" + D1, mon: 99, day: 99, ip: 99,
+    faim: { limit: 25 }, units: { amount: 300, day: D1, poolLimit: 7500, dayLimit: 9000, buffer: 1000 }, reserve, ...extra });
+  // 20 places, none claimed: the pool fits 21 mocks, so a test account gets 1 and the 20 real places keep theirs
+  assert.equal(go(0, R(20)).ok, true);
+  assert.equal(go(1, R(20)).why, "test_reserve");
+  // real learners never meet the reserve: all 20 still start
+  for (let i = 0; i < 20; i++) {
+    L.claimPlace({ uid: "real" + i, email: "r" + i + "@example.com", course: "b1", limit: 20 });
+    assert.equal(L.admitMock({ uid: "real" + i, pass: "pr" + i, mk: "mr" + i, passKey: "pass:r:" + i, d: D1, ttl_s: 3600, now_s: 1, kMon: "mock:mon:real" + i + ":" + D1.slice(0, 7), kDay: "mock:day:real" + i + ":" + D1, mon: 4, day: 1, ip: 99, faim: { limit: 25 }, units: { amount: 300, day: D1, poolLimit: 7500, dayLimit: 9000, buffer: 1000 } }).ok, true, "real learner " + i);
+  }
+  assert.deepEqual(L.placeReserve(R(20)), { day: 0, month: 60 });
+  // claimed places only (TEST_RESERVE_UNCLAIMED false): a fresh day with 2 claimed places and 25 in the pool leaves 23 for tests
+  const env2 = makeEnv(), L2 = env2._ledger.inst;
+  L2.claimPlace({ uid: "a", email: "a@example.com", course: "b1", limit: 20 }); L2.claimPlace({ uid: "b", email: "b@example.com", course: "b1", limit: 20 });
+  assert.deepEqual(L2.placeReserve(R(0)), { day: 2, month: 8 });
+  // the month's voice: 20 places x 4 mocks x 3,000 chars stay for real learners
+  const v = (i) => ({ chars: 3000, dayKey: "tts:t" + i + ":" + D1, dayLimit: 30000, monKey: "tts:all:" + D1.slice(0, 7), monLimit: 300000 });
+  const L3 = makeEnv()._ledger.inst;
+  L3.take({ key: "tts:all:" + D1.slice(0, 7), amount: 57000, limit: 1e12, ttl_s: 86400 });
+  const g3 = (i) => L3.admitMock({ uid: "v" + i, pass: "pv" + i, mk: "mv" + i, passKey: "pass:v:" + i, d: D1, ttl_s: 3600, now_s: 1, kMon: "kmv" + i, kDay: "kdv" + i, mon: 99, day: 99, ip: 99, voice: v(i), reserve: R(20) });
+  assert.equal(g3(0).ok, true, "57,000 + 3,000 + 240,000 = 300,000");
+  assert.equal(g3(1).why, "test_reserve");
+});
+
+test("live settings + OPEN_PLACES: the owner's test mocks stop where real places need the pool; the learner still starts", async () => {
+  const { makeEnv: mk3, caller, token } = await import("./harness.mjs");
+  const env = mk3(), call = caller(env);
+  Object.assign(env, { FREE_ONLY_COURSES: "b1", OPEN_PLACES: "b1", TEST_MOCKS_PER_DAY: "10", TEST_MOCKS_UNTIL: "2099-01-01", AZURE_SPEECH_KEY: "az-test",
+    FREE_AI_MOCKS_PER_DAY: "25", WAI_UNITS_MOCK: "7500", WAI_UNITS_DAY: "9000", WAI_UNITS_PER_MOCK: "300" });
+  const L = env._ledger.inst, own = await token("own2", "own2@example.com"), lrn = await token("lrn2", "lrn2@example.com");
+  L.grant({ uid: "own2", courses: ["*"], actor: "t" });
+  const H = (ip) => ({ "cf-connecting-ip": ip });
+  // 20 places still open: the owner gets what's left after all 20 keep today's mock
+  let ok = 0, last;
+  for (let i = 0; i < 10; i++) { last = await call("POST", "/v1/mock/start", { auth: own, json: {}, headers: H("203.0.113.20") }); if (last.status === 200) ok++; else break; }
+  assert.ok(ok >= 1 && ok < 10, "owner started " + ok);
+  assert.equal(last.status, 503); assert.equal(last.body.error, "test_reserve");
+  const st = (await call("GET", "/v1/mock/status", { auth: own, headers: H("203.0.113.20") })).body;
+  assert.equal(st.can_start, false); assert.equal(st.why_not, "test_reserve");
+  // a real learner claims a place and starts as normal
+  const e = await call("POST", "/v1/enrol", { auth: lrn, json: { course: "b1", want: "free_places" } });
+  assert.equal(e.status, 200, JSON.stringify(e.body));
+  const s = await call("POST", "/v1/mock/start", { auth: lrn, json: { course: "b1" }, headers: H("203.0.113.21") });
+  assert.equal(s.status, 200, JSON.stringify(s.body));
+});

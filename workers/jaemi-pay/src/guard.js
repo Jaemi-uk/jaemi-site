@@ -95,6 +95,25 @@ export async function isTestAccount(env, user) {
     || !!(await L.access({ uid: user.uid, paid_only: true })).courses["*"]);
   return user._test;
 }
+// Once places are open to everyone (OPEN_PLACES), a test account's mock on the free AI must leave room for every real
+// free place (claimed or not yet): today's mock and the rest of its month (coordinator 31 Dec). null = no reserve.
+export async function testReserve(env, user, aiPaid, d, m) {
+  const courses = String(env.OPEN_PLACES || "").split(",").map((x) => x.trim()).filter(Boolean);
+  if (aiPaid || !courses.length || !(await isTestAccount(env, user))) return null;
+  const c = (await guardConfig(env)).mocks.place;
+  // TEST_RESERVE_UNCLAIMED "false" keeps room for claimed places only (test accounts then get more mocks until the places fill).
+  return { courses, places: String(env.TEST_RESERVE_UNCLAIMED || "true") === "false" ? 0 : +(env.PLACES_RESERVE || 20), perDay: c.day, perMonth: c.month, d, m };
+}
+// For GET /v1/mock/status: would a test account's Start be refused by the reserve? (the same checks as admitMock)
+export async function testReserveFull(env, user, d, m) {
+  const rv = await testReserve(env, user, false, d, m);
+  if (!rv) return false;
+  const L = ledger(env), rs = await L.placeReserve(rv), n = async (k) => (await L.peek({ key: k })).n, u = unitsPerMock(env);
+  if ((await n("faim:" + d)) + 1 + rs.day > freeAiMocksPerDay(env)) return true;
+  if (u > 0 && (await n("waiu:mock:" + d)) + u * (1 + rs.day) > unitsFor(env, "mock") - mockFinishBuffer(env)) return true;
+  const v = voiceReservation(env, user, false);
+  return !!(v && v.chars > 0 && (await n(v.monKey)) + v.chars * (1 + rs.month) > v.monLimit);
+}
 async function testLimits(env, user, c) {
   const per = +(env.TEST_MOCKS_PER_DAY || 0);
   if (!(await isTestAccount(env, user))) return c;
@@ -149,6 +168,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
     kMon, kDay, kIp: useIp ? kIp : null, mon: c.month, day: c.day, ip: cfg.ip_mocks_per_day,
     faim: aiPaid ? null : { limit: freeAiMocksPerDay(env) }, voice: voiceReservation(env, user, aiPaid), vrun: voiceRun(env),
     units: aiPaid ? null : { amount: unitsPerMock(env), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
+    reserve: await testReserve(env, user, aiPaid, d, m),
   });
   if (!r.ok) {
     if (r.why === "blocked") throw blocked();
@@ -157,6 +177,8 @@ export async function startMock(env, req, user, b, paidOrTier) {
     if (r.why === "ip") { await capHit(env, g, user, "mock", "ip"); throw fail(429, "ip_daily_limit", "Too many free mock exams from this network today. Please try again tomorrow."); }
     // The voice is busy with other mocks right now: a friendly wait before Start, never a technical reason (Jaemi 15:46).
     if (r.why === "voice_busy") { const mins = Math.max(1, Math.round((r.wait_s || 120) / 60)); throw Object.assign(fail(503, "voice_busy", `A lot of people are taking a mock exam right now. Please try again in about ${mins} minute${mins === 1 ? "" : "s"}.`), { retry_after_s: r.wait_s || 120 }); }
+    // Only test accounts see this (UAT): the free AI and voice left today are kept for real free-place learners.
+    if (r.why === "test_reserve") throw fail(503, "test_reserve", "Test mock paused: today's free mocks and voice are kept for real learners. Please try again tomorrow.");
     throw fail(503, r.why === "voice" ? "voice_unavailable" : "free_ai_full", "Spoken mock exams aren't available right now. Please try again later: no mock has been used.");
   }
   const pass = r.pass;

@@ -159,6 +159,18 @@ test("'email me' while free places are open again: nothing saved, places_open", 
   assert.equal((await A("GET", "/v1/admin/notify?course=b1")).body.count, 0);
 });
 
+test("OPEN_PLACES opens 20 free places to everyone while the admin offer is closed; testers still don't use one; admin choice wins", async () => {
+  const { env, call } = mk({ OPEN_PLACES: "b1" }), A = (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
+  await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "closed" } } });
+  const o = (await call("GET", "/v1/offer/b1")).body; assert.equal(o.mode, "free_places"); assert.equal(o.places_left, 20); assert.equal(o.price, null);
+  const r = await call("POST", "/v1/enrol", { auth: await token("op1", "op1@example.com"), json: { course: "b1", want: "free_places" } });
+  assert.equal(r.status, 200); assert.equal(r.body.places_left, 19);
+  await call("POST", "/v1/enrol", { auth: await token("opt", "opt@example.com"), json: { course: "b1", want: "free_places" }, headers: { "x-jaemi-tester": TOK } });
+  assert.equal((await call("GET", "/v1/offer/b1")).body.places_left, 19, "tester didn't use a place");
+  await A("PUT", "/v1/admin/offers", { offers: { b1: { mode: "paid", product: "course_b1" } } });
+  assert.equal((await call("GET", "/v1/offer/b1")).body.mode, "paid", "admin choice wins");
+});
+
 test("a tester link that's wrong, expired or full is refused on every call: no real list entry, no real place", async () => {
   for (const [label, extra, tok] of [["wrong", {}, "tok_" + "z".repeat(30)], ["expired", { UAT_INVITE_UNTIL: "2020-01-01" }, TOK], ["full", { UAT_INVITE_MAX: "1" }, TOK]]) {
     const { env, call } = mk(extra), A = (m, p, json) => call(m, p, { auth: env.ADMIN_KEY, json });
