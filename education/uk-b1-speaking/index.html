@@ -2035,7 +2035,7 @@ function offerBox(slim,cta){const off=ENR.offer;if(ENR.has||!off)return '';
  if(placesGone(off)||offClosed(off)||!freeMode(off))return slim?'':`<div class="hoff gone"><p class="ol"><b>${ZH?'第 1、2 課免費':'Lessons 1 and 2 are free'}</b>${placesGone(off)?` · ${ZH?'成個課程嘅免費名額已經送晒。':'The free places for the full course have all gone.'}`:''}</p></div>`;
  const left=placesLeft(off),total=off.places_total||20;
  /* Price shown for value only (Jaemi 21 Dec price, 31 Dec wording): never crossed out, never called a discount, never offered for sale today. */
- const pl=left===null?'':`<span class="pl">${ZH?`仲剩 ${left} 個名額`:`${left} ${left===1?'place':'places'} left`}</span>`;
+ const pl='';
  const big=ZH?`首 ${total} 位<span class="nw">免費！</span>`:`First ${total} learners <span class="nw">free!</span>`;
  const price=ZH?'開賣後 <b>£19.99</b>':'<b>£19.99</b> when sales open';
  const btn=`<button class="ofbtn" type="button">${ZH?'攞我嘅免費名額':'Get my free place'}</button>`;
