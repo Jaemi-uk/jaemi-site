@@ -158,8 +158,8 @@ def page(lang, slug, title, desc, h1, lead, crumbs, main_html, graph_extra):
                "inLanguage": "zh-HK" if lang == "zh" else "en-GB", "datePublished": pub, "dateModified": mod,
                "author": {"@type": "Person", "name": "Jaemi N."},
                "publisher": {"@type": "Organization", "name": "Jaemi Space", "url": ORIGIN + "/"},
-               "isPartOf": {"@type": "Course", "name": "Life in the UK test course", "url": ORIGIN + (C["course_zh"] if lang == "zh" else C["course_en"])},
-               "educationalLevel": "Beginner", "learningResourceType": "Lesson", "isAccessibleForFree": True}
+               "isPartOf": {"@type": "Course", "name": C.get("course_name", {}).get(lang, "Life in the UK test course"), "url": ORIGIN + (C["course_zh"] if lang == "zh" else C["course_en"])},
+               "educationalLevel": C.get("level", "Beginner"), "learningResourceType": "Lesson", "isAccessibleForFree": True}
     page_ld.update(graph_extra)
     ld = json.dumps({"@context": "https://schema.org", "@graph": [page_ld, crumb_ld]}, ensure_ascii=False).replace("</", "<\\/")
     head = re.sub(r"<title>.*?</title>", f"<title>{e(full)}</title>", head, flags=re.S)
@@ -191,7 +191,7 @@ def page(lang, slug, title, desc, h1, lead, crumbs, main_html, graph_extra):
     main = (f'<main class="wrap kh lp">\n<nav class="crumb" aria-label="Breadcrumb">{crumb_html}</nav>\n'
             f'<header class="uh"><div class="ut"><h1>{e(h1)}</h1><p class="ul">{e(lead)}</p>'
             f'<div class="um"><span class="article-byline">{e(t["byline"])}</span>{upd}</div></div></header>\n'
-            f'<div class="abody">{main_html}<p class="lnote">{e(t["note"])} ' + " ".join(f'<a href="{u}">{e(lbl)}</a>' for lbl, u in C["gov_links"][lang]) + '</p></div>\n</main>')
+            f'<div class="abody">{main_html}<p class="lnote">{e(t["note"])} ' + " · ".join(f'<a href="{u}">{e(lbl)}</a>' for lbl, u in C["gov_links"][lang]) + '</p></div>\n</main>')
     out = head + styles + EXTRA_CSS + "\n</head>\n" + body_top + main + foot
     dest = ROOT / path(lang, slug).lstrip("/") / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
