@@ -1,0 +1,179 @@
+{
+  "id": "junior-data-analyst-first-portfolio",
+  "category": "career-change",
+  "slug": "junior-data-analyst-first-portfolio",
+  "intent": "Data analyst portfolio for beginners: two projects",
+  "jurisdiction": [
+    "Global",
+    "United Kingdom"
+  ],
+  "goal": "Build two small projects in a spreadsheet, with the data, formulas and answers included, plus a write-up template and the UK jobs to aim for first.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "junior-data-analyst-firs-s1",
+      "title": "CPI INDEX 00: ALL ITEMS 2015=100",
+      "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
+      "authority": "Office for National Statistics",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "junior-data-analyst-firs-s2",
+      "title": "Inflation and price indices",
+      "url": "https://www.ons.gov.uk/economy/inflationandpriceindices",
+      "authority": "Office for National Statistics",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "junior-data-analyst-firs-s3",
+      "title": "Data technician",
+      "url": "https://skillsengland.education.gov.uk/apprenticeships/st0795-v1-1",
+      "authority": "Skills England",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "junior-data-analyst-firs-s4",
+      "title": "Data analyst",
+      "url": "https://skillsengland.education.gov.uk/apprenticeships/st0118-v1-1",
+      "authority": "Skills England",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "junior-data-analyst-firs-s5",
+      "title": "Find an apprenticeship",
+      "url": "https://www.gov.uk/apply-apprenticeship",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "junior-data-analyst-firs-s6",
+      "title": "Find a job",
+      "url": "https://www.gov.uk/find-a-job",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "junior-data-analyst-firs-s7",
+      "title": "Data analyst-statistician",
+      "url": "https://nationalcareers.service.gov.uk/job-profiles/data-analyst-statistician",
+      "authority": "National Careers Service",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "junior-data-analyst-firs-s8",
+      "title": "National Minimum Wage and National Living Wage rates",
+      "url": "https://www.gov.uk/national-minimum-wage-rates",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Data analyst portfolio for beginners: two projects",
+      "description": "Build two small projects in a spreadsheet, with the data, formulas and answers included, plus a write-up template and the UK jobs to aim for first.",
+      "h1": "Data analyst portfolio for beginners: two projects",
+      "lead": "Your first data analyst portfolio only needs two small projects: one with messy data you clean yourself, and one using real public figures. For each, show the question, the calculation, what the result doesn't prove and what you'd do next. A spreadsheet is fine to start with. Clear thinking beats a flashy dashboard.",
+      "body_html": "<h2>What should a beginner portfolio include?</h2><p>For each project, aim for:</p><ol class=\"checklist\"><li>A one-page summary that starts with the answer</li><li>The original data, left untouched on its own sheet</li><li>A working sheet where your formulas can be seen</li><li>One clear chart</li><li>A short note on missing data and limits</li><li>A line saying where the data came from, or that it's made up</li></ol><p>Keep out anything private: no customer lists, staff records or files from work.</p><h2>Project 1: are weekend deliveries late more often?</h2><p>A fictional café wants to know. Type this into a spreadsheet, with the headings in row 1 and Order in column A.</p><table><thead><tr><th>Order</th><th>Day type</th><th>Promised mins</th><th>Actual mins</th></tr></thead><tbody><tr><td>O01</td><td>Weekday</td><td>30</td><td>24</td></tr><tr><td>O02</td><td>Weekday</td><td>30</td><td>35</td></tr><tr><td>O03</td><td>Weekday</td><td>40</td><td>40</td></tr><tr><td>O04</td><td>Weekday</td><td>35</td><td>27</td></tr><tr><td>O05</td><td>Weekend</td><td>30</td><td>38</td></tr><tr><td>O06</td><td>Weekend</td><td>30</td><td>32</td></tr><tr><td>O07</td><td>Weekend</td><td>40</td><td>36</td></tr><tr><td>O08</td><td>Weekend</td><td>35</td><td></td></tr><tr><td>O09</td><td>Weekend</td><td>35</td><td>35</td></tr></tbody></table><ol><li><strong>Set the rule.</strong> Late means it took longer than promised. Exactly on the minute counts as on time.</li><li><strong>Look for problems.</strong> O08 has no actual time. That's unknown, not zero and not on time.</li><li><strong>Label each row.</strong> Put this in E2 and copy it down: <code>=IF(D2=\"\",\"Unknown\",IF(D2&lt;=C2,\"On time\",\"Late\"))</code></li><li><strong>Check a few by eye.</strong> O03 should be on time, O05 late and O08 unknown.</li><li><strong>Count.</strong> For late weekend orders: <code>=COUNTIFS(B:B,\"Weekend\",E:E,\"Late\")</code></li></ol><p>If you use AI to write a formula, <a href=\"/education/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">test it on three rows</a> before you trust it.</p><p><strong>Answers</strong></p><table><thead><tr><th>Group</th><th>Late</th><th>Known times</th><th>Late rate</th><th>Unknown</th></tr></thead><tbody><tr><td>Weekday</td><td>1</td><td>4</td><td>25%</td><td>0</td></tr><tr><td>Weekend</td><td>2</td><td>4</td><td>50%</td><td>1</td></tr><tr><td>All</td><td>3</td><td>8</td><td>37.5%</td><td>1</td></tr></tbody></table><p>The common slip is dividing the weekend by five. O08 has no time, so it can't go in the rate.</p><p>Now show how much that blank matters. If O08 was on time, the weekend rate is 2 out of 5, or 40%. If it was late, it's 3 out of 5, or 60%. So the true figure is one of those two. That line alone puts you ahead of many beginner portfolios.</p><h2>How do you write up the result?</h2><p>Stick to one page. Here's an example you can copy the shape of:</p><blockquote><p><strong>Question:</strong> Are weekend deliveries late more often?<br><strong>Answer:</strong> In this small sample, yes: 50% (2 of 4) against 25% (1 of 4) on weekdays.<br><strong>Watch out:</strong> One weekend time is missing, so the real rate is 40% or 60%. Four orders a group is too few to prove a pattern.<br><strong>Next step:</strong> Find the missing time and collect at least a month of orders before changing any rotas.<br><strong>Data:</strong> Fictional, made for practice.</p></blockquote><p>Use a simple bar chart with two bars and put \"2 of 4\" and \"1 of 4\" on them. A chart that only says 50% and 25% hides how small the sample is.</p><h2>Project 2: how much have UK prices gone up?</h2><p>Now use real data. The Office for National Statistics (ONS) publishes the <a href=\"https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23\">Consumer Prices Index as a monthly series</a>. These figures were released on 16 December 2026:</p><table><thead><tr><th>Month</th><th>CPI index (2015 = 100)</th></tr></thead><tbody><tr><td>November 2025</td><td>139.5</td></tr><tr><td>October 2026</td><td>144.9</td></tr><tr><td>November 2026</td><td>144.5</td></tr></tbody></table><p><strong>Your question:</strong> how much did prices rise in the year to November 2026?</p><ol><li>Difference: 144.5 - 139.5 = 5.0 index points</li><li>Divide by where you started: 5.0 ÷ 139.5 = 0.0358</li><li>As a percentage: 3.6%</li></ol><p>Check it against the <a href=\"https://www.ons.gov.uk/economy/inflationandpriceindices\">ONS headline figure</a>, which is also 3.6%. Matching a published number is great proof that your method works.</p><p>Two traps to mention in your write-up:</p><ul><li><strong>Points aren't percent.</strong> The index rose by 5.0 points, but prices rose by 3.6%.</li><li><strong>One month isn't a trend.</strong> The index dipped from 144.9 to 144.5 in November, a fall of about 0.3%. Prices were still higher than a year before.</li></ul><p>Write down the series name, its ID (D7BT), the release date and the page link. New figures are due on 20 January 2027, so you can update it and show you keep your work current.</p><h2>Which data jobs should you apply for?</h2><p>\"Data analyst\" can mean very different things. These UK titles are often closer to a first job:</p><table><thead><tr><th>Title</th><th>What to expect</th></tr></thead><tbody><tr><td>Data entry or data administrator</td><td>Accurate input, less analysis</td></tr><tr><td>Reporting assistant, junior analyst</td><td>Regular reports, spreadsheets, maybe SQL</td></tr><tr><td>Data technician</td><td>Gathering, tidying and presenting data</td></tr><tr><td>Statistician</td><td>Usually a degree with a lot of statistics</td></tr></tbody></table><p>In England, there's a <a href=\"https://skillsengland.education.gov.uk/apprenticeships/st0795-v1-1\">Level 3 Data Technician</a> and a <a href=\"https://skillsengland.education.gov.uk/apprenticeships/st0118-v1-1\">Level 4 Data Analyst</a> apprenticeship, both typically 24 months. <a href=\"https://www.gov.uk/apply-apprenticeship\">Find an apprenticeship</a> links to the other UK nations. For ordinary vacancies, try <a href=\"https://www.gov.uk/find-a-job\">Find a job</a>.</p><p>Before you learn another tool, <a href=\"/education/topics/career-change/test-career-change-six-job-adverts/\">read six real job adverts</a> and count what keeps coming up. If four ask for SQL, that's your next step. Load the café table into a free database and get the same 25% and 50% with a query.</p><p>The <a href=\"https://nationalcareers.service.gov.uk/job-profiles/data-analyst-statistician\">National Careers Service</a> gives £28,000 for starters, for 37 to 40 hours a week. Even at 40 hours that's £13.46 an hour. It's above the <a href=\"https://www.gov.uk/national-minimum-wage-rates\">legal minimum of £12.71</a> for people aged 21 or over, and the £13.21 that starts in April 2027.</p><h2>How to show it to employers</h2><p>Put both projects in one shared folder or simple web page, with clear file names such as cafe-deliveries.xlsx and cafe-summary.pdf. Open the link in a private browser window to check strangers can see it, and that nothing personal is showing.</p><p>On your CV, say what it is:</p><blockquote><p>Practice project: cleaned a small fictional delivery dataset, calculated late rates in Excel and explained how a missing record changed the result.</p></blockquote><p>Then practise talking through each project in two minutes without notes. Our guide to <a href=\"/education/topics/career-change/tailor-cv-to-job-description/\">tailoring your CV</a> helps you match it to the advert.</p>",
+      "faqs": [
+        {
+          "q": "Do I need a degree to be a data analyst?",
+          "a": "Not for every job. The National Careers Service profile, which covers analysts and statisticians together, says you'll usually need one, but it also lists college and apprenticeship routes. Technician and reporting jobs often don't ask for a degree. If the advert says a degree is essential, a portfolio won't replace it."
+        },
+        {
+          "q": "How many projects should a portfolio have?",
+          "a": "Two good ones are enough to start applying. Add a third when adverts keep asking for a skill you haven't shown."
+        },
+        {
+          "q": "Should I learn Excel, SQL or Python first?",
+          "a": "Start with whatever your target adverts ask for most. For many junior reporting jobs that's spreadsheets, then SQL. Python can wait unless they ask for it."
+        },
+        {
+          "q": "Can I use data from my current job?",
+          "a": "Not without clear permission. Rebuild the problem with made-up numbers instead, and say that they're made up."
+        },
+        {
+          "q": "Should I pay for a data course?",
+          "a": "Try both projects first. If you still want structure, check whether you can get a free Skills Bootcamp or funded course before you pay.",
+          "a_html": "Try both projects first. If you still want structure, check whether you can get <a href=\"/education/topics/career-change/skills-bootcamp-free-course-check/\">a free Skills Bootcamp or funded course</a> before you pay."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/test-career-change-six-job-adverts/",
+          "label": "Test a career change against six real job adverts"
+        },
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "Test an AI spreadsheet formula on just three rows"
+        },
+        {
+          "path": "topics/career-change/entry-level-it-support-portfolio/",
+          "label": "First IT helpdesk job: build a simple portfolio"
+        },
+        {
+          "path": "topics/career-change/skills-bootcamp-free-course-check/",
+          "label": "Free Skills Bootcamp or funded adult course?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "初級數據分析師作品集點做？兩個新手項目",
+      "description": "用試算表做兩個細項目，資料、公式同答案都有齊，再跟範本寫一頁報告。睇埋英國初級數據職位、學徒路線，同新人人工夠唔夠最低工資。",
+      "h1": "初級數據分析師作品集點做？兩個新手項目",
+      "lead": "第一份數據分析作品集，做兩個細項目就夠：一個自己清理有問題嘅資料，一個用真實公開數字。每個都要交代問題、點計、結果證明唔到乜，同埋下一步。一開始用試算表就得，諗得清楚好過圖表靚。",
+      "body_html": "<h2>新手作品集要有啲乜？</h2><p>每個項目預備：</p><ol class=\"checklist\"><li>一頁摘要，第一句就講答案</li><li>原始資料獨立放一張表，完全唔郁</li><li>工作用嘅表，睇得到公式</li><li>一個清楚嘅圖表</li><li>簡短講明欠咗咩資料、有咩限制</li><li>一句講資料來源，或者講明係虛構</li></ol><p>私隱嘢一律唔好放：客戶名單、員工紀錄、公司檔案都唔得。</p><h2>項目一：週末送貨係咪成日遲啲？</h2><p>一間虛構 café 想知。將以下資料打入試算表，第 1 行係標題，訂單放 A 欄。</p><table><thead><tr><th>訂單</th><th>日子</th><th>承諾分鐘</th><th>實際分鐘</th></tr></thead><tbody><tr><td>O01</td><td>Weekday</td><td>30</td><td>24</td></tr><tr><td>O02</td><td>Weekday</td><td>30</td><td>35</td></tr><tr><td>O03</td><td>Weekday</td><td>40</td><td>40</td></tr><tr><td>O04</td><td>Weekday</td><td>35</td><td>27</td></tr><tr><td>O05</td><td>Weekend</td><td>30</td><td>38</td></tr><tr><td>O06</td><td>Weekend</td><td>30</td><td>32</td></tr><tr><td>O07</td><td>Weekend</td><td>40</td><td>36</td></tr><tr><td>O08</td><td>Weekend</td><td>35</td><td></td></tr><tr><td>O09</td><td>Weekend</td><td>35</td><td>35</td></tr></tbody></table><ol><li><strong>定規則。</strong> 實際時間長過承諾就係遲到，啱啱好同一分鐘就當準時。</li><li><strong>搵問題。</strong> O08 冇實際時間，即係未知，唔係零，亦唔係準時。</li><li><strong>逐行分類。</strong> 喺 E2 打以下公式，再向下複製：<code>=IF(D2=\"\",\"Unknown\",IF(D2&lt;=C2,\"On time\",\"Late\"))</code></li><li><strong>用眼核對幾行。</strong> O03 應該準時、O05 遲到、O08 未知。</li><li><strong>數數。</strong> 週末遲到單數：<code>=COUNTIFS(B:B,\"Weekend\",E:E,\"Late\")</code></li></ol><p>如果公式係 AI 寫，信之前<a href=\"/education/zh/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">先用三行測試</a>。</p><p><strong>答案</strong></p><table><thead><tr><th>組別</th><th>遲到</th><th>有時間紀錄</th><th>遲到率</th><th>未知</th></tr></thead><tbody><tr><td>平日</td><td>1</td><td>4</td><td>25%</td><td>0</td></tr><tr><td>週末</td><td>2</td><td>4</td><td>50%</td><td>1</td></tr><tr><td>全部</td><td>3</td><td>8</td><td>37.5%</td><td>1</td></tr></tbody></table><p>最多人錯嘅，係將週末除五。O08 冇時間，唔可以計入比率。</p><p>再示範下呢個空格有幾大影響：如果 O08 準時，週末就係 5 單有 2 單遲，即 40%；如果遲到，就係 5 單有 3 單，即 60%。所以真正數字一定係其中一個。單係寫到呢句，已經贏過好多新手作品。</p><h2>結果點樣寫？</h2><p>一頁就夠。以下範本順序係問題、答案、要留意嘅位、下一步同資料來源，你可以照住個格式寫：</p><blockquote><p><strong>Question:</strong> Are weekend deliveries late more often?<br><strong>Answer:</strong> In this small sample, yes: 50% (2 of 4) against 25% (1 of 4) on weekdays.<br><strong>Watch out:</strong> One weekend time is missing, so the real rate is 40% or 60%. Four orders a group is too few to prove a pattern.<br><strong>Next step:</strong> Find the missing time and collect at least a month of orders before changing any rotas.<br><strong>Data:</strong> Fictional, made for practice.</p></blockquote><p>圖表用兩條棒就得，棒上面寫埋「2 of 4」同「1 of 4」。淨係寫 50% 同 25%，人哋就睇唔出樣本咁細。</p><h2>項目二：英國物價一年升咗幾多？</h2><p>今次用真數據。英國國家統計局 ONS 有<a href=\"https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23\">每月消費物價指數 CPI</a>。以下係 2026 年 12 月 16 日公布嘅數字：</p><table><thead><tr><th>月份</th><th>CPI 指數（2015 = 100）</th></tr></thead><tbody><tr><td>2025 年 11 月</td><td>139.5</td></tr><tr><td>2026 年 10 月</td><td>144.9</td></tr><tr><td>2026 年 11 月</td><td>144.5</td></tr></tbody></table><p><strong>問題：</strong> 截至 2026 年 11 月嘅一年，物價升咗幾多？</p><ol><li>相差：144.5 - 139.5 = 5.0 點</li><li>除返起點：5.0 ÷ 139.5 = 0.0358</li><li>化做百分比：3.6%</li></ol><p>再對下 <a href=\"https://www.ons.gov.uk/economy/inflationandpriceindices\">ONS 公布嘅升幅</a>，都係 3.6%。計到同官方一樣，就最能夠證明你方法啱。</p><p>報告入面可以提兩個陷阱：</p><ul><li><strong>點數唔等於百分比。</strong> 指數升 5.0 點，但物價係升 3.6%。</li><li><strong>一個月唔算趨勢。</strong> 11 月指數由 144.9 跌到 144.5，跌咗大約 0.3%，但仍然高過一年前。</li></ul><p>記低數列名稱、編號（D7BT）、公布日期同網址。下次公布係 2027 年 1 月 20 日，到時更新一次，就證明到你有跟進。</p><h2>應該申請邊啲數據工？</h2><p>同樣叫 data analyst，工作可以差好遠。以下英國職銜通常較適合做第一份工：</p><table><thead><tr><th>職銜</th><th>大概做乜</th></tr></thead><tbody><tr><td>Data entry／data administrator</td><td>準確輸入資料，分析較少</td></tr><tr><td>Reporting assistant、junior analyst</td><td>定期報告、試算表，可能要 SQL</td></tr><tr><td>Data technician</td><td>收集、整理同展示數據</td></tr><tr><td>Statistician（統計師）</td><td>通常要有大量統計內容嘅學位</td></tr></tbody></table><p>英格蘭有 <a href=\"https://skillsengland.education.gov.uk/apprenticeships/st0795-v1-1\">Level 3 Data Technician</a> 同 <a href=\"https://skillsengland.education.gov.uk/apprenticeships/st0118-v1-1\">Level 4 Data Analyst</a> 學徒，一般都係讀 24 個月。<a href=\"https://www.gov.uk/apply-apprenticeship\">Find an apprenticeship</a> 有英國其他地區嘅連結。普通空缺可以試 <a href=\"https://www.gov.uk/find-a-job\">Find a job</a>。</p><p>學新工具之前，先<a href=\"/education/zh/topics/career-change/test-career-change-six-job-adverts/\">睇六份真實招聘廣告</a>，數下咩要求出現得最多。如果有四份要 SQL，下一步就學 SQL：將 café 張表放入免費資料庫，用 query 計返同樣嘅 25% 同 50%。</p><p><a href=\"https://nationalcareers.service.gov.uk/job-profiles/data-analyst-statistician\">National Careers Service</a> 寫新人 £28,000，每星期 37 至 40 個鐘。就算返足 40 個鐘，都有每個鐘 £13.46，高過滿 21 歲嘅<a href=\"https://www.gov.uk/national-minimum-wage-rates\">最低工資 £12.71</a>，亦高過 2027 年 4 月起嘅 £13.21。</p><h2>點樣畀僱主睇？</h2><p>將兩個項目放入一個共享資料夾或者簡單網頁，檔名要清楚，例如 cafe-deliveries.xlsx 同 cafe-summary.pdf。用瀏覽器無痕視窗開一次連結，確認外人睇到，又冇露出私人資料。</p><p>CV 要講清楚係練習項目（清理細型虛構送貨資料、計遲到率，再解釋欠一個紀錄點樣影響結果）：</p><blockquote><p>Practice project: cleaned a small fictional delivery dataset, calculated late rates in Excel and explained how a missing record changed the result.</p></blockquote><p>之後練習唔睇稿，每個項目用兩分鐘講完。想夾返招聘要求，可以睇<a href=\"/education/zh/topics/career-change/tailor-cv-to-job-description/\">點樣按職位改 CV</a>。</p>",
+      "faqs": [
+        {
+          "q": "做數據分析師一定要有學位？",
+          "a": "唔係份份工都要。National Careers Service 將分析師同統計師放埋一齊講，話通常要有學位，但亦列出 college 同學徒路線。技術員同報告類職位好多時都唔要求學位。如果廣告寫明學位係 essential，作品集代替唔到。"
+        },
+        {
+          "q": "作品集要有幾多個項目？",
+          "a": "兩個做得好嘅，已經可以開始申請。之後見到廣告成日要某樣技能，而你未展示過，先加第三個。"
+        },
+        {
+          "q": "Excel、SQL、Python 應該先學邊樣？",
+          "a": "睇你目標職位要求最多邊樣。好多初級報告工都係先試算表，再到 SQL。冇寫要 Python 就可以遲啲先學。"
+        },
+        {
+          "q": "可唔可以用而家公司嘅資料？",
+          "a": "冇清楚批准就唔可以。用虛構數字重做同類問題，再講明係虛構。"
+        },
+        {
+          "q": "使唔使畀錢讀數據課程？",
+          "a": "先做完兩個項目。仲想有人帶住學，畀錢之前先查下有冇免費 Skills Bootcamp 或者資助課程。",
+          "a_html": "先做完兩個項目。仲想有人帶住學，畀錢之前先查下有冇<a href=\"/education/zh/topics/career-change/skills-bootcamp-free-course-check/\">免費 Skills Bootcamp 或者資助課程</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/test-career-change-six-job-adverts/",
+          "label": "用六份真招聘，驗證轉行方向"
+        },
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "用 AI 寫試算表公式：先用三行實測"
+        },
+        {
+          "path": "topics/career-change/entry-level-it-support-portfolio/",
+          "label": "想搵第一份 IT Helpdesk：整三個實用支援案例"
+        },
+        {
+          "path": "topics/career-change/skills-bootcamp-free-course-check/",
+          "label": "免費 Skills Bootcamp 定資助成人課程？報名前點揀"
+        }
+      ]
+    }
+  }
+}

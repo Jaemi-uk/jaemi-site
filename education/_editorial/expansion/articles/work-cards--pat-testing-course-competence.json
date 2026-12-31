@@ -1,0 +1,173 @@
+{
+  "id": "pat-testing-course-competence",
+  "category": "work-cards",
+  "slug": "pat-testing-course-competence",
+  "intent": "Do you need a PAT testing qualification?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "No licence is needed for PAT testing, but you must be competent. Compare a visual-check course with City & Guilds 2377-77 and see what really needs testing.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "pat-testing-course-compe-s1",
+      "title": "Maintaining portable electrical equipment (HSG107)",
+      "url": "https://books.hse.gov.uk/gempdf/hsg107.pdf",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pat-testing-course-compe-s2",
+      "title": "Electrical Equipment Maintenance and Testing (2377)",
+      "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/2377-electrical-equipment-maintenance-and-testing",
+      "authority": "City & Guilds",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pat-testing-course-compe-s3",
+      "title": "Level 3 Award in the In-Service Inspection and Testing of Electrical Equipment (2377-77) handbook",
+      "url": "https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/2377/2377_level_3/2377-77/centre-documents/2377-77_l3_award_in_the_in-service_inspection_and_testing_of_electrical_equipment_handbook.pdf",
+      "authority": "City & Guilds",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pat-testing-course-compe-s4",
+      "title": "PAT - Portable appliance testing FAQs",
+      "url": "https://www.hse.gov.uk/electricity/faq-portable-appliance-testing.htm",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pat-testing-course-compe-s5",
+      "title": "Maintaining portable electric equipment in low-risk environments (INDG236)",
+      "url": "https://www.hse.gov.uk/pubns/indg236.pdf",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pat-testing-course-compe-s6",
+      "title": "Training and competence",
+      "url": "https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "pat-testing-course-compe-s7",
+      "title": "Electrical safety",
+      "url": "https://www.hseni.gov.uk/articles/electrical-safety",
+      "authority": "HSENI",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Do you need a PAT testing qualification?",
+      "description": "No licence is needed for PAT testing, but you must be competent. Compare a visual-check course with City & Guilds 2377-77 and see what really needs testing.",
+      "h1": "Do you need a PAT testing qualification?",
+      "lead": "You don't need a licence or a particular certificate to do PAT testing in the UK, and you don't have to be an electrician. You do have to be competent: trained for the checks you do, able to use the tester properly and able to understand the results. A course is the usual way to show that.",
+      "body_html": "<h2>Which PAT course should I take?</h2><p>PAT means portable appliance testing: checking that plug-in equipment is safe to use. HSE, the workplace safety regulator for Great Britain, <a href=\"https://books.hse.gov.uk/gempdf/hsg107.pdf\">describes different levels of skill</a>. Pick the row that matches the job.</p><table><thead><tr><th>What you'll do</th><th>What you need</th></tr></thead><tbody><tr><td>Look over your own equipment before using it</td><td>Brief instruction at work</td></tr><tr><td>Formal visual inspections</td><td>Enough training to know what to look for</td></tr><tr><td>Use a simple pass/fail tester</td><td>Practical training on that tester. You don't need electrical trade skills</td></tr><tr><td>Use a tester that gives readings</td><td>Electrical knowledge and practice at judging the readings</td></tr></tbody></table><p>A one-day course may suit someone testing kettles in an office. If you want to test for lots of clients, employers may ask for a full qualification.</p><h2>What is City &amp; Guilds 2377-77?</h2><p>It's the Level 3 award many adverts mean by \"City &amp; Guilds PAT\". It <a href=\"https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/2377-electrical-equipment-maintenance-and-testing\">replaced 2377-22 and 2377-32</a>, so an advert asking for those codes is using old names.</p><p>The <a href=\"https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/2377/2377_level_3/2377-77/centre-documents/2377-77_l3_award_in_the_in-service_inspection_and_testing_of_electrical_equipment_handbook.pdf\">course handbook</a> says:</p><ul><li>You must be 18 or over</li><li>There are 35 guided learning hours</li><li>The online test has 50 questions in 1 hour 45 minutes. It's open book, and the pass mark is 80%, so you need 40 right</li><li>The practical has three tasks: test a Class I (earthed) item, test a Class II (double insulated) item and fill in the paperwork</li></ul><p>City &amp; Guilds aims it at practising electricians. There's no formal entry requirement, but you're expected to know about electrical systems and hazards already. If words like \"insulation resistance\" mean nothing to you, take a beginner course first.</p><h2>Does everything need a PAT test every year?</h2><p>No. The law says work equipment must be kept safe. It <a href=\"https://www.hse.gov.uk/electricity/faq-portable-appliance-testing.htm\">doesn't say you must test it every year</a>, put stickers on it or keep records, though records are useful. How often you check depends on the item and where it's used.</p><p>Example (fictional): a small office has 22 items. Using <a href=\"https://www.hse.gov.uk/pubns/indg236.pdf\">HSE's suggested starting points for low-risk workplaces</a>, the plan looks like this.</p><table><thead><tr><th>Items</th><th>Visual inspection</th><th>Electrical test</th></tr></thead><tbody><tr><td>10 desktop computers, double insulated</td><td>Every 2 to 4 years</td><td>Not needed</td></tr><tr><td>4 table lamps, double insulated</td><td>Every 2 to 4 years</td><td>Not needed</td></tr><tr><td>2 kettles, earthed</td><td>Every 6 months to 1 year</td><td>Every 1 to 2 years</td></tr><tr><td>6 extension leads</td><td>Every 6 months to 4 years</td><td>Every 1 to 5 years</td></tr></tbody></table><p>Whoever uses the kettles and leads should also look them over before use. Only 2 + 6 = 8 of the 22 items need an electrical test at all. The other 14 need a proper look. Knowing this makes you more useful than someone who just offers to \"sticker everything\".</p><p>Building sites are much tougher. HSE's starting point for 230V tools there is a check before every shift, a weekly inspection, and a test before first use on site and then every month.</p><h2>Questions to ask before you pay</h2><ol><li>Ask the employer: \"Which PAT certificate do you accept, and what will I be testing?\"</li><li>Ask if they'll pay. HSE says <a href=\"https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm\">training on work equipment</a> should be in working hours and free to employees</li><li>Ask the course provider if you'll use a real tester and be assessed on it</li><li>Ask who awards the certificate and whether the price includes the assessment, resit and VAT</li><li>Wait before buying a tester. Your employer may already have one</li></ol><p>You can copy this:</p><blockquote><p>Hi, before I book a PAT course, could you tell me which certificate you accept and whether I'd use a pass/fail tester or one that gives readings? Is the training paid for?</p></blockquote><p>If a site says PAT training makes you a qualified electrician, walk away. That's <a href=\"/education/topics/work-cards/electrician-qualification-ecs-card/\">a much longer route</a>.</p><h2>What should you do when something fails?</h2><p>Take it out of use, label it so nobody plugs it back in, record it and tell the person in charge. Don't open it up or repair it unless that's something you're separately trained to do.</p><p>A good record is short:</p><table><thead><tr><th>Item</th><th>Found</th><th>Action</th></tr></thead><tbody><tr><td>F-014 monitor</td><td>No damage seen</td><td>Next look due December 2028</td></tr><tr><td>F-022 vacuum</td><td>Cracked plug</td><td>Out of use, reported to manager</td></tr></tbody></table><p>PAT is often one part of a wider job. If that appeals, look at <a href=\"/education/topics/career-change/building-maintenance-assistant-first-job/\">building maintenance assistant jobs</a>.</p><h2>Is it different in Northern Ireland?</h2><p>The law has a different name, the Electricity at Work Regulations (Northern Ireland) 1991, and the regulator is HSENI. It also wants <a href=\"https://www.hseni.gov.uk/articles/electrical-safety\">regular checks that include portable equipment</a>, and says only competent people should work on electrical systems.</p>",
+      "faqs": [
+        {
+          "q": "Is PAT testing a legal requirement?",
+          "a": "Not by name. Employers must keep electrical equipment safe, and testing is one way to do that. A contract, insurer or client may still ask for it."
+        },
+        {
+          "q": "Can I do PAT testing after an online course?",
+          "a": "Online learning can teach you what damage to look for. If you'll use a tester, you need hands-on practice and someone to check you're doing it right."
+        },
+        {
+          "q": "Do new appliances need a PAT test?",
+          "a": "Not usually. HSE says new equipment should arrive safe, but look it over for damage before using it."
+        },
+        {
+          "q": "Does a PAT certificate expire?",
+          "a": "The law sets no expiry date. Your skills still need to be up to date, and an employer or client can ask for recent training."
+        },
+        {
+          "q": "Can I test sockets and house wiring with a PAT certificate?",
+          "a": "No. Fixed wiring is separate work that needs different skills. If you're unsure what a job needs, use our guide to checking licences.",
+          "a_html": "No. Fixed wiring is separate work that needs different skills. If you're unsure what a job needs, use our <a href=\"/education/topics/work-cards/check-if-a-job-requires-a-licence/\">guide to checking licences</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/electrician-qualification-ecs-card/",
+          "label": "How to become an electrician in the UK: training and ECS cards"
+        },
+        {
+          "path": "topics/career-change/building-maintenance-assistant-first-job/",
+          "label": "Building maintenance assistant jobs: how to start"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Does this job really need a licence?"
+        },
+        {
+          "path": "topics/work-cards/workplace-fire-warden-marshal-training/",
+          "label": "Fire warden training: do you need it and who pays?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "做 PAT 電器測試要唔要考牌？",
+      "description": "PAT 測試冇法定牌照，但要有足夠能力。教你分清目視檢查班同 City & Guilds 2377-77，再用 22 件電器示範邊啲先真係要測試。",
+      "h1": "做 PAT 電器測試要唔要考牌？",
+      "lead": "喺英國做 PAT 電器測試，冇法定牌照，亦冇指定要考邊張證書，唔係電工都做得。但你一定要「有能力」（competent）：受過相應訓練、識用測試機、又睇得明結果。上堂考證，就係最常見嘅證明方法。",
+      "body_html": "<h2>PAT 課程應該報邊種？</h2><p>PAT 即係 portable appliance testing，檢查插電用嘅電器安唔安全。大不列顛嘅職安監管機構 HSE <a href=\"https://books.hse.gov.uk/gempdf/hsg107.pdf\">將能力分成幾個層次</a>，你對返份工要做嘅嘢就知報邊種。</p><table><thead><tr><th>你要做乜</th><th>需要啲乜</th></tr></thead><tbody><tr><td>自己用之前望一望部機</td><td>返工時簡單教一教</td></tr><tr><td>正式目視檢查</td><td>受過訓練，知道要睇邊啲位</td></tr><tr><td>用簡單嘅 pass/fail 測試機</td><td>學識操作嗰部機，唔使有電工底子</td></tr><tr><td>用會顯示讀數嘅測試機</td><td>有電力知識，識判斷讀數</td></tr></tbody></table><p>淨係幫公司測下水煲，一日班可能已經夠。如果想幫好多客戶做測試，僱主就可能要你有完整資格。</p><h2>City &amp; Guilds 2377-77 係咩？</h2><p>好多招聘廣告講嘅「City &amp; Guilds PAT」就係呢張 Level 3 證書。佢<a href=\"https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/2377-electrical-equipment-maintenance-and-testing\">已經取代咗 2377-22 同 2377-32</a>，所以廣告寫呢兩個編號，其實係用緊舊名。</p><p><a href=\"https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/2377/2377_level_3/2377-77/centre-documents/2377-77_l3_award_in_the_in-service_inspection_and_testing_of_electrical_equipment_handbook.pdf\">課程手冊</a>寫明：</p><ul><li>要滿 18 歲</li><li>指導學時係 35 個鐘</li><li>網上試 1 小時 45 分鐘答 50 題，可以揭書，80% 合格，即係要啱 40 題</li><li>實務試有三部分：測試一件 Class I（有地線）電器、一件 Class II（雙重絕緣）電器，再填好紀錄</li></ul><p>City &amp; Guilds 話呢張主要係為在職電工而設。冇正式入讀要求，但預咗你本身對電力系統同危險有認識。如果「insulation resistance」（絕緣電阻）呢啲字你完全未聽過，就先讀初班。</p><h2>係咪所有電器每年都要做 PAT？</h2><p>唔係。法例要求工作用嘅電器保持安全，但<a href=\"https://www.hse.gov.uk/electricity/faq-portable-appliance-testing.htm\">冇講明每年要測試</a>，亦冇規定要貼標籤或者留紀錄，不過有紀錄會方便好多。幾耐查一次，要睇係咩電器、喺邊度用。</p><p>例子（虛構）：一間細寫字樓有 22 件電器。用 <a href=\"https://www.hse.gov.uk/pubns/indg236.pdf\">HSE 畀低風險工作地方嘅建議起點</a>，可以咁安排：</p><table><thead><tr><th>電器</th><th>目視檢查</th><th>儀器測試</th></tr></thead><tbody><tr><td>10 部桌面電腦，雙重絕緣</td><td>每 2 至 4 年</td><td>唔使</td></tr><tr><td>4 盞枱燈，雙重絕緣</td><td>每 2 至 4 年</td><td>唔使</td></tr><tr><td>2 個電水煲，有地線</td><td>每 6 個月至 1 年</td><td>每 1 至 2 年</td></tr><tr><td>6 條拖板</td><td>每 6 個月至 4 年</td><td>每 1 至 5 年</td></tr></tbody></table><p>電水煲同拖板，用嘅人每次用之前都要望一望。即係 22 件入面，得 2 + 6 = 8 件要用儀器測試，其餘 14 件認真睇清楚就得。識得咁分，比淨係識得「樣樣貼張貼紙」有用好多。</p><p>地盤就嚴格得多。HSE 對地盤 230V 工具嘅建議起點，係每更開工前睇一次、每星期正式檢查一次，而第一次喺地盤用之前要測試，之後每個月再測試一次。</p><h2>畀錢報名之前問清楚</h2><ol><li>問僱主接受邊張 PAT 證書，同埋要測試啲乜</li><li>問公司會唔會畀錢。HSE 話<a href=\"https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm\">使用工作設備嘅訓練</a>，應該喺工作時間做，員工唔使自己出錢</li><li>問課程有冇真機練習，會唔會考你操作</li><li>問邊個機構發證，學費包唔包考核、補考同 VAT</li><li>唔好急住買測試機，公司可能已經有</li></ol><p>可以直接用呢段英文，問對方接受邊張證書、用邊種測試機，同埋係咪公司出錢：</p><blockquote><p>Hi, before I book a PAT course, could you tell me which certificate you accept and whether I'd use a pass/fail tester or one that gives readings? Is the training paid for?</p></blockquote><p>如果有網站話讀完 PAT 就係合格電工，唔好信。做電工係<a href=\"/education/zh/topics/work-cards/electrician-qualification-ecs-card/\">另一條長好多嘅路</a>。</p><h2>測試唔合格點算？</h2><p>即刻停用，貼好標示等其他人唔會再插返去用，寫低紀錄，再通知負責人。除非你另外受過維修訓練，否則唔好自己拆開嚟整。</p><p>紀錄簡簡單單就得：</p><table><thead><tr><th>電器</th><th>發現</th><th>處理</th></tr></thead><tbody><tr><td>F-014 螢幕</td><td>睇唔到有損壞</td><td>2028 年 12 月再睇</td></tr><tr><td>F-022 吸塵機</td><td>插頭裂咗</td><td>停用，已經通知經理</td></tr></tbody></table><p>PAT 好多時只係一份工嘅其中一部分。有興趣嘅話，可以睇下<a href=\"/education/zh/topics/career-change/building-maintenance-assistant-first-job/\">樓宇維修助理工</a>。</p><h2>北愛爾蘭有冇唔同？</h2><p>當地法例叫 Electricity at Work Regulations (Northern Ireland) 1991，監管機構係 HSENI。佢一樣要求<a href=\"https://www.hseni.gov.uk/articles/electrical-safety\">定期檢查，包括手提電器</a>，亦講明只有有能力嘅人先可以處理電力系統。</p>",
+      "faqs": [
+        {
+          "q": "PAT 測試係咪法律規定？",
+          "a": "法例冇指名要做 PAT。僱主要確保電器安全，測試係其中一個方法。不過合約、保險公司或者客戶都可能會要求。"
+        },
+        {
+          "q": "上網讀完課程，可唔可以做 PAT？",
+          "a": "網課可以教你睇邊啲損壞。如果要用測試機，就要有真機練習，仲要有人確認你做得啱。"
+        },
+        {
+          "q": "新買嘅電器要唔要做 PAT？",
+          "a": "通常唔使。HSE 話新電器本身應該係安全，但用之前都要望清楚有冇爛。"
+        },
+        {
+          "q": "PAT 證書會唔會過期？",
+          "a": "法例冇定有效期。不過你嘅技能要保持到，僱主或者客戶亦可以要求你近年受過訓練。"
+        },
+        {
+          "q": "有 PAT 證書，可唔可以測試插座同屋企電線？",
+          "a": "唔可以。固定線路係另一種工作，要另外嘅技能。唔肯定份工要咩資格，可以睇點查工作要唔要牌照。",
+          "a_html": "唔可以。固定線路係另一種工作，要另外嘅技能。唔肯定份工要咩資格，可以睇<a href=\"/education/zh/topics/work-cards/check-if-a-job-requires-a-licence/\">點查工作要唔要牌照</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/electrician-qualification-ecs-card/",
+          "label": "英國轉行做電工：訓練同 ECS 卡路線"
+        },
+        {
+          "path": "topics/career-change/building-maintenance-assistant-first-job/",
+          "label": "冇技工牌點樣搵樓宇維修助理工？"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "呢份工真係要牌照？"
+        },
+        {
+          "path": "topics/work-cards/workplace-fire-warden-marshal-training/",
+          "label": "Fire warden 消防訓練：要唔要考、邊個畀錢？"
+        }
+      ]
+    }
+  }
+}

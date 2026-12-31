@@ -1,0 +1,141 @@
+{
+  "id": "ai-grocery-unit-price-basket",
+  "category": "ai-and-tech",
+  "slug": "ai-grocery-unit-price-basket",
+  "intent": "Which pack is cheaper? Compare unit prices with AI",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Bigger packs and loyalty offers aren't always cheaper. Work out the price per kilo in seconds, then paste our prompt to compare your whole shop.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "ai-grocery-unit-price-ba-s1",
+      "title": "Unit pricing: information for consumers",
+      "url": "https://www.gov.uk/government/publications/unit-pricing-information-for-consumers/unit-pricing-information-for-consumers",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-grocery-unit-price-ba-s2",
+      "title": "A short guide to unit pricing",
+      "url": "https://competitionandmarkets.blog.gov.uk/2024/01/30/a-short-guide-to-unit-pricing/",
+      "authority": "Competition and Markets Authority",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "ai-grocery-unit-price-ba-s3",
+      "title": "Price Marking Order 2004: government guidance",
+      "url": "https://www.gov.uk/government/publications/price-marking-order-2004-government-guidance/price-marking-order-2004-government-guidance",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Which pack is cheaper? Compare unit prices with AI",
+      "description": "Bigger packs and loyalty offers aren't always cheaper. Work out the price per kilo in seconds, then paste our prompt to compare your whole shop.",
+      "h1": "Which pack is cheaper? Compare unit prices with AI",
+      "lead": "To find the cheaper pack, divide the price by the weight or volume and compare the cost per kilo or litre. Then check how many packs you'd really have to buy, and add any extra bus fare or delivery charge. AI can do the sums for a whole shopping list, but you need to give it real prices.",
+      "body_html": "<h2>How do I work out the unit price?</h2><p>The unit price is what something costs per kilo, per litre or per item. UK shops usually print it in small letters <a href=\"https://www.gov.uk/government/publications/unit-pricing-information-for-consumers/unit-pricing-information-for-consumers\">under the main price on the shelf label</a>, and show it online too.</p><p>If it's missing, use your phone's calculator:</p><ul><li><strong>Price per kilo</strong> = price ÷ grams × 1,000</li><li><strong>Price per litre</strong> = price ÷ millilitres × 1,000</li><li><strong>Price per item</strong> = price ÷ number in the pack</li></ul><p>Is one label per 100 g and the other per kilo? Multiply the 100 g price by 10 and they match.</p><p>Bigger isn't always better. In the government's own example, 600 ml of orange juice for 95p works out at <a href=\"https://www.gov.uk/government/publications/unit-pricing-information-for-consumers/unit-pricing-information-for-consumers\">15.8p per 100 ml, while a 1.5 litre family pack at £3.50 is 23.3p</a>. The Competition and Markets Authority also found that <a href=\"https://competitionandmarkets.blog.gov.uk/2024/01/30/a-short-guide-to-unit-pricing/\">multipacks, special offers and bagged fruit and veg</a> aren't always the best value.</p><h2>The lowest unit price can still cost you more</h2><p>Example (fictional prices). You need 1 kg of oats:</p><table><thead><tr><th>Oats</th><th>Price</th><th>Per kilo</th><th>To get at least 1 kg, you pay</th></tr></thead><tbody><tr><td>A: 500 g</td><td>£1.35</td><td>£2.70</td><td>2 packs = £2.70</td></tr><tr><td>B: 1 kg</td><td>£2.50</td><td>£2.50</td><td>1 pack = £2.50</td></tr><tr><td>C: 750 g</td><td>£1.80</td><td>£2.40</td><td>2 packs = £3.60</td></tr></tbody></table><p>C is cheapest per kilo, but B is the cheapest way to get what you need. C only wins if you'll eat the extra 500 g.</p><p>The same goes for fresh food. A bigger bottle of milk is a bargain only if you finish it. Check the date before you stock up, and see <a href=\"/education/topics/settling-in-the-uk/food-use-by-best-before-uk/\">what use by and best before really mean</a>.</p><h2>Are loyalty prices and multibuys really cheaper?</h2><p>Work out both prices. Say a 400 g tin is £1.20, or three for £3 (fictional):</p><ul><li>One tin: £1.20 ÷ 400 × 1,000 = £3.00 per kilo</li><li>Three tins: £3.00 ÷ 1,200 × 1,000 = £2.50 per kilo</li></ul><p>That's a saving of 60p, as long as you wanted three tins.</p><p>Labels should be more helpful now. Since 6 April 2026, shops in England, Scotland and Wales have to show <a href=\"https://www.gov.uk/government/publications/price-marking-order-2004-government-guidance/price-marking-order-2004-government-guidance\">the unit price for the loyalty or offer price as well as the normal one</a>, along with any condition such as \"with loyalty card\". Northern Ireland has its own rules.</p><p>You still won't see a unit price everywhere. Small shops (280 square metres of sales floor or less) don't have to show one for pre-packed goods. Meal deals and food marked down because it's near its date can be exempt too. That's when the calculator helps.</p><h2>Compare the whole basket, not one item</h2><p>Example (fictional prices), for the same shopping list:</p><table><thead><tr><th></th><th>Shop X</th><th>Shop Y</th></tr></thead><tbody><tr><td>Oats, 1 kg</td><td>£2.50</td><td>£2.60</td></tr><tr><td>Milk, 2 litres</td><td>£2.30</td><td>£2.20</td></tr><tr><td>Tins, 3 × 400 g</td><td>£3.00</td><td>£2.85</td></tr><tr><td>Food total</td><td>£7.80</td><td>£7.65</td></tr><tr><td>Extra travel</td><td>£0</td><td>£1.50</td></tr><tr><td>What you really pay</td><td>£7.80</td><td>£9.15</td></tr></tbody></table><p>Y's food is 15p cheaper, but a special trip makes it £1.35 dearer. If you're passing Y anyway, the travel is £0 and Y wins by 15p.</p><h2>A prompt that does the sums for you</h2><ol><li>Note the exact product, pack size, price and any condition for each shop.</li><li>Type them into the prompt. Leave out your loyalty card number and full receipts. Our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist</a> says why.</li><li>Paste it into ChatGPT, Gemini, Claude or whichever assistant you use.</li><li>Check one unit price and one total on your calculator.</li></ol><blockquote><p>Compare the cost of my shopping at two shops. Use only the prices I give you. If something is missing, write \"unknown\" and don't guess.<br>I need: 1 kg oats, 2 litres milk, three 400 g tins.<br>Shop X: [product, pack size, price, any offer condition]<br>Shop Y: [product, pack size, price, any offer condition]<br>Extra travel or delivery: X £0, Y £1.50.<br>For each item show the price per kilo or litre, how many packs I must buy, and what I pay. Keep normal prices and loyalty prices separate. Then give the total for each shop, with travel, and show your working.</p></blockquote><p>Try it with the table above first. You should get £7.80 and £9.15. If you don't, ask it to redo the sum one line at a time.</p><p>Shop the same way every week? Put it in a spreadsheet instead, and <a href=\"/education/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">test the formula on three rows</a> before you trust it.</p><h2>Quick check before you pay</h2><ol class=\"checklist\"><li>Both prices use the same unit</li><li>I counted whole packs, not just the price per kilo</li><li>I've got the card or app the offer needs</li><li>I'll use it all before it goes off</li><li>I've added travel, delivery or the minimum spend</li></ol>",
+      "faqs": [
+        {
+          "q": "Is the lowest unit price always the best deal?",
+          "a": "No. It tells you the cost per kilo, not what you'll spend today. If you throw half away, the bigger pack was the dear one."
+        },
+        {
+          "q": "Can AI look up supermarket prices for me?",
+          "a": "Some assistants can search the web, but the price may be old, from another branch or for members only. Use the price on the shelf or in the shop's own app."
+        },
+        {
+          "q": "How do I compare toilet roll or washing powder?",
+          "a": "Use what you actually use up. Compare toilet roll per sheet and washing powder per wash, because roll sizes and doses differ between brands."
+        },
+        {
+          "q": "What if a shop's label looks wrong?",
+          "a": "Work it out yourself and tell a member of staff. For advice about a pricing problem, contact Citizens Advice."
+        },
+        {
+          "q": "Can AI plan meals around these prices too?",
+          "a": "Yes. Once you've got your checked prices, use our budget meal plan prompt.",
+          "a_html": "Yes. Once you've got your checked prices, use our <a href=\"/education/topics/ai-and-tech/ai-meal-plan-grocery-budget/\">budget meal plan prompt</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/ai-meal-plan-grocery-budget/",
+          "label": "AI meal planning on a budget: a prompt that uses real prices"
+        },
+        {
+          "path": "topics/settling-in-the-uk/food-use-by-best-before-uk/",
+          "label": "Use by vs best before: can you still eat it?"
+        },
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "Compare quotes with AI and check the result"
+        },
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "Test an AI spreadsheet formula on just three rows"
+        }
+      ]
+    },
+    "zh": {
+      "title": "邊包先最抵？用 AI 計超市單位價",
+      "description": "大包裝同會員價未必最平。學識幾秒計出每公斤幾錢，再用現成 prompt 比較兩間超市嘅全單總價，連車費都計埋。",
+      "h1": "邊包先最抵？用 AI 計超市單位價",
+      "lead": "想知邊包抵，就用價錢除以重量或者容量，比較每公斤或者每公升幾錢。跟住睇你實際要買幾多包，再加埋額外車費或者送貨費。成張購物單都可以叫 AI 計，不過價錢要由你提供真實嗰個。",
+      "body_html": "<h2>單位價點樣計？</h2><p>單位價（unit price）即係每公斤、每公升或者每件幾錢。英國超市通常用細字印喺<a href=\"https://www.gov.uk/government/publications/unit-pricing-information-for-consumers/unit-pricing-information-for-consumers\">貨架標籤嘅價錢下面</a>，網上買都有寫。</p><p>見唔到嘅話，用手機計數機：</p><ul><li><strong>每公斤</strong> = 價錢 ÷ 克數 × 1,000</li><li><strong>每公升</strong> = 價錢 ÷ 毫升數 × 1,000</li><li><strong>每件</strong> = 價錢 ÷ 件數</li></ul><p>一個寫每 100 g，另一個寫每 kg？將 100 g 嗰個乘 10，就可以直接比。</p><p>大包唔一定抵。政府自己舉嘅例子：600 ml 橙汁賣 95p，即係<a href=\"https://www.gov.uk/government/publications/unit-pricing-information-for-consumers/unit-pricing-information-for-consumers\">每 100 ml 15.8p；1.5 公升家庭裝賣 £3.50，反而要 23.3p</a>。競爭及市場管理局 CMA 亦都發現，<a href=\"https://competitionandmarkets.blog.gov.uk/2024/01/30/a-short-guide-to-unit-pricing/\">多件裝、特價貨同入咗袋嘅蔬果</a>唔一定最抵。</p><h2>單位價最平，都可能畀多咗錢</h2><p>例子（價錢虛構）：你要買 1 kg 燕麥。</p><table><thead><tr><th>燕麥</th><th>價錢</th><th>每公斤</th><th>買夠 1 kg 要畀</th></tr></thead><tbody><tr><td>A：500 g</td><td>£1.35</td><td>£2.70</td><td>2 包 = £2.70</td></tr><tr><td>B：1 kg</td><td>£2.50</td><td>£2.50</td><td>1 包 = £2.50</td></tr><tr><td>C：750 g</td><td>£1.80</td><td>£2.40</td><td>2 包 = £3.60</td></tr></tbody></table><p>計每公斤，C 最平；但要買夠 1 kg，B 先係畀得最少。除非多出嚟嗰 500 g 你真係會食，C 先抵。</p><p>新鮮嘢都一樣，大樽牛奶飲得晒先叫抵。入貨之前睇清楚日期，順便睇下 <a href=\"/education/zh/topics/settling-in-the-uk/food-use-by-best-before-uk/\">use by 同 best before 點分</a>。</p><h2>會員價同多買優惠係咪真係平啲？</h2><p>兩個價都計一次。假設一罐 400 g 賣 £1.20，三罐 £3（虛構）：</p><ul><li>買一罐：£1.20 ÷ 400 × 1,000 = 每公斤 £3.00</li><li>買三罐：£3.00 ÷ 1,200 × 1,000 = 每公斤 £2.50</li></ul><p>即係慳 60p，前提係你本身都想要三罐。</p><p>而家啲標籤應該易睇咗。由 2026 年 4 月 6 日起，英格蘭、蘇格蘭同威爾斯嘅商店，<a href=\"https://www.gov.uk/government/publications/price-marking-order-2004-government-guidance/price-marking-order-2004-government-guidance\">會員價或者優惠價都要標明單位價，同正常價一齊寫出嚟</a>，亦要寫明條件，例如「要有會員卡」。北愛爾蘭有自己嘅規定。</p><p>不過唔係樣樣都有單位價。細舖（賣貨面積 280 平方米或以下）嘅預先包裝貨品可以唔標，套餐優惠同就到期減價嘅食物都可能豁免。呢啲時候就要靠計數機。</p><h2>比較全單，唔好淨係睇一件</h2><p>例子（價錢虛構），同一張購物單：</p><table><thead><tr><th></th><th>X 店</th><th>Y 店</th></tr></thead><tbody><tr><td>燕麥 1 kg</td><td>£2.50</td><td>£2.60</td></tr><tr><td>牛奶 2 公升</td><td>£2.30</td><td>£2.20</td></tr><tr><td>罐頭 3 × 400 g</td><td>£3.00</td><td>£2.85</td></tr><tr><td>食物總數</td><td>£7.80</td><td>£7.65</td></tr><tr><td>額外車費</td><td>£0</td><td>£1.50</td></tr><tr><td>實際要畀</td><td>£7.80</td><td>£9.15</td></tr></tbody></table><p>Y 店啲嘢平 15p，但專登去一轉就貴咗 £1.35。如果你本身都會經過 Y 店，車費當 £0，咁 Y 就平 15p。</p><h2>叫 AI 幫你計嘅 prompt</h2><ol><li>記低每間舖嘅貨品、包裝大細、價錢同優惠條件。</li><li>填入下面個 prompt。會員卡號碼同成張收據唔好放上去，原因睇<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">私隱檢查清單</a>。</li><li>貼去 ChatGPT、Gemini、Claude 或者你慣用嘅 AI。</li><li>用計數機抽查一個單位價同一個總數。</li></ol><blockquote><p>幫我比較喺兩間舖買嘢要幾錢。只可以用我提供嘅價錢，資料唔夠就寫「未知」，唔好估。<br>我要買：1 kg 燕麥、2 公升牛奶、三罐 400 g 罐頭。<br>X 店：[貨品、包裝大細、價錢、優惠條件]<br>Y 店：[貨品、包裝大細、價錢、優惠條件]<br>額外車費或者送貨費：X £0，Y £1.50。<br>每樣嘢列出每公斤或者每公升幾錢、要買幾多包、實際要畀幾多。正常價同會員價分開寫。最後計埋車費，列出兩間舖嘅總數同計算過程。</p></blockquote><p>先用上面個表試一次，答案應該係 £7.80 同 £9.15。唔啱就叫佢逐行再計。</p><p>如果每個禮拜都係咁買，用試算表會更方便，不過信佢之前，先<a href=\"/education/zh/topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/\">用三行數據試下條公式</a>。</p><h2>畀錢之前快速檢查</h2><ol class=\"checklist\"><li>兩個價用緊同一個單位</li><li>計咗要買幾多包，唔係淨係睇每公斤</li><li>優惠要嘅會員卡或者 App，我有</li><li>過期之前用得晒</li><li>加埋車費、送貨費或者最低消費</li></ol>",
+      "faqs": [
+        {
+          "q": "單位價最低係咪一定最抵？",
+          "a": "唔係。佢只係話你知每公斤幾錢，唔係你今日要畀幾多。如果掉咗一半，大包嗰個先係貴。"
+        },
+        {
+          "q": "AI 可唔可以幫我查超市價錢？",
+          "a": "有啲 AI 可以上網搵，但可能係舊價、第二間分店嘅價，或者會員先有。用貨架上面或者超市自己 App 嘅價錢最穩陣。"
+        },
+        {
+          "q": "廁紙同洗衣粉點樣比？",
+          "a": "用你實際用到嘅單位。廁紙計每張，洗衣粉計每次洗衫，因為每個牌子嘅卷同份量都唔同。"
+        },
+        {
+          "q": "標籤睇落計錯咗點算？",
+          "a": "自己計一次，再話畀職員知。如果價錢有問題想搵人問意見，可以聯絡 Citizens Advice（公民諮詢局）。"
+        },
+        {
+          "q": "AI 可唔可以連餐單都幫我諗埋？",
+          "a": "可以。有咗核實過嘅價錢之後，用我哋嘅慳錢餐單 prompt。",
+          "a_html": "可以。有咗核實過嘅價錢之後，用我哋嘅<a href=\"/education/zh/topics/ai-and-tech/ai-meal-plan-grocery-budget/\">慳錢餐單 prompt</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/ai-meal-plan-grocery-budget/",
+          "label": "用 AI 計劃一週餐單同買餸預算：用真實價錢唔超支"
+        },
+        {
+          "path": "topics/settling-in-the-uk/food-use-by-best-before-uk/",
+          "label": "Use by 同 Best before 點分？過期仲食唔食得"
+        },
+        {
+          "path": "topics/ai-and-tech/compare-quotes-with-chatgpt/",
+          "label": "用 AI 比較報價：計清楚，仲要知有乜未問"
+        },
+        {
+          "path": "topics/ai-and-tech/ai-spreadsheet-formula-test-three-rows/",
+          "label": "用 AI 寫試算表公式：先用三行實測"
+        }
+      ]
+    }
+  }
+}

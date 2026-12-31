@@ -1,0 +1,189 @@
+{
+  "id": "adr-driver-training-certificate",
+  "category": "work-cards",
+  "slug": "adr-driver-training-certificate",
+  "intent": "ADR training: how to get and renew your ADR card",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "How long is an ADR course, which modules do you need and when must you renew? Real module hours, exam rules and a date plan before you book.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "adr-driver-training-cert-s1",
+      "title": "Become a qualified dangerous goods (ADR) vehicle driver",
+      "url": "https://www.gov.uk/become-dangerous-goods-driver",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "adr-driver-training-cert-s2",
+      "title": "Taking a training course",
+      "url": "https://www.gov.uk/become-dangerous-goods-driver/taking-a-training-course",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "adr-driver-training-cert-s3",
+      "title": "How to qualify",
+      "url": "https://www.gov.uk/become-dangerous-goods-driver/how-to-qualify",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "adr-driver-training-cert-s4",
+      "title": "Find a training course to become a dangerous goods (ADR) driver",
+      "url": "https://www.gov.uk/find-adr-training",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "adr-driver-training-cert-s5",
+      "title": "Taking a test",
+      "url": "https://www.gov.uk/become-dangerous-goods-driver/taking-a-test",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "adr-driver-training-cert-s6",
+      "title": "Finding a training course",
+      "url": "https://www.gov.uk/become-dangerous-goods-driver/finding-a-training-course",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "adr-driver-training-cert-s7",
+      "title": "Getting, replacing or updating your ADR card",
+      "url": "https://www.gov.uk/become-dangerous-goods-driver/getting-replacing-or-updating-your-adr-card",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "adr-driver-training-cert-s8",
+      "title": "Staying qualified",
+      "url": "https://www.gov.uk/become-dangerous-goods-driver/staying-qualified",
+      "authority": "GOV.UK",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "adr-driver-training-cert-s9",
+      "title": "Carriage of dangerous goods",
+      "url": "https://www.hseni.gov.uk/articles/carriage-dangerous-goods",
+      "authority": "HSENI",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "ADR training: how to get and renew your ADR card",
+      "description": "How long is an ADR course, which modules do you need and when must you renew? Real module hours, exam rules and a date plan before you book.",
+      "h1": "ADR training: how to get and renew your ADR card",
+      "lead": "To get an ADR card, you take an approved course of up to seven days and pass a multiple-choice exam for each module. The card arrives by post and lasts five years. Pick modules that match what you'll carry, and pass your refresher exam at least two weeks before the card runs out.",
+      "body_html": "<h2>Who needs an ADR card?</h2><p>You need one to drive a vehicle carrying dangerous goods covered by the ADR rules, such as fuel, gas or some chemicals. Your employer should tell you if the loads count.</p><p>ADR is an extra, not a replacement. If you'll drive a lorry as the main part of your job, you also need the <a href=\"/education/topics/work-cards/hgv-driver-cpc-start/\">lorry licence and Driver CPC</a>. You don't have to wait, though. GOV.UK says there's <a href=\"https://www.gov.uk/become-dangerous-goods-driver\">no minimum time</a> you must have held your lorry licence before starting ADR training. A criminal record doesn't rule you out either.</p><p>If you'll load tankers at fuel terminals, you also need a Petroleum Driver Passport.</p><h2>Which ADR modules do you need?</h2><p>Everyone takes the core module. Then you add how the goods travel (packages, tanks or both) and which classes you'll carry. Explosives and radioactive materials are simpler: core plus that one module. These are the <a href=\"https://www.gov.uk/become-dangerous-goods-driver/taking-a-training-course\">minimum training times</a>:</p><table><thead><tr><th>Module</th><th>Minimum time</th></tr></thead><tbody><tr><td>Core</td><td>9 hours</td></tr><tr><td>Packages</td><td>1 hour 30 minutes</td></tr><tr><td>Tanks</td><td>7 hours 30 minutes</td></tr><tr><td>Class 2 (gases) or class 3 (flammable liquids)</td><td>1 hour 30 minutes each</td></tr><tr><td>Class 4, 5, 6, 8 or 9</td><td>45 minutes each</td></tr><tr><td>Common characteristics (needed for group A or B)</td><td>1 hour 30 minutes</td></tr><tr><td>Group A (classes 2, 3, 6, 8)</td><td>3 hours 45 minutes</td></tr><tr><td>Group B (classes 4, 5, 9)</td><td>1 hour 30 minutes</td></tr><tr><td>Class 1 (explosives) or class 7 (radioactive)</td><td>6 hours each</td></tr></tbody></table><p>Example (fictional): Laura will deliver drums of paint thinner (class 3) and cleaning acid (class 8). The minimum is 9h + 1h 30m + 1h 30m + 45m = 12 hours 45 minutes, plus exams.</p><p>A colleague wants packages, tanks and both groups. That's 9h + 1h 30m + 7h 30m + 1h 30m + 3h 45m + 1h 30m = 24 hours 45 minutes, plus exams.</p><p>You can <a href=\"https://www.gov.uk/become-dangerous-goods-driver/how-to-qualify\">add classes later</a>, so don't pay for tanks if you'll only carry packages.</p><h2>How to book an ADR course</h2><ol><li>Ask the employer which modules they need and whether they'll pay.</li><li>Search GOV.UK's <a href=\"https://www.gov.uk/find-adr-training\">ADR course finder</a> by postcode.</li><li>Check the centre teaches your classes. Not all offer explosives or radioactive materials.</li><li>Ask for one total price: training, every exam, resits and the card. Centres set their own prices and there's no maximum.</li><li>Ask when and where the exams are. Even if you study online, you sit them <a href=\"https://www.gov.uk/become-dangerous-goods-driver/taking-a-test\">in person at the training centre</a>.</li><li>Take accepted ID, such as your photocard licence or a valid passport.</li></ol><blockquote><p>Hi, for the driver job, do I need ADR before I start? Which modules: packages, tanks, or both, and which classes? Will you pay for the course and exams, and would I have to pay it back if I leave? Thanks, [name]</p></blockquote><p>In England, <a href=\"https://www.gov.uk/become-dangerous-goods-driver/finding-a-training-course\">some Skills Bootcamps</a> cover ADR for free. Our guide to <a href=\"/education/topics/career-change/skills-bootcamp-free-course-check/\">checking a free Skills Bootcamp</a> shows what to ask.</p><h2>What is the ADR exam like?</h2><p>It's multiple choice, taken on a computer, with one exam per module. You find out straight away. You can't use an interpreter, so if English isn't your first language, ask for the course materials early and learn the key safety words.</p><p>If you fail a module, you can <a href=\"https://www.gov.uk/become-dangerous-goods-driver/taking-a-test\">resit it within 16 weeks</a> without doing the training again, as many times as you like. Ask if a same-day resit is possible, and what it costs.</p><h2>When can you start driving with ADR?</h2><p>When the card is in your hand, not when you pass. It's <a href=\"https://www.gov.uk/become-dangerous-goods-driver/getting-replacing-or-updating-your-adr-card\">posted within five working days</a> of the exam, to your address or the training centre's, so ask which. If you carry dangerous goods without the card, you could end up in court with a fine.</p><p>When it arrives, check your name, the expiry date and the classes on the back. If nothing's come after a week, email adr@qualifications.gov.scot. A lost card costs £15 to replace.</p><h2>When should you renew your ADR card?</h2><p>You can start refresher training in the last year of your card and lose nothing, because the new five years run from your old expiry date. Your exam must be at least two weeks before that date. After that, you're back to the full course.</p><table><thead><tr><th>If Laura's card expires on 30 November 2027</th><th>Date</th></tr></thead><tbody><tr><td>Earliest start without losing time</td><td>30 November 2026</td></tr><tr><td>A sensible time to book</td><td>September 2027</td></tr><tr><td>Last day to take the exam</td><td>16 November 2027</td></tr><tr><td>New card would run until</td><td>30 November 2032</td></tr></tbody></table><p>Up to <a href=\"https://www.gov.uk/become-dangerous-goods-driver/staying-qualified\">14 hours of ADR training</a> can count towards your 35 hours of Driver CPC, leaving 35 − 14 = 21. It isn't automatic. You have to email DVSA with proof.</p><h2>What to check before you accept an ADR job</h2><ol class=\"checklist\"><li>Your card covers the right classes, and tanks if you'll drive a tanker</li><li>Your lorry licence and Driver CPC are in date</li><li>Your <a href=\"/education/topics/work-cards/digital-tachograph-driver-card-apply-renew/\">tachograph driver card</a> is ready, if the vehicle needs one</li><li>The employer will train you on its own loads and emergency steps</li><li>The next refresher date is in your calendar</li></ol>",
+      "faqs": [
+        {
+          "q": "How much does an ADR course cost?",
+          "a": "There's no fixed price. It depends on the centre and how many modules you take. Compare total prices with exams included."
+        },
+        {
+          "q": "Can I do ADR training online?",
+          "a": "Some centres teach by video call. The exams are always in person at the centre."
+        },
+        {
+          "q": "Does ADR replace Driver CPC?",
+          "a": "No. They're separate. If lorry driving is the main part of your job, you need both."
+        },
+        {
+          "q": "What happens if my ADR card has expired?",
+          "a": "You can't renew it with a refresher. You'll need to take the full training and exams again, and you can't carry dangerous goods until the new card arrives."
+        },
+        {
+          "q": "Is ADR different in Northern Ireland?",
+          "a": "The rules come from the same international agreement, but Northern Ireland has its own regulations. HSENI says drivers need ADR training for the goods they carry and a valid certificate. Check locally which courses are approved.",
+          "a_html": "The rules come from the same international agreement, but Northern Ireland has its own regulations. <a href=\"https://www.hseni.gov.uk/articles/carriage-dangerous-goods\">HSENI says</a> drivers need ADR training for the goods they carry and a valid certificate. Check locally which courses are approved."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/hgv-driver-cpc-start/",
+          "label": "Become an HGV driver: licence and Driver CPC"
+        },
+        {
+          "path": "topics/career-change/skills-bootcamp-free-course-check/",
+          "label": "Free Skills Bootcamp or funded adult course?"
+        },
+        {
+          "path": "topics/work-cards/digital-tachograph-driver-card-apply-renew/",
+          "label": "Tachograph driver card: apply, renew or replace"
+        },
+        {
+          "path": "topics/work-cards/transport-manager-cpc-goods-passenger/",
+          "label": "Transport Manager CPC: exams, cost and which to take"
+        }
+      ]
+    },
+    "zh": {
+      "title": "ADR 危險品司機證：課程、考試同續期點計",
+      "description": "想揸危險品貨車要 ADR 卡。教你揀 module、計最少上堂時數、考試同重考規則，仲有續期最遲幾時考，附日期例子同問僱主嘅英文訊息。",
+      "h1": "ADR 危險品司機證：課程、考試同續期點計",
+      "lead": "想攞 ADR 卡，要讀最長七日嘅認可課程，每個 module 考一次選擇題。合格之後張卡會寄畀你，五年有效。揀 module 要跟你將來運嘅貨；續期就要喺到期前最少兩星期考完 refresher。",
+      "body_html": "<h2>邊個要有 ADR 卡？</h2><p>揸車運 ADR 規管嘅危險品，例如燃油、氣體或者某啲化學品，就要有。運嘅貨計唔計，僱主應該話到你知。</p><p>ADR 係額外資格，代替唔到其他牌。如果主要工作係揸貨車，仲要有<a href=\"/education/zh/topics/work-cards/hgv-driver-cpc-start/\">貨車牌同 Driver CPC</a>。不過唔使等：GOV.UK 話攞咗貨車牌之後，<a href=\"https://www.gov.uk/become-dangerous-goods-driver\">冇規定要隔幾耐</a>先可以讀 ADR。有案底都唔代表一定唔得。</p><p>要去油庫幫油罐車入油嘅話，仲要 Petroleum Driver Passport。</p><h2>ADR 要讀邊啲 module？</h2><p>人人都要讀 core。跟住揀運送方式（packages 即係包裝貨，tanks 即係罐車，可以兩樣都讀），再揀危險品類別。爆炸品同放射性物質就簡單啲，core 加嗰個 module 就得。以下係<a href=\"https://www.gov.uk/become-dangerous-goods-driver/taking-a-training-course\">最少上堂時間</a>：</p><table><thead><tr><th>Module</th><th>最少時間</th></tr></thead><tbody><tr><td>Core（核心）</td><td>9 小時</td></tr><tr><td>Packages（包裝貨）</td><td>1 小時 30 分</td></tr><tr><td>Tanks（罐車）</td><td>7 小時 30 分</td></tr><tr><td>Class 2（氣體）或 class 3（易燃液體）</td><td>每個 1 小時 30 分</td></tr><tr><td>Class 4、5、6、8 或 9</td><td>每個 45 分鐘</td></tr><tr><td>Common characteristics（讀 group A 或 B 都要）</td><td>1 小時 30 分</td></tr><tr><td>Group A（class 2、3、6、8）</td><td>3 小時 45 分</td></tr><tr><td>Group B（class 4、5、9）</td><td>1 小時 30 分</td></tr><tr><td>Class 1（爆炸品）或 class 7（放射性物質）</td><td>每個 6 小時</td></tr></tbody></table><p>例子（虛構）：Laura 要送一桶桶嘅天拿水（class 3）同清潔用酸（class 8）。最少要 9 小時 + 1 小時 30 分 + 1 小時 30 分 + 45 分 = 12 小時 45 分，未計考試。</p><p>佢同事想讀齊包裝貨、罐車同兩個 group，就係 9 小時 + 1 小時 30 分 + 7 小時 30 分 + 1 小時 30 分 + 3 小時 45 分 + 1 小時 30 分 = 24 小時 45 分，未計考試。</p><p>類別可以<a href=\"https://www.gov.uk/become-dangerous-goods-driver/how-to-qualify\">遲啲再加</a>，所以淨係送包裝貨就唔使畀錢讀罐車。</p><h2>點樣報 ADR 課程？</h2><ol><li>問僱主要邊啲 module、公司畀唔畀錢。</li><li>用 GOV.UK 嘅 <a href=\"https://www.gov.uk/find-adr-training\">ADR 課程搜尋</a>輸入 postcode。</li><li>問中心教唔教你要嘅類別。爆炸品同放射性物質唔係間間都有。</li><li>叫佢報一個總數：學費、所有考試、重考同張卡。收費由中心自己定，冇上限。</li><li>問幾時考、喺邊考。就算網上上堂，都要<a href=\"https://www.gov.uk/become-dangerous-goods-driver/taking-a-test\">親身去訓練中心考</a>。</li><li>帶認可身份證明，例如車牌卡或者有效護照。</li></ol><blockquote><p>Hi, for the driver job, do I need ADR before I start? Which modules: packages, tanks, or both, and which classes? Will you pay for the course and exams, and would I have to pay it back if I leave? Thanks, [name]</p></blockquote><p>呢段係問僱主：開工前要唔要有 ADR、要邊啲 module 同類別、公司畀唔畀學費，同埋離職使唔使還返。</p><p>喺英格蘭，<a href=\"https://www.gov.uk/become-dangerous-goods-driver/finding-a-training-course\">有啲 Skills Bootcamp</a> 可以免費讀 ADR。報名前要問咩，睇<a href=\"/education/zh/topics/career-change/skills-bootcamp-free-course-check/\">免費 Skills Bootcamp 點揀</a>。</p><h2>ADR 考試係點㗎？</h2><p>用電腦答選擇題，每個 module 考一次，即場有結果。考試唔可以用傳譯，所以英文唔係母語嘅話，早啲問中心攞教材，記熟啲安全字眼。</p><p>有 module 唔合格，<a href=\"https://www.gov.uk/become-dangerous-goods-driver/taking-a-test\">16 星期內可以重考</a>，唔使再上堂，次數不限。問埋可唔可以即日重考、收幾錢。</p><h2>考到 ADR 幾時可以開工？</h2><p>要張卡到手先得，唔係合格嗰日。卡會喺考試後<a href=\"https://www.gov.uk/become-dangerous-goods-driver/getting-replacing-or-updating-your-adr-card\">五個工作天內寄出</a>，可能寄去你屋企或者訓練中心，問清楚係邊度。未有卡就運危險品，可能要上庭兼罰款。</p><p>收到之後，核對個名、到期日同卡背嘅類別。過咗一星期都未到，就 email 去 adr@qualifications.gov.scot。唔見咗補領收 £15。</p><h2>ADR 卡幾時續期？</h2><p>到期前最後一年就可以開始讀 refresher，唔會蝕時間，因為新嘅五年由舊到期日計起。但最遲要喺到期前兩星期考。過咗呢條線，就要由頭讀過。</p><table><thead><tr><th>如果 Laura 張卡 2027 年 11 月 30 日到期</th><th>日期</th></tr></thead><tbody><tr><td>最早開始又唔會蝕時間</td><td>2026 年 11 月 30 日</td></tr><tr><td>比較穩陣嘅報名時間</td><td>2027 年 9 月</td></tr><tr><td>最遲考試日</td><td>2027 年 11 月 16 日</td></tr><tr><td>新卡有效至</td><td>2032 年 11 月 30 日</td></tr></tbody></table><p><a href=\"https://www.gov.uk/become-dangerous-goods-driver/staying-qualified\">最多 14 小時 ADR 訓練</a>可以計入 Driver CPC 嘅 35 小時，即係淨返 35 − 14 = 21 小時。唔會自動計，你要 email 證明畀 DVSA。</p><h2>接 ADR 工作之前要 check 咩？</h2><ol class=\"checklist\"><li>張卡包到你要運嘅類別；揸罐車就要有 tanks</li><li>貨車牌同 Driver CPC 未過期</li><li>架車要用嘅話，準備好<a href=\"/education/zh/topics/work-cards/digital-tachograph-driver-card-apply-renew/\">行車紀錄儀司機卡</a></li><li>僱主會教你公司嘅貨同緊急步驟</li><li>日曆寫低下次 refresher 日期</li></ol>",
+      "faqs": [
+        {
+          "q": "ADR 課程要幾多錢？",
+          "a": "冇劃一價。睇邊間中心、讀幾多個 module。格價要用包埋考試嘅總數。"
+        },
+        {
+          "q": "ADR 可唔可以網上讀？",
+          "a": "有啲中心用視像上堂。但考試一定要親身去中心。"
+        },
+        {
+          "q": "有 ADR 係咪唔使 Driver CPC？",
+          "a": "唔係，兩樣嘢分開。主要工作係揸貨車，就兩樣都要。"
+        },
+        {
+          "q": "ADR 卡過咗期點算？",
+          "a": "唔可以靠 refresher 續返。要由頭讀過同考過，新卡未到之前唔可以運危險品。"
+        },
+        {
+          "q": "北愛爾蘭嘅 ADR 有冇唔同？",
+          "a": "規則嚟自同一份國際協議，但北愛爾蘭有自己嘅法例。HSENI 話司機要受過同所運貨物相應嘅 ADR 訓練，仲要有有效證書。邊啲課程認可，就要喺當地問清楚。",
+          "a_html": "規則嚟自同一份國際協議，但北愛爾蘭有自己嘅法例。<a href=\"https://www.hseni.gov.uk/articles/carriage-dangerous-goods\">HSENI 話</a>司機要受過同所運貨物相應嘅 ADR 訓練，仲要有有效證書。邊啲課程認可，就要喺當地問清楚。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/work-cards/hgv-driver-cpc-start/",
+          "label": "英國貨車司機入行：HGV 車牌與 Driver CPC"
+        },
+        {
+          "path": "topics/career-change/skills-bootcamp-free-course-check/",
+          "label": "免費 Skills Bootcamp 定資助成人課程？報名前點揀"
+        },
+        {
+          "path": "topics/work-cards/digital-tachograph-driver-card-apply-renew/",
+          "label": "Tacho card 司機卡：申請、續期、唔見咗點補"
+        },
+        {
+          "path": "topics/work-cards/transport-manager-cpc-goods-passenger/",
+          "label": "運輸經理 CPC 點考？貨運定客運、費用同時數"
+        }
+      ]
+    }
+  }
+}

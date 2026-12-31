@@ -1,0 +1,164 @@
+{
+  "id": "translate-menu-sign-phone-camera",
+  "category": "ai-and-tech",
+  "slug": "translate-menu-sign-phone-camera",
+  "intent": "How to translate a menu or sign with your phone",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Point your camera at a menu or sign and read it in your own language, even offline. Plus a practice menu and the mistakes that cost you money.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "translate-menu-sign-phon-s1",
+      "title": "Translate images (Android)",
+      "url": "https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Google",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "translate-menu-sign-phon-s2",
+      "title": "Translate images (iPhone and iPad)",
+      "url": "https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DiOS&hl=en-GB",
+      "authority": "Google",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "translate-menu-sign-phon-s3",
+      "title": "Use the camera in the Translate app on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iphea8b95631/ios",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "translate-menu-sign-phon-s4",
+      "title": "Change your Translate settings on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iphddb6e7264/ios",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "translate-menu-sign-phon-s5",
+      "title": "Food allergy and intolerance advice for consumers",
+      "url": "https://www.gov.uk/government/publications/food-allergy-and-intolerance-advice-for-consumers/food-allergy-and-intolerance-advice-for-consumers",
+      "authority": "Food Standards Agency",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "translate-menu-sign-phon-s6",
+      "title": "Eating out with allergies",
+      "url": "https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-allergies/eating-out-with-allergies",
+      "authority": "Food Standards Scotland",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to translate a menu or sign with your phone",
+      "description": "Point your camera at a menu or sign and read it in your own language, even offline. Plus a practice menu and the mistakes that cost you money.",
+      "h1": "How to translate a menu or sign with your phone",
+      "lead": "Open Google Translate, pick your two languages, tap Camera and point your phone at the menu or sign. The translation appears on the screen. iPhones can also do this in Apple's own Translate app. Download the language before you travel so it works offline, and always check prices, times and allergens with a person.",
+      "body_html": "<h2>How to translate a menu with your camera</h2><p>In Google Translate, on <a href=\"https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android</a> or <a href=\"https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DiOS&amp;hl=en-GB\">iPhone</a>:</p><ol><li>Open the app and choose the language you're translating from. Not sure? Tap Detect language.</li><li>Choose the language you want to read.</li><li>Tap Camera and point it at the text.</li><li>Tap the shutter button to freeze the picture, so the words stop jumping about.</li><li>Tap a word and drag the markers to pick just the line you want.</li><li>Open the translate options and turn on Show original text to compare the translation with what's printed.</li></ol><p>Already took a photo? Tap All images on Android, or Gallery on iPhone, and choose it.</p><p>On an iPhone, Apple's Translate app does the same job. Tap Camera, hold the phone over the text, then freeze the image and <a href=\"https://support.apple.com/en-gb/guide/iphone/iphea8b95631/ios\">zoom in on the translation</a>.</p><p>If the menu is a QR code stuck to the table, <a href=\"/education/topics/ai-and-tech/check-qr-code-before-opening/\">check the code first</a>. Fake stickers do get put over real ones.</p><h2>How to make it work offline</h2><p>Do this on Wi-Fi before you leave home.</p><ul><li><strong>Google Translate:</strong> tap Camera, tap the language names, then download both languages.</li><li><strong>Apple Translate:</strong> go to Settings, Apps, Translate, Languages, and <a href=\"https://support.apple.com/en-gb/guide/iphone/iphddb6e7264/ios\">download the ones you need</a>.</li></ul><p>Then test it. Switch on flight mode and translate a food packet in your kitchen. If it works there, it should work in a basement restaurant with no signal. Not every language can be downloaded, so it's better to find out at home.</p><h2>Practise on this menu</h2><p>This is a made-up Japanese menu. Point your camera at the left column, cover the right one, and see how your app does.</p><table><thead><tr><th>On the menu</th><th>What it means</th></tr></thead><tbody><tr><td>焼き魚定食 1,200円</td><td>Grilled fish set meal, 1,200 yen</td></tr><tr><td>ご飯大盛り +100円</td><td>Large rice, 100 yen extra</td></tr><tr><td>ドリンク別料金</td><td>Drinks charged separately</td></tr><tr><td>売切れ</td><td>Sold out</td></tr></tbody></table><p>You order the fish set with large rice. That's 1,200 + 100 = 1,300 yen, and a drink costs extra. If your app says \"drinks included\", it's got the third line wrong. That one small word, 別 (separate), changes your bill.</p><h2>Why the translation goes wrong</h2><p>Google says <a href=\"https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">small, unclear or stylised text</a> may not translate accurately. These are the ones to watch for:</p><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>Prices land next to the wrong dish</td><td>Translate one line at a time, then read the price on the original</td></tr><tr><td>Fancy or handwritten lettering</td><td>Move closer, or type the words in yourself</td></tr><tr><td>Dark room or shiny page</td><td>Turn on the flash, or tilt the menu away from the light</td></tr><tr><td>\"Not\", \"except\" or \"from\" goes missing</td><td>Turn on the original text and check that line again</td></tr><tr><td>A strange dish name</td><td>Search the original name and look at pictures</td></tr></tbody></table><p>With signs, look at the arrow as well as the words. The translation can sit right on top of it. For a platform change, a closure or a safety notice, ask staff before you follow it.</p><h2>What to ask the staff</h2><p>Short, plain sentences translate best. Type one of these into the app, show the screen and point at the dish:</p><blockquote><p>Is this the price for the whole set?<br>Are drinks included?<br>Is there a service charge?<br>Does this contain peanuts? I am allergic.</p></blockquote><p>You'll need to understand the reply too. Most translation apps have a conversation mode that listens and translates both ways. If you'd like to feel less nervous first, you can <a href=\"/education/topics/ai-and-tech/practise-conversations-with-chatgpt/\">practise the conversation with ChatGPT</a>.</p><h2>Can I trust it for a food allergy?</h2><p>No. A menu rarely lists every sauce, oil or shared fryer, so even a perfect translation can't tell you a dish is safe. Use the app to ask the question, not to decide the answer.</p><p>UK restaurants must give you allergen information. The advice for <a href=\"https://www.gov.uk/government/publications/food-allergy-and-intolerance-advice-for-consumers/food-allergy-and-intolerance-advice-for-consumers\">England, Wales and Northern Ireland</a> and for <a href=\"https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-allergies/eating-out-with-allergies\">Scotland</a> is the same: if you doubt the staff have understood you, don't eat there. That's a sensible rule anywhere.</p><p>Travelling with a serious allergy? The Scottish page also points to ready-translated allergy phrases. Take a card in the local language, and get a fluent speaker to check it before you go.</p><h2>Checklist before you go</h2><ol class=\"checklist\"><li>Both languages downloaded</li><li>Tested in flight mode</li><li>Phone charged</li><li>Two or three questions saved in the app</li><li>Allergy card checked by a fluent speaker, if you need one</li></ol>",
+      "faqs": [
+        {
+          "q": "Can I translate a photo I took earlier?",
+          "a": "Yes. In Google Translate, tap Camera, then All images on Android or Gallery on iPhone. For an old menu photo, check today's prices before you order."
+        },
+        {
+          "q": "Do I need the internet to translate with my camera?",
+          "a": "Not if you've downloaded both languages first. Without the download, you need a connection."
+        },
+        {
+          "q": "Can it read handwriting?",
+          "a": "Sometimes. Clear handwriting often works, but a scribbled specials board may not. If the result makes no sense, ask someone to read it to you."
+        },
+        {
+          "q": "Is it safe to translate private letters this way?",
+          "a": "Think before you do. Menus and signs are public, but letters can hold your name, address and account numbers. Our privacy checklist shows what to cover first.",
+          "a_html": "Think before you do. Menus and signs are public, but letters can hold your name, address and account numbers. Our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">privacy checklist</a> shows what to cover first."
+        },
+        {
+          "q": "What if I need to translate speech, not text?",
+          "a": "Use the conversation mode in your translation app. If you only want to see what's being said, in the same language, Live Captions on your phone may be enough.",
+          "a_html": "Use the conversation mode in your translation app. If you only want to see what's being said, in the same language, <a href=\"/education/topics/ai-and-tech/phone-live-captions-setup/\">Live Captions on your phone</a> may be enough."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/practise-conversations-with-chatgpt/",
+          "label": "Rehearse a difficult conversation with ChatGPT"
+        },
+        {
+          "path": "topics/ai-and-tech/check-qr-code-before-opening/",
+          "label": "Is this QR code safe? How to check before you scan"
+        },
+        {
+          "path": "topics/ai-and-tech/translate-business-message-with-chatgpt/",
+          "label": "Translate a business message with ChatGPT without changing the deal"
+        },
+        {
+          "path": "topics/ai-and-tech/phone-live-captions-setup/",
+          "label": "How to turn on Live Captions on iPhone and Android"
+        }
+      ]
+    },
+    "zh": {
+      "title": "點用手機鏡頭翻譯餐牌同路牌？",
+      "description": "手機鏡頭對住餐牌或者路牌就睇到翻譯，冇網絡都用得。附日文餐牌練習、問店員嘅句子，同埋最容易睇錯價錢嘅位。",
+      "h1": "點用手機鏡頭翻譯餐牌同路牌？",
+      "lead": "打開 Google 翻譯，揀好兩種語言，撳 Camera（相機），對住餐牌或者路牌，畫面就會出翻譯。iPhone 自己個「翻譯」App 都做到。出發前先下載語言，冇網絡都用得。不過價錢、時間同致敏原，一定要搵真人確認。",
+      "body_html": "<h2>點樣用鏡頭翻譯餐牌？</h2><p>用 Google 翻譯，<a href=\"https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Android</a> 同 <a href=\"https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DiOS&amp;hl=en-GB\">iPhone</a> 做法差唔多：</p><ol><li>打開 App，揀原文係咩語言。唔知就撳 Detect language（自動偵測）。</li><li>揀你想睇嘅語言。</li><li>撳 Camera，對準啲字。</li><li>撳快門定格，啲字就唔會跳嚟跳去。</li><li>撳一個字，再拖兩邊嘅標記，淨係揀你想睇嗰行。</li><li>打開翻譯選項，開 Show original text（顯示原文），同印出嚟嘅字對一對。</li></ol><p>已經影咗相？Android 撳 All images，iPhone 撳 Gallery，揀返張相就得。</p><p>iPhone 自己嘅「翻譯」App 都得：撳 Camera，對住啲字，定格之後<a href=\"https://support.apple.com/en-gb/guide/iphone/iphea8b95631/ios\">放大嚟睇譯文</a>。</p><p>如果餐牌係枱面一個 QR code，<a href=\"/education/zh/topics/ai-and-tech/check-qr-code-before-opening/\">掃之前先望清楚</a>，真係有人會貼張假嘅上去。</p><h2>冇網絡點用？</h2><p>出門之前，喺屋企用 Wi-Fi 搞掂佢。</p><ul><li><strong>Google 翻譯：</strong> 撳 Camera，再撳語言名，兩種語言都下載。</li><li><strong>Apple 翻譯：</strong> 去「設定」→ Apps → Translate → Languages，<a href=\"https://support.apple.com/en-gb/guide/iphone/iphddb6e7264/ios\">下載你要嘅語言</a>。</li></ul><p>跟住試一次：開飛行模式，喺廚房搵包嘢食嚟譯。屋企用到，去到冇訊號嘅地庫餐廳都應該用到。唔係每種語言都有得下載，喺屋企發現好過去到先知。</p><h2>用呢張餐牌練習</h2><p>以下係虛構嘅日文餐牌。用鏡頭對住左邊，遮住右邊，睇下你個 App 譯成點。</p><table><thead><tr><th>餐牌寫</th><th>意思</th></tr></thead><tbody><tr><td>焼き魚定食 1,200円</td><td>燒魚定食，1,200 日圓</td></tr><tr><td>ご飯大盛り +100円</td><td>加大飯，加 100 日圓</td></tr><tr><td>ドリンク別料金</td><td>飲品另外計錢</td></tr><tr><td>売切れ</td><td>賣晒</td></tr></tbody></table><p>你叫燒魚定食加大飯，即係 1,200 + 100 = 1,300 日圓，飲品要再畀錢。如果個 App 話「包飲品」，即係第三行譯錯咗。一個「別」字（另外計），張單就唔同晒。</p><h2>點解會譯錯？</h2><p>Google 自己都講，<a href=\"https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">字太細、唔清楚或者花巧字體</a>都可能譯得唔準。留意呢幾樣：</p><table><thead><tr><th>問題</th><th>點做</th></tr></thead><tbody><tr><td>價錢走咗去第二味餸嗰行</td><td>逐行譯，價錢睇返原文</td></tr><tr><td>花巧字體或者手寫字</td><td>影近啲，或者自己打字入去</td></tr><tr><td>環境暗、餐牌反光</td><td>開閃光燈，或者將餐牌側一側避開燈光</td></tr><tr><td>「唔包」、「除外」、「起」呢啲字唔見咗</td><td>開返原文，再睇一次嗰行</td></tr><tr><td>菜名譯到怪怪哋</td><td>用原文菜名上網搵相睇</td></tr></tbody></table><p>睇路牌嘅時候，箭嘴同文字一樣重要，因為譯文可能啱啱好遮住個箭嘴。改月台、封路或者安全告示，跟住行之前問一問職員。</p><h2>點樣問店員？</h2><p>句子越短越直接，譯得越準。揀一句打入 App，畀店員睇，再指住嗰味餸。下面四句分別係問：係咪成個餐嘅價錢、包唔包飲品、有冇服務費、有冇花生（我敏感）。</p><blockquote><p>Is this the price for the whole set?<br>Are drinks included?<br>Is there a service charge?<br>Does this contain peanuts? I am allergic.</p></blockquote><p>對方點答你都要明。多數翻譯 App 都有對話模式，兩邊講嘢都會譯。如果怕開口，可以先<a href=\"/education/zh/topics/ai-and-tech/practise-conversations-with-chatgpt/\">同 ChatGPT 練下對話</a>。</p><h2>食物敏感可唔可以靠佢？</h2><p>唔可以。餐牌好少會寫晒用咩醬汁、咩油、炸爐有冇共用，就算譯得百分百啱，都話唔到你知安唔安全。個 App 係幫你問問題，唔係幫你決定。</p><p>英國嘅餐廳一定要提供致敏原資料。<a href=\"https://www.gov.uk/government/publications/food-allergy-and-intolerance-advice-for-consumers/food-allergy-and-intolerance-advice-for-consumers\">英格蘭、威爾斯同北愛爾蘭</a>同<a href=\"https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-allergies/eating-out-with-allergies\">蘇格蘭</a>嘅官方建議都一樣：你懷疑店員未明白你嘅情況，就唔好喺嗰度食。去到邊度都啱用。</p><p>敏感嚴重又要出門？蘇格蘭嗰頁仲有介紹現成譯好嘅食物敏感用語。帶張當地語言嘅提示卡，出發前搵個熟嗰種語言嘅人睇過。</p><h2>出發前清單</h2><ol class=\"checklist\"><li>兩種語言都下載咗</li><li>開飛行模式試過</li><li>手機夠電</li><li>App 入面存咗兩三句要問嘅嘢</li><li>有需要嘅話，敏感提示卡已經搵人睇過</li></ol>",
+      "faqs": [
+        {
+          "q": "之前影落嘅相可唔可以譯？",
+          "a": "可以。喺 Google 翻譯撳 Camera，Android 再撳 All images，iPhone 撳 Gallery。如果係舊餐牌，落單之前問返今日幾錢。"
+        },
+        {
+          "q": "用鏡頭翻譯要唔要上網？",
+          "a": "預先下載咗兩種語言就唔使。冇下載就要有網絡。"
+        },
+        {
+          "q": "手寫字譯唔譯到？",
+          "a": "有時得。寫得清楚嘅多數得，黑板上面潦草嘅「是日推介」就未必。譯出嚟唔知講乜，就請人讀畀你聽。"
+        },
+        {
+          "q": "用嚟譯私人信件安唔安全？",
+          "a": "諗清楚先。餐牌同路牌係公開嘅，但信件會有你個名、地址同戶口號碼。睇下我哋嘅私隱檢查清單，知道要遮邊啲先。",
+          "a_html": "諗清楚先。餐牌同路牌係公開嘅，但信件會有你個名、地址同戶口號碼。睇下我哋嘅<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">私隱檢查清單</a>，知道要遮邊啲先。"
+        },
+        {
+          "q": "如果想譯人哋講嘢，唔係譯字呢？",
+          "a": "用翻譯 App 嘅對話模式。如果只係想睇到對方講咩，唔使轉語言，手機嘅即時字幕可能已經夠用。",
+          "a_html": "用翻譯 App 嘅對話模式。如果只係想睇到對方講咩，唔使轉語言，<a href=\"/education/zh/topics/ai-and-tech/phone-live-captions-setup/\">手機嘅即時字幕</a>可能已經夠用。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/practise-conversations-with-chatgpt/",
+          "label": "用 ChatGPT 練習難開口嘅對話"
+        },
+        {
+          "path": "topics/ai-and-tech/check-qr-code-before-opening/",
+          "label": "QR code 安唔安全？掃之前點樣檢查"
+        },
+        {
+          "path": "topics/ai-and-tech/translate-business-message-with-chatgpt/",
+          "label": "用 ChatGPT 翻譯商務訊息，價錢同條件唔走樣"
+        },
+        {
+          "path": "topics/ai-and-tech/phone-live-captions-setup/",
+          "label": "點樣開手機即時字幕？iPhone 同 Android 設定教學"
+        }
+      ]
+    }
+  }
+}

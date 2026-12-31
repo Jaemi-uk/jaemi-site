@@ -1,0 +1,188 @@
+{
+  "id": "fix-phone-storage-full",
+  "category": "ai-and-tech",
+  "slug": "fix-phone-storage-full",
+  "intent": "Phone storage full? Free up space without losing photos",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Find out whether your phone or your cloud is full, then clear space in the right order on iPhone or Android without deleting a single family photo.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "fix-phone-storage-full-s1",
+      "title": "What's the difference between iCloud storage and device storage on your iPhone or iPad?",
+      "url": "https://support.apple.com/en-gb/102670",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-phone-storage-full-s2",
+      "title": "How to check the storage on your iPhone and iPad",
+      "url": "https://support.apple.com/en-gb/108429",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-phone-storage-full-s3",
+      "title": "Free up storage on your Android device",
+      "url": "https://support.google.com/android/answer/7431795?hl=en-GB",
+      "authority": "Google",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-phone-storage-full-s4",
+      "title": "Delete photos on your iPhone or iPad",
+      "url": "https://support.apple.com/en-gb/104967",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-phone-storage-full-s5",
+      "title": "Archive unused apps on Android",
+      "url": "https://support.google.com/android/answer/15523443?hl=en-GB",
+      "authority": "Google",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-phone-storage-full-s6",
+      "title": "Manage storage on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph47c931112/ios",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-phone-storage-full-s7",
+      "title": "Manage your photo and video storage",
+      "url": "https://support.apple.com/en-gb/105061",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-phone-storage-full-s8",
+      "title": "Free up space on your device (Google Photos)",
+      "url": "https://support.google.com/photos/answer/6128843?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Google",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "fix-phone-storage-full-s9",
+      "title": "Delete photos and videos (Google Photos)",
+      "url": "https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid&hl=en-GB",
+      "authority": "Google",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Phone storage full? Free up space without losing photos | Jaemi",
+      "description": "Find out whether your phone or your cloud is full, then clear space in the right order on iPhone or Android without deleting a single family photo.",
+      "h1": "Phone storage full? Free up space without losing photos",
+      "lead": "First check what's actually full: the phone itself, or your iCloud or Google account. They need different fixes. If it's the phone, start with things you can download again, such as offline films and unused apps. Leave your photos until last, because deleting one from a synced library usually deletes it everywhere.",
+      "body_html": "<h2>Is it my phone or my cloud that's full?</h2><table><thead><tr><th>What you see</th><th>What's full</th><th>What helps</th></tr></thead><tbody><tr><td>Can't take photos, install apps or update</td><td>Your phone</td><td>Delete or offload things on the phone</td></tr><tr><td>\"iCloud storage full\", or backups have stopped</td><td>Your iCloud account</td><td>Clear iCloud, or pay for more</td></tr><tr><td>Google says you're out of storage</td><td>Your Google account</td><td>Clear Photos, Drive or Gmail</td></tr></tbody></table><p>Buying more iCloud space <a href=\"https://support.apple.com/en-gb/102670\">doesn't make your phone any bigger</a>. It only helps the phone if you also turn on the photo setting further down.</p><p>To check the phone:</p><ul><li><strong>iPhone:</strong> Settings, General, <a href=\"https://support.apple.com/en-gb/108429\">iPhone Storage</a>. You'll see your apps and how much space each one takes.</li><li><strong>Android:</strong> Settings, <a href=\"https://support.google.com/android/answer/7431795?hl=en-GB\">Storage</a>, then tap a category. Names vary between phone makers.</li></ul><h2>What should I delete first?</h2><p>Work down this list and stop when you've got enough room.</p><ol><li><strong>Offline films, shows, music and podcasts.</strong> Remove them inside the app you downloaded them with. You can get them back later.</li><li><strong>Old downloads.</strong> Look in the Files app for PDFs and videos you've finished with. If you're not sure where they live, see <a href=\"/education/topics/ai-and-tech/find-phone-downloads-and-save-documents/\">how to find downloads on your phone</a>.</li><li><strong>Apps you never open.</strong> Offload or archive them (see below) so your data stays put.</li><li><strong>Big videos in your chats.</strong> Save the ones you care about, then delete the rest.</li><li><strong>Screenshots and duplicate photos.</strong> On an iPhone, Photos has a <a href=\"https://support.apple.com/en-gb/104967\">Duplicates album</a> that merges them for you.</li><li><strong>Backed-up photos and videos.</strong> Only after the checks in the photo section.</li></ol><p>Example (fictional): Priya's 128 GB phone has 126 GB used, so 2 GB is free. She removes 4 GB of films she's already watched and offloads a 1.2 GB game. That's 126 − 4 − 1.2 = 120.8 GB used, with 7.2 GB free. She hasn't touched her 13 GB of family videos.</p><h2>Offload, archive or clear cache: what's the difference?</h2><p>These buttons sound alike, but one of them wipes your data.</p><table><thead><tr><th>Button</th><th>Phone</th><th>What happens to your data</th></tr></thead><tbody><tr><td><a href=\"https://support.apple.com/en-gb/108429\">Offload App</a></td><td>iPhone</td><td>Kept. The app goes, your documents and data stay</td></tr><tr><td>Delete App</td><td>iPhone</td><td>Removed with the app</td></tr><tr><td><a href=\"https://support.google.com/android/answer/15523443?hl=en-GB\">Archive</a></td><td>Android (some steps need Android 15 or later)</td><td>Kept. The icon stays, greyed out</td></tr><tr><td><a href=\"https://support.google.com/android/answer/7431795?hl=en-GB\">Clear cache</a></td><td>Android</td><td>Only temporary files go</td></tr><tr><td>Clear storage</td><td>Android</td><td><strong>All the app's data is permanently deleted</strong></td></tr></tbody></table><p>Don't offload or archive your bank app, authenticator or travel tickets just before you need them. You'll need a connection to get them back, and the app still has to be in the store.</p><p>An iPhone can do this for you when space runs low: <a href=\"https://support.apple.com/en-gb/guide/iphone/iph47c931112/ios\">Settings, Apps, App Store, Offload Unused Apps</a>.</p><h2>How to free up space without losing photos</h2><p><strong>On an iPhone with iCloud Photos:</strong> deleting a photo <a href=\"https://support.apple.com/en-gb/104967\">removes it from iCloud and all your other devices too</a>. So don't delete to save space. Go to Settings, your name, iCloud, Photos and check that <a href=\"https://support.apple.com/en-gb/105061\">Optimise iPhone Storage</a> is on. On iOS 27 or later, tap iPhone Storage on that screen to find it. Your full-size photos stay in iCloud and the phone keeps smaller copies. You do need enough iCloud space, and the free amount is 5 GB.</p><p><strong>On Android with Google Photos:</strong> open Google Photos, tap your profile picture, then <a href=\"https://support.google.com/photos/answer/6128843?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Free up space on this device</a>. It removes copies that are already backed up. Photos less than 30 days old may stay on the phone. Afterwards you'll see the older ones in Google Photos when you're online, but not in the phone's own gallery.</p><p>That button isn't the same as the bin. Deleting a backed-up photo in Google Photos <a href=\"https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">deletes the copy on your phone as well</a>.</p><p>Before you remove anything you'd hate to lose:</p><ol class=\"checklist\"><li>Sign in to iCloud.com or photos.google.com on another device</li><li>Find three photos: one old, one recent, one long video</li><li>Open each one and check it's clear</li><li>Keep a second copy of the irreplaceable ones on a computer or external drive</li></ol><p>Our guide to <a href=\"/education/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">backing up your photos</a> walks you through it.</p><h2>I deleted something by mistake. Can I get it back?</h2><p>Usually, if you're quick. On an iPhone, look in Recently Deleted, where photos stay for <a href=\"https://support.apple.com/en-gb/104967\">30 days</a>. In Google Photos, look in the Bin. Don't empty either one to save space until you're certain.</p>",
+      "faqs": [
+        {
+          "q": "Why does my phone still say it's full after I deleted things?",
+          "a": "Deleted photos sit in Recently Deleted or the Bin until they expire. An iPhone can also take a moment to update the figure after you delete an app."
+        },
+        {
+          "q": "Can I delete \"System Data\" on my iPhone?",
+          "a": "Not directly. Apple says the phone clears cached and temporary files itself when it needs room. Free up space elsewhere and give it time."
+        },
+        {
+          "q": "Should I install a phone cleaner app?",
+          "a": "You don't need one, as your phone's own Storage page does the job. Be wary of pop-ups saying your phone is full or infected. Here's how to stop fake virus alerts.",
+          "a_html": "You don't need one, as your phone's own Storage page does the job. Be wary of pop-ups saying your phone is full or infected. Here's how to <a href=\"/education/topics/ai-and-tech/stop-unwanted-browser-notifications/\">stop fake virus alerts</a>."
+        },
+        {
+          "q": "Does deleting an app cancel the subscription?",
+          "a": "No. You have to cancel it separately. Here's how to cancel app subscriptions.",
+          "a_html": "No. You have to cancel it separately. Here's <a href=\"/education/topics/ai-and-tech/audit-app-subscriptions-before-renewal/\">how to cancel app subscriptions</a>."
+        },
+        {
+          "q": "Do I need to factory reset my phone?",
+          "a": "Almost never. A reset wipes everything, so keep it as a last resort, with a backup you've tested."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "How to back up your photos before you upgrade your phone"
+        },
+        {
+          "path": "topics/ai-and-tech/audit-app-subscriptions-before-renewal/",
+          "label": "How to cancel app subscriptions before they renew"
+        },
+        {
+          "path": "topics/ai-and-tech/find-phone-downloads-and-save-documents/",
+          "label": "Where are my downloads? Find PDFs on your phone"
+        },
+        {
+          "path": "topics/ai-and-tech/phone-security-update-safe-checklist/",
+          "label": "How to update your phone safely: a quick checklist"
+        }
+      ]
+    },
+    "zh": {
+      "title": "手機容量爆滿點算？唔刪相都清到位",
+      "description": "先分清楚係手機滿定雲端滿，再跟次序清走可以重新下載嘅嘢。iPhone 同 Android 步驟、計算例子，同埋點樣避免誤刪家庭相。",
+      "h1": "手機容量爆滿點算？唔刪相都清到位",
+      "lead": "先睇清楚係邊度滿：係手機本身，定係 iCloud 或者 Google 帳戶？兩樣嘅解決方法唔同。如果係手機滿，先清可以重新下載嘅嘢，例如離線影片同冇用嘅 App。相留到最後先處理，因為喺同步相簿刪一張，通常其他裝置都會冇埋。",
+      "body_html": "<h2>係手機滿定雲端滿？</h2><table><thead><tr><th>你見到咩</th><th>邊度滿</th><th>點解決</th></tr></thead><tbody><tr><td>影唔到相、裝唔到 App、更新唔到</td><td>手機</td><td>刪走或者卸載手機入面嘅嘢</td></tr><tr><td>話 iCloud 儲存空間滿，或者停咗備份</td><td>iCloud 帳戶</td><td>清 iCloud，或者畀錢加大</td></tr><tr><td>Google 話你儲存空間用晒</td><td>Google 帳戶</td><td>清 Photos、Drive 或者 Gmail</td></tr></tbody></table><p>買多啲 iCloud 空間，<a href=\"https://support.apple.com/en-gb/102670\">部手機唔會大咗</a>。要連埋下面講嗰個相片設定一齊開，先會幫到手機。</p><p>睇手機容量：</p><ul><li><strong>iPhone：</strong> 設定 → 一般 → <a href=\"https://support.apple.com/en-gb/108429\">iPhone 儲存空間</a>，會列出每個 App 佔幾多位。</li><li><strong>Android：</strong> 設定 → <a href=\"https://support.google.com/android/answer/7431795?hl=en-GB\">Storage（儲存空間）</a>，再撳入每個類別。唔同牌子嘅叫法會有少少分別。</li></ul><h2>應該先刪咩？</h2><p>由上至下做，夠位就停手。</p><ol><li><strong>離線嘅戲、劇集、歌同 podcast。</strong> 喺當初下載嗰個 App 入面刪，之後可以再下載。</li><li><strong>舊下載檔案。</strong> 去「檔案」App 睇下有冇用完嘅 PDF 同影片。唔知喺邊，就睇<a href=\"/education/zh/topics/ai-and-tech/find-phone-downloads-and-save-documents/\">點樣搵返手機下載嘅檔案</a>。</li><li><strong>從來唔開嘅 App。</strong> 用卸載或者封存（下面有講），資料會留低。</li><li><strong>對話入面嘅大影片。</strong> 重要嘅先存起，其他先刪。</li><li><strong>截圖同重複嘅相。</strong> iPhone 嘅「相片」有個 <a href=\"https://support.apple.com/en-gb/104967\">Duplicates（重複項目）相簿</a>，會幫你合併。</li><li><strong>已經備份咗嘅相同影片。</strong> 做完下面相片嗰部分嘅檢查先好郁。</li></ol><p>例子（虛構）：Priya 部手機 128 GB，用咗 126 GB，即係淨返 2 GB。佢刪走 4 GB 睇完嘅戲，再卸載一個 1.2 GB 嘅遊戲。126 − 4 − 1.2 = 用咗 120.8 GB，即係有返 7.2 GB。嗰 13 GB 家庭影片完全冇郁過。</p><h2>卸載、封存、清除快取有咩分別？</h2><p>幾個掣個名好似，但其中一個會清走你啲資料。</p><table><thead><tr><th>掣</th><th>手機</th><th>你嘅資料會點</th></tr></thead><tbody><tr><td><a href=\"https://support.apple.com/en-gb/108429\">Offload App（卸載 App）</a></td><td>iPhone</td><td>保留。App 冇咗，文件同資料仲喺度</td></tr><tr><td>Delete App（刪除 App）</td><td>iPhone</td><td>連 App 一齊刪走</td></tr><tr><td><a href=\"https://support.google.com/android/answer/15523443?hl=en-GB\">Archive（封存）</a></td><td>Android（部分步驟要 Android 15 或以上）</td><td>保留。圖示仲喺度，不過變灰</td></tr><tr><td><a href=\"https://support.google.com/android/answer/7431795?hl=en-GB\">Clear cache（清除快取）</a></td><td>Android</td><td>只清暫存檔案</td></tr><tr><td>Clear storage（清除儲存空間）</td><td>Android</td><td><strong>成個 App 嘅資料永久刪除</strong></td></tr></tbody></table><p>銀行 App、驗證器或者車票機票 App，唔好喺就快要用嘅時候卸載或者封存。要上網先攞得返，而且個 App 要仲喺商店有得下載。</p><p>iPhone 可以喺唔夠位嘅時候自動做：<a href=\"https://support.apple.com/en-gb/guide/iphone/iph47c931112/ios\">設定 → Apps → App Store → Offload Unused Apps</a>。</p><h2>點樣清位又唔會冇咗啲相？</h2><p><strong>iPhone 用緊 iCloud 相片：</strong> 刪一張相，<a href=\"https://support.apple.com/en-gb/104967\">iCloud 同其他裝置都會一齊冇咗</a>。所以唔好靠刪相嚟慳位。去設定 → 你個名 → iCloud → 相片，睇下 <a href=\"https://support.apple.com/en-gb/105061\">Optimise iPhone Storage（最佳化儲存空間）</a>開咗未。iOS 27 或以上，要喺嗰頁再撳 iPhone Storage 先見到。原圖會留喺 iCloud，手機只放細啲嘅版本。不過 iCloud 要夠位，免費嗰份得 5 GB。</p><p><strong>Android 用緊 Google 相簿：</strong> 打開 Google Photos，撳你個頭像，再撳 <a href=\"https://support.google.com/photos/answer/6128843?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">Free up space on this device</a>（騰出呢部機嘅空間）。佢會刪走已經備份咗嘅副本，30 日內嘅相可能會留喺手機。之後舊相要上網開 Google Photos 先睇到，手機自己嘅相簿就冇喇。</p><p>呢個掣同垃圾桶唔同。喺 Google Photos 刪一張備份咗嘅相，<a href=\"https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid&amp;hl=en-GB\">手機嗰張都會一齊刪埋</a>。</p><p>捨唔得嘅相，刪之前做晒呢幾樣：</p><ol class=\"checklist\"><li>用另一部機登入 iCloud.com 或者 photos.google.com</li><li>搵三樣：一張舊相、一張新相、一條長片</li><li>逐個打開，睇下清唔清</li><li>冇得再影嘅相，喺電腦或者外置硬碟多存一份</li></ol><p>詳細步驟睇<a href=\"/education/zh/topics/ai-and-tech/back-up-photos-before-phone-upgrade/\">點樣備份相片</a>。</p><h2>刪錯咗，救唔救得返？</h2><p>快手嘅話通常得。iPhone 去「最近刪除」搵，相會留 <a href=\"https://support.apple.com/en-gb/104967\">30 日</a>。Google Photos 就去 Bin（垃圾桶）搵。未肯定之前，唔好為咗慳位清空佢哋。</p>",
+      "faqs": [
+        {
+          "q": "刪咗好多嘢，點解仲話滿？",
+          "a": "刪咗嘅相會留喺「最近刪除」或者垃圾桶，到期先真正消失。iPhone 刪完 App 之後，個數字都可能要等一陣先更新。"
+        },
+        {
+          "q": "iPhone 嘅「系統資料」可唔可以刪？",
+          "a": "冇得直接刪。Apple 話手機要位嘅時候，會自己清快取同暫存檔案。你清咗其他嘢，再等一等就得。"
+        },
+        {
+          "q": "使唔使裝清理手機嘅 App？",
+          "a": "唔使，手機自己嘅儲存空間頁面已經夠用。彈出嚟話你手機爆滿或者中毒嘅，要小心。睇下點樣停咗啲假病毒通知。",
+          "a_html": "唔使，手機自己嘅儲存空間頁面已經夠用。彈出嚟話你手機爆滿或者中毒嘅，要小心。睇下點樣<a href=\"/education/zh/topics/ai-and-tech/stop-unwanted-browser-notifications/\">停咗啲假病毒通知</a>。"
+        },
+        {
+          "q": "刪咗 App，係咪即係取消咗訂閱？",
+          "a": "唔係，要另外取消。睇點樣取消 App 訂閱。",
+          "a_html": "唔係，要另外取消。睇<a href=\"/education/zh/topics/ai-and-tech/audit-app-subscriptions-before-renewal/\">點樣取消 App 訂閱</a>。"
+        },
+        {
+          "q": "使唔使重設部手機？",
+          "a": "差唔多唔使。重設會清走所有嘢，真係冇計先做，而且要有份試過開到嘅備份。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/back-up-photos-before-phone-upgrade/",
+          "label": "換手機前點樣備份相片？iCloud 同 Google 相簿檢查步驟"
+        },
+        {
+          "path": "topics/ai-and-tech/audit-app-subscriptions-before-renewal/",
+          "label": "App 訂閱點樣喺續費前取消？刪 App 唔等於停收費"
+        },
+        {
+          "path": "topics/ai-and-tech/find-phone-downloads-and-save-documents/",
+          "label": "手機下載咗 PDF 去咗邊？iPhone 同 Android 搵檔案方法"
+        },
+        {
+          "path": "topics/ai-and-tech/phone-security-update-safe-checklist/",
+          "label": "手機更新之前要做咩？備份、登入同檢查清單"
+        }
+      ]
+    }
+  }
+}

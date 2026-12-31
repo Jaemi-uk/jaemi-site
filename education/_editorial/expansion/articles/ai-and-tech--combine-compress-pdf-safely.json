@@ -1,0 +1,172 @@
+{
+  "id": "combine-compress-pdf-safely",
+  "category": "ai-and-tech",
+  "slug": "combine-compress-pdf-safely",
+  "intent": "How to combine and compress PDFs without uploading",
+  "jurisdiction": [
+    "Global"
+  ],
+  "goal": "Merge several PDFs into one and get it under the upload limit, free, on Mac, Windows or iPhone. Your passport scan never goes near a random website.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "combine-compress-pdf-saf-s1",
+      "title": "Combine files into a PDF on Mac",
+      "url": "https://support.apple.com/en-gb/guide/mac-help/mchl21ac2368/mac",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "combine-compress-pdf-saf-s2",
+      "title": "Combine PDFs in Preview on Mac",
+      "url": "https://support.apple.com/en-gb/guide/preview/prvw43696/mac",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "combine-compress-pdf-saf-s3",
+      "title": "Merge PDF files",
+      "url": "https://pdfsam.org/pdf-merge/",
+      "authority": "PDFsam",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "combine-compress-pdf-saf-s4",
+      "title": "Add, delete, rotate, move, or crop PDF pages in Preview on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iphbf4977cff/ios",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "combine-compress-pdf-saf-s5",
+      "title": "Reduce the size of a PDF in Preview on Mac",
+      "url": "https://support.apple.com/en-gb/guide/preview/prvw1509/mac",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "combine-compress-pdf-saf-s6",
+      "title": "Export or compress PDFs and images in Preview on iPhone",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph61c20afe1/ios",
+      "authority": "Apple",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "combine-compress-pdf-saf-s7",
+      "title": "Save or convert to PDF or XPS in Office Desktop apps",
+      "url": "https://support.microsoft.com/en-gb/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps",
+      "authority": "Microsoft",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "How to combine and compress PDFs without uploading",
+      "description": "Merge several PDFs into one and get it under the upload limit, free, on Mac, Windows or iPhone. Your passport scan never goes near a random website.",
+      "h1": "How to combine and compress PDFs without uploading",
+      "lead": "You can combine and shrink PDFs on your own device for free, so private papers never go to an unknown website. On a Mac or iPhone, use Apple's Preview app. On Windows, a free offline app such as PDFsam Basic does the merging. Work on copies, then check every page before you send the file.",
+      "body_html": "<h2>Which free tool should I use?</h2><table><thead><tr><th>Your device</th><th>To combine</th><th>To make smaller</th></tr></thead><tbody><tr><td>Mac</td><td>Finder or Preview</td><td>Preview</td></tr><tr><td>iPhone</td><td>Preview</td><td>Preview</td></tr><tr><td>Windows</td><td>PDFsam Basic</td><td>Save again from Word, or rescan the biggest page</td></tr><tr><td>Android</td><td>Menus vary, so use a computer or scan the pages again as one PDF</td><td>Rescan the biggest page</td></tr></tbody></table><p>Online PDF sites are quick, but you're handing over a copy of whatever's inside. That's fine for a takeaway menu. It's not a great idea for a passport, payslip or medical letter.</p><p>Before you start, read the upload page. Look for the size limit, whether it's per file or for everything, and whether they want one PDF or several. If they ask for separate files, don't merge them.</p><h2>How to combine PDFs on a Mac</h2><p>The quick way is in Finder:</p><ol><li>Select your files in the order you want them. Apple says they <a href=\"https://support.apple.com/en-gb/guide/mac-help/mchl21ac2368/mac\">appear in the order you select them</a>.</li><li>Control-click the selected files.</li><li>Choose Quick Actions, then Create PDF.</li></ol><p>Want only some of the pages? Open both PDFs in Preview, choose View, then Thumbnails, and drag pages from one sidebar to the other. Preview saves changes as you go, so <a href=\"https://support.apple.com/en-gb/guide/preview/prvw43696/mac\">choose File, then Duplicate first</a> to keep your originals safe.</p><h2>How to combine PDFs on Windows</h2><p>PDFsam Basic is free and open source. Its makers say your files are <a href=\"https://pdfsam.org/pdf-merge/\">processed on your computer and never uploaded</a>. Get it from pdfsam.org itself, not from an advert or a download site.</p><ol><li>Open PDFsam Basic and choose Merge.</li><li>Drag in your PDFs and put them in order.</li><li>Name the new file and click Run.</li></ol><p>On a work computer, ask IT before you install anything.</p><h2>How to combine PDFs on an iPhone</h2><p>iPhones on iOS 26 or later have Preview too. <a href=\"https://support.apple.com/en-gb/guide/iphone/iphbf4977cff/ios\">Apple's steps</a> are:</p><ol><li>Make a copy of your first PDF and open the copy in Preview.</li><li>Show the page thumbnails, then touch and hold the last page.</li><li>Tap Insert from File, choose the next PDF and tap Open.</li></ol><p>Still on paper? Skip the merging. <a href=\"/education/topics/ai-and-tech/scan-paper-documents-phone-pdf/\">Scan every page into one PDF</a> from the start.</p><h2>How to make a PDF smaller</h2><ul><li><strong>Mac:</strong> in Preview, choose File, Export, then <a href=\"https://support.apple.com/en-gb/guide/preview/prvw1509/mac\">Reduce File Size in the Quartz Filter menu</a>. Save it under a new name. Too blurry? Go back to your original and try the Optimise images for screen box instead.</li><li><strong>iPhone:</strong> in Preview, tap the menu button next to the file name, then Export. Choose PDF and turn on <a href=\"https://support.apple.com/en-gb/guide/iphone/iph61c20afe1/ios\">Optimize Images for Screen or Save Images as JPEG</a>.</li><li><strong>Made it in Word, Excel or PowerPoint?</strong> <a href=\"https://support.microsoft.com/en-gb/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps\">Save it as a PDF straight from the program</a> instead of printing and scanning. In Excel and PowerPoint on Windows, you can also pick Minimum size (publishing online).</li></ul><p>Always compress from the original. Squeezing the same file again and again only makes the text worse.</p><h2>Shrink the biggest page first</h2><p>Example (fictional): Alex needs one PDF under 6 MB.</p><table><thead><tr><th>File</th><th>Pages</th><th>Size</th><th>Size per page</th></tr></thead><tbody><tr><td>Form</td><td>3</td><td>2.1 MB</td><td>0.7 MB</td></tr><tr><td>Certificate</td><td>2</td><td>3.8 MB</td><td>1.9 MB</td></tr><tr><td>References</td><td>4</td><td>2.4 MB</td><td>0.6 MB</td></tr><tr><td>Total</td><td>9</td><td>8.3 MB</td><td></td></tr></tbody></table><p>The certificate is only two pages but takes up nearly half the space. Alex rescans it at a lower setting and gets it down to 1.0 MB. Now it's 2.1 + 1.0 + 2.4 = 5.5 MB, and the other seven pages haven't lost any quality. A merged file won't match the sum exactly, so leave a bit of room under the limit.</p><h2>Check the PDF before you send it</h2><ol class=\"checklist\"><li>Every page is there, in the right order (3 + 2 + 4 = 9 in the example)</li><li>You can read the smallest text, dates, stamps and signatures when you zoom in</li><li>No page is sideways, blank, cropped or repeated</li><li>Nobody else's paperwork has slipped in</li><li>The size is under the limit</li><li>The originals are saved somewhere else</li></ol><p>Can't find the finished file on your phone? See <a href=\"/education/topics/ai-and-tech/find-phone-downloads-and-save-documents/\">where phone downloads and PDFs go</a>.</p><p>If it still won't fit, ask rather than sending something nobody can read:</p><blockquote><p>Hello, my application is one PDF of 9 pages and it's over your 6 MB limit. If I make it smaller, the certificate can't be read. Could I send it as two files, or upload it another way? Thank you.</p></blockquote>",
+      "faqs": [
+        {
+          "q": "Is it safe to use a free online PDF merger?",
+          "a": "For something public, it's probably fine. For ID, bank or medical papers, use a tool that works on your own device, because you can't check what a website keeps."
+        },
+        {
+          "q": "Does compressing a PDF make it blurry?",
+          "a": "It can. Apple warns that a compressed PDF may be lower quality than the original. Text made on a computer usually stays sharp, while photos and scans suffer most."
+        },
+        {
+          "q": "Can I compress a PDF that's been digitally signed?",
+          "a": "Ask first. Changing or re-saving a signed PDF can break the signature, so keep the original untouched and find out whether they'll take it as it is."
+        },
+        {
+          "q": "Can I hide private details by drawing a black box?",
+          "a": "Don't rely on it. The text can still be sitting underneath. Our checklist for removing personal details covers safer ways.",
+          "a_html": "Don't rely on it. The text can still be sitting underneath. Our <a href=\"/education/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">checklist for removing personal details</a> covers safer ways."
+        },
+        {
+          "q": "What if the file is too big to email?",
+          "a": "Share a link instead of attaching it. Here's how to share a Google Drive file with one person only.",
+          "a_html": "Share a link instead of attaching it. Here's how to <a href=\"/education/topics/ai-and-tech/google-drive-restricted-document-sharing/\">share a Google Drive file with one person only</a>."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/scan-paper-documents-phone-pdf/",
+          "label": "How to scan a document to PDF on your phone"
+        },
+        {
+          "path": "topics/ai-and-tech/find-phone-downloads-and-save-documents/",
+          "label": "Where are my downloads? Find PDFs on your phone"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "Before uploading a letter to AI: privacy checklist"
+        },
+        {
+          "path": "topics/ai-and-tech/google-drive-restricted-document-sharing/",
+          "label": "Share a Google Drive file with one person only"
+        }
+      ]
+    },
+    "zh": {
+      "title": "點樣合併同縮細 PDF？唔使上載去網站",
+      "description": "用 Mac、Windows 或者 iPhone 免費將幾份 PDF 合成一份，再縮到上載上限以下，私人文件唔使交畀陌生網站。附計算例子同檢查清單。",
+      "h1": "點樣合併同縮細 PDF？唔使上載去網站",
+      "lead": "合併同縮細 PDF 可以喺自己部機免費搞掂，私人文件唔使交畀陌生網站。Mac 同 iPhone 用 Apple 嘅 Preview（預覽程式），Windows 可以用免費離線軟件 PDFsam Basic 合併。記住用副本做，交出去之前逐頁睇一次。",
+      "body_html": "<h2>用邊個免費工具好？</h2><table><thead><tr><th>你部機</th><th>合併</th><th>縮細</th></tr></thead><tbody><tr><td>Mac</td><td>Finder 或者 Preview</td><td>Preview</td></tr><tr><td>iPhone</td><td>Preview</td><td>Preview</td></tr><tr><td>Windows</td><td>PDFsam Basic</td><td>由 Word 重新存過，或者重新掃描最大嗰頁</td></tr><tr><td>Android</td><td>每部機唔同，用電腦做，或者重新掃描成一份 PDF</td><td>重新掃描最大嗰頁</td></tr></tbody></table><p>網上 PDF 網站係快，但等於將入面嘅內容交咗一份畀人。外賣餐牌就冇所謂，護照、糧單或者醫療信件就唔好喇。</p><p>開始之前，睇清楚上載頁面：上限幾多 MB？係每個檔案計，定係全部加埋計？要一份 PDF 定幾份？人哋叫你分開交，就唔好合併。</p><h2>Mac 點樣合併 PDF？</h2><p>最快係用 Finder：</p><ol><li>跟你想要嘅次序揀檔案。Apple 講明，<a href=\"https://support.apple.com/en-gb/guide/mac-help/mchl21ac2368/mac\">揀嘅次序就係 PDF 入面嘅次序</a>。</li><li>撳住 Control 鍵，再撳一下揀咗嘅檔案。</li><li>揀 Quick Actions，再揀 Create PDF。</li></ol><p>只想要其中幾頁？用 Preview 打開兩份 PDF，揀 View → Thumbnails 顯示縮圖，再將頁面由一邊拖去另一邊。Preview 會自動儲存改動，所以<a href=\"https://support.apple.com/en-gb/guide/preview/prvw43696/mac\">先揀 File → Duplicate 複製一份</a>，原檔就唔會畀佢改到。</p><h2>Windows 點樣合併 PDF？</h2><p>PDFsam Basic 係免費開源軟件，開發者話檔案<a href=\"https://pdfsam.org/pdf-merge/\">只會喺你部電腦處理，唔會上載</a>。記住去 pdfsam.org 官方網站攞，唔好喺廣告或者第三方下載網站攞。</p><ol><li>打開 PDFsam Basic，揀 Merge（合併）。</li><li>將啲 PDF 拖入去，排好次序。</li><li>改個檔名，撳 Run。</li></ol><p>如果係公司電腦，裝軟件之前問咗 IT 先。</p><h2>iPhone 點樣合併 PDF？</h2><p>iOS 26 或以上嘅 iPhone 都有 Preview。<a href=\"https://support.apple.com/en-gb/guide/iphone/iphbf4977cff/ios\">Apple 嘅步驟</a>係：</p><ol><li>將第一份 PDF 複製一份，用 Preview 打開副本。</li><li>叫出頁面縮圖，撳住最後一頁。</li><li>撳 Insert from File，揀下一份 PDF，再撳 Open。</li></ol><p>仲係紙本？咁唔使合併喇，一開始就<a href=\"/education/zh/topics/ai-and-tech/scan-paper-documents-phone-pdf/\">將所有頁掃描成一份 PDF</a>。</p><h2>點樣縮細 PDF？</h2><ul><li><strong>Mac：</strong> 喺 Preview 揀 File → Export，再喺 <a href=\"https://support.apple.com/en-gb/guide/preview/prvw1509/mac\">Quartz Filter 選單揀 Reduce File Size</a>，用新檔名儲存。太矇？返去用原檔，改為剔 Optimise images for screen 再試。</li><li><strong>iPhone：</strong> 喺 Preview 撳檔名旁邊嘅選單掣，再撳 Export，揀 PDF，開 <a href=\"https://support.apple.com/en-gb/guide/iphone/iph61c20afe1/ios\">Optimize Images for Screen 或者 Save Images as JPEG</a>。</li><li><strong>份文件係 Word、Excel 或者 PowerPoint 整嘅？</strong> <a href=\"https://support.microsoft.com/en-gb/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps\">直接喺程式入面存做 PDF</a>，唔好印出嚟再掃描。Windows 版 Excel 同 PowerPoint 仲可以揀 Minimum size (publishing online)，即係最細檔案。</li></ul><p>每次都由原檔開始縮。同一個檔案縮完又縮，啲字只會越嚟越矇。</p><h2>先縮最大嗰頁</h2><p>例子（虛構）：Alex 要交一份 6 MB 以下嘅 PDF。</p><table><thead><tr><th>檔案</th><th>頁數</th><th>大小</th><th>平均每頁</th></tr></thead><tbody><tr><td>表格</td><td>3</td><td>2.1 MB</td><td>0.7 MB</td></tr><tr><td>證書</td><td>2</td><td>3.8 MB</td><td>1.9 MB</td></tr><tr><td>推薦信</td><td>4</td><td>2.4 MB</td><td>0.6 MB</td></tr><tr><td>總數</td><td>9</td><td>8.3 MB</td><td></td></tr></tbody></table><p>證書得兩頁，但佔咗差唔多一半容量。Alex 用低啲嘅設定重新掃描，縮到 1.0 MB。咁就係 2.1 + 1.0 + 2.4 = 5.5 MB，另外七頁嘅清晰度完全冇變。合併之後嘅大小唔會同加數一模一樣，所以同上限之間要留返少少位。</p><h2>交之前檢查咩？</h2><ol class=\"checklist\"><li>頁數齊，次序啱（例子係 3 + 2 + 4 = 9 頁）</li><li>放大之後，最細嘅字、日期、印章同簽名都睇到</li><li>冇打橫、空白、切咗邊或者重複嘅頁</li><li>冇夾雜咗其他人嘅文件</li><li>大小喺上限以下</li><li>原檔另外存好</li></ol><p>喺手機搵唔返個檔案？睇下<a href=\"/education/zh/topics/ai-and-tech/find-phone-downloads-and-save-documents/\">手機下載嘅 PDF 去咗邊</a>。</p><p>如果點縮都唔夠細，問人好過交份冇人睇到嘅嘢。以下訊息係問對方：再縮證書就睇唔清，可唔可以分兩份交，或者用第二個方法上載。</p><blockquote><p>Hello, my application is one PDF of 9 pages and it's over your 6 MB limit. If I make it smaller, the certificate can't be read. Could I send it as two files, or upload it another way? Thank you.</p></blockquote>",
+      "faqs": [
+        {
+          "q": "用免費網站合併 PDF 安唔安全？",
+          "a": "公開嘅嘢多數冇問題。身份證明、銀行或者醫療文件，就用喺自己部機處理嘅工具，因為你查唔到個網站會留低啲咩。"
+        },
+        {
+          "q": "縮細之後會唔會矇？",
+          "a": "有可能。Apple 都提醒，壓縮咗嘅 PDF 質素可能差過原檔。電腦打嘅字通常仲好清，相同掃描件就最易矇。"
+        },
+        {
+          "q": "有數碼簽署嘅 PDF 可唔可以縮？",
+          "a": "問咗先。改過或者重新儲存過，簽署可能會失效。原檔唔好郁，問下對方可唔可以直接收。"
+        },
+        {
+          "q": "畫個黑框遮住私人資料得唔得？",
+          "a": "唔好靠佢，啲字可能仲喺黑框下面。上載之前點移除個人資料有安全啲嘅做法。",
+          "a_html": "唔好靠佢，啲字可能仲喺黑框下面。<a href=\"/education/zh/topics/ai-and-tech/redact-personal-data-before-uploading-ai/\">上載之前點移除個人資料</a>有安全啲嘅做法。"
+        },
+        {
+          "q": "檔案太大，電郵寄唔到點算？",
+          "a": "唔好夾附件，改為傳連結。睇下點樣將 Google Drive 檔案只分享畀一個人。",
+          "a_html": "唔好夾附件，改為傳連結。睇下點樣<a href=\"/education/zh/topics/ai-and-tech/google-drive-restricted-document-sharing/\">將 Google Drive 檔案只分享畀一個人</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/ai-and-tech/scan-paper-documents-phone-pdf/",
+          "label": "手機點樣掃描文件做 PDF？iPhone 同 Android 教學"
+        },
+        {
+          "path": "topics/ai-and-tech/find-phone-downloads-and-save-documents/",
+          "label": "手機下載咗 PDF 去咗邊？iPhone 同 Android 搵檔案方法"
+        },
+        {
+          "path": "topics/ai-and-tech/redact-personal-data-before-uploading-ai/",
+          "label": "上載信件畀 AI 之前：私隱檢查清單"
+        },
+        {
+          "path": "topics/ai-and-tech/google-drive-restricted-document-sharing/",
+          "label": "Google Drive 文件點樣只分享畀一個人？"
+        }
+      ]
+    }
+  }
+}

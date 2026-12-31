@@ -1,0 +1,191 @@
+{
+  "id": "confined-space-training-choose-course",
+  "category": "work-cards",
+  "slug": "confined-space-training-choose-course",
+  "intent": "Confined space training: which level do you need?",
+  "jurisdiction": [
+    "England",
+    "Wales",
+    "Scotland",
+    "Northern Ireland"
+  ],
+  "goal": "Low, medium or high risk, entrant, top person or rescue? Match the confined space course to your job, with hours, refresher rules and who should pay.",
+  "modified": "2026-12-31",
+  "published": "2026-12-31",
+  "author": "Jaemi N.",
+  "sources": [
+    {
+      "id": "confined-space-training--s1",
+      "title": "Introduction to working in confined spaces",
+      "url": "https://www.hse.gov.uk/confinedspace/introduction.htm",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "confined-space-training--s2",
+      "title": "Legislation (confined spaces)",
+      "url": "https://www.hse.gov.uk/confinedspace/legislation.htm",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "confined-space-training--s3",
+      "title": "Working in Confined Spaces (6160) qualification handbook",
+      "url": "https://www.cityandguilds.com/-/media/productdocuments/utilities/utilities/6160/centre_documents/6160-confined-spaces-qhb-v3,-d-,2-pdf.pdf",
+      "authority": "City & Guilds",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "confined-space-training--s4",
+      "title": "Confined Spaces (6160)",
+      "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/utilities/utilities/6160-confined-spaces",
+      "authority": "City & Guilds",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "confined-space-training--s5",
+      "title": "Safe work in confined spaces (L101)",
+      "url": "https://books.hse.gov.uk/gempdf/L101.pdf",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "confined-space-training--s6",
+      "title": "Training and competence",
+      "url": "https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm",
+      "authority": "HSE",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "confined-space-training--s7",
+      "title": "Confined spaces",
+      "url": "https://www.hseni.gov.uk/topics/confined-spaces",
+      "authority": "HSENI",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "confined-space-training--s8",
+      "title": "HSENI approves two revised ACOPS (L101 and L113) for use in Northern Ireland",
+      "url": "https://www.hseni.gov.uk/news/hseni-approves-two-revised-acops-l101-and-l113-use-northern-ireland",
+      "authority": "HSENI",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    },
+    {
+      "id": "confined-space-training--s9",
+      "title": "Confined Spaces",
+      "url": "https://eusr.co.uk/schemes/confined-spaces-2/",
+      "authority": "EUSR",
+      "checked_on": "2026-12-31",
+      "locator": "Opened for this guide"
+    }
+  ],
+  "claim_ids": [],
+  "locales": {
+    "en": {
+      "title": "Confined space training: which level do you need?",
+      "description": "Low, medium or high risk, entrant, top person or rescue? Match the confined space course to your job, with hours, refresher rules and who should pay.",
+      "h1": "Confined space training: which level do you need?",
+      "lead": "Choose confined space training by two things: how risky the space is and what you'll do there. Courses are usually split into low, medium and high risk, with separate ones for the person controlling entry and for rescue teams. Your employer's risk assessment decides the level, so ask for it before you book anything.",
+      "body_html": "<h2>What counts as a confined space?</h2><p>It's a place that's <a href=\"https://www.hse.gov.uk/confinedspace/introduction.htm\">enclosed, or largely enclosed</a>, where there's a foreseeable risk of fire, explosion, passing out, suffocating or drowning. It doesn't have to be small. A huge grain silo can count, and so can a tank, sewer, chamber or pit.</p><p>A small stock cupboard normally doesn't, because it's only cramped. Never go in to find out. The employer has to work that out first, and has to <a href=\"https://www.hse.gov.uk/confinedspace/legislation.htm\">avoid sending anyone in</a> if the job can be done from outside.</p><h2>Which confined space course matches your job?</h2><p>These are the City &amp; Guilds 6160 courses, a common set in the UK. The hours come from the <a href=\"https://www.cityandguilds.com/-/media/productdocuments/utilities/utilities/6160/centre_documents/6160-confined-spaces-qhb-v3,-d-,2-pdf.pdf\">course handbook</a>. Other awarding bodies have similar ones.</p><table><thead><tr><th>What you'll do</th><th>Course</th><th>Guided hours</th></tr></thead><tbody><tr><td>Work in a low-risk space</td><td>6160-01, Level 2</td><td>8</td></tr><tr><td>Work in a medium-risk space</td><td>6160-02, Level 2</td><td>16</td></tr><tr><td>Enter and control entry, medium risk</td><td>6160-09, Level 2</td><td>16</td></tr><tr><td>Work in a high-risk space</td><td>6160-03, Level 2</td><td>24</td></tr><tr><td>Control entry from outside, high risk (\"top person\")</td><td>6160-04, Level 3</td><td>24</td></tr><tr><td>Supervise teams</td><td>6160-05, Level 3</td><td>14</td></tr><tr><td>Be part of a rescue team</td><td>6160-08, Level 3</td><td>24</td></tr><tr><td>Lead a rescue</td><td>6160-07, Level 3</td><td>8</td></tr></tbody></table><p>Assessment is a short written paper plus being watched doing the practical. City &amp; Guilds <a href=\"https://www.cityandguilds.com/qualifications-and-apprenticeships/utilities/utilities/6160-confined-spaces\">lists these for England, Wales and Northern Ireland</a>. In Scotland, ask the employer which awarding body they use.</p><p>Some courses must be done in order. You need the high-risk course before joining a rescue team, and rescue team training before leading one. So becoming a rescue team member takes 24 + 24 = 48 guided hours, and leading a rescue takes 48 + 8 = 56.</p><p>Two adverts may use \"medium risk\" differently. Ask for the qualification number, not just the label.</p><h2>Is an awareness course enough?</h2><p>Only if you won't go in. Awareness helps you spot a confined space and stay out. It doesn't make you ready to enter, watch the entrance or rescue anyone.</p><p>HSE's guidance says people should <a href=\"https://books.hse.gov.uk/gempdf/L101.pdf\">know the equipment and procedures before their first time</a> working in a confined space. That means practice, not just slides.</p><h2>Questions to ask before you book</h2><p>Example (fictional): Priya sees an assistant job at a water company. The advert says \"confined space ticket desirable\". A provider suggests its 24-hour high-risk course. She sends this first:</p><blockquote><p>Hi, would I be entering confined spaces in this job or working outside them? Which qualification number do you need for that role? Do you provide the training after I start?</p></blockquote><p>The reply: new assistants work outside for six months, then the company pays for a 16-hour medium-risk course. Priya doesn't need to buy anything.</p><p>HSE says training on work equipment <a href=\"https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm\">should be free for employees</a> and in working hours, so it's always worth asking. If you do pay, check these:</p><ol class=\"checklist\"><li>The exact qualification number and awarding body</li><li>It matches the level and role the employer gave you</li><li>You'll practise with real equipment, and be assessed on it</li><li>Any health conditions you should raise first, such as asthma or claustrophobia</li><li>The price includes assessment, certificate, resit and VAT</li></ol><p>For water industry jobs, you may also be asked for a <a href=\"/education/topics/work-cards/eusr-national-water-hygiene-blue-card/\">water hygiene Blue Card</a>. Our guide to <a href=\"/education/topics/career-change/water-treatment-operator-entry-route/\">becoming a water treatment operator</a> covers the wider route.</p><h2>You have the certificate. Can you go in?</h2><p>Not by itself. Before you agree to enter, you should have a clear answer to all of these:</p><ol><li>Can the job be done from outside instead?</li><li>Who's in charge, and has today's risk been assessed?</li><li>Has the air been tested, and could conditions change?</li><li>How will I stay in contact with someone outside?</li><li>How would they get me out, with what equipment and which people?</li></ol><p>If any answer is \"we'll just call 999\", don't go in. HSE says <a href=\"https://www.hse.gov.uk/confinedspace/introduction.htm\">relying on the emergency services isn't enough</a>.</p><p>And if someone collapses inside, don't rush in after them. In one case described by HSE, two people went in to save a colleague and were overcome too. Two of the three died. Raise the alarm, call 999 and let the trained rescue team go in.</p><h2>Northern Ireland</h2><p>The rules are the Confined Spaces Regulations (Northern Ireland) 1999. <a href=\"https://www.hseni.gov.uk/topics/confined-spaces\">HSENI lists the same main duties</a>: avoid entry, use a safe system of work, and have emergency plans ready first. HSE's guide, L101, is <a href=\"https://www.hseni.gov.uk/news/hseni-approves-two-revised-acops-l101-and-l113-use-northern-ireland\">approved for use there too</a>.</p>",
+      "faqs": [
+        {
+          "q": "How long does a confined space certificate last?",
+          "a": "The law doesn't set one expiry date. If you're on the utility industry's EUSR register, you have to requalify every three years. HSE's guidance suggests regular refreshers for rescue skills, for example every year.",
+          "a_html": "The law doesn't set one expiry date. If you're on the utility industry's EUSR register, you have to <a href=\"https://eusr.co.uk/schemes/confined-spaces-2/\">requalify every three years</a>. HSE's guidance suggests regular refreshers for rescue skills, for example every year."
+        },
+        {
+          "q": "Does a high-risk course cover low and medium risk?",
+          "a": "Don't assume so. An employer may accept it, but check that it covers your role and the equipment on that site."
+        },
+        {
+          "q": "Do I need experience before taking the course?",
+          "a": "City & Guilds doesn't ask for any for its low, medium and high-risk entrant courses. The supervisor and rescue leader or team courses need earlier ones first."
+        },
+        {
+          "q": "Can I do confined space training if I have asthma or claustrophobia?",
+          "a": "Tell the employer and training centre early. HSE's guidance says whoever plans the work should consider conditions like these, so it may affect which jobs are safe for you."
+        },
+        {
+          "q": "Is first aid part of it?",
+          "a": "It's a separate course. See which first aid at work course fits your job.",
+          "a_html": "It's a separate course. See which <a href=\"/education/topics/work-cards/first-aid-at-work-training/\">first aid at work course</a> fits your job."
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/water-treatment-operator-entry-route/",
+          "label": "How to become a water treatment operator in the UK"
+        },
+        {
+          "path": "topics/work-cards/eusr-national-water-hygiene-blue-card/",
+          "label": "Water hygiene Blue Card (EUSR): who needs it and cost"
+        },
+        {
+          "path": "topics/work-cards/first-aid-at-work-training/",
+          "label": "First aid at work: choose the course your workplace needs"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "Does this job really need a licence?"
+        }
+      ]
+    },
+    "zh": {
+      "title": "密閉空間 confined space 課程點揀級別？",
+      "description": "低、中、高風險，入內、出面睇住定救援？按你份工揀啱密閉空間課程，睇清每班時數、幾耐要重考，同埋應該邊個出錢。",
+      "h1": "密閉空間 confined space 課程點揀級別？",
+      "lead": "揀密閉空間（confined space）課程，睇兩樣嘢：地方有幾危險，同你要做咩角色。課程通常分低、中、高風險，另外有出面控制出入同救援隊專用嘅班。要讀邊級，由僱主嘅風險評估決定，所以報名前記得先問清楚。",
+      "body_html": "<h2>咩地方先算密閉空間？</h2><p>即係<a href=\"https://www.hse.gov.uk/confinedspace/introduction.htm\">完全或者大部分圍住</a>，而且預見到有火警、爆炸、失去知覺、窒息或者遇溺風險嘅地方。唔一定要細，成個大穀倉都可以計，大型儲存缸、污水渠、沙井同深坑都有可能。</p><p>普通儲物房得個窄字，通常唔計。千祈唔好自己入去試。僱主要事先評估；如果喺出面做到，就要<a href=\"https://www.hse.gov.uk/confinedspace/legislation.htm\">避免叫人入去</a>。</p><h2>你份工要讀邊個課程？</h2><p>下面係英國常見嘅 City &amp; Guilds 6160 系列，時數嚟自<a href=\"https://www.cityandguilds.com/-/media/productdocuments/utilities/utilities/6160/centre_documents/6160-confined-spaces-qhb-v3,-d-,2-pdf.pdf\">課程手冊</a>。其他發證機構都有類似課程。</p><table><thead><tr><th>你要做乜</th><th>課程</th><th>指導時數</th></tr></thead><tbody><tr><td>喺低風險空間做嘢</td><td>6160-01，Level 2</td><td>8</td></tr><tr><td>喺中風險空間做嘢</td><td>6160-02，Level 2</td><td>16</td></tr><tr><td>中風險，入內兼控制出入</td><td>6160-09，Level 2</td><td>16</td></tr><tr><td>喺高風險空間做嘢</td><td>6160-03，Level 2</td><td>24</td></tr><tr><td>高風險，喺出面控制出入（top person）</td><td>6160-04，Level 3</td><td>24</td></tr><tr><td>監督團隊</td><td>6160-05，Level 3</td><td>14</td></tr><tr><td>做救援隊成員</td><td>6160-08，Level 3</td><td>24</td></tr><tr><td>帶領救援</td><td>6160-07，Level 3</td><td>8</td></tr></tbody></table><p>考核有短答筆試，加埋有人睇住你做實務。City &amp; Guilds <a href=\"https://www.cityandguilds.com/qualifications-and-apprenticeships/utilities/utilities/6160-confined-spaces\">列明呢系列喺英格蘭、威爾斯同北愛爾蘭開辦</a>。喺蘇格蘭嘅話，就問僱主用邊個發證機構。</p><p>有啲課程要順住次序讀：入救援隊之前要有高風險嗰張，帶領救援之前就要先讀救援隊成員班。所以做救援隊成員要 24 + 24 = 48 個指導時數，帶領救援就要 48 + 8 = 56 個。</p><p>兩份廣告寫嘅「medium risk」未必係同一樣嘢，所以要問資格編號，唔好淨係睇個名。</p><h2>淨係讀 awareness 課程夠唔夠？</h2><p>唔使入去先夠。認知（awareness）課程教你認得密閉空間、識得唔好入。但唔代表你可以入內、喺出入口睇住，或者救人。</p><p>HSE 指引話，第一次喺密閉空間做嘢之前，<a href=\"https://books.hse.gov.uk/gempdf/L101.pdf\">要熟習設備同程序</a>。即係要有實習，唔係淨係睇投影片。</p><h2>報名之前問咩？</h2><p>例子（虛構）：Priya 見到水務公司請助理，廣告寫「confined space ticket desirable」（有密閉空間證書優先）。培訓公司叫佢讀 24 小時嘅高風險班。Priya 先傳咗呢段，問使唔使入內、要邊個資格編號、入職後有冇得讀：</p><blockquote><p>Hi, would I be entering confined spaces in this job or working outside them? Which qualification number do you need for that role? Do you provide the training after I start?</p></blockquote><p>對方回覆：新助理頭六個月只係喺出面幫手，之後公司出錢讀 16 小時嘅中風險班。Priya 咩都唔使買。</p><p>HSE 話使用工作設備嘅訓練，<a href=\"https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm\">員工唔應該自己畀錢</a>，亦應該喺工作時間做，所以問一句係值得嘅。如果真係要自費，就核對：</p><ol class=\"checklist\"><li>準確嘅資格編號同發證機構</li><li>級別同角色啱僱主講嘅要求</li><li>有真設備練習，亦會考你實際操作</li><li>有冇健康狀況要預先講，例如哮喘或者幽閉恐懼</li><li>學費包考核、證書、補考同 VAT</li></ol><p>水務行業仲可能要你有<a href=\"/education/zh/topics/work-cards/eusr-national-water-hygiene-blue-card/\">水務衛生藍卡 Blue Card</a>。想知成條入行路線，可以睇<a href=\"/education/zh/topics/career-change/water-treatment-operator-entry-route/\">點樣做濾水廠操作員</a>。</p><h2>有證書係咪就可以入去？</h2><p>淨係有證書唔得。答應入去之前，以下五條都要有清楚答案：</p><ol><li>可唔可以喺出面做？</li><li>邊個負責？今日嘅風險評估咗未？</li><li>空氣測試咗未？情況會唔會變？</li><li>我點樣同出面嘅人保持聯絡？</li><li>如果出事，用咩設備、由邊個救我出嚟？</li></ol><p>如果答案係「咪打 999 囉」，就唔好入去。HSE 講明，<a href=\"https://www.hse.gov.uk/confinedspace/introduction.htm\">淨係靠緊急服務係唔夠</a>。</p><p>見到有人喺入面暈低，都唔好即刻衝入去。HSE 講過一單個案，兩個人入去救同事，結果自己都暈埋，三個人入面死咗兩個。你要做嘅係發出警報、打 999，等受過訓練嘅救援隊入去。</p><h2>北愛爾蘭</h2><p>當地法例係 Confined Spaces Regulations (Northern Ireland) 1999。<a href=\"https://www.hseni.gov.uk/topics/confined-spaces\">HSENI 列出嘅主要責任一樣</a>：避免入內、用安全工作制度、開工前準備好緊急安排。HSE 嘅 L101 指引<a href=\"https://www.hseni.gov.uk/news/hseni-approves-two-revised-acops-l101-and-l113-use-northern-ireland\">喺當地同樣獲批准使用</a>。</p>",
+      "faqs": [
+        {
+          "q": "密閉空間證書幾耐過期？",
+          "a": "法例冇劃一有效期。如果你喺公用事業嘅 EUSR 名冊上面，就要每三年重新考一次。HSE 指引建議救援技能定期溫習，例如每年一次。",
+          "a_html": "法例冇劃一有效期。如果你喺公用事業嘅 EUSR 名冊上面，就要<a href=\"https://eusr.co.uk/schemes/confined-spaces-2/\">每三年重新考一次</a>。HSE 指引建議救援技能定期溫習，例如每年一次。"
+        },
+        {
+          "q": "讀咗高風險，係咪包埋低同中風險？",
+          "a": "唔好當係一定。僱主可能會接受，但要確認包唔包你嘅角色同現場設備。"
+        },
+        {
+          "q": "冇經驗可唔可以報？",
+          "a": "City & Guilds 低、中、高風險嘅入內課程都冇要求經驗。監督同救援班就要先有前面嘅資格。"
+        },
+        {
+          "q": "有哮喘或者幽閉恐懼，可唔可以讀？",
+          "a": "早啲同僱主同培訓中心講。HSE 指引話安排工作嘅人要考慮呢類情況，所以可能會影響邊啲工作對你安全。"
+        },
+        {
+          "q": "課程包唔包急救？",
+          "a": "急救係另一個課程，可以睇工作急救課程點揀。",
+          "a_html": "急救係另一個課程，可以睇<a href=\"/education/zh/topics/work-cards/first-aid-at-work-training/\">工作急救課程點揀</a>。"
+        }
+      ],
+      "related": [
+        {
+          "path": "topics/career-change/water-treatment-operator-entry-route/",
+          "label": "英國濾水廠、污水廠操作員點入行？"
+        },
+        {
+          "path": "topics/work-cards/eusr-national-water-hygiene-blue-card/",
+          "label": "水務衛生藍卡（EUSR）：邊個要考、幾多錢？"
+        },
+        {
+          "path": "topics/work-cards/first-aid-at-work-training/",
+          "label": "工作急救訓練：先睇工作需要，再揀FAW或EFAW"
+        },
+        {
+          "path": "topics/work-cards/check-if-a-job-requires-a-licence/",
+          "label": "呢份工真係要牌照？"
+        }
+      ]
+    }
+  }
+}

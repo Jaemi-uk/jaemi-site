@@ -4,12 +4,12 @@
   "pages": [
     {
       "path": "education/llms.txt",
-      "sha256": "f4abb958f7a144f3789d2f9fc007714c6ade5abc5f04c32042d28c78a9111eef",
+      "sha256": "4cc70865535d34586838bf41431a186f5a0e20236f0b699e28a26acb2adef2dc",
       "kind": "llms"
     },
     {
       "path": "education/sitemap.xml",
-      "sha256": "13c47e3659fc7cd4a8cdbcd4c1b251f472914de08e07e4b8dcc33249ab8f17d3",
+      "sha256": "a8ef79deb0186c336f1c65c308448275554281f2118befe1bfbec0553a14674a",
       "kind": "sitemap"
     },
     {
@@ -32,6 +32,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "ai-electricity-meter-reading-usage-check"
+    },
+    {
+      "path": "education/topics/ai-and-tech/ai-grocery-unit-price-basket/index.html",
+      "sha256": "fb0671e15db24c309f631e54853b7b8c976fb7d7285d2ae2dee47514e42cc780",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ai-grocery-unit-price-basket"
     },
     {
       "path": "education/topics/ai-and-tech/ai-meal-plan-grocery-budget/index.html",
@@ -90,6 +97,13 @@
       "topic_id": "chrome-separate-work-personal-profiles"
     },
     {
+      "path": "education/topics/ai-and-tech/combine-compress-pdf-safely/index.html",
+      "sha256": "b28fc6681813cc23c1a64408f3dbe28d7f267f8474d0fc3485a79bdfa06400bb",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "combine-compress-pdf-safely"
+    },
+    {
       "path": "education/topics/ai-and-tech/compare-ai-assistants-same-task/index.html",
       "sha256": "3f25804ec60d7e99a3007fec831beb5b12cf61fcc584b2badb9d525631992f0c",
       "dateModified": "2026-12-26",
@@ -137,6 +151,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "fix-chrome-one-site-login-cookies"
+    },
+    {
+      "path": "education/topics/ai-and-tech/fix-phone-storage-full/index.html",
+      "sha256": "8961c2c4087a98bc2296d22f9dea471677e21526e670a686ab82092bc6d2380c",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "fix-phone-storage-full"
     },
     {
       "path": "education/topics/ai-and-tech/gmail-household-receipts-filter-labels/index.html",
@@ -196,7 +217,7 @@
     },
     {
       "path": "education/topics/ai-and-tech/index.html",
-      "sha256": "dc992b1e7e7e65e5c3d838d81d1bb14b77c586de9eeeedcd803f93e49bac2cfa",
+      "sha256": "cf9075bae3cb26808c6ddfadd40f4b1319172f858401db41f6ac04a232ae1bb8",
       "dateModified": "2026-12-31",
       "kind": "hub"
     },
@@ -292,6 +313,13 @@
       "topic_id": "stop-unwanted-browser-notifications"
     },
     {
+      "path": "education/topics/ai-and-tech/translate-menu-sign-phone-camera/index.html",
+      "sha256": "f0932b6a3b91c305f2f49c5457fbcad6a2562dad52016f00576e3020b478791a",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "translate-menu-sign-phone-camera"
+    },
+    {
       "path": "education/topics/ai-and-tech/whatsapp-chat-transfer-new-phone/index.html",
       "sha256": "767b69e54cfdd62df659b59fb641c02ff20791f260c4709c3bba42836f99150b",
       "dateModified": "2026-12-31",
@@ -376,6 +404,13 @@
       "topic_id": "civil-service-ao-first-application"
     },
     {
+      "path": "education/topics/career-change/cnc-machinist-beginner-route/index.html",
+      "sha256": "b0d125c60cda4277868207689aa49d0fc188d2ff3d23ff98911b15ab1ddc9d2d",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "cnc-machinist-beginner-route"
+    },
+    {
       "path": "education/topics/career-change/compare-job-offers-pay-hours/index.html",
       "sha256": "4924a19aaaefef210ca55219121eb388e06efd1e58c6a20f9c95dd1d67e23950",
       "dateModified": "2026-12-19",
@@ -432,6 +467,13 @@
       "topic_id": "first-project-support-role"
     },
     {
+      "path": "education/topics/career-change/freight-forwarding-first-job/index.html",
+      "sha256": "67cc5248a50b3091a5920eae30299bc387f0186a094406fc66f037d9432bf3a5",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "freight-forwarding-first-job"
+    },
+    {
       "path": "education/topics/career-change/funeral-arranger-assistant-first-job/index.html",
       "sha256": "a0e5e35da31e24ca97b0a603ef25d24552bb546be6cc07d6fd275848c9d35a85",
       "dateModified": "2026-12-31",
@@ -439,10 +481,31 @@
       "topic_id": "funeral-arranger-assistant-first-job"
     },
     {
+      "path": "education/topics/career-change/hotel-receptionist-first-job/index.html",
+      "sha256": "0787db9c2e87b3a8838a99f8baf27e175635b64fb93f4d773c29875050f2615e",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "hotel-receptionist-first-job"
+    },
+    {
       "path": "education/topics/career-change/index.html",
-      "sha256": "f3479afabeb531920b08163d172c430fb60c616b15e6c14e2f535cc1d666fe2d",
+      "sha256": "7ccfceda2045d208cbd628004ca52c770663139fdc9514cf6da86349d028e00f",
       "dateModified": "2026-12-31",
       "kind": "hub"
+    },
+    {
+      "path": "education/topics/career-change/insurance-claims-handler-first-job/index.html",
+      "sha256": "6683c546c554baa2b3b1d335c30646ab8d856b5c733159123de60a36de28a609",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "insurance-claims-handler-first-job"
+    },
+    {
+      "path": "education/topics/career-change/junior-data-analyst-first-portfolio/index.html",
+      "sha256": "5e4372b73a8399f3c7209fdb30c6638c85f9cbef077bb51c6ff92342c328c00a",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "junior-data-analyst-first-portfolio"
     },
     {
       "path": "education/topics/career-change/junior-transport-planner-first-job/index.html",
@@ -480,6 +543,13 @@
       "topic_id": "nhs-healthcare-support-worker-first-job"
     },
     {
+      "path": "education/topics/career-change/optical-assistant-first-job/index.html",
+      "sha256": "aad100e7e7c5b23e33237325319d15022cee72b068ffa4773ccffb608fdcbfd5",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "optical-assistant-first-job"
+    },
+    {
       "path": "education/topics/career-change/overseas-accountant-work-uk/index.html",
       "sha256": "17fd6df648bbd880d19cb4042e1c1c45b1e5ea469a7d8c015343c4e5f53ae2ba",
       "dateModified": "2026-12-26",
@@ -499,6 +569,20 @@
       "dateModified": "2026-12-20",
       "kind": "article",
       "topic_id": "career-change--overseas-solicitor-england-wales"
+    },
+    {
+      "path": "education/topics/career-change/payroll-assistant-first-job/index.html",
+      "sha256": "dd5458df925cd5159ee5e5b85dc56438911b7207990bc53b427462a06c448b13",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "payroll-assistant-first-job"
+    },
+    {
+      "path": "education/topics/career-change/pharmacy-assistant-first-job/index.html",
+      "sha256": "dacf9c06ce6c5e7fab85e41f36e7120d559db17f8a903a1826b3cbfc9c3d9a1e",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pharmacy-assistant-first-job"
     },
     {
       "path": "education/topics/career-change/prepare-interview-star-examples/index.html",
@@ -569,6 +653,20 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "trainee-cycle-mechanic-first-job-uk"
+    },
+    {
+      "path": "education/topics/career-change/trainee-dental-nurse-route/index.html",
+      "sha256": "df53364e645d31afe5626b38cbbca8cfd111a8369928aaace18c0889a0e89e16",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-dental-nurse-route"
+    },
+    {
+      "path": "education/topics/career-change/trainee-estate-agent-first-job/index.html",
+      "sha256": "2da602f03bf99c0f959daed9709791a68726e01894d3f3453aead10552ed9bd0",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-estate-agent-first-job"
     },
     {
       "path": "education/topics/career-change/trainee-florist-first-job/index.html",
@@ -1263,6 +1361,13 @@
       "topic_id": "ielts-speaking-part-three-reason-example"
     },
     {
+      "path": "education/topics/english-tests/ielts-speaking-pronunciation-recording-check/index.html",
+      "sha256": "f2e49a9cba7ba739fbe73b5ae1b106c0ff3bb77059803d207caf1a4f6a9419b3",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-speaking-pronunciation-recording-check"
+    },
+    {
       "path": "education/topics/english-tests/ielts-writing-task-two-advantages-outweigh/index.html",
       "sha256": "497b5af22733734e93d14ad14de5059d399864022ef1bdc13b67b4a89ce8b89d",
       "dateModified": "2026-12-31",
@@ -1277,6 +1382,13 @@
       "topic_id": "ielts-writing-task-two-discuss-both-views"
     },
     {
+      "path": "education/topics/english-tests/ielts-writing-task-two-edit-coherence/index.html",
+      "sha256": "9410076ac57cdde8c51af7cfd2decb548e2b1e369d7022b5e680b58e9c3175d9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-writing-task-two-edit-coherence"
+    },
+    {
       "path": "education/topics/english-tests/ielts-writing-task-two-essay-plan/index.html",
       "sha256": "c9f47aef7372c77b48027139e628123a2a06976488f1726ce79ff5cb7f45ab4a",
       "dateModified": "2026-12-26",
@@ -1285,7 +1397,7 @@
     },
     {
       "path": "education/topics/english-tests/index.html",
-      "sha256": "8d4b96175d11afc4125066851a737e39cfb31b8d4455c2c2a12405a21ad38db2",
+      "sha256": "224a699830af0fdb5f6962baa4c7d263fc9b8082580678e56a8a1ea848f0ce2b",
       "dateModified": "2026-12-31",
       "kind": "hub"
     },
@@ -1396,7 +1508,7 @@
     },
     {
       "path": "education/topics/index.html",
-      "sha256": "f196884f8e0a58e11375eeeefc3c195955da964bfda6669e95d6a74518a31ef5",
+      "sha256": "e483ad8520f448ccbe211c4e28f63418f273e4dedfef463de997b94dc1564ca3",
       "dateModified": "2026-12-31",
       "kind": "hub"
     },
@@ -2064,6 +2176,20 @@
       "topic_id": "water-bill-meter-moving-home"
     },
     {
+      "path": "education/topics/work-cards/abrasive-wheel-training-course/index.html",
+      "sha256": "4180d07333392fbd9fec9fd43daa9114ad49ff87f57a6aecb24e1c0414a522a3",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "abrasive-wheel-training-course"
+    },
+    {
+      "path": "education/topics/work-cards/adr-driver-training-certificate/index.html",
+      "sha256": "98fb93dd48c12fcfdc5df88676594513996b51ddb2b062af4dddb285fb284eda",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "adr-driver-training-certificate"
+    },
+    {
       "path": "education/topics/work-cards/approved-driving-instructor-adi-qualification/index.html",
       "sha256": "3e4b2eacc11bc5399925e28c76120279fdaff5935e6ab665f4de5499ce744a63",
       "dateModified": "2026-12-31",
@@ -2092,6 +2218,20 @@
       "topic_id": "care-certificate-vs-level-two-adult-social-care"
     },
     {
+      "path": "education/topics/work-cards/cisrs-scaffolder-card-route/index.html",
+      "sha256": "0faccdceb08468802e042b8f0d8db51da182ff77f7de76d9a350f6b6e925506c",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "cisrs-scaffolder-card-route"
+    },
+    {
+      "path": "education/topics/work-cards/confined-space-training-choose-course/index.html",
+      "sha256": "96c673c9e95d0e78336f4dbf3fc1c0ffc9330f4c8a73fe6517efcd2c505bec03",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "confined-space-training-choose-course"
+    },
+    {
       "path": "education/topics/work-cards/cpcs-red-blue-operator-card-upgrade/index.html",
       "sha256": "bf9318f4629a08a6dfc623a9a7f6e27e5ee374b2462704e21aa64d19a5d9fe6c",
       "dateModified": "2026-12-31",
@@ -2104,6 +2244,13 @@
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "cscs-card-renew-replace"
+    },
+    {
+      "path": "education/topics/work-cards/d4-medical-lorry-bus-licence/index.html",
+      "sha256": "15411f0c8d8f193609604f7027c5acbdc1d47c04597da20e6cba8e48bcd5ad37",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "d4-medical-lorry-bus-licence"
     },
     {
       "path": "education/topics/work-cards/dbs-check-job-basic-standard-enhanced/index.html",
@@ -2132,6 +2279,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "eusr-national-water-hygiene-blue-card"
+    },
+    {
+      "path": "education/topics/work-cards/f-gas-refrigeration-qualification/index.html",
+      "sha256": "12a51f55a4577d1981f69ccd9b83c12b39d4f9492f1324899448377dea3035f5",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "f-gas-refrigeration-qualification"
     },
     {
       "path": "education/topics/work-cards/first-aid-at-work-training/index.html",
@@ -2198,7 +2352,7 @@
     },
     {
       "path": "education/topics/work-cards/index.html",
-      "sha256": "eacd1b27d7321147bac41f2c26c4a3b903222c9af51f437fc71b7aaa75bce174",
+      "sha256": "330d0263cbcebf5015485fdb57ac848f288168ca416d3595e8e10e8e5faad83b",
       "dateModified": "2026-12-31",
       "kind": "hub"
     },
@@ -2215,6 +2369,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "ipaf-pal-card-expiry-renewal"
+    },
+    {
+      "path": "education/topics/work-cards/manual-handling-training-warehouse-care/index.html",
+      "sha256": "1fb9c060721b59cc344a9c9d3c5c220fe9f59de31dbc3a9f27195b73ea27fab3",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "manual-handling-training-warehouse-care"
     },
     {
       "path": "education/topics/work-cards/mot-tester-eligibility-training/index.html",
@@ -2257,6 +2418,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "pasma-or-ipaf-access-training"
+    },
+    {
+      "path": "education/topics/work-cards/pat-testing-course-competence/index.html",
+      "sha256": "302b58d44faecfb45f2523e9bfcbbd856f73bda0c9c769cbc910b9bc37f8a0ac",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pat-testing-course-competence"
     },
     {
       "path": "education/topics/work-cards/personal-alcohol-licence-hospitality/index.html",
@@ -2336,6 +2504,13 @@
       "topic_id": "social-care-worker-registration-uk"
     },
     {
+      "path": "education/topics/work-cards/sssts-vs-smsts-site-safety/index.html",
+      "sha256": "f4e63229d6a899be5464631ca08069dbec6edc36ea9ee6e7ba7f4b306cec6732",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "sssts-vs-smsts-site-safety"
+    },
+    {
       "path": "education/topics/work-cards/street-works-swqr-card/index.html",
       "sha256": "5d1484eff5774404ce4516f49fdb043a631520f4d4487c90cfe78a43ba332134",
       "dateModified": "2026-12-26",
@@ -2348,6 +2523,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "taxi-private-hire-driver-licence"
+    },
+    {
+      "path": "education/topics/work-cards/traffic-marshal-banksman-training/index.html",
+      "sha256": "6752267744d385ab2d8194e65f9b8fc0b07ed6c9e6c8f2a282ec40a6545a7a09",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "traffic-marshal-banksman-training"
     },
     {
       "path": "education/topics/work-cards/transport-manager-cpc-goods-passenger/index.html",
@@ -2372,7 +2554,7 @@
     },
     {
       "path": "education/zh/llms.txt",
-      "sha256": "1c66347d785cab1bc5dd95b22804a7ce96c2ed89e927f6102c1e9217621873ba",
+      "sha256": "16962840ebbce421169368ed3cfa6ba2622042bfb397308b52d89f7daa47ca34",
       "kind": "llms"
     },
     {
@@ -2395,6 +2577,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "ai-electricity-meter-reading-usage-check"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/ai-grocery-unit-price-basket/index.html",
+      "sha256": "fe7001493a926498902185fe341ade75c0dac627bf18277caee13a43da398f5c",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ai-grocery-unit-price-basket"
     },
     {
       "path": "education/zh/topics/ai-and-tech/ai-meal-plan-grocery-budget/index.html",
@@ -2453,6 +2642,13 @@
       "topic_id": "chrome-separate-work-personal-profiles"
     },
     {
+      "path": "education/zh/topics/ai-and-tech/combine-compress-pdf-safely/index.html",
+      "sha256": "51cf2aac4988282740182fcfa920edc5003bdeda188bfacb0b894d0d41aa89cb",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "combine-compress-pdf-safely"
+    },
+    {
       "path": "education/zh/topics/ai-and-tech/compare-ai-assistants-same-task/index.html",
       "sha256": "9b87518b80d9f18e3472c03caec77d8e8080a4560f0a0eb4b04fabd0b3577ed1",
       "dateModified": "2026-12-26",
@@ -2500,6 +2696,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "fix-chrome-one-site-login-cookies"
+    },
+    {
+      "path": "education/zh/topics/ai-and-tech/fix-phone-storage-full/index.html",
+      "sha256": "19d2499545dfc99a984f3a2129ff3f7ff930c36a8d8af6d5a61317d34389fdab",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "fix-phone-storage-full"
     },
     {
       "path": "education/zh/topics/ai-and-tech/gmail-household-receipts-filter-labels/index.html",
@@ -2559,7 +2762,7 @@
     },
     {
       "path": "education/zh/topics/ai-and-tech/index.html",
-      "sha256": "69139474485fe6c64264cf8188b4f25c3b1d2a5f4a4a22a611fdf0e16dea5031",
+      "sha256": "1aa51ba7458e68049be4806ae47ec9a4b7e025758cd55fc7ea1eb9faf4e6eaed",
       "dateModified": "2026-12-31",
       "kind": "hub"
     },
@@ -2655,6 +2858,13 @@
       "topic_id": "stop-unwanted-browser-notifications"
     },
     {
+      "path": "education/zh/topics/ai-and-tech/translate-menu-sign-phone-camera/index.html",
+      "sha256": "a25401dc4f909380ba04ea7b6fb177d903b04e4802707f0249159fb815e9c1aa",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "translate-menu-sign-phone-camera"
+    },
+    {
       "path": "education/zh/topics/ai-and-tech/whatsapp-chat-transfer-new-phone/index.html",
       "sha256": "e95e47dea809460745580618c32d6873a4fc92b55644d76ff1d094bfe6dfa57a",
       "dateModified": "2026-12-31",
@@ -2739,6 +2949,13 @@
       "topic_id": "civil-service-ao-first-application"
     },
     {
+      "path": "education/zh/topics/career-change/cnc-machinist-beginner-route/index.html",
+      "sha256": "2db68cae19c63f25eee0638e47c04f632382b4d136d15acafd024da65f96c4be",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "cnc-machinist-beginner-route"
+    },
+    {
       "path": "education/zh/topics/career-change/compare-job-offers-pay-hours/index.html",
       "sha256": "b46489ce54272ab64fe367eed93b62bea2e740d32f73fabe7b8082b7b89ded16",
       "dateModified": "2026-12-19",
@@ -2795,6 +3012,13 @@
       "topic_id": "first-project-support-role"
     },
     {
+      "path": "education/zh/topics/career-change/freight-forwarding-first-job/index.html",
+      "sha256": "5ec15b9552ba2a8da8955c64d76343fa1da65e624ead07ecfa451300d65f0ced",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "freight-forwarding-first-job"
+    },
+    {
       "path": "education/zh/topics/career-change/funeral-arranger-assistant-first-job/index.html",
       "sha256": "0096fb40fefd72679123b72c8a42295ba86274f98f9e2caa9e9ba899bd8a5e91",
       "dateModified": "2026-12-31",
@@ -2802,10 +3026,31 @@
       "topic_id": "funeral-arranger-assistant-first-job"
     },
     {
+      "path": "education/zh/topics/career-change/hotel-receptionist-first-job/index.html",
+      "sha256": "051e8a40f16bfd5111d8e6421b73a1405a3b5a6a93926556740c4e1a6c177b5d",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "hotel-receptionist-first-job"
+    },
+    {
       "path": "education/zh/topics/career-change/index.html",
-      "sha256": "4ee192e0ab9cc027de39028f10f05996466878dea74bf1ef58f46acde5afd393",
+      "sha256": "28fbc8791ae14e4e5c97fe65f580e9e5f60a65cbd8da292d07648ae08333996b",
       "dateModified": "2026-12-31",
       "kind": "hub"
+    },
+    {
+      "path": "education/zh/topics/career-change/insurance-claims-handler-first-job/index.html",
+      "sha256": "5a57267ccd59d1a7d0515c9a7a0c2cc4fb7c4bd57072a861f342bacedea4760c",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "insurance-claims-handler-first-job"
+    },
+    {
+      "path": "education/zh/topics/career-change/junior-data-analyst-first-portfolio/index.html",
+      "sha256": "862999627fd0d90f6789648d8c118ed69b251c7e572621321c3d169dc034090e",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "junior-data-analyst-first-portfolio"
     },
     {
       "path": "education/zh/topics/career-change/junior-transport-planner-first-job/index.html",
@@ -2843,6 +3088,13 @@
       "topic_id": "nhs-healthcare-support-worker-first-job"
     },
     {
+      "path": "education/zh/topics/career-change/optical-assistant-first-job/index.html",
+      "sha256": "932cda4d93ec15ce2ad4a9e1a99e40e3dbe492c4de7ec9b386813ba768c5b3c8",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "optical-assistant-first-job"
+    },
+    {
       "path": "education/zh/topics/career-change/overseas-accountant-work-uk/index.html",
       "sha256": "efb37d22805ac19bdab08258f3beff7ad040c9854c2d8e0b611b6c4dfc71cbc3",
       "dateModified": "2026-12-26",
@@ -2862,6 +3114,20 @@
       "dateModified": "2026-12-20",
       "kind": "article",
       "topic_id": "career-change--overseas-solicitor-england-wales"
+    },
+    {
+      "path": "education/zh/topics/career-change/payroll-assistant-first-job/index.html",
+      "sha256": "618d42249a5592ce618f564075c3eb4d8cf5585e87d269d2b76d61c0feec69b7",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "payroll-assistant-first-job"
+    },
+    {
+      "path": "education/zh/topics/career-change/pharmacy-assistant-first-job/index.html",
+      "sha256": "e0e048467e5aa57f463f707458f1b0704e1c17a2efb0c244d71599ed9d4aaa18",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pharmacy-assistant-first-job"
     },
     {
       "path": "education/zh/topics/career-change/prepare-interview-star-examples/index.html",
@@ -2932,6 +3198,20 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "trainee-cycle-mechanic-first-job-uk"
+    },
+    {
+      "path": "education/zh/topics/career-change/trainee-dental-nurse-route/index.html",
+      "sha256": "3433b7e39961ccbe90f559682032f4c3089f30d2080de3cd710b27fe3e7009e9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-dental-nurse-route"
+    },
+    {
+      "path": "education/zh/topics/career-change/trainee-estate-agent-first-job/index.html",
+      "sha256": "24b9da4d03715e3a68aaccd6785fd8a1ac09d34ccb1a2497d306c46eb3b4af15",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "trainee-estate-agent-first-job"
     },
     {
       "path": "education/zh/topics/career-change/trainee-florist-first-job/index.html",
@@ -3626,6 +3906,13 @@
       "topic_id": "ielts-speaking-part-three-reason-example"
     },
     {
+      "path": "education/zh/topics/english-tests/ielts-speaking-pronunciation-recording-check/index.html",
+      "sha256": "d130d6abe711748308bc961704a159720d471a42fab2d1e021476763ebb116a2",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-speaking-pronunciation-recording-check"
+    },
+    {
       "path": "education/zh/topics/english-tests/ielts-writing-task-two-advantages-outweigh/index.html",
       "sha256": "f554208bcd6e76840cea1fe9593258be8e4a859a2b88a2362b1c8361f534264f",
       "dateModified": "2026-12-31",
@@ -3640,6 +3927,13 @@
       "topic_id": "ielts-writing-task-two-discuss-both-views"
     },
     {
+      "path": "education/zh/topics/english-tests/ielts-writing-task-two-edit-coherence/index.html",
+      "sha256": "097e8723f1c0d02511c6c22e46de1ddeb44133dfcddbe69f5ebcd77d195b40a9",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "ielts-writing-task-two-edit-coherence"
+    },
+    {
       "path": "education/zh/topics/english-tests/ielts-writing-task-two-essay-plan/index.html",
       "sha256": "c35acb5671fdefda5efd4e10a18e2577aad4f6f3e3da801914469e289edca670",
       "dateModified": "2026-12-26",
@@ -3648,7 +3942,7 @@
     },
     {
       "path": "education/zh/topics/english-tests/index.html",
-      "sha256": "f8fbdb164a72ba491e5981e8f08a3aa9b0f72754356a6fd51b5e7366a39a24cb",
+      "sha256": "3faa62db06cbf0b6bad51c76a1f307ad3e50d93b66812a3982d6e9015c50ebe1",
       "dateModified": "2026-12-31",
       "kind": "hub"
     },
@@ -3759,7 +4053,7 @@
     },
     {
       "path": "education/zh/topics/index.html",
-      "sha256": "5c036c17bd66a8229005216208009a147fc4e394baf1b377f38980e1e859a92e",
+      "sha256": "ec4862575ffa08c669cd6c2448c112b378130346a41fb67007ab6c10099394e7",
       "dateModified": "2026-12-31",
       "kind": "hub"
     },
@@ -4427,6 +4721,20 @@
       "topic_id": "water-bill-meter-moving-home"
     },
     {
+      "path": "education/zh/topics/work-cards/abrasive-wheel-training-course/index.html",
+      "sha256": "cbf9798a2481a5005c3b0907ea6a60fff8248faa61f2456ec21ca45afbfdc4c8",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "abrasive-wheel-training-course"
+    },
+    {
+      "path": "education/zh/topics/work-cards/adr-driver-training-certificate/index.html",
+      "sha256": "c2baa986a78672b0e91a3e5e5658d66666ab9981e86e6a1b6a35f5e6f82ea472",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "adr-driver-training-certificate"
+    },
+    {
       "path": "education/zh/topics/work-cards/approved-driving-instructor-adi-qualification/index.html",
       "sha256": "d3636b75c39fda9f479a4c4624d8568e7c427162026cc11698a012f98bc8e160",
       "dateModified": "2026-12-31",
@@ -4455,6 +4763,20 @@
       "topic_id": "care-certificate-vs-level-two-adult-social-care"
     },
     {
+      "path": "education/zh/topics/work-cards/cisrs-scaffolder-card-route/index.html",
+      "sha256": "2862f03f1bce3f1849671cc736d95fbfac790b7f19d0393bee8b6331e650d2f5",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "cisrs-scaffolder-card-route"
+    },
+    {
+      "path": "education/zh/topics/work-cards/confined-space-training-choose-course/index.html",
+      "sha256": "a06de89186dc89046f0aea2fa8b79d7cc77ea2b6a6f09fbba98ddd4eaadb1ef8",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "confined-space-training-choose-course"
+    },
+    {
       "path": "education/zh/topics/work-cards/cpcs-red-blue-operator-card-upgrade/index.html",
       "sha256": "864e18dd0dcb00f573a35690264f3a7df50e9b62e69fbe39a1c67d1d90fb9711",
       "dateModified": "2026-12-31",
@@ -4467,6 +4789,13 @@
       "dateModified": "2026-12-19",
       "kind": "article",
       "topic_id": "cscs-card-renew-replace"
+    },
+    {
+      "path": "education/zh/topics/work-cards/d4-medical-lorry-bus-licence/index.html",
+      "sha256": "04d23fe53395f45dd1e7301786d416c929decd3c0589c07eec5c620c4753f41b",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "d4-medical-lorry-bus-licence"
     },
     {
       "path": "education/zh/topics/work-cards/dbs-check-job-basic-standard-enhanced/index.html",
@@ -4495,6 +4824,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "eusr-national-water-hygiene-blue-card"
+    },
+    {
+      "path": "education/zh/topics/work-cards/f-gas-refrigeration-qualification/index.html",
+      "sha256": "934cd314d82d7c95737bb5d750466a58e480e62e83f2d506889375bfb4ef2597",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "f-gas-refrigeration-qualification"
     },
     {
       "path": "education/zh/topics/work-cards/first-aid-at-work-training/index.html",
@@ -4561,7 +4897,7 @@
     },
     {
       "path": "education/zh/topics/work-cards/index.html",
-      "sha256": "dc0e9d88c6c26b7dafe9df3dedea97604e59c6e01789e20d1d7afdbd2a98312a",
+      "sha256": "56057e45f68fdfc7f0c034d0c3c1d5c33b0e03212c6662556dff1c7b98e21429",
       "dateModified": "2026-12-31",
       "kind": "hub"
     },
@@ -4578,6 +4914,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "ipaf-pal-card-expiry-renewal"
+    },
+    {
+      "path": "education/zh/topics/work-cards/manual-handling-training-warehouse-care/index.html",
+      "sha256": "7980bb13f25ce381c119b48a792126939b77d57a4d7e9359d10cba156f8fe540",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "manual-handling-training-warehouse-care"
     },
     {
       "path": "education/zh/topics/work-cards/mot-tester-eligibility-training/index.html",
@@ -4620,6 +4963,13 @@
       "dateModified": "2026-12-26",
       "kind": "article",
       "topic_id": "pasma-or-ipaf-access-training"
+    },
+    {
+      "path": "education/zh/topics/work-cards/pat-testing-course-competence/index.html",
+      "sha256": "a9a198cc4f123588eaa9c38d3623b9a94a1d3017ca6c8e33a1a273c09f1d2555",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "pat-testing-course-competence"
     },
     {
       "path": "education/zh/topics/work-cards/personal-alcohol-licence-hospitality/index.html",
@@ -4699,6 +5049,13 @@
       "topic_id": "social-care-worker-registration-uk"
     },
     {
+      "path": "education/zh/topics/work-cards/sssts-vs-smsts-site-safety/index.html",
+      "sha256": "9e6b588da82b210eb9194067a946b334a641a012e3f401f5880fca6476d3753e",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "sssts-vs-smsts-site-safety"
+    },
+    {
       "path": "education/zh/topics/work-cards/street-works-swqr-card/index.html",
       "sha256": "42ddb1e6da1abcfca38cf45d14f82bd8d85972b7b290f57cd16fc59d6d58a54f",
       "dateModified": "2026-12-26",
@@ -4711,6 +5068,13 @@
       "dateModified": "2026-12-23",
       "kind": "article",
       "topic_id": "taxi-private-hire-driver-licence"
+    },
+    {
+      "path": "education/zh/topics/work-cards/traffic-marshal-banksman-training/index.html",
+      "sha256": "611788d51362b7568d36693824aed04c146da9a133c1dd4d0e106901a19497e7",
+      "dateModified": "2026-12-31",
+      "kind": "article",
+      "topic_id": "traffic-marshal-banksman-training"
     },
     {
       "path": "education/zh/topics/work-cards/transport-manager-cpc-goods-passenger/index.html",
