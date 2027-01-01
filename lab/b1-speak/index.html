@@ -624,7 +624,9 @@ function listen(btn,out,done,label){
  const iosL=practiceIOS;
  if(!micStream&&!iosL&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){btn.__opening=true;btn.disabled=true;const g=MICGEN;
   openMic(micId).catch(e=>{if(e&&e.stale)throw e;return openMic('')}).then(st=>{btn.__opening=false;btn.disabled=false;if(btn.isConnected&&g===MICGEN&&!document.hidden&&micStream===st)listen0(btn,out,done,label);else releaseMic(st)})
-  .catch(e=>{if(e&&e.stale)return;if(g===MICGEN&&btn.isConnected&&out){const code=e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'not-allowed':'audio-capture';out.innerHTML=srHelp(code);try{console.info('[b1 mic error]',e&&e.name)}catch(x){}}})
+  .catch(e=>{if(e&&e.stale)return;try{console.info('[b1 mic error]',e&&e.name)}catch(x){}
+   /* The level-meter stream is optional: recognition opens the mic itself, and if that is blocked too it says so with the right fix. */
+   btn.__opening=false;btn.disabled=false;if(g===MICGEN&&btn.isConnected&&!document.hidden)listen0(btn,out,done,label)})
   .finally(()=>{btn.__opening=false;if(!curSR&&btn.isConnected)btn.disabled=false});return}
  listen0(btn,out,done,label)}
 /* One recognition attempt (Jamie 1 Jan 01:17, merged by hand): every event is checked against THIS attempt, old timers die with it,
@@ -651,14 +653,14 @@ function listen0(btn,out,done,label){
   /* iPhone: the page leaves "call" mode as soon as listening ends, so the next sound plays at full volume (Jaemi 1 Jan 01:37). */
   if(owns)audioMode('playback');
   if(owns)restore();if(!usable)return;
-  if(!said){if(out)out.innerHTML=srHelp('no-speech');return}
+  if(!said){if(out)out.innerHTML=srHelp('no-speech')+(PAGE_LANG?'':'<div class="mute" style="font-size:13px;margin-top:6px">test page code: ended-empty</div>');return}
   window.__srFail=0;const prov=said!==sp(finalText);window.__lastProv=prov;done(said,prov?[]:alts,prov||!conf.length?0:Math.min(...conf))};
  micCancel=()=>finish(false,true);
  const showError=code=>{if(!active()||failed)return;failed=true;TM.error=code;clearTimeout(guard);clearInterval(iv);clearTimeout(stopTimer);
   try{console.info('[b1 sr error]',code)}catch(x){}
   if(code==='aborted'){failTimer=setTimeout(()=>finish(false,true),300);return}
   window.__srFail=(window.__srFail||0)+1;
-  if(out){out.innerHTML=srHelp(code);
+  if(out){out.innerHTML=srHelp(code)+(PAGE_LANG?'':`<div class="mute" style="font-size:13px;margin-top:6px">test page code: ${esc(String(code))} · ${practiceIOS?'ios':DEV()} · try ${window.__srFail}</div>`);
    if(window.__srFail>=2){const sk=document.querySelector('[data-skip]');out.insertAdjacentHTML('beforeend','<div class="status" style="margin-top:8px">'+(ZH?'部機暫時收唔到聲都唔緊要：'+(sk?'撳「唔方便講？淨係聽」繼續，':'撳 ▶ 繼續，')+'我哋會記住叫你遲啲返嚟講。':'Not picking up your voice right now? That\'s OK: '+(sk?'tap “Can\'t speak now? Just listen” to carry on':'carry on')+', and we\'ll remind you to come back.')+'</div>');if(sk)sk.classList.add('pulse')}
    if(window.__micHelp&&!practiceIOS&&/no-speech|audio-capture|not-allowed/.test(code)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}}
   btn.disabled=true;btn.textContent=ZH?'… 重設緊':'… Resetting';try{r.abort()}catch(e){}failTimer=setTimeout(()=>finish(false,true),600)};
