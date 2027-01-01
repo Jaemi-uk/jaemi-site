@@ -122,3 +122,27 @@ test("HubSpot key check: a missing permission stops the copy and shows in /v1 (n
   H.deny = null; r = await call("POST", "/v1/admin/hubspot/run", { auth: env.ADMIN_KEY }); assert.equal(r.body.up, 1);
   assert.equal((await call("GET", "/v1")).body.setup.hubspot_check.ok, true);
 });
+
+test("HubSpot (Jamie 23:03): lost create answer, then the record is deleted or the email changes before the next run: nothing left behind, nothing on the wrong contact", async () => {
+  const env = makeEnv({ FREE_ONLY_COURSES: "b1", HUBSPOT_SINCE: "2000-01-01T00:00:00Z", HUBSPOT_TOKEN: "pat-test" }), call = caller(env), L = env._ledger.inst, H = fakeHub();
+  L.grant({ uid: "c1", courses: ["b1"], actor: "t" }); L.grant({ uid: "c2", courses: ["b1"], actor: "t" });
+  // (a) lost answer then delete
+  const a = await token("c1", "c1@example.com");
+  await call("POST", "/v1/feedback", { auth: a, json: { course: "b1", kind: "mock", rating: 3 } });
+  H.loseCreate = 1; let r = await hubspotSync(env); assert.equal(r.failed, 1); assert.equal(H.notes.size, 1, "HubSpot made it, we never heard");
+  await call("DELETE", "/v1/feedback/mock?course=b1", { auth: a }); free(L);
+  r = await hubspotSync(env); assert.equal(r.gone, 1, JSON.stringify(r)); assert.equal(H.notes.size, 0, "found by ref line and deleted");
+  assert.equal(L.one("SELECT COUNT(*) n FROM hs_sync").n, 0);
+  // (b) lost answer then email change
+  const b1 = await token("c2", "old2@example.com"), b2 = await token("c2", "new2@example.com");
+  free(L); await call("POST", "/v1/feedback", { auth: b1, json: { course: "b1", kind: "l2", rating: 4, text: "hi" } });
+  H.loseCreate = 1; r = await hubspotSync(env); assert.equal(r.failed, 1); const oldC = H.contacts.get("old2@example.com"); assert.equal([...H.notes.values()][0].contact, oldC);
+  free(L); await call("POST", "/v1/feedback", { auth: b2, json: { course: "b1", kind: "l2", rating: 5, text: "hello" } });
+  H.calls.length = 0; r = await hubspotSync(env); assert.equal(r.up, 1, JSON.stringify(r));
+  assert.equal(H.notes.size, 1); const [n] = [...H.notes.values()]; assert.equal(n.contact, H.contacts.get("new2@example.com")); assert.ok(n.hs_note_body.includes("hello"));
+  assert.ok(!H.calls.some((c) => c.m === "PATCH" && /notes/.test(c.path)), "the old contact's note was deleted, never updated");
+  // (c) the lookup itself fails: the record waits, nothing deleted blindly, retried later
+  free(L); await call("DELETE", "/v1/feedback/l2?course=b1", { auth: b2 }); H.fail = 1;
+  r = await hubspotSync(env); assert.equal(r.failed, 1); assert.equal(H.notes.size, 1); free(L);
+  r = await hubspotSync(env); assert.equal(r.gone, 1); assert.equal(H.notes.size, 0);
+});

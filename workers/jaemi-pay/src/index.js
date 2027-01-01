@@ -532,27 +532,41 @@ export async function hubspotCheck(env, force) {
   v.ok = ["contacts_read", "contacts_write", "notes_read", "notes_write", "assoc_read"].every((k) => v[k] === "ok");
   await L.hsMetaSet({ v }); return v;
 }
+// Our note on that contact carrying this "Jaemi ref" line, or null. Errors throw, so the record waits and is tried again.
+async function hsFind(env, contact, mark) {
+  const as = await hsFetch(env, `/crm/v4/objects/contacts/${encodeURIComponent(contact)}/associations/notes?limit=500`, { ok: [404] });
+  const ids = (as.j.results || []).map((r) => String(r.toObjectId));
+  for (let i = 0; i < ids.length; i += 100) {
+    const br = await hsFetch(env, "/crm/v3/objects/notes/batch/read", { method: "POST", body: { properties: ["hs_note_body"], inputs: ids.slice(i, i + 100).map((id) => ({ id })) } });
+    const f = (br.j.results || []).find((n) => String((n.properties || {}).hs_note_body || "").includes(mark)); if (f) return String(f.id);
+  }
+  return null;
+}
 export async function hubspotSync(env) {
   if (!String(env.HUBSPOT_TOKEN || "").trim() || !env.HUBSPOT_SINCE) return { off: true };
   const L = ledger(env), check = await hubspotCheck(env);
   if (!check.ok) return { off: true, check };
   const plan = await L.hsPlan({ since: env.HUBSPOT_SINCE, limit: 40 }), out = { up: 0, gone: 0, failed: 0 };
   for (const x of plan.gone) {
-    try { await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(x.note_id)}`, { method: "DELETE", ok: [404] }); await L.hsDone({ ref: x.ref, gone: true }); out.gone++; }
+    try {
+      const id = x.note_id || (x.find ? await hsFind(env, x.find.contact_id, x.find.mark) : null);
+      if (id) await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(id)}`, { method: "DELETE", ok: [404] });
+      await L.hsDone({ ref: x.ref, gone: true }); out.gone++;
+    }
     catch (e) { out.failed++; await L.hsFail({ ref: x.ref, err: e.message }); if (e.status === 429 || e.status === 401) return { ...out, stopped: e.status }; }
   }
   for (const x of plan.up) {
     try {
       const props = { hs_timestamp: new Date(x.ts).toISOString(), hs_note_body: x.body.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>") };
       // Email changed: delete our old note (known to be ours by its id), then always look the person up by the current email.
-      if (x.old_note) await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(x.old_note)}`, { method: "DELETE", ok: [404] });
+      const oldId = x.old_note || (x.old_find ? await hsFind(env, x.old_find.contact_id, x.old_find.mark) : null);
+      if (oldId) await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(oldId)}`, { method: "DELETE", ok: [404] });
       const contact = x.contact_id || (await hsContact(env, x.email));
       let id = x.note_id;
       if (id) { const u = await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(id)}`, { method: "PATCH", body: { properties: props }, ok: [404] }); if (u.status === 404) id = null; }
       if (!id && x.creating) { // the last create may have worked without us hearing back: find it on that same contact by its ref line
-        const mark = x.body.split("\n").pop(), as = await hsFetch(env, `/crm/v4/objects/contacts/${encodeURIComponent(contact)}/associations/notes?limit=500`);
-        const ids = (as.j.results || []).map((r) => String(r.toObjectId)).slice(0, 100);
-        if (ids.length) { const br = await hsFetch(env, "/crm/v3/objects/notes/batch/read", { method: "POST", body: { properties: ["hs_note_body"], inputs: ids.map((i) => ({ id: i })) } }); const f = (br.j.results || []).find((n) => String((n.properties || {}).hs_note_body || "").includes(mark)); if (f) { id = String(f.id); await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(id)}`, { method: "PATCH", body: { properties: props } }); } }
+        id = await hsFind(env, contact, x.body.split("\n").pop());
+        if (id) await hsFetch(env, `/crm/v3/objects/notes/${encodeURIComponent(id)}`, { method: "PATCH", body: { properties: props } });
       }
       if (!id) { await L.hsMark({ ref: x.ref, contact_id: contact, email: x.email }); id = (await hsFetch(env, "/crm/v3/objects/notes", { method: "POST", body: { properties: props, associations: [{ to: { id: contact }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 }] }] } })).j.id; }
       await L.hsDone({ ref: x.ref, note_id: id, contact_id: contact, hash: x.hash, email: x.email }); out.up++;

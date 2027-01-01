@@ -307,7 +307,7 @@ export class Ledger {
       const m = (v) => (o.currency || "gbp").toUpperCase() + " " + ((v | 0) / 100).toFixed(2);
       W.set("order:" + o.id, { email: o.email, ts: o.created, body: [`Purchase: ${o.product || o.courses || ""}`, `Paid ${m(o.total)}` + (o.discount ? ` (discount ${m(o.discount)}${o.promo ? ", code " + o.promo : ""})` : ""), `Status: ${o.status}` + (o.refunded ? `, refunded ${m(o.refunded)}` : ""), `Order ${o.id}`] });
     }
-    for (const [k, v] of W) { if (!v.email) { W.delete(k); continue; } v.email = String(v.email).toLowerCase(); v.body.push("Jaemi ref: " + sha256hex(k).slice(0, 12)); v.body = v.body.filter(Boolean).join("\n"); v.hash = sha256hex(String(v.email).toLowerCase() + "|" + v.body); }
+    for (const [k, v] of W) { if (!v.email) { W.delete(k); continue; } v.email = String(v.email).toLowerCase(); v.body.push(this._hsMark(k)); v.body = v.body.filter(Boolean).join("\n"); v.hash = sha256hex(String(v.email).toLowerCase() + "|" + v.body); }
     return W;
   }
   // Each planned item is leased for 4 minutes, so two overlapping runs never work on the same record.
@@ -318,17 +318,21 @@ export class Ledger {
     const S = new Map(this.all("SELECT * FROM hs_sync").map((r) => [r.ref, r])), busy = (s) => s && ((s.next_at && s.next_at > now) || (s.lease_at && s.lease_at > now));
     for (const [ref, v] of W) {
       const s = S.get(ref); if (s && s.hash === v.hash && s.note_id && s.email === v.email) continue; if (busy(s)) continue;
-      const same = !!(s && s.email === v.email);
-      up.push({ ref, email: v.email, body: v.body, ts: v.ts, hash: v.hash, note_id: same ? s.note_id : null, contact_id: same ? s.contact_id : null, old_note: s && !same && s.note_id ? s.note_id : null, creating: !!(same && s.phase === "creating" && !s.note_id) });
+      const same = !!(s && s.email === v.email), unsure = !!(s && !s.note_id && s.phase === "creating" && s.contact_id); // a create whose answer was lost
+      up.push({ ref, email: v.email, body: v.body, ts: v.ts, hash: v.hash, note_id: same ? s.note_id : null, contact_id: same ? s.contact_id : null, old_note: s && !same && s.note_id ? s.note_id : null,
+        old_find: !same && unsure ? { contact_id: s.contact_id, mark: this._hsMark(ref) } : null, creating: same && unsure });
     }
-    for (const [ref, s] of S) if (!W.has(ref) && s.note_id && !busy(s)) gone.push({ ref, note_id: s.note_id });
-    for (const [ref, s] of S) if (!W.has(ref) && !s.note_id && !busy(s)) this.run("DELETE FROM hs_sync WHERE ref = ?", ref);
+    // Gone records: delete our note by its id; if the create answer was lost, look for the note by its ref line on that
+    // same contact first (Jamie 31 Dec 23:03), so nothing is left behind.
+    for (const [ref, s] of S) if (!W.has(ref) && !busy(s) && (s.note_id || (s.phase === "creating" && s.contact_id))) gone.push({ ref, note_id: s.note_id || null, find: s.note_id ? null : { contact_id: s.contact_id, mark: this._hsMark(ref) } });
+    for (const [ref, s] of S) if (!W.has(ref) && !s.note_id && !(s.phase === "creating" && s.contact_id) && !busy(s)) this.run("DELETE FROM hs_sync WHERE ref = ?", ref);
     const lim = Math.max(1, a.limit | 0 || 40), out = { up: up.slice(0, lim), gone: gone.slice(0, lim), waiting: up.length + gone.length };
     if (a.lease !== false) for (const x of [...out.up, ...out.gone]) this.run("INSERT INTO hs_sync (ref, lease_at, at) VALUES (?,?,?) ON CONFLICT(ref) DO UPDATE SET lease_at = excluded.lease_at", x.ref, lease, now);
     return out;
   }
   // Written just before a note is created: if the answer is lost (timeout), the next run looks for the note by its
   // "Jaemi ref" line on that same contact before creating another, so there are no duplicates.
+  _hsMark(ref) { return "Jaemi ref: " + sha256hex(ref).slice(0, 12); }
   hsMark(a) { this.run("UPDATE hs_sync SET phase = 'creating', contact_id = ?, email = ?, note_id = NULL WHERE ref = ?", String(a.contact_id), a.email, a.ref); return { ok: true }; }
   hsDone(a) {
     if (a.gone) { this.run("DELETE FROM hs_sync WHERE ref = ?", a.ref); return { ok: true }; }
