@@ -25,7 +25,7 @@
 *{box-sizing:border-box;min-width:0}
 .pulse{outline:3px solid var(--acc);outline-offset:2px}
 html{scroll-behavior:auto}
-#practiceAudioNotice{position:fixed;z-index:55;top:64px;left:12px;right:12px;max-width:700px;margin:auto;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);box-shadow:0 3px 14px #0B1A4A20;pointer-events:none}#practiceAudioNotice[hidden]{display:none}#practiceAudioNotice #sndreset{pointer-events:auto}
+#practiceAudioNotice{position:fixed;z-index:55;top:64px;left:12px;right:12px;max-width:700px;margin:auto;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);box-shadow:0 3px 14px #0B1A4A20;pointer-events:none}body:has(.sheet) #practiceAudioNotice{z-index:65;top:8px}#practiceAudioNotice[hidden]{display:none}#practiceAudioNotice #sndreset{pointer-events:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 main{max-width:760px;margin:0 auto;padding:18px 16px calc(120px + env(safe-area-inset-bottom))}
 main.fade{animation:fd .22s ease-out}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -655,7 +655,7 @@ function settingsSheet(o={}){document.querySelectorAll('.sheet.set').forEach(x=>
   <h3 class="sh">🌐 語言</h3><div class="seg" id="slang">${[['en','English'],['zh','廣東話']].map(([k,t])=>`<button data-l="${k}" aria-pressed="${LANG===k}">${t}</button>`).join('')}</div>`}
   <div class="row" data-stay style="margin-top:16px"><button id="sclose">✓ 返去繼續</button></div></div>`;
  document.body.appendChild(sh);trNode(sh);
- let raf=0,ctx=null;const end=()=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}closeMic();sh.remove();removeEventListener('keydown',k);o.onClose&&o.onClose()},k=e=>{if(e.key==='Escape')end()};addEventListener('keydown',k);
+ let raf=0,ctx=null;const end=()=>{window.__micOpened=null;cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}closeMic();sh.remove();removeEventListener('keydown',k);o.onClose&&o.onClose()},k=e=>{if(e.key==='Escape')end()};addEventListener('keydown',k);
  sh.onclick=e=>{if(e.target===sh)end()};sh.querySelector('#sclose').onclick=end;
  sh.querySelectorAll('#sex button').forEach(b=>b.onclick=()=>{SET.ex=b.dataset.ex;saveSet();sh.querySelectorAll('#sex button').forEach(x=>x.setAttribute('aria-pressed',x===b));say('Hello. Nice to meet you.',SET.ex)});
  sh.querySelectorAll('#slang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===LANG)return;setLang(b.dataset.l)});
@@ -666,12 +666,16 @@ function settingsSheet(o={}){document.querySelectorAll('.sheet.set').forEach(x=>
  if(practiceIOS){const sm0=sh.querySelector('#smic'),dv=sh.querySelector('#sdev'),mt=sh.querySelector('.meter'),hp=dv&&dv.previousElementSibling;
   [dv,mt].forEach(x=>{if(x)x.style.display='none'});if(hp&&hp.tagName==='P')hp.style.display='none';const so=sh.querySelector('#sout'),tp=so&&so.nextElementSibling;if(tp&&tp.tagName==='P'&&/揀咗咪|\bmic/i.test(tp.textContent))tp.style.display='none';
   sm0.onclick=()=>listen(sm0,sh.querySelector('#sout'),t=>{LS('micok',1);sh.querySelector('#sout').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！</div>'},'🎤 再試');return}
- const meter=st=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
+ const meter=st=>{try{meter0(st)}catch(e){}},meter0=st=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
   const loop=()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const el=sh.querySelector('#slvl');if(!el||!sh.isConnected)return;el.style.width=Math.min(100,m*1.6)+'%';raf=requestAnimationFrame(loop)};loop()};
  const fill=async()=>{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');const cur=micStream&&micStream.getAudioTracks()[0]&&micStream.getAudioTracks()[0].getSettings().deviceId;
   sh.querySelector('#sdev').innerHTML=ds.map((d,n)=>`<option value="${esc(d.deviceId)}" ${d.deviceId===cur?'selected':''}>${esc(d.label||('咪 '+(n+1)))}</option>`).join('')};
- (async()=>{try{meter(await openMic(micId))}catch(e){try{micId='';meter(await openMic(''))}catch(x){sh.querySelector('#sout').innerHTML='<div class="status">開唔到咪。請喺網址列允許「麥克風」，再試一次。</div>'}}try{await fill()}catch(e){}})();
- sh.querySelector('#sdev').onchange=async e=>{micId=e.target.value;LS('mic',micId);try{meter(await openMic(micId))}catch(x){}};
+ const fail=x=>{if(x&&x.stale)return;const o=sh.querySelector('#sout');if(o)o.innerHTML='<div class="status">'+micHelp(x)+'</div>'};
+ /* The chosen mic may be gone (stale id): fall back to the computer's default and forget the old choice. */
+ const open=async()=>{try{return await openMic(micId)}catch(e){if(e&&e.stale)throw e;micId='';LS('mic','');return await openMic('')}};
+ window.__micOpened=st=>{if(!sh.isConnected){window.__micOpened=null;return}meter(st);fill().catch(()=>{})};
+ (async()=>{try{meter(await open());const o=sh.querySelector('#sout');if(o&&o.querySelector('.status'))o.innerHTML=''}catch(x){fail(x)}try{await fill()}catch(e){}})();
+ sh.querySelector('#sdev').onchange=async e=>{micId=e.target.value;LS('mic',micId);try{meter(await open());sh.querySelector('#sout').innerHTML=''}catch(x){fail(x)}};
  const sm=sh.querySelector('#smic');sm.onclick=()=>listen(sm,sh.querySelector('#sout'),t=>{LS('micok',1);sh.querySelector('#sout').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！</div>'},'🎤 再試');
 }
 let micStream=null,micId=LS('mic')||'';
@@ -690,11 +694,22 @@ async function openMic0(id){const g=MICGEN,og=++OPEN_GEN;releaseMic(micStream);c
 /* What went wrong, in plain words, with the fix for THIS device only (coordinator 1 Jan 01:36). Three different cases are never one message:
    the browser blocked the mic or speech, no speech was heard, or recognition itself failed. No codes on screen. */
 const DEV=()=>practiceIOS?'ios':/Android/i.test(navigator.userAgent)?'android':'desk';
+/* Computer microphone help (Jaemi 1 Jan 23:32, Safari on a Mac: "Can't open the mic… address bar" while Safari has no such switch):
+   say what really went wrong (blocked, no microphone, in use by another app) with the steps for THIS browser. */
+function micHelp(e){const n=e&&e.name||'',ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/Chrome\/|Chromium\/|Edg\//.test(ua),ff=/Firefox\//.test(ua),mac=/Mac/.test(navigator.platform||ua),host=location.hostname;
+ if(n==='NotAllowedError'||n==='SecurityError'||n==='PermissionDeniedError'){
+  if(saf)return ZH?`Safari 未俾呢個網站用咪。喺螢幕頂嘅選單揀 <b>Safari › ${esc(host)} 的設定…</b>（或者 <b>Safari › 設定 › 網站 › 麥克風</b>），將 ${esc(host)} 設為「允許」。如果已經係「允許」：<b>Apple 選單 › 系統設定 › 私隱與安全性 › 麥克風</b>，開啟 Safari。然後再撳 🎤。`:`Safari hasn't let this website use the microphone. In the menu bar at the top of the screen, choose <b>Safari › Settings for ${esc(host)}…</b> (or <b>Safari › Settings › Websites › Microphone</b>) and set ${esc(host)} to Allow. If it already says Allow: <b>Apple menu › System Settings › Privacy &amp; Security › Microphone</b>, and turn on Safari. Then press 🎤 again.`;
+  if(ff)return ZH?'Firefox 封鎖咗呢個網站用咪。撳網址列入面嘅咪圖示，移除封鎖，然後再撳 🎤。':'Firefox has blocked the microphone for this website. Click the microphone icon in the address bar, remove the block, then press 🎤 again.';
+  return ZH?`瀏覽器未俾呢個網站用咪。撳網址列左邊嘅圖示，將<b>麥克風</b>設為「允許」。如果已經係「允許」，檢查電腦嘅私隱設定（${mac?'<b>系統設定 › 私隱與安全性 › 麥克風</b>':'<b>設定 › 私隱權 › 麥克風</b>'}），開啟你用緊嘅瀏覽器。然後再撳 🎤。`:`Your browser hasn't let this website use the microphone. Click the icon to the left of the web address and set <b>Microphone</b> to Allow. If it already says Allow, check your computer's privacy settings (${mac?'<b>System Settings › Privacy &amp; Security › Microphone</b>':'<b>Settings › Privacy › Microphone</b>'}) and turn on your browser. Then press 🎤 again.`}
+ if(n==='NotFoundError'||n==='OverconstrainedError'||n==='DevicesNotFoundError')return ZH?`搵唔到咪。插好個咪，或者喺${mac?'<b>系統設定 › 聲音 › 輸入</b>':'電腦嘅聲音設定'}揀一個，然後再撳 🎤。`:`We can't find a microphone. Plug one in, or choose one in ${mac?'<b>System Settings › Sound › Input</b>':"your computer's sound settings"}, then press 🎤 again.`;
+ if(n==='NotReadableError'||n==='AbortError'||n==='TrackStartError')return ZH?'另一個 app 用緊個咪（例如通話或者視像會議）。關咗佢，然後再撳 🎤。':'Another app is using the microphone (for example a call or a video meeting). Close it, then press 🎤 again.';
+ return ZH?'開唔到咪。請再撳 🎤 試多次。':"We couldn't open the microphone. Press 🎤 to try again."}
+const MIC_BLOCK=e=>/^(NotAllowedError|SecurityError|PermissionDeniedError|NotFoundError|OverconstrainedError|DevicesNotFoundError)$/.test(e&&e.name||'');
 function srHelp(code){const d=DEV();
  if(code==='not-allowed'||code==='service-not-allowed'){
   if(d==='ios')return ZH?'iPhone 未俾呢個網站用咪或者語音。<br>① <b>設定 › App › Safari › 麥克風</b>，揀「允許」或「詢問」。<br>② <b>設定 › 私隱與安全性 › 語音辨識</b>，開啟 Safari。<br>③ <b>設定 › 一般 › 鍵盤</b>，開啟「啟用聽寫」。<br>然後返嚟撳 🎤。':'Your iPhone hasn\'t let this website use the microphone or speech.<br>① <b>Settings › Apps › Safari › Microphone</b>: choose Allow or Ask.<br>② <b>Settings › Privacy &amp; Security › Speech Recognition</b>: turn on Safari.<br>③ <b>Settings › General › Keyboard</b>: turn on Enable Dictation.<br>Then come back and tap 🎤.';
   if(d==='android')return ZH?'Chrome 未俾呢個網站用咪。撳網址列左邊嘅圖示 › <b>權限</b> › <b>麥克風</b> › 「允許」，然後撳 🎤。':'Chrome hasn\'t let this website use the microphone. Tap the icon to the left of the web address › <b>Permissions</b> › <b>Microphone</b> › Allow, then tap 🎤.';
-  return ZH?'瀏覽器未俾呢個網站用咪。撳網址列左邊嘅圖示，將<b>麥克風</b>設為「允許」，然後撳 🎤。':'Your browser hasn\'t let this website use the microphone. Click the icon to the left of the web address, set <b>Microphone</b> to Allow, then press 🎤.'}
+  return micHelp({name:'NotAllowedError'})}
  if(code==='no-speech')return ZH?'未聽到你講嘢。等見到「🎙️ 可以講啦」先開口，部機拎近啲，大聲少少講。':'We didn\'t hear you speak. Wait for “🎙️ You can speak now”, hold the phone a little closer and speak up a little.';
  if(code==='audio-capture')return d==='ios'||d==='android'?(ZH?'部機嘅咪用唔到。睇吓係咪有通話或者其他錄音 app 用緊咪，或者藍牙耳機連住咗，然後撳 🎤。':'Your phone\'s microphone isn\'t available. Check that no call or recording app is using it, or that Bluetooth earphones aren\'t connected, then tap 🎤.'):(ZH?'搵唔到咪。撳「⚙️ 檢查咪」揀過個咪。':'We can\'t find a microphone. Press “⚙️ Check mic” to choose one.');
  return ZH?'今次部機嘅語音辨識出咗問題，唔關你事，亦唔會計分。撳 🎤 再試一次。':'Speech recognition on your device had a problem this time. It\'s not you, and nothing was marked. Tap 🎤 to try again.'}
@@ -729,8 +744,9 @@ function listen(btn,out,done,label){
  if(srWait())return;
  const iosL=practiceIOS;
  if(!micStream&&!iosL&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){btn.__opening=true;btn.disabled=true;const g=MICGEN;
-  openMic(micId).catch(e=>{if(e&&e.stale)throw e;return openMic('')}).then(st=>{btn.__opening=false;btn.disabled=false;if(btn.isConnected&&g===MICGEN&&!document.hidden&&micStream===st)listen0(btn,out,done,label);else releaseMic(st)})
+  openMic(micId).catch(e=>{if(e&&e.stale)throw e;return openMic('')}).then(st=>{btn.__opening=false;btn.disabled=false;if(btn.isConnected&&g===MICGEN&&!document.hidden&&micStream===st){try{window.__micOpened&&window.__micOpened(st)}catch(x){}listen0(btn,out,done,label)}else releaseMic(st)})
   .catch(e=>{if(e&&e.stale)return;try{console.info('[b1 mic error]',e&&e.name)}catch(x){}
+   if(MIC_BLOCK(e)){btn.__opening=false;btn.disabled=false;if(out&&btn.isConnected)out.innerHTML='<div class="status">'+micHelp(e)+'</div>';return}
    /* The level-meter stream is optional: recognition opens the mic itself, and if that is blocked too it says so with the right fix. */
    btn.__opening=false;btn.disabled=false;if(g===MICGEN&&btn.isConnected&&!document.hidden)listen0(btn,out,done,label)})
   .finally(()=>{btn.__opening=false;if(!curSR&&btn.isConnected)btn.disabled=false});return}
@@ -1000,7 +1016,7 @@ function micPage(){
   const b=$('#srdl');if(b)b.onclick=async()=>{b.disabled=true;b.textContent='下載緊…';try{const ok=await SR.install({langs:['en-GB'],processLocally:true});if(ok){SRLOCAL=true;el.innerHTML='<div class="fb good">⚡ 搞掂！之後會用本機語音辨識。</div>'}else{b.disabled=false;b.textContent='⚡ 再試一次'}}catch(e){b.disabled=false;b.textContent='⚡ 再試一次'}}});
  $('#dev-note').textContent=`偵測到：${dev} · ${br}`+(br==='Safari'&&dev==='Mac'?'（Safari 會用 Mac 預設嘅咪：系統設定 → 聲音 → 輸入）':'');
  let raf=0,ctx=null;
- const meter=st=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
+ const meter=st=>{try{meter0(st)}catch(e){}},meter0=st=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
   const loop=()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const el=$('#lvl');if(!el){try{ctx.close()}catch(e){}return}el.style.width=Math.min(100,m*1.6)+'%';raf=requestAnimationFrame(loop)};loop()};
  const fill=async()=>{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');const cur=micStream&&micStream.getAudioTracks()[0].getSettings().deviceId;
   $('#dev').innerHTML=ds.map((d,n)=>`<option value="${esc(d.deviceId)}" ${d.deviceId===cur?'selected':''}>${esc(d.label||('咪 '+(n+1)))}</option>`).join('')};
