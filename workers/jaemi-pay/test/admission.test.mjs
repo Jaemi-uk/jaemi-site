@@ -71,3 +71,19 @@ test("two voice lines at once can't use the same reserved characters", async () 
   const r = await Promise.all([P.useVoice({ mk, chars: 400 }), P.useVoice({ mk, chars: 400 })]);
   assert.deepEqual(r.map((x) => x.use).sort((a, b) => a - b), [100, 400]);
 });
+
+test("double Start from one page (Jamie 1 Jan): same start id = one mock; different ids on a 2-a-day account = two, and the page's cancel of the extra one gives it back", async () => {
+  await A("PUT", "/v1/admin/guard", { turnstile: false, mocks: { free: { day: 2, month: 5 } }, ip_mocks_per_day: 50, confirm_raise_cap: true });
+  const t = await token("dbl1", "dbl1@example.com");
+  const same = await Promise.all([start(t, "198.51.100.30", { start_id: "sameid-0001" }), start(t, "198.51.100.30", { start_id: "sameid-0001" })]);
+  assert.deepEqual(same.map((x) => x.status), [200, 200]); assert.equal(same[0].body.mock_pass, same[1].body.mock_pass);
+  assert.equal(L.peek({ key: `mock:day:dbl1:${d}` }).n, 1, "same id counted once");
+  const t2 = await token("dbl2", "dbl2@example.com");
+  const two = await Promise.all([start(t2, "198.51.100.31", { start_id: "idA-000001" }), start(t2, "198.51.100.31", { start_id: "idB-000001" })]);
+  assert.deepEqual(two.map((x) => x.status), [200, 200]);
+  assert.equal(L.peek({ key: `mock:day:dbl2:${d}` }).n, 2);
+  const c = await call("POST", "/v1/mock/cancel", { auth: t2, json: { course: "b1", reason: "service" }, headers: { "x-jaemi-mock-pass": two[1].body.mock_pass, "cf-connecting-ip": "198.51.100.31" } });
+  assert.equal(c.status, 200, JSON.stringify(c.body)); assert.equal(c.body.refunded, true, JSON.stringify(c.body));
+  assert.equal(L.peek({ key: `mock:day:dbl2:${d}` }).n, 1, "extra one given back");
+  await A("PUT", "/v1/admin/guard", { turnstile: false, mocks: { free: { day: 1, month: 3 } }, ip_mocks_per_day: 50, confirm_raise_cap: true });
+});
