@@ -1,0 +1,52 @@
+name: Life in the UK tap-through on real browser engines
+# Taps every lesson, sound button, quiz, menu and language control on the LIVE site.
+# Free on this public repo. Runs by hand (Actions > Run workflow) and weekly.
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Site to test
+        default: https://jaemispace.com
+  schedule:
+    - cron: '20 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, engine: webkit, dev: iphone }
+          - { os: macos-latest, engine: webkit, dev: ipad }
+          - { os: macos-latest, engine: webkit, dev: laptop }
+          - { os: ubuntu-latest, engine: firefox, dev: laptop }
+          - { os: ubuntu-latest, engine: firefox, dev: pixel }
+          - { os: windows-latest, engine: msedge, dev: laptop }
+          - { os: ubuntu-latest, engine: chromium, dev: pixel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        shell: bash
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          if [ "${{ matrix.engine }}" != "msedge" ]; then npx playwright install --with-deps ${{ matrix.engine }}; fi
+      - name: Tap through all 10 lessons (both languages, signed in and out)
+        shell: bash
+        run: |
+          B="${{ github.event.inputs.base || 'https://jaemispace.com' }}"
+          fail=0
+          for l in zh en; do for a in in out; do
+            node .github/scripts/lituk_tap_run.cjs "$B" ${{ matrix.dev }} $l $a ${{ matrix.engine }} > "res-${{ matrix.engine }}-${{ matrix.dev }}-$l-$a.json" || fail=1
+          done; done
+          exit $fail
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lituk-${{ matrix.engine }}-${{ matrix.dev }}
+          path: res-*.json
