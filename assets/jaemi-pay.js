@@ -129,7 +129,7 @@
     fetch("https://api.hsforms.com/submissions/v3/integration/submit/" + HUB.portal + "/" + HUB.form, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
       fields: [{ objectTypeId: "0-1", name: "email", value: u.email || "" }, { objectTypeId: "0-1", name: "firstname", value: (u.displayName || "").split(" ")[0] }],
       context: { pageUri: location.href.slice(0, 500), pageName: "Jaemi enrol" },
-      legalConsentOptions: { consent: { consentToProcess: true, text: "I agree to Jaemi Space storing my details to run my Jaemi account. I confirm I am 18 or over, or a parent or guardian signing up for my child.", communications: [{ value: !!opt, subscriptionTypeId: HUB.sub, text: "Email me new courses and news from Jaemi" }] } } }) }).catch(() => {});
+      legalConsentOptions: { consent: { consentToProcess: true, text: "I agree to Jaemi Space Ltd storing my details to run my Jaemi account. I confirm I am 18 or over, or a parent or guardian signing up for my child.", communications: [{ value: !!opt, subscriptionTypeId: HUB.sub, text: "Email me new courses and news from Jaemi" }] } } }) }).catch(() => {});
   }
   const signInURL = (why) => { const m = (window.JACCT && window.JACCT.member) || (ZH() ? "/member/zh/" : "/member/"); return m + "?next=" + encodeURIComponent(location.href) + "&return=" + encodeURIComponent(location.href) + (why ? "&why=" + why : "#login"); };
 
