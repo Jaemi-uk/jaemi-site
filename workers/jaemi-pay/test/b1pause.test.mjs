@@ -33,3 +33,56 @@ test("b1 pause: learner refused kindly (en + zh), mid-mock marked as our failure
   r = await call2("POST", "/v1/mock/start", { auth: lt, json: { course: "b1" }, headers: H });
   assert.notEqual(r.body.error, "b1_paused");
 });
+
+test("b1 pause, old tabs (Jamie 1 Jan 07:24): lesson check, help and examiner voice refused for learners on B1 only; files, places, feedback, other courses, testers untouched", async () => {
+  const env = makeEnv({ ...LIVE, B1_PAUSE: "1" }), call = caller(env), L = env._ledger.inst;
+  const lt = await token("po1", "po1@example.com"); L.grant({ uid: "po1", courses: ["b1"], actor: "t" });
+  const tt = await token("po2", "po2@example.com"); L.grant({ uid: "po2", courses: ["b1"], actor: "t" }); await env.JPAY.put("tester:po2", "1");
+  await call("PUT", "/v1/admin/content/b1/lessons.json", { auth: env.ADMIN_KEY, raw: JSON.stringify({ version: "t", lessons: [{ n: 3 }] }), headers: { "content-type": "application/json" } });
+  const aiBefore = env.AI.calls.length;
+  for (const [p, j] of [["/v1/lesson/check", { course: "b1", lesson: "l3", q: "Hi?", said: "hi" }], ["/v1/lesson/help", { course: "b1", lesson: "l3", ask: "why" }], ["/v1/mock/tts", { text: "Hello" }], ["/v1/mock/simli-session", {}]]) {
+    const r = await call("POST", p, { auth: lt, json: j, headers: H });
+    assert.equal(r.body.error, "b1_paused", p + " " + JSON.stringify(r.body));
+  }
+  assert.equal(env.AI.calls.length, aiBefore, "no AI call for a paused learner");
+  // still open for the learner: lesson file, offer, feedback, cancel route exists
+  assert.equal((await call("GET", "/v1/content/b1/lessons.json", { auth: lt })).status, 200);
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: lt })).status, 200);
+  assert.equal((await call("POST", "/v1/feedback", { auth: lt, json: { course: "b1", kind: "l2", rating: 4 } })).status, 200);
+  // other course: not paused
+  assert.notEqual((await call("POST", "/v1/lesson/help", { auth: lt, json: { course: "lituk", lesson: "l3", ask: "why" }, headers: H })).body.error, "b1_paused");
+  // tester: not paused
+  assert.notEqual((await call("POST", "/v1/lesson/check", { auth: tt, json: { course: "b1", lesson: "l3", q: "Hi?", said: "hi" }, headers: H })).body.error, "b1_paused");
+  // the learner's access is still there
+  const me = (await call("GET", "/v1/me", { auth: lt })).body; assert.ok(JSON.stringify(me.courses).includes("b1"), JSON.stringify(me));
+});
+
+test("a mock accepted before the pause, then stopped by it: no AI or voice call after, attempt given back (cancel) or at the next status once reopened", async () => {
+  for (const viaCancel of [true, false]) {
+    const env = makeEnv({ ...LIVE, MOCK_FAIL_QUIET_MS: "1" }), call = caller(env), L = env._ledger.inst, d = new Date().toISOString().slice(0, 10);
+    const uid = viaCancel ? "pg1" : "pg2", lt = await token(uid, uid + "@example.com"); L.grant({ uid, courses: ["b1"], actor: "t" });
+    const s = await call("POST", "/v1/mock/start", { auth: lt, json: { course: "b1", start_id: "start-" + uid }, headers: H });
+    assert.equal(s.status, 200, JSON.stringify(s.body));
+    const pass = s.body.mock_pass, PH = { ...H, "x-jaemi-mock-pass": pass };
+    assert.equal(L.peek({ key: `mock:day:${uid}:${d}` }).n, 1); const faim0 = L.peek({ key: "faim:" + d }).n; assert.equal(faim0, 1);
+    env.B1_PAUSE = "1"; // the switch goes on mid-mock
+    const realFetch = globalThis.fetch; let fetches = 0; globalThis.fetch = (...a) => { fetches++; return realFetch(...a); };
+    const ai0 = env.AI.calls.length;
+    assert.equal((await call("POST", "/v1/examiner/turn", { auth: lt, json: { course: "b1", said: "I like cooking", phase: 1, turn_id: "turn-0001" }, headers: PH })).body.error, "b1_paused");
+    assert.equal((await call("POST", "/v1/mock/tts", { auth: lt, json: { text: "Hello" }, headers: PH })).body.error, "b1_paused");
+    assert.equal((await call("POST", "/v1/examiner/report", { auth: lt, json: { course: "b1" }, headers: PH })).body.error, "b1_paused");
+    globalThis.fetch = realFetch;
+    assert.equal(env.AI.calls.length, ai0, "no AI"); assert.equal(fetches, 0, "no outside call (AI, voice) at all");
+    if (viaCancel) {
+      const c = await call("POST", "/v1/mock/cancel", { auth: lt, json: { course: "b1", reason: "service" }, headers: PH });
+      assert.equal(c.body.refunded, true, JSON.stringify(c.body));
+    } else {
+      assert.equal((await call("GET", "/v1/mock/status?course=b1", { auth: lt, headers: H })).body.error, "b1_paused", "still held");
+      delete env.B1_PAUSE; await new Promise((r) => setTimeout(r, 20)); // reopened; the tab was just closed, no cancel
+      await call("GET", "/v1/mock/status?course=b1", { auth: lt, headers: H });
+    }
+    assert.equal(L.peek({ key: `mock:day:${uid}:${d}` }).n, 0, "attempt back " + uid);
+    assert.equal(L.peek({ key: "faim:" + d }).n, 0, "free-AI booking back");
+    assert.equal(L.peek({ key: `tts:${uid}:${d}` }).n, 0, "voice booking back");
+  }
+});
