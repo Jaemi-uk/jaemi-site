@@ -16,6 +16,7 @@ test("b1 pause: learner refused kindly (en + zh), mid-mock marked as our failure
   assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /系統更新緊/);
   r = await call("POST", "/v1/examiner/turn", { auth: lt, json: { course: "b1", said: "hi" }, headers: { ...H, "x-jaemi-mock-pass": "abcdefabcdef1234" } });
   assert.equal(r.body.error, "b1_paused");
+  assert.equal(L.one("SELECT COUNT(*) n FROM mock_fail WHERE uid = 'pl1'").n, 1, "paused mid-mock waits to be given back");
   // tester: not paused
   r = await call("POST", "/v1/mock/start", { auth: tt, json: { course: "b1" }, headers: H });
   assert.notEqual(r.body.error, "b1_paused", JSON.stringify(r.body));
@@ -25,7 +26,7 @@ test("b1 pause: learner refused kindly (en + zh), mid-mock marked as our failure
   // admin count: learner counted (seen), tester not
   L.useRecord({ uid: "pl1", course: "b1", kind: "lesson", item: "l3" }); L.useRecord({ uid: "pt1", course: "b1", kind: "lesson", item: "l3" });
   const a = (await call("GET", "/v1/admin/b1-activity", { auth: env.ADMIN_KEY })).body;
-  assert.equal(a.paused, true); assert.equal(a.active_30min, 1); assert.ok(a.last_activity);
+  assert.equal(a.paused, true); assert.equal(a.active_30min, 1); assert.ok(a.last_activity); assert.equal(a.mocks_waiting_give_back, 1); assert.equal(typeof a.places_claimed, "number");
   assert.ok(!JSON.stringify(a).includes("pl1@"), "no emails");
   // off = normal
   const env2 = makeEnv({ ...LIVE }), call2 = caller(env2); env2._ledger.inst.grant({ uid: "pl1", courses: ["b1"], actor: "t" });

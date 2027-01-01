@@ -247,6 +247,13 @@ export class Ledger {
     for (const r of M.values()) r.b1_place = !!this.one("SELECT 1 x FROM ents WHERE uid = ? AND course = 'b1' AND revoked IS NULL AND source LIKE 'place:%'", r.uid);
     return [...M.values()];
   }
+  // Reopen check (1 Jan): places claimed, mocks stopped by our side still waiting to be given back, given back in 24h.
+  b1Check() {
+    const since = new Date(Date.now() - 86400000).toISOString();
+    return { places_claimed: this.one("SELECT COUNT(*) n FROM ents WHERE course = 'b1' AND source LIKE 'place:%' AND revoked IS NULL").n,
+      mocks_waiting_give_back: this.one("SELECT COUNT(*) n FROM mock_fail").n,
+      mocks_given_back_24h: this.one("SELECT COUNT(*) n FROM events WHERE type = 'mock.not_counted' AND at >= ?", since).n };
+  }
   placesUsed(a) { return { n: this.one("SELECT COUNT(*) n FROM ents WHERE course = ? AND source LIKE 'place:%' AND revoked IS NULL", String(a.course || "")).n }; }
   claimPlace(a) {
     if (!a.uid || !a.course || !(a.limit > 0)) throw bad("bad_enrol", "uid, course and a number of places needed.");

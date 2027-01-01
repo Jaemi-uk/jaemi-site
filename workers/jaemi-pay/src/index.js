@@ -141,7 +141,10 @@ async function route(req, env, url, ctx) {
     const c = m === "GET" ? url.searchParams.get("course") || "b1" : String((await req.clone().json().catch(() => ({}))).course || "b1");
     if (c === "b1" && !(await testPerson(env, user))) {
       const mk = p.startsWith("/v1/examiner/") ? mockKey(req) : null;
-      if (mk) await ledger(env).take({ key: "mfx:" + mk, limit: 1e9, ttl_s: 86400 }).catch(() => {});
+      if (mk) { // recorded like any failure of ours: given back at cancel, or at the next start/status once B1 reopens
+        await ledger(env).take({ key: "mfx:" + mk, limit: 1e9, ttl_s: 86400 }).catch(() => {});
+        await ledger(env).noteMockFail({ mk, uid: user.uid, passKey: "pass:" + user.uid + ":" + sha256hex(req.headers.get("x-jaemi-mock-pass") || "") }).catch(() => {});
+      }
       const zh = /^zh/i.test(req.headers.get("accept-language") || "") || /\/zh\//.test(req.headers.get("referer") || "");
       throw err(503, "b1_paused", zh ? "唔好意思，系統更新緊。請遲啲再返嚟，你嘅進度唔會受影響。" : "Sorry, we're updating the system right now. Please come back a little later. Your progress is safe.");
     }
@@ -1556,7 +1559,8 @@ async function adminRoute(req, env, url, p, m, who, L) {
     need(who, "sell"); const since = new Date(Date.now() - 30 * 60000).toISOString(), out = [];
     for (const r of await L.b1Recent({ since })) { const t = r.test || !!((env.JPAY && (await env.JPAY.get("tester:" + r.uid))) || (await L.access({ uid: r.uid, paid_only: true })).courses["*"]); if (!t) out.push(r); }
     const last = out.flatMap((r) => [r.lesson_open, r.mock_or_enrol, r.seen_any_jaemi_page]).filter(Boolean).sort().pop() || null;
-    return json({ paused: env.B1_PAUSE === "1", since, active_30min: out.length, with_b1_place: out.filter((r) => r.b1_place).length, last_activity: last, note: "Counts signed-in activity only: paid lesson opens, mocks, sign-ups and any signed-in Jaemi page. Lessons 1 and 2 without signing in make no server calls." });
+    const chk = await L.b1Check();
+    return json({ paused: env.B1_PAUSE === "1", since, ...chk, active_30min: out.length, with_b1_place: out.filter((r) => r.b1_place).length, last_activity: last, note: "Counts signed-in activity only: paid lesson opens, mocks, sign-ups and any signed-in Jaemi page. Lessons 1 and 2 without signing in make no server calls." });
   }
   if (p === "hubspot" && m === "GET") { need(who, "sell"); return json({ key: !!String(env.HUBSPOT_TOKEN || "").trim(), since: env.HUBSPOT_SINCE || null, ...(env.HUBSPOT_SINCE ? await L.hsStatus({ since: env.HUBSPOT_SINCE }) : {}) }); }
   if (p === "hubspot/run" && m === "POST") { need(who, "settings"); await hubspotCheck(env, true); return json(await hubspotSync(env)); }

@@ -441,7 +441,7 @@
     // B1 right now (1 Jan): genuine learners active on B1 in the last 30 minutes (owner, testers, reviewers left out; no names).
     call("GET", "/admin/b1-activity").then((a) => {
       const el = $("#fbBox"); if (!el) return;
-      el.insertAdjacentHTML("beforebegin", `<p class="note" id="b1Now"><b>B1 right now:</b> ${a.paused ? statusPill("off") + " paused for learners (update message shown). " : ""}<b>${a.active_30min}</b> ${a.active_30min === 1 ? "learner" : "learners"} active in the last 30 minutes${a.with_b1_place ? ` (${a.with_b1_place} with a free place)` : ""}. ${a.last_activity ? "Last activity " + esc(String(a.last_activity).slice(11, 16)) + " UK time." : ""} <span style="opacity:.7">${esc(a.note || "")}</span></p>`);
+      el.insertAdjacentHTML("beforebegin", `<p class="note" id="b1Now"><b>B1 right now:</b> ${a.paused ? statusPill("off") + " paused for learners (update message shown). " : ""}<b>${a.active_30min}</b> ${a.active_30min === 1 ? "learner" : "learners"} active in the last 30 minutes${a.with_b1_place ? ` (${a.with_b1_place} with a free place)` : ""}. ${a.last_activity ? "Last activity " + esc(String(a.last_activity).slice(11, 16)) + " UK time." : ""} Free places claimed: ${a.places_claimed ?? "?"}. Mocks stopped by us still to give back: ${a.mocks_waiting_give_back ?? "?"} (given back in 24h: ${a.mocks_given_back_24h ?? "?"}). <span style="opacity:.7">${esc(a.note || "")}</span></p>`);
     }).catch(() => {});
     // Learner feedback (B1, 31 Dec): every comment, newest first, with whether the learner agreed to be quoted.
     call("GET", "/admin/feedback?course=b1").then((f) => {
