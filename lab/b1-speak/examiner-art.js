@@ -45,7 +45,8 @@ const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='M
 const C={on:false,fake:false,ctx:null,an:null,buf:null,until:0,raf:0,svg:null,
  start(vc,who){this.stop();const w=who==='f'?'f':'m';const box=document.createElement('div');box.className='cart';box.innerHTML=svgFor(w);vc.insertBefore(box,vc.firstChild);
   const svg=box.querySelector('svg');this.svg=svg;this.on=true;
-  try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();this.ctx.resume()}catch(e){this.ctx=null}
+  /* No AudioContext on iPhone/iPad (sweep 1 Jan): it can hold an audio session open while answers are captured. */
+  if(!IOS)try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();this.ctx.resume()}catch(e){this.ctx=null}
   const head=svg.querySelector('.head'),mouth=svg.querySelector('.mouth'),eyes=[...svg.querySelectorAll('.eye')],irises=[...svg.querySelectorAll('.iris')],brows=svg.querySelector('.brows'),all=svg.querySelector('.all');
   const SH=mouthShapes(SKIN[w].lip);let cur='';const setM=k=>{if(k===cur)return;cur=k;mouth.innerHTML=SH[k]};setM('X');
   let energy=0,nextBlink=performance.now()+1500,blinkT=0,browT=0,gaze=0,gazeT=0,nod=0,nextNod=performance.now()+3000,lastPeak=0,flip=0;

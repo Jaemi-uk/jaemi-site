@@ -171,7 +171,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script src="lessons.js?v=0da0d8c2"></script>
 <script src="judge.js?v=a0ef6c4f"></script>
 <script src="pool.js?v=ddfb8e1d"></script>
-<script src="examiner-art.js?v=da3e895b"></script>
+<script src="examiner-art.js?v=70f765bd"></script>
 <script src="audio.js?v=2c021fd6"></script>
 <script src="i18n.js?v=85845169"></script>
 <script src="/assets/jaemi-pay.js?v=963e0cf3"></script>
@@ -393,7 +393,9 @@ function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
   if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
   let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(took){done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));return}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);/* Late events from audio that was already given up (Jamie 23 Dec 14:57) never reach the current turn. *//* Every signal is checked against THIS clip and generation (Jamie 23 Dec 18:00): a late error or rejected play() from an older clip does nothing. */
+ const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}
+  /* A retry or the next clip checks the mic again at play time (sweep 1 Jan): held goes to the same recovery as a failed line. */
+  if(practiceIOS&&micBusy()){alog('clip held: mic busy');tries=1;bad();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);/* Late events from audio that was already given up (Jamie 23 Dec 14:57) never reach the current turn. *//* Every signal is checked against THIS clip and generation (Jamie 23 Dec 18:00): a late error or rejected play() from an older clip does nothing. */
   const live=()=>!done&&curAudio===a&&(gen===undefined||gen===SAYGEN);const failA=()=>{if(live())bad()};
   a.onplay=()=>{if(live())document.dispatchEvent(new CustomEvent('talk',{detail:true}))};a.onended=()=>{if(live())nx()};a.onerror=failA;
   /* Watchdog (Jamie 23 Dec 12:00): play() that never settles, or audio that stops moving with no error or end, is a failure. */
@@ -479,7 +481,7 @@ function ttsChars(txt,who,pc){return voiceSegs(txt,who,pc).filter(x=>!x.rec).red
 const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,buf:null,raf:0,
  start(vc,media){if(!media||!media.mouth)return;const cv=document.createElement('canvas');cv.className='still';vc.insertBefore(cv,vc.firstChild);
   const img=new Image();img.onload=()=>{this.cv=cv;this.img=img;this.geo=media.mouth;this.loop()};img.src=media.still;
-  try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();this.ctx.resume()}catch(e){this.ctx=null}},
+  if(!practiceIOS)try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();this.ctx.resume()}catch(e){this.ctx=null}},
  stop(){cancelAnimationFrame(this.raf);this.cv=null;this.an=null},
  attach(a){if(practiceIOS||!this.cv||!this.ctx||this.ctx.state!=='running')return false;try{const src=this.ctx.createMediaElementSource(a),an=this.ctx.createAnalyser();an.fftSize=512;src.connect(an);an.connect(this.ctx.destination);this.an=an;this.buf=new Float32Array(an.fftSize);a.addEventListener('ended',()=>{if(this.an===an)this.an=null});a.addEventListener('pause',()=>{if(this.an===an)this.an=null});return true}catch(e){return false}},
  pulse(){this.until=performance.now()+140},
@@ -688,8 +690,12 @@ function listen0(btn,out,done,label){
   if(cancel||failed)try{r.abort()}catch(e){}
   const sp=x=>String(x||'').replace(/\s+/g,' ').trim(),said=sp(sp(live).length>sp(finalText).length+2?live:finalText||live);
   const usable=allowScore&&!failed&&owns&&g===MICGEN&&!document.hidden&&btn.isConnected;
+  /* Mock (Jamie 1 Jan 07:24): words the recogniser had already FINALISED before a network or device error are real and are kept
+     as the answer, never lost; nothing is added to them. With nothing final, nothing is sent and the learner simply answers again.
+     Lessons are unchanged: a failed attempt is never marked. */
+  const kept=failed&&TM.error&&!/^(aborted|not-allowed|service-not-allowed|no-speech)$/.test(TM.error)&&document.body.classList.contains('mocking')&&owns&&g===MICGEN&&!document.hidden&&btn.isConnected&&sp(finalText);
   if(rec){const R=rec;rec=null;if(micStream===stream)micStream=null;R.onstop=()=>{releaseMic(stream);if(!usable||!chunks.length||!said||g!==MICGEN)return;if(window.__take)URL.revokeObjectURL(window.__take);window.__take=URL.createObjectURL(new Blob(chunks,{type:R.mimeType||'audio/webm'}));const res=out&&out.parentElement&&out.parentElement.querySelector('#res');if(res&&res.firstElementChild&&!res.querySelector('#mine')){res.insertAdjacentHTML('afterbegin','<div class="tools"><button class="sec" id="mine">🔊 聽返自己</button></div>');res.querySelector('#mine').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}new Audio(window.__take).play().catch(()=>{})}}};try{R.stop()}catch(e){releaseMic(stream)}}else releaseMic(stream);
-  if(owns)restore();if(!usable)return;
+  if(owns)restore();if(kept){alog('answer kept after '+TM.error);window.__srFail=0;if(out)out.textContent='';window.__lastProv=false;done(kept,[],0);return}if(!usable)return;
   if(!said){if(out)out.innerHTML=srHelp('no-speech')+(PAGE_LANG?'':'<div class="mute" style="font-size:13px;margin-top:6px">test page code: ended-empty</div>');return}
   window.__srFail=0;const prov=said!==sp(finalText);window.__lastProv=prov;done(said,prov?[]:alts,prov||!conf.length?0:Math.min(...conf))};
  micCancel=()=>finish(false,true);
@@ -1417,11 +1423,13 @@ const last=P.mocks[P.mocks.length-1];
    if(practiceIOS){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return 'nomic';
     /* 'ok' only when onstart was confirmed and then ended by our own abort (Jamie 04:52); a timeout, any other end or a permission error is 'nomic'. */
     const res=await new Promise(done=>{let r,started=false,ours=false,bad=false,fin=false;const end=x=>{if(fin)return;fin=true;clearTimeout(t);setTimeout(()=>done(x),150)};
-     const t=setTimeout(()=>{srLatch(r);try{r&&r.abort()}catch(e){}end('nomic')},8000);
-     try{r=new SRc();r.lang='en-GB';r.continuous=false;r.interimResults=false}catch(e){end('nomic');return}
+     /* The check's recogniser counts as the mic (sweep 1 Jan): curSR is set until its real end, and any sound stops first. */
+     const t=setTimeout(()=>{if(curSR===r)curSR=null;srLatch(r);try{r&&r.abort()}catch(e){}end('nomic')},8000);
+     stopPractice();try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
+     try{r=new SRc();r.lang='en-GB';r.continuous=false;r.interimResults=false}catch(e){end('nomic');return}curSR=r;
      r.onstart=()=>{started=true;ours=true;try{r.abort()}catch(e){}};r.onerror=e=>{const c=e&&e.error;if(!(ours&&c==='aborted'))bad=true};
-     r.onend=()=>{const v=started&&ours&&!bad?'ok':'nomic';alog('mic check end '+v);end(v)};
-     try{r.start()}catch(e){end('nomic')}});
+     r.onend=()=>{if(curSR===r)curSR=null;const v=started&&ours&&!bad?'ok':'nomic';alog('mic check end '+v);end(v)};
+     try{r.start()}catch(e){if(curSR===r)curSR=null;end('nomic')}});
     if(res!=='ok')return 'nomic';return soundCheck(SET.ex==='f'?'f':'m')}
    try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
    const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());if(!ok)return 'nomic'}catch(e){return 'nomic'}
@@ -2239,7 +2247,9 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
    progress, places and records are untouched. Set to false to reopen. */
 let B1_PAUSED=false;
 /* Open tabs follow the switch too: status.json is checked every 2 minutes and when the tab comes back into view. */
-function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;const was=B1_PAUSED,wasL=B1_LISTEN_ONLY;B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
+function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
+ /* Whichever switch (or both at once) puts the AI on hold, a running mock is left at once (sweep 1 Jan). */
+ if(!wasH&&AI_HELD()){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic()}if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
 function pauseCard(){document.body.classList.add('paused');const d=document.getElementById('dock');if(d)d.classList.add('off');
  return `<div class="card hero2 pausec" role="status"><h1>${ZH?'系統更新緊，多謝你嘅支持！':"We're upgrading the course tonight."}</h1>
