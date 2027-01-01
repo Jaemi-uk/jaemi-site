@@ -87,7 +87,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #FFD40
 .tools button{min-height:40px;padding:0 14px;font-size:15px;border-radius:999px}
 #totop{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;width:48px;height:48px;border-radius:999px;background:#0B1638;color:#fff;border:2px solid #5BE49B;font-size:22px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(11,22,56,.35);display:none;padding:0}
 #totop.show{display:grid;place-items:center}
-@media (max-width:560px){#totop{width:38px;height:38px;font-size:17px;right:6px;opacity:.8}body:not(.nodock) #totop{right:auto;left:6px}}
+@media (max-width:560px){#totop{width:38px;height:38px;font-size:17px;right:6px;opacity:.8}body:not(.nodock) #totop{right:4px}}
 body.nodock #totop{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#ffffffee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 24px #0B1A4A12;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transition:transform .2s ease}
 #dock.off{transform:translateY(110%)}
@@ -276,6 +276,8 @@ const TOUCH=[[/\b(I|we|they|you)\s+going\b/i,(m,a)=>({I:"I'm",i:"I'm",we:"we're"
  [/\b(see|visit|to|at|in)\s+(doctor|dentist|park|cinema|gym|library|beach|supermarket|shops|seaside|theatre|museum|zoo)\b/i,'$1 the $2']];
 function touchUp(t){let x=String(t||'').trim(),chg=null;for(const [re,rep] of TOUCH){if(re.test(x)){const y=x.replace(re,rep);if(y!==x){const m=x.match(re)[0];chg=chg||{from:m,to:(typeof rep==='string'?m.replace(re,rep):m.replace(re,rep))};x=y}}}
  if(!chg)return null;x=x.charAt(0).toUpperCase()+x.slice(1);if(!/[.!?]$/.test(x))x+='.';return {text:x,from:chg.from,to:chg.to}}
+/* An answer we can't confirm counts as spoken only if it is a real attempt: 3+ words, not one word repeated ("banana banana"). */
+const spokeReal=t=>{const w=String(t||'').toLowerCase().match(/[a-z']+/g)||[];return w.length>=3&&new Set(w).size>=2};
 const jRun=(q,x,o)=>Object.assign(JUDGE.judge(q,x,o),{said:x,rq:q});
 const judgeBest=(q,said,o)=>said.filter(Boolean).map(x=>jRun(q,x,o)).reduce((a,b)=>JRANK[b.v]>JRANK[a.v]?b:a);
 const jAdd=m=>m==='time'?(ZH?'講埋<b>幾耐</b>：<b>for</b> + 時間，或者 <b>since</b> + 開始嘅時間。':'Now say <b>how long</b>: <b>for</b> + a length of time, or <b>since</b> + when it started.'):m==='why'?(ZH?'講埋<b>點解</b>：<b>because …</b>':'Now say <b>why</b>: <b>because …</b>'):m==='when'?(ZH?'講埋<b>幾時</b>：例如 <b>yesterday</b>、<b>last week</b>、<b>in 2020</b>。':'Now say <b>when</b>: for example <b>yesterday</b>, <b>last week</b> or <b>in 2020</b>.'):m==='tense'?(ZH?'問題問緊<b>另一個時間</b>：問「上次／上個週末」就講過去（<b>I cooked…</b>、<b>last weekend</b>）；問「下次／將來」就講將來（<b>I\'m going to…</b>）。':'The question is about <b>a different time</b>: for <b>last</b> weekend, say what you <b>did</b> (<b>I cooked…</b>); for <b>next</b> weekend, say what you\'re <b>going to</b> do.'):m==='where'?(ZH?'講埋<b>去咗邊</b>：<b>I went to …</b>':'Now say <b>where</b>: <b>I went to …</b>'):m==='qty'?(ZH?'講埋<b>幾多</b>：例如 <b>about two hours</b>、<b>not many</b>。':'Now say <b>how much / how many</b>: for example <b>about two hours</b> or <b>not many</b>.'):(ZH?'答埋問題嘅另一部分。':'Answer the other part of the question too.');
@@ -593,7 +595,7 @@ function settingsSheet(o={}){document.querySelectorAll('.sheet.set').forEach(x=>
     moves iOS audio to play-and-record and the volume drops. On iPhone only the speech test button is kept; the level bar, the
     microphone list and its hint (which need the capture) are hidden. Android and computers are unchanged. */
  if(practiceIOS){const sm0=sh.querySelector('#smic'),dv=sh.querySelector('#sdev'),mt=sh.querySelector('.meter'),hp=dv&&dv.previousElementSibling;
-  [dv,mt].forEach(x=>{if(x)x.hidden=true});if(hp&&hp.tagName==='P')hp.hidden=true;const so=sh.querySelector('#sout'),tp=so&&so.nextElementSibling;if(tp&&tp.tagName==='P'&&/揀咗咪|\bmic/i.test(tp.textContent))tp.hidden=true;
+  [dv,mt].forEach(x=>{if(x)x.style.display='none'});if(hp&&hp.tagName==='P')hp.style.display='none';const so=sh.querySelector('#sout'),tp=so&&so.nextElementSibling;if(tp&&tp.tagName==='P'&&/揀咗咪|\bmic/i.test(tp.textContent))tp.style.display='none';
   sm0.onclick=()=>listen(sm0,sh.querySelector('#sout'),t=>{LS('micok',1);sh.querySelector('#sout').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！</div>'},'🎤 再試');return}
  const meter=st=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
   const loop=()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const el=sh.querySelector('#slvl');if(!el||!sh.isConnected)return;el.style.width=Math.min(100,m*1.6)+'%';raf=requestAnimationFrame(loop)};loop()};
@@ -907,7 +909,7 @@ function micPage(){
  $('#open').onclick=async()=>{try{await opened(await openMic(micId))}catch(e){try{micId='';await opened(await openMic(''))}catch(x){app.querySelector('.card').insertAdjacentHTML('beforeend','<div class="status">開唔到咪。請喺瀏覽器網址列允許「麥克風」，或者喺電腦設定揀啱個咪，再重新整理呢頁。</div>')}}};
  $('#dev').onchange=async e=>{micId=e.target.value;LS('mic',micId);try{meter(await openMic(micId))}catch(x){}};
  /* iPhone (1 Jan): no getUserMedia here either (it moves iOS audio and the volume drops). Only the speaking test is shown. */
- if(practiceIOS){$('#open').closest('.row').hidden=true;$('#pick').classList.remove('hide');[$('#dev'),$('#dev').nextElementSibling,$('#dev').previousElementSibling].forEach(x=>{if(x)x.hidden=true})}
+ if(practiceIOS){$('#open').closest('.row').style.display='none';$('#pick').classList.remove('hide');[$('#dev'),$('#dev').nextElementSibling,$('#dev').previousElementSibling].forEach(x=>{if(x)x.style.display='none'})}
  micBind($('#mic'),$('#out'),t=>{LS('micok',1);const nx=LESSONS.find(l=>!lessonDone(l.id))||LESSONS[0];$('#out').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！如果我聽錯晒，揀過第二個咪再試。</div><div class="row"><a class="btn" href="#'+nx.id+'">開始練習 ▶</a></div>'});
 }
 
@@ -983,7 +985,7 @@ function lesson(L){
   <div class="chs">${T.ex.map((c,i)=>`<div class="ch"><span class="che">${esc(c.en)}</span>${ZH?`<span class="chz">${esc(c.zh)}</span>`:''}<button class="sec chp" data-tx="${i}" aria-label="Listen">🔊</button></div>`).join('')}</div>
   <div class="rules">${T.rules.map(r=>{const v=tx(r,'v'),k=String((ZH&&r.k_zh)||r.k||'');const dup=k&&v.trim().toLowerCase().startsWith(k.toLowerCase());return `<div>${dup?`<span><b class="en" style="font-size:18px">${esc(k)}</b>${v.trim().slice(k.length)}</span>`:`<b class="en" style="font-size:18px">${esc(k)}</b> <span>${v}</span>`}</div>`}).join('')}</div>
   <div class="row"><button id="go">開始練習 ▶</button></div></div>`;
-  app.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>say(T.ex[b.dataset.tx].en,exWho()));$('#go').onclick=()=>{taught=true;show()}}
+  /* The whole card plays (its 🔊 icon takes no taps since the tap-a-box change). */app.querySelectorAll('[data-tx]').forEach(b=>{const c=b.closest('.ch')||b;c.onclick=()=>say(T.ex[b.dataset.tx].en,exWho())});$('#go').onclick=()=>{taught=true;show()}}
  const LVN=ZH?{1:'簡單',2:'加長',3:'更多細節'}:{1:'Simple',2:'Extended',3:'More detail'};
  const chList=(list,sel)=>`<p class="chhint">👆 ${ZH?'撳個框，聽下點講':'Tap a box to hear it'}</p><div class="chs">${list.map((c,i)=>`<div class="ch${i===sel?' on':''}" data-ch="${i}" role="button" tabindex="0" aria-pressed="${i===sel}">${c.honest?`<span class="lv lvh">${ZH?'唔啱你？咁答':"Doesn't fit you?"}</span>`:c.lv?`<span class="lv lv${c.lv}">${LVN[c.lv]}</span>`:''}<span class="che">${esc(c.en)}</span>${ZH&&c.zh?`<span class="chz">${esc(c.zh)}</span>`:''}<span class="chp" data-play="${i}" aria-hidden="true">🔊</span></div>`).join('')}</div>`;
  const bankHtml=gs=>`<div class="bank">${gs.map((g,gi)=>`<div class="bg"><div class="mute">${esc((ZH?g.zh:g.en)||'')}<span class="en" style="font-size:15px">${esc(g.t)}</span></div><div class="chips">${g.w.map((x,i)=>`<button class="chip" data-g="${gi}" data-i="${i}">${esc(x[0])}${ZH?`<small>${esc(x[1])}</small>`:''}</button>`).join('')}</div></div>`).join('')}</div>`;
@@ -1020,7 +1022,8 @@ function lesson(L){
    const own=pass&&best.score<70,cc=own?JUDGE.coach(it,t,v):null,coach=cc?cc.text:'';
    if(pass)best.score=Math.max(best.score,own?(v==='unsure'?70:75):best.score);
    if(v==='unsure')best.score=Math.min(best.score,60);
-   results[k]=Math.max(results[k]||0,best.score);const ok=pass;
+   /* A nonsense, off-topic or rude answer is not a spoken answer: it leaves the question to do, never "done" (fresh-eyes walk 1 Jan). */
+   if(pass||((v==='unsure'||v==='part')&&spokeReal(t)))results[k]=Math.max(results[k]||0,best.score);const ok=pass;
    const miss=best.words.filter((x,i)=>!best.hit[i]&&x!=='*');
    const addMsg=m=>m==='time'?(ZH?'講埋<b>幾耐</b>：<b>for</b> + 時間（for two years），或者 <b>since</b> + 開始嘅時間（since 2022）。':'Now say <b>how long</b>: <b>for</b> + a length of time (for two years) or <b>since</b> + when it started (since 2022).'):m==='why'?(ZH?'講埋<b>點解</b>：<b>because …</b> 或者 <b>I came here to …</b>':'Now say <b>why</b>: <b>because …</b> or <b>I came here to …</b>'):jAdd(m);
    const ex1=(it.choices&&it.choices[0]&&it.choices[0].en)||shortEx(it);const why=v==='unsure'?(ZH?'呢個答案好似未答到問題。'+exName(w)+'問：<b>“'+esc(it.q)+'”</b>'+(ex1?'<br>可以咁答：<b>'+esc(ex1)+'</b> <button class="sec tryplay" type="button" data-say="'+esc(ex1)+'" aria-label="聽">🔊</button>':''):'That doesn\'t seem to answer the question. '+exName(w)+' asked: <b>“'+esc(it.q)+'”</b>'+(ex1?'<br>Try: <b>'+esc(ex1)+'</b> <button class="sec tryplay" type="button" data-say="'+esc(ex1)+'" aria-label="Listen">🔊</button>':'')):bad?(ZH?'考試講粗口會即刻扣分。用禮貌嘅英文再答。':'Swearing loses marks straight away. Answer politely.'):v==='contra'?(ZH?'你嘅答案前後意思相反（又話有、又話冇）。揀一個意思再答。':'Your answer says two opposite things (yes and no). Pick one and answer again.'):v==='part'?(ZH?'開頭好！':'Good start! ')+J.missing.map(addMsg).join(' '):(ZH?'你嘅答案好似講緊<b>另一樣嘢</b>，冇答到呢條問題。短答都得'+(shortEx(it)?'，例如 <b>'+esc(shortEx(it))+'</b>':'')+'，用你自己真實嘅資料。':'Your answer seems to be about <b>something else</b>, so it doesn\'t answer the question. A short true answer is fine'+(shortEx(it)?', for example <b>'+esc(shortEx(it))+'</b>':'')+'.');
@@ -1034,7 +1037,7 @@ function lesson(L){
    <div class="row">${ok?(best.score<85?`<button class="sec" id="again">🎤 ${ZH?'再答一次':'Answer again'}</button>`:'')+`<button id="nx">${ZH?'下一題 ▶':'Next ▶'}</button>`:(n>=3?`<button class="sec" id="later">${ZH?'遲啲再練':'Practise later'}</button>`:'')+`<button class="mic" id="again">🎤 ${ZH?'再答一次':'Answer again'}</button>`}</div>`;
    const pc=$('#pcoach');if(pc)pc.onclick=()=>say(coach,exWho());
    const a=$('#again');if(a)a.onclick=()=>{autoMic=true;retryPractice(qa)};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
-   J.onAi=r=>{if(r==='ok'){results[k]=Math.max(results[k]||0,75);if(document.getElementById('res'))paint('ok')}else results[k]=Math.min(results[k]||0,60)};paint(v0)},'🎤 再答一次');
+   J.onAi=r=>{if(r==='ok'){results[k]=Math.max(results[k]||0,75);if(document.getElementById('res'))paint('ok')}else if(results[k]!=null)results[k]=Math.min(results[k],60)};paint(v0)},'🎤 再答一次');
  }
  function qaOld(){stopPractice();const it=L.qa[idx],w=exWho(it.who),k='q'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
@@ -1050,8 +1053,8 @@ function lesson(L){
   micBind($('#mic'),$('#out'),(t,alts,conf)=>{
    const best=[t,...alts].map(x=>diff(it.ans,x)).sort((a,b)=>b.score-a.score)[0];if(SWEAR.test(t))best.score=0;
    const J=judgeBest(it.q,[t,...alts],{ex:jEx(it)}),jok=J.v==='ok'&&!SWEAR.test(t);if(!jok)best.score=Math.min(best.score,60);else best.score=Math.max(best.score,J.v==='unsure'?70:75);
-   J.onAi=r=>{results[k]=r==='ok'?Math.max(results[k]||0,75):Math.min(results[k]||0,60)};
-   results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=jok;
+   J.onAi=r=>{if(r==='ok')results[k]=Math.max(results[k]||0,75);else if(results[k]!=null)results[k]=Math.min(results[k],60)};
+   if(jok||((J.v==='unsure'||J.v==='part')&&spokeReal(t)))results[k]=Math.max(results[k]||0,best.score);const n=tryN(k),ok=jok;
    const miss=best.words.filter((x,i)=>!best.hit[i]&&x!=='*');const fr=new RegExp(L.focus.re,'i').test(S(t));
    $('#res').innerHTML=`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">${best.score}%</div><div>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>${heardFb(conf)}
    ${jok?'':`<div class="fb ${J.v==='part'||J.v==='unsure'?'':'bad'}">${jMsg(J,SWEAR.test(t))}</div>`}${jSoft(J)}${jNote(J)}
@@ -1117,7 +1120,7 @@ function lesson(L){
    const reason=RE.reason.test(s.replace(/ as (well|much|many|soon|good|long) /g,' '))||/ (in order )?to (work|study|join|live|be|get|find|earn|save|see|visit|meet|help)\b/.test(s.replace(/ (going|want|wants|like|love|have|has|need|needs|would like|plan|hope|try|tried) to /g,' '))||(sents.length>=2&&/\b(it's|it is|it was|they're|they are|there's|there is|there are|is|are|was|were)\b/.test(s2)&&!/^(when|then|after|before|at the weekend|on|in)\b/.test(s2));
    const more2=sents.length>=2||String(t).trim().split(/\s+/).length>=14;
    const pass=answered?1+(reason?1:0)+(more2?1:0):0,maxP=3,ok=answered;
-   results[k]=Math.max(results[k]||0,answered?50+(reason?25:0)+(more2?25:0):v==='unsure'?40:v==='part'?20:0);
+   if(answered||((v==='unsure'||v==='part')&&spokeReal(t)))results[k]=Math.max(results[k]||0,answered?50+(reason?25:0)+(more2?25:0):v==='unsure'?40:20);
    const ext0=(it.samples||[]).filter(c=>NEG.test(S(c.en))===neg&&c.en!==it.model&&c.en.trim()!==String(t).trim()&&S(c.en).split(/[.!?]+/).filter(x=>x.trim().split(/\s+/).length>=2).length>Math.max(1,sents.length)),ext=(needR&&!reason?ext0.find(c=>/\bbecause\b|\bso\b/i.test(c.en)):null)||ext0.find(c=>c.lv>=2)||ext0[0]||null;
    const tips=[];if(answered&&needR&&!reason&&!neg)tips.push(ZH?'可以加一個原因：<b>…because…</b>':'You could add a reason: <b>…because…</b>');if(answered&&!more2)tips.push(ZH?'可以多講一句細節或者例子':'You could add one more sentence with a detail or an example');
    const addMsg=m=>m==='time'?(ZH?'講埋<b>幾耐</b>：<b>for</b> + 時間，或者 <b>since</b> + 開始嘅時間。':'Now say <b>how long</b>: <b>for</b> + a length of time, or <b>since</b> + when it started.'):m==='why'?(ZH?'講埋<b>點解</b>：<b>because …</b> 或者 <b>I came here to …</b>':'Now say <b>why</b>: <b>because …</b> or <b>I came here to …</b>'):jAdd(m);
@@ -1129,7 +1132,7 @@ function lesson(L){
    ${ok?'':`<div class="status">${ZH?`撳 🎤 再試一次${tn>=2?`（第 ${tn} 次）`:''}。${tn>=3?'可以<b>遲啲再練</b>。':''}`:`Press 🎤 and try again${tn>=2?` (try ${tn})`:''}.${tn>=3?' You can <b>practise later</b>.':''}`}</div>`}
    <div class="row">${ok?(tips.length?`<button class="sec" id="again">🎤 ${ZH?'再答一次':'Answer again'}</button>`:'')+`<button id="nx">${ZH?'下一題 ▶':'Next ▶'}</button>`:(tn>=3?`<button class="sec" id="later">${ZH?'遲啲再練':'Practise later'}</button>`:'')+`<button class="mic" id="again">🎤 ${ZH?'用改善位再答':'Answer again'}</button>`}</div>`;
    $('#pm').onclick=()=>say(it.model,other(w));const a=$('#again');if(a)a.onclick=()=>{autoMic=true;retryPractice(own)};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
-   J.onAi=r=>{if(r==='ok')paint('ok');else results[k]=Math.min(results[k]||0,40)};paint(v0)},'🎤 再答一次');
+   J.onAi=r=>{if(r==='ok')paint('ok');else if(results[k]!=null)results[k]=Math.min(results[k],40)};paint(v0)},'🎤 再答一次');
  }
  function finish(){stage=4;
   const vals=Object.values(results),avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
@@ -1397,8 +1400,8 @@ const last=P.mocks[P.mocks.length-1];
  const g=$('#go');if(g)g.disabled=true;if(g)g.addEventListener('pointerdown',()=>{PART=null}); /* Start waits until the status (AI, voice, today's booking) is known (Jamie 14:01). */
  if(g)g.onclick=async()=>{
   if(AI_STATE!=='on'||g.disabled)return;
-  const mr=await micReady();if(mr==='cancel')return;
-  if(mr!=='ok'){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.');return}
+  const aist0=($('#aist')||{}).innerHTML;const mr=await micReady();if(mr==='cancel')return;if(mr==='ok'){const el=$('#aist');if(el&&aist0!=null&&/⚠️/.test(el.innerHTML)&&!/⚠️/.test(aist0))el.innerHTML=aist0}
+  if(mr!=='ok'){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(practiceIOS?(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. ')+srHelp('not-allowed').replace(/撳 🎤|tap 🎤/,ZH?'再撳開始':'press Start again'):(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.'));return}
   if(!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start))return;
   {g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
    /* An earlier stopped mock not settled yet (Jamie 04:56): settle it first; never start over it. */
