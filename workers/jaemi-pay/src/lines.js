@@ -1,6 +1,6 @@
 // Recorded examiner lines (B1 mock). The AI picks these by id, so the page can play recordings of the exact words
 // and only the short "own" part of a turn needs live voice. Every text here is recorded in both voices
-// (lab/b1-speak/audio/{m,f}, AUDIO map); change a text = record it again.
+// (lab/b1-speak/audio/{m2,f2}, AUDIO map); change a text = record it again.
 import { personaAnswer, personaSure, realAnswer, askedPart, NOT_SURE } from "./persona.js";
 export const OPEN = {
   o1: "I see.", o2: "OK.", o3: "Right.", o4: "Thank you.", o5: "Good.", o6: "Interesting.",
