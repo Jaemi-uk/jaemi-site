@@ -703,15 +703,17 @@ function srHelp(code){const d=DEV();
    A kind note instead, allowing for the microphone mishearing, and the learner simply answers again. */
 const DARK=/\b(die|dying|dead|kill (my ?self|me)|suicide|end (my|it all)|hurt (my ?self)|self[- ]harm)\b/i;
 function darkNote(out){if(!out)return;const res=out.parentElement&&out.parentElement.querySelector('#res');const h=`<div class="fb">${ZH?'我哋聽到嘅說話好似唔係你想練習嘅答案（亦可能係咪聽錯）。如果你最近唔開心，可以搵人傾吓：Samaritans 116 123（免費、24 小時）。準備好就撳 🎤，用返上面其中一個答案再答。':'What we heard doesn\'t sound like an answer you meant to practise (the microphone may also have misheard). If you\'re going through a hard time, you can talk to someone at Samaritans on 116 123 (free, any time). When you\'re ready, press 🎤 and answer again, using one of the answers above.'}</div>`;if(res)res.innerHTML=h;else out.insertAdjacentHTML('beforeend',h)}
-/* Lab-only route 2 (1 Jan 19:29, Jaemi's iPhone stays quiet after speaking): ?autoreset=1 on iPhone. When a spoken answer has been heard,
+/* Route 2 (1 Jan 19:29, iPhone quiet after speaking; loud again on Jaemi's iPhone 19:55): on iPhone, when a spoken answer has been heard,
    the place is saved and the page reloads at once; the reloaded page shows the same question and gives it the same words, so the
    feedback is the same, and every sound after it plays in a fresh page. Lessons only (never the mock). */
-const AUTORESET=!PAGE_LANG&&/[?&]autoreset=1/.test(location.search);
+/* Public pages (Jaemi's real iPhone 1 Jan 19:55: full volume with this): on for iPhone lessons, unless status.json says
+   "autoreset": false (fast off) or ?autoreset=0. Lab page: only with ?autoreset=1. */
+let AUTORESET=PAGE_LANG?!/[?&]autoreset=0/.test(location.search):/[?&]autoreset=1/.test(location.search);
 /* Lab page: a small label says which test version is running, so testers never have to read the address. */
 setTimeout(()=>{if(!PAGE_LANG){const v=AUTORESET?(ZH?'測試版：每次答完自動重設聲音':'Test version: sound reset after each answer'):AUDIOFIX?(ZH?'測試版：聲音模式修正 A':'Test version: sound mode fix A'):(ZH?'測試版：正常':'Test version: normal');const d=document.createElement('div');d.id='testver';d.textContent=v;d.style.cssText='position:fixed;top:0;left:0;z-index:99;font:11px/1.4 system-ui;background:#fff8d6;color:#5a4a00;padding:1px 6px;border-bottom-right-radius:6px;pointer-events:none';document.body.appendChild(d)}},0);let RP=null;try{RP=JSON.parse(sessionStorage.jb1_rp||'null');delete sessionStorage.jb1_rp}catch(e){}
 function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window.__lastHeard=t;if(DARK.test(String(t||''))){darkNote(out);return}return done(t,...a)};
- const at=AUTORESET&&practiceIOS&&window.__lessonPos?window.__lessonPos():null,pos=at&&location.hash+'|'+at+'|'+(btn.id||'');
- const d3=(t,...a)=>{if(!pos)return d2(t,...a);alog('answer heard: reload');try{window.__lessonSave&&window.__lessonSave()}catch(e){}try{saveP()}catch(e){}
+ const at=practiceIOS&&window.__lessonPos?window.__lessonPos():null,pos=at&&location.hash+'|'+at+'|'+(btn.id||'');
+ const d3=(t,...a)=>{if(!pos||!AUTORESET)return d2(t,...a);alog('answer heard: reload');try{window.__lessonSave&&window.__lessonSave()}catch(e){}try{saveP()}catch(e){}
   try{sessionStorage.jb1_rp=JSON.stringify({pos,t,a,at:Date.now()});sessionStorage.jb1_ar='1'}catch(e){return d2(t,...a)}location.reload()};
  btn.onclick=()=>listen(btn,out,d3,label);
  if(pos&&RP&&RP.pos===pos&&Date.now()-RP.at<60000){const x=RP;RP=null;alog('answer back after reload');setTimeout(()=>d2(x.t,...(x.a||[])),0)}
@@ -2312,7 +2314,7 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
    progress, places and records are untouched. Set to false to reopen. */
 let B1_PAUSED=false;
 /* Open tabs follow the switch too: status.json is checked every 2 minutes and when the tab comes back into view. */
-function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
+function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;if(j.autoreset===false)AUTORESET=false;const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
  /* Whichever switch (or both at once) puts the AI on hold, a running mock is left at once (sweep 1 Jan). */
  if(!wasH&&AI_HELD()){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic()}if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
