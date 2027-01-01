@@ -778,7 +778,7 @@ const jam=t=>`<div class="jam"><span class="jcw">${CAT}</span><div><span class="
 /* Listen-only fallback (coordinator 1 Jan 01:56): one switch on the same code. Lessons keep listening, model answers, examples and
    teaching; speaking steps use the existing no-mic route; the mock is held behind one friendly line. Public pages read it from
    status.json ("listen_only": true); the test page can preview it with ?listenonly=1. */
-let B1_LISTEN_ONLY=!!PAGE_LANG||/[?&]listenonly=1/.test(location.search);
+let B1_LISTEN_ONLY=/[?&]listenonly=1/.test(location.search); /* Full opening: speaking on. status.json listen_only:true still switches open tabs back. */
 const canMic=()=>!B1_LISTEN_ONLY&&!!SR&&!!navigator.mediaDevices;
 const subT=l=>{if(LANG==='zh')return l.zh;const e=trText(l.zh),k=x=>String(x).toLowerCase().replace(/[^a-z]/g,'');return k(e)===k(l.t)||k(l.t).includes(k(e))?'':e};
 function lessonBest(id){const r=P.lessons[id];return r&&typeof r.best==='number'?r.best:null}
