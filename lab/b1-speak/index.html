@@ -374,8 +374,11 @@ function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGen
    and drop after about two seconds. On iPhone only the recogniser is used (no getUserMedia, no MediaRecorder), and it is fully
    stopped before any sound plays. The test page keeps a short event log (audio mode, mic, play) for a screenshot. */
 const ALOG=[];function alog(e){if(PAGE_LANG)return;let m='';try{m=navigator.audioSession?navigator.audioSession.type:'-'}catch(x){}ALOG.push((performance.now()/1000).toFixed(1)+'s '+e+' ['+m+']');if(ALOG.length>14)ALOG.shift();const b=document.getElementById('alog');if(b)b.textContent=ALOG.join('\n')}
-function beforeSound(){if(curSR||micStream||MICPEND){alog('mic closed before sound');closeMic()}}
-function playUrls(urls,cb,gen,onFail){beforeSound();let k=0,done=false,tries=0;const bad=()=>{if(done)return;
+/* iPhone (Jamie 1 Jan 04:52): never stop the mic and play straight after. While the recogniser, a mic stream or a pending mic
+   is active, nothing plays and the caller is told (false). Elsewhere the mic is closed first, as before. */
+function micBusy(){return !!(curSR||micStream||MICPEND)}
+function beforeSound(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
+function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0;const bad=()=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
   if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
   let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(took){done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));return}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
@@ -495,7 +498,7 @@ const iosSound=()=>`<div class="fb" style="margin-bottom:10px">🔊 ${ZH?'iPhone
 function cancelPracticePrompt(){clearTimeout(practiceTimer);practiceTimer=0;++practiceToken}
 function stopPractice(){cancelPracticePrompt();practiceNotice('');if(!practiceActive)return;practiceActive=false;++SAYGEN;practiceAudio.onended=practiceAudio.onerror=practiceAudio.onplaying=null;try{practiceAudio.pause()}catch(e){}if(curAudio===practiceAudio)curAudio=null;try{speechSynthesis.cancel()}catch(e){}document.dispatchEvent(new CustomEvent('talk',{detail:false}))}
 function armPractice(t,w){stopPractice();if(practiceIOS)return;const seq=practiceToken;practiceTimer=setTimeout(()=>{if(seq===practiceToken)say(t,w)},300)}
-function say(t,who,cb){stopPractice();beforeSound();const txt=String(t).replace(/[{}]/g,'');
+function say(t,who,cb){if(practiceIOS&&micBusy()){alog('say held: mic busy');practiceNotice(ZH?'講完先，再撳 🔊 聽。':'Finish speaking, then tap Listen again.');return}stopPractice();beforeSound();const txt=String(t).replace(/[{}]/g,'');
   if(/_{2,}|\[[^\]]*\]|＿/.test(txt)){cb&&setTimeout(cb,0);return}who=who||'f';const gen=++SAYGEN;practiceActive=true;
   try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
   const urls=audioPieces(txt,who);let finished=false;
@@ -840,7 +843,7 @@ function tour(){VIEW='tour';LS('introSeen',1);if(location.hash!=='#tour')history
  const tick=()=>{cancelAnimationFrame(raf);if(A.paused||VIEW!=='tour')return;const t=A.currentTime,k=slideAt(t);if(k!==i)show(k);cap.textContent=capAt(t);raf=requestAnimationFrame(tick)};
  /* Jamie 23 Dec: Play then leaving quickly started the voice on the next page. Never start once the learner has left. */
  const here=()=>VIEW==='tour'&&TOUR_AUD===A&&location.hash==='#tour';
- const play=from=>{if(muted)return;started=true;beforeSound();ready.then(()=>{if(!here())throw 0;if(from!==undefined){try{A.currentTime=from}catch(e){}}try{speechSynthesis.cancel()}catch(e){}return A.play()}).then(()=>{label();tick()}).catch(()=>label())};
+ const play=from=>{if(muted)return;if(!beforeSound())return;started=true;ready.then(()=>{if(!here())throw 0;if(from!==undefined){try{A.currentTime=from}catch(e){}}try{speechSynthesis.cancel()}catch(e){}return A.play()}).then(()=>{label();tick()}).catch(()=>label())};
  A.onplay=()=>{label();tick()};A.onpause=()=>{label();cancelAnimationFrame(raf)};A.onended=()=>{show(N-1);cap.textContent='';label();const g=$('#tgo');if(g)g.focus()};
  const go=k=>{k=Math.max(0,Math.min(N-1,k));show(k);if(!muted&&started)play(D.at[k]+0.01);else{ready.then(()=>{try{A.currentTime=D.at[k]+0.01}catch(e){}});cap.textContent=capAt(D.at[k]+0.01)}};
  pp.onclick=()=>{if(A.paused&&i===N-1&&(A.ended||A.currentTime>=D.dur-0.3)){go(0);if(muted)return;play(0.01);return}if(A.paused){const s=D.at[i],e=i<N-1?D.at[i+1]:D.dur;play(A.currentTime>=s-0.1&&A.currentTime<e?undefined:s+0.01)}else A.pause()};
@@ -1356,7 +1359,7 @@ function soundCheck(w){return new Promise(res=>{document.querySelectorAll('.shee
    if(ok)askHeard();else{heard=false;gate();p.textContent=ZH?'播唔到考官把聲。請檢查音量或者耳筒，再試一次。':"We couldn't play the examiner's voice. Check your volume or headphones, then try again."}};
   /* Closing the box (Not now, Escape or Start) stops the sample, its watchdog and the shared audio at once (Jamie 28 Dec 08:01). */
   stopPlay=()=>{done=true;clearInterval(wd);if(a){try{a.pause()}catch(e){}a.onplaying=a.onended=a.onerror=null}if(curAudio===a)curAudio=null};
-  const next=()=>{if(done)return;if(k>=urls.length){fin(started);return}beforeSound();a=new Audio(urls[k++]);curAudio=a;let t0=Date.now(),last=-1,lastT=Date.now();
+  const next=()=>{if(done)return;if(k>=urls.length){fin(started);return}if(!beforeSound()){fin(false);return}a=new Audio(urls[k++]);curAudio=a;let t0=Date.now(),last=-1,lastT=Date.now();
    a.onplaying=()=>{started=true};a.onended=()=>{if(a.currentTime>0.3||a.duration>0.3)next();else fin(false)};a.onerror=()=>fin(false);
    clearInterval(wd);wd=setInterval(()=>{if(done)return;const ct=a.currentTime||0;if(ct!==last){last=ct;lastT=Date.now()}
     if(!started&&Date.now()-t0>(window.__START_MS||8000))fin(false);else if(started&&Date.now()-lastT>(window.__STALL_MS||5000))fin(false)},250);
@@ -1395,11 +1398,12 @@ const last=P.mocks[P.mocks.length-1];
    /* iPhone (1 Jan): never getUserMedia. The permission is checked with a short recogniser start instead, and the sound check
       waits until that recogniser has fully ended, so iOS never plays while capture is open. */
    if(practiceIOS){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return 'nomic';
-    const res=await new Promise(done=>{let r,v=null,fin=false;const end=x=>{if(fin)return;fin=true;clearTimeout(t);setTimeout(()=>done(x),150)};
-     const t=setTimeout(()=>{try{r&&r.abort()}catch(e){}end(v||'ok')},8000);
+    /* 'ok' only when onstart was confirmed and then ended by our own abort (Jamie 04:52); a timeout, any other end or a permission error is 'nomic'. */
+    const res=await new Promise(done=>{let r,started=false,ours=false,bad=false,fin=false;const end=x=>{if(fin)return;fin=true;clearTimeout(t);setTimeout(()=>done(x),150)};
+     const t=setTimeout(()=>{try{r&&r.abort()}catch(e){}end('nomic')},8000);
      try{r=new SRc();r.lang='en-GB';r.continuous=false;r.interimResults=false}catch(e){end('nomic');return}
-     r.onstart=()=>{v='ok';try{r.abort()}catch(e){}};r.onerror=e=>{const c=e&&e.error;v=(c==='not-allowed'||c==='service-not-allowed'||c==='audio-capture')?'nomic':(v||'ok')};
-     r.onend=()=>{alog('mic check end '+v);end(v||'ok')};
+     r.onstart=()=>{started=true;ours=true;try{r.abort()}catch(e){}};r.onerror=e=>{const c=e&&e.error;if(!(ours&&c==='aborted'))bad=true};
+     r.onend=()=>{const v=started&&ours&&!bad?'ok':'nomic';alog('mic check end '+v);end(v)};
      try{r.start()}catch(e){end('nomic')}});
     if(res!=='ok')return 'nomic';return soundCheck(SET.ex==='f'?'f':'m')}
    try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
@@ -1407,16 +1411,18 @@ const last=P.mocks[P.mocks.length-1];
    return soundCheck(SET.ex==='f'?'f':'m')};
  const g=$('#go');if(g)g.disabled=true;if(g)g.addEventListener('pointerdown',()=>{PART=null}); /* Start waits until the status (AI, voice, today's booking) is known (Jamie 14:01). */
  if(g)g.onclick=async()=>{
-  if(AI_STATE!=='on'||g.disabled)return;
-  const aist0=($('#aist')||{}).innerHTML;const mr=await micReady();if(mr==='cancel')return;if(mr==='ok'){const el=$('#aist');if(el&&aist0!=null&&/⚠️/.test(el.innerHTML)&&!/⚠️/.test(aist0))el.innerHTML=aist0}
-  if(mr!=='ok'){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(practiceIOS?(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. ')+srHelp('not-allowed').replace(/撳 🎤|tap 🎤/,ZH?'再撳開始':'press Start again'):(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.'));return}
-  if(!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start))return;
-  {g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
+  if(AI_STATE!=='on'||g.disabled||g.dataset.busy)return;
+  /* Locked before the first wait (Jamie 04:52): a second tap or the part buttons can't open a second check or start. */
+  g.disabled=true;g.dataset.busy='1';const unlock=()=>{delete g.dataset.busy;if(g.isConnected)g.disabled=false};
+  const aist0=($('#aist')||{}).innerHTML;let mr;try{mr=await micReady()}catch(e){mr='nomic'}if(!g.isConnected){delete g.dataset.busy;return}if(mr==='cancel'){unlock();return}if(mr==='ok'){const el=$('#aist');if(el&&aist0!=null&&/⚠️/.test(el.innerHTML)&&!/⚠️/.test(aist0))el.innerHTML=aist0}
+  if(mr!=='ok'){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(practiceIOS?(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. ')+srHelp('not-allowed').replace(/撳 🎤|tap 🎤/,ZH?'再撳開始':'press Start again'):(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.'));unlock();return}
+  if(!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start)){unlock();return}
+  {const g0t=g.textContent;const live=()=>document.body.classList.contains('mocking');const rel=()=>{delete g.dataset.busy;g.disabled=false;g.textContent=g0t};g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
    /* An earlier stopped mock not settled yet (Jamie 04:56): settle it first; never start over it. */
-   if(LS('offstop')||payPending()){await settleStop();if(LS('offstop')||payPending()){g.disabled=false;g.textContent=g0t;const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'我哋仲整理緊你上次嘅模擬試。請檢查網絡，等一陣再撳開始。':'We\'re still sorting out your last practice exam. Please check your connection and press Start again in a moment.');return}}
+   if(LS('offstop')||payPending()){await settleStop();if(LS('offstop')||payPending()){rel();const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'我哋仲整理緊你上次嘅模擬試。請檢查網絡，等一陣再撳開始。':'We\'re still sorting out your last practice exam. Please check your connection and press Start again in a moment.');return}}
    /* Re-check the switches after every wait: a flip to without-speaking or paused while Start was pending never starts a mock. */
-   if(B1_LISTEN_ONLY||(PAGE_LANG&&B1_PAUSED)||!g.isConnected){g.disabled=false;g.textContent=g0t;return}
-   const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW,...(PART?{part:PART}:{})});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'}}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
+   if(B1_LISTEN_ONLY||(PAGE_LANG&&B1_PAUSED)||!g.isConnected){rel();return}
+   const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW,...(PART?{part:PART}:{})});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'}}catch(e){/* A mock already starting or live (Payments 1 Jan): a late Start error, e.g. "today's mock done", changes nothing. */if(live()){delete g.dataset.busy;return}rel();if(!g.isConnected)return;if(e&&e.code==='cancelled')return;
     /* Start never hangs (Jamie 29 Dec 14:59): after 20 s nothing starts. The next press reuses the same start (payments
        library, 29 Dec 19:05), so a late first answer is the same mock and nothing counts twice; the page never cancels it. */
     if(e&&/^(slow|timeout|aborted)$/.test(e.code||'')){const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'暫時開始唔到。冇計你一次模擬試。請等一陣再撳「開始」。':'We couldn\'t start just now, and nothing was counted. Please press Start again in a moment.');return}
@@ -1426,6 +1432,7 @@ const last=P.mocks[P.mocks.length-1];
     if(cd==='voice_busy'){const mn=Math.max(1,+((String(e.message||'').match(/about (\d+) minute/)||[])[1]||2));if(el)el.innerHTML=`<div class="status" role="status">${ZH?`而家有好多人做緊模擬試。請大約 ${mn} 分鐘後再撳「開始」。呢次冇計你一次模擬試。`:`A lot of people are taking a mock exam right now. Please press Start again in about ${mn} minute${mn===1?'':'s'}. Nothing has been counted.`}</div>`;return}
     const own=LIMIT_MSG[cd]&&!UNAV_CODES.test(cd);if(el)el.innerHTML=own?'⚠️ '+LIMIT_MSG[cd]:unavHTML();if(!own){const r0=g.closest('.row');(r0||g).classList.add('hide')}return}}
   /* What was left BEFORE this mock (Jamie 26 Dec 19:59): after a reload the page compares, and says "not counted" only when it really wasn't. */
+  delete g.dataset.busy;if(live())return;
   LS('live',{at:Date.now(),left:MOCK_STATUS.mocks_left_month??null,today:MOCK_STATUS.mocks_left_today??null});
   mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,
@@ -1439,7 +1446,7 @@ const last=P.mocks[P.mocks.length-1];
   :ok==='limit'?'⚠️ '+LIMIT_MSG[st.why_not]
   :ok==='signin'?(ZH?`請先<a href="${esc(window.JaemiPay.signInURL())}">登入</a>，再開始模擬試。`:`Please <a href="${esc(window.JaemiPay.signInURL())}">sign in</a> to start the mock exam.`)
   :unavHTML();
-  if(ok==='on'&&g)g.disabled=false;
+  if(ok==='on'&&g&&!g.dataset.busy)g.disabled=false;
   const pb=$('#ptbox');if(pb&&ok==='on'&&partOn()&&canMic()){pb.innerHTML=MOCK_STATUS.part.left_today===0?partDrill():`<div class="mkpart"><h3 class="sh">${ZH?'淨係練一部分（約 5 分鐘）':'Practise one part (about 5 minutes)'}</h3><p class="mute" style="font-size:14px;margin:2px 0 8px">${ZH?'同一個考官，淨係練 Topic，或者一個 Conversation 題目。唔計入完整模擬試。':"The same examiner, just the Topic or one Conversation subject. It doesn't use one of your full mock exams."}</p><div class="row" data-stay><button class="sec" id="pt1" type="button">📝 ${ZH?'練 Topic':'Practise the Topic'}</button><button class="sec" id="pt2" type="button">💬 ${ZH?'練一個 Conversation 題目':'Practise one Conversation subject'}</button></div></div>`;
    const run=pm=>()=>{const g1=$('#go');if(!g1||g1.disabled)return;PART=pm;g1.onclick()};const b1=$('#pt1'),b2=$('#pt2');if(b1)b1.onclick=run('topic');if(b2)b2.onclick=run('conv')}});
 }
