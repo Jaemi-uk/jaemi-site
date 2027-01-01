@@ -703,7 +703,18 @@ function srHelp(code){const d=DEV();
    A kind note instead, allowing for the microphone mishearing, and the learner simply answers again. */
 const DARK=/\b(die|dying|dead|kill (my ?self|me)|suicide|end (my|it all)|hurt (my ?self)|self[- ]harm)\b/i;
 function darkNote(out){if(!out)return;const res=out.parentElement&&out.parentElement.querySelector('#res');const h=`<div class="fb">${ZH?'我哋聽到嘅說話好似唔係你想練習嘅答案（亦可能係咪聽錯）。如果你最近唔開心，可以搵人傾吓：Samaritans 116 123（免費、24 小時）。準備好就撳 🎤，用返上面其中一個答案再答。':'What we heard doesn\'t sound like an answer you meant to practise (the microphone may also have misheard). If you\'re going through a hard time, you can talk to someone at Samaritans on 116 123 (free, any time). When you\'re ready, press 🎤 and answer again, using one of the answers above.'}</div>`;if(res)res.innerHTML=h;else out.insertAdjacentHTML('beforeend',h)}
-function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window.__lastHeard=t;if(DARK.test(String(t||''))){darkNote(out);return}return done(t,...a)};btn.onclick=()=>listen(btn,out,d2,label);
+/* Lab-only route 2 (1 Jan 19:29, Jaemi's iPhone stays quiet after speaking): ?autoreset=1 on iPhone. When a spoken answer has been heard,
+   the place is saved and the page reloads at once; the reloaded page shows the same question and gives it the same words, so the
+   feedback is the same, and every sound after it plays in a fresh page. Lessons only (never the mock). */
+const AUTORESET=!PAGE_LANG&&/[?&]autoreset=1/.test(location.search);
+/* Lab page: a small label says which test version is running, so testers never have to read the address. */
+setTimeout(()=>{if(!PAGE_LANG){const v=AUTORESET?(ZH?'測試版：每次答完自動重設聲音':'Test version: sound reset after each answer'):AUDIOFIX?(ZH?'測試版：聲音模式修正 A':'Test version: sound mode fix A'):(ZH?'測試版：正常':'Test version: normal');const d=document.createElement('div');d.id='testver';d.textContent=v;d.style.cssText='position:fixed;top:0;left:0;z-index:99;font:11px/1.4 system-ui;background:#fff8d6;color:#5a4a00;padding:1px 6px;border-bottom-right-radius:6px;pointer-events:none';document.body.appendChild(d)}},0);let RP=null;try{RP=JSON.parse(sessionStorage.jb1_rp||'null');delete sessionStorage.jb1_rp}catch(e){}
+function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window.__lastHeard=t;if(DARK.test(String(t||''))){darkNote(out);return}return done(t,...a)};
+ const at=AUTORESET&&practiceIOS&&window.__lessonPos?window.__lessonPos():null,pos=at&&location.hash+'|'+at+'|'+(btn.id||'');
+ const d3=(t,...a)=>{if(!pos)return d2(t,...a);alog('answer heard: reload');try{window.__lessonSave&&window.__lessonSave()}catch(e){}try{saveP()}catch(e){}
+  try{sessionStorage.jb1_rp=JSON.stringify({pos,t,a,at:Date.now()});sessionStorage.jb1_ar='1'}catch(e){return d2(t,...a)}location.reload()};
+ btn.onclick=()=>listen(btn,out,d3,label);
+ if(pos&&RP&&RP.pos===pos&&Date.now()-RP.at<60000){const x=RP;RP=null;alog('answer back after reload');setTimeout(()=>d2(x.t,...(x.a||[])),0)}
 }
 /* During a mock a learner sees no words, neither the examiner's nor their own (Jaemi 23:41, 29 Dec): what was heard is in the report. Reviewers still see it. */
 const HIDE_HEARD=()=>document.body.classList.contains('mocking')&&!REVIEWER;
@@ -1001,14 +1012,14 @@ function micPage(){
 function lesson(L){
  /* Phones: sound + mic check once before the first lesson (coordinator 1 Jan 01:36). */
  noteUsage(L.id);L=ukView(L);
- const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
+ const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS&&!(()=>{try{const a=sessionStorage.jb1_ar;delete sessionStorage.jb1_ar;return a}catch(e){return 0}})();quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
   <div class="steps" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div><p class="stepcap">${stepCap(stage)}</p><div class="howrow"><button class="sec lback" type="button" ${atStart()?'disabled':''}>‹ 上一題</button><button class="sec lset" type="button">⚙️ 麥克風同設定</button><button class="sec howsay" type="button">🙋 點用英文講？</button>${helpItem()?`<button class="sec helpme" type="button">🆘 ${ZH?'幫我答呢題':'Help me answer this'}</button>`:''}${(window.POOL||{})[L.id]?`<button class="sec qbank" type="button">📋 ${ZH?'全部考試問題':'All exam questions'}</button>`:''}</div>`;
  /* "How do I say this in English?" helper (Jaemi 21 Dec): signed-in learners, server-capped (Jaemi Pay /lesson/help, Haiku, cached).
     On any limit or error it falls back to this lesson's own patterns. */
- window.__micHelp=()=>settingsSheet();window.__lessonSave=()=>{if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP()}};
+ window.__micHelp=()=>settingsSheet();window.__lessonPos=()=>location.hash==='#'+L.id&&stage<=3&&!queue?stage+':'+idx:null;window.__lessonSave=()=>{if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP()}};
  const atStart=()=>queue?true:(stage===1&&idx===0&&(!L.teach||!taught));
  function back(){if(atStart())return;if(stage===1&&idx===0){taught=false;skipTeach=false;show();return}if(idx>0)idx--;else{stage--;idx=items[stage].length-1}autoMic=false;show()}
  /* "Help me answer this" (Jamie 14:11): one tap, sends the current question and the learner's last attempt; keeps their facts.

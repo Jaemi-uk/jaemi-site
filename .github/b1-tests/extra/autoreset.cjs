@@ -1,0 +1,21 @@
+// Route 2 (lab only, ?autoreset=1, iPhone): each spoken answer in a lesson reloads the page and the same question shows the same
+// feedback; then "next" and a second answer work the same. Off by default, never desktop, never the public pages, never the mock.
+const {chromium}=require('playwright');const PORT=process.env.PORT||8811;(async()=>{const b=await chromium.launch();let f=0;const R=(ok,...a)=>{if(!ok)f++;console.log(ok?'ok':'FAIL',...a)};
+const cases=[];for(const lang of ['en','zh']){cases.push({lang,url:`/lab/b1-speak/?dev=ios&lang=${lang}&autoreset=1#l1`,want:true,n:'lab iPhone ?autoreset=1'});cases.push({lang,url:`/lab/b1-speak/?dev=ios&fresh=1&lang=${lang}#l1`,want:false,n:'lab iPhone, flag off'});cases.push({lang,url:`/lab/b1-speak/?fresh=1&lang=${lang}&autoreset=1#l1`,want:false,n:'lab desktop ?autoreset=1'})}
+cases.push({lang:'en',url:'/education/uk-b1-speaking/?dev=ios&fresh=1&autoreset=1#l1',want:false,n:'public EN iPhone ?autoreset=1'},{lang:'zh',url:'/education/zh/uk-b1-speaking/?dev=ios&fresh=1&autoreset=1#l1',want:false,n:'public zh iPhone ?autoreset=1'});
+for(const C of cases){const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));let loads=0;p.on('load',()=>loads++);
+ await p.goto(`http://localhost:${PORT}${C.url}`);await p.waitForTimeout(2500);
+ const vis=s=>p.evaluate(s=>!![...document.querySelectorAll(s)].find(x=>x.offsetParent),s);if(await vis('#go')){await p.click('#go');await p.waitForTimeout(1200)}
+ for(let i=0;i<6&&!(await vis('#mic'));i++){const n=await p.$('#nx');if(n&&await n.isVisible())await n.click();await p.waitForTimeout(800)}
+ const mark=()=>p.evaluate(()=>(document.querySelector('.card .mute')||{}).textContent||'');const res=()=>p.evaluate(()=>((document.querySelector('#res')||{}).innerText||'').trim());
+ const m0=await mark(),l0=loads;await p.evaluate(()=>window.__SAY.push('banana telephone'));await p.locator('#mic:visible').first().click();await p.waitForTimeout(4000);
+ const r1=await res(),m1=await mark(),welcome=await p.evaluate(()=>/歡迎返嚟|Welcome back/.test(document.body.innerText));
+ R((loads>l0)===C.want,C.lang,C.n,C.want?'answer 1: page reloads':'answer 1: no reload');
+ R(m1===m0&&r1.length>10,C.lang,C.n,'answer 1: same question, feedback shown',m1+' | '+r1.slice(0,60));
+ if(C.want)R(!welcome,C.lang,C.n,'no welcome-back line');
+ const t=(r1.match(/(?:Try|可以咁答)[:：]\s*(.+?)\s*🔊/)||[])[1];const l1=loads;if(t){await p.evaluate(t=>window.__SAY.push(t),t);await p.locator('#again:visible').first().click();await p.waitForTimeout(4000)}
+ const nx=p.locator('#nx:visible').first();R(!!t&&(await nx.count())>0&&((loads>l1)===C.want),C.lang,C.n,'answer 2 (good): Next offered'+(C.want?', reloaded again':''));
+ if(await nx.count()){await nx.click();await p.waitForTimeout(1500)}const m2=await mark();R(/2\//.test(m2),C.lang,C.n,'Next goes to question 2',m2);
+ if(C.want){const tv=await p.evaluate(()=>(document.getElementById('testver')||{}).textContent||'');R(/reset|重設/.test(tv),C.lang,C.n,'test version label',tv)}
+ R(!errs.length,C.lang,C.n,'no page errors',errs.join(';').slice(0,120));await c.close()}
+console.log(f?'FAILS '+f:'ALL OK');await b.close()})();
