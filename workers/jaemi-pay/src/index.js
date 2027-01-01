@@ -137,10 +137,10 @@ async function route(req, env, url, ctx) {
   // B1 paused (Jaemi 1 Jan 01:14, var B1_PAUSE "1"): genuine learners can't start or continue a B1 mock and get the update
   // message; a running mock is recorded as our service failing, so the attempt is given back. Owner, testers, reviewers
   // carry on. Lessons, the paid lessons file, places, sign-in and progress are not touched.
-  if (env.B1_PAUSE === "1" && (((p === "/v1/mock/start" || p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") || (p === "/v1/mock/status" && m === "GET"))) {
+  if (env.B1_PAUSE === "1" && ((B1_PAUSE_POST.includes(p) && m === "POST") || (p === "/v1/mock/status" && m === "GET"))) {
     const c = m === "GET" ? url.searchParams.get("course") || "b1" : String((await req.clone().json().catch(() => ({}))).course || "b1");
     if (c === "b1" && !(await testPerson(env, user))) {
-      const mk = p.startsWith("/v1/examiner/") ? mockKey(req) : null;
+      const mk = p.startsWith("/v1/examiner/") || p === "/v1/mock/tts" || p === "/v1/mock/simli-session" ? mockKey(req) : null;
       if (mk) { // recorded like any failure of ours: given back at cancel, or at the next start/status once B1 reopens
         await ledger(env).take({ key: "mfx:" + mk, limit: 1e9, ttl_s: 86400 }).catch(() => {});
         await ledger(env).noteMockFail({ mk, uid: user.uid, passKey: "pass:" + user.uid + ":" + sha256hex(req.headers.get("x-jaemi-mock-pass") || "") }).catch(() => {});
@@ -591,6 +591,9 @@ export async function hubspotSync(env) {
 }
 
 // Owner (all courses), tester-link and reviewer accounts: not genuine learners (no date limit, unlike isTestAccount).
+// While B1 is held (B1_PAUSE): the mock calls, and (Jamie 1 Jan 07:24, old open tabs) lesson marking, lesson help and the
+// examiner voice. The lesson files, recorded lessons, sign-in, places, feedback and cancel stay open.
+const B1_PAUSE_POST = ["/v1/mock/start", "/v1/examiner/turn", "/v1/examiner/report", "/v1/lesson/check", "/v1/lesson/help", "/v1/mock/tts", "/v1/mock/simli-session"];
 async function testPerson(env, user) {
   if (user._person !== undefined) return user._person;
   const L = ledger(env);
