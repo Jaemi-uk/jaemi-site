@@ -140,6 +140,78 @@ if (box && !document.getElementById("totop")) {
   const upd = () => { tb.classList.toggle("on", scrollY > 300); const ck = document.querySelector(".ck-bar"); tb.style.bottom = ck ? (innerHeight - ck.getBoundingClientRect().top + 12) + "px" : "" };
   addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); addEventListener("click", () => setTimeout(upd, 50)); setTimeout(upd, 800); upd();
 }
+/* Education phone header + one ☰ menu on guide, hub, home and readable lesson pages (Jaemi 1 Jan 2027).
+   Phones: cat logo left; round account picture (or round sign-in icon) + ☰ right. Everything else lives in ☰,
+   in the same order as the course menu: language, this course, account, courses, hub, homes. */
+(function eduNav() {
+  const hd = document.querySelector("header#top.top"), tools = hd && hd.querySelector(".tools");
+  if (!hd || !tools || document.querySelector("header.jx-top") || !/^\/education\//.test(location.pathname) || hd.querySelector(".ac-mbtn")) return;
+  const si = tools.querySelector("a.si"), jn = tools.querySelector("a.tb.p"), lg = tools.querySelector("#lg"), P = ZH ? "/education/zh/" : "/education/", M = ZH ? "/member/zh/" : "/member/";
+  const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EEF3FA' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E";
+  const st = document.createElement("style");
+  st.textContent = `.ac-mbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid #25324A;background:#121A28;color:#EEF3FA;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
+.ac-gi,.ac-lb{display:none}
+#jx-elang{position:fixed;z-index:96;min-width:190px;background:#fff;color:#0B1A4A;border:1px solid #DCE3F2;border-radius:14px;box-shadow:0 12px 40px rgba(10,18,48,.25);padding:6px;font:15px Inter,system-ui,sans-serif}#jx-elang[hidden]{display:none}
+#jx-elang .mi{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600}#jx-elang .mi.cur{background:#E8F8F4;font-weight:800}#jx-elang a.mi:hover,#jx-elang a.mi:focus-visible{background:#F1F5FD;outline:none}
+#jx-emenu{position:fixed;right:max(8px,calc((100vw - 1100px)/2 + 8px));width:min(340px,calc(100vw - 16px));overflow:auto;background:#fff;color:#0B1A4A;border:1px solid #DCE3F2;border-radius:16px;box-shadow:0 12px 40px rgba(10,18,48,.25);z-index:95;padding:6px;font:15px Inter,system-ui,sans-serif}
+#jx-emenu[hidden],#jx-escrim[hidden]{display:none}#jx-escrim{position:fixed;inset:0;background:rgba(10,18,48,.25);z-index:94}
+#jx-emenu .mh{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5E6A8C;padding:10px 10px 4px}
+#jx-emenu .mi{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:44px;padding:10px;border:0;border-radius:10px;background:none;color:inherit;font:600 15px Inter,system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+#jx-emenu .mi:hover,#jx-emenu .mi:focus-visible{background:#F1F5FD;outline:none}#jx-emenu .mi.cur{background:#E8F8F4;font-weight:800}
+#jx-emenu .mlang{display:flex;gap:6px;padding:2px 4px 6px}#jx-emenu .mlang .mi{flex:1;justify-content:center;border:1.5px solid #DCE3F2;font-weight:700}#jx-emenu .mlang .mi.cur{border-color:#0B8F79}
+@media(max-width:640px){header#top.top .beta,header#top.top .back,header#top.top .gnav,header#top.top #lg,header#top.top .tools a[data-acct=guest].tb,header#top.top .wm{display:none!important}
+header#top.top .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+html:not([data-auth=in]):not([data-auth=pending]) header#top.top .ac-gi{display:inline-flex;order:1;width:44px;height:44px;border-radius:50%;border:1px solid #25324A;background:#121A28 url("${icon}") center/22px no-repeat}
+header#top.top .ac-lb{display:inline-flex;order:0;align-items:center;gap:4px;height:44px;min-width:44px;padding:0 11px;border-radius:999px;border:1px solid #25324A;background:#121A28;color:#EEF3FA;font:800 14px Inter,system-ui,sans-serif;cursor:pointer}
+header#top.top #acct{order:1}header#top.top .ac-mbtn{order:2;width:44px;height:44px;padding:0;border-radius:50%;font-size:19px}header#top.top .ac-mbtn .t{display:none}
+header#top.top #acct .ac-nm{display:none}header#top.top #acct .ac-btn{position:relative;width:44px;height:44px;padding:0;gap:0;justify-content:center;border-radius:50%}
+header#top.top #acct .ac-av{width:36px;height:36px;font-size:16px}header#top.top #acct .ac-dot{position:absolute;right:0;top:0}}`;
+  document.head.appendChild(st);
+  const gi = document.createElement("a"); gi.className = "ac-gi"; gi.href = si ? si.href : memberURL("#login"); gi.setAttribute("aria-label", T("登入", "Log in"));
+  const b = document.createElement("button"); b.type = "button"; b.className = "ac-mbtn"; b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "jx-emenu"); b.setAttribute("aria-label", T("選單", "Menu"));
+  b.innerHTML = '<span aria-hidden="true">☰</span><span class="t">' + T("選單", "Menu") + "</span>";
+  if (lg) {
+    const lb = document.createElement("button"); lb.type = "button"; lb.className = "ac-lb"; lb.setAttribute("aria-haspopup", "true"); lb.setAttribute("aria-expanded", "false"); lb.setAttribute("aria-controls", "jx-elang");
+    lb.setAttribute("aria-label", T("語言：繁體·香港", "Language: English")); lb.innerHTML = '<span aria-hidden="true">🌐</span><span>' + (ZH ? "繁" : "EN") + "</span>";
+    tools.insertBefore(lb, tools.firstChild);
+    const lp = document.createElement("div"); lp.id = "jx-elang"; lp.setAttribute("role", "menu"); lp.hidden = true;
+    lp.innerHTML = `<span class="mi cur" role="menuitem" aria-current="true">${ZH ? "繁體·香港" : "English"}</span><a class="mi" role="menuitem" href="${esc(lg.href)}" hreflang="${esc(lg.getAttribute("hreflang") || "")}">${ZH ? "English" : "繁體·香港"}</a>`;
+    document.body.appendChild(lp);
+    const lc = () => { lp.hidden = true; lb.setAttribute("aria-expanded", "false") };
+    lb.onclick = (e) => { e.stopPropagation(); if (!lp.hidden) return lc(); const r = lb.getBoundingClientRect(); lp.style.top = Math.round(r.bottom + 6) + "px"; lp.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px"; lp.hidden = false; lb.setAttribute("aria-expanded", "true"); const a = lp.querySelector("a"); if (a) a.focus({ preventScroll: true }) };
+    document.addEventListener("click", (e) => { if (!lp.hidden && !lp.contains(e.target) && !lb.contains(e.target)) lc() });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lp.hidden) { lc(); lb.focus() } });
+  }
+  /* Switching language keeps the reader at the same place on the same page. */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[hreflang]'); if (!a || !(a.id === "lg" || a.closest("#jx-elang"))) return;
+    try { sessionStorage.setItem("jx_lpos", JSON.stringify({ to: new URL(a.href, location.href).pathname, f: scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) })) } catch (x) {}
+  }, true);
+  try { const q = JSON.parse(sessionStorage.getItem("jx_lpos") || "null"); if (q && q.to === location.pathname) { sessionStorage.removeItem("jx_lpos"); if (q.f > 0) { const go = () => setTimeout(() => scrollTo(0, q.f * (document.documentElement.scrollHeight - innerHeight)), 60); document.readyState === "complete" ? go() : addEventListener("load", go) } } } catch (x) {}
+  tools.appendChild(gi); tools.insertBefore(b, tools.querySelector("a[data-acct=guest]") || tools.querySelector("#acct") || null);
+  const m = document.createElement("div"); m.id = "jx-emenu"; m.setAttribute("role", "menu"); m.hidden = true;
+  const sc = document.createElement("div"); sc.id = "jx-escrim"; sc.hidden = true; document.body.appendChild(sc); document.body.appendChild(m);
+  const here = location.pathname, it = (h, t, cur) => `<a class="mi${cur ? " cur" : ""}" href="${esc(h)}"${cur ? ' aria-current="page"' : ""}>${t}</a>`;
+  const course = [["life-in-the-uk", T("Life in the UK 入籍試", "Life in the UK test")], ["uk-b1-speaking", T("英國 B1 英語口試", "UK B1 English speaking test")]];
+  const build = () => {
+    const au = root.dataset.auth, c = course.find((x) => here.indexOf(P + x[0] + "/") === 0);
+    let h = "";
+    if (c) h += `<div class="mh">${T("呢個課程", "This course")}</div>` + it(P + c[0] + "/", "🏠 " + T("課程表", "Course plan")) + it(P + c[0] + "/lessons/", "📚 " + T("全部課堂", "All lessons"), here === P + c[0] + "/lessons/");
+    h += `<div class="mh">${T("帳戶", "Your account")}</div>` + (au === "in" || au === "pending"
+      ? it(M + "courses/", "📚 " + T("我嘅課程同進度", "My courses and progress")) + it(M, "👤 " + T("我嘅帳戶", "My account")) + `<button class="mi" type="button" data-out="1">↩ ${T("登出", "Log out")}</button>`
+      : it(si ? si.href : memberURL("#login"), "🔑 " + T("登入", "Log in")) + it(jn ? jn.href : memberURL(""), "✨ " + T("免費加入", "Join free")));
+    h += `<div class="mh">${T("Jaemi Education 課程", "Jaemi Education courses")}</div>` + course.map((x) => it(P + x[0] + "/", "📘 " + x[1], here === P + x[0] + "/")).join("");
+    h += it(P + "topics/", "🧭 " + T("知識庫", "Knowledge hub"), here === P + "topics/") + it(P + "topics/school-and-family/grammar-school-finder/", "🏫 " + T("英國文法學校助手", "UK Grammar School Helper")) +
+      it(P, "🎓 " + T("Jaemi Education 主頁", "Jaemi Education home"), here === P) + it("/", "🪐 " + T("Jaemi Space 主頁", "Jaemi Space home"));
+    m.innerHTML = h;
+    const o = m.querySelector("[data-out]"); if (o) o.onclick = () => { const x = document.querySelector("#acct .ac-out"); close(); if (x) x.click() };
+  };
+  const close = () => { m.hidden = true; sc.hidden = true; b.setAttribute("aria-expanded", "false") };
+  const open = () => { build(); const hb = Math.round(hd.getBoundingClientRect().bottom); m.style.top = Math.max(8, hb + 6) + "px"; m.style.maxHeight = "calc(100vh - " + (Math.max(8, hb) + 16) + "px)"; m.hidden = false; sc.hidden = false; b.setAttribute("aria-expanded", "true"); const f = m.querySelector(".mi[href]"); if (f) f.focus({ preventScroll: true }) };
+  b.onclick = (e) => { e.stopPropagation(); m.hidden ? open() : close() };
+  sc.onclick = close; m.addEventListener("click", (e) => { if (e.target.closest("a")) close() });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !m.hidden) { close(); b.focus() } });
+})();
 const GA = C.ga || "", CK = "jrg-consent"; // same key as Robot Guide: one choice covers all of jaemispace.com
 const gaLoad = () => {
   if (!GA || window.__ga) return; window.__ga = 1;
