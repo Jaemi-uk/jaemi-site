@@ -15,7 +15,7 @@ let bad=0;const res=[];const ok=(n,c,x='')=>{if(!c)bad++;res.push((c?'ok  ':'FAI
 (async()=>{const b=await pw[ENGINE].launch();const ctx=await b.newContext(dev);const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
 await pg.addInitScript(here('sr-fake.js'));
 await pg.addInitScript(l=>{if(!sessionStorage.x){localStorage.clear();sessionStorage.x=1;localStorage.setItem('jb1_lang',JSON.stringify(l))}localStorage.setItem('jb1_tour',JSON.stringify(1));localStorage.setItem('jb1_devok',JSON.stringify(1));window.__SAID=[]},LANG);
-await pg.route(/\/lab\/b1-speak\/(index\.html)?(\?.*)?$/,async r=>{const rs=await r.fetch();let h=await rs.text();h=h.replace('function say(t,who,cb){',"function say(t,who,cb){{let rec=null;try{rec=!!audioPieces(String(t).replace(/[{}]/g,''),who||'f')}catch(e){}window.__SAID.push({t:String(t),rec});cb&&setTimeout(cb,0);return}");r.fulfill({response:rs,body:h})});
+await pg.route(/\/(lab\/b1-speak|education\/(zh\/)?uk-b1-speaking)\/(index\.html)?(\?.*)?$/,async r=>{const rs=await r.fetch();let h=await rs.text();h=h.replace('function say(t,who,cb){',"function say(t,who,cb){{let rec=null;try{rec=!!audioPieces(String(t).replace(/[{}]/g,''),who||'f')}catch(e){}window.__SAID.push({t:String(t),rec});cb&&setTimeout(cb,0);return}");r.fulfill({response:rs,body:h})});
 await pg.route('**/assets/jaemi-pay.js*',r=>r.fulfill({body:PAY,contentType:'text/javascript'}));
 if(PAID)await pg.route('**/__paid/lessons.json',r=>r.fulfill({path:PAID,contentType:'application/json'}));
 await pg.route('**/www.gstatic.com/**',r=>r.abort());await pg.route('**/www.googletagmanager.com/**',r=>r.abort());
