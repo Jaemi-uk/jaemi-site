@@ -678,7 +678,7 @@ let AUTORESET=PAGE_LANG?!/[?&]autoreset=0/.test(location.search):/[?&]autoreset=
 /* Lab page: a small label says which test version is running, so testers never have to read the address. */
 setTimeout(()=>{if(!PAGE_LANG){const v=AUTORESET?(ZH?'測試版：每次答完自動重設聲音':'Test version: sound reset after each answer'):AUDIOFIX?(ZH?'測試版：聲音模式修正 A':'Test version: sound mode fix A'):(ZH?'測試版：正常':'Test version: normal');const d=document.createElement('div');d.id='testver';d.textContent=v;d.style.cssText='position:fixed;top:0;left:0;z-index:99;font:11px/1.4 system-ui;background:#fff8d6;color:#5a4a00;padding:1px 6px;border-bottom-right-radius:6px;pointer-events:none';document.body.appendChild(d)}},0);let RP=null;try{RP=JSON.parse(sessionStorage.jb1_rp||'null');delete sessionStorage.jb1_rp}catch(e){}if(RP&&!(Date.now()-RP.at<60000))RP=null;
 /* The one record carries everything the reload needs (Jamie 21:02): place + progress, tries, chosen answer, builder taps. */
-if(RP&&RP.tries)for(const k in RP.tries)tries[k]=Math.max(tries[k]||0,+RP.tries[k]||0);let CHIPLOG=[];
+if(RP&&RP.tries)for(const k in RP.tries)tries[k]=Math.max(tries[k]||0,+RP.tries[k]||0);let CHIPLOG=[],CHIPKEY='';
 function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window.__lastHeard=t;if(DARK.test(String(t||''))){darkNote(out);return}return done(t,...a)};
  const at=practiceIOS&&window.__lessonPos?window.__lessonPos():null,pos=at&&location.hash+'|'+at+'|'+(btn.id||'');
  const d3=(t,...a)=>{if(!pos||!AUTORESET)return d2(t,...a);alog('answer heard: reload');try{window.__lessonSave&&window.__lessonSave()}catch(e){}try{saveP()}catch(e){}
@@ -1058,11 +1058,11 @@ function lesson(L){
  const chList=(list,sel)=>`<p class="chhint">👆 ${ZH?'撳個框，聽下點講':'Tap a box to hear it'}</p><div class="chs">${list.map((c,i)=>`<div class="ch${i===sel?' on':''}" data-ch="${i}" role="button" tabindex="0" aria-pressed="${i===sel}">${c.honest?`<span class="lv lvh">${ZH?'唔啱你？咁答':"Doesn't fit you?"}</span>`:c.lv?`<span class="lv lv${c.lv}">${LVN[c.lv]}</span>`:''}<span class="che">${esc(c.en)}</span>${ZH&&c.zh?`<span class="chz">${esc(c.zh)}</span>`:''}<span class="chp" data-play="${i}" aria-hidden="true">🔊</span></div>`).join('')}</div>`;
  const bankHtml=gs=>`<div class="bank">${gs.map((g,gi)=>`<div class="bg"><div class="mute">${esc((ZH?g.zh:g.en)||'')}<span class="en" style="font-size:15px">${esc(g.t)}</span></div><div class="chips">${g.w.map((x,i)=>`<button class="chip" data-g="${gi}" data-i="${i}">${esc(x[0])}${ZH?`<small>${esc(x[1])}</small>`:''}</button>`).join('')}</div></div>`).join('')}</div>`;
  /* wire a choice list + word bank; onPick(text) gets the learner's chosen sentence */
- function wirePick(list,gs,w,onPick,build){const st=build?{...build.def}:null;CHIPLOG=[];
-  app.querySelectorAll('[data-ch]').forEach(el=>{const pick=()=>{app.querySelectorAll('[data-ch]').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-pressed',x===el)});const m=$('#mine');if(m)m.classList.add('hide');CHIPLOG=[];onPick(list[+el.dataset.ch].en)};el.onclick=()=>{pick();app.querySelectorAll('[data-ch]').forEach(x=>x.classList.remove('playing'));el.classList.add('playing');say(list[+el.dataset.ch].en,w,()=>el.classList.remove('playing'))};el.onkeydown=e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+ function wirePick(list,gs,w,onPick,build,ck){const st=build?{...build.def}:null;/* Retry redraws the same question: keep its builder taps (Jamie 1 Jan 22:04) */const prev=ck&&ck===CHIPKEY?CHIPLOG:[];CHIPKEY=ck||'';CHIPLOG=[];
+  app.querySelectorAll('[data-ch]').forEach(el=>{const pick=()=>{app.querySelectorAll('[data-ch]').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-pressed',x===el)});const m=$('#mine');if(m)m.classList.add('hide');CHIPLOG.length=0;onPick(list[+el.dataset.ch].en)};el.onclick=()=>{pick();app.querySelectorAll('[data-ch]').forEach(x=>x.classList.remove('playing'));el.classList.add('playing');say(list[+el.dataset.ch].en,w,()=>el.classList.remove('playing'))};el.onkeydown=e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
     app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const g=gs[+b.dataset.g],x=g.w[+b.dataset.i];let t;CHIPLOG.push([b.dataset.g,b.dataset.i]);
    if(st){const key=g.to||g.k;st[key]=(g.pre||'')+x[0];t=build.t.replace(/\{(\w+)\}/g,(m,k)=>st[k]||'');app.querySelectorAll('.chip').forEach(c=>{const h=gs[+c.dataset.g];if((h.to||h.k)===key)c.classList.toggle('on',c===b)})}
-   else{t=g.t.replace('___',x[0]);app.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))}app.querySelectorAll('[data-ch]').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});const m=$('#mine');m.classList.remove('hide');m.innerHTML=`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(t)}</b>`;onPick(t)})}
+   else{t=g.t.replace('___',x[0]);app.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))}app.querySelectorAll('[data-ch]').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});const m=$('#mine');m.classList.remove('hide');m.innerHTML=`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(t)}</b>`;onPick(t)});prev.forEach(([g,i])=>{const c=app.querySelector(`.chip[data-g="${g}"][data-i="${i}"]`);if(c&&c.onclick)c.onclick()})}
  function qa(){stopPractice();const it=L.qa[idx],w=exWho(it.who),k='q'+idx;if(L.teach&&idx===0&&!taught&&!queue&&!skipTeach){teach();return}
   if(!it.choices){qaOld();return}
   let target=picked[k]||it.choices[0].en;const sel=it.choices.findIndex(c=>c.en===target),own=sel<0;
@@ -1074,7 +1074,7 @@ function lesson(L){
   <section class="sbox sgo"><h3 class="sh">③ ${ZH?'開口答考官':'Answer the examiner'}</h3><p class="zh">${ZH?'撳 🎤：講你揀咗嗰句練習，或者用你自己嘅說話答。短答都得'+(shortEx(it)?'，例如 <b>'+esc(shortEx(it))+'</b>':'')+'，我會教你講成完整句子。':'Press 🎤: say the sentence you picked, or answer in your own words. A short answer'+(shortEx(it)?' like <b>'+esc(shortEx(it))+'</b>':'')+' is fine too; I\'ll show you the full sentence.'}</p>
   <div class="row"><button class="sec" id="play">🔊 再聽考官問</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></section></div>`;
-  $('#play').onclick=()=>say(it.q,w);$('#quickListen').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t},it.build);
+  $('#play').onclick=()=>say(it.q,w);$('#quickListen').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t},it.build,L.id+'|'+k);
   if(autoMic&&!quiet&&!REVIEWER){autoMic=false;Promise.resolve().then(goMic)}else armPractice(it.q,w);
   if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
   micBind($('#mic'),$('#out'),(t,alts,conf)=>{
@@ -1168,7 +1168,7 @@ function lesson(L){
   <section class="sbox sgo"><h3 class="sh">🎤 ${ZH?'開口答考官':'Answer the examiner'}</h3><div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?`<button id="reveal">${ZH?'睇詳細答案例子':'See a detailed example'}</button>`:'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></section></div>`;
   $('#play').onclick=()=>say(it.q,w);$('#quickListen').onclick=()=>say(it.q,w);bindSkip();
-  if(it.samples){wirePick(it.samples,it.slots||[it.words],w,()=>{},it.build)}
+  if(it.samples){wirePick(it.samples,it.slots||[it.words],w,()=>{},it.build,L.id+'|'+k)}
   const model=`<div class="fb"><span class="mute">${ZH?'詳細答案例子：':'A more detailed example:'}</span><br><b>${esc(it.model)}</b>${ZH&&it.modelzh?`<br><span class="zh">${esc(it.modelzh)}</span>`:''} <button class="sec" id="pm" style="min-height:36px;margin-top:6px">🔊</button></div>`;
   if(autoMic&&!quiet&&!REVIEWER){autoMic=false;Promise.resolve().then(goMic)}else armPractice(it.q,w);
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);$('#res').innerHTML=model+'<div class="row"><button id="nx">下一題 ▶</button></div>';$('#pm').onclick=()=>say(it.model,other(w));$('#nx').onclick=next};return}
