@@ -170,8 +170,9 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .crumb .cs{display:none}@media (max-width:420px){.crumb .cl{display:none}.crumb .cs{display:inline}}
 .ukrow{margin:8px 0 0}.ukrow .ukx,.ukrow .ukx:hover{background:none;border:0;box-shadow:none;padding:8px 0;min-height:24px;width:auto;color:var(--mint);text-decoration:underline;font:600 15px var(--body);cursor:pointer}
-.askturn .turn{display:inline-block;background:#0f766e;color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;margin-bottom:10px;font-size:17px}.askturn .askq{font-size:24px;font-weight:700;margin:6px 0 4px}
+.turnline{font-weight:700;color:#0f766e;margin-bottom:8px;font-size:17px}
 .devcheck{text-align:left}.devcheck h2{margin:6px 0 10px}.devcheck button.big{font-size:20px;padding:16px 22px;min-height:60px}
+#alog:empty{display:none}
 </style>
 <link rel="stylesheet" href="/assets/course-shell.css?v=68b6fd15">
 <script src="/assets/course-shell.js?v=68b6fd15" defer></script>
@@ -201,7 +202,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 </main>
 <nav id="dock" class="off" aria-label="Actions"><div class="in"></div></nav>
 <script src="/lab/b1-speak/lessons.js?v=0da0d8c2"></script>
-<script src="/lab/b1-speak/judge.js?v=a03160eb"></script>
+<script src="/lab/b1-speak/judge.js?v=a0ef6c4f"></script>
 <script src="/lab/b1-speak/pool.js?v=ddfb8e1d"></script>
 <script src="/lab/b1-speak/examiner-art.js?v=da3e895b"></script>
 <script src="/lab/b1-speak/audio.js?v=2c021fd6"></script>
@@ -302,6 +303,13 @@ function meaning(q,said,refs){const s=S(said),n=norm(said).length,ql=String(q).t
 const JRANK={ok:4,unsure:3,part:2,clarify:1,contra:1,off:0};
 // the lesson's own example answers (a rescue lesson's examples are clarification requests)
 const jEx=it=>[it.ans,it.model,...(it.choices||[]).map(c=>c.en),...(it.samples||[]).map(c=>c.en)].filter(Boolean);
+/* One small, friendly grammar touch-up for an answer that already answers the question (coordinator 1 Jan: "see doctor" should pass
+   with one tip, "see the doctor"). Returns the tidied sentence and the one change, or null. Never changes the learner's facts. */
+const TOUCH=[[/\b(I|we|they|you)\s+going\b/i,(m,a)=>({I:"I'm",i:"I'm",we:"we're",We:"We're",they:"they're",They:"They're",you:"you're",You:"You're"}[a]||a)+' going'],
+ [/\b(going)\s+(see|visit|meet|go|play|watch|have|stay|cook|eat|take|do|buy|travel)\b/i,'$1 to $2'],
+ [/\b(see|visit|to|at|in)\s+(doctor|dentist|park|cinema|gym|library|beach|supermarket|shops|seaside|theatre|museum|zoo)\b/i,'$1 the $2']];
+function touchUp(t){let x=String(t||'').trim(),chg=null;for(const [re,rep] of TOUCH){if(re.test(x)){const y=x.replace(re,rep);if(y!==x){const m=x.match(re)[0];chg=chg||{from:m,to:(typeof rep==='string'?m.replace(re,rep):m.replace(re,rep))};x=y}}}
+ if(!chg)return null;x=x.charAt(0).toUpperCase()+x.slice(1);if(!/[.!?]$/.test(x))x+='.';return {text:x,from:chg.from,to:chg.to}}
 const jRun=(q,x,o)=>Object.assign(JUDGE.judge(q,x,o),{said:x,rq:q});
 const judgeBest=(q,said,o)=>said.filter(Boolean).map(x=>jRun(q,x,o)).reduce((a,b)=>JRANK[b.v]>JRANK[a.v]?b:a);
 const jAdd=m=>m==='time'?(ZH?'講埋<b>幾耐</b>：<b>for</b> + 時間，或者 <b>since</b> + 開始嘅時間。':'Now say <b>how long</b>: <b>for</b> + a length of time, or <b>since</b> + when it started.'):m==='why'?(ZH?'講埋<b>點解</b>：<b>because …</b>':'Now say <b>why</b>: <b>because …</b>'):m==='when'?(ZH?'講埋<b>幾時</b>：例如 <b>yesterday</b>、<b>last week</b>、<b>in 2020</b>。':'Now say <b>when</b>: for example <b>yesterday</b>, <b>last week</b> or <b>in 2020</b>.'):m==='tense'?(ZH?'問題問緊<b>另一個時間</b>：問「上次／上個週末」就講過去（<b>I cooked…</b>、<b>last weekend</b>）；問「下次／將來」就講將來（<b>I\'m going to…</b>）。':'The question is about <b>a different time</b>: for <b>last</b> weekend, say what you <b>did</b> (<b>I cooked…</b>); for <b>next</b> weekend, say what you\'re <b>going to</b> do.'):m==='where'?(ZH?'講埋<b>去咗邊</b>：<b>I went to …</b>':'Now say <b>where</b>: <b>I went to …</b>'):m==='qty'?(ZH?'講埋<b>幾多</b>：例如 <b>about two hours</b>、<b>not many</b>。':'Now say <b>how much / how many</b>: for example <b>about two hours</b> or <b>not many</b>.'):(ZH?'答埋問題嘅另一部分。':'Answer the other part of the question too.');
@@ -394,10 +402,11 @@ function dedupeSay(t){const parts=String(t||'').trim().split(/(?<=[.?!]["')]*)\s
  return kept.join(' ')||String(t||'')}
 /* One silent mark per examiner turn (Jamie 23 Dec 09:05/12:00). A late mark from an older turn is recorded but never touches the current screen. */
 function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGens||new Set();if(G.has(turn))return;G.add(turn);window.__silentLines=G.size;if(turn===(window.__exTurn||turn))document.dispatchEvent(new CustomEvent('mocksilent',{detail:txt}))}
-/* iPhone (Jaemi 1 Jan 01:37): after the mic, sound came back quieter. iOS keeps a page in call-style audio while a mic or
-   recognition is open, so before any sound the mic and recognition are fully released and the page asks for plain playback. */
-function audioMode(t){try{const A=navigator.audioSession;if(A&&A.type!==t)A.type=t}catch(e){}}
-function beforeSound(){if(practiceIOS&&(curSR||micStream))closeMic();audioMode('playback')}
+/* iPhone (Jaemi 1 Jan 01:37 + 02:33): never switch the page's audio mode (navigator.audioSession): switching it made clips start loud
+   and drop after about two seconds. On iPhone only the recogniser is used (no getUserMedia, no MediaRecorder), and it is fully
+   stopped before any sound plays. The test page keeps a short event log (audio mode, mic, play) for a screenshot. */
+const ALOG=[];function alog(e){if(PAGE_LANG)return;let m='';try{m=navigator.audioSession?navigator.audioSession.type:'-'}catch(x){}ALOG.push((performance.now()/1000).toFixed(1)+'s '+e+' ['+m+']');if(ALOG.length>14)ALOG.shift();const b=document.getElementById('alog');if(b)b.textContent=ALOG.join('\n')}
+function beforeSound(){if(curSR||micStream||MICPEND){alog('mic closed before sound');closeMic()}}
 function playUrls(urls,cb,gen,onFail){beforeSound();let k=0,done=false,tries=0;const bad=()=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
   if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
@@ -527,7 +536,7 @@ function say(t,who,cb){stopPractice();beforeSound();const txt=String(t).replace(
   const en=()=>{if(!live())return;finished=true;practiceActive=false;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
   const fail=e=>{if(!live())return;practiceNotice(e&&e.name==='NotAllowedError'?(ZH?'再撳 🔊 開啟聲音。':'Tap Listen again to enable audio.'):(ZH?'聲音暫時播唔到，請再撳 🔊。':'Audio could not play. Tap Listen to retry.'));en()};
   if(urls&&urls.length){let k=0;const a=practiceAudio;const nx=()=>{if(!live())return;if(k>=urls.length){en();return}a.onended=a.onerror=a.onplaying=null;const clip=++k;try{a.src=urls[k-1];curAudio=a;const current=()=>live()&&clip===k&&curAudio===a;
-    a.onplaying=()=>{if(current()&&!a.paused)st()};a.onended=()=>{if(current()&&a.ended)nx()};a.onerror=e=>{if(current()&&a.error)fail(e)};const p=a.play();if(p&&p.catch)p.catch(e=>{if(current())fail(e)})}catch(e){fail(e)}};nx();return}
+    a.onplaying=()=>{alog('play '+String(a.src).split('/').pop());if(current()&&!a.paused)st()};a.onended=()=>{alog('ended');if(current()&&a.ended)nx()};a.onerror=e=>{if(current()&&a.error)fail(e)};const p=a.play();if(p&&p.catch)p.catch(e=>{if(current())fail(e)})}catch(e){fail(e)}};nx();return}
   try{const u=new SpeechSynthesisUtterance(txt);const v=VO[who];if(v)u.voice=v;u.lang='en-GB';u.onstart=()=>{if(live()){st();ANIM().pulse()}};u.onboundary=()=>{if(live())ANIM().pulse()};u.onend=()=>{if(live()){ANIM().quiet();en()}};u.onerror=fail;speechSynthesis.speak(u)}catch(e){fail(e)}}
 const exName=w=>w==='m'?'Michael ':'Helen ';
 /* A short answer that fits THIS question (Jamie 23 Dec: "Two years" was shown as the example for every question). */
@@ -614,6 +623,12 @@ function settingsSheet(o={}){document.querySelectorAll('.sheet.set').forEach(x=>
  sh.querySelectorAll('#sex button').forEach(b=>b.onclick=()=>{SET.ex=b.dataset.ex;saveSet();sh.querySelectorAll('#sex button').forEach(x=>x.setAttribute('aria-pressed',x===b));say('Hello. Nice to meet you.',SET.ex)});
  sh.querySelectorAll('#slang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===LANG)return;setLang(b.dataset.l)});
  if(!canMic())return;
+ /* iPhone (Jamie 1 Jan 02:40): opening the settings must not open the microphone. A live capture while the examiner sample plays
+    moves iOS audio to play-and-record and the volume drops. On iPhone only the speech test button is kept; the level bar, the
+    microphone list and its hint (which need the capture) are hidden. Android and computers are unchanged. */
+ if(practiceIOS){const sm0=sh.querySelector('#smic'),dv=sh.querySelector('#sdev'),mt=sh.querySelector('.meter'),hp=dv&&dv.previousElementSibling;
+  [dv,mt].forEach(x=>{if(x)x.hidden=true});if(hp&&hp.tagName==='P')hp.hidden=true;const so=sh.querySelector('#sout'),tp=so&&so.nextElementSibling;if(tp&&tp.tagName==='P'&&/揀咗咪|\bmic/i.test(tp.textContent))tp.hidden=true;
+  sm0.onclick=()=>listen(sm0,sh.querySelector('#sout'),t=>{LS('micok',1);sh.querySelector('#sout').innerHTML='我聽到：<b>'+esc(t)+'</b><div class="fb good">✅ 收到你把聲！</div>'},'🎤 再試');return}
  const meter=st=>{cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
   const loop=()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const el=sh.querySelector('#slvl');if(!el||!sh.isConnected)return;el.style.width=Math.min(100,m*1.6)+'%';raf=requestAnimationFrame(loop)};loop()};
  const fill=async()=>{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');const cur=micStream&&micStream.getAudioTracks()[0]&&micStream.getAudioTracks()[0].getSettings().deviceId;
@@ -629,10 +644,12 @@ let curSR=null;
    OPEN_GEN and micCancel (Jamie 1 Jan 01:17): a delayed close or an old attempt can never cancel or submit into a fresh one. */
 let MICGEN=0,OPEN_GEN=0,micCancel=null;
 function releaseMic(st){if(!st)return;if(micStream===st)micStream=null;try{st.getTracks().forEach(t=>t.stop())}catch(e){}}
-function closeMic(){MICGEN++;OPEN_GEN++;const cancel=micCancel;micCancel=null;if(cancel)cancel();else if(curSR){const r=curSR;curSR=null;try{r.abort()}catch(e){}}releaseMic(micStream);window.__srOn=false;audioMode('playback')}
+function closeMic(){MICGEN++;OPEN_GEN++;const cancel=micCancel;micCancel=null;if(cancel)cancel();else if(curSR){const r=curSR;curSR=null;try{r.abort()}catch(e){}}releaseMic(micStream);window.__srOn=false}
 window.__closeMic=closeMic;
 if(typeof document!=='undefined'){addEventListener('pagehide',closeMic);document.addEventListener('visibilitychange',()=>{if(document.hidden)closeMic()})}
-async function openMic(id){const g=MICGEN,og=++OPEN_GEN;releaseMic(micStream);const c={echoCancellation:true,noiseSuppression:true,autoGainControl:true};audioMode('play-and-record');const st=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},...c}:c});if(g!==MICGEN||og!==OPEN_GEN||document.hidden){st.getTracks().forEach(t=>t.stop());throw Object.assign(new Error('stale'),{stale:true})}micStream=st;return st}
+let MICPEND=0;
+async function openMic(id){MICPEND++;try{return await openMic0(id)}finally{MICPEND--}}
+async function openMic0(id){const g=MICGEN,og=++OPEN_GEN;releaseMic(micStream);const c={echoCancellation:true,noiseSuppression:true,autoGainControl:true};const st=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},...c}:c});if(g!==MICGEN||og!==OPEN_GEN||document.hidden){st.getTracks().forEach(t=>t.stop());throw Object.assign(new Error('stale'),{stale:true})}micStream=st;return st}
 /* What went wrong, in plain words, with the fix for THIS device only (coordinator 1 Jan 01:36). Three different cases are never one message:
    the browser blocked the mic or speech, no speech was heard, or recognition itself failed. No codes on screen. */
 const DEV=()=>practiceIOS?'ios':/Android/i.test(navigator.userAgent)?'android':'desk';
@@ -670,8 +687,8 @@ function listen0(btn,out,done,label){
  if(curSR||!btn.isConnected||document.hidden)return;
  stopPractice();try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
  if(practiceIOS){try{practiceAudio.pause();practiceAudio.removeAttribute('src');practiceAudio.load()}catch(e){}}
- const g=++MICGEN,stream=micStream;let r;audioMode('play-and-record');
- try{r=new SR()}catch(e){if(out)out.innerHTML=srHelp('start-failed');releaseMic(stream);audioMode('playback');return}
+ const g=++MICGEN,stream=micStream;let r;
+ try{r=new SR()}catch(e){if(out)out.innerHTML=srHelp('start-failed');releaseMic(stream);return}
  curSR=r;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=!practiceIOS;if(SRLOCAL)try{r.processLocally=true}catch(e){}
  let finalText='',alts=[],live='',stopped=false,ended=false,failed=false,conf=[],lastRes=0,prep=true,rec=null,chunks=[],guard=0,stopTimer=0,iv=0,failTimer=0;const tStart=Date.now();window.__cutAns=false;
  window.__srOn=true;window.__lastAct=Date.now();const T0=performance.now(),TM={local:!!SRLOCAL};window.__srTimes=TM;const mark=k=>{if(TM[k]==null)TM[k]=Math.round(performance.now()-T0)};
@@ -683,24 +700,22 @@ function listen0(btn,out,done,label){
   if(cancel||failed)try{r.abort()}catch(e){}
   const sp=x=>String(x||'').replace(/\s+/g,' ').trim(),said=sp(sp(live).length>sp(finalText).length+2?live:finalText||live);
   const usable=allowScore&&!failed&&owns&&g===MICGEN&&!document.hidden&&btn.isConnected;
-  if(rec){const R=rec;rec=null;if(micStream===stream)micStream=null;R.onstop=()=>{releaseMic(stream);if(!usable||!chunks.length||!said||g!==MICGEN)return;if(window.__take)URL.revokeObjectURL(window.__take);window.__take=URL.createObjectURL(new Blob(chunks,{type:R.mimeType||'audio/webm'}));const res=out&&out.parentElement&&out.parentElement.querySelector('#res');if(res&&res.firstElementChild&&!res.querySelector('#mine')){res.insertAdjacentHTML('afterbegin','<div class="tools"><button class="sec" id="mine">🔊 聽返自己</button></div>');res.querySelector('#mine').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}audioMode('playback');new Audio(window.__take).play().catch(()=>{})}}};try{R.stop()}catch(e){releaseMic(stream)}}else releaseMic(stream);
-  /* iPhone: the page leaves "call" mode as soon as listening ends, so the next sound plays at full volume (Jaemi 1 Jan 01:37). */
-  if(owns)audioMode('playback');
+  if(rec){const R=rec;rec=null;if(micStream===stream)micStream=null;R.onstop=()=>{releaseMic(stream);if(!usable||!chunks.length||!said||g!==MICGEN)return;if(window.__take)URL.revokeObjectURL(window.__take);window.__take=URL.createObjectURL(new Blob(chunks,{type:R.mimeType||'audio/webm'}));const res=out&&out.parentElement&&out.parentElement.querySelector('#res');if(res&&res.firstElementChild&&!res.querySelector('#mine')){res.insertAdjacentHTML('afterbegin','<div class="tools"><button class="sec" id="mine">🔊 聽返自己</button></div>');res.querySelector('#mine').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}new Audio(window.__take).play().catch(()=>{})}}};try{R.stop()}catch(e){releaseMic(stream)}}else releaseMic(stream);
   if(owns)restore();if(!usable)return;
   if(!said){if(out)out.innerHTML=srHelp('no-speech')+(PAGE_LANG?'':'<div class="mute" style="font-size:13px;margin-top:6px">test page code: ended-empty</div>');return}
   window.__srFail=0;const prov=said!==sp(finalText);window.__lastProv=prov;done(said,prov?[]:alts,prov||!conf.length?0:Math.min(...conf))};
  micCancel=()=>finish(false,true);
  const showError=code=>{if(!active()||failed)return;failed=true;TM.error=code;clearTimeout(guard);clearInterval(iv);clearTimeout(stopTimer);
-  try{console.info('[b1 sr error]',code)}catch(x){}
+  try{console.info('[b1 sr error]',code)}catch(x){}alog('sr error '+code);
   if(code==='aborted'){failTimer=setTimeout(()=>finish(false,true),300);return}
   window.__srFail=(window.__srFail||0)+1;
   if(out){out.innerHTML=srHelp(code)+(PAGE_LANG?'':`<div class="mute" style="font-size:13px;margin-top:6px">test page code: ${esc(String(code))} · ${practiceIOS?'ios':DEV()} · try ${window.__srFail}</div>`);
    if(window.__srFail>=2){const sk=document.querySelector('[data-skip]');out.insertAdjacentHTML('beforeend','<div class="status" style="margin-top:8px">'+(ZH?'部機暫時收唔到聲都唔緊要：'+(sk?'撳「唔方便講？淨係聽」繼續，':'撳 ▶ 繼續，')+'我哋會記住叫你遲啲返嚟講。':'Not picking up your voice right now? That\'s OK: '+(sk?'tap “Can\'t speak now? Just listen” to carry on':'carry on')+', and we\'ll remind you to come back.')+'</div>');if(sk)sk.classList.add('pulse')}
    if(window.__micHelp&&!practiceIOS&&/no-speech|audio-capture|not-allowed/.test(code)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}}
   btn.disabled=true;btn.textContent=ZH?'… 重設緊':'… Resetting';try{r.abort()}catch(e){}failTimer=setTimeout(()=>finish(false,true),600)};
- btn.classList.add('on');btn.textContent='… 準備緊';btn.disabled=true;if(out)out.textContent='';
+ btn.classList.add('on');btn.textContent='… 準備緊';btn.disabled=true;if(out){out.textContent='';const rs=out.parentElement&&out.parentElement.querySelector('#res');if(rs&&!document.body.classList.contains('mocking'))rs.innerHTML=''}
  const ready=()=>{if(!active()||failed||!prep)return;prep=false;clearTimeout(guard);btn.disabled=false;btn.textContent='■ 講完撳我';if(out&&!live)out.textContent=ZH?'🎙️ 可以講啦…':'🎙️ You can speak now…'};
- r.onstart=()=>{if(!active())return;mark('start');ready()};
+ r.onstart=()=>{if(!active())return;mark('start');alog('sr start');ready()};
  r.onaudiostart=()=>{if(!active()||failed)return;mark('audio');ready()};
  /* The first time, the phone asks for permission: allow time for the learner to answer it. */
  guard=setTimeout(()=>{if(active()&&prep)showError('start-failed')},20000);
@@ -711,7 +726,7 @@ function listen0(btn,out,done,label){
   /* Alternatives are whole utterances, aligned segment by segment (Jamie 29 Dec 14:59). Confidence is the LOWEST segment's; unknown (0) stays unknown. */
   for(let k=1;k<3;k++){if(fin.some(x=>x.length>k&&x[k]&&x[k].transcript))alts.push(fin.map(x=>(x.length>k&&x[k]&&x[k].transcript?x[k]:x[0]).transcript.trim()).join(' '))}finalText=f.trim();live=t.trim();if(out)out.textContent=HIDE_HEARD()?(ZH?'🎙️ 聽緊…':'🎙️ Listening…'):(ZH?'我聽到：':'We heard: ')+live};
  r.onerror=e=>showError(e&&e.error||'unknown');
- r.onend=()=>{if(active()){mark('end');finish(!failed)}};
+ r.onend=()=>{alog('sr end');if(active()){mark('end');finish(!failed)}};
  /* Mock (Jaemi 29 Dec, Trinity: the examiner "will gently interrupt"): after 40 s the answer ends at the next natural pause, at 60 s at the latest. Never a fault. */
  if(document.body.classList.contains('mocking')){const LONG=window.__longMs||40000;iv=setInterval(()=>{if(!active()||stopped){clearInterval(iv);return}const el=Date.now()-tStart,over=window.__mockOver&&window.__mockOver();if(el>=LONG+20000||((el>=LONG||over)&&lastRes&&Date.now()-lastRes>=900)){clearInterval(iv);window.__cutAns=true;stop()}},150)}else stopTimer=setTimeout(stop,45000);
  const tr=stream&&stream.getAudioTracks()[0];
@@ -723,7 +738,11 @@ const heardFb=conf=>!conf?'':conf>=.8?'':conf>=.55?`<div>👂 ${ZH?'語音辨識
 /* ---------- shared bits ---------- */
 const CAT='<svg class="jc" viewBox="120 40 250 315" aria-hidden="true"><defs><linearGradient id="jc-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F8FF"/><stop offset=".55" stop-color="#C3CEE6"/><stop offset="1" stop-color="#7787AC"/></linearGradient><radialGradient id="jc-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><g class="body-float"><g class="tail"><path d="M262 320C320 326 344 290 334 250C328 226 346 210 358 220" fill="none" stroke="#B4C2DE" stroke-width="16" stroke-linecap="round"/><circle class="tail-tip" cx="358" cy="220" r="9"/></g><path d="M150 336C140 268 168 222 210 222S280 268 270 336Z" fill="url(#jc-metal)"/><rect x="192" y="262" width="48" height="34" rx="14" fill="#071028"/><path class="pulse" d="M197 280h7l5-8 7 16 6-10h12" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="174" cy="337" rx="24" ry="11" fill="url(#jc-metal)"/><ellipse cx="246" cy="337" rx="24" ry="11" fill="url(#jc-metal)"/><path d="M172 254q-6 40 0 72" stroke="#C3CEE6" stroke-width="22" stroke-linecap="round" fill="none"/><ellipse cx="172" cy="330" rx="16" ry="11" fill="url(#jc-metal)"/><path d="M126 132L136 44Q140 34 149 41L208 94Z" fill="url(#jc-metal)"/><path class="ear-in" d="M143 112L149 62 188 96Z"/><path d="M294 132L284 44Q280 34 271 41L212 94Z" fill="url(#jc-metal)"/><path class="ear-in" d="M277 112L271 62 232 96Z"/><rect x="110" y="78" width="200" height="144" rx="68" fill="url(#jc-metal)"/><rect class="visor" x="133" y="102" width="154" height="96" rx="44" fill="#071028"/><rect class="scan" x="142" y="106" width="136" height="3" rx="1.5"/><g class="eyes"><g class="eye-l"><ellipse class="eye eye-open" cx="178" cy="146" rx="21" ry="26"/><g class="eye-shine"><circle cx="186" cy="136" r="7"/><circle cx="171" cy="155" r="3"/></g><path class="eye-happy" d="M158 152q20-24 40 0" fill="none" stroke-width="7" stroke-linecap="round"/></g><g class="eye-r"><ellipse class="eye eye-open" cx="242" cy="146" rx="21" ry="26"/><g class="eye-shine"><circle cx="250" cy="136" r="7"/><circle cx="235" cy="155" r="3"/></g><path class="eye-happy" d="M222 152q20-24 40 0" fill="none" stroke-width="7" stroke-linecap="round"/></g></g><path d="M205 175h10l-5 6z" fill="#FF8FB1" stroke="#FF8FB1" stroke-width="2" stroke-linejoin="round"/><path class="mouth" d="M199 186q5.5 5 11 0q5.5 5 11 0" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g class="whiskers" stroke-width="3" stroke-linecap="round"><path d="M128 160L88 152M128 172L90 179M292 160L332 152M292 172L330 179"/></g><ellipse cx="150" cy="209" rx="10" ry="5" fill="#B9A4FF" opacity=".4"/><ellipse cx="270" cy="209" rx="10" ry="5" fill="#B9A4FF" opacity=".4"/><path class="collar" d="M166 228Q210 246 254 228" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="bell" cx="210" cy="242" r="8"/><g class="arm"><path d="M248 254Q300 250 318 200" fill="none" stroke="#C3CEE6" stroke-width="22" stroke-linecap="round"/><ellipse cx="322" cy="182" rx="22" ry="21" fill="url(#jc-metal)"/><ellipse class="pad" cx="322" cy="188" rx="8" ry="6"/><circle class="pad" cx="311" cy="174" r="3.6"/><circle class="pad" cx="322" cy="170" r="3.6"/><circle class="pad" cx="333" cy="174" r="3.6"/></g></g></svg>';
 const jam=t=>`<div class="jam"><span class="jcw">${CAT}</span><div><span class="jn">Jamcat</span>${t}</div></div>`;
-const canMic=()=>!!SR&&!!navigator.mediaDevices;
+/* Listen-only fallback (coordinator 1 Jan 01:56): one switch on the same code. Lessons keep listening, model answers, examples and
+   teaching; speaking steps use the existing no-mic route; the mock is held behind one friendly line. Public pages read it from
+   status.json ("listen_only": true); the test page can preview it with ?listenonly=1. */
+let B1_LISTEN_ONLY=/[?&]listenonly=1/.test(location.search);
+const canMic=()=>!B1_LISTEN_ONLY&&!!SR&&!!navigator.mediaDevices;
 const subT=l=>{if(LANG==='zh')return l.zh;const e=trText(l.zh),k=x=>String(x).toLowerCase().replace(/[^a-z]/g,'');return k(e)===k(l.t)||k(l.t).includes(k(e))?'':e};
 function lessonBest(id){const r=P.lessons[id];return r&&typeof r.best==='number'?r.best:null}
 /* Lesson progress (Jamie 24 Dec 04:02 + 06:04). Every question keeps its own best score (rec.qs[k].s) across retries,
@@ -928,7 +947,7 @@ function micPage(){
 /* ---------- lesson ---------- */
 function lesson(L){
  /* Phones: sound + mic check once before the first lesson (coordinator 1 Jan 01:36). */
- if(!LS('devok')&&!window.__devSkip&&!REVIEWER&&(practiceIOS||/Android/i.test(navigator.userAgent)))return devCheck(()=>lesson(L));
+ if(!B1_LISTEN_ONLY&&!LS('devok')&&!window.__devSkip&&!REVIEWER&&(practiceIOS||/Android/i.test(navigator.userAgent)))return devCheck(()=>lesson(L));
  noteUsage(L.id);L=ukView(L);
  const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
  const prev=P.lessons[L.id];
@@ -1032,7 +1051,7 @@ function lesson(L){
    const bad=SWEAR.test(t),v0=bad?'rude':J.v,bs0=best.score,n=tryN(k);
    const paint=v=>{const pass=v==='ok';best.score=bs0;
    if(!pass)best.score=Math.min(best.score,bad?0:60);
-   const own=pass&&best.score<70,cc=own?JUDGE.coach(it,t,v):null,coach=cc?cc.text:'';
+   const tu=pass?touchUp(t):null,own=pass&&(best.score<70||!!tu),cc=own?(tu?{text:tu.text,own:true,example:false,touch:tu}:JUDGE.coach(it,t,v)):null,coach=cc?cc.text:'';
    if(pass)best.score=Math.max(best.score,own?(v==='unsure'?70:75):best.score);
    if(v==='unsure')best.score=Math.min(best.score,60);
    results[k]=Math.max(results[k]||0,best.score);const ok=pass;
@@ -1041,7 +1060,7 @@ function lesson(L){
    const ex1=(it.choices&&it.choices[0]&&it.choices[0].en)||shortEx(it);const why=v==='unsure'?(ZH?'呢個答案好似未答到問題。'+exName(w)+'問：<b>“'+esc(it.q)+'”</b>'+(ex1?'<br>可以咁答：<b>'+esc(ex1)+'</b> <button class="sec tryplay" type="button" data-say="'+esc(ex1)+'" aria-label="聽">🔊</button>':''):'That doesn\'t seem to answer the question. '+exName(w)+' asked: <b>“'+esc(it.q)+'”</b>'+(ex1?'<br>Try: <b>'+esc(ex1)+'</b> <button class="sec tryplay" type="button" data-say="'+esc(ex1)+'" aria-label="Listen">🔊</button>':'')):bad?(ZH?'考試講粗口會即刻扣分。用禮貌嘅英文再答。':'Swearing loses marks straight away. Answer politely.'):v==='contra'?(ZH?'你嘅答案前後意思相反（又話有、又話冇）。揀一個意思再答。':'Your answer says two opposite things (yes and no). Pick one and answer again.'):v==='part'?(ZH?'開頭好！':'Good start! ')+J.missing.map(addMsg).join(' '):(ZH?'你嘅答案好似講緊<b>另一樣嘢</b>，冇答到呢條問題。短答都得'+(shortEx(it)?'，例如 <b>'+esc(shortEx(it))+'</b>':'')+'，用你自己真實嘅資料。':'Your answer seems to be about <b>something else</b>, so it doesn\'t answer the question. A short true answer is fine'+(shortEx(it)?', for example <b>'+esc(shortEx(it))+'</b>':'')+'.');
    const soft=(v==='unsure'?jSoft(J):'')+jNote(J);
    $('#res').innerHTML=own?`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">✅</div>${heardFb(conf)}${soft}
-   <div class="fb ${v==='unsure'?'':'good'}">${v==='unsure'?(ZH?'可以繼續。':'You can carry on.'):(ZH?'答到問題！':'That answers the question!')} ${cc.example?(ZH?'用呢個句式講成完整句子，<b>___</b> 填你自己嘅資料：':'Say it as a full sentence with this pattern. Fill <b>___</b> with your own facts:'):cc.own&&cc.text===JUDGE.tidy(t)?(ZH?'句子完整，講得好。再講一次練熟佢：':'That\'s a full sentence. Say it once more to practise:'):(ZH?'講成完整句子會更好：':'Say it as a full sentence to sound even better:')}<br><b class="en" style="font-size:19px">${esc(coach)}</b> ${cc.example?'':'<button class="sec" id="pcoach" style="min-height:36px">🔊</button>'}</div>
+   <div class="fb ${v==='unsure'?'':'good'}">${v==='unsure'?(ZH?'可以繼續。':'You can carry on.'):(ZH?'答到問題！':'That answers the question!')} ${cc.touch?(ZH?`一個小提示：講 <b>${esc(cc.touch.to)}</b>（唔係 ${esc(cc.touch.from)}）。再講一次：`:`One small tip: say <b>${esc(cc.touch.to)}</b> (not “${esc(cc.touch.from)}”). Say it once more:`):cc.example?(ZH?'用呢個句式講成完整句子，<b>___</b> 填你自己嘅資料：':'Say it as a full sentence with this pattern. Fill <b>___</b> with your own facts:'):cc.own&&cc.text===JUDGE.tidy(t)?(ZH?'句子完整，講得好。再講一次練熟佢：':'That\'s a full sentence. Say it once more to practise:'):(ZH?'講成完整句子會更好：':'Say it as a full sentence to sound even better:')}<br><b class="en" style="font-size:19px">${esc(coach)}</b> ${cc.example?'':'<button class="sec" id="pcoach" style="min-height:36px">🔊</button>'}</div>
    <div class="row"><button class="sec" id="again">🎤 ${ZH?'講完整句子':'Say the full sentence'}</button><button id="nx">${ZH?'下一題 ▶':'Next ▶'}</button></div>`:
    `${pass?`<div class="mute" style="font-size:14px">${ZH?'練習分（唔係考試成績）':'Practice mark (not an exam result)'}</div><div class="score">${best.score}%</div><div${miss.length?'':' hidden'}>${best.words.map((x,i)=>x==='*'?'<span class="w ok">…</span>':`<span class="w ${best.hit[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</div>`:''}${heardFb(conf)}${soft}
    <div class="fb ${pass?(best.score>=85?'good':''):v==='part'||v==='unsure'?'':'bad'}">${pass?(best.score>=85?(String(t).trim().split(/\s+/).length<=3&&!/^(i|i'm|i've|we|it|it's|my|they|he|she)\b/i.test(String(t).trim())&&it.choices&&it.choices[0]?(ZH?'答得好！講成完整句子：':'Good answer! As a full sentence:')+' <b>'+esc(it.choices[0].en)+'</b>':(ZH?'答得好！':'Good answer!')):`<b>${ZH?'要改善：':'To improve:'}</b>${miss.length?(ZH?'留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。撳答案旁邊嘅 🔊 再聽一次，跟住講。':'Listen for <b>'+esc(miss.slice(0,3).join(', '))+'</b>. Press 🔊 next to the answer and say it again.'):(ZH?'再講清楚少少。':'Say it a little more clearly.')}`):why}</div>
@@ -1076,12 +1095,12 @@ function lesson(L){
    const a=$('#again');if(a)a.onclick=()=>{autoMic=true;retryPractice(qa)};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
  function ask(){stopPractice();const it=L.ask[idx],w=exWho(it.who),k='a'+idx;
-  const nm=exName(w).trim(),askLbl=ZH?'🎤 問呢條問題':'🎤 Ask this question';
+  const nm=exName(w).trim(),askLbl='🎤 再問一次';
   app.innerHTML=head()+`<div class="card"><div class="mute">第2步 · 你問考官 ${idx+1}/${L.ask.length}</div>
-  ${idx===0&&!queue&&introOnce('s2')?jam(ZH?'真考試唔係淨係答問題：Trinity 要你喺對話入面<b>都要問考官問題</b>。呢一步就係練習點樣問。':'The real test isn\'t only about answering: Trinity expects you to <b>ask the examiner questions</b> too. This step practises asking.'):''}
-  <div class="sbox sq askturn"><div class="turn">🔄 ${ZH?'今次輪到你問考官':'Now you ask '+nm}</div><div class="mute">${ZH?'你要問：':'Ask this question:'}</div><p class="en askq">${esc(it.ans)}</p><p class="zh">${esc(it.zh)}</p><button class="sec" id="quickListen">🔊 ${ZH?'聽點樣問':'Hear how to ask it'}</button></div>
-  ${it.alts?`<section class="sbox"><h3 class="sh">① ${ZH?'其他問法，揀一個':'Other ways to ask, pick one'}</h3>${chList(it.alts,0)}</section><section class="sbox"><h3 class="sh">② 句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p></section>`:''}
-  <section class="sbox sgo">${it.alts?`<h3 class="sh">③ ${ZH?'開口問考官':'Ask the examiner'}</h3>`:''}<div class="row">${quiet?'<button id="reveal">睇點問</button>':`<button class="mic" id="mic">${askLbl}</button>`}${it.alts?'':'<button class="sec" id="hint">💡 提示</button>'}${qBtn(k)}</div>
+  ${idx===0&&!queue&&introOnce('s2')?jam('考試入面你<b>每個部分都要問考官最少一條問題</b>，唔問會失分。今次換你問，用英文問佢。'):''}
+  <div class="sbox sq"><div class="turnline">🔄 ${ZH?'今次輪到你問考官':'Now you ask '+nm}</div><p class="en" style="font-size:22px;margin:0">${esc(it.zh)}</p><button class="sec" id="quickListen">🔊 ${ZH?'聽示範問法':'Listen to an example question'}</button></div>
+  ${it.alts?`<section class="sbox"><h3 class="sh">① 揀一個問法</h3>${chList(it.alts,0)}</section><section class="sbox"><h3 class="sh">② 句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p></section>`:''}
+  <section class="sbox sgo">${it.alts?'<h3 class="sh">③ 開口問考官</h3>':''}<div class="row">${quiet?'<button id="reveal">睇點問</button>':'<button class="mic" id="mic">🎤 問考官</button>'}${it.alts?'':'<button class="sec" id="hint">💡 提示</button>'}${qBtn(k)}</div>
   ${it.alts?'':`<div id="hintbox" class="hide fb">開頭：<b>${esc(it.ans.split(' ').slice(0,3).join(' '))} …?</b></div>`}
   <div class="heard" id="out"></div><div id="res"></div></section></div>`;bindSkip();
   $('#quickListen').onclick=()=>say(it.ans,w);if(it.alts)wirePick(it.alts,[],w,()=>{});else $('#hint').onclick=()=>$('#hintbox').classList.toggle('hide');
@@ -1102,7 +1121,7 @@ function lesson(L){
    if(SWEAR.test(t)){result(0,true);return}const q=c.some(isQ);
    if(!q&&c.some(ansLike)){noScore('answer',t);return}
    if(!q||best<50){noScore('unclear',t);return}
-   result(best,true)},askLbl);
+   result(best,true)},'🎤 再問一次');
  }
  function own(){stopPractice();const it=L.own[idx],w=exWho(it.who),k='o'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
@@ -1373,7 +1392,8 @@ function soundCheck(w){return new Promise(res=>{document.querySelectorAll('.shee
  const m0=mic.onclick;mic.onclick=()=>{r.textContent='';clearTimeout(to);to=setTimeout(()=>{if(micOk)return;try{curSR&&curSR.stop()}catch(e){}r.textContent=ZH?'未聽到聲。請檢查咪（網址列可以允許「麥克風」），再試一次。':"We didn't hear anything. Check your microphone (allow it in the address bar), then try again."},15000);m0&&m0()};
  if(!SR){$s('#chk2').innerHTML=`<div class="status">${ZH?'呢個瀏覽器聽唔到你講嘢。iPhone 請用 Safari，Android 同電腦請用 Chrome 或 Edge。':"This browser can't hear your answers. On iPhone use Safari; on Android and computers use Chrome or Edge."}</div>`;$s('#chkgo').hidden=true}
 })}
-function mockIntro(){const last=P.mocks[P.mocks.length-1];
+function mockIntro(){if(B1_LISTEN_ONLY){VIEW='mockheld';app.innerHTML=`<div class="card">${jam(ZH?'模擬試同開口練習暫時休息緊，好快就會返嚟。你嘅名額同進度全部保留咗。而家你可以照樣上堂：聽考官問題、聽示範答案、睇句式同例子。':'The mock test and speaking practice are taking a short break and will be back soon. Your place and progress are all saved. You can still do the lessons now: hear the examiner\'s questions, listen to model answers, and see the patterns and examples.')}<div class="row"><a class="btn" href="#home">${ZH?'返課程':'Back to the course'}</a></div></div>`;return}
+const last=P.mocks[P.mocks.length-1];
  /* Reviewer status can arrive after sign-in loads: check now and redraw this start page once it says reviewer. */
  if(!REVIEWER)reviewerCheck(true);
  const notReady=LESSONS.filter(l=>!lessonDone(l.id)).length;
@@ -1394,7 +1414,18 @@ function mockIntro(){const last=P.mocks[P.mocks.length-1];
  const ce=$('#chex');if(ce)ce.onclick=e=>{e.preventDefault();settingsSheet({onClose:()=>{if(location.hash==='#mock')mockIntro()}})};
  /* Mic check BEFORE a mock is counted (Jamie 22 Dec): a supported browser is not the same as a working microphone.
     Reviewers answer by typing, so they skip it. Nothing is charged if the mic can't open. */
- const micReady=async()=>{/* Every account takes the real mic + sound check (Jamie 30 Dec 01:03). */try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
+ const micReady=async()=>{/* Every account takes the real mic + sound check (Jamie 30 Dec 01:03). */
+   /* iPhone (1 Jan): never getUserMedia. The permission is checked with a short recogniser start instead, and the sound check
+      waits until that recogniser has fully ended, so iOS never plays while capture is open. */
+   if(practiceIOS){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return 'nomic';
+    const res=await new Promise(done=>{let r,v=null,fin=false;const end=x=>{if(fin)return;fin=true;clearTimeout(t);setTimeout(()=>done(x),150)};
+     const t=setTimeout(()=>{try{r&&r.abort()}catch(e){}end(v||'ok')},8000);
+     try{r=new SRc();r.lang='en-GB';r.continuous=false;r.interimResults=false}catch(e){end('nomic');return}
+     r.onstart=()=>{v='ok';try{r.abort()}catch(e){}};r.onerror=e=>{const c=e&&e.error;v=(c==='not-allowed'||c==='service-not-allowed'||c==='audio-capture')?'nomic':(v||'ok')};
+     r.onend=()=>{alog('mic check end '+v);end(v||'ok')};
+     try{r.start()}catch(e){end('nomic')}});
+    if(res!=='ok')return 'nomic';return soundCheck(SET.ex==='f'?'f':'m')}
+   try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
    const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());if(!ok)return 'nomic'}catch(e){return 'nomic'}
    return soundCheck(SET.ex==='f'?'f':'m')};
  const g=$('#go');if(g)g.disabled=true;if(g)g.addEventListener('pointerdown',()=>{PART=null}); /* Start waits until the status (AI, voice, today's booking) is known (Jamie 14:01). */
@@ -1476,7 +1507,7 @@ async function aiCheck(){if(!window.JaemiPay)return AI_STATE='off';try{if(!(awai
  try{console.info('[b1 mock status]',JSON.stringify({can_start:st&&st.can_start,why_not:st&&st.why_not||'',ai:st&&st.ai||'',tts:st&&st.tts,voice_left:st&&st.voice_chars_left,today:st&&st.mocks_left_today,month:st&&st.mocks_left_month}))}catch(e){}
  if(st&&st.can_start===false)return AI_STATE='limit';
  return AI_STATE=st&&st.ai&&st.ai!=='simple'?'on':'off'}catch(e){return AI_STATE='off'}}
-function mockRun(){const PM=PART;PART=null;
+function mockRun(){if(B1_LISTEN_ONLY)return mockIntro();const PM=PART;PART=null;
  const subs=LESSONS.filter(l=>l.id[0]==='c'),lastPair=P.lastPair||[];
  let pair;for(let t=0;t<20;t++){pair=shuffle(subs).slice(0,2);if(!pair.every(p=>lastPair.includes(p.id)))break}
  const fk=pick(Object.keys(FORMATS).filter(k=>k!==P.lastFmt)),F=FORMATS[fk];if(PM==='conv')pair=pair.slice(0,1);P.lastPair=pair.map(p=>p.id);P.lastFmt=fk;saveP();
@@ -2204,7 +2235,7 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
    progress, places and records are untouched. Set to false to reopen. */
 let B1_PAUSED=true;
 /* Open tabs follow the switch too: status.json is checked every 2 minutes and when the tab comes back into view. */
-function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;const was=B1_PAUSED;B1_PAUSED=j.paused;if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
+function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;const was=B1_PAUSED,wasL=B1_LISTEN_ONLY;B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
 function pauseCard(){document.body.classList.add('paused');const d=document.getElementById('dock');if(d)d.classList.add('off');
  return `<div class="card hero2 pausec" role="status"><h1>${ZH?'系統更新緊，多謝你嘅支持！':"We're upgrading the course tonight."}</h1>
@@ -2271,6 +2302,7 @@ addEventListener('hashchange',()=>{window.__micHelp=null;unMock();route()});rout
 Promise.all([loadPaid(),window.JaemiPay&&JaemiPay.offer?JaemiPay.offer('b1').then(o=>{ENR.offer=o}).catch(()=>{}):0]).then(()=>{if(VIEW==='home')home()});
 }
 </script>
+<pre id="alog" aria-hidden="true" style="font-size:11px;line-height:1.3;color:#667;background:#f6f7fb;margin:8px 12px 90px;padding:6px 8px;border-radius:8px;white-space:pre-wrap"></pre>
 <button id="totop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <script>(()=>{const b=document.getElementById('totop'),d=document.getElementById('dock');const sync=()=>{b.classList.toggle('show',scrollY>Math.max(400,innerHeight*.6));document.body.classList.toggle('nodock',!d||!d.offsetHeight)};addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('hashchange',()=>setTimeout(sync,50));sync();
 b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})();</script>

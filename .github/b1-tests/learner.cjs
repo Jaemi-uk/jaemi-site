@@ -42,7 +42,7 @@ for(const id of ids.filter(i=>want.includes(i))){
   if(!nx){ended=true;break}}
  ok(`${id} reaches the end (${step} screens, ${answered} spoken answers)`,ended&&step>2);
  ok(`${id} every listen button and answer box plays (${presses} presses)`,silent===0,silent?silent+' silent':'');
- const end=(await txt('#app'))+' || '+(await txt('#dock'));ok(`${id} end screen says what to do next`,/全部做完|All done|下一課|Next lesson/i.test(end)&&await pg.evaluate(()=>[...document.querySelectorAll('#app a,#app button,#dock a,#dock button')].some(e=>e.getClientRects().length)),end.slice(-120).replace(/\n/g,' / '))}
+ const end=(await txt('#app'))+' || '+(await txt('#dock'));ok(`${id} end screen says what to do next`,/全部做完|All done|下一課|下一步|Next lesson|Next:/i.test(end)&&await pg.evaluate(()=>[...document.querySelectorAll('#app a,#app button,#dock a,#dock button')].some(e=>e.getClientRects().length)),end.slice(-120).replace(/\n/g,' / '))}
 // locked lessons (signed out / not enrolled): clear way in, never a blank page
 if(!(PAID&&signed)){await pg.goto(BASE+PAGE+'#'+ids[2]);await pg.waitForTimeout(1500);const t=await txt('#app');ok('locked lesson shows a way in',t.length>40&&await pg.evaluate(()=>!!document.querySelector('#app button, #app a.btn')),t.slice(0,100).replace(/\n/g,' / '))}
 // language switch keeps working

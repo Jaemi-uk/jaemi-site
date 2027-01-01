@@ -297,6 +297,9 @@
   const OTHER = / (christmas|birthday|diwali|eid|new year|wedding|bonfire|in my country|from my country|to the uk|for (\d+|a|two|three|four|five|ten|many) years) /;
   const pastHit = s => PAST.test(s.replace(/ (have|has|will|would|going to|to) [a-z]+ /g, " ").replace(/ had (been|[a-z]+ed) /g, " was "));
   const futHit = s => FUT.test(s);
+  /* Learner English still answers a plans question (Jaemi 1 Jan 2027: "I going see my parent and we have lunch together" was called
+     off-topic). Only used to accept an answer to a future question, never for the past/future tense checks. */
+  const FUTL = / (i|we|i m|im|i am|we are) (going|go|goes|will|wan|want|wanna) | (i|we|i m|im|i am|we are) (going |go )?(to )?(see|visit|meet|stay|play|watch|cook|clean|work|rest|relax|shop|shopping|take|have|eat|travel|drive|walk|read|study|spend|stay|help) /;
   // the answer is clearly about one of the other exam subjects
   const SUBJ = ["festival", "transport", "occasion", "music", "film", "food"];
   const SUBJW = { festival: / (festival|festivals|diwali|eid|christmas|new year|lantern|easter|ramadan|hanukkah|mid autumn|lunar) /, transport: / (bus|buses|train|trains|tube|car|drive|driving|taxi|bike|cycle|cycling|plane|flight|commute|station) /,
@@ -347,7 +350,7 @@
     if (wh === "past" && / (yesterday|today|this morning) /.test(p.q) && / (last (week|month|year|summer)|years? ago|when i was) /.test(s)) return "unsure";
     if (wh === "past" && / what have you (done|been doing) | has anything | you have (done|tried|started|learned|learnt) /.test(p.q) && / (i|we) (have|has) (just |also |been |already )?[a-z]+ /.test(s)) return "ok";
     if (wh === "past") { if (pastHit(s)) return fam || n <= 8 && (!p.fams.length || / what (did|were) you (do|doing) | how did you (celebrate|spend) /.test(p.q)) || / what (did|were) you (do|doing) | how did you (celebrate|spend) /.test(p.q) && pastHit(s.split(" ").slice(0, 8).join(" ") + " ") && !/ because /.test(s.split(" ").slice(0, 8).join(" ") + " ") ? "ok" : "unsure"; if (fam) return "unsure"; return n <= 4 ? "unsure" : "off"; }
-    if (wh === "future") { if (futHit(s) || / (not sure|nothing|do not know|rest|relax|celebrate) /.test(s)) return fam || n <= 8 || / what (are you going to|will you|do you plan to|would you like to) do /.test(p.q) && futHit(s) ? "ok" : "unsure"; if (fam) return "unsure"; return n <= 4 ? "unsure" : "off"; }
+    if (wh === "future") { if (futHit(s) || FUTL.test(s) || / (not sure|nothing|do not know|rest|relax|celebrate) /.test(s)) return fam || n <= 8 || / what (are you going to|will you|do you plan to|would you like to) do /.test(p.q) && (futHit(s) || FUTL.test(s)) ? "ok" : "unsure"; if (fam) return "unsure"; return n <= 4 ? "unsure" : "off"; }
     if (wh === "when" && / (when did you last|last time) /.test(p.q)) {
       if (PASTT.test(s) || / (this morning|this week|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in (january|february|march|april|may|june|july|august|september|october|november|december)|at the weekend|recently|a (few|couple of) (days|weeks)|never) /.test(s)) return "ok";
       if (/ (every|usually|always|often|sometimes|normally|each) /.test(s)) return "when";
