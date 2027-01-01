@@ -427,9 +427,15 @@ function srStale(){if(!SR_STOP.size)return false;const n=Date.now();for(const t 
 function srWait(){if(!curSR&&!SR_STOP.size)return false;alog('sr start held: still stopping');
  if(!curSR&&!MICPEND&&srStale()){if(document.body.classList.contains('mocking')&&window.__mockSvc)window.__mockSvc();else soundReset()}
  else practiceNotice(ZH?'請等一等，再撳 🎤。':'Just a moment, then tap the mic again.');return true}
-function srNew(C){if(srWait())return null;return new C()}window.__srStopN=()=>SR_STOP.size;
+/* iPhone volume preview (1 Jan 12:02, Jaemi: half volume after speaking). OFF unless the address has ?audiofix=1, so learners are
+   unaffected. WebKit leaves the audio session in play-and-record after the recogniser (bug 218012): with the preview on, the page asks
+   for play-and-record just before a recogniser starts, and for playback only when the mic is fully free (after the real end), just
+   before a sound plays. Never during a clip. */
+const AUDIOFIX=/[?&]audiofix=1/.test(location.search);
+function audioMode(t){if(!AUDIOFIX||!practiceIOS)return;try{const A=navigator.audioSession;if(A&&A.type!==t){A.type=t;alog('audio mode '+t)}else if(!A)alog('audio mode: not supported')}catch(e){alog('audio mode error')}}
+function srNew(C){if(srWait())return null;audioMode('play-and-record');return new C()}window.__srStopN=()=>SR_STOP.size;
 function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
-function beforeSound(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
+function beforeSound(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}audioMode('playback');return true}
 function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0;const bad=()=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
   if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
