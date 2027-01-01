@@ -41,7 +41,8 @@ function svgFor(w){const c=SKIN[w],M=w==='m';
   ${hairFront}
  </g></g></svg>`}
 
-const C={on:false,ctx:null,an:null,buf:null,until:0,raf:0,svg:null,
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const C={on:false,fake:false,ctx:null,an:null,buf:null,until:0,raf:0,svg:null,
  start(vc,who){this.stop();const w=who==='f'?'f':'m';const box=document.createElement('div');box.className='cart';box.innerHTML=svgFor(w);vc.insertBefore(box,vc.firstChild);
   const svg=box.querySelector('svg');this.svg=svg;this.on=true;
   try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();this.ctx.resume()}catch(e){this.ctx=null}
@@ -50,7 +51,7 @@ const C={on:false,ctx:null,an:null,buf:null,until:0,raf:0,svg:null,
   let energy=0,nextBlink=performance.now()+1500,blinkT=0,browT=0,gaze=0,gazeT=0,nod=0,nextNod=performance.now()+3000,lastPeak=0,flip=0;
   const frame=now=>{if(!svg.isConnected){this.on=false;return}
    let e=0,talking=false;if(this.an){this.an.getFloatTimeDomainData(this.buf);let s=0;for(const v of this.buf)s+=v*v;e=Math.min(1,Math.max(0,(Math.sqrt(s/this.buf.length)-.01)*7));talking=true}
-   else if(now<this.until){e=.35+Math.random()*.35;talking=true}
+   else if(now<this.until||this.fake){e=.35+Math.random()*.35;talking=true}
    energy+=(e-energy)*(e>energy?.5:.2);
    if(talking){if(now>flip){flip=now+70;setM(energy<.06?'X':energy<.22?'B':energy<.45?(Math.random()<.15?'E':'C'):'D')}}else setM(energy<.06?'X':'B');
    if(now>nextBlink){blinkT=now;nextBlink=now+2200+Math.random()*3500}
@@ -66,7 +67,7 @@ const C={on:false,ctx:null,an:null,buf:null,until:0,raf:0,svg:null,
    all.setAttribute('transform',`translate(0 ${(Math.sin(now/1600)*1.2).toFixed(2)})`);
    this.raf=requestAnimationFrame(frame)};
   this.raf=requestAnimationFrame(frame)},
- attach(a){if(!this.on||!this.ctx)return false;try{if(this.ctx.state!=='running')this.ctx.resume();const src=this.ctx.createMediaElementSource(a),an=this.ctx.createAnalyser();an.fftSize=512;src.connect(an);an.connect(this.ctx.destination);
+ attach(a){/* iPhone/iPad: Web Audio is muted by the silent switch and can stay suspended, so the examiner's voice is never routed through it there; the mouth moves on a simple pulse instead. */if(!this.on||!this.ctx||IOS||this.ctx.state!=='running'){if(this.on){a.addEventListener('playing',()=>{this.fake=true});const off=()=>{this.fake=false};a.addEventListener('ended',off);a.addEventListener('pause',off)}return false}try{const src=this.ctx.createMediaElementSource(a),an=this.ctx.createAnalyser();an.fftSize=512;src.connect(an);an.connect(this.ctx.destination);
   a.addEventListener('play',()=>{this.an=an;this.buf=new Float32Array(an.fftSize)});const off=()=>{if(this.an===an)this.an=null};a.addEventListener('ended',off);a.addEventListener('pause',off);return true}catch(e){return false}},
  pulse(){this.until=performance.now()+140},quiet(){this.an=null;this.until=0},
  stop(){cancelAnimationFrame(this.raf);this.on=false;this.an=null;this.svg=null}};
