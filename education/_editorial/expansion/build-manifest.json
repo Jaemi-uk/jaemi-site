@@ -4,12 +4,12 @@
   "pages": [
     {
       "path": "education/llms.txt",
-      "sha256": "d1b7db3d9c381d7ba2ad3034f724a5397e7a9acb4d04a4914eff3def87f5f408",
+      "sha256": "a69c57ac730d5642fc6424243c9c890362afdbeb352e271425e641929bcdebda",
       "kind": "llms"
     },
     {
       "path": "education/sitemap.xml",
-      "sha256": "22117d93f09de0fc3adea38ac3afcb8d1b7287af8c4774b51c2efa5246776fca",
+      "sha256": "5703493437fd8e3b1d374495337b59800f7b3869460b701e145308cb69a0924e",
       "kind": "sitemap"
     },
     {
@@ -217,8 +217,8 @@
     },
     {
       "path": "education/topics/ai-and-tech/index.html",
-      "sha256": "cf9075bae3cb26808c6ddfadd40f4b1319172f858401db41f6ac04a232ae1bb8",
-      "dateModified": "2026-12-31",
+      "sha256": "528381abd66f71ff9d4c4030cd91dd80f496fd760717a68624f9f6eeb83865a3",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -489,8 +489,8 @@
     },
     {
       "path": "education/topics/career-change/index.html",
-      "sha256": "7ccfceda2045d208cbd628004ca52c770663139fdc9514cf6da86349d028e00f",
-      "dateModified": "2026-12-31",
+      "sha256": "f5adaf9d5938bde77f2fc49d12410c6dc1234d6d169af4a5a1ae11e0604a325d",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -824,8 +824,8 @@
     },
     {
       "path": "education/topics/driving/change-driving-test-booking/index.html",
-      "sha256": "7b9ec3e5ff8520293bc3f8662dbcc3c8a12cdb8396dea37307553851b4805b09",
-      "dateModified": "2026-12-24",
+      "sha256": "e733f09256118a3613bc45577bb1d6b908c19aed206f4f66cb869405a1cc7ae7",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "change-driving-test-booking"
     },
@@ -950,8 +950,8 @@
     },
     {
       "path": "education/topics/driving/index.html",
-      "sha256": "82ca66c35c5627d71df73216ce22932108e0d69a50234701a0a3f99a1fd96b84",
-      "dateModified": "2026-12-31",
+      "sha256": "ea218b6eed85a1275327e96c380a293a962e2d89e8c6fd37d19ad2c170d01268",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -1271,8 +1271,8 @@
     },
     {
       "path": "education/topics/english-tests/ielts-one-skill-retake/index.html",
-      "sha256": "99fbd372fb7a11ced1fc38b2379c85e5b6afb3e951617713932adc379eba025b",
-      "dateModified": "2026-12-19",
+      "sha256": "63299c0a334381120ff59d0a359a1788433af6349fa2e644fe92391ee6b16870",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "english-ielts-one-skill-retake"
     },
@@ -1397,8 +1397,8 @@
     },
     {
       "path": "education/topics/english-tests/index.html",
-      "sha256": "224a699830af0fdb5f6962baa4c7d263fc9b8082580678e56a8a1ea848f0ce2b",
-      "dateModified": "2026-12-31",
+      "sha256": "1734a50640a475af3801cb08668314d0b288c482a6c7f25f8b850fd8d2e21acf",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -1508,8 +1508,8 @@
     },
     {
       "path": "education/topics/index.html",
-      "sha256": "e483ad8520f448ccbe211c4e28f63418f273e4dedfef463de997b94dc1564ca3",
-      "dateModified": "2026-12-31",
+      "sha256": "60e3053c4753f32158f94ad81a76c73443976ae445a7ec96ee2aa780f04c3d05",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -1598,8 +1598,8 @@
     },
     {
       "path": "education/topics/school-and-family/index.html",
-      "sha256": "e4b51b855a033232899d50cf182cba9746f86addf25864055275de0f2309f336",
-      "dateModified": "2026-12-31",
+      "sha256": "0a6f7e7f0dde8192dc10cd4e10a6688cb839142458e5d86b3c8cc0b3353920bd",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -1608,6 +1608,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "infant-junior-school-year-three-transfer"
+    },
+    {
+      "path": "education/topics/school-and-family/late-secondary-school-application-year-seven/index.html",
+      "sha256": "e513c389a40eb77bec7839aa02116d897275dc6d2fdd449f0c8a4c2c9ca4e364",
+      "dateModified": "2027-01-01",
+      "kind": "article",
+      "topic_id": "late-secondary-school-application-year-seven"
     },
     {
       "path": "education/topics/school-and-family/phonics-screening-check-home-practice/index.html",
@@ -1827,16 +1834,23 @@
       "topic_id": "tax-free-childcare-wraparound-costs"
     },
     {
+      "path": "education/topics/school-and-family/ucas-2027-january-deadline/index.html",
+      "sha256": "479324178f7eb642a728c8cea415d02c8dbb4b8424cbec4138a402ba1b1d19ee",
+      "dateModified": "2027-01-01",
+      "kind": "article",
+      "topic_id": "ucas-2027-january-deadline"
+    },
+    {
       "path": "education/topics/school-and-family/understand-school-performance-ofsted-data/index.html",
-      "sha256": "e41fd75239c0a1398f28308a1a2d48d969d01facd0e1f5e8f5a1970c3d611d9b",
-      "dateModified": "2026-12-23",
+      "sha256": "b3797a765d561600cbe5c1a76026ddeaf652f99e6e8fa9275e33eb0d2a3e8df7",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "understand-school-performance-ofsted-data"
     },
     {
       "path": "education/topics/school-and-family/university-college-apprenticeship-choose-route/index.html",
-      "sha256": "3b0249e80cbe5f1351566120fb9012ad8321eb6c9d27ec0e247ed8496efbae73",
-      "dateModified": "2026-12-19",
+      "sha256": "1605c74ec3c19b5a95a6d07cca2c58d5663e101a70cdc0d3d67ec76b773b0265",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "university_college_apprenticeship_choose_route"
     },
@@ -1849,8 +1863,8 @@
     },
     {
       "path": "education/topics/settling-in-the-uk/apply-national-insurance-number/index.html",
-      "sha256": "cfb8ef39f6514b22fa0c75cda0f4ecb352446148f08948e9319714e81faaf809",
-      "dateModified": "2026-12-19",
+      "sha256": "14664919177d213e287ab9bef7c9906541c3db3f7e81a7801b8fdc312eb76005",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "apply_national_insurance_number"
     },
@@ -2017,8 +2031,8 @@
     },
     {
       "path": "education/topics/settling-in-the-uk/index.html",
-      "sha256": "a9a1c9576a268f128c282f0eaa8d87d7ac888c73d70dcdd5b8c041211674de62",
-      "dateModified": "2026-12-31",
+      "sha256": "8cd2582ac8bf2ac3508bae747254969917d34dbd00a093b0e4bf1668f235cd19",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -2058,8 +2072,8 @@
     },
     {
       "path": "education/topics/settling-in-the-uk/prove-right-to-rent-england/index.html",
-      "sha256": "e705d7dabac3e250670adc17f536e053fcac2defefbe1957032e2e69786f75c9",
-      "dateModified": "2026-12-19",
+      "sha256": "0927343b017ebf2b682806847213c8ca4941c95f066bb3b9cd10cadf41ac85a0",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "prove_right_to_rent_england"
     },
@@ -2240,8 +2254,8 @@
     },
     {
       "path": "education/topics/work-cards/cscs-card-renew-replace/index.html",
-      "sha256": "5a385758ef396738f0cb04f508078986e1ecae72a26ce390131ab0af99124e20",
-      "dateModified": "2026-12-19",
+      "sha256": "82fe83c4b56c5cb4389cd83eb44046c8fcb66ba942f164af7f6f142affed7c12",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "cscs-card-renew-replace"
     },
@@ -2352,8 +2366,8 @@
     },
     {
       "path": "education/topics/work-cards/index.html",
-      "sha256": "330d0263cbcebf5015485fdb57ac848f288168ca416d3595e8e10e8e5faad83b",
-      "dateModified": "2026-12-31",
+      "sha256": "d85b69383f93e610beee85bc47a3448c9bac34c544501013d1ef4b266b1e192b",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -2442,8 +2456,8 @@
     },
     {
       "path": "education/topics/work-cards/prove-right-to-work-share-code/index.html",
-      "sha256": "491e1a5d758eb71f430b95c4d7457dd7e05bf843c17d3c00f3fa9bb292e9598d",
-      "dateModified": "2026-12-19",
+      "sha256": "a512ac620720c636a47e8ac183a5fcfe93da7d99b8d75160643acff591b5b33a",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "prove-right-to-work-share-code"
     },
@@ -2491,8 +2505,8 @@
     },
     {
       "path": "education/topics/work-cards/sia-security-licence-apply/index.html",
-      "sha256": "7ea5bd9dfa110cc6ef9f4a70ea81092580c9769b32b5eac38b570c1f1f4e4273",
-      "dateModified": "2026-12-19",
+      "sha256": "09949b465b85c947eb553a819416b9ba545b129d234f1392135144a0bb0ecce9",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "sia-security-licence-apply"
     },
@@ -2554,7 +2568,7 @@
     },
     {
       "path": "education/zh/llms.txt",
-      "sha256": "ae85308e78c815eb8e18f075dbdc0e5937a6ef91c4ac877584eb287aea404ff0",
+      "sha256": "4a646035085ed068216287e8e1a84d97be78eb2e9212fc3d49607a561705e13d",
       "kind": "llms"
     },
     {
@@ -2762,8 +2776,8 @@
     },
     {
       "path": "education/zh/topics/ai-and-tech/index.html",
-      "sha256": "1aa51ba7458e68049be4806ae47ec9a4b7e025758cd55fc7ea1eb9faf4e6eaed",
-      "dateModified": "2026-12-31",
+      "sha256": "de8ddbbdb47adf6a1317c867f65b9e6aba309b2d68bb4b3bfc7fbdbb8b871461",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -3034,8 +3048,8 @@
     },
     {
       "path": "education/zh/topics/career-change/index.html",
-      "sha256": "28fbc8791ae14e4e5c97fe65f580e9e5f60a65cbd8da292d07648ae08333996b",
-      "dateModified": "2026-12-31",
+      "sha256": "97abbb38975ff4d5a81016a768c4c17415323f895ecbcf01896687416f5e351d",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -3369,8 +3383,8 @@
     },
     {
       "path": "education/zh/topics/driving/change-driving-test-booking/index.html",
-      "sha256": "9d4e62902cc3593770a11d7cc4f4bc6d6ba1ff0f57a8e79c9648340d5e51741f",
-      "dateModified": "2026-12-24",
+      "sha256": "2c39137dbfb0ca76f734b1620b20126d968aad897f03432935e2c7129d31503b",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "change-driving-test-booking"
     },
@@ -3495,8 +3509,8 @@
     },
     {
       "path": "education/zh/topics/driving/index.html",
-      "sha256": "9293815ce7e51475dca14f5a2e9a4cc1d62a2fb49da013621a36ea435e492c87",
-      "dateModified": "2026-12-31",
+      "sha256": "5a99b38f5b6d6c606e99671e9290a8aea20ac928ecfc94c7a5d6cb9e489e8e60",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -3816,8 +3830,8 @@
     },
     {
       "path": "education/zh/topics/english-tests/ielts-one-skill-retake/index.html",
-      "sha256": "2424875e6b40258284a6093ef6c814fb337add526129685c9bbb63aeb7399649",
-      "dateModified": "2026-12-19",
+      "sha256": "bcaab9717aa5d154111db7221ae6e1ed52ca1b640711700baa6e0474210c5e06",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "english-ielts-one-skill-retake"
     },
@@ -3942,8 +3956,8 @@
     },
     {
       "path": "education/zh/topics/english-tests/index.html",
-      "sha256": "d87efef1436ec815b92946d7a0cf4c2f12894c14a4f7b69b5b4be2470f40d8ba",
-      "dateModified": "2026-12-31",
+      "sha256": "d449c4a4f271a664bd44f806de587456114274d95e3846c36ce59ae5d3fe6f84",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -4053,8 +4067,8 @@
     },
     {
       "path": "education/zh/topics/index.html",
-      "sha256": "c41803476481e7c2be55ce337366831d202bef1fc6d0cdace62c81d5010fed32",
-      "dateModified": "2026-12-31",
+      "sha256": "d30edf1c6fd6e722cfc7427458ca180c37ad0a950407bd89799b03dc34d6c0d4",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -4143,8 +4157,8 @@
     },
     {
       "path": "education/zh/topics/school-and-family/index.html",
-      "sha256": "91b46e7b35e60fe82ac6e2001f4d6217b587788a6fbbc34804c7bdcf0f01ec8e",
-      "dateModified": "2026-12-31",
+      "sha256": "a7035a719616ce6959908ab11ae69009576d513c61c580340cea6c04bfecb6bc",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -4153,6 +4167,13 @@
       "dateModified": "2026-12-31",
       "kind": "article",
       "topic_id": "infant-junior-school-year-three-transfer"
+    },
+    {
+      "path": "education/zh/topics/school-and-family/late-secondary-school-application-year-seven/index.html",
+      "sha256": "aec44fa58b7fe37f3a7ab7debc194877d184de548bd3815a97c177fa06a9915d",
+      "dateModified": "2027-01-01",
+      "kind": "article",
+      "topic_id": "late-secondary-school-application-year-seven"
     },
     {
       "path": "education/zh/topics/school-and-family/phonics-screening-check-home-practice/index.html",
@@ -4372,16 +4393,23 @@
       "topic_id": "tax-free-childcare-wraparound-costs"
     },
     {
+      "path": "education/zh/topics/school-and-family/ucas-2027-january-deadline/index.html",
+      "sha256": "5de512d3d080f721ee9da7958e27617fe04fab0a6e42ddfce38c15355dfd535a",
+      "dateModified": "2027-01-01",
+      "kind": "article",
+      "topic_id": "ucas-2027-january-deadline"
+    },
+    {
       "path": "education/zh/topics/school-and-family/understand-school-performance-ofsted-data/index.html",
-      "sha256": "c13888b9b4fd24fc321c8b56c17fc9097afd61e9b2920e697efc52a1db12cf4f",
-      "dateModified": "2026-12-23",
+      "sha256": "4a33d29fd870acea9741b823f152884848bfc9edb11f61e9c56393edaf3f63e9",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "understand-school-performance-ofsted-data"
     },
     {
       "path": "education/zh/topics/school-and-family/university-college-apprenticeship-choose-route/index.html",
-      "sha256": "ce23f418174760a95b02726fb91a6fe8c4f80266ce4f2b3f1f2ae7bdea8d32c3",
-      "dateModified": "2026-12-19",
+      "sha256": "dd208b02b990605fa411612765108f151db41f9e1384267d989c5d7fa6191400",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "university_college_apprenticeship_choose_route"
     },
@@ -4394,8 +4422,8 @@
     },
     {
       "path": "education/zh/topics/settling-in-the-uk/apply-national-insurance-number/index.html",
-      "sha256": "8be428ebcdbe1c59aef135d20f0edd2cea1dfff0baa947297ee6fcb5570f84e5",
-      "dateModified": "2026-12-19",
+      "sha256": "7cb93d117da39f661ee1a24279e44cf9a51a91800232f79486bc2324aad7dc82",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "apply_national_insurance_number"
     },
@@ -4562,8 +4590,8 @@
     },
     {
       "path": "education/zh/topics/settling-in-the-uk/index.html",
-      "sha256": "25cfb15511e06e4095f3986744fc45084f0df15853d221f23be1d263f50ca71b",
-      "dateModified": "2026-12-31",
+      "sha256": "c81f24769f9399d1a5bde1792a85f1327f675785d1652b90780c2dc9af8e16b3",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -4603,8 +4631,8 @@
     },
     {
       "path": "education/zh/topics/settling-in-the-uk/prove-right-to-rent-england/index.html",
-      "sha256": "e1f3c1d81f8f3696ba7be001ebcb3d576abea37dd7b621df5a0b3cd4dde72bb7",
-      "dateModified": "2026-12-19",
+      "sha256": "4777142670fe26aad0d132d8f7dd7c18d038990fee36297c50ecde0ca0a0fca8",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "prove_right_to_rent_england"
     },
@@ -4785,8 +4813,8 @@
     },
     {
       "path": "education/zh/topics/work-cards/cscs-card-renew-replace/index.html",
-      "sha256": "7afa436cbc4d2ca0c5410376859b23d3e5e4026a2599a4c330620fe95f1dc227",
-      "dateModified": "2026-12-19",
+      "sha256": "067f1a5312d30d4f0ae9c09e02a88b58654dc771bb605797ca701bc788e3de82",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "cscs-card-renew-replace"
     },
@@ -4897,8 +4925,8 @@
     },
     {
       "path": "education/zh/topics/work-cards/index.html",
-      "sha256": "56057e45f68fdfc7f0c034d0c3c1d5c33b0e03212c6662556dff1c7b98e21429",
-      "dateModified": "2026-12-31",
+      "sha256": "0adcc44f3ec507e61d89149dd7611db57b5047aedee157fe1e7e9ff0855967fa",
+      "dateModified": "2027-01-01",
       "kind": "hub"
     },
     {
@@ -4987,8 +5015,8 @@
     },
     {
       "path": "education/zh/topics/work-cards/prove-right-to-work-share-code/index.html",
-      "sha256": "e53279cbe255e5d1703e0a04121a3f46e30b3dc9a32b2cf94cdac75565f5f067",
-      "dateModified": "2026-12-19",
+      "sha256": "b6f5f88a7b7ee4e2b7a98ce597a11e81180361337d7efb824d4b47fc991d5a58",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "prove-right-to-work-share-code"
     },
@@ -5036,8 +5064,8 @@
     },
     {
       "path": "education/zh/topics/work-cards/sia-security-licence-apply/index.html",
-      "sha256": "4d7c75ec8b30de0e7f8fce044591115ed5caceded44649a14e292b18a9aa5ddb",
-      "dateModified": "2026-12-19",
+      "sha256": "9b9712f367450479777c28f304d22ecb104cc1fb231e04a0658c13931473f601",
+      "dateModified": "2027-01-01",
       "kind": "article",
       "topic_id": "sia-security-licence-apply"
     },

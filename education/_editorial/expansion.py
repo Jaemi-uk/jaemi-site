@@ -21,7 +21,7 @@ def lesson_pages():
  return out
 def course_urls():return {'https://jaemispace.com'+u for _,urls in open_courses()for u in urls.values()}|{'https://jaemispace.com'+u for urls in lesson_pages()for u in urls.values()}
 BASELINE_SHA='c4b956e29c1c2dfee7c59f9e68da1d466ed38213b3233ce1e4e97cd7dc7086ec'
-PLAN_SHA='7a06a006e7753f7fc24c52bebefb6bc69cf775a8a0f03d033de232fcf4985565'
+PLAN_SHA='7027fd83398bc24eb3794a4dbe85be49445bba4036b4644f915c904298325fe8'
 ORIGIN='https://jaemispace.com/'
 def read(p):return json.loads(p.read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -280,6 +280,8 @@ def update_hub(page,path,topics,claims,baseline,plan):
    match=re.search(r'\bI=(\[.*?\])(?=,cs=)',page,re.S);index=json.loads(match[1])
    index.append({'t':t,'q':(t+' '+d+' grammar school finder helper grammar school helper grammar school finder 英國文法學校助手 文法學校助手 文法學校搜尋 文法學校搜尋器 11 plus 11+ eleven plus 文法學校 文法中學 選拔中學 升中 school-and-family').lower(),'tool':'grammar-school-finder'})
    page=page[:match.start(1)]+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+page[match.end(1):]
+  from hub_search import upgrade_search
+  page=upgrade_search(page,lang)
  else:
   if newcards:page=append_div(page,lambda a:a.get('class')=='grid3',newcards)
   assert '<div class="grid3">'in page,'Expected category guide grid missing'

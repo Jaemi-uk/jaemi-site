@@ -29,10 +29,10 @@
       "轉行同職涯"
     ]
   },
-  "expected_topics": 356,
-  "expected_new_urls": 712,
-  "expected_total_urls": 820,
-  "expected_article_pages": 798,
+  "expected_topics": 358,
+  "expected_new_urls": 716,
+  "expected_total_urls": 824,
+  "expected_article_pages": 802,
   "minimum_unique_intents_per_category": 10,
   "articles": [
     {
@@ -2881,6 +2881,22 @@
       "urls": [
         "https://jaemispace.com/education/topics/ai-and-tech/translate-menu-sign-phone-camera/",
         "https://jaemispace.com/education/zh/topics/ai-and-tech/translate-menu-sign-phone-camera/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "late-secondary-school-application-year-seven",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/late-secondary-school-application-year-seven/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/late-secondary-school-application-year-seven/"
+      ]
+    },
+    {
+      "category": "school-and-family",
+      "slug": "ucas-2027-january-deadline",
+      "urls": [
+        "https://jaemispace.com/education/topics/school-and-family/ucas-2027-january-deadline/",
+        "https://jaemispace.com/education/zh/topics/school-and-family/ucas-2027-january-deadline/"
       ]
     }
   ]
