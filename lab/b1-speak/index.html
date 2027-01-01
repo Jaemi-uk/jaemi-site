@@ -639,6 +639,8 @@ function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window._
 /* During a mock a learner sees no words, neither the examiner's nor their own (Jaemi 23:41, 29 Dec): what was heard is in the report. Reviewers still see it. */
 const HIDE_HEARD=()=>document.body.classList.contains('mocking')&&!REVIEWER;
 function listen(btn,out,done,label){
+ /* Without-speaking mode (Jamie 1 Jan 04:52): no path may open the mic, whatever button is still on screen. */
+ if(B1_LISTEN_ONLY)return;
  if(!SR||!btn||btn.__opening||curSR)return;
  const iosL=practiceIOS;
  if(!micStream&&!iosL&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){btn.__opening=true;btn.disabled=true;const g=MICGEN;
@@ -652,6 +654,7 @@ function listen(btn,out,done,label){
    "ready" shows only when the mic really started, errors from start() are shown, and recovery never waits for an "end" that may not come.
    A failed attempt is never marked and never counted as a wrong answer. */
 function listen0(btn,out,done,label){
+ if(B1_LISTEN_ONLY)return;
  if(curSR||!btn.isConnected||document.hidden)return;
  stopPractice();try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
  if(practiceIOS){try{practiceAudio.pause();practiceAudio.removeAttribute('src');practiceAudio.load()}catch(e){}}
@@ -1406,6 +1409,8 @@ const last=P.mocks[P.mocks.length-1];
   {g.disabled=true;const g0t=g.textContent;g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
    /* An earlier stopped mock not settled yet (Jamie 04:56): settle it first; never start over it. */
    if(LS('offstop')||payPending()){await settleStop();if(LS('offstop')||payPending()){g.disabled=false;g.textContent=g0t;const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'我哋仲整理緊你上次嘅模擬試。請檢查網絡，等一陣再撳開始。':'We\'re still sorting out your last practice exam. Please check your connection and press Start again in a moment.');return}}
+   /* Re-check the switches after every wait: a flip to without-speaking or paused while Start was pending never starts a mock. */
+   if(B1_LISTEN_ONLY||(PAGE_LANG&&B1_PAUSED)||!g.isConnected){g.disabled=false;g.textContent=g0t;return}
    const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW,...(PART?{part:PART}:{})});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'}}catch(e){g.disabled=false;g.textContent=g0t;if(e&&e.code==='cancelled')return;
     /* Start never hangs (Jamie 29 Dec 14:59): after 20 s nothing starts. The next press reuses the same start (payments
        library, 29 Dec 19:05), so a late first answer is the same mock and nothing counts twice; the page never cancels it. */
