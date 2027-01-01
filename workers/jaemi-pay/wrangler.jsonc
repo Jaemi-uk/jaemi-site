@@ -37,9 +37,6 @@
     // Part practice (B1 31 Dec): "test" = test accounts only (tester link, reviewers, owner) so Jaemi can try it first;
     // "on" = every learner (only after Jaemi's yes); anything else = off.
     "PART_PRACTICE": "test",
-    // B1 pause (Jaemi 1 Jan 01:14): "1" = genuine learners can't start/continue a B1 mock (kind update message, attempt
-    // given back); owner, testers, reviewers carry on. Remove this line when B1 reopens.
-    "B1_PAUSE": "1",
     // HubSpot copy (Jaemi 31 Dec 20:46): records from this time on go to HubSpot as notes once the secret
     // HUBSPOT_TOKEN exists (Jaemi pastes it). Older records are copied only after Jaemi says so.
     "HUBSPOT_SINCE": "2026-12-31T20:46:00Z",
