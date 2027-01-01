@@ -1,6 +1,6 @@
 window.__calls=[];const ent={b1:false};
 window.JaemiPay={me:async()=>({signedIn:true,courses:ent}),has:async c=>!!ent[c],signedIn:async()=>true,signInURL:()=>'/member/',
- offer:async c=>({course:c,mode:'free_beta',beta_until:'2027-01-31'}),
+ offer:async c=>(window.__OFFER||{course:c,mode:'free_beta',beta_until:'2027-01-31'}),
  content:async(c,f)=>{__calls.push('content '+f);if(!ent[c])throw {code:'not_purchased'};return (await fetch('/__paid/lessons.json')).json()},
  enrol:async c=>{__calls.push('enrol');ent[c]=true;window.dispatchEvent(new CustomEvent('jaemipay',{detail:{enrolled:c}}));return {entitled:true,mode:'free_beta'}},
  post:async(p,b)=>{__calls.push('post '+p);throw {code:'x'}},
