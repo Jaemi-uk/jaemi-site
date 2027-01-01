@@ -414,14 +414,15 @@ const ALOG=[];function alog(e){if(PAGE_LANG)return;let m='';try{m=navigator.audi
 /* iPhone (Jamie 1 Jan 04:52): never stop the mic and play straight after. While the recogniser, a mic stream or a pending mic
    is active, nothing plays and the caller is told (false). Elsewhere the mic is closed first, as before. */
 /* Stopping latch (Jamie 1 Jan 07:24): a recogniser we closed, aborted or gave up on stays "busy" until its own end event really
-   arrives. Sound waits for that end, never for a timer. If the end never comes, nothing plays by itself: after 6 s the learner's
-   next tap on Listen may play (a real tap, not autoplay); automatic sound (mock lines) goes to the existing kind recovery instead. */
+   arrives. Sound waits for that end, never for a timer. If the end never comes, nothing ever plays on this page: after 6 s a tap on
+   Listen offers "Reset sound", which saves the lesson where it is and reloads the page (a fresh page has no recogniser left);
+   automatic sound (mock lines) goes to the existing kind recovery instead. */
 const SR_STOP=new Map();
 function srLatch(r){if(!r||SR_STOP.has(r))return;SR_STOP.set(r,Date.now());alog('sr stopping');const prev=r.onend;try{r.onend=e=>{srFree(r);if(prev)try{prev.call(r,e)}catch(x){}}}catch(e){}}
 function srFree(r){if(SR_STOP.delete(r))alog('sr end (stopped)')}
 function srStale(){if(!SR_STOP.size)return false;const n=Date.now();for(const t of SR_STOP.values())if(n-t<6000)return false;return true}
 function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
-function beforeSound(tap){if(micBusy()){if(practiceIOS){if(tap&&!curSR&&!micStream&&!MICPEND&&srStale()){SR_STOP.clear();alog('stale stop cleared by tap');return true}alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
+function beforeSound(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
 function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0;const bad=()=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
   if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
@@ -537,12 +538,15 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const practiceAudio=new Audio();practiceAudio.preload='auto';
 let practiceTimer=0,practiceToken=0,practiceActive=false,practiceNoticeTimer=0;
 const practiceIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* The recogniser never ended (Jamie 07:24): no sound on this page. One clear step out: save where the learner is, reload. */
+function soundReset(){practiceNotice(ZH?'聲音要重設一下。你嘅答案已經儲存。':'Sound needs a quick reset. Your answers are saved.');const e=document.getElementById('practiceAudioNotice');clearTimeout(practiceNoticeTimer);
+ const b=document.createElement('button');b.type='button';b.id='sndreset';b.style.marginLeft='8px';b.textContent=ZH?'重設聲音':'Reset sound';b.onclick=()=>{alog('sound reset');try{window.__lessonSave&&window.__lessonSave()}catch(x){}try{saveP()}catch(x){}location.reload()};e.appendChild(b)}
 function practiceNotice(msg){let e=document.getElementById('practiceAudioNotice');if(!e){e=document.createElement('div');e.id='practiceAudioNotice';e.setAttribute('role','status');e.setAttribute('aria-live','polite');document.body.appendChild(e)}clearTimeout(practiceNoticeTimer);e.textContent=msg||'';e.hidden=!msg;if(msg)practiceNoticeTimer=setTimeout(()=>{e.hidden=true},7000)}
 const iosSound=()=>`<div class="fb" style="margin-bottom:10px">🔊 ${ZH?'iPhone 冇聲？將音量調大，再睇吓側邊嘅靜音掣係咪開咗（見到橙色即係靜音）。':'No sound on your iPhone? Turn the volume up and check the silent switch on the side (orange means silent).'}</div>`;
 function cancelPracticePrompt(){clearTimeout(practiceTimer);practiceTimer=0;++practiceToken}
 function stopPractice(){cancelPracticePrompt();practiceNotice('');if(!practiceActive)return;practiceActive=false;++SAYGEN;practiceAudio.onended=practiceAudio.onerror=practiceAudio.onplaying=null;try{practiceAudio.pause()}catch(e){}if(curAudio===practiceAudio)curAudio=null;try{speechSynthesis.cancel()}catch(e){}document.dispatchEvent(new CustomEvent('talk',{detail:false}))}
 function armPractice(t,w){stopPractice();if(practiceIOS)return;const seq=practiceToken;practiceTimer=setTimeout(()=>{if(seq===practiceToken)say(t,w)},300)}
-function say(t,who,cb){if(practiceIOS&&!beforeSound(true)){alog('say held: mic busy');practiceNotice(ZH?'講完先，再撳 🔊 聽。':'Finish speaking, then tap Listen again.');return}stopPractice();beforeSound();const txt=String(t).replace(/[{}]/g,'');
+function say(t,who,cb){if(practiceIOS&&!beforeSound()){alog('say held: mic busy');if(!curSR&&!micStream&&!MICPEND&&srStale())soundReset();else practiceNotice(ZH?'講完先，再撳 🔊 聽。':'Finish speaking, then tap Listen again.');return}stopPractice();beforeSound();const txt=String(t).replace(/[{}]/g,'');
   if(/_{2,}|\[[^\]]*\]|＿/.test(txt)){cb&&setTimeout(cb,0);return}who=who||'f';const gen=++SAYGEN;practiceActive=true;
   try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
   const urls=audioPieces(txt,who);let finished=false;
@@ -979,7 +983,7 @@ function lesson(L){
   <div class="steps" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div><p class="stepcap">${stepCap(stage)}</p><div class="howrow"><button class="sec lback" type="button" ${atStart()?'disabled':''}>‹ 上一題</button><button class="sec lset" type="button">⚙️ 麥克風同設定</button><button class="sec howsay" type="button">🙋 點用英文講？</button>${helpItem()?`<button class="sec helpme" type="button">🆘 ${ZH?'幫我答呢題':'Help me answer this'}</button>`:''}${(window.POOL||{})[L.id]?`<button class="sec qbank" type="button">📋 ${ZH?'全部考試問題':'All exam questions'}</button>`:''}</div>`;
  /* "How do I say this in English?" helper (Jaemi 21 Dec): signed-in learners, server-capped (Jaemi Pay /lesson/help, Haiku, cached).
     On any limit or error it falls back to this lesson's own patterns. */
- window.__micHelp=()=>settingsSheet();
+ window.__micHelp=()=>settingsSheet();window.__lessonSave=()=>{if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP()}};
  const atStart=()=>queue?true:(stage===1&&idx===0&&(!L.teach||!taught));
  function back(){if(atStart())return;if(stage===1&&idx===0){taught=false;skipTeach=false;show();return}if(idx>0)idx--;else{stage--;idx=items[stage].length-1}autoMic=false;show()}
  /* "Help me answer this" (Jamie 14:11): one tap, sends the current question and the learner's last attempt; keeps their facts.
