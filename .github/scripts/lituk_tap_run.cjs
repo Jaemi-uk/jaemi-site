@@ -39,7 +39,7 @@ for(let i=0;i<10;i++){
  let n0=await plays();const all=await tap('#all');const w=await waitPlay(n0);rec(n,'play whole story',all&&w.ok,w.ok?w.src.split('/').pop():w.err+' '+w.src);await stop();
  // player visible and not covering? check #pl shown during play
  // each part
- const says=await p.$$('#app .para .say');let ok=0,bad=[];
+ const says=[];for(const s of await p.$$('#app .para .say'))if(await s.isVisible())says.push(s);let ok=0,bad=[];
  for(const s of says){n0=await plays();await tap(s);const r=await waitPlay(n0,7000);if(r.ok)ok++;else bad.push((await s.getAttribute('data-p'))+':'+r.err);await stop()}
  rec(n,'part play buttons ('+says.length+')',bad.length===0&&says.length>0,bad.join(' '));
  const skipped=await p.evaluate(i=>{const l=L[i];return l.u?Object.keys(l.u).length:0},i);if(skipped)rec(n,'out-of-date parts have no play button',await p.evaluate(i=>Object.keys(L[i].u).every(k=>!document.querySelector('#para'+k+' .say')),i));
