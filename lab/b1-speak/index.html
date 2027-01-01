@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}
 .pulse{outline:3px solid var(--acc);outline-offset:2px}
 html{scroll-behavior:auto}
-#practiceAudioNotice{position:fixed;z-index:55;top:64px;left:12px;right:12px;max-width:700px;margin:auto;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);box-shadow:0 3px 14px #0B1A4A20;pointer-events:none}#practiceAudioNotice[hidden]{display:none}
+#practiceAudioNotice{position:fixed;z-index:55;top:64px;left:12px;right:12px;max-width:700px;margin:auto;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);box-shadow:0 3px 14px #0B1A4A20;pointer-events:none}#practiceAudioNotice[hidden]{display:none}#practiceAudioNotice #sndreset{pointer-events:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 main{max-width:760px;margin:0 auto;padding:18px 16px calc(120px + env(safe-area-inset-bottom))}
 main.fade{animation:fd .22s ease-out}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -387,6 +387,13 @@ const SR_STOP=new Map();
 function srLatch(r){if(!r||SR_STOP.has(r))return;SR_STOP.set(r,Date.now());alog('sr stopping');const prev=r.onend;try{r.onend=e=>{srFree(r);if(prev)try{prev.call(r,e)}catch(x){}}}catch(e){}}
 function srFree(r){if(SR_STOP.delete(r))alog('sr end (stopped)')}
 function srStale(){if(!SR_STOP.size)return false;const n=Date.now();for(const t of SR_STOP.values())if(n-t<6000)return false;return true}
+/* One gate for every recognition start (Jamie 1 Jan 08:56): srNew() is the only place a recogniser is made. While an earlier one
+   is still stopping (closed, its real end not yet arrived) or running, no second one is made: the learner is asked to wait a moment,
+   and after 6 s gets "Reset sound" (in a mock, the kind stop, with the attempt given back). The latch itself is never cleared by time. */
+function srWait(){if(!curSR&&!SR_STOP.size)return false;alog('sr start held: still stopping');
+ if(!curSR&&!MICPEND&&srStale()){if(document.body.classList.contains('mocking')&&window.__mockSvc)window.__mockSvc();else soundReset()}
+ else practiceNotice(ZH?'請等一等，再撳 🎤。':'Just a moment, then tap the mic again.');return true}
+function srNew(C){if(srWait())return null;return new C()}window.__srStopN=()=>SR_STOP.size;
 function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
 function beforeSound(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
 function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0;const bad=()=>{if(done)return;
@@ -661,6 +668,7 @@ function listen(btn,out,done,label){
  /* Without-speaking mode (Jamie 1 Jan 04:52): no path may open the mic, whatever button is still on screen. */
  if(B1_LISTEN_ONLY)return;
  if(!SR||!btn||btn.__opening||curSR)return;
+ if(srWait())return;
  const iosL=practiceIOS;
  if(!micStream&&!iosL&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){btn.__opening=true;btn.disabled=true;const g=MICGEN;
   openMic(micId).catch(e=>{if(e&&e.stale)throw e;return openMic('')}).then(st=>{btn.__opening=false;btn.disabled=false;if(btn.isConnected&&g===MICGEN&&!document.hidden&&micStream===st)listen0(btn,out,done,label);else releaseMic(st)})
@@ -675,18 +683,19 @@ function listen(btn,out,done,label){
 function listen0(btn,out,done,label){
  if(B1_LISTEN_ONLY)return;
  if(curSR||!btn.isConnected||document.hidden)return;
+ let r;try{r=srNew(SR)}catch(e){if(out)out.innerHTML=srHelp('start-failed');releaseMic(micStream);return}
+ if(!r){releaseMic(micStream);return}
  stopPractice();try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
  if(practiceIOS){try{practiceAudio.pause();practiceAudio.removeAttribute('src');practiceAudio.load()}catch(e){}}
- const g=++MICGEN,stream=micStream;let r;
- try{r=new SR()}catch(e){if(out)out.innerHTML=srHelp('start-failed');releaseMic(stream);return}
+ const g=++MICGEN,stream=micStream;
  curSR=r;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=!practiceIOS;if(SRLOCAL)try{r.processLocally=true}catch(e){}
- let finalText='',alts=[],live='',stopped=false,ended=false,failed=false,endSeen=false,conf=[],lastRes=0,prep=true,rec=null,chunks=[],guard=0,stopTimer=0,iv=0,failTimer=0;const tStart=Date.now();window.__cutAns=false;
+ let finalText='',alts=[],live='',stopped=false,ended=false,failed=false,endSeen=false,startThrew=false,conf=[],lastRes=0,prep=true,rec=null,chunks=[],guard=0,stopTimer=0,iv=0,failTimer=0;const tStart=Date.now();window.__cutAns=false;
  window.__srOn=true;window.__lastAct=Date.now();const T0=performance.now(),TM={local:!!SRLOCAL};window.__srTimes=TM;const mark=k=>{if(TM[k]==null)TM[k]=Math.round(performance.now()-T0)};
  const active=()=>!ended&&g===MICGEN&&curSR===r;
  const retryLabel=label||'🎤 再講一次';
  const restore=()=>{if(!btn.isConnected)return;btn.disabled=false;btn.classList.remove('on');btn.textContent=retryLabel;btn.onclick=()=>listen(btn,out,done,label)};
  const dismiss=()=>{clearTimeout(guard);clearTimeout(stopTimer);clearInterval(iv);clearTimeout(failTimer);r.onstart=r.onaudiostart=r.onresult=r.onerror=r.onend=null};
- const finish=(allowScore,cancel=false)=>{if(ended)return;ended=true;stopped=true;dismiss();if(!endSeen)srLatch(r);const owns=curSR===r;if(owns){curSR=null;micCancel=null;window.__srOn=false}
+ const finish=(allowScore,cancel=false)=>{if(ended)return;ended=true;stopped=true;dismiss();/* start() threw: capture never began and no end will come, so nothing is latched. */if(!endSeen&&!(startThrew&&TM.start==null))srLatch(r);const owns=curSR===r;if(owns){curSR=null;micCancel=null;window.__srOn=false}
   if(cancel||failed)try{r.abort()}catch(e){}
   const sp=x=>String(x||'').replace(/\s+/g,' ').trim(),said=sp(sp(live).length>sp(finalText).length+2?live:finalText||live);
   const usable=allowScore&&!failed&&owns&&g===MICGEN&&!document.hidden&&btn.isConnected;
@@ -706,7 +715,7 @@ function listen0(btn,out,done,label){
   if(out){out.innerHTML=srHelp(code)+(PAGE_LANG?'':`<div class="mute" style="font-size:13px;margin-top:6px">test page code: ${esc(String(code))} · ${practiceIOS?'ios':DEV()} · try ${window.__srFail}</div>`);
    if(window.__srFail>=2){const sk=document.querySelector('[data-skip]');out.insertAdjacentHTML('beforeend','<div class="status" style="margin-top:8px">'+(ZH?'部機暫時收唔到聲都唔緊要：'+(sk?'撳「唔方便講？淨係聽」繼續，':'撳 ▶ 繼續，')+'我哋會記住叫你遲啲返嚟講。':'Not picking up your voice right now? That\'s OK: '+(sk?'tap “Can\'t speak now? Just listen” to carry on':'carry on')+', and we\'ll remind you to come back.')+'</div>');if(sk)sk.classList.add('pulse')}
    if(window.__micHelp&&!practiceIOS&&/no-speech|audio-capture|not-allowed/.test(code)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}}
-  btn.disabled=true;btn.textContent=ZH?'… 重設緊':'… Resetting';try{r.abort()}catch(e){}failTimer=setTimeout(()=>finish(false,true),600)};
+  btn.disabled=true;btn.textContent=ZH?'… 重設緊':'… Resetting';try{r.abort()}catch(e){}failTimer=setTimeout(()=>finish(false,true),startThrew?0:600)};
  btn.classList.add('on');btn.textContent='… 準備緊';btn.disabled=true;if(out){out.textContent='';const rs=out.parentElement&&out.parentElement.querySelector('#res');if(rs&&!document.body.classList.contains('mocking'))rs.innerHTML=''}
  const ready=()=>{if(!active()||failed||!prep)return;prep=false;clearTimeout(guard);btn.disabled=false;btn.textContent='■ 講完撳我';if(out&&!live)out.textContent=ZH?'🎙️ 可以講啦…':'🎙️ You can speak now…'};
  r.onstart=()=>{if(!active())return;mark('start');alog('sr start');ready()};
@@ -724,7 +733,7 @@ function listen0(btn,out,done,label){
  /* Mock (Jaemi 29 Dec, Trinity: the examiner "will gently interrupt"): after 40 s the answer ends at the next natural pause, at 60 s at the latest. Never a fault. */
  if(document.body.classList.contains('mocking')){const LONG=window.__longMs||40000;iv=setInterval(()=>{if(!active()||stopped){clearInterval(iv);return}const el=Date.now()-tStart,over=window.__mockOver&&window.__mockOver();if(el>=LONG+20000||((el>=LONG||over)&&lastRes&&Date.now()-lastRes>=900)){clearInterval(iv);window.__cutAns=true;stop()}},150)}else stopTimer=setTimeout(stop,45000);
  const tr=stream&&stream.getAudioTracks()[0];
- try{if(tr&&tr.readyState==='live'&&window.chrome){try{r.start(tr)}catch(e){r.start()}}else r.start()}catch(e){showError(e&&e.name==='NotAllowedError'?'not-allowed':'start-failed')}
+ try{if(tr&&tr.readyState==='live'&&window.chrome){try{r.start(tr)}catch(e){r.start()}}else r.start()}catch(e){startThrew=true;alog('sr start threw');showError(e&&e.name==='NotAllowedError'?'not-allowed':'start-failed')}
 }
 /* Speech-recognition confidence is not a pronunciation score: say only how clearly the browser heard the words (Jamie 22 Dec). */
 const heardFb=conf=>!conf?'':conf>=.8?'':conf>=.55?`<div>👂 ${ZH?'語音辨識大致聽到。講慢少少、每個字尾講清楚會更好。':'Speech recognition heard most of it. Speak a little more slowly and say the ends of words clearly.'}</div>`:`<div>👂 ${ZH?'語音辨識聽得唔係好清楚。講慢啲、大聲啲，對住咪講。':'Speech recognition didn\'t hear you clearly. Speak more slowly and loudly, towards the mic.'}</div>`;
@@ -1422,15 +1431,16 @@ const last=P.mocks[P.mocks.length-1];
       waits until that recogniser has fully ended, so iOS never plays while capture is open. */
    if(practiceIOS){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return 'nomic';
     /* 'ok' only when onstart was confirmed and then ended by our own abort (Jamie 04:52); a timeout, any other end or a permission error is 'nomic'. */
+    if(srWait())return 'cancel';
     const res=await new Promise(done=>{let r,started=false,ours=false,bad=false,fin=false;const end=x=>{if(fin)return;fin=true;clearTimeout(t);setTimeout(()=>done(x),150)};
      /* The check's recogniser counts as the mic (sweep 1 Jan): curSR is set until its real end, and any sound stops first. */
      const t=setTimeout(()=>{if(curSR===r)curSR=null;srLatch(r);try{r&&r.abort()}catch(e){}end('nomic')},8000);
      stopPractice();try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
-     try{r=new SRc();r.lang='en-GB';r.continuous=false;r.interimResults=false}catch(e){end('nomic');return}curSR=r;
+     try{r=srNew(SRc);if(!r){end('cancel');return}r.lang='en-GB';r.continuous=false;r.interimResults=false}catch(e){end('nomic');return}curSR=r;
      r.onstart=()=>{started=true;ours=true;try{r.abort()}catch(e){}};r.onerror=e=>{const c=e&&e.error;if(!(ours&&c==='aborted'))bad=true};
      r.onend=()=>{if(curSR===r)curSR=null;const v=started&&ours&&!bad?'ok':'nomic';alog('mic check end '+v);end(v)};
      try{r.start()}catch(e){if(curSR===r)curSR=null;end('nomic')}});
-    if(res!=='ok')return 'nomic';return soundCheck(SET.ex==='f'?'f':'m')}
+    if(res==='cancel')return 'cancel';if(res!=='ok')return 'nomic';return soundCheck(SET.ex==='f'?'f':'m')}
    try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
    const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());if(!ok)return 'nomic'}catch(e){return 'nomic'}
    return soundCheck(SET.ex==='f'?'f':'m')};
@@ -1781,7 +1791,7 @@ function mockRun(){if(B1_LISTEN_ONLY)return mockIntro();const PM=PART;PART=null;
  /* Reload or close mid-mock (Jamie 26 Dec 19:59): the mock can't carry on, so it stops kindly. The answers so far stay on this
     device, the server is asked to give the attempt back ("reload"), and the next page load says what really happened. */
  const onHide=()=>{if(!finished){finished=true;LS('live',{...(LS('live')||{}),hid:Date.now(),said:log.filter(x=>x.q&&x.t&&!x.remindNo).map(a=>({q:a.q,t:a.t}))});stopBack('reload')}};addEventListener('pagehide',onHide);
- $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null;LS('live',null);stopBack('')};
+ $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null;LS('live',null);stopBack('')};window.__mockSvc=()=>done(true,'service');
  function done(early,why){if(finished)return;finished=true;try{nameNote(false)}catch(e){}window.__mockLeave=null;removeEventListener('pagehide',onHide);cleanup();const lv=LS('live');LS('live',null);const secs=Math.round((Date.now()-t0)/1000);
   /* Ended early with 3 real answers or fewer (matches the server's 3-turn rule): incomplete, no assessment; the server gives the mock back (3 turns or fewer). */
   /* Connection lost (Jamie 26 Dec 20:50): a cancel sent offline never arrives and would end the pass for nothing, so it waits
