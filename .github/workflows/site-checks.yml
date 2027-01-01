@@ -21,6 +21,8 @@ jobs:
         run: python3 .github/scripts/check_seasonal.py
       - name: Course pages share one header, footer and branding (education/COURSE-STANDARD.md)
         run: python3 .github/scripts/check_course_shell.py
+      - name: Learner pages show no change notes; every Education page has a language control and the shared menu
+        run: python3 .github/scripts/check_learner_pages.py
       - name: Public course pages must have readable text without JavaScript (AI crawlers)
         run: python3 .github/scripts/check_course_text.py .
       - name: Public B1 pages are rebuilt from the test page (lab/b1-speak/index.html)
@@ -47,6 +49,8 @@ jobs:
         run: node .github/scripts/check_mock_answers.cjs
       - name: Driving paid episodes load safely (success, empty, malformed, 403, network, retry)
         run: node .github/scripts/check_driving_loader.cjs
+      - name: Tap check - language control and ☰ work on phone and desktop (education/COURSE-STANDARD.md section 9)
+        run: node .github/scripts/check_tap_nav.cjs .
       - name: Every page must fit 360, 390, 820, 1366 and 1920 px screens
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
