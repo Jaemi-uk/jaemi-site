@@ -251,7 +251,7 @@ const CONCERN=/\b(kill(ing)? myself|hurt(ing)? myself|harm(ing)? myself|suicid\w
 const SWEAR=/\b(fuck\w*|shit\w*|bitch\w*|bastard|cunt|dick|piss\w*|wank\w*|bollocks|crap|damn)\b/i;
 const content=t=>norm(t).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''));
 const onTopic=(ans,refs)=>{const r=new Set(refs.flatMap(content)),a=content(ans);return a.filter(w=>r.has(w)).length};
-const introOnce=k=>{try{const K='jb1_intro_'+k,id=(location.hash||'').slice(1),v=localStorage.getItem(K);if(v&&v!==id)return false;localStorage.setItem(K,id);return true}catch(e){return true}};const tries={};const tryN=k=>{const id=(location.hash||'').slice(1)+'|'+k;return (tries[id]=(tries[id]||0)+1)};
+const introOnce=k=>{try{const K='jb1_intro_'+k,id=(location.hash||'').slice(1),v=localStorage.getItem(K);if(v&&v!==id)return false;localStorage.setItem(K,id);return true}catch(e){return true}};let tries={};try{tries=JSON.parse(sessionStorage.jb1_tries||'{}')||{}}catch(e){}const tryN=k=>{const id=(location.hash||'').slice(1)+'|'+k;tries[id]=(tries[id]||0)+1;try{sessionStorage.jb1_tries=JSON.stringify(tries)}catch(e){}return tries[id]};
 /* Does the answer answer THIS question? Meaning first (Jamie's review 22 Dec): a short true answer ("Two years",
    "No, I haven't") answers it; a long answer about something else does not. Length and "because" are only tips. */
 const YNQ=/^(have|has|do|does|did|are|is|was|were|would|can|could|will)\b/;
@@ -400,7 +400,7 @@ function srWait(){if(!curSR&&!SR_STOP.size)return false;alog('sr start held: sti
 /* Lab-only experiment (Jamie 1 Jan 12:25): never switchable on the public pages. Variant A = explicit 'play-and-record' after all
    playback has stopped and right before the recogniser; 'playback' right before a sound, only once no mic is open. */
 const AUDIOFIX=!PAGE_LANG&&/[?&]audiofix=1/.test(location.search);if(AUDIOFIX)setTimeout(()=>alog('audiofix variant A: play-and-record before mic, playback before sound'),0);
-function audioMode(t){if(!AUDIOFIX||!practiceIOS)return;try{const A=navigator.audioSession;if(A&&A.type!==t){A.type=t;alog('audio mode '+t)}else if(!A)alog('audio mode: not supported')}catch(e){alog('audio mode error')}}
+function audioMode(t){if(!AUDIOFIX||AUTORESET||!practiceIOS)return;try{const A=navigator.audioSession;if(A&&A.type!==t){A.type=t;alog('audio mode '+t)}else if(!A)alog('audio mode: not supported')}catch(e){alog('audio mode error')}}
 function srNew(C){if(srWait())return null;const r=new C();audioMode('play-and-record');return r}window.__srStopN=()=>SR_STOP.size;
 function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
 function soundGuard(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
@@ -680,7 +680,7 @@ setTimeout(()=>{if(!PAGE_LANG){const v=AUTORESET?(ZH?'測試版：每次答完�
 function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window.__lastHeard=t;if(DARK.test(String(t||''))){darkNote(out);return}return done(t,...a)};
  const at=practiceIOS&&window.__lessonPos?window.__lessonPos():null,pos=at&&location.hash+'|'+at+'|'+(btn.id||'');
  const d3=(t,...a)=>{if(!pos||!AUTORESET)return d2(t,...a);alog('answer heard: reload');try{window.__lessonSave&&window.__lessonSave()}catch(e){}try{saveP()}catch(e){}
-  try{sessionStorage.jb1_rp=JSON.stringify({pos,t,a,at:Date.now()});sessionStorage.jb1_ar='1'}catch(e){return d2(t,...a)}location.reload()};
+  try{const rec=JSON.stringify({pos,t,a,at:Date.now(),picked:window.__lessonPicked?window.__lessonPicked():null});sessionStorage.jb1_rp=rec;if(sessionStorage.jb1_rp!==rec)throw 0;sessionStorage.jb1_ar='1'}catch(e){try{delete sessionStorage.jb1_rp}catch(x){}return d2(t,...a)}location.reload()};
  btn.onclick=()=>listen(btn,out,d3,label);
  if(pos&&RP&&RP.pos===pos&&Date.now()-RP.at<60000){const x=RP;RP=null;alog('answer back after reload');setTimeout(()=>d2(x.t,...(x.a||[])),0)}
 }
@@ -980,14 +980,14 @@ function micPage(){
 function lesson(L){
  /* Phones: sound + mic check once before the first lesson (coordinator 1 Jan 01:36). */
  noteUsage(L.id);L=ukView(L);
- const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS&&!(()=>{try{const a=sessionStorage.jb1_ar;delete sessionStorage.jb1_ar;return a}catch(e){return 0}})();quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
+ const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked=RP&&RP.picked&&String(RP.pos||'').startsWith(location.hash+'|')?{...RP.picked}:{},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS&&!(()=>{try{const a=sessionStorage.jb1_ar;delete sessionStorage.jb1_ar;return a}catch(e){return 0}})();quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
   <div class="steps" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<stage?'done':n===stage?'on':''}"></i>`).join('')}</div><p class="stepcap">${stepCap(stage)}</p><div class="howrow"><button class="sec lback" type="button" ${atStart()?'disabled':''}>‹ 上一題</button><button class="sec lset" type="button">⚙️ 麥克風同設定</button><button class="sec howsay" type="button">🙋 點用英文講？</button>${helpItem()?`<button class="sec helpme" type="button">🆘 ${ZH?'幫我答呢題':'Help me answer this'}</button>`:''}${(window.POOL||{})[L.id]?`<button class="sec qbank" type="button">📋 ${ZH?'全部考試問題':'All exam questions'}</button>`:''}</div>`;
  /* "How do I say this in English?" helper (Jaemi 21 Dec): signed-in learners, server-capped (Jaemi Pay /lesson/help, Haiku, cached).
     On any limit or error it falls back to this lesson's own patterns. */
- window.__micHelp=()=>settingsSheet();window.__lessonPos=()=>location.hash==='#'+L.id&&stage<=3&&!queue?stage+':'+idx:null;window.__lessonSave=()=>{if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP()}};
+ window.__micHelp=()=>settingsSheet();window.__lessonPicked=()=>picked;window.__lessonPos=()=>location.hash==='#'+L.id&&stage<=3&&!queue?stage+':'+idx:null;window.__lessonSave=()=>{if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP()}};
  const atStart=()=>queue?true:(stage===1&&idx===0&&(!L.teach||!taught));
  function back(){if(atStart())return;if(stage===1&&idx===0){taught=false;skipTeach=false;show();return}if(idx>0)idx--;else{stage--;idx=items[stage].length-1}autoMic=false;show()}
  /* "Help me answer this" (Jamie 14:11): one tap, sends the current question and the learner's last attempt; keeps their facts.

@@ -20,4 +20,15 @@ for(const C of cases){const c=await b.newContext({viewport:{width:390,height:844
  if(await nx.count()){await nx.click();await p.waitForTimeout(1500)}const m2=await mark();R(/2\//.test(m2),C.lang,C.n,'Next goes to question 2',m2);if(/public/.test(C.n))R(!(await p.evaluate(()=>!!document.getElementById('testver'))),C.lang,C.n,'no test label on the public page');
  if(C.want&&!/public/.test(C.n)){const tv=await p.evaluate(()=>(document.getElementById('testver')||{}).textContent||'');R(/reset|重設/.test(tv),C.lang,C.n,'test version label',tv)}
  R(!errs.length,C.lang,C.n,'no page errors',errs.join(';').slice(0,120));await c.close()}
+// Jamie 19:52: three tries still offer "Practise later", and a chosen answer is kept through the reloads
+for(const [lang,pg] of [['en','/education/uk-b1-speaking/'],['zh','/education/zh/uk-b1-speaking/']]){const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));let loads=0;p.on('load',()=>loads++);
+ await p.goto(`http://localhost:${PORT}${pg}?dev=ios#l1`);await p.waitForTimeout(2500);const vis=s=>p.evaluate(s=>!![...document.querySelectorAll(s)].find(x=>x.offsetParent),s);if(await vis('#go')){await p.click('#go');await p.waitForTimeout(1200)}
+ for(let i=0;i<6&&!(await vis('#mic'));i++){const n=await p.$('#nx');if(n&&await n.isVisible())await n.click();await p.waitForTimeout(800)}
+ const ch=p.locator('.ch[data-ch="2"]:visible').first();const want=(await ch.locator('.che').innerText()).trim();await ch.click();await p.waitForTimeout(1500);const l0=loads;
+ for(let i=0;i<3;i++){await p.evaluate(()=>window.__SAY.push('banana telephone'));const B=p.locator(i?'#again:visible':'#mic:visible').first();await B.click();await p.waitForTimeout(4000)}
+ const r=await p.evaluate(()=>((document.querySelector('#res')||{}).innerText||'').trim());
+ R(loads-l0===3,lang,'three wrong answers: three reloads',loads-l0);
+ R(await vis('#later'),lang,'after the third try "Practise later" is offered',r.slice(0,80));
+ const onIdx=await p.evaluate(()=>{const e=[...document.querySelectorAll('.ch.on')].find(x=>x.offsetParent);return e?e.dataset.ch:null});R(onIdx==='2',lang,'the chosen answer is still selected after the reloads',want+' / selected '+onIdx);
+ R(!errs.length,lang,'no page errors',errs.join(';').slice(0,120));await c.close()}
 console.log(f?'FAILS '+f:'ALL OK');await b.close()})();
