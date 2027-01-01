@@ -397,11 +397,14 @@ function srWait(){if(!curSR&&!SR_STOP.size)return false;alog('sr start held: sti
    unaffected. WebKit leaves the audio session in play-and-record after the recogniser (bug 218012): with the preview on, the page asks
    for play-and-record just before a recogniser starts, and for playback only when the mic is fully free (after the real end), just
    before a sound plays. Never during a clip. */
-const AUDIOFIX=/[?&]audiofix=1/.test(location.search);
+/* Lab-only experiment (Jamie 1 Jan 12:25): never switchable on the public pages. Variant A = explicit 'play-and-record' after all
+   playback has stopped and right before the recogniser; 'playback' right before a sound, only once no mic is open. */
+const AUDIOFIX=!PAGE_LANG&&/[?&]audiofix=1/.test(location.search);if(AUDIOFIX)setTimeout(()=>alog('audiofix variant A: play-and-record before mic, playback before sound'),0);
 function audioMode(t){if(!AUDIOFIX||!practiceIOS)return;try{const A=navigator.audioSession;if(A&&A.type!==t){A.type=t;alog('audio mode '+t)}else if(!A)alog('audio mode: not supported')}catch(e){alog('audio mode error')}}
-function srNew(C){if(srWait())return null;audioMode('play-and-record');return new C()}window.__srStopN=()=>SR_STOP.size;
+function srNew(C){if(srWait())return null;const r=new C();audioMode('play-and-record');return r}window.__srStopN=()=>SR_STOP.size;
 function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
-function beforeSound(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}audioMode('playback');return true}
+function soundGuard(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
+function beforeSound(){if(!soundGuard())return false;audioMode('playback');return true}
 function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0;const bad=()=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
   if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
@@ -527,7 +530,7 @@ const iosSound=()=>`<div class="fb" style="margin-bottom:10px">🔊 ${ZH?'iPhone
 function cancelPracticePrompt(){clearTimeout(practiceTimer);practiceTimer=0;++practiceToken}
 function stopPractice(){cancelPracticePrompt();practiceNotice('');if(!practiceActive)return;practiceActive=false;++SAYGEN;practiceAudio.onended=practiceAudio.onerror=practiceAudio.onplaying=null;try{practiceAudio.pause()}catch(e){}if(curAudio===practiceAudio)curAudio=null;try{speechSynthesis.cancel()}catch(e){}document.dispatchEvent(new CustomEvent('talk',{detail:false}))}
 function armPractice(t,w){stopPractice();if(practiceIOS)return;const seq=practiceToken;practiceTimer=setTimeout(()=>{if(seq===practiceToken)say(t,w)},300)}
-function say(t,who,cb){if(practiceIOS&&!beforeSound()){alog('say held: mic busy');if(!curSR&&!micStream&&!MICPEND&&srStale())soundReset();else practiceNotice(ZH?'講完先，再撳 🔊 聽。':'Finish speaking, then tap Listen again.');return}stopPractice();beforeSound();const txt=String(t).replace(/[{}]/g,'');
+function say(t,who,cb){if(practiceIOS&&!soundGuard()){alog('say held: mic busy');if(!curSR&&!micStream&&!MICPEND&&srStale())soundReset();else practiceNotice(ZH?'講完先，再撳 🔊 聽。':'Finish speaking, then tap Listen again.');return}stopPractice();beforeSound();const txt=String(t).replace(/[{}]/g,'');
   if(/_{2,}|\[[^\]]*\]|＿/.test(txt)){cb&&setTimeout(cb,0);return}who=who||'f';const gen=++SAYGEN;practiceActive=true;
   try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
   const urls=audioPieces(txt,who);let finished=false;
@@ -689,10 +692,11 @@ function listen(btn,out,done,label){
 function listen0(btn,out,done,label){
  if(B1_LISTEN_ONLY)return;
  if(curSR||!btn.isConnected||document.hidden)return;
- let r;try{r=srNew(SR)}catch(e){if(out)out.innerHTML=srHelp('start-failed');releaseMic(micStream);return}
- if(!r){releaseMic(micStream);return}
+ if(srWait()){releaseMic(micStream);return}
  stopPractice();try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
  if(practiceIOS){try{practiceAudio.pause();practiceAudio.removeAttribute('src');practiceAudio.load()}catch(e){}}
+ let r;try{r=srNew(SR)}catch(e){if(out)out.innerHTML=srHelp('start-failed');releaseMic(micStream);return}
+ if(!r){releaseMic(micStream);return}
  const g=++MICGEN,stream=micStream;
  curSR=r;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=!practiceIOS;if(SRLOCAL)try{r.processLocally=true}catch(e){}
  let finalText='',alts=[],live='',stopped=false,ended=false,failed=false,endSeen=false,startThrew=false,conf=[],lastRes=0,prep=true,rec=null,chunks=[],guard=0,stopTimer=0,iv=0,failTimer=0;const tStart=Date.now();window.__cutAns=false;
