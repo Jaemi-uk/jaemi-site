@@ -431,9 +431,10 @@ function srWait(){if(!curSR&&!SR_STOP.size)return false;alog('sr start held: sti
    unaffected. WebKit leaves the audio session in play-and-record after the recogniser (bug 218012): with the preview on, the page asks
    for play-and-record just before a recogniser starts, and for playback only when the mic is fully free (after the real end), just
    before a sound plays. Never during a clip. */
-/* Lab-only experiment (Jamie 1 Jan 12:25): never switchable on the public pages. Variant A = explicit 'play-and-record' after all
-   playback has stopped and right before the recogniser; 'playback' right before a sound, only once no mic is open. */
-const AUDIOFIX=!PAGE_LANG&&/[?&]audiofix=1/.test(location.search);if(AUDIOFIX)setTimeout(()=>alog('audiofix variant A: play-and-record before mic, playback before sound'),0);
+/* iPhone sound after speaking (Jaemi's real iPhone 1 Jan 19:19: loud again with this on). Variant A = explicit 'play-and-record' after
+   all playback has stopped and right before the recogniser; 'playback' right before a sound, only once no mic is open. audioMode()
+   acts on iPhone/iPad only. Public pages: on, unless status.json says "audiofix": false (fast off). Lab page: only with ?audiofix=1. */
+let AUDIOFIX=PAGE_LANG?!/[?&]audiofix=0/.test(location.search):/[?&]audiofix=1/.test(location.search);if(AUDIOFIX)setTimeout(()=>alog('audiofix variant A: play-and-record before mic, playback before sound'),0);
 function audioMode(t){if(!AUDIOFIX||!practiceIOS)return;try{const A=navigator.audioSession;if(A&&A.type!==t){A.type=t;alog('audio mode '+t)}else if(!A)alog('audio mode: not supported')}catch(e){alog('audio mode error')}}
 function srNew(C){if(srWait())return null;const r=new C();audioMode('play-and-record');return r}window.__srStopN=()=>SR_STOP.size;
 function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
@@ -2301,7 +2302,7 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
    progress, places and records are untouched. Set to false to reopen. */
 let B1_PAUSED=false;
 /* Open tabs follow the switch too: status.json is checked every 2 minutes and when the tab comes back into view. */
-function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
+function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;if(j.audiofix===false)AUDIOFIX=false;const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
  /* Whichever switch (or both at once) puts the AI on hold, a running mock is left at once (sweep 1 Jan). */
  if(!wasH&&AI_HELD()){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic()}if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
