@@ -25,6 +25,8 @@ jobs:
         run: python3 .github/scripts/check_course_text.py .
       - name: Public B1 pages are rebuilt from the test page (lab/b1-speak/index.html)
         run: python3 .github/scripts/build_b1_public.py --check
+      - name: B1 recordings all play at one loudness (Jaemi 1 Jan 2027)
+        run: python3 .github/scripts/check_b1_loudness.py
       - name: B1 answers a learner says or hears never contain a gap or placeholder
         run: node .github/scripts/check_b1_gaps.cjs
   screens:
