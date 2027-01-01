@@ -27,7 +27,7 @@ test("every saved examiner line has the format of the live voice route (24 kHz, 
   let ff = true; try { execFileSync("ffprobe", ["-version"], { stdio: "ignore" }); } catch { ff = false; }
   if (!ff) return; // CI without ffprobe: the voice lock above still runs
   const root = new URL("../../../lab/b1-speak/audio/", import.meta.url).pathname, bad = [];
-  for (const d of ["m", "f"]) for (const f of readdirSync(root + d)) {
+  for (const d of ["m2", "f2"]) for (const f of readdirSync(root + d)) {
     const out = execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=sample_rate,bit_rate,channels", "-of", "csv=p=0", root + d + "/" + f]).toString().trim();
     if (out !== "24000,1,48000") bad.push(d + "/" + f + " " + out);
   }
