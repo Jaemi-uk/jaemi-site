@@ -828,7 +828,7 @@ function home(){VIEW='home';
  ${rnote}${resumeL?jam(ZH?'歡迎返嚟！撳下面個掣，由你上次停低嘅地方繼續。':'Welcome back! Tap the button below to carry on where you stopped.'):sk.length?jam(ZH?`你有 <b>${sk.length} 課有題目未開口講</b>。淨係聽唔練，考試嗰陣講唔出㗎。`:`<b>${sk.length} lesson${sk.length>1?'s':''}</b> still ${sk.length>1?'have':'has'} speaking to do. Listening alone won't get the words out in the exam.`):!started?jam(ZH?'每課 10 分鐘左右：我教你考官會問咩、點答，你開口講，我即刻話你知啱唔啱。':'Each lesson takes about 10 minutes: I show you what the examiner asks and how to answer, you say it out loud, and I tell you straight away how you did.'):''}
  <div class="row" data-stay>${cta}</div>
  <div class="hlisten"><a class="btn sec" id="hintro" href="#tour">▶ ${ZH?'課程介紹（44 秒）':'Course introduction (43 s)'}</a></div>
- <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · <a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · <a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a></p><p class="mute indep" style="font-size:12.5px;margin:8px 0 0;text-align:center">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p></div>
+ <p class="mute hlinks"><a href="#intro">📖 ${ZH?'B1 考咩？':'What is B1?'}</a> · ${B1_LISTEN_ONLY?'':`<a href="#mic">🎤 ${ZH?'試咪':'Test mic'}</a> · `}<a href="#" id="hset">⚙️ ${ZH?'老師同設定':'Teacher & settings'}</a></p><p class="mute indep" style="font-size:12.5px;margin:8px 0 0;text-align:center">${ZH?'Jaemi Space 係獨立網站。本課程同 Trinity College London 冇任何關係，亦冇獲佢哋認可或贊助。GESE 係 Trinity College London 嘅考試。':'Jaemi Space is independent. This course is not affiliated with, endorsed by or sponsored by Trinity College London. GESE is an exam run by Trinity College London.'}</p></div>
  ${grp(ZH?'1 · 基本功：考官最常問嘅句式':'1 · Basics: the patterns examiners use most',LESSONS.filter(l=>l.id[0]==='l'))}
  ${grp(ZH?'2 · 六大 Conversation 題目':'2 · The six Conversation subjects',LESSONS.filter(l=>l.id[0]==='c'),`<a class="lt" href="#bank"><span class="li" aria-hidden="true">🎲</span><span class="lx"><span class="ln">${ZH?'隨時練':'Any time'}</span><b>${ZH?'題庫隨機練':'Random question practice'}</b><span class="ls">${ZH?`${bankN} 條考官問題 · 每次抽唔同`:`${bankN} examiner questions · different every time`}</span></span><span class="lst"></span></a>`)}
  <section class="lg"><h2 class="lgh">${ZH?'3 · 考試前':'3 · Before the exam'}</h2><div class="ltiles">
@@ -923,6 +923,7 @@ function devCheck(next){VIEW='devcheck';const d=DEV(),w=exWho(),nm=exName(w).tri
  const listenCheck=()=>{const b=$('#dcmic'),o=$('#dcout');b.onclick=()=>listen(b,o,t=>{o.innerHTML=(ZH?'我哋聽到：':'We heard: ')+'<b>'+esc(t)+'</b>';LS('devok',1);LS('micok',1);setTimeout(()=>{if(VIEW==='devcheck'){step=3;draw()}},1200)},'🎤 '+(ZH?'再試一次':'Try again'))};
  draw()}
 function micPage(){
+ if(B1_LISTEN_ONLY){location.replace('#home');return}
  app.innerHTML=`<h1>設定咪</h1><div class="card">
  ${jam('呢個課程要你<b>開口講</b>。手機、Windows、Mac 都用得。最穩陣：iPhone 用 Safari，Android 同電腦用 Chrome。')}
  ${canMic()?`<p class="mute" id="dev-note"></p><p><b>1.</b> 撳「開咪」，瀏覽器問你就撳「允許」。</p>
