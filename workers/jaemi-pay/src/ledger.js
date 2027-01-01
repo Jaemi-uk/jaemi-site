@@ -237,6 +237,16 @@ export class Ledger {
   // Free places (Jaemi 26 Dec): the full course for good, for the first `limit` learners. One place per account and
   // per email; the Durable Object runs one call at a time, so two learners can never take the last place together.
   // Testers get a "place-test:" row that isn't counted (and is removed with the other test access before launch).
+  // Who touched B1 since a time (Jaemi 1 Jan 01:14): paid lesson opens (usage), mock/feedback/enrol events, last seen.
+  b1Recent(a) {
+    const since = String(a.since), M = new Map(), put = (uid, k, t) => { if (!uid) return; const r = M.get(uid) || { uid }; if (!r[k] || r[k] < t) r[k] = t; M.set(uid, r); };
+    for (const r of this.all("SELECT uid, MAX(at) t FROM usage WHERE course = 'b1' AND at >= ? GROUP BY uid", since)) put(r.uid, "lesson_open", r.t);
+    for (const r of this.all("SELECT actor, MAX(at) t FROM events WHERE at >= ? AND actor LIKE 'user:%' AND (type LIKE 'mock.%' OR type LIKE 'feedback.%' OR type LIKE 'enrol.%') GROUP BY actor", since)) put(String(r.actor).slice(5), "mock_or_enrol", r.t);
+    for (const r of this.all("SELECT uid, last_seen t FROM members WHERE last_seen >= ?", since)) put(r.uid, "seen_any_jaemi_page", r.t);
+    for (const r of M.values()) r.test = this.isReviewer({ uid: r.uid, email: (this.one("SELECT email FROM members WHERE uid = ?", r.uid) || {}).email || null });
+    for (const r of M.values()) r.b1_place = !!this.one("SELECT 1 x FROM ents WHERE uid = ? AND course = 'b1' AND revoked IS NULL AND source LIKE 'place:%'", r.uid);
+    return [...M.values()];
+  }
   placesUsed(a) { return { n: this.one("SELECT COUNT(*) n FROM ents WHERE course = ? AND source LIKE 'place:%' AND revoked IS NULL", String(a.course || "")).n }; }
   claimPlace(a) {
     if (!a.uid || !a.course || !(a.limit > 0)) throw bad("bad_enrol", "uid, course and a number of places needed.");

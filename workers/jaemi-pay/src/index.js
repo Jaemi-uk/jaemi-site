@@ -134,6 +134,18 @@ async function route(req, env, url, ctx) {
     }
   }
   if (p === "/v1/portal" && m === "POST") return json(await portal(env, user, await body(req)));
+  // B1 paused (Jaemi 1 Jan 01:14, var B1_PAUSE "1"): genuine learners can't start or continue a B1 mock and get the update
+  // message; a running mock is recorded as our service failing, so the attempt is given back. Owner, testers, reviewers
+  // carry on. Lessons, the paid lessons file, places, sign-in and progress are not touched.
+  if (env.B1_PAUSE === "1" && (((p === "/v1/mock/start" || p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") || (p === "/v1/mock/status" && m === "GET"))) {
+    const c = m === "GET" ? url.searchParams.get("course") || "b1" : String((await req.clone().json().catch(() => ({}))).course || "b1");
+    if (c === "b1" && !(await testPerson(env, user))) {
+      const mk = p.startsWith("/v1/examiner/") ? mockKey(req) : null;
+      if (mk) await ledger(env).take({ key: "mfx:" + mk, limit: 1e9, ttl_s: 86400 }).catch(() => {});
+      const zh = /^zh/i.test(req.headers.get("accept-language") || "") || /\/zh\//.test(req.headers.get("referer") || "");
+      throw err(503, "b1_paused", zh ? "唔好意思，系統更新緊。請遲啲再返嚟，你嘅進度唔會受影響。" : "Sorry, we're updating the system right now. Please come back a little later. Your progress is safe.");
+    }
+  }
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
     const kind = p.endsWith("report") ? "report" : "turn";
     const b = await body(req), course = COURSE_RE.test(b.course || "") ? b.course : "b1";
@@ -575,6 +587,12 @@ export async function hubspotSync(env) {
   return out;
 }
 
+// Owner (all courses), tester-link and reviewer accounts: not genuine learners (no date limit, unlike isTestAccount).
+async function testPerson(env, user) {
+  if (user._person !== undefined) return user._person;
+  const L = ledger(env);
+  return (user._person = !!((env.JPAY && (await env.JPAY.get("tester:" + user.uid))) || (await L.isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified })) || (await L.access({ uid: user.uid, paid_only: true })).courses["*"]));
+}
 async function saveFeedback(env, req, user, b) {
   const course = String(b.course || "b1").toLowerCase(), kind = String(b.kind || "");
   if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
@@ -591,8 +609,7 @@ async function saveFeedback(env, req, user, b) {
   const L = ledger(env);
   if (!(await L.rateTake({ key: "fb|" + user.uid, limit: 1, window_ms: 60000 })).ok) throw err(429, "too_fast", b.lang === "zh" ? "請等一分鐘再試。" : "Please wait a minute and try again.");
   // Test, reviewer and owner accounts are marked at saving time and never copied to HubSpot (Jamie 31 Dec 21:06).
-  const testPerson = !!((env.JPAY && (await env.JPAY.get("tester:" + user.uid))) || (await L.isReviewer({ uid: user.uid, email: user.email, verified: !!user.verified })) || (await L.access({ uid: user.uid, paid_only: true })).courses["*"]);
-  return L.feedbackSet({ uid: user.uid, email: user.email && user.verified ? user.email : null, test: testPerson, course, kind, result, rating, text, consent_quote: consent, consent_text: ctext, lang: b.lang === "zh" ? "zh" : "en", ip: req.headers.get("cf-connecting-ip") || "" });
+  return L.feedbackSet({ uid: user.uid, email: user.email && user.verified ? user.email : null, test: await testPerson(env, user), course, kind, result, rating, text, consent_quote: consent, consent_text: ctext, lang: b.lang === "zh" ? "zh" : "en", ip: req.headers.get("cf-connecting-ip") || "" });
 }
 
 async function mockMeasured(env, user, mk, paid, kind = "full") {
@@ -1534,6 +1551,13 @@ async function adminRoute(req, env, url, p, m, who, L) {
   if (p === "grant" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.grant({ uid: b.uid, email: b.email, courses: b.courses, expires: b.expires || b.expires_at, note: b.note, reviewer: typeof b.reviewer === "boolean" ? b.reviewer : undefined, ...act })); }
   if (p === "reviewer" && m === "POST") { need(who, "access"); const b = await body(req); return json(await L.setReviewer({ uid: b.uid, email: b.email, on: !!b.on, ...act })); }
   if (p === "notify/clear-test" && m === "POST") { need(who, "sell"); return json(await L.notifyClearTest({ ...act })); }
+  // B1 right now (owner admin only, no names): genuine learners active on B1 in the last 30 minutes.
+  if (p === "b1-activity" && m === "GET") {
+    need(who, "sell"); const since = new Date(Date.now() - 30 * 60000).toISOString(), out = [];
+    for (const r of await L.b1Recent({ since })) { const t = r.test || !!((env.JPAY && (await env.JPAY.get("tester:" + r.uid))) || (await L.access({ uid: r.uid, paid_only: true })).courses["*"]); if (!t) out.push(r); }
+    const last = out.flatMap((r) => [r.lesson_open, r.mock_or_enrol, r.seen_any_jaemi_page]).filter(Boolean).sort().pop() || null;
+    return json({ paused: env.B1_PAUSE === "1", since, active_30min: out.length, with_b1_place: out.filter((r) => r.b1_place).length, last_activity: last, note: "Counts signed-in activity only: paid lesson opens, mocks, sign-ups and any signed-in Jaemi page. Lessons 1 and 2 without signing in make no server calls." });
+  }
   if (p === "hubspot" && m === "GET") { need(who, "sell"); return json({ key: !!String(env.HUBSPOT_TOKEN || "").trim(), since: env.HUBSPOT_SINCE || null, ...(env.HUBSPOT_SINCE ? await L.hsStatus({ since: env.HUBSPOT_SINCE }) : {}) }); }
   if (p === "hubspot/run" && m === "POST") { need(who, "settings"); await hubspotCheck(env, true); return json(await hubspotSync(env)); }
   if (p === "feedback" && m === "GET") { need(who, "sell"); x = await L.feedbackList({ course: COURSE_RE.test(q.course || "") ? q.course : null }); return q.format === "csv" ? csv(x.items, "jaemi-feedback") : json(x); }
