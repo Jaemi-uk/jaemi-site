@@ -433,7 +433,10 @@ function srWait(){if(!curSR&&!SR_STOP.size)return false;alog('sr start held: sti
    before a sound plays. Never during a clip. */
 /* Lab-only experiment (Jamie 1 Jan 12:25): never switchable on the public pages. Variant A = explicit 'play-and-record' after all
    playback has stopped and right before the recogniser; 'playback' right before a sound, only once no mic is open. */
-const AUDIOFIX=!PAGE_LANG&&/[?&]audiofix=1/.test(location.search);if(AUDIOFIX)setTimeout(()=>alog('audiofix variant A: play-and-record before mic, playback before sound'),0);
+const AUDIOFIX=!PAGE_LANG&&/[?&]audiofix=1/.test(location.search);
+/* Lab-only backup (1 Jan 19:12, route 2): on iPhone, once the learner has spoken, moving to the next question reloads the page
+   (progress saved, lands on that next question) so the sound starts fresh. Off unless ?autoreset=1 on the lab page. */
+const AUTORESET=!PAGE_LANG&&/[?&]autoreset=1/.test(location.search);let SPOKE=false;if(AUTORESET)setTimeout(()=>alog('autoreset on'),0);if(AUDIOFIX)setTimeout(()=>alog('audiofix variant A: play-and-record before mic, playback before sound'),0);
 function audioMode(t){if(!AUDIOFIX||!practiceIOS)return;try{const A=navigator.audioSession;if(A&&A.type!==t){A.type=t;alog('audio mode '+t)}else if(!A)alog('audio mode: not supported')}catch(e){alog('audio mode error')}}
 function srNew(C){if(srWait())return null;const r=new C();audioMode('play-and-record');return r}window.__srStopN=()=>SR_STOP.size;
 function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
@@ -773,7 +776,7 @@ function listen0(btn,out,done,label){
   /* Alternatives are whole utterances, aligned segment by segment (Jamie 29 Dec 14:59). Confidence is the LOWEST segment's; unknown (0) stays unknown. */
   for(let k=1;k<3;k++){if(fin.some(x=>x.length>k&&x[k]&&x[k].transcript))alts.push(fin.map(x=>(x.length>k&&x[k]&&x[k].transcript?x[k]:x[0]).transcript.trim()).join(' '))}finalText=f.trim();live=t.trim();if(out)out.textContent=HIDE_HEARD()?(ZH?'🎙️ 聽緊…':'🎙️ Listening…'):(ZH?'我聽到：':'We heard: ')+live};
  r.onerror=e=>showError(e&&e.error||'unknown');
- r.onend=()=>{endSeen=true;alog('sr end');if(active()){mark('end');finish(!failed)}};
+ r.onend=()=>{endSeen=true;SPOKE=true;alog('sr end');if(active()){mark('end');finish(!failed)}};
  /* Mock (Jaemi 29 Dec, Trinity: the examiner "will gently interrupt"): after 40 s the answer ends at the next natural pause, at 60 s at the latest. Never a fault. */
  if(document.body.classList.contains('mocking')){const LONG=window.__longMs||40000;iv=setInterval(()=>{if(!active()||stopped){clearInterval(iv);return}const el=Date.now()-tStart,over=window.__mockOver&&window.__mockOver();if(el>=LONG+20000||((el>=LONG||over)&&lastRes&&Date.now()-lastRes>=900)){clearInterval(iv);window.__cutAns=true;stop()}},150)}else stopTimer=setTimeout(stop,45000);
  const tr=stream&&stream.getAudioTracks()[0];
@@ -1001,7 +1004,7 @@ function micPage(){
 function lesson(L){
  /* Phones: sound + mic check once before the first lesson (coordinator 1 Jan 01:36). */
  noteUsage(L.id);L=ukView(L);
- const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS;quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
+ const RS=P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked={},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS&&!(()=>{try{const a=sessionStorage.jb1_ar;delete sessionStorage.jb1_ar;return a}catch(e){return 0}})();quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
@@ -1064,7 +1067,7 @@ function lesson(L){
  function next(){if(queue){if(!queue.length){finish();return}const k=queue.shift();stage={q:1,a:2,o:3}[k[0]];idx=+k.slice(1);show();return}
   idx++;if(idx>=items[stage].length){stage++;idx=0}show()}
  function retryPractice(draw){const y=scrollY;draw();scrollTo(0,y)}
- function show(){stopPractice();window.__srFail=0;window.__lastHeard='';scrollTo(0,0);if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP();if(welcome){welcome=false;setTimeout(()=>{const a=app.querySelector('.card');if(a)a.insertAdjacentHTML('afterbegin',jam('歡迎返嚟！由你上次停低嘅地方繼續。'))},0)}}if(stage===1)qa();else if(stage===2)ask();else if(stage===3)own();else finish();/* one instant landing on the question, right after drawing: nothing else scrolls (1 Jan: competing scrolls made phones jump) */landQ()}
+ function show(){stopPractice();window.__srFail=0;window.__lastHeard='';scrollTo(0,0);if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP();if(AUTORESET&&practiceIOS&&SPOKE){alog('auto reset');try{sessionStorage.jb1_ar='1'}catch(e){}location.reload();return}if(welcome){welcome=false;setTimeout(()=>{const a=app.querySelector('.card');if(a)a.insertAdjacentHTML('afterbegin',jam('歡迎返嚟！由你上次停低嘅地方繼續。'))},0)}}if(stage===1)qa();else if(stage===2)ask();else if(stage===3)own();else finish();/* one instant landing on the question, right after drawing: nothing else scrolls (1 Jan: competing scrolls made phones jump) */landQ()}
  const clear=k=>{skipped=skipped.filter(x=>x!==k)};
  /* Teaching step (Jaemi 21 Dec): every question = meaning in the learner's language + several answers to pick (easy -> stronger,
     each with translation + teacher audio) + the sentence pattern with a word bank to build your own, then say it. */
