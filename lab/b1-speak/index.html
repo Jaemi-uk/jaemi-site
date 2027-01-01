@@ -301,7 +301,7 @@ window.__jt={jSoft:J=>jSoft(J),jRun:(q,x,o)=>jRun(q,x,o)}; // for tests
 async function jAiCheck(J,id){const el=document.getElementById(id);if(!el||!J.said||!J.rq||!window.JaemiPay)return;
  try{if(!(await JaemiPay.signedIn()))return;el.insertAdjacentHTML('beforeend',`<span class="jsw"> ${ZH?'（核對緊…）':'(checking…)'}</span>`);
   const L0=(typeof L!=='undefined'&&L&&L.id)||'bank';
-  const r=await JaemiPay.post('/lesson/check',{course:'b1',lesson:String(L0).replace(/[^a-z0-9-]/g,'')||'bank',q:String(J.rq).slice(0,200),said:String(J.said).slice(0,400),lang:ZH?'zh-HK':'en'});
+  const r=await aiPost('/lesson/check',{course:'b1',lesson:String(L0).replace(/[^a-z0-9-]/g,'')||'bank',q:String(J.rq).slice(0,200),said:String(J.said).slice(0,400),lang:ZH?'zh-HK':'en'});
   const e2=document.getElementById(id);if(!e2||!r||!r.verdict)return;
   try{J.onAi&&J.onAi(r.verdict)}catch(x){}if(r.verdict!=='ok'&&!J.keepNext){const nb=document.getElementById('nx');if(nb)nb.remove()}
   if(r.verdict==='ok')e2.outerHTML=`<div class="fb good" style="font-size:14px">✅ ${ZH?'再核對過：你答到問題。':'Double-checked: this answers the question.'}</div>`;
@@ -349,7 +349,10 @@ const PACE={slow:{r:'-10%',zh:'慢少少',en:'A bit slower'},normal:{r:'0',zh:'�
 const pace=()=>'normal';
 function recorded(txt,who,pc){if(pc&&pc!=='normal'){const A=window.AUDIO_PACE&&window.AUDIO_PACE[pc];return A&&A[who+':'+txt]?[A[who+':'+txt]]:null}return audioPieces(txt,who)}
 const TTS={off:false,cache:new Map()};
-function ttsBlob(txt,who,pc){const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache.has(k))return TTS.cache.get(k);
+/* Without speaking or paused (Jamie 1 Jan 05:34): a page left open from before the switch makes no AI or live-voice call. */
+const AI_HELD=()=>B1_LISTEN_ONLY||(!!PAGE_LANG&&B1_PAUSED);
+const aiPost=(path,body)=>AI_HELD()?Promise.reject({code:'held'}):JaemiPay.post(path,body);
+function ttsBlob(txt,who,pc){if(AI_HELD())return Promise.reject(new Error('held'));const k=who+':'+(pc||'normal')+':'+txt;if(TTS.cache.has(k))return TTS.cache.get(k);
  const M=window.JaemiPay&&JaemiPay.mock;
  const p=M&&M.tts?M.tts(txt,who,PACE[pc||'normal'].r).then(b=>{if(!b||!b.size||!/audio/.test(b.type))throw new Error('noaudio');return URL.createObjectURL(b)}):Promise.reject(new Error('nopay'));
  p.catch(e=>{TTS.why=String(e&&(e.code||e.message||e.status)||'');TTS.fails=(TTS.fails||0)+1;TTS.cache.delete(k)});TTS.cache.set(k,p);return p}
@@ -974,7 +977,7 @@ function lesson(L){
   const out=sh.querySelector('#hres');
   sh.querySelector('#hgo').onclick=async()=>{const ask=sh.querySelector('#hq').value.trim();if(!ask)return;const go=sh.querySelector('#hgo');go.disabled=true;out.innerHTML='<p class="mute">諗緊…</p>';
    try{if(!window.JaemiPay||!(await JaemiPay.signedIn())){out.innerHTML=fallback(`呢個幫手要先登入 Jaemi Member。<a href="${esc(window.JaemiPay?JaemiPay.signInURL():'/member/')}">登入</a>`);return}
-    const r=await JaemiPay.post('/lesson/help',{course:'b1',lesson:L.id,ask,lang:LANG});
+    const r=await aiPost('/lesson/help',{course:'b1',lesson:L.id,ask,lang:LANG});
     const gap=t=>/_{2,}|\[[^\]]*\]|＿/.test(String(t||''));if(r&&r.pattern&&(gap(r.en)||String(r.pattern).trim().toLowerCase()===String(r.en||'').trim().toLowerCase()))r.pattern='';if(r&&gap(r.tip))r.tip='';if(r&&gap(r.en))r.en='';
     if(!r||r.refuse||!r.en){out.innerHTML=fallback('我只可以幫你講同今課有關嘅英文，或者答今課嘅問題。');return}
     out.innerHTML=`<p class="en" style="color:var(--blue)">${esc(r.en)}</p>${ZH&&r.zh?`<p class="zh">意思：${esc(r.zh)}</p>`:''}${r.pattern?`<p class="en pat">${esc(r.pattern)}</p>`:''}${r.tip?`<div class="fb">${esc(r.tip)}</div>`:''}
@@ -1414,7 +1417,7 @@ const last=P.mocks[P.mocks.length-1];
   if(AI_STATE!=='on'||g.disabled||g.dataset.busy)return;
   /* Locked before the first wait (Jamie 04:52): a second tap or the part buttons can't open a second check or start. */
   g.disabled=true;g.dataset.busy='1';const unlock=()=>{delete g.dataset.busy;if(g.isConnected)g.disabled=false};
-  const aist0=($('#aist')||{}).innerHTML;let mr;try{mr=await micReady()}catch(e){mr='nomic'}if(!g.isConnected){delete g.dataset.busy;return}if(mr==='cancel'){unlock();return}if(mr==='ok'){const el=$('#aist');if(el&&aist0!=null&&/⚠️/.test(el.innerHTML)&&!/⚠️/.test(aist0))el.innerHTML=aist0}
+  const aist0=($('#aist')||{}).innerHTML;let mr;try{mr=await micReady()}catch(e){mr='nomic'}if(!g.isConnected){delete g.dataset.busy;return}if(mr==='cancel'||AI_HELD()){unlock();return}if(mr==='ok'){const el=$('#aist');if(el&&aist0!=null&&/⚠️/.test(el.innerHTML)&&!/⚠️/.test(aist0))el.innerHTML=aist0}
   if(mr!=='ok'){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(practiceIOS?(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. ')+srHelp('not-allowed').replace(/撳 🎤|tap 🎤/,ZH?'再撳開始':'press Start again'):(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.'));unlock();return}
   if(!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start)){unlock();return}
   {const g0t=g.textContent;const live=()=>document.body.classList.contains('mocking');const rel=()=>{delete g.dataset.busy;g.disabled=false;g.textContent=g0t};g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
@@ -1422,7 +1425,7 @@ const last=P.mocks[P.mocks.length-1];
    if(LS('offstop')||payPending()){await settleStop();if(LS('offstop')||payPending()){rel();const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'我哋仲整理緊你上次嘅模擬試。請檢查網絡，等一陣再撳開始。':'We\'re still sorting out your last practice exam. Please check your connection and press Start again in a moment.');return}}
    /* Re-check the switches after every wait: a flip to without-speaking or paused while Start was pending never starts a mock. */
    if(B1_LISTEN_ONLY||(PAGE_LANG&&B1_PAUSED)||!g.isConnected){rel();return}
-   const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW,...(PART?{part:PART}:{})});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'}}catch(e){/* A mock already starting or live (Payments 1 Jan): a late Start error, e.g. "today's mock done", changes nothing. */if(live()){delete g.dataset.busy;return}rel();if(!g.isConnected)return;if(e&&e.code==='cancelled')return;
+   const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW,...(PART?{part:PART}:{})});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'};if(AI_HELD()||!g.isConnected){cancelPass('switch');rel();return}}catch(e){/* A mock already starting or live (Payments 1 Jan): a late Start error, e.g. "today's mock done", changes nothing. */if(live()){delete g.dataset.busy;return}rel();if(!g.isConnected)return;if(e&&e.code==='cancelled')return;
     /* Start never hangs (Jamie 29 Dec 14:59): after 20 s nothing starts. The next press reuses the same start (payments
        library, 29 Dec 19:05), so a late first answer is the same mock and nothing counts twice; the page never cancels it. */
     if(e&&/^(slow|timeout|aborted)$/.test(e.code||'')){const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'暫時開始唔到。冇計你一次模擬試。請等一陣再撳「開始」。':'We couldn\'t start just now, and nothing was counted. Please press Start again in a moment.');return}
@@ -1432,7 +1435,7 @@ const last=P.mocks[P.mocks.length-1];
     if(cd==='voice_busy'){const mn=Math.max(1,+((String(e.message||'').match(/about (\d+) minute/)||[])[1]||2));if(el)el.innerHTML=`<div class="status" role="status">${ZH?`而家有好多人做緊模擬試。請大約 ${mn} 分鐘後再撳「開始」。呢次冇計你一次模擬試。`:`A lot of people are taking a mock exam right now. Please press Start again in about ${mn} minute${mn===1?'':'s'}. Nothing has been counted.`}</div>`;return}
     const own=LIMIT_MSG[cd]&&!UNAV_CODES.test(cd);if(el)el.innerHTML=own?'⚠️ '+LIMIT_MSG[cd]:unavHTML();if(!own){const r0=g.closest('.row');(r0||g).classList.add('hide')}return}}
   /* What was left BEFORE this mock (Jamie 26 Dec 19:59): after a reload the page compares, and says "not counted" only when it really wasn't. */
-  delete g.dataset.busy;if(live())return;
+  delete g.dataset.busy;if(document.body.classList.contains('mocking'))return;
   LS('live',{at:Date.now(),left:MOCK_STATUS.mocks_left_month??null,today:MOCK_STATUS.mocks_left_today??null});
   mockRun()};
  aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,
@@ -1460,7 +1463,7 @@ const inTime=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj({code
   /* Retries never outlive the wait the learner sees (Jamie 29 Dec 14:59): no retry starts after o.until or once o.alive()
      says the screen has moved on. The same body (with its turn_id) is sent again, so the server can count one turn once. */
   const ok=()=>(!o.alive||o.alive())&&(!o.until||Date.now()<o.until);if(!ok())return Promise.reject({code:'gone'});
-  return JaemiPay.post(path,body).catch(e=>{if(n>1&&!HARD_AI.test(e&&e.code||'')&&!(e&&e.code==='ai_refusal')&&(!o.until||Date.now()+900+1000<o.until))return new Promise(r=>setTimeout(r,900)).then(()=>ok()?postRetry(path,body,n-1,o):Promise.reject({code:'gone'}));throw e})};
+  return aiPost(path,body).catch(e=>{if(n>1&&!HARD_AI.test(e&&e.code||'')&&!(e&&e.code==='ai_refusal')&&(!o.until||Date.now()+900+1000<o.until))return new Promise(r=>setTimeout(r,900)).then(()=>ok()?postRetry(path,body,n-1,o):Promise.reject({code:'gone'}));throw e})};
 let REPTRY=0;const REPORT_MS=()=>window.__REPORT_MS||(MOCK_STATUS.tier==='paid'?45000:20000);
 /* Part practice (coordinator OK 31 Dec, test page only): one part of the mock alone, Topic or one Conversation subject, 5 minutes.
    Shown only when the server says it is on for this account (mock.status part.on). Its own small free booking, never one of the
