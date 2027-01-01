@@ -8,6 +8,8 @@ const out=[];const rec=(lesson,control,ok,note='')=>out.push({engine,dev,lang,au
 (async()=>{const type=engine==='msedge'?pw.chromium:pw[engine];const opts=engine==='msedge'?{channel:'msedge'}:{};if(engine==='chromium'||engine==='msedge')opts.args=['--autoplay-policy=no-user-gesture-required'];if(engine==='firefox')opts.firefoxUserPrefs={'media.autoplay.default':0};
 const br=await type.launch(opts);const D={...DEV};delete D.defaultBrowserType;if(engine==='firefox'){delete D.isMobile}
 const ctx=await br.newContext(D);
+// Signed-in simulation: with no real account, Firebase reports 'signed out' and clears the member flag, so keep Firebase away in that run.
+if(auth==='in')await ctx.route(/gstatic\.com\/firebasejs|identitytoolkit|securetoken/,r=>r.abort());
 await ctx.addInitScript(a=>{try{localStorage.setItem('jrg-consent','no');if(a==='in'){localStorage.setItem('lituk10_member','1');localStorage.setItem('jaemi_member','1')}}catch(e){}
  window.__plays=[];const op=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){const rec={src:this.currentSrc||this.src,playing:false,err:null};window.__plays.push(rec);this.addEventListener('playing',()=>rec.playing=true,{once:true});this.addEventListener('error',()=>rec.err='error',{once:true});return op.call(this)}},auth);
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,150)));
