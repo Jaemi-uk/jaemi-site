@@ -29,6 +29,11 @@ def open_pages():
     return out
 
 
+def paused(c):
+    """A course being updated: still listed, but nothing sends people to it ("paused" in courses.json)."""
+    return bool(c.get("paused")) and not PREVIEW
+
+
 def public_promos(planets):
     """What the planets promote on the public homepage. A planet that promotes a course waits for that course."""
     if not planets["live"]:
@@ -37,6 +42,8 @@ def public_promos(planets):
     for i, p in planets["promos"].items():
         if p and p.get("course"):
             c = live.get(p["course"])
+            if c and paused(c):
+                c = None
             p = dict(p, href=c["url"]["en"], selling=c.get("selling"), offer=offer_words(c, "en")) if c else None
         out[i] = p
     return out
@@ -79,7 +86,7 @@ def two(pair):
 def offer_words(c, lang):
     """The free-places offer of one course as ready HTML pieces, or None. Each piece holds both states: places open and places gone."""
     o = c.get("offer")
-    if not o:
+    if not o or paused(c):
         return None
     en, g, a = lang == "en", o["gone"], f'data-offer="{e(c["id"])}"'
     both = lambda opened, gone: f'<span {a} data-when="open">{e(opened)}</span><span {a} data-when="gone" hidden>{e(gone)}</span>'
@@ -93,7 +100,7 @@ PREVIEW = False   # build_planets_preview.py turns this on: the private pages sh
 
 
 def promoted(c):
-    o = c.get("offer") or {}
+    o = {} if paused(c) else c.get("offer") or {}
     return o if (o.get("promote") or PREVIEW) and o.get("slide") else None
 
 
@@ -138,7 +145,7 @@ CSS = """
 [data-offer][hidden]{display:none!important}
 .cl{display:grid;gap:16px;margin:0;padding:0;list-style:none}.cl li[hidden]{display:none}
 .course.row{grid-template-columns:240px 1fr auto;gap:24px;padding:16px;border-color:var(--line);align-items:center;box-shadow:0 4px 16px rgba(11,26,74,.06)}
-.course.row:hover{border-color:var(--mint)}
+.course.row:hover{border-color:var(--mint)}.course.row.soon{grid-template-columns:240px 1fr}.course.row.soon:hover{border-color:var(--line);transform:none}
 .kv{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#DDE7F7}
 .kv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kv q{position:absolute;left:10px;right:10px;bottom:10px;width:fit-content;max-width:calc(100% - 20px);quotes:none;background:#fff;color:#0B1A4A;font:700 13px/1.3 var(--body);padding:7px 11px;border-radius:12px 12px 12px 3px;box-shadow:0 3px 12px rgba(11,26,74,.25)}
@@ -157,8 +164,8 @@ CSS = """
 .hero p.h1{color:#fff}.oprice{display:block;margin:0 0 4px;color:#fff;font-size:18px}
 .oline{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;color:var(--navy);font-size:15px}
 @media(max-width:1000px){.gsec.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.course.row{grid-template-columns:200px 1fr;gap:12px 18px;align-items:start}.course.row .go{grid-column:2;justify-self:start}}
-@media(max-width:560px){.course.row{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.kv{aspect-ratio:16/10}.course.row .go{grid-column:1;justify-self:stretch}.gsec.sub{gap:10px}.gsec.sub a{flex-direction:column;gap:6px;padding:12px}.gsec.sub i{display:none}
+@media(max-width:820px){.course.row,.course.row.soon{grid-template-columns:200px 1fr;gap:12px 18px;align-items:start}.course.row .go{grid-column:2;justify-self:start}}
+@media(max-width:560px){.course.row,.course.row.soon{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.kv{aspect-ratio:16/10}.course.row .go{grid-column:1;justify-self:stretch}.gsec.sub{gap:10px}.gsec.sub a{flex-direction:column;gap:6px;padding:12px}.gsec.sub i{display:none}
 .cl.many{gap:12px}.many .course.row{grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:start}.many .kv{aspect-ratio:1;grid-row:1/3}.many .kv q,.many .d{display:none}.many .t{font-size:18px}.many .can{font-size:14.5px;margin:4px 0 0}.many .course.row .go{grid-column:2;justify-self:start;padding:9px 16px;margin-top:6px}.course.row .go{min-width:0;max-width:100%;white-space:normal}}
 @media(max-width:820px){.hero .art.photo img{aspect-ratio:16/10;max-height:300px}}
 """
@@ -175,6 +182,10 @@ def row(c, lang):
         w["pill"] = f'<span {a} data-when="open">{e(p["hurry"][lang == "en"])}</span><span {a} data-when="gone" hidden>{two(c["tag"])}</span>'
     line = f'<span class="oline" data-offer="{e(c["id"])}" data-when="open"><b>{e(p["price"][lang == "en"])}</b></span>' if p else ""
     link = w["link"] if w else f'href="{e(c["url"][lang])}"'
+    if paused(c):   # the same card without a link or a button
+        return (f'<li data-s="{e(c["subject"])}"><div class="course row soon"><span class="kv"><img src="{e(c["img"])}" alt="{e(c["alt"][lang == "en"])}" width="960" height="720" loading="lazy" decoding="async"></span><span>'
+                f'<span class="t">{two(c["name"])}<span class="pill">{two(("更新緊，好快返嚟", "Updating, back soon"))}</span></span>'
+                f'<span class="can"><small>{two(("你會練習", "You’ll practise"))}</small>{two(c["can"])}</span><span class="d">{two(c["how"])}</span></span></div></li>\n')
     return (f'<li data-s="{e(c["subject"])}"><a class="course row" {link}><span class="kv"><img src="{e(c["img"])}" alt="{e(c["alt"][lang == "en"])}" width="960" height="720" loading="lazy" decoding="async"><q lang="en"{" class=up" if c.get("bubble_at") == "top" else ""}>{e(c["bubble"])}</q></span><span>'
             f'<span class="t">{two(c["name"])}<span class="pill{" new" if c.get("new") else ""}">{w["pill"] if w else two(c["tag"])}</span></span>'
             f'<span class="can"><small>{two(("你會練習", "You’ll practise"))}</small>{two(c["can"])}</span><span class="d">{two(c["how"])}</span>{line}'

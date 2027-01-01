@@ -3,7 +3,7 @@
  "subjects": {"english": ["英文", "English"], "uk-life": ["英國生活", "UK life"], "driving": ["駕駛", "Driving"], "ai": ["AI 同科技", "AI and tech"], "work": ["工作", "Work"], "school": ["升學", "School"]},
  "courses": [
   {
-   "id": "b1", "live": true, "selling": false, "subject": "english", "new": true,
+   "id": "b1", "paused": true, "live": true, "selling": false, "subject": "english", "new": true,
    "name": ["英國 B1 英語口試", "UK B1 English speaking test"],
    "tag": ["新課程", "New course"],
    "can": ["聽考官問題，開口答，講出原因，再反問考官。", "Answering an examiner’s questions out loud, giving reasons and asking questions back."],
@@ -50,6 +50,7 @@
    "bubble": "Who was the first Tudor king?", "bubble_at": "top"
   }
  ],
+ "_read_me_paused": "One switch. \"paused\": true on a course takes its banner slide, homepage strip, planet promotion, offer and links off the public homepage and Education homes, and its card says 'Updating, back soon'. Remove it (or set false) and rebuild to bring everything back. The private pages at /lab/home-planets/ keep showing the full design.",
  "_read_me_films": "The pictures in the channel cards at the foot of the Education home. Dates work as described in _home/dated.py: a seasonal picture needs 'from' and 'until' and leaves by itself; every channel keeps at least two for any time of year, each with a 'review' date. Look at the picture itself: words inside it can be seasonal too.",
  "films": {
   "@MinoAINews": [
