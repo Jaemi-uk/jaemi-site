@@ -127,9 +127,10 @@ def build(lang, src, ls):
     for name in ["lessons.js", "judge.js", "pool.js", "examiner-art.js", "audio.js", "i18n.js"]:
         v = hashlib.md5((ROOT / "lab/b1-speak" / name).read_bytes()).hexdigest()[:8]
         sub(f'<script src="{name}"></script>', f'<script src="{LAB}{name}?v={v}"></script>')
-    # Recordings and examiner pictures are listed with paths relative to the test page: point them there.
+    # Recordings (free lines, paid lines by hash, paces) and examiner pictures are listed with paths relative to the test page: point them there.
+    # (1 Jan 2027: AUDIO_H was missed, so every Lesson 3-12 recording was a 404 on the public pages.)
     fix = ("<script>{const B='" + LAB + "',f=u=>typeof u==='string'&&!/^(https?:|\\/|data:|blob:)/.test(u)?B+u:u;"
-           "const A=window.AUDIO||{};for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>")
+           "for(const A of [window.AUDIO,window.AUDIO_H,...Object.values(window.AUDIO_PACE||{})])if(A)for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>")
     i = h.index(f'<script src="{LAB}audio.js')
     j = h.index("</script>", i) + len("</script>")
     h = h[:j] + "\n" + fix + h[j:]

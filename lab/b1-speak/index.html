@@ -10,7 +10,9 @@
 <style>
 :root{--bg:#fff;--soft:#F4F7FF;--soft2:#EAF0FF;--line:#D3DBF0;--ink:#0B1A4A;--navy:#0F2240;--top:#0B0F17;--tink:#EEF3FA;--edu:#5BE49B;--mint:#0B8F79;--mintb:#E8F8F4;--card:#fff;--mute:#44517A;--blue:#0F2240;--acc:#FFB400;--bad:#D62F2F;--good:#0B8F79;--mid:#B26B00;--disp:"Poppins","Arial Black",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+.pulse{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-behavior:auto}
+#practiceAudioNotice{position:fixed;z-index:55;top:64px;left:12px;right:12px;max-width:700px;margin:auto;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);box-shadow:0 3px 14px #0B1A4A20;pointer-events:none}#practiceAudioNotice[hidden]{display:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 main{max-width:760px;margin:0 auto;padding:18px 16px calc(120px + env(safe-area-inset-bottom))}
 main.fade{animation:fd .22s ease-out}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -99,7 +101,7 @@ body.nodock #totop{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .w{display:inline-block;padding:1px 6px;margin:2px;border-radius:6px;font-weight:700}
 .w.ok{background:#0B8F7920;color:var(--good)}.w.no{background:#D62F2F18;color:var(--bad);text-decoration:underline}
 .score{font:800 36px var(--disp)}
-.ch{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--line);border-radius:14px;padding:10px 56px 10px 12px;background:#fff;cursor:pointer;margin-top:8px}.ch.on{border-color:var(--mint);background:var(--mintb)}.ch .che{font:700 17px/1.35 var(--disp);color:var(--ink)}.ch .chz{color:var(--mute);font-size:15px}.ch .chp{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:40px;min-width:40px;padding:0 8px}
+.ch{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--line);border-radius:14px;padding:10px 56px 10px 12px;background:#fff;cursor:pointer;margin-top:8px}.ch.on{border-color:var(--mint);background:var(--mintb)}.ch .che{font:700 17px/1.35 var(--disp);color:var(--ink)}.ch .chz{color:var(--mute);font-size:15px}.ch .chp{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:52px;width:52px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:24px;pointer-events:none}.ch{padding-right:70px}.ch:active{transform:scale(.99)}.ch.playing{border-color:var(--mint);box-shadow:0 0 0 3px #0B8F7933}.ch.playing .chp{background:var(--mint);color:#fff;border-color:var(--mint)}.chhint{margin:4px 0 0;font-size:15px;font-weight:600;color:var(--mint)}
 .lv{align-self:flex-start;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--soft2);color:var(--navy)}.lv2{background:#FFF1D6;color:#7A4A00}.lvh{background:#eef2ff;color:#3730a3}.lv3{background:var(--mintb);color:var(--mint)}
 .sh{font-size:16px;margin:18px 0 4px;color:var(--navy)}.pat{font-size:18px;background:var(--soft);border-radius:10px;padding:8px 12px}
 .bank{text-align:left}.bank .bg{margin-top:10px}.bank .bg .en{display:block;margin:2px 0 0}.chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:6px}.chip{min-height:40px;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-weight:600;display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}.chip small{font-weight:400;color:var(--mute);font-size:12px}.chip.on{border-color:var(--mint);background:var(--mintb)}
@@ -446,7 +448,7 @@ const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,
   const img=new Image();img.onload=()=>{this.cv=cv;this.img=img;this.geo=media.mouth;this.loop()};img.src=media.still;
   try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();this.ctx.resume()}catch(e){this.ctx=null}},
  stop(){cancelAnimationFrame(this.raf);this.cv=null;this.an=null},
- attach(a){if(!this.cv||!this.ctx||this.ctx.state!=='running')return false;try{const src=this.ctx.createMediaElementSource(a),an=this.ctx.createAnalyser();an.fftSize=512;src.connect(an);an.connect(this.ctx.destination);this.an=an;this.buf=new Float32Array(an.fftSize);a.addEventListener('ended',()=>{if(this.an===an)this.an=null});a.addEventListener('pause',()=>{if(this.an===an)this.an=null});return true}catch(e){return false}},
+ attach(a){if(practiceIOS||!this.cv||!this.ctx||this.ctx.state!=='running')return false;try{const src=this.ctx.createMediaElementSource(a),an=this.ctx.createAnalyser();an.fftSize=512;src.connect(an);an.connect(this.ctx.destination);this.an=an;this.buf=new Float32Array(an.fftSize);a.addEventListener('ended',()=>{if(this.an===an)this.an=null});a.addEventListener('pause',()=>{if(this.an===an)this.an=null});return true}catch(e){return false}},
  pulse(){this.until=performance.now()+140},
  quiet(){this.an=null;this.until=0},
  loop(){const cv=this.cv;if(!cv||!cv.isConnected){this.cv=null;return}
@@ -465,14 +467,26 @@ const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,
   c.drawImage(off,lx0,ly+d);c.restore()}};
 window.__MOUTH=MOUTH;const ANIM=()=>window.CARTOON&&CARTOON.on?CARTOON:MOUTH;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tryplay');if(b){e.preventDefault();say(b.dataset.say,exWho())}});
-function say(t,who,cb){const txt=String(t).replace(/[{}]/g,'');
- /* A gap or a placeholder is never read aloud (Jaemi 29 Dec 22:15: "underscore underscore"). */
- if(/_{2,}|\[[^\]]*\]|＿/.test(txt)){cb&&setTimeout(cb,0);return}who=who||'f';SAYGEN++;
- try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
- const urls=audioPieces(txt,who);
- const st=()=>document.dispatchEvent(new CustomEvent('talk',{detail:true})),en=()=>{document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
- if(urls){let k=0;const nx=()=>{if(k>=urls.length){en();return}const a=new Audio(urls[k++]);curAudio=a;ANIM().attach(a);a.onplay=st;a.onended=()=>{if(curAudio===a)nx()};a.onerror=en;a.play().catch(en)};nx();return}
- try{const u=new SpeechSynthesisUtterance(txt);const v=VO[who];if(v)u.voice=v;u.lang='en-GB';u.onstart=()=>{st();ANIM().pulse()};u.onboundary=()=>ANIM().pulse();u.onend=()=>{ANIM().quiet();en()};u.onerror=en;speechSynthesis.speak(u)}catch(e){en()}}
+/* Practice only: one tap-authorized player, no stale delayed prompt or silent errors. */
+const practiceAudio=new Audio();practiceAudio.preload='auto';
+let practiceTimer=0,practiceToken=0,practiceActive=false,practiceNoticeTimer=0;
+const practiceIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function practiceNotice(msg){let e=document.getElementById('practiceAudioNotice');if(!e){e=document.createElement('div');e.id='practiceAudioNotice';e.setAttribute('role','status');e.setAttribute('aria-live','polite');document.body.appendChild(e)}clearTimeout(practiceNoticeTimer);e.textContent=msg||'';e.hidden=!msg;if(msg)practiceNoticeTimer=setTimeout(()=>{e.hidden=true},7000)}
+const iosSound=()=>`<div class="fb" style="margin-bottom:10px">🔊 ${ZH?'iPhone 冇聲？將音量調大，再睇吓側邊嘅靜音掣係咪開咗（見到橙色即係靜音）。':'No sound on your iPhone? Turn the volume up and check the silent switch on the side (orange means silent).'}</div>`;
+function cancelPracticePrompt(){clearTimeout(practiceTimer);practiceTimer=0;++practiceToken}
+function stopPractice(){cancelPracticePrompt();practiceNotice('');if(!practiceActive)return;practiceActive=false;++SAYGEN;practiceAudio.onended=practiceAudio.onerror=practiceAudio.onplaying=null;try{practiceAudio.pause()}catch(e){}if(curAudio===practiceAudio)curAudio=null;try{speechSynthesis.cancel()}catch(e){}document.dispatchEvent(new CustomEvent('talk',{detail:false}))}
+function armPractice(t,w){stopPractice();if(practiceIOS)return;const seq=practiceToken;practiceTimer=setTimeout(()=>{if(seq===practiceToken)say(t,w)},300)}
+function say(t,who,cb){stopPractice();const txt=String(t).replace(/[{}]/g,'');
+  if(/_{2,}|\[[^\]]*\]|＿/.test(txt)){cb&&setTimeout(cb,0);return}who=who||'f';const gen=++SAYGEN;practiceActive=true;
+  try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
+  const urls=audioPieces(txt,who);let finished=false;
+  const live=()=>gen===SAYGEN&&practiceActive&&!finished;
+  const st=()=>{if(live()){practiceNotice('');document.dispatchEvent(new CustomEvent('talk',{detail:true}))}};
+  const en=()=>{if(!live())return;finished=true;practiceActive=false;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
+  const fail=e=>{if(!live())return;practiceNotice(e&&e.name==='NotAllowedError'?(ZH?'再撳 🔊 開啟聲音。':'Tap Listen again to enable audio.'):(ZH?'聲音暫時播唔到，請再撳 🔊。':'Audio could not play. Tap Listen to retry.'));en()};
+  if(urls&&urls.length){let k=0;const a=practiceAudio;const nx=()=>{if(!live())return;if(k>=urls.length){en();return}a.onended=a.onerror=a.onplaying=null;const clip=++k;try{a.src=urls[k-1];curAudio=a;const current=()=>live()&&clip===k&&curAudio===a;
+    a.onplaying=()=>{if(current()&&!a.paused)st()};a.onended=()=>{if(current()&&a.ended)nx()};a.onerror=e=>{if(current()&&a.error)fail(e)};const p=a.play();if(p&&p.catch)p.catch(e=>{if(current())fail(e)})}catch(e){fail(e)}};nx();return}
+  try{const u=new SpeechSynthesisUtterance(txt);const v=VO[who];if(v)u.voice=v;u.lang='en-GB';u.onstart=()=>{if(live()){st();ANIM().pulse()}};u.onboundary=()=>{if(live())ANIM().pulse()};u.onend=()=>{if(live()){ANIM().quiet();en()}};u.onerror=fail;speechSynthesis.speak(u)}catch(e){fail(e)}}
 const exName=w=>w==='m'?'Michael ':'Helen ';
 /* A short answer that fits THIS question (Jamie 23 Dec: "Two years" was shown as the example for every question). */
 const shortEx=it=>String(shortEx0(it)||'').replace(/[.!?]+$/,'');const shortEx0=it=>{const q=it&&it.q||'';if(it&&it.short)return it.short;if(/how long/i.test(q))return /job|work/i.test(q)?'Since 2021':/town|city|here/i.test(q)?'Since 2022':'Two years';const c=((it&&it.choices)||[]).map(x=>x.en).filter(Boolean).sort((a,b)=>a.length-b.length)[0];return c&&c.split(/\s+/).length<=4?c:''};
@@ -576,7 +590,11 @@ window.__closeMic=closeMic;
 if(typeof document!=='undefined'){addEventListener('pagehide',closeMic);document.addEventListener('visibilitychange',()=>{if(document.hidden)closeMic()})}
 async function openMic(id){const g=MICGEN;if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;const st=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},echoCancellation:true,noiseSuppression:true,autoGainControl:true}:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(g!==MICGEN||document.hidden){st.getTracks().forEach(t=>t.stop());throw Object.assign(new Error('stale'),{stale:true})}micStream=st;return st}
 /* Speaking only: no typed answers anywhere in the course (Jamie 30 Dec 00:04). */
-function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window.__lastHeard=t;return done(t,...a)};btn.onclick=()=>listen(btn,out,d2,label);
+/* Words about dying or self-harm are never praised or marked (Jaemi's test 1 Jan: "I'm going to die this weekend" was marked correct).
+   A kind note instead, allowing for the microphone mishearing, and the learner simply answers again. */
+const DARK=/\b(die|dying|dead|kill (my ?self|me)|suicide|end (my|it all)|hurt (my ?self)|self[- ]harm)\b/i;
+function darkNote(out){if(!out)return;const res=out.parentElement&&out.parentElement.querySelector('#res');const h=`<div class="fb">${ZH?'我哋聽到嘅說話好似唔係你想練習嘅答案（亦可能係咪聽錯）。如果你最近唔開心，可以搵人傾吓：Samaritans 116 123（免費、24 小時）。準備好就撳 🎤，用返上面其中一個答案再答。':'What we heard doesn\'t sound like an answer you meant to practise (the microphone may also have misheard). If you\'re going through a hard time, you can talk to someone at Samaritans on 116 123 (free, any time). When you\'re ready, press 🎤 and answer again, using one of the answers above.'}</div>`;if(res)res.innerHTML=h;else out.insertAdjacentHTML('beforeend',h)}
+function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window.__lastHeard=t;if(DARK.test(String(t||''))){darkNote(out);return}return done(t,...a)};btn.onclick=()=>listen(btn,out,d2,label);
 }
 /* During a mock a learner sees no words, neither the examiner's nor their own (Jaemi 23:41, 29 Dec): what was heard is in the report. Reviewers still see it. */
 const HIDE_HEARD=()=>document.body.classList.contains('mocking')&&!REVIEWER;
@@ -585,8 +603,9 @@ function listen(btn,out,done,label){
  const iosL=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(!micStream&&!iosL&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&!btn.__opening){btn.__opening=true;btn.disabled=true;const g=MICGEN;openMic(micId).catch(e=>e&&e.stale?null:openMic('')).catch(()=>{}).finally(()=>{btn.__opening=false;btn.disabled=false;if(btn.isConnected&&g===MICGEN&&!document.hidden)listen0(btn,out,done,label);else if(g===MICGEN)closeMic()});return}
  listen0(btn,out,done,label)}
-function listen0(btn,out,done,label){try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
- const r=new SR();curSR=r;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=true;if(SRLOCAL)try{r.processLocally=true}catch(e){}
+function listen0(btn,out,done,label){stopPractice();try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
+ if(practiceIOS){try{practiceAudio.pause();practiceAudio.removeAttribute('src');practiceAudio.load()}catch(e){}}
+ const r=new SR();curSR=r;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=!practiceIOS;if(SRLOCAL)try{r.processLocally=true}catch(e){}
  let finalText='',alts=[],live='',stopped=false,conf=[],lastRes=0;const tStart=Date.now();window.__cutAns=false;
  /* Timings (ms from the tap) so we can see where any delay comes from: window.__srTimes */
  window.__srOn=true;window.__lastAct=Date.now();const T0=performance.now(),TM={local:!!SRLOCAL};window.__srTimes=TM;const mark=k=>{if(TM[k]==null)TM[k]=Math.round(performance.now()-T0)};
@@ -602,7 +621,9 @@ function listen0(btn,out,done,label){try{speechSynthesis.cancel()}catch(e){}if(c
   /* Alternatives are whole utterances, aligned segment by segment (Jamie 29 Dec 14:59): reading k of every segment, or the
      best reading where a segment has no k-th one. Confidence is the LOWEST segment's, and unknown (0) stays unknown. */
   for(let k=1;k<3;k++){if(fin.some(r=>r.length>k&&r[k]&&r[k].transcript))alts.push(fin.map(r=>(r.length>k&&r[k]&&r[k].transcript?r[k]:r[0]).transcript.trim()).join(' '))}finalText=f.trim();live=t.trim();if(out)out.textContent=HIDE_HEARD()?(ZH?'🎙️ 聽緊…':'🎙️ Listening…'):(ZH?'我聽到：':'We heard: ')+live};
- r.onerror=e=>{if(out)out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?(window.__micHelp?'聽唔到聲。靠近部機再講；或者撳下面「⚙️ 檢查咪」睇吓音量 bar 有冇郁。':'聽唔到聲。返去「設定咪」睇吓音量 bar 有冇郁，靠近部機再講。'):e.error==='audio-capture'?(window.__micHelp?'搵唔到咪。撳下面「⚙️ 檢查咪」揀過個咪。':'搵唔到咪，返去「設定咪」揀過個咪。'):'出咗少少問題，再試一次。';
+ r.onerror=e=>{if(out)out.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'未允許用咪。請喺瀏覽器網址列允許「麥克風」，再試一次。':e.error==='no-speech'?(window.__micHelp?'聽唔到聲。靠近部機再講；或者撳下面「⚙️ 檢查咪」睇吓音量 bar 有冇郁。':'聽唔到聲。返去「設定咪」睇吓音量 bar 有冇郁，靠近部機再講。'):e.error==='audio-capture'?(window.__micHelp?'搵唔到咪。撳下面「⚙️ 檢查咪」揀過個咪。':'搵唔到咪，返去「設定咪」揀過個咪。'):'今次收唔到你把聲。撳 🎤 再講一次。';
+  try{console.info('[b1 sr error]',e.error)}catch(x){}window.__srFail=(window.__srFail||0)+1;
+  if(out&&window.__srFail>=2){const sk=document.querySelector('[data-skip]');out.insertAdjacentHTML('beforeend','<div class="status" style="margin-top:8px">'+(ZH?'部機暫時收唔到聲都唔緊要：'+(sk?'撳「唔方便講？淨係聽」繼續，':'撳 ▶ 繼續，')+'我哋會記住叫你遲啲返嚟講。':'Not picking up your voice right now? That\'s OK: '+(sk?'tap “Can\'t speak now? Just listen” to carry on':'carry on')+', and we\'ll remind you to come back.')+'</div>');if(sk)sk.classList.add('pulse')}
   if(out&&window.__micHelp&&/no-speech|audio-capture|not-allowed/.test(e.error)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}};
  r.onend=()=>{window.__srOn=false;if(curSR===r)curSR=null;mark('end');if(prep){prep=false;btn.disabled=false}
   /* Keep the longer of the final text and what was on screen: when the learner taps "done" quickly, the last words may still be interim. */
@@ -613,7 +634,7 @@ function listen0(btn,out,done,label){try{speechSynthesis.cancel()}catch(e){}if(c
   const prov=said!==sp(finalText);window.__lastProv=prov;
   if(said&&btn.isConnected)done(said,prov?[]:alts,prov||!conf.length?0:Math.min(...conf))};
  const tr=micStream&&micStream.getAudioTracks()[0];
- if(tr&&tr.readyState==='live'&&window.chrome){try{r.start(tr)}catch(e){try{r.start()}catch(x){}}}else{try{r.start()}catch(x){}}
+ const bad=()=>{try{r.onerror&&r.onerror({error:'start'})}catch(y){}try{r.onend&&r.onend()}catch(y){}};if(tr&&tr.readyState==='live'&&window.chrome){try{r.start(tr)}catch(e){try{r.start()}catch(x){bad()}}}else{try{r.start()}catch(x){bad()}}
  /* Mock (Jaemi 29 Dec, Trinity: the examiner "will gently interrupt"): a long answer is never cut mid-word. After 40 s the
     answer ends at the next natural pause (0.9 s with no new words), at 60 s at the latest. Never counted as a fault. */
  if(document.body.classList.contains('mocking')){const LONG=window.__longMs||40000;const iv=setInterval(()=>{if(stopped){clearInterval(iv);return}const el=Date.now()-tStart;const over=window.__mockOver&&window.__mockOver();if(el>=LONG+20000||((el>=LONG||over)&&lastRes&&Date.now()-lastRes>=900)){clearInterval(iv);window.__cutAns=true;stop()}},150)}else setTimeout(stop,45000);
@@ -865,7 +886,8 @@ function lesson(L){
  let queue=null;
  function next(){if(queue){if(!queue.length){finish();return}const k=queue.shift();stage={q:1,a:2,o:3}[k[0]];idx=+k.slice(1);show();return}
   idx++;if(idx>=items[stage].length){stage++;idx=0}show()}
- function show(){window.__lastHeard='';scrollTo(0,0);setTimeout(landQ,60);if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP();if(welcome){welcome=false;setTimeout(()=>{const a=app.querySelector('.card');if(a)a.insertAdjacentHTML('afterbegin',jam('歡迎返嚟！由你上次停低嘅地方繼續。'))},0)}}if(stage===1)qa();else if(stage===2)ask();else if(stage===3)own();else finish()}
+ function retryPractice(draw){const y=scrollY;draw();scrollTo(0,y)}
+ function show(){stopPractice();window.__srFail=0;window.__lastHeard='';scrollTo(0,0);if(stage<=3&&!queue){const r=P.lessons[L.id]||{};r.resume={stage,idx,results,skipped,at:Date.now()};P.lessons[L.id]=r;P.last={id:L.id,at:Date.now()};saveP();if(welcome){welcome=false;setTimeout(()=>{const a=app.querySelector('.card');if(a)a.insertAdjacentHTML('afterbegin',jam('歡迎返嚟！由你上次停低嘅地方繼續。'))},0)}}if(stage===1)qa();else if(stage===2)ask();else if(stage===3)own();else finish();/* one instant landing on the question, right after drawing: nothing else scrolls (1 Jan: competing scrolls made phones jump) */landQ()}
  const clear=k=>{skipped=skipped.filter(x=>x!==k)};
  /* Teaching step (Jaemi 21 Dec): every question = meaning in the learner's language + several answers to pick (easy -> stronger,
     each with translation + teacher audio) + the sentence pattern with a word bank to build your own, then say it. */
@@ -875,28 +897,27 @@ function lesson(L){
   <div class="row"><button id="go">開始練習 ▶</button></div></div>`;
   app.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>say(T.ex[b.dataset.tx].en,exWho()));$('#go').onclick=()=>{taught=true;show()}}
  const LVN=ZH?{1:'簡單',2:'加長',3:'更多細節'}:{1:'Simple',2:'Extended',3:'More detail'};
- const chList=(list,sel)=>`<div class="chs">${list.map((c,i)=>`<div class="ch${i===sel?' on':''}" data-ch="${i}" role="button" tabindex="0" aria-pressed="${i===sel}">${c.honest?`<span class="lv lvh">${ZH?'唔啱你？咁答':"Doesn't fit you?"}</span>`:c.lv?`<span class="lv lv${c.lv}">${LVN[c.lv]}</span>`:''}<span class="che">${esc(c.en)}</span>${ZH&&c.zh?`<span class="chz">${esc(c.zh)}</span>`:''}<button class="sec chp" data-play="${i}" aria-label="Listen">🔊</button></div>`).join('')}</div>`;
+ const chList=(list,sel)=>`<p class="chhint">👆 ${ZH?'撳個框，聽下點講':'Tap a box to hear it'}</p><div class="chs">${list.map((c,i)=>`<div class="ch${i===sel?' on':''}" data-ch="${i}" role="button" tabindex="0" aria-pressed="${i===sel}">${c.honest?`<span class="lv lvh">${ZH?'唔啱你？咁答':"Doesn't fit you?"}</span>`:c.lv?`<span class="lv lv${c.lv}">${LVN[c.lv]}</span>`:''}<span class="che">${esc(c.en)}</span>${ZH&&c.zh?`<span class="chz">${esc(c.zh)}</span>`:''}<span class="chp" data-play="${i}" aria-hidden="true">🔊</span></div>`).join('')}</div>`;
  const bankHtml=gs=>`<div class="bank">${gs.map((g,gi)=>`<div class="bg"><div class="mute">${esc((ZH?g.zh:g.en)||'')}<span class="en" style="font-size:15px">${esc(g.t)}</span></div><div class="chips">${g.w.map((x,i)=>`<button class="chip" data-g="${gi}" data-i="${i}">${esc(x[0])}${ZH?`<small>${esc(x[1])}</small>`:''}</button>`).join('')}</div></div>`).join('')}</div>`;
  /* wire a choice list + word bank; onPick(text) gets the learner's chosen sentence */
  function wirePick(list,gs,w,onPick,build){const st=build?{...build.def}:null;
-  app.querySelectorAll('[data-ch]').forEach(el=>{const pick=()=>{app.querySelectorAll('[data-ch]').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-pressed',x===el)});const m=$('#mine');if(m)m.classList.add('hide');onPick(list[+el.dataset.ch].en)};el.onclick=e=>{if(e.target.closest('[data-play]'))return;pick()};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
-  app.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>say(list[+b.dataset.play].en,w));
-  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const g=gs[+b.dataset.g],x=g.w[+b.dataset.i];let t;
+  app.querySelectorAll('[data-ch]').forEach(el=>{const pick=()=>{app.querySelectorAll('[data-ch]').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-pressed',x===el)});const m=$('#mine');if(m)m.classList.add('hide');onPick(list[+el.dataset.ch].en)};el.onclick=()=>{pick();app.querySelectorAll('[data-ch]').forEach(x=>x.classList.remove('playing'));el.classList.add('playing');say(list[+el.dataset.ch].en,w,()=>el.classList.remove('playing'))};el.onkeydown=e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+    app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const g=gs[+b.dataset.g],x=g.w[+b.dataset.i];let t;
    if(st){const key=g.to||g.k;st[key]=(g.pre||'')+x[0];t=build.t.replace(/\{(\w+)\}/g,(m,k)=>st[k]||'');app.querySelectorAll('.chip').forEach(c=>{const h=gs[+c.dataset.g];if((h.to||h.k)===key)c.classList.toggle('on',c===b)})}
    else{t=g.t.replace('___',x[0]);app.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))}app.querySelectorAll('[data-ch]').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});const m=$('#mine');m.classList.remove('hide');m.innerHTML=`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(t)}</b>`;onPick(t)})}
- function qa(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;if(L.teach&&idx===0&&!taught&&!queue&&!skipTeach){teach();return}
+ function qa(){stopPractice();const it=L.qa[idx],w=exWho(it.who),k='q'+idx;if(L.teach&&idx===0&&!taught&&!queue&&!skipTeach){teach();return}
   if(!it.choices){qaOld();return}
   let target=picked[k]||it.choices[0].en;const sel=it.choices.findIndex(c=>c.en===target),own=sel<0;
   app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
   ${idx===0&&!queue?jam(ZH?'考試唔會叫你讀句子，係<b>考官問、你答</b>。每條問題我都俾幾個答案你揀，由簡短到詳細，揀一個啱你嘅，或者用句式砌你自己嘅答案，然後開口答。':'The exam won\'t ask you to read sentences. <b>The examiner asks you questions, and you answer in your own words.</b> For every question there are a few answers, from simple to more detailed. Pick one that is true for you, or build your own with the pattern, then say it.'):''}
-  <div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div></div>${ukSwap(it)}
+  ${idx===0&&practiceIOS?iosSound():''}<div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><button class="sec" id="quickListen" data-stay aria-label="${ZH?'聽考官問':'Listen to the question'}">🔊 ${ZH?'聽考官問':'Listen to the question'}</button>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div></div>${ukSwap(it)}
   <section class="sbox"><h3 class="sh">① ${ZH?'揀一個答案':'Pick an answer'}</h3><p class="mute sbs">${ZH?'由簡短到詳細，揀一個啱你嘅':'From simple to more detailed: pick one that is true for you'}</p>${chList(it.choices,sel)}</section>
   <details class="sbox" ${own?'open':''}><summary><h3 class="sh">② ${ZH?'想講自己嘅？用呢個句式':'Want to say your own? Use this pattern'}</h3><span class="sbt">${ZH?'撳開':'Open'}</span></summary><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div></details>
   <section class="sbox sgo"><h3 class="sh">③ ${ZH?'開口答考官':'Answer the examiner'}</h3><p class="zh">${ZH?'撳 🎤：講你揀咗嗰句練習，或者用你自己嘅說話答。短答都得'+(shortEx(it)?'，例如 <b>'+esc(shortEx(it))+'</b>':'')+'，我會教你講成完整句子。':'Press 🎤: say the sentence you picked, or answer in your own words. A short answer'+(shortEx(it)?' like <b>'+esc(shortEx(it))+'</b>':'')+' is fine too; I\'ll show you the full sentence.'}</p>
   <div class="row"><button class="sec" id="play">🔊 再聽考官問</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></section></div>`;
-  $('#play').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t},it.build);
-  if(autoMic&&!quiet&&!REVIEWER){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
+  $('#play').onclick=()=>say(it.q,w);$('#quickListen').onclick=()=>say(it.q,w);bindSkip();wirePick(it.choices,it.slots,w,t=>{target=picked[k]=t},it.build);
+  if(autoMic&&!quiet&&!REVIEWER){autoMic=false;setTimeout(goMic,60)}else armPractice(it.q,w);
   if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
   micBind($('#mic'),$('#out'),(t,alts,conf)=>{
    const tg=[target,...it.choices.map(c=>c.en)],said=[t,...alts];let best=null;
@@ -924,19 +945,19 @@ function lesson(L){
    ${ok?'':`<div class="status">${ZH?`撳 🎤 再試一次${n>=2?`（第 ${n} 次）`:''}。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}`:`Press 🎤 and try again${n>=2?` (try ${n})`:''}.${n>=3?' You can <b>practise later</b>; I\'ll remind you.':''}`}</div>`}
    <div class="row">${ok?(best.score<85?`<button class="sec" id="again">🎤 ${ZH?'再答一次':'Answer again'}</button>`:'')+`<button id="nx">${ZH?'下一題 ▶':'Next ▶'}</button>`:(n>=3?`<button class="sec" id="later">${ZH?'遲啲再練':'Practise later'}</button>`:'')+`<button class="mic" id="again">🎤 ${ZH?'再答一次':'Answer again'}</button>`}</div>`;
    const pc=$('#pcoach');if(pc)pc.onclick=()=>say(coach,exWho());
-   const a=$('#again');if(a)a.onclick=()=>{autoMic=true;qa()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
+   const a=$('#again');if(a)a.onclick=()=>{autoMic=true;retryPractice(qa)};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
    J.onAi=r=>{if(r==='ok'){results[k]=Math.max(results[k]||0,75);if(document.getElementById('res'))paint('ok')}else results[k]=Math.min(results[k]||0,60)};paint(v0)},'🎤 再答一次');
  }
- function qaOld(){const it=L.qa[idx],w=exWho(it.who),k='q'+idx;
+ function qaOld(){stopPractice();const it=L.qa[idx],w=exWho(it.who),k='q'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第1步 · 考官會問乜、點答 ${idx+1}/${L.qa.length}</div>
   ${idx===0&&!queue&&introOnce('s1')?jam('考試唔會叫你讀句子，係<b>考官問、你答</b>。我先話你知考官會問咩、點答，你再開口答一次。'):''}
-  <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><div class="fb">${it.tip}</div>
+  <div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><button class="sec" id="quickListen">🔊 ${ZH?'聽考官問':'Listen to the question'}</button><div class="fb">${it.tip}</div>
   <div class="mute" style="margin-top:12px">咁樣答：<span class="zh">${esc(it.zh)}</span></div><p class="en" style="color:var(--blue)">${esc(it.ans).replace(/\{([^}]*)\}/g,'<u>$1</u>')}</p>
   <p class="zh">底線嘅字換成你自己嘅資料都得。</p>
   <div class="row"><button class="sec" id="play">🔊 再聽考官問</button><button class="sec" id="playa">🔊 聽答案</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></div>`;
-  $('#play').onclick=()=>say(it.q,w);$('#playa').onclick=()=>say(it.ans,other(w));bindSkip();
-  if(autoMic&&!quiet&&!REVIEWER){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
+  $('#play').onclick=()=>say(it.q,w);$('#quickListen').onclick=()=>say(it.q,w);$('#playa').onclick=()=>say(it.ans,other(w));bindSkip();
+  if(autoMic&&!quiet&&!REVIEWER){autoMic=false;setTimeout(goMic,60)}else armPractice(it.q,w);
   if(quiet){$('#nx').onclick=()=>{skipped.includes(k)||skipped.push(k);next()};return}
   micBind($('#mic'),$('#out'),(t,alts,conf)=>{
    const best=[t,...alts].map(x=>diff(it.ans,x)).sort((a,b)=>b.score-a.score)[0];if(SWEAR.test(t))best.score=0;
@@ -949,38 +970,38 @@ function lesson(L){
    <div class="fb ${best.score>=85?'good':''}">${best.score>=85?(ZH?'答得好！':'Good answer!'):`<b>${ZH?'想講得更好：':'To make it better:'}</b>${!fr?tx(L.focus,'fix'):miss.length?(ZH?'可以參考答案例子，留意 <b>'+esc(miss.slice(0,3).join(', '))+'</b>。':'Compare with the example and listen for <b>'+esc(miss.slice(0,3).join(', '))+'</b>.'):(ZH?'再講清楚少少。':'Say it a little more clearly.')}`}</div>
    ${SWEAR.test(t)?`<div class="fb bad">${ZH?'真試講粗口會影響你嘅成績。用返答案入面嘅句子再答。':'Swearing loses marks straight away. Answer again using a sentence from the answers.'}</div>`:''}${ok?'':`<div class="status">${ZH?`撳 🎤 再試一次${n>=2?`（第 ${n} 次）`:''}。${n>=3?'試咗 3 次，可以<b>遲啲再練</b>，我會記住叫你返嚟。':''}`:`Press 🎤 and try again${n>=2?` (try ${n})`:''}.${n>=3?' You can <b>practise later</b>.':''}`}</div>`}
    <div class="row">${ok?(best.score<85?'<button class="sec" id="again">🎤 再答一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 再答一次</button>'}</div>`;
-   const a=$('#again');if(a)a.onclick=()=>{autoMic=true;qa()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
+   const a=$('#again');if(a)a.onclick=()=>{autoMic=true;retryPractice(qa)};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}},'🎤 再答一次');
  }
- function ask(){const it=L.ask[idx],w=exWho(it.who),k='a'+idx;
+ function ask(){stopPractice();const it=L.ask[idx],w=exWho(it.who),k='a'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第2步 · 你問考官 ${idx+1}/${L.ask.length}</div>
   ${idx===0&&!queue&&introOnce('s2')?jam('考試入面你<b>每個部分都要問考官最少一條問題</b>，唔問會失分。今次換你問，用英文問佢。'):''}
-  <div class="sbox sq"><p class="en" style="font-size:22px;margin:0">${esc(it.zh)}</p></div>
+  <div class="sbox sq"><p class="en" style="font-size:22px;margin:0">${esc(it.zh)}</p><button class="sec" id="quickListen">🔊 ${ZH?'聽示範問法':'Listen to an example question'}</button></div>
   ${it.alts?`<section class="sbox"><h3 class="sh">① 揀一個問法</h3>${chList(it.alts,0)}</section><section class="sbox"><h3 class="sh">② 句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p></section>`:''}
   <section class="sbox sgo">${it.alts?'<h3 class="sh">③ 開口問考官</h3>':''}<div class="row">${quiet?'<button id="reveal">睇點問</button>':'<button class="mic" id="mic">🎤 問考官</button>'}${it.alts?'':'<button class="sec" id="hint">💡 提示</button>'}${qBtn(k)}</div>
   ${it.alts?'':`<div id="hintbox" class="hide fb">開頭：<b>${esc(it.ans.split(' ').slice(0,3).join(' '))} …?</b></div>`}
   <div class="heard" id="out"></div><div id="res"></div></section></div>`;bindSkip();
-  if(it.alts)wirePick(it.alts,[],w,()=>{});else $('#hint').onclick=()=>$('#hintbox').classList.toggle('hide');
+  $('#quickListen').onclick=()=>say(it.ans,w);if(it.alts)wirePick(it.alts,[],w,()=>{});else $('#hint').onclick=()=>$('#hintbox').classList.toggle('hide');
   const result=(sc,said)=>{if(sc!=null)results[k]=Math.max(results[k]||0,sc);const n=sc!=null?tryN(k):0,ok=sc==null||sc>=70;
    $('#res').innerHTML=(sc!=null?`<div class="score">${sc}%</div>`:'')+`<div class="fb ${sc==null?'':sc>=80?'good':'bad'}">${sc==null?'':(sc>=80?'✅ 問得啱！':'差少少。英文問題要倒轉：<b>Do you…? / Have you…? / What do you…?</b>')+'<br>'}標準問法：<b>${esc(it.ans)}</b></div>
    <div class="mute" style="margin-top:10px">${ZH?exName(w)+'答你：':exName(w).trim()+' answers:'}</div><p class="en" style="font-size:19px">“${esc(it.reply)}”</p>${ZH&&it.replyzh?`<p class="zh" style="margin-top:-6px">${esc(it.replyzh)}</p>`:''}
    ${ok?'':`<div class="status">${ZH?`要問到 <b>70%</b> 或以上先去下一題${n>=2?`（第 ${n} 次）`:''}。${n>=3?'可以<b>遲啲再練</b>。':''}`:`Ask the question again, a little closer to the pattern, to go on${n>=2?` (try ${n})`:''}.${n>=3?' You can <b>practise later</b>.':''}`}</div>`}
    <div class="row"><button class="sec" id="play">🔊 聽考官答</button>${ok?(sc!=null&&sc<85?'<button class="sec" id="again">🎤 再問一次</button>':'')+'<button id="nx">下一題 ▶</button>':(n>=3?'<button class="sec" id="later">遲啲再練</button>':'')+'<button class="mic" id="again">🎤 再問一次</button>'}</div>`;
-   say(it.reply,w);$('#play').onclick=()=>say(it.reply,w);const a=$('#again');if(a)a.onclick=()=>{autoMic=true;ask()};const nb=$('#nx');if(nb)nb.onclick=()=>{if(said)clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
+   say(it.reply,w);$('#play').onclick=()=>say(it.reply,w);const a=$('#again');if(a)a.onclick=()=>{autoMic=true;retryPractice(ask)};const nb=$('#nx');if(nb)nb.onclick=()=>{if(said)clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
   if(autoMic&&!quiet&&!REVIEWER){autoMic=false;setTimeout(goMic,60)}
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);result(null,false)};return}
   micBind($('#mic'),$('#out'),(t,alts)=>{let best=[t,...alts].flatMap(x=>[it.ans,...(it.alts||[]).map(a=>a.en)].map(a=>diff(a,x).score)).sort((a,b)=>b-a)[0];if(![t,...alts].some(isQ))best=Math.min(best,60);if(SWEAR.test(t))best=0;result(best,true)},'🎤 再問一次');
  }
- function own(){const it=L.own[idx],w=exWho(it.who),k='o'+idx;
+ function own(){stopPractice();const it=L.own[idx],w=exWho(it.who),k='o'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
   ${idx===0&&!queue&&introOnce('s3')?jam('好似真考試咁，先試下自己答。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>答問題 + 原因 + 多一句</b>。唔識答就撳 💡 睇例子同句式。'):''}
-  <div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p>${ZH?`<p class="zh">意思：${esc(it.zh)}</p>`:''}</div>${ukSwap(it)}
+  <div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><button class="sec" id="quickListen">🔊 ${ZH?'聽考官問':'Listen to the question'}</button>${ZH?`<p class="zh">意思：${esc(it.zh)}</p>`:''}</div>${ukSwap(it)}
   ${it.samples?`<details class="sbox" id="help"><summary><h3 class="sh">💡 ${ZH?'唔識答？睇答案例子同句式':'Not sure? See example answers and the pattern'}</h3><span class="sbt">${ZH?'撳開':'Open'}</span></summary><div id="helpbox"><h3 class="sh">${ZH?'答案例子（簡短 → 詳細）':'Example answers (simple → more detail)'}</h3>${chList(it.samples,-1)}<h3 class="sh">句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots||[it.words])}<div id="mine" class="fb good hide"></div><p class="zh">揀一句、或者自己砌一句，用你自己真實嘅資料講。</p></div></details>`:''}
   <section class="sbox sgo"><h3 class="sh">🎤 ${ZH?'開口答考官':'Answer the examiner'}</h3><div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?`<button id="reveal">${ZH?'睇詳細答案例子':'See a detailed example'}</button>`:'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></section></div>`;
-  $('#play').onclick=()=>say(it.q,w);bindSkip();
+  $('#play').onclick=()=>say(it.q,w);$('#quickListen').onclick=()=>say(it.q,w);bindSkip();
   if(it.samples){wirePick(it.samples,it.slots||[it.words],w,()=>{},it.build)}
   const model=`<div class="fb"><span class="mute">${ZH?'詳細答案例子：':'A more detailed example:'}</span><br><b>${esc(it.model)}</b>${ZH&&it.modelzh?`<br><span class="zh">${esc(it.modelzh)}</span>`:''} <button class="sec" id="pm" style="min-height:36px;margin-top:6px">🔊</button></div>`;
-  if(autoMic&&!quiet&&!REVIEWER){autoMic=false;setTimeout(goMic,60)}else setTimeout(()=>say(it.q,w),300);
+  if(autoMic&&!quiet&&!REVIEWER){autoMic=false;setTimeout(goMic,60)}else armPractice(it.q,w);
   if(quiet){$('#reveal').onclick=()=>{skipped.includes(k)||skipped.push(k);$('#res').innerHTML=model+'<div class="row"><button id="nx">下一題 ▶</button></div>';$('#pm').onclick=()=>say(it.model,other(w));$('#nx').onclick=next};return}
   micBind($('#mic'),$('#out'),(t,alts,conf)=>{
    const s=S(t);
@@ -1009,7 +1030,7 @@ function lesson(L){
    <div class="fb ${answered?'good':v==='part'||v==='unsure'?'':'bad'}">${answered?(tips.length?`<b>${ZH?'想講得更好：':'To make it stronger: '}</b>${tips.join(' · ')}${ext?`<br><span class="mute">${ZH?'例如（換成你自己嘅資料）：':'For example (change it to your own facts): '}</span><b>${esc(ext.en)}</b>`:''}`:(reason&&more2?(ZH?'好叻！答到問題，又有原因同細節。':'Great: you answered the question, with a reason and detail.'):more2?(ZH?'好叻！答到問題，又有細節。':'Great: you answered the question and gave detail.'):(ZH?'好！答到問題。':'Good: you answered the question.'))):`<b>${ZH?'最重要改善位：':'Most important:'}</b> ${why}`}</div>${model}
    ${ok?'':`<div class="status">${ZH?`撳 🎤 再試一次${tn>=2?`（第 ${tn} 次）`:''}。${tn>=3?'可以<b>遲啲再練</b>。':''}`:`Press 🎤 and try again${tn>=2?` (try ${tn})`:''}.${tn>=3?' You can <b>practise later</b>.':''}`}</div>`}
    <div class="row">${ok?(tips.length?`<button class="sec" id="again">🎤 ${ZH?'再答一次':'Answer again'}</button>`:'')+`<button id="nx">${ZH?'下一題 ▶':'Next ▶'}</button>`:(tn>=3?`<button class="sec" id="later">${ZH?'遲啲再練':'Practise later'}</button>`:'')+`<button class="mic" id="again">🎤 ${ZH?'用改善位再答':'Answer again'}</button>`}</div>`;
-   $('#pm').onclick=()=>say(it.model,other(w));const a=$('#again');if(a)a.onclick=()=>{autoMic=true;own()};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
+   $('#pm').onclick=()=>say(it.model,other(w));const a=$('#again');if(a)a.onclick=()=>{autoMic=true;retryPractice(own)};const nb=$('#nx');if(nb)nb.onclick=()=>{clear(k);next()};const lt=$('#later');if(lt)lt.onclick=()=>{skipped.includes(k)||skipped.push(k);next()}};
    J.onAi=r=>{if(r==='ok')paint('ok');else results[k]=Math.min(results[k]||0,40)};paint(v0)},'🎤 再答一次');
  }
  function finish(){stage=4;
@@ -1171,7 +1192,7 @@ function topicRun(T){const pts=shuffle(T.pts.map((p,i)=>({p,i}))).slice(0,4);let
   app.innerHTML=`<div class="mute"><a href="#topic">← 改 Topic</a></div><h1>${esc(T.topic)}</h1><div class="steps">${pts.map((x,n)=>`<i class="${n<i?'done':n===i?'on':''}"></i>`).join('')}<i class="${i>=pts.length?'on':''}"></i></div>
   <div class="card"><div class="mute">${exName(w)}問（第 ${p.i+1} 點）：</div><p class="en">“${esc(q)}”</p>
   <div class="row"><button class="sec" id="play">🔊 再聽</button>${canMic()?'<button class="mic" id="mic">🎤 回答</button>':''}<button class="sec" id="nx">下一點 ▶</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
-  setTimeout(()=>say(q,w),300);$('#play').onclick=()=>say(q,w);$('#nx').onclick=()=>{i++;i<pts.length?draw():askPart()};
+  armPractice(q,w);$('#play').onclick=()=>say(q,w);$('#nx').onclick=()=>{i++;i<pts.length?draw():askPart()};
   if(canMic())micBind($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length;
    const checks=[{ok:n>=20,good:'講得夠長',fix:'每點講 2–3 句：<b>係咩 → 點解 → 一個例子</b>。'},{ok:RE.reason.test(s),good:'有原因',fix:'加 <b>because…</b> 講原因。'},{ok:RE.past.test(s)||RE.perf.test(s)||RE.fut.test(s),good:'用到過去 / 完成 / 將來式',fix:'加一句過去經歷（<b>Last year I…</b>）或者計劃（<b>Next year I\'m going to…</b>）。'}];
    const {pass,first,okList}=gate(t,[q,T.topic,...T.pts,VOCAB.life],checks);sc[i]=Math.max(sc[i]||0,Math.round(pass*100/3));
@@ -1900,7 +1921,7 @@ function bankPage(sid){const subs=LESSONS.filter(l=>l.id[0]==='c');
   app.innerHTML=`<div class="mute"><a href="#bank">← 題庫</a> · ${esc(x.sub.t)}</div><div class="steps">${qs.map((_,n)=>`<i class="${n<i?'done':n===i?'on':''}"></i>`).join('')}</div>
   <div class="card"><div class="mute">${exName(w)}問 ${i+1}/${qs.length}：</div><p class="en">“${esc(x.q)}”</p>${LANG==='zh'?(x.zh?`<details><summary class="mute">睇中文意思</summary><p class="zh">${esc(x.zh)}</p></details>`:''):(x.plain?`<details><summary class="mute">In simpler words</summary><p class="en">${esc(x.plain)}</p></details>`:'')}
   <div class="row"><button class="sec" id="play">🔊 再聽</button>${canMic()?'<button class="mic" id="mic">🎤 回答</button>':''}<button class="sec" id="nx">下一題 ▶</button></div><div class="heard" id="out"></div><div id="res"></div></div>`;
-  setTimeout(()=>say(x.q,w),300);$('#play').onclick=()=>say(x.q,w);$('#nx').onclick=()=>{i++;draw()};
+  armPractice(x.q,w);$('#play').onclick=()=>say(x.q,w);$('#nx').onclick=()=>{i++;draw()};
   if(canMic())micBind($('#mic'),$('#out'),(t,a,conf)=>{const s=S(t),n=norm(t).length,q=x.q.toLowerCase();
    const FAMOF={c1:['festival'],c2:['transport'],c3:['occasion'],c4:['film','free'],c5:['music'],c6:['week']};
    const J=judgeBest(x.q,[t,...(a||[])],{fams:FAMOF[x.sub.id]}),bad=SWEAR.test(t),answered=J.v==='ok'&&!bad;
@@ -1939,7 +1960,7 @@ function syncDock(recs){
   }
   if(keep.length){r.className='tools'}else if(!r.children.length)r.remove();
  }
- const rs=recs&&recs.find(r=>r.target.id==='res'&&r.addedNodes.length);if(rs&&rs.target.firstElementChild&&!rs.target.closest('.sbox'))setTimeout(()=>rs.target.scrollIntoView({behavior:'smooth',block:'start'}),30);
+  /* Feedback stays where the learner is reading. Do not scroll on mutations. */
  din.className='in n'+din.children.length;
  dock.classList.toggle('off',!din.children.length);
  dockMO.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
@@ -2068,14 +2089,17 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
  if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
 /* Pause switch (Jaemi 1 Jan 01:02): while true, the two public pages show only a friendly "we're updating" notice. The lab page,
    progress, places and records are untouched. Set to false to reopen. */
-const B1_PAUSED=true;
+let B1_PAUSED=true;
+/* Open tabs follow the switch too: status.json is checked every 2 minutes and when the tab comes back into view. */
+function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;const was=B1_PAUSED;B1_PAUSED=j.paused;if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
+if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
 function pauseCard(){document.body.classList.add('paused');const d=document.getElementById('dock');if(d)d.classList.add('off');
  return `<div class="card hero2 pausec" role="status"><h1>${ZH?'系統更新緊，多謝你嘅支持！':"We're upgrading the course tonight."}</h1>
  <p>${ZH?'多謝大家咁快就報名。今晚我哋升級緊課程，等聲音更清楚，手機練習更順。':'Thank you for signing up so quickly! We\'re making the sound clearer and practice on your phone smoother.'}</p>
  <p><b>${ZH?'你個免費位同學習進度，已經幫你留好。':'Your free place and progress are saved.'}</b></p>
  <p>${ZH?'歡迎朝早再返嚟，一齊繼續練！':'Please come back in the morning and carry on.'}</p>
  <div class="row" data-stay style="margin-top:14px"><a class="btn" href="${ZH?'/education/zh/life-in-the-uk/':'/education/life-in-the-uk/'}">${ZH?'睇吓我哋免費嘅 Life in the UK 課程':'Try our free Life in the UK course'}</a></div></div>`}
-function route(){if(B1_PAUSED&&PAGE_LANG){VIEW='paused';closeMic();app.innerHTML=pauseCard();return}VIEW='';closeMic();{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
+function route(){stopPractice();if(B1_PAUSED&&PAGE_LANG){VIEW='paused';closeMic();app.innerHTML=pauseCard();return}VIEW='';closeMic();{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam(ZH?'檢查緊你嘅報名…':'Checking your access…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
  /* First page after a reload or a closed tab: a mock that was stopped, or a report not yet marked, comes first (Jamie 26 Dec 19:59). */
  if(!window.__afterLoad){window.__afterLoad=1;const lv=LS('live'),pd=LS('pending'),os=LS('offstop');if(os||payPending())settleStop();if(pd&&pd.body&&Date.now()-pd.at<864e5)return pendingScreen(pd);LS('pending',null);
@@ -2129,7 +2153,7 @@ document.getElementById('exitb').addEventListener('click',e=>{if(!window.__mockL
  const sh=document.createElement('div');sh.className='sheet';sh.innerHTML=`<div class="card" role="dialog" aria-modal="true">${jam('你而家喺模擬試中途。離開嘅話，今次唔會計分。')}<div class="row" data-stay><button id="stay">繼續考試</button><button class="sec" id="leave">離開</button></div></div>`;document.body.appendChild(sh);
  const close=()=>sh.remove();sh.querySelector('#stay').onclick=close;sh.onclick=ev=>{if(ev.target===sh)close()};addEventListener('keydown',function k(ev){if(ev.key==='Escape'){close();removeEventListener('keydown',k)}});
  sh.querySelector('#leave').onclick=()=>{close();window.__mockLeave&&window.__mockLeave();location.hash='#home'}});
-addEventListener('hashchange',()=>{window.__micHelp=null;unMock();route()});route();
+addEventListener('hashchange',()=>{window.__micHelp=null;unMock();route()});route();pauseCheck();
 /* Check the enrolment once in the background so the course list shows what is open. */
 Promise.all([loadPaid(),window.JaemiPay&&JaemiPay.offer?JaemiPay.offer('b1').then(o=>{ENR.offer=o}).catch(()=>{}):0]).then(()=>{if(VIEW==='home')home()});
 }
