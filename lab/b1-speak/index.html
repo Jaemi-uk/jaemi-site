@@ -379,8 +379,15 @@ function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGen
 const ALOG=[];function alog(e){if(PAGE_LANG)return;let m='';try{m=navigator.audioSession?navigator.audioSession.type:'-'}catch(x){}ALOG.push((performance.now()/1000).toFixed(1)+'s '+e+' ['+m+']');if(ALOG.length>14)ALOG.shift();const b=document.getElementById('alog');if(b)b.textContent=ALOG.join('\n')}
 /* iPhone (Jamie 1 Jan 04:52): never stop the mic and play straight after. While the recogniser, a mic stream or a pending mic
    is active, nothing plays and the caller is told (false). Elsewhere the mic is closed first, as before. */
-function micBusy(){return !!(curSR||micStream||MICPEND)}
-function beforeSound(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
+/* Stopping latch (Jamie 1 Jan 07:24): a recogniser we closed, aborted or gave up on stays "busy" until its own end event really
+   arrives. Sound waits for that end, never for a timer. If the end never comes, nothing plays by itself: after 6 s the learner's
+   next tap on Listen may play (a real tap, not autoplay); automatic sound (mock lines) goes to the existing kind recovery instead. */
+const SR_STOP=new Map();
+function srLatch(r){if(!r||SR_STOP.has(r))return;SR_STOP.set(r,Date.now());alog('sr stopping');const prev=r.onend;try{r.onend=e=>{srFree(r);if(prev)try{prev.call(r,e)}catch(x){}}}catch(e){}}
+function srFree(r){if(SR_STOP.delete(r))alog('sr end (stopped)')}
+function srStale(){if(!SR_STOP.size)return false;const n=Date.now();for(const t of SR_STOP.values())if(n-t<6000)return false;return true}
+function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
+function beforeSound(tap){if(micBusy()){if(practiceIOS){if(tap&&!curSR&&!micStream&&!MICPEND&&srStale()){SR_STOP.clear();alog('stale stop cleared by tap');return true}alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
 function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0;const bad=()=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
   if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
@@ -501,7 +508,7 @@ const iosSound=()=>`<div class="fb" style="margin-bottom:10px">🔊 ${ZH?'iPhone
 function cancelPracticePrompt(){clearTimeout(practiceTimer);practiceTimer=0;++practiceToken}
 function stopPractice(){cancelPracticePrompt();practiceNotice('');if(!practiceActive)return;practiceActive=false;++SAYGEN;practiceAudio.onended=practiceAudio.onerror=practiceAudio.onplaying=null;try{practiceAudio.pause()}catch(e){}if(curAudio===practiceAudio)curAudio=null;try{speechSynthesis.cancel()}catch(e){}document.dispatchEvent(new CustomEvent('talk',{detail:false}))}
 function armPractice(t,w){stopPractice();if(practiceIOS)return;const seq=practiceToken;practiceTimer=setTimeout(()=>{if(seq===practiceToken)say(t,w)},300)}
-function say(t,who,cb){if(practiceIOS&&micBusy()){alog('say held: mic busy');practiceNotice(ZH?'講完先，再撳 🔊 聽。':'Finish speaking, then tap Listen again.');return}stopPractice();beforeSound();const txt=String(t).replace(/[{}]/g,'');
+function say(t,who,cb){if(practiceIOS&&!beforeSound(true)){alog('say held: mic busy');practiceNotice(ZH?'講完先，再撳 🔊 聽。':'Finish speaking, then tap Listen again.');return}stopPractice();beforeSound();const txt=String(t).replace(/[{}]/g,'');
   if(/_{2,}|\[[^\]]*\]|＿/.test(txt)){cb&&setTimeout(cb,0);return}who=who||'f';const gen=++SAYGEN;practiceActive=true;
   try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
   const urls=audioPieces(txt,who);let finished=false;
@@ -618,7 +625,7 @@ let curSR=null;
    OPEN_GEN and micCancel (Jamie 1 Jan 01:17): a delayed close or an old attempt can never cancel or submit into a fresh one. */
 let MICGEN=0,OPEN_GEN=0,micCancel=null;
 function releaseMic(st){if(!st)return;if(micStream===st)micStream=null;try{st.getTracks().forEach(t=>t.stop())}catch(e){}}
-function closeMic(){MICGEN++;OPEN_GEN++;const cancel=micCancel;micCancel=null;if(cancel)cancel();else if(curSR){const r=curSR;curSR=null;try{r.abort()}catch(e){}}releaseMic(micStream);window.__srOn=false}
+function closeMic(){MICGEN++;OPEN_GEN++;const cancel=micCancel;micCancel=null;if(cancel)cancel();else if(curSR){const r=curSR;curSR=null;srLatch(r);try{r.abort()}catch(e){}}releaseMic(micStream);window.__srOn=false}
 window.__closeMic=closeMic;
 if(typeof document!=='undefined'){addEventListener('pagehide',closeMic);document.addEventListener('visibilitychange',()=>{if(document.hidden)closeMic()})}
 let MICPEND=0;
@@ -667,13 +674,13 @@ function listen0(btn,out,done,label){
  const g=++MICGEN,stream=micStream;let r;
  try{r=new SR()}catch(e){if(out)out.innerHTML=srHelp('start-failed');releaseMic(stream);return}
  curSR=r;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=!practiceIOS;if(SRLOCAL)try{r.processLocally=true}catch(e){}
- let finalText='',alts=[],live='',stopped=false,ended=false,failed=false,conf=[],lastRes=0,prep=true,rec=null,chunks=[],guard=0,stopTimer=0,iv=0,failTimer=0;const tStart=Date.now();window.__cutAns=false;
+ let finalText='',alts=[],live='',stopped=false,ended=false,failed=false,endSeen=false,conf=[],lastRes=0,prep=true,rec=null,chunks=[],guard=0,stopTimer=0,iv=0,failTimer=0;const tStart=Date.now();window.__cutAns=false;
  window.__srOn=true;window.__lastAct=Date.now();const T0=performance.now(),TM={local:!!SRLOCAL};window.__srTimes=TM;const mark=k=>{if(TM[k]==null)TM[k]=Math.round(performance.now()-T0)};
  const active=()=>!ended&&g===MICGEN&&curSR===r;
  const retryLabel=label||'🎤 再講一次';
  const restore=()=>{if(!btn.isConnected)return;btn.disabled=false;btn.classList.remove('on');btn.textContent=retryLabel;btn.onclick=()=>listen(btn,out,done,label)};
  const dismiss=()=>{clearTimeout(guard);clearTimeout(stopTimer);clearInterval(iv);clearTimeout(failTimer);r.onstart=r.onaudiostart=r.onresult=r.onerror=r.onend=null};
- const finish=(allowScore,cancel=false)=>{if(ended)return;ended=true;stopped=true;dismiss();const owns=curSR===r;if(owns){curSR=null;micCancel=null;window.__srOn=false}
+ const finish=(allowScore,cancel=false)=>{if(ended)return;ended=true;stopped=true;dismiss();if(!endSeen)srLatch(r);const owns=curSR===r;if(owns){curSR=null;micCancel=null;window.__srOn=false}
   if(cancel||failed)try{r.abort()}catch(e){}
   const sp=x=>String(x||'').replace(/\s+/g,' ').trim(),said=sp(sp(live).length>sp(finalText).length+2?live:finalText||live);
   const usable=allowScore&&!failed&&owns&&g===MICGEN&&!document.hidden&&btn.isConnected;
@@ -703,7 +710,7 @@ function listen0(btn,out,done,label){
   /* Alternatives are whole utterances, aligned segment by segment (Jamie 29 Dec 14:59). Confidence is the LOWEST segment's; unknown (0) stays unknown. */
   for(let k=1;k<3;k++){if(fin.some(x=>x.length>k&&x[k]&&x[k].transcript))alts.push(fin.map(x=>(x.length>k&&x[k]&&x[k].transcript?x[k]:x[0]).transcript.trim()).join(' '))}finalText=f.trim();live=t.trim();if(out)out.textContent=HIDE_HEARD()?(ZH?'🎙️ 聽緊…':'🎙️ Listening…'):(ZH?'我聽到：':'We heard: ')+live};
  r.onerror=e=>showError(e&&e.error||'unknown');
- r.onend=()=>{alog('sr end');if(active()){mark('end');finish(!failed)}};
+ r.onend=()=>{endSeen=true;alog('sr end');if(active()){mark('end');finish(!failed)}};
  /* Mock (Jaemi 29 Dec, Trinity: the examiner "will gently interrupt"): after 40 s the answer ends at the next natural pause, at 60 s at the latest. Never a fault. */
  if(document.body.classList.contains('mocking')){const LONG=window.__longMs||40000;iv=setInterval(()=>{if(!active()||stopped){clearInterval(iv);return}const el=Date.now()-tStart,over=window.__mockOver&&window.__mockOver();if(el>=LONG+20000||((el>=LONG||over)&&lastRes&&Date.now()-lastRes>=900)){clearInterval(iv);window.__cutAns=true;stop()}},150)}else stopTimer=setTimeout(stop,45000);
  const tr=stream&&stream.getAudioTracks()[0];
@@ -1348,7 +1355,7 @@ function soundCheck(w){return new Promise(res=>{document.querySelectorAll('.shee
   <div class="row" data-stay><button class="mic" id="chkmic">🎤 ${ZH?'開始講':'Speak'}</button></div><div class="heard" id="chkout"></div><p id="chkr" aria-live="polite"></p></div>
   <div class="row" data-stay style="margin-top:12px"><button id="chkgo" hidden>${ZH?'開始模擬試':'Start the mock'}</button><button class="sec" id="chkx">${ZH?'遲啲先':'Not now'}</button></div></div>`;
  document.body.appendChild(sh);trNode(sh);
- let to=0,stopPlay=()=>{};const end=v=>{stopPlay();clearTimeout(to);try{curSR&&curSR.abort()}catch(e){}closeMic();sh.remove();removeEventListener('keydown',k);res(v)},k=e=>{if(e.key==='Escape')end('cancel')};addEventListener('keydown',k);
+ let to=0,stopPlay=()=>{};const end=v=>{stopPlay();clearTimeout(to);closeMic();sh.remove();removeEventListener('keydown',k);res(v)},k=e=>{if(e.key==='Escape')end('cancel')};addEventListener('keydown',k);
  const $s=q=>sh.querySelector(q),pl=$s('#chkplay'),p=$s('#chkp');
  $s('#chkx').onclick=()=>end('cancel');$s('#chkgo').onclick=()=>{if(heard&&micOk&&SR)end('ok')};
  /* Step 1 (Jamie 26 Dec 22:51): play the selected examiner's own recorded clip. Only a clip that really started and ran to its end
@@ -1406,7 +1413,7 @@ const last=P.mocks[P.mocks.length-1];
    if(practiceIOS){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return 'nomic';
     /* 'ok' only when onstart was confirmed and then ended by our own abort (Jamie 04:52); a timeout, any other end or a permission error is 'nomic'. */
     const res=await new Promise(done=>{let r,started=false,ours=false,bad=false,fin=false;const end=x=>{if(fin)return;fin=true;clearTimeout(t);setTimeout(()=>done(x),150)};
-     const t=setTimeout(()=>{try{r&&r.abort()}catch(e){}end('nomic')},8000);
+     const t=setTimeout(()=>{srLatch(r);try{r&&r.abort()}catch(e){}end('nomic')},8000);
      try{r=new SRc();r.lang='en-GB';r.continuous=false;r.interimResults=false}catch(e){end('nomic');return}
      r.onstart=()=>{started=true;ours=true;try{r.abort()}catch(e){}};r.onerror=e=>{const c=e&&e.error;if(!(ours&&c==='aborted'))bad=true};
      r.onend=()=>{const v=started&&ours&&!bad?'ok':'nomic';alog('mic check end '+v);end(v)};
@@ -1922,8 +1929,9 @@ function markFail(retry){app.innerHTML=`<h1>${ZH?'評分暫時做唔到':'Markin
 /* After a reload with a report body that was never marked: mark it now if the attempt is still open, otherwise show the answers and the real count. */
 async function pendingScreen(pd){VIEW='pending';app.innerHTML=`<div class="card">${jam(ZH?'檢查緊…':'Just a moment…')}</div>`;await payReady();const said=((pd.c&&pd.c.qa&&pd.c.qa.pairs)||pd.body.pairs||[]).map(p=>({q:p.q,t:p.a}));
  const can=!!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.active&&JaemiPay.mock.active());
- const mark=()=>{app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'我哋檢查緊你嘅答案，好快…':'We are checking your answers. This only takes a moment…')+'</div>';
-  const me=++REPTRY,alive=()=>me===REPTRY;inTime(JaemiPay.post('/examiner/report',pd.body),REPORT_MS()).then(r=>{if(!alive())return;REPTRY++;LS('pending',null);endPass();window.__mockQA=pd.c.qa||null;window.__typedN=pd.body.typed?1:0;window.__silentLines=pd.body.silent_lines||0;window.READING=!!pd.body.reading;aiReport(r,{...pd.c},null)}).catch(()=>{if(!alive())return;REPTRY++;markFail(mark)})};
+ const mark=()=>{if(AI_HELD()){REPTRY++;markFail(mark);return}app.innerHTML='<h1>'+(ZH?'模擬試結果':'Mock exam result')+'</h1><div class="card">'+jam(ZH?'我哋檢查緊你嘅答案，好快…':'We are checking your answers. This only takes a moment…')+'</div>';
+  /* Paused or listen-only (Jamie 1 Jan 07:24): no marking call, before or after; the answers and the open attempt stay for "Mark again". */
+  const me=++REPTRY,alive=()=>me===REPTRY;inTime(aiPost('/examiner/report',pd.body),REPORT_MS()).then(r=>{if(!alive())return;REPTRY++;if(AI_HELD()){markFail(mark);return}LS('pending',null);endPass();window.__mockQA=pd.c.qa||null;window.__typedN=pd.body.typed?1:0;window.__silentLines=pd.body.silent_lines||0;window.READING=!!pd.body.reading;aiReport(r,{...pd.c},null)}).catch(()=>{if(!alive())return;REPTRY++;markFail(mark)})};
  if(can)return markFail(mark);
  app.innerHTML=`<h1>${ZH?'模擬試未評分':'Your mock wasn\'t marked'}</h1><div class="card"><p>${ZH?'今次未能評分，頁面就重新載入咗。你嘅答案仲喺度。':'The page reloaded before your mock could be marked. Your answers are still here.'}</p>
  <p id="giveback" class="mute">${ZH?'檢查緊…':'Checking…'}</p>${saidHTML(said)}
