@@ -2236,7 +2236,7 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
  if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
 /* Pause switch (Jaemi 1 Jan 01:02): while true, the two public pages show only a friendly "we're updating" notice. The lab page,
    progress, places and records are untouched. Set to false to reopen. */
-let B1_PAUSED=true;
+let B1_PAUSED=false;
 /* Open tabs follow the switch too: status.json is checked every 2 minutes and when the tab comes back into view. */
 function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;const was=B1_PAUSED,wasL=B1_LISTEN_ONLY;B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
