@@ -385,9 +385,9 @@ const PLAYERS=new Set();function releasePlayers(){let n=0;PLAYERS.forEach(p=>{tr
    which iPhone seemed to allow only while the tapped sound-check player was still loaded; unloading players for the mic (a174d514)
    took that away. The shared player is the one the learner's tap started, so it keeps that permission when it is unloaded. IOSCLIP tells its clips apart, so a late event from an
    earlier clip does nothing. */
-let IOSA=null,IOSCLIP=0;function newPlayer(u){if(!practiceIOS){const a=new Audio(u);PLAYERS.add(a);return a}if(!IOSA)IOSA=new Audio();IOSCLIP++;try{IOSA.pause()}catch(e){}IOSA.onplay=IOSA.onplaying=IOSA.onended=IOSA.onerror=null;IOSA.src=u;return IOSA}
+let IOSA=null,IOSCLIP=0;function newPlayer(u){if(!practiceIOS)return new Audio(u);if(!IOSA)IOSA=new Audio();IOSCLIP++;try{IOSA.pause()}catch(e){}IOSA.onplay=IOSA.onplaying=IOSA.onended=IOSA.onerror=null;IOSA.src=u;return IOSA}
 function clipLog(a,id){if(!practiceIOS)return;const nm=String(a.src||'').split('/').pop().slice(0,14);const ok=()=>!IOSA||a!==IOSA||id===IOSCLIP;alog('play '+nm);a.addEventListener('playing',()=>{if(ok())alog('playing')},{once:true});a.addEventListener('ended',()=>{if(ok())alog('ended')},{once:true});a.addEventListener('error',()=>{if(ok())alog('clip error '+((a.error||{}).code||''))},{once:true})}
-const ALOG=[];function alog(e){if(PAGE_LANG)return;let m='';try{m=navigator.audioSession?navigator.audioSession.type:'-'}catch(x){}ALOG.push((performance.now()/1000).toFixed(1)+'s '+e+' ['+m+']');if(ALOG.length>14)ALOG.shift();const b=document.getElementById('alog');if(b)b.textContent=ALOG.join('\n');const c=document.getElementById('chklog');if(c)c.textContent=ALOG.join('\n')}
+const ALOG=[];function alog(e){if(PAGE_LANG)return;let m='';try{m=navigator.audioSession?navigator.audioSession.type:'-'}catch(x){}ALOG.push((performance.now()/1000).toFixed(1)+'s '+e+' ['+m+']');if(ALOG.length>80)ALOG.shift();const b=document.getElementById('alog');if(b)b.textContent=ALOG.join('\n');const c=document.getElementById('chklog');if(c)c.textContent=ALOG.join('\n')}
 /* iPhone (Jamie 1 Jan 04:52): never stop the mic and play straight after. While the recogniser, a mic stream or a pending mic
    is active, nothing plays and the caller is told (false). Elsewhere the mic is closed first, as before. */
 /* Stopping latch (Jamie 1 Jan 07:24): a recogniser we closed, aborted or gave up on stays "busy" until its own end event really
@@ -416,7 +416,7 @@ function srNew(C){if(srWait())return null;const r=new C();audioMode('play-and-re
 function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
 function soundGuard(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
 function beforeSound(){if(!soundGuard())return false;audioMode('playback');return true}
-function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0;const bad=()=>{if(done)return;
+function playUrlsLegacy(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0;const bad=()=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
   if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
   let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(took){done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));return}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
@@ -431,6 +431,29 @@ function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!
    if(Date.now()-last>(moved?(window.__STALL_MS||5000):(window.__START_MS||8000))){clearInterval(wd);alog(moved?'clip stalled':'clip never started');try{a.pause()}catch(e){}bad();if(curAudio===a)curAudio=null}},500); /* the watchdog's own failure counts once */
   a.addEventListener('ended',()=>clearInterval(wd));a.addEventListener('error',()=>clearInterval(wd));
   const pr=a.play();if(pr&&pr.catch)pr.catch(failA)};nx()}
+function playUrls(urls,cb,gen,onFail,allowGesture=false){if(!practiceIOS)return playUrlsLegacy(urls,cb,gen,onFail);if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0,usedTap=false;const bad=()=>{if(done)return;
+  /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
+  if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
+  let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(took){done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));return}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
+ const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}
+  /* A retry or the next clip checks the mic again at play time (sweep 1 Jan): held goes to the same recovery as a failed line. */
+  if(practiceIOS&&micBusy()){alog('clip held: mic busy');tries=1;bad();return}const a=newPlayer(urls[k++]),cid=IOSCLIP;clipLog(a,cid);curAudio=a;ANIM().attach(a);/* Late events from audio that was already given up (Jamie 23 Dec 14:57) never reach the current turn. *//* Every signal is checked against THIS clip and generation (Jamie 23 Dec 18:00): a late error or rejected play() from an older clip does nothing. */
+  const live=()=>!done&&curAudio===a&&(gen===undefined||gen===SAYGEN)&&(a!==IOSA||cid===IOSCLIP);
+  let wd=0,gateTimer=0,gateBtn=null,playAttempt=0,started=false,last=Date.now(),t=-1,moved=false;
+  const clearGate=()=>{clearTimeout(gateTimer);if(gateBtn){gateBtn.remove();gateBtn=null}};
+  const clear=()=>{clearInterval(wd);clearGate()};
+  const fail=()=>{if(!live()){clear();return}clear();bad()};
+  const showTap=()=>{const host=document.querySelector('#mk .mkinfo');if(!host||usedTap||!allowGesture||!practiceIOS||!live())return false;
+   usedTap=true;clearInterval(wd);gateBtn=document.createElement('button');gateBtn.type='button';gateBtn.className='sec';gateBtn.textContent=ZH?'🔊 撳一下聽考官':'🔊 Tap to hear the examiner';host.appendChild(gateBtn);
+   gateBtn.onclick=()=>{if(!live()||micBusy()){clear();return}clearGate();tryPlay()};wd=setInterval(()=>{if(!live())clear()},250);gateTimer=setTimeout(()=>{if(!live()){clear();return}clear();done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));if(window.__mockSvc)window.__mockSvc();else onFail&&onFail()},12000);return true};
+  const failA=(e,n)=>{if(!live()||n!==playAttempt)return;if(e&&e.name)alog('play refused '+e.name);else if(e&&e.type==='error')alog('clip failed');if(e&&e.name==='NotAllowedError'&&!started&&showTap())return;
+   if(usedTap&&e&&e.name==='NotAllowedError'){clear();done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));if(window.__mockSvc)window.__mockSvc();else onFail&&onFail();return}fail()};
+  const watch=()=>{clearInterval(wd);last=Date.now();t=-1;moved=false;wd=setInterval(()=>{if(!live()){clear();return}
+   if(a.currentTime!==t){t=a.currentTime;if(t>0)moved=true;last=Date.now();return}
+   if(Date.now()-last>(moved?(window.__STALL_MS||5000):(window.__START_MS||8000))){alog(moved?'clip stalled':'clip never started');try{a.pause()}catch(e){}fail()}},500)};
+  const tryPlay=()=>{if(!live()||micBusy()&&practiceIOS){fail();return}const n=++playAttempt;started=false;watch();try{const pr=a.play();if(pr&&pr.catch)pr.catch(e=>failA(e,n))}catch(e){failA(e,n)}};
+  a.onplaying=()=>{if(live()){started=true;document.dispatchEvent(new CustomEvent('talk',{detail:true}))}};a.onended=()=>{if(live()&&started){clear();nx()}};a.onerror=e=>{if(live()&&(!practiceIOS||a.error))failA(e,playAttempt)};
+  tryPlay()};nx()}
 /* Mock: ONE examiner voice, and the examiner always speaks (Jaemi 26 Dec 23:41; Jamie 27 Dec 00:02).
    The voice is pinned for the whole mock: the examiner chosen at Start, Azure Ryan (m) or Sonia (f), normal pace, the same
    SSML and audio format for recorded and live lines (they come from the same server route, so the same sentence is the same
@@ -484,7 +507,7 @@ function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=
    if(st!==String(t)){if(!st.trim()){if(how==='recovery'&&o.endOut)o.outSaid=true;window.__lastSay=Date.now();setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},0);return}
     const u2=how==='live'&&urls.__segs?urls.__segs:recUrls(st,who,pc);if(u2&&u2.length){t=st;urls=u2}}}
   window.__lastSay=Date.now();commit(t,how,urls);playUrls(urls,cb,gen,()=>{const a=how==='recovery'||how==='replay'?'':altLine(),u=a&&recUrls(a,who,pc);if(!u){noSound();return true}
-  preload(u).then(()=>{if(gen===SAYGEN)playLine(a,u,'recovery')});return true})};
+  preload(u).then(()=>{if(gen===SAYGEN)playLine(a,u,'recovery')});return true},true)};
  /* "Sorry, could you say that again?": the exact audio the learner heard, after a recorded "Of course." No new voice request and no substitute question (Jamie 02:57). */
  if(o.replay&&o.replay.urls&&o.replay.urls.length){const ofc=recorded('Of course.',who,pc);if(ofc){const t='Of course. '+o.replay.text,u=[...ofc,...o.replay.urls];preload(u).then(()=>{if(gen===SAYGEN)playLine(t,u,'replay')});return}}
  const rec=recorded(txt,who,pc);if(rec){playLine(txt,rec,'recorded');return}
@@ -499,7 +522,7 @@ function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=
   const urls=[].concat(...all);if(segs.length>1&&segs[0].rec&&!String(segs[0].t).replace(ACK_RX,'').trim())urls.__segs=[].concat(...all.slice(1));preload(urls).then(()=>{if(decided||gen!==SAYGEN)return;decided=true;clearTimeout(late);playLine(txt,urls,'live')})})}
 /* Load audio before it is needed, so a line starts at once and the next part follows with no gap. Waits at most 6 s. */
 const PRE=new Map();
-function preload(urls){return Promise.all(urls.map(u=>{if(PRE.has(u))return PRE.get(u);const p=new Promise(res=>{const a=new Audio();a.preload='auto';let t=setTimeout(res,6000);const ok=()=>{clearTimeout(t);res()};a.addEventListener('canplaythrough',ok,{once:true});a.addEventListener('error',()=>{clearTimeout(t);PRE.delete(u);res()},{once:true});a.src=u;try{a.load()}catch(e){}});PRE.set(u,p);if(PRE.size>200)PRE.delete(PRE.keys().next().value);return p}))}
+function preload(urls){if(practiceIOS)return Promise.resolve();return Promise.all(urls.map(u=>{if(PRE.has(u))return PRE.get(u);const p=new Promise(res=>{const a=new Audio();a.preload='auto';let t=setTimeout(res,6000);const ok=()=>{clearTimeout(t);res()};a.addEventListener('canplaythrough',ok,{once:true});a.addEventListener('error',()=>{clearTimeout(t);PRE.delete(u);res()},{once:true});a.src=u;try{a.load()}catch(e){}});PRE.set(u,p);if(PRE.size>200)PRE.delete(PRE.keys().next().value);return p}))}
 function voiceSegs(txt,who,pc){for(const k of [REC_AI,REC_NOTSURE]){const t0=String(txt).trim();if(t0.startsWith(k)&&t0.length>k.length){const r=recorded(k,who,pc);if(r)return [{t:k,rec:r},...voiceSegs(t0.slice(k.length).trim(),who,pc)]}}const parts=(txt.match(/[^.?!]+[.?!]+["')]*\s*|[^.?!]+$/g)||[txt]).map(x=>x.trim()).filter(Boolean);const out=[];
  for(const t of parts){const r=recorded(t,who,pc);const last=out[out.length-1];if(r)out.push({t,rec:r});else if(last&&!last.rec)last.t+=' '+t;else out.push({t,rec:null})}return out}
 function ttsChars(txt,who,pc){return voiceSegs(txt,who,pc).filter(x=>!x.rec).reduce((n,x)=>n+x.t.length,0)}
@@ -741,12 +764,12 @@ function listen0(btn,out,done,label){
  if(!r){releaseMic(micStream);return}
  const g=++MICGEN,stream=micStream;
  curSR=r;r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=!practiceIOS;if(SRLOCAL)try{r.processLocally=true}catch(e){}
- let finalText='',alts=[],live='',stopped=false,ended=false,failed=false,endSeen=false,startThrew=false,conf=[],lastRes=0,prep=true,rec=null,chunks=[],guard=0,stopTimer=0,iv=0,failTimer=0;const tStart=Date.now();window.__cutAns=false;
+ let checkTimer=0;const check=btn.__soundCheck||null;let finalText='',alts=[],live='',stopped=false,ended=false,failed=false,endSeen=false,startThrew=false,conf=[],lastRes=0,prep=true,rec=null,chunks=[],guard=0,stopTimer=0,iv=0,failTimer=0;const tStart=Date.now();window.__cutAns=false;
  window.__srOn=true;window.__lastAct=Date.now();const T0=performance.now(),TM={local:!!SRLOCAL};window.__srTimes=TM;const mark=k=>{if(TM[k]==null)TM[k]=Math.round(performance.now()-T0)};
  const active=()=>!ended&&g===MICGEN&&curSR===r;
  const retryLabel=label||'🎤 再講一次';
  const restore=()=>{if(!btn.isConnected)return;btn.disabled=false;btn.classList.remove('on');btn.textContent=retryLabel;btn.onclick=()=>listen(btn,out,done,label)};
- const dismiss=()=>{clearTimeout(guard);clearTimeout(stopTimer);clearInterval(iv);clearTimeout(failTimer);r.onstart=r.onaudiostart=r.onresult=r.onerror=r.onend=null};
+ const dismiss=()=>{clearTimeout(checkTimer);clearTimeout(guard);clearTimeout(stopTimer);clearInterval(iv);clearTimeout(failTimer);r.onstart=r.onaudiostart=r.onsoundstart=r.onspeechstart=r.onaudioend=r.onresult=r.onerror=r.onend=null};
  const finish=(allowScore,cancel=false)=>{if(ended)return;ended=true;stopped=true;dismiss();/* start() threw: capture never began and no end will come, so nothing is latched. */if(!endSeen&&!(startThrew&&TM.start==null))srLatch(r);const owns=curSR===r;if(owns){curSR=null;micCancel=null;window.__srOn=false}
   if(cancel||failed)try{r.abort()}catch(e){}
   const sp=x=>String(x||'').replace(/\s+/g,' ').trim(),said=sp(sp(live).length>sp(finalText).length+2?live:finalText||live);
@@ -760,7 +783,7 @@ function listen0(btn,out,done,label){
   if(!said){if(out)out.innerHTML=srHelp('no-speech')+(PAGE_LANG?'':'<div class="mute" style="font-size:13px;margin-top:6px">test page code: ended-empty</div>');return}
   window.__srFail=0;const prov=said!==sp(finalText);window.__lastProv=prov;done(said,prov?[]:alts,prov||!conf.length?0:Math.min(...conf))};
  micCancel=()=>finish(false,true);
- const showError=code=>{if(!active()||failed)return;failed=true;TM.error=code;clearTimeout(guard);clearInterval(iv);clearTimeout(stopTimer);
+ const showError=code=>{if(!active()||failed)return;failed=true;TM.error=code;clearTimeout(checkTimer);clearTimeout(guard);clearInterval(iv);clearTimeout(stopTimer);
   try{console.info('[b1 sr error]',code)}catch(x){}alog('sr error '+code);
   if(code==='aborted'){failTimer=setTimeout(()=>finish(false,true),300);return}
   window.__srFail=(window.__srFail||0)+1;
@@ -769,14 +792,15 @@ function listen0(btn,out,done,label){
    if(window.__micHelp&&!practiceIOS&&/no-speech|audio-capture|not-allowed/.test(code)){const b=document.createElement('button');b.className='sec';b.type='button';b.style.marginTop='8px';b.textContent='⚙️ 檢查咪';b.onclick=()=>window.__micHelp();out.appendChild(document.createElement('br'));out.appendChild(b);trNode(out)}}
   btn.disabled=true;btn.textContent=ZH?'… 重設緊':'… Resetting';try{r.abort()}catch(e){}failTimer=setTimeout(()=>finish(false,true),startThrew?0:600)};
  btn.classList.add('on');btn.textContent='… 準備緊';btn.disabled=true;if(out){out.textContent='';const rs=out.parentElement&&out.parentElement.querySelector('#res');if(rs&&!document.body.classList.contains('mocking'))rs.innerHTML=''}
- const ready=()=>{if(!active()||failed||!prep)return;prep=false;clearTimeout(guard);btn.disabled=false;btn.textContent='■ 講完撳我';if(out&&!live)out.textContent=ZH?'🎙️ 可以講啦…':'🎙️ You can speak now…'};
+ const ready=()=>{if(!active()||failed||!prep)return;prep=false;clearTimeout(guard);btn.disabled=false;btn.textContent='■ 講完撳我';if(out&&!live)out.textContent=ZH?'🎙️ 可以講啦…':'🎙️ You can speak now…';if(check)checkTimer=setTimeout(()=>{if(!active()||stopped||failed||!btn.isConnected)return;if(!String(live||finalText||'').trim())check.timeout();stop()},15000)};
  r.onstart=()=>{if(!active())return;mark('start');alog('sr start');ready()};
  r.onaudiostart=()=>{alog('sr audio');if(!active()||failed)return;mark('audio');ready()};
+ r.onsoundstart=()=>{if(active())alog('sr sound')};r.onspeechstart=()=>{if(active())alog('sr speech')};r.onaudioend=()=>{if(active())alog('sr audio end')};
  /* The first time, the phone asks for permission: allow time for the learner to answer it. */
  guard=setTimeout(()=>{if(active()&&prep)showError('start-failed')},20000);
  const live0=stream&&stream.getAudioTracks()[0]&&stream.getAudioTracks()[0].readyState==='live';
  if(window.MediaRecorder&&live0&&!practiceIOS){try{rec=new MediaRecorder(stream);rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.start()}catch(e){rec=null}}
- const stop=()=>{if(!active()||stopped||failed)return;stopped=true;mark('stop');try{r.stop()}catch(e){finish(true);return}clearTimeout(stopTimer);stopTimer=setTimeout(()=>{if(active())finish(true,true)},4000)};btn.onclick=stop;
+ const stop=()=>{if(!active()||stopped||failed)return;stopped=true;clearTimeout(checkTimer);mark('stop');try{r.stop()}catch(e){finish(true);return}clearTimeout(stopTimer);stopTimer=setTimeout(()=>{if(active())finish(true,true)},4000)};btn.onclick=stop;
  r.onresult=e=>{if(!lastRes)alog('sr words');if(!active()||failed)return;ready();mark('first');TM.last=Math.round(performance.now()-T0);lastRes=Date.now();let f='',t='';alts=[];conf=[];const fin=[];for(const res of e.results){t+=res[0].transcript+' ';if(res.isFinal){f+=res[0].transcript+' ';fin.push(res);conf.push(+res[0].confidence||0)}}
   /* Alternatives are whole utterances, aligned segment by segment (Jamie 29 Dec 14:59). Confidence is the LOWEST segment's; unknown (0) stays unknown. */
   for(let k=1;k<3;k++){if(fin.some(x=>x.length>k&&x[k]&&x[k].transcript))alts.push(fin.map(x=>(x.length>k&&x[k]&&x[k].transcript?x[k]:x[0]).transcript.trim()).join(' '))}finalText=f.trim();live=t.trim();if(out)out.textContent=HIDE_HEARD()?(ZH?'🎙️ 聽緊…':'🎙️ Listening…'):(ZH?'我聽到：':'We heard: ')+live};
@@ -1454,7 +1478,8 @@ function soundCheck(w){return new Promise(res=>{document.querySelectorAll('.shee
  micBind(mic,$s('#chkout'),t=>{clearTimeout(to);const s=S(t),hit=['hello','ready','start'].filter(x=>s.includes(' '+x+' ')).length;
   if(hit>=2){micOk=true;r.innerHTML='✅ '+(ZH?'聽到你講嘢，好清楚。準備好就開始。':'We heard you clearly. Start when you\'re ready.');mic.style.display='none';gate();heard&&$s('#chkgo').focus()}
   else r.textContent=ZH?'未聽清楚。請靠近部機少少，再講一次。':"We didn't quite catch that. Please move a little closer and say it again."});
- const m0=mic.onclick;mic.onclick=()=>{r.textContent='';clearTimeout(to);to=setTimeout(()=>{if(micOk)return;try{curSR&&curSR.stop()}catch(e){}alog('check: nothing heard in 15 s');r.textContent=practiceIOS?(ZH?'未聽到聲。再撳 🎤，部機拎近啲，講出上面嗰句。':"We didn't hear anything. Tap 🎤 again and say the sentence above, a little closer to the phone."):(ZH?'未聽到聲。請檢查個咪已經開咗同允許咗，再試一次。':"We didn't hear anything. Check that your microphone is on and allowed, then try again.")},15000);m0&&m0()};
+ mic.__soundCheck={timeout:()=>{if(!mic.isConnected||micOk)return;alog('check: no speech timeout');r.textContent=practiceIOS?(ZH?'未聽到聲。再撳 🎤，部機拎近啲，講出上面嗰句。':"We didn't hear anything. Tap 🎤 again and say the sentence above, a little closer to the phone."):(ZH?'未聽到聲。請檢查個咪已經開咗同允許咗，再試一次。':"We didn't hear anything. Check that your microphone is on and allowed, then try again.")}};
+ mic.addEventListener('click',()=>{if(!mic.classList.contains('on'))r.textContent=''},true);
  if(!SR){$s('#chk2').innerHTML=`<div class="status">${ZH?'呢個瀏覽器聽唔到你講嘢。iPhone 請用 Safari，Android 同電腦請用 Chrome 或 Edge。':"This browser can't hear your answers. On iPhone use Safari; on Android and computers use Chrome or Edge."}</div>`;$s('#chkgo').hidden=true}
 })}
 function mockIntro(){if(B1_LISTEN_ONLY){VIEW='mockheld';app.innerHTML=`<div class="card">${jam(ZH?'模擬試同開口練習暫時休息緊，好快就會返嚟。你嘅名額同進度全部保留咗。而家你可以照樣上堂：聽考官問題、聽示範答案、睇句式同例子。':'The mock test and speaking practice are taking a short break and will be back soon. Your place and progress are all saved. You can still do the lessons now: hear the examiner\'s questions, listen to model answers, and see the patterns and examples.')}<div class="row"><a class="btn" href="#home">${ZH?'返課程':'Back to the course'}</a></div></div>`;return}
@@ -1483,34 +1508,25 @@ const last=P.mocks[P.mocks.length-1];
    /* iPhone (1 Jan): never getUserMedia. The permission is checked with a short recogniser start instead, and the sound check
       waits until that recogniser has fully ended, so iOS never plays while capture is open. */
    if(practiceIOS){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return 'nomic';
-    /* 'ok' only when onstart was confirmed and then ended by our own abort (Jamie 04:52); a timeout, any other end or a permission error is 'nomic'. */
-    if(srWait())return 'cancel';
-    const res=await new Promise(done=>{let r,started=false,ours=false,bad=false,fin=false;const end=x=>{if(fin)return;fin=true;clearTimeout(t);setTimeout(()=>done(x),150)};
-     /* The check's recogniser counts as the mic (sweep 1 Jan): curSR is set until its real end, and any sound stops first. */
-     const t=setTimeout(()=>{if(curSR===r)curSR=null;srLatch(r);try{r&&r.abort()}catch(e){}end('nomic')},8000);
-     stopPractice();try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
-     try{r=srNew(SRc);if(!r){end('cancel');return}r.lang='en-GB';r.continuous=false;r.interimResults=false}catch(e){end('nomic');return}curSR=r;
-     r.onstart=()=>{started=true;ours=true;try{r.abort()}catch(e){}};r.onerror=e=>{const c=e&&e.error;if(!(ours&&c==='aborted'))bad=true};
-     r.onend=()=>{if(curSR===r)curSR=null;const v=started&&ours&&!bad?'ok':'nomic';alog('mic check end '+v);end(v)};
-     try{r.start()}catch(e){if(curSR===r)curSR=null;end('nomic')}});
-    if(res==='cancel')return 'cancel';if(res!=='ok')return 'nomic';return soundCheck(SET.ex==='f'?'f':'m')}
+    if(srWait())return 'cancel';return soundCheck(SET.ex==='f'?'f':'m')}
    try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return 'nomic';
    const st=await navigator.mediaDevices.getUserMedia({audio:true});const ok=st.getAudioTracks().some(t=>t.readyState==='live');st.getTracks().forEach(t=>t.stop());if(!ok)return 'nomic'}catch(e){return 'nomic'}
    return soundCheck(SET.ex==='f'?'f':'m')};
  const g=$('#go');if(g)g.disabled=true;if(g)g.addEventListener('pointerdown',()=>{PART=null}); /* Start waits until the status (AI, voice, today's booking) is known (Jamie 14:01). */
  if(g)g.onclick=async()=>{
-  if(AI_STATE!=='on'||g.disabled||g.dataset.busy)return;
+  if(AI_STATE!=='on'||g.disabled||g.dataset.busy||iosBlocked())return;
   /* Locked before the first wait (Jamie 04:52): a second tap or the part buttons can't open a second check or start. */
   g.disabled=true;g.dataset.busy='1';const unlock=()=>{delete g.dataset.busy;if(g.isConnected)g.disabled=false};
-  const aist0=($('#aist')||{}).innerHTML;let mr;try{mr=await micReady()}catch(e){mr='nomic'}if(!g.isConnected){delete g.dataset.busy;return}if(mr==='cancel'||AI_HELD()){unlock();return}if(mr==='ok'){const el=$('#aist');if(el&&aist0!=null&&/⚠️/.test(el.innerHTML)&&!/⚠️/.test(aist0))el.innerHTML=aist0}
+  const aist0=($('#aist')||{}).innerHTML;let mr;try{mr=await micReady()}catch(e){mr='nomic'}if(!g.isConnected){delete g.dataset.busy;return}if(mr==='cancel'||AI_HELD()||iosBlocked()){unlock();if(g.isConnected&&iosBlocked())mockIntro();return}if(mr==='ok'){const el=$('#aist');if(el&&aist0!=null&&/⚠️/.test(el.innerHTML)&&!/⚠️/.test(aist0))el.innerHTML=aist0}
   if(mr!=='ok'){const el=$('#aist');if(el)el.innerHTML='⚠️ '+(practiceIOS?(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. ')+srHelp('not-allowed').replace(/撳 🎤|tap 🎤/,ZH?'再撳開始':'press Start again'):(ZH?'開唔到你部機嘅咪，所以未開始、亦冇計你一次模擬試。請喺網址列允許「麥克風」，或者去 <a href="#mic">⚙️ 檢查咪</a>，再撳開始。':'Your microphone couldn\'t open, so the mock hasn\'t started and nothing was counted. Allow the microphone in the address bar, or go to <a href="#mic">⚙️ Check mic</a>, then press Start again.'));unlock();return}
   if(!(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.start)){unlock();return}
   {const g0t=g.textContent;const live=()=>document.body.classList.contains('mocking');const rel=()=>{delete g.dataset.busy;g.disabled=false;g.textContent=g0t};g.textContent=ZH?'準備緊考官…':'Getting the examiner ready…';
    /* An earlier stopped mock not settled yet (Jamie 04:56): settle it first; never start over it. */
    if(LS('offstop')||payPending()){await settleStop();if(LS('offstop')||payPending()){rel();const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'我哋仲整理緊你上次嘅模擬試。請檢查網絡，等一陣再撳開始。':'We\'re still sorting out your last practice exam. Please check your connection and press Start again in a moment.');return}}
    /* Re-check the switches after every wait: a flip to without-speaking or paused while Start was pending never starts a mock. */
-   if(B1_LISTEN_ONLY||(PAGE_LANG&&B1_PAUSED)||!g.isConnected){rel();return}
-   const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW,...(PART?{part:PART}:{})});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'};if(AI_HELD()||!g.isConnected){cancelPass('switch');rel();return}}catch(e){/* A mock already starting or live (Payments 1 Jan): a late Start error, e.g. "today's mock done", changes nothing. */if(live()){delete g.dataset.busy;return}rel();if(!g.isConnected)return;if(e&&e.code==='cancelled')return;
+   if(B1_LISTEN_ONLY||(PAGE_LANG&&B1_PAUSED)||!g.isConnected||iosBlocked()){rel();if(g.isConnected&&iosBlocked())mockIntro();return}
+   if(practiceIOS&&PAGE_LANG){const allowed=await iosStartAllowed();if(!allowed||!g.isConnected||iosBlocked()||AI_HELD()){rel();if(g.isConnected)mockIntro();return}}
+   const SW=window.__START_WAIT||20000;const sp=JaemiPay.mock.start('b1',{timeout:SW,...(PART?{part:PART}:{})});try{const sr=await inTime(sp,SW+2000);if(sr&&sr.superseded)throw {code:'slow'};if(AI_HELD()||!g.isConnected||iosBlocked()){cancelPass('switch');rel();if(g.isConnected&&iosBlocked())mockIntro();return}}catch(e){/* A mock already starting or live (Payments 1 Jan): a late Start error, e.g. "today's mock done", changes nothing. */if(live()){delete g.dataset.busy;return}rel();if(!g.isConnected)return;if(e&&e.code==='cancelled')return;
     /* Start never hangs (Jamie 29 Dec 14:59): after 20 s nothing starts. The next press reuses the same start (payments
        library, 29 Dec 19:05), so a late first answer is the same mock and nothing counts twice; the page never cancels it. */
     if(e&&/^(slow|timeout|aborted)$/.test(e.code||'')){const el=$('#aist');if(el)el.innerHTML='⏳ '+(ZH?'暫時開始唔到。冇計你一次模擬試。請等一陣再撳「開始」。':'We couldn\'t start just now, and nothing was counted. Please press Start again in a moment.');return}
@@ -1523,7 +1539,7 @@ const last=P.mocks[P.mocks.length-1];
   delete g.dataset.busy;if(document.body.classList.contains('mocking'))return;
   LS('live',{at:Date.now(),left:MOCK_STATUS.mocks_left_month??null,today:MOCK_STATUS.mocks_left_today??null});
   mockRun()};
- Promise.all([aiCheck(),IOS_HOLD_P]).then(([ok])=>{const el=$('#aist');if(!el)return;if(practiceIOS&&IOS_MOCK_HOLD){el.innerHTML=iosHoldHTML();const g0=$('#go');if(g0){g0.disabled=true;const r0=g0.closest('.row');(r0||g0).classList.add('hide')}const pb=$('#ptbox');if(pb)pb.innerHTML='';return}const st=MOCK_STATUS,
+ Promise.all([aiCheck(),IOS_HOLD_P]).then(([ok])=>{const el=$('#aist');if(!el)return;if(iosBlocked()){IOS_HOLD_RENDERED=true;el.innerHTML=iosHoldHTML();const g0=$('#go');if(g0){g0.disabled=true;const r0=g0.closest('.row');(r0||g0).classList.add('hide')}const pb=$('#ptbox');if(pb)pb.innerHTML='';return}const st=MOCK_STATUS,
   /* Jamie 23 Dec 09:05: a spoken mock starts only with enough examiner voice for the whole mock (~2,500 live characters);
      otherwise it is offered as reading practice, clearly labelled, and its result never says "Ready to book". */
   lowVoice=ok==='on'&&(st.tts===false||(st.voice_ready!=null?st.voice_ready===false:(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED))),left='',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
@@ -2312,9 +2328,10 @@ let B1_PAUSED=false;
 /* iPhone-only mock hold (Jaemi 2 Jan 01:18): status.json "ios_mock": false keeps the spoken mock and part practice off on iPhone and
    iPad, with a kind card; lessons, computers and Android are untouched and nothing is booked. The lab page previews it with ?ioshold=1.
    IOS_HOLD_P settles once the first status read is done, so the mock screen never shows Start before the answer is known. */
-let IOS_MOCK_HOLD=!PAGE_LANG&&/[?&]ioshold=1/.test(location.search),IOS_HOLD_OK;const IOS_HOLD_P=new Promise(r=>{IOS_HOLD_OK=r});if(!PAGE_LANG)IOS_HOLD_OK();setTimeout(()=>IOS_HOLD_OK(),4000);
+let IOS_MOCK_HOLD=!PAGE_LANG&&/[?&]ioshold=1/.test(location.search),IOS_HOLD_KNOWN=!PAGE_LANG,IOS_HOLD_RENDERED=false,IOS_HOLD_OK;const iosBlocked=()=>practiceIOS&&(!IOS_HOLD_KNOWN||IOS_MOCK_HOLD);
+async function iosStartAllowed(){if(!practiceIOS||!PAGE_LANG)return !iosBlocked();let timer;try{const j=await Promise.race([fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(0),4000)})]);if(!j||typeof j.paused!=='boolean'||typeof j.listen_only!=='boolean'||(j.ios_mock!=null&&typeof j.ios_mock!=='boolean'))throw 0;IOS_HOLD_KNOWN=true;IOS_MOCK_HOLD=j.ios_mock===false||j.paused||j.listen_only;return !iosBlocked()}catch(e){IOS_HOLD_KNOWN=false;return false}finally{clearTimeout(timer)}}const IOS_HOLD_P=new Promise(r=>{IOS_HOLD_OK=r});if(!PAGE_LANG)IOS_HOLD_OK();setTimeout(()=>IOS_HOLD_OK(),4000);
 /* Open tabs follow the switch too: status.json is checked every 2 minutes and when the tab comes back into view. */
-function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;if(j.autoreset===false)AUTORESET=false;{const wasI=IOS_MOCK_HOLD;IOS_MOCK_HOLD=j.ios_mock===false;IOS_HOLD_OK();if(IOS_MOCK_HOLD&&!wasI&&practiceIOS&&/^#mock/.test(location.hash)&&!window.__mockLeave)route()}const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
+function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;if(j.autoreset===false)AUTORESET=false;{const wasI=iosBlocked();IOS_HOLD_KNOWN=true;IOS_MOCK_HOLD=j.ios_mock===false;IOS_HOLD_OK();if(iosBlocked()!==wasI&&(iosBlocked()||IOS_HOLD_RENDERED)&&practiceIOS&&/^#mock/.test(location.hash)&&!window.__mockLeave){IOS_HOLD_RENDERED=false;route()}}const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
  /* Whichever switch (or both at once) puts the AI on hold, a running mock is left at once (sweep 1 Jan). */
  if(!wasH&&AI_HELD()){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic()}if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
