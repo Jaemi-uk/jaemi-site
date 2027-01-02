@@ -1523,7 +1523,7 @@ const last=P.mocks[P.mocks.length-1];
   delete g.dataset.busy;if(document.body.classList.contains('mocking'))return;
   LS('live',{at:Date.now(),left:MOCK_STATUS.mocks_left_month??null,today:MOCK_STATUS.mocks_left_today??null});
   mockRun()};
- aiCheck().then(ok=>{const el=$('#aist');if(!el)return;const st=MOCK_STATUS,
+ Promise.all([aiCheck(),IOS_HOLD_P]).then(([ok])=>{const el=$('#aist');if(!el)return;if(practiceIOS&&IOS_MOCK_HOLD){el.innerHTML=iosHoldHTML();const g0=$('#go');if(g0){g0.disabled=true;const r0=g0.closest('.row');(r0||g0).classList.add('hide')}const pb=$('#ptbox');if(pb)pb.innerHTML='';return}const st=MOCK_STATUS,
   /* Jamie 23 Dec 09:05: a spoken mock starts only with enough examiner voice for the whole mock (~2,500 live characters);
      otherwise it is offered as reading practice, clearly labelled, and its result never says "Ready to book". */
   lowVoice=ok==='on'&&(st.tts===false||(st.voice_ready!=null?st.voice_ready===false:(st.voice_chars_left!=null&&st.voice_chars_left<VOICE_NEED))),left='',spokenN=ok==='on'?(st.tts===false?0:st.voice_chars_left!=null?Math.floor(st.voice_chars_left/VOICE_NEED):null):null,
@@ -1569,7 +1569,7 @@ const cancelPass=why=>{try{if(window.JaemiPay&&JaemiPay.mock&&JaemiPay.mock.canc
 /* B1 is a speaking exam (Jaemi 29 Dec 22:06): the mock never offers text practice. */
 const UNAV=()=>ZH?'有聲模擬試暫時未能開始，請稍後再試。':'The spoken mock exam can\'t start just now. Please try again a little later.';
 const UNAV_CODES=/^(voice_unavailable|free_ai_full|ip_daily_limit|free_ai_used_up|ai_off|ai_not_configured|ai_cap_reached)$/;
-const unavHTML=()=>`<div class="status" role="status">${UNAV()}</div><div class="row" data-stay><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div>`;
+const iosHoldHTML=()=>`<div class="status" role="status">${ZH?'iPhone 暫時未用得模擬口試。你可以繼續用 iPhone 上晒所有課堂；模擬試請用電腦或者 Android 手機做。冇用咗、亦冇計你任何一次模擬試。':'The speaking mock isn\u2019t available on iPhone at the moment. You can keep doing every lesson on your iPhone, and take the mock on a computer or an Android phone. Nothing has been used or counted.'}</div><div class="row" data-stay><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div>`,unavHTML=()=>`<div class="status" role="status">${UNAV()}</div><div class="row" data-stay><a class="btn sec" href="#home">${ZH?'返課程':'Back to course'}</a></div>`;
 const LIMIT_ZH={daily_limit:'你今日嘅有聲模擬試已經做咗。聽日（英國時間午夜之後）可以再做一次。',monthly_limit:'你今個月嘅有聲模擬試已經做晒。下個月 1 號可以再做。',ip_daily_limit:'有聲模擬試暫時未能開始，請稍後再試。',
  account_blocked:'你嘅帳戶暫時唔可以用 AI 考官，請聯絡我哋。',bot_blocked:'系統認為呢部機唔似真人，請重新載入再試。',robot_check_failed:'真人驗證唔成功，請再試一次。',robot_check_needed:'請先完成真人驗證。',mock_pass_needed:'請重新開始模擬試。',test_reserve:'測試帳戶：今日嘅模擬試名額要留俾學員，測試模擬試暫停，聽日再試。'};
 const LIMIT_EN={daily_limit:'You\'ve already taken today\'s spoken mock exam. You can take the next one tomorrow (after midnight UK time).',monthly_limit:'You\'ve taken all of this month\'s spoken mock exams. You can take more from the 1st of next month.',ip_daily_limit:'The spoken mock exam can\'t start just now. Please try again a little later.',account_blocked:'Your account can\'t use the mock exam at the moment. Please contact us.',bot_blocked:'This device doesn\'t look like a person to our system. Please reload the page and try again.',robot_check_failed:'The quick robot check didn\'t work. Please try again.',robot_check_needed:'Please complete the quick robot check first.',mock_pass_needed:'Please start the mock again.',test_reserve:'Test account: today\'s mock capacity is kept for learners, so test mocks are paused. Please try again tomorrow.'};
@@ -2309,8 +2309,12 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
 /* Pause switch (Jaemi 1 Jan 01:02): while true, the two public pages show only a friendly "we're updating" notice. The lab page,
    progress, places and records are untouched. Set to false to reopen. */
 let B1_PAUSED=false;
+/* iPhone-only mock hold (Jaemi 2 Jan 01:18): status.json "ios_mock": false keeps the spoken mock and part practice off on iPhone and
+   iPad, with a kind card; lessons, computers and Android are untouched and nothing is booked. The lab page previews it with ?ioshold=1.
+   IOS_HOLD_P settles once the first status read is done, so the mock screen never shows Start before the answer is known. */
+let IOS_MOCK_HOLD=!PAGE_LANG&&/[?&]ioshold=1/.test(location.search),IOS_HOLD_OK;const IOS_HOLD_P=new Promise(r=>{IOS_HOLD_OK=r});if(!PAGE_LANG)IOS_HOLD_OK();setTimeout(()=>IOS_HOLD_OK(),4000);
 /* Open tabs follow the switch too: status.json is checked every 2 minutes and when the tab comes back into view. */
-function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;if(j.autoreset===false)AUTORESET=false;const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
+function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;if(j.autoreset===false)AUTORESET=false;{const wasI=IOS_MOCK_HOLD;IOS_MOCK_HOLD=j.ios_mock===false;IOS_HOLD_OK();if(IOS_MOCK_HOLD&&!wasI&&practiceIOS&&/^#mock/.test(location.hash)&&!window.__mockLeave)route()}const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
  /* Whichever switch (or both at once) puts the AI on hold, a running mock is left at once (sweep 1 Jan). */
  if(!wasH&&AI_HELD()){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic()}if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
