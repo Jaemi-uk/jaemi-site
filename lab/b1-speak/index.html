@@ -431,9 +431,10 @@ function playUrlsLegacy(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{i
    if(Date.now()-last>(moved?(window.__STALL_MS||5000):(window.__START_MS||8000))){clearInterval(wd);alog(moved?'clip stalled':'clip never started');try{a.pause()}catch(e){}bad();if(curAudio===a)curAudio=null}},500); /* the watchdog's own failure counts once */
   a.addEventListener('ended',()=>clearInterval(wd));a.addEventListener('error',()=>clearInterval(wd));
   const pr=a.play();if(pr&&pr.catch)pr.catch(failA)};nx()}
-function playUrls(urls,cb,gen,onFail,allowGesture=false){if(!practiceIOS)return playUrlsLegacy(urls,cb,gen,onFail);if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0,usedTap=false;const bad=()=>{if(done)return;
+function playUrls(urls,cb,gen,onFail,allowGesture=false,preferRecovery=false){if(!practiceIOS)return playUrlsLegacy(urls,cb,gen,onFail);if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0,usedTap=false;const bad=(fault=false)=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
-  if(tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
+  if(!(fault&&preferRecovery)&&tries<1&&(gen===undefined||gen===SAYGEN)){tries++;k=Math.max(0,k-1);const o=curAudio;curAudio=null;try{o&&o.pause()}catch(e){}setTimeout(nx,250);return}
+  const failed=curAudio;curAudio=null;try{failed&&failed.pause()}catch(e){}
   let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(took){done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));return}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
  const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}
   /* A retry or the next clip checks the mic again at play time (sweep 1 Jan): held goes to the same recovery as a failed line. */
@@ -442,7 +443,7 @@ function playUrls(urls,cb,gen,onFail,allowGesture=false){if(!practiceIOS)return 
   let wd=0,gateTimer=0,gateBtn=null,playAttempt=0,started=false,last=Date.now(),t=-1,moved=false;
   const clearGate=()=>{clearTimeout(gateTimer);if(gateBtn){gateBtn.remove();gateBtn=null}};
   const clear=()=>{clearInterval(wd);clearGate()};
-  const fail=()=>{if(!live()){clear();return}clear();bad()};
+  const fail=()=>{if(!live()){clear();return}clear();bad(true)};
   const showTap=()=>{const host=document.querySelector('#mk .mkinfo');if(!host||usedTap||!allowGesture||!practiceIOS||!live())return false;
    usedTap=true;clearInterval(wd);gateBtn=document.createElement('button');gateBtn.type='button';gateBtn.className='sec';gateBtn.textContent=ZH?'🔊 撳一下聽考官':'🔊 Tap to hear the examiner';host.appendChild(gateBtn);
    gateBtn.onclick=()=>{if(!live()||micBusy()){clear();return}clearGate();tryPlay()};wd=setInterval(()=>{if(!live())clear()},250);gateTimer=setTimeout(()=>{if(!live()){clear();return}clear();done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));if(window.__mockSvc)window.__mockSvc();else onFail&&onFail()},12000);return true};
@@ -507,7 +508,7 @@ function mockSay(txt,who,cb,useTTS,pc,o){txt=String(txt).replace(/[{}]/g,'');pc=
    if(st!==String(t)){if(!st.trim()){if(how==='recovery'&&o.endOut)o.outSaid=true;window.__lastSay=Date.now();setTimeout(()=>{if(gen===SAYGEN)cb&&cb()},0);return}
     const u2=how==='live'&&urls.__segs?urls.__segs:recUrls(st,who,pc);if(u2&&u2.length){t=st;urls=u2}}}
   window.__lastSay=Date.now();commit(t,how,urls);playUrls(urls,cb,gen,()=>{const a=how==='recovery'||how==='replay'?'':altLine(),u=a&&recUrls(a,who,pc);if(!u){noSound();return true}
-  preload(u).then(()=>{if(gen===SAYGEN)playLine(a,u,'recovery')});return true},true)};
+  preload(u).then(()=>{if(gen===SAYGEN)playLine(a,u,'recovery')});return true},true,how!=='recovery'&&how!=='replay')};
  /* "Sorry, could you say that again?": the exact audio the learner heard, after a recorded "Of course." No new voice request and no substitute question (Jamie 02:57). */
  if(o.replay&&o.replay.urls&&o.replay.urls.length){const ofc=recorded('Of course.',who,pc);if(ofc){const t='Of course. '+o.replay.text,u=[...ofc,...o.replay.urls];preload(u).then(()=>{if(gen===SAYGEN)playLine(t,u,'replay')});return}}
  const rec=recorded(txt,who,pc);if(rec){playLine(txt,rec,'recorded');return}
@@ -1686,7 +1687,7 @@ function mockRun(){if(B1_LISTEN_ONLY)return mockIntro();const PM=PART;PART=null;
      cur.q=said;cur.id=lastQId;cur.noPt=true;delete cur.pt;delete cur.plain}else if(cur.q===txt)cur.q=said}}};sb.classList.remove('nosnd');sb.classList.add('pending');mic.disabled=true;{const o=$('#out');if(o&&/^⌨️/.test(o.textContent))o.innerHTML=''}let fired=false,safety=0;
   /* Words show when the voice starts (Jamie 23 Dec), and the answer button opens only when the voice has really ended.
      The safety timer is re-armed while the examiner is talking, so slow audio never opens the mic early or cuts the line. */
-  const myTurn=window.__exTurn;const reveal=()=>{const e=$('#sub');if(e&&e.textContent===txt)e.classList.remove('pending')};
+  const myTurn=window.__exTurn;const reveal=()=>{const e=$('#sub');if(e&&myTurn===window.__exTurn)e.classList.remove('pending')};
   /* The safety timer firing means the voice never finished: that turn counts as silent, and its audio is stopped so nothing late plays over the next turn. */
   const timedOut=()=>{if(fired||myTurn!==window.__exTurn)return;markTurnSilent(myTurn,txt);SAYGEN++;if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}document.dispatchEvent(new CustomEvent('talk',{detail:false}));go()};const arm=ms=>{clearTimeout(safety);safety=setTimeout(timedOut,ms)};
   const onT=e=>{if(fired)return;if(e.detail){reveal();
