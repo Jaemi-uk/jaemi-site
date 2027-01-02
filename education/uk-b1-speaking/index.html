@@ -413,7 +413,14 @@ function markTurnSilent(turn,txt){const G=window.__silentGens=window.__silentGen
 /* iPhone mic check (Jaemi 2 Jan 00:03-00:07, Safari and Chrome: the examiner clip plays, then the mic hears nothing). Lessons play
    through the one shared player and unload it before the recogniser starts; the check and the mock made a new player per clip and
    left it loaded. On iPhone every such player is now unloaded too before recognition starts. */
-const PLAYERS=new Set();function releasePlayers(){let n=0;PLAYERS.forEach(p=>{try{p.pause();p.removeAttribute('src');p.load();n++}catch(e){}});PLAYERS.clear();if(n)alog('players released '+n)}
+const PLAYERS=new Set();function releasePlayers(){let n=0;PLAYERS.forEach(p=>{try{p.pause();p.removeAttribute('src');p.load();n++}catch(e){}});PLAYERS.clear();if(IOSA&&IOSA.getAttribute('src')){IOSCLIP++;try{IOSA.onplay=IOSA.onplaying=IOSA.onended=IOSA.onerror=null;IOSA.pause();IOSA.removeAttribute('src');IOSA.load();n++}catch(e){}}if(n)alog('players released '+n)}
+/* iPhone: every examiner clip plays through ONE player (Jaemi 2 Jan 00:41, the mock's first line was refused after the mic check).
+   iPhone lets a player that was once started by a tap play again later without a tap. The mock used a brand-new player per line,
+   which iPhone seemed to allow only while the tapped sound-check player was still loaded; unloading players for the mic (a174d514)
+   took that away. The shared player is the one the learner's tap started, so it keeps that permission when it is unloaded. IOSCLIP tells its clips apart, so a late event from an
+   earlier clip does nothing. */
+let IOSA=null,IOSCLIP=0;function newPlayer(u){if(!practiceIOS){const a=new Audio(u);PLAYERS.add(a);return a}if(!IOSA)IOSA=new Audio();IOSCLIP++;try{IOSA.pause()}catch(e){}IOSA.onplay=IOSA.onplaying=IOSA.onended=IOSA.onerror=null;IOSA.src=u;return IOSA}
+function clipLog(a,id){if(!practiceIOS)return;const nm=String(a.src||'').split('/').pop().slice(0,14);const ok=()=>!IOSA||a!==IOSA||id===IOSCLIP;alog('play '+nm);a.addEventListener('playing',()=>{if(ok())alog('playing')},{once:true});a.addEventListener('ended',()=>{if(ok())alog('ended')},{once:true});a.addEventListener('error',()=>{if(ok())alog('clip error '+((a.error||{}).code||''))},{once:true})}
 const ALOG=[];function alog(e){if(PAGE_LANG)return;let m='';try{m=navigator.audioSession?navigator.audioSession.type:'-'}catch(x){}ALOG.push((performance.now()/1000).toFixed(1)+'s '+e+' ['+m+']');if(ALOG.length>14)ALOG.shift();const b=document.getElementById('alog');if(b)b.textContent=ALOG.join('\n');const c=document.getElementById('chklog');if(c)c.textContent=ALOG.join('\n')}
 /* iPhone (Jamie 1 Jan 04:52): never stop the mic and play straight after. While the recogniser, a mic stream or a pending mic
    is active, nothing plays and the caller is told (false). Elsewhere the mic is closed first, as before. */
@@ -449,13 +456,13 @@ function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!
   let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(took){done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));return}fin()};const fin=()=>{if(done)return;done=true;document.dispatchEvent(new CustomEvent('talk',{detail:false}));cb&&cb()};
  const nx=()=>{if(gen!==undefined&&gen!==SAYGEN)return;if(k>=urls.length){fin();return}
   /* A retry or the next clip checks the mic again at play time (sweep 1 Jan): held goes to the same recovery as a failed line. */
-  if(practiceIOS&&micBusy()){alog('clip held: mic busy');tries=1;bad();return}const a=new Audio(urls[k++]);PLAYERS.add(a);curAudio=a;ANIM().attach(a);/* Late events from audio that was already given up (Jamie 23 Dec 14:57) never reach the current turn. *//* Every signal is checked against THIS clip and generation (Jamie 23 Dec 18:00): a late error or rejected play() from an older clip does nothing. */
-  const live=()=>!done&&curAudio===a&&(gen===undefined||gen===SAYGEN);const failA=()=>{if(live())bad()};
+  if(practiceIOS&&micBusy()){alog('clip held: mic busy');tries=1;bad();return}const a=newPlayer(urls[k++]),cid=IOSCLIP;clipLog(a,cid);curAudio=a;ANIM().attach(a);/* Late events from audio that was already given up (Jamie 23 Dec 14:57) never reach the current turn. *//* Every signal is checked against THIS clip and generation (Jamie 23 Dec 18:00): a late error or rejected play() from an older clip does nothing. */
+  const live=()=>!done&&curAudio===a&&(gen===undefined||gen===SAYGEN)&&(a!==IOSA||cid===IOSCLIP);const failA=e=>{if(live()){if(e&&e.name)alog('play refused '+e.name);else if(e&&e.type==='error')alog('clip failed');bad()}};
   a.onplay=()=>{if(live())document.dispatchEvent(new CustomEvent('talk',{detail:true}))};a.onended=()=>{if(live())nx()};a.onerror=failA;
   /* Watchdog (Jamie 23 Dec 12:00): play() that never settles, or audio that stops moving with no error or end, is a failure. */
   let last=Date.now(),t=-1,moved=false;const wd=setInterval(()=>{if(!live()){clearInterval(wd);return}
    if(a.currentTime!==t){t=a.currentTime;if(t>0)moved=true;last=Date.now();return}
-   if(Date.now()-last>(moved?(window.__STALL_MS||5000):(window.__START_MS||8000))){clearInterval(wd);try{a.pause()}catch(e){}bad();if(curAudio===a)curAudio=null}},500); /* the watchdog's own failure counts once */
+   if(Date.now()-last>(moved?(window.__STALL_MS||5000):(window.__START_MS||8000))){clearInterval(wd);alog(moved?'clip stalled':'clip never started');try{a.pause()}catch(e){}bad();if(curAudio===a)curAudio=null}},500); /* the watchdog's own failure counts once */
   a.addEventListener('ended',()=>clearInterval(wd));a.addEventListener('error',()=>clearInterval(wd));
   const pr=a.play();if(pr&&pr.catch)pr.catch(failA)};nx()}
 /* Mock: ONE examiner voice, and the examiner always speaks (Jaemi 26 Dec 23:41; Jamie 27 Dec 00:02).
@@ -1465,12 +1472,12 @@ function soundCheck(w){return new Promise(res=>{document.querySelectorAll('.shee
   $s('#chkno').onclick=()=>{heard=false;gate();p.textContent=ZH?'請調大聲或者檢查耳筒，再撳「再播一次」。':'Turn the volume up or check your headphones, then press "Play again".'}};
  pl.onclick=()=>{heard=false;gate();pl.disabled=true;p.textContent=ZH?'播放緊…':'Playing…';
   try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
-  const urls=audioPieces(CHECK_SAY,w)||[];let done=false,k=0,a=null,started=false,wd=0;
+  const urls=audioPieces(CHECK_SAY,w)||[];let done=false,k=0,a=null,started=false,wd=0,ckid=0;
   const fin=ok=>{if(done)return;done=true;clearInterval(wd);if(!ok&&a){try{a.pause()}catch(e){}}if(curAudio===a)curAudio=null;pl.disabled=false;pl.textContent='▶ '+(ZH?'再播一次':'Play again');
    if(ok)askHeard();else{heard=false;gate();p.textContent=ZH?'播唔到考官把聲。請檢查音量或者耳筒，再試一次。':"We couldn't play the examiner's voice. Check your volume or headphones, then try again."}};
   /* Closing the box (Not now, Escape or Start) stops the sample, its watchdog and the shared audio at once (Jamie 28 Dec 08:01). */
-  stopPlay=()=>{done=true;clearInterval(wd);if(a){try{a.pause()}catch(e){}a.onplaying=a.onended=a.onerror=null}if(curAudio===a)curAudio=null};
-  const next=()=>{if(done)return;if(k>=urls.length){fin(started);return}if(!beforeSound()){fin(false);return}a=new Audio(urls[k++]);PLAYERS.add(a);curAudio=a;let t0=Date.now(),last=-1,lastT=Date.now();
+  stopPlay=()=>{done=true;clearInterval(wd);if(a&&(a!==IOSA||ckid===IOSCLIP)){try{a.pause()}catch(e){}a.onplaying=a.onended=a.onerror=null}if(curAudio===a)curAudio=null};
+  const next=()=>{if(done)return;if(k>=urls.length){fin(started);return}if(!beforeSound()){fin(false);return}a=newPlayer(urls[k++]);ckid=IOSCLIP;clipLog(a,ckid);curAudio=a;let t0=Date.now(),last=-1,lastT=Date.now();
    a.onplaying=()=>{started=true};a.onended=()=>{if(a.currentTime>0.3||a.duration>0.3)next();else fin(false)};a.onerror=()=>fin(false);
    clearInterval(wd);wd=setInterval(()=>{if(done)return;const ct=a.currentTime||0;if(ct!==last){last=ct;lastT=Date.now()}
     if(!started&&Date.now()-t0>(window.__START_MS||8000))fin(false);else if(started&&Date.now()-lastT>(window.__STALL_MS||5000))fin(false)},250);
@@ -1641,7 +1648,7 @@ function mockRun(){if(B1_LISTEN_ONLY)return mockIntro();const PM=PART;PART=null;
  const onSilent=()=>{
   /* A spoken mock never turns into reading practice halfway (Jamie 26 Dec 16:35): a line that still can't be heard after the
      quiet retries stops the mock safely, answers kept, attempt given back. The same for reviewers and learners. */
-  if(!window.READING){setTimeout(()=>done(true,'service'),0);return}
+  if(!window.READING){window.__svcWhy='silent line';setTimeout(()=>done(true,'service'),0);return}
   const el=$('#sub');if(el){el.classList.remove('ccoff','pending');el.classList.add('nosnd');
   /* Never let a silent question look like a normal spoken exam (Jamie 23 Dec 07:35): say why, once, and save it with the result. */
   if(!$('#vnote')){el.insertAdjacentHTML('afterend',`<div id="vnote" class="mute" style="font-size:13px;margin:2px 0 6px">${ZH?'📖 閱讀練習：有啲問題只會出字、冇聲。':'📖 Reading practice: some questions show as text only.'}</div>`)}}};document.addEventListener('mocksilent',onSilent);
@@ -1822,11 +1829,11 @@ function mockRun(){if(B1_LISTEN_ONLY)return mockIntro();const PM=PART;PART=null;
   }).catch(e=>{const c=e&&e.code||'';if(finished||myAsk!==askSeq)return;
    /* The AI declined to answer: almost always an unsuitable answer, so it goes through the same warning rule. */
    if(c==='ai_refusal'){const x=log.indexOf(entry);if(x>=0)log.splice(x,1);out.textContent='';badAns('unsuitable',t,norm(t).length,conf);return}
-   if(HARD_AI.test(c)){busy=false;done(true,'service');return}
+   if(HARD_AI.test(c)){busy=false;window.__svcWhy='ai '+c;done(true,'service');return}
    /* Our own failure is never the learner's (Jamie 26 Dec 16:35): no "I didn't catch that". The answer stays saved, the
       examiner asks once more quietly, then goes on with the next planned question in the same voice. The time the retries
       took is given back to the clock. Only when nothing can go on does the mock stop, answers kept, attempt given back. */
-   if(c!=='slow'&&c!=='gone')aiFails++;if(aiFails>=3||finished){busy=false;finished||done(true,'service');return}
+   if(c!=='slow'&&c!=='gone')aiFails++;if(aiFails>=3||finished){busy=false;if(!finished)window.__svcWhy='ai x3 '+c;finished||done(true,'service');return}
    const back=()=>{}; /* waiting time is given back once, when the examiner starts speaking */
    /* Go on as after any answer: the next planned question, or close this part/subject; time up = the closing line. */
    const moveOn=say=>{if(left()<=0){examinerSays(END_LINE,()=>done(false,'time'));return}fcount=0;
@@ -1871,7 +1878,7 @@ function mockRun(){if(B1_LISTEN_ONLY)return mockIntro();const PM=PART;PART=null;
     device, the server is asked to give the attempt back ("reload"), and the next page load says what really happened. */
  const onHide=()=>{if(!finished){finished=true;LS('live',{...(LS('live')||{}),hid:Date.now(),said:log.filter(x=>x.q&&x.t&&!x.remindNo).map(a=>({q:a.q,t:a.t}))});stopBack('reload')}};addEventListener('pagehide',onHide);
  $('#quit').onclick=()=>{cleanup();done(true)};window.__mockLeave=()=>{finished=true;cleanup();window.__mockLeave=null;LS('live',null);stopBack('')};window.__mockSvc=()=>done(true,'service');
- function done(early,why){if(finished)return;finished=true;try{nameNote(false)}catch(e){}window.__mockLeave=null;removeEventListener('pagehide',onHide);cleanup();const lv=LS('live');LS('live',null);const secs=Math.round((Date.now()-t0)/1000);
+ function done(early,why){if(finished)return;finished=true;alog('mock stop '+(why||(early?'left':'end'))+(window.__svcWhy?' ('+window.__svcWhy+')':''));window.__svcWhy='';try{nameNote(false)}catch(e){}window.__mockLeave=null;removeEventListener('pagehide',onHide);cleanup();const lv=LS('live');LS('live',null);const secs=Math.round((Date.now()-t0)/1000);
   /* Ended early with 3 real answers or fewer (matches the server's 3-turn rule): incomplete, no assessment; the server gives the mock back (3 turns or fewer). */
   /* Connection lost (Jamie 26 Dec 20:50): a cancel sent offline never arrives and would end the pass for nothing, so it waits
      for the connection to come back, then asks for the attempt back (reason "reload": once per learner per UK day). */
@@ -1918,7 +1925,7 @@ function mockRun(){if(B1_LISTEN_ONLY)return mockIntro();const PM=PART;PART=null;
   report(log,asked,F,fk,pair,secs,early,hards.length,reminds)}
  setTimeout(step,600);
  /* No examiner sound at all within 25 s of the start (Jamie 29 Dec 14:59: never a frozen 10:00): stop kindly, attempt given back. */
- setTimeout(()=>{if(!finished&&!clockOn&&$('#mk'))done(true,'service')},window.__FIRST_MS||25000);
+ setTimeout(()=>{if(!finished&&!clockOn&&$('#mk'))(window.__svcWhy='no sound 25s',done(true,'service'))},window.__FIRST_MS||25000);
 }
 /* Trinity GESE Grade 5 marking: one Task fulfilment grade A–D per phase (Topic, Conversation).
    Elementary-stage conversion table (Trinity resource 3744): AA/AB Distinction; AC/BB/BC Merit; AD/BD/CC/CD Pass; DD Fail. */
