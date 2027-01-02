@@ -2308,7 +2308,7 @@ window.addEventListener('jaemipay',e=>{const d=e.detail||{};
  if(e.detail&&(e.detail.enrolled==='b1'||e.detail.courses&&e.detail.courses.b1)){ENR.has=true;loadPaid().then(()=>route())}});
 /* Pause switch (Jaemi 1 Jan 01:02): while true, the two public pages show only a friendly "we're updating" notice. The lab page,
    progress, places and records are untouched. Set to false to reopen. */
-let B1_PAUSED=false;
+let B1_PAUSED=true;
 /* iPhone-only mock hold (Jaemi 2 Jan 01:18): status.json "ios_mock": false keeps the spoken mock and part practice off on iPhone and
    iPad, with a kind card; lessons, computers and Android are untouched and nothing is booked. The lab page previews it with ?ioshold=1.
    IOS_HOLD_P settles once the first status read is done, so the mock screen never shows Start before the answer is known. */
@@ -2319,10 +2319,10 @@ function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+
  if(!wasH&&AI_HELD()){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic()}if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
 function pauseCard(){document.body.classList.add('paused');const d=document.getElementById('dock');if(d)d.classList.add('off');
- return `<div class="card hero2 pausec" role="status"><h1>${ZH?'系統更新緊，多謝你嘅支持！':"We're upgrading the course tonight."}</h1>
- <p>${ZH?'多謝大家咁快就報名。今晚我哋升級緊課程，等聲音更清楚，手機練習更順。':'Thank you for signing up so quickly! We\'re making the sound clearer and practice on your phone smoother.'}</p>
- <p><b>${ZH?'你個免費位同學習進度，已經幫你留好。':'Your free place and progress are saved.'}</b></p>
- <p>${ZH?'歡迎朝早再返嚟，一齊繼續練！':'Please come back in the morning and carry on.'}</p>
+ return `<div class="card hero2 pausec" role="status"><h1>${ZH?'今日系統更新緊，多謝你嘅支持！':"We're updating the course today."}</h1>
+ <p>${ZH?'多謝你同我哋一齊練習。今日我哋升級緊課程，等聲音更清楚，手機練習更順。':'Thank you for practising with us! We\'re making the sound clearer and practice on your phone smoother.'}</p>
+ <p><b>${ZH?'你個位同學習進度，已經幫你留好。':'Your place and progress are saved.'}</b></p>
+ <p>${ZH?'我哋預計聽日返嚟，到時一齊繼續練！':'We plan to be back tomorrow. See you then!'}</p>
  <div class="row" data-stay style="margin-top:14px"><a class="btn" href="${ZH?'/education/zh/life-in-the-uk/':'/education/life-in-the-uk/'}">${ZH?'睇吓我哋免費嘅 Life in the UK 課程':'Try our free Life in the UK course'}</a></div></div>`}
 function route(){stopPractice();if(B1_PAUSED&&PAGE_LANG){VIEW='paused';closeMic();app.innerHTML=pauseCard();return}VIEW='';closeMic();{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam(ZH?'檢查緊你嘅報名…':'Checking your access…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
