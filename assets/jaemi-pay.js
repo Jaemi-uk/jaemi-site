@@ -156,6 +156,24 @@
     post(path, body, o = {}) { return call(path, { method: "POST", body, signal: o.signal, timeout: o.timeout }); },
     // Signed-in POST that returns a Blob (e.g. examiner audio from /mock/tts).
     postBlob(path, body, o = {}) { return call(path, { method: "POST", body, raw: true, as: "blob", signal: o.signal, timeout: o.timeout }); },
+    // B1 recorded answer to text (server /v1/b1/speech, off unless switched on). speech(blob, {type, ms, attempt, lesson,
+    // context}, signal) posts the recording as the raw body. Resolves {status, body} for ANY HTTP reply (the engine maps the
+    // codes); rejects only on a network failure, abort or the 40 s time limit. Nothing is retried here; the server already
+    // retried once. In a mock it carries the running mock's pass (the turn token).
+    async speech(blob, meta = {}, signal) {
+      const t = await idToken();
+      if (!t) return { status: 401, body: { error: "sign_in" } };
+      const h = { authorization: "Bearer " + t, "content-type": String(meta.type || blob.type || "audio/mp4"), "x-jaemi-ms": String(Math.round(+meta.ms || 0)), "x-jaemi-attempt": String(meta.attempt || "") };
+      if (meta.lesson) h["x-jaemi-lesson"] = String(meta.lesson);
+      if (meta.context) h["x-jaemi-context"] = String(meta.context);
+      if (meta.context === "mock" && mockLive()) h["x-jaemi-mock-pass"] = MOCK.pass;
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 40000), onAbort = () => ac.abort();
+      if (signal) { if (signal.aborted) onAbort(); else signal.addEventListener("abort", onAbort, { once: true }); }
+      try {
+        const r = await fetch(API + "/b1/speech", { method: "POST", headers: h, body: blob, signal: ac.signal });
+        return { status: r.status, body: await r.json().catch(() => ({})) };
+      } finally { clearTimeout(timer); if (signal) signal.removeEventListener("abort", onAbort); }
+    },
     async signedIn() { return !!(await idToken()); },
     signInURL,
     offer(course) { return call("/offer/" + encodeURIComponent(course), { anon: true, ifSignedIn: true }); },
