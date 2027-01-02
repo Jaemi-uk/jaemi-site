@@ -704,7 +704,7 @@ function micHelp(e){const n=e&&e.name||'',ua=navigator.userAgent,saf=/Safari\//.
  if(n==='NotFoundError'||n==='OverconstrainedError'||n==='DevicesNotFoundError')return ZH?`搵唔到咪。插好個咪，或者喺${mac?'<b>系統設定 › 聲音 › 輸入</b>':'電腦嘅聲音設定'}揀一個，然後再撳 🎤。`:`We can't find a microphone. Plug one in, or choose one in ${mac?'<b>System Settings › Sound › Input</b>':"your computer's sound settings"}, then press 🎤 again.`;
  if(n==='NotReadableError'||n==='AbortError'||n==='TrackStartError')return ZH?'另一個 app 用緊個咪（例如通話或者視像會議）。關咗佢，然後再撳 🎤。':'Another app is using the microphone (for example a call or a video meeting). Close it, then press 🎤 again.';
  return ZH?'開唔到咪。請再撳 🎤 試多次。':"We couldn't open the microphone. Press 🎤 to try again."}
-const MIC_BLOCK=e=>/^(NotAllowedError|SecurityError|PermissionDeniedError|NotFoundError|OverconstrainedError|DevicesNotFoundError)$/.test(e&&e.name||'');
+const MIC_BLOCK=e=>/^(NotAllowedError|SecurityError|PermissionDeniedError)$/.test(e&&e.name||'');
 function srHelp(code){const d=DEV();
  if(code==='not-allowed'||code==='service-not-allowed'){
   if(d==='ios')return ZH?'iPhone 未俾呢個網站用咪或者語音。<br>① <b>設定 › App › Safari › 麥克風</b>，揀「允許」或「詢問」。<br>② <b>設定 › 私隱與安全性 › 語音辨識</b>，開啟 Safari。<br>③ <b>設定 › 一般 › 鍵盤</b>，開啟「啟用聽寫」。<br>然後返嚟撳 🎤。':'Your iPhone hasn\'t let this website use the microphone or speech.<br>① <b>Settings › Apps › Safari › Microphone</b>: choose Allow or Ask.<br>② <b>Settings › Privacy &amp; Security › Speech Recognition</b>: turn on Safari.<br>③ <b>Settings › General › Keyboard</b>: turn on Enable Dictation.<br>Then come back and tap 🎤.';
