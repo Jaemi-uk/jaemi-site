@@ -23,7 +23,7 @@ async function waitFor(pg,f,ms=8000){const t=Date.now();while(Date.now()-t<ms){i
   const lab=await pg.textContent('#mic');ok('A English label while recording',/Tap when you finish/.test(lab)&&!/[\u4e00-\u9fff]/.test(lab),lab);
   await pg.waitForTimeout(900);await pg.click('#mic');await waitFor(pg,()=>window.__STT_LOG&&window.__STT_LOG.length>0);
   const log=await pg.evaluate(()=>window.__STT_LOG);ok('A the recording is made and sent once',log.length===1&&log[0].bytes>1000,JSON.stringify(log));
-  const id=log[0]&&log[0].id||'';ok('A stable answer id: route + button position + session, no counter',/^#l1\|mic-\d+\|[a-z0-9]{6,10}:1$/.test(id),id);
+  const id=log[0]&&log[0].id||'';ok('A answer id: route + button position + session + a fresh token for this capture',/^#l1\|mic-\d+\|[a-z0-9]{6,10}~[0-9a-z]{12}:1$/.test(id),id);
   ok('A no page errors',!errs.length,errs.join(' | '));await ctx.close()}
  // B. Chinese labels
  {const {pg,ctx}=await open(b,BASE,'zh',()=>{window.__NOAUTOTAP=1});await pg.click('#mic');await waitFor(pg,()=>window.__eng.c.state==='recording');const lab=await pg.textContent('#mic');ok('B Chinese label while recording',/講完撳我/.test(lab),lab);
