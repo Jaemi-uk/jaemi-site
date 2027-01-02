@@ -2,18 +2,36 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-<script>/* iPhone test copy only (not the course page): keeps everything done here away from the real course and account. */
+<script>/* iPhone test copy only (not the course page). Runs before every other script on this page, so nothing here can reach the
+   real course, account, payments or progress: own storage names, no query triggers, and a closed door to our servers. */
 (function(){
- window.__PREVIEW=true;
- /* 1. Own device storage: the course's jb1_ keys get their own names here, so the real course on this phone never sees this page's runs. */
- var P=Storage.prototype,g=P.getItem,s=P.setItem,r=P.removeItem,k=function(x){x=String(x);return x.indexOf('jb1_')===0?'jb1pv_'+x.slice(4):x};
- P.getItem=function(x){return g.call(this,k(x))};P.setItem=function(x,v){return s.call(this,k(x),v)};P.removeItem=function(x){return r.call(this,k(x))};
- /* 2. No progress sync: nothing from this page is read from or written to the account's saved progress. */
- var bad=function(u){try{return /(^|\.)firestore\.googleapis\.com$/.test(new URL(String(u),location.href).hostname)}catch(e){return false}};
- var F=window.fetch;window.fetch=function(u,o){var url=u&&u.url?u.url:u;if(bad(url))return Promise.reject(new TypeError('preview: no progress sync'));return F.apply(this,arguments)};
- var O=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(bad(u))throw new Error('preview: no progress sync');return O.apply(this,arguments)};
- /* 3. Only the mock screen (sound check + part practice). */
- var keep=function(){var h=location.hash;if(h!=='#mock'){try{history.replaceState(null,'',location.pathname+location.search+'#mock')}catch(e){location.hash='#mock'}}};
+ window.__PREVIEW=true;var B=window.__PVBLOCK={};var note=function(w){B[w]=(B[w]||0)+1};
+ /* 1. Query triggers (tester link, tester=off, places=, checkout returns, lab switches) are dropped before any script reads them. */
+ try{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+ /* 2. Own storage: every key gets this page's own name, in localStorage and sessionStorage, so a pending pass, cancel,
+    enrolment, checkout or course record made elsewhere on this device is never read, settled, resumed or changed here.
+    Sign-in stays shared (firebase: keys); the tester link is read only; language is read from the course if unset here. */
+ var P=Storage.prototype,g=P.getItem,s=P.setItem,r=P.removeItem,PX='pvios:';
+ var FB=function(x){return x.indexOf('firebase:')===0},RO={jpay_tester:1},FALL={jb1_lang:1},FIX={'jrg-consent':'no',jm_consent:'n'};
+ P.getItem=function(x){x=String(x);if(FB(x)||RO[x])return g.call(this,x);var v=g.call(this,PX+x);if(v===null&&FALL[x])return g.call(this,x);if(v===null&&x in FIX)return FIX[x];return v};
+ P.setItem=function(x,v){x=String(x);if(FB(x))return s.call(this,x,v);if(RO[x]){note('ro_write');return}return s.call(this,PX+x,v)};
+ P.removeItem=function(x){x=String(x);if(FB(x))return r.call(this,x);if(RO[x]){note('ro_write');return}return r.call(this,PX+x)};
+ P.clear=function(){for(var i=this.length-1;i>=0;i--){var k=P.key.call(this,i);if(k&&k.indexOf(PX)===0)r.call(this,k)}};
+ /* 3. The door to our servers is shut from the first line: the only call allowed is the account check the tester presses
+    (GET /v1/me), then, for a checked test account only, reading the lesson file the mock screen needs (GET, no write). No checkout, confirm, enrolment, notify, refund, feedback, mock start/cancel/turn/voice, progress sync,
+    sign-up form or analytics request can leave this page. */
+ var host=function(u){try{return new URL(String(u),location.href)}catch(e){return null}};
+ var shut=function(u,m){var U=host(u);if(!U)return 'bad_url';var h=U.hostname;m=String(m||'GET').toUpperCase();
+  if(h==='api.jaemispace.com'){if(m==='GET'&&U.pathname==='/v1/me'&&window.__PV_ME>0)return '';if(m==='GET'&&U.pathname==='/v1/content/b1/lessons.json'&&window.__PV_CT>0)return '';return 'api'}
+  if(/(^|\.)(firestore\.googleapis\.com|hsforms\.com|hubspot\.com|hsforms\.net|googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net)$/.test(h))return 'third';
+  return ''};
+ var F=window.fetch;window.fetch=function(u,o){var url=u&&u.url?u.url:u,m=(o&&o.method)||(u&&u.method)||'GET',w=shut(url,m);if(w){note(w);return Promise.reject(new TypeError('Not on the test page.'))}return F.apply(this,arguments)};
+ var O=XMLHttpRequest.prototype.open,SD=XMLHttpRequest.prototype.send;
+ XMLHttpRequest.prototype.open=function(m,u){this.__pvw=shut(u,m);return O.apply(this,arguments)};
+ XMLHttpRequest.prototype.send=function(){if(this.__pvw){note(this.__pvw);throw new Error('Not on the test page.')}return SD.apply(this,arguments)};
+ if(navigator.sendBeacon){navigator.sendBeacon=function(u){var w=shut(u,'POST')||'beacon';note(w);return false}}
+ /* 4. Only the mock screen (sound check + part practice). */
+ var keep=function(){if(location.hash!=='#mock'){try{history.replaceState(null,'',location.pathname+'#mock')}catch(e){location.hash='#mock'}}};
  keep();addEventListener('hashchange',function(){if(location.hash!=='#mock'){keep();dispatchEvent(new HashChangeEvent('hashchange'))}},true);
 })();
 </script>
@@ -192,6 +210,36 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script>{const B='/lab/b1-speak/',f=u=>typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u)?B+u:u;for(const A of [window.AUDIO,window.AUDIO_H,...Object.values(window.AUDIO_PACE||{})])if(A)for(const k in A)A[k]=f(A[k]);const M=window.EXAMINER_MEDIA||{};for(const k in M)if(M[k]&&M[k].still)M[k].still=f(M[k].still)}</script>
 <script src="/lab/b1-speak/i18n.js?v=c7d34c67"></script>
 <script src="/assets/jaemi-pay.js?v=48bd9d56"></script>
+<script>/* iPhone test copy only: the payments helper is wrapped before the course script starts. Sound and mic test with recorded
+   examiner lines and set practice replies: no real AI, no real voice service, no mock pass, no cost, no server write. */
+(function(){var J=window.JaemiPay;if(!J)return;
+ var no=function(){return Promise.reject({code:'preview',message:'Not on the test page.'})};
+ var KEEP={signedIn:1,signInURL:1,press:1};var realMe=J.me.bind(J),realSigned=J.signedIn.bind(J),realContent=J.content.bind(J);
+ Object.keys(J).forEach(function(k){if(typeof J[k]==='function'&&!KEEP[k])J[k]=no});
+ /* The tester gate: only a fresh check the tester presses, for the account signed in now. Fails closed. */
+ var G={ok:false,state:'none',uid:null,m:null};
+ var okOf=function(m){if(!m||!m.signedIn)return false;var src=String((((m.access||{}).b1)||{}).source||'');return !!(m.all||m.reviewer||(m.flags||[]).indexOf('typed_answers')>=0||/^place-test/.test(src))};
+ var check=async function(){window.__PV_ME=(window.__PV_ME||0)+1;try{if(!(await realSigned())){G={ok:false,state:'signedout',uid:null};return G}
+   var m=await realMe(true);G={ok:okOf(m),state:okOf(m)?'tester':(m&&m.signedIn?'notester':'signedout'),uid:m&&m.uid||null,m:okOf(m)?m:null};return G}
+  catch(e){G={ok:false,state:'noauth',uid:null};return G}finally{window.__PV_ME--}};
+ window.__PVGATE=function(){return {ok:G.ok,state:G.state}};window.__PVCHECK=check;
+ /* Until the check passes, the page sees a signed-in account with no course; after it, the checked test account. */
+ J.me=async function(){if(G.ok&&G.m)return G.m;return {signedIn:await realSigned().catch(function(){return false}),courses:{},all:false}};
+ J.content=async function(c,f){if(!(G.ok&&c==='b1'&&f==='lessons.json'))return no();window.__PV_CT=(window.__PV_CT||0)+1;try{return await realContent(c,f)}finally{window.__PV_CT--}};
+ J.has=async function(c){return !!(G.ok&&G.m&&(G.m.all||(G.m.courses||{})[c]))};
+ var live=false,n=0;
+ J.mock={
+  status:async function(){if(!G.ok)return {can_start:false,why_not:'preview',ai:'off',tts:false,part:{on:false}};
+   return {can_start:true,ai:'full',tier:'free',tts:true,part:{on:true,left_today:20},mocks_left_today:1,mocks_left_month:1}},
+  start:async function(c,o){if(!o||!o.part||o.part==='topic')return no();var was=G.uid;var g2=await check();if(!g2.ok||!was||g2.uid!==was)return no();live=true;n=0;return {ok:true}},
+  tts:async function(){return Promise.reject({code:'tts_not_configured'})},
+  end:function(){live=false;return Promise.resolve({ok:true})},
+  cancel:async function(){live=false;return {ok:true}},
+  active:function(){return live}};
+ J.post=async function(p,b){if(p!=='/examiner/turn'||!live)return no();await new Promise(function(r){setTimeout(r,250)});
+  var next=(b&&b.next)||'';return {say:next?['Thank you.','OK.','Right.','I see.'][(++n)%4]+' '+next:'Thank you.',action:'next_question',relevance:'on_topic',concern:false,issue:'',asked_examiner:false}};
+})();
+</script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -268,7 +316,7 @@ const CONCERN=/\b(kill(ing)? myself|hurt(ing)? myself|harm(ing)? myself|suicid\w
 const SWEAR=/\b(fuck\w*|shit\w*|bitch\w*|bastard|cunt|dick|piss\w*|wank\w*|bollocks|crap|damn)\b/i;
 const content=t=>norm(t).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''));
 const onTopic=(ans,refs)=>{const r=new Set(refs.flatMap(content)),a=content(ans);return a.filter(w=>r.has(w)).length};
-const introOnce=k=>{try{const K='jb1_intro_'+k,id=(location.hash||'').slice(1),v=localStorage.getItem(K);if(v&&v!==id)return false;localStorage.setItem(K,id);return true}catch(e){return true}};let tries={};try{tries=JSON.parse(sessionStorage.jb1_tries||'{}')||{}}catch(e){}const tryN=k=>{const id=(location.hash||'').slice(1)+'|'+k;tries[id]=(tries[id]||0)+1;try{sessionStorage.jb1_tries=JSON.stringify(tries)}catch(e){}return tries[id]};
+const introOnce=k=>{try{const K='jb1_intro_'+k,id=(location.hash||'').slice(1),v=localStorage.getItem(K);if(v&&v!==id)return false;localStorage.setItem(K,id);return true}catch(e){return true}};let tries={};try{tries=JSON.parse(sessionStorage.getItem('jb1_tries')||'{}')||{}}catch(e){}const tryN=k=>{const id=(location.hash||'').slice(1)+'|'+k;tries[id]=(tries[id]||0)+1;try{sessionStorage.setItem('jb1_tries',JSON.stringify(tries))}catch(e){}return tries[id]};
 /* Does the answer answer THIS question? Meaning first (Jamie's review 22 Dec): a short true answer ("Two years",
    "No, I haven't") answers it; a long answer about something else does not. Length and "because" are only tips. */
 const YNQ=/^(have|has|do|does|did|are|is|was|were|would|can|could|will)\b/;
@@ -743,13 +791,13 @@ function darkNote(out){if(!out)return;const res=out.parentElement&&out.parentEle
    "autoreset": false (fast off) or ?autoreset=0. Lab page: only with ?autoreset=1. */
 let AUTORESET=PAGE_LANG?!/[?&]autoreset=0/.test(location.search):/[?&]autoreset=1/.test(location.search);
 /* Lab page: a small label says which test version is running, so testers never have to read the address. */
-setTimeout(()=>{if(!PAGE_LANG){const v=AUTORESET?(ZH?'測試版：每次答完自動重設聲音':'Test version: sound reset after each answer'):AUDIOFIX?(ZH?'測試版：聲音模式修正 A':'Test version: sound mode fix A'):(ZH?'測試版：正常':'Test version: normal');const d=document.createElement('div');d.id='testver';d.textContent=v;d.style.cssText='position:fixed;top:0;left:0;z-index:99;font:11px/1.4 system-ui;background:#fff8d6;color:#5a4a00;padding:1px 6px;border-bottom-right-radius:6px;pointer-events:none';document.body.appendChild(d)}},0);let RP=null;try{RP=JSON.parse(sessionStorage.jb1_rp||'null');delete sessionStorage.jb1_rp}catch(e){}if(RP&&!(Date.now()-RP.at<60000))RP=null;
+setTimeout(()=>{if(!PAGE_LANG){const v=AUTORESET?(ZH?'測試版：每次答完自動重設聲音':'Test version: sound reset after each answer'):AUDIOFIX?(ZH?'測試版：聲音模式修正 A':'Test version: sound mode fix A'):(ZH?'測試版：正常':'Test version: normal');const d=document.createElement('div');d.id='testver';d.textContent=v;d.style.cssText='position:fixed;top:0;left:0;z-index:99;font:11px/1.4 system-ui;background:#fff8d6;color:#5a4a00;padding:1px 6px;border-bottom-right-radius:6px;pointer-events:none';document.body.appendChild(d)}},0);let RP=null;try{RP=JSON.parse(sessionStorage.getItem('jb1_rp')||'null');sessionStorage.removeItem('jb1_rp')}catch(e){}if(RP&&!(Date.now()-RP.at<60000))RP=null;
 /* The one record carries everything the reload needs (Jamie 21:02): place + progress, tries, chosen answer, builder taps. */
 if(RP&&RP.tries)for(const k in RP.tries)tries[k]=Math.max(tries[k]||0,+RP.tries[k]||0);let CHIPLOG=[],CHIPKEY='';
 function micBind(btn,out,done,label){if(!btn)return;const d2=(t,...a)=>{window.__lastHeard=t;if(DARK.test(String(t||''))){darkNote(out);return}return done(t,...a)};
  const at=practiceIOS&&window.__lessonPos?window.__lessonPos():null,pos=at&&location.hash+'|'+at+'|'+(btn.id||'');
  const d3=(t,...a)=>{if(!pos||!AUTORESET)return d2(t,...a);alog('answer heard: reload');try{window.__lessonSave&&window.__lessonSave()}catch(e){}try{saveP()}catch(e){}
-  try{const rec=JSON.stringify({pos,t,a,at:Date.now(),picked:window.__lessonPicked?window.__lessonPicked():null,snap:window.__lessonSnap?window.__lessonSnap():null,tries,chips:CHIPLOG});sessionStorage.jb1_rp=rec;if(sessionStorage.jb1_rp!==rec)throw 0;sessionStorage.jb1_ar='1'}catch(e){try{delete sessionStorage.jb1_rp}catch(x){}return d2(t,...a)}location.reload()};
+  try{const rec=JSON.stringify({pos,t,a,at:Date.now(),picked:window.__lessonPicked?window.__lessonPicked():null,snap:window.__lessonSnap?window.__lessonSnap():null,tries,chips:CHIPLOG});sessionStorage.setItem('jb1_rp',rec);if(sessionStorage.getItem('jb1_rp')!==rec)throw 0;sessionStorage.setItem('jb1_ar','1')}catch(e){try{sessionStorage.removeItem('jb1_rp')}catch(x){}return d2(t,...a)}location.reload()};
  btn.onclick=()=>listen(btn,out,d3,label);
  if(pos&&RP&&RP.pos===pos){const x=RP;RP=null;alog('answer back after reload');setTimeout(()=>{if(!(btn.isConnected&&location.hash+'|'+(window.__lessonPos&&window.__lessonPos())+'|'+(btn.id||'')===pos))return;(x.chips||[]).forEach(([g,i])=>{const c=app.querySelector(`.chip[data-g="${g}"][data-i="${i}"]`);if(c&&c.onclick)c.onclick()});d2(x.t,...(x.a||[]))},0)}
 }
@@ -1051,7 +1099,7 @@ function micPage(){
 function lesson(L){
  /* Phones: sound + mic check once before the first lesson (coordinator 1 Jan 01:36). */
  noteUsage(L.id);L=ukView(L);
- const RS=RP&&RP.snap&&RP.snap.id===L.id&&String(RP.pos||'').startsWith('#'+L.id+'|')?RP.snap.resume:P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked=RP&&RP.picked&&String(RP.pos||'').startsWith(location.hash+'|')?{...RP.picked}:{},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS&&!(()=>{try{const a=sessionStorage.jb1_ar;delete sessionStorage.jb1_ar;return a}catch(e){return 0}})();quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
+ const RS=RP&&RP.snap&&RP.snap.id===L.id&&String(RP.pos||'').startsWith('#'+L.id+'|')?RP.snap.resume:P.lessons[L.id]&&P.lessons[L.id].resume;let taught=false,skipTeach=!!RS,picked=RP&&RP.picked&&String(RP.pos||'').startsWith(location.hash+'|')?{...RP.picked}:{},stage=RS?RS.stage:1,idx=RS?RS.idx:0,results=RS&&RS.results||{},skipped=RS&&RS.skipped||[],autoMic=false,welcome=!!RS&&!(()=>{try{const a=sessionStorage.getItem('jb1_ar');sessionStorage.removeItem('jb1_ar');return a}catch(e){return 0}})();quiet=!canMic();const goMic=()=>{const m=$('#mic');if(m)m.click()};if(window.__ukSwap){welcome=false;window.__ukSwap=0}
  const prev=P.lessons[L.id];
  const items={1:L.qa,2:L.ask,3:L.own};
  const head=()=>`<div class="mute"><a href="#home">← 課程</a> · ${esc(L.grp)}</div><h1>${esc(L.t)}</h1>${subT(L)?`<p class="mute" style="margin-top:0">${esc(subT(L))}</p>`:''}
@@ -2394,7 +2442,7 @@ function mergeRemote(d){if(!d)return;
  if(d.topic&&(!P.topic||d.topic.best>P.topic.best))P.topic=d.topic;
  const seen=new Set(P.mocks.map(m=>m.at));(d.mocks||[]).forEach(m=>{if(m&&!seen.has(m.at))P.mocks.push(m)});
  P.mocks.sort((a,b)=>a.at-b.at);P.mocks=P.mocks.slice(-50)}
-(async()=>{try{const G="https://www.gstatic.com/firebasejs/10.12.2/";
+(async()=>{if(window.__PREVIEW)return;try{const G="https://www.gstatic.com/firebasejs/10.12.2/";
  const FB=window.JFB||{apiKey:"AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ",authDomain:"jaemi-member.firebaseapp.com",projectId:"jaemi-member",appId:"1:159629659551:web:37e4a38a59b7e61cfb41aa"};
  const AM=await import(G+"firebase-app.js"),app0=AM.getApps().length?AM.getApp():AM.initializeApp(FB),Au=await import(G+"firebase-auth.js"),Fs=await import(G+"firebase-firestore.js");
  const A=Au.getAuth(app0),D=Fs.getFirestore(app0);let ref=null,tm=null;
@@ -2425,21 +2473,21 @@ b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: redu
 <script type="module" src="/member/account.js?v=20261219-return"></script>
 <script>(function(){
  var ZH=function(){try{return (JSON.parse(localStorage.getItem('jb1_lang')||'""')||document.documentElement.lang||'').indexOf('zh')===0}catch(e){return false}};
- var st=document.createElement('style');st.textContent='#go{display:none!important}#pvbar{position:sticky;top:0;z-index:50;background:#fff7d6;color:#3b2f00;border-bottom:1px solid #e6d48a;font:14px/1.4 system-ui,sans-serif;padding:8px 12px;text-align:center}';document.head.appendChild(st);
- var bar=document.createElement('div');bar.id='pvbar';bar.textContent='…';document.body.insertBefore(bar,document.body.firstChild);
- var no=function(){return Promise.reject({code:'preview',message:'Not on the test page.'})};
- var show=function(t){bar.textContent=t};
- var done=false,t=setInterval(function(){var J=window.JaemiPay;if(!J||!J.mock||done)return;done=true;clearInterval(t);
-  ['enrol','notify','notifyOn','buy'].forEach(function(n){if(typeof J[n]==='function')J[n]=no});
-  var st0=J.mock.start.bind(J.mock);J.mock.start=function(c,o){if(!o||!o.part)return no();return st0(c,o)};
-  J.me(true).then(function(m){var z=ZH();
-   if(!m||!m.signedIn){show(z?'iPhone 測試頁（只限測試帳戶）。請先登入。':'iPhone test page (test accounts only). Please sign in.');return}
-   var src=((m.access||{}).b1||{}).source||'',test=!!(m.all||m.reviewer||/^place-test/.test(src));
-   var who=m.email||'?';
-   show(test?(z?'iPhone 測試頁 · 已登入：'+who+' · 只可以做聲音檢查同練一部分':'iPhone test page · signed in as '+who+' · sound check and part practice only')
-            :(z?'iPhone 測試頁只限測試帳戶。你已登入：'+who+'。呢個帳戶唔可以喺度練習，請用平時嘅課程頁。':'This iPhone test page is for test accounts only. You are signed in as '+who+', which can\u2019t practise here. Please use the normal course page.'));
-  }).catch(function(){show('iPhone test page (test accounts only).')});
- },200);
+ var st=document.createElement('style');st.textContent='#go{display:none!important}#pt1{display:none!important}#pvbar{position:sticky;top:0;z-index:50;background:#fff7d6;color:#3b2f00;border-bottom:1px solid #e6d48a;font:14px/1.4 system-ui,sans-serif;padding:8px 12px;text-align:center}#pvbar b{display:block}#pvbar button{margin-top:6px;font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #b89b2a;background:#fff;color:#3b2f00}';document.head.appendChild(st);
+ var bar=document.createElement('div');bar.id='pvbar';document.body.insertBefore(bar,document.body.firstChild);
+ var T=function(z,e){return ZH()?z:e};
+ var draw=function(){var g=window.__PVGATE?window.__PVGATE():{state:'none'};
+  var head=T('iPhone 聲音同咪高峰測試（部分測試）','iPhone sound and mic test (partial test)');
+  var sub=T('錄音考官同固定回應，只練 Conversation。唔係真 AI，唔會計入任何模擬試。','Recorded examiner and set replies, Conversation only. Not the real AI, and nothing counts as a mock.');
+  var msg={none:T('請先登入測試帳戶，然後按「檢查帳戶」。','Sign in with a test account, then press Check account.'),
+   signedout:T('未登入。請先登入測試帳戶。','Not signed in. Please sign in with a test account.'),
+   noauth:T('暫時檢查唔到帳戶，請再試一次。','The account couldn\u2019t be checked. Please try again.'),
+   notester:T('呢頁只限測試帳戶。呢個帳戶唔可以喺度練習。','This page is for test accounts only. This account can\u2019t practise here.'),
+   tester:T('測試帳戶，已檢查。可以做聲音檢查同練一部分。','Test account checked. Sound check and part practice are open.')}[g.state];
+  bar.innerHTML='<b></b><span></span>'+(g.state==='tester'?'':'<br><button type="button" id="pvchk"></button>');
+  bar.querySelector('b').textContent=head;bar.querySelector('span').textContent=sub+' '+msg;
+  var b=bar.querySelector('#pvchk');if(b){b.textContent=T('檢查帳戶','Check account');b.onclick=async function(){b.disabled=true;b.textContent='…';var g=await window.__PVCHECK();draw();if(g.ok)dispatchEvent(new CustomEvent('jaemipay',{detail:{courses:{b1:true}}}));else dispatchEvent(new HashChangeEvent('hashchange'))}}};
+ draw();
 })();
 </script>
 </body>
