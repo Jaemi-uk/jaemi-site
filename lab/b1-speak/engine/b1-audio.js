@@ -184,7 +184,7 @@ function makePlayer(o={}){
   stop
  };
 }
-function pickMime(){const M=root.MediaRecorder;if(!M||!M.isTypeSupported)return'';for(const m of['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/webm'])if(M.isTypeSupported(m))return m;return''}
+function pickMime(){const M=root.MediaRecorder;if(!M||!M.isTypeSupported)return'';/* Only the formats the server reads in full: MP4/AAC (iPhone, iPad) and WebM/Opus. No Ogg (Jamie 15:59), no browser default. */for(const m of['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus'])if(M.isTypeSupported(m))return m;return''}
 /* Recorder capture (iPhone and iPad): getUserMedia only after the learner's press; every track stopped, exactly once, on every way
    out, including a failure anywhere after the stream arrived and a stream that arrives after the learner already left (Jamie 12:03
    group 3). The length counts from the recorder's real start, not from the press. A track that ends or is muted while recording (a
@@ -197,6 +197,7 @@ async function recorderCapture(signal,o={}){
  try{
   if(signal.aborted)throw err('cancelled');
   const mime=o.mime!==undefined?o.mime:pickMime();
+  if(!mime)throw err('recorder-unavailable');
   try{rec=new MediaRecorder(st,mime?{mimeType:mime}:undefined)}catch(e){throw Object.assign(err('recorder-unavailable'),{name:e&&e.name})}
   const chunks=[];const now=()=>(root.performance?performance.now():Date.now());let t0=0,tStop=0;
   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
