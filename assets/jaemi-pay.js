@@ -125,11 +125,14 @@
   // Same consent record as the Jaemi Member sign-up page (HubSpot), sent once per account.
   function hub(u, opt) {
     const k = "jm_hub_" + u.uid;
-    try { if (localStorage.getItem(k)) return; localStorage.setItem(k, "1"); localStorage.setItem("jm_opt_" + u.uid, opt ? "1" : "0"); localStorage.setItem("jaemi_member", "1"); } catch (e) {}
-    fetch("https://api.hsforms.com/submissions/v3/integration/submit/" + HUB.portal + "/" + HUB.form, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+    // Marked sent only once HubSpot accepts it (2xx); otherwise the member pages try again on the next visit (Website thread, c5f908e1).
+    try { if (localStorage.getItem(k) || window.__jmHub) return; localStorage.setItem("jm_opt_" + u.uid, opt ? "1" : "0"); localStorage.setItem("jaemi_member", "1"); } catch (e) {}
+    window.__jmHub = 1;
+    fetch("https://api.hsforms.com/submissions/v3/integration/submit/" + HUB.portal + "/" + HUB.form, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({
       fields: [{ objectTypeId: "0-1", name: "email", value: u.email || "" }, { objectTypeId: "0-1", name: "firstname", value: (u.displayName || "").split(" ")[0] }],
       context: { pageUri: location.href.slice(0, 500), pageName: "Jaemi enrol" },
-      legalConsentOptions: { consent: { consentToProcess: true, text: "I agree to Jaemi Space Ltd storing my details to run my Jaemi account. I confirm I am 18 or over, or a parent or guardian signing up for my child.", communications: [{ value: !!opt, subscriptionTypeId: HUB.sub, text: "Email me new courses and news from Jaemi" }] } } }) }).catch(() => {});
+      legalConsentOptions: { consent: { consentToProcess: true, text: "I agree to Jaemi Space Ltd storing my details to run my Jaemi account. I confirm I am 18 or over, or a parent or guardian signing up for my child.", communications: [{ value: !!opt, subscriptionTypeId: HUB.sub, text: "Email me new courses and news from Jaemi" }] } } }) })
+      .then((r) => { if (r && r.ok) { try { localStorage.setItem(k, "1"); } catch (e) {} } else window.__jmHub = 0; }).catch(() => { window.__jmHub = 0; });
   }
   const signInURL = (why) => { const m = (window.JACCT && window.JACCT.member) || (ZH() ? "/member/zh/" : "/member/"); return m + "?next=" + encodeURIComponent(location.href) + "&return=" + encodeURIComponent(location.href) + (why ? "&why=" + why : "#login"); };
 
