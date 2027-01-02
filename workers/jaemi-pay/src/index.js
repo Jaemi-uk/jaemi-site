@@ -15,6 +15,7 @@ import { thankYouEmail, sendEmail } from "./email.js";
 
 import { partOn, partLeft, mockKeyOf, isTestAccount, testReserveFull, guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
 import { lessonHelp, lessonCheck } from "./helper.js";
+import { speech, speechToken, speechMockFail } from "./speech.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
@@ -212,6 +213,24 @@ async function route(req, env, url, ctx) {
       throw e;
     }
   }
+  // B1 speech to text (MODULE-PLAN 3-4): off unless B1_SPEECH is "test" (test accounts) or "on"; held with B1_PAUSE.
+  if ((p === "/v1/b1/speech" && m === "POST") || (p === "/v1/b1/speech/token" && m === "GET")) {
+    const sw = String(env.B1_SPEECH || ""), test = sw ? await testPerson(env, user) : false, tokenReq = m === "GET";
+    const origin = req.headers.get("origin") || "";
+    if (sw && origin && !/^https:\/\/(www\.)?jaemispace\.com$/.test(origin)) throw err(403, "origin", "Not allowed.");
+    const allowed = sw === "test" ? test : sw === "on";
+    if (!allowed) throw err(404, "not_found", "Not found.");
+    const isMock = !tokenReq && req.headers.get("x-jaemi-context") === "mock";
+    const lesson = tokenReq ? url.searchParams.get("lesson") || "" : req.headers.get("x-jaemi-lesson") || "";
+    if (!test) {
+      if (env.B1_PAUSE === "1") { const mk = isMock ? mockKey(req) : null; if (mk) await speechMockFail(env, user, req, mk); throw err(503, "b1_paused", B1_HELD_MSG.en); }
+      const free = !isMock && /^l[12]$/.test(lesson);
+      if (!free && !(await ledger(env).has({ uid: user.uid, course: "b1" }))) throw err(402, "not_purchased", "This part is for learners on the course.");
+    }
+    botCheck(req); if (await ledger(env).isBlocked({ uid: user.uid })) throw err(403, "blocked", "This account can't use this right now.");
+    if (tokenReq) return json(await speechToken(env, user, lesson));
+    return json(await speech(env, req, user, { allowed, test }));
+  }
   if (p === "/v1/lesson/check" && m === "POST") {
     const b = await body(req);
     return json(await lessonCheck(env, req, user, b, (await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1")) === "paid"));
@@ -233,7 +252,7 @@ async function route(req, env, url, ctx) {
     if (r.first) await mockMeasured(env, user, mk, false, "part");
     return json({ ok: true, settled: true, part_left_today: await partLeft(env, user) });
   }
-  if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); return json(await startMock(env, req, user, b, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"))); }
+  if (p === "/v1/mock/start" && m === "POST") { const b = await body(req); b._speechHold = b.speech === true && env.B1_SPEECH === "on" && !(await testPerson(env, user)); return json(await startMock(env, req, user, b, await learnerTier(env, user.uid, COURSE_RE.test(b.course || "") ? b.course : "b1"))); }
   if ((p === "/v1/mock/tts" || p === "/v1/mock/simli-session") && m === "POST") {
     await guardCheck(env, req, user);
     const b = await body(req);
@@ -2034,7 +2053,7 @@ function safeReturn(env, r) {
 function corsHeaders(req, env) {
   const o = req.headers.get("origin") || "";
   const allowed = (env.ALLOWED_ORIGINS || DEF_ORIGINS).split(",").map((x) => x.trim());
-  const h = { "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,idempotency-key,x-jaemi-mock-pass,x-jaemi-tester,x-jaemi-test-gone", "access-control-expose-headers": "content-disposition", "access-control-max-age": "86400", vary: "Origin" };
+  const h = { "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "authorization,content-type,idempotency-key,x-jaemi-mock-pass,x-jaemi-tester,x-jaemi-test-gone,x-jaemi-ms,x-jaemi-attempt,x-jaemi-lesson,x-jaemi-context,x-jaemi-speech-token", "access-control-expose-headers": "content-disposition", "access-control-max-age": "86400", vary: "Origin" };
   if (allowed.includes(o)) h["access-control-allow-origin"] = o;
   return h;
 }

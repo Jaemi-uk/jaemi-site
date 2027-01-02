@@ -19,6 +19,8 @@ import { ledger } from "./ledger.js";
 import { sha256hex } from "./sha256.js";
 import { onceAlert, voiceReservation, releaseVoice, voiceRun } from "./media.js";
 import { unitsPerMock, unitsFor, mockFinishBuffer } from "./ai.js";
+// iPhone/iPad mocks record answers (B1 MODULE-PLAN 4): Start also holds MOCK_SPEECH_MIN minutes of speech (turbo, ~234 units).
+const speechHold = (env) => Math.ceil(+(env.MOCK_SPEECH_MIN || 5) * +(env.WAI_UNITS_PER_SPEECH_MIN || 47));
 
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
 const today = () => new Date().toISOString().slice(0, 10), month = () => today().slice(0, 7);
@@ -171,7 +173,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
     id, uid: user.uid, pass: fresh, mk: mockKeyOf(fresh), passKey: `pass:${user.uid}:${sha256hex(fresh)}`, d, ttl_s: ttl, now_s: Math.floor(Date.now() / 1000),
     kMon, kDay, kIp: useIp ? kIp : null, mon: c.month, day: c.day, ip: cfg.ip_mocks_per_day,
     faim: aiPaid ? null : { limit: freeAiMocksPerDay(env) }, voice: voiceReservation(env, user, aiPaid), vrun: voiceRun(env),
-    units: aiPaid ? null : { amount: unitsPerMock(env), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
+    units: aiPaid ? null : { amount: unitsPerMock(env) + (b._speechHold === true ? speechHold(env) : 0), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
     reserve: await testReserve(env, user, aiPaid, d, m),
   });
   if (!r.ok) {
