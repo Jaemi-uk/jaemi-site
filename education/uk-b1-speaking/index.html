@@ -831,6 +831,8 @@ const jam=t=>`<div class="jam"><span class="jcw">${CAT}</span><div><span class="
 /* Listen-only fallback (coordinator 1 Jan 01:56): one switch on the same code. Lessons keep listening, model answers, examples and
    teaching; speaking steps use the existing no-mic route; the mock is held behind one friendly line. Public pages read it from
    status.json ("listen_only": true); the test page can preview it with ?listenonly=1. */
+/* iPhone/iPad-only listening (2 Jan, not switched on): status.json "listen_only_ios": true gives iPhone and iPad the same
+   without-speaking mode, while computers and Android keep speaking. */
 let B1_LISTEN_ONLY=/[?&]listenonly=1/.test(location.search); /* Full opening: speaking on. status.json listen_only:true still switches open tabs back. */
 const canMic=()=>!B1_LISTEN_ONLY&&!!SR&&!!navigator.mediaDevices;
 const subT=l=>{if(LANG==='zh')return l.zh;const e=trText(l.zh),k=x=>String(x).toLowerCase().replace(/[^a-z]/g,'');return k(e)===k(l.t)||k(l.t).includes(k(e))?'':e};
@@ -2349,7 +2351,7 @@ let B1_PAUSED=true;
    IOS_HOLD_P settles once the first status read is done, so the mock screen never shows Start before the answer is known. */
 let IOS_MOCK_HOLD=!PAGE_LANG&&/[?&]ioshold=1/.test(location.search),IOS_HOLD_OK;const IOS_HOLD_P=new Promise(r=>{IOS_HOLD_OK=r});if(!PAGE_LANG)IOS_HOLD_OK();setTimeout(()=>IOS_HOLD_OK(),4000);
 /* Open tabs follow the switch too: status.json is checked every 2 minutes and when the tab comes back into view. */
-function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;if(j.autoreset===false)AUTORESET=false;{const wasI=IOS_MOCK_HOLD;IOS_MOCK_HOLD=j.ios_mock===false;IOS_HOLD_OK();if(IOS_MOCK_HOLD&&!wasI&&practiceIOS&&/^#mock/.test(location.hash)&&!window.__mockLeave)route()}const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true;
+function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j.paused!=='boolean')return;if(j.autoreset===false)AUTORESET=false;{const wasI=IOS_MOCK_HOLD;IOS_MOCK_HOLD=j.ios_mock===false;IOS_HOLD_OK();if(IOS_MOCK_HOLD&&!wasI&&practiceIOS&&/^#mock/.test(location.hash)&&!window.__mockLeave)route()}const was=B1_PAUSED,wasL=B1_LISTEN_ONLY,wasH=AI_HELD();B1_PAUSED=j.paused;B1_LISTEN_ONLY=j.listen_only===true||(j.listen_only_ios===true&&practiceIOS);
  /* Whichever switch (or both at once) puts the AI on hold, a running mock is left at once (sweep 1 Jan). */
  if(!wasH&&AI_HELD()){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic()}if(B1_LISTEN_ONLY!==wasL&&B1_PAUSED===was){try{window.__mockLeave&&window.__mockLeave()}catch(e){}closeMic();route();return}if(B1_PAUSED!==was){if(B1_PAUSED){try{window.__mockLeave&&window.__mockLeave()}catch(e){}unMock&&unMock()}document.body.classList.remove('paused');route()}}).catch(()=>{})}
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
