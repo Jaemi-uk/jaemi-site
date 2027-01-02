@@ -71,6 +71,8 @@ const bad = (code, message, status = 400) => Object.assign(new Error(message), {
 const asList = (c) => (Array.isArray(c) ? c : String(c || "").split(",")).map((x) => String(x).trim().toLowerCase()).filter(Boolean);
 const GENESIS = "0".repeat(64);
 
+// Unit amounts must be whole, non-negative numbers (Jamie 2 Jan 12:03): a bad value changes nothing.
+const unitsOk = (n) => Number.isInteger(n) && n >= 0;
 export class Ledger {
   constructor(ctx, env) {
     this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
@@ -607,6 +609,7 @@ export class Ledger {
   // Workers AI daily units (Cloudflare "neurons"), in ONE transaction: the call's pool ("mock" or "help") and the
   // day's total must both have room, or nothing is taken. {pool, day, amount, poolLimit, dayLimit}
   takeUnits(a) {
+    if (!unitsOk(a.amount) || !unitsOk(a.poolLimit) || !unitsOk(a.dayLimit)) return { ok: false, bad: true }; // nothing changed
     const kp = `waiu:${a.pool}:${a.day}`, kd = `waiu:all:${a.day}`, o = { amount: a.amount, ttl_s: 172800 };
     const p = this.peek({ key: kp }).n, d = this.peek({ key: kd }).n;
     if (p + a.amount > a.poolLimit || d + a.amount > a.dayLimit) return { ok: false, pool: p, day: d };
@@ -615,6 +618,7 @@ export class Ledger {
   }
   // After the call: hand back what the estimate over-booked (delta > 0), or add what it under-booked (delta < 0).
   adjustUnits(a) {
+    if (!Number.isInteger(a.delta)) return false; // no NaN or fractions in the day's totals
     const kp = `waiu:${a.pool}:${a.day}`, kd = `waiu:all:${a.day}`;
     if (a.delta > 0) { this.give({ key: kp, amount: a.delta }); this.give({ key: kd, amount: a.delta }); }
     else if (a.delta < 0) { this.take({ key: kp, amount: -a.delta, limit: 1e12, ttl_s: 172800 }); this.take({ key: kd, amount: -a.delta, limit: 1e12, ttl_s: 172800 }); }
@@ -716,6 +720,7 @@ export class Ledger {
      back to the reservation (so the mock keeps it) and records truthfully what the booking missed. releaseUnits returns
      what is left once, when the mock ends. */
   drawUnits(a) {
+    if (!unitsOk(a.amount) || !unitsOk(a.poolLimit) || !unitsOk(a.dayLimit)) return { ok: false, bad: true };
     const big = 1e12, dnum = (d) => Date.parse(d + "T00:00:00Z") / 86400000;
     let left = this.peek({ key: "mres:" + a.mk }).n;
     const dn = this.peek({ key: "mresd:" + a.mk }).n, rday = dn ? new Date(dn * 86400000).toISOString().slice(0, 10) : a.day;
@@ -734,6 +739,7 @@ export class Ledger {
     return { ok: true, fromRes: r, fromPool: rest, day: a.day };
   }
   settleMockUnits(a) {
+    if (!unitsOk(a.booked) || !unitsOk(a.real) || !unitsOk(a.fromRes || 0)) return false;
     const back = a.booked - a.real;
     if (a.real > 0) this.take({ key: "mu:" + a.mk, amount: a.real, limit: 1e12, ttl_s: 86400 }); // measured units per mock
     // A mock that has already ended (report or cancel while this call was running): its over-booking goes straight

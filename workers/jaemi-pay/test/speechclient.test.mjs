@@ -12,9 +12,9 @@ test("speech(): posts the blob raw with the agreed headers; mock pass only in a 
   assert.ok(m, "speech() found");
   let seen; const blob = new Blob([new Uint8Array(10)], { type: "audio/mp4" });
   const sp = make(async (u, o) => { seen = { u, o }; return { status: 200, json: async () => ({ text: "hi" }) }; });
-  assert.deepEqual(await sp(blob, { type: "audio/mp4", ms: 4200.4, attempt: "l3s2b1:1", lesson: "l3", context: "lesson" }), { status: 200, body: { text: "hi" } });
+  assert.deepEqual(await sp(blob, { type: "audio/mp4", ms: 4200.4, attempt: "l3s2b1:1", lesson: "l3", context: "lesson", token: "ab12" }), { status: 200, body: { text: "hi" } });
   assert.equal(seen.u, "https://api.test/v1/b1/speech"); assert.equal(seen.o.method, "POST"); assert.equal(seen.o.body, blob);
-  assert.deepEqual(seen.o.headers, { authorization: "Bearer tok", "content-type": "audio/mp4", "x-jaemi-ms": "4200", "x-jaemi-attempt": "l3s2b1:1", "x-jaemi-lesson": "l3", "x-jaemi-context": "lesson" });
+  assert.deepEqual(seen.o.headers, { authorization: "Bearer tok", "content-type": "audio/mp4", "x-jaemi-ms": "4200", "x-jaemi-attempt": "l3s2b1:1", "x-jaemi-lesson": "l3", "x-jaemi-speech-token": "ab12", "x-jaemi-context": "lesson" });
   await sp(blob, { ms: 5000, attempt: "t4:1", context: "mock" }); assert.equal(seen.o.headers["x-jaemi-mock-pass"], "PASS123");
 });
 test("speech(): 4xx/5xx resolve; network failure and abort reject; signed out = 401 without a call", async () => {

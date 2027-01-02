@@ -165,6 +165,7 @@
       if (!t) return { status: 401, body: { error: "sign_in" } };
       const h = { authorization: "Bearer " + t, "content-type": String(meta.type || blob.type || "audio/mp4"), "x-jaemi-ms": String(Math.round(+meta.ms || 0)), "x-jaemi-attempt": String(meta.attempt || "") };
       if (meta.lesson) h["x-jaemi-lesson"] = String(meta.lesson);
+      if (meta.token) h["x-jaemi-speech-token"] = String(meta.token); // from speechToken(lesson), for lesson answers
       if (meta.context) h["x-jaemi-context"] = String(meta.context);
       if (meta.context === "mock" && mockLive()) h["x-jaemi-mock-pass"] = MOCK.pass;
       const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 40000), onAbort = () => ac.abort();
@@ -173,6 +174,12 @@
         const r = await fetch(API + "/b1/speech", { method: "POST", headers: h, body: blob, signal: ac.signal });
         return { status: r.status, body: await r.json().catch(() => ({})) };
       } finally { clearTimeout(timer); if (signal) signal.removeEventListener("abort", onAbort); }
+    },
+    // A 30-minute token for recorded answers in one lesson (pass it as meta.token). Resolves {status, body}.
+    async speechToken(lesson) {
+      const t = await idToken(); if (!t) return { status: 401, body: { error: "sign_in" } };
+      const r = await fetch(API + "/b1/speech/token?lesson=" + encodeURIComponent(lesson), { headers: { authorization: "Bearer " + t } });
+      return { status: r.status, body: await r.json().catch(() => ({})) };
     },
     async signedIn() { return !!(await idToken()); },
     signInURL,

@@ -83,7 +83,7 @@ async function settleUnits(L, booked, usage) {
 // part of the mock pool kept back so a mock that is already running can always finish.
 export const unitsPerMock = (env) => +(env.WAI_UNITS_PER_MOCK || 300);
 export const mockFinishBuffer = (env) => +(env.WAI_MOCK_FINISH_BUFFER || 1000);
-export const unitsFor = (env, pool) => pool === "help" ? +(env.WAI_UNITS_HELP || 1500) : pool === "speech" ? +(env.WAI_UNITS_SPEECH || 1400) : pool === "mock" ? +(env.WAI_UNITS_MOCK || 7000) : Math.min(+(env.WAI_UNITS_DAY || 8500), 9500);
+export const unitsFor = (env, pool) => pool === "help" ? +(env.WAI_UNITS_HELP || 1500) : pool === "speech" ? +(env.WAI_UNITS_SPEECH || 1400) : pool === "speechtest" ? +(env.SPEECH_TEST_UNITS_DAY || 1500) : pool === "mock" ? +(env.WAI_UNITS_MOCK || 7000) : Math.min(+(env.WAI_UNITS_DAY || 8500), 9500);
 export async function runChain(env, slot, ctx, system, user, schema, maxTokens, effort) {
   const L = ledger(env), limits = await aiLimits(env);
   // One model for the whole mock (Jaemi 26 Dec 16:04, Jamie 16:25): the exact model and answer format that first answered

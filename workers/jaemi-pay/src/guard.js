@@ -173,7 +173,7 @@ export async function startMock(env, req, user, b, paidOrTier) {
     id, uid: user.uid, pass: fresh, mk: mockKeyOf(fresh), passKey: `pass:${user.uid}:${sha256hex(fresh)}`, d, ttl_s: ttl, now_s: Math.floor(Date.now() / 1000),
     kMon, kDay, kIp: useIp ? kIp : null, mon: c.month, day: c.day, ip: cfg.ip_mocks_per_day,
     faim: aiPaid ? null : { limit: freeAiMocksPerDay(env) }, voice: voiceReservation(env, user, aiPaid), vrun: voiceRun(env),
-    units: aiPaid ? null : { amount: unitsPerMock(env) + (b.speech === true && env.B1_SPEECH === "on" ? speechHold(env) : 0), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
+    units: aiPaid ? null : { amount: unitsPerMock(env) + (b._speechHold === true ? speechHold(env) : 0), day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all"), buffer: mockFinishBuffer(env) },
     reserve: await testReserve(env, user, aiPaid, d, m),
   });
   if (!r.ok) {
