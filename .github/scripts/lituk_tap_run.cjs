@@ -6,7 +6,8 @@ const [base,dev,lang,auth,engine='chromium']=process.argv.slice(2);
 const DEV={iphone:{...devices['iPhone 13']},iphoneSE:{...devices['iPhone SE']},pixel:{...devices['Pixel 7']},landscape:{...devices['iPhone 13 landscape']},ipad:{...devices['iPad (gen 7)']},laptop:{viewport:{width:1280,height:800}},desktop:{viewport:{width:1920,height:1080}},narrow:{viewport:{width:700,height:900}}}[dev];
 const out=[];const rec=(lesson,control,ok,note='')=>out.push({engine,dev,lang,auth,lesson,control,ok,note});
 (async()=>{const type=engine==='msedge'?pw.chromium:pw[engine];const opts=engine==='msedge'?{channel:'msedge'}:{};if(engine==='chromium'||engine==='msedge')opts.args=['--autoplay-policy=no-user-gesture-required'];if(engine==='firefox')opts.firefoxUserPrefs={'media.autoplay.default':0};
-const br=await type.launch(opts);const D={...DEV};delete D.defaultBrowserType;if(engine==='firefox'){delete D.isMobile}
+const br=await type.launch(opts);const D={...DEV};delete D.defaultBrowserType;// Chromium's phone emulation (isMobile) drops taps far down very long pages (seen on the Chinese lesson 1 quiz at ~20,000px; real taps and JS clicks work, Firefox/WebKit phones pass), so run it like Firefox: phone size + touch, no isMobile.
+if(engine==='firefox'||engine==='chromium'){delete D.isMobile}
 const ctx=await br.newContext(D);
 // Signed-in simulation: with no real account, Firebase reports 'signed out' and clears the member flag, so keep Firebase away in that run.
 if(auth==='in')await ctx.route(/gstatic\.com\/firebasejs|identitytoolkit|securetoken/,r=>r.abort());
