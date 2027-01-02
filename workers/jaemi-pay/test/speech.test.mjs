@@ -22,7 +22,12 @@ function setup(extra = {}) {
     if (!model.includes("whisper")) return base(model, input);
     calls.push({ model, len: input.audio.length, lang: input.language });
     if (env._hook) await env._hook();
-    if (env._fail && env._fail.length) { const f = env._fail.shift(); if (f) throw Object.assign(new Error("AI " + f), { status: f }); }
+    if (env._fail && env._fail.length) {
+      const f = env._fail.shift();
+      if (f === "m429") throw new Error("AI 429 Too Many Requests"); // named only in the message
+      if (f === "bad") return { result: "unexpected provider output", transcription_info: { duration: 5 } }; // 200 but no text
+      if (f) throw Object.assign(new Error("AI " + f), { status: f });
+    }
     return { text: env._text ?? " I like cooking with my family. ", transcription_info: { duration: env._dur ?? 4.2 } };
   };
   const tokens = {};
@@ -101,6 +106,22 @@ test("length read from the file before any AI call; bad, mismatched or wrong-cod
   assert.equal((await s.send(t, 5000, { fileMs: 5900, id: "ok:1" })).status, 200);
 });
 
+// Top-level MP4 boxes, to build files with their audio removed or cut (Jamie 14:05).
+function boxes(u) { const v = new DataView(u.buffer, u.byteOffset, u.length), out = []; let o = 0; while (o + 8 <= u.length) { const z = v.getUint32(o); out.push([String.fromCharCode(...u.subarray(o + 4, o + 8)), o, z]); o += z; } return out; }
+const without = (u, type) => { const k = boxes(u).filter((b) => b[0] !== type).map((b) => u.subarray(b[1], b[1] + b[2])); const out = new Uint8Array(k.reduce((a, x) => a + x.length, 0)); let o = 0; for (const x of k) { out.set(x, o); o += x.length; } return out; };
+test("MP4 with its audio removed, cut short or pointing outside the data is refused before any call; real AAC and Opus still pass", async () => {
+  const s = setup({ B1_SPEECH: "on" }); const t = await learner(s, "md1");
+  const m4a = fx("clip.m4a"), frag = fx("clipfrag.mp4"), webm = fx("clip.webm");
+  const stripped = without(m4a, "mdat"); assert.equal(stripped.length, 971, "Jamie's 971-byte file");
+  const bad = [[stripped, "audio/mp4"], [without(frag, "mdat"), "audio/mp4"], [m4a.slice(0, m4a.length - 500), "audio/mp4"], [frag.slice(0, frag.length - 300), "audio/mp4"], [webm.slice(0, webm.length - 200), "audio/webm"]];
+  // a fragmented file whose last fragment has lost most of its data
+  const fb = boxes(frag), lastMdat = fb.filter((b) => b[0] === "mdat").pop(); const shortFrag = frag.slice(); new DataView(shortFrag.buffer).setUint32(lastMdat[1], 16);
+  bad.push([new Uint8Array([...shortFrag.subarray(0, lastMdat[1] + 16), ...shortFrag.subarray(lastMdat[1] + lastMdat[2])]), "audio/mp4"]);
+  let i = 0; for (const [body, type] of bad) { const r = await s.send(t, 1800, { body, type, id: "m" + i++ + ":1" }); assert.equal(r.body.error, "bad_audio", "case " + (i - 1) + " " + JSON.stringify(r.body)); }
+  assert.equal(s.calls.length, 0, "no AI call for any of them");
+  for (const [f, type] of [["clip.m4a", "audio/mp4"], ["clipfrag.mp4", "audio/mp4"], ["clip.webm", "audio/webm"], ["clip.ogg", "audio/ogg"]]) assert.equal((await s.send(t, 1800, { body: fx(f), type, id: "ok" + i++ + ":1" })).status, 200, f);
+});
+
 test("the formats the page records are read correctly: MP4/M4A (also fragmented), WebM (also without a duration), Ogg Opus, WAV", async () => {
   const s = setup({ B1_SPEECH: "on" }); const t = await learner(s, "fm1");
   const files = [["clip.m4a", "audio/mp4", 1807], ["clipfrag.mp4", "audio/mp4", 1807], ["clip.webm", "audio/webm", 1781], ["cliplive.webm", "audio/webm", 1781], ["clip.ogg", "audio/ogg", 1765], ["clip.wav", "audio/wav", 1765]];
@@ -146,6 +167,16 @@ test("one run per attempt id (point 3): unknown failures stay charged and never 
   const p1 = s.send(t, 5000, { id: "a:5" }); await new Promise((ok) => setTimeout(ok, 20));
   const r2 = await s.send(t, 5000, { id: "a:5" }); release(); s.env._hook = null; const r1 = await p1;
   assert.deepEqual([r1.status, r2.body.error], [200, "already_done"]);
+  // Jamie 14:05: a 200 with no text still ran: used, not tried again, and the same id never runs again
+  const c2 = s.calls.length, u2 = s.L.peek({ key: "waiu:speech:" + d }).n, m2 = s.L.peek({ key: `spms:sa1:${d}` }).n;
+  s.env._fail = ["bad"]; assert.equal((await s.send(t, 5000, { id: "a:6" })).body.error, "try_again");
+  assert.equal(s.calls.length, c2 + 1, "no second try after a malformed answer");
+  assert.equal(s.L.peek({ key: "waiu:speech:" + d }).n - u2, u, "counted as used"); assert.equal(s.L.peek({ key: `spms:sa1:${d}` }).n - m2, 5000, "minutes stay used");
+  assert.equal((await s.send(t, 5000, { id: "a:6" })).body.error, "already_done"); assert.equal(s.calls.length, c2 + 1);
+  // a 429 named only in the message is not proof it didn't run: both tries charged, id used
+  const u3 = s.L.peek({ key: "waiu:speech:" + d }).n; s.env._fail = ["m429", "m429"];
+  assert.equal((await s.send(t, 5000, { id: "a:7" })).body.error, "try_again"); assert.equal(s.L.peek({ key: "waiu:speech:" + d }).n - u3, 2 * u);
+  assert.equal((await s.send(t, 5000, { id: "a:7" })).body.error, "already_done");
   // the same id in another lesson is another attempt (ids are bound to account + lesson/mock)
   assert.equal((await s.send(t, 5000, { id: "a:5", lesson: "l4" })).status, 200);
 });

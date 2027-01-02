@@ -126,12 +126,20 @@ export async function speech(env, req, user, opts) {
   let out = null, err = null, charged = 0, tries = 0;
   for (let attempt = 0; attempt < 2 && !out; attempt++) {
     tries++;
-    try { out = await env.AI.run(SPEECH_MODEL, { audio, task: "transcribe", language: "en", vad_filter: true }); }
+    let r;
+    try { r = await env.AI.run(SPEECH_MODEL, { audio, task: "transcribe", language: "en", vad_filter: true }); }
     catch (e) {
-      err = e; const st = +(e && (e.status || (/\b(429|503)\b/.exec(String(e.message || "")) || [])[1]));
-      if (st !== 429) charged += unit; // only a rate-limit refusal is certain not to have run; anything else counts as used
-      if (!(st === 429 || st === 503)) break; // no second try after an unknown failure of another kind
+      err = e;
+      // Only a structured HTTP 429 (rate-limited, refused before running) is certain not to have run. A 429 named only in
+      // a message, a 503 or anything else may have done the work: counted as used (Jamie 2 Jan 14:05).
+      const st = Number.isInteger(e && e.status) ? e.status : 0, msg = +((/\b(429|503)\b/.exec(String((e && e.message) || "")) || [])[1] || 0);
+      if (st !== 429) charged += unit;
+      if (!(st === 429 || st === 503 || msg === 429 || msg === 503)) break; // no second try after a failure of another kind
+      continue;
     }
+    if (r && typeof r.text === "string") out = r;
+    else { charged += unit; err = { code: "bad_output" }; break; } // it answered, so it ran: used, and not tried again
+
   }
   const ok = !!(out && typeof out.text === "string");
   try { await L.aiLog({ tier: test ? "test" : "place", kind: "speech", provider: "workers-ai", model: SPEECH_MODEL, ok, tok_in: 0, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 }); } catch (e) {}
