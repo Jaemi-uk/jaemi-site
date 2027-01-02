@@ -55,13 +55,15 @@ export async function speech(env, req, user, allowed) {
   if ((await L.peek({ key: "waiu:over:" + d })).n > 0) throw fail(503, "busy_today", "Speaking practice is fully booked today. Please try again tomorrow.");
   // Per learner per day (lessons): SPEECH_MS_PER_LEARNER_DAY, default 8 minutes of recorded speech.
   const lk = "spms:" + user.uid + ":" + d, lim = +(env.SPEECH_MS_PER_LEARNER_DAY || 480000);
-  if (ctx === "lesson" && (await L.peek({ key: lk })).n + ms > lim) throw fail(429, "speech_daily_limit", "That's all the recorded answers for today. You can still listen and practise. More tomorrow!");
+  // Taken now in one step (two answers at once can't both pass), given back if anything below fails.
+  if (ctx === "lesson" && !(await L.take({ key: lk, amount: ms, limit: lim, ttl_s: 172800 })).ok) throw fail(429, "speech_daily_limit", "That's all the recorded answers for today. You can still listen and practise. More tomorrow!");
+  const unLearner = (n) => ctx === "lesson" && n > 0 ? L.give({ key: lk, amount: n }).catch(() => {}) : null;
   const mark = "spx:" + user.uid + ":" + id; // held 10 minutes: one transcription per attempt id
-  if (!(await L.take({ key: mark, limit: 1, ttl_s: 600 })).ok) throw fail(409, "already_done", "That answer was already sent.");
+  if (!(await L.take({ key: mark, limit: 1, ttl_s: 600 })).ok) { await unLearner(ms); throw fail(409, "already_done", "That answer was already sent."); }
   const b = mk ? await L.drawUnits({ mk, amount: units, day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all") })
     : await L.takeUnits({ pool: "speech", day: d, amount: units, poolLimit: unitsFor(env, "speech"), dayLimit: unitsFor(env, "all") - +(env.WAI_MOCK_FINISH_BUFFER || 1000) });
   const back = (n) => n > 0 && (mk ? L.settleMockUnits({ mk, day: d, booked: n, real: 0, fromRes: b.fromRes || 0 }) : L.adjustUnits({ pool: "speech", day: d, delta: n })).catch(() => {});
-  if (!b.ok) { await L.give({ key: mark, amount: 1 }).catch(() => {}); throw fail(503, "busy_today", "Speaking practice is fully booked today. Please try again tomorrow."); }
+  if (!b.ok) { await unLearner(ms); await L.give({ key: mark, amount: 1 }).catch(() => {}); throw fail(503, "busy_today", "Speaking practice is fully booked today. Please try again tomorrow."); }
   const t0 = Date.now(), audio = b64(buf);
   let out = null, err = null;
   for (let attempt = 0; attempt < 2 && !out; attempt++) {
@@ -72,14 +74,15 @@ export async function speech(env, req, user, allowed) {
   try { await L.aiLog({ tier: "place", kind: "speech", provider: "workers-ai", model: SPEECH_MODEL, ok, tok_in: 0, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 }); } catch (e) {}
   if (!ok) {
     await back(units); // nothing was transcribed: units back
+    await unLearner(ms);
     await L.give({ key: mark, amount: 1 }).catch(() => {}); // the page may send the same attempt again
     console.log(JSON.stringify({ ev: "speech.fail", ctx, type, ms, bytes: buf.byteLength, code: (err && (err.code || err.status)) || "bad_output" }));
     throw fail(503, "try_again", "We couldn't hear that clearly. Please try again.");
   }
   // Settle to the real length the model measured, when it gives one (never more than booked).
-  if (ctx === "lesson") await L.take({ key: lk, amount: ms, limit: 1e12, ttl_s: 172800 }).catch(() => {});
   const realMs = out.transcription_info && +out.transcription_info.duration > 0 ? Math.round(out.transcription_info.duration * 1000) : ms;
   const real = speechUnits(env, Math.min(realMs, ms));
+  await unLearner(ms - Math.min(realMs, ms)); // the learner is counted for the real length
   if (real < units) await (mk ? L.settleMockUnits({ mk, day: d, booked: units, real, fromRes: b.fromRes || 0 }).catch(() => {}) : back(units - real));
   else if (mk) await L.settleMockUnits({ mk, day: d, booked: units, real: units, fromRes: b.fromRes || 0 }).catch(() => {});
   console.log(JSON.stringify({ ev: "speech.ok", ctx, type, ms, bytes: buf.byteLength, took_ms: Date.now() - t0 })); // no words, no account

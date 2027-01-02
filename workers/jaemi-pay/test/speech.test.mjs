@@ -59,7 +59,16 @@ test("speech: units booked from the declared length, settled to the real one; ha
   // per learner per day (lessons)
   const s3 = setup({ B1_SPEECH: "on", SPEECH_MS_PER_LEARNER_DAY: "20000" }); const t3 = await token("su3", "su3@example.com"); s3.L.grant({ uid: "su3", courses: ["b1"], actor: "t" });
   assert.equal((await s3.send(t3, 15000, { id: "b:1" })).status, 200);
-  assert.equal((await s3.send(t3, 15000, { id: "b:2" })).body.error, "speech_daily_limit");
+  assert.equal(s3.L.peek({ key: `spms:su3:${d}` }).n, 4200, "counted for the real length");
+  assert.equal((await s3.send(t3, 16000, { id: "b:2" })).body.error, "speech_daily_limit");
+  // two answers at the same moment: the second can't pass the cap too; a failed one gives its minutes back
+  const s4 = setup({ B1_SPEECH: "on", SPEECH_MS_PER_LEARNER_DAY: "20000" }); const t4 = await token("su4", "su4@example.com"); s4.L.grant({ uid: "su4", courses: ["b1"], actor: "t" });
+  let during = null; const run0 = s4.env.AI.run; s4.env.AI.run = async (m, i) => { during = s4.L.peek({ key: `spms:su4:${d}` }).n; return run0(m, i); };
+  assert.equal((await s4.send(t4, 15000, { id: "c:1" })).status, 200);
+  assert.equal(during, 15000, "the declared length is already counted while the AI runs, so a second answer at the same moment sees it");
+  s4.env.AI.run = run0;
+  s4.env._fail = [503, 503]; assert.equal((await s4.send(t4, 10000, { id: "c:3" })).body.error, "try_again");
+  assert.equal(s4.L.peek({ key: `spms:su4:${d}` }).n, 4200, "failed answer's minutes given back");
 });
 
 test("speech: nothing kept (no audio, no words in the ledger or logs)", async () => {
