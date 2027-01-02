@@ -28,8 +28,8 @@
     // mocks already running. 31 Dec measured: one full free mock (turns + report) = 404 units, so 420 are held per mock
     // and the mock pool is 8,500 with a 600 buffer: (8,500 - 600) / 420 = 18 full mocks a day, told at Start when full,
     // never stopped mid-mock. Help 1,500. All pools together 9,000, under Cloudflare's free 10,000.
-    "WAI_UNITS_MOCK": "8500",
-    "WAI_UNITS_HELP": "1500",
+    "WAI_UNITS_MOCK": "7000",
+    "WAI_UNITS_HELP": "600",
     "WAI_UNITS_DAY": "9000",
     "WAI_UNITS_PER_MOCK": "420",
     "WAI_MOCK_FINISH_BUFFER": "600",

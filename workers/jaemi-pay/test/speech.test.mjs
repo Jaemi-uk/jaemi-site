@@ -10,7 +10,7 @@ function setup(extra = {}) {
   const env = makeEnv({ FREE_ONLY_COURSES: "b1", WAI_UNITS_DAY: "9000", WAI_UNITS_SPEECH: "1400", ...extra }), call = caller(env), L = env._ledger.inst;
   const calls = []; const base = env.AI.run.bind(env.AI);
   env.AI.run = async (model, input) => { if (model.includes("whisper")) { calls.push({ model, len: input.audio.length, lang: input.language }); if (env._fail) { const f = env._fail.shift(); if (f) throw Object.assign(new Error("AI " + f), { status: f }); } return { text: " I like cooking with my family. ", transcription_info: { duration: 4.2 } }; } return base(model, input); };
-  const send = (t, ms, h = {}, body = audio(ms)) => call("POST", "/v1/b1/speech", { auth: t, raw: body, headers: { "content-type": "audio/mp4", "x-jaemi-ms": String(ms), "x-jaemi-attempt": h.id || "l3q1:1", "x-jaemi-lesson": h.lesson || "l3", ...(h.ctx ? { "x-jaemi-context": h.ctx } : {}), ...(h.origin ? { origin: h.origin } : {}), ...(h.type ? { "content-type": h.type } : {}) } });
+  const send = (t, ms, h = {}, body = audio(ms)) => call("POST", "/v1/b1/speech", { auth: t, raw: body, headers: { "content-type": "audio/mp4", "x-jaemi-ms": String(ms), "x-jaemi-attempt": h.id || "l3q1:1", "x-jaemi-lesson": h.lesson || "l3", ...(h.ctx ? { "x-jaemi-context": h.ctx } : {}), ...(h.pass ? { "x-jaemi-mock-pass": h.pass } : {}), ...(h.origin ? { origin: h.origin } : {}), ...(h.type ? { "content-type": h.type } : {}) } });
   return { env, call, L, calls, send };
 }
 
@@ -25,18 +25,16 @@ test("speech: off by default; 'test' = test accounts only; 'on' = B1 learners, l
   assert.equal((await s.send(lt2, 5000)).status, 200);
   assert.equal((await s.send(out, 5000)).body.error, "not_purchased");
   assert.equal((await s.send(out, 5000, { lesson: "l1", id: "l1q1:1" })).status, 200, "lessons 1-2 open to members");
-  assert.equal((await s.send(lt2, 5000, { origin: "https://evil.example", id: "x-000001" })).body.error, "origin");
-  s.env.B1_PAUSE = "1"; assert.equal((await s.send(lt2, 5000, { id: "x-000002" })).body.error, "b1_paused");
+  assert.equal((await s.send(lt2, 5000, { origin: "https://evil.example", id: "x:1" })).body.error, "origin");
+  s.env.B1_PAUSE = "1"; assert.equal((await s.send(lt2, 5000, { id: "x:2" })).body.error, "b1_paused");
 });
 
 test("speech: every check before any AI call; nothing booked when refused", async () => {
   const s = setup({ B1_SPEECH: "on" }); const t = await token("sc1", "sc1@example.com"); s.L.grant({ uid: "sc1", courses: ["b1"], actor: "t" });
-  const cases = [[{ type: "video/mp4" }, 5000, undefined, "audio_type"], [{}, 100, undefined, "too_short"], [{}, 46000, undefined, "too_long"], [{ ctx: "mock", id: "m1:1" }, 61000, undefined, "too_long"],
+  const cases = [[{ type: "video/mp4" }, 5000, undefined, "audio_type"], [{}, 100, undefined, "too_short"], [{}, 46000, undefined, "too_long"], [{ ctx: "mock", id: "m1:1" }, 61000, undefined, "mock_pass_needed"], [{ id: "l3q1" }, 5000, undefined, "attempt_needed"],
     [{}, 5000, new Uint8Array(0), "empty"], [{}, 5000, new Uint8Array(100), "bad_length"], [{}, 5000, new Uint8Array(3 * 1024 * 1024 + 1), "too_big"], [{ id: "bad id!" }, 5000, undefined, "attempt_needed"]];
   for (const [h, ms, body, code] of cases) { const r = await s.send(t, ms, h, body); assert.equal(r.body.error, code, JSON.stringify([h, ms, r.body])); }
   assert.equal(s.calls.length, 0); assert.equal(s.L.peek({ key: "waiu:speech:" + d }).n, 0); assert.equal(s.L.peek({ key: "waiu:all:" + d }).n, 0);
-  // a 60 s mock answer is fine
-  assert.equal((await s.send(t, 60000, { ctx: "mock", id: "m1:2" })).status, 200);
 });
 
 test("speech: units booked from the declared length, settled to the real one; hard stop; per-learner day; one call per attempt; retry once; units back on failure", async () => {
@@ -70,4 +68,28 @@ test("speech: nothing kept (no audio, no words in the ledger or logs)", async ()
   try { assert.equal((await s.send(t, 5000)).status, 200); } finally { console.log = orig; }
   const dump = JSON.stringify(s.L.sql.exec("SELECT name FROM sqlite_master WHERE type='table'").toArray().map((x) => s.L.all(`SELECT * FROM ${x.name}`)));
   assert.ok(!/cooking/i.test(dump), "no words stored"); assert.ok(!logs.some((l) => /cooking|sn1/i.test(l)), "no words or account in logs");
+});
+
+test("speech in a mock: the mock pass is the turn token; Start holds 5 min of speech when the page records; answers spend the mock's own hold; 60 s max; ended mock refused", async () => {
+  const H = { "cf-connecting-ip": "203.0.113.61" };
+  const s = setup({ B1_SPEECH: "on", OPEN_PLACES: "b1", AZURE_SPEECH_KEY: "az-test", FREE_AI_MOCKS_PER_DAY: "25", WAI_UNITS_MOCK: "7000", WAI_UNITS_PER_MOCK: "420", WAI_MOCK_FINISH_BUFFER: "600" });
+  const t = await token("sm1", "sm1@example.com"); s.L.grant({ uid: "sm1", courses: ["b1"], actor: "t" });
+  const st = await s.call("POST", "/v1/mock/start", { auth: t, json: { course: "b1", start_id: "start-sm1", speech: true }, headers: H });
+  assert.equal(st.status, 200, JSON.stringify(st.body));
+  const pass = st.body.mock_pass;
+  const pool0 = s.L.peek({ key: "waiu:mock:" + d }).n; assert.equal(pool0, 420 + 235, "Start holds AI + 5 min of speech");
+  assert.equal((await s.send(t, 5000, { ctx: "mock", id: "t1:1", pass: "wrong-pass-123456" })).body.error, "mock_pass_needed");
+  assert.equal((await s.send(t, 61000, { ctx: "mock", id: "t1:1", pass })).body.error, "too_long");
+  const r = await s.send(t, 60000, { ctx: "mock", id: "t1:1", pass }); assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(s.L.peek({ key: "waiu:mock:" + d }).n, pool0, "spent from the mock's own hold: the pool does not grow");
+  assert.equal(s.L.peek({ key: "waiu:speech:" + d }).n, 0, "lesson pool untouched");
+  assert.equal(s.L.peek({ key: `spms:sm1:${d}` }).n, 0, "mock answers don't use the learner's lesson minutes");
+  // the mock ends (cancel): the pass can no longer be used
+  await s.call("POST", "/v1/mock/cancel", { auth: t, json: { course: "b1", reason: "service" }, headers: { ...H, "x-jaemi-mock-pass": pass } });
+  assert.equal((await s.send(t, 5000, { ctx: "mock", id: "t1:2", pass })).body.error, "mock_pass_needed");
+  // without the speech flag Start holds only the AI part
+  const t2 = await token("sm2", "sm2@example.com"); s.L.grant({ uid: "sm2", courses: ["b1"], actor: "t" });
+  const before = s.L.peek({ key: "waiu:mock:" + d }).n;
+  assert.equal((await s.call("POST", "/v1/mock/start", { auth: t2, json: { course: "b1", start_id: "start-sm2" }, headers: { "cf-connecting-ip": "203.0.113.62" } })).status, 200);
+  assert.equal(s.L.peek({ key: "waiu:mock:" + d }).n - before, 420);
 });

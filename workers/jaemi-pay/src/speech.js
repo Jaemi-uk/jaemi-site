@@ -7,6 +7,8 @@
 // - Switch B1_SPEECH: unset = off (404); "test" = tester-link, reviewer and owner accounts only; "on" = B1 learners.
 import { ledger } from "./ledger.js";
 import { unitsFor } from "./ai.js";
+import { mockKey } from "./guard.js";
+import { sha256hex } from "./sha256.js";
 
 export const SPEECH_TYPES = ["audio/mp4", "audio/aac", "audio/x-m4a", "audio/webm", "audio/ogg", "audio/mpeg", "audio/wav"];
 export const SPEECH_MODEL = "@cf/openai/whisper-large-v3-turbo";
@@ -26,8 +28,16 @@ export async function speech(env, req, user, allowed) {
   if (!allowed) throw fail(404, "not_found", "Not found.");
   const L = ledger(env);
   const id = String(req.headers.get("x-jaemi-attempt") || "");
-  if (!/^[A-Za-z0-9_:-]{3,80}$/.test(id)) throw fail(400, "attempt_needed", "Please try again.");
+  if (!/^[A-Za-z0-9_-]{1,60}:\d{1,6}$/.test(id)) throw fail(400, "attempt_needed", "Please try again.");
   const ctx = req.headers.get("x-jaemi-context") === "mock" ? "mock" : "lesson";
+  // A mock answer belongs to a running mock: its pass (issued at Start) is the turn token, and its units come from that
+  // mock's own hold, then the finish buffer (never stopped half-way). A lesson answer books from the lesson pool.
+  let mk = null;
+  if (ctx === "mock") {
+    const pass = req.headers.get("x-jaemi-mock-pass") || "";
+    mk = mockKey(req);
+    if (!mk || !(await L.peek({ key: `pass:${user.uid}:${sha256hex(pass)}` })).n || (await L.peek({ key: "mend:" + mk })).n) throw fail(403, "mock_pass_needed", "Please start the mock again.");
+  }
   const type = String(req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
   const ms = Math.round(+req.headers.get("x-jaemi-ms") || 0);
   if (!SPEECH_TYPES.includes(type)) throw fail(415, "audio_type", "That recording format isn't supported. Please try again.");
@@ -48,7 +58,9 @@ export async function speech(env, req, user, allowed) {
   if (ctx === "lesson" && (await L.peek({ key: lk })).n + ms > lim) throw fail(429, "speech_daily_limit", "That's all the recorded answers for today. You can still listen and practise. More tomorrow!");
   const mark = "spx:" + user.uid + ":" + id; // held 10 minutes: one transcription per attempt id
   if (!(await L.take({ key: mark, limit: 1, ttl_s: 600 })).ok) throw fail(409, "already_done", "That answer was already sent.");
-  const b = await L.takeUnits({ pool: "speech", day: d, amount: units, poolLimit: unitsFor(env, "speech"), dayLimit: unitsFor(env, "all") });
+  const b = mk ? await L.drawUnits({ mk, amount: units, day: d, poolLimit: unitsFor(env, "mock"), dayLimit: unitsFor(env, "all") })
+    : await L.takeUnits({ pool: "speech", day: d, amount: units, poolLimit: unitsFor(env, "speech"), dayLimit: unitsFor(env, "all") - +(env.WAI_MOCK_FINISH_BUFFER || 1000) });
+  const back = (n) => n > 0 && (mk ? L.settleMockUnits({ mk, day: d, booked: n, real: 0, fromRes: b.fromRes || 0 }) : L.adjustUnits({ pool: "speech", day: d, delta: n })).catch(() => {});
   if (!b.ok) { await L.give({ key: mark, amount: 1 }).catch(() => {}); throw fail(503, "busy_today", "Speaking practice is fully booked today. Please try again tomorrow."); }
   const t0 = Date.now(), audio = b64(buf);
   let out = null, err = null;
@@ -59,7 +71,7 @@ export async function speech(env, req, user, allowed) {
   const ok = !!(out && typeof out.text === "string");
   try { await L.aiLog({ tier: "place", kind: "speech", provider: "workers-ai", model: SPEECH_MODEL, ok, tok_in: 0, tok_out: 0, cost_micros: 0, ms: Date.now() - t0 }); } catch (e) {}
   if (!ok) {
-    await L.adjustUnits({ pool: "speech", day: d, delta: units }).catch(() => {}); // nothing was transcribed: units back
+    await back(units); // nothing was transcribed: units back
     await L.give({ key: mark, amount: 1 }).catch(() => {}); // the page may send the same attempt again
     console.log(JSON.stringify({ ev: "speech.fail", ctx, type, ms, bytes: buf.byteLength, code: (err && (err.code || err.status)) || "bad_output" }));
     throw fail(503, "try_again", "We couldn't hear that clearly. Please try again.");
@@ -68,7 +80,8 @@ export async function speech(env, req, user, allowed) {
   if (ctx === "lesson") await L.take({ key: lk, amount: ms, limit: 1e12, ttl_s: 172800 }).catch(() => {});
   const realMs = out.transcription_info && +out.transcription_info.duration > 0 ? Math.round(out.transcription_info.duration * 1000) : ms;
   const real = speechUnits(env, Math.min(realMs, ms));
-  if (real < units) await L.adjustUnits({ pool: "speech", day: d, delta: units - real }).catch(() => {});
+  if (real < units) await (mk ? L.settleMockUnits({ mk, day: d, booked: units, real, fromRes: b.fromRes || 0 }).catch(() => {}) : back(units - real));
+  else if (mk) await L.settleMockUnits({ mk, day: d, booked: units, real: units, fromRes: b.fromRes || 0 }).catch(() => {});
   console.log(JSON.stringify({ ev: "speech.ok", ctx, type, ms, bytes: buf.byteLength, took_ms: Date.now() - t0 })); // no words, no account
   const text = String(out.text || "").trim().slice(0, 2000);
   if (!text) throw fail(422, "no_words", "We didn't catch any words. Please try again.");
