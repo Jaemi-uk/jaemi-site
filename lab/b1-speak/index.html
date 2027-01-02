@@ -173,7 +173,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script src="pool.js?v=ddfb8e1d"></script>
 <script src="examiner-art.js?v=70f765bd"></script>
 <script src="audio.js?v=2c021fd6"></script>
-<script src="i18n.js?v=85845169"></script>
+<script src="i18n.js?v=c7d34c67"></script>
 <script src="/assets/jaemi-pay.js?v=48bd9d56"></script>
 <script>
 {
@@ -1097,7 +1097,7 @@ function lesson(L){
   ${idx===0&&!queue?jam(ZH?'考試唔會叫你讀句子，係<b>考官問、你答</b>。每條問題我都俾幾個答案你揀，由簡短到詳細，揀一個啱你嘅，或者用句式砌你自己嘅答案，然後開口答。':'The exam won\'t ask you to read sentences. <b>The examiner asks you questions, and you answer in your own words.</b> For every question there are a few answers, from simple to more detailed. Pick one that is true for you, or build your own with the pattern, then say it.'):''}
   ${idx===0&&practiceIOS?iosSound():''}<div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><button class="sec" id="quickListen" data-stay aria-label="${ZH?'聽考官問':'Listen to the question'}">🔊 ${ZH?'聽考官問':'Listen to the question'}</button>${ZH&&it.qzh?`<p class="zh">意思：${esc(it.qzh)}</p>`:''}<div class="fb">${tx(it,'tip')}</div></div>${ukSwap(it)}
   <section class="sbox"><h3 class="sh">① ${ZH?'揀一個答案':'Pick an answer'}</h3><p class="mute sbs">${ZH?'由簡短到詳細，揀一個啱你嘅':'From simple to more detailed: pick one that is true for you'}</p>${chList(it.choices,sel)}</section>
-  <details class="sbox" ${own?'open':''}><summary><h3 class="sh">② ${ZH?'想講自己嘅？用呢個句式':'Want to say your own? Use this pattern'}</h3><span class="sbt">${ZH?'撳開':'Open'}</span></summary><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div></details>
+  <section class="sbox"><h3 class="sh">② ${ZH?'句式：砌你自己嘅答案':'The pattern: build your own answer'}</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots)}<div id="mine" class="fb good${own?'':' hide'}">${own?`<span class="mute">你自己嘅答案：</span><br><b class="en" style="font-size:19px">${esc(target)}</b>`:''}</div></section>
   <section class="sbox sgo"><h3 class="sh">③ ${ZH?'開口答考官':'Answer the examiner'}</h3><p class="zh">${ZH?'撳 🎤：講你揀咗嗰句練習，或者用你自己嘅說話答。短答都得'+(shortEx(it)?'，例如 <b>'+esc(shortEx(it))+'</b>':'')+'，我會教你講成完整句子。':'Press 🎤: say the sentence you picked, or answer in your own words. A short answer'+(shortEx(it)?' like <b>'+esc(shortEx(it))+'</b>':'')+' is fine too; I\'ll show you the full sentence.'}</p>
   <div class="row"><button class="sec" id="play">🔊 再聽考官問</button>${quiet?'<button id="nx">下一題 ▶</button>':'<button class="mic" id="mic">🎤 答考官</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></section></div>`;
@@ -1189,10 +1189,11 @@ function lesson(L){
  }
  function own(){stopPractice();const it=L.own[idx],w=exWho(it.who),k='o'+idx;
   app.innerHTML=head()+`<div class="card"><div class="mute">第3步 · 考官問，你自己答 ${idx+1}/${L.own.length}</div>
-  ${idx===0&&!queue&&introOnce('s3')?jam('好似真考試咁，先試下自己答。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>答問題 + 原因 + 多一句</b>。唔識答就撳 💡 睇例子同句式。'):''}
+  ${idx===0&&!queue&&introOnce('s3')?jam('好似真考試咁，先試下自己答。用你<b>自己真實嘅資料</b>答，5 年、10 年、乜都得。公式：<b>答問題 + 原因 + 多一句</b>。唔識答就睇下面嘅例子同句式。'):''}
   <div class="sbox sq"><div class="mute">${exName(w)}問：</div><p class="en">“${esc(it.q)}”</p><button class="sec" id="quickListen">🔊 ${ZH?'聽考官問':'Listen to the question'}</button>${ZH?`<p class="zh">意思：${esc(it.zh)}</p>`:''}</div>${ukSwap(it)}
-  ${it.samples?`<details class="sbox" id="help"><summary><h3 class="sh">💡 ${ZH?'唔識答？睇答案例子同句式':'Not sure? See example answers and the pattern'}</h3><span class="sbt">${ZH?'撳開':'Open'}</span></summary><div id="helpbox"><h3 class="sh">${ZH?'答案例子（簡短 → 詳細）':'Example answers (simple → more detail)'}</h3>${chList(it.samples,-1)}<h3 class="sh">句式</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots||[it.words])}<div id="mine" class="fb good hide"></div><p class="zh">揀一句、或者自己砌一句，用你自己真實嘅資料講。</p></div></details>`:''}
-  <section class="sbox sgo"><h3 class="sh">🎤 ${ZH?'開口答考官':'Answer the examiner'}</h3><div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?`<button id="reveal">${ZH?'睇詳細答案例子':'See a detailed example'}</button>`:'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
+  ${it.samples?`<section class="sbox"><h3 class="sh">① ${ZH?'揀一個答案':'Pick an answer'}</h3><p class="mute sbs">${ZH?'由簡短到詳細，揀一個啱你嘅':'From simple to more detailed: pick one that is true for you'}</p>${chList(it.samples,-1)}</section>
+  <section class="sbox"><h3 class="sh">② ${ZH?'句式：砌你自己嘅答案':'The pattern: build your own answer'}</h3><p class="en pat">${esc(it.pat)}</p><p class="zh">${tx(it,'patzh')}</p>${bankHtml(it.slots||[it.words])}<div id="mine" class="fb good hide"></div></section>`:''}
+  <section class="sbox sgo"><h3 class="sh">③ ${ZH?'開口答考官':'Answer the examiner'}</h3><div class="row"><button class="sec" id="play">🔊 再聽一次</button>${quiet?`<button id="reveal">${ZH?'睇詳細答案例子':'See a detailed example'}</button>`:'<button class="mic" id="mic">🎤 回答</button>'}${qBtn(k)}</div>
   <div class="heard" id="out"></div><div id="res"></div></section></div>`;
   $('#play').onclick=()=>say(it.q,w);$('#quickListen').onclick=()=>say(it.q,w);bindSkip();
   if(it.samples){wirePick(it.samples,it.slots||[it.words],w,()=>{},it.build,L.id+'|'+k)}

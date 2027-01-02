@@ -45,7 +45,8 @@ for(const id of ids.filter(i=>want.includes(i))){
    if(!(await vis('#nx'))&&(await vis('#again'))){await pg.evaluate(t=>window.__SAY.push(t),ans);await pg.click('#again');await pg.waitForTimeout(400);if(await vis('#mic')){await pg.evaluate(t=>window.__SAY.push(t),ans);await pg.click('#mic');await pg.waitForTimeout(900)}}
    await said()}
   const nx=await pg.evaluate(()=>{for(const s of ['#nx','#tnx','#later']){const e=document.querySelector(s);if(e&&e.getClientRects().length&&!e.disabled){e.click();return s}}return ''});
-  if(!nx){ended=true;break}}
+  /* iPhone: a spoken answer reloads the page (route 2); give the reload and sign-in time before deciding the lesson has ended. */
+  if(!nx){await pg.waitForLoadState('load').catch(()=>{});await pg.waitForTimeout(2500);const again=await pg.evaluate(()=>{for(const s of ['#nx','#tnx','#later','#mic']){const e=document.querySelector(s);if(e&&e.getClientRects().length&&!e.disabled)return s}return ''});if(again){step--;last='';continue}ended=true;break}}
  ok(`${id} reaches the end (${step} screens, ${answered} spoken answers)`,ended&&step>2);
  ok(`${id} every listen button and answer box plays (${presses} presses)`,silent===0,silent?silent+' silent':'');
  const end=(await txt('#app'))+' || '+(await txt('#dock'));
