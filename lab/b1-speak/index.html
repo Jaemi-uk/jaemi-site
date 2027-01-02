@@ -201,7 +201,7 @@ function ENG(){if(ENG_)return ENG_;const B=window.B1Audio,player=B.makePlayer();
  const local=B.localTranscriber(),stt=(s,o)=>typeof s.text==='string'?local(s,o):(window.__B1_STT||local)(s,o);
  const c=new B.Controller({play:(l,o)=>player.play(l,o),stopPlayer:()=>{player.stop();try{if(typeof curAudio!=='undefined'&&curAudio)curAudio.pause()}catch(e){}},
   capture:s=>practiceIOS?B.recorderCapture(s):B.recogniserCapture(s),transcribe:stt,
-  onState:s=>{window.__engState=s;try{alog('engine '+s)}catch(e){}if(bind)bind.state(s)},
+  onState:s=>{window.__engState=s;window.__srOn=s==='opening'||s==='recording';try{alog('engine '+s)}catch(e){}if(bind)bind.state(s)},
   notice:(k,d)=>{try{alog('engine notice '+k+(d?' '+d:''))}catch(e){}if(bind)bind.notice(k,d)},
   accept:(id,r,w)=>{if(bind)bind.accept(w)}},{maxMs:60000});
  ENG_={B,player,c,setBind:b=>{bind=b},get bind(){return bind}};window.__eng=ENG_;

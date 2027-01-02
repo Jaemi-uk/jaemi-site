@@ -12,7 +12,7 @@ Status: private build only. It is not on any public page and not deployed. No re
 | Page adapter for every answer button: lessons, sound check, mic settings, mock | `lab/b1-speak/index.html` (`ENG`, `engListen`) | Lab page only, with `?engine=1`. Same labels, buttons, choices, saved progress and flow. Page reloads (auto-reset) are off in engine mode. The mock's iPhone permission probe is replaced by the sound check itself. |
 | Daily budget + reservation | `engine/budget.cjs`, `engine/sim-20.cjs` | Pure logic for the existing Ledger Durable Object; simulated only. |
 
-Walks on the private page (Chromium, fake mic, fake transcriber, no network): all 12 lessons, EN and zh, iPhone recording route and computer recogniser route, 41/41 checks each, with no page errors. The mock harness run is described in section 6.
+Simulated walks on the private page: all 12 lessons and the full mock pass on both routes (section 6).
 
 ## 2. Interfaces
 ```
@@ -66,11 +66,15 @@ What this shows: 20 full mocks in one day do not fit £0, even with no speech at
 3. Privacy page EN/zh: a new section saying recorded answers from iPhone/iPad go to our server and Cloudflare's AI only to turn speech into text, are not saved, and that listening-only stays available. Learner line: "We use your microphone to turn your answer into text for feedback. We do not save the audio." Shown only once all of this is true.
 4. A synthetic recorded fixture (no personal voice) is the first and only audio the route sees until Jaemi says yes.
 
-## 6. Tests and evidence so far
-- Controller: 27/27 synthetic.
-- Lessons: private page, 12 lessons × EN/zh × iPhone route/computer route, all pass (Chromium, fake mic, fake transcriber).
-- Mock: the simulated full-mock harness is being connected to the recording route. The sound check already records, "transcribes" (fake) and passes on iPhone with the iOS recogniser bug emulated, because the engine no longer uses the recogniser on iPhone.
-- NOT done and cannot be done here: any real iPhone, iPad, Android or computer; real speech; real transcription accuracy or timings; volume after recording on a real iPhone. These stay "not proven" until real devices are available, and we will not ask Jaemi to test while unwell.
+## 6. Tests and evidence so far (all simulated: Chromium, fake mic, fake transcriber, fake AI and payments, no network)
+- Controller: 27/27 synthetic (your 17 plus 10).
+- Lessons: private page, all 12 lessons × EN/zh × iPhone recording route/computer recogniser route: 41/41 checks each (every listen button and answer box, nonsense answer then skip, end screens, language switch, no sideways scroll, no page errors).
+- Full simulated mock (the existing one-voice harness: whole 10 minutes, time stepped forward):
+  - iPhone recording route, with the iOS bug emulated (recogniser deaf after its first use): 18/18 in EN (male examiner) and zh (female examiner). No overlap of sounds, every examiner turn had sound, reached Part 2 and the closing line, report shown with "What we heard", longest wait under 7.5 s. The emulated bug has no effect because the engine no longer uses the recogniser on iPhone.
+  - Computer recogniser route: 18/18 (EN, male examiner), 50 answers.
+  - More cases (live voice failing mid-mock, live voice down from Part 2, slow live voice) are in `test/result-*.json`.
+- Harness notes: the old harness fed a silent AudioContext stream as the "mic" (it records 0 bytes, and the engine rightly refuses it), and it moves `Date.now` forward (so the engine times recordings with `performance.now`). The test server (`test/engserve.cjs`) uses Chromium's fake microphone instead.
+- NOT done and cannot be done here: any real iPhone, iPad, Android or computer; real speech; real transcription accuracy or timings; volume after recording on a real iPhone; real MediaRecorder formats on iOS 26/27. These stay "not proven" until real devices are available, and we will not ask Jaemi to test while unwell.
 
 ## 7. Who owns what
 | Item | Owner |
