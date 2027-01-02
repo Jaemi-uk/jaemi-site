@@ -173,6 +173,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 <script src="judge.js?v=a0ef6c4f"></script>
 <script src="pool.js?v=ddfb8e1d"></script>
 <script src="examiner-art.js?v=70f765bd"></script>
+<script src="engine/b1-audio.js"></script>
 <script src="audio.js?v=2c021fd6"></script>
 <script src="i18n.js?v=c7d34c67"></script>
 <script src="/assets/jaemi-pay.js?v=48bd9d56"></script>
@@ -191,6 +192,23 @@ window.JFB={apiKey:'AIzaSyCg6UO5-IkB3JoPZdxlchuX2e3ZYtotszQ',authDomain:'jaemi-m
    .github/scripts/build_b1_public.py and carry <meta name="b1-lang">: there the address decides the language, and switching
    language moves to the other address (same place in the course). This test page keeps the saved choice. */
 const PAGE_LANG=(document.querySelector('meta[name="b1-lang"]')||{}).content||'';
+/* Shared sound and mic engine (PRIVATE BUILD 2 Jan 2027: lab page only, with ?engine=1; not on the public pages). One player,
+   one capture, one turn id, no reloads: iPhone/iPad record the answer, computers/Android keep the browser recogniser behind the same
+   controller. engine/b1-audio.js; adapters below (ENG, engListen). */
+const ENGINE_ON=!PAGE_LANG&&/[?&]engine=1/.test(location.search)&&!!window.B1Audio;
+let ENG_=null,ENG_TURN=0;
+function ENG(){if(ENG_)return ENG_;const B=window.B1Audio,player=B.makePlayer();let bind=null;
+ const local=B.localTranscriber(),stt=(s,o)=>typeof s.text==='string'?local(s,o):(window.__B1_STT||local)(s,o);
+ const c=new B.Controller({play:(l,o)=>player.play(l,o),stopPlayer:()=>{player.stop();try{if(typeof curAudio!=='undefined'&&curAudio)curAudio.pause()}catch(e){}},
+  capture:s=>practiceIOS?B.recorderCapture(s):B.recogniserCapture(s),transcribe:stt,
+  onState:s=>{window.__engState=s;try{alog('engine '+s)}catch(e){}if(bind)bind.state(s)},
+  notice:(k,d)=>{try{alog('engine notice '+k+(d?' '+d:''))}catch(e){}if(bind)bind.notice(k,d)},
+  accept:(id,r,w)=>{if(bind)bind.accept(w)}},{maxMs:60000});
+ ENG_={B,player,c,setBind:b=>{bind=b},get bind(){return bind}};window.__eng=ENG_;
+ document.addEventListener('pointerdown',()=>player.unlock(),true);
+ addEventListener('pagehide',()=>c.reset('pagehide'));document.addEventListener('visibilitychange',()=>{if(document.hidden)c.reset('hidden')});
+ addEventListener('hashchange',()=>c.reset('route'));
+ return ENG_}
 const setLang=l=>{LS('lang',l);const alt=PAGE_LANG&&document.querySelector('link[rel="alternate"][data-b1="'+l+'"]');if(alt&&l!==PAGE_LANG)location.href=new URL(alt.getAttribute('href')).pathname+location.hash;else location.reload()};
 const LANG=(()=>{if(PAGE_LANG){LS('lang',PAGE_LANG);return PAGE_LANG}const l=LS('lang');if(l)return l;const n=(navigator.languages||[navigator.language||'']).join(',');return /zh-HK|zh-Hant-HK|yue/i.test(n)?'zh':'en'})();
 const ZH=LANG==='zh';const tx=(o,k)=>ZH?o[k]:(o[k+'_en']||o[k]);
@@ -386,7 +404,7 @@ const PLAYERS=new Set();function releasePlayers(){let n=0;PLAYERS.forEach(p=>{tr
    which iPhone seemed to allow only while the tapped sound-check player was still loaded; unloading players for the mic (a174d514)
    took that away. The shared player is the one the learner's tap started, so it keeps that permission when it is unloaded. IOSCLIP tells its clips apart, so a late event from an
    earlier clip does nothing. */
-let IOSA=null,IOSCLIP=0;function newPlayer(u){if(!practiceIOS){const a=new Audio(u);PLAYERS.add(a);return a}if(!IOSA)IOSA=new Audio();IOSCLIP++;try{IOSA.pause()}catch(e){}IOSA.onplay=IOSA.onplaying=IOSA.onended=IOSA.onerror=null;IOSA.src=u;return IOSA}
+let IOSA=null,IOSCLIP=0;function newPlayer(u){if(ENGINE_ON){const A=ENG().player.el;IOSCLIP++;try{A.pause()}catch(e){}A.onplay=A.onplaying=A.onended=A.onerror=null;A.src=u;return A}if(!practiceIOS){const a=new Audio(u);PLAYERS.add(a);return a}if(!IOSA)IOSA=new Audio();IOSCLIP++;try{IOSA.pause()}catch(e){}IOSA.onplay=IOSA.onplaying=IOSA.onended=IOSA.onerror=null;IOSA.src=u;return IOSA}
 function clipLog(a,id){if(!practiceIOS)return;const nm=String(a.src||'').split('/').pop().slice(0,14);const ok=()=>!IOSA||a!==IOSA||id===IOSCLIP;alog('play '+nm);a.addEventListener('playing',()=>{if(ok())alog('playing')},{once:true});a.addEventListener('ended',()=>{if(ok())alog('ended')},{once:true});a.addEventListener('error',()=>{if(ok())alog('clip error '+((a.error||{}).code||''))},{once:true})}
 const ALOG=[];function alog(e){if(PAGE_LANG)return;let m='';try{m=navigator.audioSession?navigator.audioSession.type:'-'}catch(x){}ALOG.push((performance.now()/1000).toFixed(1)+'s '+e+' ['+m+']');if(ALOG.length>14)ALOG.shift();const b=document.getElementById('alog');if(b)b.textContent=ALOG.join('\n');const c=document.getElementById('chklog');if(c)c.textContent=ALOG.join('\n')}
 /* iPhone (Jamie 1 Jan 04:52): never stop the mic and play straight after. While the recogniser, a mic stream or a pending mic
@@ -412,10 +430,10 @@ function srWait(){if(!curSR&&!SR_STOP.size)return false;alog('sr start held: sti
 /* Lab-only experiment (Jamie 1 Jan 12:25): never switchable on the public pages. Variant A = explicit 'play-and-record' after all
    playback has stopped and right before the recogniser; 'playback' right before a sound, only once no mic is open. */
 const AUDIOFIX=!PAGE_LANG&&/[?&]audiofix=1/.test(location.search);if(AUDIOFIX)setTimeout(()=>alog('audiofix variant A: play-and-record before mic, playback before sound'),0);
-function audioMode(t){if(!AUDIOFIX||AUTORESET||!practiceIOS)return;try{const A=navigator.audioSession;if(A&&A.type!==t){A.type=t;alog('audio mode '+t)}else if(!A)alog('audio mode: not supported')}catch(e){alog('audio mode error')}}
+function audioMode(t){if(ENGINE_ON)return;if(!AUDIOFIX||AUTORESET||!practiceIOS)return;try{const A=navigator.audioSession;if(A&&A.type!==t){A.type=t;alog('audio mode '+t)}else if(!A)alog('audio mode: not supported')}catch(e){alog('audio mode error')}}
 function srNew(C){if(srWait())return null;const r=new C();audioMode('play-and-record');return r}window.__srStopN=()=>SR_STOP.size;
 function micBusy(){return !!(curSR||micStream||MICPEND||SR_STOP.size)}
-function soundGuard(){if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
+function soundGuard(){if(ENGINE_ON){if(ENG().c.busy()){alog('sound held: engine '+ENG().c.state);return false}return true}if(micBusy()){if(practiceIOS){alog('sound held: mic busy');return false}alog('mic closed before sound');closeMic()}return true}
 function beforeSound(){if(!soundGuard())return false;audioMode('playback');return true}
 function playUrls(urls,cb,gen,onFail){if(!beforeSound()){setTimeout(()=>{if(gen!==undefined&&gen!==SAYGEN)return;let took=false;try{took=!!(onFail&&onFail()===true)}catch(e){}if(!took)cb&&cb()},0);return}let k=0,done=false,tries=0;const bad=()=>{if(done)return;
   /* One quiet second try of the clip that failed (Jamie 26 Dec 16:35), before the line counts as a failure. */
@@ -531,7 +549,7 @@ const MOUTH={ctx:null,cv:null,img:null,geo:null,open:0,target:0,until:0,an:null,
 window.__MOUTH=MOUTH;const ANIM=()=>window.CARTOON&&CARTOON.on?CARTOON:MOUTH;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tryplay');if(b){e.preventDefault();say(b.dataset.say,exWho())}});
 /* Practice only: one tap-authorized player, no stale delayed prompt or silent errors. */
-const practiceAudio=new Audio();practiceAudio.preload='auto';
+const practiceAudio=ENGINE_ON?ENG().player.el:new Audio();practiceAudio.preload='auto';
 let practiceTimer=0,practiceToken=0,practiceActive=false,practiceNoticeTimer=0;
 const practiceIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* The recogniser never ended (Jamie 07:24): no sound on this page. One clear step out: save where the learner is, reload. */
@@ -663,7 +681,7 @@ let curSR=null;
    OPEN_GEN and micCancel (Jamie 1 Jan 01:17): a delayed close or an old attempt can never cancel or submit into a fresh one. */
 let MICGEN=0,OPEN_GEN=0,micCancel=null;
 function releaseMic(st){if(!st)return;if(micStream===st)micStream=null;try{st.getTracks().forEach(t=>t.stop())}catch(e){}}
-function closeMic(){MICGEN++;OPEN_GEN++;const cancel=micCancel;micCancel=null;if(cancel)cancel();else if(curSR){const r=curSR;curSR=null;srLatch(r);try{r.abort()}catch(e){}}releaseMic(micStream);window.__srOn=false}
+function closeMic(){if(ENGINE_ON&&ENG_)ENG_.c.reset('close');MICGEN++;OPEN_GEN++;const cancel=micCancel;micCancel=null;if(cancel)cancel();else if(curSR){const r=curSR;curSR=null;srLatch(r);try{r.abort()}catch(e){}}releaseMic(micStream);window.__srOn=false}
 window.__closeMic=closeMic;
 if(typeof document!=='undefined'){addEventListener('pagehide',closeMic);document.addEventListener('visibilitychange',()=>{if(document.hidden)closeMic()})}
 let MICPEND=0;
@@ -701,7 +719,7 @@ function darkNote(out){if(!out)return;const res=out.parentElement&&out.parentEle
    feedback is the same, and every sound after it plays in a fresh page. Lessons only (never the mock). */
 /* Public pages (Jaemi's real iPhone 1 Jan 19:55: full volume with this): on for iPhone lessons, unless status.json says
    "autoreset": false (fast off) or ?autoreset=0. Lab page: only with ?autoreset=1. */
-let AUTORESET=PAGE_LANG?!/[?&]autoreset=0/.test(location.search):/[?&]autoreset=1/.test(location.search);
+let AUTORESET=ENGINE_ON?false:PAGE_LANG?!/[?&]autoreset=0/.test(location.search):/[?&]autoreset=1/.test(location.search);
 /* Lab page: a small label says which test version is running, so testers never have to read the address. */
 setTimeout(()=>{if(!PAGE_LANG){const v=AUTORESET?(ZH?'測試版：每次答完自動重設聲音':'Test version: sound reset after each answer'):AUDIOFIX?(ZH?'測試版：聲音模式修正 A':'Test version: sound mode fix A'):(ZH?'測試版：正常':'Test version: normal');const d=document.createElement('div');d.id='testver';d.textContent=v;d.style.cssText='position:fixed;top:0;left:0;z-index:99;font:11px/1.4 system-ui;background:#fff8d6;color:#5a4a00;padding:1px 6px;border-bottom-right-radius:6px;pointer-events:none';document.body.appendChild(d)}},0);let RP=null;try{RP=JSON.parse(sessionStorage.jb1_rp||'null');delete sessionStorage.jb1_rp}catch(e){}if(RP&&!(Date.now()-RP.at<60000))RP=null;
 /* The one record carries everything the reload needs (Jamie 21:02): place + progress, tries, chosen answer, builder taps. */
@@ -718,6 +736,7 @@ const HIDE_HEARD=()=>document.body.classList.contains('mocking')&&!REVIEWER;
 function listen(btn,out,done,label){
  /* Without-speaking mode (Jamie 1 Jan 04:52): no path may open the mic, whatever button is still on screen. */
  if(B1_LISTEN_ONLY)return;
+ if(ENGINE_ON)return engListen(btn,out,done,label);
  if(!SR||!btn||btn.__opening||curSR)return;
  if(srWait())return;
  const iosL=practiceIOS;
@@ -729,6 +748,31 @@ function listen(btn,out,done,label){
    btn.__opening=false;btn.disabled=false;if(g===MICGEN&&btn.isConnected&&!document.hidden)listen0(btn,out,done,label)})
   .finally(()=>{btn.__opening=false;if(!curSR&&btn.isConnected)btn.disabled=false});return}
  listen0(btn,out,done,label)}
+/* Engine adapter for every answer button (lessons, sound check, settings check, mock): same labels and callbacks as listen0.
+   A new button is a new turn; pressing the same button again is "say it again" on the same turn. Tap 🎤, speak, tap ■. */
+function engListen(btn,out,done,label){
+ if(!btn||!btn.isConnected||document.hidden)return;
+ const E=ENG(),C=E.c;if(C.busy())return;
+ if(!btn.__turn)btn.__turn=location.hash+'|'+(btn.id||'mic')+'|'+(++ENG_TURN);
+ if(!C.turn||C.turn.id!==btn.__turn)C.prompt(btn.__turn,null);else if(!C.again()&&C.state!=='ready')return;
+ stopPractice();try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
+ const mocking=document.body.classList.contains('mocking'),retryLabel=label||'🎤 再講一次';let cut=0,iv=0;
+ const restore=()=>{clearTimeout(cut);clearInterval(iv);if(!btn.isConnected)return;btn.disabled=false;btn.classList.remove('on');btn.textContent=retryLabel;btn.onclick=()=>listen(btn,out,done,label)};
+ const mine=()=>E.bind&&E.bind.btn===btn;
+ E.setBind({btn,
+  state(s){if(!mine())return;if(s==='releasing'||s==='transcribing'||s==='thinking'){clearTimeout(cut);clearInterval(iv);btn.disabled=true;btn.textContent='… 準備緊';if(out&&!HIDE_HEARD())out.textContent=ZH?'… 聽緊你講咩':'… Checking what you said'}},
+  notice(k,d){if(!mine())return;restore();window.__srFail=(window.__srFail||0)+1;if(!out)return;const dd=String(d||'');
+   out.innerHTML='<div class="status">'+(k==='mic-unavailable'?(practiceIOS?srHelp(/NotAllowed|Security|not-allowed/.test(dd)?'not-allowed':'audio-capture'):(/not-allowed|service-not-allowed|audio-capture/.test(dd)?srHelp(dd):micHelp({name:dd}))):k==='no-words'?srHelp('no-speech'):k==='too-short'?(ZH?'講完答案先撳 ■。再撳 🎤 試多次。':'Say your answer first, then tap ■. Tap 🎤 to try again.'):k==='busy-today'?(ZH?'今日開口練習好多人用，今次檢查唔到你嘅答案，唔關你事，亦唔會計分。你可以繼續聽同睇，遲啲再試講。':'Speaking practice is very busy today, so we couldn\'t check this answer. It\'s not you, and nothing was marked. You can keep listening and reading, and try speaking again later.'):srHelp('other'))+'</div>';
+   if(!PAGE_LANG)out.insertAdjacentHTML('beforeend',`<div class="mute" style="font-size:13px;margin-top:6px">test page code: engine ${esc(k)} ${esc(dd)}</div>`)},
+  accept(w){if(!mine())return;restore();window.__srFail=0;if(out)out.textContent='';done(w.text,w.alts||[],w.conf||0)}});
+ btn.classList.add('on');btn.textContent='… 準備緊';btn.disabled=true;if(out){out.textContent='';const rs=out.parentElement&&out.parentElement.querySelector('#res');if(rs&&!mocking)rs.innerHTML=''}
+ C.mic().then(ok=>{if(!mine())return;if(!ok){if(C.state!=='recording')restore();return}
+  btn.disabled=false;btn.textContent='■ 講完撳我';if(out)out.textContent=HIDE_HEARD()?(ZH?'🎙️ 聽緊…':'🎙️ Listening…'):(ZH?'🎙️ 可以講啦…':'🎙️ You can speak now…');
+  btn.onclick=()=>{btn.disabled=true;C.stop()};
+  /* Mock: the examiner "gently interrupts" a very long answer (about 45 s here, as no words are seen while recording); lessons stop at 45 s. */
+  cut=setTimeout(()=>{if(mocking)window.__cutAns=true;C.stop()},mocking?(window.__longMs||40000)+5000:45000);
+  if(mocking)iv=setInterval(()=>{if(window.__mockOver&&window.__mockOver()&&C.state==='recording'){clearInterval(iv);window.__cutAns=true;C.stop()}},500)});
+}
 /* One recognition attempt (Jamie 1 Jan 01:17, merged by hand): every event is checked against THIS attempt, old timers die with it,
    "ready" shows only when the mic really started, errors from start() are shown, and recovery never waits for an "end" that may not come.
    A failed attempt is never marked and never counted as a wrong answer. */
@@ -1481,6 +1525,8 @@ const last=P.mocks[P.mocks.length-1];
  /* Mic check BEFORE a mock is counted (Jamie 22 Dec): a supported browser is not the same as a working microphone.
     Reviewers answer by typing, so they skip it. Nothing is charged if the mic can't open. */
  const micReady=async()=>{/* Every account takes the real mic + sound check (Jamie 30 Dec 01:03). */
+   /* Engine: the sound check itself is the mic check (one capture through the engine, no separate probe). */
+   if(ENGINE_ON)return soundCheck(SET.ex==='f'?'f':'m');
    /* iPhone (1 Jan): never getUserMedia. The permission is checked with a short recogniser start instead, and the sound check
       waits until that recogniser has fully ended, so iOS never plays while capture is open. */
    if(practiceIOS){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return 'nomic';

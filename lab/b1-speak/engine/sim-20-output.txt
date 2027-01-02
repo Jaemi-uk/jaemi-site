@@ -1,0 +1,7 @@
+Pools: {"day":9000,"mockPool":7000,"finish":600,"lessonPool":1400,"help":600,"perIPhoneMock":654,"perOtherMock":420}
+A  20 learners, 55% iPhone, all mock, evening  mocks iPhone 4 ok/2 told "full today"  others 9/5     answers 148/0 {}                             help 35/25 | used 7598 peak 7963 | mid-mock stops 0
+B  20 learners, 55% iPhone, half mock, all day mocks iPhone 3 ok/0 told "full today"  others 7/0     answers 148/0 {}                             help 35/25 | used 6192 peak 6469 | mid-mock stops 0
+C  20 learners, ALL iPhone, all mock, evening  mocks iPhone 9 ok/11 told "full today" others 0/0     answers 218/288 {"lesson_full":288}          help 35/25 | used 7372 peak 7878 | mid-mock stops 0
+D  20 learners, no iPhone (today, no speech)   mocks iPhone 0 ok/0 told "full today"  others 15/5    answers 0/0 {}                               help 35/25 | used 6655 peak 6895 | mid-mock stops 0
+E  as A, Whisper (not turbo)                   mocks iPhone 4 ok/2 told "full today"  others 9/5     answers 148/0 {}                             help 35/25 | used 7400 peak 7741 | mid-mock stops 0
+Invariants hold in every run: never above 9000 units, no mock stopped half-way. Modelled workload only, not measured use.
