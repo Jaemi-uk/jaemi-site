@@ -2321,10 +2321,10 @@ function pauseCheck(){if(!PAGE_LANG)return;fetch('/lab/b1-speak/status.json?t='+
 if(typeof document!=='undefined'){setInterval(pauseCheck,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pauseCheck()})}
 function pauseCard(){document.body.classList.add('paused');const d=document.getElementById('dock');if(d)d.classList.add('off');
  return `<div class="card hero2 pausec" role="status"><span class="hcat pcat">${CAT}</span><span class="ppill">${ZH?'系統更新':'System update'}</span>
- <h1>${ZH?'今日系統更新緊，多謝支持！':"We're updating the course today"}</h1>
- <p class="plead">${ZH?'多謝你同我哋一齊練習。今日我哋升級緊課程，等聲音更清楚，手機練習更順。':'Thank you for practising with us! We\'re making the sound clearer and practice on your phone smoother.'}</p>
+ <h1>${ZH?'系統更新緊，多謝支持！':"We're updating the course"}</h1>
+ <p class="plead">${ZH?'多謝你同我哋一齊練習。我哋升級緊課程，等聲音更清楚，手機練習更順。':'Thank you for practising with us! We\'re making the sound clearer and practice on your phone smoother.'}</p>
  <div class="psave"><span class="ptick" aria-hidden="true">✓</span><span>${ZH?'你個位同學習進度，已經幫你留好。':'Your place and progress are saved.'}</span></div>
- <p class="pback">${ZH?'我哋預計聽日返嚟，到時一齊繼續練！':'We plan to be back tomorrow. See you then!'}</p>
+ <p class="pback">${ZH?'我哋好快返嚟，到時一齊繼續練！':"We'll be back soon. See you then!"}</p>
  <div class="row" data-stay><a class="btn" href="${ZH?'/education/zh/life-in-the-uk/':'/education/life-in-the-uk/'}">${ZH?'睇吓我哋免費嘅 Life in the UK 課程':'Try our free Life in the UK course'}</a></div></div>`}
 function route(){stopPractice();if(B1_PAUSED&&PAGE_LANG){VIEW='paused';closeMic();app.innerHTML=pauseCard();return}VIEW='';closeMic();{const x=document.getElementById('exitb'),hh=(location.hash||'#home').slice(1);if(x)x.hidden=hh==='home'||hh==='';}if(window.__mockLeave&&(location.hash||'#home').slice(1)!=='mock'){window.__mockLeave()}try{speechSynthesis.cancel()}catch(e){}const h=(location.hash||'#home').slice(1);scrollTo(0,0);app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade');
  if(needsEnrol(h)&&!(ENR.has&&ENR.loaded)){if(!ENR.checked){app.innerHTML=`<div class="card">${jam(ZH?'檢查緊你嘅報名…':'Checking your access…')}</div>`;Promise.all([loadPaid(),window.JaemiPay?JaemiPay.offer('b1').then(o=>ENR.offer=o).catch(()=>{}):0]).then(()=>{if((location.hash||'#home').slice(1)===h)route()});return}return enrolPage(h)}
