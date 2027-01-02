@@ -1,5 +1,7 @@
 // Break-test server: the page, the engine exactly as on branch b1-engine, two recorded lines, slow and broken audio routes.
 const http=require('http'),fs=require('fs');const ENG=process.env.ENG||'/tmp/ro-pv/lab/b1-speak/engine/b1-audio.js';
+// Test sounds are plain tones made here with ffmpeg (no course audio is needed): long = 9 s, short = 1 s.
+for(const [f,sec] of [['long.mp3',9],['short.mp3',1]])if(!fs.existsSync(__dirname+'/'+f))require('child_process').execFileSync('ffmpeg',['-loglevel','error','-f','lavfi','-i',`sine=frequency=440:duration=${sec}`,'-ac','1','-ar','24000','-b:a','48k',__dirname+'/'+f]);
 http.createServer((q,r)=>{const u=q.url.split('?')[0];
  const send=(f,t)=>{r.writeHead(200,{'content-type':t,'cache-control':'no-store'});fs.createReadStream(f).pipe(r)};
  if(u==='/'||u==='/index.html')return send(__dirname+'/index.html','text/html');
