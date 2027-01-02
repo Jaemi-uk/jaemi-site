@@ -18,7 +18,8 @@ import { mockKey } from "./guard.js";
 import { sha256hex } from "./sha256.js";
 import { audioLength } from "./audiolen.js";
 
-export const SPEECH_TYPES = ["audio/mp4", "audio/x-m4a", "audio/webm", "audio/ogg", "audio/wav"];
+// Ogg is not accepted (Jamie 2 Jan 15:59): the page records only MP4/AAC (iPhone, iPad) or WebM/Opus.
+export const SPEECH_TYPES = ["audio/mp4", "audio/x-m4a", "audio/webm", "audio/wav"];
 export const SPEECH_MODEL = "@cf/openai/whisper-large-v3-turbo";
 export const LESSON_RE = /^l([1-9]|1[0-2])$/;
 const MAX_BYTES = 3 * 1024 * 1024, MIN_MS = 300, TOKEN_S = 1800, ATTEMPT_S = 600;
@@ -87,6 +88,7 @@ export async function speech(env, req, user, opts) {
   }
   const type = String(req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
   const declared = Math.round(+req.headers.get("x-jaemi-ms") || 0), maxMs = ctx === "mock" ? 60000 : 45000;
+  if (type === "audio/ogg") throw fail(415, "bad_audio", "That recording couldn't be read. Please try again.");
   if (!SPEECH_TYPES.includes(type)) throw fail(415, "audio_type", "That recording format isn't supported. Please try again.");
   if (!(declared >= MIN_MS)) throw fail(400, "too_short", "That was too short. Please try again.");
   if (declared > maxMs) throw fail(413, "too_long", "That answer was too long. Please try a shorter one.");

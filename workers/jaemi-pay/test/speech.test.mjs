@@ -119,12 +119,19 @@ test("MP4 with its audio removed, cut short or pointing outside the data is refu
   bad.push([new Uint8Array([...shortFrag.subarray(0, lastMdat[1] + 16), ...shortFrag.subarray(lastMdat[1] + lastMdat[2])]), "audio/mp4"]);
   let i = 0; for (const [body, type] of bad) { const r = await s.send(t, 1800, { body, type, id: "m" + i++ + ":1" }); assert.equal(r.body.error, "bad_audio", "case " + (i - 1) + " " + JSON.stringify(r.body)); }
   assert.equal(s.calls.length, 0, "no AI call for any of them");
-  for (const [f, type] of [["clip.m4a", "audio/mp4"], ["clipfrag.mp4", "audio/mp4"], ["clip.webm", "audio/webm"], ["clip.ogg", "audio/ogg"]]) assert.equal((await s.send(t, 1800, { body: fx(f), type, id: "ok" + i++ + ":1" })).status, 200, f);
+  for (const [f, type] of [["clip.m4a", "audio/mp4"], ["clipfrag.mp4", "audio/mp4"], ["clip.webm", "audio/webm"]]) assert.equal((await s.send(t, 1800, { body: fx(f), type, id: "ok" + i++ + ":1" })).status, 200, f);
 });
 
-test("the formats the page records are read correctly: MP4/M4A (also fragmented), WebM (also without a duration), Ogg Opus, WAV", async () => {
+test("Ogg is refused before any call, valid or not (Jamie 15:59: final header without audio, header-only file)", async () => {
+  const s = setup({ B1_SPEECH: "on" }); const t = await learner(s, "og1"), ogg = fx("clip.ogg");
+  const cases = [ogg, ogg.slice(0, 3262), new Uint8Array([...ogg.subarray(0, 203)])];
+  let i = 0; for (const body of cases) { const r = await s.send(t, 1800, { body, type: "audio/ogg", id: "o" + i++ + ":1" }); assert.deepEqual([r.status, r.body.error], [415, "bad_audio"]); }
+  assert.equal(s.calls.length, 0); assert.equal(s.L.peek({ key: "waiu:all:" + d }).n, 0);
+});
+
+test("the formats the page records are read correctly: MP4/M4A (also fragmented), WebM (also without a duration), WAV", async () => {
   const s = setup({ B1_SPEECH: "on" }); const t = await learner(s, "fm1");
-  const files = [["clip.m4a", "audio/mp4", 1807], ["clipfrag.mp4", "audio/mp4", 1807], ["clip.webm", "audio/webm", 1781], ["cliplive.webm", "audio/webm", 1781], ["clip.ogg", "audio/ogg", 1765], ["clip.wav", "audio/wav", 1765]];
+  const files = [["clip.m4a", "audio/mp4", 1807], ["clipfrag.mp4", "audio/mp4", 1807], ["clip.webm", "audio/webm", 1781], ["cliplive.webm", "audio/webm", 1781], ["clip.wav", "audio/wav", 1765]];
   let i = 0; for (const [f, type, ms] of files) {
     const r = await s.send(t, 1800, { body: fx(f), type, id: "f" + i++ + ":1" });
     assert.equal(r.status, 200, f + " " + JSON.stringify(r.body)); assert.equal(r.body.ms, Math.max(ms, 1800), f);
