@@ -1,0 +1,89 @@
+// Break tests for the shared engine with the REAL browser adapters (one <audio>, getUserMedia + MediaRecorder).
+// Only the transcriber is fake (no network). Runs the same in Chromium and WebKit. Results in window.__R, done flag window.__DONE.
+(function(){
+const B=window.B1Audio,R=[],out=document.getElementById('out');
+const log=(ok,name,detail='')=>{R.push({ok,name,detail});out.textContent+=(ok?'ok   ':'FAIL ')+name+(detail?' - '+detail:'')+'\n'};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const LIVE=[];const gum=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+if(gum)navigator.mediaDevices.getUserMedia=async c=>{const s=await gum(c);LIVE.push(s);return s};
+const liveTracks=()=>LIVE.reduce((n,s)=>n+s.getTracks().filter(t=>t.readyState==='live').length,0);
+const STT={delay:80,fail:null,calls:0,ids:[]};window.__STT=STT;
+let player=null,notices=[],accepted=[],states=[];
+function make(o={}){
+ if(!player)player=B.makePlayer({stallMs:o.stallMs||3000});
+ notices=[];accepted=[];states=[];
+ const c=new B.Controller({
+  play:(l,x)=>player.play(l,x),stopPlayer:()=>player.stop(),
+  capture:s=>B.recorderCapture(s),
+  transcribe:async(s,x)=>{STT.calls++;STT.ids.push(x.idempotencyId);await new Promise((res,rej)=>{const t=setTimeout(res,STT.delay);x.signal.addEventListener('abort',()=>{clearTimeout(t);rej(Object.assign(Error('cancelled'),{code:'cancelled'}))},{once:true})});
+   if(STT.fail){const f=STT.fail;if(!STT.sticky)STT.fail=null;throw Object.assign(Error(f),{code:f})}return{text:'I usually go by bus.',alts:[],conf:.9}},
+  notice:(k,d)=>notices.push(k+(d?':'+d:'')),accept:(id,r,w)=>accepted.push(id),onState:s=>states.push(s)},
+  {playMs:o.playMs||4000,openMs:o.openMs||8000,finishMs:2000,sttMs:o.sttMs||1500,thinkMs:2000,maxMs:o.maxMs||60000});
+ return c;
+}
+// overlap watch: sound playing while a microphone track is live
+let overlap=0,watch=0;const startWatch=()=>{overlap=0;clearInterval(watch);watch=setInterval(()=>{if(player&&!player.el.paused&&player.el.currentTime>0&&liveTracks()>0)overlap++},20)};
+async function waitState(c,set,ms){const t0=performance.now();while(performance.now()-t0<ms){if(set.includes(c.state))return performance.now()-t0;await sleep(20)}return -1}
+async function record(c,ms=900){const ok=await c.mic();if(!ok)return false;await sleep(ms);return c.stop()}
+const T={
+ async realRecording(){const c=make();await c.prompt('q1','/short.mp3',{lineMs:1100});const r=await record(c,1200);
+  log(r&&accepted.length===1,'a real recording is made, sent once and accepted',`states ${states.join('>')}; notices ${notices.join(',')||'none'}`);
+  log(liveTracks()===0,'the microphone is fully released after the answer',`live tracks ${liveTracks()}`);c.reset()},
+ async playAfterRecording(){const c=make();await c.prompt('q1',null);await record(c,700);const t0=performance.now();let ok=true;try{await c.listen('/short.mp3',{lineMs:1100})}catch(e){ok=false}
+  log(ok&&player.el.ended,'a listen button plays to the end straight after a recording',`${Math.round(performance.now()-t0)} ms`);c.reset()},
+ async fastTaps(){const c=make();startWatch();let seed=11;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;let leakAt=0;
+  for(let i=0;i<250;i++){const r=rnd();try{
+   if(r<.14)c.prompt('Q'+Math.floor(rnd()*12),rnd()<.5?'/short.mp3':null,{lineMs:1100});
+   else if(r<.36)c.mic();else if(r<.56)c.stop();else if(r<.64)c.again();
+   else if(r<.78)c.listen(rnd()<.5?'/short.mp3':'/long.mp3',{lineMs:9000}).catch(()=>{});
+   else if(r<.86)c.reset('route');else if(r<.92)c.replay();else c.stopListening()}catch(e){}
+   await sleep(rnd()*120);if(!['opening','recording','releasing'].includes(c.state)&&liveTracks()>0)leakAt++}
+  c.reset();await sleep(400);clearInterval(watch);
+  log(overlap===0,'250 fast random taps: sound never plays while the mic is open',`overlap samples ${overlap}`);
+  log(liveTracks()===0,'250 fast random taps: no microphone left open at the end',`live ${liveTracks()}, moments with a mic open outside recording ${leakAt}`)},
+ async doubleTapMic(){const c=make();await c.prompt('q1',null);const a=c.mic(),b=c.mic(),d=c.mic();const rs=await Promise.all([a,b,d]);await sleep(400);const opened=LIVE.slice(-3).length;await c.stop();
+  log(rs.filter(Boolean).length===1&&liveTracks()===0,'three taps on the mic at once open it only once',`results ${rs}`);c.reset()},
+ async routeMidRecording(){const c=make();STT.calls=0;await c.prompt('q1',null);await c.mic();await sleep(500);c.reset('route');await sleep(150);
+  log(liveTracks()===0&&STT.calls===0&&c.state==='idle','leaving the page part-way through an answer stops the mic and sends nothing',`live ${liveTracks()}, sent ${STT.calls}`)},
+ async routeMidOpening(){const c=make();STT.calls=0;await c.prompt('q1',null);const p=c.mic();c.reset('route');await p;await sleep(500);
+  log(liveTracks()===0&&STT.calls===0,'leaving the page while the mic is opening: the late mic is released',`live ${liveTracks()}`)},
+ async routeMidTranscribe(){const c=make();STT.delay=800;await c.prompt('q1',null);await c.mic();await sleep(600);const p=c.stop();await sleep(300);c.reset('route');await c.prompt('q2',null);await p;STT.delay=80;
+  log(accepted.length===0&&c.turn.id==='q2'&&c.state==='ready','leaving while the answer is being checked: the old result never lands on the next question',`accepted ${accepted.join(',')||'none'}, state ${c.state}`);c.reset()},
+ async routeMidSound(){const c=make();const p=c.prompt('q1','/long.mp3',{lineMs:9000});await sleep(700);const wasPlaying=!player.el.paused;c.reset('route');await p;await sleep(100);
+  const paused=player.el.paused;await c.prompt('q2','/short.mp3',{lineMs:1100});
+  log(wasPlaying&&paused&&c.state==='ready','leaving the page mid-sound stops it at once, and the next line still plays',`was playing ${wasPlaying}, stopped ${paused}, next ${c.state}`);c.reset()},
+ async hiddenMidRecording(){const c=make();await c.prompt('q1',null);await c.mic();await sleep(400);c.reset('hidden');await sleep(120);
+  log(liveTracks()===0,'screen locked / app switched during an answer: mic stopped',`live ${liveTracks()}`);c.reset()},
+ async callMidRecording(){const c=make();STT.calls=0;await c.prompt('q1',null);await c.mic();await sleep(900);const s=LIVE[LIVE.length-1];s.getTracks().forEach(t=>{t.stop();t.dispatchEvent(new Event('ended'))});
+  const w=await waitState(c,['complete','ready'],3000);
+  log(w>=0&&liveTracks()===0&&STT.calls<=1,'a phone call takes the mic during an answer: the answer stops once and the mic is released',`state ${c.state} after ${Math.round(w)} ms, sent ${STT.calls}, notices ${notices.join(',')||'none'}`);c.reset()},
+ async interruptedSound(){const c=make();const p=c.prompt('q1','/long.mp3',{lineMs:9000});await sleep(800);player.el.pause();/* the system pauses the sound (call, Siri, alarm) */const t0=performance.now();await p;const took=performance.now()-t0;
+  log(c.state==='play-retry'&&took<2500,'the system pauses the examiner line (call, alarm): "tap to hear" is offered quickly',`state ${c.state} after ${Math.round(took)} ms`);c.reset()},
+ async slowAudio(){const c=make({playMs:4000,stallMs:3000});const t0=performance.now();await c.prompt('q1','/slow.mp3?ms=12000',{lineMs:1100});const took=performance.now()-t0;
+  log(c.state==='play-retry'&&notices.includes('tap-to-hear:stall')||notices.some(n=>n.startsWith('tap-to-hear')),'very slow network for a line: "tap to hear" instead of waiting for ever',`${c.state} after ${Math.round(took)} ms, ${notices.join(',')}`);
+  const t1=performance.now();await c.replay();log(['ready','recover'].includes(c.state),'then one more try, and the question is never stuck',`${c.state} after ${Math.round(performance.now()-t1)} ms`);c.reset()},
+ async hangingAudio(){const c=make({playMs:4000,stallMs:3000});const t0=performance.now();await c.prompt('q1','/hang.mp3',{lineMs:9000});
+  log(c.state==='play-retry','the network stops in the middle of a line: "tap to hear", not a frozen screen',`${c.state} after ${Math.round(performance.now()-t0)} ms, ${notices.join(',')}`);c.reset()},
+ async missingAudio(){const c=make();await c.prompt('q1','/nope.mp3');await c.replay();
+  log(c.state==='recover'&&!(await c.mic()),'a missing recording: one retry, then a clear stop with no mic',`${states.join('>')}`);c.reset()},
+ async slowTranscribe(){const c=make({sttMs:1500});STT.delay=4000;STT.calls=0;await c.prompt('q1',null);await record(c,700);STT.delay=80;
+  log(c.state==='ready'&&STT.calls===2&&notices.includes('try-again:timeout')&&accepted.length===0,'checking the answer is too slow: one retry, then "try again", nothing marked',`calls ${STT.calls}, ${notices.join(',')}`);
+  const ok=await record(c,700);log(ok&&accepted.length===1,'and the next try works on the same question',`ids ${STT.ids.slice(-3).join(',')}`);c.reset()},
+ async busyToday(){const c=make();STT.fail='capacity';STT.calls=0;await c.prompt('q1',null);await record(c,700);
+  log(STT.calls===1&&notices.includes('busy-today:capacity')&&c.state==='ready','daily limit reached: no retry, a kind message, nothing marked',notices.join(','));c.reset()},
+ async tooShort(){const c=make();STT.calls=0;await c.prompt('q1',null);await c.mic();await sleep(60);await c.stop();
+  log(STT.calls===0&&notices.some(n=>n==='too-short'||n==='try-again'),'a tap that records almost nothing is not sent',notices.join(','));c.reset()},
+ async autoStop(){const c=make({maxMs:1500});STT.calls=0;await c.prompt('q1',null);await c.mic();const w=await waitState(c,['complete','ready'],5000);
+  log(w>0&&liveTracks()===0&&STT.calls===1,'a learner who forgets to tap stop: the answer ends by itself',`after ${Math.round(w)} ms`);c.reset()},
+ async longSession(){const c=make();let fails=0;const t0=performance.now();const n=+(new URLSearchParams(location.search).get('long')||60);
+  for(let i=0;i<n;i++){await c.prompt('L'+i,i%3?null:'/short.mp3',{lineMs:1100});if(!(await record(c,350)))fails++;if(i%5===0){try{await c.listen('/short.mp3',{lineMs:1100})}catch(e){fails++}}}
+  const heap=performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6)+' MB':'n/a';
+  log(fails===0&&liveTracks()===0&&accepted.length===n,`long session: ${n} answers and ${Math.ceil(n/5)} listens in a row`,`fails ${fails}, live mics ${liveTracks()}, streams opened ${LIVE.length}, heap ${heap}, ${Math.round((performance.now()-t0)/1000)} s`);c.reset()}
+};
+async function run(){const only=new URLSearchParams(location.search).get('only');
+ log(!!window.MediaRecorder,'this browser records (MediaRecorder)',`mime ${B.pickMime()||'default'}`);
+ for(const [k,f] of Object.entries(T)){if(only&&!only.split(',').includes(k))continue;try{await f()}catch(e){log(false,k+' crashed',String(e&&e.message||e))}await sleep(150)}
+ window.__R=R;window.__DONE=true;out.textContent+='DONE\n'}
+document.getElementById('go').onclick=()=>{player=player||B.makePlayer({stallMs:3000});player.unlock();setTimeout(run,300)};
+window.__run=()=>document.getElementById('go').click();
+})();

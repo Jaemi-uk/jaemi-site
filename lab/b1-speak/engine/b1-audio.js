@@ -137,12 +137,17 @@ function makePlayer(o={}){
  const stop=()=>{if(cur){const c=cur;cur=null;c.cancel()}try{A.pause()}catch(e){}};
  function one(url,signal){return new Promise((res,rej)=>{
   let last=-1,lastAt=Date.now(),wd=0,done=false;
-  const end=(f,v)=>{if(done)return;done=true;clearInterval(wd);A.onended=A.onerror=A.ontimeupdate=null;signal.removeEventListener('abort',ab);if(cur===me)cur=null;f(v)};
+  let armed=false;
+  const end=(f,v)=>{if(done)return;done=true;clearInterval(wd);A.onended=A.onerror=A.ontimeupdate=A.onplaying=A.onpause=null;signal.removeEventListener('abort',ab);if(cur===me)cur=null;f(v)};
   const ab=()=>{try{A.pause()}catch(e){}end(rej,err('cancelled'))};
   const me={cancel:ab};cur=me;signal.addEventListener('abort',ab,{once:true});if(signal.aborted)return ab();
   A.onended=()=>end(res);
   A.onerror=()=>{if(A.error)end(rej,err('media-error'))};/* iOS can fire error with no A.error while swapping src: ignored (1 Jan). */
   A.ontimeupdate=()=>{if(A.currentTime!==last){last=A.currentTime;lastAt=Date.now()}};
+  /* The system paused the line (a call, Siri, an alarm, headphones unplugged): offer "tap to hear" now instead of waiting for the
+     deadline (break test 2 Jan). Armed only once it is really playing; the pause that comes just before "ended" is ignored. */
+  A.onplaying=()=>{armed=true};
+  A.onpause=()=>{if(!armed||A.ended||(A.duration&&A.currentTime>=A.duration-0.25))return;end(rej,err('interrupted'))};
   wd=setInterval(()=>{if(!A.paused&&Date.now()-lastAt>stallMs)end(rej,err('stall'))},1000);
   try{A.src=url;A.currentTime=0}catch(e){}
   const p=A.play();if(p&&p.catch)p.catch(e=>end(rej,err(e&&e.name==='NotAllowedError'?'not-allowed':'play-failed')));
@@ -172,7 +177,9 @@ async function recorderCapture(signal,o={}){
   abort(){try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}},
   release};
  st.getTracks().forEach(t=>{t.onended=()=>h.onEnded&&h.onEnded()});
- rec.start(1000);
+ /* A browser that has MediaRecorder but cannot start it (WebKit without an encoder threw NotSupportedError here in the break
+    tests, 2 Jan) must not keep the microphone open: release everything, then report. */
+ try{rec.start(1000)}catch(e){release();throw Object.assign(err('recorder-unavailable'),{name:e&&e.name})}
  return h;
 }
 /* Recogniser capture (computers and Android), behind the same interface: finish() gives the words, nothing leaves the browser
@@ -203,6 +210,24 @@ async function recogniserCapture(signal,o={}){
    The real one (after Jaemi's yes and the plan checks) posts to /v1/b1/speech with a turn token and idempotency id. */
 function localTranscriber(){return async(sample)=>{if(typeof sample.text==='string')return{text:sample.text,alts:sample.alts||[],conf:sample.conf||0};throw err('no-route')}}
 
-const api={Controller,makePlayer,recorderCapture,recogniserCapture,localTranscriber,pickMime,err,BUSY};
+/* The real transcriber for recorded answers (iPhone/iPad): sends the recording to our server route POST /v1/b1/speech through
+   send(blob, meta, signal) -> {status, body}, which the payments helper provides (sign-in token, mock pass, headers).
+   The server already retries once, so its "try_again" is final here; only a network failure or a timeout is worth one more
+   try (the controller's bounded retry). Words that come back on their own (recogniser) are used as they are. */
+function serverTranscriber(send,meta){return async(sample,o)=>{
+ if(typeof sample.text==='string')return{text:sample.text,alts:sample.alts||[],conf:sample.conf||0};
+ const m=Object.assign({},typeof meta==='function'?meta():meta,{ms:Math.round(sample.ms),attempt:cleanAttempt(o.idempotencyId),type:sample.format||'audio/mp4'});
+ let r;try{r=await send(sample.blob,m,o.signal)}catch(e){if(o.signal&&o.signal.aborted)throw err('cancelled');throw err('temporarily-unavailable')}
+ const b=(r&&r.body)||{},code=b.error||'';
+ if(r.status===200&&typeof b.text==='string')return{text:b.text,alts:b.alts||[],conf:b.conf||0};
+ if(r.status===422||code==='no_words')return{text:'',alts:[],conf:0};
+ if(code==='busy_today'||code==='speech_daily_limit'||r.status===429)throw err('capacity');
+ if(r.status===0||r.status>=500&&code!=='try_again'&&code!=='busy_today')throw err('temporarily-unavailable');
+ throw err(code||'failed');
+}}
+/* Attempt id for the server: letters, digits, _ and - only before ":n", at most 60 characters (server rule). */
+function cleanAttempt(id){const s=String(id||''),i=s.lastIndexOf(':'),head=(i>0?s.slice(0,i):s).replace(/[^A-Za-z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(-60)||'a',n=i>0?s.slice(i+1).replace(/\D/g,'').slice(0,6)||'1':'1';return head+':'+n}
+
+const api={Controller,makePlayer,recorderCapture,recogniserCapture,localTranscriber,serverTranscriber,cleanAttempt,pickMime,err,BUSY};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.B1Audio=api;
 })(typeof window!=='undefined'?window:globalThis);

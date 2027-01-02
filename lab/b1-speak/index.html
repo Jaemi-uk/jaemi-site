@@ -198,7 +198,8 @@ const PAGE_LANG=(document.querySelector('meta[name="b1-lang"]')||{}).content||''
 const ENGINE_ON=!PAGE_LANG&&/[?&]engine=1/.test(location.search)&&!!window.B1Audio;
 let ENG_=null,ENG_TURN=0;
 function ENG(){if(ENG_)return ENG_;const B=window.B1Audio,player=B.makePlayer();let bind=null;
- const local=B.localTranscriber(),stt=(s,o)=>typeof s.text==='string'?local(s,o):(window.__B1_STT||local)(s,o);
+ const local=B.localTranscriber(),srv=window.JaemiPay&&JaemiPay.speech?B.serverTranscriber((blob,m,sig)=>JaemiPay.speech(blob,m,sig),()=>({lesson:(location.hash.match(/^#(l\d+)/)||[])[1]||'',context:document.body.classList.contains('mocking')?'mock':'lesson'})):null,
+  stt=(s,o)=>typeof s.text==='string'?local(s,o):window.__B1_STT?window.__B1_STT(s,o):srv?srv(s,o):local(s,o);
  const c=new B.Controller({play:(l,o)=>player.play(l,o),stopPlayer:()=>{player.stop();try{if(typeof curAudio!=='undefined'&&curAudio)curAudio.pause()}catch(e){}},
   capture:s=>practiceIOS?B.recorderCapture(s):B.recogniserCapture(s),transcribe:stt,
   onState:s=>{window.__engState=s;window.__srOn=s==='opening'||s==='recording';try{alog('engine '+s)}catch(e){}if(bind)bind.state(s)},
