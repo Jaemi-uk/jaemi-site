@@ -58,6 +58,12 @@ const T={
   const made=FakeSR.made;c.again();const ok=await c.mic();const blocked=!ok&&FakeSR.made===made&&notices.includes('recogniser-busy:recogniser-busy');
   FakeSR.mode='normal';const old=FakeSR.last;old.onend&&old.onend();await sleep(50);const ok2=await c.mic();await sleep(60);await c.stop();done();
   log(first.some(n=>n.startsWith('recogniser-busy'))&&blocked&&ok2&&accepted.length===1,'G3: recogniser never ends: not marked, no second recogniser until the real end, then it works',`first ${first.join(',')}; blocked ${blocked}; after end ok ${ok2}`);c.reset()},
+ async srStartThrows(){const {c,done}=makeSR();FakeSR.mode='normal';const orig=FakeSR.prototype.start,ab=FakeSR.prototype.abort;let throws=1;
+  FakeSR.prototype.start=function(){if(throws){throws--;const e=new Error('start');e.name='InvalidStateError';throw e}return orig.call(this)};
+  FakeSR.prototype.abort=function(){if(!this._ok)throw Object.assign(new Error('abort'),{name:'InvalidStateError'});return ab.call(this)};
+  await c.prompt('s4',null);const ok1=await c.mic();const free=!B.latchBusy();FakeSR.prototype.abort=ab;
+  const ok2=await c.mic();await sleep(60);FakeSR.last.res([['Since March',true]]);await c.stop();FakeSR.prototype.start=orig;done();
+  log(!ok1&&free&&ok2&&accepted.length===1,'J15 #2: recogniser start() throws at once: latch freed, the next press records (no reload, no second live recogniser)',`first ${ok1}; latch free ${free}; second ${ok2}; accepted ${accepted.length}`);c.reset()},
  async realRecording(){const c=make();await c.prompt('q1','/short.mp3',{lineMs:1100});const r=await record(c,1200);
   log(r&&accepted.length===1,'a real recording is made, sent once and accepted',`states ${states.join('>')}; notices ${notices.join(',')||'none'}`);
   log(liveTracks()===0,'the microphone is fully released after the answer',`live tracks ${liveTracks()}`);c.reset()},
