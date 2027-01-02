@@ -39,7 +39,7 @@ class ExpansionTests(unittest.TestCase):
     self.assertEqual(before,(data/'claims.json').read_bytes())
    finally:ex.DATA=old
  def test_central_fact_changes_both_locales_and_schema(self):
-  topics=ex.load_topics();claims=copy.deepcopy(ex.read(ex.DATA/'claims.json')['claims']);a=next(copy.deepcopy(t)for t in topics if t['claim_ids']);key=a['claim_ids'][0]
+  topics=ex.load_topics();claims=copy.deepcopy(ex.read(ex.DATA/'claims.json')['claims']);a=next(copy.deepcopy(t)for t in topics if t['claim_ids']);key=a['claim_ids'][0];a['modified']='2026-12-19'  # older than the mutated claim, so the shown date must come from the claim
   for lang in ['en','zh']:
    a['locales'][lang]['lead']='{{claim:'+key+'}}';a['locales'][lang]['faqs'][0]['a']='{{claim:'+key+'}}';claims[key]['value'][lang]='MUTATED-FACT-'+lang;claims[key]['verified_on']='2026-12-20'
    shell=(ex.ROOT/('education/'+('zh/'if lang=='zh'else'')+'topics/driving/theory-test/index.html')).read_text();page,date=ex.article_html(a,lang,claims,shell)

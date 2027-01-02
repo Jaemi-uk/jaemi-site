@@ -21,7 +21,7 @@ def lesson_pages():
  return out
 def course_urls():return {'https://jaemispace.com'+u for _,urls in open_courses()for u in urls.values()}|{'https://jaemispace.com'+u for urls in lesson_pages()for u in urls.values()}
 BASELINE_SHA='c4b956e29c1c2dfee7c59f9e68da1d466ed38213b3233ce1e4e97cd7dc7086ec'
-PLAN_SHA='7027fd83398bc24eb3794a4dbe85be49445bba4036b4644f915c904298325fe8'
+PLAN_SHA='f60a051dccd68ceec22a3cb56fdd023b48a6c8eee72530dc162fe7a32fbd1af9'
 ORIGIN='https://jaemispace.com/'
 def read(p):return json.loads(p.read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()

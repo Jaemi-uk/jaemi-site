@@ -29,10 +29,10 @@
       "轉行同職涯"
     ]
   },
-  "expected_topics": 358,
-  "expected_new_urls": 716,
-  "expected_total_urls": 824,
-  "expected_article_pages": 802,
+  "expected_topics": 360,
+  "expected_new_urls": 720,
+  "expected_total_urls": 828,
+  "expected_article_pages": 806,
   "minimum_unique_intents_per_category": 10,
   "articles": [
     {
@@ -2897,6 +2897,22 @@
       "urls": [
         "https://jaemispace.com/education/topics/school-and-family/ucas-2027-january-deadline/",
         "https://jaemispace.com/education/zh/topics/school-and-family/ucas-2027-january-deadline/"
+      ]
+    },
+    {
+      "category": "career-change",
+      "slug": "exam-invigilator-first-job-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/career-change/exam-invigilator-first-job-uk/",
+        "https://jaemispace.com/education/zh/topics/career-change/exam-invigilator-first-job-uk/"
+      ]
+    },
+    {
+      "category": "settling-in-the-uk",
+      "slug": "switch-home-broadband-one-touch-switch-uk",
+      "urls": [
+        "https://jaemispace.com/education/topics/settling-in-the-uk/switch-home-broadband-one-touch-switch-uk/",
+        "https://jaemispace.com/education/zh/topics/settling-in-the-uk/switch-home-broadband-one-touch-switch-uk/"
       ]
     }
   ]

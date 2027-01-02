@@ -7,7 +7,9 @@ import json,re
 ALIASES={
  'fix-phone-storage-full':'phone storage full out of space \u96fb\u8a71\u5132\u5b58\u6eff \u624b\u6a5f\u5bb9\u91cf \u5514\u5920\u4f4d \u8a18\u61b6\u9ad4',
  'return-faulty-online-shopping-uk':'return unwanted item changed my mind refund send back \u9000\u8ca8 \u9000\u6b3e \u5514\u937e\u610f \u5514\u5571 \u63db\u8ca8',
- 'late-secondary-school-application-year-seven':'missed deadline late application secondary school place \u9072\u5831 \u9072\u4ea4 \u904e\u54af\u671f \u4e2d\u5b78\u5b78\u4f4d \u6d3e\u4f4d',
+ 'late-secondary-school-application-year-seven':'missed deadline late application secondary school place \u9072\u5831 \u9072\u4ea4 \u904e\u54af\u671f \u4e2d\u5b78\u5b78\u4f4d \u6d3e\u4f4d \u9072\u4ea4\u5347\u4e2d\u7533\u8acb \u932f\u904e\u5347\u4e2d\u7533\u8acb \u5347\u4e2d\u9072\u5497\u7533\u8acb',
+ 'exam-invigilator-first-job-uk':'exam supervisor invigilation part time school job \u76e3\u8003 \u76e3\u8003\u54e1 \u5b78\u6821\u517c\u8077',
+ 'switch-home-broadband-one-touch-switch-uk':'change internet provider wifi wi-fi switch broadband cheaper \u8f49\u53f0 \u8f49\u5bec\u983b \u4e0a\u7db2 \u5bec\u983b\u5e73\u5572',
  'ucas-2027-january-deadline':'university application deadline apply to uni \u5927\u5b78\u7533\u8acb \u5831\u5927\u5b78 \u622a\u6b62',
  'register-with-a-gp-in-england':'gp doctor surgery family doctor \u5bb6\u5ead\u91ab\u751f \u7747\u91ab\u751f \u767b\u8a18',
 }
