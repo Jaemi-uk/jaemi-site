@@ -146,7 +146,7 @@ async function route(req, env, url, ctx) {
         await ledger(env).noteMockFail({ mk, uid: user.uid, passKey: "pass:" + user.uid + ":" + sha256hex(req.headers.get("x-jaemi-mock-pass") || "") }).catch(() => {});
       }
       const zh = /^zh/i.test(req.headers.get("accept-language") || "") || /\/zh\//.test(req.headers.get("referer") || "");
-      throw err(503, "b1_paused", zh ? "唔好意思，系統更新緊。請遲啲再返嚟，你嘅進度唔會受影響。" : "Sorry, we're updating the system right now. Please come back a little later. Your progress is safe.");
+      throw err(503, "b1_paused", zh ? B1_HELD_MSG.zh : B1_HELD_MSG.en);
     }
   }
   if ((p === "/v1/examiner/turn" || p === "/v1/examiner/report") && m === "POST") {
@@ -427,7 +427,7 @@ async function offer(env, course, user = null, tok = null, codeQ = undefined) {
   // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
   return out;
 }
-const B1_HELD_MSG = { en: "Sorry, we're updating the system today. Please come back tomorrow. Your place and progress are safe.", zh: "唔好意思，系統今日更新緊，請聽日再返嚟。你嘅名額同進度都唔會受影響。" };
+const B1_HELD_MSG = { en: "We're updating the course. We'll be back soon. Your place and progress are safe.", zh: "系統更新緊，我哋好快返嚟。你嘅名額同進度都唔會受影響。" };
 const b1Held = (env, course) => env.B1_PAUSE === "1" && course === "b1";
 async function enrol(env, req, user, b) {
   const course = String(b.course || "").toLowerCase();

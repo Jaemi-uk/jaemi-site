@@ -11,7 +11,7 @@ test("b1 pause: learner refused kindly (en + zh), mid-mock marked as our failure
   const lt = await token("pl1", "pl1@example.com"); L.grant({ uid: "pl1", courses: ["b1"], actor: "t" });
   const tt = await token("pt1", "pt1@example.com"); L.grant({ uid: "pt1", courses: ["b1"], actor: "t" }); await env.JPAY.put("tester:pt1", "1");
   let r = await call("POST", "/v1/mock/start", { auth: lt, json: { course: "b1" }, headers: H });
-  assert.equal(r.status, 503); assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /updating/);
+  assert.equal(r.status, 503); assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /updating the course\. We'll be back soon/);
   r = await call("GET", "/v1/mock/status?course=b1", { auth: lt, headers: { ...H, "accept-language": "zh-HK" } });
   assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /系統更新緊/);
   r = await call("POST", "/v1/examiner/turn", { auth: lt, json: { course: "b1", said: "hi" }, headers: { ...H, "x-jaemi-mock-pass": "abcdefabcdef1234" } });
@@ -99,9 +99,9 @@ test("b1 pause: no new free-place claim (nothing written), offer reads closed + 
   // new claim (old tab: same call, with or without want), EN and zh
   const n1 = await token("pn1", "pn1@example.com");
   let r = await call("POST", "/v1/enrol", { auth: n1, json: { course: "b1" } });
-  assert.equal(r.status, 503); assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /updating/);
+  assert.equal(r.status, 503); assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /updating the course\. We'll be back soon/);
   r = await call("POST", "/v1/enrol", { auth: n1, json: { course: "b1", want: "free_places", lang: "zh" } });
-  assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /系統今日更新緊/);
+  assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /系統更新緊，我哋好快返嚟/);
   assert.deepEqual(rows(), before, "zero ledger writes");
   assert.equal(L.placesUsed({ course: "b1" }).n, used0);
   // offer: closed + note for visitors and learners, no places shown
