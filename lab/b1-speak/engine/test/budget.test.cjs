@@ -38,6 +38,9 @@ T('G2 bad inputs refused, nothing changes (NaN, negative, fraction, too long, em
   ()=>B.reserveClip('e','L',NaN,D),()=>B.reserveClip('f','L',-3,D),()=>B.reserveClip('g','L',46,D),()=>B.reserveClip('h','',5,D),()=>B.reserveClip('i','L',Infinity,D)])denyKeeps(B,f);
  assert.throws(()=>new Budget({model:'gpt'}));assert.throws(()=>B.check(NaN))});
 T('G2 help is idempotent per id: help("same",17) twice adds 17 once',()=>{const B=new Budget();B.help('same',17,D);assert.equal(B.help('same',17,D).already,true);assert.equal(B.used.help,17)});
+T('J15 dispatched clip settled at 0 s (or shorter than booked) is charged the booking, like the server (never shrunk)',()=>{const B=new Budget();B.reserveClip('z','L',30,D);const booked=B.holds.get('z').units;B.dispatch('z',D);
+ const r=B.settleClip('z',0,D);assert.equal(r.units,booked);assert.equal(r.over,0);assert.equal(B.used.lesson,booked);assert.equal(B.learnerUse('L'),booked);
+ B.reserveClip('y','L',30,D);B.dispatch('y',D);assert.equal(B.settleClip('y',3,D).units,booked)});
 T('G2 one life per answer id: settled id never reserved, run or charged again',()=>{const B=new Budget();B.reserveClip('a','L',10,D);B.dispatch('a',D);B.settleClip('a',10,D);
  const u=B.used.lesson;const r=denyKeeps(B,()=>B.reserveClip('a','L',10,D));assert.equal(r.code,'already_done');assert.equal(B.settleClip('a',10,D).already,true);assert.equal(B.used.lesson,u)});
 T('G2 a dispatched answer cannot be cancelled; if its result is lost it expires as charged in full',()=>{const B=new Budget();B.reserveClip('a','L',20,D);B.dispatch('a',D);

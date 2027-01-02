@@ -84,7 +84,9 @@ class Controller{
    /* A late stream after a timeout is still released by the .then above (the controller moved on: g or signal changed). */
    const c=await this.deadline(pending,sig,this.t.open);
    if(!this.current(g)||sig.aborted){try{c.abort&&c.abort()}finally{c.release()}return false}
-   this.cap=c;this.turn.captureSeq++;this.set('recording');
+   /* A fresh id for every capture, unique across resets, redraws, route changes and reloads (Jamie 15:00 #1). The question id
+      stays the same; only a retransmission of this same clip (the one retry below) reuses this capture id. */
+   this.cap=c;this.turn.captureSeq++;this.turn.captureId=this.turn.id+'~'+captureToken()+':'+this.turn.captureSeq;this.set('recording');
    /* The capture ended by itself. The recogniser's own normal end (final words, no error) is an answer like ■; a recorder whose
       track ended or was muted (a call, Siri, another app took the mic) is an interruption: released, not marked (Jamie 12:03 g3). */
    c.onEnded=why=>{if(this.cap!==c||this.state!=='recording')return;if(why==='finished')this.stop();else this.interrupt(why||'interrupted')};
@@ -118,7 +120,7 @@ class Controller{
   this.set('transcribing');let heard;
   for(let i=0;i<2;i++){
    const asig=this.fresh();
-   try{heard=await this.deadline(Promise.resolve().then(()=>this.a.transcribe(sample,{signal:asig,turn:t.id,idempotencyId:t.id+':'+t.captureSeq,attempt:i})),asig,this.t.stt);break}
+   try{heard=await this.deadline(Promise.resolve().then(()=>this.a.transcribe(sample,{signal:asig,turn:t.id,idempotencyId:t.captureId,attempt:i})),asig,this.t.stt);break}
    catch(e){
     if(!this.current(g))return false;
     if(this.abort)this.abort.abort();
@@ -226,6 +228,8 @@ async function recorderCapture(signal,o={}){
    Only FINAL words count, and only when the recogniser really ended without an error (Jamie 12:03 group 3). A recogniser we stopped
    or gave up on stays latched until its own end event arrives: the next capture waits for it (a few seconds at most) and otherwise
    says "just a moment" instead of starting a second one. No page reload. */
+/* Random per capture: a new page, controller or visit can never reuse an earlier capture's id. */
+function captureToken(){try{const c=root.crypto||(typeof require==='function'?require('crypto').webcrypto:null);const b=new Uint8Array(8);c.getRandomValues(b);return Array.from(b,x=>x.toString(36).padStart(2,'0')).join('').slice(0,12)}catch(e){return (Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(-12)}}
 let srLatch=null;
 const latchBusy=()=>!!srLatch;
 async function recogniserCapture(signal,o={}){
@@ -233,7 +237,7 @@ async function recogniserCapture(signal,o={}){
  if(srLatch){const prev=srLatch;const free=await Promise.race([prev.p.then(()=>true),new Promise(r=>setTimeout(()=>r(false),o.latchMs||3000))]);if(!free)throw err('recogniser-busy')}
  if(signal.aborted)throw err('cancelled');
  const r=new SR();r.lang='en-GB';r.interimResults=true;r.maxAlternatives=3;r.continuous=true;
- let fin='',alts=[],conf=0,ended=false,started=false,error=null,endWait=null,endRes,gone=false;
+ let fin='',alts=[],conf=0,ended=false,started=false,error=null,endWait=null,endRes,gone=false,syncFail=false;
  const latch={p:new Promise(res=>endRes=res)};srLatch=latch;
  const markEnd=()=>{ended=true;if(srLatch===latch)srLatch=null;endRes()};
  const now=()=>(root.performance?performance.now():Date.now());let t0=now();
@@ -250,9 +254,12 @@ async function recogniserCapture(signal,o={}){
   r.onend=()=>{markEnd();if(!started)return rej(err('start-failed'));if(endWait)endWait();else if(h.onEnded)h.onEnded(error?'recogniser-error':'finished')};
   r.onresult=ev=>{let f='';for(let i=0;i<ev.results.length;i++){const x=ev.results[i];if(x.isFinal){f+=x[0].transcript+' ';if(!alts.length)alts=[...x].slice(1).map(a=>a.transcript);conf=x[0].confidence||conf}}fin=f};
   signal.addEventListener('abort',onAbort,{once:true});
-  try{r.start()}catch(e){rej(err('start-failed'))}
+  try{r.start()}catch(e){syncFail=true;rej(Object.assign(err('start-failed'),{name:e&&e.name}))}
   setTimeout(()=>rej(err('start-timeout')),o.startMs||8000);
- }).catch(e=>{h.release();throw e});
+ }).catch(e=>{
+  /* start() threw at once: the browser never accepted this recogniser, so no end event will come. Free the latch now, or every
+     later press would say busy (Jamie 15:00 #2). Any other failure keeps the latch until the recogniser's own end. */
+  if(syncFail&&!started){gone=true;r.onstart=r.onresult=r.onerror=r.onend=null;markEnd()}else h.release();throw e});
  return h;
 }
 /* The transcriber for recorded answers. Private build: there is NO real route; a page must pass one explicitly.

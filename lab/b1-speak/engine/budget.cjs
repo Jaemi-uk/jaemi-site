@@ -99,7 +99,8 @@ class Budget{
  settleClip(key,realSec,now){this.check(now);const h=this.holds.get(key);
   if(!h||h.kind!=='lesson'){const d=this.done.get(key);return d?{ok:true,already:true,units:d.charged}:{ok:false,code:'no_hold'}}
   let u,flag=false;
-  if(typeof realSec==='number'&&Number.isFinite(realSec)&&realSec>=0&&realSec<=this.c.clipSettleMaxSec)u=unitsFor(realSec,this.c.model);
+  /* Like the server: settled to max(booked, real), never below the booking (a dispatched clip settled at 0 s still costs what was booked). */
+  if(typeof realSec==='number'&&Number.isFinite(realSec)&&realSec>=0&&realSec<=this.c.clipSettleMaxSec)u=Math.max(h.units,unitsFor(realSec,this.c.model));
   else{u=h.units;flag=true}
   const over=Math.max(0,u-h.units);this.holds.delete(key);this.used.lesson+=u;
   this.learnerUsed.set(h.learner,(this.learnerUsed.get(h.learner)||0)+u);
