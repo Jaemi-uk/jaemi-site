@@ -419,9 +419,16 @@ async function offer(env, course, user = null, tok = null, codeQ = undefined) {
   }
   // Free places (Jaemi 26 Dec, "way 2"): the full course free for the first N learners, no price, no code, no card.
   if (st.mode === "free_places") { const total = placesTotal(o), used = (await ledger(env).placesUsed({ course })).n; Object.assign(out, { places_total: total, places_left: v.places_gone ? 0 : Math.max(0, total - used) }); if (o.start && /^#[\w-]{1,40}$/.test(o.start)) Object.assign(out, { start: o.start }); }
+  // B1 held (B1_PAUSE, Jaemi 2 Jan): the offer reads as closed with a "system update" note, so an open tab offers no claim.
+  if (b1Held(env, course) && !(user && (await testPerson(env, user)))) {
+    delete out.places_total; delete out.places_left; delete out.start;
+    Object.assign(out, { mode: "closed", paused: true, message: B1_HELD_MSG.en, message_zh: B1_HELD_MSG.zh });
+  }
   // Free beta: no future price is shown here (CMA: only show a price once it is confirmed and charged).
   return out;
 }
+const B1_HELD_MSG = { en: "Sorry, we're updating the system today. Please come back tomorrow. Your place and progress are safe.", zh: "唔好意思，系統今日更新緊，請聽日再返嚟。你嘅名額同進度都唔會受影響。" };
+const b1Held = (env, course) => env.B1_PAUSE === "1" && course === "b1";
 async function enrol(env, req, user, b) {
   const course = String(b.course || "").toLowerCase();
   if (!COURSE_RE.test(course)) throw err(400, "bad_course", "Which course?");
@@ -429,6 +436,8 @@ async function enrol(env, req, user, b) {
   if (!v) throw err(404, "no_offer", "This course is not open yet.");
   const { o, st } = v, L = ledger(env);
   if (await L.has({ uid: user.uid, course, paid_only: true })) return { ok: true, entitled: true, mode: "paid", already: true };
+  // B1 held: no new place is claimed (nothing written); existing holders above are unchanged; test accounts carry on.
+  if (b1Held(env, course) && !(await testPerson(env, user))) throw Object.assign(err(503, "b1_paused", b.lang === "zh" ? B1_HELD_MSG.zh : B1_HELD_MSG.en), { mode: "closed" });
   // What the learner chose (want) must still be what's on offer (Jamie 26 Dec): a free-place press never turns into a
   // checkout, even if the offer changed while they signed in or confirmed their email. The page then shows the new state.
   if (b.want !== undefined && b.want !== st.mode) {

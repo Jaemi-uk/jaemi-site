@@ -86,3 +86,36 @@ test("a mock accepted before the pause, then stopped by it: no AI or voice call 
     assert.equal(L.peek({ key: `tts:${uid}:${d}` }).n, 0, "voice booking back");
   }
 });
+
+test("b1 pause: no new free-place claim (nothing written), offer reads closed + update note; holders, testers, other courses unchanged; count same after reopening", async () => {
+  const env = makeEnv({ ...LIVE, B1_PAUSE: "1" }), call = caller(env), L = env._ledger.inst;
+  // an existing place holder, claimed before the hold
+  delete env.B1_PAUSE; const h = await token("ph1", "ph1@example.com");
+  assert.equal((await call("POST", "/v1/enrol", { auth: h, json: { course: "b1" } })).body.entitled, true);
+  const used0 = L.placesUsed({ course: "b1" }).n; assert.equal(used0, 1);
+  env.B1_PAUSE = "1";
+  const rows = () => [L.one("SELECT COUNT(*) n FROM ents").n, L.one("SELECT COUNT(*) n FROM events").n];
+  const before = rows();
+  // new claim (old tab: same call, with or without want), EN and zh
+  const n1 = await token("pn1", "pn1@example.com");
+  let r = await call("POST", "/v1/enrol", { auth: n1, json: { course: "b1" } });
+  assert.equal(r.status, 503); assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /updating/);
+  r = await call("POST", "/v1/enrol", { auth: n1, json: { course: "b1", want: "free_places", lang: "zh" } });
+  assert.equal(r.body.error, "b1_paused"); assert.match(r.body.message, /系統今日更新緊/);
+  assert.deepEqual(rows(), before, "zero ledger writes");
+  assert.equal(L.placesUsed({ course: "b1" }).n, used0);
+  // offer: closed + note for visitors and learners, no places shown
+  for (const auth of [undefined, n1]) {
+    const o = (await call("GET", "/v1/offer/b1", auth ? { auth } : {})).body;
+    assert.equal(o.mode, "closed"); assert.equal(o.paused, true); assert.equal(o.places_left, undefined); assert.equal(o.price, null); assert.ok(o.message_zh);
+  }
+  // existing holder: still entitled, no write
+  assert.equal((await call("POST", "/v1/enrol", { auth: h, json: { course: "b1" } })).body.already, true);
+  // tester: normal offer (not counted)
+  const tt = await token("pt9", "pt9@example.com"); await env.JPAY.put("tester:pt9", "1");
+  assert.equal((await call("GET", "/v1/offer/b1", { auth: tt })).body.mode, "free_places");
+  // reopen: same count, offer shows the same places left, a claim works again
+  delete env.B1_PAUSE;
+  const o2 = (await call("GET", "/v1/offer/b1")).body; assert.equal(o2.mode, "free_places"); assert.equal(o2.places_left, 20 - used0);
+  assert.equal((await call("POST", "/v1/enrol", { auth: n1, json: { course: "b1" } })).body.entitled, true);
+});
