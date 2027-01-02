@@ -15,6 +15,7 @@ import { thankYouEmail, sendEmail } from "./email.js";
 
 import { partOn, partLeft, mockKeyOf, isTestAccount, testReserveFull, guardConfig, setGuardConfig, GUARD_DEFAULTS, learnerTier, freeAiMocksPerDay, startMock, cancelMock, giveBackMock, serviceFailed, mockKey, guardCheck, botCheck, capHit, mockAllowance } from "./guard.js";
 import { lessonHelp, lessonCheck } from "./helper.js";
+import { speech } from "./speech.js";
 import { examinerTurn, examinerReport, spendGuard, aiConfig, setAiConfig, aiUsage, dailyLimit } from "./examiner.js";
 import { ledger, Ledger } from "./ledger.js";
 import { providerStatus, runChain, validSlot, PROVIDERS, splitChain, parseSpec, aiLimits, waiDailyCalls } from "./ai.js";
@@ -211,6 +212,20 @@ async function route(req, env, url, ctx) {
       }
       throw e;
     }
+  }
+  // B1 speech to text (MODULE-PLAN 3-4): off unless B1_SPEECH is "test" (test accounts) or "on"; held with B1_PAUSE.
+  if (p === "/v1/b1/speech" && m === "POST") {
+    const sw = String(env.B1_SPEECH || ""), test = sw ? await testPerson(env, user) : false;
+    const origin = req.headers.get("origin") || "";
+    if (sw && origin && !/^https:\/\/(www\.)?jaemispace\.com$/.test(origin)) throw err(403, "origin", "Not allowed.");
+    let allowed = sw === "test" ? test : sw === "on";
+    if (allowed && !test) {
+      if (env.B1_PAUSE === "1") throw err(503, "b1_paused", B1_HELD_MSG.en);
+      const free = /^l[12]$/.test(req.headers.get("x-jaemi-lesson") || "") && req.headers.get("x-jaemi-context") !== "mock";
+      if (!free && !(await ledger(env).has({ uid: user.uid, course: "b1" }))) throw err(402, "not_purchased", "This part is for learners on the course.");
+    }
+    if (allowed) { botCheck(req); if (await ledger(env).isBlocked({ uid: user.uid })) throw err(403, "blocked", "This account can't use this right now."); }
+    return json(await speech(env, req, user, allowed));
   }
   if (p === "/v1/lesson/check" && m === "POST") {
     const b = await body(req);
