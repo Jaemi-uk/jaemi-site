@@ -1,6 +1,6 @@
 // Synthetic tests for engine/b1-audio.js Controller. No DOM, mic, audio, network or AI.
 // Cases 1-17 are Jamie's reference contract tests (2 Jan 10:24), ported to this API; 18+ are ours.
-const assert=require('node:assert/strict');const {Controller,serverTranscriber,cleanAttempt,recogniserCapture,latchBusy}=require('../b1-audio.js');
+const assert=require('node:assert/strict');const {Controller,serverTranscriber,cleanAttempt,recogniserCapture,latchBusy,pickMime}=require('../b1-audio.js');
 let n=0,fail=0;const tick=()=>new Promise(r=>setImmediate(r));const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const fixture=(custom={},opt={})=>{
  const logs=[],stats={player:false,mic:0,accept:0,stt:0,think:0,play:0,release:0};
@@ -98,6 +98,9 @@ await test('J15-2 an ambiguous start (accepted, then no start/end event) keeps t
  await withSR(SR,async()=>{const sig=new AbortController().signal;
   await assert.rejects(recogniserCapture(sig,{latchMs:30,startMs:40}),{code:'start-timeout'});assert.equal(latchBusy(),true);
   await assert.rejects(recogniserCapture(sig,{latchMs:30,startMs:40}),{code:'recogniser-busy'});assert.equal(live.made,1,'no second recogniser while the first may still be live')})});
+await test('J15 formats: only MP4/AAC or WebM/Opus are recorded; a browser that offers only Ogg (or nothing) gets no recording format',async()=>{const had=globalThis.MediaRecorder;const mk=list=>({isTypeSupported:t=>list.includes(t)});
+ try{globalThis.MediaRecorder=mk(['audio/ogg;codecs=opus','audio/ogg']);assert.equal(pickMime(),'');globalThis.MediaRecorder=mk(['audio/webm;codecs=opus','audio/ogg;codecs=opus']);assert.equal(pickMime(),'audio/webm;codecs=opus');
+  globalThis.MediaRecorder=mk(['audio/mp4','audio/webm;codecs=opus']);assert.equal(pickMime(),'audio/mp4');globalThis.MediaRecorder=mk(['audio/webm']);assert.equal(pickMime(),'')}finally{globalThis.MediaRecorder=had}});
 await test('server transcriber: meta (with lesson token) awaited, clean attempt id, reply codes mapped',async()=>{const sent=[];let reply;const send=async(b,m,sig)=>{sent.push(m);if(reply instanceof Error)throw reply;return reply};
  const tr=serverTranscriber(send,async()=>({lesson:'l3',context:'lesson',token:'t1'}));const smp={blob:{},bytes:9000,ms:4200.4,format:'audio/mp4'};const o={signal:new AbortController().signal,idempotencyId:'#l3|mic-0|abc:2'};
  reply={status:200,body:{text:'Since March'}};assert.equal((await tr(smp,o)).text,'Since March');assert.deepEqual(sent[0],{lesson:'l3',context:'lesson',token:'t1',ms:4200,attempt:'l3_mic-0_abc:2',type:'audio/mp4'});
